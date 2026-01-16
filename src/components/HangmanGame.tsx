@@ -68,7 +68,7 @@ const HangmanGame = () => {
         animate={{ opacity: 1, y: 0 }}
       >
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">
-          🌸 Blomster-Hänga
+          🌸 Blomster-Gissa
         </h1>
         <p className="text-muted-foreground text-sm sm:text-base">
           Gissa bokstäverna och rädda blomman!
