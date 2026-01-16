@@ -28,8 +28,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled }: Keyboar
       onClick={() => onGuess(letter)}
       disabled={disabled || guessedLetters.has(letter)}
       className={`
-        w-8 h-8 sm:w-9 sm:h-9
-        rounded-lg font-bold text-sm sm:text-base
+        w-10 h-10 sm:w-11 sm:h-11
+        rounded-xl font-bold text-base sm:text-lg
         transition-all duration-200
         ${getButtonStyle(letter)}
         ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-110"}
