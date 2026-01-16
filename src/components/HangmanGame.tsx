@@ -135,7 +135,7 @@ const HangmanGame = () => {
       </div>
 
       {/* Game Area */}
-      <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12 w-full max-w-4xl">
+      <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 w-full max-w-4xl">
         {/* Flower Display */}
         <motion.div
           className="flex-shrink-0"
@@ -152,7 +152,7 @@ const HangmanGame = () => {
         </motion.div>
 
         {/* Game Content */}
-        <div className="flex flex-col items-center gap-4 sm:gap-6 flex-1">
+        <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 flex-1 w-full">
 
           {/* Word Display */}
           <WordDisplay
