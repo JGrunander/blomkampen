@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
-import { getRandomWord, WordData } from "@/data/swedishWords";
+import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import FlowerDisplay from "./FlowerDisplay";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
@@ -12,9 +12,11 @@ import { Button } from "./ui/button";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_FLOWER_SIZE = 1;
+const DEFAULT_DIFFICULTY: Difficulty = "easy";
 
 const HangmanGame = () => {
-  const [currentWord, setCurrentWord] = useState<WordData>(getRandomWord);
+  const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
+  const [currentWord, setCurrentWord] = useState<WordData>(() => getRandomWord(DEFAULT_DIFFICULTY));
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
   
@@ -46,16 +48,24 @@ const HangmanGame = () => {
   );
 
   const startNewGame = useCallback(() => {
-    setCurrentWord(getRandomWord());
+    setCurrentWord(getRandomWord(difficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, []);
+  }, [difficulty]);
   
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
     setMaxWrongGuesses(newMax);
     // Reset the game so the new settings make sense
-    setCurrentWord(getRandomWord());
+    setCurrentWord(getRandomWord(difficulty));
+    setGuessedLetters(new Set());
+    setWrongGuesses(0);
+  }, [difficulty]);
+
+  // Reset game when difficulty changes
+  const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
+    setDifficulty(newDifficulty);
+    setCurrentWord(getRandomWord(newDifficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
   }, []);
@@ -109,8 +119,10 @@ const HangmanGame = () => {
         <GameSettings
           flowerSize={flowerSize}
           maxWrongGuesses={maxWrongGuesses}
+          difficulty={difficulty}
           onFlowerSizeChange={setFlowerSize}
           onMaxWrongGuessesChange={handleMaxWrongChange}
+          onDifficultyChange={handleDifficultyChange}
         />
       </motion.div>
 
