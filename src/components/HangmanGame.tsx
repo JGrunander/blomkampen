@@ -6,15 +6,23 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
+import GameSettings from "./GameSettings";
 import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
-const MAX_WRONG_GUESSES = 6;
+const DEFAULT_MAX_WRONG = 6;
+const DEFAULT_FLOWER_SIZE = 1;
 
 const HangmanGame = () => {
   const [currentWord, setCurrentWord] = useState<WordData>(getRandomWord);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
+  
+  // Settings state
+  const [flowerSize, setFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
+  const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
+  const [pendingFlowerSize, setPendingFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
+  const [pendingMaxWrong, setPendingMaxWrong] = useState(DEFAULT_MAX_WRONG);
 
   const correctLetters = new Set(
     [...guessedLetters].filter((letter) => currentWord.word.includes(letter))
@@ -23,7 +31,7 @@ const HangmanGame = () => {
   const gameWon = currentWord.word
     .split("")
     .every((letter) => guessedLetters.has(letter));
-  const gameLost = wrongGuesses >= MAX_WRONG_GUESSES;
+  const gameLost = wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
 
   const handleGuess = useCallback(
@@ -43,7 +51,10 @@ const HangmanGame = () => {
     setCurrentWord(getRandomWord());
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, []);
+    // Apply pending settings
+    setFlowerSize(pendingFlowerSize);
+    setMaxWrongGuesses(pendingMaxWrong);
+  }, [pendingFlowerSize, pendingMaxWrong]);
 
   // Keyboard support
   useEffect(() => {
@@ -75,9 +86,9 @@ const HangmanGame = () => {
         </p>
       </motion.div>
 
-      {/* New Game Button */}
+      {/* Action Buttons */}
       <motion.div
-        className="mb-4"
+        className="mb-4 flex gap-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
@@ -91,6 +102,12 @@ const HangmanGame = () => {
           <RotateCcw className="w-4 h-4 mr-2" />
           Nytt ord
         </Button>
+        <GameSettings
+          flowerSize={pendingFlowerSize}
+          maxWrongGuesses={pendingMaxWrong}
+          onFlowerSizeChange={setPendingFlowerSize}
+          onMaxWrongGuessesChange={setPendingMaxWrong}
+        />
       </motion.div>
 
       {/* Game Area */}
@@ -104,8 +121,9 @@ const HangmanGame = () => {
         >
           <FlowerDisplay
             wrongGuesses={wrongGuesses}
-            maxWrong={MAX_WRONG_GUESSES}
+            maxWrong={maxWrongGuesses}
             gameWon={gameWon}
+            scale={flowerSize}
           />
         </motion.div>
 
@@ -130,8 +148,8 @@ const HangmanGame = () => {
             <span className="text-muted-foreground text-sm sm:text-base">
               Fel gissningar:
             </span>
-            <div className="flex gap-1">
-              {Array.from({ length: MAX_WRONG_GUESSES }).map((_, i) => (
+            <div className="flex gap-1 flex-wrap justify-center">
+              {Array.from({ length: maxWrongGuesses }).map((_, i) => (
                 <motion.div
                   key={i}
                   className={`w-3 h-3 rounded-full ${
