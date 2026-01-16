@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Settings, Flower2, AlertCircle, Sparkles } from "lucide-react";
+import { Settings, Flower2, AlertCircle } from "lucide-react";
 import { Slider } from "./ui/slider";
 import { Label } from "./ui/label";
 import {
@@ -8,25 +8,20 @@ import {
   PopoverTrigger,
 } from "./ui/popover";
 import { Button } from "./ui/button";
-import { Difficulty } from "@/data/swedishWords";
 
 interface GameSettingsProps {
   flowerSize: number;
   maxWrongGuesses: number;
-  difficulty: Difficulty;
   onFlowerSizeChange: (size: number) => void;
   onMaxWrongGuessesChange: (max: number) => void;
-  onDifficultyChange: (difficulty: Difficulty) => void;
   disabled?: boolean;
 }
 
 const GameSettings = ({
   flowerSize,
   maxWrongGuesses,
-  difficulty,
   onFlowerSizeChange,
   onMaxWrongGuessesChange,
-  onDifficultyChange,
   disabled = false,
 }: GameSettingsProps) => {
   return (
@@ -52,35 +47,6 @@ const GameSettings = ({
             <Settings className="w-5 h-5 text-primary" />
             Spelinställningar
           </h3>
-
-          {/* Difficulty */}
-          <div className="space-y-3">
-            <Label className="flex items-center gap-2 text-sm font-medium">
-              <Sparkles className="w-4 h-4 text-warning" />
-              Svårighetsgrad
-            </Label>
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant={difficulty === "easy" ? "default" : "outline"}
-                onClick={() => onDifficultyChange("easy")}
-                className="flex-1 rounded-xl"
-              >
-                🌟 Enkla ord
-              </Button>
-              <Button
-                size="sm"
-                variant={difficulty === "hard" ? "default" : "outline"}
-                onClick={() => onDifficultyChange("hard")}
-                className="flex-1 rounded-xl"
-              >
-                🔥 Svåra ord
-              </Button>
-            </div>
-            <p className="text-xs text-muted-foreground text-center">
-              {difficulty === "easy" ? "Lättare ord med tydliga ledtrådar" : "Svårare ord med klurigare ledtrådar"}
-            </p>
-          </div>
 
           {/* Flower Size */}
           <div className="space-y-3">

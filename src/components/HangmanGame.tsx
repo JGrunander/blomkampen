@@ -7,6 +7,7 @@ import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import GameSettings from "./GameSettings";
+import DifficultySelector from "./DifficultySelector";
 import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
@@ -116,13 +117,15 @@ const HangmanGame = () => {
           <RotateCcw className="w-4 h-4 mr-2" />
           Nytt ord
         </Button>
+        <DifficultySelector
+          difficulty={difficulty}
+          onDifficultyChange={handleDifficultyChange}
+        />
         <GameSettings
           flowerSize={flowerSize}
           maxWrongGuesses={maxWrongGuesses}
-          difficulty={difficulty}
           onFlowerSizeChange={setFlowerSize}
           onMaxWrongGuessesChange={handleMaxWrongChange}
-          onDifficultyChange={handleDifficultyChange}
         />
       </motion.div>
 
