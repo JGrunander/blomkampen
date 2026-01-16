@@ -153,7 +153,7 @@ const HangmanGame = () => {
           </motion.div>
 
           {/* Game Content - centered under hint */}
-          <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 lg:flex-1 max-w-md mx-auto">
+          <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 lg:flex-1">
 
           {/* Word Display */}
           <WordDisplay
