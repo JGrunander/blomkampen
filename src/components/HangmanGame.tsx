@@ -18,11 +18,9 @@ const HangmanGame = () => {
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
   
-  // Settings state
+  // Settings state - applied immediately
   const [flowerSize, setFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
-  const [pendingFlowerSize, setPendingFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
-  const [pendingMaxWrong, setPendingMaxWrong] = useState(DEFAULT_MAX_WRONG);
 
   const correctLetters = new Set(
     [...guessedLetters].filter((letter) => currentWord.word.includes(letter))
@@ -51,10 +49,16 @@ const HangmanGame = () => {
     setCurrentWord(getRandomWord());
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-    // Apply pending settings
-    setFlowerSize(pendingFlowerSize);
-    setMaxWrongGuesses(pendingMaxWrong);
-  }, [pendingFlowerSize, pendingMaxWrong]);
+  }, []);
+  
+  // Reset game when maxWrongGuesses changes to avoid invalid state
+  const handleMaxWrongChange = useCallback((newMax: number) => {
+    setMaxWrongGuesses(newMax);
+    // Reset the game so the new settings make sense
+    setCurrentWord(getRandomWord());
+    setGuessedLetters(new Set());
+    setWrongGuesses(0);
+  }, []);
 
   // Keyboard support
   useEffect(() => {
@@ -103,10 +107,10 @@ const HangmanGame = () => {
           Nytt ord
         </Button>
         <GameSettings
-          flowerSize={pendingFlowerSize}
-          maxWrongGuesses={pendingMaxWrong}
-          onFlowerSizeChange={setPendingFlowerSize}
-          onMaxWrongGuessesChange={setPendingMaxWrong}
+          flowerSize={flowerSize}
+          maxWrongGuesses={maxWrongGuesses}
+          onFlowerSizeChange={setFlowerSize}
+          onMaxWrongGuessesChange={handleMaxWrongChange}
         />
       </motion.div>
 

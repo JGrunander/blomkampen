@@ -34,7 +34,7 @@ const GameSettings = ({
           disabled={disabled}
         >
           <Settings className="w-4 h-4 mr-2" />
-          Inställningar
+          Ändra spelet
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-72 p-4 rounded-2xl" align="center">
@@ -95,7 +95,7 @@ const GameSettings = ({
           </div>
 
           <p className="text-xs text-muted-foreground italic text-center pt-2">
-            💡 Ändringarna gäller nästa spel!
+            💡 Dra i reglagen för att ändra!
           </p>
         </motion.div>
       </PopoverContent>
