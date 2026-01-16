@@ -1,13 +1,12 @@
 import { motion } from "framer-motion";
 import { Settings, Flower2, AlertCircle } from "lucide-react";
-import { Slider } from "./ui/slider";
-import { Label } from "./ui/label";
 import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "./ui/popover";
 import { Button } from "./ui/button";
+import DifficultyDial from "./DifficultyDial";
 
 interface GameSettingsProps {
   flowerSize: number;
@@ -37,65 +36,43 @@ const GameSettings = ({
           Ändra spelet
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-72 p-4 rounded-2xl" align="center">
+      <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           className="space-y-6"
         >
-          <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
+          <h3 className="font-bold text-lg text-foreground flex items-center gap-2 justify-center">
             <Settings className="w-5 h-5 text-primary" />
-            Spelinställningar
+            Snurra hjulen!
           </h3>
 
-          {/* Flower Size */}
-          <div className="space-y-3">
-            <Label className="flex items-center gap-2 text-sm font-medium">
-              <Flower2 className="w-4 h-4 text-accent" />
-              Blomstorlek
-            </Label>
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-muted-foreground">Liten</span>
-              <Slider
-                value={[flowerSize]}
-                onValueChange={(value) => onFlowerSizeChange(value[0])}
-                min={0.6}
-                max={1.4}
-                step={0.1}
-                className="flex-1"
-              />
-              <span className="text-xs text-muted-foreground">Stor</span>
-            </div>
-            <p className="text-xs text-muted-foreground text-center">
-              {Math.round(flowerSize * 100)}%
-            </p>
-          </div>
+          <div className="flex gap-6 justify-center pt-2">
+            {/* Flower Size Dial */}
+            <DifficultyDial
+              value={Math.round(flowerSize * 10)}
+              min={6}
+              max={14}
+              onChange={(v) => onFlowerSizeChange(v / 10)}
+              label="Blomstorlek"
+              icon={<Flower2 className="w-4 h-4 text-accent" />}
+              color="bg-accent"
+            />
 
-          {/* Max Wrong Guesses */}
-          <div className="space-y-3">
-            <Label className="flex items-center gap-2 text-sm font-medium">
-              <AlertCircle className="w-4 h-4 text-destructive" />
-              Antal felgissningar
-            </Label>
-            <div className="flex items-center gap-3">
-              <span className="text-xs text-muted-foreground">3</span>
-              <Slider
-                value={[maxWrongGuesses]}
-                onValueChange={(value) => onMaxWrongGuessesChange(value[0])}
-                min={3}
-                max={10}
-                step={1}
-                className="flex-1"
-              />
-              <span className="text-xs text-muted-foreground">10</span>
-            </div>
-            <p className="text-xs text-muted-foreground text-center">
-              {maxWrongGuesses} kronblad
-            </p>
+            {/* Max Wrong Guesses Dial */}
+            <DifficultyDial
+              value={maxWrongGuesses}
+              min={3}
+              max={10}
+              onChange={onMaxWrongGuessesChange}
+              label="Kronblad"
+              icon={<AlertCircle className="w-4 h-4 text-primary" />}
+              color="bg-primary"
+            />
           </div>
 
           <p className="text-xs text-muted-foreground italic text-center pt-2">
-            💡 Dra i reglagen för att ändra!
+            🎯 Dra runt hjulen för att ändra!
           </p>
         </motion.div>
       </PopoverContent>
