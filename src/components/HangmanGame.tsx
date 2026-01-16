@@ -136,25 +136,8 @@ const HangmanGame = () => {
 
       {/* Game Area */}
       <div className="flex flex-col items-center gap-6 w-full max-w-4xl">
-        <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 w-full">
-          {/* Flower Display */}
-          <motion.div
-            className="flex-shrink-0"
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 }}
-          >
-            <FlowerDisplay
-              wrongGuesses={wrongGuesses}
-              maxWrong={maxWrongGuesses}
-              gameWon={gameWon}
-              scale={flowerSize}
-            />
-          </motion.div>
-
-          {/* Game Content - centered under hint */}
-          <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 lg:flex-1">
-
+        {/* Game Content */}
+        <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 w-full">
           {/* Word Display */}
           <WordDisplay
             word={currentWord.word}
@@ -193,7 +176,21 @@ const HangmanGame = () => {
             disabled={gameOver}
           />
         </div>
-        </div>
+
+        {/* Flower Display - under keyboard */}
+        <motion.div
+          className="flex-shrink-0"
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.1 }}
+        >
+          <FlowerDisplay
+            wrongGuesses={wrongGuesses}
+            maxWrong={maxWrongGuesses}
+            gameWon={gameWon}
+            scale={flowerSize}
+          />
+        </motion.div>
       </div>
 
       {/* Game Status Modal */}
