@@ -103,7 +103,7 @@ const HangmanGame = () => {
 
       {/* Action Buttons */}
       <motion.div
-        className="mb-4 flex gap-3"
+        className="mb-2 flex gap-3"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 0.2 }}
@@ -129,6 +129,11 @@ const HangmanGame = () => {
         />
       </motion.div>
 
+      {/* Hint - below action buttons */}
+      <div className="mb-4">
+        <HintCard hint={currentWord.hint} category={currentWord.category} />
+      </div>
+
       {/* Game Area */}
       <div className="flex flex-col lg:flex-row items-center gap-6 lg:gap-12 w-full max-w-4xl">
         {/* Flower Display */}
@@ -148,8 +153,6 @@ const HangmanGame = () => {
 
         {/* Game Content */}
         <div className="flex flex-col items-center gap-4 sm:gap-6 flex-1">
-          {/* Hint */}
-          <HintCard hint={currentWord.hint} category={currentWord.category} />
 
           {/* Word Display */}
           <WordDisplay
