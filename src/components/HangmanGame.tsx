@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
+import { getRandomEnglishWord } from "@/data/englishWords";
 import FlowerDisplay from "./FlowerDisplay";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
@@ -8,16 +9,23 @@ import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import GameSettings from "./GameSettings";
 import DifficultySelector from "./DifficultySelector";
+import LanguageSelector, { Language } from "./LanguageSelector";
 import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_FLOWER_SIZE = 1;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
+const DEFAULT_LANGUAGE: Language = "sv";
+
+const getWord = (language: Language, difficulty: Difficulty): WordData => {
+  return language === "sv" ? getRandomWord(difficulty) : getRandomEnglishWord(difficulty);
+};
 
 const HangmanGame = () => {
+  const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
-  const [currentWord, setCurrentWord] = useState<WordData>(() => getRandomWord(DEFAULT_DIFFICULTY));
+  const [currentWord, setCurrentWord] = useState<WordData>(() => getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY));
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
   
@@ -49,33 +57,43 @@ const HangmanGame = () => {
   );
 
   const startNewGame = useCallback(() => {
-    setCurrentWord(getRandomWord(difficulty));
+    setCurrentWord(getWord(language, difficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [difficulty]);
+  }, [language, difficulty]);
   
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
     setMaxWrongGuesses(newMax);
     // Reset the game so the new settings make sense
-    setCurrentWord(getRandomWord(difficulty));
+    setCurrentWord(getWord(language, difficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [difficulty]);
+  }, [language, difficulty]);
 
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
     setDifficulty(newDifficulty);
-    setCurrentWord(getRandomWord(newDifficulty));
+    setCurrentWord(getWord(language, newDifficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, []);
+  }, [language]);
+
+  // Reset game when language changes
+  const handleLanguageChange = useCallback((newLanguage: Language) => {
+    setLanguage(newLanguage);
+    setCurrentWord(getWord(newLanguage, difficulty));
+    setGuessedLetters(new Set());
+    setWrongGuesses(0);
+  }, [difficulty]);
 
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toUpperCase();
-      const validLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
+      const validLetters = language === "sv" 
+        ? "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ" 
+        : "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
       if (validLetters.includes(key)) {
         handleGuess(key);
       }
@@ -83,7 +101,7 @@ const HangmanGame = () => {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess]);
+  }, [handleGuess, language]);
 
   return (
     <div className="min-h-screen flex flex-col items-center py-4 sm:py-8 px-2">
@@ -129,8 +147,12 @@ const HangmanGame = () => {
         />
       </motion.div>
 
-      {/* Hint - below action buttons */}
-      <div className="mb-4">
+      {/* Language selector + Hint */}
+      <div className="mb-4 flex items-center gap-3">
+        <LanguageSelector
+          language={language}
+          onLanguageChange={handleLanguageChange}
+        />
         <HintCard hint={currentWord.hint} category={currentWord.category} />
       </div>
 
@@ -152,7 +174,7 @@ const HangmanGame = () => {
             animate={{ opacity: 1 }}
           >
             <span className="text-muted-foreground text-sm sm:text-base">
-              Fel gissningar:
+              {language === "sv" ? "Fel gissningar:" : "Wrong guesses:"}
             </span>
             <div className="flex gap-1 flex-wrap justify-center">
               {Array.from({ length: maxWrongGuesses }).map((_, i) => (
@@ -174,6 +196,7 @@ const HangmanGame = () => {
             correctLetters={correctLetters}
             onGuess={handleGuess}
             disabled={gameOver}
+            language={language}
           />
         </div>
 

@@ -1,16 +1,24 @@
 import { motion } from "framer-motion";
+import { Language } from "./LanguageSelector";
 
 interface KeyboardProps {
   guessedLetters: Set<string>;
   correctLetters: Set<string>;
   onGuess: (letter: string) => void;
   disabled: boolean;
+  language: Language;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled }: KeyboardProps) => {
-  // Swedish alphabet split into 2 rows
-  const row1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
-  const row2 = ["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
+  // Alphabet split into 2 rows - Swedish includes Å, Ä, Ö
+  const swedishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
+  const swedishRow2 = ["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+  
+  const englishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M"];
+  const englishRow2 = ["N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+  
+  const row1 = language === "sv" ? swedishRow1 : englishRow1;
+  const row2 = language === "sv" ? swedishRow2 : englishRow2;
 
   const getButtonStyle = (letter: string) => {
     if (!guessedLetters.has(letter)) {
