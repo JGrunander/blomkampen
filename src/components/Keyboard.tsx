@@ -8,12 +8,9 @@ interface KeyboardProps {
 }
 
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled }: KeyboardProps) => {
-  // Swedish alphabet in order A-Ö
-  const alphabet = [
-    "A", "B", "C", "D", "E", "F", "G", "H", "I", "J",
-    "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T",
-    "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"
-  ];
+  // Swedish alphabet split into 2 rows
+  const row1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
+  const row2 = ["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
 
   const getButtonStyle = (letter: string) => {
     if (!guessedLetters.has(letter)) {
@@ -25,34 +22,41 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled }: Keyboar
     return "bg-muted/50 text-muted-foreground/50 border-2 border-muted";
   };
 
+  const renderButton = (letter: string, index: number) => (
+    <motion.button
+      key={letter}
+      onClick={() => onGuess(letter)}
+      disabled={disabled || guessedLetters.has(letter)}
+      className={`
+        w-8 h-8 sm:w-9 sm:h-9
+        rounded-lg font-bold text-sm sm:text-base
+        transition-all duration-200
+        ${getButtonStyle(letter)}
+        ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-110"}
+      `}
+      initial={{ opacity: 0, scale: 0.5 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: index * 0.02, type: "spring", stiffness: 300 }}
+      whileTap={{ scale: 0.9 }}
+      whileHover={!disabled && !guessedLetters.has(letter) ? { y: -2 } : {}}
+    >
+      {letter}
+    </motion.button>
+  );
+
   return (
     <motion.div 
-      className="flex flex-wrap gap-2 justify-center max-w-md mx-auto px-2"
+      className="flex flex-col gap-1.5 items-center px-2"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {alphabet.map((letter, index) => (
-        <motion.button
-          key={letter}
-          onClick={() => onGuess(letter)}
-          disabled={disabled || guessedLetters.has(letter)}
-          className={`
-            w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12
-            rounded-xl font-bold text-lg sm:text-xl
-            transition-all duration-200
-            ${getButtonStyle(letter)}
-            ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-110"}
-          `}
-          initial={{ opacity: 0, scale: 0.5 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: index * 0.02, type: "spring", stiffness: 300 }}
-          whileTap={{ scale: 0.9 }}
-          whileHover={!disabled && !guessedLetters.has(letter) ? { y: -4 } : {}}
-        >
-          {letter}
-        </motion.button>
-      ))}
+      <div className="flex gap-1.5 justify-center">
+        {row1.map((letter, index) => renderButton(letter, index))}
+      </div>
+      <div className="flex gap-1.5 justify-center">
+        {row2.map((letter, index) => renderButton(letter, index + row1.length))}
+      </div>
     </motion.div>
   );
 };
