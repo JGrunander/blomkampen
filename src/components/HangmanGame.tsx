@@ -163,14 +163,14 @@ const HangmanGame = () => {
           onActivate={handleSuperHardToggle}
         />
         <GameSettings
-          flowerSize={flowerSize}
           maxWrongGuesses={maxWrongGuesses}
-          onFlowerSizeChange={setFlowerSize}
           onMaxWrongGuessesChange={handleMaxWrongChange}
         />
         <FlowerSelector
           flowerType={flowerType}
           onFlowerTypeChange={setFlowerType}
+          flowerSize={flowerSize}
+          onFlowerSizeChange={setFlowerSize}
         />
       </motion.div>
 
