@@ -6,6 +6,7 @@ import {
   PopoverTrigger,
 } from "./ui/popover";
 import { Button } from "./ui/button";
+import { Slider } from "./ui/slider";
 import { Difficulty } from "@/data/swedishWords";
 
 interface DifficultySettingsProps {
@@ -17,12 +18,33 @@ interface DifficultySettingsProps {
   isSuperHard: boolean;
 }
 
-const difficultyLevels = [
-  { guesses: 1, label: "💀 Supersvårt", description: "En chans – svåra ord", isSuperHard: true },
-  { guesses: 3, label: "🔥 Svårt", description: "3 chanser", isSuperHard: false },
-  { guesses: 6, label: "⭐ Normal", description: "6 chanser", isSuperHard: false },
-  { guesses: 10, label: "🌟 Lätt", description: "10 chanser", isSuperHard: false },
-];
+// Slider steps: 0=Supersvårt (0 chanser), 1=Svårt (3), 2=Normal (6), 3=Lätt (10)
+const sliderToGuesses = (value: number): number => {
+  switch (value) {
+    case 0: return 0; // Supersvårt
+    case 1: return 3; // Svårt
+    case 2: return 6; // Normal
+    case 3: return 10; // Lätt
+    default: return 6;
+  }
+};
+
+const guessesToSlider = (guesses: number, isSuperHard: boolean): number => {
+  if (isSuperHard || guesses === 0) return 0;
+  if (guesses <= 3) return 1;
+  if (guesses <= 6) return 2;
+  return 3;
+};
+
+const getLabel = (value: number): { emoji: string; text: string; description: string } => {
+  switch (value) {
+    case 0: return { emoji: "💀", text: "Supersvårt", description: "Inga fel tillåtna!" };
+    case 1: return { emoji: "🔥", text: "Svårt", description: "3 chanser" };
+    case 2: return { emoji: "⭐", text: "Normal", description: "6 chanser" };
+    case 3: return { emoji: "🌟", text: "Lätt", description: "10 chanser" };
+    default: return { emoji: "⭐", text: "Normal", description: "6 chanser" };
+  }
+};
 
 const DifficultySettings = ({
   difficulty,
@@ -32,28 +54,25 @@ const DifficultySettings = ({
   onSuperHardToggle,
   isSuperHard,
 }: DifficultySettingsProps) => {
-  const getCurrentLabel = () => {
-    if (isSuperHard) return "💀 Supersvårt";
-    const level = difficultyLevels.find(l => l.guesses === maxWrongGuesses && !l.isSuperHard);
-    return level?.label || `${maxWrongGuesses} chanser`;
-  };
+  const currentSliderValue = guessesToSlider(maxWrongGuesses, isSuperHard);
+  const currentLabel = getLabel(currentSliderValue);
 
-  const handleLevelSelect = (level: typeof difficultyLevels[0]) => {
-    if (level.isSuperHard) {
+  const handleSliderChange = (value: number[]) => {
+    const newValue = value[0];
+    const newGuesses = sliderToGuesses(newValue);
+    
+    if (newValue === 0) {
+      // Supersvårt
       if (!isSuperHard) {
         onSuperHardToggle();
       }
     } else {
+      // Normal difficulty
       if (isSuperHard) {
         onSuperHardToggle();
       }
-      onMaxWrongGuessesChange(level.guesses);
+      onMaxWrongGuessesChange(newGuesses);
     }
-  };
-
-  const isLevelActive = (level: typeof difficultyLevels[0]) => {
-    if (level.isSuperHard) return isSuperHard;
-    return !isSuperHard && maxWrongGuesses === level.guesses;
   };
 
   return (
@@ -69,40 +88,69 @@ const DifficultySettings = ({
           }`}
         >
           {isSuperHard ? <Skull className="w-4 h-4 mr-2" /> : <Sparkles className="w-4 h-4 mr-2" />}
-          {getCurrentLabel()}
+          {currentLabel.emoji} {currentLabel.text}
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-72 p-4 rounded-2xl" align="center">
+      <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-4"
+          className="space-y-5"
         >
           <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-warning" />
             Svårighetsgrad
           </h3>
 
-          <div className="flex flex-col gap-2">
-            {difficultyLevels.map((level) => (
-              <div key={level.guesses}>
-                <Button
-                  size="sm"
-                  variant={isLevelActive(level) ? "default" : "outline"}
-                  onClick={() => handleLevelSelect(level)}
-                  className={`w-full rounded-xl justify-start ${
-                    level.isSuperHard && isLevelActive(level)
-                      ? "bg-destructive hover:bg-destructive/90"
-                      : ""
-                  }`}
-                >
-                  {level.label}
-                </Button>
-                <p className="text-xs text-muted-foreground pl-2 mt-0.5">
-                  {level.description}
-                </p>
-              </div>
-            ))}
+          {/* Difficulty Slider */}
+          <div className="space-y-4">
+            <div className="flex justify-between text-xs text-muted-foreground px-1">
+              <span>🌟 Lätt</span>
+              <span>💀 Supersvårt</span>
+            </div>
+            
+            <Slider
+              value={[currentSliderValue]}
+              onValueChange={handleSliderChange}
+              min={0}
+              max={3}
+              step={1}
+              className="w-full"
+            />
+            
+            {/* Current level display */}
+            <motion.div
+              key={currentSliderValue}
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`text-center p-3 rounded-xl ${
+                isSuperHard 
+                  ? "bg-destructive/10 border border-destructive/30" 
+                  : "bg-accent/30 border border-accent/50"
+              }`}
+            >
+              <span className="text-2xl">{currentLabel.emoji}</span>
+              <p className="font-bold text-foreground">{currentLabel.text}</p>
+              <p className="text-sm text-muted-foreground">{currentLabel.description}</p>
+            </motion.div>
+
+            {/* Difficulty markers */}
+            <div className="flex justify-between px-1">
+              {[3, 2, 1, 0].map((val) => {
+                const label = getLabel(val);
+                return (
+                  <button
+                    key={val}
+                    onClick={() => handleSliderChange([val])}
+                    className={`text-lg transition-transform hover:scale-125 ${
+                      currentSliderValue === val ? "scale-110" : "opacity-50"
+                    }`}
+                  >
+                    {label.emoji}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {/* Word difficulty section */}
