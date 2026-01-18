@@ -1,6 +1,6 @@
 import { useCallback, useRef } from "react";
 import applauseSound from "@/assets/applause.mp3";
-import loseSound from "@/assets/gentle-lose.mp3";
+import loseSound from "@/assets/soft-fail.mp3";
 
 export const useGameSounds = () => {
   const hasPlayedRef = useRef(false);
