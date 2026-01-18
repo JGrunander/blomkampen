@@ -17,7 +17,7 @@ const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_FLOWER_SIZE = 1;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
-const SUPER_HARD_MAX_WRONG = 1; // 1 fel tillåtet = 2 blad, 1 livlina
+const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
 const getWord = (language: Language, difficulty: Difficulty): WordData => {
   return language === "sv" ? getRandomWord(difficulty) : getRandomEnglishWord(difficulty);
