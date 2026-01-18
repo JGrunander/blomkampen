@@ -17,7 +17,7 @@ const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_FLOWER_SIZE = 1;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
-const SUPER_HARD_MAX_WRONG = 0;
+const SUPER_HARD_MAX_WRONG = 1; // 1 fel tillåtet = 2 blad, 1 livlina
 
 const getWord = (language: Language, difficulty: Difficulty): WordData => {
   return language === "sv" ? getRandomWord(difficulty) : getRandomEnglishWord(difficulty);
@@ -43,7 +43,7 @@ const HangmanGame = () => {
   const gameWon = currentWord.word
     .split("")
     .every((letter) => guessedLetters.has(letter));
-  const gameLost = isSuperHard ? wrongGuesses > 0 : wrongGuesses >= maxWrongGuesses;
+  const gameLost = isSuperHard ? wrongGuesses > SUPER_HARD_MAX_WRONG : wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
 
   const handleGuess = useCallback(

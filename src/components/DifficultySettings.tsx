@@ -18,30 +18,31 @@ interface DifficultySettingsProps {
   isSuperHard: boolean;
 }
 
-// Slider steps: 0=Supersvårt (0 chanser), 1=Svårt (3), 2=Normal (6), 3=Lätt (10)
+// Slider steps: 0=Lätt (10 chanser), 1=Normal (6), 2=Svårt (3), 3=Supersvårt (1 chans, 2 blad)
 const sliderToGuesses = (value: number): number => {
   switch (value) {
-    case 0: return 0; // Supersvårt
-    case 1: return 3; // Svårt
-    case 2: return 6; // Normal
-    case 3: return 10; // Lätt
+    case 0: return 10; // Lätt
+    case 1: return 6; // Normal
+    case 2: return 3; // Svårt
+    case 3: return 1; // Supersvårt - 1 fel tillåtet (= 2 blad, 1 livlina)
     default: return 6;
   }
 };
 
 const guessesToSlider = (guesses: number, isSuperHard: boolean): number => {
-  if (isSuperHard || guesses === 0) return 0;
-  if (guesses <= 3) return 1;
-  if (guesses <= 6) return 2;
+  if (isSuperHard) return 3;
+  if (guesses >= 10) return 0;
+  if (guesses >= 6) return 1;
+  if (guesses >= 3) return 2;
   return 3;
 };
 
 const getLabel = (value: number): { emoji: string; text: string; description: string; wordLevel: string } => {
   switch (value) {
-    case 0: return { emoji: "💀", text: "Supersvårt", description: "Inga fel tillåtna!", wordLevel: "Svåra ord" };
-    case 1: return { emoji: "🔥", text: "Svårt", description: "3 felgissningar", wordLevel: "Svåra ord" };
-    case 2: return { emoji: "⭐", text: "Normal", description: "6 felgissningar", wordLevel: "Blandade ord" };
-    case 3: return { emoji: "🌟", text: "Lätt", description: "10 felgissningar", wordLevel: "Enkla ord" };
+    case 0: return { emoji: "🌟", text: "Lätt", description: "10 felgissningar", wordLevel: "Enkla ord" };
+    case 1: return { emoji: "⭐", text: "Normal", description: "6 felgissningar", wordLevel: "Blandade ord" };
+    case 2: return { emoji: "🔥", text: "Svårt", description: "3 felgissningar", wordLevel: "Svåra ord" };
+    case 3: return { emoji: "💀", text: "Supersvårt", description: "1 livlina (2 blad)", wordLevel: "Svåra ord" };
     default: return { emoji: "⭐", text: "Normal", description: "6 felgissningar", wordLevel: "Blandade ord" };
   }
 };
@@ -151,7 +152,7 @@ const DifficultySettings = ({
 
             {/* Difficulty markers */}
             <div className="flex justify-between px-1">
-              {[3, 2, 1, 0].map((val) => {
+              {[0, 1, 2, 3].map((val) => {
                 const label = getLabel(val);
                 return (
                   <button
