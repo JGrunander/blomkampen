@@ -8,10 +8,8 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
-import GameSettings from "./GameSettings";
-import DifficultySelector from "./DifficultySelector";
+import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
-import SuperHardButton from "./SuperHardButton";
 import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
@@ -153,18 +151,13 @@ const HangmanGame = () => {
           <RotateCcw className="w-4 h-4 mr-2" />
           Nytt ord
         </Button>
-        <DifficultySelector
+        <DifficultySettings
           difficulty={difficulty}
-          onDifficultyChange={handleDifficultyChange}
-          disabled={isSuperHard}
-        />
-        <SuperHardButton
-          isActive={isSuperHard}
-          onActivate={handleSuperHardToggle}
-        />
-        <GameSettings
           maxWrongGuesses={maxWrongGuesses}
+          onDifficultyChange={handleDifficultyChange}
           onMaxWrongGuessesChange={handleMaxWrongChange}
+          onSuperHardToggle={handleSuperHardToggle}
+          isSuperHard={isSuperHard}
         />
         <FlowerSelector
           flowerType={flowerType}
