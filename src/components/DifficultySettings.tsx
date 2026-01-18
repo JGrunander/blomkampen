@@ -91,10 +91,15 @@ const DifficultySettings = ({
               : "border-warning/50 hover:border-warning hover:bg-warning/10"
           }`}
         >
-          <Sparkles className="w-4 h-4 mr-1.5" />
-          <span className="font-medium">
-            {wordEmoji} {actualWordLevel} • {currentLabel.description}
-          </span>
+          <div className="flex flex-col items-start gap-0.5">
+            <div className="flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4" />
+              <span className="font-semibold text-xs">Ord & felgissningar</span>
+            </div>
+            <span className="text-[10px] text-muted-foreground leading-tight">
+              {wordEmoji} {actualWordLevel} • {currentLabel.description}
+            </span>
+          </div>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
