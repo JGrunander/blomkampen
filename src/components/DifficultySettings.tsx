@@ -36,13 +36,13 @@ const guessesToSlider = (guesses: number, isSuperHard: boolean): number => {
   return 3;
 };
 
-const getLabel = (value: number): { emoji: string; text: string; description: string } => {
+const getLabel = (value: number): { emoji: string; text: string; description: string; wordLevel: string } => {
   switch (value) {
-    case 0: return { emoji: "💀", text: "Supersvårt", description: "Inga fel tillåtna!" };
-    case 1: return { emoji: "🔥", text: "Svårt", description: "3 chanser" };
-    case 2: return { emoji: "⭐", text: "Normal", description: "6 chanser" };
-    case 3: return { emoji: "🌟", text: "Lätt", description: "10 chanser" };
-    default: return { emoji: "⭐", text: "Normal", description: "6 chanser" };
+    case 0: return { emoji: "💀", text: "Supersvårt", description: "Inga fel tillåtna!", wordLevel: "Svåra ord" };
+    case 1: return { emoji: "🔥", text: "Svårt", description: "3 felgissningar", wordLevel: "Svåra ord" };
+    case 2: return { emoji: "⭐", text: "Normal", description: "6 felgissningar", wordLevel: "Blandade ord" };
+    case 3: return { emoji: "🌟", text: "Lätt", description: "10 felgissningar", wordLevel: "Enkla ord" };
+    default: return { emoji: "⭐", text: "Normal", description: "6 felgissningar", wordLevel: "Blandade ord" };
   }
 };
 
@@ -99,8 +99,11 @@ const DifficultySettings = ({
         >
           <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-warning" />
-            Svårighetsgrad
+            Ändra svårighetsgrad
           </h3>
+          <p className="text-sm text-muted-foreground -mt-2">
+            Välj hur svåra ord och hur många chanser du får
+          </p>
 
           {/* Difficulty Slider */}
           <div className="space-y-4">
@@ -132,6 +135,7 @@ const DifficultySettings = ({
               <span className="text-2xl">{currentLabel.emoji}</span>
               <p className="font-bold text-foreground">{currentLabel.text}</p>
               <p className="text-sm text-muted-foreground">{currentLabel.description}</p>
+              <p className="text-xs text-muted-foreground mt-1">{currentLabel.wordLevel}</p>
             </motion.div>
 
             {/* Difficulty markers */}
@@ -153,34 +157,30 @@ const DifficultySettings = ({
             </div>
           </div>
 
-          {/* Word difficulty section */}
-          <div className="pt-3 border-t border-border space-y-2">
-            <p className="text-sm font-medium text-foreground">Ordsvårighet</p>
-            <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant={difficulty === "easy" ? "default" : "outline"}
-                onClick={() => onDifficultyChange("easy")}
-                className="flex-1 rounded-xl"
-                disabled={isSuperHard}
-              >
-                🌟 Enkla
-              </Button>
-              <Button
-                size="sm"
-                variant={difficulty === "hard" ? "default" : "outline"}
-                onClick={() => onDifficultyChange("hard")}
-                className="flex-1 rounded-xl"
-              >
-                🔥 Svåra
-              </Button>
+          {/* Word difficulty section - only show if not superhard */}
+          {!isSuperHard && (
+            <div className="pt-3 border-t border-border space-y-2">
+              <p className="text-sm font-medium text-foreground">Anpassa ordsvårighet</p>
+              <div className="flex gap-2">
+                <Button
+                  size="sm"
+                  variant={difficulty === "easy" ? "default" : "outline"}
+                  onClick={() => onDifficultyChange("easy")}
+                  className="flex-1 rounded-xl"
+                >
+                  🌟 Enkla ord
+                </Button>
+                <Button
+                  size="sm"
+                  variant={difficulty === "hard" ? "default" : "outline"}
+                  onClick={() => onDifficultyChange("hard")}
+                  className="flex-1 rounded-xl"
+                >
+                  🔥 Svåra ord
+                </Button>
+              </div>
             </div>
-            {isSuperHard && (
-              <p className="text-xs text-muted-foreground italic">
-                Supersvårt använder alltid svåra ord
-              </p>
-            )}
-          </div>
+          )}
         </motion.div>
       </PopoverContent>
     </Popover>
