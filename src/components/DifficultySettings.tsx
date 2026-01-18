@@ -94,7 +94,7 @@ const DifficultySettings = ({
           <div className="flex flex-col items-start gap-0.5">
             <div className="flex items-center gap-1.5">
               <Sparkles className="w-4 h-4" />
-              <span className="font-semibold text-xs">Ord & felgissningar</span>
+              <span className="font-semibold text-xs">Ändra svårighetsgrad</span>
             </div>
             <span className="text-[10px] text-muted-foreground leading-tight">
               {wordEmoji} {actualWordLevel} • {currentLabel.description}
