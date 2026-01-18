@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -9,6 +10,7 @@ interface GameStatusProps {
   gameLost: boolean;
   word: string;
   onNewGame: () => void;
+  language?: "sv" | "en";
 }
 
 const GameStatus = ({ gameWon, gameLost, word, onNewGame }: GameStatusProps) => {
