@@ -8,7 +8,7 @@ export interface WordData {
 }
 
 export const swedishWords: WordData[] = [
-  // 🐾 Djur - Enkla (15 ord)
+  // 🐾 Djur - Enkla (20 ord)
   { word: "KATT", hint: "Den jamar och spinner", category: "🐾 Djur", difficulty: "easy" },
   { word: "HUND", hint: "Människans bästa vän", category: "🐾 Djur", difficulty: "easy" },
   { word: "HÄST", hint: "Man kan rida på den", category: "🐾 Djur", difficulty: "easy" },
@@ -20,12 +20,17 @@ export const swedishWords: WordData[] = [
   { word: "HÖNA", hint: "Den lägger ägg", category: "🐾 Djur", difficulty: "easy" },
   { word: "TUPP", hint: "Den väcker oss på morgonen", category: "🐾 Djur", difficulty: "easy" },
   { word: "GET", hint: "Den klättrar och bräker", category: "🐾 Djur", difficulty: "easy" },
-  { word: "RÅ", hint: "Litet djur som gillar ost", category: "🐾 Djur", difficulty: "easy" },
+  { word: "MUS", hint: "Litet djur som gillar ost", category: "🐾 Djur", difficulty: "easy" },
   { word: "BI", hint: "Det surrar och gör honung", category: "🐾 Djur", difficulty: "easy" },
   { word: "MASK", hint: "Den kryper i jorden", category: "🐾 Djur", difficulty: "easy" },
   { word: "MYRA", hint: "Liten och stark insekt", category: "🐾 Djur", difficulty: "easy" },
+  { word: "LEJON", hint: "Djungelns kung", category: "🐾 Djur", difficulty: "easy" },
+  { word: "ELEFANT", hint: "Stort djur med snabel", category: "🐾 Djur", difficulty: "easy" },
+  { word: "GIRAFF", hint: "Djuret med lång hals", category: "🐾 Djur", difficulty: "easy" },
+  { word: "ZEBRA", hint: "Häst med ränder", category: "🐾 Djur", difficulty: "easy" },
+  { word: "APA", hint: "Klättrar i träd och äter bananer", category: "🐾 Djur", difficulty: "easy" },
 
-  // 🐾 Djur - Svåra (15 ord)
+  // 🐾 Djur - Svåra (20 ord)
   { word: "BJÖRN", hint: "Lurvig sovare på vintern", category: "🐾 Djur", difficulty: "hard" },
   { word: "KANIN", hint: "Hoppar med långa öron", category: "🐾 Djur", difficulty: "hard" },
   { word: "UGGLA", hint: "Nattens tysta jägare", category: "🐾 Djur", difficulty: "hard" },
@@ -41,8 +46,13 @@ export const swedishWords: WordData[] = [
   { word: "VALEN", hint: "Världens största djur", category: "🐾 Djur", difficulty: "hard" },
   { word: "HAJEN", hint: "Havets fruktade jägare", category: "🐾 Djur", difficulty: "hard" },
   { word: "PINGVIN", hint: "Svartvit fågel som inte flyger", category: "🐾 Djur", difficulty: "hard" },
+  { word: "DELFIN", hint: "Smart och lekfull i havet", category: "🐾 Djur", difficulty: "hard" },
+  { word: "KROKODIL", hint: "Farlig reptil i floden", category: "🐾 Djur", difficulty: "hard" },
+  { word: "SKÖLDPADDA", hint: "Långsam med skal på ryggen", category: "🐾 Djur", difficulty: "hard" },
+  { word: "FLODHÄST", hint: "Stor och bor i vatten", category: "🐾 Djur", difficulty: "hard" },
+  { word: "NOSHÖRNING", hint: "Stort djur med horn på nosen", category: "🐾 Djur", difficulty: "hard" },
 
-  // 🎨 Färger - Enkla (10 ord)
+  // 🎨 Färger - Enkla (12 ord)
   { word: "RÖD", hint: "Färgen på tomtens kläder", category: "🎨 Färger", difficulty: "easy" },
   { word: "BLÅ", hint: "Färgen på himlen", category: "🎨 Färger", difficulty: "easy" },
   { word: "GUL", hint: "Färgen på solen", category: "🎨 Färger", difficulty: "easy" },
@@ -53,18 +63,22 @@ export const swedishWords: WordData[] = [
   { word: "GRÅTT", hint: "Färgen på moln när det regnar", category: "🎨 Färger", difficulty: "easy" },
   { word: "ROSA", hint: "Ljus röd färg", category: "🎨 Färger", difficulty: "easy" },
   { word: "ORANGE", hint: "Färgen på en apelsin", category: "🎨 Färger", difficulty: "easy" },
+  { word: "LILA", hint: "Färg mellan röd och blå", category: "🎨 Färger", difficulty: "easy" },
+  { word: "GULD", hint: "Glänsande som en skatt", category: "🎨 Färger", difficulty: "easy" },
 
-  // 🎨 Färger - Svåra (8 ord)
-  { word: "LILA", hint: "Kunglig nyans mellan röd och blå", category: "🎨 Färger", difficulty: "hard" },
+  // 🎨 Färger - Svåra (10 ord)
   { word: "TURKOS", hint: "Blågrön som havet", category: "🎨 Färger", difficulty: "hard" },
   { word: "BEIGE", hint: "Ljus sandfärg", category: "🎨 Färger", difficulty: "hard" },
-  { word: "GULD", hint: "Glänsande som en skatt", category: "🎨 Färger", difficulty: "hard" },
   { word: "SILVER", hint: "Blank som en spegel", category: "🎨 Färger", difficulty: "hard" },
   { word: "VIOLETT", hint: "Djup lila som en blomma", category: "🎨 Färger", difficulty: "hard" },
   { word: "KORALL", hint: "Rödrosa som i havet", category: "🎨 Färger", difficulty: "hard" },
   { word: "MAGENTA", hint: "Stark rosa-lila färg", category: "🎨 Färger", difficulty: "hard" },
+  { word: "INDIGO", hint: "Mörk blå-lila nyans", category: "🎨 Färger", difficulty: "hard" },
+  { word: "APRIKOS", hint: "Ljus orange-rosa", category: "🎨 Färger", difficulty: "hard" },
+  { word: "BORDEAUX", hint: "Mörkröd som vin", category: "🎨 Färger", difficulty: "hard" },
+  { word: "OLIVGRÖN", hint: "Grön som oliver", category: "🎨 Färger", difficulty: "hard" },
 
-  // 🍎 Mat - Enkla (15 ord)
+  // 🍎 Mat - Enkla (20 ord)
   { word: "ÄPPLE", hint: "Rund frukt som växer på träd", category: "🍎 Mat", difficulty: "easy" },
   { word: "BANAN", hint: "Gul och böjd frukt", category: "🍎 Mat", difficulty: "easy" },
   { word: "GLASS", hint: "Kall och söt efterrätt", category: "🍎 Mat", difficulty: "easy" },
@@ -78,10 +92,15 @@ export const swedishWords: WordData[] = [
   { word: "JUICE", hint: "Dryck gjord av frukt", category: "🍎 Mat", difficulty: "easy" },
   { word: "SOPPA", hint: "Varm mat i en skål", category: "🍎 Mat", difficulty: "easy" },
   { word: "RIS", hint: "Vita små korn från Asien", category: "🍎 Mat", difficulty: "easy" },
-  { word: "FISK", hint: "Simmar innan den blir mat", category: "🍎 Mat", difficulty: "easy" },
   { word: "KAKA", hint: "Söt på fika", category: "🍎 Mat", difficulty: "easy" },
+  { word: "SMÖR", hint: "Gult bredbart på bröd", category: "🍎 Mat", difficulty: "easy" },
+  { word: "SYLT", hint: "Söt av bär på mackan", category: "🍎 Mat", difficulty: "easy" },
+  { word: "KÖTT", hint: "Protein från djur", category: "🍎 Mat", difficulty: "easy" },
+  { word: "PASTA", hint: "Italienska nudlar", category: "🍎 Mat", difficulty: "easy" },
+  { word: "PÄRON", hint: "Grön frukt som liknar äpple", category: "🍎 Mat", difficulty: "easy" },
+  { word: "DRUVA", hint: "Liten frukt i klasar", category: "🍎 Mat", difficulty: "easy" },
 
-  // 🍎 Mat - Svåra (12 ord)
+  // 🍎 Mat - Svåra (18 ord)
   { word: "MOROT", hint: "Orange grönsak under jorden", category: "🍎 Mat", difficulty: "hard" },
   { word: "POTATIS", hint: "Rund rotfrukt som blir pommes", category: "🍎 Mat", difficulty: "hard" },
   { word: "GURKA", hint: "Lång och grön grönsak", category: "🍎 Mat", difficulty: "hard" },
@@ -94,8 +113,14 @@ export const swedishWords: WordData[] = [
   { word: "JORDGUBBE", hint: "Röd sommarbär", category: "🍎 Mat", difficulty: "hard" },
   { word: "HALLON", hint: "Litet rött bär i skogen", category: "🍎 Mat", difficulty: "hard" },
   { word: "BLÅBÄR", hint: "Litet mörkblått bär", category: "🍎 Mat", difficulty: "hard" },
+  { word: "VATTENMELON", hint: "Stor grön frukt, röd inuti", category: "🍎 Mat", difficulty: "hard" },
+  { word: "ANANAS", hint: "Taggig tropisk frukt", category: "🍎 Mat", difficulty: "hard" },
+  { word: "AVOKADO", hint: "Grön frukt med stor kärna", category: "🍎 Mat", difficulty: "hard" },
+  { word: "PAPRIKA", hint: "Färgglad grönsak, kan vara röd, gul eller grön", category: "🍎 Mat", difficulty: "hard" },
+  { word: "CHAMPINJON", hint: "Svamp man äter", category: "🍎 Mat", difficulty: "hard" },
+  { word: "LINGON", hint: "Små röda bär till köttbullar", category: "🍎 Mat", difficulty: "hard" },
 
-  // 🌿 Natur - Enkla (12 ord)
+  // 🌿 Natur - Enkla (15 ord)
   { word: "SOL", hint: "Den lyser på himlen", category: "🌿 Natur", difficulty: "easy" },
   { word: "MÅNE", hint: "Den syns på natten", category: "🌿 Natur", difficulty: "easy" },
   { word: "TRÄD", hint: "Det har löv och grenar", category: "🌿 Natur", difficulty: "easy" },
@@ -108,13 +133,13 @@ export const swedishWords: WordData[] = [
   { word: "STEN", hint: "Hård och rund på marken", category: "🌿 Natur", difficulty: "easy" },
   { word: "LÖV", hint: "Gröna på sommaren, faller på hösten", category: "🌿 Natur", difficulty: "easy" },
   { word: "IS", hint: "Fruset vatten", category: "🌿 Natur", difficulty: "easy" },
+  { word: "HAV", hint: "Stort salt vatten", category: "🌿 Natur", difficulty: "easy" },
+  { word: "BERG", hint: "Högt och stort av sten", category: "🌿 Natur", difficulty: "easy" },
+  { word: "SKOG", hint: "Många träd tillsammans", category: "🌿 Natur", difficulty: "easy" },
 
-  // 🌿 Natur - Svåra (12 ord)
+  // 🌿 Natur - Svåra (15 ord)
   { word: "BLOMMA", hint: "Doftande trädgårdsskönhet", category: "🌿 Natur", difficulty: "hard" },
-  { word: "SKOGEN", hint: "Många träd tillsammans", category: "🌿 Natur", difficulty: "hard" },
   { word: "SJÖN", hint: "Stilla vatten omgiven av land", category: "🌿 Natur", difficulty: "hard" },
-  { word: "HAVET", hint: "Stort salt vatten", category: "🌿 Natur", difficulty: "hard" },
-  { word: "BERGET", hint: "Högt och stort av sten", category: "🌿 Natur", difficulty: "hard" },
   { word: "ÄLVEN", hint: "Rinnande vatten genom landskapet", category: "🌿 Natur", difficulty: "hard" },
   { word: "ÄNGEN", hint: "Öppen mark med gräs och blommor", category: "🌿 Natur", difficulty: "hard" },
   { word: "DIMMAN", hint: "Grått moln nära marken", category: "🌿 Natur", difficulty: "hard" },
@@ -122,8 +147,14 @@ export const swedishWords: WordData[] = [
   { word: "BLIXTEN", hint: "Ljus från himlen vid storm", category: "🌿 Natur", difficulty: "hard" },
   { word: "REGNBÅGE", hint: "Färgglad båge efter regn", category: "🌿 Natur", difficulty: "hard" },
   { word: "STJÄRNA", hint: "Lyser på nattens himmel", category: "🌿 Natur", difficulty: "hard" },
+  { word: "VULKAN", hint: "Berg som sprutar lava", category: "🌿 Natur", difficulty: "hard" },
+  { word: "ÖKEN", hint: "Torrt landskap med sand", category: "🌿 Natur", difficulty: "hard" },
+  { word: "VATTENFALL", hint: "Vatten som faller från höjd", category: "🌿 Natur", difficulty: "hard" },
+  { word: "GLACIÄR", hint: "Stort isblock i naturen", category: "🌿 Natur", difficulty: "hard" },
+  { word: "KORALLREV", hint: "Färgglatt under havet", category: "🌿 Natur", difficulty: "hard" },
+  { word: "DJUNGEL", hint: "Tät skog i tropikerna", category: "🌿 Natur", difficulty: "hard" },
 
-  // 🎯 Saker - Enkla (15 ord)
+  // 🎯 Saker - Enkla (20 ord)
   { word: "BOLL", hint: "Rund sak man kan kasta", category: "🎯 Saker", difficulty: "easy" },
   { word: "BOK", hint: "Den kan man läsa", category: "🎯 Saker", difficulty: "easy" },
   { word: "STOL", hint: "Man sitter på den", category: "🎯 Saker", difficulty: "easy" },
@@ -139,8 +170,13 @@ export const swedishWords: WordData[] = [
   { word: "BÅTEN", hint: "Den flyter på vattnet", category: "🎯 Saker", difficulty: "easy" },
   { word: "TÅGET", hint: "Åker på räls", category: "🎯 Saker", difficulty: "easy" },
   { word: "LEGO", hint: "Byggklossar i plast", category: "🎯 Saker", difficulty: "easy" },
+  { word: "NALLE", hint: "Mjuk leksaksbjörn", category: "🎯 Saker", difficulty: "easy" },
+  { word: "PUSSEL", hint: "Bitar som passar ihop", category: "🎯 Saker", difficulty: "easy" },
+  { word: "BUSS", hint: "Stort fordon för många", category: "🎯 Saker", difficulty: "easy" },
+  { word: "LASTBIL", hint: "Stor bil som fraktar saker", category: "🎯 Saker", difficulty: "easy" },
+  { word: "SPARKCYKEL", hint: "Man sparkar sig fram på den", category: "🎯 Saker", difficulty: "easy" },
 
-  // 🎯 Saker - Svåra (12 ord)
+  // 🎯 Saker - Svåra (15 ord)
   { word: "FLYGPLAN", hint: "Flyger högt i luften", category: "🎯 Saker", difficulty: "hard" },
   { word: "HELIKOPTER", hint: "Flyger med snurrande blad", category: "🎯 Saker", difficulty: "hard" },
   { word: "TELEFON", hint: "Man ringer med den", category: "🎯 Saker", difficulty: "hard" },
@@ -153,8 +189,11 @@ export const swedishWords: WordData[] = [
   { word: "FICKLAMPA", hint: "Lyser i mörkret", category: "🎯 Saker", difficulty: "hard" },
   { word: "KUDDE", hint: "Mjuk att lägga huvudet på", category: "🎯 Saker", difficulty: "hard" },
   { word: "FILT", hint: "Håller dig varm", category: "🎯 Saker", difficulty: "hard" },
+  { word: "SKATEBOARD", hint: "Bräda med hjul", category: "🎯 Saker", difficulty: "hard" },
+  { word: "TRUMPET", hint: "Blåsinstrument av metall", category: "🎯 Saker", difficulty: "hard" },
+  { word: "TRUMMA", hint: "Man slår på den för musik", category: "🎯 Saker", difficulty: "hard" },
 
-  // 👋 Kroppen - Enkla (12 ord)
+  // 👋 Kroppen - Enkla (15 ord)
   { word: "HAND", hint: "Den har fem fingrar", category: "👋 Kroppen", difficulty: "easy" },
   { word: "FOT", hint: "Man går med den", category: "👋 Kroppen", difficulty: "easy" },
   { word: "MUN", hint: "Man äter med den", category: "👋 Kroppen", difficulty: "easy" },
@@ -167,8 +206,11 @@ export const swedishWords: WordData[] = [
   { word: "MAGE", hint: "Där maten hamnar", category: "👋 Kroppen", difficulty: "easy" },
   { word: "HJÄRTA", hint: "Det slår i bröstet", category: "👋 Kroppen", difficulty: "easy" },
   { word: "TAND", hint: "Man tuggar med dem", category: "👋 Kroppen", difficulty: "easy" },
+  { word: "TUNGA", hint: "Smakar på maten", category: "👋 Kroppen", difficulty: "easy" },
+  { word: "FINGER", hint: "Fem på varje hand", category: "👋 Kroppen", difficulty: "easy" },
+  { word: "TÅ", hint: "Små på foten", category: "👋 Kroppen", difficulty: "easy" },
 
-  // 👋 Kroppen - Svåra (10 ord)
+  // 👋 Kroppen - Svåra (12 ord)
   { word: "TUMME", hint: "Det korta fingret", category: "👋 Kroppen", difficulty: "hard" },
   { word: "ARMBÅGE", hint: "Där armen böjer sig", category: "👋 Kroppen", difficulty: "hard" },
   { word: "KNÄET", hint: "Där benet böjer sig", category: "👋 Kroppen", difficulty: "hard" },
@@ -179,8 +221,10 @@ export const swedishWords: WordData[] = [
   { word: "KINDERNA", hint: "På sidorna av ansiktet", category: "👋 Kroppen", difficulty: "hard" },
   { word: "HALSEN", hint: "Mellan huvud och kropp", category: "👋 Kroppen", difficulty: "hard" },
   { word: "RYGGEN", hint: "Baksidan av kroppen", category: "👋 Kroppen", difficulty: "hard" },
+  { word: "LUNGAN", hint: "Andas med den", category: "👋 Kroppen", difficulty: "hard" },
+  { word: "HJÄRNAN", hint: "Tänker med den", category: "👋 Kroppen", difficulty: "hard" },
 
-  // 🏠 Hemmet - Enkla (12 ord)
+  // 🏠 Hemmet - Enkla (15 ord)
   { word: "HUS", hint: "Man bor i det", category: "🏠 Hemmet", difficulty: "easy" },
   { word: "RUM", hint: "Del av ett hus", category: "🏠 Hemmet", difficulty: "easy" },
   { word: "KÖK", hint: "Där man lagar mat", category: "🏠 Hemmet", difficulty: "easy" },
@@ -193,8 +237,11 @@ export const swedishWords: WordData[] = [
   { word: "TRAPPA", hint: "Man går upp och ner", category: "🏠 Hemmet", difficulty: "easy" },
   { word: "BADKAR", hint: "Man badar i det", category: "🏠 Hemmet", difficulty: "easy" },
   { word: "DUSCH", hint: "Vatten uppifrån när man tvättar sig", category: "🏠 Hemmet", difficulty: "easy" },
+  { word: "TV", hint: "Man tittar på program", category: "🏠 Hemmet", difficulty: "easy" },
+  { word: "UGNEN", hint: "Bakar i den", category: "🏠 Hemmet", difficulty: "easy" },
+  { word: "SPIS", hint: "Lagar mat på den", category: "🏠 Hemmet", difficulty: "easy" },
 
-  // 🏠 Hemmet - Svåra (10 ord)
+  // 🏠 Hemmet - Svåra (12 ord)
   { word: "GARDEROB", hint: "Skåp för kläder", category: "🏠 Hemmet", difficulty: "hard" },
   { word: "BOKHYLLA", hint: "Där böcker står", category: "🏠 Hemmet", difficulty: "hard" },
   { word: "KYLSKÅP", hint: "Håller maten kall", category: "🏠 Hemmet", difficulty: "hard" },
@@ -205,8 +252,10 @@ export const swedishWords: WordData[] = [
   { word: "KÄLLARE", hint: "Under huset", category: "🏠 Hemmet", difficulty: "hard" },
   { word: "VINDEN", hint: "Högst upp under taket", category: "🏠 Hemmet", difficulty: "hard" },
   { word: "SKORSTEN", hint: "Röken går ut genom den", category: "🏠 Hemmet", difficulty: "hard" },
+  { word: "MIKROVÅGSUGN", hint: "Värmer mat snabbt", category: "🏠 Hemmet", difficulty: "hard" },
+  { word: "DISKMASKIN", hint: "Diskar automatiskt", category: "🏠 Hemmet", difficulty: "hard" },
 
-  // 👨‍👩‍👧 Familj - Enkla (10 ord)
+  // 👨‍👩‍👧 Familj - Enkla (12 ord)
   { word: "MAMMA", hint: "Hon tar hand om dig", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
   { word: "PAPPA", hint: "Han tar hand om dig", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
   { word: "BROR", hint: "Pojke i samma familj", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
@@ -217,8 +266,10 @@ export const swedishWords: WordData[] = [
   { word: "FARFAR", hint: "Pappas pappa", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
   { word: "FARMOR", hint: "Pappas mamma", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
   { word: "KUSIN", hint: "Barn till moster eller morbror", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
+  { word: "VÄN", hint: "Någon du tycker om att leka med", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
+  { word: "KOMPIS", hint: "En god vän", category: "👨‍👩‍👧 Familj", difficulty: "easy" },
 
-  // 👨‍👩‍👧 Familj - Svåra (8 ord)
+  // 👨‍👩‍👧 Familj - Svåra (10 ord)
   { word: "MOSTER", hint: "Mammas syster", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
   { word: "MORBROR", hint: "Mammas bror", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
   { word: "FASTER", hint: "Pappas syster", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
@@ -227,8 +278,10 @@ export const swedishWords: WordData[] = [
   { word: "TVILLINGAR", hint: "Två som föddes samtidigt", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
   { word: "BARNBARN", hint: "Ditt barns barn", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
   { word: "SLÄKTING", hint: "Någon i din familj", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
+  { word: "GRANNE", hint: "Bor bredvid dig", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
+  { word: "FÖRÄLDRARNA", hint: "Mamma och pappa tillsammans", category: "👨‍👩‍👧 Familj", difficulty: "hard" },
 
-  // 🏫 Skolan - Enkla (12 ord)
+  // 🏫 Skolan - Enkla (15 ord)
   { word: "PENNA", hint: "Man skriver med den", category: "🏫 Skolan", difficulty: "easy" },
   { word: "SUDD", hint: "Tar bort blyerts", category: "🏫 Skolan", difficulty: "easy" },
   { word: "LINJAL", hint: "Ritar raka streck", category: "🏫 Skolan", difficulty: "easy" },
@@ -241,10 +294,12 @@ export const swedishWords: WordData[] = [
   { word: "RAST", hint: "Paus för att leka", category: "🏫 Skolan", difficulty: "easy" },
   { word: "LÄXA", hint: "Arbete hemma från skolan", category: "🏫 Skolan", difficulty: "easy" },
   { word: "LEKTION", hint: "Tid att lära sig", category: "🏫 Skolan", difficulty: "easy" },
+  { word: "BLOCK", hint: "Flera papper ihop", category: "🏫 Skolan", difficulty: "easy" },
+  { word: "FÄRG", hint: "Målar med den", category: "🏫 Skolan", difficulty: "easy" },
+  { word: "PENSEL", hint: "Målar med den i färg", category: "🏫 Skolan", difficulty: "easy" },
 
-  // 🏫 Skolan - Svåra (10 ord)
+  // 🏫 Skolan - Svåra (12 ord)
   { word: "PENNVÄSSARE", hint: "Gör pennan vass", category: "🏫 Skolan", difficulty: "hard" },
-  { word: "RYGGSÄCK", hint: "Väska för skolsaker", category: "🏫 Skolan", difficulty: "hard" },
   { word: "BIBLIOTEK", hint: "Rum fullt av böcker", category: "🏫 Skolan", difficulty: "hard" },
   { word: "GYMNASTIK", hint: "Sport i skolan", category: "🏫 Skolan", difficulty: "hard" },
   { word: "KLASSRUM", hint: "Rum där man har lektion", category: "🏫 Skolan", difficulty: "hard" },
@@ -253,6 +308,112 @@ export const swedishWords: WordData[] = [
   { word: "REKTOR", hint: "Chef på skolan", category: "🏫 Skolan", difficulty: "hard" },
   { word: "LÄRARE", hint: "Den som undervisar", category: "🏫 Skolan", difficulty: "hard" },
   { word: "ELEV", hint: "Barn som går i skolan", category: "🏫 Skolan", difficulty: "hard" },
+  { word: "SCHEMA", hint: "Visar vilka lektioner du har", category: "🏫 Skolan", difficulty: "hard" },
+  { word: "PROVRUM", hint: "Där man skriver prov", category: "🏫 Skolan", difficulty: "hard" },
+  { word: "FRITIDS", hint: "Efter skolan för barn", category: "🏫 Skolan", difficulty: "hard" },
+
+  // 👕 Kläder - Enkla (15 ord)
+  { word: "BYXA", hint: "Kläder på benen", category: "👕 Kläder", difficulty: "easy" },
+  { word: "TRÖJA", hint: "Varm på överkroppen", category: "👕 Kläder", difficulty: "easy" },
+  { word: "KJOL", hint: "Tjejer har ofta den", category: "👕 Kläder", difficulty: "easy" },
+  { word: "KLÄNNING", hint: "Fin för fest", category: "👕 Kläder", difficulty: "easy" },
+  { word: "SKO", hint: "På fötterna ute", category: "👕 Kläder", difficulty: "easy" },
+  { word: "STRUMPA", hint: "Mjuk på foten", category: "👕 Kläder", difficulty: "easy" },
+  { word: "MÖSSA", hint: "Varm på huvudet", category: "👕 Kläder", difficulty: "easy" },
+  { word: "VANTE", hint: "Varma på händerna", category: "👕 Kläder", difficulty: "easy" },
+  { word: "JACKA", hint: "Ytterplagg när det är kallt", category: "👕 Kläder", difficulty: "easy" },
+  { word: "HALSDUK", hint: "Varm runt halsen", category: "👕 Kläder", difficulty: "easy" },
+  { word: "KEPS", hint: "Skärm för solen", category: "👕 Kläder", difficulty: "easy" },
+  { word: "SHORTS", hint: "Korta byxor för sommar", category: "👕 Kläder", difficulty: "easy" },
+  { word: "PYJAMAS", hint: "Sovkläder", category: "👕 Kläder", difficulty: "easy" },
+  { word: "STÖVEL", hint: "Höga skor för regn", category: "👕 Kläder", difficulty: "easy" },
+  { word: "BÄLTE", hint: "Håller byxorna uppe", category: "👕 Kläder", difficulty: "easy" },
+
+  // 👕 Kläder - Svåra (10 ord)
+  { word: "TOFFLOR", hint: "Inomhusskor", category: "👕 Kläder", difficulty: "hard" },
+  { word: "REGNKLÄDER", hint: "Håller dig torr", category: "👕 Kläder", difficulty: "hard" },
+  { word: "BIKINI", hint: "Badkläder för tjejer", category: "👕 Kläder", difficulty: "hard" },
+  { word: "BADBYXOR", hint: "Simkläder för killar", category: "👕 Kläder", difficulty: "hard" },
+  { word: "UNDERBYXA", hint: "Under byxorna", category: "👕 Kläder", difficulty: "hard" },
+  { word: "FLUGA", hint: "Fin på skjortan istället för slips", category: "👕 Kläder", difficulty: "hard" },
+  { word: "SLIPS", hint: "Fin runt halsen på kavaj", category: "👕 Kläder", difficulty: "hard" },
+  { word: "KAVAJ", hint: "Fin jacka för fest", category: "👕 Kläder", difficulty: "hard" },
+  { word: "MORGONROCK", hint: "Mjuk efter duschen", category: "👕 Kläder", difficulty: "hard" },
+  { word: "SOLGLASÖGON", hint: "Skyddar ögonen från solen", category: "👕 Kläder", difficulty: "hard" },
+
+  // ⚽ Sport - Enkla (12 ord)
+  { word: "FOTBOLL", hint: "Man sparkar den", category: "⚽ Sport", difficulty: "easy" },
+  { word: "HOCKEY", hint: "Sport på is med puck", category: "⚽ Sport", difficulty: "easy" },
+  { word: "SIMMA", hint: "Röra sig i vatten", category: "⚽ Sport", difficulty: "easy" },
+  { word: "SPRINGA", hint: "Snabbare än att gå", category: "⚽ Sport", difficulty: "easy" },
+  { word: "HOPPA", hint: "Fötterna lämnar marken", category: "⚽ Sport", difficulty: "easy" },
+  { word: "DANSA", hint: "Röra sig till musik", category: "⚽ Sport", difficulty: "easy" },
+  { word: "GUNGA", hint: "Fram och tillbaka på lekplatsen", category: "⚽ Sport", difficulty: "easy" },
+  { word: "KLÄTTRA", hint: "Ta sig uppåt", category: "⚽ Sport", difficulty: "easy" },
+  { word: "ÅKNING", hint: "Glida på is eller snö", category: "⚽ Sport", difficulty: "easy" },
+  { word: "BASKET", hint: "Kasta boll i korg", category: "⚽ Sport", difficulty: "easy" },
+  { word: "TENNIS", hint: "Slå boll över nät", category: "⚽ Sport", difficulty: "easy" },
+  { word: "GOLF", hint: "Slå liten boll i hål", category: "⚽ Sport", difficulty: "easy" },
+
+  // ⚽ Sport - Svåra (10 ord)
+  { word: "HANDBOLL", hint: "Kasta boll i mål med händerna", category: "⚽ Sport", difficulty: "hard" },
+  { word: "BADMINTON", hint: "Slå fjäderboll", category: "⚽ Sport", difficulty: "hard" },
+  { word: "RIDNING", hint: "Sport på häst", category: "⚽ Sport", difficulty: "hard" },
+  { word: "BOXNING", hint: "Slåss med handskar", category: "⚽ Sport", difficulty: "hard" },
+  { word: "BOWLING", hint: "Kasta kula mot käglor", category: "⚽ Sport", difficulty: "hard" },
+  { word: "SEGLING", hint: "Åka båt med vind", category: "⚽ Sport", difficulty: "hard" },
+  { word: "KARATE", hint: "Kampsport från Japan", category: "⚽ Sport", difficulty: "hard" },
+  { word: "FRIIDROTT", hint: "Springa, hoppa, kasta", category: "⚽ Sport", difficulty: "hard" },
+  { word: "SLALOM", hint: "Åka skidor sicksack", category: "⚽ Sport", difficulty: "hard" },
+  { word: "SKATEBOARD", hint: "Bräda med hjul", category: "⚽ Sport", difficulty: "hard" },
+
+  // 😊 Känslor - Enkla (12 ord)
+  { word: "GLAD", hint: "När man är lycklig", category: "😊 Känslor", difficulty: "easy" },
+  { word: "LED", hint: "När man är ledsen", category: "😊 Känslor", difficulty: "easy" },
+  { word: "ARG", hint: "När man blir sur", category: "😊 Känslor", difficulty: "easy" },
+  { word: "RÄDD", hint: "När något är läskigt", category: "😊 Känslor", difficulty: "easy" },
+  { word: "TRÖTT", hint: "När man vill sova", category: "😊 Känslor", difficulty: "easy" },
+  { word: "HUNGRIG", hint: "När magen kurrar", category: "😊 Känslor", difficulty: "easy" },
+  { word: "TÖRSTIG", hint: "När man vill dricka", category: "😊 Känslor", difficulty: "easy" },
+  { word: "KALL", hint: "När man fryser", category: "😊 Känslor", difficulty: "easy" },
+  { word: "VARM", hint: "När man svettas", category: "😊 Känslor", difficulty: "easy" },
+  { word: "SNÄLL", hint: "När man är godhjärtad", category: "😊 Känslor", difficulty: "easy" },
+  { word: "MODIG", hint: "Inte rädd", category: "😊 Känslor", difficulty: "easy" },
+  { word: "STARK", hint: "Kan lyfta tungt", category: "😊 Känslor", difficulty: "easy" },
+
+  // 😊 Känslor - Svåra (10 ord)
+  { word: "FÖRVÄNTANSFULL", hint: "Ser fram emot något", category: "😊 Känslor", difficulty: "hard" },
+  { word: "FÖRVÅNAD", hint: "Överraskad", category: "😊 Känslor", difficulty: "hard" },
+  { word: "BESVIKEN", hint: "När något inte blev som man ville", category: "😊 Känslor", difficulty: "hard" },
+  { word: "OROLIG", hint: "Lite rädd för vad som ska hända", category: "😊 Känslor", difficulty: "hard" },
+  { word: "STOLT", hint: "När man gjort något bra", category: "😊 Känslor", difficulty: "hard" },
+  { word: "UTTRÅKAD", hint: "Inget att göra", category: "😊 Känslor", difficulty: "hard" },
+  { word: "NERVÖS", hint: "Pirrig i magen", category: "😊 Känslor", difficulty: "hard" },
+  { word: "TACKSAM", hint: "Glad för något man fått", category: "😊 Känslor", difficulty: "hard" },
+  { word: "AVUNDSJUK", hint: "Vill ha vad andra har", category: "😊 Känslor", difficulty: "hard" },
+  { word: "FÖRVIRRAD", hint: "Förstår inte", category: "😊 Känslor", difficulty: "hard" },
+
+  // 🌤️ Väder - Enkla (10 ord)
+  { word: "SOLIGT", hint: "När solen skiner", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "REGNIGT", hint: "Vatten faller från molnen", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "SNÖIGT", hint: "Vita flingor faller", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "BLÅSIGT", hint: "Vinden är stark", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "MOLNIGT", hint: "Moln täcker himlen", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "VARMT", hint: "Hög temperatur", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "KALLT", hint: "Låg temperatur", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "FROST", hint: "Kallt på natten, vitt på marken", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "STORM", hint: "Mycket stark vind", category: "🌤️ Väder", difficulty: "easy" },
+  { word: "HAGEL", hint: "Små iskulor som faller", category: "🌤️ Väder", difficulty: "easy" },
+
+  // 🌤️ Väder - Svåra (8 ord)
+  { word: "ÅSKVÄDER", hint: "Storm med blixtar", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "DIMMA", hint: "Grått moln nära marken", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "ORKAN", hint: "Mycket kraftig storm", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "SNÖSTORM", hint: "Snö och stark vind", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "DAGG", hint: "Små vattendroppar på gräset på morgonen", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "SLASK", hint: "Halvsmält snö", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "DUGGREGN", hint: "Lätt regn", category: "🌤️ Väder", difficulty: "hard" },
+  { word: "SOLSKEN", hint: "När solen strålar", category: "🌤️ Väder", difficulty: "hard" },
 ];
 
 export const getRandomWord = (difficulty?: Difficulty): WordData => {

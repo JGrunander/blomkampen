@@ -1,7 +1,7 @@
 import { Difficulty, WordData } from "./swedishWords";
 
 export const englishWords: WordData[] = [
-  // 🐾 Animals - Easy (15 words)
+  // 🐾 Animals - Easy (20 words)
   { word: "CAT", hint: "It meows and purrs", category: "🐾 Animals", difficulty: "easy" },
   { word: "DOG", hint: "Man's best friend", category: "🐾 Animals", difficulty: "easy" },
   { word: "HORSE", hint: "You can ride on it", category: "🐾 Animals", difficulty: "easy" },
@@ -17,8 +17,13 @@ export const englishWords: WordData[] = [
   { word: "BEE", hint: "It buzzes and makes honey", category: "🐾 Animals", difficulty: "easy" },
   { word: "WORM", hint: "It crawls in the soil", category: "🐾 Animals", difficulty: "easy" },
   { word: "ANT", hint: "Small and strong insect", category: "🐾 Animals", difficulty: "easy" },
+  { word: "LION", hint: "King of the jungle", category: "🐾 Animals", difficulty: "easy" },
+  { word: "ELEPHANT", hint: "Big animal with a trunk", category: "🐾 Animals", difficulty: "easy" },
+  { word: "GIRAFFE", hint: "Animal with a long neck", category: "🐾 Animals", difficulty: "easy" },
+  { word: "ZEBRA", hint: "Horse with stripes", category: "🐾 Animals", difficulty: "easy" },
+  { word: "MONKEY", hint: "Climbs trees and eats bananas", category: "🐾 Animals", difficulty: "easy" },
 
-  // 🐾 Animals - Hard (15 words)
+  // 🐾 Animals - Hard (20 words)
   { word: "BEAR", hint: "Furry sleeper in winter", category: "🐾 Animals", difficulty: "hard" },
   { word: "RABBIT", hint: "Hops with long ears", category: "🐾 Animals", difficulty: "hard" },
   { word: "OWL", hint: "Night's silent hunter", category: "🐾 Animals", difficulty: "hard" },
@@ -34,8 +39,13 @@ export const englishWords: WordData[] = [
   { word: "WHALE", hint: "World's biggest animal", category: "🐾 Animals", difficulty: "hard" },
   { word: "SHARK", hint: "Ocean's feared hunter", category: "🐾 Animals", difficulty: "hard" },
   { word: "PENGUIN", hint: "Black and white bird that can't fly", category: "🐾 Animals", difficulty: "hard" },
+  { word: "DOLPHIN", hint: "Smart and playful in the ocean", category: "🐾 Animals", difficulty: "hard" },
+  { word: "CROCODILE", hint: "Dangerous reptile in the river", category: "🐾 Animals", difficulty: "hard" },
+  { word: "TURTLE", hint: "Slow with a shell on its back", category: "🐾 Animals", difficulty: "hard" },
+  { word: "HIPPO", hint: "Big and lives in water", category: "🐾 Animals", difficulty: "hard" },
+  { word: "RHINO", hint: "Big animal with a horn on its nose", category: "🐾 Animals", difficulty: "hard" },
 
-  // 🎨 Colors - Easy (10 words)
+  // 🎨 Colors - Easy (12 words)
   { word: "RED", hint: "Color of Santa's clothes", category: "🎨 Colors", difficulty: "easy" },
   { word: "BLUE", hint: "Color of the sky", category: "🎨 Colors", difficulty: "easy" },
   { word: "YELLOW", hint: "Color of the sun", category: "🎨 Colors", difficulty: "easy" },
@@ -46,18 +56,22 @@ export const englishWords: WordData[] = [
   { word: "GRAY", hint: "Color of clouds when it rains", category: "🎨 Colors", difficulty: "easy" },
   { word: "PINK", hint: "Light red color", category: "🎨 Colors", difficulty: "easy" },
   { word: "ORANGE", hint: "Color of an orange fruit", category: "🎨 Colors", difficulty: "easy" },
+  { word: "PURPLE", hint: "Color between red and blue", category: "🎨 Colors", difficulty: "easy" },
+  { word: "GOLD", hint: "Shiny like treasure", category: "🎨 Colors", difficulty: "easy" },
 
-  // 🎨 Colors - Hard (8 words)
-  { word: "PURPLE", hint: "Royal shade between red and blue", category: "🎨 Colors", difficulty: "hard" },
+  // 🎨 Colors - Hard (10 words)
   { word: "TURQUOISE", hint: "Blue-green like the sea", category: "🎨 Colors", difficulty: "hard" },
   { word: "BEIGE", hint: "Light sand color", category: "🎨 Colors", difficulty: "hard" },
-  { word: "GOLD", hint: "Shiny like treasure", category: "🎨 Colors", difficulty: "hard" },
   { word: "SILVER", hint: "Shiny like a mirror", category: "🎨 Colors", difficulty: "hard" },
   { word: "VIOLET", hint: "Deep purple like a flower", category: "🎨 Colors", difficulty: "hard" },
   { word: "CORAL", hint: "Red-pink like in the ocean", category: "🎨 Colors", difficulty: "hard" },
   { word: "MAGENTA", hint: "Strong pink-purple color", category: "🎨 Colors", difficulty: "hard" },
+  { word: "INDIGO", hint: "Dark blue-purple shade", category: "🎨 Colors", difficulty: "hard" },
+  { word: "APRICOT", hint: "Light orange-pink", category: "🎨 Colors", difficulty: "hard" },
+  { word: "MAROON", hint: "Dark red like wine", category: "🎨 Colors", difficulty: "hard" },
+  { word: "OLIVE", hint: "Green like olives", category: "🎨 Colors", difficulty: "hard" },
 
-  // 🍎 Food - Easy (15 words)
+  // 🍎 Food - Easy (20 words)
   { word: "APPLE", hint: "Round fruit growing on trees", category: "🍎 Food", difficulty: "easy" },
   { word: "BANANA", hint: "Yellow and curved fruit", category: "🍎 Food", difficulty: "easy" },
   { word: "PIZZA", hint: "Round with cheese and tomato", category: "🍎 Food", difficulty: "easy" },
@@ -70,11 +84,16 @@ export const englishWords: WordData[] = [
   { word: "JUICE", hint: "Drink made from fruit", category: "🍎 Food", difficulty: "easy" },
   { word: "SOUP", hint: "Warm food in a bowl", category: "🍎 Food", difficulty: "easy" },
   { word: "RICE", hint: "Small white grains from Asia", category: "🍎 Food", difficulty: "easy" },
-  { word: "MEAT", hint: "Comes from animals", category: "🍎 Food", difficulty: "easy" },
   { word: "COOKIE", hint: "Small sweet baked treat", category: "🍎 Food", difficulty: "easy" },
   { word: "PASTA", hint: "Italian noodles", category: "🍎 Food", difficulty: "easy" },
+  { word: "BUTTER", hint: "Yellow spread on bread", category: "🍎 Food", difficulty: "easy" },
+  { word: "JAM", hint: "Sweet from berries on bread", category: "🍎 Food", difficulty: "easy" },
+  { word: "MEAT", hint: "Protein from animals", category: "🍎 Food", difficulty: "easy" },
+  { word: "PEAR", hint: "Green fruit like an apple", category: "🍎 Food", difficulty: "easy" },
+  { word: "GRAPE", hint: "Small fruit in bunches", category: "🍎 Food", difficulty: "easy" },
+  { word: "CORN", hint: "Yellow on the cob", category: "🍎 Food", difficulty: "easy" },
 
-  // 🍎 Food - Hard (12 words)
+  // 🍎 Food - Hard (18 words)
   { word: "CARROT", hint: "Orange vegetable underground", category: "🍎 Food", difficulty: "hard" },
   { word: "POTATO", hint: "Round root that becomes fries", category: "🍎 Food", difficulty: "hard" },
   { word: "CUCUMBER", hint: "Long and green vegetable", category: "🍎 Food", difficulty: "hard" },
@@ -87,8 +106,14 @@ export const englishWords: WordData[] = [
   { word: "STRAWBERRY", hint: "Red summer berry", category: "🍎 Food", difficulty: "hard" },
   { word: "RASPBERRY", hint: "Small red berry in the forest", category: "🍎 Food", difficulty: "hard" },
   { word: "BLUEBERRY", hint: "Small dark blue berry", category: "🍎 Food", difficulty: "hard" },
+  { word: "WATERMELON", hint: "Big green fruit, red inside", category: "🍎 Food", difficulty: "hard" },
+  { word: "PINEAPPLE", hint: "Spiky tropical fruit", category: "🍎 Food", difficulty: "hard" },
+  { word: "AVOCADO", hint: "Green fruit with a big seed", category: "🍎 Food", difficulty: "hard" },
+  { word: "PEPPER", hint: "Colorful vegetable, can be red, yellow or green", category: "🍎 Food", difficulty: "hard" },
+  { word: "MUSHROOM", hint: "Fungus you can eat", category: "🍎 Food", difficulty: "hard" },
+  { word: "CHERRY", hint: "Small red fruit with a pit", category: "🍎 Food", difficulty: "hard" },
 
-  // 🌿 Nature - Easy (12 words)
+  // 🌿 Nature - Easy (15 words)
   { word: "SUN", hint: "It shines in the sky", category: "🌿 Nature", difficulty: "easy" },
   { word: "MOON", hint: "You see it at night", category: "🌿 Nature", difficulty: "easy" },
   { word: "TREE", hint: "It has leaves and branches", category: "🌿 Nature", difficulty: "easy" },
@@ -101,13 +126,13 @@ export const englishWords: WordData[] = [
   { word: "ROCK", hint: "Hard and round on the ground", category: "🌿 Nature", difficulty: "easy" },
   { word: "LEAF", hint: "Green in summer, falls in autumn", category: "🌿 Nature", difficulty: "easy" },
   { word: "ICE", hint: "Frozen water", category: "🌿 Nature", difficulty: "easy" },
+  { word: "SEA", hint: "Big salty water", category: "🌿 Nature", difficulty: "easy" },
+  { word: "HILL", hint: "Small mountain", category: "🌿 Nature", difficulty: "easy" },
+  { word: "WOODS", hint: "Many trees together", category: "🌿 Nature", difficulty: "easy" },
 
-  // 🌿 Nature - Hard (12 words)
+  // 🌿 Nature - Hard (15 words)
   { word: "FLOWER", hint: "Fragrant garden beauty", category: "🌿 Nature", difficulty: "hard" },
-  { word: "FOREST", hint: "Many trees together", category: "🌿 Nature", difficulty: "hard" },
   { word: "LAKE", hint: "Still water surrounded by land", category: "🌿 Nature", difficulty: "hard" },
-  { word: "OCEAN", hint: "Big salty water", category: "🌿 Nature", difficulty: "hard" },
-  { word: "MOUNTAIN", hint: "High and big made of rock", category: "🌿 Nature", difficulty: "hard" },
   { word: "RIVER", hint: "Flowing water through the land", category: "🌿 Nature", difficulty: "hard" },
   { word: "MEADOW", hint: "Open field with grass and flowers", category: "🌿 Nature", difficulty: "hard" },
   { word: "FOG", hint: "Gray cloud near the ground", category: "🌿 Nature", difficulty: "hard" },
@@ -115,8 +140,14 @@ export const englishWords: WordData[] = [
   { word: "LIGHTNING", hint: "Light from the sky during storms", category: "🌿 Nature", difficulty: "hard" },
   { word: "RAINBOW", hint: "Colorful arc after rain", category: "🌿 Nature", difficulty: "hard" },
   { word: "STAR", hint: "Shines in the night sky", category: "🌿 Nature", difficulty: "hard" },
+  { word: "VOLCANO", hint: "Mountain that spews lava", category: "🌿 Nature", difficulty: "hard" },
+  { word: "DESERT", hint: "Dry landscape with sand", category: "🌿 Nature", difficulty: "hard" },
+  { word: "WATERFALL", hint: "Water falling from height", category: "🌿 Nature", difficulty: "hard" },
+  { word: "GLACIER", hint: "Large ice block in nature", category: "🌿 Nature", difficulty: "hard" },
+  { word: "REEF", hint: "Colorful under the sea", category: "🌿 Nature", difficulty: "hard" },
+  { word: "JUNGLE", hint: "Dense forest in the tropics", category: "🌿 Nature", difficulty: "hard" },
 
-  // 🎯 Things - Easy (15 words)
+  // 🎯 Things - Easy (20 words)
   { word: "BALL", hint: "Round thing you can throw", category: "🎯 Things", difficulty: "easy" },
   { word: "BOOK", hint: "You can read it", category: "🎯 Things", difficulty: "easy" },
   { word: "CHAIR", hint: "You sit on it", category: "🎯 Things", difficulty: "easy" },
@@ -128,12 +159,17 @@ export const englishWords: WordData[] = [
   { word: "MIRROR", hint: "You see yourself in it", category: "🎯 Things", difficulty: "easy" },
   { word: "DOLL", hint: "Toy that looks like a person", category: "🎯 Things", difficulty: "easy" },
   { word: "CAR", hint: "Vehicle with four wheels", category: "🎯 Things", difficulty: "easy" },
-  { word: "BICYCLE", hint: "Vehicle with two wheels you pedal", category: "🎯 Things", difficulty: "easy" },
+  { word: "BIKE", hint: "Vehicle with two wheels you pedal", category: "🎯 Things", difficulty: "easy" },
   { word: "BOAT", hint: "It floats on water", category: "🎯 Things", difficulty: "easy" },
   { word: "TRAIN", hint: "Rides on tracks", category: "🎯 Things", difficulty: "easy" },
   { word: "LEGO", hint: "Plastic building blocks", category: "🎯 Things", difficulty: "easy" },
+  { word: "TEDDY", hint: "Soft toy bear", category: "🎯 Things", difficulty: "easy" },
+  { word: "PUZZLE", hint: "Pieces that fit together", category: "🎯 Things", difficulty: "easy" },
+  { word: "BUS", hint: "Big vehicle for many people", category: "🎯 Things", difficulty: "easy" },
+  { word: "TRUCK", hint: "Big car that carries things", category: "🎯 Things", difficulty: "easy" },
+  { word: "SCOOTER", hint: "You kick to move forward", category: "🎯 Things", difficulty: "easy" },
 
-  // 🎯 Things - Hard (12 words)
+  // 🎯 Things - Hard (15 words)
   { word: "AIRPLANE", hint: "Flies high in the air", category: "🎯 Things", difficulty: "hard" },
   { word: "HELICOPTER", hint: "Flies with spinning blades", category: "🎯 Things", difficulty: "hard" },
   { word: "PHONE", hint: "You call with it", category: "🎯 Things", difficulty: "hard" },
@@ -146,8 +182,11 @@ export const englishWords: WordData[] = [
   { word: "FLASHLIGHT", hint: "Shines in the dark", category: "🎯 Things", difficulty: "hard" },
   { word: "PILLOW", hint: "Soft to rest your head on", category: "🎯 Things", difficulty: "hard" },
   { word: "BLANKET", hint: "Keeps you warm", category: "🎯 Things", difficulty: "hard" },
+  { word: "SKATEBOARD", hint: "Board with wheels", category: "🎯 Things", difficulty: "hard" },
+  { word: "TRUMPET", hint: "Metal wind instrument", category: "🎯 Things", difficulty: "hard" },
+  { word: "DRUM", hint: "You hit it for music", category: "🎯 Things", difficulty: "hard" },
 
-  // 👋 Body - Easy (12 words)
+  // 👋 Body - Easy (15 words)
   { word: "HAND", hint: "It has five fingers", category: "👋 Body", difficulty: "easy" },
   { word: "FOOT", hint: "You walk with it", category: "👋 Body", difficulty: "easy" },
   { word: "MOUTH", hint: "You eat with it", category: "👋 Body", difficulty: "easy" },
@@ -160,8 +199,11 @@ export const englishWords: WordData[] = [
   { word: "TUMMY", hint: "Where food goes", category: "👋 Body", difficulty: "easy" },
   { word: "HEART", hint: "It beats in your chest", category: "👋 Body", difficulty: "easy" },
   { word: "TOOTH", hint: "You chew with them", category: "👋 Body", difficulty: "easy" },
+  { word: "TONGUE", hint: "Tastes the food", category: "👋 Body", difficulty: "easy" },
+  { word: "FINGER", hint: "Five on each hand", category: "👋 Body", difficulty: "easy" },
+  { word: "TOE", hint: "Small ones on your foot", category: "👋 Body", difficulty: "easy" },
 
-  // 👋 Body - Hard (10 words)
+  // 👋 Body - Hard (12 words)
   { word: "THUMB", hint: "The short finger", category: "👋 Body", difficulty: "hard" },
   { word: "ELBOW", hint: "Where the arm bends", category: "👋 Body", difficulty: "hard" },
   { word: "KNEE", hint: "Where the leg bends", category: "👋 Body", difficulty: "hard" },
@@ -172,8 +214,10 @@ export const englishWords: WordData[] = [
   { word: "CHEEK", hint: "Side of the face", category: "👋 Body", difficulty: "hard" },
   { word: "NECK", hint: "Between head and body", category: "👋 Body", difficulty: "hard" },
   { word: "BACK", hint: "Behind your body", category: "👋 Body", difficulty: "hard" },
+  { word: "LUNG", hint: "You breathe with it", category: "👋 Body", difficulty: "hard" },
+  { word: "BRAIN", hint: "You think with it", category: "👋 Body", difficulty: "hard" },
 
-  // 🏠 Home - Easy (12 words)
+  // 🏠 Home - Easy (15 words)
   { word: "HOUSE", hint: "You live in it", category: "🏠 Home", difficulty: "easy" },
   { word: "ROOM", hint: "Part of a house", category: "🏠 Home", difficulty: "easy" },
   { word: "KITCHEN", hint: "Where you cook food", category: "🏠 Home", difficulty: "easy" },
@@ -184,22 +228,27 @@ export const englishWords: WordData[] = [
   { word: "SOFA", hint: "Soft to sit in", category: "🏠 Home", difficulty: "easy" },
   { word: "RUG", hint: "Soft on the floor", category: "🏠 Home", difficulty: "easy" },
   { word: "STAIRS", hint: "You walk up and down", category: "🏠 Home", difficulty: "easy" },
-  { word: "BATHTUB", hint: "You bathe in it", category: "🏠 Home", difficulty: "easy" },
+  { word: "BATH", hint: "You bathe in it", category: "🏠 Home", difficulty: "easy" },
   { word: "SHOWER", hint: "Water from above when washing", category: "🏠 Home", difficulty: "easy" },
+  { word: "TV", hint: "You watch shows on it", category: "🏠 Home", difficulty: "easy" },
+  { word: "OVEN", hint: "You bake in it", category: "🏠 Home", difficulty: "easy" },
+  { word: "STOVE", hint: "You cook on it", category: "🏠 Home", difficulty: "easy" },
 
-  // 🏠 Home - Hard (10 words)
+  // 🏠 Home - Hard (12 words)
   { word: "CLOSET", hint: "Cabinet for clothes", category: "🏠 Home", difficulty: "hard" },
   { word: "BOOKSHELF", hint: "Where books stand", category: "🏠 Home", difficulty: "hard" },
-  { word: "REFRIGERATOR", hint: "Keeps food cold", category: "🏠 Home", difficulty: "hard" },
+  { word: "FRIDGE", hint: "Keeps food cold", category: "🏠 Home", difficulty: "hard" },
   { word: "SINK", hint: "Where you wash dishes", category: "🏠 Home", difficulty: "hard" },
-  { word: "WASHING", hint: "Machine that cleans clothes", category: "🏠 Home", difficulty: "hard" },
+  { word: "WASHER", hint: "Machine that cleans clothes", category: "🏠 Home", difficulty: "hard" },
   { word: "VACUUM", hint: "Sucks up dirt", category: "🏠 Home", difficulty: "hard" },
   { word: "BALCONY", hint: "Outside on the building", category: "🏠 Home", difficulty: "hard" },
   { word: "BASEMENT", hint: "Under the house", category: "🏠 Home", difficulty: "hard" },
   { word: "ATTIC", hint: "Top floor under the roof", category: "🏠 Home", difficulty: "hard" },
   { word: "CHIMNEY", hint: "Smoke goes out through it", category: "🏠 Home", difficulty: "hard" },
+  { word: "MICROWAVE", hint: "Heats food quickly", category: "🏠 Home", difficulty: "hard" },
+  { word: "DISHWASHER", hint: "Washes dishes automatically", category: "🏠 Home", difficulty: "hard" },
 
-  // 👨‍👩‍👧 Family - Easy (10 words)
+  // 👨‍👩‍👧 Family - Easy (12 words)
   { word: "MOM", hint: "She takes care of you", category: "👨‍👩‍👧 Family", difficulty: "easy" },
   { word: "DAD", hint: "He takes care of you", category: "👨‍👩‍👧 Family", difficulty: "easy" },
   { word: "BROTHER", hint: "Boy in the same family", category: "👨‍👩‍👧 Family", difficulty: "easy" },
@@ -210,8 +259,10 @@ export const englishWords: WordData[] = [
   { word: "COUSIN", hint: "Child of aunt or uncle", category: "👨‍👩‍👧 Family", difficulty: "easy" },
   { word: "FAMILY", hint: "People you live with", category: "👨‍👩‍👧 Family", difficulty: "easy" },
   { word: "PET", hint: "Animal friend at home", category: "👨‍👩‍👧 Family", difficulty: "easy" },
+  { word: "FRIEND", hint: "Someone you like to play with", category: "👨‍👩‍👧 Family", difficulty: "easy" },
+  { word: "BUDDY", hint: "A good friend", category: "👨‍👩‍👧 Family", difficulty: "easy" },
 
-  // 👨‍👩‍👧 Family - Hard (8 words)
+  // 👨‍👩‍👧 Family - Hard (10 words)
   { word: "AUNT", hint: "Mom's or dad's sister", category: "👨‍👩‍👧 Family", difficulty: "hard" },
   { word: "UNCLE", hint: "Mom's or dad's brother", category: "👨‍👩‍👧 Family", difficulty: "hard" },
   { word: "SIBLING", hint: "Brother or sister", category: "👨‍👩‍👧 Family", difficulty: "hard" },
@@ -220,8 +271,10 @@ export const englishWords: WordData[] = [
   { word: "RELATIVE", hint: "Someone in your family", category: "👨‍👩‍👧 Family", difficulty: "hard" },
   { word: "PARENT", hint: "Mom or dad", category: "👨‍👩‍👧 Family", difficulty: "hard" },
   { word: "NEIGHBOR", hint: "Lives next to you", category: "👨‍👩‍👧 Family", difficulty: "hard" },
+  { word: "PARENTS", hint: "Mom and dad together", category: "👨‍👩‍👧 Family", difficulty: "hard" },
+  { word: "NIECE", hint: "Sister's or brother's daughter", category: "👨‍👩‍👧 Family", difficulty: "hard" },
 
-  // 🏫 School - Easy (12 words)
+  // 🏫 School - Easy (15 words)
   { word: "PENCIL", hint: "You write with it", category: "🏫 School", difficulty: "easy" },
   { word: "ERASER", hint: "Removes pencil marks", category: "🏫 School", difficulty: "easy" },
   { word: "RULER", hint: "Draws straight lines", category: "🏫 School", difficulty: "easy" },
@@ -234,10 +287,12 @@ export const englishWords: WordData[] = [
   { word: "BREAK", hint: "Pause time to play", category: "🏫 School", difficulty: "easy" },
   { word: "HOMEWORK", hint: "Work from school done at home", category: "🏫 School", difficulty: "easy" },
   { word: "LESSON", hint: "Time to learn", category: "🏫 School", difficulty: "easy" },
+  { word: "NOTEBOOK", hint: "Many pages together", category: "🏫 School", difficulty: "easy" },
+  { word: "PAINT", hint: "Color with it", category: "🏫 School", difficulty: "easy" },
+  { word: "BRUSH", hint: "Use it with paint", category: "🏫 School", difficulty: "easy" },
 
-  // 🏫 School - Hard (10 words)
+  // 🏫 School - Hard (12 words)
   { word: "SHARPENER", hint: "Makes the pencil sharp", category: "🏫 School", difficulty: "hard" },
-  { word: "BACKPACK", hint: "Bag for school things", category: "🏫 School", difficulty: "hard" },
   { word: "LIBRARY", hint: "Room full of books", category: "🏫 School", difficulty: "hard" },
   { word: "GYMNASIUM", hint: "Sports room at school", category: "🏫 School", difficulty: "hard" },
   { word: "CLASSROOM", hint: "Room where you have lessons", category: "🏫 School", difficulty: "hard" },
@@ -246,6 +301,112 @@ export const englishWords: WordData[] = [
   { word: "PRINCIPAL", hint: "Boss of the school", category: "🏫 School", difficulty: "hard" },
   { word: "TEACHER", hint: "The one who teaches", category: "🏫 School", difficulty: "hard" },
   { word: "STUDENT", hint: "Child who goes to school", category: "🏫 School", difficulty: "hard" },
+  { word: "SCHEDULE", hint: "Shows what lessons you have", category: "🏫 School", difficulty: "hard" },
+  { word: "RECESS", hint: "Break time at school", category: "🏫 School", difficulty: "hard" },
+  { word: "DAYCARE", hint: "After school for kids", category: "🏫 School", difficulty: "hard" },
+
+  // 👕 Clothes - Easy (15 words)
+  { word: "PANTS", hint: "Clothes on your legs", category: "👕 Clothes", difficulty: "easy" },
+  { word: "SHIRT", hint: "On your upper body", category: "👕 Clothes", difficulty: "easy" },
+  { word: "SKIRT", hint: "Girls often wear it", category: "👕 Clothes", difficulty: "easy" },
+  { word: "DRESS", hint: "Nice for parties", category: "👕 Clothes", difficulty: "easy" },
+  { word: "SHOE", hint: "On your feet outside", category: "👕 Clothes", difficulty: "easy" },
+  { word: "SOCK", hint: "Soft on your foot", category: "👕 Clothes", difficulty: "easy" },
+  { word: "HAT", hint: "Warm on your head", category: "👕 Clothes", difficulty: "easy" },
+  { word: "GLOVE", hint: "Warm on your hands", category: "👕 Clothes", difficulty: "easy" },
+  { word: "JACKET", hint: "Outer layer when it's cold", category: "👕 Clothes", difficulty: "easy" },
+  { word: "SCARF", hint: "Warm around your neck", category: "👕 Clothes", difficulty: "easy" },
+  { word: "CAP", hint: "Has a visor for the sun", category: "👕 Clothes", difficulty: "easy" },
+  { word: "SHORTS", hint: "Short pants for summer", category: "👕 Clothes", difficulty: "easy" },
+  { word: "PAJAMAS", hint: "Sleep clothes", category: "👕 Clothes", difficulty: "easy" },
+  { word: "BOOTS", hint: "Tall shoes for rain", category: "👕 Clothes", difficulty: "easy" },
+  { word: "BELT", hint: "Keeps pants up", category: "👕 Clothes", difficulty: "easy" },
+
+  // 👕 Clothes - Hard (10 words)
+  { word: "SLIPPERS", hint: "Indoor shoes", category: "👕 Clothes", difficulty: "hard" },
+  { word: "RAINCOAT", hint: "Keeps you dry", category: "👕 Clothes", difficulty: "hard" },
+  { word: "BIKINI", hint: "Swimwear for girls", category: "👕 Clothes", difficulty: "hard" },
+  { word: "TRUNKS", hint: "Swim clothes for boys", category: "👕 Clothes", difficulty: "hard" },
+  { word: "UNDERWEAR", hint: "Under the pants", category: "👕 Clothes", difficulty: "hard" },
+  { word: "BOWTIE", hint: "Nice on shirt instead of tie", category: "👕 Clothes", difficulty: "hard" },
+  { word: "TIE", hint: "Nice around neck with suit", category: "👕 Clothes", difficulty: "hard" },
+  { word: "SUIT", hint: "Fancy jacket for parties", category: "👕 Clothes", difficulty: "hard" },
+  { word: "BATHROBE", hint: "Soft after shower", category: "👕 Clothes", difficulty: "hard" },
+  { word: "SUNGLASSES", hint: "Protect eyes from sun", category: "👕 Clothes", difficulty: "hard" },
+
+  // ⚽ Sports - Easy (12 words)
+  { word: "SOCCER", hint: "You kick the ball", category: "⚽ Sports", difficulty: "easy" },
+  { word: "HOCKEY", hint: "Sport on ice with a puck", category: "⚽ Sports", difficulty: "easy" },
+  { word: "SWIM", hint: "Moving in water", category: "⚽ Sports", difficulty: "easy" },
+  { word: "RUN", hint: "Faster than walking", category: "⚽ Sports", difficulty: "easy" },
+  { word: "JUMP", hint: "Feet leave the ground", category: "⚽ Sports", difficulty: "easy" },
+  { word: "DANCE", hint: "Moving to music", category: "⚽ Sports", difficulty: "easy" },
+  { word: "SWING", hint: "Back and forth at playground", category: "⚽ Sports", difficulty: "easy" },
+  { word: "CLIMB", hint: "Going upward", category: "⚽ Sports", difficulty: "easy" },
+  { word: "SKATE", hint: "Gliding on ice or wheels", category: "⚽ Sports", difficulty: "easy" },
+  { word: "BASKETBALL", hint: "Throw ball in hoop", category: "⚽ Sports", difficulty: "easy" },
+  { word: "TENNIS", hint: "Hit ball over net", category: "⚽ Sports", difficulty: "easy" },
+  { word: "GOLF", hint: "Hit small ball in hole", category: "⚽ Sports", difficulty: "easy" },
+
+  // ⚽ Sports - Hard (10 words)
+  { word: "HANDBALL", hint: "Throw ball in goal with hands", category: "⚽ Sports", difficulty: "hard" },
+  { word: "BADMINTON", hint: "Hit shuttlecock", category: "⚽ Sports", difficulty: "hard" },
+  { word: "RIDING", hint: "Sport on a horse", category: "⚽ Sports", difficulty: "hard" },
+  { word: "BOXING", hint: "Fighting with gloves", category: "⚽ Sports", difficulty: "hard" },
+  { word: "BOWLING", hint: "Throw ball at pins", category: "⚽ Sports", difficulty: "hard" },
+  { word: "SAILING", hint: "Boat with wind", category: "⚽ Sports", difficulty: "hard" },
+  { word: "KARATE", hint: "Martial art from Japan", category: "⚽ Sports", difficulty: "hard" },
+  { word: "ATHLETICS", hint: "Running, jumping, throwing", category: "⚽ Sports", difficulty: "hard" },
+  { word: "SKIING", hint: "Down the mountain on snow", category: "⚽ Sports", difficulty: "hard" },
+  { word: "SURFING", hint: "Riding waves on a board", category: "⚽ Sports", difficulty: "hard" },
+
+  // 😊 Feelings - Easy (12 words)
+  { word: "HAPPY", hint: "When you feel joy", category: "😊 Feelings", difficulty: "easy" },
+  { word: "SAD", hint: "When you feel down", category: "😊 Feelings", difficulty: "easy" },
+  { word: "ANGRY", hint: "When you get mad", category: "😊 Feelings", difficulty: "easy" },
+  { word: "SCARED", hint: "When something is scary", category: "😊 Feelings", difficulty: "easy" },
+  { word: "TIRED", hint: "When you want to sleep", category: "😊 Feelings", difficulty: "easy" },
+  { word: "HUNGRY", hint: "When your tummy growls", category: "😊 Feelings", difficulty: "easy" },
+  { word: "THIRSTY", hint: "When you want a drink", category: "😊 Feelings", difficulty: "easy" },
+  { word: "COLD", hint: "When you're freezing", category: "😊 Feelings", difficulty: "easy" },
+  { word: "HOT", hint: "When you're sweating", category: "😊 Feelings", difficulty: "easy" },
+  { word: "KIND", hint: "When you're nice to others", category: "😊 Feelings", difficulty: "easy" },
+  { word: "BRAVE", hint: "Not afraid", category: "😊 Feelings", difficulty: "easy" },
+  { word: "STRONG", hint: "Can lift heavy things", category: "😊 Feelings", difficulty: "easy" },
+
+  // 😊 Feelings - Hard (10 words)
+  { word: "EXCITED", hint: "Looking forward to something", category: "😊 Feelings", difficulty: "hard" },
+  { word: "SURPRISED", hint: "Unexpected", category: "😊 Feelings", difficulty: "hard" },
+  { word: "DISAPPOINTED", hint: "When things don't go as you wanted", category: "😊 Feelings", difficulty: "hard" },
+  { word: "WORRIED", hint: "A little afraid about what will happen", category: "😊 Feelings", difficulty: "hard" },
+  { word: "PROUD", hint: "When you did something good", category: "😊 Feelings", difficulty: "hard" },
+  { word: "BORED", hint: "Nothing to do", category: "😊 Feelings", difficulty: "hard" },
+  { word: "NERVOUS", hint: "Butterflies in stomach", category: "😊 Feelings", difficulty: "hard" },
+  { word: "GRATEFUL", hint: "Happy for what you got", category: "😊 Feelings", difficulty: "hard" },
+  { word: "JEALOUS", hint: "Want what others have", category: "😊 Feelings", difficulty: "hard" },
+  { word: "CONFUSED", hint: "Don't understand", category: "😊 Feelings", difficulty: "hard" },
+
+  // 🌤️ Weather - Easy (10 words)
+  { word: "SUNNY", hint: "When the sun shines", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "RAINY", hint: "Water falls from clouds", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "SNOWY", hint: "White flakes falling", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "WINDY", hint: "The wind is strong", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "CLOUDY", hint: "Clouds cover the sky", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "WARM", hint: "High temperature", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "CHILLY", hint: "Low temperature", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "FROST", hint: "Cold at night, white on ground", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "STORM", hint: "Very strong wind", category: "🌤️ Weather", difficulty: "easy" },
+  { word: "HAIL", hint: "Small ice balls falling", category: "🌤️ Weather", difficulty: "easy" },
+
+  // 🌤️ Weather - Hard (8 words)
+  { word: "THUNDERSTORM", hint: "Storm with lightning", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "FOGGY", hint: "Gray cloud near ground", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "HURRICANE", hint: "Very powerful storm", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "BLIZZARD", hint: "Snow and strong wind", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "DEW", hint: "Small water drops on grass in morning", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "SLEET", hint: "Half-melted snow", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "DRIZZLE", hint: "Light rain", category: "🌤️ Weather", difficulty: "hard" },
+  { word: "SUNSHINE", hint: "When the sun is shining bright", category: "🌤️ Weather", difficulty: "hard" },
 ];
 
 export const getRandomEnglishWord = (difficulty?: Difficulty): WordData => {
