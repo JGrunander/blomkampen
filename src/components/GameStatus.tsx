@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Confetti from "./Confetti";
+import { useGameSounds } from "@/hooks/useGameSounds";
 
 interface GameStatusProps {
   gameWon: boolean;
@@ -10,6 +12,20 @@ interface GameStatusProps {
 }
 
 const GameStatus = ({ gameWon, gameLost, word, onNewGame }: GameStatusProps) => {
+  const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
+
+  useEffect(() => {
+    if (gameWon) {
+      playWinSound();
+    } else if (gameLost) {
+      playLoseSound();
+    }
+  }, [gameWon, gameLost, playWinSound, playLoseSound]);
+
+  const handleNewGame = () => {
+    resetSoundState();
+    onNewGame();
+  };
   const messages = {
     won: [
       "🎉 Hurra! Du vann!",
@@ -75,7 +91,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame }: GameStatusProps) => 
             )}
             
             <Button
-              onClick={onNewGame}
+              onClick={handleNewGame}
               size="lg"
               className="mt-4 text-lg px-8 py-6 rounded-2xl font-bold btn-bounce bg-primary hover:bg-primary/90 text-primary-foreground shadow-button"
             >
