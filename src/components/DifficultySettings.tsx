@@ -87,15 +87,10 @@ const DifficultySettings = ({
               : "border-warning/50 hover:border-warning hover:bg-warning/10"
           }`}
         >
-          <div className="flex flex-col items-start gap-0.5">
-            <div className="flex items-center gap-1.5">
-              {isSuperHard ? <Skull className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
-              <span className="font-semibold">{currentLabel.emoji} {currentLabel.text}</span>
-            </div>
-            <span className="text-[10px] text-muted-foreground leading-tight">
-              {currentLabel.wordLevel} • {currentLabel.description}
-            </span>
-          </div>
+          <Sparkles className="w-4 h-4 mr-1.5" />
+          <span className="font-medium">
+            {currentLabel.wordLevel} • {currentLabel.description}
+          </span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
