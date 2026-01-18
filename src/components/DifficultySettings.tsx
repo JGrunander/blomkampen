@@ -56,6 +56,10 @@ const DifficultySettings = ({
 }: DifficultySettingsProps) => {
   const currentSliderValue = guessesToSlider(maxWrongGuesses, isSuperHard);
   const currentLabel = getLabel(currentSliderValue);
+  
+  // Visa faktisk ordsvårighet baserat på difficulty prop, inte slider-värdet
+  const actualWordLevel = difficulty === "hard" ? "Svåra ord" : "Enkla ord";
+  const wordEmoji = difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
     const newValue = value[0];
@@ -89,7 +93,7 @@ const DifficultySettings = ({
         >
           <Sparkles className="w-4 h-4 mr-1.5" />
           <span className="font-medium">
-            {currentLabel.wordLevel} • {currentLabel.description}
+            {wordEmoji} {actualWordLevel} • {currentLabel.description}
           </span>
         </Button>
       </PopoverTrigger>
