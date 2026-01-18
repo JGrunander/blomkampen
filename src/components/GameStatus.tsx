@@ -1,4 +1,4 @@
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Volume2 } from "lucide-react";
@@ -13,8 +13,20 @@ interface GameStatusProps {
   language?: "sv" | "en";
 }
 
-const GameStatus = ({ gameWon, gameLost, word, onNewGame }: GameStatusProps) => {
+const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
+  const [hasSpoken, setHasSpoken] = useState(false);
+
+  const speakWord = useCallback(() => {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(word);
+      utterance.lang = language === "sv" ? "sv-SE" : "en-US";
+      utterance.rate = 0.8;
+      utterance.pitch = 1.1;
+      window.speechSynthesis.speak(utterance);
+    }
+  }, [word, language]);
 
   useEffect(() => {
     if (gameWon) {
@@ -23,6 +35,24 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame }: GameStatusProps) => 
       playLoseSound();
     }
   }, [gameWon, gameLost, playWinSound, playLoseSound]);
+
+  // Auto-speak word after game ends
+  useEffect(() => {
+    if ((gameWon || gameLost) && !hasSpoken) {
+      const timer = setTimeout(() => {
+        speakWord();
+        setHasSpoken(true);
+      }, 1000);
+      return () => clearTimeout(timer);
+    }
+  }, [gameWon, gameLost, hasSpoken, speakWord]);
+
+  // Reset spoken state when game resets
+  useEffect(() => {
+    if (!gameWon && !gameLost) {
+      setHasSpoken(false);
+    }
+  }, [gameWon, gameLost]);
 
   const handleNewGame = () => {
     resetSoundState();
@@ -86,11 +116,21 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame }: GameStatusProps) => 
               {getMessage()}
             </h2>
             
-            {gameLost && (
-              <p className="text-muted-foreground mb-4">
-                Ordet var: <span className="font-bold text-primary">{word}</span>
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <p className="text-muted-foreground">
+                {gameLost ? "Ordet var: " : "Du gissade: "}
+                <span className="font-bold text-primary">{word}</span>
               </p>
-            )}
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={speakWord}
+                className="h-8 w-8 rounded-full hover:bg-primary/10"
+                aria-label="Läs upp ordet"
+              >
+                <Volume2 className="h-5 w-5 text-primary" />
+              </Button>
+            </div>
             
             <Button
               onClick={handleNewGame}
