@@ -2,7 +2,8 @@ import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
-import FlowerDisplay from "./FlowerDisplay";
+import FlowerDisplay, { FlowerType } from "./FlowerDisplay";
+import FlowerSelector from "./FlowerSelector";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
@@ -35,6 +36,7 @@ const HangmanGame = () => {
   const [flowerSize, setFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
+  const [flowerType, setFlowerType] = useState<FlowerType>("classic");
 
   const correctLetters = new Set(
     [...guessedLetters].filter((letter) => currentWord.word.includes(letter))
@@ -166,6 +168,10 @@ const HangmanGame = () => {
           onFlowerSizeChange={setFlowerSize}
           onMaxWrongGuessesChange={handleMaxWrongChange}
         />
+        <FlowerSelector
+          flowerType={flowerType}
+          onFlowerTypeChange={setFlowerType}
+        />
       </motion.div>
 
       {/* Language selector + Hint */}
@@ -233,6 +239,7 @@ const HangmanGame = () => {
             maxWrong={maxWrongGuesses}
             gameWon={gameWon}
             scale={flowerSize}
+            flowerType={flowerType}
           />
         </motion.div>
       </div>
@@ -243,6 +250,7 @@ const HangmanGame = () => {
         gameLost={gameLost}
         word={currentWord.word}
         onNewGame={startNewGame}
+        language={language}
       />
     </div>
   );
