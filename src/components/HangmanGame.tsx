@@ -153,7 +153,7 @@ const HangmanGame = () => {
           language={language}
           onLanguageChange={handleLanguageChange}
         />
-        <HintCard hint={currentWord.hint} category={currentWord.category} />
+        <HintCard hint={currentWord.hint} category={currentWord.category} language={language} />
       </div>
 
       {/* Game Area */}

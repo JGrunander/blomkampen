@@ -1,12 +1,40 @@
+import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Lightbulb } from "lucide-react";
+import { Lightbulb, Volume2, VolumeX } from "lucide-react";
+import { Button } from "./ui/button";
 
 interface HintCardProps {
   hint: string;
   category: string;
+  language?: "sv" | "en";
 }
 
-const HintCard = ({ hint, category }: HintCardProps) => {
+const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const speakHint = useCallback(() => {
+    if ('speechSynthesis' in window) {
+      // Cancel any ongoing speech
+      window.speechSynthesis.cancel();
+      
+      if (isSpeaking) {
+        setIsSpeaking(false);
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(hint);
+      utterance.lang = language === "sv" ? "sv-SE" : "en-US";
+      utterance.rate = 0.85; // Slightly slower for children
+      utterance.pitch = 1.1; // Slightly higher pitch, friendlier
+      
+      utterance.onend = () => setIsSpeaking(false);
+      utterance.onerror = () => setIsSpeaking(false);
+      
+      setIsSpeaking(true);
+      window.speechSynthesis.speak(utterance);
+    }
+  }, [hint, language, isSpeaking]);
+
   return (
     <motion.div
       className="bg-info/20 border-2 border-info rounded-2xl p-3 sm:p-4 max-w-md mx-4"
@@ -22,6 +50,19 @@ const HintCard = ({ hint, category }: HintCardProps) => {
           <Lightbulb className="w-5 h-5 text-info-foreground" />
         </motion.div>
         <span className="text-sm font-semibold text-info-foreground">{category}</span>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={speakHint}
+          className="ml-auto h-8 w-8 p-0 rounded-full hover:bg-info/30"
+          title={language === "sv" ? "Läs upp ledtråden" : "Read hint aloud"}
+        >
+          {isSpeaking ? (
+            <VolumeX className="w-4 h-4 text-info-foreground" />
+          ) : (
+            <Volume2 className="w-4 h-4 text-info-foreground" />
+          )}
+        </Button>
       </div>
       <p className="text-foreground font-medium text-sm sm:text-base">{hint}</p>
     </motion.div>
