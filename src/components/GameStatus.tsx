@@ -60,16 +60,25 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
     onNewGame();
   };
   const messages = {
-    won: [
+    won: language === "sv" ? [
       "🎉 Hurra! Du vann!",
       "⭐ Fantastiskt jobbat!",
       "🌟 Du är en stjärna!",
       "🏆 Bra gissat!",
+    ] : [
+      "🎉 Hooray! You won!",
+      "⭐ Fantastic job!",
+      "🌟 You're a star!",
+      "🏆 Great guessing!",
     ],
-    lost: [
+    lost: language === "sv" ? [
       "😊 Nästan rätt!",
       "💪 Försök igen!",
       "🌈 Du klarar det nästa gång!",
+    ] : [
+      "😊 Almost there!",
+      "💪 Try again!",
+      "🌈 You'll get it next time!",
     ],
   };
 
@@ -119,7 +128,9 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
             
             <div className="flex items-center justify-center gap-2 mb-4">
               <p className="text-muted-foreground">
-                {gameLost ? "Ordet var: " : "Du gissade: "}
+                {gameLost 
+                  ? (language === "sv" ? "Ordet var: " : "The word was: ")
+                  : (language === "sv" ? "Du gissade: " : "You guessed: ")}
                 <span className="font-bold text-primary">{word}</span>
               </p>
               <Button
@@ -127,18 +138,17 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
                 size="icon"
                 onClick={speakWord}
                 className="h-8 w-8 rounded-full hover:bg-primary/10"
-                aria-label="Läs upp ordet"
+                aria-label={language === "sv" ? "Läs upp ordet" : "Read the word"}
               >
                 <Volume2 className="h-5 w-5 text-primary" />
               </Button>
             </div>
-            
             <Button
               onClick={handleNewGame}
               size="lg"
               className="mt-4 text-lg px-8 py-6 rounded-2xl font-bold btn-bounce bg-primary hover:bg-primary/90 text-primary-foreground shadow-button"
             >
-              🎮 Spela igen!
+              {language === "sv" ? "🎮 Spela igen!" : "🎮 Play again!"}
             </Button>
           </motion.div>
         </motion.div>

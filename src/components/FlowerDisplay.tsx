@@ -1,31 +1,61 @@
 import { motion, AnimatePresence } from "framer-motion";
 
+export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
+
 interface FlowerDisplayProps {
   wrongGuesses: number;
   maxWrong: number;
   gameWon: boolean;
   scale?: number;
+  flowerType?: FlowerType;
 }
 
-const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1 }: FlowerDisplayProps) => {
+const getFlowerColors = (type: FlowerType, count: number): string[] => {
+  const colorSchemes: Record<FlowerType, string[]> = {
+    classic: [
+      "hsl(340, 70%, 75%)", "hsl(45, 95%, 65%)", "hsl(280, 60%, 75%)",
+      "hsl(160, 60%, 65%)", "hsl(200, 80%, 70%)", "hsl(10, 80%, 70%)",
+      "hsl(60, 80%, 65%)", "hsl(320, 70%, 70%)", "hsl(180, 60%, 60%)", "hsl(30, 90%, 65%)",
+    ],
+    sunflower: [
+      "hsl(45, 100%, 50%)", "hsl(40, 100%, 55%)", "hsl(50, 100%, 50%)",
+      "hsl(35, 100%, 55%)", "hsl(55, 100%, 50%)", "hsl(42, 100%, 52%)",
+      "hsl(48, 100%, 48%)", "hsl(38, 100%, 53%)", "hsl(52, 100%, 51%)", "hsl(44, 100%, 54%)",
+    ],
+    tulip: [
+      "hsl(350, 80%, 60%)", "hsl(340, 75%, 65%)", "hsl(355, 85%, 55%)",
+      "hsl(345, 80%, 62%)", "hsl(335, 75%, 58%)", "hsl(360, 80%, 60%)",
+      "hsl(348, 78%, 63%)", "hsl(342, 82%, 57%)", "hsl(352, 76%, 61%)", "hsl(338, 79%, 59%)",
+    ],
+    rose: [
+      "hsl(350, 90%, 65%)", "hsl(345, 85%, 60%)", "hsl(355, 88%, 62%)",
+      "hsl(340, 87%, 58%)", "hsl(348, 92%, 63%)", "hsl(352, 86%, 61%)",
+      "hsl(342, 89%, 59%)", "hsl(356, 91%, 64%)", "hsl(346, 84%, 57%)", "hsl(354, 88%, 66%)",
+    ],
+    daisy: [
+      "hsl(0, 0%, 100%)", "hsl(60, 10%, 98%)", "hsl(0, 0%, 97%)",
+      "hsl(55, 15%, 96%)", "hsl(0, 0%, 99%)", "hsl(50, 12%, 97%)",
+      "hsl(0, 0%, 96%)", "hsl(45, 8%, 98%)", "hsl(0, 0%, 98%)", "hsl(60, 5%, 97%)",
+    ],
+  };
+  return colorSchemes[type].slice(0, count);
+};
+
+const getCenterColor = (type: FlowerType): string => {
+  const centers: Record<FlowerType, string> = {
+    classic: "hsl(var(--primary))",
+    sunflower: "hsl(30, 60%, 30%)",
+    tulip: "hsl(60, 80%, 60%)",
+    rose: "hsl(350, 100%, 40%)",
+    daisy: "hsl(50, 100%, 50%)",
+  };
+  return centers[type];
+};
+
+const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic" }: FlowerDisplayProps) => {
   const petalsToShow = maxWrong - wrongGuesses;
   
-  // Generate colors dynamically based on maxWrong
-  const generatePetalColors = (count: number) => {
-    const baseColors = [
-      "hsl(340, 70%, 75%)", // pink
-      "hsl(45, 95%, 65%)",  // yellow
-      "hsl(280, 60%, 75%)", // purple
-      "hsl(160, 60%, 65%)", // mint
-      "hsl(200, 80%, 70%)", // blue
-      "hsl(10, 80%, 70%)",  // coral
-      "hsl(60, 80%, 65%)",  // lime
-      "hsl(320, 70%, 70%)", // magenta
-      "hsl(180, 60%, 60%)", // teal
-      "hsl(30, 90%, 65%)",  // orange
-    ];
-    return baseColors.slice(0, count);
-  };
+  const petalColors = getFlowerColors(flowerType, maxWrong);
 
   // Generate petal positions dynamically
   const generatePetalPositions = (count: number) => {
@@ -43,7 +73,6 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1 }: FlowerDis
     return positions;
   };
 
-  const petalColors = generatePetalColors(maxWrong);
   const petalPositions = generatePetalPositions(maxWrong);
 
   return (
@@ -140,10 +169,11 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1 }: FlowerDis
         {/* Center of flower */}
         {petalsToShow > 0 && (
           <motion.div
-            className="absolute rounded-full bg-primary flex items-center justify-center z-10"
+            className="absolute rounded-full flex items-center justify-center z-10"
             style={{ 
               width: `${40 * scale}px`, 
-              height: `${40 * scale}px` 
+              height: `${40 * scale}px`,
+              backgroundColor: getCenterColor(flowerType),
             }}
             initial={{ scale: 0 }}
             animate={{ scale: 1 }}
