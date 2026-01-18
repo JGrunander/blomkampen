@@ -81,14 +81,21 @@ const DifficultySettings = ({
         <Button
           variant="outline"
           size="sm"
-          className={`rounded-xl border-2 btn-bounce ${
+          className={`rounded-xl border-2 btn-bounce h-auto py-2 px-3 ${
             isSuperHard
               ? "border-destructive/50 hover:border-destructive hover:bg-destructive/10"
               : "border-warning/50 hover:border-warning hover:bg-warning/10"
           }`}
         >
-          {isSuperHard ? <Skull className="w-4 h-4 mr-2" /> : <Sparkles className="w-4 h-4 mr-2" />}
-          {currentLabel.emoji} {currentLabel.text}
+          <div className="flex flex-col items-start gap-0.5">
+            <div className="flex items-center gap-1.5">
+              {isSuperHard ? <Skull className="w-4 h-4" /> : <Sparkles className="w-4 h-4" />}
+              <span className="font-semibold">{currentLabel.emoji} {currentLabel.text}</span>
+            </div>
+            <span className="text-[10px] text-muted-foreground leading-tight">
+              {currentLabel.wordLevel} • {currentLabel.description}
+            </span>
+          </div>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
