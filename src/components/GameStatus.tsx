@@ -36,13 +36,14 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
     }
   }, [gameWon, gameLost, playWinSound, playLoseSound]);
 
-  // Auto-speak word after game ends
+  // Auto-speak word after game ends (delay for sound effects first)
   useEffect(() => {
     if ((gameWon || gameLost) && !hasSpoken) {
+      const delay = gameWon ? 1500 : 1000; // Longer delay for win (applause first)
       const timer = setTimeout(() => {
         speakWord();
         setHasSpoken(true);
-      }, 1000);
+      }, delay);
       return () => clearTimeout(timer);
     }
   }, [gameWon, gameLost, hasSpoken, speakWord]);
