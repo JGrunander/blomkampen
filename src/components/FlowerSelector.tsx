@@ -6,12 +6,16 @@ import {
   PopoverTrigger,
 } from "./ui/popover";
 import { Button } from "./ui/button";
+import { Slider } from "./ui/slider";
+import { Label } from "./ui/label";
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
 
 interface FlowerSelectorProps {
   flowerType: FlowerType;
   onFlowerTypeChange: (type: FlowerType) => void;
+  flowerSize: number;
+  onFlowerSizeChange: (size: number) => void;
 }
 
 const flowerOptions: { type: FlowerType; emoji: string; name: string }[] = [
@@ -25,6 +29,8 @@ const flowerOptions: { type: FlowerType; emoji: string; name: string }[] = [
 const FlowerSelector = ({
   flowerType,
   onFlowerTypeChange,
+  flowerSize,
+  onFlowerSizeChange,
 }: FlowerSelectorProps) => {
   const currentFlower = flowerOptions.find(f => f.type === flowerType) || flowerOptions[0];
 
@@ -44,7 +50,7 @@ const FlowerSelector = ({
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="space-y-3"
+          className="space-y-4"
         >
           <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
             <Flower2 className="w-5 h-5 text-accent" />
@@ -64,6 +70,28 @@ const FlowerSelector = ({
                 {flower.name}
               </Button>
             ))}
+          </div>
+
+          {/* Flower Size */}
+          <div className="space-y-2 pt-2 border-t border-border">
+            <Label className="flex items-center gap-2 text-sm font-medium">
+              📏 Storlek
+            </Label>
+            <div className="flex items-center gap-3">
+              <span className="text-xs text-muted-foreground">Liten</span>
+              <Slider
+                value={[flowerSize]}
+                onValueChange={(value) => onFlowerSizeChange(value[0])}
+                min={0.6}
+                max={1.4}
+                step={0.1}
+                className="flex-1"
+              />
+              <span className="text-xs text-muted-foreground">Stor</span>
+            </div>
+            <p className="text-xs text-muted-foreground text-center">
+              {Math.round(flowerSize * 100)}%
+            </p>
           </div>
         </motion.div>
       </PopoverContent>
