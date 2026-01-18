@@ -10,6 +10,7 @@ import HintCard from "./HintCard";
 import GameSettings from "./GameSettings";
 import DifficultySelector from "./DifficultySelector";
 import LanguageSelector, { Language } from "./LanguageSelector";
+import SuperHardButton from "./SuperHardButton";
 import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
@@ -17,6 +18,7 @@ const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_FLOWER_SIZE = 1;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
+const SUPER_HARD_MAX_WRONG = 1;
 
 const getWord = (language: Language, difficulty: Difficulty): WordData => {
   return language === "sv" ? getRandomWord(difficulty) : getRandomEnglishWord(difficulty);
@@ -32,6 +34,7 @@ const HangmanGame = () => {
   // Settings state - applied immediately
   const [flowerSize, setFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
+  const [isSuperHard, setIsSuperHard] = useState(false);
 
   const correctLetters = new Set(
     [...guessedLetters].filter((letter) => currentWord.word.includes(letter))
@@ -65,15 +68,28 @@ const HangmanGame = () => {
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
     setMaxWrongGuesses(newMax);
+    setIsSuperHard(false); // Disable super hard when manually changing
     // Reset the game so the new settings make sense
     setCurrentWord(getWord(language, difficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
   }, [language, difficulty]);
 
+  // Toggle super hard mode
+  const handleSuperHardToggle = useCallback(() => {
+    const newSuperHard = !isSuperHard;
+    setIsSuperHard(newSuperHard);
+    setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
+    setDifficulty("hard"); // Super hard always uses hard words
+    setCurrentWord(getWord(language, "hard"));
+    setGuessedLetters(new Set());
+    setWrongGuesses(0);
+  }, [isSuperHard, language]);
+
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
     setDifficulty(newDifficulty);
+    setIsSuperHard(false); // Disable super hard when changing difficulty
     setCurrentWord(getWord(language, newDifficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -138,6 +154,11 @@ const HangmanGame = () => {
         <DifficultySelector
           difficulty={difficulty}
           onDifficultyChange={handleDifficultyChange}
+          disabled={isSuperHard}
+        />
+        <SuperHardButton
+          isActive={isSuperHard}
+          onActivate={handleSuperHardToggle}
         />
         <GameSettings
           flowerSize={flowerSize}
