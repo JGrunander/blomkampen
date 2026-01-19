@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles, Lightbulb, LightbulbOff } from "lucide-react";
+import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -9,6 +9,7 @@ import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
 import { Switch } from "./ui/switch";
 import { Difficulty } from "@/data/swedishWords";
+import { HintDifficulty } from "@/utils/hintTransformer";
 
 interface DifficultySettingsProps {
   difficulty: Difficulty;
@@ -19,6 +20,8 @@ interface DifficultySettingsProps {
   isSuperHard: boolean;
   showHint: boolean;
   onShowHintChange: (show: boolean) => void;
+  hintDifficulty: HintDifficulty;
+  onHintDifficultyChange: (difficulty: HintDifficulty) => void;
 }
 
 // Slider går från 1 (supersvårt) till 10 (lätt) felgissningar
@@ -40,6 +43,8 @@ const DifficultySettings = ({
   isSuperHard,
   showHint,
   onShowHintChange,
+  hintDifficulty,
+  onHintDifficultyChange,
 }: DifficultySettingsProps) => {
   const currentLabel = getLabel(maxWrongGuesses);
   
@@ -128,7 +133,7 @@ const DifficultySettings = ({
           </div>
 
           {/* Hint toggle */}
-          <div className="pt-3 border-t border-border">
+          <div className="pt-3 border-t border-border space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {showHint ? (
@@ -143,9 +148,38 @@ const DifficultySettings = ({
                 onCheckedChange={onShowHintChange}
               />
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {showHint ? "Ledtråd och kategori visas" : "Ingen hjälp visas"}
-            </p>
+            
+            {/* Hint difficulty selector - only show when hints are enabled */}
+            {showHint && (
+              <div className="space-y-2">
+                <p className="text-xs text-muted-foreground">Ledtrådsssvårighet</p>
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    variant={hintDifficulty === "easy" ? "default" : "outline"}
+                    onClick={() => onHintDifficultyChange("easy")}
+                    className="flex-1 rounded-xl text-xs h-8"
+                  >
+                    <Zap className="w-3 h-3 mr-1" />
+                    Tydliga
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant={hintDifficulty === "hard" ? "default" : "outline"}
+                    onClick={() => onHintDifficultyChange("hard")}
+                    className="flex-1 rounded-xl text-xs h-8"
+                  >
+                    <Brain className="w-3 h-3 mr-1" />
+                    Vaga
+                  </Button>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {hintDifficulty === "easy" 
+                    ? "Detaljerade ledtrådar och kategorier" 
+                    : "Vaga ledtrådar och allmänna kategorier"}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Word difficulty section - only show if not superhard */}

@@ -12,6 +12,7 @@ import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
+import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_FLOWER_SIZE = 1;
@@ -35,6 +36,7 @@ const HangmanGame = () => {
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [showHint, setShowHint] = useState(true);
+  const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
 
   const correctLetters = new Set(
@@ -161,6 +163,8 @@ const HangmanGame = () => {
           isSuperHard={isSuperHard}
           showHint={showHint}
           onShowHintChange={setShowHint}
+          hintDifficulty={hintDifficulty}
+          onHintDifficultyChange={setHintDifficulty}
         />
         <FlowerSelector
           flowerType={flowerType}
@@ -177,7 +181,21 @@ const HangmanGame = () => {
           onLanguageChange={handleLanguageChange}
         />
         {showHint && (
-          <HintCard hint={currentWord.hint} category={currentWord.category} language={language} />
+          (() => {
+            const transformed = transformHintData(
+              currentWord.hint,
+              currentWord.category,
+              hintDifficulty,
+              language
+            );
+            return (
+              <HintCard 
+                hint={transformed.hint} 
+                category={transformed.category} 
+                language={language} 
+              />
+            );
+          })()
         )}
       </div>
 
