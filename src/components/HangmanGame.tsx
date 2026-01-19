@@ -43,7 +43,7 @@ const HangmanGame = () => {
   const gameWon = currentWord.word
     .split("")
     .every((letter) => guessedLetters.has(letter));
-  const gameLost = isSuperHard ? wrongGuesses > SUPER_HARD_MAX_WRONG : wrongGuesses >= maxWrongGuesses;
+  const gameLost = wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
 
   const handleGuess = useCallback(

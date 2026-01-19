@@ -65,19 +65,20 @@ const DifficultySettings = ({
   const handleSliderChange = (value: number[]) => {
     const newValue = value[0];
     const newGuesses = sliderToGuesses(newValue);
-    
-    if (newValue === 0) {
+
+    if (newValue === 3) {
       // Supersvårt
       if (!isSuperHard) {
         onSuperHardToggle();
       }
-    } else {
-      // Normal difficulty
-      if (isSuperHard) {
-        onSuperHardToggle();
-      }
-      onMaxWrongGuessesChange(newGuesses);
+      return;
     }
+
+    // Inte supersvårt
+    if (isSuperHard) {
+      onSuperHardToggle();
+    }
+    onMaxWrongGuessesChange(newGuesses);
   };
 
   return (
