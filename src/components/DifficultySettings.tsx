@@ -18,9 +18,9 @@ interface DifficultySettingsProps {
   isSuperHard: boolean;
 }
 
-// Slider går från 0 (supersvårt) till 10 (lätt) felgissningar
+// Slider går från 1 (supersvårt) till 10 (lätt) felgissningar
 const getLabel = (guesses: number): { emoji: string; text: string } => {
-  if (guesses === 0) return { emoji: "💀", text: "Supersvårt" };
+  if (guesses === 1) return { emoji: "💀", text: "Supersvårt" };
   if (guesses <= 2) return { emoji: "🔥", text: "Mycket svårt" };
   if (guesses <= 4) return { emoji: "⭐", text: "Svårt" };
   if (guesses <= 6) return { emoji: "🌟", text: "Normal" };
@@ -86,20 +86,20 @@ const DifficultySettings = ({
             Ändra svårighetsgrad
           </h3>
           <p className="text-sm text-muted-foreground -mt-2">
-            Välj antal felgissningar (0-10)
+            Välj antal felgissningar (1-10)
           </p>
 
           {/* Difficulty Slider */}
           <div className="space-y-4">
             <div className="flex justify-between text-xs text-muted-foreground px-1">
-              <span>💀 Supersvårt (0)</span>
+              <span>💀 Supersvårt (1)</span>
               <span>✨ Lätt (10)</span>
             </div>
             
             <Slider
               value={[maxWrongGuesses]}
               onValueChange={handleSliderChange}
-              min={0}
+              min={1}
               max={10}
               step={1}
               className="w-full"
