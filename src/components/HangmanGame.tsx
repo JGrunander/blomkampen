@@ -34,6 +34,7 @@ const HangmanGame = () => {
   const [flowerSize, setFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
+  const [showHint, setShowHint] = useState(true);
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
 
   const correctLetters = new Set(
@@ -158,6 +159,8 @@ const HangmanGame = () => {
           onMaxWrongGuessesChange={handleMaxWrongChange}
           onSuperHardToggle={handleSuperHardToggle}
           isSuperHard={isSuperHard}
+          showHint={showHint}
+          onShowHintChange={setShowHint}
         />
         <FlowerSelector
           flowerType={flowerType}
@@ -173,7 +176,9 @@ const HangmanGame = () => {
           language={language}
           onLanguageChange={handleLanguageChange}
         />
-        <HintCard hint={currentWord.hint} category={currentWord.category} language={language} />
+        {showHint && (
+          <HintCard hint={currentWord.hint} category={currentWord.category} language={language} />
+        )}
       </div>
 
       {/* Game Area */}

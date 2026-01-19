@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles, Skull } from "lucide-react";
+import { Sparkles, Lightbulb, LightbulbOff } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -7,6 +7,7 @@ import {
 } from "./ui/popover";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
+import { Switch } from "./ui/switch";
 import { Difficulty } from "@/data/swedishWords";
 
 interface DifficultySettingsProps {
@@ -16,6 +17,8 @@ interface DifficultySettingsProps {
   onMaxWrongGuessesChange: (max: number) => void;
   onSuperHardToggle: () => void;
   isSuperHard: boolean;
+  showHint: boolean;
+  onShowHintChange: (show: boolean) => void;
 }
 
 // Slider går från 1 (supersvårt) till 10 (lätt) felgissningar
@@ -35,6 +38,8 @@ const DifficultySettings = ({
   onMaxWrongGuessesChange,
   onSuperHardToggle,
   isSuperHard,
+  showHint,
+  onShowHintChange,
 }: DifficultySettingsProps) => {
   const currentLabel = getLabel(maxWrongGuesses);
   
@@ -120,6 +125,27 @@ const DifficultySettings = ({
               <p className="font-bold text-foreground">{currentLabel.text}</p>
               <p className="text-sm text-muted-foreground">{maxWrongGuesses} felgissningar tillåtna</p>
             </motion.div>
+          </div>
+
+          {/* Hint toggle */}
+          <div className="pt-3 border-t border-border">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                {showHint ? (
+                  <Lightbulb className="w-4 h-4 text-info" />
+                ) : (
+                  <LightbulbOff className="w-4 h-4 text-muted-foreground" />
+                )}
+                <span className="text-sm font-medium text-foreground">Visa ledtråd</span>
+              </div>
+              <Switch
+                checked={showHint}
+                onCheckedChange={onShowHintChange}
+              />
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">
+              {showHint ? "Ledtråd och kategori visas" : "Ingen hjälp visas"}
+            </p>
           </div>
 
           {/* Word difficulty section - only show if not superhard */}
