@@ -185,6 +185,7 @@ const HangmanGame = () => {
             const transformed = transformHintData(
               currentWord.hint,
               currentWord.category,
+              currentWord.word,
               hintDifficulty,
               language
             );
