@@ -454,21 +454,15 @@ export const getVagueCategory = (
  * Takes the first meaningful part or creates a word-length hint
  */
 const extractPartialClue = (
-  originalHint: string,
   word: string,
   language: "sv" | "en"
-): string => {
-  // Get word length hint
-  const lengthHint = language === "sv" 
-    ? `${word.length} bokstäver` 
-    : `${word.length} letters`;
-  
+): string | null => {
   // 25% chance to show a letter hint
   const hash = word.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
   const showLetterHint = (hash % 4) === 0; // 25% of words will show letter hint
   
   if (!showLetterHint) {
-    return lengthHint;
+    return null;
   }
   
   // Pick a letter from position 3, 4, or 5 (never the first letter)
@@ -489,11 +483,10 @@ const extractPartialClue = (
   }
   
   const letterHint = language === "sv"
-    ? `bokstav ${letterPosition + 1} är "${word[letterPosition]}"`
-    : `letter ${letterPosition + 1} is "${word[letterPosition]}"`;
+    ? `Bokstav ${letterPosition + 1} är "${word[letterPosition].toUpperCase()}"`
+    : `Letter ${letterPosition + 1} is "${word[letterPosition].toUpperCase()}"`;
   
-  // Combine for a helpful but vague hint
-  return `${lengthHint}, ${letterHint}`;
+  return letterHint;
 };
 
 /**
@@ -509,8 +502,8 @@ export const getVagueHint = (
   // Get category-specific templates
   const templates = categoryHintTemplates[category];
   
-  // Create word-based clue
-  const wordClue = extractPartialClue(originalHint, word, language);
+  // Get optional letter clue (25% chance)
+  const letterClue = extractPartialClue(word, language);
   
   if (templates) {
     // Use a hash to consistently pick the same template for the same word
@@ -518,12 +511,12 @@ export const getVagueHint = (
     const templateList = templates[language];
     const template = templateList[hash % templateList.length];
     
-    // Combine category hint with word clue
-    return `${template}. ${wordClue}`;
+    // Combine category hint with letter clue if available
+    return letterClue ? `${template}. ${letterClue}` : template;
   }
   
   // Fallback
-  return wordClue;
+  return letterClue || (language === "sv" ? "Gissa ordet!" : "Guess the word!");
 };
 
 /**
