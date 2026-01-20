@@ -113,7 +113,7 @@ const HangmanGame = () => {
       y: 0
     }}>
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">🌸 BLOMKAMPEN</h1>
-        <p className="text-muted-foreground text-sm sm:text-base">
+        <p className="text-muted-foreground text-sm sm:text-base text-center mx-auto">
           Gissa bokstäverna och rädda blomman!
         </p>
       </motion.div>
