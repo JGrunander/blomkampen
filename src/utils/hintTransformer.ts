@@ -463,6 +463,14 @@ const extractPartialClue = (
     ? `${word.length} bokstäver` 
     : `${word.length} letters`;
   
+  // 25% chance to show a letter hint
+  const hash = word.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const showLetterHint = (hash % 4) === 0; // 25% of words will show letter hint
+  
+  if (!showLetterHint) {
+    return lengthHint;
+  }
+  
   // Pick a letter from position 3, 4, or 5 (never the first letter)
   // For short words, pick a letter from the middle/end
   const wordLength = word.length;
@@ -477,7 +485,6 @@ const extractPartialClue = (
   } else {
     // For longer words, pick from position 3, 4, or 5 (index 2, 3, or 4)
     const possiblePositions = [2, 3, 4].filter(pos => pos < wordLength);
-    const hash = word.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
     letterPosition = possiblePositions[hash % possiblePositions.length];
   }
   
