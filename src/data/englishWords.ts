@@ -23,7 +23,7 @@ export const englishWords: WordData[] = [
   { word: "ZEBRA", hint: "Horse with stripes", category: "🐾 Animals", difficulty: "easy" },
   { word: "MONKEY", hint: "Climbs trees and eats bananas", category: "🐾 Animals", difficulty: "easy" },
 
-  // 🐾 Animals - Hard (20 words)
+  // 🐾 Animals - Hard (24 words)
   { word: "BEAR", hint: "Furry sleeper in winter", category: "🐾 Animals", difficulty: "hard" },
   { word: "RABBIT", hint: "Hops with long ears", category: "🐾 Animals", difficulty: "hard" },
   { word: "OWL", hint: "Night's silent hunter", category: "🐾 Animals", difficulty: "hard" },
@@ -44,6 +44,10 @@ export const englishWords: WordData[] = [
   { word: "TURTLE", hint: "Slow with a shell on its back", category: "🐾 Animals", difficulty: "hard" },
   { word: "HIPPO", hint: "Big and lives in water", category: "🐾 Animals", difficulty: "hard" },
   { word: "RHINO", hint: "Big animal with a horn on its nose", category: "🐾 Animals", difficulty: "hard" },
+  { word: "HEDGEHOG", hint: "Small and spiky", category: "🐾 Animals", difficulty: "hard" },
+  { word: "SQUIRREL", hint: "Collects nuts in trees", category: "🐾 Animals", difficulty: "hard" },
+  { word: "BEAVER", hint: "Builds dams", category: "🐾 Animals", difficulty: "hard" },
+  { word: "FLAMINGO", hint: "Pink bird standing on one leg", category: "🐾 Animals", difficulty: "hard" },
 
   // 🎨 Colors - Easy (12 words)
   { word: "RED", hint: "Color of Santa's clothes", category: "🎨 Colors", difficulty: "easy" },
@@ -130,7 +134,7 @@ export const englishWords: WordData[] = [
   { word: "HILL", hint: "Small mountain", category: "🌿 Nature", difficulty: "easy" },
   { word: "WOODS", hint: "Many trees together", category: "🌿 Nature", difficulty: "easy" },
 
-  // 🌿 Nature - Hard (15 words)
+  // 🌿 Nature - Hard (18 words)
   { word: "FLOWER", hint: "Fragrant garden beauty", category: "🌿 Nature", difficulty: "hard" },
   { word: "LAKE", hint: "Still water surrounded by land", category: "🌿 Nature", difficulty: "hard" },
   { word: "RIVER", hint: "Flowing water through the land", category: "🌿 Nature", difficulty: "hard" },
@@ -146,6 +150,9 @@ export const englishWords: WordData[] = [
   { word: "GLACIER", hint: "Large ice block in nature", category: "🌿 Nature", difficulty: "hard" },
   { word: "REEF", hint: "Colorful under the sea", category: "🌿 Nature", difficulty: "hard" },
   { word: "JUNGLE", hint: "Dense forest in the tropics", category: "🌿 Nature", difficulty: "hard" },
+  { word: "CLIFF", hint: "Steep rock wall", category: "🌿 Nature", difficulty: "hard" },
+  { word: "CAVE", hint: "Hole in the mountain", category: "🌿 Nature", difficulty: "hard" },
+  { word: "STREAM", hint: "Small flowing water", category: "🌿 Nature", difficulty: "hard" },
 
   // 🎯 Things - Easy (20 words)
   { word: "BALL", hint: "Round thing you can throw", category: "🎯 Things", difficulty: "easy" },
@@ -348,7 +355,7 @@ export const englishWords: WordData[] = [
   { word: "TENNIS", hint: "Hit ball over net", category: "⚽ Sports", difficulty: "easy" },
   { word: "GOLF", hint: "Hit small ball in hole", category: "⚽ Sports", difficulty: "easy" },
 
-  // ⚽ Sports - Hard (10 words)
+  // ⚽ Sports - Hard (12 words)
   { word: "HANDBALL", hint: "Throw ball in goal with hands", category: "⚽ Sports", difficulty: "hard" },
   { word: "BADMINTON", hint: "Hit shuttlecock", category: "⚽ Sports", difficulty: "hard" },
   { word: "RIDING", hint: "Sport on a horse", category: "⚽ Sports", difficulty: "hard" },
@@ -359,6 +366,8 @@ export const englishWords: WordData[] = [
   { word: "ATHLETICS", hint: "Running, jumping, throwing", category: "⚽ Sports", difficulty: "hard" },
   { word: "SKIING", hint: "Down the mountain on snow", category: "⚽ Sports", difficulty: "hard" },
   { word: "SURFING", hint: "Riding waves on a board", category: "⚽ Sports", difficulty: "hard" },
+  { word: "WRESTLING", hint: "Fighting sport on a mat", category: "⚽ Sports", difficulty: "hard" },
+  { word: "ARCHERY", hint: "Shooting arrows at a target", category: "⚽ Sports", difficulty: "hard" },
 
   // 😊 Feelings - Easy (12 words)
   { word: "HAPPY", hint: "When you feel joy", category: "😊 Feelings", difficulty: "easy" },
