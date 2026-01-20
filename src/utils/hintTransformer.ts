@@ -169,13 +169,30 @@ const extractPartialClue = (
     ? `${word.length} bokstäver` 
     : `${word.length} letters`;
   
-  // Get first letter hint
-  const firstLetterHint = language === "sv"
-    ? `Börjar på "${word[0]}"`
-    : `Starts with "${word[0]}"`;
+  // Pick a letter from position 3, 4, or 5 (never the first letter)
+  // For short words, pick a letter from the middle/end
+  const wordLength = word.length;
+  let letterPosition: number;
+  
+  if (wordLength <= 3) {
+    // For very short words (3 letters or less), use the last letter
+    letterPosition = wordLength - 1;
+  } else if (wordLength === 4) {
+    // For 4-letter words, use position 2 or 3 (index 1 or 2)
+    letterPosition = 2; // 3rd letter
+  } else {
+    // For longer words, pick from position 3, 4, or 5 (index 2, 3, or 4)
+    const possiblePositions = [2, 3, 4].filter(pos => pos < wordLength);
+    const hash = word.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
+    letterPosition = possiblePositions[hash % possiblePositions.length];
+  }
+  
+  const letterHint = language === "sv"
+    ? `bokstav ${letterPosition + 1} är "${word[letterPosition]}"`
+    : `letter ${letterPosition + 1} is "${word[letterPosition]}"`;
   
   // Combine for a helpful but vague hint
-  return `${lengthHint}, ${firstLetterHint.toLowerCase()}`;
+  return `${lengthHint}, ${letterHint}`;
 };
 
 /**
