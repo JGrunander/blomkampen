@@ -32,111 +32,405 @@ const vagueCategories: Record<string, { sv: string; en: string }> = {
   "🌤️ Weather": { sv: "🌍 I naturen", en: "🌍 In nature" },
 };
 
-// Category-specific vague hint templates
+// Category-specific vague hint templates - finurliga och varierade
 const categoryHintTemplates: Record<string, { sv: string[]; en: string[] }> = {
   "🐾 Djur": {
-    sv: ["Det har ben", "Det lever och andas", "Ett djur du kanske sett", "Det kan röra sig", "Finns i naturen"],
-    en: ["It has legs", "It lives and breathes", "An animal you might have seen", "It can move", "Found in nature"]
+    sv: [
+      "Har fötter men inga skor",
+      "Kan inte prata men gör ljud",
+      "Bor inte i hus som vi",
+      "Har ögon men läser aldrig böcker",
+      "Äter men använder inte gaffel",
+      "Har hjärta men skickar inga kärleksbrev",
+      "Vaknar på morgonen utan väckarklocka"
+    ],
+    en: [
+      "Has feet but no shoes",
+      "Can't talk but makes sounds",
+      "Doesn't live in houses like us",
+      "Has eyes but never reads books",
+      "Eats but doesn't use a fork",
+      "Has a heart but sends no love letters",
+      "Wakes up without an alarm clock"
+    ]
   },
   "🐾 Animals": {
-    sv: ["Det har ben", "Det lever och andas", "Ett djur du kanske sett", "Det kan röra sig", "Finns i naturen"],
-    en: ["It has legs", "It lives and breathes", "An animal you might have seen", "It can move", "Found in nature"]
+    sv: [
+      "Har fötter men inga skor",
+      "Kan inte prata men gör ljud",
+      "Bor inte i hus som vi",
+      "Har ögon men läser aldrig böcker",
+      "Äter men använder inte gaffel"
+    ],
+    en: [
+      "Has feet but no shoes",
+      "Can't talk but makes sounds",
+      "Doesn't live in houses like us",
+      "Has eyes but never reads books",
+      "Eats but doesn't use a fork"
+    ]
   },
   "🎨 Färger": {
-    sv: ["Du kan se den överallt", "Titta runt omkring dig", "En färg du känner till", "Finns i regnbågen"],
-    en: ["You can see it everywhere", "Look around you", "A color you know", "Found in the rainbow"]
+    sv: [
+      "Syns överallt men går inte att fånga",
+      "Finns i regnbågen men väger ingenting",
+      "Kan målas men syns inte i mörker",
+      "Blandas med andra av sitt slag",
+      "Har ett namn men inget ansikte",
+      "Finns på blommor, bilar och ballonger"
+    ],
+    en: [
+      "Seen everywhere but can't be caught",
+      "Found in rainbows but weighs nothing",
+      "Can be painted but invisible in darkness",
+      "Mixes with others of its kind",
+      "Has a name but no face",
+      "Found on flowers, cars and balloons"
+    ]
   },
   "🎨 Colors": {
-    sv: ["Du kan se den överallt", "Titta runt omkring dig", "En färg du känner till", "Finns i regnbågen"],
-    en: ["You can see it everywhere", "Look around you", "A color you know", "Found in the rainbow"]
+    sv: [
+      "Syns överallt men går inte att fånga",
+      "Finns i regnbågen men väger ingenting",
+      "Kan målas men syns inte i mörker"
+    ],
+    en: [
+      "Seen everywhere but can't be caught",
+      "Found in rainbows but weighs nothing",
+      "Can be painted but invisible in darkness"
+    ]
   },
   "🍎 Mat": {
-    sv: ["Du kan äta det", "Finns i köket", "Något gott kanske", "Du har smakat det"],
-    en: ["You can eat it", "Found in the kitchen", "Maybe something tasty", "You've tasted it"]
+    sv: [
+      "Försvinner när man tycker om det",
+      "Bra för magen men inte för fickan",
+      "Finns i kylskåp och drömmar",
+      "Luktar gott men kan inte sjunga",
+      "Serveras på tallrik men gillar inte att vänta",
+      "Kan vara varmt eller kallt men aldrig argt",
+      "Gör dig glad i magen"
+    ],
+    en: [
+      "Disappears when you like it",
+      "Good for the belly but not for pockets",
+      "Found in fridges and dreams",
+      "Smells nice but can't sing",
+      "Served on plates but hates to wait",
+      "Can be hot or cold but never angry",
+      "Makes your tummy happy"
+    ]
   },
   "🍎 Food": {
-    sv: ["Du kan äta det", "Finns i köket", "Något gott kanske", "Du har smakat det"],
-    en: ["You can eat it", "Found in the kitchen", "Maybe something tasty", "You've tasted it"]
+    sv: [
+      "Försvinner när man tycker om det",
+      "Bra för magen men inte för fickan",
+      "Finns i kylskåp och drömmar"
+    ],
+    en: [
+      "Disappears when you like it",
+      "Good for the belly but not for pockets",
+      "Found in fridges and dreams"
+    ]
   },
   "🌿 Natur": {
-    sv: ["Finns utomhus", "I naturen", "Du kan se det ute", "Naturen har det"],
-    en: ["Found outside", "In nature", "You can see it outdoors", "Nature has it"]
+    sv: [
+      "Finns ute men kommer aldrig in själv",
+      "Växer utan att gå på gym",
+      "Har varit här längre än alla hus",
+      "Mår bäst i regn och sol",
+      "Kan inte prata men viskar i vinden",
+      "Har inga fötter men sprider sig ändå"
+    ],
+    en: [
+      "Found outside but never comes in alone",
+      "Grows without going to the gym",
+      "Has been here longer than any house",
+      "Loves both rain and sunshine",
+      "Can't talk but whispers in the wind",
+      "Has no feet but spreads anyway"
+    ]
   },
   "🌿 Nature": {
-    sv: ["Finns utomhus", "I naturen", "Du kan se det ute", "Naturen har det"],
-    en: ["Found outside", "In nature", "You can see it outdoors", "Nature has it"]
+    sv: [
+      "Finns ute men kommer aldrig in själv",
+      "Växer utan att gå på gym",
+      "Har varit här längre än alla hus"
+    ],
+    en: [
+      "Found outside but never comes in alone",
+      "Grows without going to the gym",
+      "Has been here longer than any house"
+    ]
   },
   "🎯 Saker": {
-    sv: ["Du kan använda det", "En sak du känner igen", "Finns hemma kanske", "Du har sett det"],
-    en: ["You can use it", "A thing you recognize", "Maybe at home", "You've seen it"]
+    sv: [
+      "Kan inte gå men blir flyttad",
+      "Har ett jobb men får ingen lön",
+      "Stannar där du lägger den",
+      "Nyttig men klagar aldrig",
+      "Finns i nästan alla hem",
+      "Hjälper dig men säger aldrig tack"
+    ],
+    en: [
+      "Can't walk but gets moved",
+      "Has a job but earns no salary",
+      "Stays where you put it",
+      "Useful but never complains",
+      "Found in almost every home",
+      "Helps you but never says thanks"
+    ]
   },
   "🎯 Things": {
-    sv: ["Du kan använda det", "En sak du känner igen", "Finns hemma kanske", "Du har sett det"],
-    en: ["You can use it", "A thing you recognize", "Maybe at home", "You've seen it"]
+    sv: [
+      "Kan inte gå men blir flyttad",
+      "Har ett jobb men får ingen lön",
+      "Stannar där du lägger den"
+    ],
+    en: [
+      "Can't walk but gets moved",
+      "Has a job but earns no salary",
+      "Stays where you put it"
+    ]
   },
   "👋 Kroppen": {
-    sv: ["En del av dig", "Du har det på dig", "Titta på dig själv", "Alla har det"],
-    en: ["Part of you", "You have it on you", "Look at yourself", "Everyone has it"]
+    sv: [
+      "Du har det med dig överallt",
+      "Följer med dig även när du sover",
+      "Samma som alla andra har",
+      "Kan inte tappas bort",
+      "Du föddes med det",
+      "Spegeln visar dig det"
+    ],
+    en: [
+      "You carry it everywhere",
+      "Follows you even when you sleep",
+      "Same as what everyone else has",
+      "Can't be lost",
+      "You were born with it",
+      "The mirror shows you this"
+    ]
   },
   "👋 Body": {
-    sv: ["En del av dig", "Du har det på dig", "Titta på dig själv", "Alla har det"],
-    en: ["Part of you", "You have it on you", "Look at yourself", "Everyone has it"]
+    sv: [
+      "Du har det med dig överallt",
+      "Följer med dig även när du sover",
+      "Samma som alla andra har"
+    ],
+    en: [
+      "You carry it everywhere",
+      "Follows you even when you sleep",
+      "Same as what everyone else has"
+    ]
   },
   "🏠 Hemmet": {
-    sv: ["Finns hemma", "I ditt hus", "Du ser det varje dag", "Hemma har du det"],
-    en: ["Found at home", "In your house", "You see it every day", "You have it at home"]
+    sv: [
+      "Finns där du bor men betalar ingen hyra",
+      "Ser dig varje dag men hälsar aldrig",
+      "Stannar hemma när du går ut",
+      "Har sin plats men flyttar sig inte",
+      "Du går förbi det utan att tänka",
+      "Hemma vore konstigt utan det"
+    ],
+    en: [
+      "Lives where you live but pays no rent",
+      "Sees you daily but never says hi",
+      "Stays home when you go out",
+      "Has its place but doesn't move",
+      "You pass it without thinking",
+      "Home would be weird without it"
+    ]
   },
   "🏠 Home": {
-    sv: ["Finns hemma", "I ditt hus", "Du ser det varje dag", "Hemma har du det"],
-    en: ["Found at home", "In your house", "You see it every day", "You have it at home"]
+    sv: [
+      "Finns där du bor men betalar ingen hyra",
+      "Ser dig varje dag men hälsar aldrig",
+      "Stannar hemma när du går ut"
+    ],
+    en: [
+      "Lives where you live but pays no rent",
+      "Sees you daily but never says hi",
+      "Stays home when you go out"
+    ]
   },
   "👨‍👩‍👧 Familj": {
-    sv: ["Någon du känner", "En person nära dig", "I din familj kanske", "Någon viktig"],
-    en: ["Someone you know", "A person close to you", "Maybe in your family", "Someone important"]
+    sv: [
+      "Någon med samma släktträd",
+      "Delar middag men kanske inte åsikter",
+      "Har känt dig hela livet",
+      "Finns på familjefotot",
+      "Kommer på din födelsedag",
+      "Har samma eftersnamn kanske"
+    ],
+    en: [
+      "Someone in your family tree",
+      "Shares dinner but maybe not opinions",
+      "Has known you all your life",
+      "Appears in family photos",
+      "Comes to your birthday",
+      "Maybe has the same last name"
+    ]
   },
   "👨‍👩‍👧 Family": {
-    sv: ["Någon du känner", "En person nära dig", "I din familj kanske", "Någon viktig"],
-    en: ["Someone you know", "A person close to you", "Maybe in your family", "Someone important"]
+    sv: [
+      "Någon med samma släktträd",
+      "Delar middag men kanske inte åsikter",
+      "Har känt dig hela livet"
+    ],
+    en: [
+      "Someone in your family tree",
+      "Shares dinner but maybe not opinions",
+      "Has known you all your life"
+    ]
   },
   "🏫 Skolan": {
-    sv: ["Finns i skolan", "Du använder det där", "I klassrummet", "Skolan har det"],
-    en: ["Found at school", "You use it there", "In the classroom", "School has it"]
+    sv: [
+      "Finns där man lär sig saker",
+      "Stannar kvar när eleverna går hem",
+      "Läraren känner till det",
+      "Hör hemma i klassrummet",
+      "Har sett många läxor",
+      "Väntar på dig efter rasten"
+    ],
+    en: [
+      "Found where you learn things",
+      "Stays when the students go home",
+      "The teacher knows about it",
+      "Belongs in the classroom",
+      "Has seen many homework assignments",
+      "Waits for you after recess"
+    ]
   },
   "🏫 School": {
-    sv: ["Finns i skolan", "Du använder det där", "I klassrummet", "Skolan har det"],
-    en: ["Found at school", "You use it there", "In the classroom", "School has it"]
+    sv: [
+      "Finns där man lär sig saker",
+      "Stannar kvar när eleverna går hem",
+      "Läraren känner till det"
+    ],
+    en: [
+      "Found where you learn things",
+      "Stays when the students go home",
+      "The teacher knows about it"
+    ]
   },
   "👕 Kläder": {
-    sv: ["Du kan ha det på dig", "I garderoben", "Något du bär", "Klär dig i det"],
-    en: ["You can wear it", "In the closet", "Something you wear", "You dress in it"]
+    sv: [
+      "Hänger i garderoben och väntar",
+      "Följer med dig ut men stannar inte ute",
+      "Har din storlek men ingen egen kropp",
+      "Blir tvättat men blir aldrig rent för alltid",
+      "Du väljer det på morgonen",
+      "Skyddar dig men är inte en vägg"
+    ],
+    en: [
+      "Hangs in the closet waiting",
+      "Comes with you outside but doesn't stay there",
+      "Has your size but no body of its own",
+      "Gets washed but never stays clean forever",
+      "You choose it in the morning",
+      "Protects you but isn't a wall"
+    ]
   },
   "👕 Clothes": {
-    sv: ["Du kan ha det på dig", "I garderoben", "Något du bär", "Klär dig i det"],
-    en: ["You can wear it", "In the closet", "Something you wear", "You dress in it"]
+    sv: [
+      "Hänger i garderoben och väntar",
+      "Följer med dig ut men stannar inte ute",
+      "Har din storlek men ingen egen kropp"
+    ],
+    en: [
+      "Hangs in the closet waiting",
+      "Comes with you outside but doesn't stay there",
+      "Has your size but no body of its own"
+    ]
   },
   "⚽ Sport": {
-    sv: ["Du kan göra det", "En aktivitet", "Rör på kroppen", "Träning kanske"],
-    en: ["You can do it", "An activity", "Move your body", "Maybe exercise"]
+    sv: [
+      "Gör dig svettig men glad",
+      "Har regler men ingen regelbok i handen",
+      "Kräver kroppen men ger energi",
+      "Kan spelas men är inget spel i TV:n",
+      "Bättre med vänner än ensam",
+      "Vinner ibland, förlorar ibland"
+    ],
+    en: [
+      "Makes you sweaty but happy",
+      "Has rules but no rulebook in hand",
+      "Needs your body but gives energy",
+      "Can be played but isn't a video game",
+      "Better with friends than alone",
+      "Sometimes you win, sometimes you lose"
+    ]
   },
   "⚽ Sports": {
-    sv: ["Du kan göra det", "En aktivitet", "Rör på kroppen", "Träning kanske"],
-    en: ["You can do it", "An activity", "Move your body", "Maybe exercise"]
+    sv: [
+      "Gör dig svettig men glad",
+      "Har regler men ingen regelbok i handen",
+      "Kräver kroppen men ger energi"
+    ],
+    en: [
+      "Makes you sweaty but happy",
+      "Has rules but no rulebook in hand",
+      "Needs your body but gives energy"
+    ]
   },
   "😊 Känslor": {
-    sv: ["Något du känner", "Inuti dig", "En känsla", "Hur mår du?"],
-    en: ["Something you feel", "Inside you", "A feeling", "How do you feel?"]
+    sv: [
+      "Finns inuti men syns ibland utanpå",
+      "Kommer och går som vädret",
+      "Kan inte röras men känns ändå",
+      "Har inget ljud men hörs ibland",
+      "Alla har det men ingen ser det",
+      "Kan delas utan att bli mindre"
+    ],
+    en: [
+      "Inside you but sometimes shows outside",
+      "Comes and goes like the weather",
+      "Can't be touched but still felt",
+      "Has no sound but is sometimes heard",
+      "Everyone has it but no one sees it",
+      "Can be shared without getting smaller"
+    ]
   },
   "😊 Feelings": {
-    sv: ["Något du känner", "Inuti dig", "En känsla", "Hur mår du?"],
-    en: ["Something you feel", "Inside you", "A feeling", "How do you feel?"]
+    sv: [
+      "Finns inuti men syns ibland utanpå",
+      "Kommer och går som vädret",
+      "Kan inte röras men känns ändå"
+    ],
+    en: [
+      "Inside you but sometimes shows outside",
+      "Comes and goes like the weather",
+      "Can't be touched but still felt"
+    ]
   },
   "🌤️ Väder": {
-    sv: ["Titta ut genom fönstret", "Hur är det ute?", "Vädret gör det", "Utomhus"],
-    en: ["Look out the window", "How is it outside?", "The weather does it", "Outdoors"]
+    sv: [
+      "Bestämmer vad du ska ha på dig",
+      "Kan inte beställas men kan förutspås",
+      "Samma för alla utomhus just nu",
+      "Tidningen skriver om det varje dag",
+      "Fråga fönstret så får du veta",
+      "Molnen vet mer om detta än du"
+    ],
+    en: [
+      "Decides what you should wear",
+      "Can't be ordered but can be predicted",
+      "Same for everyone outside right now",
+      "The newspaper writes about it daily",
+      "Ask the window and you'll know",
+      "The clouds know more about this than you"
+    ]
   },
   "🌤️ Weather": {
-    sv: ["Titta ut genom fönstret", "Hur är det ute?", "Vädret gör det", "Utomhus"],
-    en: ["Look out the window", "How is it outside?", "The weather does it", "Outdoors"]
+    sv: [
+      "Bestämmer vad du ska ha på dig",
+      "Kan inte beställas men kan förutspås",
+      "Samma för alla utomhus just nu"
+    ],
+    en: [
+      "Decides what you should wear",
+      "Can't be ordered but can be predicted",
+      "Same for everyone outside right now"
+    ]
   },
 };
 
