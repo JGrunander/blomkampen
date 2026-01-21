@@ -142,7 +142,7 @@ const HangmanGame = () => {
         })()}
         </div>
         {/* Flower Display - responsive fixed scale */}
-        <div className="flex-shrink-0 -my-16 sm:-my-10 md:-my-8 -translate-y-4 sm:-translate-y-4 md:-translate-y-6 -translate-x-4 sm:-translate-x-6 md:-translate-x-8">
+        <div className="flex-shrink-0 -my-16 sm:-my-10 md:-my-8 -translate-y-4 sm:-translate-y-4 md:-translate-y-6 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
           <motion.div
             className="scale-[0.35] sm:scale-[0.45] md:scale-[0.55]"
             style={{ transformOrigin: "center" }}
