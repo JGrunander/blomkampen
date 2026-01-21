@@ -171,22 +171,39 @@ const HangmanGame = () => {
             <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
             
             {/* Wrong guesses counter */}
-            <motion.div className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-3 sm:translate-y-5 -translate-x-2 sm:-translate-x-6" initial={{
-            opacity: 0
-          }} animate={{
-            opacity: 1
-          }}>
-              <span className="text-muted-foreground text-[10px] sm:text-xs md:text-sm">
-                {language === "sv" ? "Fel:" : "Wrong:"}
+            <motion.div 
+              className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-3 sm:translate-y-5 -translate-x-2 sm:-translate-x-6" 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+            >
+              <span className="text-[#dc2626] text-[10px] sm:text-xs md:text-sm font-bold">
+                {language === "sv" ? "FEL:" : "WRONG:"}
               </span>
-              <div className="flex gap-0.5 sm:gap-1 flex-wrap justify-center">
-                {Array.from({
-                length: maxWrongGuesses
-              }).map((_, i) => <motion.div key={i} className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
-                scale: [1, 1.5, 1]
-              } : {}} transition={{
-                duration: 0.3
-              }} />)}
+              <div className="flex flex-col gap-0.5 sm:gap-1 items-center">
+                {/* First row - first 3 dots */}
+                <div className="flex gap-0.5 sm:gap-1">
+                  {Array.from({ length: Math.min(3, maxWrongGuesses) }).map((_, i) => (
+                    <motion.div 
+                      key={i} 
+                      className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-[#dc2626] ${i < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
+                      animate={i === wrongGuesses - 1 ? { scale: [1, 1.5, 1] } : {}} 
+                      transition={{ duration: 0.3 }} 
+                    />
+                  ))}
+                </div>
+                {/* Second row - remaining dots */}
+                {maxWrongGuesses > 3 && (
+                  <div className="flex gap-0.5 sm:gap-1">
+                    {Array.from({ length: maxWrongGuesses - 3 }).map((_, i) => (
+                      <motion.div 
+                        key={i + 3} 
+                        className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-[#dc2626] ${i + 3 < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
+                        animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.5, 1] } : {}} 
+                        transition={{ duration: 0.3 }} 
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>
