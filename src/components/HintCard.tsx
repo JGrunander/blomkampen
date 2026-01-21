@@ -37,34 +37,34 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
 
   return (
     <motion.div
-      className="bg-info/20 border-2 border-info rounded-2xl p-3 sm:p-4 max-w-md mx-4"
+      className="bg-info/20 border-2 border-info rounded-xl p-2 sm:p-3 max-w-xs mx-2"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center gap-2 mb-2">
+      <div className="flex items-center gap-1.5 mb-1">
         <motion.div
           animate={{ rotate: [0, 15, -15, 0] }}
           transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
         >
-          <Lightbulb className="w-5 h-5 text-info-foreground" />
+          <Lightbulb className="w-4 h-4 text-info-foreground" />
         </motion.div>
-        <span className="text-sm font-semibold text-info-foreground">{category}</span>
+        <span className="text-xs font-semibold text-info-foreground">{category}</span>
         <Button
           variant="ghost"
           size="sm"
           onClick={speakHint}
-          className="ml-auto h-8 w-8 p-0 rounded-full hover:bg-info/30"
+          className="ml-auto h-6 w-6 p-0 rounded-full hover:bg-info/30"
           title={language === "sv" ? "Läs upp ledtråden" : "Read hint aloud"}
         >
           {isSpeaking ? (
-            <VolumeX className="w-4 h-4 text-info-foreground" />
+            <VolumeX className="w-3 h-3 text-info-foreground" />
           ) : (
-            <Volume2 className="w-4 h-4 text-info-foreground" />
+            <Volume2 className="w-3 h-3 text-info-foreground" />
           )}
         </Button>
       </div>
-      <p className="text-foreground font-medium text-sm sm:text-base">{hint}</p>
+      <p className="text-foreground font-medium text-xs sm:text-sm">{hint}</p>
     </motion.div>
   );
 };
