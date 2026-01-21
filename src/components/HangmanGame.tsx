@@ -172,20 +172,20 @@ const HangmanGame = () => {
             
             {/* Wrong guesses counter */}
             <motion.div 
-              className="flex flex-col items-center gap-0.5 translate-y-3 sm:translate-y-5 translate-x-1 sm:translate-x-2" 
+              className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-3 sm:translate-y-5 -translate-x-2 sm:-translate-x-6" 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <span className="text-[#dc2626] text-[8px] sm:text-[10px] font-bold">
+              <span className="text-[#dc2626] text-[10px] sm:text-xs md:text-sm font-bold">
                 {language === "sv" ? "FEL:" : "WRONG:"}
               </span>
-              <div className="flex flex-col gap-0.5 items-center">
+              <div className="flex flex-col gap-0.5 sm:gap-1 items-center">
                 {/* First row - first 3 dots */}
-                <div className="flex gap-0.5">
+                <div className="flex gap-0.5 sm:gap-1">
                   {Array.from({ length: Math.min(3, maxWrongGuesses) }).map((_, i) => (
                     <motion.div 
                       key={i} 
-                      className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-[#dc2626] ${i < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
+                      className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-[#dc2626] ${i < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
                       animate={i === wrongGuesses - 1 ? { scale: [1, 1.5, 1] } : {}} 
                       transition={{ duration: 0.3 }} 
                     />
@@ -193,11 +193,11 @@ const HangmanGame = () => {
                 </div>
                 {/* Second row - remaining dots */}
                 {maxWrongGuesses > 3 && (
-                  <div className="flex gap-0.5">
+                  <div className="flex gap-0.5 sm:gap-1">
                     {Array.from({ length: maxWrongGuesses - 3 }).map((_, i) => (
                       <motion.div 
                         key={i + 3} 
-                        className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full border border-[#dc2626] ${i + 3 < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
+                        className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-[#dc2626] ${i + 3 < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
                         animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.5, 1] } : {}} 
                         transition={{ duration: 0.3 }} 
                       />
