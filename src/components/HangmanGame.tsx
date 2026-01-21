@@ -177,7 +177,7 @@ const HangmanGame = () => {
               <div className="flex gap-0.5 sm:gap-1 flex-wrap justify-center">
                 {Array.from({
                 length: maxWrongGuesses
-              }).map((_, i) => <motion.div key={i} className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${i < wrongGuesses ? "bg-error" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
+              }).map((_, i) => <motion.div key={i} className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
                 scale: [1, 1.5, 1]
               } : {}} transition={{
                 duration: 0.3
