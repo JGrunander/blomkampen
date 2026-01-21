@@ -159,28 +159,30 @@ const HangmanGame = () => {
       <div className="flex flex-col items-center gap-6 w-full max-w-4xl">
         {/* Game Content */}
         <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 w-full">
-          {/* Word Display */}
-          <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
-
-          {/* Wrong guesses counter */}
-          <motion.div className="flex items-center gap-2" initial={{
-            opacity: 0
-          }} animate={{
-            opacity: 1
-          }}>
-            <span className="text-muted-foreground text-sm sm:text-base">
-              {language === "sv" ? "Fel gissningar:" : "Wrong guesses:"}
-            </span>
-            <div className="flex gap-1 flex-wrap justify-center">
-              {Array.from({
-                length: maxWrongGuesses
-              }).map((_, i) => <motion.div key={i} className={`w-3 h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
-                scale: [1, 1.5, 1]
-              } : {}} transition={{
-                duration: 0.3
-              }} />)}
-            </div>
-          </motion.div>
+          {/* Word Display + Wrong guesses counter */}
+          <div className="flex items-center gap-4">
+            <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+            
+            {/* Wrong guesses counter */}
+            <motion.div className="flex flex-col items-center gap-1" initial={{
+              opacity: 0
+            }} animate={{
+              opacity: 1
+            }}>
+              <span className="text-muted-foreground text-xs sm:text-sm">
+                {language === "sv" ? "Fel:" : "Wrong:"}
+              </span>
+              <div className="flex gap-1 flex-wrap justify-center">
+                {Array.from({
+                  length: maxWrongGuesses
+                }).map((_, i) => <motion.div key={i} className={`w-3 h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
+                  scale: [1, 1.5, 1]
+                } : {}} transition={{
+                  duration: 0.3
+                }} />)}
+              </div>
+            </motion.div>
+          </div>
 
           {/* Keyboard */}
           <Keyboard guessedLetters={guessedLetters} correctLetters={correctLetters} onGuess={handleGuess} disabled={gameOver} language={language} />
