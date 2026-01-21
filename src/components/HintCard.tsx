@@ -37,7 +37,7 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
 
   return (
     <motion.div
-      className="bg-info/20 border-2 border-info rounded-xl p-3 sm:p-4 max-w-sm mx-2"
+      className="bg-info/20 border-2 border-info rounded-xl p-4 sm:p-5 max-w-md mx-2"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
@@ -64,7 +64,7 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
           )}
         </Button>
       </div>
-      <p className="text-foreground font-medium text-sm sm:text-base">{hint}</p>
+      <p className="text-foreground font-medium text-base sm:text-lg">{hint}</p>
     </motion.div>
   );
 };
