@@ -1,5 +1,9 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Language } from "./LanguageSelector";
+import { Keyboard as KeyboardIcon } from "lucide-react";
+
+export type KeyboardLayout = "alphabetical" | "qwerty";
 
 interface KeyboardProps {
   guessedLetters: Set<string>;
@@ -10,18 +14,39 @@ interface KeyboardProps {
 }
 
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
-  // Alphabet split into 3 rows - Swedish includes Å, Ä, Ö
-  const swedishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
-  const swedishRow2 = ["K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"];
-  const swedishRow3 = ["U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+  const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
+
+  // Alphabetical layout - 3 rows
+  const swedishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+  const swedishAlphaRow2 = ["K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"];
+  const swedishAlphaRow3 = ["U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
   
-  const englishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
-  const englishRow2 = ["J", "K", "L", "M", "N", "O", "P", "Q", "R"];
-  const englishRow3 = ["S", "T", "U", "V", "W", "X", "Y", "Z"];
-  
-  const row1 = language === "sv" ? swedishRow1 : englishRow1;
-  const row2 = language === "sv" ? swedishRow2 : englishRow2;
-  const row3 = language === "sv" ? swedishRow3 : englishRow3;
+  const englishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+  const englishAlphaRow2 = ["J", "K", "L", "M", "N", "O", "P", "Q", "R"];
+  const englishAlphaRow3 = ["S", "T", "U", "V", "W", "X", "Y", "Z"];
+
+  // QWERTY layout - 3 rows
+  const swedishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"];
+  const swedishQwertyRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"];
+  const swedishQwertyRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
+
+  const englishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"];
+  const englishQwertyRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
+  const englishQwertyRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
+
+  // Select rows based on language and layout
+  const getRows = () => {
+    if (layout === "qwerty") {
+      return language === "sv" 
+        ? [swedishQwertyRow1, swedishQwertyRow2, swedishQwertyRow3]
+        : [englishQwertyRow1, englishQwertyRow2, englishQwertyRow3];
+    }
+    return language === "sv"
+      ? [swedishAlphaRow1, swedishAlphaRow2, swedishAlphaRow3]
+      : [englishAlphaRow1, englishAlphaRow2, englishAlphaRow3];
+  };
+
+  const [row1, row2, row3] = getRows();
 
   const getButtonStyle = (letter: string) => {
     if (!guessedLetters.has(letter)) {
@@ -55,6 +80,10 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     </motion.button>
   );
 
+  const toggleLayout = () => {
+    setLayout(prev => prev === "alphabetical" ? "qwerty" : "alphabetical");
+  };
+
   return (
     <motion.div 
       className="flex flex-col gap-2 items-center px-2 py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-3xl backdrop-blur-sm"
@@ -62,6 +91,17 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
+      {/* Layout toggle button */}
+      <motion.button
+        onClick={toggleLayout}
+        className="flex items-center gap-1.5 px-3 py-1 mb-1 text-xs font-medium text-muted-foreground hover:text-foreground bg-white/50 hover:bg-white/80 rounded-full border border-primary/20 transition-all"
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.95 }}
+      >
+        <KeyboardIcon className="w-3.5 h-3.5" />
+        {layout === "alphabetical" ? "ABC → QWERTY" : "QWERTY → ABC"}
+      </motion.button>
+
       <div className="flex gap-2 justify-center">
         {row1.map((letter, index) => renderButton(letter, index))}
       </div>
