@@ -117,7 +117,7 @@ const HangmanGame = () => {
       </motion.div>
 
       {/* Action Buttons - smaller on mobile */}
-      <motion.div className="mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+      <motion.div className="relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
       opacity: 0
     }} animate={{
       opacity: 1
@@ -142,7 +142,7 @@ const HangmanGame = () => {
         })()}
         </div>
         {/* Flower Display - responsive fixed scale */}
-        <div className="flex-shrink-0 -my-16 sm:-my-10 md:-my-8 -translate-y-4 sm:-translate-y-4 md:-translate-y-6 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
+        <div className="flex-shrink-0 pointer-events-none -my-16 sm:-my-10 md:-my-8 -translate-y-4 sm:-translate-y-4 md:-translate-y-6 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
           <motion.div
             className="scale-[0.45] sm:scale-[0.55] md:scale-[0.65]"
             style={{ transformOrigin: "center" }}
