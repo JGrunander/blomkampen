@@ -144,16 +144,15 @@ const HangmanGame = () => {
         })()}
         </div>
         {/* Flower Display - smaller on all screens */}
-        <div className="flex-shrink-0 -my-28 sm:-my-16 md:-my-12 -translate-y-8 sm:-translate-y-10 md:-translate-y-12" style={{ transform: 'scale(0.08)', transformOrigin: 'center' }}>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1 }}
-            className="sm:scale-[2.75] md:scale-[3.75]"
-          >
-            <FlowerDisplay wrongGuesses={wrongGuesses} maxWrong={maxWrongGuesses} gameWon={gameWon} scale={flowerSize} flowerType={flowerType} />
-          </motion.div>
-        </div>
+        <motion.div 
+          className="flex-shrink-0 -my-28 sm:-my-16 md:-my-12"
+          style={{ transform: 'scale(0.15) translateY(-60px)' }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.1 }}
+        >
+          <FlowerDisplay wrongGuesses={wrongGuesses} maxWrong={maxWrongGuesses} gameWon={gameWon} scale={flowerSize} flowerType={flowerType} />
+        </motion.div>
       </div>
 
       {/* Game Area */}
