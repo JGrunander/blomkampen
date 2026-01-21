@@ -143,8 +143,8 @@ const HangmanGame = () => {
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display - smaller on mobile */}
-        <motion.div className="flex-shrink-0 scale-[0.6] sm:scale-90 md:scale-100 -my-4 sm:my-0" initial={{
+        {/* Flower Display - much smaller on mobile */}
+        <motion.div className="flex-shrink-0 scale-[0.45] sm:scale-75 md:scale-100 -my-8 sm:-my-2 md:my-0" initial={{
         opacity: 0,
         scale: 0.8
       }} animate={{
