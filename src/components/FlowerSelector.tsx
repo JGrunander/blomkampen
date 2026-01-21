@@ -29,7 +29,7 @@ const FlowerSelector = ({
   const currentFlower = flowerOptions.find(f => f.type === flowerType) || flowerOptions[0];
 
   return (
-    <Popover>
+    <Popover modal={true}>
       <PopoverTrigger asChild>
         <Button
           variant="outline"
@@ -40,7 +40,7 @@ const FlowerSelector = ({
           {currentFlower.emoji} Blomma
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-56 p-4 rounded-2xl z-[100] bg-background border shadow-lg" align="center" sideOffset={8}>
+      <PopoverContent className="w-56 p-4 rounded-2xl z-[9999] bg-background border shadow-lg" align="center" side="bottom" sideOffset={8}>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
