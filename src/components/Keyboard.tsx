@@ -15,14 +15,16 @@ interface KeyboardProps {
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
-  // Alphabetical layout - 3 rows
-  const swedishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
-  const swedishAlphaRow2 = ["K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"];
-  const swedishAlphaRow3 = ["U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+  // Alphabetical layout - 4 even rows for better mobile display
+  const swedishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H"];
+  const swedishAlphaRow2 = ["I", "J", "K", "L", "M", "N", "O"];
+  const swedishAlphaRow3 = ["P", "Q", "R", "S", "T", "U", "V"];
+  const swedishAlphaRow4 = ["W", "X", "Y", "Z", "Å", "Ä", "Ö"];
   
-  const englishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
-  const englishAlphaRow2 = ["J", "K", "L", "M", "N", "O", "P", "Q", "R"];
-  const englishAlphaRow3 = ["S", "T", "U", "V", "W", "X", "Y", "Z"];
+  const englishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G"];
+  const englishAlphaRow2 = ["H", "I", "J", "K", "L", "M", "N"];
+  const englishAlphaRow3 = ["O", "P", "Q", "R", "S", "T"];
+  const englishAlphaRow4 = ["U", "V", "W", "X", "Y", "Z"];
 
   // QWERTY layout - 3 rows
   const swedishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"];
@@ -41,11 +43,11 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         : [englishQwertyRow1, englishQwertyRow2, englishQwertyRow3];
     }
     return language === "sv"
-      ? [swedishAlphaRow1, swedishAlphaRow2, swedishAlphaRow3]
-      : [englishAlphaRow1, englishAlphaRow2, englishAlphaRow3];
+      ? [swedishAlphaRow1, swedishAlphaRow2, swedishAlphaRow3, swedishAlphaRow4]
+      : [englishAlphaRow1, englishAlphaRow2, englishAlphaRow3, englishAlphaRow4];
   };
 
-  const [row1, row2, row3] = getRows();
+  const rows = getRows();
 
   const getButtonStyle = (letter: string) => {
     if (!guessedLetters.has(letter)) {
@@ -63,15 +65,15 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       onClick={() => onGuess(letter)}
       disabled={disabled || guessedLetters.has(letter)}
       className={`
-        w-7 h-7 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12
-        rounded-lg sm:rounded-2xl font-bold text-xs sm:text-base md:text-lg lg:text-xl
+        w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12
+        rounded-lg sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg lg:text-xl
         transition-all duration-300 ease-out
         ${getButtonStyle(letter)}
         ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-105 active:scale-95"}
       `}
       initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      transition={{ delay: index * 0.025, type: "spring", stiffness: 400, damping: 15 }}
+      transition={{ delay: index * 0.02, type: "spring", stiffness: 400, damping: 15 }}
       whileTap={{ scale: 0.9 }}
       whileHover={!disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}
     >
@@ -83,9 +85,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     setLayout(prev => prev === "alphabetical" ? "qwerty" : "alphabetical");
   };
 
+  // Calculate cumulative index for animation
+  let cumulativeIndex = 0;
+
   return (
     <motion.div 
-      className="flex flex-col gap-1 sm:gap-2 items-center px-1 sm:px-2 py-1.5 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-xl"
+      className="flex flex-col gap-1 sm:gap-1.5 items-center px-1 sm:px-2 py-1.5 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-xl"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -100,15 +105,15 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         {layout === "alphabetical" ? "ABCD  ➔  Tangentbord" : "Tangentbord  ➔  ABCD"}
       </motion.button>
 
-      <div className="flex gap-0.5 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
-        {row1.map((letter, index) => renderButton(letter, index))}
-      </div>
-      <div className="flex gap-0.5 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
-        {row2.map((letter, index) => renderButton(letter, index + row1.length))}
-      </div>
-      <div className="flex gap-0.5 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
-        {row3.map((letter, index) => renderButton(letter, index + row1.length + row2.length))}
-      </div>
+      {rows.map((row, rowIndex) => {
+        const startIndex = cumulativeIndex;
+        cumulativeIndex += row.length;
+        return (
+          <div key={rowIndex} className="flex gap-1 sm:gap-1.5 md:gap-2 justify-center">
+            {row.map((letter, index) => renderButton(letter, startIndex + index))}
+          </div>
+        );
+      })}
     </motion.div>
   );
 };
