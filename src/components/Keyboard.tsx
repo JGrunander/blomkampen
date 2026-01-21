@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Language } from "./LanguageSelector";
-import { Keyboard as KeyboardIcon } from "lucide-react";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
 
@@ -99,7 +98,6 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         whileTap={{ scale: 0.95 }}
       >
         {layout === "alphabetical" ? "ABC → Tangentbord" : "Tangentbord → ABC"}
-        <KeyboardIcon className="w-4 h-4" />
       </motion.button>
 
       <div className="flex gap-2 justify-center">
