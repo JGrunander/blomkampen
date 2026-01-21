@@ -135,8 +135,8 @@ const HangmanGame = () => {
       </motion.div>
 
       {/* Language selector + Hint + Flower - compact layout */}
-      <div className="mb-1 sm:mb-2 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 w-full max-w-4xl justify-center">
-        <div className="flex items-center gap-1.5 sm:gap-3 scale-90 sm:scale-100">
+      <div className="mb-1 sm:mb-2 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 w-full max-w-4xl justify-center">
+        <div className="flex items-center gap-3 sm:gap-5 scale-90 sm:scale-100">
           <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
           {showHint && (() => {
           const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
