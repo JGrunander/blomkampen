@@ -20,7 +20,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
         onClick={() => onLanguageChange("sv")}
         disabled={disabled}
         className={`
-          px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-200
+          px-2 py-1 rounded-md text-xs font-semibold transition-all duration-200
           ${language === "sv" 
             ? "bg-primary text-primary-foreground shadow-md" 
             : "text-muted-foreground hover:text-foreground hover:bg-muted"
@@ -34,7 +34,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
         onClick={() => onLanguageChange("en")}
         disabled={disabled}
         className={`
-          px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-200
+          px-2 py-1 rounded-md text-xs font-semibold transition-all duration-200
           ${language === "en" 
             ? "bg-primary text-primary-foreground shadow-md" 
             : "text-muted-foreground hover:text-foreground hover:bg-muted"
