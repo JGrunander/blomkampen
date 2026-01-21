@@ -112,7 +112,7 @@ const HangmanGame = () => {
       opacity: 1,
       y: 0
     }}>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">🌸 BLOMKAMPEN</h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">🌸BLOMKAMPEN</h1>
         <p className="text-muted-foreground text-sm sm:text-base font-semibold text-center w-full italic ml-8">
           Gissa bokstäverna och rädda blomman!
         </p>
@@ -138,19 +138,19 @@ const HangmanGame = () => {
       <div className="mb-4 flex items-center gap-4">
         <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
         {showHint && (() => {
-          const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
-          return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
-        })()}
+        const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
+        return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
+      })()}
         {/* Flower Display - next to hints */}
         <motion.div className="flex-shrink-0" initial={{
-          opacity: 0,
-          scale: 0.8
-        }} animate={{
-          opacity: 1,
-          scale: 1
-        }} transition={{
-          delay: 0.1
-        }}>
+        opacity: 0,
+        scale: 0.8
+      }} animate={{
+        opacity: 1,
+        scale: 1
+      }} transition={{
+        delay: 0.1
+      }}>
           <FlowerDisplay wrongGuesses={wrongGuesses} maxWrong={maxWrongGuesses} gameWon={gameWon} scale={flowerSize} flowerType={flowerType} />
         </motion.div>
       </div>
@@ -165,21 +165,21 @@ const HangmanGame = () => {
             
             {/* Wrong guesses counter */}
             <motion.div className="flex flex-col items-center gap-1" initial={{
-              opacity: 0
-            }} animate={{
-              opacity: 1
-            }}>
+            opacity: 0
+          }} animate={{
+            opacity: 1
+          }}>
               <span className="text-muted-foreground text-xs sm:text-sm">
                 {language === "sv" ? "Fel:" : "Wrong:"}
               </span>
               <div className="flex gap-1 flex-wrap justify-center">
                 {Array.from({
-                  length: maxWrongGuesses
-                }).map((_, i) => <motion.div key={i} className={`w-3 h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
-                  scale: [1, 1.5, 1]
-                } : {}} transition={{
-                  duration: 0.3
-                }} />)}
+                length: maxWrongGuesses
+              }).map((_, i) => <motion.div key={i} className={`w-3 h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
+                scale: [1, 1.5, 1]
+              } : {}} transition={{
+                duration: 0.3
+              }} />)}
               </div>
             </motion.div>
           </div>
