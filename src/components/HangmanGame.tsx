@@ -103,46 +103,48 @@ const HangmanGame = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleGuess, language]);
-  return <div className="min-h-screen flex flex-col items-center py-4 sm:py-8 px-2">
+  return <div className="min-h-screen flex flex-col items-center py-3 sm:py-6 md:py-8 px-2 sm:px-4">
       {/* Header */}
-      <motion.div className="text-center mb-4 sm:mb-6" initial={{
+      <motion.div className="text-center mb-2 sm:mb-4 md:mb-6" initial={{
       opacity: 0,
       y: -20
     }} animate={{
       opacity: 1,
       y: 0
     }}>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">🌸BLOMKAMPEN🌸</h1>
-        <p className="text-muted-foreground text-sm sm:text-base font-semibold text-center italic">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
+        <p className="text-muted-foreground text-xs sm:text-sm md:text-base font-semibold text-center italic">
           Gissa bokstäverna och rädda blomman!
         </p>
       </motion.div>
 
       {/* Action Buttons */}
-      <motion.div className="mb-2 flex gap-3" initial={{
+      <motion.div className="mb-2 flex flex-wrap justify-center gap-2 sm:gap-3" initial={{
       opacity: 0
     }} animate={{
       opacity: 1
     }} transition={{
       delay: 0.2
     }}>
-        <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-xl border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce">
-          <RotateCcw className="w-4 h-4 mr-2" />
+        <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-xl border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-xs sm:text-sm">
+          <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
           Nytt ord
         </Button>
         <DifficultySettings difficulty={difficulty} maxWrongGuesses={maxWrongGuesses} onDifficultyChange={handleDifficultyChange} onMaxWrongGuessesChange={handleMaxWrongChange} onSuperHardToggle={handleSuperHardToggle} isSuperHard={isSuperHard} showHint={showHint} onShowHintChange={setShowHint} hintDifficulty={hintDifficulty} onHintDifficultyChange={setHintDifficulty} />
         <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} flowerSize={flowerSize} onFlowerSizeChange={setFlowerSize} />
       </motion.div>
 
-      {/* Language selector + Hint + Flower */}
-      <div className="mb-4 flex items-center gap-4">
-        <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
-        {showHint && (() => {
-        const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
-        return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
-      })()}
-        {/* Flower Display - next to hints */}
-        <motion.div className="flex-shrink-0" initial={{
+      {/* Language selector + Hint + Flower - responsive grid */}
+      <div className="mb-2 sm:mb-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 w-full max-w-4xl justify-center">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
+          {showHint && (() => {
+          const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
+          return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
+        })()}
+        </div>
+        {/* Flower Display */}
+        <motion.div className="flex-shrink-0 scale-75 sm:scale-90 md:scale-100" initial={{
         opacity: 0,
         scale: 0.8
       }} animate={{
@@ -156,26 +158,26 @@ const HangmanGame = () => {
       </div>
 
       {/* Game Area */}
-      <div className="flex flex-col items-center gap-6 w-full max-w-4xl">
+      <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-full max-w-4xl">
         {/* Game Content */}
-        <div className="flex flex-col items-center justify-center gap-4 sm:gap-6 w-full">
+        <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full">
           {/* Word Display + Wrong guesses counter */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
             
             {/* Wrong guesses counter */}
-            <motion.div className="flex flex-col items-center gap-1" initial={{
+            <motion.div className="flex flex-col items-center gap-0.5 sm:gap-1" initial={{
             opacity: 0
           }} animate={{
             opacity: 1
           }}>
-              <span className="text-muted-foreground text-xs sm:text-sm">
+              <span className="text-muted-foreground text-[10px] sm:text-xs md:text-sm">
                 {language === "sv" ? "Fel:" : "Wrong:"}
               </span>
-              <div className="flex gap-1 flex-wrap justify-center">
+              <div className="flex gap-0.5 sm:gap-1 flex-wrap justify-center">
                 {Array.from({
                 length: maxWrongGuesses
-              }).map((_, i) => <motion.div key={i} className={`w-3 h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
+              }).map((_, i) => <motion.div key={i} className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full ${i < wrongGuesses ? "bg-destructive" : "bg-muted"}`} animate={i === wrongGuesses - 1 ? {
                 scale: [1, 1.5, 1]
               } : {}} transition={{
                 duration: 0.3
