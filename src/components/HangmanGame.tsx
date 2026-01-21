@@ -103,17 +103,17 @@ const HangmanGame = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleGuess, language]);
-  return <div className="min-h-screen flex flex-col items-center py-2 sm:py-4 md:py-8 px-2 sm:px-4">
-      {/* Header - compact on mobile */}
-      <motion.div className="text-center mb-1 sm:mb-3 md:mb-6" initial={{
+  return <div className="min-h-screen flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4">
+      {/* Header - compact on all screens */}
+      <motion.div className="text-center mb-1 sm:mb-2 md:mb-3" initial={{
       opacity: 0,
       y: -20
     }} animate={{
       opacity: 1,
       y: 0
     }}>
-        <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-0.5 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
-        <p className="text-muted-foreground text-[10px] sm:text-xs md:text-base font-semibold text-center italic">
+        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-0.5 sm:mb-1">🌸BLOMKAMPEN🌸</h1>
+        <p className="text-muted-foreground text-[10px] sm:text-xs md:text-sm font-semibold text-center italic">
           Gissa bokstäverna och rädda blomman!
         </p>
       </motion.div>
@@ -134,17 +134,17 @@ const HangmanGame = () => {
         <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} flowerSize={flowerSize} onFlowerSizeChange={setFlowerSize} />
       </motion.div>
 
-      {/* Language selector + Hint + Flower - compact layout on mobile */}
-      <div className="mb-1 sm:mb-3 flex flex-col sm:flex-row items-center gap-1 sm:gap-4 w-full max-w-4xl justify-center">
-        <div className="flex items-center gap-1.5 sm:gap-4 scale-90 sm:scale-100">
+      {/* Language selector + Hint + Flower - compact layout */}
+      <div className="mb-1 sm:mb-2 flex flex-col sm:flex-row items-center gap-1 sm:gap-3 w-full max-w-4xl justify-center">
+        <div className="flex items-center gap-1.5 sm:gap-3 scale-90 sm:scale-100">
           <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
           {showHint && (() => {
           const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display - much smaller on mobile */}
-        <motion.div className="flex-shrink-0 scale-[0.18] sm:scale-75 md:scale-100 -my-20 sm:-my-2 md:my-0" initial={{
+        {/* Flower Display - smaller on all screens */}
+        <motion.div className="flex-shrink-0 scale-[0.18] sm:scale-[0.55] md:scale-[0.7] -my-20 sm:-my-6 md:-my-4" initial={{
         opacity: 0,
         scale: 0.8
       }} animate={{
@@ -158,7 +158,7 @@ const HangmanGame = () => {
       </div>
 
       {/* Game Area */}
-      <div className="flex flex-col items-center gap-3 sm:gap-4 md:gap-6 w-full max-w-4xl">
+      <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
         {/* Game Content */}
         <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full">
           {/* Word Display + Wrong guesses counter */}
