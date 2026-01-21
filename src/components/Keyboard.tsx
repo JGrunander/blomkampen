@@ -63,8 +63,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       onClick={() => onGuess(letter)}
       disabled={disabled || guessedLetters.has(letter)}
       className={`
-        w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12
-        rounded-xl sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg lg:text-xl
+        w-7 h-7 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12
+        rounded-lg sm:rounded-2xl font-bold text-xs sm:text-base md:text-lg lg:text-xl
         transition-all duration-300 ease-out
         ${getButtonStyle(letter)}
         ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-105 active:scale-95"}
@@ -85,7 +85,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
 
   return (
     <motion.div 
-      className="flex flex-col gap-1.5 sm:gap-2 items-center px-1 sm:px-2 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-2xl sm:rounded-3xl backdrop-blur-sm w-full max-w-xs sm:max-w-md md:max-w-lg lg:max-w-xl"
+      className="flex flex-col gap-1 sm:gap-2 items-center px-1 sm:px-2 py-1.5 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-xl"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -93,20 +93,20 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       {/* Layout toggle button */}
       <motion.button
         onClick={toggleLayout}
-        className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1.5 sm:py-2 mb-1 sm:mb-2 text-xs sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+        className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 mb-0.5 sm:mb-2 text-[10px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
         {layout === "alphabetical" ? "ABCD  ➔  Tangentbord" : "Tangentbord  ➔  ABCD"}
       </motion.button>
 
-      <div className="flex gap-1 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
+      <div className="flex gap-0.5 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
         {row1.map((letter, index) => renderButton(letter, index))}
       </div>
-      <div className="flex gap-1 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
+      <div className="flex gap-0.5 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
         {row2.map((letter, index) => renderButton(letter, index + row1.length))}
       </div>
-      <div className="flex gap-1 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
+      <div className="flex gap-0.5 sm:gap-1.5 md:gap-2 justify-center flex-wrap">
         {row3.map((letter, index) => renderButton(letter, index + row1.length + row2.length))}
       </div>
     </motion.div>
