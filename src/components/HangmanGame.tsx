@@ -172,7 +172,7 @@ const HangmanGame = () => {
             
             {/* Wrong guesses counter */}
             <motion.div 
-              className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-3 sm:translate-y-5 -translate-x-2 sm:-translate-x-6" 
+              className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6" 
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
