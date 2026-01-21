@@ -37,7 +37,7 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
 
   return (
     <motion.div
-      className="bg-info/20 border-2 border-info rounded-xl p-2 sm:p-3 max-w-xs mx-2"
+      className="bg-info/20 border-2 border-info rounded-xl p-3 sm:p-4 max-w-sm mx-2"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
@@ -47,9 +47,9 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
           animate={{ rotate: [0, 15, -15, 0] }}
           transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
         >
-          <Lightbulb className="w-4 h-4 text-info-foreground" />
+          <Lightbulb className="w-5 h-5 text-info-foreground" />
         </motion.div>
-        <span className="text-xs font-semibold text-info-foreground">{category}</span>
+        <span className="text-sm font-semibold text-info-foreground">{category}</span>
         <Button
           variant="ghost"
           size="sm"
@@ -64,7 +64,7 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
           )}
         </Button>
       </div>
-      <p className="text-foreground font-medium text-xs sm:text-sm">{hint}</p>
+      <p className="text-foreground font-medium text-sm sm:text-base">{hint}</p>
     </motion.div>
   );
 };
