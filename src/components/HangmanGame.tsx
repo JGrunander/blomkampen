@@ -144,7 +144,7 @@ const HangmanGame = () => {
         })()}
         </div>
         {/* Flower Display - smaller on all screens */}
-        <motion.div className="flex-shrink-0 scale-[0.18] sm:scale-[0.55] md:scale-[0.7] -my-20 sm:-my-6 md:-my-4" initial={{
+        <motion.div className="flex-shrink-0 scale-[0.15] sm:scale-[0.4] md:scale-[0.5] -my-20 sm:-my-10 md:-my-8" initial={{
         opacity: 0,
         scale: 0.8
       }} animate={{
