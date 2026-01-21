@@ -143,16 +143,23 @@ const HangmanGame = () => {
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display - smaller on all screens */}
-        <motion.div 
-          className="flex-shrink-0 -my-28 sm:-my-16 md:-my-12"
-          style={{ transform: 'scale(0.15) translateY(-60px)' }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.1 }}
-        >
-          <FlowerDisplay wrongGuesses={wrongGuesses} maxWrong={maxWrongGuesses} gameWon={gameWon} scale={flowerSize} flowerType={flowerType} />
-        </motion.div>
+        {/* Flower Display - scaled via inner wrapper to avoid transform conflicts */}
+        <div className="flex-shrink-0 -my-16 sm:-my-12 md:-my-10 -translate-y-4 sm:-translate-y-6 md:-translate-y-8">
+          <motion.div
+            style={{ transform: "scale(0.45)", transformOrigin: "center" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.1 }}
+          >
+            <FlowerDisplay
+              wrongGuesses={wrongGuesses}
+              maxWrong={maxWrongGuesses}
+              gameWon={gameWon}
+              scale={flowerSize}
+              flowerType={flowerType}
+            />
+          </motion.div>
+        </div>
       </div>
 
       {/* Game Area */}
