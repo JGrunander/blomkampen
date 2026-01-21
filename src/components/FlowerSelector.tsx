@@ -46,7 +46,7 @@ const FlowerSelector = ({
           {currentFlower.emoji} Blomma
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-56 p-4 rounded-2xl" align="center">
+      <PopoverContent className="w-56 p-4 rounded-2xl z-[100] bg-background border shadow-lg" align="center" sideOffset={8}>
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
