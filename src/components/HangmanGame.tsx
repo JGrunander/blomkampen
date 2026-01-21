@@ -14,7 +14,6 @@ import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 const DEFAULT_MAX_WRONG = 6;
-const DEFAULT_FLOWER_SIZE = 1;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
@@ -30,7 +29,6 @@ const HangmanGame = () => {
   const [wrongGuesses, setWrongGuesses] = useState(0);
 
   // Settings state - applied immediately
-  const [flowerSize, setFlowerSize] = useState(DEFAULT_FLOWER_SIZE);
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [showHint, setShowHint] = useState(true);
@@ -131,7 +129,7 @@ const HangmanGame = () => {
           Nytt ord
         </Button>
         <DifficultySettings difficulty={difficulty} maxWrongGuesses={maxWrongGuesses} onDifficultyChange={handleDifficultyChange} onMaxWrongGuessesChange={handleMaxWrongChange} onSuperHardToggle={handleSuperHardToggle} isSuperHard={isSuperHard} showHint={showHint} onShowHintChange={setShowHint} hintDifficulty={hintDifficulty} onHintDifficultyChange={setHintDifficulty} />
-        <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} flowerSize={flowerSize} onFlowerSizeChange={setFlowerSize} />
+        <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
       </motion.div>
 
       {/* Language selector + Hint + Flower - compact layout */}
@@ -143,10 +141,11 @@ const HangmanGame = () => {
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display - scaled via inner wrapper to avoid transform conflicts */}
-        <div className="flex-shrink-0 -my-16 sm:-my-12 md:-my-10 -translate-y-4 sm:-translate-y-6 md:-translate-y-8">
+        {/* Flower Display - responsive fixed scale */}
+        <div className="flex-shrink-0 -my-16 sm:-my-10 md:-my-8 -translate-y-4 sm:-translate-y-4 md:-translate-y-6">
           <motion.div
-            style={{ transform: "scale(0.45)", transformOrigin: "center" }}
+            className="scale-[0.35] sm:scale-[0.45] md:scale-[0.55]"
+            style={{ transformOrigin: "center" }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.1 }}
@@ -155,7 +154,7 @@ const HangmanGame = () => {
               wrongGuesses={wrongGuesses}
               maxWrong={maxWrongGuesses}
               gameWon={gameWon}
-              scale={flowerSize}
+              scale={1}
               flowerType={flowerType}
             />
           </motion.div>
