@@ -98,7 +98,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
-        {layout === "alphabetical" ? "ABC → QWERTY" : "QWERTY → ABC"}
+        {layout === "alphabetical" ? "ABC → Tangentbord" : "Tangentbord → ABC"}
         <KeyboardIcon className="w-4 h-4" />
       </motion.button>
 
