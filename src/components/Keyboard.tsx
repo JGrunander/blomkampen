@@ -94,11 +94,11 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       {/* Layout toggle button */}
       <motion.button
         onClick={toggleLayout}
-        className="flex items-center gap-1.5 px-3 py-1 mb-1 text-xs font-medium text-muted-foreground hover:text-foreground bg-white/50 hover:bg-white/80 rounded-full border border-primary/20 transition-all"
+        className="flex items-center gap-2 px-4 py-2 mb-2 text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
-        <KeyboardIcon className="w-3.5 h-3.5" />
+        <KeyboardIcon className="w-4 h-4" />
         {layout === "alphabetical" ? "ABC → QWERTY" : "QWERTY → ABC"}
       </motion.button>
 
