@@ -10,15 +10,18 @@ interface KeyboardProps {
 }
 
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
-  // Alphabet split into 2 rows - Swedish includes Å, Ä, Ö
-  const swedishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O"];
-  const swedishRow2 = ["P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+  // Alphabet split into 3 rows - Swedish includes Å, Ä, Ö
+  const swedishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+  const swedishRow2 = ["K", "L", "M", "N", "O", "P", "Q", "R", "S", "T"];
+  const swedishRow3 = ["U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
   
-  const englishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M"];
-  const englishRow2 = ["N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"];
+  const englishRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+  const englishRow2 = ["J", "K", "L", "M", "N", "O", "P", "Q", "R"];
+  const englishRow3 = ["S", "T", "U", "V", "W", "X", "Y", "Z"];
   
   const row1 = language === "sv" ? swedishRow1 : englishRow1;
   const row2 = language === "sv" ? swedishRow2 : englishRow2;
+  const row3 = language === "sv" ? swedishRow3 : englishRow3;
 
   const getButtonStyle = (letter: string) => {
     if (!guessedLetters.has(letter)) {
@@ -64,6 +67,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       </div>
       <div className="flex gap-2 justify-center">
         {row2.map((letter, index) => renderButton(letter, index + row1.length))}
+      </div>
+      <div className="flex gap-2 justify-center">
+        {row3.map((letter, index) => renderButton(letter, index + row1.length + row2.length))}
       </div>
     </motion.div>
   );
