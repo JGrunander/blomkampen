@@ -112,7 +112,7 @@ const HangmanGame = () => {
       opacity: 1,
       y: 0
     }}>
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">🌸BLOMKAMPEN</h1>
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-foreground mb-2">🌸BLOMKAMPEN🌸</h1>
         <p className="text-muted-foreground text-sm sm:text-base font-semibold text-center w-full italic ml-8">
           Gissa bokstäverna och rädda blomman!
         </p>
