@@ -166,7 +166,7 @@ const HangmanGame = () => {
             <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
             
             {/* Wrong guesses counter */}
-            <motion.div className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-2 sm:translate-y-3 -translate-x-2 sm:-translate-x-4" initial={{
+            <motion.div className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-4 sm:translate-y-6 -translate-x-4 sm:-translate-x-8" initial={{
             opacity: 0
           }} animate={{
             opacity: 1
