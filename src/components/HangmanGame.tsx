@@ -176,7 +176,7 @@ const HangmanGame = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <span className="text-[#dc2626] text-[10px] sm:text-xs md:text-sm font-bold">
+              <span className="text-[#dc2626] text-[10px] sm:text-xs md:text-sm font-medium">
                 {language === "sv" ? "FEL:" : "WRONG:"}
               </span>
               <div className="flex flex-col gap-0.5 sm:gap-1 items-center">
