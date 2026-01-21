@@ -98,8 +98,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
-        <KeyboardIcon className="w-4 h-4" />
         {layout === "alphabetical" ? "ABC → QWERTY" : "QWERTY → ABC"}
+        <KeyboardIcon className="w-4 h-4" />
       </motion.button>
 
       <div className="flex gap-2 justify-center">
