@@ -103,30 +103,30 @@ const HangmanGame = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleGuess, language]);
-  return <div className="min-h-screen flex flex-col items-center py-3 sm:py-6 md:py-8 px-2 sm:px-4">
-      {/* Header */}
-      <motion.div className="text-center mb-2 sm:mb-4 md:mb-6" initial={{
+  return <div className="min-h-screen flex flex-col items-center py-2 sm:py-4 md:py-8 px-2 sm:px-4">
+      {/* Header - compact on mobile */}
+      <motion.div className="text-center mb-1 sm:mb-3 md:mb-6" initial={{
       opacity: 0,
       y: -20
     }} animate={{
       opacity: 1,
       y: 0
     }}>
-        <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
-        <p className="text-muted-foreground text-xs sm:text-sm md:text-base font-semibold text-center italic">
+        <h1 className="text-xl sm:text-2xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-0.5 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
+        <p className="text-muted-foreground text-[10px] sm:text-xs md:text-base font-semibold text-center italic">
           Gissa bokstäverna och rädda blomman!
         </p>
       </motion.div>
 
-      {/* Action Buttons */}
-      <motion.div className="mb-2 flex flex-wrap justify-center gap-2 sm:gap-3" initial={{
+      {/* Action Buttons - smaller on mobile */}
+      <motion.div className="mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
       opacity: 0
     }} animate={{
       opacity: 1
     }} transition={{
       delay: 0.2
     }}>
-        <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-xl border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-xs sm:text-sm">
+        <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-xl border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-7 sm:h-9 px-2 sm:px-3">
           <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
           Nytt ord
         </Button>
@@ -134,17 +134,17 @@ const HangmanGame = () => {
         <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} flowerSize={flowerSize} onFlowerSizeChange={setFlowerSize} />
       </motion.div>
 
-      {/* Language selector + Hint + Flower - responsive grid */}
-      <div className="mb-2 sm:mb-4 flex flex-col sm:flex-row items-center gap-2 sm:gap-4 w-full max-w-4xl justify-center">
-        <div className="flex items-center gap-2 sm:gap-4">
+      {/* Language selector + Hint + Flower - compact layout on mobile */}
+      <div className="mb-1 sm:mb-3 flex flex-col sm:flex-row items-center gap-1 sm:gap-4 w-full max-w-4xl justify-center">
+        <div className="flex items-center gap-1.5 sm:gap-4 scale-90 sm:scale-100">
           <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
           {showHint && (() => {
           const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display */}
-        <motion.div className="flex-shrink-0 scale-75 sm:scale-90 md:scale-100" initial={{
+        {/* Flower Display - smaller on mobile */}
+        <motion.div className="flex-shrink-0 scale-[0.6] sm:scale-90 md:scale-100 -my-4 sm:my-0" initial={{
         opacity: 0,
         scale: 0.8
       }} animate={{
