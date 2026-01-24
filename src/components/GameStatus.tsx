@@ -22,8 +22,12 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(word);
       utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
-      utterance.rate = 0.8;
-      utterance.pitch = 1.1;
+      
+      // Add natural variation to sound less mechanical
+      utterance.rate = 0.7 + Math.random() * 0.15; // 0.7-0.85
+      utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
+      utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
+      
       window.speechSynthesis.speak(utterance);
     }
   }, [word, language]);

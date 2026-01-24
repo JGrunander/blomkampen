@@ -24,8 +24,11 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
 
       const utterance = new SpeechSynthesisUtterance(hint);
       utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
-      utterance.rate = 0.85; // Slightly slower for children
-      utterance.pitch = 1.1; // Slightly higher pitch, friendlier
+      
+      // Add natural variation to sound less mechanical
+      utterance.rate = 0.75 + Math.random() * 0.15; // 0.75-0.90
+      utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
+      utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
       
       utterance.onend = () => setIsSpeaking(false);
       utterance.onerror = () => setIsSpeaking(false);
