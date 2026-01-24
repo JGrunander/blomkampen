@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { englishWords } from "@/data/englishWords";
 import { serbianWords } from "@/data/serbianWords";
 import { swedishWords, type WordData } from "@/data/swedishWords";
+import { getVagueHint, getVagueCategory } from "@/utils/hintTransformer";
 
 import { toast } from "sonner";
 import { ArrowLeft, Copy, Download, Share2 } from "lucide-react";
@@ -184,6 +185,7 @@ const Docs = () => {
                             <tr>
                               <th className="px-3 py-2 text-left font-semibold">Word</th>
                               <th className="px-3 py-2 text-left font-semibold">Hint</th>
+                              <th className="px-3 py-2 text-left font-semibold text-info-foreground">Vague hint</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-border">
@@ -191,6 +193,7 @@ const Docs = () => {
                               <tr key={`${row.word}-${row.hint}`} className="bg-card">
                                 <td className="px-3 py-2 font-semibold">{row.word}</td>
                                 <td className="px-3 py-2 text-muted-foreground">{row.hint}</td>
+                                <td className="px-3 py-2 text-info-foreground italic">{getVagueHint(row.hint, row.category, row.word, l)}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -208,6 +211,7 @@ const Docs = () => {
                             <tr>
                               <th className="px-3 py-2 text-left font-semibold">Word</th>
                               <th className="px-3 py-2 text-left font-semibold">Hint</th>
+                              <th className="px-3 py-2 text-left font-semibold text-info-foreground">Vague hint</th>
                             </tr>
                           </thead>
                           <tbody className="divide-y divide-border">
@@ -215,6 +219,7 @@ const Docs = () => {
                               <tr key={`${row.word}-${row.hint}`} className="bg-card">
                                 <td className="px-3 py-2 font-semibold">{row.word}</td>
                                 <td className="px-3 py-2 text-muted-foreground">{row.hint}</td>
+                                <td className="px-3 py-2 text-info-foreground italic">{getVagueHint(row.hint, row.category, row.word, l)}</td>
                               </tr>
                             ))}
                           </tbody>
