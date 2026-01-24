@@ -26,6 +26,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
   const englishAlphaRow3 = ["O", "P", "Q", "R", "S", "T"];
   const englishAlphaRow4 = ["U", "V", "W", "X", "Y", "Z"];
 
+  // Serbian Cyrillic alphabetical layout - 4 rows
+  const serbianAlphaRow1 = ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж"];
+  const serbianAlphaRow2 = ["З", "И", "Ј", "К", "Л", "Љ", "М", "Н"];
+  const serbianAlphaRow3 = ["Њ", "О", "П", "Р", "С", "Т", "Ћ", "У"];
+  const serbianAlphaRow4 = ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"];
+
   // QWERTY layout - 3 rows
   const swedishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"];
   const swedishQwertyRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"];
@@ -35,8 +41,19 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
   const englishQwertyRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
   const englishQwertyRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
 
+  // Serbian QWERTY-style layout (standard Serbian keyboard layout)
+  const serbianQwertyRow1 = ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"];
+  const serbianQwertyRow2 = ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"];
+  const serbianQwertyRow3 = ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"];
+
   // Select rows based on language and layout
   const getRows = () => {
+    if (language === "sr") {
+      if (layout === "qwerty") {
+        return [serbianQwertyRow1, serbianQwertyRow2, serbianQwertyRow3];
+      }
+      return [serbianAlphaRow1, serbianAlphaRow2, serbianAlphaRow3, serbianAlphaRow4];
+    }
     if (layout === "qwerty") {
       return language === "sv" 
         ? [swedishQwertyRow1, swedishQwertyRow2, swedishQwertyRow3]
@@ -85,6 +102,13 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     setLayout(prev => prev === "alphabetical" ? "qwerty" : "alphabetical");
   };
 
+  const getToggleText = () => {
+    if (language === "sr") {
+      return layout === "alphabetical" ? "АБВГ  ➔  Тастатура" : "Тастатура  ➔  АБВГ";
+    }
+    return layout === "alphabetical" ? "ABCD  ➔  Tangentbord" : "Tangentbord  ➔  ABCD";
+  };
+
   // Calculate cumulative index for animation
   let cumulativeIndex = 0;
 
@@ -102,7 +126,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
       >
-        {layout === "alphabetical" ? "ABCD  ➔  Tangentbord" : "Tangentbord  ➔  ABCD"}
+        {getToggleText()}
       </motion.button>
 
       {rows.map((row, rowIndex) => {

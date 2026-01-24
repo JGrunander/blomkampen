@@ -6,7 +6,7 @@ import { Button } from "./ui/button";
 interface HintCardProps {
   hint: string;
   category: string;
-  language?: "sv" | "en";
+  language?: "sv" | "en" | "sr";
 }
 
 const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
@@ -23,7 +23,7 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
       }
 
       const utterance = new SpeechSynthesisUtterance(hint);
-      utterance.lang = language === "sv" ? "sv-SE" : "en-US";
+      utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
       utterance.rate = 0.85; // Slightly slower for children
       utterance.pitch = 1.1; // Slightly higher pitch, friendlier
       
@@ -34,6 +34,12 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
       window.speechSynthesis.speak(utterance);
     }
   }, [hint, language, isSpeaking]);
+
+  const getReadHintLabel = () => {
+    if (language === "sv") return "Läs upp ledtråden";
+    if (language === "en") return "Read hint aloud";
+    return "Прочитај наговештај";
+  };
 
   return (
     <motion.div
@@ -55,7 +61,7 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
           size="sm"
           onClick={speakHint}
           className="ml-auto h-6 w-6 p-0 rounded-full hover:bg-info/30"
-          title={language === "sv" ? "Läs upp ledtråden" : "Read hint aloud"}
+          title={getReadHintLabel()}
         >
           {isSpeaking ? (
             <VolumeX className="w-3 h-3 text-info-foreground" />

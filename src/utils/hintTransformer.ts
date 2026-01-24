@@ -439,14 +439,18 @@ const categoryHintTemplates: Record<string, { sv: string[]; en: string[] }> = {
  */
 export const getVagueCategory = (
   category: string,
-  language: "sv" | "en"
+  language: "sv" | "en" | "sr"
 ): string => {
   const vague = vagueCategories[category];
   if (vague) {
-    return vague[language];
+    // Serbian uses English fallback for vague categories
+    const lang = language === "sr" ? "en" : language;
+    return vague[lang];
   }
   // Default fallback
-  return language === "sv" ? "🔍 Gissa!" : "🔍 Guess!";
+  if (language === "sv") return "🔍 Gissa!";
+  if (language === "en") return "🔍 Guess!";
+  return "🔍 Погоди!";
 };
 
 /**
@@ -455,7 +459,7 @@ export const getVagueCategory = (
  */
 const extractPartialClue = (
   word: string,
-  language: "sv" | "en"
+  language: "sv" | "en" | "sr"
 ): string | null => {
   // 25% chance to show a letter hint
   const hash = word.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
@@ -482,9 +486,14 @@ const extractPartialClue = (
     letterPosition = possiblePositions[hash % possiblePositions.length];
   }
   
-  const letterHint = language === "sv"
-    ? `Bokstav ${letterPosition + 1} är "${word[letterPosition].toUpperCase()}"`
-    : `Letter ${letterPosition + 1} is "${word[letterPosition].toUpperCase()}"`;
+  let letterHint: string;
+  if (language === "sv") {
+    letterHint = `Bokstav ${letterPosition + 1} är "${word[letterPosition].toUpperCase()}"`;
+  } else if (language === "en") {
+    letterHint = `Letter ${letterPosition + 1} is "${word[letterPosition].toUpperCase()}"`;
+  } else {
+    letterHint = `Слово ${letterPosition + 1} је "${word[letterPosition].toUpperCase()}"`;
+  }
   
   return letterHint;
 };
@@ -497,7 +506,7 @@ export const getVagueHint = (
   originalHint: string,
   category: string,
   word: string,
-  language: "sv" | "en"
+  language: "sv" | "en" | "sr"
 ): string => {
   // Get category-specific templates
   const templates = categoryHintTemplates[category];
@@ -505,10 +514,13 @@ export const getVagueHint = (
   // Get optional letter clue (25% chance)
   const letterClue = extractPartialClue(word, language);
   
+  // Serbian uses English templates as fallback
+  const templateLang = language === "sr" ? "en" : language;
+  
   if (templates) {
     // Use a hash to consistently pick the same template for the same word
     const hash = word.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-    const templateList = templates[language];
+    const templateList = templates[templateLang];
     const template = templateList[hash % templateList.length];
     
     // Combine category hint with letter clue if available
@@ -516,7 +528,10 @@ export const getVagueHint = (
   }
   
   // Fallback
-  return letterClue || (language === "sv" ? "Gissa ordet!" : "Guess the word!");
+  if (letterClue) return letterClue;
+  if (language === "sv") return "Gissa ordet!";
+  if (language === "en") return "Guess the word!";
+  return "Погоди реч!";
 };
 
 /**
@@ -527,7 +542,7 @@ export const transformHintData = (
   category: string,
   word: string,
   hintDifficulty: HintDifficulty,
-  language: "sv" | "en"
+  language: "sv" | "en" | "sr"
 ): { hint: string; category: string } => {
   if (hintDifficulty === "easy") {
     // Easy mode: show original detailed hints and categories
