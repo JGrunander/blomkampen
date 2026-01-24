@@ -59,19 +59,29 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
           <Lightbulb className="w-5 h-5 text-info-foreground" />
         </motion.div>
         <span className="text-sm font-semibold text-info-foreground">{category}</span>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={speakHint}
-          className="ml-auto h-6 w-6 p-0 rounded-full hover:bg-info/30"
-          title={getReadHintLabel()}
+        <motion.div
+          className="ml-auto"
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.95 }}
         >
-          {isSpeaking ? (
-            <VolumeX className="w-3 h-3 text-info-foreground" />
-          ) : (
-            <Volume2 className="w-3 h-3 text-info-foreground" />
-          )}
-        </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={speakHint}
+            className={`h-9 w-9 p-0 rounded-full border-2 transition-all duration-200 ${
+              isSpeaking 
+                ? "bg-info border-info-foreground text-info-foreground animate-pulse" 
+                : "bg-info/40 border-info-foreground/50 text-info-foreground hover:bg-info/60 hover:border-info-foreground"
+            }`}
+            title={getReadHintLabel()}
+          >
+            {isSpeaking ? (
+              <VolumeX className="w-5 h-5" />
+            ) : (
+              <Volume2 className="w-5 h-5" />
+            )}
+          </Button>
+        </motion.div>
       </div>
       <p className="text-foreground font-medium text-base sm:text-lg">{hint}</p>
     </motion.div>
