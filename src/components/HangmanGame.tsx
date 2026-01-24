@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import { motion } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
+import { getRandomSerbianWord } from "@/data/serbianWords";
 import FlowerDisplay, { FlowerType } from "./FlowerDisplay";
 import FlowerSelector from "./FlowerSelector";
 import WordDisplay from "./WordDisplay";
@@ -19,8 +20,17 @@ const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
 const getWord = (language: Language, difficulty: Difficulty): WordData => {
-  return language === "sv" ? getRandomWord(difficulty) : getRandomEnglishWord(difficulty);
+  if (language === "sv") return getRandomWord(difficulty);
+  if (language === "en") return getRandomEnglishWord(difficulty);
+  return getRandomSerbianWord(difficulty);
 };
+
+const getValidLetters = (language: Language): string => {
+  if (language === "sv") return "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
+  if (language === "en") return "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  return "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ";
+};
+
 const HangmanGame = () => {
   const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
@@ -93,7 +103,7 @@ const HangmanGame = () => {
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toUpperCase();
-      const validLetters = language === "sv" ? "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ" : "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const validLetters = getValidLetters(language);
       if (validLetters.includes(key)) {
         handleGuess(key);
       }
@@ -176,7 +186,7 @@ const HangmanGame = () => {
               animate={{ opacity: 1 }}
             >
               <span className="text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-red-500 via-rose-400 to-pink-500 bg-clip-text text-transparent drop-shadow-sm">
-                {language === "sv" ? "FEL:" : "WRONG:"}
+                {language === "sv" ? "FEL:" : language === "en" ? "WRONG:" : "ГРЕШКЕ:"}
               </span>
               <div className="flex flex-col gap-0.5 sm:gap-1 items-center">
                 {/* First row - first 3 dots */}

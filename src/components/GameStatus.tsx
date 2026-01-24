@@ -10,7 +10,7 @@ interface GameStatusProps {
   gameLost: boolean;
   word: string;
   onNewGame: () => void;
-  language?: "sv" | "en";
+  language?: "sv" | "en" | "sr";
 }
 
 const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: GameStatusProps) => {
@@ -21,7 +21,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = language === "sv" ? "sv-SE" : "en-US";
+      utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
       utterance.rate = 0.8;
       utterance.pitch = 1.1;
       window.speechSynthesis.speak(utterance);
@@ -65,20 +65,29 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
       "⭐ Fantastiskt jobbat!",
       "🌟 Du är en stjärna!",
       "🏆 Bra gissat!",
-    ] : [
+    ] : language === "en" ? [
       "🎉 Hooray! You won!",
       "⭐ Fantastic job!",
       "🌟 You're a star!",
       "🏆 Great guessing!",
+    ] : [
+      "🎉 Ура! Победио си!",
+      "⭐ Фантастично!",
+      "🌟 Ти си звезда!",
+      "🏆 Одлично погађање!",
     ],
     lost: language === "sv" ? [
       "😊 Nästan rätt!",
       "💪 Försök igen!",
       "🌈 Du klarar det nästa gång!",
-    ] : [
+    ] : language === "en" ? [
       "😊 Almost there!",
       "💪 Try again!",
       "🌈 You'll get it next time!",
+    ] : [
+      "😊 Скоро си успео!",
+      "💪 Покушај поново!",
+      "🌈 Успећеш следећи пут!",
     ],
   };
 
@@ -87,6 +96,25 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
       return messages.won[Math.floor(Math.random() * messages.won.length)];
     }
     return messages.lost[Math.floor(Math.random() * messages.lost.length)];
+  };
+
+  const getWordLabel = () => {
+    if (gameLost) {
+      return language === "sv" ? "Ordet var: " : language === "en" ? "The word was: " : "Реч је била: ";
+    }
+    return language === "sv" ? "Du gissade: " : language === "en" ? "You guessed: " : "Погодио си: ";
+  };
+
+  const getPlayAgainText = () => {
+    if (language === "sv") return "🎮 Spela igen!";
+    if (language === "en") return "🎮 Play again!";
+    return "🎮 Играј поново!";
+  };
+
+  const getReadWordLabel = () => {
+    if (language === "sv") return "Läs upp ordet";
+    if (language === "en") return "Read the word";
+    return "Прочитај реч";
   };
 
   return (
@@ -128,9 +156,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
             
             <div className="flex items-center justify-center gap-2 mb-4">
               <p className="text-muted-foreground">
-                {gameLost 
-                  ? (language === "sv" ? "Ordet var: " : "The word was: ")
-                  : (language === "sv" ? "Du gissade: " : "You guessed: ")}
+                {getWordLabel()}
                 <span className="font-bold text-primary">{word}</span>
               </p>
               <Button
@@ -138,7 +164,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
                 size="icon"
                 onClick={speakWord}
                 className="h-8 w-8 rounded-full hover:bg-primary/10"
-                aria-label={language === "sv" ? "Läs upp ordet" : "Read the word"}
+                aria-label={getReadWordLabel()}
               >
                 <Volume2 className="h-5 w-5 text-primary" />
               </Button>
@@ -148,7 +174,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
               size="lg"
               className="mt-4 text-lg px-8 py-6 rounded-2xl font-bold btn-bounce bg-primary hover:bg-primary/90 text-primary-foreground shadow-button"
             >
-              {language === "sv" ? "🎮 Spela igen!" : "🎮 Play again!"}
+              {getPlayAgainText()}
             </Button>
           </motion.div>
         </motion.div>
