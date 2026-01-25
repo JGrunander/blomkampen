@@ -82,8 +82,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       onClick={() => onGuess(letter)}
       disabled={disabled || guessedLetters.has(letter)}
       className={`
-        w-8 h-8 sm:w-10 sm:h-10 md:w-11 md:h-11 lg:w-12 lg:h-12
-        rounded-lg sm:rounded-2xl font-bold text-sm sm:text-base md:text-lg lg:text-xl
+        w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14
+        rounded-xl sm:rounded-2xl font-bold text-base sm:text-lg md:text-xl lg:text-2xl
         transition-all duration-300 ease-out
         ${getButtonStyle(letter)}
         ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-105 active:scale-95"}
@@ -114,7 +114,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
 
   return (
     <motion.div 
-      className="flex flex-col gap-1 sm:gap-1.5 items-center px-1 sm:px-2 py-1.5 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-xl"
+      className="flex flex-col gap-1.5 sm:gap-2 items-center px-2 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full max-w-[380px] sm:max-w-md md:max-w-lg lg:max-w-xl"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
@@ -133,7 +133,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         const startIndex = cumulativeIndex;
         cumulativeIndex += row.length;
         return (
-          <div key={rowIndex} className="flex gap-1 sm:gap-1.5 md:gap-2 justify-center">
+          <div key={rowIndex} className="flex gap-1.5 sm:gap-2 md:gap-2.5 justify-center">
             {row.map((letter, index) => renderButton(letter, startIndex + index))}
           </div>
         );
