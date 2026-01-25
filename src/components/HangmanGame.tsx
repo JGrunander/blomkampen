@@ -146,11 +146,11 @@ const HangmanGame = () => {
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
           {/* Nytt ord button next to hint */}
-          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-9 sm:h-11 px-3 sm:px-4 gap-2">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
-              <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
+          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-amber-300/60 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 hover:border-amber-400 shadow-sm hover:shadow-md btn-bounce text-[10px] sm:text-sm h-9 sm:h-11 px-2.5 sm:px-4 gap-1.5 sm:gap-2 transition-all duration-200">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+              <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white drop-shadow-sm" />
             </div>
-            <span className="font-semibold">Nytt ord</span>
+            <span className="font-bold text-amber-700">Nytt ord</span>
           </Button>
         </div>
         {/* Flower Display with selector beside it */}
