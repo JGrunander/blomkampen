@@ -150,8 +150,8 @@ const HangmanGame = () => {
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display with selector - responsive fixed scale */}
-        <div className="flex flex-col items-center gap-1 sm:gap-2 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
+        {/* Flower Display with selector beside it */}
+        <div className="flex items-center gap-2 sm:gap-3 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
           <div className="flex-shrink-0 pointer-events-none">
             <motion.div
               className="scale-[0.45] sm:scale-[0.55] md:scale-[0.65]"
@@ -169,7 +169,7 @@ const HangmanGame = () => {
               />
             </motion.div>
           </div>
-          {/* Flower selector directly under the flower */}
+          {/* Flower selector beside the flower */}
           <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
         </div>
       </div>
