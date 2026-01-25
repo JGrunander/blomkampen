@@ -77,14 +77,14 @@ const DifficultySettings = ({
   };
   return <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm" className={`rounded-xl border-2 btn-bounce h-auto py-2 px-3 ${maxWrongGuesses <= 2 ? "border-destructive/50 hover:border-destructive hover:bg-destructive/10" : "border-warning/50 hover:border-warning hover:bg-warning/10"}`}>
-          <div className="flex flex-col items-start gap-0.5">
-            <div className="flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4" />
-              <span className="font-semibold text-xs">Ändra svårighetsgrad</span>
-            </div>
-            <span className="text-[10px] text-muted-foreground leading-tight">
-              {wordEmoji} {actualWordLevel} • {maxWrongGuesses} felgissningar
+        <Button variant="outline" size="sm" className={`rounded-full border-2 btn-bounce h-8 sm:h-10 px-3 sm:px-4 gap-2 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}>
+          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-warning/20 flex items-center justify-center flex-shrink-0">
+            <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-warning" />
+          </div>
+          <div className="flex flex-col items-start gap-0">
+            <span className="font-semibold text-[10px] sm:text-xs leading-tight">Inställningar</span>
+            <span className="text-[9px] sm:text-[10px] text-muted-foreground leading-tight">
+              {wordEmoji} {actualWordLevel}
             </span>
           </div>
         </Button>
