@@ -140,13 +140,13 @@ const HangmanGame = () => {
 
       {/* Hint + Flower with selector - compact layout */}
       <div className="mb-1 sm:mb-2 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 w-full max-w-4xl justify-center">
-        <div className="flex items-center gap-2 sm:gap-3 scale-90 sm:scale-100 translate-x-8 sm:translate-x-14">
-        {showHint && (() => {
-          const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
-          return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
-        })()}
-          {/* Nytt ord button next to hint */}
-          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-amber-300/60 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 hover:border-amber-400 shadow-sm hover:shadow-md btn-bounce text-[10px] sm:text-sm h-9 sm:h-11 px-2.5 sm:px-4 gap-1.5 sm:gap-2 transition-all duration-200">
+        <div className="flex flex-col items-center gap-2 sm:gap-3 scale-90 sm:scale-100 translate-x-8 sm:translate-x-14">
+          {showHint && (() => {
+            const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
+            return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
+          })()}
+          {/* Nytt ord button under hint */}
+          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-amber-300/60 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 hover:border-amber-400 shadow-sm hover:shadow-md btn-bounce text-[10px] sm:text-sm h-9 sm:h-11 px-3 sm:px-4 gap-1.5 sm:gap-2 transition-all duration-200">
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-inner">
               <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white drop-shadow-sm" />
             </div>
