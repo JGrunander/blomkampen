@@ -1,15 +1,16 @@
 import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Lightbulb, Volume2, VolumeX } from "lucide-react";
+import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface HintCardProps {
   hint: string;
   category: string;
   language?: "sv" | "en" | "sr";
+  onNewGame?: () => void;
 }
 
-const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
+const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const speakHint = useCallback(() => {
@@ -42,6 +43,12 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
     if (language === "sv") return "Läs upp ledtråden";
     if (language === "en") return "Read hint aloud";
     return "Прочитај наговештај";
+  };
+
+  const getNewWordLabel = () => {
+    if (language === "sv") return "Nytt ord";
+    if (language === "en") return "New word";
+    return "Нова реч";
   };
 
   return (
@@ -86,6 +93,27 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
         </motion.div>
       </div>
       <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
+      
+      {/* Nytt ord button integrated into card */}
+      {onNewGame && (
+        <motion.div 
+          className="mt-3 pt-2.5 border-t border-info/30"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onNewGame}
+            className="w-full h-9 sm:h-10 rounded-xl bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-2 transition-all duration-200"
+          >
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+              <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+            </div>
+            <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
+          </Button>
+        </motion.div>
+      )}
     </motion.div>
   );
 };
