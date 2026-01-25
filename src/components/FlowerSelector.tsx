@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
@@ -36,7 +36,7 @@ const FlowerSelector = ({
 
   return (
     <motion.div 
-      className="flex items-center gap-1 sm:gap-2 bg-muted/50 rounded-xl p-1 sm:p-1.5 border border-accent/30 pointer-events-auto"
+      className="flex flex-col items-center gap-1 bg-muted/50 rounded-xl p-1.5 border border-accent/30 pointer-events-auto"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
     >
@@ -46,14 +46,11 @@ const FlowerSelector = ({
         onClick={goToPrev}
         className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg hover:bg-accent/20"
       >
-        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+        <ChevronUp className="w-4 h-4 sm:w-5 sm:h-5" />
       </Button>
       
-      <div className="flex items-center gap-1 min-w-[70px] sm:min-w-[90px] justify-center">
-        <span className="text-xl sm:text-2xl">{currentFlower.emoji}</span>
-        <span className="text-[10px] sm:text-xs font-semibold text-foreground hidden sm:inline">
-          {currentFlower.name}
-        </span>
+      <div className="flex flex-col items-center justify-center py-1">
+        <span className="text-2xl sm:text-3xl">{currentFlower.emoji}</span>
       </div>
       
       <Button
@@ -62,7 +59,7 @@ const FlowerSelector = ({
         onClick={goToNext}
         className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg hover:bg-accent/20"
       >
-        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+        <ChevronDown className="w-4 h-4 sm:w-5 sm:h-5" />
       </Button>
     </motion.div>
   );
