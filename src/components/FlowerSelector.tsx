@@ -36,7 +36,7 @@ const FlowerSelector = ({
 
   return (
     <motion.div 
-      className="flex flex-col items-center gap-0 bg-muted/30 rounded-xl p-1 border border-accent/20 pointer-events-auto shadow-sm -ml-2 sm:-ml-3"
+      className="flex flex-col items-center gap-0 bg-muted/30 rounded-lg p-0.5 border border-accent/20 pointer-events-auto shadow-sm -ml-1 sm:-ml-2"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
     >
@@ -44,22 +44,22 @@ const FlowerSelector = ({
         variant="ghost"
         size="icon"
         onClick={goToPrev}
-        className="h-6 w-6 sm:h-7 sm:w-7 rounded-full hover:bg-accent/30 transition-colors"
+        className="h-5 w-5 sm:h-6 sm:w-6 rounded-full hover:bg-accent/30 transition-colors"
       >
-        <ChevronUp className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
+        <ChevronUp className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-muted-foreground" />
       </Button>
       
-      <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-accent/15 flex items-center justify-center">
-        <span className="text-lg sm:text-xl">{currentFlower.emoji}</span>
+      <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-accent/15 flex items-center justify-center">
+        <span className="text-sm sm:text-base">{currentFlower.emoji}</span>
       </div>
       
       <Button
         variant="ghost"
         size="icon"
         onClick={goToNext}
-        className="h-6 w-6 sm:h-7 sm:w-7 rounded-full hover:bg-accent/30 transition-colors"
+        className="h-5 w-5 sm:h-6 sm:w-6 rounded-full hover:bg-accent/30 transition-colors"
       >
-        <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
+        <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-muted-foreground" />
       </Button>
     </motion.div>
   );
