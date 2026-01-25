@@ -11,7 +11,6 @@ import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
-import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 const DEFAULT_MAX_WRONG = 6;
@@ -143,15 +142,8 @@ const HangmanGame = () => {
         <div className="flex flex-col items-center gap-2 sm:gap-3 scale-90 sm:scale-100 translate-x-8 sm:translate-x-14">
           {showHint && (() => {
             const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
-            return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
+            return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
-          {/* Nytt ord button under hint */}
-          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-amber-300/60 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 hover:border-amber-400 shadow-sm hover:shadow-md btn-bounce text-[10px] sm:text-sm h-9 sm:h-11 px-3 sm:px-4 gap-1.5 sm:gap-2 transition-all duration-200">
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-inner">
-              <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white drop-shadow-sm" />
-            </div>
-            <span className="font-bold text-amber-700">Nytt ord</span>
-          </Button>
         </div>
         {/* Flower Display with selector beside it */}
         <div className="flex items-center gap-0 sm:gap-1 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
