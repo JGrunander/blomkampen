@@ -138,18 +138,19 @@ const HangmanGame = () => {
       </motion.div>
 
       {/* Hint + Flower with selector - compact layout */}
-      <div className="mb-1 sm:mb-2 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 w-full max-w-4xl justify-center">
-        <div className="flex flex-col items-center gap-2 sm:gap-3 scale-90 sm:scale-100 translate-x-8 sm:translate-x-14">
+      <div className="mb-1 sm:mb-2 flex flex-col items-center gap-2 sm:gap-3 w-full max-w-4xl justify-center">
+        {/* Hint card - centered and slightly larger */}
+        <div className="flex flex-col items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
           {showHint && (() => {
             const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
         </div>
-        {/* Flower Display with selector beside it */}
-        <div className="flex items-center gap-0 sm:gap-1 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
+        {/* Flower Display with smaller selector beside it */}
+        <div className="flex items-center gap-0 -my-10 sm:-my-6 md:-my-4">
           <div className="flex-shrink-0 pointer-events-none">
             <motion.div
-              className="scale-[0.45] sm:scale-[0.55] md:scale-[0.65]"
+              className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
               style={{ transformOrigin: "center" }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -164,7 +165,7 @@ const HangmanGame = () => {
               />
             </motion.div>
           </div>
-          {/* Flower selector beside the flower */}
+          {/* Flower selector beside the flower - smaller */}
           <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
         </div>
       </div>
