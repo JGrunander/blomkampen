@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ChevronDown, Globe } from "lucide-react";
+import { ChevronDown, Languages } from "lucide-react";
 import {
   Popover,
   PopoverContent,
@@ -32,15 +32,15 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
             variant="outline"
             size="sm"
             disabled={disabled}
-            className="rounded-xl border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-7 sm:h-9 px-2 sm:px-3 gap-1"
+            className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-8 sm:h-10 px-3 sm:px-4 gap-1.5"
           >
             <span className="text-base sm:text-lg">{currentLang.flag}</span>
             <span className="font-semibold">{currentLang.code.toUpperCase()}</span>
-            <ChevronDown className="w-3 h-3 sm:w-4 sm:h-4 opacity-60" />
+            <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-44 p-3 rounded-2xl z-[9999] bg-background border shadow-lg"
+          className="w-48 p-3 rounded-2xl z-[9999] bg-background border-2 border-primary/20 shadow-xl"
           align="center"
           side="bottom"
           sideOffset={8}
@@ -50,8 +50,10 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
             animate={{ opacity: 1, y: 0 }}
             className="space-y-2"
           >
-            <h3 className="font-bold text-sm text-foreground flex items-center gap-2 pb-1 border-b border-border">
-              <Globe className="w-4 h-4 text-primary" />
+            <h3 className="font-bold text-sm text-foreground flex items-center gap-2 pb-2 border-b border-border">
+              <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
+                <Languages className="w-4 h-4 text-primary" />
+              </div>
               Språk / Language
             </h3>
 
@@ -62,7 +64,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
                   size="sm"
                   variant={language === lang.code ? "default" : "ghost"}
                   onClick={() => onLanguageChange(lang.code)}
-                  className="w-full rounded-lg justify-start text-left h-9"
+                  className="w-full rounded-xl justify-start text-left h-10"
                 >
                   <span className="text-lg mr-2">{lang.flag}</span>
                   <span className="font-medium">{lang.name}</span>

@@ -46,19 +46,21 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
 
   return (
     <motion.div
-      className="bg-info/20 border-2 border-info rounded-xl p-4 sm:p-5 max-w-md mx-2"
+      className="bg-info/15 border-2 border-info/40 rounded-2xl p-3 sm:p-4 max-w-md mx-2 shadow-sm"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center gap-1.5 mb-1">
-        <motion.div
-          animate={{ rotate: [0, 15, -15, 0] }}
-          transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
-        >
-          <Lightbulb className="w-5 h-5 text-info-foreground" />
-        </motion.div>
-        <span className="text-sm font-semibold text-info-foreground">{category}</span>
+      <div className="flex items-center gap-2 mb-1.5">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center flex-shrink-0">
+          <motion.div
+            animate={{ rotate: [0, 15, -15, 0] }}
+            transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
+          >
+            <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
+          </motion.div>
+        </div>
+        <span className="text-xs sm:text-sm font-semibold text-info-foreground">{category}</span>
         <motion.div
           className="ml-auto"
           whileHover={{ scale: 1.1 }}
@@ -68,22 +70,22 @@ const HintCard = ({ hint, category, language = "sv" }: HintCardProps) => {
             variant="outline"
             size="sm"
             onClick={speakHint}
-            className={`h-9 w-9 p-0 rounded-full border-2 transition-all duration-200 ${
+            className={`h-8 w-8 sm:h-9 sm:w-9 p-0 rounded-full border-2 transition-all duration-200 ${
               isSpeaking 
                 ? "bg-info border-info-foreground text-info-foreground animate-pulse" 
-                : "bg-info/40 border-info-foreground/50 text-info-foreground hover:bg-info/60 hover:border-info-foreground"
+                : "bg-info/20 border-info/50 text-info-foreground hover:bg-info/40 hover:border-info"
             }`}
             title={getReadHintLabel()}
           >
             {isSpeaking ? (
-              <VolumeX className="w-5 h-5" />
+              <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />
             ) : (
-              <Volume2 className="w-5 h-5" />
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
             )}
           </Button>
         </motion.div>
       </div>
-      <p className="text-foreground font-medium text-base sm:text-lg">{hint}</p>
+      <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
     </motion.div>
   );
 };
