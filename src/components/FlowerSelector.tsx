@@ -1,10 +1,5 @@
 import { motion } from "framer-motion";
-import { Flower2 } from "lucide-react";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "./ui/popover";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
@@ -26,55 +21,50 @@ const FlowerSelector = ({
   flowerType,
   onFlowerTypeChange,
 }: FlowerSelectorProps) => {
-  const currentFlower = flowerOptions.find(f => f.type === flowerType) || flowerOptions[0];
+  const currentIndex = flowerOptions.findIndex(f => f.type === flowerType);
+  const currentFlower = flowerOptions[currentIndex] || flowerOptions[0];
+
+  const goToPrev = () => {
+    const newIndex = currentIndex <= 0 ? flowerOptions.length - 1 : currentIndex - 1;
+    onFlowerTypeChange(flowerOptions[newIndex].type);
+  };
+
+  const goToNext = () => {
+    const newIndex = currentIndex >= flowerOptions.length - 1 ? 0 : currentIndex + 1;
+    onFlowerTypeChange(flowerOptions[newIndex].type);
+  };
 
   return (
-    <div className="relative z-50 pointer-events-auto">
-      <Popover modal={true}>
-        <PopoverTrigger asChild>
-          <Button
-            variant="outline"
-            size="sm"
-            className="relative z-50 pointer-events-auto rounded-xl border-2 border-accent/50 hover:border-accent hover:bg-accent/10 btn-bounce text-[10px] sm:text-sm h-7 sm:h-9 px-2 sm:px-3"
-          >
-            <Flower2 className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
-            {currentFlower.emoji} Blomma
-          </Button>
-        </PopoverTrigger>
-        <PopoverContent
-          className="w-56 p-4 rounded-2xl z-[9999] bg-background border shadow-lg"
-          align="center"
-          side="bottom"
-          sideOffset={8}
-        >
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="space-y-3"
-          >
-            <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
-              <Flower2 className="w-5 h-5 text-accent" />
-              Välj blomma
-            </h3>
-
-            <div className="grid grid-cols-1 gap-2">
-              {flowerOptions.map((flower) => (
-                <Button
-                  key={flower.type}
-                  size="sm"
-                  variant={flowerType === flower.type ? "default" : "outline"}
-                  onClick={() => onFlowerTypeChange(flower.type)}
-                  className="w-full rounded-xl justify-start text-left"
-                >
-                  <span className="text-xl mr-2">{flower.emoji}</span>
-                  {flower.name}
-                </Button>
-              ))}
-            </div>
-          </motion.div>
-        </PopoverContent>
-      </Popover>
-    </div>
+    <motion.div 
+      className="flex items-center gap-1 sm:gap-2 bg-muted/50 rounded-xl p-1 sm:p-1.5 border border-accent/30 pointer-events-auto"
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+    >
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={goToPrev}
+        className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg hover:bg-accent/20"
+      >
+        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+      </Button>
+      
+      <div className="flex items-center gap-1 min-w-[70px] sm:min-w-[90px] justify-center">
+        <span className="text-xl sm:text-2xl">{currentFlower.emoji}</span>
+        <span className="text-[10px] sm:text-xs font-semibold text-foreground hidden sm:inline">
+          {currentFlower.name}
+        </span>
+      </div>
+      
+      <Button
+        variant="ghost"
+        size="icon"
+        onClick={goToNext}
+        className="h-7 w-7 sm:h-8 sm:w-8 rounded-lg hover:bg-accent/20"
+      >
+        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+      </Button>
+    </motion.div>
   );
 };
 

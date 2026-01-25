@@ -134,40 +134,43 @@ const HangmanGame = () => {
     }} transition={{
       delay: 0.2
     }}>
+        <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
         <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-xl border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-7 sm:h-9 px-2 sm:px-3">
           <RotateCcw className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2" />
           Nytt ord
         </Button>
         <DifficultySettings difficulty={difficulty} maxWrongGuesses={maxWrongGuesses} onDifficultyChange={handleDifficultyChange} onMaxWrongGuessesChange={handleMaxWrongChange} onSuperHardToggle={handleSuperHardToggle} isSuperHard={isSuperHard} showHint={showHint} onShowHintChange={setShowHint} hintDifficulty={hintDifficulty} onHintDifficultyChange={setHintDifficulty} />
-        <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
       </motion.div>
 
-      {/* Language selector + Hint + Flower - compact layout */}
+      {/* Hint + Flower with selector - compact layout */}
       <div className="mb-1 sm:mb-2 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 w-full max-w-4xl justify-center">
         <div className="flex items-center gap-3 sm:gap-5 scale-90 sm:scale-100 translate-x-8 sm:translate-x-14">
-          <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
           {showHint && (() => {
           const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
         </div>
-        {/* Flower Display - responsive fixed scale */}
-        <div className="flex-shrink-0 pointer-events-none -my-16 sm:-my-10 md:-my-8 -translate-y-4 sm:-translate-y-4 md:-translate-y-6 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
-          <motion.div
-            className="scale-[0.45] sm:scale-[0.55] md:scale-[0.65]"
-            style={{ transformOrigin: "center" }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.1 }}
-          >
-            <FlowerDisplay
-              wrongGuesses={wrongGuesses}
-              maxWrong={maxWrongGuesses}
-              gameWon={gameWon}
-              scale={1}
-              flowerType={flowerType}
-            />
-          </motion.div>
+        {/* Flower Display with selector - responsive fixed scale */}
+        <div className="flex flex-col items-center gap-1 sm:gap-2 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
+          <div className="flex-shrink-0 pointer-events-none">
+            <motion.div
+              className="scale-[0.45] sm:scale-[0.55] md:scale-[0.65]"
+              style={{ transformOrigin: "center" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.1 }}
+            >
+              <FlowerDisplay
+                wrongGuesses={wrongGuesses}
+                maxWrong={maxWrongGuesses}
+                gameWon={gameWon}
+                scale={1}
+                flowerType={flowerType}
+              />
+            </motion.div>
+          </div>
+          {/* Flower selector directly under the flower */}
+          <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
         </div>
       </div>
 
