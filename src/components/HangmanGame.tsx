@@ -146,15 +146,15 @@ const HangmanGame = () => {
           return <HintCard hint={transformed.hint} category={transformed.category} language={language} />;
         })()}
           {/* Nytt ord button next to hint */}
-          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-8 sm:h-10 px-3 sm:px-4 gap-1.5">
-            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <RotateCcw className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-primary" />
+          <Button variant="outline" size="sm" onClick={startNewGame} className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-9 sm:h-11 px-3 sm:px-4 gap-2">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
+              <RotateCcw className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
             </div>
             <span className="font-semibold">Nytt ord</span>
           </Button>
         </div>
         {/* Flower Display with selector beside it */}
-        <div className="flex items-center gap-2 sm:gap-3 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
+        <div className="flex items-center gap-0 sm:gap-1 -my-12 sm:-my-8 md:-my-6 -translate-y-2 sm:-translate-y-2 md:-translate-y-4 -translate-x-2 sm:-translate-x-4 md:-translate-x-6">
           <div className="flex-shrink-0 pointer-events-none">
             <motion.div
               className="scale-[0.45] sm:scale-[0.55] md:scale-[0.65]"
