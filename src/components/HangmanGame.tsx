@@ -138,9 +138,9 @@ const HangmanGame = () => {
       </motion.div>
 
       {/* Hint + Flower with selector - compact layout */}
-      <div className="mb-1 sm:mb-2 flex flex-col items-center gap-2 sm:gap-3 w-full max-w-4xl justify-center">
+      <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
         {/* Hint card - centered and slightly larger */}
-        <div className="flex flex-col items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
+        <div className="flex flex-col items-center gap-1 sm:gap-2 scale-95 sm:scale-105">
           {showHint && (() => {
             const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
