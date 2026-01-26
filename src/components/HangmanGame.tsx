@@ -187,26 +187,34 @@ const HangmanGame = () => {
               <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-rose-100/80 text-rose-500 border border-rose-200/50 shadow-sm">
                 {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
               </span>
-              <div className="flex flex-col gap-0.5 sm:gap-1 items-center">
+              <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
                 {/* First row - first 3 dots */}
-                <div className="flex gap-0.5 sm:gap-1">
+                <div className="flex gap-1 sm:gap-1.5">
                   {Array.from({ length: Math.min(3, maxWrongGuesses) }).map((_, i) => (
                     <motion.div 
                       key={i} 
-                      className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-[#dc2626] ${i < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
-                      animate={i === wrongGuesses - 1 ? { scale: [1, 1.5, 1] } : {}} 
+                      className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                        i < wrongGuesses 
+                          ? "bg-gradient-to-br from-rose-400 to-rose-500 shadow-md shadow-rose-200/50" 
+                          : "bg-rose-100 border border-rose-200"
+                      }`} 
+                      animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                       transition={{ duration: 0.3 }} 
                     />
                   ))}
                 </div>
                 {/* Second row - remaining dots */}
                 {maxWrongGuesses > 3 && (
-                  <div className="flex gap-0.5 sm:gap-1">
+                  <div className="flex gap-1 sm:gap-1.5">
                     {Array.from({ length: maxWrongGuesses - 3 }).map((_, i) => (
                       <motion.div 
                         key={i + 3} 
-                        className={`w-2 h-2 sm:w-3 sm:h-3 rounded-full border-2 border-[#dc2626] ${i + 3 < wrongGuesses ? "bg-[#dc2626]" : "bg-transparent"}`} 
-                        animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.5, 1] } : {}} 
+                        className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                          i + 3 < wrongGuesses 
+                            ? "bg-gradient-to-br from-rose-400 to-rose-500 shadow-md shadow-rose-200/50" 
+                            : "bg-rose-100 border border-rose-200"
+                        }`} 
+                        animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                         transition={{ duration: 0.3 }} 
                       />
                     ))}
