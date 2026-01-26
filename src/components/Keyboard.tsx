@@ -236,7 +236,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       </div>
 
       {/* Controls row - below keyboard */}
-      <div className="flex items-center justify-between w-full px-2 sm:px-4 mt-1 sm:mt-2">
+      <div className="flex items-center justify-between max-w-[340px] sm:max-w-md md:max-w-lg w-full mt-1 sm:mt-2">
         {/* Row count selector - LEFT corner (only for alphabetical) */}
         {!isQwerty ? (
           <div className="flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 sm:px-3 bg-gradient-to-r from-white/90 to-white/70 rounded-full border border-primary/20 shadow-md backdrop-blur-sm">
