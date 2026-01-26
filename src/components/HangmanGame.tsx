@@ -165,7 +165,7 @@ const HangmanGame = () => {
               />
             </motion.div>
             {/* Flower selector positioned to the left of flower, aligned with flower head */}
-            <div className="absolute top-[55%] -translate-y-1/2 -left-1 sm:left-0 pointer-events-auto z-50">
+            <div className="absolute top-[55%] -translate-y-1/2 left-8 sm:left-12 md:left-16 pointer-events-auto z-50">
               <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
             </div>
           </div>
