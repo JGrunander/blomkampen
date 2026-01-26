@@ -195,8 +195,8 @@ const HangmanGame = () => {
                       key={i} 
                       className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
                         i < wrongGuesses 
-                          ? "bg-gradient-to-br from-red-500 to-red-600 shadow-md shadow-red-300/50" 
-                          : "bg-red-100 border border-red-200"
+                          ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                          : "bg-white border-2 border-red-300 shadow-sm"
                       }`} 
                       animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                       transition={{ duration: 0.3 }} 
@@ -211,8 +211,8 @@ const HangmanGame = () => {
                         key={i + 3} 
                         className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
                           i + 3 < wrongGuesses 
-                            ? "bg-gradient-to-br from-red-500 to-red-600 shadow-md shadow-red-300/50" 
-                            : "bg-red-100 border border-red-200"
+                            ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                            : "bg-white border-2 border-red-300 shadow-sm"
                         }`} 
                         animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                         transition={{ duration: 0.3 }} 
