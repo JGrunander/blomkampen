@@ -69,25 +69,6 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
         </div>
         <span className="text-xs sm:text-sm font-semibold text-info-foreground">{category}</span>
         <div className="ml-auto flex items-center gap-2">
-          {/* Nytt ord button */}
-          {onNewGame && (
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onNewGame}
-                className="h-9 sm:h-10 px-3 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
-              >
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-                </div>
-                <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
-              </Button>
-            </motion.div>
-          )}
           {/* Speaker button */}
           <motion.div
             whileHover={{ scale: 1.1 }}
@@ -111,6 +92,25 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
               )}
             </Button>
           </motion.div>
+          {/* Nytt ord button */}
+          {onNewGame && (
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onNewGame}
+                className="h-9 sm:h-10 px-3 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
+              >
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                </div>
+                <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
+              </Button>
+            </motion.div>
+          )}
         </div>
       </div>
       <p className="text-foreground font-medium text-sm sm:text-base leading-snug text-center">{hint}</p>
