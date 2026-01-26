@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { motion } from "framer-motion";
-import { ChevronUp, ChevronDown } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronUp, ChevronDown, Info } from "lucide-react";
 import { Language } from "./LanguageSelector";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
@@ -17,6 +17,36 @@ interface KeyboardProps {
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [rowCount, setRowCount] = useState<RowCount>(3);
+  const [showTooltip, setShowTooltip] = useState(false);
+  const [autoAdjusted, setAutoAdjusted] = useState(false);
+  const keyboardRef = useRef<HTMLDivElement>(null);
+
+  // Auto-adjust rows if keyboard overflows
+  useEffect(() => {
+    const checkOverflow = () => {
+      if (keyboardRef.current && layout === "alphabetical") {
+        const container = keyboardRef.current;
+        const isOverflowing = container.scrollWidth > container.clientWidth;
+        
+        if (isOverflowing && rowCount === 3) {
+          setRowCount(4);
+          setAutoAdjusted(true);
+          // Show tooltip briefly when auto-adjusted
+          setShowTooltip(true);
+          setTimeout(() => setShowTooltip(false), 3000);
+        }
+      }
+    };
+
+    // Check on mount and when layout/language changes
+    const timer = setTimeout(checkOverflow, 100);
+    window.addEventListener('resize', checkOverflow);
+    
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('resize', checkOverflow);
+    };
+  }, [layout, language, rowCount]);
 
   // Alphabetical layout - 3 rows
   const swedishAlpha3 = [
@@ -152,7 +182,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
 
   return (
     <motion.div 
-      className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full ${
+      ref={keyboardRef}
+      className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full overflow-hidden ${
         isQwerty && hasLongRows ? "max-w-[360px] sm:max-w-md md:max-w-lg lg:max-w-xl" : "max-w-[380px] sm:max-w-md md:max-w-lg lg:max-w-xl"
       }`}
       initial={{ opacity: 0, y: 20 }}
@@ -172,12 +203,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         
         {/* Row count selector - only shown for alphabetical layout */}
         {!isQwerty && (
-          <div className="flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
+          <div className="relative flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
             <span className="text-[10px] sm:text-sm font-semibold text-foreground">{rowCount}</span>
             <span className="text-[10px] sm:text-sm text-muted-foreground">{language === "sr" ? "реда" : "rader"}</span>
             <div className="flex flex-col ml-1">
               <motion.button
-                onClick={() => setRowCount(3)}
+                onClick={() => { setRowCount(3); setAutoAdjusted(false); }}
                 disabled={rowCount === 3}
                 className={`p-0.5 rounded transition-colors ${rowCount === 3 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
                 whileTap={{ scale: 0.9 }}
@@ -185,7 +216,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
                 <ChevronUp className="w-3 h-3 sm:w-4 sm:h-4" />
               </motion.button>
               <motion.button
-                onClick={() => setRowCount(4)}
+                onClick={() => { setRowCount(4); setAutoAdjusted(false); }}
                 disabled={rowCount === 4}
                 className={`p-0.5 rounded transition-colors ${rowCount === 4 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
                 whileTap={{ scale: 0.9 }}
@@ -193,6 +224,33 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
                 <ChevronDown className="w-3 h-3 sm:w-4 sm:h-4" />
               </motion.button>
             </div>
+            
+            {/* Info bubble */}
+            <motion.button
+              onClick={() => setShowTooltip(!showTooltip)}
+              className="ml-1 p-0.5 text-muted-foreground/60 hover:text-primary transition-colors"
+              whileTap={{ scale: 0.9 }}
+            >
+              <Info className="w-3 h-3 sm:w-4 sm:h-4" />
+            </motion.button>
+            
+            {/* Tooltip */}
+            <AnimatePresence>
+              {showTooltip && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.9, y: -5 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: -5 }}
+                  className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-1.5 bg-foreground text-background text-[10px] sm:text-xs rounded-lg shadow-lg whitespace-nowrap z-50"
+                >
+                  {autoAdjusted 
+                    ? (language === "sr" ? "Аутоматски прилагођено!" : "Automatiskt anpassat!")
+                    : (language === "sr" ? "Мање редова = веће дугмиће" : "Färre rader = större knappar")
+                  }
+                  <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-foreground" />
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         )}
       </div>
