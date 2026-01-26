@@ -146,7 +146,7 @@ const HangmanGame = () => {
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
         </div>
-        {/* Flower Display with selector closer to flower */}
+        {/* Flower Display with selector to the left of flower */}
         <div className="flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
           <div className="relative flex-shrink-0 pointer-events-none">
             <motion.div
@@ -164,8 +164,8 @@ const HangmanGame = () => {
                 flowerType={flowerType}
               />
             </motion.div>
-            {/* Flower selector positioned inside flower container, closer to flower */}
-            <div className="absolute top-1/2 -translate-y-1/2 -right-1 sm:right-0 pointer-events-auto z-50">
+            {/* Flower selector positioned to the left of flower, aligned with flower head */}
+            <div className="absolute top-1/3 -translate-y-1/2 -left-1 sm:left-0 pointer-events-auto z-50">
               <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
             </div>
           </div>
