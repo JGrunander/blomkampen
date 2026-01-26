@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ChevronDown, Languages } from "lucide-react";
+import ReactCountryFlag from "react-country-flag";
 import {
   Popover,
   PopoverContent,
@@ -15,10 +16,10 @@ interface LanguageSelectorProps {
   disabled?: boolean;
 }
 
-const languageOptions: { code: Language; flag: string; name: string }[] = [
-  { code: "sv", flag: "🇸🇪", name: "Svenska" },
-  { code: "en", flag: "🇬🇧", name: "English" },
-  { code: "sr", flag: "🇷🇸", name: "Srpski" },
+const languageOptions: { code: Language; countryCode: string; name: string }[] = [
+  { code: "sv", countryCode: "SE", name: "Svenska" },
+  { code: "en", countryCode: "GB", name: "English" },
+  { code: "sr", countryCode: "RS", name: "Srpski" },
 ];
 
 const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSelectorProps) => {
@@ -34,7 +35,12 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
             disabled={disabled}
             className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce h-8 sm:h-10 px-2 sm:px-3 gap-1"
           >
-            <span className="text-lg sm:text-xl">{currentLang.flag}</span>
+            <ReactCountryFlag
+              countryCode={currentLang.countryCode}
+              svg
+              style={{ width: '1.4em', height: '1.4em' }}
+              className="rounded-sm"
+            />
             <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
@@ -65,7 +71,12 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
                   onClick={() => onLanguageChange(lang.code)}
                   className="w-full rounded-xl justify-start text-left h-10 gap-2.5"
                 >
-                  <span className="text-xl">{lang.flag}</span>
+                  <ReactCountryFlag
+                    countryCode={lang.countryCode}
+                    svg
+                    style={{ width: '1.5em', height: '1.5em' }}
+                    className="rounded-sm"
+                  />
                   <span className="font-medium">{lang.name}</span>
                 </Button>
               ))}
