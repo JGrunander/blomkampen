@@ -267,7 +267,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         {/* Letter size slider - RIGHT side */}
         <div className="flex flex-col items-center gap-0.5 px-0.5 py-1 bg-white/80 rounded-lg border-2 border-primary/30 shadow-md">
           <span className="text-[7px] sm:text-[9px] font-semibold text-muted-foreground">
-            {language === "sr" ? "Storlek" : "Storlek"}
+            {language === "sr" ? "Зум" : "Zoom"}
           </span>
           <div className="h-14 sm:h-18 flex items-center">
             <Slider
