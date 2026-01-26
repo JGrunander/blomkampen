@@ -4,7 +4,7 @@ import { Language } from "./LanguageSelector";
 import { Slider } from "./ui/slider";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
-export type RowCount = 3 | 4;
+export type RowCount = 3 | 4 | 5;
 export type LetterSize = 1 | 2 | 3;
 
 interface KeyboardProps {
@@ -61,6 +61,13 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     ["P", "Q", "R", "S", "T", "U", "V"],
     ["W", "X", "Y", "Z", "Å", "Ä", "Ö"]
   ];
+  const swedishAlpha5 = [
+    ["A", "B", "C", "D", "E", "F"],
+    ["G", "H", "I", "J", "K", "L"],
+    ["M", "N", "O", "P", "Q", "R"],
+    ["S", "T", "U", "V", "W", "X"],
+    ["Y", "Z", "Å", "Ä", "Ö"]
+  ];
   
   const englishAlpha3 = [
     ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
@@ -73,6 +80,13 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     ["O", "P", "Q", "R", "S", "T"],
     ["U", "V", "W", "X", "Y", "Z"]
   ];
+  const englishAlpha5 = [
+    ["A", "B", "C", "D", "E", "F"],
+    ["G", "H", "I", "J", "K", "L"],
+    ["M", "N", "O", "P", "Q", "R"],
+    ["S", "T", "U", "V", "W"],
+    ["X", "Y", "Z"]
+  ];
 
   const serbianAlpha3 = [
     ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж", "З", "И"],
@@ -83,6 +97,13 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж"],
     ["З", "И", "Ј", "К", "Л", "Љ", "М", "Н"],
     ["Њ", "О", "П", "Р", "С", "Т", "Ћ", "У"],
+    ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
+  ];
+  const serbianAlpha5 = [
+    ["А", "Б", "В", "Г", "Д", "Ђ"],
+    ["Е", "Ж", "З", "И", "Ј", "К"],
+    ["Л", "Љ", "М", "Н", "Њ", "О"],
+    ["П", "Р", "С", "Т", "Ћ", "У"],
     ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
   ];
 
@@ -105,21 +126,25 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
   ];
 
   const getRows = () => {
-    const use4Rows = rowCount === 4;
-    
     if (language === "sr") {
       if (layout === "qwerty") {
         return serbianQwerty;
       }
-      return use4Rows ? serbianAlpha4 : serbianAlpha3;
+      if (rowCount === 5) return serbianAlpha5;
+      if (rowCount === 4) return serbianAlpha4;
+      return serbianAlpha3;
     }
     if (layout === "qwerty") {
       return language === "sv" ? swedishQwerty : englishQwerty;
     }
     if (language === "sv") {
-      return use4Rows ? swedishAlpha4 : swedishAlpha3;
+      if (rowCount === 5) return swedishAlpha5;
+      if (rowCount === 4) return swedishAlpha4;
+      return swedishAlpha3;
     }
-    return use4Rows ? englishAlpha4 : englishAlpha3;
+    if (rowCount === 5) return englishAlpha5;
+    if (rowCount === 4) return englishAlpha4;
+    return englishAlpha3;
   };
 
   const rows = getRows();
@@ -267,6 +292,18 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
                 whileHover={{ scale: 1.05 }}
               >
                 4
+              </motion.button>
+              <motion.button
+                onClick={() => handleRowCountChange(5)}
+                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
+                  rowCount === 5 
+                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30"
+                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                }`}
+                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.05 }}
+              >
+                5
               </motion.button>
             </div>
           </div>
