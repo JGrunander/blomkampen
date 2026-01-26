@@ -5,7 +5,7 @@ import { Slider } from "./ui/slider";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
 export type RowCount = 3 | 4 | 5 | 6;
-export type LetterSize = 1 | 2 | 3;
+export type LetterSize = 1 | 2 | 3 | 4 | 5;
 
 interface KeyboardProps {
   guessedLetters: Set<string>;
@@ -195,6 +195,18 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       text: "text-xl sm:text-2xl md:text-3xl lg:text-4xl",
       buttonQwerty: "w-[38px] h-[46px] sm:w-11 sm:h-12 md:w-14 md:h-14 lg:w-18 lg:h-18",
       textQwerty: "text-lg sm:text-xl md:text-2xl lg:text-3xl"
+    },
+    4: {
+      button: "w-14 h-14 sm:w-16 sm:h-16 md:w-18 md:h-18 lg:w-20 lg:h-20",
+      text: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl",
+      buttonQwerty: "w-[42px] h-[50px] sm:w-12 sm:h-14 md:w-16 md:h-16 lg:w-20 lg:h-20",
+      textQwerty: "text-xl sm:text-2xl md:text-3xl lg:text-4xl"
+    },
+    5: {
+      button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24",
+      text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl",
+      buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24",
+      textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
     }
   };
   
@@ -359,7 +371,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
             <Slider
               orientation="horizontal"
               min={1}
-              max={3}
+              max={5}
               step={1}
               value={[letterSize]}
               onValueChange={(value) => setLetterSize(value[0] as LetterSize)}
