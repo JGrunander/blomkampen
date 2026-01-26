@@ -79,8 +79,8 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
             onClick={speakHint}
             className={`h-8 w-8 sm:h-9 sm:w-9 p-0 rounded-full border-2 transition-all duration-200 ${
               isSpeaking 
-                ? "bg-info border-info-foreground text-info-foreground animate-pulse" 
-                : "bg-info/20 border-info/50 text-info-foreground hover:bg-info/40 hover:border-info"
+                ? "bg-amber-400 border-amber-500 text-white animate-pulse" 
+                : "bg-gradient-to-br from-amber-100 to-orange-100 border-amber-300 text-amber-600 hover:from-amber-200 hover:to-orange-200 hover:border-amber-400"
             }`}
             title={getReadHintLabel()}
           >
