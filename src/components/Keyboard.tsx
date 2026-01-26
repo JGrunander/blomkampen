@@ -215,14 +215,14 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full">
         {/* Row count selector - LEFT side (only for alphabetical) */}
         {!isQwerty && (
-          <div className="flex flex-col items-center gap-1 px-2 py-2 bg-white/80 rounded-xl border-2 border-primary/30 shadow-md min-w-[44px]">
-            <span className="text-[9px] sm:text-xs font-semibold text-muted-foreground">
+          <div className="flex flex-col items-center gap-1 px-1.5 py-2 bg-white/80 rounded-xl border-2 border-primary/30 shadow-md">
+            <span className="text-[8px] sm:text-[10px] font-semibold text-muted-foreground">
               {language === "sr" ? "Реда" : "Rader"}
             </span>
             <div className="flex flex-col gap-0.5">
               <motion.button
                 onClick={() => setRowCount(3)}
-                className={`px-2 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all ${
+                className={`px-1.5 py-0.5 rounded-lg text-[10px] sm:text-xs font-bold transition-all ${
                   rowCount === 3 
                     ? "bg-primary text-white shadow-md" 
                     : "bg-muted/50 text-muted-foreground hover:bg-muted"
@@ -233,7 +233,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
               </motion.button>
               <motion.button
                 onClick={() => setRowCount(4)}
-                className={`px-2 py-1 rounded-lg text-xs sm:text-sm font-bold transition-all ${
+                className={`px-1.5 py-0.5 rounded-lg text-[10px] sm:text-xs font-bold transition-all ${
                   rowCount === 4 
                     ? "bg-primary text-white shadow-md" 
                     : "bg-muted/50 text-muted-foreground hover:bg-muted"
@@ -265,11 +265,11 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         </div>
 
         {/* Letter size slider - RIGHT side */}
-        <div className="flex flex-col items-center gap-2 px-2 py-3 bg-white/80 rounded-xl border-2 border-primary/30 shadow-md min-w-[44px]">
-          <span className="text-[9px] sm:text-xs font-semibold text-muted-foreground">
-            {language === "sr" ? "Величина" : "Storlek"}
+        <div className="flex flex-col items-center gap-1.5 px-1.5 py-2 bg-white/80 rounded-xl border-2 border-primary/30 shadow-md">
+          <span className="text-[8px] sm:text-[10px] font-semibold text-muted-foreground">
+            {language === "sr" ? "Storlek" : "Storlek"}
           </span>
-          <div className="h-20 sm:h-24 flex items-center">
+          <div className="h-16 sm:h-20 flex items-center">
             <Slider
               orientation="vertical"
               min={1}
@@ -280,7 +280,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
               className="h-full"
             />
           </div>
-          <span className="text-sm sm:text-base font-bold text-primary">Aa</span>
+          <span className="text-xs sm:text-sm font-bold text-primary">Aa</span>
         </div>
       </div>
     </motion.div>
