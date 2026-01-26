@@ -215,7 +215,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full">
         {/* Row count selector - LEFT side (only for alphabetical) */}
         {!isQwerty && (
-          <div className="flex flex-col items-center gap-1 px-1.5 py-2 bg-white/80 rounded-xl border-2 border-primary/30 shadow-md">
+          <div className="flex flex-col items-center gap-0.5 px-1 py-1.5 bg-white/80 rounded-lg border-2 border-primary/30 shadow-md">
             <span className="text-[8px] sm:text-[10px] font-semibold text-muted-foreground">
               {language === "sr" ? "Реда" : "Rader"}
             </span>
