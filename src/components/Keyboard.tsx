@@ -215,30 +215,32 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full">
         {/* Row count selector - LEFT side (only for alphabetical) */}
         {!isQwerty && (
-          <div className="flex flex-col items-center gap-0.5 px-1 py-1.5 bg-white/80 rounded-lg border-2 border-primary/30 shadow-md">
-            <span className="text-[8px] sm:text-[10px] font-semibold text-muted-foreground">
+          <div className="flex flex-col items-center justify-between py-2 px-1.5 bg-gradient-to-b from-white/90 to-white/70 rounded-2xl border border-primary/20 shadow-lg backdrop-blur-sm h-[100px] sm:h-[120px]">
+            <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide">
               {language === "sr" ? "Реда" : "Rader"}
             </span>
-            <div className="flex flex-col gap-0.5">
+            <div className="flex flex-col gap-1">
               <motion.button
                 onClick={() => setRowCount(3)}
-                className={`px-1.5 py-0.5 rounded-lg text-[10px] sm:text-xs font-bold transition-all ${
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center justify-center ${
                   rowCount === 3 
-                    ? "bg-primary text-white shadow-md" 
-                    : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-lg ring-2 ring-primary/30" 
+                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
                 }`}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.05 }}
               >
                 3
               </motion.button>
               <motion.button
                 onClick={() => setRowCount(4)}
-                className={`px-1.5 py-0.5 rounded-lg text-[10px] sm:text-xs font-bold transition-all ${
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center justify-center ${
                   rowCount === 4 
-                    ? "bg-primary text-white shadow-md" 
-                    : "bg-muted/50 text-muted-foreground hover:bg-muted"
+                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-lg ring-2 ring-primary/30" 
+                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
                 }`}
-                whileTap={{ scale: 0.95 }}
+                whileTap={{ scale: 0.9 }}
+                whileHover={{ scale: 1.05 }}
               >
                 4
               </motion.button>
@@ -265,11 +267,11 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         </div>
 
         {/* Letter size slider - RIGHT side */}
-        <div className="flex flex-col items-center gap-0.5 px-0.5 py-1 bg-white/80 rounded-lg border-2 border-primary/30 shadow-md">
-          <span className="text-[7px] sm:text-[9px] font-semibold text-muted-foreground">
+        <div className="flex flex-col items-center justify-between py-2 px-1.5 bg-gradient-to-b from-white/90 to-white/70 rounded-2xl border border-primary/20 shadow-lg backdrop-blur-sm h-[100px] sm:h-[120px]">
+          <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide">
             {language === "sr" ? "Зум" : "Zoom"}
           </span>
-          <div className="h-14 sm:h-18 flex items-center">
+          <div className="flex-1 flex items-center py-1">
             <Slider
               orientation="vertical"
               min={1}
@@ -280,7 +282,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
               className="h-full"
             />
           </div>
-          <span className="text-[10px] sm:text-xs font-bold text-primary">%</span>
+          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-lg flex items-center justify-center text-[10px] sm:text-xs font-bold">
+            {letterSize}x
+          </div>
         </div>
       </div>
     </motion.div>
