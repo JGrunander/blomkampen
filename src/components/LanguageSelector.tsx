@@ -64,9 +64,9 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
                   size="sm"
                   variant={language === lang.code ? "default" : "ghost"}
                   onClick={() => onLanguageChange(lang.code)}
-                  className="w-full rounded-xl justify-start text-left h-10"
+                  className="w-full rounded-xl justify-start text-left h-10 gap-2.5"
                 >
-                  <span className="text-lg mr-2">{lang.flag}</span>
+                  <span className="text-xl">{lang.flag}</span>
                   <span className="font-medium">{lang.name}</span>
                 </Button>
               ))}
