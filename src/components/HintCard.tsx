@@ -53,12 +53,12 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
 
   return (
     <motion.div
-      className="bg-info/15 border-2 border-info/40 rounded-xl py-1.5 sm:py-2 px-4 sm:px-6 max-w-2xl mx-2 shadow-sm"
+      className="bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 px-4 sm:px-6 max-w-2xl mx-2 shadow-sm"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center gap-2 mb-1.5">
+      <div className="flex items-center gap-2 mb-0.5">
         <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center flex-shrink-0">
           <motion.div
             animate={{ rotate: [0, 15, -15, 0] }}
@@ -97,7 +97,7 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
       {/* Nytt ord button integrated into card */}
       {onNewGame && (
         <motion.div 
-          className="mt-3 pt-2.5 border-t border-info/30"
+          className="mt-1.5 pt-1.5 border-t border-info/30"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
