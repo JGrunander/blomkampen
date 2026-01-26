@@ -184,7 +184,7 @@ const HangmanGame = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-rose-100/80 text-rose-500 border border-rose-200/50 shadow-sm">
+              <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
                 {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
               </span>
               <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
@@ -195,8 +195,8 @@ const HangmanGame = () => {
                       key={i} 
                       className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
                         i < wrongGuesses 
-                          ? "bg-gradient-to-br from-rose-400 to-rose-500 shadow-md shadow-rose-200/50" 
-                          : "bg-rose-100 border border-rose-200"
+                          ? "bg-gradient-to-br from-red-500 to-red-600 shadow-md shadow-red-300/50" 
+                          : "bg-red-100 border border-red-200"
                       }`} 
                       animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                       transition={{ duration: 0.3 }} 
@@ -211,8 +211,8 @@ const HangmanGame = () => {
                         key={i + 3} 
                         className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
                           i + 3 < wrongGuesses 
-                            ? "bg-gradient-to-br from-rose-400 to-rose-500 shadow-md shadow-rose-200/50" 
-                            : "bg-rose-100 border border-rose-200"
+                            ? "bg-gradient-to-br from-red-500 to-red-600 shadow-md shadow-red-300/50" 
+                            : "bg-red-100 border border-red-200"
                         }`} 
                         animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                         transition={{ duration: 0.3 }} 
