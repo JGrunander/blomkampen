@@ -53,7 +53,7 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
 
   return (
     <motion.div
-      className="bg-info/15 border-2 border-info/40 rounded-2xl p-3 sm:p-4 max-w-md mx-2 shadow-sm"
+      className="bg-info/15 border-2 border-info/40 rounded-2xl p-3 sm:p-4 px-4 sm:px-6 max-w-xl mx-2 shadow-sm"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
