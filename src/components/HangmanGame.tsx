@@ -184,8 +184,8 @@ const HangmanGame = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
             >
-              <span className="text-[10px] sm:text-xs md:text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-red-500 via-rose-400 to-pink-500 bg-clip-text text-transparent drop-shadow-sm">
-                {language === "sv" ? "FEL:" : language === "en" ? "WRONG:" : "ГРЕШКЕ:"}
+              <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2 py-0.5 rounded-full bg-rose-100/80 text-rose-500 border border-rose-200/50 shadow-sm">
+                {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
               </span>
               <div className="flex flex-col gap-0.5 sm:gap-1 items-center">
                 {/* First row - first 3 dots */}
