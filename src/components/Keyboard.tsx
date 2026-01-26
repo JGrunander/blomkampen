@@ -18,13 +18,14 @@ interface KeyboardProps {
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [rowCount, setRowCount] = useState<RowCount>(3);
+  const [userSetRowCount, setUserSetRowCount] = useState(false); // Track if user manually set rows
   const [letterSize, setLetterSize] = useState<LetterSize>(1);
   const keyboardRef = useRef<HTMLDivElement>(null);
 
-  // Auto-adjust rows if keyboard overflows
+  // Auto-adjust rows if keyboard overflows (only if user hasn't manually set it)
   useEffect(() => {
     const checkOverflow = () => {
-      if (keyboardRef.current && layout === "alphabetical") {
+      if (keyboardRef.current && layout === "alphabetical" && !userSetRowCount) {
         const container = keyboardRef.current;
         const isOverflowing = container.scrollWidth > container.clientWidth;
         
@@ -41,7 +42,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       clearTimeout(timer);
       window.removeEventListener('resize', checkOverflow);
     };
-  }, [layout, language, rowCount]);
+  }, [layout, language, rowCount, userSetRowCount]);
+
+  const handleRowCountChange = (count: RowCount) => {
+    setRowCount(count);
+    setUserSetRowCount(true);
+  };
 
   // Alphabetical layout - 3 rows
   const swedishAlpha3 = [
@@ -221,7 +227,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
             </span>
             <div className="flex flex-col gap-1">
               <motion.button
-                onClick={() => setRowCount(3)}
+                onClick={() => handleRowCountChange(3)}
                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center justify-center ${
                   rowCount === 3 
                     ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-lg ring-2 ring-primary/30" 
@@ -233,7 +239,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
                 3
               </motion.button>
               <motion.button
-                onClick={() => setRowCount(4)}
+                onClick={() => handleRowCountChange(4)}
                 className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs sm:text-sm font-bold transition-all flex items-center justify-center ${
                   rowCount === 4 
                     ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-lg ring-2 ring-primary/30" 
