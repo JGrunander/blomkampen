@@ -210,15 +210,13 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
   return (
     <motion.div 
       ref={keyboardRef}
-      className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full overflow-hidden ${
-        isQwerty && hasLongRows ? "max-w-[360px] sm:max-w-md md:max-w-lg lg:max-w-xl" : "max-w-[380px] sm:max-w-md md:max-w-lg lg:max-w-xl"
-      }`}
+      className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full overflow-hidden"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {/* Layout toggle and row count controls */}
-      <div className="flex items-center gap-2 sm:gap-3 mb-0.5 sm:mb-2">
+      {/* Layout toggle - centered above keyboard */}
+      <div className="flex items-center justify-center mb-0.5 sm:mb-2">
         <motion.button
           onClick={toggleLayout}
           className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 text-[10px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
@@ -227,13 +225,16 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         >
           {getToggleText()}
         </motion.button>
-        
-        {/* Row count selector - only shown for alphabetical layout */}
+      </div>
+
+      {/* Keyboard with side controls */}
+      <div className="flex items-center gap-1 sm:gap-2">
+        {/* Row count selector - LEFT side (only for alphabetical) */}
         {!isQwerty && (
-          <div className="relative flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
-            <span className="text-[10px] sm:text-sm font-semibold text-foreground">{rowCount}</span>
-            <span className="text-[10px] sm:text-sm text-muted-foreground">{language === "sr" ? "реда" : "rader"}</span>
-            <div className="flex flex-col ml-1">
+          <div className="relative flex flex-col items-center gap-1 px-1.5 py-1.5 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
+            <span className="text-[9px] sm:text-xs font-semibold text-foreground">{rowCount}</span>
+            <span className="text-[8px] sm:text-[10px] text-muted-foreground">{language === "sr" ? "реда" : "rader"}</span>
+            <div className="flex flex-col">
               <motion.button
                 onClick={() => { setRowCount(3); setAutoAdjusted(false); }}
                 disabled={rowCount === 3}
@@ -255,7 +256,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
             {/* Info bubble */}
             <motion.button
               onClick={() => setShowTooltip(!showTooltip)}
-              className="ml-1 p-0.5 text-muted-foreground/60 hover:text-primary transition-colors"
+              className="p-0.5 text-muted-foreground/60 hover:text-primary transition-colors"
               whileTap={{ scale: 0.9 }}
             >
               <Info className="w-3 h-3 sm:w-4 sm:h-4" />
@@ -265,26 +266,41 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
             <AnimatePresence>
               {showTooltip && (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9, y: -5 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.9, y: -5 }}
-                  className="absolute left-1/2 -translate-x-1/2 bottom-full mb-2 px-3 py-1.5 bg-foreground text-background text-[10px] sm:text-xs rounded-lg shadow-lg whitespace-nowrap z-50"
+                  initial={{ opacity: 0, scale: 0.9, x: -5 }}
+                  animate={{ opacity: 1, scale: 1, x: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, x: -5 }}
+                  className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-3 py-1.5 bg-foreground text-background text-[10px] sm:text-xs rounded-lg shadow-lg whitespace-nowrap z-50"
                 >
                   {autoAdjusted 
                     ? (language === "sr" ? "Аутоматски прилагођено!" : "Automatiskt anpassat!")
                     : (language === "sr" ? "Мање редова = веће дугмиће" : "Färre rader = större knappar")
                   }
-                  <div className="absolute left-1/2 -translate-x-1/2 top-full w-0 h-0 border-l-4 border-r-4 border-t-4 border-l-transparent border-r-transparent border-t-foreground" />
+                  <div className="absolute right-full top-1/2 -translate-y-1/2 w-0 h-0 border-t-4 border-b-4 border-r-4 border-t-transparent border-b-transparent border-r-foreground" />
                 </motion.div>
               )}
             </AnimatePresence>
           </div>
         )}
-        
-        {/* Letter size selector */}
-        <div className="flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
+
+        {/* Keyboard rows */}
+        <div className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
+          isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
+        }`}>
+          {rows.map((row, rowIndex) => {
+            const startIndex = cumulativeIndex;
+            cumulativeIndex += row.length;
+            return (
+              <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
+                {row.map((letter, index) => renderButton(letter, startIndex + index))}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Letter size selector - RIGHT side */}
+        <div className="flex flex-col items-center gap-1 px-1.5 py-1.5 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
           <span className="text-[10px] sm:text-sm font-bold text-foreground">Aa</span>
-          <div className="flex flex-col ml-1">
+          <div className="flex flex-col">
             <motion.button
               onClick={() => setLetterSize(prev => Math.min(3, prev + 1) as LetterSize)}
               disabled={letterSize === 3}
@@ -304,16 +320,6 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
           </div>
         </div>
       </div>
-
-      {rows.map((row, rowIndex) => {
-        const startIndex = cumulativeIndex;
-        cumulativeIndex += row.length;
-        return (
-          <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
-            {row.map((letter, index) => renderButton(letter, startIndex + index))}
-          </div>
-        );
-      })}
     </motion.div>
   );
 };
