@@ -146,9 +146,9 @@ const HangmanGame = () => {
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
         </div>
-        {/* Flower Display with smaller selector beside it */}
-        <div className="flex items-center gap-0 -my-24 sm:-my-20 md:-my-18">
-          <div className="flex-shrink-0 pointer-events-none">
+        {/* Flower Display with selector closer to flower */}
+        <div className="flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
+          <div className="relative flex-shrink-0 pointer-events-none">
             <motion.div
               className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
               style={{ transformOrigin: "center" }}
@@ -164,9 +164,11 @@ const HangmanGame = () => {
                 flowerType={flowerType}
               />
             </motion.div>
+            {/* Flower selector positioned inside flower container, closer to flower */}
+            <div className="absolute top-1/2 -translate-y-1/2 -right-1 sm:right-0 pointer-events-auto z-50">
+              <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
+            </div>
           </div>
-          {/* Flower selector beside the flower - smaller */}
-          <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
         </div>
       </div>
 
@@ -188,38 +190,52 @@ const HangmanGame = () => {
                 {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
               </span>
               <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
-                {/* First row - first 3 dots */}
-                <div className="flex gap-1 sm:gap-1.5">
-                  {Array.from({ length: Math.min(3, maxWrongGuesses) }).map((_, i) => (
-                    <motion.div 
-                      key={i} 
-                      className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
-                        i < wrongGuesses 
-                          ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                          : "bg-white border-2 border-red-300 shadow-sm"
-                      }`} 
-                      animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                      transition={{ duration: 0.3 }} 
-                    />
-                  ))}
-                </div>
-                {/* Second row - remaining dots */}
-                {maxWrongGuesses > 3 && (
-                  <div className="flex gap-1 sm:gap-1.5">
-                    {Array.from({ length: maxWrongGuesses - 3 }).map((_, i) => (
-                      <motion.div 
-                        key={i + 3} 
-                        className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
-                          i + 3 < wrongGuesses 
-                            ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                            : "bg-white border-2 border-red-300 shadow-sm"
-                        }`} 
-                        animate={i + 3 === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                        transition={{ duration: 0.3 }} 
-                      />
-                    ))}
-                  </div>
-                )}
+                {(() => {
+                  // Split dots evenly into rows
+                  const dotsPerRow = Math.ceil(maxWrongGuesses / 2);
+                  const firstRowCount = dotsPerRow;
+                  const secondRowCount = maxWrongGuesses - dotsPerRow;
+                  
+                  return (
+                    <>
+                      {/* First row */}
+                      <div className="flex gap-1 sm:gap-1.5">
+                        {Array.from({ length: firstRowCount }).map((_, i) => (
+                          <motion.div 
+                            key={i} 
+                            className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                              i < wrongGuesses 
+                                ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                                : "bg-white border-2 border-red-300 shadow-sm"
+                            }`} 
+                            animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                            transition={{ duration: 0.3 }} 
+                          />
+                        ))}
+                      </div>
+                      {/* Second row */}
+                      {secondRowCount > 0 && (
+                        <div className="flex gap-1 sm:gap-1.5">
+                          {Array.from({ length: secondRowCount }).map((_, i) => {
+                            const dotIndex = firstRowCount + i;
+                            return (
+                              <motion.div 
+                                key={dotIndex} 
+                                className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                                  dotIndex < wrongGuesses 
+                                    ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                                    : "bg-white border-2 border-red-300 shadow-sm"
+                                }`} 
+                                animate={dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                                transition={{ duration: 0.3 }} 
+                              />
+                            );
+                          })}
+                        </div>
+                      )}
+                    </>
+                  );
+                })()}
               </div>
             </motion.div>
           </div>
