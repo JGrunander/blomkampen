@@ -212,7 +212,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       </div>
 
       {/* Keyboard with side controls */}
-      <div className="flex items-center gap-2 sm:gap-3">
+      <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 w-full">
         {/* Row count selector - LEFT side (only for alphabetical) */}
         {!isQwerty && (
           <div className="flex flex-col items-center gap-1 px-2 py-2 bg-white/80 rounded-xl border-2 border-primary/30 shadow-md min-w-[44px]">
