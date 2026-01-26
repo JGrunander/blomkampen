@@ -1,10 +1,11 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronUp, ChevronDown, Info } from "lucide-react";
+import { ChevronUp, ChevronDown, Info, AArrowUp, AArrowDown } from "lucide-react";
 import { Language } from "./LanguageSelector";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
 export type RowCount = 3 | 4;
+export type LetterSize = 1 | 2 | 3;
 
 interface KeyboardProps {
   guessedLetters: Set<string>;
@@ -17,6 +18,7 @@ interface KeyboardProps {
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [rowCount, setRowCount] = useState<RowCount>(3);
+  const [letterSize, setLetterSize] = useState<LetterSize>(1);
   const [showTooltip, setShowTooltip] = useState(false);
   const [autoAdjusted, setAutoAdjusted] = useState(false);
   const keyboardRef = useRef<HTMLDivElement>(null);
@@ -128,6 +130,29 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
 
   const rows = getRows();
   const isQwerty = layout === "qwerty";
+  
+  // Size multipliers for letter size setting
+  const sizeClasses = {
+    1: {
+      button: "w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14",
+      text: "text-base sm:text-lg md:text-xl lg:text-2xl",
+      buttonQwerty: "w-[30px] h-[38px] sm:w-9 sm:h-10 md:w-11 md:h-12 lg:w-14 lg:h-14",
+      textQwerty: "text-sm sm:text-base md:text-lg lg:text-xl"
+    },
+    2: {
+      button: "w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 lg:w-16 lg:h-16",
+      text: "text-lg sm:text-xl md:text-2xl lg:text-3xl",
+      buttonQwerty: "w-[34px] h-[42px] sm:w-10 sm:h-11 md:w-12 md:h-13 lg:w-16 lg:h-16",
+      textQwerty: "text-base sm:text-lg md:text-xl lg:text-2xl"
+    },
+    3: {
+      button: "w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-18 lg:h-18",
+      text: "text-xl sm:text-2xl md:text-3xl lg:text-4xl",
+      buttonQwerty: "w-[38px] h-[46px] sm:w-11 sm:h-12 md:w-14 md:h-14 lg:w-18 lg:h-18",
+      textQwerty: "text-lg sm:text-xl md:text-2xl lg:text-3xl"
+    }
+  };
+  
   // Check if any row has more than 9 keys (needs smaller buttons)
   const hasLongRows = rows.some(row => row.length > 9);
 
@@ -141,6 +166,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     return "bg-muted/30 text-muted-foreground/40 border border-muted/50 shadow-inner";
   };
 
+  const currentSize = sizeClasses[letterSize];
+  
   const renderButton = (letter: string, index: number) => (
     <motion.button
       key={letter}
@@ -148,8 +175,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       disabled={disabled || guessedLetters.has(letter)}
       className={`
         ${isQwerty && hasLongRows 
-          ? "w-[30px] h-[38px] sm:w-9 sm:h-10 md:w-11 md:h-12 lg:w-14 lg:h-14 text-sm sm:text-base md:text-lg lg:text-xl" 
-          : "w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14 text-base sm:text-lg md:text-xl lg:text-2xl"
+          ? `${currentSize.buttonQwerty} ${currentSize.textQwerty}` 
+          : `${currentSize.button} ${currentSize.text}`
         }
         rounded-lg sm:rounded-xl md:rounded-2xl font-bold
         transition-all duration-300 ease-out
@@ -253,6 +280,29 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
             </AnimatePresence>
           </div>
         )}
+        
+        {/* Letter size selector */}
+        <div className="flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
+          <span className="text-[10px] sm:text-sm font-bold text-foreground">Aa</span>
+          <div className="flex flex-col ml-1">
+            <motion.button
+              onClick={() => setLetterSize(prev => Math.min(3, prev + 1) as LetterSize)}
+              disabled={letterSize === 3}
+              className={`p-0.5 rounded transition-colors ${letterSize === 3 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
+              whileTap={{ scale: 0.9 }}
+            >
+              <AArrowUp className="w-3 h-3 sm:w-4 sm:h-4" />
+            </motion.button>
+            <motion.button
+              onClick={() => setLetterSize(prev => Math.max(1, prev - 1) as LetterSize)}
+              disabled={letterSize === 1}
+              className={`p-0.5 rounded transition-colors ${letterSize === 1 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
+              whileTap={{ scale: 0.9 }}
+            >
+              <AArrowDown className="w-3 h-3 sm:w-4 sm:h-4" />
+            </motion.button>
+          </div>
+        </div>
       </div>
 
       {rows.map((row, rowIndex) => {
