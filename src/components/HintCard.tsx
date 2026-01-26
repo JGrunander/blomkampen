@@ -113,7 +113,7 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
           </motion.div>
         </div>
       </div>
-      <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
+      <p className="text-foreground font-medium text-sm sm:text-base leading-snug text-center">{hint}</p>
     </motion.div>
   );
 };
