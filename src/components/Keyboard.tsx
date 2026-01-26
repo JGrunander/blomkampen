@@ -15,22 +15,19 @@ interface KeyboardProps {
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
-  // Alphabetical layout - 4 even rows for better mobile display
-  const swedishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H"];
-  const swedishAlphaRow2 = ["I", "J", "K", "L", "M", "N", "O"];
-  const swedishAlphaRow3 = ["P", "Q", "R", "S", "T", "U", "V"];
-  const swedishAlphaRow4 = ["W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+  // Alphabetical layout - 3 rows for cleaner display
+  const swedishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
+  const swedishAlphaRow2 = ["K", "L", "M", "N", "O", "P", "Q", "R", "S"];
+  const swedishAlphaRow3 = ["T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
   
-  const englishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G"];
-  const englishAlphaRow2 = ["H", "I", "J", "K", "L", "M", "N"];
-  const englishAlphaRow3 = ["O", "P", "Q", "R", "S", "T"];
-  const englishAlphaRow4 = ["U", "V", "W", "X", "Y", "Z"];
+  const englishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
+  const englishAlphaRow2 = ["J", "K", "L", "M", "N", "O", "P", "Q", "R"];
+  const englishAlphaRow3 = ["S", "T", "U", "V", "W", "X", "Y", "Z"];
 
-  // Serbian Cyrillic alphabetical layout - 4 rows
-  const serbianAlphaRow1 = ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж"];
-  const serbianAlphaRow2 = ["З", "И", "Ј", "К", "Л", "Љ", "М", "Н"];
-  const serbianAlphaRow3 = ["Њ", "О", "П", "Р", "С", "Т", "Ћ", "У"];
-  const serbianAlphaRow4 = ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"];
+  // Serbian Cyrillic alphabetical layout - 3 rows
+  const serbianAlphaRow1 = ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж", "З", "И"];
+  const serbianAlphaRow2 = ["Ј", "К", "Л", "Љ", "М", "Н", "Њ", "О", "П", "Р"];
+  const serbianAlphaRow3 = ["С", "Т", "Ћ", "У", "Ф", "Х", "Ц", "Ч", "Џ", "Ш"];
 
   // QWERTY layout - 3 rows
   const swedishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"];
@@ -52,7 +49,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       if (layout === "qwerty") {
         return [serbianQwertyRow1, serbianQwertyRow2, serbianQwertyRow3];
       }
-      return [serbianAlphaRow1, serbianAlphaRow2, serbianAlphaRow3, serbianAlphaRow4];
+      return [serbianAlphaRow1, serbianAlphaRow2, serbianAlphaRow3];
     }
     if (layout === "qwerty") {
       return language === "sv" 
@@ -60,8 +57,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         : [englishQwertyRow1, englishQwertyRow2, englishQwertyRow3];
     }
     return language === "sv"
-      ? [swedishAlphaRow1, swedishAlphaRow2, swedishAlphaRow3, swedishAlphaRow4]
-      : [englishAlphaRow1, englishAlphaRow2, englishAlphaRow3, englishAlphaRow4];
+      ? [swedishAlphaRow1, swedishAlphaRow2, swedishAlphaRow3]
+      : [englishAlphaRow1, englishAlphaRow2, englishAlphaRow3];
   };
 
   const rows = getRows();
