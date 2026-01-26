@@ -57,60 +57,38 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
     ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
   ];
 
-  // QWERTY layout - 3 rows
-  const swedishQwerty3 = [
+  // QWERTY layout - always 3 rows (like a real keyboard)
+  const swedishQwerty = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
     ["Z", "X", "C", "V", "B", "N", "M"]
   ];
-  // QWERTY layout - 4 rows
-  const swedishQwerty4 = [
-    ["Q", "W", "E", "R", "T", "Y", "U", "I"],
-    ["O", "P", "Å", "A", "S", "D", "F", "G"],
-    ["H", "J", "K", "L", "Ö", "Ä"],
-    ["Z", "X", "C", "V", "B", "N", "M"]
-  ];
 
-  const englishQwerty3 = [
+  const englishQwerty = [
     ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
     ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
     ["Z", "X", "C", "V", "B", "N", "M"]
   ];
-  const englishQwerty4 = [
-    ["Q", "W", "E", "R", "T", "Y", "U"],
-    ["I", "O", "P", "A", "S", "D", "F"],
-    ["G", "H", "J", "K", "L"],
-    ["Z", "X", "C", "V", "B", "N", "M"]
-  ];
 
   // Serbian QWERTY-style layout
-  const serbianQwerty3 = [
+  const serbianQwerty = [
     ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"],
     ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"],
     ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]
   ];
-  const serbianQwerty4 = [
-    ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И"],
-    ["О", "П", "Ш", "А", "С", "Д", "Ф", "Г"],
-    ["Х", "Ј", "К", "Л", "Ч", "Ћ"],
-    ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]
-  ];
 
-  // Select rows based on language, layout, and row count
+  // Select rows based on language, layout, and row count (only alphabetical uses rowCount)
   const getRows = () => {
     const use4Rows = rowCount === 4;
     
     if (language === "sr") {
       if (layout === "qwerty") {
-        return use4Rows ? serbianQwerty4 : serbianQwerty3;
+        return serbianQwerty;
       }
       return use4Rows ? serbianAlpha4 : serbianAlpha3;
     }
     if (layout === "qwerty") {
-      if (language === "sv") {
-        return use4Rows ? swedishQwerty4 : swedishQwerty3;
-      }
-      return use4Rows ? englishQwerty4 : englishQwerty3;
+      return language === "sv" ? swedishQwerty : englishQwerty;
     }
     if (language === "sv") {
       return use4Rows ? swedishAlpha4 : swedishAlpha3;
@@ -192,29 +170,31 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
           {getToggleText()}
         </motion.button>
         
-        {/* Row count selector */}
-        <div className="flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
-          <span className="text-[10px] sm:text-sm font-semibold text-foreground">{rowCount}</span>
-          <span className="text-[10px] sm:text-sm text-muted-foreground">{language === "sr" ? "реда" : "rader"}</span>
-          <div className="flex flex-col ml-1">
-            <motion.button
-              onClick={() => setRowCount(3)}
-              disabled={rowCount === 3}
-              className={`p-0.5 rounded transition-colors ${rowCount === 3 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
-              whileTap={{ scale: 0.9 }}
-            >
-              <ChevronUp className="w-3 h-3 sm:w-4 sm:h-4" />
-            </motion.button>
-            <motion.button
-              onClick={() => setRowCount(4)}
-              disabled={rowCount === 4}
-              className={`p-0.5 rounded transition-colors ${rowCount === 4 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
-              whileTap={{ scale: 0.9 }}
-            >
-              <ChevronDown className="w-3 h-3 sm:w-4 sm:h-4" />
-            </motion.button>
+        {/* Row count selector - only shown for alphabetical layout */}
+        {!isQwerty && (
+          <div className="flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
+            <span className="text-[10px] sm:text-sm font-semibold text-foreground">{rowCount}</span>
+            <span className="text-[10px] sm:text-sm text-muted-foreground">{language === "sr" ? "реда" : "rader"}</span>
+            <div className="flex flex-col ml-1">
+              <motion.button
+                onClick={() => setRowCount(3)}
+                disabled={rowCount === 3}
+                className={`p-0.5 rounded transition-colors ${rowCount === 3 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
+                whileTap={{ scale: 0.9 }}
+              >
+                <ChevronUp className="w-3 h-3 sm:w-4 sm:h-4" />
+              </motion.button>
+              <motion.button
+                onClick={() => setRowCount(4)}
+                disabled={rowCount === 4}
+                className={`p-0.5 rounded transition-colors ${rowCount === 4 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
+                whileTap={{ scale: 0.9 }}
+              >
+                <ChevronDown className="w-3 h-3 sm:w-4 sm:h-4" />
+              </motion.button>
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       {rows.map((row, rowIndex) => {
