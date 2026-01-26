@@ -32,11 +32,10 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
             variant="outline"
             size="sm"
             disabled={disabled}
-            className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce text-[10px] sm:text-sm h-8 sm:h-10 px-3 sm:px-4 gap-1.5"
+            className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce h-8 sm:h-10 px-2 sm:px-3 gap-1"
           >
-            <span className="text-base sm:text-lg">{currentLang.flag}</span>
-            <span className="font-semibold">{currentLang.code.toUpperCase()}</span>
-            <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
+            <span className="text-lg sm:text-xl">{currentLang.flag}</span>
+            <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
