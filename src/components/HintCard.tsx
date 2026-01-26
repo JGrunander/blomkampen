@@ -68,52 +68,52 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
           </motion.div>
         </div>
         <span className="text-xs sm:text-sm font-semibold text-info-foreground">{category}</span>
-        <motion.div
-          className="ml-auto"
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={speakHint}
-            className={`h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
-              isSpeaking 
-                ? "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-400 text-white animate-pulse shadow-teal-300/50" 
-                : "bg-gradient-to-br from-teal-400 to-cyan-500 border-teal-300 text-white hover:from-teal-500 hover:to-cyan-600 hover:shadow-xl hover:scale-105 shadow-teal-200/50"
-            }`}
-            title={getReadHintLabel()}
+        <div className="ml-auto flex items-center gap-2">
+          {/* Nytt ord button */}
+          {onNewGame && (
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onNewGame}
+                className="h-9 sm:h-10 px-3 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
+              >
+                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                </div>
+                <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
+              </Button>
+            </motion.div>
+          )}
+          {/* Speaker button */}
+          <motion.div
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.95 }}
           >
-            {isSpeaking ? (
-              <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
-            ) : (
-              <Volume2 className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
-            )}
-          </Button>
-        </motion.div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={speakHint}
+              className={`h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
+                isSpeaking 
+                  ? "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-400 text-white animate-pulse shadow-teal-300/50" 
+                  : "bg-gradient-to-br from-teal-400 to-cyan-500 border-teal-300 text-white hover:from-teal-500 hover:to-cyan-600 hover:shadow-xl hover:scale-105 shadow-teal-200/50"
+              }`}
+              title={getReadHintLabel()}
+            >
+              {isSpeaking ? (
+                <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+              ) : (
+                <Volume2 className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+              )}
+            </Button>
+          </motion.div>
+        </div>
       </div>
       <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
-      
-      {/* Nytt ord button integrated into card */}
-      {onNewGame && (
-        <motion.div 
-          className="mt-1.5 pt-1.5 border-t border-info/30"
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          <Button
-            variant="ghost"
-            size="sm"
-            onClick={onNewGame}
-            className="w-full h-9 sm:h-10 rounded-xl bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-2 transition-all duration-200"
-          >
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-              <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
-            </div>
-            <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
-          </Button>
-        </motion.div>
-      )}
     </motion.div>
   );
 };
