@@ -77,17 +77,17 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
             variant="outline"
             size="sm"
             onClick={speakHint}
-            className={`h-8 w-8 sm:h-9 sm:w-9 p-0 rounded-full border-2 transition-all duration-200 ${
+            className={`h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
               isSpeaking 
-                ? "bg-amber-400 border-amber-500 text-white animate-pulse" 
-                : "bg-gradient-to-br from-amber-100 to-orange-100 border-amber-300 text-amber-600 hover:from-amber-200 hover:to-orange-200 hover:border-amber-400"
+                ? "bg-gradient-to-br from-rose-500 to-pink-600 border-rose-400 text-white animate-pulse shadow-rose-300/50" 
+                : "bg-gradient-to-br from-rose-400 to-pink-500 border-rose-300 text-white hover:from-rose-500 hover:to-pink-600 hover:shadow-xl hover:scale-105 shadow-rose-200/50"
             }`}
             title={getReadHintLabel()}
           >
             {isSpeaking ? (
-              <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" />
+              <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
             ) : (
-              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Volume2 className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
             )}
           </Button>
         </motion.div>
