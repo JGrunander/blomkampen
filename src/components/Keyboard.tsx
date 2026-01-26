@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ChevronUp, ChevronDown } from "lucide-react";
 import { Language } from "./LanguageSelector";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
+export type RowCount = 3 | 4;
 
 interface KeyboardProps {
   guessedLetters: Set<string>;
@@ -14,51 +16,106 @@ interface KeyboardProps {
 
 const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
+  const [rowCount, setRowCount] = useState<RowCount>(3);
 
-  // Alphabetical layout - 3 rows for cleaner display
-  const swedishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"];
-  const swedishAlphaRow2 = ["K", "L", "M", "N", "O", "P", "Q", "R", "S"];
-  const swedishAlphaRow3 = ["T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"];
+  // Alphabetical layout - 3 rows
+  const swedishAlpha3 = [
+    ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
+    ["K", "L", "M", "N", "O", "P", "Q", "R", "S"],
+    ["T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"]
+  ];
+  // Alphabetical layout - 4 rows
+  const swedishAlpha4 = [
+    ["A", "B", "C", "D", "E", "F", "G", "H"],
+    ["I", "J", "K", "L", "M", "N", "O"],
+    ["P", "Q", "R", "S", "T", "U", "V"],
+    ["W", "X", "Y", "Z", "Å", "Ä", "Ö"]
+  ];
   
-  const englishAlphaRow1 = ["A", "B", "C", "D", "E", "F", "G", "H", "I"];
-  const englishAlphaRow2 = ["J", "K", "L", "M", "N", "O", "P", "Q", "R"];
-  const englishAlphaRow3 = ["S", "T", "U", "V", "W", "X", "Y", "Z"];
+  const englishAlpha3 = [
+    ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+    ["J", "K", "L", "M", "N", "O", "P", "Q", "R"],
+    ["S", "T", "U", "V", "W", "X", "Y", "Z"]
+  ];
+  const englishAlpha4 = [
+    ["A", "B", "C", "D", "E", "F", "G"],
+    ["H", "I", "J", "K", "L", "M", "N"],
+    ["O", "P", "Q", "R", "S", "T"],
+    ["U", "V", "W", "X", "Y", "Z"]
+  ];
 
-  // Serbian Cyrillic alphabetical layout - 3 rows
-  const serbianAlphaRow1 = ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж", "З", "И"];
-  const serbianAlphaRow2 = ["Ј", "К", "Л", "Љ", "М", "Н", "Њ", "О", "П", "Р"];
-  const serbianAlphaRow3 = ["С", "Т", "Ћ", "У", "Ф", "Х", "Ц", "Ч", "Џ", "Ш"];
+  // Serbian Cyrillic alphabetical layout
+  const serbianAlpha3 = [
+    ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж", "З", "И"],
+    ["Ј", "К", "Л", "Љ", "М", "Н", "Њ", "О", "П", "Р"],
+    ["С", "Т", "Ћ", "У", "Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
+  ];
+  const serbianAlpha4 = [
+    ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж"],
+    ["З", "И", "Ј", "К", "Л", "Љ", "М", "Н"],
+    ["Њ", "О", "П", "Р", "С", "Т", "Ћ", "У"],
+    ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
+  ];
 
   // QWERTY layout - 3 rows
-  const swedishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"];
-  const swedishQwertyRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"];
-  const swedishQwertyRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
+  const swedishQwerty3 = [
+    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
+    ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
+    ["Z", "X", "C", "V", "B", "N", "M"]
+  ];
+  // QWERTY layout - 4 rows
+  const swedishQwerty4 = [
+    ["Q", "W", "E", "R", "T", "Y", "U", "I"],
+    ["O", "P", "Å", "A", "S", "D", "F", "G"],
+    ["H", "J", "K", "L", "Ö", "Ä"],
+    ["Z", "X", "C", "V", "B", "N", "M"]
+  ];
 
-  const englishQwertyRow1 = ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"];
-  const englishQwertyRow2 = ["A", "S", "D", "F", "G", "H", "J", "K", "L"];
-  const englishQwertyRow3 = ["Z", "X", "C", "V", "B", "N", "M"];
+  const englishQwerty3 = [
+    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+    ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+    ["Z", "X", "C", "V", "B", "N", "M"]
+  ];
+  const englishQwerty4 = [
+    ["Q", "W", "E", "R", "T", "Y", "U"],
+    ["I", "O", "P", "A", "S", "D", "F"],
+    ["G", "H", "J", "K", "L"],
+    ["Z", "X", "C", "V", "B", "N", "M"]
+  ];
 
-  // Serbian QWERTY-style layout (standard Serbian keyboard layout)
-  const serbianQwertyRow1 = ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"];
-  const serbianQwertyRow2 = ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"];
-  const serbianQwertyRow3 = ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"];
+  // Serbian QWERTY-style layout
+  const serbianQwerty3 = [
+    ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"],
+    ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"],
+    ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]
+  ];
+  const serbianQwerty4 = [
+    ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И"],
+    ["О", "П", "Ш", "А", "С", "Д", "Ф", "Г"],
+    ["Х", "Ј", "К", "Л", "Ч", "Ћ"],
+    ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]
+  ];
 
-  // Select rows based on language and layout
+  // Select rows based on language, layout, and row count
   const getRows = () => {
+    const use4Rows = rowCount === 4;
+    
     if (language === "sr") {
       if (layout === "qwerty") {
-        return [serbianQwertyRow1, serbianQwertyRow2, serbianQwertyRow3];
+        return use4Rows ? serbianQwerty4 : serbianQwerty3;
       }
-      return [serbianAlphaRow1, serbianAlphaRow2, serbianAlphaRow3];
+      return use4Rows ? serbianAlpha4 : serbianAlpha3;
     }
     if (layout === "qwerty") {
-      return language === "sv" 
-        ? [swedishQwertyRow1, swedishQwertyRow2, swedishQwertyRow3]
-        : [englishQwertyRow1, englishQwertyRow2, englishQwertyRow3];
+      if (language === "sv") {
+        return use4Rows ? swedishQwerty4 : swedishQwerty3;
+      }
+      return use4Rows ? englishQwerty4 : englishQwerty3;
     }
-    return language === "sv"
-      ? [swedishAlphaRow1, swedishAlphaRow2, swedishAlphaRow3]
-      : [englishAlphaRow1, englishAlphaRow2, englishAlphaRow3];
+    if (language === "sv") {
+      return use4Rows ? swedishAlpha4 : swedishAlpha3;
+    }
+    return use4Rows ? englishAlpha4 : englishAlpha3;
   };
 
   const rows = getRows();
@@ -124,15 +181,41 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4 }}
     >
-      {/* Layout toggle button */}
-      <motion.button
-        onClick={toggleLayout}
-        className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 mb-0.5 sm:mb-2 text-[10px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-      >
-        {getToggleText()}
-      </motion.button>
+      {/* Layout toggle and row count controls */}
+      <div className="flex items-center gap-2 sm:gap-3 mb-0.5 sm:mb-2">
+        <motion.button
+          onClick={toggleLayout}
+          className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 text-[10px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+        >
+          {getToggleText()}
+        </motion.button>
+        
+        {/* Row count selector */}
+        <div className="flex items-center gap-1 px-2 py-1 bg-white/80 rounded-lg sm:rounded-xl border-2 border-primary/30 shadow-md">
+          <span className="text-[10px] sm:text-sm font-semibold text-foreground">{rowCount}</span>
+          <span className="text-[10px] sm:text-sm text-muted-foreground">{language === "sr" ? "реда" : "rader"}</span>
+          <div className="flex flex-col ml-1">
+            <motion.button
+              onClick={() => setRowCount(3)}
+              disabled={rowCount === 3}
+              className={`p-0.5 rounded transition-colors ${rowCount === 3 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
+              whileTap={{ scale: 0.9 }}
+            >
+              <ChevronUp className="w-3 h-3 sm:w-4 sm:h-4" />
+            </motion.button>
+            <motion.button
+              onClick={() => setRowCount(4)}
+              disabled={rowCount === 4}
+              className={`p-0.5 rounded transition-colors ${rowCount === 4 ? "text-muted-foreground/30" : "text-primary hover:text-primary/80"}`}
+              whileTap={{ scale: 0.9 }}
+            >
+              <ChevronDown className="w-3 h-3 sm:w-4 sm:h-4" />
+            </motion.button>
+          </div>
+        </div>
+      </div>
 
       {rows.map((row, rowIndex) => {
         const startIndex = cumulativeIndex;
