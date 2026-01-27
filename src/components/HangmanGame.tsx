@@ -175,7 +175,7 @@ const HangmanGame = () => {
       {/* Game Area */}
       <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
         {/* Game Content */}
-        <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full">
+        <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-4 sm:mt-6">
           {/* Word Display + Wrong guesses counter */}
           <div className="flex items-center gap-2 sm:gap-4">
             <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
