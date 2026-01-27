@@ -91,11 +91,6 @@ const HangmanGame = () => {
     setHintOfferShown(true);
   }, [showHint, hintDifficulty]);
 
-  const handleHintOfferDecline = useCallback(() => {
-    setShowHintOffer(false);
-    setHintOfferShown(true);
-  }, []);
-
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
     setMaxWrongGuesses(newMax);
@@ -175,12 +170,20 @@ const HangmanGame = () => {
 
       {/* Hint + Flower with selector - compact layout */}
       <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
-        {/* Hint card - centered and slightly larger */}
-        <div className="flex flex-col items-center gap-1 sm:gap-2 scale-95 sm:scale-105">
+        {/* Hint card with optional help offer - centered */}
+        <div className="flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
           {showHint && (() => {
             const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint);
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
+          
+          {/* Inline hint offer */}
+          <HintOffer
+            show={showHintOffer}
+            type={hintOfferType}
+            language={language}
+            onAccept={handleHintOfferAccept}
+          />
         </div>
         {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
         <div className="flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
@@ -282,15 +285,6 @@ const HangmanGame = () => {
 
       {/* Game Status Modal */}
       <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
-      
-      {/* Hint Offer Modal */}
-      <HintOffer
-        show={showHintOffer}
-        type={hintOfferType}
-        language={language}
-        onAccept={handleHintOfferAccept}
-        onDecline={handleHintOfferDecline}
-      />
     </div>;
 };
 export default HangmanGame;

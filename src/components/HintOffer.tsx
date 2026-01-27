@@ -7,19 +7,18 @@ interface HintOfferProps {
   type: "showHint" | "easyHint";
   language: "sv" | "en" | "sr";
   onAccept: () => void;
-  onDecline: () => void;
 }
 
-const HintOffer = ({ show, type, language, onAccept, onDecline }: HintOfferProps) => {
+const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
   const getText = () => {
     if (type === "showHint") {
-      if (language === "sv") return { title: "Behöver du hjälp?", button: "Visa ledtråd", decline: "Nej tack" };
-      if (language === "en") return { title: "Need help?", button: "Show hint", decline: "No thanks" };
-      return { title: "Треба ти помоћ?", button: "Прикажи наговештај", decline: "Не хвала" };
+      if (language === "sv") return { title: "Hjälp?", button: "Visa ledtråd" };
+      if (language === "en") return { title: "Help?", button: "Show hint" };
+      return { title: "Помоћ?", button: "Наговештај" };
     } else {
-      if (language === "sv") return { title: "Vill du ha en tydligare ledtråd?", button: "Visa direkt ledtråd", decline: "Nej tack" };
-      if (language === "en") return { title: "Want a clearer hint?", button: "Show direct hint", decline: "No thanks" };
-      return { title: "Желиш јаснији наговештај?", button: "Прикажи директан наговештај", decline: "Не хвала" };
+      if (language === "sv") return { title: "Hjälp?", button: "Enklare ledtråd" };
+      if (language === "en") return { title: "Help?", button: "Easier hint" };
+      return { title: "Помоћ?", button: "Лакши наговештај" };
     }
   };
 
@@ -29,53 +28,31 @@ const HintOffer = ({ show, type, language, onAccept, onDecline }: HintOfferProps
     <AnimatePresence>
       {show && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          className="bg-warning/20 border-2 border-warning/50 rounded-xl py-1.5 sm:py-2 px-3 sm:px-4 shadow-sm"
+          initial={{ opacity: 0, scale: 0.8, x: -20 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          exit={{ opacity: 0, scale: 0.8, x: -20 }}
+          transition={{ type: "spring", stiffness: 300, damping: 25 }}
         >
-          <motion.div
-            className="bg-card rounded-2xl p-6 shadow-2xl border-2 border-warning max-w-sm mx-4"
-            initial={{ scale: 0.8, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 0.8, opacity: 0 }}
-          >
-            <div className="flex flex-col items-center gap-4">
-              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-warning to-destructive flex items-center justify-center shadow-lg">
-                {type === "showHint" ? (
-                  <Eye className="w-8 h-8 text-warning-foreground" />
-                ) : (
-                  <Lightbulb className="w-8 h-8 text-warning-foreground" />
-                )}
-              </div>
-              
-              <h3 className="text-xl font-bold text-foreground text-center">
-                {text.title}
-              </h3>
-              
-              <p className="text-sm text-muted-foreground text-center">
-                {language === "sv" ? "Du har bara 2 försök kvar!" : 
-                 language === "en" ? "You only have 2 attempts left!" : 
-                 "Имаш само 2 покушаја!"}
-              </p>
-              
-              <div className="flex gap-3 w-full">
-                <Button
-                  variant="outline"
-                  onClick={onDecline}
-                  className="flex-1 rounded-full border-2"
-                >
-                  {text.decline}
-                </Button>
-                <Button
-                  onClick={onAccept}
-                  className="flex-1 rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-lg"
-                >
-                  {text.button}
-                </Button>
-              </div>
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-warning to-destructive flex items-center justify-center flex-shrink-0 shadow-sm">
+              {type === "showHint" ? (
+                <Eye className="w-4 h-4 text-warning-foreground" />
+              ) : (
+                <Lightbulb className="w-4 h-4 text-warning-foreground" />
+              )}
             </div>
-          </motion.div>
+            <div className="flex flex-col">
+              <span className="text-[10px] sm:text-xs font-bold text-warning-foreground">{text.title}</span>
+              <Button
+                onClick={onAccept}
+                size="sm"
+                className="h-6 sm:h-7 px-2 sm:px-3 text-[10px] sm:text-xs rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
+              >
+                {text.button}
+              </Button>
+            </div>
+          </div>
         </motion.div>
       )}
     </AnimatePresence>
