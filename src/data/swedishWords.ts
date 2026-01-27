@@ -13,18 +13,18 @@ export interface WordData {
 }
 
 export const swedishWords: WordData[] = [
-  // 🐾 Djur - Enkla (30 ord)
-  { word: "KATT", hint: "Den jamar och spinner", category: "🐾 Djur", difficulty: "easy" },
-  { word: "HUND", hint: "Människans bästa vän", category: "🐾 Djur", difficulty: "easy" },
+  // 🐾 Djur - Enkla
+  { word: "KATT", hint: "Ett litet rovdjur som ofta hålls som husdjur", category: "🐾 Djur", difficulty: "easy" },
+  { word: "HUND", hint: "Ett djur som ofta lever nära människor", category: "🐾 Djur", difficulty: "easy" },
   { word: "HÄST", hint: "Man kan rida på den", category: "🐾 Djur", difficulty: "easy" },
-  { word: "FISK", hint: "Den simmar i vattnet", category: "🐾 Djur", difficulty: "easy" },
+  { word: "FISK", hint: "Ett djur med fenor som lever hela sitt liv i vatten", category: "🐾 Djur", difficulty: "easy" },
   { word: "ANKA", hint: "Den säger kvack kvack", category: "🐾 Djur", difficulty: "easy" },
   { word: "KO", hint: "Den säger mu och ger mjölk", category: "🐾 Djur", difficulty: "easy" },
   { word: "GRIS", hint: "Rosa djur som nöffar", category: "🐾 Djur", difficulty: "easy" },
   { word: "FÅR", hint: "Ulligt djur på ängen", category: "🐾 Djur", difficulty: "easy" },
-  { word: "HÖNA", hint: "Den lägger ägg", category: "🐾 Djur", difficulty: "easy" },
+  { word: "HÖNA", hint: "Ett djur som förökar sig genom ägg", category: "🐾 Djur", difficulty: "easy" },
   { word: "TUPP", hint: "Den väcker oss på morgonen", category: "🐾 Djur", difficulty: "easy" },
-  { word: "GET", hint: "Den klättrar och bräker", category: "🐾 Djur", difficulty: "easy" },
+  { word: "GET", hint: "Ett mindre klövdjur som ofta hålls på gårdar", category: "🐾 Djur", difficulty: "easy" },
   { word: "MUS", hint: "Litet djur som gillar ost", category: "🐾 Djur", difficulty: "easy" },
   { word: "BI", hint: "Det surrar och gör honung", category: "🐾 Djur", difficulty: "easy" },
   { word: "MASK", hint: "Den kryper i jorden", category: "🐾 Djur", difficulty: "easy" },
@@ -35,7 +35,7 @@ export const swedishWords: WordData[] = [
   { word: "ZEBRA", hint: "Häst med ränder", category: "🐾 Djur", difficulty: "easy" },
   { word: "APA", hint: "Klättrar i träd och äter bananer", category: "🐾 Djur", difficulty: "easy" },
   { word: "KYCKLING", hint: "Liten gul fågel som piper", category: "🐾 Djur", difficulty: "easy" },
-  { word: "DUVA", hint: "Grå fågel i staden", category: "🐾 Djur", difficulty: "easy" },
+  { word: "DUVA", hint: "En fågel som ofta syns nära människor i tät miljö", category: "🐾 Djur", difficulty: "easy" },
   { word: "GÅS", hint: "Vit fågel som gagglar", category: "🐾 Djur", difficulty: "easy" },
   { word: "ÅSNA", hint: "Envis och säger iaa", category: "🐾 Djur", difficulty: "easy" },
   { word: "PONNY", hint: "Liten häst för barn", category: "🐾 Djur", difficulty: "easy" },
@@ -45,7 +45,7 @@ export const swedishWords: WordData[] = [
   { word: "HAMSTER", hint: "Litet lurvigt husdjur som springer i hjul", category: "🐾 Djur", difficulty: "easy" },
   { word: "STORK", hint: "Stor vit fågel med lång näbb", category: "🐾 Djur", difficulty: "easy" },
 
-  // 🐾 Djur - Svåra (30 ord)
+  // 🐾 Djur - Svåra
   { word: "BJÖRN", hint: "Lurvig sovare på vintern", category: "🐾 Djur", difficulty: "hard" },
   { word: "KANIN", hint: "Hoppar med långa öron", category: "🐾 Djur", difficulty: "hard" },
   { word: "UGGLA", hint: "Nattens tysta jägare", category: "🐾 Djur", difficulty: "hard" },
@@ -77,7 +77,7 @@ export const swedishWords: WordData[] = [
   { word: "KÄNGURU", hint: "Hoppar och har unge i påse", category: "🐾 Djur", difficulty: "hard" },
   { word: "KOALA", hint: "Australiskt djur som äter eukalyptus", category: "🐾 Djur", difficulty: "hard" },
 
-  // 🎨 Färger - Enkla (15 ord)
+  // 🎨 Färger - Enkla
   { word: "RÖD", hint: "Färgen på tomtens kläder", category: "🎨 Färger", difficulty: "easy" },
   { word: "BLÅ", hint: "Färgen på himlen", category: "🎨 Färger", difficulty: "easy" },
   { word: "GUL", hint: "Färgen på solen", category: "🎨 Färger", difficulty: "easy" },
@@ -91,26 +91,26 @@ export const swedishWords: WordData[] = [
   { word: "LILA", hint: "Färg mellan röd och blå", category: "🎨 Färger", difficulty: "easy" },
   { word: "GULD", hint: "Glänsande som en skatt", category: "🎨 Färger", difficulty: "easy" },
   { word: "MÖRK", hint: "Motsatsen till ljus", category: "🎨 Färger", difficulty: "easy" },
-  { word: "LJUS", hint: "Motsatsen till mörk", category: "🎨 Färger", difficulty: "easy" },
+  { word: "LJUS", hint: "En färg som förknippas med mycket ljus", category: "🎨 Färger", difficulty: "easy" },
   { word: "FÄRGGLAD", hint: "Många färger tillsammans", category: "🎨 Färger", difficulty: "easy" },
 
-  // 🎨 Färger - Svåra (12 ord)
-  { word: "TURKOS", hint: "Blågrön som havet", category: "🎨 Färger", difficulty: "hard" },
+  // 🎨 Färger - Svåra
+  { word: "TURKOS", hint: "En färg som ofta förknippas med stora ytor i naturen", category: "🎨 Färger", difficulty: "hard" },
   { word: "BEIGE", hint: "Ljus sandfärg", category: "🎨 Färger", difficulty: "hard" },
   { word: "SILVER", hint: "Blank som en spegel", category: "🎨 Färger", difficulty: "hard" },
   { word: "VIOLETT", hint: "Djup lila som en blomma", category: "🎨 Färger", difficulty: "hard" },
-  { word: "KORALL", hint: "Rödrosa som i havet", category: "🎨 Färger", difficulty: "hard" },
+  { word: "KORALL", hint: "En färg som ofta förknippas med stora ytor i naturen", category: "🎨 Färger", difficulty: "hard" },
   { word: "MAGENTA", hint: "Stark rosa-lila färg", category: "🎨 Färger", difficulty: "hard" },
-  { word: "INDIGO", hint: "Mörk blå-lila nyans", category: "🎨 Färger", difficulty: "hard" },
-  { word: "APRIKOS", hint: "Ljus orange-rosa", category: "🎨 Färger", difficulty: "hard" },
-  { word: "BORDEAUX", hint: "Mörkröd som vin", category: "🎨 Färger", difficulty: "hard" },
+  { word: "INDIGO", hint: "En färg som förknippas med frånvaro av ljus", category: "🎨 Färger", difficulty: "hard" },
+  { word: "ROST", hint: "En rödbrun nyans", category: "🎨 Färger", difficulty: "hard" },
+  { word: "BORDEAUX", hint: "En färg som förknippas med frånvaro av ljus", category: "🎨 Färger", difficulty: "hard" },
   { word: "OLIVGRÖN", hint: "Grön som oliver", category: "🎨 Färger", difficulty: "hard" },
-  { word: "CITRON", hint: "Ljusgul som en citron", category: "🎨 Färger", difficulty: "hard" },
-  { word: "HIMMELSBLÅ", hint: "Ljusblå som en klar himmel", category: "🎨 Färger", difficulty: "hard" },
+  { word: "OCKRA", hint: "En gulbrun jordfärg", category: "🎨 Färger", difficulty: "hard" },
+  { word: "HIMMELSBLÅ", hint: "En färg som ofta förknippas med stora ytor i naturen", category: "🎨 Färger", difficulty: "hard" },
 
-  // 🍎 Mat - Enkla (30 ord)
-  { word: "ÄPPLE", hint: "Rund frukt som växer på träd", category: "🍎 Mat", difficulty: "easy" },
-  { word: "BANAN", hint: "Gul och böjd frukt", category: "🍎 Mat", difficulty: "easy" },
+  // 🍎 Mat - Enkla
+  { word: "ÄPPLE", hint: "En söt växtdel som ofta äts rå", category: "🍎 Mat", difficulty: "easy" },
+  { word: "BANAN", hint: "En söt växtdel som ofta äts rå", category: "🍎 Mat", difficulty: "easy" },
   { word: "GLASS", hint: "Kall och söt efterrätt", category: "🍎 Mat", difficulty: "easy" },
   { word: "PIZZA", hint: "Rund med ost och tomat", category: "🍎 Mat", difficulty: "easy" },
   { word: "KORV", hint: "Man äter den med bröd", category: "🍎 Mat", difficulty: "easy" },
@@ -119,28 +119,28 @@ export const swedishWords: WordData[] = [
   { word: "MJÖLK", hint: "Vit dryck från kon", category: "🍎 Mat", difficulty: "easy" },
   { word: "ÄGG", hint: "Hönan lägger dem", category: "🍎 Mat", difficulty: "easy" },
   { word: "GODIS", hint: "Sött som man äter på lördagar", category: "🍎 Mat", difficulty: "easy" },
-  { word: "JUICE", hint: "Dryck gjord av frukt", category: "🍎 Mat", difficulty: "easy" },
+  { word: "JUICE", hint: "En söt växtdel som ofta äts rå", category: "🍎 Mat", difficulty: "easy" },
   { word: "SOPPA", hint: "Varm mat i en skål", category: "🍎 Mat", difficulty: "easy" },
   { word: "RIS", hint: "Vita små korn från Asien", category: "🍎 Mat", difficulty: "easy" },
-  { word: "KAKA", hint: "Söt på fika", category: "🍎 Mat", difficulty: "easy" },
+  { word: "KAKA", hint: "Ett bakverk som ofta äts till kaffe", category: "🍎 Mat", difficulty: "easy" },
   { word: "SMÖR", hint: "Gult bredbart på bröd", category: "🍎 Mat", difficulty: "easy" },
   { word: "SYLT", hint: "Söt av bär på mackan", category: "🍎 Mat", difficulty: "easy" },
   { word: "KÖTT", hint: "Protein från djur", category: "🍎 Mat", difficulty: "easy" },
   { word: "PASTA", hint: "Italienska nudlar", category: "🍎 Mat", difficulty: "easy" },
-  { word: "PÄRON", hint: "Grön frukt som liknar äpple", category: "🍎 Mat", difficulty: "easy" },
-  { word: "DRUVA", hint: "Liten frukt i klasar", category: "🍎 Mat", difficulty: "easy" },
-  { word: "CHOKLAD", hint: "Brun godis från kakao", category: "🍎 Mat", difficulty: "easy" },
+  { word: "PÄRON", hint: "En söt växtdel som ofta äts rå", category: "🍎 Mat", difficulty: "easy" },
+  { word: "DRUVA", hint: "En söt växtdel som ofta äts rå", category: "🍎 Mat", difficulty: "easy" },
+  { word: "CHOKLAD", hint: "Ett bakverk som ofta äts till kaffe", category: "🍎 Mat", difficulty: "easy" },
   { word: "HONUNG", hint: "Söt mat som bin gör", category: "🍎 Mat", difficulty: "easy" },
   { word: "KEX", hint: "Knaprigt och torrt bakverk", category: "🍎 Mat", difficulty: "easy" },
   { word: "VATTEN", hint: "Vi dricker det varje dag", category: "🍎 Mat", difficulty: "easy" },
   { word: "TE", hint: "Varm dryck av blad", category: "🍎 Mat", difficulty: "easy" },
-  { word: "KYCKLING", hint: "Kött från höna", category: "🍎 Mat", difficulty: "easy" },
+  { word: "SKINKA", hint: "Kött som ofta serveras i tunna skivor", category: "🍎 Mat", difficulty: "easy" },
   { word: "BULLE", hint: "Mjukt bakverk, ofta med kanel", category: "🍎 Mat", difficulty: "easy" },
   { word: "YOGHURT", hint: "Tjock vit dryck av mjölk", category: "🍎 Mat", difficulty: "easy" },
   { word: "VALNÖT", hint: "Hårt skal, god kärna", category: "🍎 Mat", difficulty: "easy" },
   { word: "MANDEL", hint: "Avlång liten nöt", category: "🍎 Mat", difficulty: "easy" },
 
-  // 🍎 Mat - Svåra (25 ord)
+  // 🍎 Mat - Svåra
   { word: "MOROT", hint: "Orange grönsak under jorden", category: "🍎 Mat", difficulty: "hard" },
   { word: "POTATIS", hint: "Rund rotfrukt som blir pommes", category: "🍎 Mat", difficulty: "hard" },
   { word: "GURKA", hint: "Lång och grön grönsak", category: "🍎 Mat", difficulty: "hard" },
@@ -167,7 +167,7 @@ export const swedishWords: WordData[] = [
   { word: "MANGO", hint: "Söt tropisk frukt, orange färg", category: "🍎 Mat", difficulty: "hard" },
   { word: "CITRON", hint: "Sur gul frukt till lemonad", category: "🍎 Mat", difficulty: "hard" },
 
-  // 🌿 Natur - Enkla (20 ord)
+  // 🌿 Natur - Enkla
   { word: "SOL", hint: "Den lyser på himlen", category: "🌿 Natur", difficulty: "easy" },
   { word: "MÅNE", hint: "Den syns på natten", category: "🌿 Natur", difficulty: "easy" },
   { word: "TRÄD", hint: "Det har löv och grenar", category: "🌿 Natur", difficulty: "easy" },
@@ -189,7 +189,7 @@ export const swedishWords: WordData[] = [
   { word: "STRAND", hint: "Sand vid havet där vi badar", category: "🌿 Natur", difficulty: "easy" },
   { word: "FLOD", hint: "Vatten som rinner genom naturen", category: "🌿 Natur", difficulty: "easy" },
 
-  // 🌿 Natur - Svåra (20 ord)
+  // 🌿 Natur - Svåra
   { word: "SJÖ", hint: "Stilla vatten omgiven av land", category: "🌿 Natur", difficulty: "hard" },
   { word: "ÄLV", hint: "Rinnande vatten genom landskapet", category: "🌿 Natur", difficulty: "hard" },
   { word: "ÄNG", hint: "Öppen mark med gräs och blommor", category: "🌿 Natur", difficulty: "hard" },
@@ -198,20 +198,20 @@ export const swedishWords: WordData[] = [
   { word: "BLIXT", hint: "Ljus från himlen vid storm", category: "🌿 Natur", difficulty: "hard" },
   { word: "REGNBÅGE", hint: "Färgglad båge efter regn", category: "🌿 Natur", difficulty: "hard" },
   { word: "STJÄRNA", hint: "Lyser på nattens himmel", category: "🌿 Natur", difficulty: "hard" },
-  { word: "VULKAN", hint: "Berg som sprutar lava", category: "🌿 Natur", difficulty: "hard" },
+  { word: "VULKAN", hint: "En stor upphöjning i landskapet", category: "🌿 Natur", difficulty: "hard" },
   { word: "ÖKEN", hint: "Torrt landskap med sand", category: "🌿 Natur", difficulty: "hard" },
   { word: "VATTENFALL", hint: "Vatten som faller från höjd", category: "🌿 Natur", difficulty: "hard" },
   { word: "GLACIÄR", hint: "Stort isblock i naturen", category: "🌿 Natur", difficulty: "hard" },
   { word: "KORALLREV", hint: "Färgglatt under havet", category: "🌿 Natur", difficulty: "hard" },
   { word: "DJUNGEL", hint: "Tät skog i tropikerna", category: "🌿 Natur", difficulty: "hard" },
   { word: "KLIPPA", hint: "Brant stenvägg", category: "🌿 Natur", difficulty: "hard" },
-  { word: "GROTTA", hint: "Hål i berget", category: "🌿 Natur", difficulty: "hard" },
+  { word: "GROTTA", hint: "En stor upphöjning i landskapet", category: "🌿 Natur", difficulty: "hard" },
   { word: "BÄCK", hint: "Liten rinnande vattendrag", category: "🌿 Natur", difficulty: "hard" },
   { word: "Ö", hint: "Land omgivet av vatten", category: "🌿 Natur", difficulty: "hard" },
-  { word: "DAL", hint: "Lågt område mellan berg", category: "🌿 Natur", difficulty: "hard" },
+  { word: "DAL", hint: "En stor upphöjning i landskapet", category: "🌿 Natur", difficulty: "hard" },
   { word: "KÄLLA", hint: "Där vatten kommer upp ur marken", category: "🌿 Natur", difficulty: "hard" },
 
-  // 🎯 Saker - Enkla (25 ord)
+  // 🎯 Saker - Enkla
   { word: "BOLL", hint: "Rund sak man kan kasta", category: "🎯 Saker", difficulty: "easy" },
   { word: "BOK", hint: "Den kan man läsa", category: "🎯 Saker", difficulty: "easy" },
   { word: "STOL", hint: "Man sitter på den", category: "🎯 Saker", difficulty: "easy" },
@@ -238,7 +238,7 @@ export const swedishWords: WordData[] = [
   { word: "GLAS", hint: "Man dricker vatten ur det", category: "🎯 Saker", difficulty: "easy" },
   { word: "TALLRIK", hint: "Man äter mat från den", category: "🎯 Saker", difficulty: "easy" },
 
-  // 🎯 Saker - Svåra (20 ord)
+  // 🎯 Saker - Svåra
   { word: "FLYGPLAN", hint: "Flyger högt i luften", category: "🎯 Saker", difficulty: "hard" },
   { word: "HELIKOPTER", hint: "Flyger med snurrande blad", category: "🎯 Saker", difficulty: "hard" },
   { word: "TELEFON", hint: "Man ringer med den", category: "🎯 Saker", difficulty: "hard" },
@@ -260,7 +260,7 @@ export const swedishWords: WordData[] = [
   { word: "FLÖJT", hint: "Blåsinstrument av trä", category: "🎯 Saker", difficulty: "hard" },
   { word: "MIKROSKOP", hint: "Gör små saker stora att se", category: "🎯 Saker", difficulty: "hard" },
 
-  // 👋 Kroppen - Enkla (20 ord)
+  // 👋 Kroppen - Enkla
   { word: "HAND", hint: "Den har fem fingrar", category: "👋 Kroppen", difficulty: "easy" },
   { word: "FOT", hint: "Man går med den", category: "👋 Kroppen", difficulty: "easy" },
   { word: "MUN", hint: "Man äter med den", category: "👋 Kroppen", difficulty: "easy" },
@@ -282,7 +282,7 @@ export const swedishWords: WordData[] = [
   { word: "HALS", hint: "Förbinder huvud och kropp", category: "👋 Kroppen", difficulty: "easy" },
   { word: "AXEL", hint: "Mellan hals och arm", category: "👋 Kroppen", difficulty: "easy" },
 
-  // 👋 Kroppen - Svåra (15 ord)
+  // 👋 Kroppen - Svåra
   { word: "TUMME", hint: "Den korta fingret", category: "👋 Kroppen", difficulty: "hard" },
   { word: "PANNA", hint: "Del av ansiktet ovanför ögonbrynen", category: "👋 Kroppen", difficulty: "hard" },
   { word: "ÖGONBRYN", hint: "Hår ovanför ögonen", category: "👋 Kroppen", difficulty: "hard" },
@@ -299,7 +299,7 @@ export const swedishWords: WordData[] = [
   { word: "MUSKEL", hint: "Ger styrka till kroppen", category: "👋 Kroppen", difficulty: "hard" },
   { word: "SKELETT", hint: "Alla ben i kroppen", category: "👋 Kroppen", difficulty: "hard" },
 
-  // 🏫 Skola - Enkla (20 ord)
+  // 🏫 Skola - Enkla
   { word: "SKOLA", hint: "Plats där vi lär oss och har kompisar", category: "🏫 Skola", difficulty: "easy" },
   { word: "LÄRARE", hint: "Person som lär oss i skolan", category: "🏫 Skola", difficulty: "easy" },
   { word: "BÄNK", hint: "Vi sitter vid den i klassrummet", category: "🏫 Skola", difficulty: "easy" },
@@ -321,7 +321,7 @@ export const swedishWords: WordData[] = [
   { word: "TECKNING", hint: "Vi gör den på bildlektionen", category: "🏫 Skola", difficulty: "easy" },
   { word: "IDROTT", hint: "Fysisk träning på idrottslektionen", category: "🏫 Skola", difficulty: "easy" },
 
-  // 🏫 Skola - Svåra (15 ord)
+  // 🏫 Skola - Svåra
   { word: "LÄXA", hint: "Uppgift vi gör hemma för skolan", category: "🏫 Skola", difficulty: "hard" },
   { word: "SCHEMA", hint: "Visar vilka lektioner vi har vilken dag", category: "🏫 Skola", difficulty: "hard" },
   { word: "KLASSBOK", hint: "Läraren skriver betyg i den", category: "🏫 Skola", difficulty: "hard" },
@@ -338,7 +338,7 @@ export const swedishWords: WordData[] = [
   { word: "GRADSKIVA", hint: "Mäter vinklar", category: "🏫 Skola", difficulty: "hard" },
   { word: "MINIRÄKNARE", hint: "Maskin som räknar åt oss", category: "🏫 Skola", difficulty: "hard" },
 
-  // 👨‍👩‍👧‍👦 Familj - Enkla (15 ord)
+  // 👨‍👩‍👧‍👦 Familj - Enkla
   { word: "MAMMA", hint: "Kvinna som födde oss", category: "👨‍👩‍👧‍👦 Familj", difficulty: "easy" },
   { word: "PAPPA", hint: "Man som är vår förälder", category: "👨‍👩‍👧‍👦 Familj", difficulty: "easy" },
   { word: "MORMOR", hint: "Mammas mamma", category: "👨‍👩‍👧‍👦 Familj", difficulty: "easy" },
@@ -355,7 +355,7 @@ export const swedishWords: WordData[] = [
   { word: "KUSIN", hint: "Barn till moster eller farbror", category: "👨‍👩‍👧‍👦 Familj", difficulty: "easy" },
   { word: "FÖRÄLDER", hint: "Mamma eller pappa", category: "👨‍👩‍👧‍👦 Familj", difficulty: "easy" },
 
-  // 👨‍👩‍👧‍👦 Familj - Svåra (10 ord)
+  // 👨‍👩‍👧‍👦 Familj - Svåra
   { word: "SLÄKTING", hint: "Medlem i den större familjen", category: "👨‍👩‍👧‍👦 Familj", difficulty: "hard" },
   { word: "BRORSON", hint: "Brors son", category: "👨‍👩‍👧‍👦 Familj", difficulty: "hard" },
   { word: "BRORSDOTTER", hint: "Brors dotter", category: "👨‍👩‍👧‍👦 Familj", difficulty: "hard" },
@@ -367,24 +367,24 @@ export const swedishWords: WordData[] = [
   { word: "STYVSON", hint: "Makes son från tidigare äktenskap", category: "👨‍👩‍👧‍👦 Familj", difficulty: "hard" },
   { word: "STYVPAPPA", hint: "Mammas nya man", category: "👨‍👩‍👧‍👦 Familj", difficulty: "hard" },
 
-  // 🎉 Högtider - Enkla (15 ord)
+  // 🎉 Högtider - Enkla
   { word: "FÖDELSEDAG", hint: "Dag när vi firar våra år", category: "🎉 Högtider", difficulty: "easy" },
   { word: "PRESENT", hint: "Vi får den på födelsedagen", category: "🎉 Högtider", difficulty: "easy" },
   { word: "BALLONG", hint: "Färgglad och flygande dekoration på fest", category: "🎉 Högtider", difficulty: "easy" },
-  { word: "LJUS", hint: "Tänds på födelsedagstårtan", category: "🎉 Högtider", difficulty: "easy" },
+  { word: "TÅRTLJUS", hint: "Små ljus som sticks ner i tårtan och tänds", category: "🎉 Högtider", difficulty: "easy" },
   { word: "TÅRTA", hint: "Stor söt kaka för firande", category: "🎉 Högtider", difficulty: "easy" },
   { word: "JUL", hint: "Högtid i december, tomten kommer", category: "🎉 Högtider", difficulty: "easy" },
   { word: "PÅSK", hint: "Högtid när vi färgar ägg", category: "🎉 Högtider", difficulty: "easy" },
   { word: "JULGRAN", hint: "Vi pyntar den till jul", category: "🎉 Högtider", difficulty: "easy" },
-  { word: "STJÄRNA", hint: "Vi sätter den högst upp på granen", category: "🎉 Högtider", difficulty: "easy" },
+  { word: "GLITTER", hint: "Det kan glittra i granen som dekoration", category: "🎉 Högtider", difficulty: "easy" },
   { word: "JULKULA", hint: "Färgglad dekoration på granen", category: "🎉 Högtider", difficulty: "easy" },
   { word: "JULBELYSNING", hint: "Lyser på granen", category: "🎉 Högtider", difficulty: "easy" },
-  { word: "MASK", hint: "Vi sätter den på ansiktet för maskerad", category: "🎉 Högtider", difficulty: "easy" },
+  { word: "HÄXA", hint: "En figur som ofta hör till Halloween", category: "🎉 Högtider", difficulty: "easy" },
   { word: "KOSTYM", hint: "Vi klär ut oss för maskerad", category: "🎉 Högtider", difficulty: "easy" },
   { word: "GLÄDJE", hint: "Glad känsla på fest", category: "🎉 Högtider", difficulty: "easy" },
   { word: "KALAS", hint: "Fest med vänner", category: "🎉 Högtider", difficulty: "easy" },
 
-  // 🎉 Högtider - Svåra (10 ord)
+  // 🎉 Högtider - Svåra
   { word: "FYRVERKERI", hint: "Färgglada eldar på himlen för nyår", category: "🎉 Högtider", difficulty: "hard" },
   { word: "JULBORD", hint: "Stort matbord på julen", category: "🎉 Högtider", difficulty: "hard" },
   { word: "JULSKINKA", hint: "Kött vi äter på julen", category: "🎉 Högtider", difficulty: "hard" },
