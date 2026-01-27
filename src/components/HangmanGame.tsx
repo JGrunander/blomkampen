@@ -57,6 +57,10 @@ const HangmanGame = () => {
   const [showHintOffer, setShowHintOffer] = useState(false);
   const [hintOfferShown, setHintOfferShown] = useState(false);
   
+  // Store original settings before help offer changes them
+  const [originalShowHint, setOriginalShowHint] = useState<boolean | null>(null);
+  const [originalHintDifficulty, setOriginalHintDifficulty] = useState<HintDifficulty | null>(null);
+  
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
   const gameWon = currentWord.word.split("").every(letter => guessedLetters.has(letter));
   const gameLost = wrongGuesses >= maxWrongGuesses;
@@ -69,12 +73,22 @@ const HangmanGame = () => {
     }
   }, [gameOver, guessedLetters, currentWord.word]);
   const startNewGame = useCallback(() => {
+    // Restore original settings if they were changed by help offer
+    if (originalShowHint !== null) {
+      setShowHint(originalShowHint);
+      setOriginalShowHint(null);
+    }
+    if (originalHintDifficulty !== null) {
+      setHintDifficulty(originalHintDifficulty);
+      setOriginalHintDifficulty(null);
+    }
+    
     setCurrentWord(prev => getWord(language, difficulty, prev.word));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
-  }, [language, difficulty]);
+  }, [language, difficulty, originalShowHint, originalHintDifficulty]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
@@ -100,11 +114,18 @@ const HangmanGame = () => {
 
   const handleHintOfferAccept = useCallback(() => {
     if (!showHint) {
-      // No hints mode -> show easy hints
+      // No hints mode -> show easy hints (save original)
+      if (originalShowHint === null) {
+        setOriginalShowHint(showHint);
+        setOriginalHintDifficulty(hintDifficulty);
+      }
       setShowHint(true);
       setHintDifficulty("easy");
     } else if (hintDifficulty === "hard") {
-      // Vague hints mode -> switch to easy hints
+      // Vague hints mode -> switch to easy hints (save original)
+      if (originalHintDifficulty === null) {
+        setOriginalHintDifficulty(hintDifficulty);
+      }
       setHintDifficulty("easy");
     } else {
       // Easy hints mode -> reveal a random unguessed letter
@@ -119,7 +140,7 @@ const HangmanGame = () => {
     }
     setShowHintOffer(false);
     setHintOfferShown(true);
-  }, [showHint, hintDifficulty, currentWord.word, guessedLetters]);
+  }, [showHint, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty]);
 
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
