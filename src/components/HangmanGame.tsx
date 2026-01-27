@@ -17,10 +17,19 @@ const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
-const getWord = (language: Language, difficulty: Difficulty): WordData => {
-  if (language === "sv") return getRandomWord(difficulty);
-  if (language === "en") return getRandomEnglishWord(difficulty);
-  return getRandomSerbianWord(difficulty);
+const getWord = (language: Language, difficulty: Difficulty, lastWord?: string): WordData => {
+  let word: WordData;
+  let attempts = 0;
+  const maxAttempts = 10;
+  
+  do {
+    if (language === "sv") word = getRandomWord(difficulty);
+    else if (language === "en") word = getRandomEnglishWord(difficulty);
+    else word = getRandomSerbianWord(difficulty);
+    attempts++;
+  } while (word.word === lastWord && attempts < maxAttempts);
+  
+  return word;
 };
 
 const getValidLetters = (language: Language): string => {
@@ -60,7 +69,7 @@ const HangmanGame = () => {
     }
   }, [gameOver, guessedLetters, currentWord.word]);
   const startNewGame = useCallback(() => {
-    setCurrentWord(getWord(language, difficulty));
+    setCurrentWord(prev => getWord(language, difficulty, prev.word));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setHintOfferShown(false);
