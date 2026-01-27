@@ -4,49 +4,50 @@ import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface HintCardProps {
-  hint: string;
-  category: string;
+  hint?: string;
+  category?: string;
   language?: "sv" | "en" | "sr";
   onNewGame?: () => void;
+  showHint?: boolean;
 }
 
-const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps) => {
+const HintCard = ({ hint, category, language = "sv", onNewGame, showHint = true }: HintCardProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
   const speakHint = useCallback(() => {
-    if ('speechSynthesis' in window) {
-      // Cancel any ongoing speech
-      window.speechSynthesis.cancel();
-      
-      if (isSpeaking) {
-        setIsSpeaking(false);
-        return;
-      }
-
-      // Chrome bug workaround: trigger getVoices first
-      window.speechSynthesis.getVoices();
-
-      const utterance = new SpeechSynthesisUtterance(hint);
-      utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
-      
-      // Add natural variation to sound less mechanical
-      utterance.rate = 0.75 + Math.random() * 0.15; // 0.75-0.90
-      utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
-      utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
-      
-      utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = (e) => {
-        console.error('Speech synthesis error:', e);
-        setIsSpeaking(false);
-      };
-      
-      setIsSpeaking(true);
-      
-      // Small delay to ensure voices are loaded
-      setTimeout(() => {
-        window.speechSynthesis.speak(utterance);
-      }, 50);
+    if (!hint || !('speechSynthesis' in window)) return;
+    
+    // Cancel any ongoing speech
+    window.speechSynthesis.cancel();
+    
+    if (isSpeaking) {
+      setIsSpeaking(false);
+      return;
     }
+
+    // Chrome bug workaround: trigger getVoices first
+    window.speechSynthesis.getVoices();
+
+    const utterance = new SpeechSynthesisUtterance(hint);
+    utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
+    
+    // Add natural variation to sound less mechanical
+    utterance.rate = 0.75 + Math.random() * 0.15; // 0.75-0.90
+    utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
+    utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
+    
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = (e) => {
+      console.error('Speech synthesis error:', e);
+      setIsSpeaking(false);
+    };
+    
+    setIsSpeaking(true);
+    
+    // Small delay to ensure voices are loaded
+    setTimeout(() => {
+      window.speechSynthesis.speak(utterance);
+    }, 50);
   }, [hint, language, isSpeaking]);
 
   const getReadHintLabel = () => {
@@ -69,40 +70,46 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
       transition={{ delay: 0.3 }}
     >
       <div className="flex items-center gap-2 mb-0.5">
-        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center flex-shrink-0">
-          <motion.div
-            animate={{ rotate: [0, 15, -15, 0] }}
-            transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
-          >
-            <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
-          </motion.div>
-        </div>
-        <span className="text-xs sm:text-sm font-semibold text-info-foreground">{category}</span>
-        <div className="ml-auto flex items-center gap-2">
-          {/* Speaker button */}
-          <motion.div
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={speakHint}
-              className={`h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
-                isSpeaking 
-                  ? "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-400 text-white animate-pulse shadow-teal-300/50" 
-                  : "bg-gradient-to-br from-teal-400 to-cyan-500 border-teal-300 text-white hover:from-teal-500 hover:to-cyan-600 hover:shadow-xl hover:scale-105 shadow-teal-200/50"
-              }`}
-              title={getReadHintLabel()}
+        {showHint && category && (
+          <>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center flex-shrink-0">
+              <motion.div
+                animate={{ rotate: [0, 15, -15, 0] }}
+                transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
+              >
+                <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
+              </motion.div>
+            </div>
+            <span className="text-xs sm:text-sm font-semibold text-info-foreground">{category}</span>
+          </>
+        )}
+        <div className={`flex items-center gap-2 ${showHint && category ? 'ml-auto' : ''}`}>
+          {/* Speaker button - only show if hints are enabled */}
+          {showHint && hint && (
+            <motion.div
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
             >
-              {isSpeaking ? (
-                <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
-              ) : (
-                <Volume2 className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
-              )}
-            </Button>
-          </motion.div>
-          {/* Nytt ord button */}
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={speakHint}
+                className={`h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
+                  isSpeaking 
+                    ? "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-400 text-white animate-pulse shadow-teal-300/50" 
+                    : "bg-gradient-to-br from-teal-400 to-cyan-500 border-teal-300 text-white hover:from-teal-500 hover:to-cyan-600 hover:shadow-xl hover:scale-105 shadow-teal-200/50"
+                }`}
+                title={getReadHintLabel()}
+              >
+                {isSpeaking ? (
+                  <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+                ) : (
+                  <Volume2 className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+                )}
+              </Button>
+            </motion.div>
+          )}
+          {/* Nytt ord button - always show */}
           {onNewGame && (
             <motion.div
               whileHover={{ scale: 1.05 }}
@@ -123,7 +130,9 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
           )}
         </div>
       </div>
-      <p className="text-foreground font-medium text-sm sm:text-base leading-snug text-center">{hint}</p>
+      {showHint && hint && (
+        <p className="text-foreground font-medium text-sm sm:text-base leading-snug text-center">{hint}</p>
+      )}
     </motion.div>
   );
 };

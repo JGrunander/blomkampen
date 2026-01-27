@@ -202,9 +202,19 @@ const HangmanGame = () => {
       <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
         {/* Hint card with optional help offer - centered */}
         <div className="flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
-          {showHint && (() => {
-            const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint);
-            return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
+          {(() => {
+            const transformed = showHint 
+              ? transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint)
+              : null;
+            return (
+              <HintCard 
+                hint={transformed?.hint} 
+                category={transformed?.category} 
+                language={language} 
+                onNewGame={startNewGame}
+                showHint={showHint}
+              />
+            );
           })()}
           
           {/* Inline hint offer */}
