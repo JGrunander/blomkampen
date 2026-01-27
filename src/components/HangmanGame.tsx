@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
 import { getRandomSerbianWord } from "@/data/serbianWords";
-import FlowerDisplay, { FlowerType } from "./FlowerDisplay";
+import FlowerDisplay, { FlowerType, PotType } from "./FlowerDisplay";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
@@ -42,6 +42,7 @@ const HangmanGame = () => {
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
+  const [potType, setPotType] = useState<PotType>("terracotta");
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
   const gameWon = currentWord.word.split("").every(letter => guessedLetters.has(letter));
   const gameLost = wrongGuesses >= maxWrongGuesses;
@@ -161,7 +162,9 @@ const HangmanGame = () => {
                 gameWon={gameWon}
                 scale={1}
                 flowerType={flowerType}
+                potType={potType}
                 onFlowerTypeChange={setFlowerType}
+                onPotTypeChange={setPotType}
               />
             </motion.div>
           </div>

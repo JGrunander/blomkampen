@@ -1,8 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
+export type PotType = "terracotta" | "blue" | "green" | "purple" | "gold";
 
 const flowerTypes: FlowerType[] = ["classic", "sunflower", "tulip", "rose", "daisy"];
+const potTypes: PotType[] = ["terracotta", "blue", "green", "purple", "gold"];
 
 interface FlowerDisplayProps {
   wrongGuesses: number;
@@ -10,7 +12,9 @@ interface FlowerDisplayProps {
   gameWon: boolean;
   scale?: number;
   flowerType?: FlowerType;
+  potType?: PotType;
   onFlowerTypeChange?: (type: FlowerType) => void;
+  onPotTypeChange?: (type: PotType) => void;
 }
 
 const getFlowerColors = (type: FlowerType, count: number): string[] => {
@@ -55,7 +59,18 @@ const getCenterColor = (type: FlowerType): string => {
   return centers[type];
 };
 
-const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", onFlowerTypeChange }: FlowerDisplayProps) => {
+const getPotColors = (type: PotType): { main: string; rim: string } => {
+  const colors: Record<PotType, { main: string; rim: string }> = {
+    terracotta: { main: "hsl(15, 60%, 45%)", rim: "hsl(15, 60%, 35%)" },
+    blue: { main: "hsl(210, 60%, 50%)", rim: "hsl(210, 60%, 40%)" },
+    green: { main: "hsl(140, 50%, 40%)", rim: "hsl(140, 50%, 30%)" },
+    purple: { main: "hsl(280, 50%, 50%)", rim: "hsl(280, 50%, 40%)" },
+    gold: { main: "hsl(45, 80%, 50%)", rim: "hsl(45, 80%, 40%)" },
+  };
+  return colors[type];
+};
+
+const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange }: FlowerDisplayProps) => {
   const petalsToShow = maxWrong - wrongGuesses;
   
   const petalColors = getFlowerColors(flowerType, maxWrong);
@@ -78,7 +93,8 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
 
   const petalPositions = generatePetalPositions(maxWrong);
 
-  const handleFlowerClick = () => {
+  const handleFlowerClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     if (onFlowerTypeChange) {
       const currentIndex = flowerTypes.indexOf(flowerType);
       const nextIndex = (currentIndex + 1) % flowerTypes.length;
@@ -86,23 +102,44 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
     }
   };
 
+  const handlePotClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (onPotTypeChange) {
+      const currentIndex = potTypes.indexOf(potType);
+      const nextIndex = (currentIndex + 1) % potTypes.length;
+      onPotTypeChange(potTypes[nextIndex]);
+    }
+  };
+
+  const potColors = getPotColors(potType);
+
   return (
     <div 
-      className="relative flex flex-col items-center justify-end cursor-pointer"
+      className="relative flex flex-col items-center justify-end"
       style={{ 
-        width: `${192 * scale}px`, 
+        width: `${192 * scale}px`,
         height: `${256 * scale}px` 
       }}
-      onClick={handleFlowerClick}
     >
-      {/* Pot */}
+      {/* Pot - clickable */}
       <div 
-        className="absolute bottom-0 bg-gradient-to-b from-destructive to-destructive/80 rounded-b-2xl rounded-t-lg shadow-soft" 
-        style={{ width: `${80 * scale}px`, height: `${64 * scale}px` }}
+        className="absolute bottom-0 rounded-b-2xl rounded-t-lg shadow-soft cursor-pointer transition-colors duration-300" 
+        style={{ 
+          width: `${80 * scale}px`, 
+          height: `${64 * scale}px`,
+          background: `linear-gradient(to bottom, ${potColors.main}, ${potColors.rim})`,
+        }}
+        onClick={handlePotClick}
       />
       <div 
-        className="absolute bg-destructive rounded-t-lg shadow-soft" 
-        style={{ bottom: `${56 * scale}px`, width: `${96 * scale}px`, height: `${16 * scale}px` }}
+        className="absolute rounded-t-lg shadow-soft cursor-pointer transition-colors duration-300" 
+        style={{ 
+          bottom: `${56 * scale}px`, 
+          width: `${96 * scale}px`, 
+          height: `${16 * scale}px`,
+          backgroundColor: potColors.rim,
+        }}
+        onClick={handlePotClick}
       />
       
       {/* Stem */}
@@ -150,9 +187,10 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
         </>
       )}
       
-      {/* Flower head container */}
+      {/* Flower head container - clickable */}
       <motion.div 
-        className="absolute flex items-center justify-center"
+        className="absolute flex items-center justify-center cursor-pointer"
+        onClick={handleFlowerClick}
         style={{ bottom: `${128 * scale}px` }}
         animate={gameWon ? { scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] } : {}}
         transition={{ duration: 0.5, repeat: gameWon ? Infinity : 0, repeatDelay: 1 }}
