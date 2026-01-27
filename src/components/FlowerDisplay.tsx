@@ -2,12 +2,15 @@ import { motion, AnimatePresence } from "framer-motion";
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
 
+const flowerTypes: FlowerType[] = ["classic", "sunflower", "tulip", "rose", "daisy"];
+
 interface FlowerDisplayProps {
   wrongGuesses: number;
   maxWrong: number;
   gameWon: boolean;
   scale?: number;
   flowerType?: FlowerType;
+  onFlowerTypeChange?: (type: FlowerType) => void;
 }
 
 const getFlowerColors = (type: FlowerType, count: number): string[] => {
@@ -52,7 +55,7 @@ const getCenterColor = (type: FlowerType): string => {
   return centers[type];
 };
 
-const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic" }: FlowerDisplayProps) => {
+const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", onFlowerTypeChange }: FlowerDisplayProps) => {
   const petalsToShow = maxWrong - wrongGuesses;
   
   const petalColors = getFlowerColors(flowerType, maxWrong);
@@ -75,13 +78,22 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
 
   const petalPositions = generatePetalPositions(maxWrong);
 
+  const handleFlowerClick = () => {
+    if (onFlowerTypeChange) {
+      const currentIndex = flowerTypes.indexOf(flowerType);
+      const nextIndex = (currentIndex + 1) % flowerTypes.length;
+      onFlowerTypeChange(flowerTypes[nextIndex]);
+    }
+  };
+
   return (
     <div 
-      className="relative flex flex-col items-center justify-end"
+      className="relative flex flex-col items-center justify-end cursor-pointer"
       style={{ 
         width: `${192 * scale}px`, 
         height: `${256 * scale}px` 
       }}
+      onClick={handleFlowerClick}
     >
       {/* Pot */}
       <div 
