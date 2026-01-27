@@ -1,7 +1,7 @@
 import { Difficulty, WordData } from "./swedishWords";
 
 export const englishWords: WordData[] = [
-  // 🐾 Animals - EASY
+  // 🐾 Animals - EASY (30 words)
   { word: "CAT", hint: "A small predator often kept as a pet", category: "🐾 Animals", difficulty: "easy", vagueHint: "Sneaks around quietly" },
   { word: "DOG", hint: "An animal that often lives close to people", category: "🐾 Animals", difficulty: "easy", vagueHint: "Wants to be near people" },
   { word: "HORSE", hint: "You can ride on it", category: "🐾 Animals", difficulty: "easy", vagueHint: "Moves in its own way" },
@@ -33,7 +33,7 @@ export const englishWords: WordData[] = [
   { word: "HAMSTER", hint: "Small furry pet that runs on a wheel", category: "🐾 Animals", difficulty: "easy", vagueHint: "Moves in its own way" },
   { word: "STORK", hint: "Big white bird with a long beak", category: "🐾 Animals", difficulty: "easy", vagueHint: "Moves in its own way" },
 
-  // 🐾 Animals - HARD
+  // 🐾 Animals - HARD (30 words)
   { word: "BEAR", hint: "Furry sleeper in winter", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
   { word: "RABBIT", hint: "Hops with long ears", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
   { word: "OWL", hint: "The night's silent hunter", category: "🐾 Animals", difficulty: "hard", vagueHint: "Is awake at night" },
@@ -48,7 +48,7 @@ export const englishWords: WordData[] = [
   { word: "SEAL", hint: "Swims in cold water", category: "🐾 Animals", difficulty: "hard", vagueHint: "Lives in water and swims" },
   { word: "WHALE", hint: "The world's biggest animal", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
   { word: "SHARK", hint: "The ocean's feared hunter", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
-  { word: "PENGUIN", hint: "Black and white bird that doesn't fly", category: "🐾 Animals", difficulty: "hard", vagueHint: "Cannot fly" },
+  { word: "PENGUIN", hint: "Black and white bird that doesn't fly", category: "🐾 Animals", difficulty: "hard", vagueHint: "Can fly in the air" },
   { word: "DOLPHIN", hint: "Smart and playful in the ocean", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
   { word: "CROCODILE", hint: "Dangerous reptile in the river", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
   { word: "TURTLE", hint: "Slow with a shell on its back", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
@@ -65,7 +65,7 @@ export const englishWords: WordData[] = [
   { word: "KANGAROO", hint: "Hops and has baby in pouch", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
   { word: "KOALA", hint: "Australian animal that eats eucalyptus", category: "🐾 Animals", difficulty: "hard", vagueHint: "Moves in its own way" },
 
-  // 🎨 Colors - EASY
+  // 🎨 Colors - EASY (15 words)
   { word: "RED", hint: "The color of Santa's clothes", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
   { word: "BLUE", hint: "The color of the sky", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
   { word: "YELLOW", hint: "The color of the sun", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
@@ -78,36 +78,36 @@ export const englishWords: WordData[] = [
   { word: "ORANGE", hint: "The color of an orange fruit", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
   { word: "PURPLE", hint: "Color between red and blue", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
   { word: "GOLD", hint: "Shiny like a treasure", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
-  { word: "DARK", hint: "Opposite of light", category: "🎨 Colors", difficulty: "easy", vagueHint: "Looks dark" },
-  { word: "LIGHT", hint: "A shade with a lot of brightness", category: "🎨 Colors", difficulty: "easy", vagueHint: "Looks bright" },
+  { word: "DARK", hint: "Opposite of light", category: "🎨 Colors", difficulty: "easy", vagueHint: "Looks light" },
+  { word: "LIGHT", hint: "A shade with a lot of brightness", category: "🎨 Colors", difficulty: "easy", vagueHint: "Looks light" },
   { word: "COLORFUL", hint: "Many colors together", category: "🎨 Colors", difficulty: "easy", vagueHint: "A color you can see around you" },
 
-  // 🎨 Colors - HARD
+  // 🎨 Colors - HARD (12 words)
   { word: "TURQUOISE", hint: "A color often seen in nature's large surfaces", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
   { word: "BEIGE", hint: "Light sand color", category: "🎨 Colors", difficulty: "hard", vagueHint: "Looks light" },
   { word: "SILVER", hint: "Shiny like a mirror", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
   { word: "VIOLET", hint: "Deep purple like a flower", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
   { word: "CORAL", hint: "A color often seen in nature's large surfaces", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
   { word: "MAGENTA", hint: "Strong pink-purple color", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
-  { word: "INDIGO", hint: "A color associated with absence of light", category: "🎨 Colors", difficulty: "hard", vagueHint: "Looks dark" },
+  { word: "INDIGO", hint: "A color associated with absence of light", category: "🎨 Colors", difficulty: "hard", vagueHint: "Looks light" },
   { word: "RUST", hint: "A red-brown shade", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
-  { word: "MAROON", hint: "A color associated with absence of light", category: "🎨 Colors", difficulty: "hard", vagueHint: "Looks dark" },
+  { word: "MAROON", hint: "A color associated with absence of light", category: "🎨 Colors", difficulty: "hard", vagueHint: "Looks light" },
   { word: "OLIVE", hint: "Green like olives", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
-  { word: "TAN", hint: "A yellow-brown earth color", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
+  { word: "OCHRE", hint: "A yellow-brown earth color", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
   { word: "SKYBLUE", hint: "A color often seen in nature's large surfaces", category: "🎨 Colors", difficulty: "hard", vagueHint: "A color you can see around you" },
 
-  // 🍎 Food - EASY
+  // 🍎 Food - EASY (30 words)
   { word: "APPLE", hint: "A sweet plant part often eaten raw", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
   { word: "BANANA", hint: "A sweet plant part often eaten raw", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
   { word: "ICECREAM", hint: "Cold and sweet dessert", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
   { word: "PIZZA", hint: "Round with cheese and tomato", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
-  { word: "HOTDOG", hint: "You eat it with bread", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
+  { word: "SAUSAGE", hint: "You eat it with bread", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "BREAD", hint: "Baked from flour", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "CHEESE", hint: "Made from milk, yellow and tasty", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
-  { word: "MILK", hint: "White drink from the cow", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be consumed" },
+  { word: "MILK", hint: "White drink from the cow", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "EGG", hint: "The hen lays them", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "CANDY", hint: "Sweet stuff you eat on Saturdays", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
-  { word: "JUICE", hint: "A sweet drink from fruits", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
+  { word: "JUICE", hint: "A sweet plant part often eaten raw", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
   { word: "SOUP", hint: "Warm food in a bowl", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "RICE", hint: "White small grains from Asia", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "CAKE", hint: "A baked good often eaten with coffee", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
@@ -117,18 +117,18 @@ export const englishWords: WordData[] = [
   { word: "PASTA", hint: "Italian noodles", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "PEAR", hint: "A sweet plant part often eaten raw", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
   { word: "GRAPE", hint: "A sweet plant part often eaten raw", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
-  { word: "CHOCOLATE", hint: "A sweet treat often brown", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
+  { word: "CHOCOLATE", hint: "A baked good often eaten with coffee", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "HONEY", hint: "Sweet food that bees make", category: "🍎 Food", difficulty: "easy", vagueHint: "Tastes sweet" },
   { word: "CRACKER", hint: "Crunchy and dry baked good", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
-  { word: "WATER", hint: "We drink it every day", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be consumed" },
-  { word: "TEA", hint: "Hot drink made from leaves", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be consumed" },
+  { word: "WATER", hint: "We drink it every day", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
+  { word: "TEA", hint: "Hot drink made from leaves", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "HAM", hint: "Meat often served in thin slices", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "BUN", hint: "Soft baked good, often with cinnamon", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "YOGURT", hint: "Thick white drink made from milk", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "WALNUT", hint: "Hard shell, tasty kernel", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
   { word: "ALMOND", hint: "Oval small nut", category: "🍎 Food", difficulty: "easy", vagueHint: "Can be eaten" },
 
-  // 🍎 Food - HARD
+  // 🍎 Food - HARD (26 words)
   { word: "CARROT", hint: "Orange vegetable under the ground", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "POTATO", hint: "Round root that becomes fries", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "CUCUMBER", hint: "Long and green vegetable", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
@@ -146,7 +146,7 @@ export const englishWords: WordData[] = [
   { word: "AVOCADO", hint: "Green fruit with big seed", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "PEPPER", hint: "Colorful vegetable, can be red, yellow or green", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "MUSHROOM", hint: "Fungus you can eat", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
-  { word: "CRANBERRY", hint: "Small red berries for sauce", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
+  { word: "LINGONBERRY", hint: "Small red berries for meatballs", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "CHERRY", hint: "Small red fruit with a stem", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "PEACH", hint: "Juicy fruit with fuzzy skin", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
   { word: "APRICOT", hint: "Small orange fruit like peach", category: "🍎 Food", difficulty: "hard", vagueHint: "Can be eaten" },
@@ -155,7 +155,7 @@ export const englishWords: WordData[] = [
   { word: "MANGO", hint: "Sweet tropical fruit, orange color", category: "🍎 Food", difficulty: "hard", vagueHint: "Tastes sweet" },
   { word: "LEMON", hint: "Sour yellow fruit for lemonade", category: "🍎 Food", difficulty: "hard", vagueHint: "Tastes sour" },
 
-  // 🌿 Nature - EASY
+  // 🌿 Nature - EASY (20 words)
   { word: "SUN", hint: "It shines in the sky", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
   { word: "MOON", hint: "It's visible at night", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
   { word: "TREE", hint: "It has leaves and branches", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
@@ -165,7 +165,7 @@ export const englishWords: WordData[] = [
   { word: "CLOUD", hint: "White puffs in the sky", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
   { word: "GRASS", hint: "Green on the ground", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
   { word: "SAND", hint: "Found on the beach", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
-  { word: "ROCK", hint: "Hard and round on the ground", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
+  { word: "STONE", hint: "Hard and round on the ground", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
   { word: "LEAF", hint: "Green in summer, falls in autumn", category: "🌿 Nature", difficulty: "easy", vagueHint: "Found outside" },
   { word: "ICE", hint: "Frozen water", category: "🌿 Nature", difficulty: "easy", vagueHint: "Has water around it" },
   { word: "SEA", hint: "Big salty water", category: "🌿 Nature", difficulty: "easy", vagueHint: "Has water around it" },
@@ -177,7 +177,7 @@ export const englishWords: WordData[] = [
   { word: "BEACH", hint: "Sand by the ocean where we swim", category: "🌿 Nature", difficulty: "easy", vagueHint: "Has water around it" },
   { word: "RIVER", hint: "Water that flows through nature", category: "🌿 Nature", difficulty: "easy", vagueHint: "Has water around it" },
 
-  // 🌿 Nature - HARD
+  // 🌿 Nature - HARD (20 words)
   { word: "LAKE", hint: "Still water surrounded by land", category: "🌿 Nature", difficulty: "hard", vagueHint: "Has water around it" },
   { word: "STREAM", hint: "Running water through the landscape", category: "🌿 Nature", difficulty: "hard", vagueHint: "Has water around it" },
   { word: "MEADOW", hint: "Open land with grass and flowers", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
@@ -193,13 +193,13 @@ export const englishWords: WordData[] = [
   { word: "REEF", hint: "Colorful under the sea", category: "🌿 Nature", difficulty: "hard", vagueHint: "Has water around it" },
   { word: "JUNGLE", hint: "Dense forest in the tropics", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
   { word: "CLIFF", hint: "Steep stone wall", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
-  { word: "CAVE", hint: "A hollow place in rock", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
+  { word: "CAVE", hint: "A big elevation in the landscape", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
   { word: "BROOK", hint: "Small running stream of water", category: "🌿 Nature", difficulty: "hard", vagueHint: "Has water around it" },
   { word: "ISLAND", hint: "Land surrounded by water", category: "🌿 Nature", difficulty: "hard", vagueHint: "Has water around it" },
-  { word: "VALLEY", hint: "Low area between hills", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
+  { word: "VALLEY", hint: "A big elevation in the landscape", category: "🌿 Nature", difficulty: "hard", vagueHint: "Found outside" },
   { word: "SPRING", hint: "Where water comes up from the ground", category: "🌿 Nature", difficulty: "hard", vagueHint: "Has water around it" },
 
-  // 🎯 Things - EASY
+  // 🎯 Things - EASY (25 words)
   { word: "BALL", hint: "Round thing you can throw", category: "🎯 Things", difficulty: "easy", vagueHint: "Often used" },
   { word: "BOOK", hint: "You can read it", category: "🎯 Things", difficulty: "easy", vagueHint: "Often used" },
   { word: "CHAIR", hint: "You sit on it", category: "🎯 Things", difficulty: "easy", vagueHint: "Often used" },
@@ -226,7 +226,7 @@ export const englishWords: WordData[] = [
   { word: "GLASS", hint: "You drink water from it", category: "🎯 Things", difficulty: "easy", vagueHint: "Often used" },
   { word: "PLATE", hint: "You eat food from it", category: "🎯 Things", difficulty: "easy", vagueHint: "Often used" },
 
-  // 🎯 Things - HARD
+  // 🎯 Things - HARD (20 words)
   { word: "AIRPLANE", hint: "Flies high in the air", category: "🎯 Things", difficulty: "hard", vagueHint: "Often used" },
   { word: "HELICOPTER", hint: "Flies with spinning blades", category: "🎯 Things", difficulty: "hard", vagueHint: "Often used" },
   { word: "PHONE", hint: "You call with it", category: "🎯 Things", difficulty: "hard", vagueHint: "Often used" },
@@ -248,7 +248,7 @@ export const englishWords: WordData[] = [
   { word: "FLUTE", hint: "Wooden wind instrument", category: "🎯 Things", difficulty: "hard", vagueHint: "Often used" },
   { word: "MICROSCOPE", hint: "Makes small things look big", category: "🎯 Things", difficulty: "hard", vagueHint: "Often used" },
 
-  // 👋 Body - EASY
+  // 👋 Body - EASY (20 words)
   { word: "HAND", hint: "It has five fingers", category: "👋 Body", difficulty: "easy", vagueHint: "Easy to recognize" },
   { word: "FOOT", hint: "You walk with it", category: "👋 Body", difficulty: "easy", vagueHint: "Easy to recognize" },
   { word: "MOUTH", hint: "You eat with it", category: "👋 Body", difficulty: "easy", vagueHint: "Easy to recognize" },
@@ -270,7 +270,7 @@ export const englishWords: WordData[] = [
   { word: "NECK", hint: "Connects head and body", category: "👋 Body", difficulty: "easy", vagueHint: "Easy to recognize" },
   { word: "SHOULDER", hint: "Between neck and arm", category: "👋 Body", difficulty: "easy", vagueHint: "Easy to recognize" },
 
-  // 👋 Body - HARD
+  // 👋 Body - HARD (15 words)
   { word: "THUMB", hint: "The short finger", category: "👋 Body", difficulty: "hard", vagueHint: "Easy to recognize" },
   { word: "FOREHEAD", hint: "Part of face above the eyebrows", category: "👋 Body", difficulty: "hard", vagueHint: "Easy to recognize" },
   { word: "EYEBROW", hint: "Hair above the eyes", category: "👋 Body", difficulty: "hard", vagueHint: "Easy to recognize" },
@@ -287,7 +287,7 @@ export const englishWords: WordData[] = [
   { word: "MUSCLE", hint: "Gives strength to the body", category: "👋 Body", difficulty: "hard", vagueHint: "Easy to recognize" },
   { word: "SKELETON", hint: "All the bones in the body", category: "👋 Body", difficulty: "hard", vagueHint: "Easy to recognize" },
 
-  // 🏫 School - EASY
+  // 🏫 School - EASY (20 words)
   { word: "SCHOOL", hint: "Place where we learn and have friends", category: "🏫 School", difficulty: "easy", vagueHint: "Found at school" },
   { word: "TEACHER", hint: "Person who teaches us at school", category: "🏫 School", difficulty: "easy", vagueHint: "Found at school" },
   { word: "DESK", hint: "We sit at it in the classroom", category: "🏫 School", difficulty: "easy", vagueHint: "Found at school" },
@@ -309,7 +309,7 @@ export const englishWords: WordData[] = [
   { word: "DRAWING", hint: "We make it in art class", category: "🏫 School", difficulty: "easy", vagueHint: "Found at school" },
   { word: "GYM", hint: "Physical exercise in PE class", category: "🏫 School", difficulty: "easy", vagueHint: "Found at school" },
 
-  // 🏫 School - HARD
+  // 🏫 School - HARD (15 words)
   { word: "HOMEWORK", hint: "Task we do at home for school", category: "🏫 School", difficulty: "hard", vagueHint: "Found at school" },
   { word: "SCHEDULE", hint: "Shows which classes we have which day", category: "🏫 School", difficulty: "hard", vagueHint: "Found at school" },
   { word: "GRADEBOOK", hint: "Teacher writes grades in it", category: "🏫 School", difficulty: "hard", vagueHint: "Found at school" },
@@ -326,7 +326,7 @@ export const englishWords: WordData[] = [
   { word: "ANGLERULER", hint: "Measures angles", category: "🏫 School", difficulty: "hard", vagueHint: "Found at school" },
   { word: "CALCULATOR", hint: "Machine that calculates for us", category: "🏫 School", difficulty: "hard", vagueHint: "Found at school" },
 
-  // 👨‍👩‍👧‍👦 Family - EASY
+  // 👨‍👩‍👧‍👦 Family - EASY (15 words)
   { word: "MOM", hint: "Woman who gave birth to us", category: "👨‍👩‍👧‍👦 Family", difficulty: "easy", vagueHint: "A person in the family" },
   { word: "DAD", hint: "Man who is our parent", category: "👨‍👩‍👧‍👦 Family", difficulty: "easy", vagueHint: "A person in the family" },
   { word: "GRANDMA", hint: "Mother's or father's mother", category: "👨‍👩‍👧‍👦 Family", difficulty: "easy", vagueHint: "A person in the family" },
@@ -339,7 +339,7 @@ export const englishWords: WordData[] = [
   { word: "COUSIN", hint: "Child of aunt or uncle", category: "👨‍👩‍👧‍👦 Family", difficulty: "easy", vagueHint: "A person in the family" },
   { word: "PARENT", hint: "Mom or dad", category: "👨‍👩‍👧‍👦 Family", difficulty: "easy", vagueHint: "A person in the family" },
 
-  // 👨‍👩‍👧‍👦 Family - HARD
+  // 👨‍👩‍👧‍👦 Family - HARD (10 words)
   { word: "RELATIVE", hint: "Member of the larger family", category: "👨‍👩‍👧‍👦 Family", difficulty: "hard", vagueHint: "A person in the family" },
   { word: "NEPHEW", hint: "Brother's or sister's son", category: "👨‍👩‍👧‍👦 Family", difficulty: "hard", vagueHint: "A person in the family" },
   { word: "NIECE", hint: "Brother's or sister's daughter", category: "👨‍👩‍👧‍👦 Family", difficulty: "hard", vagueHint: "A person in the family" },
@@ -349,7 +349,7 @@ export const englishWords: WordData[] = [
   { word: "STEPSON", hint: "Spouse's son from previous marriage", category: "👨‍👩‍👧‍👦 Family", difficulty: "hard", vagueHint: "A person in the family" },
   { word: "STEPDAD", hint: "Mom's new husband", category: "👨‍👩‍👧‍👦 Family", difficulty: "hard", vagueHint: "A person in the family" },
 
-  // 🎉 Holidays - EASY
+  // 🎉 Holidays - EASY (15 words)
   { word: "BIRTHDAY", hint: "Day when we celebrate our years", category: "🎉 Holidays", difficulty: "easy", vagueHint: "Part of celebration" },
   { word: "GIFT", hint: "We get it on birthday", category: "🎉 Holidays", difficulty: "easy", vagueHint: "Part of celebration" },
   { word: "BALLOON", hint: "Colorful and floating decoration at party", category: "🎉 Holidays", difficulty: "easy", vagueHint: "Part of celebration" },
@@ -366,10 +366,12 @@ export const englishWords: WordData[] = [
   { word: "JOY", hint: "Happy feeling at party", category: "🎉 Holidays", difficulty: "easy", vagueHint: "Part of celebration" },
   { word: "PARTY", hint: "Celebration with friends", category: "🎉 Holidays", difficulty: "easy", vagueHint: "Part of celebration" },
 
-  // 🎉 Holidays - HARD
+  // 🎉 Holidays - HARD (10 words)
   { word: "FIREWORKS", hint: "Colorful fires in the sky for New Year", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
   { word: "FEAST", hint: "Big meal table at holidays", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
-  { word: "TURKEY", hint: "Meat we eat at Thanksgiving", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
+  { word: "HAM", hint: "Meat we eat at Christmas", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
+  { word: "LUCIA", hint: "Light festival in December", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
+  { word: "MIDSUMMER", hint: "Swedish summer festival with pole", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
   { word: "CARNIVAL", hint: "Festival with masks and parade", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
   { word: "NEWYEAR", hint: "Celebration at midnight on New Year", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },
   { word: "EASTEREGG", hint: "We paint and hide them", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Part of celebration" },

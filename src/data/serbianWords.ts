@@ -1,7 +1,7 @@
 import { Difficulty, WordData } from "./swedishWords";
 
 export const serbianWords: WordData[] = [
-  // 🐾 Животиње - EASY
+  // 🐾 Животиње - EASY (30 words)
   { word: "МАЧКА", hint: "Мали предатор који се често држи као кућни љубимац", category: "🐾 Животиње", difficulty: "easy", vagueHint: "Шуња се тихо" },
   { word: "ПАС", hint: "Животиња која често живи близу људи", category: "🐾 Животиње", difficulty: "easy", vagueHint: "Жели бити близу људи" },
   { word: "КОЊ", hint: "Можеш да јашеш на њему", category: "🐾 Животиње", difficulty: "easy", vagueHint: "Креће се на свој начин" },
@@ -33,7 +33,7 @@ export const serbianWords: WordData[] = [
   { word: "ХРЧАК", hint: "Мали крзнени љубимац који трчи у точку", category: "🐾 Животиње", difficulty: "easy", vagueHint: "Креће се на свој начин" },
   { word: "РОДА", hint: "Велика бела птица са дугим кљуном", category: "🐾 Животиње", difficulty: "easy", vagueHint: "Креће се на свој начин" },
 
-  // 🐾 Животиње - HARD
+  // 🐾 Животиње - HARD (30 words)
   { word: "МЕДВЕД", hint: "Крзнени спавач зими", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
   { word: "ЗЕЦ", hint: "Скаче са дугим ушима", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
   { word: "СОВА", hint: "Тихи ноћни ловац", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Будна је ноћу" },
@@ -48,7 +48,7 @@ export const serbianWords: WordData[] = [
   { word: "ФОКА", hint: "Плива у хладној води", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Живи у води и плива" },
   { word: "КИТ", hint: "Највећа животиња на свету", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
   { word: "АЈКУЛА", hint: "Страшни ловац океана", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
-  { word: "ПИНГВИН", hint: "Црно-бела птица која не лети", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Не може да лети" },
+  { word: "ПИНГВИН", hint: "Црно-бела птица која не лети", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Може да лети" },
   { word: "ДЕЛФИН", hint: "Паметан и разигран у океану", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
   { word: "КРОКОДИЛ", hint: "Опасан гмизавац у реци", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
   { word: "КОРЊАЧА", hint: "Спора са оклопом на леђима", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
@@ -65,7 +65,7 @@ export const serbianWords: WordData[] = [
   { word: "КЕНГУР", hint: "Скаче и има младунче у торби", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
   { word: "КОАЛА", hint: "Аустралијска животиња која једе еукалиптус", category: "🐾 Животиње", difficulty: "hard", vagueHint: "Креће се на свој начин" },
 
-  // 🎨 Боје - EASY
+  // 🎨 Боје - EASY (15 words)
   { word: "ЦРВЕНА", hint: "Боја Дедамразове одеће", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
   { word: "ПЛАВА", hint: "Боја неба", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
   { word: "ЖУТА", hint: "Боја сунца", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
@@ -78,25 +78,25 @@ export const serbianWords: WordData[] = [
   { word: "НАРАНЏАСТА", hint: "Боја поморанџе", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
   { word: "ЉУБИЧАСТА", hint: "Боја између црвене и плаве", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
   { word: "ЗЛАТНА", hint: "Сјајна као благо", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
-  { word: "ТАМНА", hint: "Супротно од светле", category: "🎨 Боје", difficulty: "easy", vagueHint: "Изгледа тамно" },
+  { word: "ТАМНА", hint: "Супротно од светле", category: "🎨 Боје", difficulty: "easy", vagueHint: "Изгледа светло" },
   { word: "СВЕТЛА", hint: "Нијанса са пуно светлости", category: "🎨 Боје", difficulty: "easy", vagueHint: "Изгледа светло" },
   { word: "ШАРЕНА", hint: "Много боја заједно", category: "🎨 Боје", difficulty: "easy", vagueHint: "Боја коју можеш видети око себе" },
 
-  // 🎨 Боје - HARD
+  // 🎨 Боје - HARD (12 words)
   { word: "ТИРКИЗНА", hint: "Боја која се често види на великим површинама у природи", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
   { word: "БЕЖ", hint: "Светла боја песка", category: "🎨 Боје", difficulty: "hard", vagueHint: "Изгледа светло" },
   { word: "СРЕБРНА", hint: "Сјајна као огледало", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
   { word: "ВИОЛЕТ", hint: "Дубока љубичаста као цвет", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
   { word: "КОРАЛ", hint: "Боја која се често види на великим површинама у природи", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
   { word: "МАГЕНТА", hint: "Јака розе-љубичаста боја", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
-  { word: "ИНДИГО", hint: "Боја повезана са одсуством светлости", category: "🎨 Боје", difficulty: "hard", vagueHint: "Изгледа тамно" },
+  { word: "ИНДИГО", hint: "Боја повезана са одсуством светлости", category: "🎨 Боје", difficulty: "hard", vagueHint: "Изгледа светло" },
   { word: "РЂАВА", hint: "Црвено-браон нијанса", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
-  { word: "БОРДО", hint: "Боја повезана са одсуством светлости", category: "🎨 Боје", difficulty: "hard", vagueHint: "Изгледа тамно" },
+  { word: "БОРДО", hint: "Боја повезана са одсуством светлости", category: "🎨 Боје", difficulty: "hard", vagueHint: "Изгледа светло" },
   { word: "МАСЛИНАСТА", hint: "Зелена као маслине", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
   { word: "ОКЕР", hint: "Жуто-браон земљана боја", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
   { word: "НЕБЕСКО ПЛАВА", hint: "Боја која се често види на великим површинама у природи", category: "🎨 Боје", difficulty: "hard", vagueHint: "Боја коју можеш видети око себе" },
 
-  // 🍎 Храна - EASY
+  // 🍎 Храна - EASY (30 words)
   { word: "ЈАБУКА", hint: "Сладак део биљке који се често једе сиров", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
   { word: "БАНАНА", hint: "Сладак део биљке који се често једе сиров", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
   { word: "СЛАДОЛЕД", hint: "Хладан и сладак десерт", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
@@ -104,10 +104,10 @@ export const serbianWords: WordData[] = [
   { word: "ВИРШЛА", hint: "Једе се са хлебом", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ХЛЕБ", hint: "Печен од брашна", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "СИР", hint: "Прави се од млека, жут и укусан", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
-  { word: "МЛЕКО", hint: "Бели напитак од краве", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се конзумирати" },
+  { word: "МЛЕКО", hint: "Бели напитак од краве", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ЈАЈЕ", hint: "Кокошка их носи", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "СЛАТКИШИ", hint: "Слатке ствари које једемо суботом", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
-  { word: "СОК", hint: "Сладак напитак од воћа", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
+  { word: "СОК", hint: "Сладак део биљке који се често једе сиров", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
   { word: "СУПА", hint: "Топла храна у чинији", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ПИРИНАЧ", hint: "Бела мала зрна из Азије", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "КОЛАЧ", hint: "Печено које се често једе уз кафу", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
@@ -117,18 +117,18 @@ export const serbianWords: WordData[] = [
   { word: "ТЕСТЕНИНА", hint: "Италијански резанци", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "КРУШКА", hint: "Сладак део биљке који се често једе сиров", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
   { word: "ГРОЖЂЕ", hint: "Сладак део биљке који се често једе сиров", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
-  { word: "ЧОКОЛАДА", hint: "Сладак посластица често браон боје", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
+  { word: "ЧОКОЛАДА", hint: "Печено које се често једе уз кафу", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "МЕД", hint: "Слатка храна коју праве пчеле", category: "🍎 Храна", difficulty: "easy", vagueHint: "Слатког укуса" },
   { word: "КРЕКЕР", hint: "Хрскаво и суво печиво", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
-  { word: "ВОДА", hint: "Пијемо је сваки дан", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се конзумирати" },
-  { word: "ЧАЈ", hint: "Топли напитак од листова", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се конзумирати" },
+  { word: "ВОДА", hint: "Пијемо је сваки дан", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
+  { word: "ЧАЈ", hint: "Топли напитак од листова", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ШУНКА", hint: "Месо које се често служи у танким резанцима", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ЗЕМИЧКА", hint: "Меко печиво, често са циметом", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ЈОГУРТ", hint: "Густи бели напитак од млека", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "ОРАХ", hint: "Тврда љуска, укусна језгра", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
   { word: "БАДЕМ", hint: "Дугуљасти мали орах", category: "🍎 Храна", difficulty: "easy", vagueHint: "Може се јести" },
 
-  // 🍎 Храна - HARD
+  // 🍎 Храна - HARD (26 words)
   { word: "ШАРГАРЕПА", hint: "Наранџасто поврће под земљом", category: "🍎 Храна", difficulty: "hard", vagueHint: "Може се јести" },
   { word: "КРОМПИР", hint: "Округли корен који постаје помфрит", category: "🍎 Храна", difficulty: "hard", vagueHint: "Може се јести" },
   { word: "КРАСТАВАЦ", hint: "Дугачко и зелено поврће", category: "🍎 Храна", difficulty: "hard", vagueHint: "Може се јести" },
@@ -155,7 +155,7 @@ export const serbianWords: WordData[] = [
   { word: "МАНГО", hint: "Слатко тропско воће, наранџасте боје", category: "🍎 Храна", difficulty: "hard", vagueHint: "Слатког укуса" },
   { word: "ЛИМУН", hint: "Кисело жуто воће за лимунаду", category: "🍎 Храна", difficulty: "hard", vagueHint: "Киселог укуса" },
 
-  // 🌿 Природа - EASY
+  // 🌿 Природа - EASY (20 words)
   { word: "СУНЦЕ", hint: "Сија на небу", category: "🌿 Природа", difficulty: "easy", vagueHint: "Налази се напољу" },
   { word: "МЕСЕЦ", hint: "Види се ноћу", category: "🌿 Природа", difficulty: "easy", vagueHint: "Налази се напољу" },
   { word: "ДРВО", hint: "Има лишће и гране", category: "🌿 Природа", difficulty: "easy", vagueHint: "Налази се напољу" },
@@ -177,7 +177,7 @@ export const serbianWords: WordData[] = [
   { word: "ПЛАЖА", hint: "Песак уз море где се купамо", category: "🌿 Природа", difficulty: "easy", vagueHint: "Има воду око себе" },
   { word: "РЕКА", hint: "Вода која тече кроз природу", category: "🌿 Природа", difficulty: "easy", vagueHint: "Има воду око себе" },
 
-  // 🌿 Природа - HARD
+  // 🌿 Природа - HARD (20 words)
   { word: "ЈЕЗЕРО", hint: "Мирна вода окружена копном", category: "🌿 Природа", difficulty: "hard", vagueHint: "Има воду око себе" },
   { word: "ПОТОК", hint: "Течућа вода кроз предео", category: "🌿 Природа", difficulty: "hard", vagueHint: "Има воду око себе" },
   { word: "ЛИВАДА", hint: "Отворено тле са травом и цвећем", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
@@ -193,12 +193,13 @@ export const serbianWords: WordData[] = [
   { word: "ГРЕБЕН", hint: "Шарен испод мора", category: "🌿 Природа", difficulty: "hard", vagueHint: "Има воду око себе" },
   { word: "ЏУНГЛА", hint: "Густа шума у тропима", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
   { word: "ЛИТИЦА", hint: "Стрми камени зид", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
-  { word: "ПЕЋИНА", hint: "Шупље место у стени", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
+  { word: "ПЕЋИНА", hint: "Велико узвишење у пределу", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
+  { word: "ПОТОЧИЋ", hint: "Мали ток воде", category: "🌿 Природа", difficulty: "hard", vagueHint: "Има воду око себе" },
   { word: "ОСТРВО", hint: "Земља окружена водом", category: "🌿 Природа", difficulty: "hard", vagueHint: "Има воду око себе" },
-  { word: "ДОЛИНА", hint: "Ниско подручје између брда", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
+  { word: "ДОЛИНА", hint: "Велико узвишење у пределу", category: "🌿 Природа", difficulty: "hard", vagueHint: "Налази се напољу" },
   { word: "ИЗВОР", hint: "Где вода извире из земље", category: "🌿 Природа", difficulty: "hard", vagueHint: "Има воду око себе" },
 
-  // 🎯 Ствари - EASY
+  // 🎯 Ствари - EASY (25 words)
   { word: "ЛОПТА", hint: "Округла ствар коју можеш бацити", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "КЊИГА", hint: "Можеш је читати", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "СТОЛИЦА", hint: "Седиш на њој", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
@@ -209,7 +210,7 @@ export const serbianWords: WordData[] = [
   { word: "САТ", hint: "Показује колико је сати", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Показује када је време" },
   { word: "ОГЛЕДАЛО", hint: "Видиш себе у њему", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "ЛУТКА", hint: "Играчка која изгледа као особа", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
-  { word: "АУТОМОБИЛ", hint: "Возило са четири точка", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
+  { word: "АУТО", hint: "Возило са четири точка", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "БИЦИКЛ", hint: "Возило са два точка које педалаш", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "ЧАМАЦ", hint: "Плута на води", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "ВОЗ", hint: "Вози по шинама", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
@@ -225,7 +226,7 @@ export const serbianWords: WordData[] = [
   { word: "ЧАША", hint: "Пијеш воду из ње", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
   { word: "ТАЊИР", hint: "Једеш храну из њега", category: "🎯 Ствари", difficulty: "easy", vagueHint: "Често се користи" },
 
-  // 🎯 Ствари - HARD
+  // 🎯 Ствари - HARD (20 words)
   { word: "АВИОН", hint: "Лети високо у ваздуху", category: "🎯 Ствари", difficulty: "hard", vagueHint: "Често се користи" },
   { word: "ХЕЛИКОПТЕР", hint: "Лети са ротирајућим елисама", category: "🎯 Ствари", difficulty: "hard", vagueHint: "Често се користи" },
   { word: "ТЕЛЕФОН", hint: "Зовеш њиме", category: "🎯 Ствари", difficulty: "hard", vagueHint: "Често се користи" },
@@ -247,7 +248,7 @@ export const serbianWords: WordData[] = [
   { word: "ФЛАУТА", hint: "Дрвени дувачки инструмент", category: "🎯 Ствари", difficulty: "hard", vagueHint: "Често се користи" },
   { word: "МИКРОСКОП", hint: "Чини мале ствари великим", category: "🎯 Ствари", difficulty: "hard", vagueHint: "Често се користи" },
 
-  // 👋 Тело - EASY
+  // 👋 Тело - EASY (20 words)
   { word: "РУКА", hint: "Има пет прстију", category: "👋 Тело", difficulty: "easy", vagueHint: "Лако препознатљиво" },
   { word: "СТОПАЛО", hint: "Ходаш њиме", category: "👋 Тело", difficulty: "easy", vagueHint: "Лако препознатљиво" },
   { word: "УСТА", hint: "Једеш њима", category: "👋 Тело", difficulty: "easy", vagueHint: "Лако препознатљиво" },
@@ -269,7 +270,7 @@ export const serbianWords: WordData[] = [
   { word: "ВРАТ", hint: "Повезује главу и тело", category: "👋 Тело", difficulty: "easy", vagueHint: "Лако препознатљиво" },
   { word: "РАМЕ", hint: "Између врата и руке", category: "👋 Тело", difficulty: "easy", vagueHint: "Лако препознатљиво" },
 
-  // 👋 Тело - HARD
+  // 👋 Тело - HARD (15 words)
   { word: "ПАЛАЦ", hint: "Кратки прст", category: "👋 Тело", difficulty: "hard", vagueHint: "Лако препознатљиво" },
   { word: "ЧЕЛО", hint: "Део лица изнад обрва", category: "👋 Тело", difficulty: "hard", vagueHint: "Лако препознатљиво" },
   { word: "ОБРВА", hint: "Длака изнад очију", category: "👋 Тело", difficulty: "hard", vagueHint: "Лако препознатљиво" },
@@ -286,7 +287,7 @@ export const serbianWords: WordData[] = [
   { word: "МИШИЋ", hint: "Даје снагу телу", category: "👋 Тело", difficulty: "hard", vagueHint: "Лако препознатљиво" },
   { word: "СКЕЛЕТ", hint: "Све кости у телу", category: "👋 Тело", difficulty: "hard", vagueHint: "Лако препознатљиво" },
 
-  // 🏫 Школа - EASY
+  // 🏫 Школа - EASY (20 words)
   { word: "ШКОЛА", hint: "Место где учимо и имамо другаре", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "УЧИТЕЉ", hint: "Особа која нас учи у школи", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "КЛУПА", hint: "Седимо за њом у учионици", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
@@ -296,7 +297,7 @@ export const serbianWords: WordData[] = [
   { word: "ПЕРНИЦА", hint: "Чувамо оловке и гумице у њој", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "ЛЕЊИР", hint: "Користимо га да цртамо праве линије", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "БОЈИЦЕ", hint: "Цртамо шарене слике њима", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
-  { word: "МАТЕМАТИКА", hint: "Решавамо је на часу математике", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
+  { word: "РАЧУН", hint: "Решавамо га на часу математике", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "ОЦЕНА", hint: "Добијамо је за добар рад", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "ОДМОР", hint: "Пауза између часова", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "УЖИНА", hint: "Једемо је на одмору", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
@@ -308,7 +309,7 @@ export const serbianWords: WordData[] = [
   { word: "ЦРТЕЖ", hint: "Правимо га на часу ликовног", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
   { word: "ФИЗИЧКО", hint: "Физичко вежбање на часу физичког", category: "🏫 Школа", difficulty: "easy", vagueHint: "Налази се у школи" },
 
-  // 🏫 Школа - HARD
+  // 🏫 Школа - HARD (15 words)
   { word: "ДОМАЋИ", hint: "Задатак који радимо код куће за школу", category: "🏫 Школа", difficulty: "hard", vagueHint: "Налази се у школи" },
   { word: "РАСПОРЕД", hint: "Показује које часове имамо ког дана", category: "🏫 Школа", difficulty: "hard", vagueHint: "Налази се у школи" },
   { word: "ДНЕВНИК", hint: "Учитељ пише оцене у њега", category: "🏫 Школа", difficulty: "hard", vagueHint: "Налази се у школи" },
@@ -325,7 +326,7 @@ export const serbianWords: WordData[] = [
   { word: "УГЛОМЕР", hint: "Мери углове", category: "🏫 Школа", difficulty: "hard", vagueHint: "Налази се у школи" },
   { word: "ДИГИТРОН", hint: "Машина која рачуна уместо нас", category: "🏫 Школа", difficulty: "hard", vagueHint: "Налази се у школи" },
 
-  // 👨‍👩‍👧‍👦 Породица - EASY
+  // 👨‍👩‍👧‍👦 Породица - EASY (15 words)
   { word: "МАМА", hint: "Жена која нас је родила", category: "👨‍👩‍👧‍👦 Породица", difficulty: "easy", vagueHint: "Особа у породици" },
   { word: "ТАТА", hint: "Мушкарац који је наш родитељ", category: "👨‍👩‍👧‍👦 Породица", difficulty: "easy", vagueHint: "Особа у породици" },
   { word: "БАКА", hint: "Мамина или татина мама", category: "👨‍👩‍👧‍👦 Породица", difficulty: "easy", vagueHint: "Особа у породици" },
@@ -338,8 +339,8 @@ export const serbianWords: WordData[] = [
   { word: "РОЂАК", hint: "Дете тетке или ујака", category: "👨‍👩‍👧‍👦 Породица", difficulty: "easy", vagueHint: "Особа у породици" },
   { word: "РОДИТЕЉ", hint: "Мама или тата", category: "👨‍👩‍👧‍👦 Породица", difficulty: "easy", vagueHint: "Особа у породици" },
 
-  // 👨‍👩‍👧‍👦 Породица - HARD
-  { word: "РОЂАК", hint: "Члан шире породице", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
+  // 👨‍👩‍👧‍👦 Породица - HARD (10 words)
+  { word: "СРОДНИК", hint: "Члан шире породице", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
   { word: "БРАТАНАЦ", hint: "Братов син", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
   { word: "БРАТАНИЦА", hint: "Братова ћерка", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
   { word: "СЕСТРИЋ", hint: "Сестрин син", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
@@ -347,9 +348,10 @@ export const serbianWords: WordData[] = [
   { word: "ПРАБАКА", hint: "Бакина мама", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
   { word: "ПРАДЕДА", hint: "Дедин тата", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
   { word: "БЛИЗАНЦИ", hint: "Браћа рођена истог дана", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
+  { word: "ПАСТОРАК", hint: "Супругов син из претходног брака", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
   { word: "ОЧУХ", hint: "Мамин нови муж", category: "👨‍👩‍👧‍👦 Породица", difficulty: "hard", vagueHint: "Особа у породици" },
 
-  // 🎉 Празници - EASY
+  // 🎉 Празници - EASY (15 words)
   { word: "РОЂЕНДАН", hint: "Дан када славимо наше године", category: "🎉 Празници", difficulty: "easy", vagueHint: "Део прославе" },
   { word: "ПОКЛОН", hint: "Добијамо га на рођендан", category: "🎉 Празници", difficulty: "easy", vagueHint: "Део прославе" },
   { word: "БАЛОН", hint: "Шарена и лебдећа декорација на журци", category: "🎉 Празници", difficulty: "easy", vagueHint: "Део прославе" },
@@ -366,14 +368,17 @@ export const serbianWords: WordData[] = [
   { word: "РАДОСТ", hint: "Срећан осећај на журци", category: "🎉 Празници", difficulty: "easy", vagueHint: "Део прославе" },
   { word: "ЖУРКА", hint: "Прослава са пријатељима", category: "🎉 Празници", difficulty: "easy", vagueHint: "Део прославе" },
 
-  // 🎉 Празници - HARD
+  // 🎉 Празници - HARD (10 words)
   { word: "ВАТРОМЕТ", hint: "Шарене ватре на небу за Нову годину", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
   { word: "СЛАВСКИ СТО", hint: "Велики сто са храном на празнике", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
-  { word: "ПЕЧЕЊЕ", hint: "Месо које једемо на празнике", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
+  { word: "ПЕЧЕЊЕ", hint: "Месо које једемо на Божић", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
+  { word: "ЛУЦИЈА", hint: "Светковина светла у децембру", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
+  { word: "ИВАЊДАН", hint: "Летњи празник са ватром", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
   { word: "КАРНЕВАЛ", hint: "Фестивал са маскама и парадом", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
   { word: "НОВА ГОДИНА", hint: "Прослава у поноћ на Нову годину", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
   { word: "УСКРШЊЕ ЈАЈЕ", hint: "Фарбамо их и кријемо", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
   { word: "ДЕДА МРАЗ", hint: "Црвени човек који доноси поклоне", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
+  { word: "АДВЕНТ", hint: "Четири свеће које палимо пре Божића", category: "🎉 Празници", difficulty: "hard", vagueHint: "Део прославе" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty): WordData => {
