@@ -70,8 +70,13 @@ const HangmanGame = () => {
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
   const shouldOfferHelp = remainingGuesses === 2 && !hintOfferShown && !gameOver;
+  
+  // Determine what type of help to offer
   const hintOfferType: "showHint" | "easyHint" = !showHint ? "showHint" : hintDifficulty === "hard" ? "easyHint" : "showHint";
-  const shouldShowOffer = shouldOfferHelp && ((!showHint) || (showHint && hintDifficulty === "hard"));
+  
+  // Show offer if: no hints shown OR vague hints active (so user can get easier help)
+  const canOfferHelp = !showHint || hintDifficulty === "hard";
+  const shouldShowOffer = shouldOfferHelp && canOfferHelp;
 
   // Trigger hint offer when conditions are met
   useEffect(() => {
