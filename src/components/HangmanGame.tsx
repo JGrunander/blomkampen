@@ -201,7 +201,7 @@ const HangmanGame = () => {
       {/* Hint + Flower with selector - compact layout */}
       <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
         {/* Hint card with optional help offer - centered */}
-        <div className="flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
+        <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
           {(() => {
             const transformed = showHint 
               ? transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint)
@@ -226,7 +226,7 @@ const HangmanGame = () => {
           />
         </div>
         {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-        <div className="flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
+        <div className="relative z-10 flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
           <div className="relative flex-shrink-0 pointer-events-auto mt-4">
             <motion.div
               className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
