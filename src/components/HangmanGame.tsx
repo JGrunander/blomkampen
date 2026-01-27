@@ -8,9 +8,9 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
+import HintOffer from "./HintOffer";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
-import { Button } from "./ui/button";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
@@ -43,6 +43,11 @@ const HangmanGame = () => {
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
   const [potType, setPotType] = useState<PotType>("terracotta");
+  
+  // Hint offer state
+  const [showHintOffer, setShowHintOffer] = useState(false);
+  const [hintOfferShown, setHintOfferShown] = useState(false);
+  
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
   const gameWon = currentWord.word.split("").every(letter => guessedLetters.has(letter));
   const gameLost = wrongGuesses >= maxWrongGuesses;
@@ -58,7 +63,38 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, difficulty));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    setHintOfferShown(false);
+    setShowHintOffer(false);
   }, [language, difficulty]);
+  
+  // Check if we should show hint offer (when 2 guesses remaining)
+  const remainingGuesses = maxWrongGuesses - wrongGuesses;
+  const shouldOfferHelp = remainingGuesses === 2 && !hintOfferShown && !gameOver;
+  const hintOfferType: "showHint" | "easyHint" = !showHint ? "showHint" : hintDifficulty === "hard" ? "easyHint" : "showHint";
+  const shouldShowOffer = shouldOfferHelp && ((!showHint) || (showHint && hintDifficulty === "hard"));
+
+  // Trigger hint offer when conditions are met
+  useEffect(() => {
+    if (shouldShowOffer && !showHintOffer) {
+      setShowHintOffer(true);
+    }
+  }, [shouldShowOffer, showHintOffer]);
+
+  const handleHintOfferAccept = useCallback(() => {
+    if (!showHint) {
+      setShowHint(true);
+      setHintDifficulty("easy");
+    } else if (hintDifficulty === "hard") {
+      setHintDifficulty("easy");
+    }
+    setShowHintOffer(false);
+    setHintOfferShown(true);
+  }, [showHint, hintDifficulty]);
+
+  const handleHintOfferDecline = useCallback(() => {
+    setShowHintOffer(false);
+    setHintOfferShown(true);
+  }, []);
 
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
@@ -246,6 +282,15 @@ const HangmanGame = () => {
 
       {/* Game Status Modal */}
       <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
+      
+      {/* Hint Offer Modal */}
+      <HintOffer
+        show={showHintOffer}
+        type={hintOfferType}
+        language={language}
+        onAccept={handleHintOfferAccept}
+        onDecline={handleHintOfferDecline}
+      />
     </div>;
 };
 export default HangmanGame;
