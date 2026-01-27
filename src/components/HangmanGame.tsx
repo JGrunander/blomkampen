@@ -71,12 +71,16 @@ const HangmanGame = () => {
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
   const shouldOfferHelp = remainingGuesses === 2 && !hintOfferShown && !gameOver;
   
-  // Determine what type of help to offer
-  const hintOfferType: "showHint" | "easyHint" = !showHint ? "showHint" : hintDifficulty === "hard" ? "easyHint" : "showHint";
+  // Determine what type of help to offer based on current settings
+  const getHintOfferType = (): "showHint" | "easyHint" | "revealLetter" => {
+    if (!showHint) return "showHint";
+    if (hintDifficulty === "hard") return "easyHint";
+    return "revealLetter"; // Easy mode - offer to reveal a letter
+  };
+  const hintOfferType = getHintOfferType();
   
-  // Show offer if: no hints shown OR vague hints active (so user can get easier help)
-  const canOfferHelp = !showHint || hintDifficulty === "hard";
-  const shouldShowOffer = shouldOfferHelp && canOfferHelp;
+  // Always show offer at 2 remaining guesses (all modes get some help option)
+  const shouldShowOffer = shouldOfferHelp;
 
   // Trigger hint offer when conditions are met
   useEffect(() => {
@@ -87,14 +91,26 @@ const HangmanGame = () => {
 
   const handleHintOfferAccept = useCallback(() => {
     if (!showHint) {
+      // No hints mode -> show easy hints
       setShowHint(true);
       setHintDifficulty("easy");
     } else if (hintDifficulty === "hard") {
+      // Vague hints mode -> switch to easy hints
       setHintDifficulty("easy");
+    } else {
+      // Easy hints mode -> reveal a random unguessed letter
+      const unguessedLetters = currentWord.word
+        .split("")
+        .filter(letter => !guessedLetters.has(letter));
+      
+      if (unguessedLetters.length > 0) {
+        const randomLetter = unguessedLetters[Math.floor(Math.random() * unguessedLetters.length)];
+        setGuessedLetters(prev => new Set([...prev, randomLetter]));
+      }
     }
     setShowHintOffer(false);
     setHintOfferShown(true);
-  }, [showHint, hintDifficulty]);
+  }, [showHint, hintDifficulty, currentWord.word, guessedLetters]);
 
   // Reset game when maxWrongGuesses changes to avoid invalid state
   const handleMaxWrongChange = useCallback((newMax: number) => {
