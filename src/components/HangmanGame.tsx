@@ -147,7 +147,7 @@ const HangmanGame = () => {
           })()}
         </div>
         {/* Flower Display with selector to the left of flower */}
-        <div className="flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
+        <div className="flex items-center justify-center -my-28 sm:-my-24 md:-my-22">
           <div className="relative flex-shrink-0 pointer-events-none">
             <motion.div
               className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
