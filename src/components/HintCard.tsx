@@ -23,6 +23,9 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
         return;
       }
 
+      // Chrome bug workaround: trigger getVoices first
+      window.speechSynthesis.getVoices();
+
       const utterance = new SpeechSynthesisUtterance(hint);
       utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
       
@@ -32,10 +35,17 @@ const HintCard = ({ hint, category, language = "sv", onNewGame }: HintCardProps)
       utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
       
       utterance.onend = () => setIsSpeaking(false);
-      utterance.onerror = () => setIsSpeaking(false);
+      utterance.onerror = (e) => {
+        console.error('Speech synthesis error:', e);
+        setIsSpeaking(false);
+      };
       
       setIsSpeaking(true);
-      window.speechSynthesis.speak(utterance);
+      
+      // Small delay to ensure voices are loaded
+      setTimeout(() => {
+        window.speechSynthesis.speak(utterance);
+      }, 50);
     }
   }, [hint, language, isSpeaking]);
 

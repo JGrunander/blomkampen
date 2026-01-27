@@ -20,6 +20,10 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
   const speakWord = useCallback(() => {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
+      
+      // Chrome bug workaround: trigger getVoices first
+      window.speechSynthesis.getVoices();
+      
       const utterance = new SpeechSynthesisUtterance(word);
       utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
       
@@ -28,7 +32,10 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
       utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
       utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
       
-      window.speechSynthesis.speak(utterance);
+      // Small delay to ensure voices are loaded
+      setTimeout(() => {
+        window.speechSynthesis.speak(utterance);
+      }, 50);
     }
   }, [word, language]);
 
