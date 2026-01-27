@@ -537,21 +537,27 @@ export const getVagueHint = (
 /**
  * Transform hint and category based on hint difficulty setting
  */
+/**
+ * Transform hint and category based on hint difficulty setting
+ * Now accepts optional vagueHint parameter for Swedish words
+ */
 export const transformHintData = (
   hint: string,
   category: string,
   word: string,
   hintDifficulty: HintDifficulty,
-  language: "sv" | "en" | "sr"
+  language: "sv" | "en" | "sr",
+  vagueHint?: string
 ): { hint: string; category: string } => {
   if (hintDifficulty === "easy") {
     // Easy mode: show original detailed hints and categories
     return { hint, category };
   }
   
-  // Hard mode: show vague hints and categories
+  // Hard mode: use the provided vagueHint if available (for Swedish)
+  // Otherwise generate a vague hint (for English/Serbian)
   return {
-    hint: getVagueHint(hint, category, word, language),
+    hint: vagueHint || getVagueHint(hint, category, word, language),
     category: getVagueCategory(category, language),
   };
 };

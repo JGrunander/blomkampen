@@ -142,7 +142,7 @@ const HangmanGame = () => {
         {/* Hint card - centered and slightly larger */}
         <div className="flex flex-col items-center gap-1 sm:gap-2 scale-95 sm:scale-105">
           {showHint && (() => {
-            const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language);
+            const transformed = transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint);
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
         </div>
