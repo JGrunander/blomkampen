@@ -4,7 +4,6 @@ import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
 import { getRandomSerbianWord } from "@/data/serbianWords";
 import FlowerDisplay, { FlowerType } from "./FlowerDisplay";
-import FlowerSelector from "./FlowerSelector";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
@@ -146,9 +145,9 @@ const HangmanGame = () => {
             return <HintCard hint={transformed.hint} category={transformed.category} language={language} onNewGame={startNewGame} />;
           })()}
         </div>
-        {/* Flower Display with selector to the left of flower */}
-        <div className="flex items-center justify-center -my-28 sm:-my-24 md:-my-22">
-          <div className="relative flex-shrink-0 pointer-events-none">
+        {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
+        <div className="flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
+          <div className="relative flex-shrink-0 pointer-events-auto mt-4">
             <motion.div
               className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
               style={{ transformOrigin: "center" }}
@@ -162,12 +161,9 @@ const HangmanGame = () => {
                 gameWon={gameWon}
                 scale={1}
                 flowerType={flowerType}
+                onFlowerTypeChange={setFlowerType}
               />
             </motion.div>
-            {/* Flower selector positioned to the left of flower, aligned with flower head */}
-            <div className="absolute top-[55%] -translate-y-1/2 -left-8 sm:-left-4 md:left-0 pointer-events-auto z-50">
-              <FlowerSelector flowerType={flowerType} onFlowerTypeChange={setFlowerType} />
-            </div>
           </div>
         </div>
       </div>
