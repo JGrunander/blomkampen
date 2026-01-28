@@ -212,6 +212,7 @@ const HangmanGame = () => {
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
+  const [userSetRowCount, setUserSetRowCount] = useState(false);
   
   const handleKeyboardLetterSizeChange = (size: number) => {
     setKeyboardLetterSize(Math.max(1, Math.min(5, size)) as 1 | 2 | 3 | 4 | 5);
@@ -219,6 +220,7 @@ const HangmanGame = () => {
   
   const handleKeyboardRowCountChange = (count: number) => {
     setKeyboardRowCount(Math.max(3, Math.min(6, count)) as 3 | 4 | 5 | 6);
+    setUserSetRowCount(true); // Mark as user-set to prevent auto-adjustment
   };
 
   return (
@@ -499,6 +501,7 @@ const HangmanGame = () => {
               letterSize={keyboardLetterSize}
               rowCount={keyboardRowCount}
               onRowCountChange={setKeyboardRowCount}
+              userSetRowCount={userSetRowCount}
             />
           </div>
         </div>
