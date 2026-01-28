@@ -263,127 +263,130 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
   let cumulativeIndex = 0;
 
   return (
-    <motion.div 
-      className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-    >
-      {/* Layout toggle - centered above keyboard */}
-      <div className="flex items-center justify-center mb-0.5 sm:mb-2">
-        <motion.button
-          onClick={toggleLayout}
-          className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 text-[10px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-        >
-          {getToggleText()}
-        </motion.button>
-      </div>
-
-      {/* Keyboard rows */}
-      <div 
-        ref={keyboardRef}
-        className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
-          isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
-        }`}
-      >
-        {rows.map((row, rowIndex) => {
-          const startIndex = cumulativeIndex;
-          cumulativeIndex += row.length;
-          return (
-            <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
-              {row.map((letter, index) => renderButton(letter, startIndex + index))}
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Controls row - below keyboard */}
-      <div className="flex items-center justify-between max-w-[340px] sm:max-w-md md:max-w-lg w-full mt-1 sm:mt-2">
-        {/* Row count selector - LEFT corner (only for alphabetical) */}
-        {!isQwerty ? (
-          <div className="flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 sm:px-3 bg-gradient-to-r from-white/90 to-white/70 rounded-full border border-primary/20 shadow-md backdrop-blur-sm">
-            <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide">
-              {language === "sr" ? "Реда" : "Rader"}
-            </span>
-            <div className="flex gap-1">
-              <motion.button
-                onClick={() => handleRowCountChange(3)}
-                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
-                  rowCount === 3 
-                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30" 
-                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
-                }`}
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.05 }}
-              >
-                3
-              </motion.button>
-              <motion.button
-                onClick={() => handleRowCountChange(4)}
-                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
-                  rowCount === 4 
-                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30" 
-                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
-                }`}
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.05 }}
-              >
-                4
-              </motion.button>
-              <motion.button
-                onClick={() => handleRowCountChange(5)}
-                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
-                  rowCount === 5 
-                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30"
-                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
-                }`}
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.05 }}
-              >
-                5
-              </motion.button>
-              <motion.button
-                onClick={() => handleRowCountChange(6)}
-                className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
-                  rowCount === 6 
-                    ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30"
-                    : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
-                }`}
-                whileTap={{ scale: 0.9 }}
-                whileHover={{ scale: 1.05 }}
-              >
-                6
-              </motion.button>
-            </div>
-          </div>
-        ) : (
-          <div /> 
-        )}
-
-        {/* Letter size slider - RIGHT corner */}
-        <div className="flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 sm:px-3 bg-gradient-to-r from-white/70 to-white/90 rounded-full border border-primary/20 shadow-md backdrop-blur-sm">
-          <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide">
-            {language === "sr" ? "Зум" : "Zoom"}
-          </span>
-          <div className="w-16 sm:w-20 flex items-center">
-            <Slider
-              orientation="horizontal"
-              min={1}
-              max={5}
-              step={1}
-              value={[letterSize]}
-              onValueChange={(value) => setLetterSize(value[0] as LetterSize)}
-              className="w-full"
-            />
-          </div>
-          <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-md flex items-center justify-center text-[9px] sm:text-[10px] font-bold">
-            {letterSize}x
-          </div>
+    <div className="relative w-full">
+      {/* Vertical zoom slider - right side */}
+      <div className="absolute -right-8 sm:-right-10 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1 z-50">
+        <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide mb-1">
+          {language === "sr" ? "Зум" : "Zoom"}
+        </span>
+        <div className="h-24 sm:h-32 flex items-center">
+          <input
+            type="range"
+            min="1"
+            max="5"
+            step="1"
+            value={letterSize}
+            onChange={(e) => setLetterSize(parseInt(e.target.value) as LetterSize)}
+            className="h-20 sm:h-28 accent-primary cursor-pointer"
+            style={{
+              writingMode: 'vertical-lr',
+              direction: 'rtl',
+            }}
+          />
+        </div>
+        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-md flex items-center justify-center text-[9px] sm:text-[10px] font-bold">
+          {letterSize}x
         </div>
       </div>
-    </motion.div>
+
+      <motion.div 
+        className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4 }}
+      >
+        {/* Layout toggle - centered above keyboard */}
+        <div className="flex items-center justify-center mb-0.5 sm:mb-2">
+          <motion.button
+            onClick={toggleLayout}
+            className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-1 sm:py-2 text-[10px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            {getToggleText()}
+          </motion.button>
+        </div>
+
+        {/* Keyboard rows */}
+        <div 
+          ref={keyboardRef}
+          className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
+            isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
+          }`}
+        >
+          {rows.map((row, rowIndex) => {
+            const startIndex = cumulativeIndex;
+            cumulativeIndex += row.length;
+            return (
+              <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
+                {row.map((letter, index) => renderButton(letter, startIndex + index))}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Row count selector - centered below keyboard (only for alphabetical) */}
+        {!isQwerty && (
+          <div className="flex items-center justify-center mt-1 sm:mt-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 py-1.5 px-2 sm:px-3 bg-gradient-to-r from-white/90 to-white/70 rounded-full border border-primary/20 shadow-md backdrop-blur-sm">
+              <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide">
+                {language === "sr" ? "Реда" : "Rader"}
+              </span>
+              <div className="flex gap-1">
+                <motion.button
+                  onClick={() => handleRowCountChange(3)}
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
+                    rowCount === 3 
+                      ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30" 
+                      : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                  }`}
+                  whileTap={{ scale: 0.9 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  3
+                </motion.button>
+                <motion.button
+                  onClick={() => handleRowCountChange(4)}
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
+                    rowCount === 4 
+                      ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30" 
+                      : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                  }`}
+                  whileTap={{ scale: 0.9 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  4
+                </motion.button>
+                <motion.button
+                  onClick={() => handleRowCountChange(5)}
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
+                    rowCount === 5 
+                      ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30"
+                      : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                  }`}
+                  whileTap={{ scale: 0.9 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  5
+                </motion.button>
+                <motion.button
+                  onClick={() => handleRowCountChange(6)}
+                  className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[10px] sm:text-xs font-bold transition-all flex items-center justify-center ${
+                    rowCount === 6 
+                      ? "bg-gradient-to-br from-primary to-primary/80 text-white shadow-md ring-2 ring-primary/30"
+                      : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                  }`}
+                  whileTap={{ scale: 0.9 }}
+                  whileHover={{ scale: 1.05 }}
+                >
+                  6
+                </motion.button>
+              </div>
+            </div>
+          </div>
+        )}
+      </motion.div>
+    </div>
   );
 };
 
