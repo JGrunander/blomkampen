@@ -1,7 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Language } from "./LanguageSelector";
-import { Slider } from "./ui/slider";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
 export type RowCount = 3 | 4 | 5 | 6;
@@ -24,24 +23,34 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const keyboardRef = useRef<HTMLDivElement>(null);
 
   // Auto-adjust rows if keyboard overflows (only if user hasn't manually set it)
-  useEffect(() => {
+  // NOTE: useLayoutEffect avoids a delayed timeout that could race with manual row selection.
+  useLayoutEffect(() => {
     const checkOverflow = () => {
-      if (keyboardRef.current && layout === "alphabetical" && !userSetRowCount) {
-        const container = keyboardRef.current;
-        const isOverflowing = container.scrollWidth > container.clientWidth;
-        
-        if (isOverflowing && rowCount === 3) {
-          onRowCountChange(4);
-        }
+      if (!keyboardRef.current) return;
+      if (layout !== "alphabetical") return;
+      if (userSetRowCount) return;
+
+      const container = keyboardRef.current;
+      const isOverflowing = container.scrollWidth > container.clientWidth;
+
+      if (isOverflowing && rowCount === 3) {
+        onRowCountChange(4);
       }
     };
 
-    const timer = setTimeout(checkOverflow, 100);
-    window.addEventListener('resize', checkOverflow);
-    
+    // Measure immediately after DOM updates and also on next frame.
+    checkOverflow();
+    let raf = requestAnimationFrame(checkOverflow);
+
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(checkOverflow);
+    };
+
+    window.addEventListener("resize", onResize);
     return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', checkOverflow);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
     };
   }, [layout, language, rowCount, userSetRowCount, onRowCountChange]);
 
