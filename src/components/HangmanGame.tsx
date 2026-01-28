@@ -226,6 +226,7 @@ const HangmanGame = () => {
   const keyboardRowCountRef = useRef(keyboardRowCount);
   const keyboardLetterSizeRef = useRef(keyboardLetterSize);
   const lastWheelTimeRef = useRef(0);
+  const lastStepTimeRef = useRef(0);
   const accumulatedDeltaRef = useRef(0);
   keyboardRowCountRef.current = keyboardRowCount;
   keyboardLetterSizeRef.current = keyboardLetterSize;
@@ -253,6 +254,15 @@ const HangmanGame = () => {
         const threshold = 80; // Pixels needed to trigger one step
         
         if (Math.abs(accumulatedDeltaRef.current) >= threshold) {
+          // Some devices fire multiple wheel events per notch; limit to 1 step per ~250ms
+          const now = Date.now();
+          if (now - lastStepTimeRef.current < 250) {
+            // Keep it clamped at threshold so next allowed tick produces exactly one step
+            accumulatedDeltaRef.current = Math.sign(accumulatedDeltaRef.current) * threshold;
+            return;
+          }
+          lastStepTimeRef.current = now;
+
           const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
           accumulatedDeltaRef.current = 0; // Reset after triggering
           
