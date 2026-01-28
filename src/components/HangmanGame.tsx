@@ -1,5 +1,5 @@
-import { useState, useCallback, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState, useCallback, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
 import { getRandomSerbianWord } from "@/data/serbianWords";
@@ -55,6 +55,20 @@ const HangmanGame = () => {
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(100);
+  
+  // Temporary indicator state for size controls
+  const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
+  const indicatorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  
+  const showIndicator = (type: 'page' | 'rows' | 'letters') => {
+    if (indicatorTimeoutRef.current) {
+      clearTimeout(indicatorTimeoutRef.current);
+    }
+    setActiveIndicator(type);
+    indicatorTimeoutRef.current = setTimeout(() => {
+      setActiveIndicator(null);
+    }, 3000);
+  };
   
   // Hint offer state
   const [showHintOffer, setShowHintOffer] = useState(false);
@@ -232,9 +246,7 @@ const HangmanGame = () => {
             <div className="flex items-center gap-1 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-full px-1.5 py-0.5 shadow-sm border border-border">
               <button
                 onClick={() => {
-                  setViewScale(100);
-                  handleKeyboardLetterSizeChange(1);
-                  handleKeyboardRowCountChange(3);
+                  showIndicator('page');
                 }}
                 className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
                 title="Zooma hela sidan"
@@ -243,7 +255,7 @@ const HangmanGame = () => {
               </button>
               <button
                 onClick={() => {
-                  handleKeyboardRowCountChange(keyboardRowCount === 6 ? 3 : keyboardRowCount + 1);
+                  showIndicator('rows');
                 }}
                 className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
                 title="Antal rader på tangentbordet"
@@ -252,7 +264,7 @@ const HangmanGame = () => {
               </button>
               <button
                 onClick={() => {
-                  handleKeyboardLetterSizeChange(keyboardLetterSize === 5 ? 1 : keyboardLetterSize + 1);
+                  showIndicator('letters');
                 }}
                 className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
                 title="Bokstavsstorlek"
@@ -260,18 +272,76 @@ const HangmanGame = () => {
                 Bokstäver
               </button>
               
-              <input
-                type="range"
-                min={50}
-                max={150}
-                step={10}
-                value={viewScale}
-                onChange={(e) => setViewScale(Number(e.target.value))}
-                className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
-              />
-              <span className="text-[7px] sm:text-[9px] font-bold text-foreground min-w-[22px] text-center">
-                {viewScale}%
-              </span>
+              {/* Dynamic slider/indicator based on active mode */}
+              <AnimatePresence mode="wait">
+                {activeIndicator === 'page' && (
+                  <motion.div
+                    key="page-slider"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    className="flex items-center gap-1"
+                  >
+                    <input
+                      type="range"
+                      min={50}
+                      max={150}
+                      step={10}
+                      value={viewScale}
+                      onChange={(e) => setViewScale(Number(e.target.value))}
+                      className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
+                    />
+                    <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
+                      {viewScale}%
+                    </span>
+                  </motion.div>
+                )}
+                {activeIndicator === 'rows' && (
+                  <motion.div
+                    key="rows-buttons"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    className="flex items-center gap-0.5"
+                  >
+                    {[3, 4, 5, 6].map((num) => (
+                      <button
+                        key={num}
+                        onClick={() => handleKeyboardRowCountChange(num)}
+                        className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold text-[8px] sm:text-[10px] transition-all ${
+                          keyboardRowCount === num
+                            ? 'bg-emerald-500 text-white shadow-sm'
+                            : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+                {activeIndicator === 'letters' && (
+                  <motion.div
+                    key="letters-slider"
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.8 }}
+                    className="flex items-center gap-1"
+                  >
+                    <input
+                      type="range"
+                      min={1}
+                      max={5}
+                      step={1}
+                      value={keyboardLetterSize}
+                      onChange={(e) => handleKeyboardLetterSizeChange(Number(e.target.value))}
+                      className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-orange-300 to-orange-500"
+                    />
+                    <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
+                      {keyboardLetterSize}x
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </motion.div>
