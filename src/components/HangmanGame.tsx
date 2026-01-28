@@ -241,6 +241,7 @@ const HangmanGame = () => {
       <div className="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center gap-2 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-2xl p-2 sm:p-3 shadow-card border border-border">
         {/* Mode selector buttons */}
         <div className="flex flex-col gap-1 mb-1">
+          {/* SIDAN - överst */}
           <button
             onClick={() => setControlMode("page")}
             className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
@@ -250,9 +251,9 @@ const HangmanGame = () => {
             }`}
             title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Page zoom" : "Зум странице"}
           >
-            <span className="text-sm leading-none">🔍</span>
-            <span className="text-[7px] sm:text-[8px]">Sida</span>
+            <span className="text-[6px] sm:text-[7px] font-bold">SIDAN</span>
           </button>
+          {/* RADER - mitten */}
           <button
             onClick={() => setControlMode("rows")}
             className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
@@ -262,9 +263,9 @@ const HangmanGame = () => {
             }`}
             title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Број редова"}
           >
-            <span className="text-[9px] sm:text-[10px] leading-none">ABC</span>
-            <span className="text-[7px] sm:text-[8px]">Rader</span>
+            <span className="text-[6px] sm:text-[7px] font-bold">RADER</span>
           </button>
+          {/* STORLEK - nederst med mini ABCDE */}
           <button
             onClick={() => setControlMode("letters")}
             className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
@@ -274,8 +275,7 @@ const HangmanGame = () => {
             }`}
             title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
           >
-            <span className="text-[9px] sm:text-[10px] leading-none">≡</span>
-            <span className="text-[7px] sm:text-[8px]">Storlek</span>
+            <span className="text-[5px] sm:text-[6px] font-bold tracking-tight">ABCDE</span>
           </button>
         </div>
         
