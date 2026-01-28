@@ -199,102 +199,16 @@ const HangmanGame = () => {
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
   
-  // Unified control mode
-  type ControlMode = "page" | "letters" | "rows";
-  const [controlMode, setControlMode] = useState<ControlMode>("page");
-  
-  const getControlValue = () => {
-    if (controlMode === "page") return viewScale;
-    if (controlMode === "letters") return keyboardLetterSize * 20 + 30; // Map 1-5 to 50-130
-    return keyboardRowCount * 25; // Map 3-6 to 75-150
+  const handleKeyboardLetterSizeChange = (size: number) => {
+    setKeyboardLetterSize(Math.max(1, Math.min(5, size)) as 1 | 2 | 3 | 4 | 5);
   };
   
-  const handleControlChange = (value: number) => {
-    if (controlMode === "page") {
-      setViewScale(value);
-    } else if (controlMode === "letters") {
-      const mapped = Math.round((value - 30) / 20) as 1 | 2 | 3 | 4 | 5;
-      setKeyboardLetterSize(Math.max(1, Math.min(5, mapped)) as 1 | 2 | 3 | 4 | 5);
-    } else {
-      const mapped = Math.round(value / 25) as 3 | 4 | 5 | 6;
-      setKeyboardRowCount(Math.max(3, Math.min(6, mapped)) as 3 | 4 | 5 | 6);
-    }
+  const handleKeyboardRowCountChange = (count: number) => {
+    setKeyboardRowCount(Math.max(3, Math.min(6, count)) as 3 | 4 | 5 | 6);
   };
-  
-  const getSliderConfig = () => {
-    if (controlMode === "page") return { min: 50, max: 150, step: 5 };
-    if (controlMode === "letters") return { min: 50, max: 130, step: 20 };
-    return { min: 75, max: 150, step: 25 };
-  };
-  
-  const getDisplayValue = () => {
-    if (controlMode === "page") return `${viewScale}%`;
-    if (controlMode === "letters") return `${keyboardLetterSize}x`;
-    return `${keyboardRowCount}`;
-  };
-  
-  const sliderConfig = getSliderConfig();
 
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
-      {/* Unified vertical control on the right side */}
-      <div className="fixed right-1 sm:right-2 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center gap-0.5 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-lg p-1 shadow-card border border-border">
-        {/* Mode selector buttons */}
-        <div className="flex flex-col gap-0.5">
-          <button
-            onClick={() => setControlMode("page")}
-            className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-bold transition-all flex items-center justify-center text-white ${
-              controlMode === "page" 
-                ? "bg-gradient-to-br from-blue-500 to-blue-600 shadow-sm ring-1 ring-blue-400" 
-                : "bg-blue-400/70 hover:bg-blue-500/80"
-            }`}
-            title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Page zoom" : "Зум странице"}
-          >
-            <span className="text-[4px] sm:text-[5px] font-bold">SIDAN</span>
-          </button>
-          <button
-            onClick={() => setControlMode("rows")}
-            className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-bold transition-all flex items-center justify-center text-white ${
-              controlMode === "rows" 
-                ? "bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-sm ring-1 ring-emerald-400" 
-                : "bg-emerald-400/70 hover:bg-emerald-500/80"
-            }`}
-            title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Број редова"}
-          >
-            <span className="text-[4px] sm:text-[5px] font-bold">RADER</span>
-          </button>
-          <button
-            onClick={() => setControlMode("letters")}
-            className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-bold transition-all flex items-center justify-center text-white ${
-              controlMode === "letters" 
-                ? "bg-gradient-to-br from-orange-500 to-orange-600 shadow-sm ring-1 ring-orange-400" 
-                : "bg-orange-400/70 hover:bg-orange-500/80"
-            }`}
-            title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
-          >
-            <span className="text-[3px] sm:text-[4px] font-bold tracking-tight">ABCDE</span>
-          </button>
-        </div>
-        
-        <input
-          type="range"
-          min={sliderConfig.min}
-          max={sliderConfig.max}
-          step={sliderConfig.step}
-          value={getControlValue()}
-          onChange={(e) => handleControlChange(Number(e.target.value))}
-          className="h-16 sm:h-20 w-1 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
-          style={{
-            writingMode: 'vertical-lr',
-            direction: 'rtl',
-          }}
-        />
-        
-        <span className="text-[6px] sm:text-[8px] font-bold text-foreground">
-          {getDisplayValue()}
-        </span>
-      </div>
-
       {/* Main content with scale transform */}
       <div 
         className="flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4 w-full transition-transform duration-200 ease-out origin-top"
@@ -323,7 +237,25 @@ const HangmanGame = () => {
           delay: 0.2
         }}>
           <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
-          <DifficultySettings difficulty={difficulty} maxWrongGuesses={maxWrongGuesses} onDifficultyChange={handleDifficultyChange} onMaxWrongGuessesChange={handleMaxWrongChange} onSuperHardToggle={handleSuperHardToggle} isSuperHard={isSuperHard} showHint={showHint} onShowHintChange={setShowHint} hintDifficulty={hintDifficulty} onHintDifficultyChange={setHintDifficulty} />
+          <DifficultySettings 
+            difficulty={difficulty} 
+            maxWrongGuesses={maxWrongGuesses} 
+            onDifficultyChange={handleDifficultyChange} 
+            onMaxWrongGuessesChange={handleMaxWrongChange} 
+            onSuperHardToggle={handleSuperHardToggle} 
+            isSuperHard={isSuperHard} 
+            showHint={showHint} 
+            onShowHintChange={setShowHint} 
+            hintDifficulty={hintDifficulty} 
+            onHintDifficultyChange={setHintDifficulty}
+            viewScale={viewScale}
+            onViewScaleChange={setViewScale}
+            keyboardLetterSize={keyboardLetterSize}
+            onKeyboardLetterSizeChange={handleKeyboardLetterSizeChange}
+            keyboardRowCount={keyboardRowCount}
+            onKeyboardRowCountChange={handleKeyboardRowCountChange}
+            language={language}
+          />
         </motion.div>
 
         {/* Hint + Flower with selector - compact layout */}
