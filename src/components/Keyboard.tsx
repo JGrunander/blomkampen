@@ -16,11 +16,11 @@ interface KeyboardProps {
   letterSize: LetterSize;
   rowCount: RowCount;
   onRowCountChange: (count: RowCount) => void;
+  userSetRowCount: boolean;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange }: KeyboardProps) => {
+const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
-  const [userSetRowCount, setUserSetRowCount] = useState(false);
   const keyboardRef = useRef<HTMLDivElement>(null);
 
   // Auto-adjust rows if keyboard overflows (only if user hasn't manually set it)
@@ -43,12 +43,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
       clearTimeout(timer);
       window.removeEventListener('resize', checkOverflow);
     };
-  }, [layout, language, rowCount, userSetRowCount]);
-
-  const handleRowCountChange = (count: RowCount) => {
-    onRowCountChange(count);
-    setUserSetRowCount(true);
-  };
+  }, [layout, language, rowCount, userSetRowCount, onRowCountChange]);
 
   // Alphabetical layout - 3 rows
   const swedishAlpha3 = [
