@@ -236,28 +236,28 @@ const HangmanGame = () => {
                   handleKeyboardLetterSizeChange(1);
                   handleKeyboardRowCountChange(3);
                 }}
-                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold transition-all flex items-center justify-center text-white text-[5px] sm:text-[6px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+                className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
                 title="Zooma hela sidan"
               >
-                SIDAN
+                Helsida
               </button>
               <button
                 onClick={() => {
                   handleKeyboardRowCountChange(keyboardRowCount === 6 ? 3 : keyboardRowCount + 1);
                 }}
-                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold transition-all flex items-center justify-center text-white text-[5px] sm:text-[6px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+                className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
                 title="Antal rader på tangentbordet"
               >
-                {keyboardRowCount}R
+                Rader
               </button>
               <button
                 onClick={() => {
                   handleKeyboardLetterSizeChange(keyboardLetterSize === 5 ? 1 : keyboardLetterSize + 1);
                 }}
-                className="w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold transition-all flex items-center justify-center text-white text-[4px] sm:text-[5px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+                className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
                 title="Bokstavsstorlek"
               >
-                {keyboardLetterSize}x
+                Bokstäver
               </button>
               
               <input
