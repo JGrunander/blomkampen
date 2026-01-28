@@ -53,6 +53,9 @@ const HangmanGame = () => {
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
   const [potType, setPotType] = useState<PotType>("terracotta");
   
+  // Zoom/scale control for the entire game view
+  const [viewScale, setViewScale] = useState(100);
+  
   // Hint offer state
   const [showHintOffer, setShowHintOffer] = useState(false);
   const [hintOfferShown, setHintOfferShown] = useState(false);
@@ -192,160 +195,186 @@ const HangmanGame = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleGuess, language]);
-  return <div className="min-h-screen flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4">
-      {/* Header - compact on all screens */}
-      <motion.div className="text-center mb-1 sm:mb-2 md:mb-3" initial={{
-      opacity: 0,
-      y: -20
-    }} animate={{
-      opacity: 1,
-      y: 0
-    }}>
-        <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-0.5 sm:mb-1">🌸BLOMKAMPEN🌸</h1>
-        <p className="text-muted-foreground text-[10px] sm:text-xs md:text-sm font-semibold text-center italic">
-          Gissa bokstäverna och rädda blomman!
-        </p>
-      </motion.div>
-
-      {/* Action Buttons - smaller on mobile */}
-      <motion.div className="relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
-      opacity: 0
-    }} animate={{
-      opacity: 1
-    }} transition={{
-      delay: 0.2
-    }}>
-        <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
-        <DifficultySettings difficulty={difficulty} maxWrongGuesses={maxWrongGuesses} onDifficultyChange={handleDifficultyChange} onMaxWrongGuessesChange={handleMaxWrongChange} onSuperHardToggle={handleSuperHardToggle} isSuperHard={isSuperHard} showHint={showHint} onShowHintChange={setShowHint} hintDifficulty={hintDifficulty} onHintDifficultyChange={setHintDifficulty} />
-      </motion.div>
-
-      {/* Hint + Flower with selector - compact layout */}
-      <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
-        {/* Hint card with optional help offer - centered */}
-        <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
-          {(() => {
-            const transformed = showHint 
-              ? transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint)
-              : null;
-            return (
-              <HintCard 
-                hint={transformed?.hint} 
-                category={transformed?.category} 
-                language={language} 
-                onNewGame={startNewGame}
-                showHint={showHint}
-              />
-            );
-          })()}
-          
-          {/* Inline hint offer */}
-          <HintOffer
-            show={showHintOffer}
-            type={hintOfferType}
-            language={language}
-            onAccept={handleHintOfferAccept}
-          />
-        </div>
-        {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-        <div className="relative z-10 flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
-          <div className="relative flex-shrink-0 pointer-events-auto mt-4">
-            <motion.div
-              className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
-              style={{ transformOrigin: "center" }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.1 }}
-            >
-              <FlowerDisplay
-                wrongGuesses={wrongGuesses}
-                maxWrong={maxWrongGuesses}
-                gameWon={gameWon}
-                scale={1}
-                flowerType={flowerType}
-                potType={potType}
-                onFlowerTypeChange={setFlowerType}
-                onPotTypeChange={setPotType}
-              />
-            </motion.div>
-          </div>
-        </div>
+  return (
+    <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
+      {/* Vertical slider on the right side */}
+      <div className="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center gap-2 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-2xl p-2 sm:p-3 shadow-card border border-border">
+        <span className="text-[10px] sm:text-xs font-bold text-muted-foreground">🔍</span>
+        <input
+          type="range"
+          min="50"
+          max="150"
+          value={viewScale}
+          onChange={(e) => setViewScale(Number(e.target.value))}
+          className="h-32 sm:h-48 w-3 sm:w-4 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
+          style={{
+            writingMode: 'vertical-lr',
+            direction: 'rtl',
+          }}
+        />
+        <span className="text-[10px] sm:text-xs font-bold text-foreground">{viewScale}%</span>
       </div>
 
-      {/* Game Area */}
-      <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
-        {/* Game Content */}
-        <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
-          {/* Word Display + Wrong guesses counter */}
-          <div className="flex items-center gap-2 sm:gap-4">
-            <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+      {/* Main content with scale transform */}
+      <div 
+        className="flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4 w-full transition-transform duration-200 ease-out origin-top"
+        style={{ transform: `scale(${viewScale / 100})` }}
+      >
+        {/* Header - compact on all screens */}
+        <motion.div className="text-center mb-1 sm:mb-2 md:mb-3" initial={{
+          opacity: 0,
+          y: -20
+        }} animate={{
+          opacity: 1,
+          y: 0
+        }}>
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-0.5 sm:mb-1">🌸BLOMKAMPEN🌸</h1>
+          <p className="text-muted-foreground text-[10px] sm:text-xs md:text-sm font-semibold text-center italic">
+            Gissa bokstäverna och rädda blomman!
+          </p>
+        </motion.div>
+
+        {/* Action Buttons - smaller on mobile */}
+        <motion.div className="relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+          opacity: 0
+        }} animate={{
+          opacity: 1
+        }} transition={{
+          delay: 0.2
+        }}>
+          <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
+          <DifficultySettings difficulty={difficulty} maxWrongGuesses={maxWrongGuesses} onDifficultyChange={handleDifficultyChange} onMaxWrongGuessesChange={handleMaxWrongChange} onSuperHardToggle={handleSuperHardToggle} isSuperHard={isSuperHard} showHint={showHint} onShowHintChange={setShowHint} hintDifficulty={hintDifficulty} onHintDifficultyChange={setHintDifficulty} />
+        </motion.div>
+
+        {/* Hint + Flower with selector - compact layout */}
+        <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
+          {/* Hint card with optional help offer - centered */}
+          <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
+            {(() => {
+              const transformed = showHint 
+                ? transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint)
+                : null;
+              return (
+                <HintCard 
+                  hint={transformed?.hint} 
+                  category={transformed?.category} 
+                  language={language} 
+                  onNewGame={startNewGame}
+                  showHint={showHint}
+                />
+              );
+            })()}
             
-            {/* Wrong guesses counter */}
-            <motion.div 
-              className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6" 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-            >
-              <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
-                {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
-              </span>
-              <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
-                {(() => {
-                  // Split dots evenly into rows
-                  const dotsPerRow = Math.ceil(maxWrongGuesses / 2);
-                  const firstRowCount = dotsPerRow;
-                  const secondRowCount = maxWrongGuesses - dotsPerRow;
-                  
-                  return (
-                    <>
-                      {/* First row */}
-                      <div className="flex gap-1 sm:gap-1.5">
-                        {Array.from({ length: firstRowCount }).map((_, i) => (
-                          <motion.div 
-                            key={i} 
-                            className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
-                              i < wrongGuesses 
-                                ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                                : "bg-white border-2 border-red-300 shadow-sm"
-                            }`} 
-                            animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                            transition={{ duration: 0.3 }} 
-                          />
-                        ))}
-                      </div>
-                      {/* Second row */}
-                      {secondRowCount > 0 && (
-                        <div className="flex gap-1 sm:gap-1.5">
-                          {Array.from({ length: secondRowCount }).map((_, i) => {
-                            const dotIndex = firstRowCount + i;
-                            return (
-                              <motion.div 
-                                key={dotIndex} 
-                                className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
-                                  dotIndex < wrongGuesses 
-                                    ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                                    : "bg-white border-2 border-red-300 shadow-sm"
-                                }`} 
-                                animate={dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                                transition={{ duration: 0.3 }} 
-                              />
-                            );
-                          })}
-                        </div>
-                      )}
-                    </>
-                  );
-                })()}
-              </div>
-            </motion.div>
+            {/* Inline hint offer */}
+            <HintOffer
+              show={showHintOffer}
+              type={hintOfferType}
+              language={language}
+              onAccept={handleHintOfferAccept}
+            />
           </div>
-
-          {/* Keyboard */}
-          <Keyboard guessedLetters={guessedLetters} correctLetters={correctLetters} onGuess={handleGuess} disabled={gameOver} language={language} />
+          {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
+          <div className="relative z-10 flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
+            <div className="relative flex-shrink-0 pointer-events-auto mt-4">
+              <motion.div
+                className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
+                style={{ transformOrigin: "center" }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.1 }}
+              >
+                <FlowerDisplay
+                  wrongGuesses={wrongGuesses}
+                  maxWrong={maxWrongGuesses}
+                  gameWon={gameWon}
+                  scale={1}
+                  flowerType={flowerType}
+                  potType={potType}
+                  onFlowerTypeChange={setFlowerType}
+                  onPotTypeChange={setPotType}
+                />
+              </motion.div>
+            </div>
+          </div>
         </div>
-      </div>
 
-      {/* Game Status Modal */}
-      <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
-    </div>;
+        {/* Game Area */}
+        <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
+          {/* Game Content */}
+          <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
+            {/* Word Display + Wrong guesses counter */}
+            <div className="flex items-center gap-2 sm:gap-4">
+              <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+              
+              {/* Wrong guesses counter */}
+              <motion.div 
+                className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6" 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
+                  {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
+                </span>
+                <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
+                  {(() => {
+                    // Split dots evenly into rows
+                    const dotsPerRow = Math.ceil(maxWrongGuesses / 2);
+                    const firstRowCount = dotsPerRow;
+                    const secondRowCount = maxWrongGuesses - dotsPerRow;
+                    
+                    return (
+                      <>
+                        {/* First row */}
+                        <div className="flex gap-1 sm:gap-1.5">
+                          {Array.from({ length: firstRowCount }).map((_, i) => (
+                            <motion.div 
+                              key={i} 
+                              className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                                i < wrongGuesses 
+                                  ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                                  : "bg-white border-2 border-red-300 shadow-sm"
+                              }`} 
+                              animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                              transition={{ duration: 0.3 }} 
+                            />
+                          ))}
+                        </div>
+                        {/* Second row */}
+                        {secondRowCount > 0 && (
+                          <div className="flex gap-1 sm:gap-1.5">
+                            {Array.from({ length: secondRowCount }).map((_, i) => {
+                              const dotIndex = firstRowCount + i;
+                              return (
+                                <motion.div 
+                                  key={dotIndex} 
+                                  className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                                    dotIndex < wrongGuesses 
+                                      ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                                      : "bg-white border-2 border-red-300 shadow-sm"
+                                  }`} 
+                                  animate={dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                                  transition={{ duration: 0.3 }} 
+                                />
+                              );
+                            })}
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Keyboard */}
+            <Keyboard guessedLetters={guessedLetters} correctLetters={correctLetters} onGuess={handleGuess} disabled={gameOver} language={language} />
+          </div>
+        </div>
+
+        {/* Game Status Modal */}
+        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
+      </div>
+    </div>
+  );
 };
 export default HangmanGame;
