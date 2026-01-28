@@ -67,7 +67,7 @@ const HangmanGame = () => {
     setActiveIndicator(type);
     indicatorTimeoutRef.current = setTimeout(() => {
       setActiveIndicator(null);
-    }, 10000);
+    }, 20000);
   };
   
   // Hint offer state
