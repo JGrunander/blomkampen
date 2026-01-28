@@ -245,8 +245,8 @@ const HangmanGame = () => {
             onClick={() => setControlMode("page")}
             className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-bold transition-all flex items-center justify-center text-white ${
               controlMode === "page" 
-                ? "bg-gradient-to-br from-primary to-primary/80 shadow-sm ring-1 ring-primary/30" 
-                : "bg-muted/60 hover:bg-muted/80"
+                ? "bg-gradient-to-br from-blue-500 to-blue-600 shadow-sm ring-1 ring-blue-400" 
+                : "bg-blue-400/70 hover:bg-blue-500/80"
             }`}
             title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Page zoom" : "Зум странице"}
           >
@@ -256,8 +256,8 @@ const HangmanGame = () => {
             onClick={() => setControlMode("rows")}
             className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-bold transition-all flex items-center justify-center text-white ${
               controlMode === "rows" 
-                ? "bg-gradient-to-br from-accent to-accent/80 shadow-sm ring-1 ring-accent/30" 
-                : "bg-muted/60 hover:bg-muted/80"
+                ? "bg-gradient-to-br from-emerald-500 to-emerald-600 shadow-sm ring-1 ring-emerald-400" 
+                : "bg-emerald-400/70 hover:bg-emerald-500/80"
             }`}
             title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Број редова"}
           >
@@ -267,8 +267,8 @@ const HangmanGame = () => {
             onClick={() => setControlMode("letters")}
             className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full font-bold transition-all flex items-center justify-center text-white ${
               controlMode === "letters" 
-                ? "bg-gradient-to-br from-secondary to-secondary/80 shadow-sm ring-1 ring-secondary/30" 
-                : "bg-muted/60 hover:bg-muted/80"
+                ? "bg-gradient-to-br from-orange-500 to-orange-600 shadow-sm ring-1 ring-orange-400" 
+                : "bg-orange-400/70 hover:bg-orange-500/80"
             }`}
             title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
           >
