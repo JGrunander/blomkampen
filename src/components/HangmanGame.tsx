@@ -287,7 +287,7 @@ const HangmanGame = () => {
           step={sliderConfig.step}
           value={getControlValue()}
           onChange={(e) => handleControlChange(Number(e.target.value))}
-          className="h-28 sm:h-40 w-3 sm:w-4 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
+          className="h-28 sm:h-40 w-1.5 sm:w-2 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
           style={{
             writingMode: 'vertical-lr',
             direction: 'rtl',
