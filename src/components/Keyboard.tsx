@@ -13,13 +13,14 @@ interface KeyboardProps {
   onGuess: (letter: string) => void;
   disabled: boolean;
   language: Language;
+  letterSize: LetterSize;
+  rowCount: RowCount;
+  onRowCountChange: (count: RowCount) => void;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language }: KeyboardProps) => {
+const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
-  const [rowCount, setRowCount] = useState<RowCount>(3);
-  const [userSetRowCount, setUserSetRowCount] = useState(false); // Track if user manually set rows
-  const [letterSize, setLetterSize] = useState<LetterSize>(1);
+  const [userSetRowCount, setUserSetRowCount] = useState(false);
   const keyboardRef = useRef<HTMLDivElement>(null);
 
   // Auto-adjust rows if keyboard overflows (only if user hasn't manually set it)
@@ -30,7 +31,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
         const isOverflowing = container.scrollWidth > container.clientWidth;
         
         if (isOverflowing && rowCount === 3) {
-          setRowCount(4);
+          onRowCountChange(4);
         }
       }
     };
@@ -45,7 +46,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
   }, [layout, language, rowCount, userSetRowCount]);
 
   const handleRowCountChange = (count: RowCount) => {
-    setRowCount(count);
+    onRowCountChange(count);
     setUserSetRowCount(true);
   };
 
@@ -264,30 +265,6 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language 
 
   return (
     <div className="relative w-full">
-      {/* Vertical zoom slider - right side */}
-      <div className="absolute -right-8 sm:-right-10 top-1/2 -translate-y-1/2 flex flex-col items-center gap-1 z-50">
-        <span className="text-[8px] sm:text-[10px] font-bold text-primary/70 uppercase tracking-wide mb-1">
-          {language === "sr" ? "Зум" : "Zoom"}
-        </span>
-        <div className="h-24 sm:h-32 flex items-center">
-          <input
-            type="range"
-            min="1"
-            max="5"
-            step="1"
-            value={letterSize}
-            onChange={(e) => setLetterSize(parseInt(e.target.value) as LetterSize)}
-            className="h-20 sm:h-28 accent-primary cursor-pointer"
-            style={{
-              writingMode: 'vertical-lr',
-              direction: 'rtl',
-            }}
-          />
-        </div>
-        <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-primary to-primary/80 text-white shadow-md flex items-center justify-center text-[9px] sm:text-[10px] font-bold">
-          {letterSize}x
-        </div>
-      </div>
 
       <motion.div 
         className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full"
