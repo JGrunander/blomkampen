@@ -236,9 +236,10 @@ const HangmanGame = () => {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
       
-      // Throttle: minimum 150ms between changes for smoother control
       const now = Date.now();
-      if (now - lastWheelTimeRef.current < 150) return;
+      // Different throttle speeds: page zoom faster (150ms), rows/letters slower (300ms)
+      const throttleMs = activeIndicator === 'page' ? 150 : 300;
+      if (now - lastWheelTimeRef.current < throttleMs) return;
       lastWheelTimeRef.current = now;
       
       if (activeIndicator === 'page') {
@@ -249,7 +250,7 @@ const HangmanGame = () => {
         const currentVal = keyboardRowCountRef.current;
         const newValue = Math.min(6, Math.max(3, currentVal + delta)) as 3 | 4 | 5 | 6;
         if (newValue !== currentVal) {
-          keyboardRowCountRef.current = newValue; // Update ref immediately
+          keyboardRowCountRef.current = newValue;
           handleKeyboardRowCountChange(newValue);
         }
       } else if (activeIndicator === 'letters') {
@@ -257,7 +258,7 @@ const HangmanGame = () => {
         const currentVal = keyboardLetterSizeRef.current;
         const newValue = Math.min(5, Math.max(1, currentVal + delta)) as 1 | 2 | 3 | 4 | 5;
         if (newValue !== currentVal) {
-          keyboardLetterSizeRef.current = newValue; // Update ref immediately
+          keyboardLetterSizeRef.current = newValue;
           handleKeyboardLetterSizeChange(newValue);
         }
       }
