@@ -69,7 +69,6 @@ const HangmanGame = () => {
       setActiveIndicator(null);
     }, 12000);
   };
-  
   // Hint offer state
   const [showHintOffer, setShowHintOffer] = useState(false);
   const [hintOfferShown, setHintOfferShown] = useState(false);
@@ -223,6 +222,41 @@ const HangmanGame = () => {
     setUserSetRowCount(true); // Mark as user-set to prevent auto-adjustment
   };
 
+  // Refs for current values to use in global wheel handler
+  const keyboardRowCountRef = useRef(keyboardRowCount);
+  const keyboardLetterSizeRef = useRef(keyboardLetterSize);
+  keyboardRowCountRef.current = keyboardRowCount;
+  keyboardLetterSizeRef.current = keyboardLetterSize;
+  
+  // Global wheel event listener for size controls
+  useEffect(() => {
+    if (!activeIndicator) return;
+    
+    const handleWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      
+      if (activeIndicator === 'page') {
+        const delta = e.deltaY > 0 ? -5 : 5;
+        setViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
+      } else if (activeIndicator === 'rows') {
+        const delta = e.deltaY > 0 ? -1 : 1;
+        const newValue = Math.min(6, Math.max(3, keyboardRowCountRef.current + delta));
+        if (newValue !== keyboardRowCountRef.current) {
+          handleKeyboardRowCountChange(newValue);
+        }
+      } else if (activeIndicator === 'letters') {
+        const delta = e.deltaY > 0 ? -1 : 1;
+        const newValue = Math.min(5, Math.max(1, keyboardLetterSizeRef.current + delta));
+        if (newValue !== keyboardLetterSizeRef.current) {
+          handleKeyboardLetterSizeChange(newValue);
+        }
+      }
+    };
+    
+    window.addEventListener('wheel', handleWheel, { passive: false });
+    return () => window.removeEventListener('wheel', handleWheel);
+  }, [activeIndicator]);
+
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
       {/* Main content with scale transform */}
@@ -283,11 +317,6 @@ const HangmanGame = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     className="flex items-center gap-1"
-                    onWheel={(e) => {
-                      e.preventDefault();
-                      const delta = e.deltaY > 0 ? -5 : 5;
-                      setViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
-                    }}
                   >
                     <input
                       type="range"
@@ -310,14 +339,6 @@ const HangmanGame = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     className="flex items-center gap-0.5"
-                    onWheel={(e) => {
-                      e.preventDefault();
-                      const delta = e.deltaY > 0 ? -1 : 1;
-                      const newValue = Math.min(6, Math.max(3, keyboardRowCount + delta));
-                      if (newValue !== keyboardRowCount) {
-                        handleKeyboardRowCountChange(newValue);
-                      }
-                    }}
                   >
                     {[3, 4, 5, 6].map((num) => (
                       <button
@@ -341,14 +362,6 @@ const HangmanGame = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     className="flex items-center gap-1"
-                    onWheel={(e) => {
-                      e.preventDefault();
-                      const delta = e.deltaY > 0 ? -1 : 1;
-                      const newValue = Math.min(5, Math.max(1, keyboardLetterSize + delta));
-                      if (newValue !== keyboardLetterSize) {
-                        handleKeyboardLetterSizeChange(newValue);
-                      }
-                    }}
                   >
                     <input
                       type="range"
