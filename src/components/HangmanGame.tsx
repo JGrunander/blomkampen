@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from "react";
+import { Maximize2, Minimize2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
@@ -55,6 +56,51 @@ const HangmanGame = () => {
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(100);
+  
+  // Fullscreen state
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
+        // Enter fullscreen
+        const elem = document.documentElement;
+        if (elem.requestFullscreen) {
+          await elem.requestFullscreen();
+        } else if ((elem as any).webkitRequestFullscreen) {
+          await (elem as any).webkitRequestFullscreen();
+        } else if ((elem as any).msRequestFullscreen) {
+          await (elem as any).msRequestFullscreen();
+        }
+      } else {
+        // Exit fullscreen
+        if (document.exitFullscreen) {
+          await document.exitFullscreen();
+        } else if ((document as any).webkitExitFullscreen) {
+          await (document as any).webkitExitFullscreen();
+        } else if ((document as any).msExitFullscreen) {
+          await (document as any).msExitFullscreen();
+        }
+      }
+    } catch (err) {
+      console.log('Fullscreen not supported');
+    }
+  }, []);
+  
+  // Listen for fullscreen changes
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setIsFullscreen(!!document.fullscreenElement || !!(document as any).webkitFullscreenElement);
+    };
+    
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+    };
+  }, []);
   
   // Temporary indicator state for size controls
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
@@ -291,6 +337,18 @@ const HangmanGame = () => {
 
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
+      {/* Fullscreen toggle button - fixed top right */}
+      <button
+        onClick={toggleFullscreen}
+        className="fixed top-2 right-2 z-[9999] p-2 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-md border border-border hover:bg-white dark:hover:bg-card transition-all"
+        title={isFullscreen ? "Avsluta helskärm" : "Helskärm"}
+      >
+        {isFullscreen ? (
+          <Minimize2 className="w-5 h-5 text-foreground" />
+        ) : (
+          <Maximize2 className="w-5 h-5 text-foreground" />
+        )}
+      </button>
       {/* Main content with scale transform */}
       <div 
         className="flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4 w-full transition-transform duration-200 ease-out origin-top"
