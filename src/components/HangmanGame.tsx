@@ -244,10 +244,10 @@ const HangmanGame = () => {
           {/* SIDAN - överst */}
           <button
             onClick={() => setControlMode("page")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
               controlMode === "page" 
-                ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-md ring-2 ring-primary/30" 
-                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                ? "bg-gradient-to-br from-primary to-primary/80 shadow-md ring-2 ring-primary/30" 
+                : "bg-muted/60 hover:bg-muted/80"
             }`}
             title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Page zoom" : "Зум странице"}
           >
@@ -256,10 +256,10 @@ const HangmanGame = () => {
           {/* RADER - mitten */}
           <button
             onClick={() => setControlMode("rows")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
               controlMode === "rows" 
-                ? "bg-gradient-to-br from-accent to-accent/80 text-accent-foreground shadow-md ring-2 ring-accent/30" 
-                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                ? "bg-gradient-to-br from-accent to-accent/80 shadow-md ring-2 ring-accent/30" 
+                : "bg-muted/60 hover:bg-muted/80"
             }`}
             title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Број редова"}
           >
@@ -268,10 +268,10 @@ const HangmanGame = () => {
           {/* STORLEK - nederst med mini ABCDE */}
           <button
             onClick={() => setControlMode("letters")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
               controlMode === "letters" 
-                ? "bg-gradient-to-br from-secondary to-secondary/80 text-secondary-foreground shadow-md ring-2 ring-secondary/30" 
-                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+                ? "bg-gradient-to-br from-secondary to-secondary/80 shadow-md ring-2 ring-secondary/30" 
+                : "bg-muted/60 hover:bg-muted/80"
             }`}
             title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
           >
