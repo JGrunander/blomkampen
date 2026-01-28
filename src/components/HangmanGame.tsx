@@ -243,36 +243,39 @@ const HangmanGame = () => {
         <div className="flex flex-col gap-1 mb-1">
           <button
             onClick={() => setControlMode("page")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
               controlMode === "page" 
                 ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-md ring-2 ring-primary/30" 
                 : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
             }`}
-            title={language === "sv" ? "Sidozoom" : language === "en" ? "Page zoom" : "Зум странице"}
+            title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Page zoom" : "Зум странице"}
           >
-            🔍
+            <span className="text-sm leading-none">🔍</span>
+            <span className="text-[7px] sm:text-[8px]">Sida</span>
+          </button>
+          <button
+            onClick={() => setControlMode("rows")}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
+              controlMode === "rows" 
+                ? "bg-gradient-to-br from-accent to-accent/80 text-accent-foreground shadow-md ring-2 ring-accent/30" 
+                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+            }`}
+            title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Број редова"}
+          >
+            <span className="text-[9px] sm:text-[10px] leading-none">ABC</span>
+            <span className="text-[7px] sm:text-[8px]">Rader</span>
           </button>
           <button
             onClick={() => setControlMode("letters")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-[9px] sm:text-[10px] font-bold transition-all flex flex-col items-center justify-center leading-tight ${
               controlMode === "letters" 
-                ? "bg-gradient-to-br from-accent to-accent/80 text-accent-foreground shadow-md ring-2 ring-accent/30" 
+                ? "bg-gradient-to-br from-secondary to-secondary/80 text-secondary-foreground shadow-md ring-2 ring-secondary/30" 
                 : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
             }`}
             title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
           >
-            Aa
-          </button>
-          <button
-            onClick={() => setControlMode("rows")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
-              controlMode === "rows" 
-                ? "bg-gradient-to-br from-secondary to-secondary/80 text-secondary-foreground shadow-md ring-2 ring-secondary/30" 
-                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
-            }`}
-            title={language === "sv" ? "Antal rader" : language === "en" ? "Row count" : "Број редова"}
-          >
-            ≡
+            <span className="text-[9px] sm:text-[10px] leading-none">≡</span>
+            <span className="text-[7px] sm:text-[8px]">Storlek</span>
           </button>
         </div>
         
