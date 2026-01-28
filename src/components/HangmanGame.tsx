@@ -195,24 +195,106 @@ const HangmanGame = () => {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [handleGuess, language]);
+  // Keyboard control states (lifted up from Keyboard component)
+  const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
+  const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
+  
+  // Unified control mode
+  type ControlMode = "page" | "letters" | "rows";
+  const [controlMode, setControlMode] = useState<ControlMode>("page");
+  
+  const getControlValue = () => {
+    if (controlMode === "page") return viewScale;
+    if (controlMode === "letters") return keyboardLetterSize * 20 + 30; // Map 1-5 to 50-130
+    return keyboardRowCount * 25; // Map 3-6 to 75-150
+  };
+  
+  const handleControlChange = (value: number) => {
+    if (controlMode === "page") {
+      setViewScale(value);
+    } else if (controlMode === "letters") {
+      const mapped = Math.round((value - 30) / 20) as 1 | 2 | 3 | 4 | 5;
+      setKeyboardLetterSize(Math.max(1, Math.min(5, mapped)) as 1 | 2 | 3 | 4 | 5);
+    } else {
+      const mapped = Math.round(value / 25) as 3 | 4 | 5 | 6;
+      setKeyboardRowCount(Math.max(3, Math.min(6, mapped)) as 3 | 4 | 5 | 6);
+    }
+  };
+  
+  const getSliderConfig = () => {
+    if (controlMode === "page") return { min: 50, max: 150, step: 5 };
+    if (controlMode === "letters") return { min: 50, max: 130, step: 20 };
+    return { min: 75, max: 150, step: 25 };
+  };
+  
+  const getDisplayValue = () => {
+    if (controlMode === "page") return `${viewScale}%`;
+    if (controlMode === "letters") return `${keyboardLetterSize}x`;
+    return `${keyboardRowCount}`;
+  };
+  
+  const sliderConfig = getSliderConfig();
+
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
-      {/* Vertical slider on the right side */}
+      {/* Unified vertical control on the right side */}
       <div className="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center gap-2 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-2xl p-2 sm:p-3 shadow-card border border-border">
-        <span className="text-[10px] sm:text-xs font-bold text-muted-foreground">🔍</span>
+        {/* Mode selector buttons */}
+        <div className="flex flex-col gap-1 mb-1">
+          <button
+            onClick={() => setControlMode("page")}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
+              controlMode === "page" 
+                ? "bg-gradient-to-br from-primary to-primary/80 text-primary-foreground shadow-md ring-2 ring-primary/30" 
+                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+            }`}
+            title={language === "sv" ? "Sidozoom" : language === "en" ? "Page zoom" : "Зум странице"}
+          >
+            🔍
+          </button>
+          <button
+            onClick={() => setControlMode("letters")}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
+              controlMode === "letters" 
+                ? "bg-gradient-to-br from-accent to-accent/80 text-accent-foreground shadow-md ring-2 ring-accent/30" 
+                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+            }`}
+            title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
+          >
+            Aa
+          </button>
+          <button
+            onClick={() => setControlMode("rows")}
+            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full text-xs font-bold transition-all flex items-center justify-center ${
+              controlMode === "rows" 
+                ? "bg-gradient-to-br from-secondary to-secondary/80 text-secondary-foreground shadow-md ring-2 ring-secondary/30" 
+                : "bg-muted/40 text-muted-foreground hover:bg-muted/60"
+            }`}
+            title={language === "sv" ? "Antal rader" : language === "en" ? "Row count" : "Број редова"}
+          >
+            ≡
+          </button>
+        </div>
+        
+        {/* Slider */}
         <input
           type="range"
-          min="50"
-          max="150"
-          value={viewScale}
-          onChange={(e) => setViewScale(Number(e.target.value))}
-          className="h-32 sm:h-48 w-3 sm:w-4 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
+          min={sliderConfig.min}
+          max={sliderConfig.max}
+          step={sliderConfig.step}
+          value={getControlValue()}
+          onChange={(e) => handleControlChange(Number(e.target.value))}
+          className="h-28 sm:h-40 w-3 sm:w-4 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
           style={{
             writingMode: 'vertical-lr',
             direction: 'rtl',
           }}
         />
-        <span className="text-[10px] sm:text-xs font-bold text-foreground">{viewScale}%</span>
+        
+        {/* Value display */}
+        <span className="text-[10px] sm:text-xs font-bold text-foreground bg-white/80 px-1.5 py-0.5 rounded-full">
+          {getDisplayValue()}
+        </span>
       </div>
 
       {/* Main content with scale transform */}
@@ -367,7 +449,16 @@ const HangmanGame = () => {
             </div>
 
             {/* Keyboard */}
-            <Keyboard guessedLetters={guessedLetters} correctLetters={correctLetters} onGuess={handleGuess} disabled={gameOver} language={language} />
+            <Keyboard 
+              guessedLetters={guessedLetters} 
+              correctLetters={correctLetters} 
+              onGuess={handleGuess} 
+              disabled={gameOver} 
+              language={language}
+              letterSize={keyboardLetterSize}
+              rowCount={keyboardRowCount}
+              onRowCountChange={setKeyboardRowCount}
+            />
           </div>
         </div>
 
