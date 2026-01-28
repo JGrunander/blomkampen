@@ -226,6 +226,7 @@ const HangmanGame = () => {
   const keyboardRowCountRef = useRef(keyboardRowCount);
   const keyboardLetterSizeRef = useRef(keyboardLetterSize);
   const lastWheelTimeRef = useRef(0);
+  const accumulatedDeltaRef = useRef(0);
   keyboardRowCountRef.current = keyboardRowCount;
   keyboardLetterSizeRef.current = keyboardLetterSize;
   
@@ -233,33 +234,43 @@ const HangmanGame = () => {
   useEffect(() => {
     if (!activeIndicator) return;
     
+    // Reset accumulated delta when indicator changes
+    accumulatedDeltaRef.current = 0;
+    
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
       
-      const now = Date.now();
-      // Different throttle speeds: page zoom faster (150ms), rows/letters slower (300ms)
-      const throttleMs = activeIndicator === 'page' ? 150 : 300;
-      if (now - lastWheelTimeRef.current < throttleMs) return;
-      lastWheelTimeRef.current = now;
-      
       if (activeIndicator === 'page') {
+        // Page zoom: use time-based throttle for smooth continuous adjustment
+        const now = Date.now();
+        if (now - lastWheelTimeRef.current < 100) return;
+        lastWheelTimeRef.current = now;
         const delta = e.deltaY > 0 ? -3 : 3;
         setViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
-      } else if (activeIndicator === 'rows') {
-        const delta = e.deltaY > 0 ? -1 : 1;
-        const currentVal = keyboardRowCountRef.current;
-        const newValue = Math.min(6, Math.max(3, currentVal + delta)) as 3 | 4 | 5 | 6;
-        if (newValue !== currentVal) {
-          keyboardRowCountRef.current = newValue;
-          handleKeyboardRowCountChange(newValue);
-        }
-      } else if (activeIndicator === 'letters') {
-        const delta = e.deltaY > 0 ? -1 : 1;
-        const currentVal = keyboardLetterSizeRef.current;
-        const newValue = Math.min(5, Math.max(1, currentVal + delta)) as 1 | 2 | 3 | 4 | 5;
-        if (newValue !== currentVal) {
-          keyboardLetterSizeRef.current = newValue;
-          handleKeyboardLetterSizeChange(newValue);
+      } else {
+        // Rows & Letters: accumulate delta, trigger at threshold for precise 1-step control
+        accumulatedDeltaRef.current += e.deltaY;
+        const threshold = 80; // Pixels needed to trigger one step
+        
+        if (Math.abs(accumulatedDeltaRef.current) >= threshold) {
+          const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
+          accumulatedDeltaRef.current = 0; // Reset after triggering
+          
+          if (activeIndicator === 'rows') {
+            const currentVal = keyboardRowCountRef.current;
+            const newValue = Math.min(6, Math.max(3, currentVal + direction)) as 3 | 4 | 5 | 6;
+            if (newValue !== currentVal) {
+              keyboardRowCountRef.current = newValue;
+              handleKeyboardRowCountChange(newValue);
+            }
+          } else if (activeIndicator === 'letters') {
+            const currentVal = keyboardLetterSizeRef.current;
+            const newValue = Math.min(5, Math.max(1, currentVal + direction)) as 1 | 2 | 3 | 4 | 5;
+            if (newValue !== currentVal) {
+              keyboardLetterSizeRef.current = newValue;
+              handleKeyboardLetterSizeChange(newValue);
+            }
+          }
         }
       }
     };
