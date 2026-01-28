@@ -283,6 +283,11 @@ const HangmanGame = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     className="flex items-center gap-1"
+                    onWheel={(e) => {
+                      e.preventDefault();
+                      const delta = e.deltaY > 0 ? -5 : 5;
+                      setViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
+                    }}
                   >
                     <input
                       type="range"
@@ -305,6 +310,14 @@ const HangmanGame = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     className="flex items-center gap-0.5"
+                    onWheel={(e) => {
+                      e.preventDefault();
+                      const delta = e.deltaY > 0 ? -1 : 1;
+                      const newValue = Math.min(6, Math.max(3, keyboardRowCount + delta));
+                      if (newValue !== keyboardRowCount) {
+                        handleKeyboardRowCountChange(newValue);
+                      }
+                    }}
                   >
                     {[3, 4, 5, 6].map((num) => (
                       <button
@@ -328,6 +341,14 @@ const HangmanGame = () => {
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.8 }}
                     className="flex items-center gap-1"
+                    onWheel={(e) => {
+                      e.preventDefault();
+                      const delta = e.deltaY > 0 ? -1 : 1;
+                      const newValue = Math.min(5, Math.max(1, keyboardLetterSize + delta));
+                      if (newValue !== keyboardLetterSize) {
+                        handleKeyboardLetterSizeChange(newValue);
+                      }
+                    }}
                   >
                     <input
                       type="range"
