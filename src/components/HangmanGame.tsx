@@ -215,17 +215,66 @@ const HangmanGame = () => {
         style={{ transform: `scale(${viewScale / 100})` }}
       >
         {/* Header - compact on all screens */}
-        <motion.div className="text-center mb-1 sm:mb-2 md:mb-3" initial={{
+        <motion.div className="text-center mb-1 sm:mb-2" initial={{
           opacity: 0,
           y: -20
         }} animate={{
           opacity: 1,
           y: 0
         }}>
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-0.5 sm:mb-1">🌸BLOMKAMPEN🌸</h1>
-          <p className="text-muted-foreground text-[10px] sm:text-xs md:text-sm font-semibold text-center italic">
-            Gissa bokstäverna och rädda blomman!
-          </p>
+          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
+          
+          {/* Size control under title */}
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
+            <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground">
+              Ändra storlek
+            </span>
+            <div className="flex items-center gap-1.5 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
+              <button
+                onClick={() => {
+                  setViewScale(100);
+                  handleKeyboardLetterSizeChange(1);
+                  handleKeyboardRowCountChange(3);
+                }}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full font-bold transition-all flex items-center justify-center text-white text-[6px] sm:text-[7px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+                title="Zooma hela sidan"
+              >
+                SIDAN
+              </button>
+              <button
+                onClick={() => {
+                  handleKeyboardRowCountChange(keyboardRowCount === 6 ? 3 : keyboardRowCount + 1);
+                }}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full font-bold transition-all flex items-center justify-center text-white text-[6px] sm:text-[7px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+                title="Antal rader på tangentbordet"
+              >
+                {keyboardRowCount}R
+              </button>
+              <button
+                onClick={() => {
+                  handleKeyboardLetterSizeChange(keyboardLetterSize === 5 ? 1 : keyboardLetterSize + 1);
+                }}
+                className="w-6 h-6 sm:w-7 sm:h-7 rounded-full font-bold transition-all flex items-center justify-center text-white text-[5px] sm:text-[6px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+                title="Bokstavsstorlek"
+              >
+                {keyboardLetterSize}x
+              </button>
+              
+              {/* Page zoom slider */}
+              <input
+                type="range"
+                min={50}
+                max={150}
+                step={10}
+                value={viewScale}
+                onChange={(e) => setViewScale(Number(e.target.value))}
+                className="w-14 sm:w-20 h-1.5 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
+              />
+              <span className="text-[9px] sm:text-[11px] font-bold text-foreground min-w-[28px] text-center">
+                {viewScale}%
+              </span>
+            </div>
+          </div>
         </motion.div>
 
         {/* Action Buttons - smaller on mobile */}
@@ -248,13 +297,6 @@ const HangmanGame = () => {
             onShowHintChange={setShowHint} 
             hintDifficulty={hintDifficulty} 
             onHintDifficultyChange={setHintDifficulty}
-            viewScale={viewScale}
-            onViewScaleChange={setViewScale}
-            keyboardLetterSize={keyboardLetterSize}
-            onKeyboardLetterSizeChange={handleKeyboardLetterSizeChange}
-            keyboardRowCount={keyboardRowCount}
-            onKeyboardRowCountChange={handleKeyboardRowCountChange}
-            language={language}
           />
         </motion.div>
 
