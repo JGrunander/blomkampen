@@ -288,7 +288,7 @@ const HangmanGame = () => {
                       type="range"
                       min={50}
                       max={150}
-                      step={10}
+                      step={1}
                       value={viewScale}
                       onChange={(e) => setViewScale(Number(e.target.value))}
                       className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
