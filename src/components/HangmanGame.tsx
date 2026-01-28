@@ -225,6 +225,7 @@ const HangmanGame = () => {
   // Refs for current values to use in global wheel handler
   const keyboardRowCountRef = useRef(keyboardRowCount);
   const keyboardLetterSizeRef = useRef(keyboardLetterSize);
+  const lastWheelTimeRef = useRef(0);
   keyboardRowCountRef.current = keyboardRowCount;
   keyboardLetterSizeRef.current = keyboardLetterSize;
   
@@ -235,19 +236,28 @@ const HangmanGame = () => {
     const handleWheel = (e: WheelEvent) => {
       e.preventDefault();
       
+      // Throttle: minimum 150ms between changes for smoother control
+      const now = Date.now();
+      if (now - lastWheelTimeRef.current < 150) return;
+      lastWheelTimeRef.current = now;
+      
       if (activeIndicator === 'page') {
-        const delta = e.deltaY > 0 ? -5 : 5;
+        const delta = e.deltaY > 0 ? -3 : 3;
         setViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
       } else if (activeIndicator === 'rows') {
         const delta = e.deltaY > 0 ? -1 : 1;
-        const newValue = Math.min(6, Math.max(3, keyboardRowCountRef.current + delta));
-        if (newValue !== keyboardRowCountRef.current) {
+        const currentVal = keyboardRowCountRef.current;
+        const newValue = Math.min(6, Math.max(3, currentVal + delta)) as 3 | 4 | 5 | 6;
+        if (newValue !== currentVal) {
+          keyboardRowCountRef.current = newValue; // Update ref immediately
           handleKeyboardRowCountChange(newValue);
         }
       } else if (activeIndicator === 'letters') {
         const delta = e.deltaY > 0 ? -1 : 1;
-        const newValue = Math.min(5, Math.max(1, keyboardLetterSizeRef.current + delta));
-        if (newValue !== keyboardLetterSizeRef.current) {
+        const currentVal = keyboardLetterSizeRef.current;
+        const newValue = Math.min(5, Math.max(1, currentVal + delta)) as 1 | 2 | 3 | 4 | 5;
+        if (newValue !== currentVal) {
+          keyboardLetterSizeRef.current = newValue; // Update ref immediately
           handleKeyboardLetterSizeChange(newValue);
         }
       }
