@@ -238,44 +238,44 @@ const HangmanGame = () => {
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
       {/* Unified vertical control on the right side */}
-      <div className="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center gap-2 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-2xl p-2 sm:p-3 shadow-card border border-border">
+      <div className="fixed right-1 sm:right-2 top-1/2 -translate-y-1/2 z-[100] flex flex-col items-center gap-1 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-xl p-1 sm:p-1.5 shadow-card border border-border">
         {/* Mode selector buttons */}
-        <div className="flex flex-col gap-1 mb-1">
+        <div className="flex flex-col gap-0.5">
           {/* SIDAN - överst */}
           <button
             onClick={() => setControlMode("page")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
+            className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
               controlMode === "page" 
-                ? "bg-gradient-to-br from-primary to-primary/80 shadow-md ring-2 ring-primary/30" 
+                ? "bg-gradient-to-br from-primary to-primary/80 shadow-md ring-1 ring-primary/30" 
                 : "bg-muted/60 hover:bg-muted/80"
             }`}
             title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Page zoom" : "Зум странице"}
           >
-            <span className="text-[6px] sm:text-[7px] font-bold">SIDAN</span>
+            <span className="text-[5px] sm:text-[6px] font-bold">SIDAN</span>
           </button>
           {/* RADER - mitten */}
           <button
             onClick={() => setControlMode("rows")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
+            className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
               controlMode === "rows" 
-                ? "bg-gradient-to-br from-accent to-accent/80 shadow-md ring-2 ring-accent/30" 
+                ? "bg-gradient-to-br from-accent to-accent/80 shadow-md ring-1 ring-accent/30" 
                 : "bg-muted/60 hover:bg-muted/80"
             }`}
             title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Број редова"}
           >
-            <span className="text-[6px] sm:text-[7px] font-bold">RADER</span>
+            <span className="text-[5px] sm:text-[6px] font-bold">RADER</span>
           </button>
           {/* STORLEK - nederst med mini ABCDE */}
           <button
             onClick={() => setControlMode("letters")}
-            className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
+            className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold transition-all flex flex-col items-center justify-center leading-tight text-white ${
               controlMode === "letters" 
-                ? "bg-gradient-to-br from-secondary to-secondary/80 shadow-md ring-2 ring-secondary/30" 
+                ? "bg-gradient-to-br from-secondary to-secondary/80 shadow-md ring-1 ring-secondary/30" 
                 : "bg-muted/60 hover:bg-muted/80"
             }`}
             title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
           >
-            <span className="text-[5px] sm:text-[6px] font-bold tracking-tight">ABCDE</span>
+            <span className="text-[4px] sm:text-[5px] font-bold tracking-tight">ABCDE</span>
           </button>
         </div>
         
@@ -287,7 +287,7 @@ const HangmanGame = () => {
           step={sliderConfig.step}
           value={getControlValue()}
           onChange={(e) => handleControlChange(Number(e.target.value))}
-          className="h-28 sm:h-40 w-1.5 sm:w-2 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
+          className="h-24 sm:h-32 w-1 sm:w-1.5 appearance-none cursor-pointer rounded-full bg-gradient-to-b from-primary/30 to-accent/30"
           style={{
             writingMode: 'vertical-lr',
             direction: 'rtl',
@@ -295,7 +295,7 @@ const HangmanGame = () => {
         />
         
         {/* Value display */}
-        <span className="text-[10px] sm:text-xs font-bold text-foreground bg-white/80 px-1.5 py-0.5 rounded-full">
+        <span className="text-[8px] sm:text-[10px] font-bold text-foreground bg-white/80 px-1 py-0.5 rounded-full">
           {getDisplayValue()}
         </span>
       </div>
