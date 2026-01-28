@@ -227,7 +227,7 @@ const HangmanGame = () => {
           {/* Size control under title */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-2">
             <span className="text-[8px] sm:text-[10px] font-bold text-muted-foreground">
-              ÄNDRA
+              ÄNDRA STORLEK:
             </span>
             <div className="flex items-center gap-1 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-full px-1.5 py-0.5 shadow-sm border border-border">
               <button
