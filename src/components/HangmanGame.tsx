@@ -13,6 +13,8 @@ import HintOffer from "./HintOffer";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
+import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
+
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
@@ -53,6 +55,9 @@ const HangmanGame = () => {
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
   const [potType, setPotType] = useState<PotType>("terracotta");
+  
+  // Hint language (separate from game language)
+  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(DEFAULT_LANGUAGE);
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(100);
@@ -500,14 +505,19 @@ const HangmanGame = () => {
           {/* Hint card with optional help offer - centered */}
           <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
+              // Get hint in the selected hint language
+              const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
+              
               const transformed = showHint 
-                ? transformHintData(currentWord.hint, currentWord.category, currentWord.word, hintDifficulty, language, currentWord.vagueHint)
+                ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, hintDifficulty, hintLanguage, translatedHint.vagueHint)
                 : null;
               return (
                 <HintCard 
                   hint={transformed?.hint} 
                   category={transformed?.category} 
                   language={language} 
+                  hintLanguage={hintLanguage}
+                  onHintLanguageChange={setHintLanguage}
                   onNewGame={startNewGame}
                   showHint={showHint}
                 />
