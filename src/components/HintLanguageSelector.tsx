@@ -32,7 +32,7 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
 
   return (
     <div className="flex items-center gap-1.5 flex-shrink-0">
-      <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground whitespace-nowrap">{getHintLabel(hintLanguage)}</span>
+      <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground whitespace-nowrap underline">{getHintLabel(hintLanguage)}</span>
       <Popover modal={true}>
         <PopoverTrigger asChild>
           <Button
