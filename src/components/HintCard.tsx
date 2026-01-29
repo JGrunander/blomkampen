@@ -2,17 +2,32 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
+import HintLanguageSelector from "./HintLanguageSelector";
+import type { HintLanguage } from "@/utils/hintLanguageHelper";
 
 interface HintCardProps {
   hint?: string;
   category?: string;
   language?: "sv" | "en" | "sr";
+  hintLanguage?: HintLanguage;
+  onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   showHint?: boolean;
 }
 
-const HintCard = ({ hint, category, language = "sv", onNewGame, showHint = true }: HintCardProps) => {
+const HintCard = ({ 
+  hint, 
+  category, 
+  language = "sv", 
+  hintLanguage,
+  onHintLanguageChange,
+  onNewGame, 
+  showHint = true 
+}: HintCardProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
+
+  // Use hintLanguage for speech if available, otherwise fall back to language
+  const speechLang = hintLanguage || language;
 
   const speakHint = useCallback(() => {
     if (!hint || !('speechSynthesis' in window)) return;
@@ -29,7 +44,7 @@ const HintCard = ({ hint, category, language = "sv", onNewGame, showHint = true 
     window.speechSynthesis.getVoices();
 
     const utterance = new SpeechSynthesisUtterance(hint);
-    utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
+    utterance.lang = speechLang === "sv" ? "sv-SE" : speechLang === "en" ? "en-US" : "sr-RS";
     
     // Add natural variation to sound less mechanical
     utterance.rate = 0.75 + Math.random() * 0.15; // 0.75-0.90
@@ -48,7 +63,7 @@ const HintCard = ({ hint, category, language = "sv", onNewGame, showHint = true 
     setTimeout(() => {
       window.speechSynthesis.speak(utterance);
     }, 50);
-  }, [hint, language, isSpeaking]);
+  }, [hint, speechLang, isSpeaking]);
 
   const getReadHintLabel = () => {
     if (language === "sv") return "Läs upp ledtråden";
@@ -131,7 +146,16 @@ const HintCard = ({ hint, category, language = "sv", onNewGame, showHint = true 
         </div>
       </div>
       {showHint && hint && (
-        <p className="text-foreground font-medium text-sm sm:text-base leading-snug text-center">{hint}</p>
+        <div className="flex items-center gap-2 justify-center">
+          {/* Hint language selector - integrated with hint text */}
+          {onHintLanguageChange && hintLanguage && (
+            <HintLanguageSelector
+              hintLanguage={hintLanguage}
+              onHintLanguageChange={onHintLanguageChange}
+            />
+          )}
+          <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
+        </div>
       )}
     </motion.div>
   );
