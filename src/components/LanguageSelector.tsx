@@ -22,12 +22,18 @@ const languageOptions: { code: Language; countryCode: string; name: string }[] =
   { code: "sr", countryCode: "RS", name: "Srpski" },
 ];
 
+const getWordLabel = (lang: Language) => {
+  if (lang === "sv") return "Ord på";
+  if (lang === "en") return "Word in";
+  return "Реч на";
+};
+
 const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSelectorProps) => {
   const currentLang = languageOptions.find(l => l.code === language) || languageOptions[0];
 
   return (
     <div className="relative z-50 pointer-events-auto flex items-center gap-2">
-      <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap">Ord på</span>
+      <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap">{getWordLabel(language)}</span>
       <Popover modal={true}>
         <PopoverTrigger asChild>
           <Button
