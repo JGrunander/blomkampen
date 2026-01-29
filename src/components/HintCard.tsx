@@ -86,21 +86,23 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center gap-2 mb-0.5">
-        {showHint && category && (
-          <>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center flex-shrink-0">
-              <motion.div
-                animate={{ rotate: [0, 15, -15, 0] }}
-                transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
-              >
-                <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
-              </motion.div>
-            </div>
-            <span className="text-xs sm:text-sm font-semibold text-info-foreground">{category}</span>
-          </>
-        )}
-        <div className={`flex items-center gap-2 ${showHint && category ? 'ml-auto' : ''}`}>
+      <div className="flex items-center justify-between gap-2 mb-0.5">
+        <div className="flex items-center gap-2 flex-shrink-0">
+          {showHint && category && (
+            <>
+              <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center flex-shrink-0">
+                <motion.div
+                  animate={{ rotate: [0, 15, -15, 0] }}
+                  transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
+                >
+                  <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
+                </motion.div>
+              </div>
+              <span className="text-xs sm:text-sm font-semibold text-info-foreground whitespace-nowrap">{category}</span>
+            </>
+          )}
+        </div>
+        <div className="flex items-center gap-2 flex-shrink-0">
           {/* Speaker button - only show if hints are enabled */}
           {showHint && hint && (
             <motion.div
