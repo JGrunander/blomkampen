@@ -88,7 +88,7 @@ const DifficultySettings = ({
           title="Ändra Svårighetsgrad"
         >
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
-          <span className="text-[9px] sm:text-[10px] font-semibold leading-tight whitespace-nowrap">Svårighetsgrad</span>
+          <span className="text-[9px] sm:text-[10px] font-semibold leading-tight whitespace-nowrap">Ändra Svårighetsgrad</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
