@@ -22,9 +22,9 @@ const languageOptions: { code: HintLanguage; countryCode: string; name: string }
 ];
 
 const getHintLabel = (lang: HintLanguage) => {
-  if (lang === "sv") return "Ledtråd på";
-  if (lang === "en") return "Hint in";
-  return "Наговештај на";
+  if (lang === "sv") return "Ledtråd på:";
+  if (lang === "en") return "Hint in:";
+  return "Наговештај на:";
 };
 
 const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: HintLanguageSelectorProps) => {

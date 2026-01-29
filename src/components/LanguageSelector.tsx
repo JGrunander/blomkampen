@@ -23,9 +23,9 @@ const languageOptions: { code: Language; countryCode: string; name: string }[] =
 ];
 
 const getWordLabel = (lang: Language) => {
-  if (lang === "sv") return "Ord på";
-  if (lang === "en") return "Word in";
-  return "Реч на";
+  if (lang === "sv") return "Ord på:";
+  if (lang === "en") return "Word in:";
+  return "Реч на:";
 };
 
 const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSelectorProps) => {
