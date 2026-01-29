@@ -65,16 +65,18 @@ const HintCard = ({
     }, 50);
   }, [hint, speechLang, isSpeaking]);
 
-  const getReadHintLabel = () => {
-    if (language === "sv") return "Läs upp ledtråden";
-    if (language === "en") return "Read hint aloud";
-    return "Прочитај наговештај";
-  };
+  // Removed - merged into getReadHintTitle below
 
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
     if (language === "en") return "New word";
     return "Нова реч";
+  };
+
+  const getReadHintTitle = () => {
+    if (language === "sv") return "Läs upp ledtråden";
+    if (language === "en") return "Read hint aloud";
+    return "Прочитај наговештај";
   };
 
   return (
@@ -114,7 +116,7 @@ const HintCard = ({
                     ? "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-400 text-white animate-pulse shadow-teal-300/50" 
                     : "bg-gradient-to-br from-teal-400 to-cyan-500 border-teal-300 text-white hover:from-teal-500 hover:to-cyan-600 hover:shadow-xl hover:scale-105 shadow-teal-200/50"
                 }`}
-                title={getReadHintLabel()}
+                title={getReadHintTitle()}
               >
                 {isSpeaking ? (
                   <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
