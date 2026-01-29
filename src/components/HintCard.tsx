@@ -86,7 +86,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center mb-0.5 gap-3 sm:gap-4">
+      <div className="flex items-center mb-0.5 gap-1.5 sm:gap-2">
         {/* Left: Lightbulb */}
         <div className="flex items-center flex-shrink-0">
           {showHint && category && (
@@ -103,7 +103,7 @@ const HintCard = ({
         
         {/* Center: Category emoji + name */}
         {showHint && category && (
-          <div className="flex-1 flex items-center justify-center gap-1.5 px-2">
+          <div className="flex-1 flex items-center justify-center gap-1.5 px-1">
             <span className="text-xs sm:text-sm font-semibold text-info-foreground whitespace-nowrap">{category}</span>
           </div>
         )}
