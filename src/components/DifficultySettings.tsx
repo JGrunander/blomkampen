@@ -85,11 +85,11 @@ const DifficultySettings = ({
           variant="outline" 
           size="sm" 
           className={`rounded-full border-2 btn-bounce h-9 sm:h-11 px-2.5 sm:px-3.5 gap-1.5 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
-          title="Ändra Svårighetsgrad"
+          title="Ändra svårighetsgrad"
         >
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none">
-            <span className="text-[9px] sm:text-[10px] font-semibold whitespace-nowrap">Ändra Svårighetsgrad</span>
+            <span className="text-[9px] sm:text-[10px] font-semibold whitespace-nowrap">Ändra svårighetsgrad</span>
             <span className="text-[7px] sm:text-[8px] text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
           </div>
         </Button>
@@ -104,7 +104,7 @@ const DifficultySettings = ({
         }} className="space-y-5">
           <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-warning" />
-            Ändra Svårighetsgrad
+            Ändra svårighetsgrad
           </h3>
           <p className="text-sm text-muted-foreground -mt-2">
             Välj antal felgissningar (1-12)
