@@ -21,27 +21,35 @@ const languageOptions: { code: HintLanguage; countryCode: string; name: string }
   { code: "sr", countryCode: "RS", name: "Srpski" },
 ];
 
+const getHintLabel = (lang: HintLanguage) => {
+  if (lang === "sv") return "Ledtråd på";
+  if (lang === "en") return "Hint in";
+  return "Наговештај на";
+};
+
 const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: HintLanguageSelectorProps) => {
   const currentLang = languageOptions.find(l => l.code === hintLanguage) || languageOptions[0];
 
   return (
-    <Popover modal={true}>
-      <PopoverTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={disabled}
-          className="h-7 w-7 sm:h-8 sm:w-8 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
-          title="Byt språk på ledtråden"
-        >
-          <ReactCountryFlag
-            countryCode={currentLang.countryCode}
-            svg
-            style={{ width: '1.3em', height: '1.3em' }}
-            className="rounded-sm"
-          />
-        </Button>
-      </PopoverTrigger>
+    <div className="flex items-center gap-1.5 flex-shrink-0">
+      <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground whitespace-nowrap">{getHintLabel(hintLanguage)}</span>
+      <Popover modal={true}>
+        <PopoverTrigger asChild>
+          <Button
+            variant="ghost"
+            size="sm"
+            disabled={disabled}
+            className="h-7 w-7 sm:h-8 sm:w-8 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
+            title="Byt språk på ledtråden"
+          >
+            <ReactCountryFlag
+              countryCode={currentLang.countryCode}
+              svg
+              style={{ width: '1.3em', height: '1.3em' }}
+              className="rounded-sm"
+            />
+          </Button>
+        </PopoverTrigger>
       <PopoverContent
         className="w-40 p-2 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
         align="start"
@@ -77,7 +85,8 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
           </div>
         </motion.div>
       </PopoverContent>
-    </Popover>
+      </Popover>
+    </div>
   );
 };
 
