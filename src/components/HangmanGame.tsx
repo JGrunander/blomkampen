@@ -367,7 +367,7 @@ const HangmanGame = () => {
           opacity: 1,
           y: 0
         }}>
-          <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
           
           {/* Size control under title */}
           <div className="flex items-center justify-center gap-2 sm:gap-3">
