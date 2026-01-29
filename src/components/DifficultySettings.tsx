@@ -90,7 +90,7 @@ const DifficultySettings = ({
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none">
             <span className="text-[9px] sm:text-[10px] font-semibold whitespace-nowrap">Ändra Svårighetsgrad</span>
-            <span className="text-[7px] sm:text-[8px] text-muted-foreground whitespace-nowrap">{currentLabel.emoji} {currentLabel.text}</span>
+            <span className="text-[7px] sm:text-[8px] text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
           </div>
         </Button>
       </PopoverTrigger>
