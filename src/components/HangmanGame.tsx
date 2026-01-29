@@ -370,16 +370,16 @@ const HangmanGame = () => {
           <h1 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
           
           {/* Size control under title */}
-          <div className="flex items-center justify-center gap-1.5 sm:gap-2">
-            <span className="text-[8px] sm:text-[10px] font-bold text-muted-foreground">
+          <div className="flex items-center justify-center gap-2 sm:gap-3">
+            <span className="text-[10px] sm:text-xs font-bold text-muted-foreground">
               Ändra storlek:
             </span>
-            <div className="flex items-center gap-1 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-full px-1.5 py-0.5 shadow-sm border border-border">
+            <div className="flex items-center gap-1.5 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
               <button
                 onClick={() => {
                   showIndicator('page');
                 }}
-                className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+                className="px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center text-white text-[9px] sm:text-[10px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
                 title="Zooma hela sidan"
               >
                 Helsida
@@ -388,7 +388,7 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('rows');
                 }}
-                className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+                className="px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center text-white text-[9px] sm:text-[10px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
                 title="Antal rader på tangentbordet"
               >
                 Rader
@@ -397,7 +397,7 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('letters');
                 }}
-                className="px-2 py-1 sm:px-2.5 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center text-white text-[7px] sm:text-[8px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+                className="px-3 py-1.5 sm:px-3.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center text-white text-[9px] sm:text-[10px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
                 title="Bokstavsstorlek"
               >
                 Bokstäver
