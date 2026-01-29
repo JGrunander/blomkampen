@@ -165,7 +165,7 @@ const HintCard = ({
               onHintLanguageChange={onHintLanguageChange}
             />
           )}
-          <p className="text-foreground font-medium text-xs sm:text-sm leading-snug">{hint}</p>
+          <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
         </div>
       )}
     </motion.div>
