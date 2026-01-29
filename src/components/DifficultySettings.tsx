@@ -84,10 +84,11 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
-          className={`rounded-full border-2 btn-bounce h-9 sm:h-11 w-9 sm:w-11 p-0 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
+          className={`rounded-full border-2 btn-bounce h-9 sm:h-11 px-2.5 sm:px-3.5 gap-1.5 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
           title="Ändra Svårighetsgrad"
         >
-          <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning" />
+          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
+          <span className="text-[9px] sm:text-[10px] font-semibold leading-tight whitespace-nowrap">Svårighetsgrad</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
