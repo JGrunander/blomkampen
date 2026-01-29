@@ -26,22 +26,23 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
   const currentLang = languageOptions.find(l => l.code === language) || languageOptions[0];
 
   return (
-    <div className="relative z-50 pointer-events-auto">
+    <div className="relative z-50 pointer-events-auto flex items-center gap-2">
+      <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap">Ord på</span>
       <Popover modal={true}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
             size="sm"
             disabled={disabled}
-            className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce h-8 sm:h-10 px-2 sm:px-3 gap-1"
+            className="rounded-full border-2 border-primary/30 hover:border-primary hover:bg-primary/10 btn-bounce h-9 sm:h-11 px-2.5 sm:px-3.5 gap-1.5"
           >
             <ReactCountryFlag
               countryCode={currentLang.countryCode}
               svg
-              style={{ width: '1.4em', height: '1.4em' }}
+              style={{ width: '1.8em', height: '1.8em' }}
               className="rounded-sm"
             />
-            <ChevronDown className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-muted-foreground" />
+            <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
           </Button>
         </PopoverTrigger>
         <PopoverContent
