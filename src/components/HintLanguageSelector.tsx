@@ -45,7 +45,7 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
             <ReactCountryFlag
               countryCode={currentLang.countryCode}
               svg
-              style={{ width: '0.7em', height: '0.7em' }}
+              style={{ width: '0.9em', height: '0.9em' }}
               className="rounded-sm"
             />
           </Button>
