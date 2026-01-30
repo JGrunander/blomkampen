@@ -37,16 +37,13 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
           exit={{ opacity: 0, scale: 0.8, y: -10 }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
         >
-          <div className="flex items-center gap-2">
-            <span className="text-[11px] font-bold text-warning-foreground">{text.title}</span>
-            <Button
-              onClick={onAccept}
-              size="sm"
-              className="h-6 px-3 text-[11px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
-            >
-              {text.button}
-            </Button>
-          </div>
+          <Button
+            onClick={onAccept}
+            size="sm"
+            className="h-6 px-3 text-[11px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
+          >
+            {text.button}
+          </Button>
         </motion.div>
       )}
     </AnimatePresence>
