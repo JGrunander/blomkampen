@@ -378,7 +378,7 @@ const HangmanGame = () => {
             <span className="text-[10px] sm:text-xs font-bold text-muted-foreground underline">
               Ändra storlek:
             </span>
-            <div className="flex items-center gap-1.5 bg-white/90 dark:bg-card/90 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
+            <div className="flex items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
               <button
                 onClick={() => {
                   showIndicator('page');
