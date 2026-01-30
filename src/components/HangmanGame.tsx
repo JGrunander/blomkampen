@@ -421,9 +421,10 @@ const HangmanGame = () => {
                 {activeIndicator === 'page' && (
                   <motion.div
                     key="page-slider"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.15 }}
                     className="flex items-center gap-1"
                   >
                     <input
@@ -443,9 +444,10 @@ const HangmanGame = () => {
                 {activeIndicator === 'rows' && (
                   <motion.div
                     key="rows-buttons"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.15 }}
                     className="flex items-center gap-0.5"
                   >
                     {[3, 4, 5, 6].map((num) => (
@@ -466,9 +468,10 @@ const HangmanGame = () => {
                 {activeIndicator === 'letters' && (
                   <motion.div
                     key="letters-slider"
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.15 }}
                     className="flex items-center gap-1"
                   >
                     <input
