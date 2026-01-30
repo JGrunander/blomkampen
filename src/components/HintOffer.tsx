@@ -48,12 +48,12 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
             <div className="w-5 h-5 rounded-full bg-gradient-to-br from-warning to-destructive flex items-center justify-center flex-shrink-0 shadow-sm">
               {getIcon()}
             </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-[8px] font-bold text-warning-foreground leading-none">{text.title}</span>
+            <div className="flex flex-col gap-1">
+              <span className="text-[10px] font-bold text-warning-foreground leading-tight">{text.title}</span>
               <Button
                 onClick={onAccept}
                 size="sm"
-                className="h-5 px-2 text-[9px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
+                className="h-5 px-2 text-[10px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
               >
                 {text.button}
               </Button>
