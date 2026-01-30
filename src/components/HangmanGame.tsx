@@ -356,8 +356,12 @@ const HangmanGame = () => {
       </button>
       {/* Main content with scale transform */}
       <div 
-        className="flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4 w-full transition-transform duration-200 ease-out origin-top"
-        style={{ transform: `scale(${viewScale / 100})` }}
+        className="flex flex-col items-center py-2 sm:py-3 md:py-4 px-2 sm:px-4 w-full origin-top"
+        style={{ 
+          transform: `scale(${viewScale / 100})`,
+          transition: 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
+          willChange: 'transform'
+        }}
       >
         {/* Header - compact on all screens */}
         <motion.div className="text-center mb-1 sm:mb-2" initial={{
