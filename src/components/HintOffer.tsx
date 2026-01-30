@@ -1,5 +1,4 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Lightbulb, Eye, Sparkles } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface HintOfferProps {
@@ -25,39 +24,28 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
       return { title: "Помоћ?", button: "Открij слово" };
     }
   };
-
-  const getIcon = () => {
-    if (type === "showHint") return <Eye className="w-3 h-3 text-warning-foreground" />;
-    if (type === "easyHint") return <Lightbulb className="w-3 h-3 text-warning-foreground" />;
-    return <Sparkles className="w-3 h-3 text-warning-foreground" />;
-  };
-
+  
   const text = getText();
 
   return (
     <AnimatePresence>
       {show && (
         <motion.div
-          className="bg-warning/20 border border-warning/50 rounded-lg py-1 px-2 shadow-sm"
-          initial={{ opacity: 0, scale: 0.8, x: -20 }}
-          animate={{ opacity: 1, scale: 1, x: 0 }}
-          exit={{ opacity: 0, scale: 0.8, x: -20 }}
+          className="bg-warning/30 border border-warning/60 rounded-lg py-1.5 px-3 shadow-sm"
+          initial={{ opacity: 0, scale: 0.8, y: -10 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.8, y: -10 }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
         >
-          <div className="flex items-center gap-1.5">
-            <div className="w-5 h-5 rounded-full bg-gradient-to-br from-warning to-destructive flex items-center justify-center flex-shrink-0 shadow-sm">
-              {getIcon()}
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="text-[10px] font-bold text-warning-foreground leading-tight">{text.title}</span>
-              <Button
-                onClick={onAccept}
-                size="sm"
-                className="h-5 px-2 text-[10px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
-              >
-                {text.button}
-              </Button>
-            </div>
+          <div className="flex items-center gap-2">
+            <span className="text-[11px] font-bold text-warning-foreground">{text.title}</span>
+            <Button
+              onClick={onAccept}
+              size="sm"
+              className="h-6 px-3 text-[11px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
+            >
+              {text.button}
+            </Button>
           </div>
         </motion.div>
       )}
