@@ -379,11 +379,11 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('page');
                 }}
-                className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[9px] sm:text-[10px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+                className="px-1.5 py-1 sm:px-2 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center gap-1 text-white text-[8px] sm:text-[9px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
                 title="Zooma hela sidan"
               >
-                <span className="flex items-center justify-center w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-white/25 backdrop-blur-sm">
-                  <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                  <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
                 Helsida
               </button>
@@ -391,11 +391,11 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('rows');
                 }}
-                className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[9px] sm:text-[10px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+                className="px-1.5 py-1 sm:px-2 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center gap-1 text-white text-[8px] sm:text-[9px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
                 title="Antal rader på tangentbordet"
               >
-                <span className="flex items-center justify-center w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-white/25 backdrop-blur-sm">
-                  <Rows3 className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                  <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
                 Rader
               </button>
@@ -403,11 +403,11 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('letters');
                 }}
-                className="px-2 py-1.5 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[9px] sm:text-[10px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+                className="px-1.5 py-1 sm:px-2 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center gap-1 text-white text-[8px] sm:text-[9px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
                 title="Bokstavsstorlek"
               >
-                <span className="flex items-center justify-center w-5 h-5 sm:w-5.5 sm:h-5.5 rounded-full bg-white/25 backdrop-blur-sm">
-                  <Type className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                  <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
                 Bokstäver
               </button>
