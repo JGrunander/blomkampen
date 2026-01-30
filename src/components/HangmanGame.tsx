@@ -523,14 +523,6 @@ const HangmanGame = () => {
                 />
               );
             })()}
-            
-            {/* Inline hint offer */}
-            <HintOffer
-              show={showHintOffer}
-              type={hintOfferType}
-              language={language}
-              onAccept={handleHintOfferAccept}
-            />
           </div>
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="relative z-10 flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
@@ -565,12 +557,19 @@ const HangmanGame = () => {
             <div className="flex items-center gap-2 sm:gap-4">
               <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
               
-              {/* Wrong guesses counter */}
+              {/* Wrong guesses counter with hint offer above */}
               <motion.div 
-                className="flex flex-col items-center gap-0.5 sm:gap-1 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6" 
+                className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
+                {/* Hint offer above the Fel section */}
+                <HintOffer
+                  show={showHintOffer}
+                  type={hintOfferType}
+                  language={language}
+                  onAccept={handleHintOfferAccept}
+                />
                 <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
                   {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
                 </span>
