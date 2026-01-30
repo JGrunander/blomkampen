@@ -39,13 +39,13 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
             variant="ghost"
             size="sm"
             disabled={disabled}
-            className="h-4 w-4 sm:h-5 sm:w-5 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
+            className="h-5 w-5 sm:h-6 sm:w-6 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
             title="Byt språk på ledtråden"
           >
             <ReactCountryFlag
               countryCode={currentLang.countryCode}
               svg
-              style={{ width: '0.9em', height: '0.9em' }}
+              style={{ width: '1.2em', height: '1.2em' }}
               className="rounded-sm"
             />
           </Button>
