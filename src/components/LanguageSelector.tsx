@@ -45,7 +45,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
             <ReactCountryFlag
               countryCode={currentLang.countryCode}
               svg
-              style={{ width: '1.8em', height: '1.8em' }}
+              style={{ width: '2.1em', height: '2.1em' }}
               className="rounded-sm"
             />
             <ChevronDown className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground" />
