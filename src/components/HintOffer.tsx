@@ -19,9 +19,9 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
       if (language === "en") return { title: "Help?", button: "Easier hint" };
       return { title: "Помоћ?", button: "Лакши наговештај" };
     } else {
-      if (language === "sv") return { title: "Hjälp?", button: "Visa en bokstav" };
-      if (language === "en") return { title: "Help?", button: "Reveal a letter" };
-      return { title: "Помоћ?", button: "Открij слово" };
+      if (language === "sv") return { title: "Hjälp?", button: "Visa en bokstav?" };
+      if (language === "en") return { title: "Help?", button: "Reveal a letter?" };
+      return { title: "Помоћ?", button: "Открij слово?" };
     }
   };
   
