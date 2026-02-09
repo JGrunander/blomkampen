@@ -544,6 +544,13 @@ const HangmanGame = () => {
                 />
               );
             })()}
+            {/* Hint offer to the right of HintCard */}
+            <HintOffer
+              show={showHintOffer}
+              type={hintOfferType}
+              language={language}
+              onAccept={handleHintOfferAccept}
+            />
           </div>
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="relative z-10 flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
@@ -584,13 +591,7 @@ const HangmanGame = () => {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
               >
-                {/* Hint offer above the Fel section */}
-                <HintOffer
-                  show={showHintOffer}
-                  type={hintOfferType}
-                  language={language}
-                  onAccept={handleHintOfferAccept}
-                />
+                {/* Hint offer moved to HintCard row */}
                 <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
                   {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
                 </span>
