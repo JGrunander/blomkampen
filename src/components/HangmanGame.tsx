@@ -14,6 +14,7 @@ import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
+import { useLetterSounds } from "@/hooks/useLetterSounds";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
@@ -47,6 +48,7 @@ const HangmanGame = () => {
   const [currentWord, setCurrentWord] = useState<WordData>(() => getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY));
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
+  const { playCorrectSound, playWrongSound } = useLetterSounds();
 
   // Settings state - applied immediately
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
@@ -135,10 +137,13 @@ const HangmanGame = () => {
   const handleGuess = useCallback((letter: string) => {
     if (gameOver || guessedLetters.has(letter)) return;
     setGuessedLetters(prev => new Set([...prev, letter]));
-    if (!currentWord.word.includes(letter)) {
+    if (currentWord.word.includes(letter)) {
+      playCorrectSound();
+    } else {
+      playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, guessedLetters, currentWord.word]);
+  }, [gameOver, guessedLetters, currentWord.word, playCorrectSound, playWrongSound]);
   const startNewGame = useCallback(() => {
     // Restore original settings if they were changed by help offer
     if (originalShowHint !== null) {
