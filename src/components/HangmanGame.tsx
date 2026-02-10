@@ -701,17 +701,19 @@ const HangmanGame = () => {
             </div>
 
             {/* Keyboard */}
-            <Keyboard 
-              guessedLetters={guessedLetters} 
-              correctLetters={correctLetters} 
-              onGuess={handleGuess} 
-              disabled={gameOver} 
-              language={language}
-              letterSize={keyboardLetterSize}
-              rowCount={keyboardRowCount}
-              onRowCountChange={setKeyboardRowCount}
-              userSetRowCount={userSetRowCount}
-            />
+            <div className="border-2 border-border rounded-2xl p-2 sm:p-3 bg-card/50 shadow-soft">
+              <Keyboard 
+                guessedLetters={guessedLetters} 
+                correctLetters={correctLetters} 
+                onGuess={handleGuess} 
+                disabled={gameOver} 
+                language={language}
+                letterSize={keyboardLetterSize}
+                rowCount={keyboardRowCount}
+                onRowCountChange={setKeyboardRowCount}
+                userSetRowCount={userSetRowCount}
+              />
+            </div>
           </div>
         </div>
 
