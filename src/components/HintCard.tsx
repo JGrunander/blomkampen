@@ -70,14 +70,14 @@ const HintCard = ({
     >
       <div className="flex items-center mb-0.5 w-full">
         {/* Left: Lightbulb */}
-        <div className="flex-shrink-0 w-9 sm:w-10">
+        <div className="flex-shrink-0 w-10 sm:w-12">
           {showHint && category && (
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-info/30 flex items-center justify-center">
               <motion.div
                 animate={{ rotate: [0, 15, -15, 0] }}
                 transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
               >
-                <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
+                <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 text-info-foreground" />
               </motion.div>
             </div>
           )}
@@ -86,7 +86,7 @@ const HintCard = ({
         {/* Center: Category */}
         <div className="flex-1 flex justify-center">
           {showHint && category && (
-            <span className="text-xs sm:text-sm font-semibold text-foreground/80">
+            <span className="text-sm sm:text-base font-semibold text-foreground/80">
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
                 return cat ? `${cat.emoji} ${cat[language]}` : category;
@@ -143,7 +143,7 @@ const HintCard = ({
               onHintLanguageChange={onHintLanguageChange}
             />
           )}
-          <p className="text-foreground font-medium text-sm sm:text-base leading-snug">{hint}</p>
+          <p className="text-foreground font-medium text-base sm:text-lg leading-snug">{hint}</p>
         </div>
       )}
     </motion.div>
