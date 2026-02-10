@@ -261,12 +261,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const getToggleText = () => {
     if (language === "sr") {
       return layout === "alphabetical" 
-        ? <><span>АБВГ</span> <span>➔</span> <span className="px-1.5 py-0.5 border-2 border-foreground/60 rounded">Тастатура</span></>
-        : <><span className="px-1.5 py-0.5 border-2 border-foreground/60 rounded">Тастатура</span> <span>➔</span> <span>АБВГ</span></>;
+        ? <><span>АБВГ</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">Тастатура</span></>
+        : <><span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">Тастатура</span> <span>➔</span> <span>АБВГ</span></>;
     }
     return layout === "alphabetical" 
-      ? <><span>ABCD</span> <span>➔</span> <span className="px-1.5 py-0.5 border-2 border-foreground/60 rounded">Tangentbord</span></>
-      : <><span className="px-1.5 py-0.5 border-2 border-foreground/60 rounded">Tangentbord</span> <span>➔</span> <span>ABCD</span></>;
+      ? <><span>ABCD</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">Tangentbord</span></>
+      : <><span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">Tangentbord</span> <span>➔</span> <span>ABCD</span></>;
   };
 
   let cumulativeIndex = 0;
