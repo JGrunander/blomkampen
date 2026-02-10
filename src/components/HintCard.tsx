@@ -72,12 +72,12 @@ const HintCard = ({
         {/* Left: Lightbulb */}
         <div className="flex-shrink-0 w-10 sm:w-12">
           {showHint && category && (
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-info/30 flex items-center justify-center">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center">
               <motion.div
                 animate={{ rotate: [0, 15, -15, 0] }}
                 transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
               >
-                <Lightbulb className="w-5 h-5 sm:w-6 sm:h-6 text-info-foreground" />
+                <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 text-info-foreground" />
               </motion.div>
             </div>
           )}
