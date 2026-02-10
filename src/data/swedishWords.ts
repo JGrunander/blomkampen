@@ -385,6 +385,35 @@ export const swedishWords: WordData[] = [
   { word: "PÅSKÄGG", hint: "Vi målar och gömmer dem", vagueHint: "Fulla av godis", category: "🎉 Högtider", difficulty: "hard" },
   { word: "TOMTEN", hint: "Röd man som ger presenter", vagueHint: "Ho ho ho!", category: "🎉 Högtider", difficulty: "hard" },
   { word: "ADVENT", hint: "Fyra ljus vi tänder före jul", vagueHint: "Ett ljus i taget", category: "🎉 Högtider", difficulty: "hard" },
+
+  // 🏃 Handlingar (Verb) - EASY (15 words)
+  { word: "SPRINGA", hint: "Röra sig snabbt framåt med benen", vagueHint: "Snabbare än att gå", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "ÄTA", hint: "Stoppa mat i munnen och tugga", vagueHint: "Magen blir glad", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "SOVA", hint: "Vila med stängda ögon på natten", vagueHint: "Zzz...", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "LEKA", hint: "Ha roligt med leksaker eller kompisar", vagueHint: "Barns favorit", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "RITA", hint: "Göra bilder med penna på papper", vagueHint: "Skapar konst", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "SJUNGA", hint: "Göra musik med rösten", vagueHint: "Melodi från munnen", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "DANSA", hint: "Röra kroppen till musik", vagueHint: "Fötterna rör sig", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "HOPPA", hint: "Lyfta sig upp från marken med benen", vagueHint: "Upp i luften!", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "SIMMA", hint: "Röra sig framåt i vatten", vagueHint: "Som en fisk", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "LÄSA", hint: "Titta på bokstäver och förstå ord", vagueHint: "Böcker och texter", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "SKRIVA", hint: "Forma bokstäver med penna", vagueHint: "Ord på papper", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "BAKA", hint: "Göra bröd eller kakor i ugnen", vagueHint: "Doftar gott", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "LAGA", hint: "Göra mat i köket", vagueHint: "Grytor och stekpannor", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "SKRATTA", hint: "Visa glädje med ljud", vagueHint: "Ha ha ha!", category: "🏃 Handlingar", difficulty: "easy" },
+  { word: "DRICKA", hint: "Svälja vätska", vagueHint: "Törstig? Gör detta!", category: "🏃 Handlingar", difficulty: "easy" },
+
+  // 🏃 Handlingar (Verb) - HARD (10 words)
+  { word: "KLÄTTRA", hint: "Ta sig uppåt med händer och fötter", vagueHint: "Uppåt!", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "BYGGA", hint: "Sätta ihop saker till något nytt", vagueHint: "Skapar med händerna", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "MÅLA", hint: "Använda färg och pensel för att skapa bilder", vagueHint: "Konst med färg", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "DRÖMMA", hint: "Se bilder i huvudet när man sover", vagueHint: "Händer på natten", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "TÄNKA", hint: "Använda hjärnan för att fundera", vagueHint: "Inne i huvudet", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "STÄDA", hint: "Göra rent och snyggt", vagueHint: "Bort med smutsen", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "KASTA", hint: "Slänga något genom luften", vagueHint: "Iväg det flyger!", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "GRÄVA", hint: "Göra hål i marken med spade", vagueHint: "Ner i jorden", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "FLYGA", hint: "Röra sig genom luften", vagueHint: "Som en fågel", category: "🏃 Handlingar", difficulty: "hard" },
+  { word: "VISSLA", hint: "Göra ljud genom att blåsa luft mellan läpparna", vagueHint: "En melodi utan ord", category: "🏃 Handlingar", difficulty: "hard" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

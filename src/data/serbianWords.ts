@@ -377,6 +377,35 @@ export const serbianWords: WordData[] = [
   { word: "УСКРШЊЕЈАЈЕ", hint: "Фарбамо их и кријемо", category: "🎉 Празници", difficulty: "hard", vagueHint: "Пуна слаткиша" },
   { word: "ДЕДАМРАЗ", hint: "Црвени човек који доноси поклоне", category: "🎉 Празници", difficulty: "hard", vagueHint: "Хо хо хо!" },
   { word: "АДВЕНТ", hint: "Четири свеће које палимо пре Божића", category: "🎉 Празници", difficulty: "hard", vagueHint: "Једна свећа по једна" },
+
+  // 🏃 Радње (Verb) - EASY (15 words)
+  { word: "ТРЧАТИ", hint: "Брзо се кретати напред ногама", category: "🏃 Радње", difficulty: "easy", vagueHint: "Брже од ходања" },
+  { word: "ЈЕСТИ", hint: "Ставити храну у уста и жвакати", category: "🏃 Радње", difficulty: "easy", vagueHint: "Стомак постаје срећан" },
+  { word: "СПАВАТИ", hint: "Одмарати се затворених очију ноћу", category: "🏃 Радње", difficulty: "easy", vagueHint: "Ззз..." },
+  { word: "ИГРАТИ", hint: "Забављати се играчкама или друговима", category: "🏃 Радње", difficulty: "easy", vagueHint: "Омиљено деци" },
+  { word: "ЦРТАТИ", hint: "Правити слике оловком на папиру", category: "🏃 Радње", difficulty: "easy", vagueHint: "Ствара уметност" },
+  { word: "ПЕВАТИ", hint: "Правити музику гласом", category: "🏃 Радње", difficulty: "easy", vagueHint: "Мелодија из уста" },
+  { word: "ПЛЕСАТИ", hint: "Покретати тело уз музику", category: "🏃 Радње", difficulty: "easy", vagueHint: "Ноге се крећу" },
+  { word: "СКАКАТИ", hint: "Подићи се од земље ногама", category: "🏃 Радње", difficulty: "easy", vagueHint: "Горе у ваздух!" },
+  { word: "ПЛИВАТИ", hint: "Кретати се напред у води", category: "🏃 Радње", difficulty: "easy", vagueHint: "Као риба" },
+  { word: "ЧИТАТИ", hint: "Гледати слова и разумети речи", category: "🏃 Радње", difficulty: "easy", vagueHint: "Књиге и текстови" },
+  { word: "ПИСАТИ", hint: "Правити слова оловком", category: "🏃 Радње", difficulty: "easy", vagueHint: "Речи на папиру" },
+  { word: "ПЕЋИ", hint: "Правити хлеб или колаче у рерни", category: "🏃 Радње", difficulty: "easy", vagueHint: "Лепо мирише" },
+  { word: "КУВАТИ", hint: "Правити храну у кухињи", category: "🏃 Радње", difficulty: "easy", vagueHint: "Лонци и тигањи" },
+  { word: "СМЕЈАТИ", hint: "Показати радост звуком", category: "🏃 Радње", difficulty: "easy", vagueHint: "Ха ха ха!" },
+  { word: "ПИТИ", hint: "Гутати течност", category: "🏃 Радње", difficulty: "easy", vagueHint: "Жедан? Уради ово!" },
+
+  // 🏃 Радње (Verb) - HARD (10 words)
+  { word: "ПЕЊАТИ", hint: "Ићи навише рукама и ногама", category: "🏃 Радње", difficulty: "hard", vagueHint: "Нагоре!" },
+  { word: "ГРАДИТИ", hint: "Склапати ствари у нешто ново", category: "🏃 Радње", difficulty: "hard", vagueHint: "Ствара рукама" },
+  { word: "СЛИКАТИ", hint: "Користити боју и четку за прављење слика", category: "🏃 Радње", difficulty: "hard", vagueHint: "Уметност бојама" },
+  { word: "САЊАТИ", hint: "Видети слике у глави док спаваш", category: "🏃 Радње", difficulty: "hard", vagueHint: "Дешава се ноћу" },
+  { word: "МИСЛИТИ", hint: "Користити мозак да нешто схватиш", category: "🏃 Радње", difficulty: "hard", vagueHint: "Унутар главе" },
+  { word: "ЧИСТИТИ", hint: "Направити ствари чистим и уредним", category: "🏃 Радње", difficulty: "hard", vagueHint: "Нестаје неред" },
+  { word: "БАЦАТИ", hint: "Послати нешто кроз ваздух", category: "🏃 Радње", difficulty: "hard", vagueHint: "Лети далеко!" },
+  { word: "КОПАТИ", hint: "Правити рупу у земљи лопатом", category: "🏃 Радње", difficulty: "hard", vagueHint: "Доле у земљу" },
+  { word: "ЛЕТЕТИ", hint: "Кретати се кроз ваздух", category: "🏃 Радње", difficulty: "hard", vagueHint: "Као птица" },
+  { word: "ЗВИЖДАТИ", hint: "Правити звук дувајући ваздух између усана", category: "🏃 Радње", difficulty: "hard", vagueHint: "Мелодија без речи" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

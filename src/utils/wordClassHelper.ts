@@ -41,6 +41,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Skola": "substantiv",
   "Familj": "substantiv",
   "Högtider": "substantiv",
+  "Handlingar": "verb",
   // English
   "Animals": "substantiv",
   "Colors": "adjektiv",
@@ -51,6 +52,9 @@ const categoryToWordClass: Record<string, WordClass> = {
   "School": "substantiv",
   "Family": "substantiv",
   "Holidays": "substantiv",
+  "Actions": "verb",
+  // Serbian
+  "Радње": "verb",
 };
 
 // All available thematic categories with emoji and translations
@@ -72,6 +76,7 @@ export const thematicCategories: CategoryOption[] = [
   { key: "Skola", emoji: "🏫", sv: "Skola", en: "School", sr: "Школа" },
   { key: "Familj", emoji: "👨‍👩‍👧‍👦", sv: "Familj", en: "Family", sr: "Породица" },
   { key: "Högtider", emoji: "🎉", sv: "Högtider", en: "Holidays", sr: "Празници" },
+  { key: "Handlingar", emoji: "🏃", sv: "Handlingar", en: "Actions", sr: "Радње" },
 ];
 
 export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: string }[] = [

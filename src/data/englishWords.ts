@@ -377,6 +377,35 @@ export const englishWords: WordData[] = [
   { word: "EASTEREGG", hint: "We paint and hide them", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Full of candy" },
   { word: "SANTA", hint: "Red man who gives presents", category: "🎉 Holidays", difficulty: "hard", vagueHint: "Ho ho ho!" },
   { word: "ADVENT", hint: "Four candles we light before Christmas", category: "🎉 Holidays", difficulty: "hard", vagueHint: "One candle at a time" },
+
+  // 🏃 Actions (Verb) - EASY (15 words)
+  { word: "RUN", hint: "Move fast forward with your legs", category: "🏃 Actions", difficulty: "easy", vagueHint: "Faster than walking" },
+  { word: "EAT", hint: "Put food in your mouth and chew", category: "🏃 Actions", difficulty: "easy", vagueHint: "Tummy gets happy" },
+  { word: "SLEEP", hint: "Rest with closed eyes at night", category: "🏃 Actions", difficulty: "easy", vagueHint: "Zzz..." },
+  { word: "PLAY", hint: "Have fun with toys or friends", category: "🏃 Actions", difficulty: "easy", vagueHint: "Children's favorite" },
+  { word: "DRAW", hint: "Make pictures with pencil on paper", category: "🏃 Actions", difficulty: "easy", vagueHint: "Creates art" },
+  { word: "SING", hint: "Make music with your voice", category: "🏃 Actions", difficulty: "easy", vagueHint: "Melody from the mouth" },
+  { word: "DANCE", hint: "Move your body to music", category: "🏃 Actions", difficulty: "easy", vagueHint: "Feet are moving" },
+  { word: "JUMP", hint: "Lift yourself up from the ground with your legs", category: "🏃 Actions", difficulty: "easy", vagueHint: "Up in the air!" },
+  { word: "SWIM", hint: "Move forward in water", category: "🏃 Actions", difficulty: "easy", vagueHint: "Like a fish" },
+  { word: "READ", hint: "Look at letters and understand words", category: "🏃 Actions", difficulty: "easy", vagueHint: "Books and texts" },
+  { word: "WRITE", hint: "Form letters with a pen", category: "🏃 Actions", difficulty: "easy", vagueHint: "Words on paper" },
+  { word: "BAKE", hint: "Make bread or cookies in the oven", category: "🏃 Actions", difficulty: "easy", vagueHint: "Smells great" },
+  { word: "COOK", hint: "Make food in the kitchen", category: "🏃 Actions", difficulty: "easy", vagueHint: "Pots and pans" },
+  { word: "LAUGH", hint: "Show happiness with sound", category: "🏃 Actions", difficulty: "easy", vagueHint: "Ha ha ha!" },
+  { word: "DRINK", hint: "Swallow liquid", category: "🏃 Actions", difficulty: "easy", vagueHint: "Thirsty? Do this!" },
+
+  // 🏃 Actions (Verb) - HARD (10 words)
+  { word: "CLIMB", hint: "Go upward using hands and feet", category: "🏃 Actions", difficulty: "hard", vagueHint: "Going up!" },
+  { word: "BUILD", hint: "Put things together to make something new", category: "🏃 Actions", difficulty: "hard", vagueHint: "Creates with hands" },
+  { word: "PAINT", hint: "Use color and brush to create pictures", category: "🏃 Actions", difficulty: "hard", vagueHint: "Art with color" },
+  { word: "DREAM", hint: "See pictures in your head when sleeping", category: "🏃 Actions", difficulty: "hard", vagueHint: "Happens at night" },
+  { word: "THINK", hint: "Use your brain to figure things out", category: "🏃 Actions", difficulty: "hard", vagueHint: "Inside your head" },
+  { word: "CLEAN", hint: "Make things neat and tidy", category: "🏃 Actions", difficulty: "hard", vagueHint: "Away with the mess" },
+  { word: "THROW", hint: "Send something through the air", category: "🏃 Actions", difficulty: "hard", vagueHint: "Away it goes!" },
+  { word: "DIG", hint: "Make a hole in the ground with a shovel", category: "🏃 Actions", difficulty: "hard", vagueHint: "Down into the earth" },
+  { word: "FLY", hint: "Move through the air", category: "🏃 Actions", difficulty: "hard", vagueHint: "Like a bird" },
+  { word: "WHISTLE", hint: "Make sound by blowing air between your lips", category: "🏃 Actions", difficulty: "hard", vagueHint: "A melody without words" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
