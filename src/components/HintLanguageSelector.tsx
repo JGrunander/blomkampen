@@ -31,21 +31,21 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
   const currentLang = languageOptions.find(l => l.code === hintLanguage) || languageOptions[0];
 
   return (
-    <div className="flex items-center gap-1.5 flex-shrink-0">
-      <span className="text-[10px] sm:text-xs font-semibold text-muted-foreground whitespace-nowrap underline">{getHintLabel(hintLanguage)}</span>
+    <div className="flex items-center gap-2 flex-shrink-0">
+      <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap underline">{getHintLabel(hintLanguage)}</span>
       <Popover modal={true}>
         <PopoverTrigger asChild>
           <Button
             variant="ghost"
             size="sm"
             disabled={disabled}
-            className="h-5 w-5 sm:h-6 sm:w-6 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
+            className="h-6 w-6 sm:h-7 sm:w-7 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
             title="Byt språk på ledtråden"
           >
             <ReactCountryFlag
               countryCode={currentLang.countryCode}
               svg
-              style={{ width: '1.2em', height: '1.2em' }}
+              style={{ width: '1.5em', height: '1.5em' }}
               className="rounded-sm"
             />
           </Button>
