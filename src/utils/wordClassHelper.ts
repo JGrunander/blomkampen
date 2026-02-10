@@ -68,20 +68,20 @@ export interface CategoryOption {
 
 export const thematicCategories: CategoryOption[] = [
   { key: "Djur", emoji: "🐾", sv: "Djur", en: "Animals", sr: "Животиње" },
+  { key: "Familj", emoji: "👨‍👩‍👧‍👦", sv: "Familj", en: "Family", sr: "Породица" },
   { key: "Färger", emoji: "🎨", sv: "Färger", en: "Colors", sr: "Боје" },
+  { key: "Handlingar", emoji: "🏃", sv: "Handlingar", en: "Actions", sr: "Радње" },
+  { key: "Högtider", emoji: "🎉", sv: "Högtider", en: "Holidays", sr: "Празници" },
+  { key: "Kroppen", emoji: "👋", sv: "Kroppen", en: "Body", sr: "Тело" },
   { key: "Mat", emoji: "🍎", sv: "Mat", en: "Food", sr: "Храна" },
   { key: "Natur", emoji: "🌿", sv: "Natur", en: "Nature", sr: "Природа" },
   { key: "Saker", emoji: "🎯", sv: "Saker", en: "Things", sr: "Ствари" },
-  { key: "Kroppen", emoji: "👋", sv: "Kroppen", en: "Body", sr: "Тело" },
   { key: "Skola", emoji: "🏫", sv: "Skola", en: "School", sr: "Школа" },
-  { key: "Familj", emoji: "👨‍👩‍👧‍👦", sv: "Familj", en: "Family", sr: "Породица" },
-  { key: "Högtider", emoji: "🎉", sv: "Högtider", en: "Holidays", sr: "Празници" },
-  { key: "Handlingar", emoji: "🏃", sv: "Handlingar", en: "Actions", sr: "Радње" },
 ];
 
 export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: string }[] = [
-  { key: "substantiv", sv: "Substantiv", en: "Noun", sr: "Именица" },
   { key: "adjektiv", sv: "Adjektiv", en: "Adjective", sr: "Придев" },
+  { key: "substantiv", sv: "Substantiv", en: "Noun", sr: "Именица" },
   { key: "verb", sv: "Verb", en: "Verb", sr: "Глагол" },
 ];
 
