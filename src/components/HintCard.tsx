@@ -1,9 +1,10 @@
 import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Volume2, VolumeX, RotateCcw } from "lucide-react";
+import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
+import { thematicCategories } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   hint?: string;
@@ -68,7 +69,27 @@ const HintCard = ({
       transition={{ delay: 0.3 }}
     >
       <div className="flex items-center mb-0.5 gap-1.5 sm:gap-2 justify-center">
-        {/* Speaker + Nytt ord buttons */}
+        {/* Left: Lightbulb + Category */}
+        {showHint && category && (
+          <div className="flex items-center gap-1.5 flex-shrink-0">
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center">
+              <motion.div
+                animate={{ rotate: [0, 15, -15, 0] }}
+                transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
+              >
+                <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
+              </motion.div>
+            </div>
+            <span className="text-xs sm:text-sm font-semibold text-foreground/80">
+              {(() => {
+                const cat = thematicCategories.find(c => c.key === category);
+                return cat ? `${cat.emoji} ${cat[language]}` : category;
+              })()}
+            </span>
+          </div>
+        )}
+
+        {/* Right: Speaker + Nytt ord buttons */}
         <div className="flex items-center gap-2 flex-shrink-0">
           {showHint && hint && (
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
