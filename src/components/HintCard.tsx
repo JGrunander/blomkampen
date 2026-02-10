@@ -103,7 +103,7 @@ const HintCard = ({
                 variant="outline"
                 size="sm"
                 onClick={speakHint}
-                className={`h-9 w-9 sm:h-10 sm:w-10 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
+                className={`h-10 w-10 sm:h-11 sm:w-11 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
                   isSpeaking 
                     ? "bg-gradient-to-br from-teal-500 to-cyan-600 border-teal-400 text-white animate-pulse shadow-teal-300/50" 
                     : "bg-gradient-to-br from-teal-400 to-cyan-500 border-teal-300 text-white hover:from-teal-500 hover:to-cyan-600 hover:shadow-xl hover:scale-105 shadow-teal-200/50"
@@ -111,9 +111,9 @@ const HintCard = ({
                 title={getReadHintTitle()}
               >
                 {isSpeaking ? (
-                  <VolumeX className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+                  <VolumeX className="w-6 h-6 sm:w-6 sm:h-6" />
                 ) : (
-                  <Volume2 className="w-5 h-5 sm:w-5.5 sm:h-5.5" />
+                  <Volume2 className="w-6 h-6 sm:w-6 sm:h-6" />
                 )}
               </Button>
             </motion.div>
@@ -124,10 +124,10 @@ const HintCard = ({
                 variant="ghost"
                 size="sm"
                 onClick={onNewGame}
-                className="h-9 sm:h-10 px-3 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
+                className="h-10 sm:h-11 px-3.5 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
               >
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <RotateCcw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white" />
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" />
                 </div>
                 <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
               </Button>
