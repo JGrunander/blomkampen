@@ -1,11 +1,11 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { motion } from "framer-motion";
 import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
-import { getWordClass, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
+import { getRandomClassOrCategory, getClassCategoryTitle } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   hint?: string;
@@ -67,6 +67,13 @@ const HintCard = ({
     }, 50);
   }, [hint, speechLang, isSpeaking]);
 
+  // Randomly pick word class or category - stable per hint change
+  const classOrCategory = useMemo(() => {
+    if (!category) return { label: "", description: "", type: "ordklass" as const };
+    return getRandomClassOrCategory(category, language);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [category, hint, language]);
+
   // Removed - merged into getReadHintTitle below
 
   const getNewWordLabel = () => {
@@ -103,19 +110,19 @@ const HintCard = ({
           )}
         </div>
         
-        {/* Center: Category + Word class */}
+        {/* Center: Random word class or category */}
         {showHint && category && (
           <div className="flex-1 flex items-center justify-center gap-1.5 px-1">
-            <span className="text-xs sm:text-sm font-semibold text-info-foreground whitespace-nowrap">{category}</span>
+            <span className="text-[10px] sm:text-xs text-muted-foreground/70 whitespace-nowrap">{getClassCategoryTitle(language)}:</span>
             <TooltipProvider delayDuration={200}>
               <Tooltip>
                 <TooltipTrigger asChild>
                   <span className="text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded-full cursor-help border border-border/50 whitespace-nowrap">
-                    {getWordClassLabel(getWordClass(category), language)}
+                    {classOrCategory.label}
                   </span>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" className="max-w-[220px] text-xs leading-relaxed">
-                  {getWordClassDescription(getWordClass(category), language)}
+                  {classOrCategory.description}
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
