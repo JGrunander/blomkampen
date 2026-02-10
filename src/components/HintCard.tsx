@@ -68,10 +68,10 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center mb-0.5 gap-1.5 sm:gap-2 justify-center">
-        {/* Left: Lightbulb + Category */}
-        {showHint && category && (
-          <div className="flex items-center gap-1.5 flex-shrink-0">
+      <div className="flex items-center mb-0.5 w-full">
+        {/* Left: Lightbulb */}
+        <div className="flex-shrink-0 w-9 sm:w-10">
+          {showHint && category && (
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center">
               <motion.div
                 animate={{ rotate: [0, 15, -15, 0] }}
@@ -80,14 +80,20 @@ const HintCard = ({
                 <Lightbulb className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-info-foreground" />
               </motion.div>
             </div>
+          )}
+        </div>
+
+        {/* Center: Category */}
+        <div className="flex-1 flex justify-center">
+          {showHint && category && (
             <span className="text-xs sm:text-sm font-semibold text-foreground/80">
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
                 return cat ? `${cat.emoji} ${cat[language]}` : category;
               })()}
             </span>
-          </div>
-        )}
+          )}
+        </div>
 
         {/* Right: Speaker + Nytt ord buttons */}
         <div className="flex items-center gap-2 flex-shrink-0">
