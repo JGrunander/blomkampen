@@ -105,76 +105,10 @@ const HintCard = ({
           )}
         </div>
         
-        {/* Center: Filter dropdown */}
-        {showHint && category && onWordFilterChange && (
+        {/* Center: Category display */}
+        {showHint && category && (
           <div className="flex-1 flex items-center justify-center gap-1.5 px-1">
-            <Popover modal={true}>
-              <PopoverTrigger asChild>
-                <button className="flex items-center gap-1 text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 hover:bg-muted/80 px-2 py-0.5 rounded-full cursor-pointer border border-border/50 whitespace-nowrap transition-colors">
-                  <span className="text-muted-foreground/70">{getClassCategoryTitle(language)}:</span>
-                  <span className="font-semibold text-foreground/80">{getFilterLabel(wordFilter, language)}</span>
-                  <ChevronDown className="w-3 h-3 text-muted-foreground/60" />
-                </button>
-              </PopoverTrigger>
-              <PopoverContent
-                className="w-52 p-2 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
-                align="center"
-                side="bottom"
-                sideOffset={4}
-              >
-                <div className="space-y-1.5">
-                  {/* All */}
-                  <Button
-                    size="sm"
-                    variant={wordFilter.type === "all" ? "default" : "ghost"}
-                    onClick={() => onWordFilterChange({ type: "all" })}
-                    className="w-full rounded-lg justify-start text-left h-7 text-xs"
-                  >
-                    ✨ {getAllLabel()}
-                  </Button>
-
-                  {/* Word classes section */}
-                  <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
-                    {getWordClassSectionLabel()}
-                  </p>
-                  {wordClassOptions.map((wc) => {
-                    const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
-                    return (
-                      <Button
-                        key={wc.key}
-                        size="sm"
-                        variant={isFilterActive(filter) ? "default" : "ghost"}
-                        onClick={() => onWordFilterChange(filter)}
-                        className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
-                        title={getWordClassDescription(wc.key, language)}
-                      >
-                        <span>{wc[language]}</span>
-                      </Button>
-                    );
-                  })}
-
-                  {/* Categories section */}
-                  <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
-                    {getCategorySectionLabel()}
-                  </p>
-                  {thematicCategories.map((cat) => {
-                    const filter: WordFilter = { type: "category", categoryKey: cat.key };
-                    return (
-                      <Button
-                        key={cat.key}
-                        size="sm"
-                        variant={isFilterActive(filter) ? "default" : "ghost"}
-                        onClick={() => onWordFilterChange(filter)}
-                        className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
-                      >
-                        <span>{cat.emoji}</span>
-                        <span>{cat[language]}</span>
-                      </Button>
-                    );
-                  })}
-                </div>
-              </PopoverContent>
-            </Popover>
+            <span className="text-xs sm:text-sm font-semibold text-info-foreground whitespace-nowrap">{category}</span>
           </div>
         )}
         
