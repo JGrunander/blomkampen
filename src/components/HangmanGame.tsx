@@ -62,7 +62,7 @@ const HangmanGame = () => {
   const [hintLanguage, setHintLanguage] = useState<HintLanguage>(DEFAULT_LANGUAGE);
   
   // Zoom/scale control for the entire game view
-  const [viewScale, setViewScale] = useState(100);
+  const [viewScale, setViewScale] = useState(90);
   
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false);
