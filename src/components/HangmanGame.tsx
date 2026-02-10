@@ -431,7 +431,7 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('page');
                 }}
-                className="px-1.5 py-1 sm:px-2 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center gap-1 text-white text-[8px] sm:text-[9px] bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
                 title="Zooma hela sidan"
               >
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
@@ -443,7 +443,7 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('rows');
                 }}
-                className="px-1.5 py-1 sm:px-2 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center gap-1 text-white text-[8px] sm:text-[9px] bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
                 title="Antal rader på tangentbordet"
               >
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
@@ -455,7 +455,7 @@ const HangmanGame = () => {
                 onClick={() => {
                   showIndicator('letters');
                 }}
-                className="px-1.5 py-1 sm:px-2 sm:py-1 rounded-full font-bold transition-all flex items-center justify-center gap-1 text-white text-[8px] sm:text-[9px] bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
                 title="Bokstavsstorlek"
               >
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
