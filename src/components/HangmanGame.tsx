@@ -11,6 +11,7 @@ import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import HintOffer from "./HintOffer";
 import TitleFlower from "./TitleFlower";
+import WordFilterDropdown from "./WordFilterDropdown";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
@@ -555,6 +556,11 @@ const HangmanGame = () => {
           delay: 0.2
         }}>
           <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
+          <WordFilterDropdown
+            language={language}
+            wordFilter={wordFilter}
+            onWordFilterChange={handleWordFilterChange}
+          />
           <DifficultySettings 
             difficulty={difficulty} 
             maxWrongGuesses={maxWrongGuesses} 
@@ -589,8 +595,6 @@ const HangmanGame = () => {
                   onHintLanguageChange={setHintLanguage}
                   onNewGame={startNewGame}
                   showHint={showHint}
-                  wordFilter={wordFilter}
-                  onWordFilterChange={handleWordFilterChange}
                 />
               );
             })()}
