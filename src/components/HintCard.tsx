@@ -111,9 +111,9 @@ const HintCard = ({
                 title={getReadHintTitle()}
               >
                 {isSpeaking ? (
-                  <VolumeX className="w-6 h-6 sm:w-6 sm:h-6" />
+                  <VolumeX className="w-6 h-6 sm:w-6 sm:h-6" strokeWidth={3} />
                 ) : (
-                  <Volume2 className="w-6 h-6 sm:w-6 sm:h-6" />
+                  <Volume2 className="w-6 h-6 sm:w-6 sm:h-6" strokeWidth={3} />
                 )}
               </Button>
             </motion.div>
