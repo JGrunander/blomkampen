@@ -387,8 +387,15 @@ export const swedishWords: WordData[] = [
   { word: "ADVENT", hint: "Fyra ljus vi tänder före jul", vagueHint: "Ett ljus i taget", category: "🎉 Högtider", difficulty: "hard" },
 ];
 
-export const getRandomWord = (difficulty: Difficulty): WordData => {
-  const filteredWords = swedishWords.filter(w => w.difficulty === difficulty);
+export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
+  let filteredWords = swedishWords.filter(w => w.difficulty === difficulty);
+  if (categoryFilter) {
+    filteredWords = filteredWords.filter(w => w.category.includes(categoryFilter));
+  }
+  if (filteredWords.length === 0) {
+    // Fallback to all words of that difficulty if filter yields nothing
+    filteredWords = swedishWords.filter(w => w.difficulty === difficulty);
+  }
   if (filteredWords.length === 0) {
     return { word: "TOM", hint: "Ordlistan är tom just nu", category: "⏳ Väntar", difficulty };
   }

@@ -379,8 +379,14 @@ export const englishWords: WordData[] = [
   { word: "ADVENT", hint: "Four candles we light before Christmas", category: "🎉 Holidays", difficulty: "hard", vagueHint: "One candle at a time" },
 ];
 
-export const getRandomEnglishWord = (difficulty: Difficulty): WordData => {
-  const filteredWords = englishWords.filter(w => w.difficulty === difficulty);
+export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
+  let filteredWords = englishWords.filter(w => w.difficulty === difficulty);
+  if (categoryFilter) {
+    filteredWords = filteredWords.filter(w => w.category.includes(categoryFilter));
+  }
+  if (filteredWords.length === 0) {
+    filteredWords = englishWords.filter(w => w.difficulty === difficulty);
+  }
   if (filteredWords.length === 0) {
     return { word: "EMPTY", hint: "Word list is empty right now", category: "⏳ Waiting", difficulty };
   }

@@ -1,11 +1,18 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
-import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
+import { Lightbulb, Volume2, VolumeX, RotateCcw, ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
-import { getRandomClassOrCategory, getClassCategoryTitle } from "@/utils/wordClassHelper";
+import {
+  type WordFilter,
+  getFilterLabel,
+  getClassCategoryTitle,
+  thematicCategories,
+  wordClassOptions,
+  getWordClassDescription,
+} from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   hint?: string;
@@ -15,6 +22,8 @@ interface HintCardProps {
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   showHint?: boolean;
+  wordFilter?: WordFilter;
+  onWordFilterChange?: (filter: WordFilter) => void;
 }
 
 const HintCard = ({ 
@@ -24,57 +33,32 @@ const HintCard = ({
   hintLanguage,
   onHintLanguageChange,
   onNewGame, 
-  showHint = true 
+  showHint = true,
+  wordFilter = { type: "all" },
+  onWordFilterChange,
 }: HintCardProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
 
-  // Use hintLanguage for speech if available, otherwise fall back to language
   const speechLang = hintLanguage || language;
 
   const speakHint = useCallback(() => {
     if (!hint || !('speechSynthesis' in window)) return;
-    
-    // Cancel any ongoing speech
     window.speechSynthesis.cancel();
-    
     if (isSpeaking) {
       setIsSpeaking(false);
       return;
     }
-
-    // Chrome bug workaround: trigger getVoices first
     window.speechSynthesis.getVoices();
-
     const utterance = new SpeechSynthesisUtterance(hint);
     utterance.lang = speechLang === "sv" ? "sv-SE" : speechLang === "en" ? "en-US" : "sr-RS";
-    
-    // Add natural variation to sound less mechanical
-    utterance.rate = 0.75 + Math.random() * 0.15; // 0.75-0.90
-    utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
-    utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
-    
+    utterance.rate = 0.75 + Math.random() * 0.15;
+    utterance.pitch = 1.0 + Math.random() * 0.2;
+    utterance.volume = 0.9 + Math.random() * 0.1;
     utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = (e) => {
-      console.error('Speech synthesis error:', e);
-      setIsSpeaking(false);
-    };
-    
+    utterance.onerror = () => setIsSpeaking(false);
     setIsSpeaking(true);
-    
-    // Small delay to ensure voices are loaded
-    setTimeout(() => {
-      window.speechSynthesis.speak(utterance);
-    }, 50);
+    setTimeout(() => { window.speechSynthesis.speak(utterance); }, 50);
   }, [hint, speechLang, isSpeaking]);
-
-  // Randomly pick word class or category - stable per hint change
-  const classOrCategory = useMemo(() => {
-    if (!category) return { label: "", description: "", type: "ordklass" as const };
-    return getRandomClassOrCategory(category, language);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [category, hint, language]);
-
-  // Removed - merged into getReadHintTitle below
 
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
@@ -86,6 +70,17 @@ const HintCard = ({
     if (language === "sv") return "Läs upp ledtråden";
     if (language === "en") return "Read hint aloud";
     return "Прочитај наговештај";
+  };
+
+  const getAllLabel = () => language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
+  const getWordClassSectionLabel = () => language === "sv" ? "Ordklasser" : language === "en" ? "Word classes" : "Врсте речи";
+  const getCategorySectionLabel = () => language === "sv" ? "Kategorier" : language === "en" ? "Categories" : "Категорије";
+
+  const isFilterActive = (f: WordFilter) => {
+    if (f.type === "all" && wordFilter.type === "all") return true;
+    if (f.type === "wordclass" && wordFilter.type === "wordclass") return f.wordClass === wordFilter.wordClass;
+    if (f.type === "category" && wordFilter.type === "category") return f.categoryKey === wordFilter.categoryKey;
+    return false;
   };
 
   return (
@@ -110,33 +105,83 @@ const HintCard = ({
           )}
         </div>
         
-        {/* Center: Random word class or category */}
-        {showHint && category && (
+        {/* Center: Filter dropdown */}
+        {showHint && category && onWordFilterChange && (
           <div className="flex-1 flex items-center justify-center gap-1.5 px-1">
-            <span className="text-[10px] sm:text-xs text-muted-foreground/70 whitespace-nowrap">{getClassCategoryTitle(language)}:</span>
-            <TooltipProvider delayDuration={200}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <span className="text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded-full cursor-help border border-border/50 whitespace-nowrap">
-                    {classOrCategory.label}
-                  </span>
-                </TooltipTrigger>
-                <TooltipContent side="bottom" className="max-w-[220px] text-xs leading-relaxed">
-                  {classOrCategory.description}
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
+            <Popover modal={true}>
+              <PopoverTrigger asChild>
+                <button className="flex items-center gap-1 text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 hover:bg-muted/80 px-2 py-0.5 rounded-full cursor-pointer border border-border/50 whitespace-nowrap transition-colors">
+                  <span className="text-muted-foreground/70">{getClassCategoryTitle(language)}:</span>
+                  <span className="font-semibold text-foreground/80">{getFilterLabel(wordFilter, language)}</span>
+                  <ChevronDown className="w-3 h-3 text-muted-foreground/60" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                className="w-52 p-2 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
+                align="center"
+                side="bottom"
+                sideOffset={4}
+              >
+                <div className="space-y-1.5">
+                  {/* All */}
+                  <Button
+                    size="sm"
+                    variant={wordFilter.type === "all" ? "default" : "ghost"}
+                    onClick={() => onWordFilterChange({ type: "all" })}
+                    className="w-full rounded-lg justify-start text-left h-7 text-xs"
+                  >
+                    ✨ {getAllLabel()}
+                  </Button>
+
+                  {/* Word classes section */}
+                  <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
+                    {getWordClassSectionLabel()}
+                  </p>
+                  {wordClassOptions.map((wc) => {
+                    const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
+                    return (
+                      <Button
+                        key={wc.key}
+                        size="sm"
+                        variant={isFilterActive(filter) ? "default" : "ghost"}
+                        onClick={() => onWordFilterChange(filter)}
+                        className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
+                        title={getWordClassDescription(wc.key, language)}
+                      >
+                        <span>{wc[language]}</span>
+                      </Button>
+                    );
+                  })}
+
+                  {/* Categories section */}
+                  <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
+                    {getCategorySectionLabel()}
+                  </p>
+                  {thematicCategories.map((cat) => {
+                    const filter: WordFilter = { type: "category", categoryKey: cat.key };
+                    return (
+                      <Button
+                        key={cat.key}
+                        size="sm"
+                        variant={isFilterActive(filter) ? "default" : "ghost"}
+                        onClick={() => onWordFilterChange(filter)}
+                        className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
+                      >
+                        <span>{cat.emoji}</span>
+                        <span>{cat[language]}</span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </PopoverContent>
+            </Popover>
           </div>
         )}
         
         {/* Right: Speaker + Nytt ord buttons */}
         <div className="flex items-center gap-2 flex-shrink-0">
-          {/* Speaker button - only show if hints are enabled */}
           {showHint && hint && (
-            <motion.div
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
               <Button
                 variant="outline"
                 size="sm"
@@ -156,12 +201,8 @@ const HintCard = ({
               </Button>
             </motion.div>
           )}
-          {/* Nytt ord button - always show */}
           {onNewGame && (
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 variant="ghost"
                 size="sm"
@@ -179,7 +220,6 @@ const HintCard = ({
       </div>
       {showHint && hint && (
         <div className="flex items-center gap-2 justify-center">
-          {/* Hint language selector - integrated with hint text */}
           {onHintLanguageChange && hintLanguage && (
             <HintLanguageSelector
               hintLanguage={hintLanguage}

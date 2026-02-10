@@ -15,21 +15,53 @@ import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
+import { type WordFilter, matchesFilter, thematicCategories } from "@/utils/wordClassHelper";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
-const getWord = (language: Language, difficulty: Difficulty, lastWord?: string): WordData => {
+const getCategoryFilterString = (filter: WordFilter, language: Language): string | undefined => {
+  if (filter.type === "all") return undefined;
+  if (filter.type === "category") return filter.categoryKey;
+  // For word class filter, we need to find matching categories
+  // This is handled differently - we filter by matching categories
+  return undefined;
+};
+
+const getWordClassCategories = (filter: WordFilter): string[] | undefined => {
+  if (filter.type !== "wordclass") return undefined;
+  const { wordClass } = filter;
+  // Map word class to category keys
+  if (wordClass === "adjektiv") return ["Färger"];
+  if (wordClass === "substantiv") {
+    return thematicCategories.filter(c => c.key !== "Färger").map(c => c.key);
+  }
+  // Verb - no categories currently have verbs, return empty
+  return [];
+};
+
+const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   let word: WordData;
   let attempts = 0;
   const maxAttempts = 10;
   
+  const categoryFilter = filter ? getCategoryFilterString(filter, language) : undefined;
+  const wordClassCats = filter ? getWordClassCategories(filter) : undefined;
+  
   do {
-    if (language === "sv") word = getRandomWord(difficulty);
-    else if (language === "en") word = getRandomEnglishWord(difficulty);
-    else word = getRandomSerbianWord(difficulty);
+    if (language === "sv") word = getRandomWord(difficulty, categoryFilter);
+    else if (language === "en") word = getRandomEnglishWord(difficulty, categoryFilter);
+    else word = getRandomSerbianWord(difficulty, categoryFilter);
+    
+    // Additional filtering for word class (multiple categories)
+    if (wordClassCats && wordClassCats.length > 0 && !wordClassCats.some(cat => word.category.includes(cat))) {
+      // Try again if word doesn't match word class
+      attempts++;
+      continue;
+    }
+    
     attempts++;
   } while (word.word === lastWord && attempts < maxAttempts);
   
@@ -60,6 +92,9 @@ const HangmanGame = () => {
   
   // Hint language (separate from game language)
   const [hintLanguage, setHintLanguage] = useState<HintLanguage>(DEFAULT_LANGUAGE);
+  
+  // Word filter (category/word class)
+  const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
@@ -155,12 +190,12 @@ const HangmanGame = () => {
       setOriginalHintDifficulty(null);
     }
     
-    setCurrentWord(prev => getWord(language, difficulty, prev.word));
+    setCurrentWord(prev => getWord(language, difficulty, prev.word, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
-  }, [language, difficulty, originalShowHint, originalHintDifficulty]);
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
@@ -219,10 +254,10 @@ const HangmanGame = () => {
     setMaxWrongGuesses(newMax);
     setIsSuperHard(false); // Disable super hard when manually changing
     // Reset the game so the new settings make sense
-    setCurrentWord(getWord(language, difficulty));
+    setCurrentWord(getWord(language, difficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [language, difficulty]);
+  }, [language, difficulty, wordFilter]);
 
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
@@ -230,27 +265,35 @@ const HangmanGame = () => {
     setIsSuperHard(newSuperHard);
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
     setDifficulty("hard"); // Super hard always uses hard words
-    setCurrentWord(getWord(language, "hard"));
+    setCurrentWord(getWord(language, "hard", undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [isSuperHard, language]);
+  }, [isSuperHard, language, wordFilter]);
 
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
     setDifficulty(newDifficulty);
     setIsSuperHard(false); // Disable super hard when changing difficulty
-    setCurrentWord(getWord(language, newDifficulty));
+    setCurrentWord(getWord(language, newDifficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [language]);
+  }, [language, wordFilter]);
 
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     setLanguage(newLanguage);
-    setCurrentWord(getWord(newLanguage, difficulty));
+    setCurrentWord(getWord(newLanguage, difficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [difficulty]);
+  }, [difficulty, wordFilter]);
+
+  // Handle word filter change
+  const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
+    setWordFilter(newFilter);
+    setCurrentWord(getWord(language, difficulty, undefined, newFilter));
+    setGuessedLetters(new Set());
+    setWrongGuesses(0);
+  }, [language, difficulty]);
 
   // Keyboard support
   useEffect(() => {
@@ -541,6 +584,8 @@ const HangmanGame = () => {
                   onHintLanguageChange={setHintLanguage}
                   onNewGame={startNewGame}
                   showHint={showHint}
+                  wordFilter={wordFilter}
+                  onWordFilterChange={handleWordFilterChange}
                 />
               );
             })()}

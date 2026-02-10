@@ -379,8 +379,14 @@ export const serbianWords: WordData[] = [
   { word: "АДВЕНТ", hint: "Четири свеће које палимо пре Божића", category: "🎉 Празници", difficulty: "hard", vagueHint: "Једна свећа по једна" },
 ];
 
-export const getRandomSerbianWord = (difficulty: Difficulty): WordData => {
-  const filteredWords = serbianWords.filter(w => w.difficulty === difficulty);
+export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
+  let filteredWords = serbianWords.filter(w => w.difficulty === difficulty);
+  if (categoryFilter) {
+    filteredWords = filteredWords.filter(w => w.category.includes(categoryFilter));
+  }
+  if (filteredWords.length === 0) {
+    filteredWords = serbianWords.filter(w => w.difficulty === difficulty);
+  }
   if (filteredWords.length === 0) {
     return { word: "ПРАЗНО", hint: "Листа речи је тренутно празна", category: "⏳ Чекање", difficulty };
   }
