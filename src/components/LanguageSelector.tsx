@@ -33,7 +33,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
 
   return (
     <div className="relative z-50 pointer-events-auto flex items-center gap-2">
-      <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap underline">{getWordLabel(language)}</span>
+      <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap underline">{getWordLabel(language)}</span>
       <Popover modal={true}>
         <PopoverTrigger asChild>
           <Button
