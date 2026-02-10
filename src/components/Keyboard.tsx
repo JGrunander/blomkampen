@@ -291,7 +291,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
         {/* Keyboard rows */}
         <div 
           ref={keyboardRef}
-          className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center border-2 border-muted-foreground/30 rounded-xl sm:rounded-2xl p-2 sm:p-3 bg-muted/30 shadow-inner ${
+          className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
             isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
           }`}
         >
