@@ -4,12 +4,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
 import { getRandomEnglishWord } from "@/data/englishWords";
 import { getRandomSerbianWord } from "@/data/serbianWords";
-import FlowerDisplay, { FlowerType, PotType } from "./FlowerDisplay";
+import FlowerDisplay, { FlowerType, PotType, getFlowerColors } from "./FlowerDisplay";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import HintOffer from "./HintOffer";
+import TitleFlower from "./TitleFlower";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
@@ -419,7 +420,11 @@ const HangmanGame = () => {
           opacity: 1,
           y: 0
         }}>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-1 sm:mb-2">🌸BLOMKAMPEN🌸</h1>
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-1 sm:mb-2 flex items-center gap-1 sm:gap-2">
+            <TitleFlower colors={getFlowerColors(flowerType, 6)} />
+            BLOMKAMPEN
+            <TitleFlower colors={getFlowerColors(flowerType, 6)} />
+          </h1>
           
           {/* Size control under title */}
           <div className="flex items-center justify-center gap-2.5 sm:gap-3.5">

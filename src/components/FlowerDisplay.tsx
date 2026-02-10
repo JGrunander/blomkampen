@@ -17,7 +17,7 @@ interface FlowerDisplayProps {
   onPotTypeChange?: (type: PotType) => void;
 }
 
-const getFlowerColors = (type: FlowerType, count: number): string[] => {
+export const getFlowerColors = (type: FlowerType, count: number): string[] => {
   const colorSchemes: Record<FlowerType, string[]> = {
     classic: [
       "hsl(340, 70%, 75%)", "hsl(45, 95%, 65%)", "hsl(280, 60%, 75%)",
