@@ -96,7 +96,7 @@ const HintCard = ({
         </div>
 
         {/* Right: Speaker + Nytt ord buttons */}
-        <div className="flex items-center gap-2 flex-shrink-0">
+        <div className="flex items-center gap-3 flex-shrink-0">
           {showHint && hint && (
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
               <Button
