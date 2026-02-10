@@ -1,11 +1,11 @@
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
-import { getWordClass, getWordClassLabel, getWordClassDescription, getAllWordClasses, getWordClassesTitle, getRandomDisplayLabel } from "@/utils/wordClassHelper";
+import { getWordClass, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   hint?: string;
@@ -27,12 +27,6 @@ const HintCard = ({
   showHint = true 
 }: HintCardProps) => {
   const [isSpeaking, setIsSpeaking] = useState(false);
-
-  // Random label: either word class or category name
-  const displayLabel = useMemo(() => {
-    if (!category) return "";
-    return getRandomDisplayLabel(category, language);
-  }, [category, language]);
 
   // Use hintLanguage for speech if available, otherwise fall back to language
   const speechLang = hintLanguage || language;
@@ -112,27 +106,16 @@ const HintCard = ({
         {/* Center: Category + Word class */}
         {showHint && category && (
           <div className="flex-1 flex items-center justify-center gap-1.5 px-1">
+            <span className="text-xs sm:text-sm font-semibold text-info-foreground whitespace-nowrap">{category}</span>
             <TooltipProvider delayDuration={200}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <span className="text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full cursor-help border border-border/50 whitespace-nowrap">
-                    {displayLabel}
+                  <span className="text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded-full cursor-help border border-border/50 whitespace-nowrap">
+                    {getWordClassLabel(getWordClass(category), language)}
                   </span>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" className="max-w-[260px] text-xs leading-relaxed p-3">
-                  <p className="font-bold text-sm mb-1.5">{getWordClassesTitle(language)}</p>
-                  <ul className="space-y-1.5">
-                    {getAllWordClasses().map((wc) => {
-                      const isActive = wc === getWordClass(category);
-                      return (
-                        <li key={wc} className={isActive ? "font-semibold" : "opacity-70"}>
-                          <span className="font-medium">{getWordClassLabel(wc, language)}</span>
-                          {isActive && " ✓"}
-                          <p className="text-[10px] leading-tight mt-0.5">{getWordClassDescription(wc, language)}</p>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                <TooltipContent side="bottom" className="max-w-[220px] text-xs leading-relaxed">
+                  {getWordClassDescription(getWordClass(category), language)}
                 </TooltipContent>
               </Tooltip>
             </TooltipProvider>
