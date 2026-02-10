@@ -2,8 +2,10 @@ import { useState, useCallback } from "react";
 import { motion } from "framer-motion";
 import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "./ui/tooltip";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
+import { getWordClass, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   hint?: string;
@@ -101,10 +103,22 @@ const HintCard = ({
           )}
         </div>
         
-        {/* Center: Category emoji + name */}
+        {/* Center: Category + Word class */}
         {showHint && category && (
           <div className="flex-1 flex items-center justify-center gap-1.5 px-1">
             <span className="text-xs sm:text-sm font-semibold text-info-foreground whitespace-nowrap">{category}</span>
+            <TooltipProvider delayDuration={200}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <span className="text-[10px] sm:text-xs font-medium text-muted-foreground bg-muted/60 px-1.5 py-0.5 rounded-full cursor-help border border-border/50 whitespace-nowrap">
+                    {getWordClassLabel(getWordClass(category), language)}
+                  </span>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" className="max-w-[220px] text-xs leading-relaxed">
+                  {getWordClassDescription(getWordClass(category), language)}
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
           </div>
         )}
         
