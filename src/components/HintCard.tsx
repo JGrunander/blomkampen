@@ -111,7 +111,7 @@ const HintCard = ({
             <Popover modal={true}>
               <PopoverTrigger asChild>
                 <button className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground/90 bg-muted/70 hover:bg-muted/90 px-3 py-1 sm:py-1.5 rounded-full cursor-pointer border border-border/60 whitespace-nowrap transition-colors shadow-sm">
-                  <span className="text-muted-foreground font-medium">{getClassCategoryTitle(language)}:</span>
+                  <span className="text-muted-foreground font-bold">{getClassCategoryTitle(language)}:</span>
                   <span className="font-bold text-foreground">{getFilterLabel(wordFilter, language)}</span>
                   <ChevronDown className="w-3.5 h-3.5 text-muted-foreground/70" />
                 </button>
