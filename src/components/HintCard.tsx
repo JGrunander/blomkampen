@@ -83,8 +83,8 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Center: Category */}
-        <div className="flex-1 flex justify-center">
+        {/* Center: Category - takes all remaining space and centers content */}
+        <div className="flex-1 flex justify-center min-w-0">
           {showHint && category && (
             <span className="text-sm sm:text-base font-semibold text-foreground/80">
               {(() => {
@@ -96,7 +96,7 @@ const HintCard = ({
         </div>
 
         {/* Right: Speaker + Nytt ord buttons */}
-        <div className="flex items-center gap-2 flex-shrink-0 ml-3 sm:ml-4">
+        <div className="flex items-center gap-2 flex-shrink-0">
           {showHint && hint && (
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
               <Button
