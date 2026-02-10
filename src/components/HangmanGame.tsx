@@ -421,7 +421,7 @@ const HangmanGame = () => {
           opacity: 1,
           y: 0
         }}>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-1 sm:mb-2 flex items-center gap-1 sm:gap-2">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-foreground mb-1 sm:mb-2 flex items-center justify-center gap-1 sm:gap-2">
             <TitleFlower colors={getFlowerColors(flowerType, 6)} />
             BLOMKAMPEN
             <TitleFlower colors={getFlowerColors(flowerType, 6)} />
