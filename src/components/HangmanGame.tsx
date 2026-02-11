@@ -17,7 +17,7 @@ import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
-import { type WordFilter, matchesFilter, thematicCategories } from "@/utils/wordClassHelper";
+import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
@@ -97,6 +97,9 @@ const HangmanGame = () => {
   
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
+  
+  // Word class info overlay
+  const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
@@ -295,7 +298,21 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, difficulty, undefined, newFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    // Show word class info overlay for 2 seconds
+    if (newFilter.type === "wordclass") {
+      setWordClassInfo(newFilter.wordClass);
+    } else {
+      setWordClassInfo(null);
+    }
   }, [language, difficulty]);
+
+  // Auto-dismiss word class info after 2 seconds
+  useEffect(() => {
+    if (wordClassInfo) {
+      const timer = setTimeout(() => setWordClassInfo(null), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [wordClassInfo]);
 
   // Keyboard support
   useEffect(() => {
@@ -717,6 +734,28 @@ const HangmanGame = () => {
 
         {/* Game Status Modal */}
         <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
+
+        {/* Word Class Info Overlay */}
+        <AnimatePresence>
+          {wordClassInfo && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.25 }}
+              className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
+            >
+              <div className="bg-background/95 backdrop-blur-sm border-2 border-primary/40 rounded-2xl shadow-2xl px-6 py-5 max-w-xs text-center pointer-events-auto">
+                <p className="text-lg font-bold text-primary mb-1">
+                  {getWordClassLabel(wordClassInfo, language)}
+                </p>
+                <p className="text-sm text-foreground/80 leading-relaxed">
+                  {getWordClassDescription(wordClassInfo, language)}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </div>
   );
