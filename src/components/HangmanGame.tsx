@@ -425,7 +425,7 @@ const HangmanGame = () => {
             <span className="parklek-title">
               <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
             </span>
-            <span className="-ml-2"><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
+            <span className="-ml-1.5"><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
           </h1>
           
           {/* Size control under title */}
