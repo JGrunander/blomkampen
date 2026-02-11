@@ -54,7 +54,16 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Holidays": "substantiv",
   "Actions": "verb",
   // Serbian
+  "Животиње": "substantiv",
+  "Породица": "substantiv",
+  "Боје": "adjektiv",
   "Радње": "verb",
+  "Празници": "substantiv",
+  "Тело": "substantiv",
+  "Храна": "substantiv",
+  "Природа": "substantiv",
+  "Ствари": "substantiv",
+  "Школа": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
