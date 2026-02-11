@@ -147,7 +147,7 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
 
 /** Get section title */
 export function getClassCategoryTitle(language: "sv" | "en" | "sr"): string {
-  if (language === "sv") return "Ordklass eller Kategori";
-  if (language === "en") return "Word class or Category";
-  return "Врста или Категорија";
+  if (language === "sv") return "Ordklass eller kategori";
+  if (language === "en") return "Word class or category";
+  return "Врста или категорија";
 }
