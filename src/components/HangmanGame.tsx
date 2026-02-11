@@ -32,34 +32,20 @@ const getCategoryFilterString = (filter: WordFilter, language: Language): string
   return undefined;
 };
 
-const getWordClassCategories = (filter: WordFilter): string[] | undefined => {
-  if (filter.type !== "wordclass") return undefined;
-  const { wordClass } = filter;
-  // Map word class to category keys
-  if (wordClass === "adjektiv") return ["Färger"];
-  if (wordClass === "substantiv") {
-    return thematicCategories.filter(c => c.key !== "Färger").map(c => c.key);
-  }
-  // Verb - no categories currently have verbs, return empty
-  return [];
-};
-
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   let word: WordData;
   let attempts = 0;
-  const maxAttempts = 10;
+  const maxAttempts = 50;
   
   const categoryFilter = filter ? getCategoryFilterString(filter, language) : undefined;
-  const wordClassCats = filter ? getWordClassCategories(filter) : undefined;
   
   do {
     if (language === "sv") word = getRandomWord(difficulty, categoryFilter);
     else if (language === "en") word = getRandomEnglishWord(difficulty, categoryFilter);
     else word = getRandomSerbianWord(difficulty, categoryFilter);
     
-    // Additional filtering for word class (multiple categories)
-    if (wordClassCats && wordClassCats.length > 0 && !wordClassCats.some(cat => word.category.includes(cat))) {
-      // Try again if word doesn't match word class
+    // For word class filter, use matchesFilter which handles all languages correctly
+    if (filter && filter.type === "wordclass" && !matchesFilter(word.category, filter)) {
       attempts++;
       continue;
     }
