@@ -420,9 +420,11 @@ const HangmanGame = () => {
           opacity: 1,
           y: 0
         }}>
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-foreground mb-1 sm:mb-2 flex items-center justify-center gap-1 sm:gap-2" style={{ fontFamily: "'Lilita One', cursive" }}>
+          <h1 className="mb-1 sm:mb-2 flex items-center justify-center gap-1 sm:gap-2">
             <TitleFlower colors={getFlowerColors(flowerType, 6)} />
-            BLOMKAMPEN
+            <span className="parklek-title">
+              <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
+            </span>
             <TitleFlower colors={getFlowerColors(flowerType, 6)} />
           </h1>
           
