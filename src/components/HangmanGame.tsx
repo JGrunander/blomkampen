@@ -390,7 +390,7 @@ const HangmanGame = () => {
   }, [activeIndicator]);
 
   return (
-    <div className="min-h-screen flex items-start justify-center relative overflow-hidden">
+    <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
