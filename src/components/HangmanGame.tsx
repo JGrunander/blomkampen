@@ -420,7 +420,7 @@ const HangmanGame = () => {
           opacity: 1,
           y: 0
         }}>
-          <h1 className="mb-1 sm:mb-2 flex items-center justify-center gap-1 sm:gap-2">
+          <h1 className="mb-0 flex items-center justify-center gap-1 sm:gap-2">
             <TitleFlower colors={getFlowerColors(flowerType, 6)} />
             <span className="parklek-title">
               <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
