@@ -35,7 +35,7 @@ const getCategoryFilterString = (filter: WordFilter, language: Language): string
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   let word: WordData;
   let attempts = 0;
-  const maxAttempts = 50;
+  const maxAttempts = 200;
   
   const categoryFilter = filter ? getCategoryFilterString(filter, language) : undefined;
   
@@ -44,14 +44,14 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
     else if (language === "en") word = getRandomEnglishWord(difficulty, categoryFilter);
     else word = getRandomSerbianWord(difficulty, categoryFilter);
     
-    // For word class filter, use matchesFilter which handles all languages correctly
-    if (filter && filter.type === "wordclass" && !matchesFilter(word.category, filter)) {
-      attempts++;
-      continue;
-    }
-    
     attempts++;
-  } while (word.word === lastWord && attempts < maxAttempts);
+    
+    // For word class filter, use matchesFilter which handles all languages correctly
+    const filterMatch = !filter || filter.type !== "wordclass" || matchesFilter(word.category, filter);
+    const isDuplicate = word.word === lastWord;
+    
+    if (filterMatch && !isDuplicate) break;
+  } while (attempts < maxAttempts);
   
   return word;
 };
