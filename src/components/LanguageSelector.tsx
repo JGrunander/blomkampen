@@ -66,7 +66,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
               <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
                 <Languages className="w-4 h-4 text-primary" />
               </div>
-              Språk / Language
+              {language === "sv" ? "Välj språk" : language === "en" ? "Choose language" : "Изабери језик"}
             </h3>
 
             <div className="flex flex-col gap-1">

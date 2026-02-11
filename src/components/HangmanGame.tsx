@@ -395,7 +395,7 @@ const HangmanGame = () => {
       <button
         onClick={toggleFullscreen}
         className="fixed top-1 right-1 z-[9999] p-1.5 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
-        title={isFullscreen ? "Avsluta helskärm" : "Helskärm"}
+        title={isFullscreen ? (language === "sv" ? "Avsluta helskärm" : language === "en" ? "Exit fullscreen" : "Изађи из целог екрана") : (language === "sv" ? "Helskärm" : language === "en" ? "Fullscreen" : "Цео екран")}
       >
         {isFullscreen ? (
           <Minimize2 className="w-4 h-4 text-foreground" />
@@ -431,7 +431,7 @@ const HangmanGame = () => {
           {/* Size control under title */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 -mt-4 sm:-mt-5 scale-90 sm:scale-95">
             <span className="text-xs sm:text-sm font-bold text-muted-foreground underline">
-              Ändra storlek:
+              {language === "sv" ? "Ändra storlek:" : language === "en" ? "Change size:" : "Промени величину:"}
             </span>
             <div className="flex items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
               <button
@@ -439,36 +439,36 @@ const HangmanGame = () => {
                   showIndicator('page');
                 }}
                 className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
-                title="Zooma hela sidan"
+                title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Zoom full page" : "Зумирај целу страницу"}
               >
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
                   <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
-                Helsida
+                {language === "sv" ? "Helsida" : language === "en" ? "Page" : "Страница"}
               </button>
               <button
                 onClick={() => {
                   showIndicator('rows');
                 }}
                 className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
-                title="Antal rader på tangentbordet"
+                title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Редови тастатуре"}
               >
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
                   <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
-                Rader
+                {language === "sv" ? "Rader" : language === "en" ? "Rows" : "Редови"}
               </button>
               <button
                 onClick={() => {
                   showIndicator('letters');
                 }}
                 className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
-                title="Bokstavsstorlek"
+                title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
               >
                 <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
                   <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                 </span>
-                Bokstäver
+                {language === "sv" ? "Bokstäver" : language === "en" ? "Letters" : "Слова"}
               </button>
               
               {/* Dynamic slider/indicator based on active mode */}
@@ -573,6 +573,7 @@ const HangmanGame = () => {
             onShowHintChange={setShowHint} 
             hintDifficulty={hintDifficulty} 
             onHintDifficultyChange={setHintDifficulty}
+            language={language}
           />
         </motion.div>
 
