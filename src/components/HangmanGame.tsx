@@ -421,11 +421,11 @@ const HangmanGame = () => {
           y: 0
         }}>
           <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
-            <TitleFlower colors={getFlowerColors(flowerType, 6)} />
+            <span style={{ marginRight: '-10px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
             <span className="parklek-title">
               <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
             </span>
-            <span style={{ marginLeft: '-7px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
+            <span style={{ marginLeft: '-10px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
           </h1>
           
           {/* Size control under title */}
