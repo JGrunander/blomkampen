@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
@@ -17,6 +18,7 @@ interface WordFilterDropdownProps {
 }
 
 const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFilterDropdownProps) => {
+  const [open, setOpen] = useState(false);
   const getAllLabel = () => language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
   const getWordClassSectionLabel = () => language === "sv" ? "Ordklasser" : language === "en" ? "Word classes" : "Врсте речи";
   const getCategorySectionLabel = () => language === "sv" ? "Kategorier" : language === "en" ? "Categories" : "Категорије";
@@ -28,8 +30,13 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
     return false;
   };
 
+  const handleSelect = (filter: WordFilter) => {
+    onWordFilterChange(filter);
+    setOpen(false);
+  };
+
   return (
-    <Popover modal={true}>
+    <Popover modal={true} open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground/90 bg-muted/70 hover:bg-muted/90 px-3 py-1.5 sm:py-2 rounded-full cursor-pointer border border-border/60 whitespace-nowrap transition-colors shadow-sm">
           <span className="text-muted-foreground font-bold">{getClassCategoryTitle(language)}:</span>
@@ -47,7 +54,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
           <Button
             size="sm"
             variant={wordFilter.type === "all" ? "default" : "ghost"}
-            onClick={() => onWordFilterChange({ type: "all" })}
+            onClick={() => handleSelect({ type: "all" })}
             className="w-full rounded-lg justify-start text-left h-7 text-xs"
           >
             ✨ {getAllLabel()}
@@ -63,7 +70,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 key={wc.key}
                 size="sm"
                 variant={isFilterActive(filter) ? "default" : "ghost"}
-                onClick={() => onWordFilterChange(filter)}
+                onClick={() => handleSelect(filter)}
                 className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
                 title={getWordClassDescription(wc.key, language)}
               >
@@ -82,7 +89,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 key={cat.key}
                 size="sm"
                 variant={isFilterActive(filter) ? "default" : "ghost"}
-                onClick={() => onWordFilterChange(filter)}
+                onClick={() => handleSelect(filter)}
                 className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
               >
                 <span>{cat.emoji}</span>
