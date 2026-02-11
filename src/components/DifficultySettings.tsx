@@ -18,36 +18,22 @@ interface DifficultySettingsProps {
   onShowHintChange: (show: boolean) => void;
   hintDifficulty: HintDifficulty;
   onHintDifficultyChange: (difficulty: HintDifficulty) => void;
+  language?: "sv" | "en" | "sr";
 }
-// Slider går från 1 (supersvårt) till 10 (lätt) felgissningar
-const getLabel = (guesses: number): {
-  emoji: string;
-  text: string;
-} => {
-  if (guesses === 1) return {
-    emoji: "💀",
-    text: "Supersvårt"
+
+const getLabel = (guesses: number, language: "sv" | "en" | "sr"): { emoji: string; text: string } => {
+  const labels = {
+    sv: { superhard: "Supersvårt", veryhard: "Mycket svårt", hard: "Svårt", normal: "Normal", easy: "Lätt", veryeasy: "Mycket lätt" },
+    en: { superhard: "Super hard", veryhard: "Very hard", hard: "Hard", normal: "Normal", easy: "Easy", veryeasy: "Very easy" },
+    sr: { superhard: "Супер тешко", veryhard: "Веома тешко", hard: "Тешко", normal: "Нормално", easy: "Лако", veryeasy: "Веома лако" },
   };
-  if (guesses <= 2) return {
-    emoji: "🔥",
-    text: "Mycket svårt"
-  };
-  if (guesses <= 4) return {
-    emoji: "⭐",
-    text: "Svårt"
-  };
-  if (guesses <= 6) return {
-    emoji: "🌟",
-    text: "Normal"
-  };
-  if (guesses <= 8) return {
-    emoji: "🌈",
-    text: "Lätt"
-  };
-  return {
-    emoji: "✨",
-    text: "Mycket lätt"
-  };
+  const l = labels[language];
+  if (guesses === 1) return { emoji: "💀", text: l.superhard };
+  if (guesses <= 2) return { emoji: "🔥", text: l.veryhard };
+  if (guesses <= 4) return { emoji: "⭐", text: l.hard };
+  if (guesses <= 6) return { emoji: "🌟", text: l.normal };
+  if (guesses <= 8) return { emoji: "🌈", text: l.easy };
+  return { emoji: "✨", text: l.veryeasy };
 };
 
 const DifficultySettings = ({
@@ -60,19 +46,71 @@ const DifficultySettings = ({
   showHint,
   onShowHintChange,
   hintDifficulty,
-  onHintDifficultyChange
+  onHintDifficultyChange,
+  language = "sv",
 }: DifficultySettingsProps) => {
-  const currentLabel = getLabel(maxWrongGuesses);
+  const currentLabel = getLabel(maxWrongGuesses, language);
 
-  // Visa faktisk ordsvårighet baserat på difficulty prop
-  const actualWordLevel = difficulty === "hard" ? "Svåra ord" : "Enkla ord";
+  const t = {
+    sv: {
+      changeDifficulty: "Ändra svårighetsgrad:",
+      easyWords: "Enkla ord",
+      hardWords: "Svåra ord",
+      title: "Ändra svårighetsgrad",
+      chooseWrong: "Välj antal felgissningar (1-12)",
+      superhard: "Supersvårt",
+      easy: "Lätt",
+      wrongAllowed: "felgissningar tillåtna",
+      showHint: "Visa ledtråd",
+      hintDifficulty: "Ledtrådssvårighet",
+      clear: "Tydliga",
+      vague: "Vaga",
+      hintEasyDesc: "Detaljerade ledtrådar och kategorier",
+      hintHardDesc: "Vaga ledtrådar och allmänna kategorier",
+      wordDifficulty: "Anpassa ordsvårighet",
+    },
+    en: {
+      changeDifficulty: "Change difficulty:",
+      easyWords: "Easy words",
+      hardWords: "Hard words",
+      title: "Change difficulty",
+      chooseWrong: "Choose number of wrong guesses (1-12)",
+      superhard: "Super hard",
+      easy: "Easy",
+      wrongAllowed: "wrong guesses allowed",
+      showHint: "Show hint",
+      hintDifficulty: "Hint difficulty",
+      clear: "Clear",
+      vague: "Vague",
+      hintEasyDesc: "Detailed hints and categories",
+      hintHardDesc: "Vague hints and general categories",
+      wordDifficulty: "Adjust word difficulty",
+    },
+    sr: {
+      changeDifficulty: "Промени тежину:",
+      easyWords: "Лаке речи",
+      hardWords: "Тешке речи",
+      title: "Промени тежину",
+      chooseWrong: "Изабери број грешака (1-12)",
+      superhard: "Супер тешко",
+      easy: "Лако",
+      wrongAllowed: "дозвољених грешака",
+      showHint: "Прикажи наговештај",
+      hintDifficulty: "Тежина наговештаја",
+      clear: "Јасни",
+      vague: "Нејасни",
+      hintEasyDesc: "Детаљни наговештаји и категорије",
+      hintHardDesc: "Нејасни наговештаји и опште категорије",
+      wordDifficulty: "Подеси тежину речи",
+    },
+  }[language];
+
+  const actualWordLevel = difficulty === "hard" ? t.hardWords : t.easyWords;
   const wordEmoji = difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
     const newGuesses = value[0];
     onMaxWrongGuessesChange(newGuesses);
-
-    // Stäng av superhard-läge om det var på
     if (isSuperHard) {
       onSuperHardToggle();
     }
@@ -85,92 +123,75 @@ const DifficultySettings = ({
           variant="outline" 
           size="sm" 
           className={`rounded-full border-2 btn-bounce h-9 sm:h-11 px-2.5 sm:px-3.5 gap-1.5 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
-          title="Ändra svårighetsgrad"
+          title={t.changeDifficulty}
         >
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none gap-1">
-            <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">Ändra svårighetsgrad:</span>
+            <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
             <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
           </div>
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
-        <motion.div initial={{
-          opacity: 0,
-          y: -10
-        }} animate={{
-          opacity: 1,
-          y: 0
-        }} className="space-y-5">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
           <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-warning" />
-            Ändra svårighetsgrad
+            {t.title}
           </h3>
           <p className="text-sm text-muted-foreground -mt-2">
-            Välj antal felgissningar (1-12)
+            {t.chooseWrong}
           </p>
 
-          {/* Difficulty Slider */}
           <div className="space-y-4">
             <div className="flex justify-between text-xs text-muted-foreground px-1">
-              <span>💀 Supersvårt (1)</span>
-              <span>✨ Lätt (12)</span>
+              <span>💀 {t.superhard} (1)</span>
+              <span>✨ {t.easy} (12)</span>
             </div>
             
             <Slider value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
             
-            {/* Current level display */}
-            <motion.div key={maxWrongGuesses} initial={{
-              opacity: 0,
-              y: 5
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} className={`text-center p-3 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
+            <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-3 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
               <span className="text-2xl">{currentLabel.emoji}</span>
               <p className="font-bold text-foreground">{currentLabel.text}</p>
-              <p className="text-sm text-muted-foreground">{maxWrongGuesses} felgissningar tillåtna</p>
+              <p className="text-sm text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
             </motion.div>
           </div>
 
-          {/* Hint toggle */}
           <div className="pt-3 border-t border-border space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {showHint ? <Lightbulb className="w-4 h-4 text-info" /> : <LightbulbOff className="w-4 h-4 text-muted-foreground" />}
-                <span className="text-sm font-medium text-foreground">Visa ledtråd</span>
+                <span className="text-sm font-medium text-foreground">{t.showHint}</span>
               </div>
               <Switch checked={showHint} onCheckedChange={onShowHintChange} />
             </div>
             
-            {/* Hint difficulty selector - only show when hints are enabled */}
             {showHint && <div className="space-y-2">
-                <p className="text-xs text-muted-foreground">Ledtrådssvårighet</p>
+                <p className="text-xs text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
                   <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className="flex-1 rounded-xl text-xs h-8">
                     <Zap className="w-3 h-3 mr-1" />
-                    Tydliga
+                    {t.clear}
                   </Button>
                   <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className="flex-1 rounded-xl text-xs h-8">
                     <Brain className="w-3 h-3 mr-1" />
-                    Vaga
+                    {t.vague}
                   </Button>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  {hintDifficulty === "easy" ? "Detaljerade ledtrådar och kategorier" : "Vaga ledtrådar och allmänna kategorier"}
+                  {hintDifficulty === "easy" ? t.hintEasyDesc : t.hintHardDesc}
                 </p>
               </div>}
           </div>
 
-          {/* Word difficulty section - only show if not superhard */}
           {!isSuperHard && <div className="pt-3 border-t border-border space-y-2">
-              <p className="text-sm font-medium text-foreground">Anpassa ordsvårighet</p>
+              <p className="text-sm font-medium text-foreground">{t.wordDifficulty}</p>
               <div className="flex gap-2">
                 <Button size="sm" variant={difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl">
-                  🌟 Enkla ord
+                  🌟 {t.easyWords}
                 </Button>
                 <Button size="sm" variant={difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl">
-                  🔥 Svåra ord
+                  🔥 {t.hardWords}
                 </Button>
               </div>
             </div>}

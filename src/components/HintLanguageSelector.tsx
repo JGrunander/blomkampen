@@ -40,7 +40,7 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
             size="sm"
             disabled={disabled}
             className="h-6 w-6 sm:h-7 sm:w-7 p-0 rounded-full hover:bg-info/30 transition-all flex-shrink-0"
-            title="Byt språk på ledtråden"
+            title={hintLanguage === "sv" ? "Byt språk på ledtråden" : hintLanguage === "en" ? "Change hint language" : "Промени језик наговештаја"}
           >
             <ReactCountryFlag
               countryCode={currentLang.countryCode}
@@ -62,7 +62,7 @@ const HintLanguageSelector = ({ hintLanguage, onHintLanguageChange, disabled }: 
           className="space-y-1"
         >
           <p className="text-[10px] font-semibold text-muted-foreground px-1 pb-1">
-            Ledtrådsspråk
+            {hintLanguage === "sv" ? "Ledtrådsspråk" : hintLanguage === "en" ? "Hint language" : "Језик наговештаја"}
           </p>
           <div className="flex flex-col gap-0.5">
             {languageOptions.map((lang) => (
