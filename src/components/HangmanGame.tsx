@@ -1,9 +1,9 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Maximize2, Minimize2, ZoomIn, Rows3, Type } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { getRandomWord, WordData, Difficulty } from "@/data/swedishWords";
-import { getRandomEnglishWord } from "@/data/englishWords";
-import { getRandomSerbianWord } from "@/data/serbianWords";
+import { getRandomWord, WordData, Difficulty, swedishWords } from "@/data/swedishWords";
+import { getRandomEnglishWord, englishWords } from "@/data/englishWords";
+import { getRandomSerbianWord, serbianWords } from "@/data/serbianWords";
 import FlowerDisplay, { FlowerType, PotType, getFlowerColors } from "./FlowerDisplay";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
@@ -24,36 +24,32 @@ const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
-const getCategoryFilterString = (filter: WordFilter, language: Language): string | undefined => {
-  if (filter.type === "all") return undefined;
-  if (filter.type === "category") return filter.categoryKey;
-  // For word class filter, we need to find matching categories
-  // This is handled differently - we filter by matching categories
-  return undefined;
-};
-
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
-  let word: WordData;
-  let attempts = 0;
-  const maxAttempts = 200;
+  // Get the full word list for the language
+  const allWords = language === "sv" ? swedishWords : language === "en" ? englishWords : serbianWords;
   
-  const categoryFilter = filter ? getCategoryFilterString(filter, language) : undefined;
+  // Filter by difficulty
+  let filtered = allWords.filter(w => w.difficulty === difficulty);
   
-  do {
-    if (language === "sv") word = getRandomWord(difficulty, categoryFilter);
-    else if (language === "en") word = getRandomEnglishWord(difficulty, categoryFilter);
-    else word = getRandomSerbianWord(difficulty, categoryFilter);
-    
-    attempts++;
-    
-    // For word class filter, use matchesFilter which handles all languages correctly
-    const filterMatch = !filter || filter.type !== "wordclass" || matchesFilter(word.category, filter);
-    const isDuplicate = word.word === lastWord;
-    
-    if (filterMatch && !isDuplicate) break;
-  } while (attempts < maxAttempts);
+  // Apply category or word class filter
+  if (filter && filter.type === "category") {
+    const catFiltered = filtered.filter(w => w.category.includes(filter.categoryKey));
+    if (catFiltered.length > 0) filtered = catFiltered;
+  } else if (filter && filter.type === "wordclass") {
+    const wcFiltered = filtered.filter(w => matchesFilter(w.category, filter));
+    if (wcFiltered.length > 0) filtered = wcFiltered;
+  }
   
-  return word;
+  // Avoid same word as last
+  if (filtered.length > 1) {
+    filtered = filtered.filter(w => w.word !== lastWord);
+  }
+  
+  if (filtered.length === 0) {
+    return { word: "TOM", hint: "Ordlistan är tom just nu", category: "⏳ Väntar", difficulty };
+  }
+  
+  return filtered[Math.floor(Math.random() * filtered.length)];
 };
 
 const getValidLetters = (language: Language): string => {
