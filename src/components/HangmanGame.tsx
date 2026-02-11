@@ -394,7 +394,7 @@ const HangmanGame = () => {
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
-        className="fixed top-2 right-2 z-[9999] p-1.5 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
+        className="fixed top-1 right-1 z-[9999] p-1.5 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
         title={isFullscreen ? "Avsluta helskärm" : "Helskärm"}
       >
         {isFullscreen ? (
