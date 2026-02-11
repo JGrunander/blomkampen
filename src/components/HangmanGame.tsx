@@ -309,7 +309,7 @@ const HangmanGame = () => {
   // Auto-dismiss word class info after 2 seconds
   useEffect(() => {
     if (wordClassInfo) {
-      const timer = setTimeout(() => setWordClassInfo(null), 2000);
+      const timer = setTimeout(() => setWordClassInfo(null), 8000);
       return () => clearTimeout(timer);
     }
   }, [wordClassInfo]);
@@ -745,11 +745,18 @@ const HangmanGame = () => {
               transition={{ duration: 0.25 }}
               className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
             >
-              <div className="bg-background/95 backdrop-blur-sm border-2 border-primary/40 rounded-2xl shadow-2xl px-6 py-5 max-w-xs text-center pointer-events-auto">
-                <p className="text-lg font-bold text-primary mb-1">
+              <div className="relative bg-background/95 backdrop-blur-md border-2 border-primary/40 rounded-2xl shadow-2xl px-8 py-7 max-w-sm w-[90vw] text-center pointer-events-auto">
+                <button
+                  onClick={() => setWordClassInfo(null)}
+                  className="absolute top-2 right-2 text-muted-foreground hover:text-foreground transition-colors p-1 rounded-full hover:bg-muted/50"
+                  aria-label="Stäng"
+                >
+                  ✕
+                </button>
+                <p className="text-2xl font-bold text-primary mb-2">
                   {getWordClassLabel(wordClassInfo, language)}
                 </p>
-                <p className="text-sm text-foreground/80 leading-relaxed">
+                <p className="text-base text-foreground/90 leading-relaxed">
                   {getWordClassDescription(wordClassInfo, language)}
                 </p>
               </div>
