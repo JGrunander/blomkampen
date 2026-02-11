@@ -6,15 +6,15 @@ interface TitleFlowerProps {
 
 const TitleFlower = ({ colors }: TitleFlowerProps) => {
   const petalCount = Math.min(colors.length, 6);
-  const size = 48;
+  const size = 58;
   const center = size / 2;
   const petalR = 9;
   const dist = 12;
 
   return (
     <motion.svg
-      width={48}
-      height={48}
+      width={58}
+      height={58}
       viewBox={`0 0 ${size} ${size}`}
       className="inline-block"
       animate={{ rotate: [0, 10, -10, 0] }}
