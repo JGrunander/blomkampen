@@ -89,6 +89,8 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Океанија": "substantiv",
   // Books
   "HarryPotter": "substantiv",
+  // Film
+  "Frost": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
@@ -145,7 +147,9 @@ export const parentCategories: ParentCategoryOption[] = [
     sv: "Film",
     en: "Movies",
     sr: "Филмови",
-    children: [],
+    children: [
+      { key: "Frost", parentKey: "Film", emoji: "❄️", sv: "Frost", en: "Frozen", sr: "Залеђено краљевство" },
+    ],
   },
   {
     key: "TV-serier",

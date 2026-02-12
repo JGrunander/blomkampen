@@ -484,6 +484,18 @@ export const swedishWords: WordData[] = [
   { word: "SNAPE", hint: "Trolldrycksläraren med svart hår", vagueHint: "Inte vad han verkar", category: "⚡ HarryPotter", difficulty: "easy" },
   { word: "QUIDDITCH", hint: "Sport som spelas på kvastar i luften", vagueHint: "Fånga den gyllene bollen", category: "⚡ HarryPotter", difficulty: "easy" },
   { word: "HOGWARTS", hint: "Skolan för häxor och trollkarlar", vagueHint: "Ett slott fullt av magi", category: "⚡ HarryPotter", difficulty: "easy" },
+
+  // ❄️ Frost - EASY (10 words)
+  { word: "ELSA", hint: "Prinsessan med iskrafter", vagueHint: "Kan frysa allt", category: "❄️ Frost", difficulty: "easy" },
+  { word: "ANNA", hint: "Elsas modiga lillasyster", vagueHint: "Ger aldrig upp", category: "❄️ Frost", difficulty: "easy" },
+  { word: "OLAF", hint: "En glad snögubbe som älskar kramar", vagueHint: "Drömmer om sommaren", category: "❄️ Frost", difficulty: "easy" },
+  { word: "SVEN", hint: "Kristoffs renkompis", vagueHint: "Älskar morötter", category: "❄️ Frost", difficulty: "easy" },
+  { word: "KRISTOFF", hint: "Ishandlaren som hjälper Anna", vagueHint: "Bästa vän med ett djur", category: "❄️ Frost", difficulty: "easy" },
+  { word: "HANS", hint: "Prinsen som inte var så snäll", vagueHint: "Lurade alla", category: "❄️ Frost", difficulty: "easy" },
+  { word: "ARENDAL", hint: "Kungariket där Elsa och Anna bor", vagueHint: "Ett land vid fjorden", category: "❄️ Frost", difficulty: "easy" },
+  { word: "SNÖGUBBE", hint: "Olaf är en sådan", vagueHint: "Gjord av snö", category: "❄️ Frost", difficulty: "easy" },
+  { word: "TROLLKARLAR", hint: "Magiska stenvarelser som hjälpte Kristoff", vagueHint: "Ser ut som stenar", category: "❄️ Frost", difficulty: "easy" },
+  { word: "MARSHMALLOW", hint: "Elsas stora ismonster som vaktar slottet", vagueHint: "Jättestor och kall", category: "❄️ Frost", difficulty: "easy" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

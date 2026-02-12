@@ -476,6 +476,18 @@ export const englishWords: WordData[] = [
   { word: "SNAPE", hint: "The potions teacher with black hair", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Not what he seems" },
   { word: "QUIDDITCH", hint: "Sport played on broomsticks in the air", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Catch the golden ball" },
   { word: "HOGWARTS", hint: "The school for witches and wizards", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "A castle full of magic" },
+
+  // ❄️ Frozen - EASY (10 words)
+  { word: "ELSA", hint: "The princess with ice powers", category: "❄️ Frost", difficulty: "easy", vagueHint: "Can freeze everything" },
+  { word: "ANNA", hint: "Elsa's brave little sister", category: "❄️ Frost", difficulty: "easy", vagueHint: "Never gives up" },
+  { word: "OLAF", hint: "A happy snowman who loves hugs", category: "❄️ Frost", difficulty: "easy", vagueHint: "Dreams about summer" },
+  { word: "SVEN", hint: "Kristoff's reindeer buddy", category: "❄️ Frost", difficulty: "easy", vagueHint: "Loves carrots" },
+  { word: "KRISTOFF", hint: "The ice harvester who helps Anna", category: "❄️ Frost", difficulty: "easy", vagueHint: "Best friends with an animal" },
+  { word: "HANS", hint: "The prince who wasn't so nice", category: "❄️ Frost", difficulty: "easy", vagueHint: "Fooled everyone" },
+  { word: "ARENDELLE", hint: "The kingdom where Elsa and Anna live", category: "❄️ Frost", difficulty: "easy", vagueHint: "A land by the fjord" },
+  { word: "SNOWMAN", hint: "Olaf is one of these", category: "❄️ Frost", difficulty: "easy", vagueHint: "Made of snow" },
+  { word: "TROLLS", hint: "Magical rock creatures who helped Kristoff", category: "❄️ Frost", difficulty: "easy", vagueHint: "Look like stones" },
+  { word: "MARSHMALLOW", hint: "Elsa's big ice monster guarding the castle", category: "❄️ Frost", difficulty: "easy", vagueHint: "Huge and cold" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

@@ -476,6 +476,18 @@ export const serbianWords: WordData[] = [
   { word: "СНЕЈП", hint: "Професор напитака са црном косом", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Није оно што делује" },
   { word: "КВИДИЧ", hint: "Спорт који се игра на метлама у ваздуху", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Ухвати златну лоптицу" },
   { word: "ХОГВОРТС", hint: "Школа за вештице и чаробњаке", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Замак пун магије" },
+
+  // ❄️ Залеђено краљевство - EASY (10 words)
+  { word: "ЕЛСА", hint: "Принцеза са моћима леда", category: "❄️ Frost", difficulty: "easy", vagueHint: "Може да замрзне све" },
+  { word: "АНА", hint: "Елсина храбра млађа сестра", category: "❄️ Frost", difficulty: "easy", vagueHint: "Никад не одустаје" },
+  { word: "ОЛАФ", hint: "Весели снешко који воли загрљаје", category: "❄️ Frost", difficulty: "easy", vagueHint: "Сања о лету" },
+  { word: "СВЕН", hint: "Кристофов ирвас", category: "❄️ Frost", difficulty: "easy", vagueHint: "Воли шаргарепе" },
+  { word: "КРИСТОФ", hint: "Секач леда који помаже Ани", category: "❄️ Frost", difficulty: "easy", vagueHint: "Најбољи друг са животињом" },
+  { word: "ХАНС", hint: "Принц који није био тако добар", category: "❄️ Frost", difficulty: "easy", vagueHint: "Преварио све" },
+  { word: "АРЕНДЕЛ", hint: "Краљевство где живе Елса и Ана", category: "❄️ Frost", difficulty: "easy", vagueHint: "Земља поред фјорда" },
+  { word: "СНЕШКО", hint: "Олаф је један такав", category: "❄️ Frost", difficulty: "easy", vagueHint: "Направљен од снега" },
+  { word: "ТРОЛОВИ", hint: "Магична каменa створења која су помогла Кристофу", category: "❄️ Frost", difficulty: "easy", vagueHint: "Изгледају као камење" },
+  { word: "МАРШМЕЛОУ", hint: "Елсино велико ледено чудовиште које чува замак", category: "❄️ Frost", difficulty: "easy", vagueHint: "Огроман и хладан" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
