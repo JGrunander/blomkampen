@@ -68,9 +68,9 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center mb-0.5 w-full">
+      <div className="flex items-center mb-0.5 w-full relative">
         {/* Left: Lightbulb */}
-        <div className="flex-shrink-0 w-10 sm:w-12">
+        <div className="flex-shrink-0">
           {showHint && category && (
             <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center">
               <motion.div
@@ -83,8 +83,8 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Center: Category - takes all remaining space and centers content */}
-        <div className="flex-1 flex justify-center min-w-0">
+        {/* Center: Category - absolutely positioned for true centering */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           {showHint && category && (
             <span className="text-sm sm:text-base font-semibold text-foreground/80">
               {(() => {
@@ -96,9 +96,9 @@ const HintCard = ({
         </div>
 
         {/* Right: Speaker + Nytt ord buttons */}
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center gap-3 flex-shrink-0 ml-auto">
           {showHint && hint && (
-            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }} className="ml-2">
+            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
               <Button
                 variant="outline"
                 size="sm"
