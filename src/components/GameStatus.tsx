@@ -72,20 +72,20 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
   };
   const messages = {
     won: language === "sv" ? [
-      "🎉 Hurra! Du vann!",
-      "⭐ Fantastiskt jobbat!",
-      "🌟 Du är en stjärna!",
-      "🏆 Bra gissat!",
+      "🎉 BRA JOBBAT!",
+      "⭐ BRA JOBBAT!",
+      "🌟 BRA JOBBAT!",
+      "🏆 BRA JOBBAT!",
     ] : language === "en" ? [
-      "🎉 Hooray! You won!",
-      "⭐ Fantastic job!",
-      "🌟 You're a star!",
-      "🏆 Great guessing!",
+      "🎉 GREAT JOB!",
+      "⭐ GREAT JOB!",
+      "🌟 GREAT JOB!",
+      "🏆 GREAT JOB!",
     ] : [
-      "🎉 Ура! Победио си!",
-      "⭐ Фантастично!",
-      "🌟 Ти си звезда!",
-      "🏆 Одлично погађање!",
+      "🎉 БРАВО!",
+      "⭐ БРАВО!",
+      "🌟 БРАВО!",
+      "🏆 БРАВО!",
     ],
     lost: language === "sv" ? [
       "😊 Nästan rätt!",

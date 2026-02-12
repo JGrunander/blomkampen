@@ -165,12 +165,6 @@ const HangmanGame = () => {
     setGuessedLetters(newGuessed);
     if (currentWord.word.includes(letter)) {
       playCorrectSound();
-      // Check if the word is now fully guessed
-      const wordComplete = currentWord.word.split("").every(l => newGuessed.has(l));
-      if (wordComplete) {
-        setShowBraJobbat(true);
-        setTimeout(() => setShowBraJobbat(false), 2000);
-      }
     } else {
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
