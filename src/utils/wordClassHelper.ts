@@ -44,6 +44,12 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Handlingar": "verb",
   "Babblarna": "substantiv",
   "Skandinavien": "substantiv",
+  "Europa": "substantiv",
+  "Asien": "substantiv",
+  "Afrika": "substantiv",
+  "Nordamerika": "substantiv",
+  "Sydamerika": "substantiv",
+  "Oceanien": "substantiv",
   // English
   "Animals": "substantiv",
   "Colors": "adjektiv",
@@ -56,6 +62,12 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Holidays": "substantiv",
   "Actions": "verb",
   "Scandinavia": "substantiv",
+  "Europe": "substantiv",
+  "Asia": "substantiv",
+  "Africa": "substantiv",
+  "NorthAmerica": "substantiv",
+  "SouthAmerica": "substantiv",
+  "Oceania": "substantiv",
   // Serbian
   "Животиње": "substantiv",
   "Породица": "substantiv",
@@ -69,6 +81,12 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Школа": "substantiv",
   "Бабларна": "substantiv",
   "Скандинавија": "substantiv",
+  "Европа": "substantiv",
+  "Азија": "substantiv",
+  "Африка": "substantiv",
+  "СевернаАмерика": "substantiv",
+  "ЈужнаАмерика": "substantiv",
+  "Океанија": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
@@ -135,6 +153,12 @@ export const parentCategories: ParentCategoryOption[] = [
     sr: "Земље",
     children: [
       { key: "Skandinavien", parentKey: "Länder", emoji: "🇸🇪", sv: "Skandinavien", en: "Scandinavia", sr: "Скандинавија" },
+      { key: "Europa", parentKey: "Länder", emoji: "🇪🇺", sv: "Europa", en: "Europe", sr: "Европа" },
+      { key: "Asien", parentKey: "Länder", emoji: "🌏", sv: "Asien", en: "Asia", sr: "Азија" },
+      { key: "Afrika", parentKey: "Länder", emoji: "🌍", sv: "Afrika", en: "Africa", sr: "Африка" },
+      { key: "Nordamerika", parentKey: "Länder", emoji: "🌎", sv: "Nordamerika", en: "North America", sr: "Северна Америка" },
+      { key: "Sydamerika", parentKey: "Länder", emoji: "🌎", sv: "Sydamerika", en: "South America", sr: "Јужна Америка" },
+      { key: "Oceanien", parentKey: "Länder", emoji: "🏝️", sv: "Oceanien", en: "Oceania", sr: "Океанија" },
     ],
   },
 ];

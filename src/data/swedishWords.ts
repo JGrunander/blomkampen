@@ -436,6 +436,42 @@ export const swedishWords: WordData[] = [
   { word: "KÖPENHAMN", hint: "Danmarks huvudstad med Den lilla sjöjungfrun", vagueHint: "Dansk storstad", category: "🌍 Skandinavien", difficulty: "hard" },
   { word: "HELSINGFORS", hint: "Finlands huvudstad vid kusten", vagueHint: "Finsk storstad", category: "🌍 Skandinavien", difficulty: "hard" },
   { word: "REYKJAVIK", hint: "Islands huvudstad, världens nordligaste", vagueHint: "Nordligast av alla", category: "🌍 Skandinavien", difficulty: "hard" },
+
+  // 🇪🇺 Europa - EASY
+  { word: "FRANKRIKE", hint: "Landet med Eiffeltornet och baguetter", vagueHint: "Känt för kärlek", category: "🌍 Europa", difficulty: "easy" },
+  { word: "SPANIEN", hint: "Varmt land med paella och flamenco", vagueHint: "Sol och strand", category: "🌍 Europa", difficulty: "easy" },
+  { word: "ITALIEN", hint: "Landet med pizza, pasta och Colosseum", vagueHint: "Stövelformat", category: "🌍 Europa", difficulty: "easy" },
+  { word: "TYSKLAND", hint: "Stort land i mitten av Europa", vagueHint: "Korv och bilar", category: "🌍 Europa", difficulty: "easy" },
+  { word: "ENGLAND", hint: "Landet med kungen och Big Ben", vagueHint: "Te och regn", category: "🌍 Europa", difficulty: "easy" },
+
+  // 🌏 Asien - EASY
+  { word: "KINA", hint: "Världens folkrikaste land med Kinesiska muren", vagueHint: "Drakar och ris", category: "🌍 Asien", difficulty: "easy" },
+  { word: "JAPAN", hint: "Ölandet med sushi och samuraj", vagueHint: "Soluppgångens land", category: "🌍 Asien", difficulty: "easy" },
+  { word: "INDIEN", hint: "Stort land med Taj Mahal och kryddor", vagueHint: "Färgglatt och kryddigt", category: "🌍 Asien", difficulty: "easy" },
+  { word: "THAILAND", hint: "Tropiskt land i Sydostasien känt för mat och stränder", vagueHint: "Leendets land", category: "🌍 Asien", difficulty: "easy" },
+  { word: "TURKIET", hint: "Land som ligger i både Europa och Asien", vagueHint: "Bro mellan öst och väst", category: "🌍 Asien", difficulty: "easy" },
+
+  // 🌍 Afrika - EASY
+  { word: "EGYPTEN", hint: "Landet med pyramiderna och Nilen", vagueHint: "Faraoner och sand", category: "🌍 Afrika", difficulty: "easy" },
+  { word: "KENYA", hint: "Afrikanskt land känt för safaris och lejon", vagueHint: "Vilda djur överallt", category: "🌍 Afrika", difficulty: "easy" },
+  { word: "SYDAFRIKA", hint: "Landet längst ner i Afrika med kapstaden", vagueHint: "Regnbågsnationen", category: "🌍 Afrika", difficulty: "easy" },
+  { word: "MAROCKO", hint: "Land i Nordafrika med öknar och marknader", vagueHint: "Kryddor och färger", category: "🌍 Afrika", difficulty: "easy" },
+
+  // 🌎 Nordamerika - EASY
+  { word: "USA", hint: "Stort land med Frihetsgudinnan och Hollywood", vagueHint: "Stjärnor och ränder", category: "🌍 Nordamerika", difficulty: "easy" },
+  { word: "KANADA", hint: "Stort land norr om USA med lönnlöv på flaggan", vagueHint: "Lönnsirap och is", category: "🌍 Nordamerika", difficulty: "easy" },
+  { word: "MEXIKO", hint: "Land söder om USA med tacos och sombreros", vagueHint: "Varm och kryddig mat", category: "🌍 Nordamerika", difficulty: "easy" },
+  { word: "KUBA", hint: "Ö i Karibien känd för musik och gamla bilar", vagueHint: "Karibisk rytm", category: "🌍 Nordamerika", difficulty: "easy" },
+
+  // 🌎 Sydamerika - EASY
+  { word: "BRASILIEN", hint: "Största landet i Sydamerika med karneval och fotboll", vagueHint: "Samba och regn skog", category: "🌍 Sydamerika", difficulty: "easy" },
+  { word: "ARGENTINA", hint: "Land känt för tango och biff", vagueHint: "Tango i natten", category: "🌍 Sydamerika", difficulty: "easy" },
+  { word: "CHILE", hint: "Långt smalt land längs Sydamerikas kust", vagueHint: "Smalt som en remsa", category: "🌍 Sydamerika", difficulty: "easy" },
+  { word: "PERU", hint: "Land med Machu Picchu och lamor", vagueHint: "Högt i bergen", category: "🌍 Sydamerika", difficulty: "easy" },
+
+  // 🏝️ Oceanien - EASY
+  { word: "AUSTRALIEN", hint: "Stort land med kängurur och koalor", vagueHint: "Känguruns hemland", category: "🌍 Oceanien", difficulty: "easy" },
+  { word: "NYA ZEELAND", hint: "Öland med får och fantastisk natur", vagueHint: "Hobbits bor här", category: "🌍 Oceanien", difficulty: "easy" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
