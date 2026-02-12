@@ -428,6 +428,42 @@ export const englishWords: WordData[] = [
   { word: "COPENHAGEN", hint: "Denmark's capital with The Little Mermaid", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Danish big city" },
   { word: "HELSINKI", hint: "Finland's capital on the coast", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Finnish big city" },
   { word: "REYKJAVIK", hint: "Iceland's capital, the world's northernmost", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Northernmost of all" },
+
+  // 🇪🇺 Europe - EASY
+  { word: "FRANCE", hint: "The country with the Eiffel Tower and baguettes", category: "🌍 Europe", difficulty: "easy", vagueHint: "Known for love" },
+  { word: "SPAIN", hint: "Warm country with paella and flamenco", category: "🌍 Europe", difficulty: "easy", vagueHint: "Sun and beach" },
+  { word: "ITALY", hint: "The country with pizza, pasta, and the Colosseum", category: "🌍 Europe", difficulty: "easy", vagueHint: "Shaped like a boot" },
+  { word: "GERMANY", hint: "Big country in the middle of Europe", category: "🌍 Europe", difficulty: "easy", vagueHint: "Sausages and cars" },
+  { word: "ENGLAND", hint: "The country with the king and Big Ben", category: "🌍 Europe", difficulty: "easy", vagueHint: "Tea and rain" },
+
+  // 🌏 Asia - EASY
+  { word: "CHINA", hint: "The world's most populous country with the Great Wall", category: "🌍 Asia", difficulty: "easy", vagueHint: "Dragons and rice" },
+  { word: "JAPAN", hint: "Island nation with sushi and samurai", category: "🌍 Asia", difficulty: "easy", vagueHint: "Land of the rising sun" },
+  { word: "INDIA", hint: "Big country with the Taj Mahal and spices", category: "🌍 Asia", difficulty: "easy", vagueHint: "Colorful and spicy" },
+  { word: "THAILAND", hint: "Tropical country in Southeast Asia known for food and beaches", category: "🌍 Asia", difficulty: "easy", vagueHint: "Land of smiles" },
+  { word: "TURKEY", hint: "Country that lies in both Europe and Asia", category: "🌍 Asia", difficulty: "easy", vagueHint: "Bridge between east and west" },
+
+  // 🌍 Africa - EASY
+  { word: "EGYPT", hint: "The country with the pyramids and the Nile", category: "🌍 Africa", difficulty: "easy", vagueHint: "Pharaohs and sand" },
+  { word: "KENYA", hint: "African country known for safaris and lions", category: "🌍 Africa", difficulty: "easy", vagueHint: "Wild animals everywhere" },
+  { word: "SOUTH AFRICA", hint: "The country at the bottom of Africa", category: "🌍 Africa", difficulty: "easy", vagueHint: "The rainbow nation" },
+  { word: "MOROCCO", hint: "Country in North Africa with deserts and markets", category: "🌍 Africa", difficulty: "easy", vagueHint: "Spices and colors" },
+
+  // 🌎 North America - EASY
+  { word: "USA", hint: "Big country with the Statue of Liberty and Hollywood", category: "🌍 NorthAmerica", difficulty: "easy", vagueHint: "Stars and stripes" },
+  { word: "CANADA", hint: "Big country north of USA with a maple leaf on the flag", category: "🌍 NorthAmerica", difficulty: "easy", vagueHint: "Maple syrup and ice" },
+  { word: "MEXICO", hint: "Country south of USA with tacos and sombreros", category: "🌍 NorthAmerica", difficulty: "easy", vagueHint: "Hot and spicy food" },
+  { word: "CUBA", hint: "Island in the Caribbean known for music and old cars", category: "🌍 NorthAmerica", difficulty: "easy", vagueHint: "Caribbean rhythm" },
+
+  // 🌎 South America - EASY
+  { word: "BRAZIL", hint: "The biggest country in South America with carnival and football", category: "🌍 SouthAmerica", difficulty: "easy", vagueHint: "Samba and rainforest" },
+  { word: "ARGENTINA", hint: "Country known for tango and beef", category: "🌍 SouthAmerica", difficulty: "easy", vagueHint: "Tango in the night" },
+  { word: "CHILE", hint: "Long narrow country along South America's coast", category: "🌍 SouthAmerica", difficulty: "easy", vagueHint: "Thin like a strip" },
+  { word: "PERU", hint: "Country with Machu Picchu and llamas", category: "🌍 SouthAmerica", difficulty: "easy", vagueHint: "High in the mountains" },
+
+  // 🏝️ Oceania - EASY
+  { word: "AUSTRALIA", hint: "Big country with kangaroos and koalas", category: "🌍 Oceania", difficulty: "easy", vagueHint: "Home of the kangaroo" },
+  { word: "NEW ZEALAND", hint: "Island country with sheep and amazing nature", category: "🌍 Oceania", difficulty: "easy", vagueHint: "Hobbits live here" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

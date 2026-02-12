@@ -428,6 +428,42 @@ export const serbianWords: WordData[] = [
   { word: "КОПЕНХАГЕН", hint: "Главни град Данске са Малом сиреном", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Дански велеград" },
   { word: "ХЕЛСИНКИ", hint: "Главни град Финске на обали", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Фински велеград" },
   { word: "РЕЈКЈАВИК", hint: "Главни град Исланда, најсевернији на свету", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Најсевернији од свих" },
+
+  // 🇪🇺 Европа - EASY
+  { word: "ФРАНЦУСКА", hint: "Земља са Ајфеловим торњем и багетима", category: "🌍 Европа", difficulty: "easy", vagueHint: "Позната по љубави" },
+  { word: "ШПАНИЈА", hint: "Топла земља са паељом и фламенком", category: "🌍 Европа", difficulty: "easy", vagueHint: "Сунце и плажа" },
+  { word: "ИТАЛИЈА", hint: "Земља са пицом, пастом и Колосеумом", category: "🌍 Европа", difficulty: "easy", vagueHint: "У облику чизме" },
+  { word: "НЕМАЧКА", hint: "Велика земља у средини Европе", category: "🌍 Европа", difficulty: "easy", vagueHint: "Кобасице и аутомобили" },
+  { word: "ЕНГЛЕСКА", hint: "Земља са краљем и Биг Беном", category: "🌍 Европа", difficulty: "easy", vagueHint: "Чај и киша" },
+
+  // 🌏 Азија - EASY
+  { word: "КИНА", hint: "Најмногољуднија земља на свету са Кинеским зидом", category: "🌍 Азија", difficulty: "easy", vagueHint: "Змајеви и пиринач" },
+  { word: "ЈАПАН", hint: "Острвска земља са сушијем и самурајима", category: "🌍 Азија", difficulty: "easy", vagueHint: "Земља излазећег сунца" },
+  { word: "ИНДИЈА", hint: "Велика земља са Таџ Махалом и зачинима", category: "🌍 Азија", difficulty: "easy", vagueHint: "Шарена и зачињена" },
+  { word: "ТАЈЛАНД", hint: "Тропска земља у Југоисточној Азији позната по храни и плажама", category: "🌍 Азија", difficulty: "easy", vagueHint: "Земља осмеха" },
+  { word: "ТУРСКА", hint: "Земља која лежи и у Европи и у Азији", category: "🌍 Азија", difficulty: "easy", vagueHint: "Мост између истока и запада" },
+
+  // 🌍 Африка - EASY
+  { word: "ЕГИПАТ", hint: "Земља са пирамидама и Нилом", category: "🌍 Африка", difficulty: "easy", vagueHint: "Фараони и песак" },
+  { word: "КЕНИЈА", hint: "Афричка земља позната по сафаријима и лавовима", category: "🌍 Африка", difficulty: "easy", vagueHint: "Дивље животиње свуда" },
+  { word: "ЈУЖНА АФРИКА", hint: "Земља на дну Африке", category: "🌍 Африка", difficulty: "easy", vagueHint: "Нација дуге" },
+  { word: "МАРОКО", hint: "Земља у Северној Африци са пустињама и пијацама", category: "🌍 Африка", difficulty: "easy", vagueHint: "Зачини и боје" },
+
+  // 🌎 Северна Америка - EASY
+  { word: "САД", hint: "Велика земља са Кипом слободе и Холивудом", category: "🌍 СевернаАмерика", difficulty: "easy", vagueHint: "Звезде и пруге" },
+  { word: "КАНАДА", hint: "Велика земља северно од САД са јаворовим листом на застави", category: "🌍 СевернаАмерика", difficulty: "easy", vagueHint: "Јаворов сируп и лед" },
+  { word: "МЕКСИКО", hint: "Земља јужно од САД са такосима и сомбрерима", category: "🌍 СевернаАмерика", difficulty: "easy", vagueHint: "Врућа и зачињена храна" },
+  { word: "КУБА", hint: "Острво на Карибима познато по музици и старим аутомобилима", category: "🌍 СевернаАмерика", difficulty: "easy", vagueHint: "Карипски ритам" },
+
+  // 🌎 Јужна Америка - EASY
+  { word: "БРАЗИЛ", hint: "Највећа земља у Јужној Америци са карневалом и фудбалом", category: "🌍 ЈужнаАмерика", difficulty: "easy", vagueHint: "Самба и прашума" },
+  { word: "АРГЕНТИНА", hint: "Земља позната по тангу и говедини", category: "🌍 ЈужнаАмерика", difficulty: "easy", vagueHint: "Танго у ноћи" },
+  { word: "ЧИЛЕ", hint: "Дуга уска земља дуж обале Јужне Америке", category: "🌍 ЈужнаАмерика", difficulty: "easy", vagueHint: "Танка као трака" },
+  { word: "ПЕРУ", hint: "Земља са Мачу Пикчуом и ламама", category: "🌍 ЈужнаАмерика", difficulty: "easy", vagueHint: "Високо у планинама" },
+
+  // 🏝️ Океанија - EASY
+  { word: "АУСТРАЛИЈА", hint: "Велика земља са кенгурима и коалама", category: "🌍 Океанија", difficulty: "easy", vagueHint: "Домовина кенгура" },
+  { word: "НОВИ ЗЕЛАНД", hint: "Острвска земља са овцама и невероватном природом", category: "🌍 Океанија", difficulty: "easy", vagueHint: "Хобити живе овде" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
