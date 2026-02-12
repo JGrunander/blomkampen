@@ -110,10 +110,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
   };
 
   const getWordLabel = () => {
-    if (gameLost) {
-      return language === "sv" ? "Ordet var: " : language === "en" ? "The word was: " : "Реч је била: ";
-    }
-    return language === "sv" ? "Du gissade: " : language === "en" ? "You guessed: " : "Погодио си: ";
+    return language === "sv" ? "Ordet var: " : language === "en" ? "The word was: " : "Реч је била: ";
   };
 
   const getPlayAgainText = () => {
