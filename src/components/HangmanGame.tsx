@@ -161,11 +161,16 @@ const HangmanGame = () => {
   const gameOver = gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     if (gameOver || guessedLetters.has(letter)) return;
-    setGuessedLetters(prev => new Set([...prev, letter]));
+    const newGuessed = new Set([...guessedLetters, letter]);
+    setGuessedLetters(newGuessed);
     if (currentWord.word.includes(letter)) {
       playCorrectSound();
-      setShowBraJobbat(true);
-      setTimeout(() => setShowBraJobbat(false), 1200);
+      // Check if the word is now fully guessed
+      const wordComplete = currentWord.word.split("").every(l => newGuessed.has(l));
+      if (wordComplete) {
+        setShowBraJobbat(true);
+        setTimeout(() => setShowBraJobbat(false), 2000);
+      }
     } else {
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
