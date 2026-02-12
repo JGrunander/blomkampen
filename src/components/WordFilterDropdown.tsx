@@ -68,13 +68,13 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
             size="sm"
             variant={wordFilter.type === "all" ? "default" : "ghost"}
             onClick={() => handleSelect({ type: "all" })}
-            className="rounded-lg justify-start text-left h-7 text-xs px-2"
+            className="rounded-lg justify-start text-left h-8 text-sm px-2 font-semibold"
           >
             ✨ {getAllLabel()}
           </Button>
 
           {/* Ordklasser */}
-          <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
             {getWordClassSectionLabel()}
           </p>
           <div className="flex flex-wrap gap-1">
@@ -86,7 +86,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                   size="sm"
                   variant={isFilterActive(filter) ? "default" : "ghost"}
                   onClick={() => handleSelect(filter)}
-                  className="rounded-lg justify-start text-left h-7 text-xs gap-1 px-2.5"
+                  className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
                   title={getWordClassDescription(wc.key, language)}
                 >
                   {wc[language]}
@@ -96,7 +96,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
           </div>
 
           {/* Kategorier */}
-          <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
             {getCategorySectionLabel()}
           </p>
           <div className="flex flex-wrap gap-1">
@@ -108,7 +108,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                   size="sm"
                   variant={isFilterActive(filter) ? "default" : "ghost"}
                   onClick={() => handleSelect(filter)}
-                  className="rounded-lg justify-start text-left h-7 text-xs gap-1 px-2.5"
+                  className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
                 >
                   <span>{cat.emoji}</span>
                   <span>{cat[language]}</span>
@@ -118,7 +118,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
           </div>
 
           {/* Populärkultur & Världen */}
-          <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
             {getPopCultureLabel()}
           </p>
           {parentCategories.map((parent) => {
@@ -130,7 +130,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                   size="sm"
                   variant="ghost"
                   onClick={() => hasChildren ? toggleParent(parent.key) : undefined}
-                  className={`rounded-lg justify-start text-left h-7 text-xs gap-1.5 px-2.5 ${!hasChildren ? 'opacity-50 cursor-default' : ''}`}
+                  className={`rounded-lg justify-start text-left h-8 text-sm gap-1.5 px-2.5 font-semibold ${!hasChildren ? 'opacity-50 cursor-default' : ''}`}
                 >
                   <span>{parent.emoji}</span>
                   <span>{parent[language]}</span>
@@ -148,7 +148,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                           size="sm"
                           variant={isFilterActive(filter) ? "default" : "ghost"}
                           onClick={() => handleSelect(filter)}
-                          className="rounded-lg justify-start text-left h-7 text-xs gap-1 px-2.5"
+                          className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
                         >
                           <span>{sub.emoji}</span>
                           <span>{sub[language]}</span>
