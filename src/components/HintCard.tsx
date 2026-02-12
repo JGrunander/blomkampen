@@ -84,7 +84,7 @@ const HintCard = ({
         </div>
 
         {/* Center: Category - visually centered between lightbulb and speaker */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: 'translateX(-4.25rem)' }}>
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: 'translateX(-5.5rem)' }}>
           {showHint && category && (
             <span className="text-sm sm:text-base font-semibold text-foreground/80">
               {(() => {
