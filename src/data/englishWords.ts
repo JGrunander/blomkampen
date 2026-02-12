@@ -464,6 +464,18 @@ export const englishWords: WordData[] = [
   // 🏝️ Oceania - EASY
   { word: "AUSTRALIA", hint: "Big country with kangaroos and koalas", category: "🌍 Oceania", difficulty: "easy", vagueHint: "Home of the kangaroo" },
   { word: "NEW ZEALAND", hint: "Island country with sheep and amazing nature", category: "🌍 Oceania", difficulty: "easy", vagueHint: "Hobbits live here" },
+
+  // ⚡ Harry Potter - EASY (10 words)
+  { word: "HARRY", hint: "The boy who lived", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Has a scar on his forehead" },
+  { word: "HEDWIG", hint: "Harry's white owl", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Delivers letters by flight" },
+  { word: "HAGRID", hint: "The giant groundskeeper at Hogwarts", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Loves dangerous creatures" },
+  { word: "DOBBY", hint: "A free house-elf", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Wants a sock" },
+  { word: "DUMBLEDORE", hint: "Hogwarts headmaster with a long beard", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "The wisest wizard" },
+  { word: "HERMIONE", hint: "Harry's smartest friend", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Always knows the answer" },
+  { word: "RON", hint: "Harry's best friend with red hair", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Afraid of spiders" },
+  { word: "SNAPE", hint: "The potions teacher with black hair", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Not what he seems" },
+  { word: "QUIDDITCH", hint: "Sport played on broomsticks in the air", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Catch the golden ball" },
+  { word: "HOGWARTS", hint: "The school for witches and wizards", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "A castle full of magic" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

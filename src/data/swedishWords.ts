@@ -472,6 +472,18 @@ export const swedishWords: WordData[] = [
   // 🏝️ Oceanien - EASY
   { word: "AUSTRALIEN", hint: "Stort land med kängurur och koalor", vagueHint: "Känguruns hemland", category: "🌍 Oceanien", difficulty: "easy" },
   { word: "NYA ZEELAND", hint: "Öland med får och fantastisk natur", vagueHint: "Hobbits bor här", category: "🌍 Oceanien", difficulty: "easy" },
+
+  // ⚡ Harry Potter - EASY (10 words)
+  { word: "HARRY", hint: "Pojken som överlevde", vagueHint: "Har ett ärr i pannan", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "HEDWIG", hint: "Harrys vita uggla", vagueHint: "Flyger med brev", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "HAGRID", hint: "Den jättelika vaktmästaren på Hogwarts", vagueHint: "Älskar farliga djur", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "DOBBY", hint: "En fri husalf", vagueHint: "Vill ha en strumpa", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "DUMBLEDORE", hint: "Hogwarts rektor med långt skägg", vagueHint: "Den visaste trollkarlen", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "HERMIONE", hint: "Harrys smartaste vän", vagueHint: "Vet alltid svaret", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "RON", hint: "Harrys bästa vän med rött hår", vagueHint: "Rädd för spindlar", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "SNAPE", hint: "Trolldrycksläraren med svart hår", vagueHint: "Inte vad han verkar", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "QUIDDITCH", hint: "Sport som spelas på kvastar i luften", vagueHint: "Fånga den gyllene bollen", category: "⚡ HarryPotter", difficulty: "easy" },
+  { word: "HOGWARTS", hint: "Skolan för häxor och trollkarlar", vagueHint: "Ett slott fullt av magi", category: "⚡ HarryPotter", difficulty: "easy" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
