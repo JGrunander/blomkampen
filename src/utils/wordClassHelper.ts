@@ -87,6 +87,8 @@ const categoryToWordClass: Record<string, WordClass> = {
   "СевернаАмерика": "substantiv",
   "ЈужнаАмерика": "substantiv",
   "Океанија": "substantiv",
+  // Books
+  "HarryPotter": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
@@ -128,12 +130,22 @@ export const thematicCategories: CategoryOption[] = [
 
 export const parentCategories: ParentCategoryOption[] = [
   {
+    key: "Böcker",
+    emoji: "📚",
+    sv: "Böcker",
+    en: "Books",
+    sr: "Књиге",
+    children: [
+      { key: "HarryPotter", parentKey: "Böcker", emoji: "⚡", sv: "Harry Potter", en: "Harry Potter", sr: "Хари Потер" },
+    ],
+  },
+  {
     key: "Film",
     emoji: "🎬",
     sv: "Film",
     en: "Movies",
     sr: "Филмови",
-    children: [], // Byggs ut med tiden
+    children: [],
   },
   {
     key: "TV-serier",

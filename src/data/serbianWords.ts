@@ -464,6 +464,18 @@ export const serbianWords: WordData[] = [
   // 🏝️ Океанија - EASY
   { word: "АУСТРАЛИЈА", hint: "Велика земља са кенгурима и коалама", category: "🌍 Океанија", difficulty: "easy", vagueHint: "Домовина кенгура" },
   { word: "НОВИ ЗЕЛАНД", hint: "Острвска земља са овцама и невероватном природом", category: "🌍 Океанија", difficulty: "easy", vagueHint: "Хобити живе овде" },
+
+  // ⚡ Хари Потер - EASY (10 words)
+  { word: "ХАРИ", hint: "Дечак који је преживео", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Има ожиљак на челу" },
+  { word: "ХЕДВИГ", hint: "Харијева бела сова", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Доставља писма летећи" },
+  { word: "ХАГРИД", hint: "Џиновски чувар у Хогвортсу", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Воли опасне створења" },
+  { word: "ДОБИ", hint: "Слободни кућни вилењак", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Жели чарапу" },
+  { word: "ДАМБЛДОР", hint: "Директор Хогвортса са дугом брадом", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Најмудрији чаробњак" },
+  { word: "ХЕРМИОНА", hint: "Харијева најпаметнија другарица", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Увек зна одговор" },
+  { word: "РОН", hint: "Харијев најбољи друг са црвеном косом", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Плаши се паукова" },
+  { word: "СНЕЈП", hint: "Професор напитака са црном косом", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Није оно што делује" },
+  { word: "КВИДИЧ", hint: "Спорт који се игра на метлама у ваздуху", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Ухвати златну лоптицу" },
+  { word: "ХОГВОРТС", hint: "Школа за вештице и чаробњаке", category: "⚡ HarryPotter", difficulty: "easy", vagueHint: "Замак пун магије" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
