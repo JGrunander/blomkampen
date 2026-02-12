@@ -56,60 +56,67 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-52 p-2 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
+        className="w-[340px] sm:w-[420px] p-3 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
         align="center"
         side="bottom"
         sideOffset={4}
       >
-        <div className="space-y-1.5 max-h-[60vh] overflow-y-auto">
+        <div className="max-h-[60vh] overflow-y-auto space-y-2">
+          {/* Alla */}
           <Button
             size="sm"
             variant={wordFilter.type === "all" ? "default" : "ghost"}
             onClick={() => handleSelect({ type: "all" })}
-            className="w-full rounded-lg justify-start text-left h-7 text-xs"
+            className="rounded-lg justify-start text-left h-7 text-xs px-2"
           >
             ✨ {getAllLabel()}
           </Button>
 
+          {/* Ordklasser */}
           <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
             {getWordClassSectionLabel()}
           </p>
-          {wordClassOptions.map((wc) => {
-            const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
-            return (
-              <Button
-                key={wc.key}
-                size="sm"
-                variant={isFilterActive(filter) ? "default" : "ghost"}
-                onClick={() => handleSelect(filter)}
-                className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
-                title={getWordClassDescription(wc.key, language)}
-              >
-                <span>{wc[language]}</span>
-              </Button>
-            );
-          })}
+          <div className="flex flex-wrap gap-1">
+            {wordClassOptions.map((wc) => {
+              const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
+              return (
+                <Button
+                  key={wc.key}
+                  size="sm"
+                  variant={isFilterActive(filter) ? "default" : "ghost"}
+                  onClick={() => handleSelect(filter)}
+                  className="rounded-lg justify-start text-left h-7 text-xs gap-1 px-2.5"
+                  title={getWordClassDescription(wc.key, language)}
+                >
+                  {wc[language]}
+                </Button>
+              );
+            })}
+          </div>
 
+          {/* Kategorier */}
           <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
             {getCategorySectionLabel()}
           </p>
-          {thematicCategories.map((cat) => {
-            const filter: WordFilter = { type: "category", categoryKey: cat.key };
-            return (
-              <Button
-                key={cat.key}
-                size="sm"
-                variant={isFilterActive(filter) ? "default" : "ghost"}
-                onClick={() => handleSelect(filter)}
-                className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5"
-              >
-                <span>{cat.emoji}</span>
-                <span>{cat[language]}</span>
-              </Button>
-            );
-          })}
+          <div className="flex flex-wrap gap-1">
+            {thematicCategories.map((cat) => {
+              const filter: WordFilter = { type: "category", categoryKey: cat.key };
+              return (
+                <Button
+                  key={cat.key}
+                  size="sm"
+                  variant={isFilterActive(filter) ? "default" : "ghost"}
+                  onClick={() => handleSelect(filter)}
+                  className="rounded-lg justify-start text-left h-7 text-xs gap-1 px-2.5"
+                >
+                  <span>{cat.emoji}</span>
+                  <span>{cat[language]}</span>
+                </Button>
+              );
+            })}
+          </div>
 
-          {/* Expandable parent categories (Film, TV-serier) */}
+          {/* Expandable parent categories (Film, TV-serier, Länder) */}
           {parentCategories.map((parent) => {
             const isExpanded = expandedParents.has(parent.key);
             const hasChildren = parent.children.length > 0;
@@ -119,29 +126,33 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                   size="sm"
                   variant="ghost"
                   onClick={() => hasChildren ? toggleParent(parent.key) : undefined}
-                  className={`w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5 ${!hasChildren ? 'opacity-50 cursor-default' : ''}`}
+                  className={`rounded-lg justify-start text-left h-7 text-xs gap-1.5 px-2.5 ${!hasChildren ? 'opacity-50 cursor-default' : ''}`}
                 >
                   <span>{parent.emoji}</span>
-                  <span className="flex-1">{parent[language]}</span>
+                  <span>{parent[language]}</span>
                   {hasChildren && (
                     <ChevronDown className={`w-3 h-3 text-muted-foreground transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
                   )}
                 </Button>
-                {isExpanded && parent.children.map((sub) => {
-                  const filter: WordFilter = { type: "category", categoryKey: sub.key };
-                  return (
-                    <Button
-                      key={sub.key}
-                      size="sm"
-                      variant={isFilterActive(filter) ? "default" : "ghost"}
-                      onClick={() => handleSelect(filter)}
-                      className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5 pl-6"
-                    >
-                      <span>{sub.emoji}</span>
-                      <span>{sub[language]}</span>
-                    </Button>
-                  );
-                })}
+                {isExpanded && (
+                  <div className="flex flex-wrap gap-1 pl-4 pt-1">
+                    {parent.children.map((sub) => {
+                      const filter: WordFilter = { type: "category", categoryKey: sub.key };
+                      return (
+                        <Button
+                          key={sub.key}
+                          size="sm"
+                          variant={isFilterActive(filter) ? "default" : "ghost"}
+                          onClick={() => handleSelect(filter)}
+                          className="rounded-lg justify-start text-left h-7 text-xs gap-1 px-2.5"
+                        >
+                          <span>{sub.emoji}</span>
+                          <span>{sub[language]}</span>
+                        </Button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             );
           })}
