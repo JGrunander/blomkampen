@@ -42,6 +42,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Familj": "substantiv",
   "Högtider": "substantiv",
   "Handlingar": "verb",
+  "Babblarna": "substantiv",
   // English
   "Animals": "substantiv",
   "Colors": "adjektiv",
@@ -64,6 +65,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Природа": "substantiv",
   "Ствари": "substantiv",
   "Школа": "substantiv",
+  "Бабларна": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
@@ -73,6 +75,21 @@ export interface CategoryOption {
   sv: string;
   en: string;
   sr: string;
+}
+
+// Subcategory for Film/TV
+export interface SubCategoryOption extends CategoryOption {
+  parentKey: string; // e.g. "TV-serier"
+}
+
+// Parent categories that have expandable subcategories
+export interface ParentCategoryOption {
+  key: string;
+  emoji: string;
+  sv: string;
+  en: string;
+  sr: string;
+  children: SubCategoryOption[];
 }
 
 export const thematicCategories: CategoryOption[] = [
@@ -86,6 +103,27 @@ export const thematicCategories: CategoryOption[] = [
   { key: "Natur", emoji: "🌿", sv: "Natur", en: "Nature", sr: "Природа" },
   { key: "Saker", emoji: "🎯", sv: "Saker", en: "Things", sr: "Ствари" },
   { key: "Skola", emoji: "🏫", sv: "Skola", en: "School", sr: "Школа" },
+];
+
+export const parentCategories: ParentCategoryOption[] = [
+  {
+    key: "Film",
+    emoji: "🎬",
+    sv: "Film",
+    en: "Movies",
+    sr: "Филмови",
+    children: [], // Byggs ut med tiden
+  },
+  {
+    key: "TV-serier",
+    emoji: "📺",
+    sv: "TV-serier",
+    en: "TV shows",
+    sr: "ТВ серије",
+    children: [
+      { key: "Babblarna", parentKey: "TV-serier", emoji: "🟡", sv: "Babblarna", en: "Babblarna", sr: "Бабларна" },
+    ],
+  },
 ];
 
 export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: string }[] = [
@@ -142,7 +180,13 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
     return wordClassDescriptions[filter.wordClass][language].label;
   }
   const cat = thematicCategories.find(c => c.key === filter.categoryKey);
-  return cat ? `${cat.emoji} ${cat[language]}` : filter.categoryKey;
+  if (cat) return `${cat.emoji} ${cat[language]}`;
+  // Search in parent category children
+  for (const parent of parentCategories) {
+    const sub = parent.children.find(c => c.key === filter.categoryKey);
+    if (sub) return `${sub.emoji} ${sub[language]}`;
+  }
+  return filter.categoryKey;
 }
 
 /** Get section title */

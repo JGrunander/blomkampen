@@ -406,6 +406,14 @@ export const serbianWords: WordData[] = [
   { word: "КОПАТИ", hint: "Правити рупу у земљи лопатом", category: "🏃 Радње", difficulty: "hard", vagueHint: "Доле у земљу" },
   { word: "ЛЕТЕТИ", hint: "Кретати се кроз ваздух", category: "🏃 Радње", difficulty: "hard", vagueHint: "Као птица" },
   { word: "ЗВИЖДАТИ", hint: "Правити звук дувајући ваздух између усана", category: "🏃 Радње", difficulty: "hard", vagueHint: "Мелодија без речи" },
+
+  // 📺 Бабларна - EASY
+  { word: "БАБА", hint: "Црвени лик из Бабларне који воли музику", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Црвен и музикалан" },
+  { word: "БИБИ", hint: "Жути лик из Бабларне који воли да гради", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Жут и конструктиван" },
+  { word: "БОБО", hint: "Зелени лик из Бабларне који воли да скаче", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Зелен и скакутав" },
+  { word: "ДАДА", hint: "Плави лик из Бабларне који воли да чита и прича приче", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Плав и мудар" },
+  { word: "ДИДИ", hint: "Розе лик из Бабларне који воли да црта и слика", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Розе и креативан" },
+  { word: "ДОДО", hint: "Велики добри лик из Бабларне који брине о свима", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Велик и брижан" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

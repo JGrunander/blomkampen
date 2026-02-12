@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import {
@@ -7,6 +7,7 @@ import {
   getFilterLabel,
   getClassCategoryTitle,
   thematicCategories,
+  parentCategories,
   wordClassOptions,
   getWordClassDescription,
 } from "@/utils/wordClassHelper";
@@ -19,6 +20,7 @@ interface WordFilterDropdownProps {
 
 const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFilterDropdownProps) => {
   const [open, setOpen] = useState(false);
+  const [expandedParents, setExpandedParents] = useState<Set<string>>(new Set());
   const getAllLabel = () => language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
   const getWordClassSectionLabel = () => language === "sv" ? "Ordklasser" : language === "en" ? "Word classes" : "Врсте речи";
   const getCategorySectionLabel = () => language === "sv" ? "Kategorier" : language === "en" ? "Categories" : "Категорије";
@@ -33,6 +35,15 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
   const handleSelect = (filter: WordFilter) => {
     onWordFilterChange(filter);
     setOpen(false);
+  };
+
+  const toggleParent = (key: string) => {
+    setExpandedParents(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
   };
 
   return (
@@ -50,7 +61,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
         side="bottom"
         sideOffset={4}
       >
-        <div className="space-y-1.5">
+        <div className="space-y-1.5 max-h-[60vh] overflow-y-auto">
           <Button
             size="sm"
             variant={wordFilter.type === "all" ? "default" : "ghost"}
@@ -95,6 +106,43 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 <span>{cat.emoji}</span>
                 <span>{cat[language]}</span>
               </Button>
+            );
+          })}
+
+          {/* Expandable parent categories (Film, TV-serier) */}
+          {parentCategories.map((parent) => {
+            const isExpanded = expandedParents.has(parent.key);
+            const hasChildren = parent.children.length > 0;
+            return (
+              <div key={parent.key}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => hasChildren ? toggleParent(parent.key) : undefined}
+                  className={`w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5 ${!hasChildren ? 'opacity-50 cursor-default' : ''}`}
+                >
+                  <span>{parent.emoji}</span>
+                  <span className="flex-1">{parent[language]}</span>
+                  {hasChildren && (
+                    <ChevronDown className={`w-3 h-3 text-muted-foreground transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
+                  )}
+                </Button>
+                {isExpanded && parent.children.map((sub) => {
+                  const filter: WordFilter = { type: "category", categoryKey: sub.key };
+                  return (
+                    <Button
+                      key={sub.key}
+                      size="sm"
+                      variant={isFilterActive(filter) ? "default" : "ghost"}
+                      onClick={() => handleSelect(filter)}
+                      className="w-full rounded-lg justify-start text-left h-7 text-xs gap-1.5 pl-6"
+                    >
+                      <span>{sub.emoji}</span>
+                      <span>{sub[language]}</span>
+                    </Button>
+                  );
+                })}
+              </div>
             );
           })}
         </div>

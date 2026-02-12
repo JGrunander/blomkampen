@@ -414,6 +414,14 @@ export const swedishWords: WordData[] = [
   { word: "GRÄVA", hint: "Göra hål i marken med spade", vagueHint: "Ner i jorden", category: "🏃 Handlingar", difficulty: "hard" },
   { word: "FLYGA", hint: "Röra sig genom luften", vagueHint: "Som en fågel", category: "🏃 Handlingar", difficulty: "hard" },
   { word: "VISSLA", hint: "Göra ljud genom att blåsa luft mellan läpparna", vagueHint: "En melodi utan ord", category: "🏃 Handlingar", difficulty: "hard" },
+
+  // 📺 Babblarna - EASY
+  { word: "BABBA", hint: "Röd figur i Babblarna som älskar musik", vagueHint: "Röd och musikalisk", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "BIBBI", hint: "Gul figur i Babblarna som gillar att bygga", vagueHint: "Gul och konstruktiv", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "BOBBO", hint: "Grön figur i Babblarna som älskar att hoppa och studsa", vagueHint: "Grön och hoppig", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "DADDA", hint: "Blå figur i Babblarna som tycker om att läsa och berätta", vagueHint: "Blå och klok", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "DIDDI", hint: "Rosa figur i Babblarna som älskar att rita och måla", vagueHint: "Rosa och kreativ", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "DODDO", hint: "Den stora snälla figuren i Babblarna som tar hand om alla", vagueHint: "Stor och omtänksam", category: "📺 Babblarna", difficulty: "easy" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
