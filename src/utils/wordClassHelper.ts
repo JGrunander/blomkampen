@@ -43,6 +43,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Högtider": "substantiv",
   "Handlingar": "verb",
   "Babblarna": "substantiv",
+  "Skandinavien": "substantiv",
   // English
   "Animals": "substantiv",
   "Colors": "adjektiv",
@@ -54,6 +55,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Family": "substantiv",
   "Holidays": "substantiv",
   "Actions": "verb",
+  "Scandinavia": "substantiv",
   // Serbian
   "Животиње": "substantiv",
   "Породица": "substantiv",
@@ -66,6 +68,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Ствари": "substantiv",
   "Школа": "substantiv",
   "Бабларна": "substantiv",
+  "Скандинавија": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
@@ -122,6 +125,16 @@ export const parentCategories: ParentCategoryOption[] = [
     sr: "ТВ серије",
     children: [
       { key: "Babblarna", parentKey: "TV-serier", emoji: "🟡", sv: "Babblarna", en: "Babblarna", sr: "Бабларна" },
+    ],
+  },
+  {
+    key: "Länder",
+    emoji: "🌍",
+    sv: "Länder",
+    en: "Countries",
+    sr: "Земље",
+    children: [
+      { key: "Skandinavien", parentKey: "Länder", emoji: "🇸🇪", sv: "Skandinavien", en: "Scandinavia", sr: "Скандинавија" },
     ],
   },
 ];

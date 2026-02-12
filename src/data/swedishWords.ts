@@ -422,6 +422,20 @@ export const swedishWords: WordData[] = [
   { word: "DADDA", hint: "Blå figur i Babblarna som tycker om att läsa och berätta", vagueHint: "Blå och klok", category: "📺 Babblarna", difficulty: "easy" },
   { word: "DIDDI", hint: "Rosa figur i Babblarna som älskar att rita och måla", vagueHint: "Rosa och kreativ", category: "📺 Babblarna", difficulty: "easy" },
   { word: "DODDO", hint: "Den stora snälla figuren i Babblarna som tar hand om alla", vagueHint: "Stor och omtänksam", category: "📺 Babblarna", difficulty: "easy" },
+
+  // 🌍 Skandinavien - EASY
+  { word: "SVERIGE", hint: "Landet där du kan se norrsken och äta köttbullar", vagueHint: "Blågult flaggland", category: "🌍 Skandinavien", difficulty: "easy" },
+  { word: "NORGE", hint: "Grannlandet med fjordar och fjäll", vagueHint: "Fjordar överallt", category: "🌍 Skandinavien", difficulty: "easy" },
+  { word: "DANMARK", hint: "Landet med Legoland och Köpenhamn", vagueHint: "Platt och mysigt", category: "🌍 Skandinavien", difficulty: "easy" },
+  { word: "FINLAND", hint: "Landet med tusen sjöar och bastu", vagueHint: "Sjöar och tystnad", category: "🌍 Skandinavien", difficulty: "easy" },
+  { word: "ISLAND", hint: "Ön med vulkaner och varma källor", vagueHint: "Eld och is", category: "🌍 Skandinavien", difficulty: "easy" },
+
+  // 🌍 Skandinavien - HARD
+  { word: "STOCKHOLM", hint: "Sveriges huvudstad som ligger på flera öar", vagueHint: "Stad på vatten", category: "🌍 Skandinavien", difficulty: "hard" },
+  { word: "OSLO", hint: "Norges huvudstad vid fjorden", vagueHint: "Norsk storstad", category: "🌍 Skandinavien", difficulty: "hard" },
+  { word: "KÖPENHAMN", hint: "Danmarks huvudstad med Den lilla sjöjungfrun", vagueHint: "Dansk storstad", category: "🌍 Skandinavien", difficulty: "hard" },
+  { word: "HELSINGFORS", hint: "Finlands huvudstad vid kusten", vagueHint: "Finsk storstad", category: "🌍 Skandinavien", difficulty: "hard" },
+  { word: "REYKJAVIK", hint: "Islands huvudstad, världens nordligaste", vagueHint: "Nordligast av alla", category: "🌍 Skandinavien", difficulty: "hard" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

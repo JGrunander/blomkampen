@@ -414,6 +414,20 @@ export const englishWords: WordData[] = [
   { word: "DADDA", hint: "Blue character in Babblarna who likes to read and tell stories", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Blue and wise" },
   { word: "DIDDI", hint: "Pink character in Babblarna who loves to draw and paint", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Pink and creative" },
   { word: "DODDO", hint: "The big kind character in Babblarna who takes care of everyone", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Big and caring" },
+
+  // 🌍 Scandinavia - EASY
+  { word: "SWEDEN", hint: "The country where you can see northern lights and eat meatballs", category: "🌍 Scandinavia", difficulty: "easy", vagueHint: "Blue and yellow flag" },
+  { word: "NORWAY", hint: "The neighboring country with fjords and mountains", category: "🌍 Scandinavia", difficulty: "easy", vagueHint: "Fjords everywhere" },
+  { word: "DENMARK", hint: "The country with Legoland and Copenhagen", category: "🌍 Scandinavia", difficulty: "easy", vagueHint: "Flat and cozy" },
+  { word: "FINLAND", hint: "The country with a thousand lakes and saunas", category: "🌍 Scandinavia", difficulty: "easy", vagueHint: "Lakes and silence" },
+  { word: "ICELAND", hint: "The island with volcanoes and hot springs", category: "🌍 Scandinavia", difficulty: "easy", vagueHint: "Fire and ice" },
+
+  // 🌍 Scandinavia - HARD
+  { word: "STOCKHOLM", hint: "Sweden's capital built on several islands", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "City on water" },
+  { word: "OSLO", hint: "Norway's capital by the fjord", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Norwegian big city" },
+  { word: "COPENHAGEN", hint: "Denmark's capital with The Little Mermaid", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Danish big city" },
+  { word: "HELSINKI", hint: "Finland's capital on the coast", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Finnish big city" },
+  { word: "REYKJAVIK", hint: "Iceland's capital, the world's northernmost", category: "🌍 Scandinavia", difficulty: "hard", vagueHint: "Northernmost of all" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

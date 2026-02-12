@@ -414,6 +414,20 @@ export const serbianWords: WordData[] = [
   { word: "ДАДА", hint: "Плави лик из Бабларне који воли да чита и прича приче", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Плав и мудар" },
   { word: "ДИДИ", hint: "Розе лик из Бабларне који воли да црта и слика", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Розе и креативан" },
   { word: "ДОДО", hint: "Велики добри лик из Бабларне који брине о свима", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Велик и брижан" },
+
+  // 🌍 Скандинавија - EASY
+  { word: "ШВЕДСКА", hint: "Земља где можеш видети северну светлост и јести ћуфте", category: "🌍 Скандинавија", difficulty: "easy", vagueHint: "Плаво-жута застава" },
+  { word: "НОРВЕШКА", hint: "Суседна земља са фјордовима и планинама", category: "🌍 Скандинавија", difficulty: "easy", vagueHint: "Фјордови свуда" },
+  { word: "ДАНСКА", hint: "Земља са Леголандом и Копенхагеном", category: "🌍 Скандинавија", difficulty: "easy", vagueHint: "Равна и пријатна" },
+  { word: "ФИНСКА", hint: "Земља са хиљаду језера и саунама", category: "🌍 Скандинавија", difficulty: "easy", vagueHint: "Језера и тишина" },
+  { word: "ИСЛАНД", hint: "Острво са вулканима и топлим изворима", category: "🌍 Скандинавија", difficulty: "easy", vagueHint: "Ватра и лед" },
+
+  // 🌍 Скандинавија - HARD
+  { word: "СТОКХОЛМ", hint: "Главни град Шведске који лежи на неколико острва", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Град на води" },
+  { word: "ОСЛО", hint: "Главни град Норвешке поред фјорда", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Норвешки велеград" },
+  { word: "КОПЕНХАГЕН", hint: "Главни град Данске са Малом сиреном", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Дански велеград" },
+  { word: "ХЕЛСИНКИ", hint: "Главни град Финске на обали", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Фински велеград" },
+  { word: "РЕЈКЈАВИК", hint: "Главни град Исланда, најсевернији на свету", category: "🌍 Скандинавија", difficulty: "hard", vagueHint: "Најсевернији од свих" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
