@@ -83,6 +83,9 @@ const HangmanGame = () => {
   // Word class info overlay
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
+  // "BRA JOBBAT!" feedback popup
+  const [showBraJobbat, setShowBraJobbat] = useState(false);
+  
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
   
@@ -161,6 +164,8 @@ const HangmanGame = () => {
     setGuessedLetters(prev => new Set([...prev, letter]));
     if (currentWord.word.includes(letter)) {
       playCorrectSound();
+      setShowBraJobbat(true);
+      setTimeout(() => setShowBraJobbat(false), 1200);
     } else {
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
@@ -744,6 +749,23 @@ const HangmanGame = () => {
                 <p className="text-lg text-foreground/90 leading-relaxed">
                   {getWordClassDescription(wordClassInfo, language)}
                 </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* "BRA JOBBAT!" Feedback Popup */}
+        <AnimatePresence>
+          {showBraJobbat && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0, y: -50 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0, y: 50 }}
+              transition={{ type: "spring", stiffness: 300, damping: 12, duration: 0.3 }}
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[10000] pointer-events-none"
+            >
+              <div className="bg-gradient-to-br from-green-400 to-emerald-500 text-white font-black text-4xl sm:text-6xl px-8 sm:px-12 py-6 sm:py-8 rounded-3xl shadow-2xl animate-pulse">
+                {language === "sv" ? "BRA JOBBAT!" : language === "en" ? "GREAT JOB!" : "БРАВА!"}
               </div>
             </motion.div>
           )}
