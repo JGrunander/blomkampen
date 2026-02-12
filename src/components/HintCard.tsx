@@ -68,7 +68,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="relative flex items-center justify-between mb-0.5 w-full">
+      <div className="flex items-center mb-0.5 w-full">
         {/* Left: Lightbulb */}
         <div className="flex-shrink-0">
           {showHint && category && (
@@ -83,8 +83,8 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Center: Category - visually centered between lightbulb and speaker */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none" style={{ transform: 'translateX(-3rem)' }}>
+        {/* Center: Category - takes remaining space, text centered */}
+        <div className="flex-1 flex items-center justify-center">
           {showHint && category && (
             <span className="text-sm sm:text-base font-semibold text-foreground/80">
               {(() => {
