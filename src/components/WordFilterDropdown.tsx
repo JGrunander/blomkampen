@@ -24,6 +24,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
   const getAllLabel = () => language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
   const getWordClassSectionLabel = () => language === "sv" ? "Ordklasser" : language === "en" ? "Word classes" : "Врсте речи";
   const getCategorySectionLabel = () => language === "sv" ? "Kategorier" : language === "en" ? "Categories" : "Категорије";
+  const getPopCultureLabel = () => language === "sv" ? "Populärkultur & Världen" : language === "en" ? "Pop culture & World" : "Поп култура и Свет";
 
   const isFilterActive = (f: WordFilter) => {
     if (f.type === "all" && wordFilter.type === "all") return true;
@@ -116,7 +117,10 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
             })}
           </div>
 
-          {/* Expandable parent categories (Film, TV-serier, Länder) */}
+          {/* Populärkultur & Världen */}
+          <p className="text-[10px] font-bold text-muted-foreground px-1 pt-1 uppercase tracking-wider">
+            {getPopCultureLabel()}
+          </p>
           {parentCategories.map((parent) => {
             const isExpanded = expandedParents.has(parent.key);
             const hasChildren = parent.children.length > 0;
