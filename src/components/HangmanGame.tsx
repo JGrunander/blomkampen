@@ -413,7 +413,7 @@ const HangmanGame = () => {
         }}
       >
         {/* Header - compact on all screens */}
-        <motion.div className="text-center mb-1 sm:mb-2" initial={{
+        <motion.div className="text-center -mt-1 mb-1 sm:mb-2" initial={{
           opacity: 0,
           y: -20
         }} animate={{
