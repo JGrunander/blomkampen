@@ -614,9 +614,9 @@ const HangmanGame = () => {
             />
           </div>
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="relative z-10 flex items-center justify-center -my-24 sm:-my-20 md:-my-18">
+          <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-24 sm:-my-20 md:-my-18">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
-            <div className="relative flex-shrink-0 pointer-events-auto mt-4">
+            <div className="relative flex-shrink-0 pointer-events-auto">
               <motion.div
                 className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
                 style={{ transformOrigin: "center" }}
