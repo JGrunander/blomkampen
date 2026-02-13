@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
@@ -59,6 +60,7 @@ const DifficultySettings = ({
   toddlerInputMode,
   onToddlerInputModeChange,
 }: DifficultySettingsProps) => {
+  const [open, setOpen] = useState(false);
   const currentLabel = getLabel(maxWrongGuesses, language);
 
   const t = {
@@ -135,8 +137,13 @@ const DifficultySettings = ({
     }
   };
 
+  const handleToddlerInputModeSelect = (mode: "drag" | "keyboard") => {
+    onToddlerInputModeChange(mode);
+    setOpen(false);
+  };
+
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button 
           variant="outline" 
@@ -180,7 +187,7 @@ const DifficultySettings = ({
           {toddlerMode && (
             <div className="flex gap-2 -mt-1">
               <button
-                onClick={() => onToddlerInputModeChange("keyboard")}
+                onClick={() => handleToddlerInputModeSelect("keyboard")}
                 className={`flex-1 rounded-xl px-2 py-2 text-center transition-all text-sm font-bold ${
                   toddlerInputMode === "keyboard"
                     ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
@@ -193,7 +200,7 @@ const DifficultySettings = ({
                 </p>
               </button>
               <button
-                onClick={() => onToddlerInputModeChange("drag")}
+                onClick={() => handleToddlerInputModeSelect("drag")}
                 className={`flex-1 rounded-xl px-2 py-2 text-center transition-all text-sm font-bold ${
                   toddlerInputMode === "drag"
                     ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
