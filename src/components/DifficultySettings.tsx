@@ -145,10 +145,10 @@ const DifficultySettings = ({
           </div>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-80 p-4 rounded-2xl" align="center">
+      <PopoverContent className="w-[22rem] p-4 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
           <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-warning" />
+            <Sparkles className="w-4 h-4 text-warning" />
             {t.title}
           </h3>
 
@@ -192,7 +192,7 @@ const DifficultySettings = ({
           <div className="pt-3 border-t border-border space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                {showHint ? <Lightbulb className="w-4 h-4 text-info" /> : <LightbulbOff className="w-4 h-4 text-muted-foreground" />}
+                {showHint ? <Lightbulb className="w-3.5 h-3.5 text-info" /> : <LightbulbOff className="w-3.5 h-3.5 text-muted-foreground" />}
                 <span className="text-sm font-medium text-foreground">{t.showHint}</span>
               </div>
               <Switch checked={showHint} onCheckedChange={onShowHintChange} />
@@ -202,11 +202,11 @@ const DifficultySettings = ({
                 <p className="text-xs text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
                   <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className="flex-1 rounded-xl text-xs h-8">
-                    <Zap className="w-3 h-3 mr-1" />
+                    <Zap className="w-2.5 h-2.5 mr-1" />
                     {t.clear}
                   </Button>
                   <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className="flex-1 rounded-xl text-xs h-8">
-                    <Brain className="w-3 h-3 mr-1" />
+                    <Brain className="w-2.5 h-2.5 mr-1" />
                     {t.vague}
                   </Button>
                 </div>
