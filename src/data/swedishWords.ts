@@ -496,6 +496,23 @@ export const swedishWords: WordData[] = [
   { word: "SNÖGUBBE", hint: "Olaf är en sådan", vagueHint: "Gjord av snö", category: "❄️ Frost", difficulty: "easy" },
   { word: "TROLLKARLAR", hint: "Magiska stenvarelser som hjälpte Kristoff", vagueHint: "Ser ut som stenar", category: "❄️ Frost", difficulty: "easy" },
   { word: "MARSHMALLOW", hint: "Elsas stora ismonster som vaktar slottet", vagueHint: "Jättestor och kall", category: "❄️ Frost", difficulty: "easy" },
+
+  // 🧒 Svenska barnvisor - EASY (15 words)
+  { word: "LAMM", hint: "Bä bä vita...", vagueHint: "Ulligt och vitt", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "ULL", hint: "Det som lammet ger i sången", vagueHint: "Mjukt och varmt", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "STJÄRNA", hint: "Blinka lilla...", vagueHint: "Lyser på himlen", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "SPINDEL", hint: "Imse vimse...", vagueHint: "Klättrar uppför tråden", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "BUSS", hint: "Hjulen på den går runt runt runt", vagueHint: "Kör genom stan", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "EKORRE", hint: "Lilla... satt i en gran", vagueHint: "Liten och snabb i trädet", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "SOLSKEN", hint: "Du är mitt fina...", vagueHint: "Gör mig glad", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "TROLLMOR", hint: "Hon sjöng en liten visa", vagueHint: "Bor i en stuga", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "RÄVEN", hint: "... raskar över isen", vagueHint: "Spring spring spring", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "TOMTEN", hint: "Nu tändas tusen juleljus – vem kommer?", vagueHint: "Kommer på julen", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "BJÖRNEN", hint: "... sover, ... sover i sitt lugna bo", vagueHint: "Sover hela vintern", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "SOCKERBAGARE", hint: "En... här bor jag", vagueHint: "Bakar söta saker", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "MÅNE", hint: "Mors lilla Olle mötte den", vagueHint: "Lyser på natten", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "BRODER", hint: "... Jakob, sover du?", vagueHint: "Ring i klockan!", category: "🧒 Barnvisor", difficulty: "easy" },
+  { word: "PIPPI", hint: "Här kommer... Långstrump", vagueHint: "Starkast i världen", category: "🧒 Barnvisor", difficulty: "easy" },
 ];
 
 export const getRandomWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

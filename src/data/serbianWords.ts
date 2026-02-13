@@ -488,6 +488,23 @@ export const serbianWords: WordData[] = [
   { word: "СНЕШКО", hint: "Олаф је један такав", category: "❄️ Frost", difficulty: "easy", vagueHint: "Направљен од снега" },
   { word: "ТРОЛОВИ", hint: "Магична каменa створења која су помогла Кристофу", category: "❄️ Frost", difficulty: "easy", vagueHint: "Изгледају као камење" },
   { word: "МАРШМЕЛОУ", hint: "Елсино велико ледено чудовиште које чува замак", category: "❄️ Frost", difficulty: "easy", vagueHint: "Огроман и хладан" },
+
+  // 🧒 Шведске дечје песме - EASY (15 words)
+  { word: "ЈАГЊЕ", hint: "Бе бе бело...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Вунено и бело" },
+  { word: "ВУНА", hint: "Оно што јагње даје у песми", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Меко и топло" },
+  { word: "ЗВЕЗДА", hint: "Светлуцај мала...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Сија на небу" },
+  { word: "ПАУК", hint: "Мали мали...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Пење се уз олук" },
+  { word: "АУТОБУС", hint: "Точкови на... се врте и врте", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Вози кроз град" },
+  { word: "ВЕВЕРИЦА", hint: "Мала... седела на дрвету", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Мала и брза на дрвету" },
+  { word: "СУНЦЕ", hint: "Ти си моје...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Чини ме срећним" },
+  { word: "ТРОЛ", hint: "Мама трол певала је песмицу", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Живи у колиби" },
+  { word: "ЛИСИЦА", hint: "... јури преко леда", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Трчи трчи трчи" },
+  { word: "ДЕДА МРАЗ", hint: "Хиљаду божићних свећа – ко долази?", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Долази за Божић" },
+  { word: "МЕДВЕД", hint: "... спава у свом мирном брлогу", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Спава целе зиме" },
+  { word: "ПЕКАР", hint: "Један слаткиш... овде живи", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Пече слатке ствари" },
+  { word: "МЕСЕЦ", hint: "Мали Оле га је срео на путу", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Сија ноћу" },
+  { word: "БРАТ", hint: "... Јаков, спаваш ли?", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Звони у звоно!" },
+  { word: "ПИПИ", hint: "Ево долази... Дугачарапа", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Најјача на свету" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

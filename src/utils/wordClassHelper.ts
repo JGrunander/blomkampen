@@ -91,6 +91,8 @@ const categoryToWordClass: Record<string, WordClass> = {
   "HarryPotter": "substantiv",
   // Film
   "Frost": "substantiv",
+  // Låttexter / Song lyrics
+  "Barnvisor": "substantiv",
 };
 
 // All available thematic categories with emoji and translations
@@ -159,6 +161,16 @@ export const parentCategories: ParentCategoryOption[] = [
     sr: "ТВ серије",
     children: [
       { key: "Babblarna", parentKey: "TV-serier", emoji: "🟡", sv: "Babblarna", en: "Babblarna", sr: "Бабларна" },
+    ],
+  },
+  {
+    key: "Låttexter",
+    emoji: "🎵",
+    sv: "Låttexter",
+    en: "Song lyrics",
+    sr: "Текстови песама",
+    children: [
+      { key: "Barnvisor", parentKey: "Låttexter", emoji: "🧒", sv: "Svenska barnvisor", en: "Swedish nursery rhymes", sr: "Шведске дечје песме" },
     ],
   },
   {

@@ -488,6 +488,23 @@ export const englishWords: WordData[] = [
   { word: "SNOWMAN", hint: "Olaf is one of these", category: "❄️ Frost", difficulty: "easy", vagueHint: "Made of snow" },
   { word: "TROLLS", hint: "Magical rock creatures who helped Kristoff", category: "❄️ Frost", difficulty: "easy", vagueHint: "Look like stones" },
   { word: "MARSHMALLOW", hint: "Elsa's big ice monster guarding the castle", category: "❄️ Frost", difficulty: "easy", vagueHint: "Huge and cold" },
+
+  // 🧒 Swedish nursery rhymes - EASY (15 words)
+  { word: "LAMB", hint: "Baa baa white...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Woolly and white" },
+  { word: "WOOL", hint: "What the lamb gives in the song", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Soft and warm" },
+  { word: "STAR", hint: "Twinkle twinkle little...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Shines in the sky" },
+  { word: "SPIDER", hint: "Itsy bitsy...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Climbs up the spout" },
+  { word: "BUS", hint: "The wheels on the... go round and round", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Drives through town" },
+  { word: "SQUIRREL", hint: "Little... sat in a tree", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Small and quick in the tree" },
+  { word: "SUNSHINE", hint: "You are my...", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Makes me happy" },
+  { word: "TROLL", hint: "Troll mother sang a little song", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Lives in a cottage" },
+  { word: "FOX", hint: "The... dashes across the ice", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Run run run" },
+  { word: "SANTA", hint: "A thousand Christmas lights are lit – who comes?", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Comes at Christmas" },
+  { word: "BEAR", hint: "The... sleeps in its cozy den", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Sleeps all winter" },
+  { word: "BAKER", hint: "A sugar... lives here", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Bakes sweet things" },
+  { word: "MOON", hint: "Little Olle met it on the way", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Shines at night" },
+  { word: "BROTHER", hint: "... John, are you sleeping?", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Ring the bell!" },
+  { word: "PIPPI", hint: "Here comes... Longstocking", category: "🧒 Barnvisor", difficulty: "easy", vagueHint: "Strongest in the world" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
