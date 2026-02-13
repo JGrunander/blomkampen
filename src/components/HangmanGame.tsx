@@ -678,6 +678,7 @@ const HangmanGame = () => {
                 onGuess={handleGuess}
                 language={language}
                 gameOver={gameOver}
+                letterSize={keyboardLetterSize}
               />
             ) : toddlerMode && toddlerInputMode === "keyboard" ? (
               <>
