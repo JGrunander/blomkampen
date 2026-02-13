@@ -13,10 +13,8 @@ interface ToddlerDragDropProps {
 
 interface DragState {
   letter: string;
-  startX: number;
-  startY: number;
-  currentX: number;
-  currentY: number;
+  x: number;
+  y: number;
 }
 
 const getAlphabet = (language: Language): string[] => {
@@ -27,105 +25,83 @@ const getAlphabet = (language: Language): string[] => {
 
 const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: ToddlerDragDropProps) => {
   const [dragState, setDragState] = useState<DragState | null>(null);
-  const [successSlots, setSuccessSlots] = useState<Set<number>>(new Set());
   const [shakeLetters, setShakeLetters] = useState<Set<string>>(new Set());
   const slotRefs = useRef<Map<number, HTMLDivElement>>(new Map());
+  const containerRef = useRef<HTMLDivElement>(null);
   const { playCorrectSound } = useLetterSounds();
 
   const alphabet = getAlphabet(language);
+  const allGuessed = word.split("").every(l => guessedLetters.has(l));
 
-  // Sync successSlots with guessedLetters
+  // Global pointer move/up while dragging (attached to window for reliable tracking)
   useEffect(() => {
-    const newSlots = new Set<number>();
-    word.split("").forEach((letter, i) => {
-      if (guessedLetters.has(letter)) newSlots.add(i);
-    });
-    setSuccessSlots(newSlots);
-  }, [guessedLetters, word]);
+    if (!dragState) return;
+
+    const handleMove = (e: PointerEvent) => {
+      e.preventDefault();
+      setDragState(prev => prev ? { ...prev, x: e.clientX, y: e.clientY } : null);
+    };
+
+    const handleUp = (e: PointerEvent) => {
+      e.preventDefault();
+      // Check drop target
+      let matched = false;
+
+      slotRefs.current.forEach((slotEl, slotIndex) => {
+        const slotRect = slotEl.getBoundingClientRect();
+        const slotLetter = word[slotIndex];
+
+        if (slotLetter === dragState.letter && !guessedLetters.has(slotLetter)) {
+          const expand = 24;
+          if (
+            e.clientX >= slotRect.left - expand &&
+            e.clientX <= slotRect.right + expand &&
+            e.clientY >= slotRect.top - expand &&
+            e.clientY <= slotRect.bottom + expand
+          ) {
+            matched = true;
+          }
+        }
+      });
+
+      if (matched) {
+        playCorrectSound();
+        onGuess(dragState.letter);
+      } else {
+        setShakeLetters(prev => new Set([...prev, dragState.letter]));
+        setTimeout(() => {
+          setShakeLetters(prev => {
+            const next = new Set(prev);
+            next.delete(dragState!.letter);
+            return next;
+          });
+        }, 500);
+      }
+
+      setDragState(null);
+    };
+
+    window.addEventListener("pointermove", handleMove, { passive: false });
+    window.addEventListener("pointerup", handleUp);
+    window.addEventListener("pointercancel", () => setDragState(null));
+
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("pointerup", handleUp);
+      window.removeEventListener("pointercancel", () => setDragState(null));
+    };
+  }, [dragState, word, guessedLetters, onGuess, playCorrectSound]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
     if (guessedLetters.has(letter) || gameOver) return;
     e.preventDefault();
-    (e.target as HTMLElement).setPointerCapture(e.pointerId);
-
-    setDragState({
-      letter,
-      startX: e.clientX,
-      startY: e.clientY,
-      currentX: e.clientX,
-      currentY: e.clientY,
-    });
+    e.stopPropagation();
+    setDragState({ letter, x: e.clientX, y: e.clientY });
   }, [guessedLetters, gameOver]);
 
-  const handlePointerMove = useCallback((e: React.PointerEvent) => {
-    if (!dragState) return;
-    e.preventDefault();
-    setDragState(prev => prev ? { ...prev, currentX: e.clientX, currentY: e.clientY } : null);
-  }, [dragState]);
-
-  const handlePointerUp = useCallback((e: React.PointerEvent) => {
-    if (!dragState) return;
-    e.preventDefault();
-
-    const dragCenterX = dragState.currentX;
-    const dragCenterY = dragState.currentY;
-    let matched = false;
-
-    // Check if dropped on ANY matching slot
-    slotRefs.current.forEach((slotEl, slotIndex) => {
-      const slotRect = slotEl.getBoundingClientRect();
-      const slotLetter = word[slotIndex];
-
-      if (slotLetter === dragState.letter && !guessedLetters.has(slotLetter)) {
-        // Generous hit area for toddlers
-        const expandedRect = {
-          left: slotRect.left - 20,
-          right: slotRect.right + 20,
-          top: slotRect.top - 20,
-          bottom: slotRect.bottom + 20,
-        };
-
-        if (
-          dragCenterX >= expandedRect.left &&
-          dragCenterX <= expandedRect.right &&
-          dragCenterY >= expandedRect.top &&
-          dragCenterY <= expandedRect.bottom
-        ) {
-          matched = true;
-        }
-      }
-    });
-
-    if (matched) {
-      // Guessing the letter fills ALL instances of it in the word
-      playCorrectSound();
-      onGuess(dragState.letter);
-    } else {
-      // Shake feedback
-      setShakeLetters(prev => new Set([...prev, dragState.letter]));
-      setTimeout(() => {
-        setShakeLetters(prev => {
-          const next = new Set(prev);
-          next.delete(dragState.letter);
-          return next;
-        });
-      }, 500);
-    }
-
-    setDragState(null);
-  }, [dragState, word, guessedLetters, onGuess, playCorrectSound]);
-
-  const dragOffset = dragState
-    ? { x: dragState.currentX - dragState.startX, y: dragState.currentY - dragState.startY }
-    : null;
-
-  const isDragging = dragState && dragOffset && (Math.abs(dragOffset.x) > 8 || Math.abs(dragOffset.y) > 8);
-
-  const allGuessed = word.split("").every(l => guessedLetters.has(l));
-
   return (
-    <div className="flex flex-col items-center gap-4 sm:gap-6 w-full touch-none">
-      {/* Word Slots - drop targets */}
+    <div ref={containerRef} className="flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none">
+      {/* Word Slots */}
       <div className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
         {word.split("").map((letter, index) => {
           const isRevealed = guessedLetters.has(letter);
@@ -170,16 +146,16 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
         })}
       </div>
 
-      {/* Instruction text */}
+      {/* Instruction */}
       <p className="text-xs sm:text-sm text-muted-foreground font-medium text-center">
         {language === "sv"
-          ? "Dra bokstaven till rätt streck! 👆"
+          ? "Håll inne och dra bokstaven till rätt ruta! 👆"
           : language === "en"
-            ? "Drag the letter to the right spot! 👆"
-            : "Превуци слово на право место! 👆"}
+            ? "Hold and drag the letter to the right box! 👆"
+            : "Држи и превуци слово на право место! 👆"}
       </p>
 
-      {/* Full keyboard layout */}
+      {/* Full keyboard */}
       {!allGuessed && (
         <div className="flex flex-col items-center gap-1.5 sm:gap-2 px-2 w-full max-w-md">
           {(() => {
@@ -197,46 +173,33 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
                   const isShaking = shakeLetters.has(letter);
 
                   return (
-                    <motion.button
+                    <motion.div
                       key={letter}
                       onPointerDown={(e) => handlePointerDown(e, letter)}
-                      onPointerMove={handlePointerMove}
-                      onPointerUp={handlePointerUp}
-                      disabled={isGuessed || gameOver}
                       className={`
                         w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12
                         rounded-full font-bold text-sm sm:text-base md:text-lg
                         shadow-md border-2
+                        flex items-center justify-center
                         transition-colors duration-200
-                        cursor-grab active:cursor-grabbing
                         ${isGuessed && isInWord
-                          ? "bg-success/20 text-success border-success/40 opacity-50 cursor-default"
+                          ? "bg-success/20 text-success border-success/40 opacity-50"
                           : isGuessed
-                            ? "bg-muted/40 text-muted-foreground/40 border-muted/30 opacity-30 cursor-default"
+                            ? "bg-muted/40 text-muted-foreground/40 border-muted/30 opacity-30"
                             : isBeingDragged
-                              ? "bg-gradient-to-br from-primary to-accent text-white border-primary shadow-2xl z-50"
-                              : "bg-white hover:bg-primary/5 text-foreground border-border hover:border-primary/50"
+                              ? "bg-primary/20 text-primary/40 border-primary/30"
+                              : "bg-white hover:bg-primary/5 text-foreground border-border hover:border-primary/50 cursor-grab"
                         }
                       `}
-                      style={
-                        isBeingDragged && dragOffset
-                          ? {
-                              transform: `translate(${dragOffset.x}px, ${dragOffset.y}px) scale(1.2)`,
-                              zIndex: 100,
-                              position: "relative" as const,
-                            }
-                          : undefined
-                      }
                       animate={
                         isShaking
-                          ? { opacity: 1, scale: 1, x: [0, -8, 8, -8, 8, 0] }
-                          : { opacity: 1, scale: 1 }
+                          ? { x: [0, -8, 8, -8, 8, 0] }
+                          : {}
                       }
-                      transition={isShaking ? { duration: 0.4 } : { type: "spring", stiffness: 300 }}
-                      initial={{ opacity: 0, scale: 0.5 }}
+                      transition={isShaking ? { duration: 0.4 } : {}}
                     >
                       {letter}
-                    </motion.button>
+                    </motion.div>
                   );
                 })}
               </div>
@@ -245,7 +208,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
         </div>
       )}
 
-      {/* All letters guessed - celebration */}
+      {/* Celebration */}
       {allGuessed && !gameOver && (
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
@@ -257,6 +220,22 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
             {language === "sv" ? "Bra jobbat!" : language === "en" ? "Well done!" : "Браво!"}
           </p>
         </motion.div>
+      )}
+
+      {/* Floating drag ghost - follows pointer */}
+      {dragState && (
+        <div
+          className="fixed pointer-events-none z-[9999]"
+          style={{
+            left: dragState.x,
+            top: dragState.y,
+            transform: "translate(-50%, -50%)",
+          }}
+        >
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-2xl border-2 border-primary scale-110">
+            {dragState.letter}
+          </div>
+        </div>
       )}
     </div>
   );
