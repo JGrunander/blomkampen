@@ -408,12 +408,12 @@ export const englishWords: WordData[] = [
   { word: "WHISTLE", hint: "Make sound by blowing air between your lips", category: "🏃 Actions", difficulty: "hard", vagueHint: "A melody without words" },
 
   // 📺 Babblarna - EASY
-  { word: "BABBA", hint: "Red character in Babblarna who loves music", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Red and musical" },
+  { word: "BABBA", hint: "Brown character in Babblarna who loves music", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Brown and musical" },
   { word: "BIBBI", hint: "Yellow character in Babblarna who likes to build", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Yellow and constructive" },
-  { word: "BOBBO", hint: "Green character in Babblarna who loves to jump and bounce", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Green and bouncy" },
-  { word: "DADDA", hint: "Blue character in Babblarna who likes to read and tell stories", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Blue and wise" },
+  { word: "BOBBO", hint: "Red character in Babblarna who loves to jump and bounce", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Red and bouncy" },
+  { word: "DADDA", hint: "Green character in Babblarna who likes to read and tell stories", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Green and wise" },
   { word: "DIDDI", hint: "Pink character in Babblarna who loves to draw and paint", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Pink and creative" },
-  { word: "DODDO", hint: "The big kind character in Babblarna who takes care of everyone", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Big and caring" },
+  { word: "DODDO", hint: "Blue/purple character in Babblarna who takes care of everyone", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Blue and caring" },
 
   // 🌍 Scandinavia - EASY
   { word: "SWEDEN", hint: "The country where you can see northern lights and eat meatballs", category: "🌍 Scandinavia", difficulty: "easy", vagueHint: "Blue and yellow flag" },

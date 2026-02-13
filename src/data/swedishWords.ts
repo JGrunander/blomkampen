@@ -416,12 +416,12 @@ export const swedishWords: WordData[] = [
   { word: "VISSLA", hint: "Göra ljud genom att blåsa luft mellan läpparna", vagueHint: "En melodi utan ord", category: "🏃 Handlingar", difficulty: "hard" },
 
   // 📺 Babblarna - EASY
-  { word: "BABBA", hint: "Röd figur i Babblarna som älskar musik", vagueHint: "Röd och musikalisk", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "BABBA", hint: "Brun figur i Babblarna som älskar musik", vagueHint: "Brun och musikalisk", category: "📺 Babblarna", difficulty: "easy" },
   { word: "BIBBI", hint: "Gul figur i Babblarna som gillar att bygga", vagueHint: "Gul och konstruktiv", category: "📺 Babblarna", difficulty: "easy" },
-  { word: "BOBBO", hint: "Grön figur i Babblarna som älskar att hoppa och studsa", vagueHint: "Grön och hoppig", category: "📺 Babblarna", difficulty: "easy" },
-  { word: "DADDA", hint: "Blå figur i Babblarna som tycker om att läsa och berätta", vagueHint: "Blå och klok", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "BOBBO", hint: "Röd figur i Babblarna som älskar att hoppa och studsa", vagueHint: "Röd och hoppig", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "DADDA", hint: "Grön figur i Babblarna som tycker om att läsa och berätta", vagueHint: "Grön och klok", category: "📺 Babblarna", difficulty: "easy" },
   { word: "DIDDI", hint: "Rosa figur i Babblarna som älskar att rita och måla", vagueHint: "Rosa och kreativ", category: "📺 Babblarna", difficulty: "easy" },
-  { word: "DODDO", hint: "Den stora snälla figuren i Babblarna som tar hand om alla", vagueHint: "Stor och omtänksam", category: "📺 Babblarna", difficulty: "easy" },
+  { word: "DODDO", hint: "Blå/lila figur i Babblarna som tar hand om alla", vagueHint: "Blå och omtänksam", category: "📺 Babblarna", difficulty: "easy" },
 
   // 🌍 Skandinavien - EASY
   { word: "SVERIGE", hint: "Landet där du kan se norrsken och äta köttbullar", vagueHint: "Blågult flaggland", category: "🌍 Skandinavien", difficulty: "easy" },
