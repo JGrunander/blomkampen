@@ -30,7 +30,7 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
   return (
     <AnimatePresence>
       <motion.div
-        className="flex-shrink-0 pointer-events-none mt-5"
+        className="flex-shrink-0 pointer-events-none mt-10"
         initial={{ opacity: 0, scale: 0.5, x: -20 }}
         animate={{ opacity: 1, scale: 1, x: 0 }}
         exit={{ opacity: 0, scale: 0.5 }}
