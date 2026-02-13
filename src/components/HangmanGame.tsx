@@ -72,7 +72,7 @@ const HangmanGame = () => {
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [toddlerMode, setToddlerMode] = useState(false);
-  const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard">("drag");
+  const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard">("keyboard");
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
