@@ -72,7 +72,7 @@ const HangmanGame = () => {
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [toddlerMode, setToddlerMode] = useState(false);
-  const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard">("keyboard");
+  const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
@@ -269,6 +269,7 @@ const HangmanGame = () => {
   const handleToddlerModeChange = useCallback((enabled: boolean) => {
     setToddlerMode(enabled);
     if (enabled) {
+      setToddlerInputMode(null); // No input mode pre-selected
       // Auto-select Babblarna category and easy difficulty
       const babblarnaFilter: WordFilter = { type: "category", categoryKey: "Babblarna" };
       setWordFilter(babblarnaFilter);
@@ -693,6 +694,32 @@ const HangmanGame = () => {
                   userSetRowCount={userSetRowCount}
                 />
               </>
+            ) : toddlerMode && !toddlerInputMode ? (
+              <div className="flex flex-col items-center gap-4 py-8">
+                <p className="text-lg font-bold text-foreground">
+                  {language === "sv" ? "Välj ett läge:" : language === "en" ? "Choose a mode:" : "Изабери режим:"}
+                </p>
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => setToddlerInputMode("keyboard")}
+                    className="rounded-2xl px-6 py-4 text-center transition-all bg-purple-50 border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-100 text-purple-600"
+                  >
+                    <span className="text-3xl block mb-1">⌨️</span>
+                    <p className="text-sm font-bold">
+                      {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}
+                    </p>
+                  </button>
+                  <button
+                    onClick={() => setToddlerInputMode("drag")}
+                    className="rounded-2xl px-6 py-4 text-center transition-all bg-purple-50 border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-100 text-purple-600"
+                  >
+                    <span className="text-3xl block mb-1">✋</span>
+                    <p className="text-sm font-bold">
+                      {language === "sv" ? "Dra & Släpp" : language === "en" ? "Drag & Drop" : "Превуци"}
+                    </p>
+                  </button>
+                </div>
+              </div>
             ) : (
               <>
                 {/* Word Display + Wrong guesses counter */}
