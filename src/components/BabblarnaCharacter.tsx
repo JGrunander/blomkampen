@@ -39,7 +39,7 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
         <img
           src={image}
           alt={word}
-          className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-md"
+          className="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain drop-shadow-md origin-bottom"
         />
       </motion.div>
     </AnimatePresence>
