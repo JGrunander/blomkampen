@@ -668,7 +668,8 @@ const HangmanGame = () => {
             <div className="flex items-center gap-2 sm:gap-4">
               <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
               
-              {/* Wrong guesses counter with hint offer above */}
+              {/* Wrong guesses counter - hidden in toddler mode */}
+              {!toddlerMode && (
               <motion.div 
                 className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
                 initial={{ opacity: 0 }}
@@ -727,6 +728,7 @@ const HangmanGame = () => {
                   })()}
                 </div>
               </motion.div>
+              )}
             </div>
 
             {/* Keyboard */}
