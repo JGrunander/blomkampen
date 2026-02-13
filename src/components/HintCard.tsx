@@ -68,7 +68,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center mb-0.5 w-full">
+      <div className="flex items-center mb-0.5 w-full gap-1.5">
         {/* Left: Lightbulb */}
         <div className="flex-shrink-0">
           {showHint && category && (
