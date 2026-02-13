@@ -72,6 +72,7 @@ const HangmanGame = () => {
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [toddlerMode, setToddlerMode] = useState(false);
+  const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard">("drag");
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
@@ -601,6 +602,8 @@ const HangmanGame = () => {
             language={language}
             toddlerMode={toddlerMode}
             onToddlerModeChange={handleToddlerModeChange}
+            toddlerInputMode={toddlerInputMode}
+            onToddlerInputModeChange={setToddlerInputMode}
           />
         </motion.div>
 
@@ -667,7 +670,7 @@ const HangmanGame = () => {
         <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
-            {toddlerMode ? (
+            {toddlerMode && toddlerInputMode === "drag" ? (
               <ToddlerDragDrop
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
@@ -675,6 +678,21 @@ const HangmanGame = () => {
                 language={language}
                 gameOver={gameOver}
               />
+            ) : toddlerMode && toddlerInputMode === "keyboard" ? (
+              <>
+                <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                <Keyboard 
+                  guessedLetters={guessedLetters} 
+                  correctLetters={correctLetters} 
+                  onGuess={handleGuess} 
+                  disabled={gameOver} 
+                  language={language}
+                  letterSize={keyboardLetterSize}
+                  rowCount={keyboardRowCount}
+                  onRowCountChange={setKeyboardRowCount}
+                  userSetRowCount={userSetRowCount}
+                />
+              </>
             ) : (
               <>
                 {/* Word Display + Wrong guesses counter */}

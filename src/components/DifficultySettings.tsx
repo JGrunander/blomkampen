@@ -7,6 +7,8 @@ import { Switch } from "./ui/switch";
 import { Difficulty } from "@/data/swedishWords";
 import { HintDifficulty } from "@/utils/hintTransformer";
 
+export type ToddlerInputMode = "drag" | "keyboard";
+
 interface DifficultySettingsProps {
   difficulty: Difficulty;
   maxWrongGuesses: number;
@@ -21,6 +23,8 @@ interface DifficultySettingsProps {
   language?: "sv" | "en" | "sr";
   toddlerMode: boolean;
   onToddlerModeChange: (enabled: boolean) => void;
+  toddlerInputMode: ToddlerInputMode;
+  onToddlerInputModeChange: (mode: ToddlerInputMode) => void;
 }
 
 const getLabel = (guesses: number, language: "sv" | "en" | "sr"): { emoji: string; text: string } => {
@@ -52,6 +56,8 @@ const DifficultySettings = ({
   language = "sv",
   toddlerMode,
   onToddlerModeChange,
+  toddlerInputMode,
+  onToddlerInputModeChange,
 }: DifficultySettingsProps) => {
   const currentLabel = getLabel(maxWrongGuesses, language);
 
@@ -169,6 +175,38 @@ const DifficultySettings = ({
               {t.toddlerDesc}
             </p>
           </button>
+
+          {/* Toddler Input Mode selector - only shown when toddler mode is active */}
+          {toddlerMode && (
+            <div className="flex gap-2 -mt-1">
+              <button
+                onClick={() => onToddlerInputModeChange("drag")}
+                className={`flex-1 rounded-xl px-2 py-2 text-center transition-all text-sm font-bold ${
+                  toddlerInputMode === "drag"
+                    ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
+                    : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
+                }`}
+              >
+                <span className="text-base">✋</span>
+                <p className="text-xs mt-0.5">
+                  {language === "sv" ? "Dra & Släpp" : language === "en" ? "Drag & Drop" : "Превуци"}
+                </p>
+              </button>
+              <button
+                onClick={() => onToddlerInputModeChange("keyboard")}
+                className={`flex-1 rounded-xl px-2 py-2 text-center transition-all text-sm font-bold ${
+                  toddlerInputMode === "keyboard"
+                    ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
+                    : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
+                }`}
+              >
+                <span className="text-base">⌨️</span>
+                <p className="text-xs mt-0.5">
+                  {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}
+                </p>
+              </button>
+            </div>
+          )}
 
           <p className="text-sm text-muted-foreground -mt-2">
             {t.chooseWrong}
