@@ -206,7 +206,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
               key={index}
               ref={(el) => { if (el) slotRefs.current.set(index, el); }}
               className={`
-                ${sizes.slot}
+                w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16
                 flex items-center justify-center
                 rounded-xl sm:rounded-2xl border-3 sm:border-4
                 transition-all duration-200
@@ -225,7 +225,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                 {isFilled && (
                   <motion.span
                     key={`filled-${index}`}
-                    className={`${sizes.slotText} font-bold text-success`}
+                    className="text-xl sm:text-2xl md:text-3xl font-bold text-success"
                     initial={{ scale: 0, rotate: -20 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 12 }}
