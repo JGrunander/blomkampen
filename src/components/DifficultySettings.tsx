@@ -161,7 +161,7 @@ const DifficultySettings = ({
           >
             <Baby className="w-4 h-4 mr-2" />
             {t.toddlerMode}
-            <span className="ml-2 text-xs opacity-70">— {t.toddlerDesc}</span>
+            <span className="ml-0.5 text-xs opacity-70">— {t.toddlerDesc}</span>
           </Button>
 
           <p className="text-sm text-muted-foreground -mt-2">
