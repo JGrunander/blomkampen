@@ -153,18 +153,22 @@ const DifficultySettings = ({
           </h3>
 
           {/* Toddler Mode Button */}
-          <Button
-            size="sm"
-            variant={toddlerMode ? "default" : "outline"}
+          <button
             onClick={() => onToddlerModeChange(!toddlerMode)}
-            className={`w-full rounded-xl h-auto py-2 text-sm font-semibold flex-wrap ${toddlerMode ? "bg-pink-400 hover:bg-pink-500 text-white" : "border-pink-300 hover:bg-pink-50"}`}
+            className={`w-full rounded-2xl px-4 py-3 text-left transition-all ${
+              toddlerMode 
+                ? "bg-gradient-to-r from-pink-400 to-pink-300 text-white shadow-md shadow-pink-200/50" 
+                : "bg-pink-50 border-2 border-pink-200 hover:border-pink-300 hover:bg-pink-100/60"
+            }`}
           >
-            <span className="flex items-center gap-1">
-              <Baby className="w-4 h-4" />
-              {t.toddlerMode}
-            </span>
-            <span className="text-xs opacity-70 w-full text-center">— {t.toddlerDesc}</span>
-          </Button>
+            <div className="flex items-center gap-2">
+              <span className="text-lg">👶</span>
+              <span className="font-bold text-sm">{t.toddlerMode.replace("👶 ", "")}</span>
+            </div>
+            <p className={`text-xs mt-0.5 ${toddlerMode ? "text-white/80" : "text-pink-400"}`}>
+              {t.toddlerDesc}
+            </p>
+          </button>
 
           <p className="text-sm text-muted-foreground -mt-2">
             {t.chooseWrong}
