@@ -145,24 +145,24 @@ const DifficultySettings = ({
           </div>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[22rem] p-4 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
-        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-5">
-          <h3 className="font-bold text-lg text-foreground flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-warning" />
+      <PopoverContent className="w-[26rem] p-3 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
+        <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
+          <h3 className="font-bold text-base text-foreground flex items-center gap-1.5">
+            <Sparkles className="w-3.5 h-3.5 text-warning" />
             {t.title}
           </h3>
 
           {/* Toddler Mode Button */}
           <button
             onClick={() => onToddlerModeChange(!toddlerMode)}
-            className={`w-full rounded-2xl px-4 py-3 text-left transition-all ${
+            className={`w-full rounded-xl px-3 py-2 text-left transition-all -mt-1 ${
               toddlerMode 
                 ? "bg-gradient-to-r from-pink-400 to-pink-300 text-white shadow-md shadow-pink-200/50" 
                 : "bg-pink-50 border-2 border-pink-200 hover:border-pink-300 hover:bg-pink-100/60"
             }`}
           >
-            <div className="flex items-center gap-2">
-              <span className="text-lg">👶</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-base">👶</span>
               <span className="font-bold text-sm">{t.toddlerMode.replace("👶 ", "")}</span>
             </div>
             <p className={`text-xs mt-0.5 ${toddlerMode ? "text-white/80" : "text-pink-400"}`}>
@@ -182,10 +182,10 @@ const DifficultySettings = ({
             
             <Slider value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
             
-            <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-3 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
-              <span className="text-2xl">{currentLabel.emoji}</span>
-              <p className="font-bold text-foreground">{currentLabel.text}</p>
-              <p className="text-sm text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
+            <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
+              <span className="text-xl">{currentLabel.emoji}</span>
+              <p className="font-bold text-sm text-foreground">{currentLabel.text}</p>
+              <p className="text-xs text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
             </motion.div>
           </div>
 
