@@ -9,6 +9,7 @@ interface ToddlerDragDropProps {
   onGuess: (letter: string) => void;
   language: Language;
   gameOver: boolean;
+  letterSize?: 1 | 2 | 3 | 4 | 5;
 }
 
 interface DragState {
@@ -23,7 +24,7 @@ const getAlphabet = (language: Language): string[] => {
   return "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ".split("");
 };
 
-const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, letterSize = 1 }: ToddlerDragDropProps) => {
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [shakeLetters, setShakeLetters] = useState<Set<string>>(new Set());
   const slotRefs = useRef<Map<number, HTMLDivElement>>(new Map());
@@ -32,6 +33,16 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
 
   const alphabet = getAlphabet(language);
   const allGuessed = word.split("").every(l => guessedLetters.has(l));
+
+  // Size classes based on letterSize (1-5)
+  const sizeMap = {
+    1: { key: "w-9 h-9 sm:w-11 sm:h-11", text: "text-sm sm:text-base", ghost: "w-12 h-12 text-xl", slot: "w-10 h-12 sm:w-12 sm:h-14", slotText: "text-xl sm:text-2xl" },
+    2: { key: "w-11 h-11 sm:w-13 sm:h-13", text: "text-base sm:text-lg", ghost: "w-14 h-14 text-2xl", slot: "w-12 h-14 sm:w-14 sm:h-16", slotText: "text-2xl sm:text-3xl" },
+    3: { key: "w-13 h-13 sm:w-16 sm:h-16", text: "text-lg sm:text-xl", ghost: "w-16 h-16 text-3xl", slot: "w-14 h-16 sm:w-16 sm:h-18", slotText: "text-3xl sm:text-4xl" },
+    4: { key: "w-16 h-16 sm:w-20 sm:h-20", text: "text-xl sm:text-2xl", ghost: "w-20 h-20 text-4xl", slot: "w-16 h-18 sm:w-20 sm:h-22", slotText: "text-4xl sm:text-5xl" },
+    5: { key: "w-20 h-20 sm:w-24 sm:h-24", text: "text-2xl sm:text-3xl", ghost: "w-24 h-24 text-5xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
+  };
+  const sizes = sizeMap[letterSize];
 
   // Global pointer move/up while dragging (attached to window for reliable tracking)
   useEffect(() => {
@@ -112,7 +123,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
               key={index}
               ref={(el) => { if (el) slotRefs.current.set(index, el); }}
               className={`
-                w-10 h-12 sm:w-12 sm:h-14 md:w-14 md:h-16
+                ${sizes.slot}
                 flex items-center justify-center
                 rounded-xl sm:rounded-2xl
                 border-3 sm:border-4
@@ -132,7 +143,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
                 {isRevealed && (
                   <motion.span
                     key={`revealed-${letter}`}
-                    className="text-xl sm:text-2xl md:text-3xl font-bold text-success"
+                    className={`${sizes.slotText} font-bold text-success`}
                     initial={{ scale: 0, rotate: -20 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: "spring", stiffness: 400, damping: 12 }}
@@ -177,8 +188,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
                       key={letter}
                       onPointerDown={(e) => handlePointerDown(e, letter)}
                       className={`
-                        w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12
-                        rounded-full font-bold text-sm sm:text-base md:text-lg
+                        ${sizes.key}
+                        rounded-full font-bold ${sizes.text}
                         shadow-md border-2
                         flex items-center justify-center
                         transition-colors duration-200
@@ -232,7 +243,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver }: 
             transform: "translate(-50%, -50%)",
           }}
         >
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold text-2xl sm:text-3xl flex items-center justify-center shadow-2xl border-2 border-primary scale-110">
+          <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
           </div>
         </div>
