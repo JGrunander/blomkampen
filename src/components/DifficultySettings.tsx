@@ -157,11 +157,13 @@ const DifficultySettings = ({
             size="sm"
             variant={toddlerMode ? "default" : "outline"}
             onClick={() => onToddlerModeChange(!toddlerMode)}
-            className={`w-full rounded-xl h-10 text-sm font-semibold ${toddlerMode ? "bg-pink-400 hover:bg-pink-500 text-white" : "border-pink-300 hover:bg-pink-50"}`}
+            className={`w-full rounded-xl h-auto py-2 text-sm font-semibold flex-wrap ${toddlerMode ? "bg-pink-400 hover:bg-pink-500 text-white" : "border-pink-300 hover:bg-pink-50"}`}
           >
-            <Baby className="w-4 h-4 mr-2" />
-            {t.toddlerMode}
-            <span className="ml-0.5 text-xs opacity-70">— {t.toddlerDesc}</span>
+            <span className="flex items-center gap-1">
+              <Baby className="w-4 h-4" />
+              {t.toddlerMode}
+            </span>
+            <span className="text-xs opacity-70 w-full text-center">— {t.toddlerDesc}</span>
           </Button>
 
           <p className="text-sm text-muted-foreground -mt-2">
