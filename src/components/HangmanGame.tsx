@@ -626,13 +626,15 @@ const HangmanGame = () => {
                 />
               );
             })()}
-            {/* Hint offer to the right of HintCard */}
-            <HintOffer
-              show={showHintOffer}
-              type={hintOfferType}
-              language={language}
-              onAccept={handleHintOfferAccept}
-            />
+            {/* Hint offer to the right of HintCard - hidden in toddler mode */}
+            {!toddlerMode && (
+              <HintOffer
+                show={showHintOffer}
+                type={hintOfferType}
+                language={language}
+                onAccept={handleHintOfferAccept}
+              />
+            )}
           </div>
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-24 sm:-my-20 md:-my-18">
