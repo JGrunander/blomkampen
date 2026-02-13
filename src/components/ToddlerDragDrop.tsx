@@ -168,53 +168,39 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
 
       {/* Full keyboard */}
       {!allGuessed && (
-        <div className="flex flex-col items-center gap-1.5 sm:gap-2 px-2 w-full max-w-md">
+        <div className="flex flex-wrap gap-2 sm:gap-3 justify-center px-4 w-full max-w-md">
           {(() => {
-            const perRow = language === "sr" ? 8 : 7;
-            const rows: string[][] = [];
-            for (let i = 0; i < alphabet.length; i += perRow) {
-              rows.push(alphabet.slice(i, i + perRow));
-            }
-            return rows.map((row, rowIndex) => (
-              <div key={rowIndex} className="flex gap-1 sm:gap-1.5 justify-center">
-                {row.map((letter) => {
-                  const isGuessed = guessedLetters.has(letter);
-                  const isInWord = word.includes(letter);
-                  const isBeingDragged = dragState?.letter === letter;
-                  const isShaking = shakeLetters.has(letter);
+            const uniqueLetters = Array.from(new Set(word.split(""))).filter(l => !guessedLetters.has(l));
+            return uniqueLetters.map((letter) => {
+              const isBeingDragged = dragState?.letter === letter;
+              const isShaking = shakeLetters.has(letter);
 
-                  return (
-                    <motion.div
-                      key={letter}
-                      onPointerDown={(e) => handlePointerDown(e, letter)}
-                      className={`
-                        ${sizes.key}
-                        rounded-full font-bold ${sizes.text}
-                        shadow-md border-2
-                        flex items-center justify-center
-                        transition-colors duration-200
-                        ${isGuessed && isInWord
-                          ? "bg-success/20 text-success border-success/40 opacity-50"
-                          : isGuessed
-                            ? "bg-muted/40 text-muted-foreground/40 border-muted/30 opacity-30"
-                            : isBeingDragged
-                              ? "bg-primary/20 text-primary/40 border-primary/30"
-                              : "bg-white hover:bg-primary/5 text-foreground border-border hover:border-primary/50 cursor-grab"
-                        }
-                      `}
-                      animate={
-                        isShaking
-                          ? { x: [0, -8, 8, -8, 8, 0] }
-                          : {}
-                      }
-                      transition={isShaking ? { duration: 0.4 } : {}}
-                    >
-                      {letter}
-                    </motion.div>
-                  );
-                })}
-              </div>
-            ));
+              return (
+                <motion.div
+                  key={letter}
+                  onPointerDown={(e) => handlePointerDown(e, letter)}
+                  className={`
+                    ${sizes.key}
+                    rounded-full font-bold ${sizes.text}
+                    shadow-md border-2
+                    flex items-center justify-center
+                    transition-colors duration-200
+                    ${isBeingDragged
+                      ? "bg-primary/20 text-primary/40 border-primary/30"
+                      : "bg-white hover:bg-primary/5 text-foreground border-border hover:border-primary/50 cursor-grab"
+                    }
+                  `}
+                  animate={
+                    isShaking
+                      ? { x: [0, -8, 8, -8, 8, 0] }
+                      : {}
+                  }
+                  transition={isShaking ? { duration: 0.4 } : {}}
+                >
+                  {letter}
+                </motion.div>
+              );
+            });
           })()}
         </div>
       )}
