@@ -240,7 +240,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
       </div>
 
       {/* Instruction */}
-      <p className="text-xs sm:text-sm text-muted-foreground font-medium text-center">
+      <p className="text-sm sm:text-lg text-foreground font-bold text-center">
         {language === "sv"
           ? "Håll inne och dra bokstaven till rätt ruta! 👆"
           : language === "en"
