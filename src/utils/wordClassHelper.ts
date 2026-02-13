@@ -228,7 +228,14 @@ export function matchesFilter(category: string, filter: WordFilter): boolean {
   const name = extractCategoryName(category);
   
   if (filter.type === "category") {
-    return name === filter.categoryKey;
+    // Direct match
+    if (name === filter.categoryKey) return true;
+    // Parent category match: check if name is a child of the selected parent
+    const parent = parentCategories.find(p => p.key === filter.categoryKey);
+    if (parent) {
+      return parent.children.some(c => c.key === name);
+    }
+    return false;
   }
   
   // Word class filter
@@ -246,6 +253,9 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
   }
   const cat = thematicCategories.find(c => c.key === filter.categoryKey);
   if (cat) return `${cat.emoji} ${cat[language]}`;
+  // Check if it's a parent category key (e.g. "Länder")
+  const parentCat = parentCategories.find(p => p.key === filter.categoryKey);
+  if (parentCat) return `${parentCat.emoji} ${parentCat[language]}`;
   // Search in parent category children
   for (const parent of parentCategories) {
     const sub = parent.children.find(c => c.key === filter.categoryKey);

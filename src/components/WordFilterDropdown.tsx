@@ -140,6 +140,17 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 </Button>
                 {isExpanded && (
                   <div className="flex flex-wrap gap-1 pl-4 pt-1">
+                    {parent.children.length > 1 && (
+                      <Button
+                        size="sm"
+                        variant={isFilterActive({ type: "category", categoryKey: parent.key }) ? "default" : "ghost"}
+                        onClick={() => handleSelect({ type: "category", categoryKey: parent.key })}
+                        className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+                      >
+                        <span>✨</span>
+                        <span>{getAllLabel()}</span>
+                      </Button>
+                    )}
                     {parent.children.map((sub) => {
                       const filter: WordFilter = { type: "category", categoryKey: sub.key };
                       return (
