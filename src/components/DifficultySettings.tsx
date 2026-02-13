@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap } from "lucide-react";
+import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
@@ -19,6 +19,8 @@ interface DifficultySettingsProps {
   hintDifficulty: HintDifficulty;
   onHintDifficultyChange: (difficulty: HintDifficulty) => void;
   language?: "sv" | "en" | "sr";
+  toddlerMode: boolean;
+  onToddlerModeChange: (enabled: boolean) => void;
 }
 
 const getLabel = (guesses: number, language: "sv" | "en" | "sr"): { emoji: string; text: string } => {
@@ -48,6 +50,8 @@ const DifficultySettings = ({
   hintDifficulty,
   onHintDifficultyChange,
   language = "sv",
+  toddlerMode,
+  onToddlerModeChange,
 }: DifficultySettingsProps) => {
   const currentLabel = getLabel(maxWrongGuesses, language);
 
@@ -68,6 +72,9 @@ const DifficultySettings = ({
       hintEasyDesc: "Detaljerade ledtrådar och kategorier",
       hintHardDesc: "Vaga ledtrådar och allmänna kategorier",
       wordDifficulty: "Anpassa ordsvårighet",
+      toddlerMode: "👶 Barn 1-3 år",
+      toddlerDesc: "Babblarna utan att kunna förlora",
+      toddlerActive: "Barn 1-3 år",
     },
     en: {
       changeDifficulty: "Change difficulty:",
@@ -85,6 +92,9 @@ const DifficultySettings = ({
       hintEasyDesc: "Detailed hints and categories",
       hintHardDesc: "Vague hints and general categories",
       wordDifficulty: "Adjust word difficulty",
+      toddlerMode: "👶 Ages 1-3",
+      toddlerDesc: "Babblarna without losing",
+      toddlerActive: "Ages 1-3",
     },
     sr: {
       changeDifficulty: "Промени тежину:",
@@ -102,11 +112,14 @@ const DifficultySettings = ({
       hintEasyDesc: "Детаљни наговештаји и категорије",
       hintHardDesc: "Нејасни наговештаји и опште категорије",
       wordDifficulty: "Подеси тежину речи",
+      toddlerMode: "👶 Деца 1-3 год",
+      toddlerDesc: "Баблarna без губљења",
+      toddlerActive: "Деца 1-3 год",
     },
   }[language];
 
-  const actualWordLevel = difficulty === "hard" ? t.hardWords : t.easyWords;
-  const wordEmoji = difficulty === "hard" ? "🔥" : "🌟";
+  const actualWordLevel = toddlerMode ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
+  const wordEmoji = toddlerMode ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
     const newGuesses = value[0];
@@ -138,6 +151,19 @@ const DifficultySettings = ({
             <Sparkles className="w-5 h-5 text-warning" />
             {t.title}
           </h3>
+
+          {/* Toddler Mode Button */}
+          <Button
+            size="sm"
+            variant={toddlerMode ? "default" : "outline"}
+            onClick={() => onToddlerModeChange(!toddlerMode)}
+            className={`w-full rounded-xl h-10 text-sm font-semibold ${toddlerMode ? "bg-pink-400 hover:bg-pink-500 text-white" : "border-pink-300 hover:bg-pink-50"}`}
+          >
+            <Baby className="w-4 h-4 mr-2" />
+            {t.toddlerMode}
+            <span className="ml-2 text-xs opacity-70">— {t.toddlerDesc}</span>
+          </Button>
+
           <p className="text-sm text-muted-foreground -mt-2">
             {t.chooseWrong}
           </p>

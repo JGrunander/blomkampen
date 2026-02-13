@@ -70,6 +70,7 @@ const HangmanGame = () => {
   // Settings state - applied immediately
   const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
+  const [toddlerMode, setToddlerMode] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
@@ -158,7 +159,7 @@ const HangmanGame = () => {
   
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
   const gameWon = currentWord.word.split("").every(letter => guessedLetters.has(letter));
-  const gameLost = wrongGuesses >= maxWrongGuesses;
+  const gameLost = !toddlerMode && wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     if (gameOver || guessedLetters.has(letter)) return;
@@ -262,10 +263,28 @@ const HangmanGame = () => {
     setWrongGuesses(0);
   }, [isSuperHard, language, wordFilter]);
 
+  // Handle toddler mode toggle
+  const handleToddlerModeChange = useCallback((enabled: boolean) => {
+    setToddlerMode(enabled);
+    if (enabled) {
+      // Auto-select Babblarna category and easy difficulty
+      const babblarnaFilter: WordFilter = { type: "category", categoryKey: "Babblarna" };
+      setWordFilter(babblarnaFilter);
+      setDifficulty("easy");
+      setIsSuperHard(false);
+      setShowHint(true);
+      setHintDifficulty("easy");
+      setCurrentWord(getWord(language, "easy", undefined, babblarnaFilter));
+      setGuessedLetters(new Set());
+      setWrongGuesses(0);
+    }
+  }, [language]);
+
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
     setDifficulty(newDifficulty);
-    setIsSuperHard(false); // Disable super hard when changing difficulty
+    setIsSuperHard(false);
+    setToddlerMode(false);
     setCurrentWord(getWord(language, newDifficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -579,6 +598,8 @@ const HangmanGame = () => {
             hintDifficulty={hintDifficulty} 
             onHintDifficultyChange={setHintDifficulty}
             language={language}
+            toddlerMode={toddlerMode}
+            onToddlerModeChange={handleToddlerModeChange}
           />
         </motion.div>
 
@@ -625,7 +646,7 @@ const HangmanGame = () => {
                 transition={{ delay: 0.1 }}
               >
                 <FlowerDisplay
-                  wrongGuesses={wrongGuesses}
+                  wrongGuesses={toddlerMode ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
                   gameWon={gameWon}
                   scale={1}
