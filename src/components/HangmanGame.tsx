@@ -679,6 +679,9 @@ const HangmanGame = () => {
                 language={language}
                 gameOver={gameOver}
                 letterSize={keyboardLetterSize}
+                rowCount={keyboardRowCount}
+                onRowCountChange={setKeyboardRowCount}
+                userSetRowCount={userSetRowCount}
               />
             ) : toddlerMode && toddlerInputMode === "keyboard" ? (
               <>
