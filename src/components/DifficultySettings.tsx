@@ -81,7 +81,7 @@ const DifficultySettings = ({
       hintHardDesc: "Vaga ledtrådar och allmänna kategorier",
       wordDifficulty: "Anpassa ordsvårighet",
       toddlerMode: "👶 Barn 1-3 år",
-      toddlerDesc: "Babblarna utan att kunna förlora",
+      toddlerDesc: "Träna stavning med Babblarna",
       toddlerActive: "Barn 1-3 år",
     },
     en: {
