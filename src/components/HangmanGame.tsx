@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Maximize2, Minimize2, ZoomIn, Rows3, Type } from "lucide-react";
 import BabblarnaCharacter from "./BabblarnaCharacter";
+import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
 import { getRandomWord, WordData, Difficulty, swedishWords } from "@/data/swedishWords";
 import { getRandomEnglishWord, englishWords } from "@/data/englishWords";
@@ -666,85 +667,91 @@ const HangmanGame = () => {
         <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
-            {/* Word Display + Wrong guesses counter */}
-            <div className="flex items-center gap-2 sm:gap-4">
-              <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
-              
-              {/* Wrong guesses counter - hidden in toddler mode */}
-              {!toddlerMode && (
-              <motion.div 
-                className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-              >
-                {/* Hint offer moved to HintCard row */}
-                <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
-                  {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
-                </span>
-                <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
-                  {(() => {
-                    // Split dots evenly into rows
-                    const dotsPerRow = Math.ceil(maxWrongGuesses / 2);
-                    const firstRowCount = dotsPerRow;
-                    const secondRowCount = maxWrongGuesses - dotsPerRow;
-                    
-                    return (
-                      <>
-                        {/* First row */}
-                        <div className="flex gap-1 sm:gap-1.5">
-                          {Array.from({ length: firstRowCount }).map((_, i) => (
-                            <motion.div 
-                              key={i} 
-                              className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
-                                i < wrongGuesses 
-                                  ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                                  : "bg-white border-2 border-red-300 shadow-sm"
-                              }`} 
-                              animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                              transition={{ duration: 0.3 }} 
-                            />
-                          ))}
-                        </div>
-                        {/* Second row */}
-                        {secondRowCount > 0 && (
-                          <div className="flex gap-1 sm:gap-1.5">
-                            {Array.from({ length: secondRowCount }).map((_, i) => {
-                              const dotIndex = firstRowCount + i;
-                              return (
+            {toddlerMode ? (
+              <ToddlerDragDrop
+                word={currentWord.word}
+                guessedLetters={guessedLetters}
+                onGuess={handleGuess}
+                language={language}
+                gameOver={gameOver}
+              />
+            ) : (
+              <>
+                {/* Word Display + Wrong guesses counter */}
+                <div className="flex items-center gap-2 sm:gap-4">
+                  <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                  
+                  {/* Wrong guesses counter */}
+                  <motion.div 
+                    className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                  >
+                    <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
+                      {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
+                    </span>
+                    <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
+                      {(() => {
+                        const dotsPerRow = Math.ceil(maxWrongGuesses / 2);
+                        const firstRowCount = dotsPerRow;
+                        const secondRowCount = maxWrongGuesses - dotsPerRow;
+                        
+                        return (
+                          <>
+                            <div className="flex gap-1 sm:gap-1.5">
+                              {Array.from({ length: firstRowCount }).map((_, i) => (
                                 <motion.div 
-                                  key={dotIndex} 
+                                  key={i} 
                                   className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
-                                    dotIndex < wrongGuesses 
+                                    i < wrongGuesses 
                                       ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
                                       : "bg-white border-2 border-red-300 shadow-sm"
                                   }`} 
-                                  animate={dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                                  animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                                   transition={{ duration: 0.3 }} 
                                 />
-                              );
-                            })}
-                          </div>
-                        )}
-                      </>
-                    );
-                  })()}
+                              ))}
+                            </div>
+                            {secondRowCount > 0 && (
+                              <div className="flex gap-1 sm:gap-1.5">
+                                {Array.from({ length: secondRowCount }).map((_, i) => {
+                                  const dotIndex = firstRowCount + i;
+                                  return (
+                                    <motion.div 
+                                      key={dotIndex} 
+                                      className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                                        dotIndex < wrongGuesses 
+                                          ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
+                                          : "bg-white border-2 border-red-300 shadow-sm"
+                                      }`} 
+                                      animate={dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                                      transition={{ duration: 0.3 }} 
+                                    />
+                                  );
+                                })}
+                              </div>
+                            )}
+                          </>
+                        );
+                      })()}
+                    </div>
+                  </motion.div>
                 </div>
-              </motion.div>
-              )}
-            </div>
 
-            {/* Keyboard */}
-            <Keyboard 
-              guessedLetters={guessedLetters} 
-              correctLetters={correctLetters} 
-              onGuess={handleGuess} 
-              disabled={gameOver} 
-              language={language}
-              letterSize={keyboardLetterSize}
-              rowCount={keyboardRowCount}
-              onRowCountChange={setKeyboardRowCount}
-              userSetRowCount={userSetRowCount}
-            />
+                {/* Keyboard */}
+                <Keyboard 
+                  guessedLetters={guessedLetters} 
+                  correctLetters={correctLetters} 
+                  onGuess={handleGuess} 
+                  disabled={gameOver} 
+                  language={language}
+                  letterSize={keyboardLetterSize}
+                  rowCount={keyboardRowCount}
+                  onRowCountChange={setKeyboardRowCount}
+                  userSetRowCount={userSetRowCount}
+                />
+              </>
+            )}
           </div>
         </div>
 
