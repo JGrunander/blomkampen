@@ -650,6 +650,40 @@ export const serbianWords: WordData[] = [
   { word: "ПЕРИОНИЦА", hint: "Просторија где се пере одећа", category: "🏠 Кућа", difficulty: "hard", vagueHint: "Машине које се врте" },
   { word: "ДВОРИШТЕ", hint: "Спољни простор уз кућу", category: "🏠 Кућа", difficulty: "hard", vagueHint: "Роштиљ и дружење" },
   { word: "ХОДНИК", hint: "Улазни простор у који прво уђеш", category: "🏠 Кућа", difficulty: "hard", vagueHint: "Скини јакну" },
+
+  // ✏️ Сложенице - EASY (15 words)
+  { word: "ПАЛАЧИНКА", hint: "Равна храна која се пече – једна реч", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Равна и округла" },
+  { word: "ЈАГОДА", hint: "Црвено воће које расте на земљи", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Омиљена лети" },
+  { word: "ФУДБАЛ", hint: "Спорт са лоптом коју шутираш – једна реч", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Популаран спорт" },
+  { word: "СУНЦОКРЕТ", hint: "Висок жути цвет који прати сунце", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Светао и висок" },
+  { word: "ИГРАЛИШТЕ", hint: "Место где се деца играју напољу", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Љуљашке и тобоган" },
+  { word: "БОРОВНИЦА", hint: "Мало плаво воће из шуме", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Бере се у шуми" },
+  { word: "КАДА", hint: "Велика посуда за купање", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Пуни се водом" },
+  { word: "СЕНДВИЧ", hint: "Хлеб са додатком – једна реч", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Једе се за доручак" },
+  { word: "КОЛИЦА", hint: "Возило за гурање бебе", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Бебе се возе у њима" },
+  { word: "БОЛНИЦА", hint: "Место где идеш кад си болестан", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Лекари раде овде" },
+  { word: "ЧЕТКИЦА", hint: "Алат за прање зуба", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Ујутру и увече" },
+  { word: "АВИОН", hint: "Возило које лети", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Високо на небу" },
+  { word: "РАНАЦ", hint: "Торба коју носиш на леђима", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Књиге и оловке унутра" },
+  { word: "НАОЧАРЕ", hint: "Седе на носу и помажу да видиш", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Бољи вид" },
+  { word: "ЛУБЕНИЦА", hint: "Велико зелено воће са црвеном унутрашњошћу", category: "✏️ Сложенице", difficulty: "easy", vagueHint: "Сочно летње воће" },
+
+  // ✏️ Сложенице - HARD (15 words)
+  { word: "ЋУФТА", hint: "Округла лоптица од меса", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Класична храна" },
+  { word: "МАШИНА", hint: "Уређај који пере судове", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Пере судове уместо тебе" },
+  { word: "СКЕЈТБОРД", hint: "Даска са точковима на којој се вози", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Трикови и рампе" },
+  { word: "КРЕМА", hint: "Штити од сунца", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Намажи се!" },
+  { word: "ХАМБУРГЕР", hint: "Брза храна са лепињом и месом", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Омиљена храна за многе" },
+  { word: "ПОЛИЦА", hint: "Намештај за чување књига", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Пуна прича" },
+  { word: "ВИЛИНСКИKOЊИЦ", hint: "Инсект са великим крилима близу воде", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Лебди над барама" },
+  { word: "ЗЕМЉОТРЕС", hint: "Када се тло тресе", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Све се тресе" },
+  { word: "ОТИСАК", hint: "Јединствен траг на прсту", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Свако има другачији" },
+  { word: "СКАКАВАЦ", hint: "Зелени инсект који скаче високо", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Скаче кроз ливаде" },
+  { word: "СВЕТИОНИК", hint: "Кула са светлом која води бродове", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Сија на мору" },
+  { word: "КОШМАР", hint: "Страшан сан ноћу", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Пробудиш се уплашен" },
+  { word: "ОЛУЈА", hint: "Невреме са громовима и муњама", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Блесак и бум" },
+  { word: "ВОДОПАД", hint: "Вода која пада са литице", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Природни туш" },
+  { word: "ВАТРОГАСАЦ", hint: "Особа која гаси пожаре", category: "✏️ Сложенице", difficulty: "hard", vagueHint: "Храбри спасилац" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

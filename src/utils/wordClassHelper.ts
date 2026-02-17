@@ -1,4 +1,4 @@
-export type WordClass = "substantiv" | "adjektiv" | "verb";
+export type WordClass = "substantiv" | "adjektiv" | "verb" | "särskrivning";
 
 interface LocalizedInfo {
   label: string;
@@ -27,6 +27,11 @@ const wordClassDescriptions: Record<WordClass, MultiLangInfo> = {
     sv: { label: "Verb", description: "Ett verb är ett ord som beskriver vad någon gör. Till exempel: Springa, Äta, Sova." },
     en: { label: "Verb", description: "A verb is a word that describes an action. For example: Run, Eat, Sleep." },
     sr: { label: "Глагол", description: "Глагол је реч која описује радњу. На пример: Трчати, Јести, Спавати." },
+  },
+  särskrivning: {
+    sv: { label: "Särskrivning", description: "En särskrivning är ett sammansatt ord som ofta skrivs fel som två ord. Till exempel: Pannkaka (inte Pann Kaka), Jordgubbe (inte Jord Gubbe)." },
+    en: { label: "Compound word", description: "A compound word is two words joined together. For example: Pancake (not Pan Cake), Strawberry (not Straw Berry)." },
+    sr: { label: "Сложеница", description: "Сложеница је реч настала спајањем две речи. На пример: Палачинка, Јагода." },
   },
 };
 
@@ -102,6 +107,10 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Занимања": "substantiv",
   "Осећања": "adjektiv",
   "Кућа": "substantiv",
+  // Särskrivningar
+  "Särskrivningar": "särskrivning",
+  "CompoundWords": "särskrivning",
+  "Сложенице": "särskrivning",
   // Books
   "HarryPotter": "substantiv",
   // Film
@@ -150,6 +159,7 @@ export const thematicCategories: CategoryOption[] = [
   { key: "Skola", emoji: "🏫", sv: "Skola", en: "School", sr: "Школа" },
   { key: "Sport", emoji: "🏅", sv: "Sport", en: "Sports", sr: "Спорт" },
   { key: "Yrken", emoji: "💼", sv: "Yrken", en: "Jobs", sr: "Занимања" },
+  { key: "Särskrivningar", emoji: "✏️", sv: "Särskrivningar", en: "Compound words", sr: "Сложенице" },
 ];
 
 export const parentCategories: ParentCategoryOption[] = [
@@ -215,6 +225,7 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
   { key: "adjektiv", sv: "Adjektiv", en: "Adjective", sr: "Придев" },
   { key: "substantiv", sv: "Substantiv", en: "Noun", sr: "Именица" },
   { key: "verb", sv: "Verb", en: "Verb", sr: "Глагол" },
+  { key: "särskrivning", sv: "Särskrivning", en: "Compound word", sr: "Сложеница" },
 ];
 
 /** Filter type for word selection */
