@@ -470,3 +470,198 @@
 | WREATH | Round decoration on door |
 | SANTA | Red man who gives presents |
 | ADVENT | Time before Christmas with calendar |
+
+---
+
+## 🏅 SPORTS - EASY
+
+| Word | Hint |
+|------|------|
+| SOCCER | World's most popular ball sport |
+| HOCKEY | Sport on ice with sticks and a puck |
+| BASKETBALL | Throw the ball in the hoop |
+| TENNIS | Sport with racket and ball over a net |
+| SWIMMING | Racing in water |
+| GYMNASTICS | Flips and jumps on a mat |
+| SKIING | Sliding down snowy hills |
+| SKATING | Gliding on ice with blades under feet |
+| RUNNING | Moving fast on a track |
+| KARATE | Martial art with kicks and punches |
+| HANDBALL | Throw ball into the goal with your hand |
+| DANCING | Movement to music as competition |
+| RIDING | Sitting on a horse and steering |
+| BASEBALL | Hit the ball with a bat and run |
+| BOWLING | Roll heavy ball at pins |
+
+---
+
+## 🏅 SPORTS - HARD
+
+| Word | Hint |
+|------|------|
+| BADMINTON | Sport with shuttlecock and racket |
+| FENCING | Combat with thin swords |
+| CLIMBING | Going up a wall with your hands |
+| WRESTLING | Body-to-body combat on a mat |
+| SAILING | Sport on water with sails |
+| PINGPONG | Small ball on a small table |
+| ATHLETICS | Running, jumping and throwing at arena |
+| BOXING | Fighting with gloves in a ring |
+| SURFING | Stand on a board and ride waves |
+| TRIATHLON | Swim, cycle and run in one race |
+| CURLING | Slide stones on ice toward a target |
+| WATERPOLO | Ball game in water with goals |
+| ROWING | Paddling in a narrow boat on water |
+| ARCHERY | Shooting arrows at a target |
+| LACROSSE | Team sport with sticks and a small ball |
+
+---
+
+## 👗 CLOTHES - EASY
+
+| Word | Hint |
+|------|------|
+| PANTS | Clothing for the legs |
+| SWEATER | Warm top made of fabric |
+| JACKET | Outer garment against cold and rain |
+| HAT | Warms the head in winter |
+| GLOVES | Warms the hands in the cold |
+| SOCKS | Soft garments for the feet |
+| SHOES | Protects feet when walking |
+| DRESS | Pretty garment for girls and women |
+| SHORTS | Short pants for summer |
+| SCARF | Wrapped around the neck for warmth |
+| CAP | Protection from the sun on head |
+| BOOTS | Tall shoes that protect from water |
+| PAJAMAS | Clothes you sleep in |
+| SWIMSUIT | Garment for swimming |
+| OVERALLS | Clothing that covers the whole body |
+
+---
+
+## 👗 CLOTHES - HARD
+
+| Word | Hint |
+|------|------|
+| TUXEDO | Fine black suit for parties |
+| NECKTIE | Tied around the neck with a suit |
+| BELT | Keeps the pants up |
+| BLAZER | Finer jacket over a shirt |
+| VEST | Sleeveless garment over a shirt |
+| SANDALS | Open shoes for summer |
+| PONCHO | Big fabric with hole for the head |
+| SUSPENDERS | Straps that hold up pants over shoulders |
+| RAINCOAT | Waterproof jacket against rain |
+| BATHROBE | Soft garment worn at home after shower |
+
+---
+
+## 💼 JOBS - EASY
+
+| Word | Hint |
+|------|------|
+| DOCTOR | Helps sick people get well |
+| FIREFIGHTER | Puts out fires and saves lives |
+| POLICE | Makes sure rules are followed |
+| BAKER | Bakes bread and cakes |
+| FARMER | Works with animals and grows food |
+| PILOT | Flies airplanes |
+| CHEF | Cooks food in a restaurant |
+| BARBER | Cuts and styles hair |
+| DENTIST | Takes care of teeth |
+| NURSE | Takes care of patients at hospital |
+| DRIVER | Drives a bus with passengers |
+| PAINTER | Paints walls and houses |
+| CARPENTER | Builds things from wood |
+| MAILMAN | Delivers mail to homes |
+| VET | Doctor for animals |
+
+---
+
+## 💼 JOBS - HARD
+
+| Word | Hint |
+|------|------|
+| ASTRONAUT | Travels to space |
+| ARCHAEOLOGIST | Digs up old objects |
+| JOURNALIST | Writes news and reports |
+| ARCHITECT | Draws and plans buildings |
+| PHARMACIST | Works with medicines |
+| ELECTRICIAN | Works with electricity and cables |
+| DIPLOMAT | Works for their country abroad |
+| PHOTOGRAPHER | Takes professional pictures |
+| MECHANIC | Repairs cars and machines |
+| PROGRAMMER | Writes code for computers |
+
+---
+
+## 😊 FEELINGS - EASY
+
+| Word | Hint |
+|------|------|
+| HAPPY | Feeling when everything is good |
+| SAD | Feeling when you want to cry |
+| ANGRY | Feeling when you're irritated |
+| SCARED | Feeling when something is scary |
+| TIRED | Feeling when you need to sleep |
+| HUNGRY | Feeling when your stomach rumbles |
+| THIRSTY | Feeling when you need a drink |
+| BRAVE | Feeling when you dare despite fear |
+| CALM | Feeling of peace and quiet |
+| EXCITED | Feeling when waiting for something fun |
+
+---
+
+## 😊 FEELINGS - HARD
+
+| Word | Hint |
+|------|------|
+| JEALOUS | Feeling when you want what someone else has |
+| PROUD | Feeling when you've succeeded at something |
+| NERVOUS | Feeling of worry before something |
+| EMBARRASSED | Feeling when you're a bit ashamed |
+| SURPRISED | Feeling when something unexpected happens |
+| LONELY | Feeling when you're without company |
+| GRATEFUL | Feeling of appreciation |
+| FRUSTRATED | Feeling when something doesn't work |
+| NOSTALGIC | Feeling of missing the past |
+| INSPIRED | Feeling of creativity and motivation |
+
+---
+
+## 🏠 HOME - EASY
+
+| Word | Hint |
+|------|------|
+| KITCHEN | The room where you cook food |
+| BEDROOM | The room where you sleep |
+| BATHROOM | The room where you shower |
+| LIVINGROOM | The room where the family hangs out |
+| STAIRS | You walk up them to the next floor |
+| WINDOW | You look out through it |
+| ROOF | The top of the house |
+| FLOOR | You walk on it indoors |
+| SOFA | Soft furniture to sit on |
+| FRIDGE | Keeps the food cold |
+| STOVE | You cook food on it |
+| SINK | You wash dishes in it |
+| CLOSET | Cabinet where you store clothes |
+| CARPET | Soft fabric on the floor |
+| BOOKSHELF | Furniture for storing books |
+
+---
+
+## 🏠 HOME - HARD
+
+| Word | Hint |
+|------|------|
+| BALCONY | Small outdoor space outside the apartment |
+| BASEMENT | Room below ground level in the house |
+| ATTIC | Space at the very top under the roof |
+| PORCH | Covered outdoor space on the house |
+| CHIMNEY | Smoke goes out through it |
+| MAILBOX | Where the mail lands |
+| GARAGE | Where the car is parked |
+| LAUNDRY | Room where you wash clothes |
+| PATIO | Outdoor area in the garden by the house |
+| HALLWAY | The entrance area you come into first |
