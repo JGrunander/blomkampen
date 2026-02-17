@@ -2,6 +2,7 @@ import { useEffect, useCallback, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Volume2 } from "lucide-react";
+import { speakText } from "@/utils/speechHelper";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -18,25 +19,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
   const [hasSpoken, setHasSpoken] = useState(false);
 
   const speakWord = useCallback(() => {
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      
-      // Chrome bug workaround: trigger getVoices first
-      window.speechSynthesis.getVoices();
-      
-      const utterance = new SpeechSynthesisUtterance(word);
-      utterance.lang = language === "sv" ? "sv-SE" : language === "en" ? "en-US" : "sr-RS";
-      
-      // Add natural variation to sound less mechanical
-      utterance.rate = 0.7 + Math.random() * 0.15; // 0.7-0.85
-      utterance.pitch = 1.0 + Math.random() * 0.2; // 1.0-1.2
-      utterance.volume = 0.9 + Math.random() * 0.1; // 0.9-1.0
-      
-      // Small delay to ensure voices are loaded
-      setTimeout(() => {
-        window.speechSynthesis.speak(utterance);
-      }, 50);
-    }
+    speakText(word, language);
   }, [word, language]);
 
   useEffect(() => {
