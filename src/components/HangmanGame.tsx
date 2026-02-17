@@ -160,7 +160,7 @@ const HangmanGame = () => {
   const [originalHintDifficulty, setOriginalHintDifficulty] = useState<HintDifficulty | null>(null);
   
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
-  const gameWon = currentWord.word.split("").every(letter => guessedLetters.has(letter));
+  const gameWon = currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
   const gameLost = !toddlerMode && wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
