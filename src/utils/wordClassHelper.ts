@@ -50,6 +50,11 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Nordamerika": "substantiv",
   "Sydamerika": "substantiv",
   "Oceanien": "substantiv",
+  "Sport": "substantiv",
+  "Kläder": "substantiv",
+  "Yrken": "substantiv",
+  "Känslor": "adjektiv",
+  "Hemma": "substantiv",
   // English
   "Animals": "substantiv",
   "Colors": "adjektiv",
@@ -68,6 +73,11 @@ const categoryToWordClass: Record<string, WordClass> = {
   "NorthAmerica": "substantiv",
   "SouthAmerica": "substantiv",
   "Oceania": "substantiv",
+  "Sports": "substantiv",
+  "Clothes": "substantiv",
+  "Jobs": "substantiv",
+  "Feelings": "adjektiv",
+  "Home": "substantiv",
   // Serbian
   "Животиње": "substantiv",
   "Породица": "substantiv",
@@ -87,6 +97,11 @@ const categoryToWordClass: Record<string, WordClass> = {
   "СевернаАмерика": "substantiv",
   "ЈужнаАмерика": "substantiv",
   "Океанија": "substantiv",
+  "Спорт": "substantiv",
+  "Одећа": "substantiv",
+  "Занимања": "substantiv",
+  "Осећања": "adjektiv",
+  "Кућа": "substantiv",
   // Books
   "HarryPotter": "substantiv",
   // Film
@@ -124,12 +139,17 @@ export const thematicCategories: CategoryOption[] = [
   { key: "Familj", emoji: "👨‍👩‍👧‍👦", sv: "Familj", en: "Family", sr: "Породица" },
   { key: "Färger", emoji: "🎨", sv: "Färger", en: "Colors", sr: "Боје" },
   { key: "Handlingar", emoji: "🏃", sv: "Handlingar", en: "Actions", sr: "Радње" },
+  { key: "Hemma", emoji: "🏠", sv: "Hemma", en: "Home", sr: "Кућа" },
   { key: "Högtider", emoji: "🎉", sv: "Högtider", en: "Holidays", sr: "Празници" },
+  { key: "Kläder", emoji: "👗", sv: "Kläder", en: "Clothes", sr: "Одећа" },
   { key: "Kroppen", emoji: "👋", sv: "Kroppen", en: "Body", sr: "Тело" },
+  { key: "Känslor", emoji: "😊", sv: "Känslor", en: "Feelings", sr: "Осећања" },
   { key: "Mat", emoji: "🍎", sv: "Mat", en: "Food", sr: "Храна" },
   { key: "Natur", emoji: "🌿", sv: "Natur", en: "Nature", sr: "Природа" },
   { key: "Saker", emoji: "🎯", sv: "Saker", en: "Things", sr: "Ствари" },
   { key: "Skola", emoji: "🏫", sv: "Skola", en: "School", sr: "Школа" },
+  { key: "Sport", emoji: "🏅", sv: "Sport", en: "Sports", sr: "Спорт" },
+  { key: "Yrken", emoji: "💼", sv: "Yrken", en: "Jobs", sr: "Занимања" },
 ];
 
 export const parentCategories: ParentCategoryOption[] = [
