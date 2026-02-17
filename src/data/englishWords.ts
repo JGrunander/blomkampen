@@ -694,6 +694,48 @@ export const englishWords: WordData[] = [
 
   // Extra 😊 Feelings
   { word: "NIGHTMARE", hint: "A scary dream at night", category: "😊 Feelings", difficulty: "hard", vagueHint: "Wake up frightened" },
+
+  // 📖 Open Compounds - EASY (10 words)
+  { word: "ICE CREAM", hint: "Frozen sweet treat you lick", category: "📖 OpenCompounds", difficulty: "easy", vagueHint: "Cold and delicious" },
+  { word: "HOT DOG", hint: "Sausage in a long bun", category: "📖 OpenCompounds", difficulty: "easy", vagueHint: "Popular at games" },
+  { word: "LIVING ROOM", hint: "Room where the family gathers", category: "📖 OpenCompounds", difficulty: "easy", vagueHint: "Sofa and TV" },
+  { word: "BUS STOP", hint: "Place where you wait for the bus", category: "📖 OpenCompounds", difficulty: "easy", vagueHint: "Stand and wait" },
+  { word: "FULL MOON", hint: "When the moon is completely round", category: "📖 OpenCompounds", difficulty: "easy", vagueHint: "Bright at night" },
+
+  // 📖 Open Compounds - HARD (10 words)
+  { word: "POST OFFICE", hint: "Building where you send letters", category: "📖 OpenCompounds", difficulty: "hard", vagueHint: "Stamps and packages" },
+  { word: "HIGH SCHOOL", hint: "School for teenagers", category: "📖 OpenCompounds", difficulty: "hard", vagueHint: "After middle school" },
+  { word: "REAL ESTATE", hint: "Property like houses and land", category: "📖 OpenCompounds", difficulty: "hard", vagueHint: "Buying and selling homes" },
+  { word: "PRIME MINISTER", hint: "Leader of a country's government", category: "📖 OpenCompounds", difficulty: "hard", vagueHint: "Runs the country" },
+  { word: "PEANUT BUTTER", hint: "Spread made from ground nuts", category: "📖 OpenCompounds", difficulty: "hard", vagueHint: "Goes with jelly" },
+
+  // ➖ Hyphenated Compounds - EASY (10 words)
+  { word: "SIX-PACK", hint: "Group of six items sold together", category: "➖ HyphenatedCompounds", difficulty: "easy", vagueHint: "Buy them together" },
+  { word: "T-SHIRT", hint: "Casual top with short sleeves", category: "➖ HyphenatedCompounds", difficulty: "easy", vagueHint: "Comfy everyday wear" },
+  { word: "ICE-COLD", hint: "Extremely cold, like ice", category: "➖ HyphenatedCompounds", difficulty: "easy", vagueHint: "Brrr, freezing!" },
+  { word: "X-RAY", hint: "Image that shows your bones", category: "➖ HyphenatedCompounds", difficulty: "easy", vagueHint: "See inside you" },
+  { word: "MAN-MADE", hint: "Created by humans, not nature", category: "➖ HyphenatedCompounds", difficulty: "easy", vagueHint: "Not natural" },
+
+  // ➖ Hyphenated Compounds - HARD (10 words)
+  { word: "MOTHER-IN-LAW", hint: "Your spouse's mother", category: "➖ HyphenatedCompounds", difficulty: "hard", vagueHint: "Part of the family" },
+  { word: "WELL-KNOWN", hint: "Famous, recognized by many", category: "➖ HyphenatedCompounds", difficulty: "hard", vagueHint: "Everyone knows" },
+  { word: "SELF-ESTEEM", hint: "How you feel about yourself", category: "➖ HyphenatedCompounds", difficulty: "hard", vagueHint: "Inner confidence" },
+  { word: "RUNNER-UP", hint: "Person who finishes second", category: "➖ HyphenatedCompounds", difficulty: "hard", vagueHint: "Almost won" },
+  { word: "LONG-TERM", hint: "Lasting for a long time", category: "➖ HyphenatedCompounds", difficulty: "hard", vagueHint: "Not short" },
+
+  // 🔗 Closed Compounds - EASY (10 words)
+  { word: "TOOTHPASTE", hint: "You put it on your toothbrush", category: "🔗 ClosedCompounds", difficulty: "easy", vagueHint: "Minty fresh" },
+  { word: "RAINBOW", hint: "Colorful arc in the sky after rain", category: "🔗 ClosedCompounds", difficulty: "easy", vagueHint: "All the colors" },
+  { word: "NOTEBOOK", hint: "Small book for writing notes", category: "🔗 ClosedCompounds", difficulty: "easy", vagueHint: "Write things down" },
+  { word: "BEDROOM", hint: "Room where you sleep", category: "🔗 ClosedCompounds", difficulty: "easy", vagueHint: "Pillow and blanket" },
+  { word: "MAILBOX", hint: "Box where letters are delivered", category: "🔗 ClosedCompounds", difficulty: "easy", vagueHint: "Check for mail" },
+
+  // 🔗 Closed Compounds - HARD (10 words)
+  { word: "MEANWHILE", hint: "At the same time", category: "🔗 ClosedCompounds", difficulty: "hard", vagueHint: "Happening together" },
+  { word: "HEADQUARTERS", hint: "Main office of an organization", category: "🔗 ClosedCompounds", difficulty: "hard", vagueHint: "The boss works here" },
+  { word: "HEARTBREAK", hint: "Deep sadness from loss or rejection", category: "🔗 ClosedCompounds", difficulty: "hard", vagueHint: "Feeling crushed" },
+  { word: "FURTHERMORE", hint: "In addition to what was said", category: "🔗 ClosedCompounds", difficulty: "hard", vagueHint: "And also..." },
+  { word: "THROUGHOUT", hint: "In every part of something", category: "🔗 ClosedCompounds", difficulty: "hard", vagueHint: "Everywhere" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {

@@ -1,4 +1,4 @@
-export type WordClass = "substantiv" | "adjektiv" | "verb" | "särskrivning";
+export type WordClass = "substantiv" | "adjektiv" | "verb" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
 
 interface LocalizedInfo {
   label: string;
@@ -32,6 +32,21 @@ const wordClassDescriptions: Record<WordClass, MultiLangInfo> = {
     sv: { label: "Särskrivning", description: "En särskrivning är ett sammansatt ord som ofta skrivs fel som två ord. Till exempel: Pannkaka (inte Pann Kaka), Jordgubbe (inte Jord Gubbe)." },
     en: { label: "Compound word", description: "A compound word is two words joined together. For example: Pancake (not Pan Cake), Strawberry (not Straw Berry)." },
     sr: { label: "Сложеница", description: "Сложеница је реч настала спајањем две речи. На пример: Палачинка, Јагода." },
+  },
+  "open compound": {
+    sv: { label: "Open compound", description: "Ett open compound är två separata ord som tillsammans bildar ett begrepp. Till exempel: Ice Cream, Post Office." },
+    en: { label: "Open compound", description: "An open compound is two separate words that form a single concept. For example: Ice Cream, Post Office, High School." },
+    sr: { label: "Отворена сложеница", description: "Отворена сложеница су две одвојене речи које заједно чине појам. На пример: Ice Cream, Post Office." },
+  },
+  "hyphenated compound": {
+    sv: { label: "Hyphenated compound", description: "Ett hyphenated compound är ord som binds ihop med bindestreck. Till exempel: Mother-in-law, Well-known." },
+    en: { label: "Hyphenated compound", description: "A hyphenated compound uses a hyphen to join words together. For example: Mother-in-law, Well-known, Six-year-old." },
+    sr: { label: "Сложеница са цртицом", description: "Сложеница са цртицом користи цртицу за спајање речи. На пример: Mother-in-law, Well-known." },
+  },
+  "closed compound": {
+    sv: { label: "Closed compound", description: "Ett closed compound är två ord ihopskrivna till ett. Till exempel: Toothbrush, Notebook, Football." },
+    en: { label: "Closed compound", description: "A closed compound is two words written as one. For example: Toothbrush, Notebook, Football." },
+    sr: { label: "Затворена сложеница", description: "Затворена сложеница су две речи написане као једна. На пример: Toothbrush, Notebook, Football." },
   },
 };
 
@@ -83,6 +98,9 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Jobs": "substantiv",
   "Feelings": "adjektiv",
   "Home": "substantiv",
+  "OpenCompounds": "open compound",
+  "HyphenatedCompounds": "hyphenated compound",
+  "ClosedCompounds": "closed compound",
   // Serbian
   "Животиње": "substantiv",
   "Породица": "substantiv",
@@ -158,6 +176,9 @@ export const thematicCategories: CategoryOption[] = [
   { key: "Sport", emoji: "🏅", sv: "Sport", en: "Sports", sr: "Спорт" },
   { key: "Yrken", emoji: "💼", sv: "Yrken", en: "Jobs", sr: "Занимања" },
   { key: "Särskrivningar", emoji: "✏️", sv: "Särskrivningar", en: "Compound words", sr: "Сложенице" },
+  { key: "OpenCompounds", emoji: "📖", sv: "Open compounds", en: "Open compounds", sr: "Отворене сложенице" },
+  { key: "HyphenatedCompounds", emoji: "➖", sv: "Hyphenated compounds", en: "Hyphenated compounds", sr: "Сложенице са цртицом" },
+  { key: "ClosedCompounds", emoji: "🔗", sv: "Closed compounds", en: "Closed compounds", sr: "Затворене сложенице" },
 ];
 
 export const parentCategories: ParentCategoryOption[] = [
@@ -224,6 +245,9 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
   { key: "substantiv", sv: "Substantiv", en: "Noun", sr: "Именица" },
   { key: "verb", sv: "Verb", en: "Verb", sr: "Глагол" },
   { key: "särskrivning", sv: "Särskrivning", en: "Compound word", sr: "Сложеница" },
+  { key: "open compound", sv: "Open compound", en: "Open compound", sr: "Отворена сложеница" },
+  { key: "hyphenated compound", sv: "Hyphenated compound", en: "Hyphenated compound", sr: "Сложеница са цртицом" },
+  { key: "closed compound", sv: "Closed compound", en: "Closed compound", sr: "Затворена сложеница" },
 ];
 
 /** Filter type for word selection */
