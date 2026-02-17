@@ -78,7 +78,15 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
             {getWordClassSectionLabel()}
           </p>
           <div className="flex flex-wrap gap-1">
-            {wordClassOptions.map((wc) => {
+            {wordClassOptions
+              .filter((wc) => {
+                // Särskrivning only for Swedish
+                if (wc.key === "särskrivning") return language === "sv";
+                // English compound types only for English
+                if (wc.key === "open compound" || wc.key === "hyphenated compound" || wc.key === "closed compound") return language === "en";
+                return true;
+              })
+              .map((wc) => {
               const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
               return (
                 <Button
@@ -100,7 +108,15 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
             {getCategorySectionLabel()}
           </p>
           <div className="flex flex-wrap gap-1">
-            {thematicCategories.map((cat) => {
+            {thematicCategories
+              .filter((cat) => {
+                // Särskrivningar category only for Swedish
+                if (cat.key === "Särskrivningar") return language === "sv";
+                // English compound categories only for English
+                if (cat.key === "OpenCompounds" || cat.key === "HyphenatedCompounds" || cat.key === "ClosedCompounds") return language === "en";
+                return true;
+              })
+              .map((cat) => {
               const filter: WordFilter = { type: "category", categoryKey: cat.key };
               return (
                 <Button
