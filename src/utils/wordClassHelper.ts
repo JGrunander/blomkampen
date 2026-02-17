@@ -107,9 +107,8 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Занимања": "substantiv",
   "Осећања": "adjektiv",
   "Кућа": "substantiv",
-  // Särskrivningar
+  // Särskrivningar (Swedish only)
   "Särskrivningar": "särskrivning",
-  "Сложенице": "särskrivning",
   // Books
   "HarryPotter": "substantiv",
   // Film
