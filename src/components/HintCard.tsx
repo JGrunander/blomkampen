@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { speakText } from "@/utils/speechHelper";
 import { motion } from "framer-motion";
 import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
@@ -30,22 +31,14 @@ const HintCard = ({
   const speechLang = hintLanguage || language;
 
   const speakHint = useCallback(() => {
-    if (!hint || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+    if (!hint) return;
     if (isSpeaking) {
+      window.speechSynthesis.cancel();
       setIsSpeaking(false);
       return;
     }
-    window.speechSynthesis.getVoices();
-    const utterance = new SpeechSynthesisUtterance(hint);
-    utterance.lang = speechLang === "sv" ? "sv-SE" : speechLang === "en" ? "en-US" : "sr-RS";
-    utterance.rate = 0.75 + Math.random() * 0.15;
-    utterance.pitch = 1.0 + Math.random() * 0.2;
-    utterance.volume = 0.9 + Math.random() * 0.1;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
     setIsSpeaking(true);
-    setTimeout(() => { window.speechSynthesis.speak(utterance); }, 50);
+    speakText(hint, speechLang).finally(() => setIsSpeaking(false));
   }, [hint, speechLang, isSpeaking]);
 
   const getNewWordLabel = () => {
