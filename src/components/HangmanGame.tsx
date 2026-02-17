@@ -19,7 +19,7 @@ import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
-import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
+import { type WordFilter, type WordClass, type MultiSelection, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
@@ -33,13 +33,10 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
   // Filter by difficulty
   let filtered = allWords.filter(w => w.difficulty === difficulty);
   
-  // Apply category or word class filter
-  if (filter && filter.type === "category") {
-    const catFiltered = filtered.filter(w => w.category.includes(filter.categoryKey));
-    if (catFiltered.length > 0) filtered = catFiltered;
-  } else if (filter && filter.type === "wordclass") {
-    const wcFiltered = filtered.filter(w => matchesFilter(w.category, filter));
-    if (wcFiltered.length > 0) filtered = wcFiltered;
+  // Apply filter (category, wordclass, or multi)
+  if (filter && filter.type !== "all") {
+    const filtered2 = filtered.filter(w => matchesFilter(w.category, filter));
+    if (filtered2.length > 0) filtered = filtered2;
   }
   
   // Avoid same word as last
