@@ -650,6 +650,40 @@ export const englishWords: WordData[] = [
   { word: "LAUNDRY", hint: "Room where you wash clothes", category: "🏠 Home", difficulty: "hard", vagueHint: "Machines that spin" },
   { word: "PATIO", hint: "Outdoor area in the garden by the house", category: "🏠 Home", difficulty: "hard", vagueHint: "Grill and hang out" },
   { word: "HALLWAY", hint: "The entrance area you come into first", category: "🏠 Home", difficulty: "hard", vagueHint: "Hang up your jacket" },
+
+  // ✏️ Compound Words - EASY (15 words)
+  { word: "PANCAKE", hint: "Flat food cooked in a pan – one word, not 'pan cake'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Flat and round" },
+  { word: "STRAWBERRY", hint: "Red berry that grows on the ground – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Summer favorite" },
+  { word: "FOOTBALL", hint: "Sport with a ball you kick – one word, not 'foot ball'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Popular sport" },
+  { word: "SUNSHINE", hint: "When the sun shines brightly – one word, not 'sun shine'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Bright and warm" },
+  { word: "PLAYGROUND", hint: "Place where children play outside – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Swings and slides" },
+  { word: "BLUEBERRY", hint: "Small blue berry from the forest – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Picked in the woods" },
+  { word: "BATHTUB", hint: "Large container to bathe in – one word, not 'bath tub'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Filled with water" },
+  { word: "SANDWICH", hint: "Bread with filling – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Eaten for breakfast" },
+  { word: "STROLLER", hint: "Vehicle for pushing a baby – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Babies ride in it" },
+  { word: "HOSPITAL", hint: "Place you go when sick – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Doctors work here" },
+  { word: "TOOTHBRUSH", hint: "Tool for brushing teeth – one word, not 'tooth brush'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Morning and evening" },
+  { word: "AIRPLANE", hint: "Vehicle that flies – one word, not 'air plane'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "High in the sky" },
+  { word: "BACKPACK", hint: "Bag you carry on your back – one word, not 'back pack'", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Books and pens inside" },
+  { word: "EYEGLASSES", hint: "Sit on your nose to help you see – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Better vision" },
+  { word: "SUNFLOWER", hint: "Tall yellow flower that follows the sun – one word", category: "✏️ CompoundWords", difficulty: "easy", vagueHint: "Bright and tall" },
+
+  // ✏️ Compound Words - HARD (15 words)
+  { word: "MEATBALL", hint: "Round ball of meat – one word, not 'meat ball'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Classic comfort food" },
+  { word: "DISHWASHER", hint: "Machine that washes dishes – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Does the dishes for you" },
+  { word: "SKATEBOARD", hint: "Board with wheels you ride – one word, not 'skate board'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Tricks and ramps" },
+  { word: "SUNSCREEN", hint: "Protects against the sun – one word, not 'sun screen'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Rub it on!" },
+  { word: "WATERMELON", hint: "Large green fruit with red inside – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Juicy summer fruit" },
+  { word: "HAMBURGER", hint: "Fast food with bun and meat – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Favorite food for many" },
+  { word: "BOOKSHELF", hint: "Furniture for storing books – one word, not 'book shelf'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Full of stories" },
+  { word: "DRAGONFLY", hint: "Insect with large wings near water – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Hovers over ponds" },
+  { word: "EARTHQUAKE", hint: "When the ground shakes – one word, not 'earth quake'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Everything trembles" },
+  { word: "FINGERPRINT", hint: "Unique mark on your finger – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Everyone has a different one" },
+  { word: "GRASSHOPPER", hint: "Green insect that jumps high – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Bounces through meadows" },
+  { word: "LIGHTHOUSE", hint: "Tower with light that guides ships – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Shines at sea" },
+  { word: "NIGHTMARE", hint: "Scary dream at night – one word, not 'night mare'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Wake up frightened" },
+  { word: "THUNDERSTORM", hint: "Storm with lightning and loud booms – one word", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Flash and boom" },
+  { word: "WATERFALL", hint: "Water falling from a cliff – one word, not 'water fall'", category: "✏️ CompoundWords", difficulty: "hard", vagueHint: "Nature's shower" },
 ];
 
 export const getRandomEnglishWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
