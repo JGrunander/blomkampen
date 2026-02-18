@@ -80,9 +80,11 @@ const HintCard = ({
         <div className="flex-1 flex items-center justify-center gap-1.5">
           {showHint && category && (
             <>
-              <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide">
-                ({getWordClassLabel(getWordClass(category), language)})
-              </span>
+              {!["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
+                <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide">
+                  ({getWordClassLabel(getWordClass(category), language)})
+                </span>
+              )}
               <span className="text-sm sm:text-base font-semibold text-foreground/80">
                 {(() => {
                   const cat = thematicCategories.find(c => c.key === category);
