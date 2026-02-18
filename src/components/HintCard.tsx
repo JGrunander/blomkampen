@@ -5,7 +5,7 @@ import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
-import { thematicCategories } from "@/utils/wordClassHelper";
+import { thematicCategories, getWordClass, getWordClassLabel } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   hint?: string;
@@ -76,15 +76,20 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Center: Category - takes remaining space, text centered */}
-        <div className="flex-1 flex items-center justify-center">
+        {/* Center: Word class + Category - takes remaining space, text centered */}
+        <div className="flex-1 flex items-center justify-center gap-1.5">
           {showHint && category && (
-            <span className="text-sm sm:text-base font-semibold text-foreground/80">
-              {(() => {
-                const cat = thematicCategories.find(c => c.key === category);
-                return cat ? `${cat.emoji} ${cat[language]}` : category;
-              })()}
-            </span>
+            <>
+              <span className="text-xs sm:text-sm font-bold text-primary/70 uppercase tracking-wide">
+                ({getWordClassLabel(getWordClass(category), language)})
+              </span>
+              <span className="text-sm sm:text-base font-semibold text-foreground/80">
+                {(() => {
+                  const cat = thematicCategories.find(c => c.key === category);
+                  return cat ? `${cat.emoji} ${cat[language]}` : category;
+                })()}
+              </span>
+            </>
           )}
         </div>
 
