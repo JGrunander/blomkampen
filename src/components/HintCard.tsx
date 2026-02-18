@@ -80,7 +80,7 @@ const HintCard = ({
         <div className="flex-1 flex items-center justify-center gap-1.5">
           {showHint && category && (
             <>
-              <span className="text-xs sm:text-sm font-bold text-primary/70 uppercase tracking-wide">
+              <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide">
                 ({getWordClassLabel(getWordClass(category), language)})
               </span>
               <span className="text-sm sm:text-base font-semibold text-foreground/80">
