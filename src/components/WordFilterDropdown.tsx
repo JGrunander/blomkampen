@@ -147,7 +147,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[340px] sm:w-[420px] p-3 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
+        className="w-[92vw] sm:w-[520px] p-4 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
         align="center"
         side="bottom"
         sideOffset={4}
