@@ -153,7 +153,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
         sideOffset={4}
       >
         <div className="max-h-[60vh] overflow-y-auto space-y-2">
-          {/* Toggle multi-mode + Alla */}
+          {/* Toggle multi-mode + Alla + Starta */}
           <div className="flex items-center gap-2">
             {!multiMode && (
               <Button
@@ -163,6 +163,16 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 className="rounded-lg justify-start text-left h-8 text-sm px-2 font-semibold"
               >
                 ✨ {getAllLabel()}
+              </Button>
+            )}
+            {multiMode && (
+              <Button
+                size="sm"
+                onClick={handleMultiStart}
+                className="rounded-lg h-8 text-sm px-4 font-bold"
+                disabled={multiSelections.length === 0}
+              >
+                🚀 {getStartLabel()} ({multiSelections.length})
               </Button>
             )}
             <Button
@@ -272,18 +282,6 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
             );
           })}
 
-          {/* Multi-mode: Starta! button */}
-          {multiMode && (
-            <div className="pt-3 border-t border-border/40">
-              <Button
-                onClick={handleMultiStart}
-                className="w-full rounded-lg h-10 text-base font-bold"
-                disabled={multiSelections.length === 0}
-              >
-                🚀 {getStartLabel()} ({multiSelections.length})
-              </Button>
-            </div>
-          )}
         </div>
       </PopoverContent>
     </Popover>
