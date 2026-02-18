@@ -34,12 +34,9 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
   let filtered = allWords.filter(w => w.difficulty === difficulty);
   
   // Apply category or word class filter
-  if (filter && filter.type === "category") {
-    const catFiltered = filtered.filter(w => w.category.includes(filter.categoryKey));
-    if (catFiltered.length > 0) filtered = catFiltered;
-  } else if (filter && filter.type === "wordclass") {
-    const wcFiltered = filtered.filter(w => matchesFilter(w.category, filter));
-    if (wcFiltered.length > 0) filtered = wcFiltered;
+  if (filter && filter.type !== "all") {
+    const fFiltered = filtered.filter(w => matchesFilter(w.category, filter));
+    if (fFiltered.length > 0) filtered = fFiltered;
   }
   
   // Avoid same word as last

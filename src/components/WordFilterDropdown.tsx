@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import {
@@ -18,13 +18,20 @@ interface WordFilterDropdownProps {
   onWordFilterChange: (filter: WordFilter) => void;
 }
 
+type SelectionItem = { kind: "wordclass"; key: string } | { kind: "category"; key: string };
+
 const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFilterDropdownProps) => {
   const [open, setOpen] = useState(false);
   const [expandedParents, setExpandedParents] = useState<Set<string>>(new Set());
+  const [multiMode, setMultiMode] = useState(false);
+  const [multiSelections, setMultiSelections] = useState<SelectionItem[]>([]);
+
   const getAllLabel = () => language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
   const getWordClassSectionLabel = () => language === "sv" ? "Ordklasser" : language === "en" ? "Word classes" : "Врсте речи";
   const getCategorySectionLabel = () => language === "sv" ? "Kategorier" : language === "en" ? "Categories" : "Категорије";
   const getPopCultureLabel = () => language === "sv" ? "Populärkultur & Världen" : language === "en" ? "Pop culture & World" : "Поп култура и Свет";
+  const getMultiLabel = () => language === "sv" ? "Välj flera" : language === "en" ? "Select multiple" : "Изабери више";
+  const getStartLabel = () => language === "sv" ? "Starta!" : language === "en" ? "Start!" : "Почни!";
 
   const isFilterActive = (f: WordFilter) => {
     if (f.type === "all" && wordFilter.type === "all") return true;
@@ -33,9 +40,38 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
     return false;
   };
 
+  const isMultiSelected = (item: SelectionItem) => {
+    return multiSelections.some(s => s.kind === item.kind && s.key === item.key);
+  };
+
+  const toggleMultiItem = (item: SelectionItem) => {
+    setMultiSelections(prev => {
+      const exists = prev.some(s => s.kind === item.kind && s.key === item.key);
+      if (exists) return prev.filter(s => !(s.kind === item.kind && s.key === item.key));
+      return [...prev, item];
+    });
+  };
+
   const handleSelect = (filter: WordFilter) => {
     onWordFilterChange(filter);
     setOpen(false);
+  };
+
+  const handleMultiStart = () => {
+    if (multiSelections.length === 0) {
+      onWordFilterChange({ type: "all" });
+    } else if (multiSelections.length === 1) {
+      const s = multiSelections[0];
+      onWordFilterChange(s.kind === "wordclass" ? { type: "wordclass", wordClass: s.key as any } : { type: "category", categoryKey: s.key });
+    } else {
+      const selections = multiSelections.map(s =>
+        s.kind === "wordclass" ? { type: "wordclass" as const, wordClass: s.key as any } : { type: "category" as const, categoryKey: s.key }
+      );
+      onWordFilterChange({ type: "multi", selections });
+    }
+    setOpen(false);
+    setMultiMode(false);
+    setMultiSelections([]);
   };
 
   const toggleParent = (key: string) => {
@@ -47,8 +83,62 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
     });
   };
 
+  const handleOpenChange = (newOpen: boolean) => {
+    setOpen(newOpen);
+    if (!newOpen) {
+      setMultiMode(false);
+      setMultiSelections([]);
+    }
+  };
+
+  const renderCheckbox = (item: SelectionItem) => {
+    const checked = isMultiSelected(item);
+    return (
+      <span
+        className={`inline-flex items-center justify-center w-4 h-4 rounded border transition-colors ${checked ? 'bg-primary border-primary text-primary-foreground' : 'border-border bg-background'}`}
+      >
+        {checked && <Check className="w-3 h-3" />}
+      </span>
+    );
+  };
+
+  const renderItem = (
+    label: React.ReactNode,
+    item: SelectionItem,
+    filter: WordFilter,
+    extra?: { title?: string }
+  ) => {
+    if (multiMode) {
+      return (
+        <Button
+          key={item.key}
+          size="sm"
+          variant={isMultiSelected(item) ? "default" : "ghost"}
+          onClick={() => toggleMultiItem(item)}
+          className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+          title={extra?.title}
+        >
+          {renderCheckbox(item)}
+          {label}
+        </Button>
+      );
+    }
+    return (
+      <Button
+        key={item.key}
+        size="sm"
+        variant={isFilterActive(filter) ? "default" : "ghost"}
+        onClick={() => handleSelect(filter)}
+        className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+        title={extra?.title}
+      >
+        {label}
+      </Button>
+    );
+  };
+
   return (
-    <Popover modal={true} open={open} onOpenChange={setOpen}>
+    <Popover modal={true} open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
         <button className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground/90 bg-muted/70 hover:bg-muted/90 px-3 py-1.5 sm:py-2 rounded-full cursor-pointer border border-border/60 whitespace-nowrap transition-colors shadow-sm">
           <span className="text-muted-foreground font-bold">{getClassCategoryTitle(language)}:</span>
@@ -63,15 +153,30 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
         sideOffset={4}
       >
         <div className="max-h-[60vh] overflow-y-auto space-y-2">
-          {/* Alla */}
-          <Button
-            size="sm"
-            variant={wordFilter.type === "all" ? "default" : "ghost"}
-            onClick={() => handleSelect({ type: "all" })}
-            className="rounded-lg justify-start text-left h-8 text-sm px-2 font-semibold"
-          >
-            ✨ {getAllLabel()}
-          </Button>
+          {/* Toggle multi-mode + Alla */}
+          <div className="flex items-center gap-2">
+            {!multiMode && (
+              <Button
+                size="sm"
+                variant={wordFilter.type === "all" ? "default" : "ghost"}
+                onClick={() => handleSelect({ type: "all" })}
+                className="rounded-lg justify-start text-left h-8 text-sm px-2 font-semibold"
+              >
+                ✨ {getAllLabel()}
+              </Button>
+            )}
+            <Button
+              size="sm"
+              variant={multiMode ? "default" : "outline"}
+              onClick={() => {
+                setMultiMode(!multiMode);
+                setMultiSelections([]);
+              }}
+              className="rounded-lg h-8 text-sm px-3 font-semibold ml-auto"
+            >
+              {multiMode ? "✕" : "☑️"} {getMultiLabel()}
+            </Button>
+          </div>
 
           {/* Ordklasser */}
           <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
@@ -80,27 +185,20 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
           <div className="flex flex-wrap gap-1">
             {wordClassOptions
               .filter((wc) => {
-                // Särskrivning only for Swedish
                 if (wc.key === "särskrivning") return language === "sv";
-                // English compound types only for English
                 if (wc.key === "open compound" || wc.key === "hyphenated compound" || wc.key === "closed compound") return language === "en";
                 return true;
               })
               .map((wc) => {
-              const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
-              return (
-                <Button
-                  key={wc.key}
-                  size="sm"
-                  variant={isFilterActive(filter) ? "default" : "ghost"}
-                  onClick={() => handleSelect(filter)}
-                  className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
-                  title={getWordClassDescription(wc.key, language)}
-                >
-                  {wc[language]}
-                </Button>
-              );
-            })}
+                const filter: WordFilter = { type: "wordclass", wordClass: wc.key };
+                const item: SelectionItem = { kind: "wordclass", key: wc.key };
+                return renderItem(
+                  <span>{wc[language]}</span>,
+                  item,
+                  filter,
+                  { title: getWordClassDescription(wc.key, language) }
+                );
+              })}
           </div>
 
           {/* Kategorier */}
@@ -110,27 +208,19 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
           <div className="flex flex-wrap gap-1">
             {thematicCategories
               .filter((cat) => {
-                // Särskrivningar category only for Swedish
                 if (cat.key === "Särskrivningar") return language === "sv";
-                // English compound categories only for English
                 if (cat.key === "OpenCompounds" || cat.key === "HyphenatedCompounds" || cat.key === "ClosedCompounds") return language === "en";
                 return true;
               })
               .map((cat) => {
-              const filter: WordFilter = { type: "category", categoryKey: cat.key };
-              return (
-                <Button
-                  key={cat.key}
-                  size="sm"
-                  variant={isFilterActive(filter) ? "default" : "ghost"}
-                  onClick={() => handleSelect(filter)}
-                  className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
-                >
-                  <span>{cat.emoji}</span>
-                  <span>{cat[language]}</span>
-                </Button>
-              );
-            })}
+                const filter: WordFilter = { type: "category", categoryKey: cat.key };
+                const item: SelectionItem = { kind: "category", key: cat.key };
+                return renderItem(
+                  <><span>{cat.emoji}</span><span>{cat[language]}</span></>,
+                  item,
+                  filter
+                );
+              })}
           </div>
 
           {/* Populärkultur & Världen */}
@@ -156,7 +246,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 </Button>
                 {isExpanded && (
                   <div className="flex flex-wrap gap-1 pl-4 pt-1">
-                    {parent.children.length > 1 && (
+                    {!multiMode && parent.children.length > 1 && (
                       <Button
                         size="sm"
                         variant={isFilterActive({ type: "category", categoryKey: parent.key }) ? "default" : "ghost"}
@@ -169,17 +259,11 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                     )}
                     {parent.children.map((sub) => {
                       const filter: WordFilter = { type: "category", categoryKey: sub.key };
-                      return (
-                        <Button
-                          key={sub.key}
-                          size="sm"
-                          variant={isFilterActive(filter) ? "default" : "ghost"}
-                          onClick={() => handleSelect(filter)}
-                          className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
-                        >
-                          <span>{sub.emoji}</span>
-                          <span>{sub[language]}</span>
-                        </Button>
+                      const item: SelectionItem = { kind: "category", key: sub.key };
+                      return renderItem(
+                        <><span>{sub.emoji}</span><span>{sub[language]}</span></>,
+                        item,
+                        filter
                       );
                     })}
                   </div>
@@ -187,6 +271,19 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
               </div>
             );
           })}
+
+          {/* Multi-mode: Starta! button */}
+          {multiMode && (
+            <div className="pt-3 border-t border-border/40">
+              <Button
+                onClick={handleMultiStart}
+                className="w-full rounded-lg h-10 text-base font-bold"
+                disabled={multiSelections.length === 0}
+              >
+                🚀 {getStartLabel()} ({multiSelections.length})
+              </Button>
+            </div>
+          )}
         </div>
       </PopoverContent>
     </Popover>
