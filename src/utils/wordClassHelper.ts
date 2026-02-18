@@ -254,7 +254,8 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
 export type WordFilter = 
   | { type: "all" }
   | { type: "wordclass"; wordClass: WordClass }
-  | { type: "category"; categoryKey: string };
+  | { type: "category"; categoryKey: string }
+  | { type: "multi"; selections: Array<{ type: "wordclass"; wordClass: WordClass } | { type: "category"; categoryKey: string }> };
 
 /** Extract the thematic category name from category string (strip emoji prefix) */
 export function extractCategoryName(category: string): string {
@@ -278,6 +279,10 @@ export function getWordClassDescription(wordClass: WordClass, language: "sv" | "
 export function matchesFilter(category: string, filter: WordFilter): boolean {
   if (filter.type === "all") return true;
   
+  if (filter.type === "multi") {
+    return filter.selections.some(sub => matchesFilter(category, sub));
+  }
+  
   const name = extractCategoryName(category);
   
   if (filter.type === "category") {
@@ -300,6 +305,11 @@ export function matchesFilter(category: string, filter: WordFilter): boolean {
 export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr"): string {
   if (filter.type === "all") {
     return language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
+  }
+  if (filter.type === "multi") {
+    const count = filter.selections.length;
+    if (count === 0) return language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
+    return language === "sv" ? `${count} valda` : language === "en" ? `${count} selected` : `${count} изабрано`;
   }
   if (filter.type === "wordclass") {
     return wordClassDescriptions[filter.wordClass][language].label;
