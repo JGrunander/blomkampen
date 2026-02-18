@@ -327,6 +327,23 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
   return filter.categoryKey;
 }
 
+/** Get detailed list of selected items in a multi filter */
+export function getMultiFilterDetails(filter: WordFilter, language: "sv" | "en" | "sr"): string[] {
+  if (filter.type !== "multi") return [];
+  return filter.selections.map(sub => {
+    if (sub.type === "wordclass") {
+      return wordClassDescriptions[sub.wordClass]?.[language]?.label ?? sub.wordClass;
+    }
+    const cat = thematicCategories.find(c => c.key === sub.categoryKey);
+    if (cat) return `${cat.emoji} ${cat[language]}`;
+    for (const parent of parentCategories) {
+      const s = parent.children.find(c => c.key === sub.categoryKey);
+      if (s) return `${s.emoji} ${s[language]}`;
+    }
+    return sub.categoryKey;
+  });
+}
+
 /** Get section title */
 export function getClassCategoryTitle(language: "sv" | "en" | "sr"): string {
   if (language === "sv") return "Ordklass eller kategori";

@@ -5,6 +5,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import {
   type WordFilter,
   getFilterLabel,
+  getMultiFilterDetails,
   getClassCategoryTitle,
   thematicCategories,
   parentCategories,
@@ -140,7 +141,10 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
   return (
     <Popover modal={true} open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <button className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground/90 bg-muted/70 hover:bg-muted/90 px-3 py-1.5 sm:py-2 rounded-full cursor-pointer border border-border/60 whitespace-nowrap transition-colors shadow-sm">
+        <button
+          className="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-foreground/90 bg-muted/70 hover:bg-muted/90 px-3 py-1.5 sm:py-2 rounded-full cursor-pointer border border-border/60 whitespace-nowrap transition-colors shadow-sm"
+          title={wordFilter.type === "multi" ? getMultiFilterDetails(wordFilter, language).join("\n") : undefined}
+        >
           <span className="text-muted-foreground font-bold">{getClassCategoryTitle(language)}:</span>
           <span className="font-bold text-foreground">{getFilterLabel(wordFilter, language)}</span>
           <ChevronDown className="w-3.5 h-3.5 text-muted-foreground/70" />
