@@ -733,7 +733,7 @@ const HangmanGame = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                   >
-                    <span className="text-[9px] sm:text-[10px] md:text-xs font-extrabold uppercase tracking-widest px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50">
+                    <span className="text-[10px] sm:text-xs md:text-sm font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50" style={{ fontFamily: "'Baloo 2', cursive" }}>
                       {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
                     </span>
                     <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
