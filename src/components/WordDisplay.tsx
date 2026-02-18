@@ -23,14 +23,8 @@ const WordDisplay = ({ word, guessedLetters, gameOver }: WordDisplayProps) => {
         return (
           <motion.div
             key={index}
-            className={`w-8 h-10 sm:w-11 sm:h-13 md:w-13 md:h-15 lg:w-14 lg:h-16 flex items-center justify-center rounded-xl ${
-              isNonLetter
-                ? ""
-                : showLetter && isGuessed
-                  ? "bg-primary/15 border-2 border-primary/40 shadow-sm"
-                  : showLetter && !isGuessed
-                    ? "bg-destructive/10 border-2 border-destructive/30 shadow-sm"
-                    : "bg-muted/60 border-2 border-border/50 shadow-inner"
+            className={`w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 lg:w-14 lg:h-16 flex items-center justify-center ${
+              isNonLetter ? "" : "border-b-[3px] sm:border-b-4 rounded-b-sm border-accent-foreground/40"
             }`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
