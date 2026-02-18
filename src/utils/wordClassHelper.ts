@@ -254,12 +254,7 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
 export type WordFilter = 
   | { type: "all" }
   | { type: "wordclass"; wordClass: WordClass }
-  | { type: "category"; categoryKey: string }
-  | { type: "multi"; selections: MultiSelection[] };
-
-export type MultiSelection = 
-  | { kind: "wordclass"; key: WordClass }
-  | { kind: "category"; key: string };
+  | { type: "category"; categoryKey: string };
 
 /** Extract the thematic category name from category string (strip emoji prefix) */
 export function extractCategoryName(category: string): string {
@@ -295,20 +290,6 @@ export function matchesFilter(category: string, filter: WordFilter): boolean {
     }
     return false;
   }
-
-  if (filter.type === "multi") {
-    return filter.selections.some(sel => {
-      if (sel.kind === "category") {
-        if (name === sel.key) return true;
-        const parent = parentCategories.find(p => p.key === sel.key);
-        if (parent) return parent.children.some(c => c.key === name);
-        return false;
-      }
-      // wordclass
-      const wordClass = categoryToWordClass[name] || "substantiv";
-      return wordClass === sel.key;
-    });
-  }
   
   // Word class filter
   const wordClass = categoryToWordClass[name] || "substantiv";
@@ -322,12 +303,6 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
   }
   if (filter.type === "wordclass") {
     return wordClassDescriptions[filter.wordClass][language].label;
-  }
-  if (filter.type === "multi") {
-    const count = filter.selections.length;
-    if (language === "sv") return `${count} valda`;
-    if (language === "en") return `${count} selected`;
-    return `${count} изабрано`;
   }
   const cat = thematicCategories.find(c => c.key === filter.categoryKey);
   if (cat) return `${cat.emoji} ${cat[language]}`;

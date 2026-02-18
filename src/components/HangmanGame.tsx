@@ -19,7 +19,7 @@ import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
-import { type WordFilter, type WordClass, type MultiSelection, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
+import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
@@ -33,10 +33,13 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
   // Filter by difficulty
   let filtered = allWords.filter(w => w.difficulty === difficulty);
   
-  // Apply filter (category, wordclass, or multi)
-  if (filter && filter.type !== "all") {
-    const filtered2 = filtered.filter(w => matchesFilter(w.category, filter));
-    if (filtered2.length > 0) filtered = filtered2;
+  // Apply category or word class filter
+  if (filter && filter.type === "category") {
+    const catFiltered = filtered.filter(w => w.category.includes(filter.categoryKey));
+    if (catFiltered.length > 0) filtered = catFiltered;
+  } else if (filter && filter.type === "wordclass") {
+    const wcFiltered = filtered.filter(w => matchesFilter(w.category, filter));
+    if (wcFiltered.length > 0) filtered = wcFiltered;
   }
   
   // Avoid same word as last
@@ -452,32 +455,6 @@ const HangmanGame = () => {
             <span style={{ marginLeft: '-14px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
           </h1>
           
-          {/* Wavy weekday display */}
-          {(() => {
-            const days = language === "sv" 
-              ? ["Söndag", "Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag"]
-              : language === "en"
-              ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-              : ["Недеља", "Понедељак", "Уторак", "Среда", "Четвртак", "Петак", "Субота"];
-            const today = days[new Date().getDay()];
-            const weekNum = Math.ceil((((new Date().getTime() - new Date(new Date().getFullYear(), 0, 1).getTime()) / 86400000) + new Date(new Date().getFullYear(), 0, 1).getDay() + 1) / 7);
-            const weekLabel = language === "sv" ? `Vecka ${weekNum}` : language === "en" ? `Week ${weekNum}` : `Недеља ${weekNum}`;
-            return (
-              <div className="flex flex-col items-center -mt-1 mb-0.5">
-                <svg viewBox="0 0 300 36" className="w-48 sm:w-56 md:w-64 h-auto">
-                  <defs>
-                    <path id="wavyPath" d="M 10,28 Q 75,8 150,24 Q 225,40 290,16" fill="none" />
-                  </defs>
-                  <text className="fill-foreground" style={{ fontSize: '16px', fontFamily: 'Nunito, sans-serif', fontWeight: 800 }}>
-                    <textPath href="#wavyPath" startOffset="50%" textAnchor="middle">
-                      {today} • {weekLabel}
-                    </textPath>
-                  </text>
-                </svg>
-              </div>
-            );
-          })()}
-
           {/* Size control under title */}
           <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 -mt-2 sm:-mt-3 scale-90 sm:scale-95">
             <span className="text-xs sm:text-sm font-bold text-muted-foreground underline">
