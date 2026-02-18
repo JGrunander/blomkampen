@@ -240,7 +240,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
       </div>
 
       {/* Instruction */}
-      <p className="text-lg sm:text-2xl md:text-3xl text-foreground font-extrabold text-center drop-shadow-[0_0_6px_rgba(251,191,36,0.4)]" style={{ fontFamily: "'Baloo 2', cursive" }}>
+      <p className="text-base sm:text-xl md:text-2xl text-foreground font-extrabold text-center drop-shadow-[0_0_6px_rgba(251,191,36,0.4)]" style={{ fontFamily: "'Baloo 2', cursive" }}>
         {language === "sv"
           ? "Håll inne och dra bokstaven till rätt ruta! 👆"
           : language === "en"
