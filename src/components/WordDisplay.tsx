@@ -8,7 +8,7 @@ interface WordDisplayProps {
 
 const WordDisplay = ({ word, guessedLetters, gameOver }: WordDisplayProps) => {
   return (
-    <div className="flex gap-1 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4">
+    <div className="flex gap-1.5 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4">
       {word.split("").map((letter, index) => {
         const isNonLetter = letter === "-" || letter === " ";
         const isGuessed = guessedLetters.has(letter);
@@ -19,16 +19,22 @@ const WordDisplay = ({ word, guessedLetters, gameOver }: WordDisplayProps) => {
             <div key={index} className="w-3 sm:w-5 md:w-6" />
           );
         }
-        
+
         return (
           <motion.div
             key={index}
-            className={`w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 lg:w-14 lg:h-16 flex items-center justify-center ${
-              isNonLetter ? "" : "border-b-2 sm:border-b-4 border-primary"
+            className={`w-8 h-10 sm:w-11 sm:h-13 md:w-13 md:h-15 lg:w-14 lg:h-16 flex items-center justify-center rounded-xl ${
+              isNonLetter
+                ? ""
+                : showLetter && isGuessed
+                  ? "bg-primary/15 border-2 border-primary/40 shadow-sm"
+                  : showLetter && !isGuessed
+                    ? "bg-destructive/10 border-2 border-destructive/30 shadow-sm"
+                    : "bg-muted/60 border-2 border-border/50 shadow-inner"
             }`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
+            transition={{ delay: index * 0.08 }}
           >
             <motion.span
               className={`text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold ${
