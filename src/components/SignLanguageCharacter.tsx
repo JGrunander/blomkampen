@@ -20,7 +20,7 @@ import alfaE from "@/assets/teckensprak/alfa_e.png";
 import alfaF from "@/assets/teckensprak/alfa_f.png";
 import alfaG from "@/assets/teckensprak/alfa_g.png";
 import alfaH from "@/assets/teckensprak/alfa_h.png";
-
+import alfaI from "@/assets/teckensprak/alfa_i.png";
 import alfaJ from "@/assets/teckensprak/alfa_j.png";
 import alfaK from "@/assets/teckensprak/alfa_k.png";
 import alfaL from "@/assets/teckensprak/alfa_l.png";
@@ -38,7 +38,7 @@ import alfaW from "@/assets/teckensprak/alfa_w.png";
 import alfaX from "@/assets/teckensprak/alfa_x.png";
 import alfaY from "@/assets/teckensprak/alfa_y.png";
 import alfaZ from "@/assets/teckensprak/alfa_z.png";
-
+import alfaAA from "@/assets/teckensprak/alfa_aa.png";
 import alfaAE from "@/assets/teckensprak/alfa_ae.png";
 import alfaOE from "@/assets/teckensprak/alfa_oe.png";
 
@@ -53,11 +53,11 @@ const wordImages: Record<string, string> = {
 
 const alphabetImages: Record<string, string> = {
   A: alfaA, B: alfaB, C: alfaC, D: alfaD, E: alfaE,
-  F: alfaF, G: alfaG, H: alfaH, J: alfaJ,
+  F: alfaF, G: alfaG, H: alfaH, I: alfaI, J: alfaJ,
   K: alfaK, L: alfaL, M: alfaM, N: alfaN, O: alfaO,
   P: alfaP, Q: alfaQ, R: alfaR, S: alfaS, T: alfaT,
   U: alfaU, V: alfaV, W: alfaW, X: alfaX, Y: alfaY,
-  Z: alfaZ, Ä: alfaAE, Ö: alfaOE,
+  Z: alfaZ, Å: alfaAA, Ä: alfaAE, Ö: alfaOE,
 };
 
 interface SignLanguageCharacterProps {
