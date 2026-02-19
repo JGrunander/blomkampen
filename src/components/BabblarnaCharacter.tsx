@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 import babbaImg from "@/assets/babblarna/babba.png";
 import bibbiImg from "@/assets/babblarna/bibbi.png";
 import bobboImg from "@/assets/babblarna/bobbo.png";
@@ -22,27 +24,64 @@ interface BabblarnaCharacterProps {
 }
 
 const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps) => {
+  const [enlarged, setEnlarged] = useState(false);
   const isBabblarna = category.includes("Babblarna");
   const image = characterImages[word.toUpperCase()];
 
   if (!isBabblarna || !image || !visible) return null;
 
   return (
-    <AnimatePresence>
-      <motion.div
-        className="flex-shrink-0 pointer-events-none self-center mt-10"
-        initial={{ opacity: 0, scale: 0.5, x: -20 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        exit={{ opacity: 0, scale: 0.5 }}
-        transition={{ type: "spring", stiffness: 200, damping: 15 }}
-      >
-        <img
-          src={image}
-          alt={word}
-          className="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain drop-shadow-md origin-bottom"
-        />
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <AnimatePresence>
+        <motion.div
+          className="flex-shrink-0 pointer-events-auto self-center mt-10 cursor-pointer"
+          initial={{ opacity: 0, scale: 0.5, x: -20 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+          transition={{ type: "spring", stiffness: 200, damping: 15 }}
+          onClick={() => setEnlarged(true)}
+        >
+          <img
+            src={image}
+            alt={word}
+            className="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain drop-shadow-md origin-bottom"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {enlarged && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 pointer-events-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setEnlarged(false)}
+          >
+            <motion.div
+              className="relative"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 200, damping: 20 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setEnlarged(false)}
+                className="absolute -top-3 -right-3 z-10 bg-background rounded-full p-1.5 shadow-lg border border-border hover:bg-accent transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <img
+                src={image}
+                alt={word}
+                className="w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 object-contain drop-shadow-xl"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
