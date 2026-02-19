@@ -1,6 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { Maximize2, Minimize2, ZoomIn, Rows3, Type } from "lucide-react";
 import BabblarnaCharacter from "./BabblarnaCharacter";
+import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
 import { getRandomWord, WordData, Difficulty, swedishWords } from "@/data/swedishWords";
@@ -641,6 +642,7 @@ const HangmanGame = () => {
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-24 sm:-my-20 md:-my-18">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
+            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
             <div className="relative flex-shrink-0 pointer-events-auto">
               <motion.div
                 className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"

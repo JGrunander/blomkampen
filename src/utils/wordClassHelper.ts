@@ -63,6 +63,8 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Högtider": "substantiv",
   "Handlingar": "verb",
   "Babblarna": "substantiv",
+  "Teckenspråk": "substantiv",
+  "Teckenspråk Alfabet": "substantiv",
   "Skandinavien": "substantiv",
   "Europa": "substantiv",
   "Asien": "substantiv",
@@ -210,6 +212,17 @@ export const parentCategories: ParentCategoryOption[] = [
     sr: "ТВ серије",
     children: [
       { key: "Babblarna", parentKey: "TV-serier", emoji: "🟡", sv: "Babblarna", en: "Babblarna", sr: "Бабларна" },
+    ],
+  },
+  {
+    key: "Teckenspråk",
+    emoji: "🤟",
+    sv: "Teckenspråk",
+    en: "Sign Language",
+    sr: "Знаковни језик",
+    children: [
+      { key: "Teckenspråk", parentKey: "Teckenspråk", emoji: "🤟", sv: "Vanliga tecken", en: "Common signs", sr: "Уобичајени знакови" },
+      { key: "Teckenspråk Alfabet", parentKey: "Teckenspråk", emoji: "🔤", sv: "Alfabet", en: "Alphabet", sr: "Алфабет" },
     ],
   },
   {
