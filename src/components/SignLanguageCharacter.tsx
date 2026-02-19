@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ZoomIn } from "lucide-react";
 
 // Word signs
 import hejImg from "@/assets/teckensprak/hej_new.png";
@@ -82,7 +82,7 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
     <>
       <AnimatePresence>
         <motion.div
-          className="flex-shrink-0 pointer-events-auto self-center mt-10 cursor-pointer"
+          className="relative flex-shrink-0 pointer-events-auto self-center mt-10 cursor-pointer group"
           initial={{ opacity: 0, scale: 0.5, x: -20 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           exit={{ opacity: 0, scale: 0.5 }}
@@ -94,6 +94,9 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
             alt={word}
             className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-md origin-bottom"
           />
+          <div className="absolute bottom-1 right-1 bg-white/80 rounded-full p-0.5 shadow-sm opacity-70 group-hover:opacity-100 transition-opacity">
+            <ZoomIn className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-foreground/60" />
+          </div>
         </motion.div>
       </AnimatePresence>
 
