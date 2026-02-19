@@ -693,13 +693,13 @@ export const swedishWords: WordData[] = [
   { word: "DISKMASKIN", hint: "Maskin som diskar tallrikar", vagueHint: "Sköter disken åt dig", category: "✏️ Särskrivningar", difficulty: "hard" },
   { word: "JULKALENDER", hint: "Kalender man öppnar i december", vagueHint: "Lucka varje dag", category: "✏️ Särskrivningar", difficulty: "hard" },
 
-  // 🤟 Teckenspråk - EASY (6 words)
-  { word: "HEJ", hint: "En hälsning när man möts", vagueHint: "Man vinkar", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "HEJDÅ", hint: "Säger man när man går", vagueHint: "Man vinkar adjö", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "TACK", hint: "Säger man när man är snäll", vagueHint: "Artigt ord", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "SNÄLL", hint: "Säger man när man är snäll", vagueHint: "Gott hjärta", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "FÖRLÅT", hint: "När man gjort något tokigt", vagueHint: "Man ber om ursäkt", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "JA", hint: "Motsats till nej", vagueHint: "Positivt svar", category: "🤟 Teckenspråk", difficulty: "easy" },
+  // 🤟 Teckenspråk Vanliga - EASY (6 words)
+  { word: "HEJ", hint: "En hälsning när man möts", vagueHint: "Man vinkar", category: "🤟 Teckenspråk Vanliga", difficulty: "easy" },
+  { word: "HEJDÅ", hint: "Säger man när man går", vagueHint: "Man vinkar adjö", category: "🤟 Teckenspråk Vanliga", difficulty: "easy" },
+  { word: "TACK", hint: "Säger man när man är snäll", vagueHint: "Artigt ord", category: "🤟 Teckenspråk Vanliga", difficulty: "easy" },
+  { word: "SNÄLL", hint: "Säger man när man är snäll", vagueHint: "Gott hjärta", category: "🤟 Teckenspråk Vanliga", difficulty: "easy" },
+  { word: "FÖRLÅT", hint: "När man gjort något tokigt", vagueHint: "Man ber om ursäkt", category: "🤟 Teckenspråk Vanliga", difficulty: "easy" },
+  { word: "JA", hint: "Motsats till nej", vagueHint: "Positivt svar", category: "🤟 Teckenspråk Vanliga", difficulty: "easy" },
 
   // 🔤 Teckenspråk Alfabet - EASY (29 letters A-Ö)
   { word: "A", hint: "Första bokstaven i alfabetet", vagueHint: "Börjar det hela", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
