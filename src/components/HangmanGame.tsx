@@ -790,17 +790,9 @@ const HangmanGame = () => {
                 {/* Sign alphabet drag mode toggle + Keyboard/DragDrop */}
                 {currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode ? (
                   <>
-                    <div className="flex justify-center mb-1">
-                      <motion.button
-                        onClick={() => setSignAlphabetDragMode(false)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-xl border-2 border-primary/30 hover:border-primary shadow-md transition-all"
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
-                      >
-                        <span>🤟 Dra & Släpp</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">⌨️ Tangentbord</span>
-                      </motion.button>
-                    </div>
                     <ToddlerDragDrop
+                      showSignToggle={true}
+                      onSignToggle={() => setSignAlphabetDragMode(false)}
                       word={currentWord.word}
                       guessedLetters={guessedLetters}
                       onGuess={handleGuess}
