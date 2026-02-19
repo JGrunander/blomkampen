@@ -129,7 +129,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
         if (word[slotIndex] !== dragState.letter) return;
         const r = slotEl.getBoundingClientRect();
         const expand = 24;
-        if (e.clientX >= r.left - expand && e.clientX <= r.right + expand && e.clientY >= r.top - expand && e.clientY <= r.bottom + expand) {
+        const ghostY = e.clientY - 40;
+        if (e.clientX >= r.left - expand && e.clientX <= r.right + expand && ghostY >= r.top - expand && ghostY <= r.bottom + expand) {
           matchedSlotIndex = slotIndex;
         }
       });
@@ -340,7 +341,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
       {dragState && (
         <div
           className="fixed pointer-events-none z-[9999]"
-          style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)" }}
+          style={{ left: dragState.x, top: dragState.y - 40, transform: "translate(-50%, -50%)" }}
         >
           <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
