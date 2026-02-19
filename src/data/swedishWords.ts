@@ -710,7 +710,6 @@ export const swedishWords: WordData[] = [
   { word: "F", hint: "F som i Fisk", vagueHint: "Simmar i vattnet", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "G", hint: "G som i Gris", vagueHint: "Säger nöff", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "H", hint: "H som i Hund", vagueHint: "Människans bästa vän", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
-  { word: "I", hint: "I som i Is", vagueHint: "Kallt och halt", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "J", hint: "J som i Jordgubbe", vagueHint: "Röd och söt", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "K", hint: "K som i Katt", vagueHint: "Jamar och spinner", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "L", hint: "L som i Lejon", vagueHint: "Djungelns kung", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
@@ -728,7 +727,6 @@ export const swedishWords: WordData[] = [
   { word: "X", hint: "X som i Xylofon", vagueHint: "Slår på plattor", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "Y", hint: "Y som i Yoghurt", vagueHint: "Äter till frukost", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "Z", hint: "Z som i Zebra", vagueHint: "Randig häst", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
-  { word: "Å", hint: "Å som i Åsna", vagueHint: "A med liten ring", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "Ä", hint: "Ä som i Äpple", vagueHint: "Rött och gott", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
   { word: "Ö", hint: "Ö som i Ö", vagueHint: "Omgiven av vatten", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },
 ];
