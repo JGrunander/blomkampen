@@ -296,7 +296,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span>⌨️ Tangentbord</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">Dra & Släpp</span>
+              <span>⌨️ Tangentbord</span> <span>➔</span> <span>Dra & Släpp</span>
             </motion.button>
           )}
         </div>
