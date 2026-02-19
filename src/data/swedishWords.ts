@@ -693,22 +693,13 @@ export const swedishWords: WordData[] = [
   { word: "DISKMASKIN", hint: "Maskin som diskar tallrikar", vagueHint: "Sköter disken åt dig", category: "✏️ Särskrivningar", difficulty: "hard" },
   { word: "JULKALENDER", hint: "Kalender man öppnar i december", vagueHint: "Lucka varje dag", category: "✏️ Särskrivningar", difficulty: "hard" },
 
-  // 🤟 Teckenspråk - EASY (15 words)
+  // 🤟 Teckenspråk - EASY (6 words)
   { word: "HEJ", hint: "En hälsning när man möts", vagueHint: "Man vinkar", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "TACK", hint: "Man säger det för att visa uppskattning", vagueHint: "Artigt ord", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "JA", hint: "Motsatsen till nej", vagueHint: "Positivt svar", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "NEJ", hint: "Motsatsen till ja", vagueHint: "Negativt svar", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "MAMMA", hint: "Din mammas namn", vagueHint: "Hon tar hand om dig", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "PAPPA", hint: "Din pappas namn", vagueHint: "Han tar hand om dig", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "VATTEN", hint: "Man dricker det varje dag", vagueHint: "Genomskinlig dryck", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "MAT", hint: "Det man äter", vagueHint: "Ger energi", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "HJÄLP", hint: "Man ber om det när man behöver stöd", vagueHint: "Räcker ut en hand", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "MER", hint: "Mer av något", vagueHint: "Vill ha extra", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "KLAR", hint: "Man är färdig", vagueHint: "Allt är klart", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "SOVA", hint: "Man gör det på natten", vagueHint: "Blunda och vila", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "ÄTA", hint: "Man gör det vid matbordet", vagueHint: "Tugga och svälja", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "LEKA", hint: "Barn gör det hela dagen", vagueHint: "Rolig aktivitet", category: "🤟 Teckenspråk", difficulty: "easy" },
-  { word: "SNÄLL", hint: "Att vara vänlig mot andra", vagueHint: "Gott hjärta", category: "🤟 Teckenspråk", difficulty: "easy" },
+  { word: "HEJDÅ", hint: "Säger man när man går", vagueHint: "Man vinkar adjö", category: "🤟 Teckenspråk", difficulty: "easy" },
+  { word: "TACK", hint: "Säger man när man är snäll", vagueHint: "Artigt ord", category: "🤟 Teckenspråk", difficulty: "easy" },
+  { word: "SNÄLL", hint: "Säger man när man är snäll", vagueHint: "Gott hjärta", category: "🤟 Teckenspråk", difficulty: "easy" },
+  { word: "FÖRLÅT", hint: "När man gjort något tokigt", vagueHint: "Man ber om ursäkt", category: "🤟 Teckenspråk", difficulty: "easy" },
+  { word: "JA", hint: "Motsats till nej", vagueHint: "Positivt svar", category: "🤟 Teckenspråk", difficulty: "easy" },
 
   // 🔤 Teckenspråk Alfabet - EASY (29 letters A-Ö)
   { word: "A", hint: "Första bokstaven i alfabetet", vagueHint: "Börjar det hela", category: "🔤 Teckenspråk Alfabet", difficulty: "easy" },

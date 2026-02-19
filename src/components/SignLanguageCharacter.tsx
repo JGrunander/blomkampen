@@ -4,21 +4,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
 // Word signs
-import hejImg from "@/assets/teckensprak/hej.png";
-import tackImg from "@/assets/teckensprak/tack.png";
-import jaImg from "@/assets/teckensprak/ja.png";
-import nejImg from "@/assets/teckensprak/nej.png";
-import mammaImg from "@/assets/teckensprak/mamma.png";
-import pappaImg from "@/assets/teckensprak/pappa.png";
-import vattenImg from "@/assets/teckensprak/vatten.png";
-import matImg from "@/assets/teckensprak/mat.png";
-import hjalpImg from "@/assets/teckensprak/hjalp.png";
-import merImg from "@/assets/teckensprak/mer.png";
-import klarImg from "@/assets/teckensprak/klar.png";
-import sovaImg from "@/assets/teckensprak/sova.png";
-import ataImg from "@/assets/teckensprak/ata.png";
-import lekaImg from "@/assets/teckensprak/leka.png";
-import snallImg from "@/assets/teckensprak/snall.png";
+import hejImg from "@/assets/teckensprak/hej_new.png";
+import hejdaImg from "@/assets/teckensprak/hejda.png";
+import tackImg from "@/assets/teckensprak/tack_new.png";
+import snallImg from "@/assets/teckensprak/snall_new.png";
+import forlatImg from "@/assets/teckensprak/forlat.png";
+import jaImg from "@/assets/teckensprak/ja_new.png";
 
 // Alphabet signs
 import alfaA from "@/assets/teckensprak/alfa_a.png";
@@ -53,20 +44,11 @@ import alfaOE from "@/assets/teckensprak/alfa_oe.png";
 
 const wordImages: Record<string, string> = {
   HEJ: hejImg,
+  HEJDÅ: hejdaImg,
   TACK: tackImg,
-  JA: jaImg,
-  NEJ: nejImg,
-  MAMMA: mammaImg,
-  PAPPA: pappaImg,
-  VATTEN: vattenImg,
-  MAT: matImg,
-  HJÄLP: hjalpImg,
-  MER: merImg,
-  KLAR: klarImg,
-  SOVA: sovaImg,
-  ÄTA: ataImg,
-  LEKA: lekaImg,
   SNÄLL: snallImg,
+  FÖRLÅT: forlatImg,
+  JA: jaImg,
 };
 
 const alphabetImages: Record<string, string> = {
