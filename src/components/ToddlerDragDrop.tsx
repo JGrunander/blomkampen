@@ -276,7 +276,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
-                  <span>🤟 Dra & Släpp</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">⌨️ Tangentbord</span>
+                  <span>🤟 Dra & Släpp</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">Tangentbord</span>
                 </motion.button>
               )}
             </div>
