@@ -71,6 +71,7 @@ const HangmanGame = () => {
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [toddlerMode, setToddlerMode] = useState(false);
   const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
+  const [signAlphabetDragMode, setSignAlphabetDragMode] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
@@ -723,6 +724,31 @@ const HangmanGame = () => {
                   </button>
                 </div>
               </div>
+            ) : currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode ? (
+              /* Sign language alphabet drag & drop mode */
+              <>
+                <div className="flex justify-center mb-2">
+                  <motion.button
+                    onClick={() => setSignAlphabetDragMode(false)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-xl border-2 border-primary/30 hover:border-primary shadow-md transition-all"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <span>🤟 Dra & Släpp</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">⌨️ Tangentbord</span>
+                  </motion.button>
+                </div>
+                <ToddlerDragDrop
+                  word={currentWord.word}
+                  guessedLetters={guessedLetters}
+                  onGuess={handleGuess}
+                  language={language}
+                  gameOver={gameOver}
+                  letterSize={keyboardLetterSize}
+                  rowCount={keyboardRowCount}
+                  onRowCountChange={setKeyboardRowCount}
+                  userSetRowCount={userSetRowCount}
+                />
+              </>
             ) : (
               <>
                 {/* Word Display + Wrong guesses counter */}
@@ -786,7 +812,19 @@ const HangmanGame = () => {
                   </motion.div>
                 </div>
 
-                {/* Keyboard */}
+                {/* Sign alphabet drag mode toggle + Keyboard */}
+                {currentWord.category.includes("Teckenspråk Alfabet") && (
+                  <div className="flex justify-center mb-1">
+                    <motion.button
+                      onClick={() => setSignAlphabetDragMode(true)}
+                      className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-xl border-2 border-primary/30 hover:border-primary shadow-md transition-all"
+                      whileHover={{ scale: 1.05 }}
+                      whileTap={{ scale: 0.95 }}
+                    >
+                      <span>⌨️ Tangentbord</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">🤟 Dra & Släpp</span>
+                    </motion.button>
+                  </div>
+                )}
                 <Keyboard 
                   guessedLetters={guessedLetters} 
                   correctLetters={correctLetters} 
