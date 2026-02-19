@@ -16,9 +16,11 @@ interface KeyboardProps {
   rowCount: RowCount;
   onRowCountChange: (count: RowCount) => void;
   userSetRowCount: boolean;
+  showSignToggle?: boolean;
+  onSignToggle?: () => void;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount }: KeyboardProps) => {
+const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const keyboardRef = useRef<HTMLDivElement>(null);
 
@@ -277,8 +279,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}
       >
-        {/* Layout toggle - centered above keyboard */}
-        <div className="flex items-center justify-center mb-0.5 sm:mb-2">
+        {/* Layout toggle + Sign toggle */}
+        <div className="flex items-center justify-center gap-2 mb-0.5 sm:mb-2">
           <motion.button
             onClick={toggleLayout}
             className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
@@ -287,6 +289,16 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           >
             {getToggleText()}
           </motion.button>
+          {showSignToggle && onSignToggle && (
+            <motion.button
+              onClick={onSignToggle}
+              className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              <span>⌨️ Tangentbord</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">🤟 Dra & Släpp</span>
+            </motion.button>
+          )}
         </div>
 
         {/* Keyboard rows */}

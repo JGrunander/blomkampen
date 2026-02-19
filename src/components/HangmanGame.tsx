@@ -813,31 +813,19 @@ const HangmanGame = () => {
                     />
                   </>
                 ) : (
-                  <>
-                    {currentWord.category.includes("Teckenspråk Alfabet") && (
-                      <div className="flex justify-center mb-1">
-                        <motion.button
-                          onClick={() => setSignAlphabetDragMode(true)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-xl border-2 border-primary/30 hover:border-primary shadow-md transition-all"
-                          whileHover={{ scale: 1.05 }}
-                          whileTap={{ scale: 0.95 }}
-                        >
-                          <span>⌨️ Tangentbord</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">🤟 Dra & Släpp</span>
-                        </motion.button>
-                      </div>
-                    )}
-                    <Keyboard 
-                      guessedLetters={guessedLetters} 
-                      correctLetters={correctLetters} 
-                      onGuess={handleGuess} 
-                      disabled={gameOver} 
-                      language={language}
-                      letterSize={keyboardLetterSize}
-                      rowCount={keyboardRowCount}
-                      onRowCountChange={setKeyboardRowCount}
-                      userSetRowCount={userSetRowCount}
-                    />
-                  </>
+                  <Keyboard 
+                    guessedLetters={guessedLetters} 
+                    correctLetters={correctLetters} 
+                    onGuess={handleGuess} 
+                    disabled={gameOver} 
+                    language={language}
+                    letterSize={keyboardLetterSize}
+                    rowCount={keyboardRowCount}
+                    onRowCountChange={setKeyboardRowCount}
+                    userSetRowCount={userSetRowCount}
+                    showSignToggle={currentWord.category.includes("Teckenspråk Alfabet")}
+                    onSignToggle={() => setSignAlphabetDragMode(true)}
+                  />
                 )}
               </>
             )}
