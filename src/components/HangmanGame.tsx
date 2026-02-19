@@ -726,7 +726,8 @@ const HangmanGame = () => {
               </div>
             ) : (
               <>
-                {/* Word Display + Wrong guesses counter */}
+                {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active (ToddlerDragDrop has its own slots) */}
+                {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
                 <div className="flex items-center gap-2 sm:gap-4">
                   <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
@@ -786,6 +787,7 @@ const HangmanGame = () => {
                     </div>
                   </motion.div>
                 </div>
+                )}
 
                 {/* Sign alphabet drag mode toggle + Keyboard/DragDrop */}
                 {currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode ? (
