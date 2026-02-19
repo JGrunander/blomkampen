@@ -14,6 +14,8 @@ interface ToddlerDragDropProps {
   rowCount: RowCount;
   onRowCountChange: (count: RowCount) => void;
   userSetRowCount: boolean;
+  showSignToggle?: boolean;
+  onSignToggle?: () => void;
 }
 
 interface DragState {
@@ -47,7 +49,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [filledSlots, setFilledSlots] = useState<Set<number>>(new Set());
@@ -257,8 +259,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            {/* Layout toggle */}
-            <div className="flex items-center justify-center mb-0.5 sm:mb-2">
+            {/* Layout toggle + Sign toggle */}
+            <div className="flex items-center justify-center gap-2 mb-0.5 sm:mb-2">
               <motion.button
                 onClick={toggleLayout}
                 className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
@@ -267,6 +269,16 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
               >
                 {getToggleText()}
               </motion.button>
+              {showSignToggle && onSignToggle && (
+                <motion.button
+                  onClick={onSignToggle}
+                  className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                >
+                  <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">🤟 Dra & Släpp</span> <span>➔</span> <span>⌨️ Tangentbord</span>
+                </motion.button>
+              )}
             </div>
 
             {/* Keyboard rows */}
