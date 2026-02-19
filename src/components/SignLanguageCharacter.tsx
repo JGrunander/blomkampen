@@ -117,7 +117,7 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
       <AnimatePresence>
         {enlarged && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 pointer-events-auto"
+            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 pointer-events-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
