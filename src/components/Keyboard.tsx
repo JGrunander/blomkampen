@@ -292,11 +292,11 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           {showSignToggle && onSignToggle && (
             <motion.button
               onClick={onSignToggle}
-              className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 rounded-full shadow-lg hover:shadow-xl transition-all"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <span>⌨️ Tangentbord</span> <span>➔</span> <span>Dra & Släpp</span>
+              <span>✋ Dra & Släpp</span>
             </motion.button>
           )}
         </div>
