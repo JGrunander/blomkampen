@@ -117,7 +117,7 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
       <AnimatePresence>
         {enlarged && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 pointer-events-auto"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 pointer-events-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -140,7 +140,7 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
               <img
                 src={image}
                 alt={word}
-                className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain drop-shadow-xl"
+                className="w-80 h-80 sm:w-[28rem] sm:h-[28rem] md:w-[32rem] md:h-[32rem] object-contain drop-shadow-xl"
               />
             </motion.div>
           </motion.div>

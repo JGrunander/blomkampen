@@ -52,7 +52,7 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
       <AnimatePresence>
         {enlarged && (
           <motion.div
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 pointer-events-auto"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 pointer-events-auto"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -75,7 +75,7 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
               <img
                 src={image}
                 alt={word}
-                className="w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 object-contain drop-shadow-xl"
+                className="w-80 h-80 sm:w-[28rem] sm:h-[28rem] md:w-[32rem] md:h-[32rem] object-contain drop-shadow-xl"
               />
             </motion.div>
           </motion.div>
