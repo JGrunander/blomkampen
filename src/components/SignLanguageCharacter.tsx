@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
 // Word signs
 import hejImg from "@/assets/teckensprak/hej.png";
@@ -82,6 +84,7 @@ interface SignLanguageCharacterProps {
 }
 
 const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacterProps) => {
+  const [enlarged, setEnlarged] = useState(false);
   const isSignLanguage = category.includes("Teckenspråk");
   if (!isSignLanguage || !visible) return null;
 
@@ -93,21 +96,57 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
   if (!image) return null;
 
   return (
-    <AnimatePresence>
-      <motion.div
-        className="flex-shrink-0 pointer-events-none self-center mt-10"
-        initial={{ opacity: 0, scale: 0.5, x: -20 }}
-        animate={{ opacity: 1, scale: 1, x: 0 }}
-        exit={{ opacity: 0, scale: 0.5 }}
-        transition={{ type: "spring", stiffness: 200, damping: 15 }}
-      >
-        <img
-          src={image}
-          alt={word}
-          className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-md origin-bottom"
-        />
-      </motion.div>
-    </AnimatePresence>
+    <>
+      <AnimatePresence>
+        <motion.div
+          className="flex-shrink-0 pointer-events-auto self-center mt-10 cursor-pointer"
+          initial={{ opacity: 0, scale: 0.5, x: -20 }}
+          animate={{ opacity: 1, scale: 1, x: 0 }}
+          exit={{ opacity: 0, scale: 0.5 }}
+          transition={{ type: "spring", stiffness: 200, damping: 15 }}
+          onClick={() => setEnlarged(true)}
+        >
+          <img
+            src={image}
+            alt={word}
+            className="w-24 h-24 sm:w-28 sm:h-28 md:w-32 md:h-32 object-contain drop-shadow-md origin-bottom"
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {enlarged && (
+          <motion.div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 pointer-events-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setEnlarged(false)}
+          >
+            <motion.div
+              className="relative"
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.5, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 200, damping: 20 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setEnlarged(false)}
+                className="absolute -top-3 -right-3 z-10 bg-background rounded-full p-1.5 shadow-lg border border-border hover:bg-accent transition-colors"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <img
+                src={image}
+                alt={word}
+                className="w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 object-contain drop-shadow-xl"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
 
