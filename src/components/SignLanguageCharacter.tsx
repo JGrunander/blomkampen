@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 
@@ -114,10 +115,10 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
         </motion.div>
       </AnimatePresence>
 
-      <AnimatePresence>
-        {enlarged && (
+      {enlarged && createPortal(
+        <AnimatePresence>
           <motion.div
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 pointer-events-auto"
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -144,8 +145,9 @@ const SignLanguageCharacter = ({ word, category, visible }: SignLanguageCharacte
               />
             </motion.div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </AnimatePresence>,
+        document.body
+      )}
     </>
   );
 };
