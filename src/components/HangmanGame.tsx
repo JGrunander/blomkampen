@@ -140,8 +140,16 @@ const HangmanGame = () => {
   // Temporary indicator state for size controls
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
   const indicatorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
+  const [sizeMenuOpen, setSizeMenuOpen] = useState(true);
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  // Auto-hide size menu after 30 seconds on initial load
+  useEffect(() => {
+    const initialTimeout = setTimeout(() => {
+      setSizeMenuOpen(false);
+    }, 30000);
+    return () => clearTimeout(initialTimeout);
+  }, []);
   
   const showIndicator = (type: 'page' | 'rows' | 'letters') => {
     if (indicatorTimeoutRef.current) {
