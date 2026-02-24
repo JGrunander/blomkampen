@@ -140,14 +140,20 @@ const HangmanGame = () => {
   // Temporary indicator state for size controls
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
   const indicatorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
+  const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   
   const showIndicator = (type: 'page' | 'rows' | 'letters') => {
     if (indicatorTimeoutRef.current) {
       clearTimeout(indicatorTimeoutRef.current);
     }
+    if (sizeMenuTimeoutRef.current) {
+      clearTimeout(sizeMenuTimeoutRef.current);
+    }
     setActiveIndicator(type);
     indicatorTimeoutRef.current = setTimeout(() => {
       setActiveIndicator(null);
+      setSizeMenuOpen(false);
     }, 12000);
   };
   // Hint offer state
@@ -456,122 +462,141 @@ const HangmanGame = () => {
           </h1>
           
           {/* Size control under title */}
-          <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
-            <span className="text-xs sm:text-sm font-bold text-muted-foreground underline">
-              {language === "sv" ? "Ändra storlek:" : language === "en" ? "Change size:" : "Промени величину:"}
-            </span>
-            <div className="flex items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
-              <button
-                onClick={() => {
-                  showIndicator('page');
-                }}
-                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
-                title={language === "sv" ? "Zooma hela sidan" : language === "en" ? "Zoom full page" : "Зумирај целу страницу"}
-              >
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
-                  <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                </span>
-                {language === "sv" ? "Helsida" : language === "en" ? "Page" : "Страница"}
-              </button>
-              <button
-                onClick={() => {
-                  showIndicator('rows');
-                }}
-                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
-                title={language === "sv" ? "Antal rader på tangentbordet" : language === "en" ? "Keyboard rows" : "Редови тастатуре"}
-              >
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
-                  <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                </span>
-                {language === "sv" ? "Rader" : language === "en" ? "Rows" : "Редови"}
-              </button>
-              <button
-                onClick={() => {
-                  showIndicator('letters');
-                }}
-                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
-                title={language === "sv" ? "Bokstavsstorlek" : language === "en" ? "Letter size" : "Величина слова"}
-              >
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
-                  <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                </span>
-                {language === "sv" ? "Bokstäver" : language === "en" ? "Letters" : "Слова"}
-              </button>
-              
-              {/* Dynamic slider/indicator based on active mode */}
-              <AnimatePresence mode="wait">
-                {activeIndicator === 'page' && (
-                  <motion.div
-                    key="page-slider"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex items-center gap-1"
-                  >
-                    <input
-                      type="range"
-                      min={50}
-                      max={150}
-                      step={1}
-                      value={viewScale}
-                      onChange={(e) => setViewScale(Number(e.target.value))}
-                      className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
-                    />
-                    <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
-                      {viewScale}%
-                    </span>
-                  </motion.div>
-                )}
-                {activeIndicator === 'rows' && (
-                  <motion.div
-                    key="rows-buttons"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex items-center gap-0.5"
-                  >
-                    {[3, 4, 5, 6].map((num) => (
-                      <button
-                        key={num}
-                        onClick={() => handleKeyboardRowCountChange(num)}
-                        className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold text-[8px] sm:text-[10px] transition-all ${
-                          keyboardRowCount === num
-                            ? 'bg-emerald-500 text-white shadow-sm'
-                            : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                        }`}
-                      >
-                        {num}
-                      </button>
-                    ))}
-                  </motion.div>
-                )}
-                {activeIndicator === 'letters' && (
-                  <motion.div
-                    key="letters-slider"
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -10 }}
-                    transition={{ duration: 0.15 }}
-                    className="flex items-center gap-1"
-                  >
-                    <input
-                      type="range"
-                      min={1}
-                      max={5}
-                      step={1}
-                      value={keyboardLetterSize}
-                      onChange={(e) => handleKeyboardLetterSizeChange(Number(e.target.value))}
-                      className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-orange-300 to-orange-500"
-                    />
-                    <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
-                      {keyboardLetterSize}x
-                    </span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
+          <div className="flex flex-col items-center -mt-8 sm:-mt-9 scale-90 sm:scale-95">
+            <button
+              onClick={() => {
+                if (sizeMenuOpen) {
+                  setSizeMenuOpen(false);
+                  setActiveIndicator(null);
+                } else {
+                  setSizeMenuOpen(true);
+                  // Auto-hide after 5 seconds if no sub-button is pressed
+                  if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+                  sizeMenuTimeoutRef.current = setTimeout(() => {
+                    if (!activeIndicator) {
+                      setSizeMenuOpen(false);
+                    }
+                  }, 5000);
+                }
+              }}
+              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all"
+            >
+              {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
+            </button>
+            <AnimatePresence>
+              {sizeMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden mt-1"
+                >
+                  <div className="flex items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
+                    <button
+                      onClick={() => showIndicator('page')}
+                      className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+                    >
+                      <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                        <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                      </span>
+                      {language === "sv" ? "Helsida" : language === "en" ? "Page" : "Страница"}
+                    </button>
+                    <button
+                      onClick={() => showIndicator('rows')}
+                      className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+                    >
+                      <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                        <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                      </span>
+                      {language === "sv" ? "Rader" : language === "en" ? "Rows" : "Редови"}
+                    </button>
+                    <button
+                      onClick={() => showIndicator('letters')}
+                      className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+                    >
+                      <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                        <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                      </span>
+                      {language === "sv" ? "Bokstäver" : language === "en" ? "Letters" : "Слова"}
+                    </button>
+                    
+                    <AnimatePresence mode="wait">
+                      {activeIndicator === 'page' && (
+                        <motion.div
+                          key="page-slider"
+                          initial={{ opacity: 0, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -10 }}
+                          transition={{ duration: 0.15 }}
+                          className="flex items-center gap-1"
+                        >
+                          <input
+                            type="range"
+                            min={50}
+                            max={150}
+                            step={1}
+                            value={viewScale}
+                            onChange={(e) => setViewScale(Number(e.target.value))}
+                            className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
+                          />
+                          <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
+                            {viewScale}%
+                          </span>
+                        </motion.div>
+                      )}
+                      {activeIndicator === 'rows' && (
+                        <motion.div
+                          key="rows-buttons"
+                          initial={{ opacity: 0, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -10 }}
+                          transition={{ duration: 0.15 }}
+                          className="flex items-center gap-0.5"
+                        >
+                          {[3, 4, 5, 6].map((num) => (
+                            <button
+                              key={num}
+                              onClick={() => handleKeyboardRowCountChange(num)}
+                              className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold text-[8px] sm:text-[10px] transition-all ${
+                                keyboardRowCount === num
+                                  ? 'bg-emerald-500 text-white shadow-sm'
+                                  : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+                              }`}
+                            >
+                              {num}
+                            </button>
+                          ))}
+                        </motion.div>
+                      )}
+                      {activeIndicator === 'letters' && (
+                        <motion.div
+                          key="letters-slider"
+                          initial={{ opacity: 0, x: 10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          exit={{ opacity: 0, x: -10 }}
+                          transition={{ duration: 0.15 }}
+                          className="flex items-center gap-1"
+                        >
+                          <input
+                            type="range"
+                            min={1}
+                            max={5}
+                            step={1}
+                            value={keyboardLetterSize}
+                            onChange={(e) => handleKeyboardLetterSizeChange(Number(e.target.value))}
+                            className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-orange-300 to-orange-500"
+                          />
+                          <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
+                            {keyboardLetterSize}x
+                          </span>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </motion.div>
 
