@@ -478,19 +478,18 @@ const HangmanGame = () => {
                   }, 5000);
                 }
               }}
-              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all flex items-center gap-1.5"
+              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all"
             >
-              <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
             </button>
             <AnimatePresence>
               {sizeMenuOpen && (
                 <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
+                  initial={{ opacity: 0, width: 0 }}
+                  animate={{ opacity: 1, width: "auto" }}
+                  exit={{ opacity: 0, width: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="overflow-hidden mt-1"
+                  className="overflow-hidden"
                 >
                   <div className="flex items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
                     <button
