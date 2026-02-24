@@ -263,9 +263,11 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
+    const activeClass = "px-1.5 py-0.5 bg-primary text-white rounded font-bold shadow-sm";
+    const inactiveClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/50";
     return layout === "alphabetical" 
-      ? <><span>{abcLabel}</span> <span>➔</span> <span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">{kbLabel}</span></>
-      : <><span className="px-1.5 py-0.5 border border-dashed border-foreground/30 rounded">{kbLabel}</span> <span>➔</span> <span>{abcLabel}</span></>;
+      ? <><span className={activeClass}>{abcLabel}</span> <span className="text-foreground/40">➔</span> <span className={inactiveClass}>{kbLabel}</span></>
+      : <><span className={inactiveClass}>{abcLabel}</span> <span className="text-foreground/40">➔</span> <span className={activeClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
