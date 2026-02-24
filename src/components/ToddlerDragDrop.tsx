@@ -1,5 +1,6 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { RefreshCw } from "lucide-react";
 import { Language } from "./LanguageSelector";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import type { LetterSize, RowCount, KeyboardLayout } from "./Keyboard";
@@ -282,7 +283,9 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                 >
+                  <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={3} />
                   <span>⌨️ Tangentbord</span>
+                  <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={3} />
                 </motion.button>
               )}
             </div>
