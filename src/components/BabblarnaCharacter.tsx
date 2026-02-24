@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ZoomIn } from "lucide-react";
 import babbaImg from "@/assets/babblarna/babba.png";
 import bibbiImg from "@/assets/babblarna/bibbi.png";
 import bobboImg from "@/assets/babblarna/bobbo.png";
@@ -35,7 +35,7 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
     <>
       <AnimatePresence>
         <motion.div
-          className="flex-shrink-0 pointer-events-auto self-center mt-10 cursor-pointer"
+          className="relative flex-shrink-0 pointer-events-auto self-center mt-10 cursor-pointer group"
           initial={{ opacity: 0, scale: 0.5, x: -20 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           exit={{ opacity: 0, scale: 0.5 }}
@@ -47,6 +47,9 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
             alt={word}
             className="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain drop-shadow-md origin-bottom"
           />
+          <div className="absolute top-1 right-1 bg-background/70 backdrop-blur-sm rounded-full p-1 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+            <ZoomIn className="w-3.5 h-3.5 text-foreground/70" />
+          </div>
         </motion.div>
       </AnimatePresence>
 
