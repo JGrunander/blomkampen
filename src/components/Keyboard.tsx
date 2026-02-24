@@ -1,5 +1,6 @@
 import { useState, useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { RefreshCw } from "lucide-react";
 import { Language } from "./LanguageSelector";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
@@ -301,9 +302,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               whileTap={{ scale: 0.95 }}
             >
               <span>✋ Dra & Släpp</span>
-              <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-white/80 flex items-center justify-center flex-shrink-0">
-                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white/90" />
-              </span>
+              <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/90" />
             </motion.button>
           )}
         </div>
