@@ -302,7 +302,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               whileTap={{ scale: 0.95 }}
             >
               <span>✋ Dra & Släpp</span>
-              <RefreshCw className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white/90" />
+              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={3} />
             </motion.button>
           )}
         </div>
