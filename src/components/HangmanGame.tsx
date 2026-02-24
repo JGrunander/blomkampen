@@ -514,7 +514,8 @@ const HangmanGame = () => {
                       }, 5000);
                     }
                   }}
-                  className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 shadow-md transition-all tracking-wide"
+                  className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
+                  style={{ background: 'linear-gradient(135deg, #4abe8a, #2d9e6e)' }}
                 >
                   {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
                 </motion.button>
