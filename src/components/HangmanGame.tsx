@@ -140,13 +140,14 @@ const HangmanGame = () => {
   // Temporary indicator state for size controls
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
   const indicatorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const [sizeMenuOpen, setSizeMenuOpen] = useState(true);
+  const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
 
-  // Auto-hide size menu after 30 seconds on initial load
+  // Auto-hide the size button after 30 seconds on initial load
   useEffect(() => {
     const initialTimeout = setTimeout(() => {
-      setSizeMenuOpen(false);
+      setSizeButtonVisible(false);
     }, 30000);
     return () => clearTimeout(initialTimeout);
   }, []);
@@ -471,25 +472,34 @@ const HangmanGame = () => {
           
           {/* Size control under title */}
           <div className="flex items-center justify-center gap-1.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
-            <button
-              onClick={() => {
-                if (sizeMenuOpen) {
-                  setSizeMenuOpen(false);
-                  setActiveIndicator(null);
-                } else {
-                  setSizeMenuOpen(true);
-                  if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
-                  sizeMenuTimeoutRef.current = setTimeout(() => {
-                    if (!activeIndicator) {
+            <AnimatePresence>
+              {sizeButtonVisible && (
+                <motion.button
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  transition={{ duration: 0.3 }}
+                  onClick={() => {
+                    setSizeButtonVisible(true);
+                    if (sizeMenuOpen) {
                       setSizeMenuOpen(false);
+                      setActiveIndicator(null);
+                    } else {
+                      setSizeMenuOpen(true);
+                      if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+                      sizeMenuTimeoutRef.current = setTimeout(() => {
+                        if (!activeIndicator) {
+                          setSizeMenuOpen(false);
+                        }
+                      }, 5000);
                     }
-                  }, 5000);
-                }
-              }}
-              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all"
-            >
-              {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
-            </button>
+                  }}
+                  className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all"
+                >
+                  {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
+                </motion.button>
+              )}
+            </AnimatePresence>
             <AnimatePresence>
               {sizeMenuOpen && (
                 <motion.div
