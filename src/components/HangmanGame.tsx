@@ -160,7 +160,8 @@ const HangmanGame = () => {
   
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
   const gameWon = currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
-  const gameLost = !toddlerMode && wrongGuesses >= maxWrongGuesses;
+  const isSignAlphabet = currentWord.category.includes("Teckenspråk Alfabet");
+  const gameLost = !toddlerMode && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     if (gameOver || guessedLetters.has(letter)) return;
@@ -653,7 +654,7 @@ const HangmanGame = () => {
                 transition={{ delay: 0.1 }}
               >
                 <FlowerDisplay
-                  wrongGuesses={toddlerMode ? 0 : wrongGuesses}
+                  wrongGuesses={(toddlerMode || isSignAlphabet) ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
                   gameWon={gameWon}
                   scale={1}
@@ -731,7 +732,8 @@ const HangmanGame = () => {
                 <div className="flex items-center gap-2 sm:gap-4">
                   <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
-                  {/* Wrong guesses counter */}
+                  {/* Wrong guesses counter - hidden for Teckenspråk Alfabet */}
+                  {!isSignAlphabet && (
                   <motion.div 
                     className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
                     initial={{ opacity: 0 }}
@@ -786,6 +788,7 @@ const HangmanGame = () => {
                       })()}
                     </div>
                   </motion.div>
+                  )}
                 </div>
                 )}
 
