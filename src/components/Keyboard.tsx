@@ -297,13 +297,15 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           {showSignToggle && onSignToggle &&
           <motion.button
             onClick={onSignToggle}
-            className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-full shadow-lg hover:shadow-xl transition-all"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}>
+            className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2.5 text-[13px] sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-full shadow-lg hover:shadow-xl transition-all border-2 border-white/30"
+            whileHover={{ scale: 1.05, rotate: 2 }}
+            whileTap={{ scale: 0.95 }}
+            style={{ 
+              backgroundImage: 'linear-gradient(135deg, #4f46e5, #9333ea)',
+              boxShadow: '0 0 0 3px rgba(99,102,241,0.3), 0 4px 15px rgba(99,102,241,0.4)'
+            }}>
 
-            <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={3} />
               <span className="text-[13px] sm:text-sm leading-none">✋ Dra & Släpp</span>
-              <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={3} />
             </motion.button>
           }
         </div>
