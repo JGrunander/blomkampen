@@ -47,7 +47,7 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
             alt={word}
             className="w-36 h-36 sm:w-40 sm:h-40 md:w-44 md:h-44 object-contain drop-shadow-md origin-bottom"
           />
-          <div className="absolute bottom-1 right-1 bg-background/70 backdrop-blur-sm rounded-full p-1 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+          <div className="absolute bottom-6 right-2 bg-background/70 backdrop-blur-sm rounded-full p-1 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
             <ZoomIn className="w-3.5 h-3.5 text-foreground/70" />
           </div>
         </motion.div>
