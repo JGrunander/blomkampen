@@ -1,7 +1,7 @@
 import { useState, useLayoutEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { RefreshCw } from "lucide-react";
-import circularArrowsImg from "@/assets/circular-arrows.png";
+import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
 
 export type KeyboardLayout = "alphabetical" | "qwerty";
@@ -301,11 +301,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               className="relative flex items-center justify-center w-[100px] h-[100px] sm:w-[116px] sm:h-[116px] rounded-full bg-transparent transition-all"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}>
-              <img 
-                src={circularArrowsImg} 
-                alt="" 
-                className="absolute inset-0 w-full h-full object-contain opacity-80 pointer-events-none mix-blend-multiply"
-              />
+              <CircularArrowsSvg className="absolute inset-0 w-full h-full text-foreground/70 pointer-events-none" />
               <span className="relative z-10 text-[10px] sm:text-[11px] font-bold text-foreground leading-tight text-center -mt-1">✋<br/>Dra & Släpp</span>
             </motion.button>
           }
