@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import circularArrowsImg from "@/assets/circular-arrows.png";
+import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import type { LetterSize, RowCount, KeyboardLayout } from "./Keyboard";
@@ -282,11 +282,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                   className="relative flex items-center justify-center w-[100px] h-[100px] sm:w-[116px] sm:h-[116px] rounded-full bg-transparent transition-all"
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}>
-                    <img 
-                      src={circularArrowsImg} 
-                      alt="" 
-                      className="absolute inset-0 w-full h-full object-contain opacity-80 pointer-events-none mix-blend-multiply"
-                    />
+                    <CircularArrowsSvg className="absolute inset-0 w-full h-full text-foreground/70 pointer-events-none" />
                     <span className="relative z-10 text-[10px] sm:text-[11px] font-bold text-foreground leading-tight text-center -mt-1">⌨️<br/>Tangentbord</span>
                 </motion.button>
               )}
