@@ -283,7 +283,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}>
                     <CircularArrowsSvg className="absolute inset-0 w-full h-full text-foreground pointer-events-none" />
-                    <span className="relative z-10 text-[10px] sm:text-[11px] font-bold text-white leading-tight text-center -mt-1">⌨️<br/>Tangentbord</span>
+                    <span className="relative z-10 text-[8px] sm:text-[9px] font-bold text-white leading-tight text-center -mt-1">⌨️<br/>Tangentbord</span>
                 </motion.button>
               )}
             </div>
