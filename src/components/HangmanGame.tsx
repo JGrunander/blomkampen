@@ -496,9 +496,9 @@ const HangmanGame = () => {
             <AnimatePresence>
               {sizeButtonVisible && (
                 <motion.button
-                  initial={{ opacity: 0, x: -40, scale: 0.5 }}
-                  animate={{ opacity: 1, x: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -40, scale: 0.5 }}
+                  initial={{ opacity: 0, x: -60, y: -20, scale: 0.2 }}
+                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -60, y: -20, scale: 0.1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onClick={() => {
                     if (sizeMenuOpen) {
