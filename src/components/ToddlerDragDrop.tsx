@@ -190,7 +190,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeClass = "px-2 py-0.5 bg-emerald-500 text-white rounded font-extrabold shadow-sm text-[13px] sm:text-base";
+    const activeClass = "px-2 py-0.5 bg-emerald-100 text-white rounded font-extrabold shadow-sm text-[13px] sm:text-base ring-1 ring-emerald-300";
     const inactiveClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/40 text-[11px] sm:text-sm";
     return layout === "alphabetical"
       ? <><span className={activeClass}>{abcLabel}</span> <span className="text-foreground/30">➔</span> <span className={inactiveClass}>{kbLabel}</span></>
