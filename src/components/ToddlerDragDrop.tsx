@@ -194,8 +194,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/40 text-[11px] sm:text-sm";
     const inactiveKbClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/40 text-[11px] sm:text-sm";
     return layout === "alphabetical"
-      ? <><span className={activeClass}>{abcLabel}</span><span className="text-foreground/60 text-xl sm:text-2xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px' }}>↔</span><span className={inactiveKbClass}>{kbLabel}</span></>
-      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/60 text-xl sm:text-2xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px' }}>↔</span><span className={activeClass}>{kbLabel}</span></>;
+      ? <><span className={activeClass}>{abcLabel}</span><span className="text-foreground/70 text-2xl sm:text-3xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px', WebkitTextStroke: '0.5px currentColor' }}>↔</span><span className={inactiveKbClass}>{kbLabel}</span></>
+      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/70 text-2xl sm:text-3xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px', WebkitTextStroke: '0.5px currentColor' }}>↔</span><span className={activeClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
