@@ -279,7 +279,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
               {showSignToggle && onSignToggle && (
                 <motion.button
                   onClick={onSignToggle}
-                  className="relative flex items-center justify-center w-[80px] h-[80px] sm:w-[96px] sm:h-[96px] rounded-full bg-transparent transition-all"
+                  className="relative flex items-center justify-center w-[100px] h-[100px] sm:w-[116px] sm:h-[116px] rounded-full bg-transparent transition-all"
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}>
                     <img 
