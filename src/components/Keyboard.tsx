@@ -297,7 +297,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           {showSignToggle && onSignToggle &&
             <motion.button
               onClick={onSignToggle}
-              className="relative flex items-center justify-center w-[100px] h-[100px] sm:w-[116px] sm:h-[116px] bg-transparent transition-all overflow-visible"
+              className="relative flex items-center justify-center w-[116px] h-[116px] sm:w-[132px] sm:h-[132px] bg-transparent transition-all overflow-visible"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}>
               <CircularArrowsSvg className="absolute inset-0 w-full h-full text-foreground pointer-events-none" />
