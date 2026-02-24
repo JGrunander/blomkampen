@@ -465,7 +465,7 @@ const HangmanGame = () => {
         }}>
           <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
             <span
-              style={{ marginRight: '-8px', cursor: 'pointer' }}
+              style={{ marginRight: '-8px', cursor: 'pointer', position: 'relative' }}
               onClick={() => {
                 if (sizeMenuOpen) {
                   setSizeMenuOpen(false);
@@ -474,7 +474,6 @@ const HangmanGame = () => {
                 } else {
                   setSizeButtonVisible(true);
                   setSizeMenuOpen(false);
-                  // Auto-hide after 30 seconds
                   if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
                   sizeMenuTimeoutRef.current = setTimeout(() => {
                     setSizeButtonVisible(false);
@@ -484,6 +483,24 @@ const HangmanGame = () => {
               }}
             >
               <TitleFlower colors={getFlowerColors(flowerType, 6)} />
+              {!sizeButtonVisible && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    fontSize: '16px',
+                    fontWeight: 900,
+                    color: 'white',
+                    textShadow: '0 1px 3px rgba(0,0,0,0.4)',
+                    pointerEvents: 'none',
+                    lineHeight: 1,
+                  }}
+                >
+                  +
+                </span>
+              )}
             </span>
             <span className="parklek-title">
               <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
