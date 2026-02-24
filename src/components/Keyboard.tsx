@@ -263,9 +263,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeAbcClass = "px-1.5 py-0.5 text-foreground font-extrabold text-[13px] sm:text-base";
+    const activeAbcClass = "px-1.5 py-0.5 text-foreground font-extrabold text-[13px] sm:text-base ml-1.5";
     const activeKbClass = "px-1.5 py-0.5 border border-solid border-foreground/60 rounded text-foreground font-extrabold text-[13px] sm:text-base";
-    const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
+    const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal ml-1.5";
     const inactiveKbClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
     return layout === "alphabetical" 
       ? <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></>
