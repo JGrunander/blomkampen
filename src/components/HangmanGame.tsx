@@ -455,7 +455,7 @@ const HangmanGame = () => {
           </h1>
           
           {/* Size control under title */}
-          <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 -mt-5 sm:-mt-6 scale-90 sm:scale-95">
+          <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
             <span className="text-xs sm:text-sm font-bold text-muted-foreground underline">
               {language === "sv" ? "Ändra storlek:" : language === "en" ? "Change size:" : "Промени величину:"}
             </span>
