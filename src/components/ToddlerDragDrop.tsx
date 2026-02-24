@@ -129,7 +129,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
         if (word[slotIndex] !== dragState.letter) return;
         const r = slotEl.getBoundingClientRect();
         const expand = 24;
-        const ghostY = e.clientY - 40;
+        const ghostY = e.clientY;
         if (e.clientX >= r.left - expand && e.clientX <= r.right + expand && ghostY >= r.top - expand && ghostY <= r.bottom + expand) {
           matchedSlotIndex = slotIndex;
         }
@@ -202,7 +202,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
   let cumulativeIndex = 0;
 
   return (
-    <div className="flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none">
+    <div className={`flex flex-col items-center gap-4 sm:gap-6 w-full touch-none select-none ${dragState ? 'cursor-none' : ''}`}
+         style={dragState ? { cursor: 'none' } : undefined}>
       {/* Word Slots */}
       <div className="flex gap-2 sm:gap-3 justify-center flex-wrap px-4">
         {word.split("").map((letter, index) => {
@@ -345,7 +346,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
       {dragState && (
         <div
           className="fixed pointer-events-none z-[9999]"
-          style={{ left: dragState.x, top: dragState.y - 40, transform: "translate(-50%, -50%)" }}
+          style={{ left: dragState.x, top: dragState.y, transform: "translate(-50%, -50%)", cursor: "none" }}
         >
           <div className={`${sizes.ghost} rounded-full bg-gradient-to-br from-primary to-accent text-white font-bold flex items-center justify-center shadow-2xl border-2 border-primary scale-110`}>
             {dragState.letter}
