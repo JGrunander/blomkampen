@@ -153,18 +153,21 @@ const HangmanGame = () => {
     return () => clearTimeout(t);
   }, []);
   
+  const resetSizeMenuTimeout = () => {
+    if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+    sizeMenuTimeoutRef.current = setTimeout(() => {
+      setActiveIndicator(null);
+      setSizeMenuOpen(false);
+      setSizeButtonVisible(false);
+    }, 30000);
+  };
+
   const showIndicator = (type: 'page' | 'rows' | 'letters') => {
     if (indicatorTimeoutRef.current) {
       clearTimeout(indicatorTimeoutRef.current);
     }
-    if (sizeMenuTimeoutRef.current) {
-      clearTimeout(sizeMenuTimeoutRef.current);
-    }
     setActiveIndicator(type);
-    indicatorTimeoutRef.current = setTimeout(() => {
-      setActiveIndicator(null);
-      setSizeMenuOpen(false);
-    }, 12000);
+    resetSizeMenuTimeout();
   };
   // Hint offer state
   const [showHintOffer, setShowHintOffer] = useState(false);
@@ -358,11 +361,13 @@ const HangmanGame = () => {
   
   const handleKeyboardLetterSizeChange = (size: number) => {
     setKeyboardLetterSize(Math.max(1, Math.min(5, size)) as 1 | 2 | 3 | 4 | 5);
+    resetSizeMenuTimeout();
   };
   
   const handleKeyboardRowCountChange = (count: number) => {
     setKeyboardRowCount(Math.max(3, Math.min(6, count)) as 3 | 4 | 5 | 6);
-    setUserSetRowCount(true); // Mark as user-set to prevent auto-adjustment
+    setUserSetRowCount(true);
+    resetSizeMenuTimeout();
   };
 
   // Refs for current values to use in global wheel handler
@@ -523,12 +528,7 @@ const HangmanGame = () => {
                       setActiveIndicator(null);
                     } else {
                       setSizeMenuOpen(true);
-                      if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
-                      sizeMenuTimeoutRef.current = setTimeout(() => {
-                        if (!activeIndicator) {
-                          setSizeMenuOpen(false);
-                        }
-                      }, 5000);
+                      resetSizeMenuTimeout();
                     }
                   }}
                   className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
@@ -592,7 +592,7 @@ const HangmanGame = () => {
                             max={150}
                             step={1}
                             value={viewScale}
-                            onChange={(e) => setViewScale(Number(e.target.value))}
+                            onChange={(e) => { setViewScale(Number(e.target.value)); resetSizeMenuTimeout(); }}
                             className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
                           />
                           <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
