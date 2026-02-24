@@ -263,7 +263,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeClass = "px-2 py-0.5 bg-emerald-300 text-white rounded font-extrabold shadow-sm text-[13px] sm:text-base ring-1 ring-emerald-400";
+    const activeClass = "px-2 py-0.5 bg-emerald-400 text-white rounded font-extrabold shadow-sm text-[13px] sm:text-base ring-1 ring-emerald-500";
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/40 text-[11px] sm:text-sm";
     const inactiveKbClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/40 text-[11px] sm:text-sm";
     return layout === "alphabetical" 
