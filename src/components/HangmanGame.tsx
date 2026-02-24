@@ -610,7 +610,8 @@ const HangmanGame = () => {
 
         {/* Hint + Flower with selector - compact layout */}
         <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
-          {/* Hint card with optional help offer - centered */}
+          {/* Hint card with optional help offer - hidden for Teckenspråk Alfabet */}
+          {!isSignAlphabet && (
           <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
               // Get hint in the selected hint language
@@ -641,6 +642,7 @@ const HangmanGame = () => {
               />
             )}
           </div>
+          )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-24 sm:-my-20 md:-my-18 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
