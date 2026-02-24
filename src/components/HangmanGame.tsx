@@ -515,7 +515,7 @@ const HangmanGame = () => {
                     }
                   }}
                   className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
-                  style={{ background: 'linear-gradient(135deg, #4abe8a, #2d9e6e)' }}
+                  style={{ background: 'linear-gradient(135deg, #f0c932, #e0b520)' }}
                 >
                   {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
                 </motion.button>
