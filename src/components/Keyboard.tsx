@@ -263,12 +263,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeClass = "px-2 py-0.5 bg-emerald-400 text-white rounded font-extrabold shadow-sm text-[13px] sm:text-base ring-1 ring-emerald-500";
-    const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/40 text-[11px] sm:text-sm";
-    const inactiveKbClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/40 text-[11px] sm:text-sm";
+    const activeClass = "px-1.5 py-0.5 text-foreground font-extrabold text-[13px] sm:text-base";
+    const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
+    const inactiveKbClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
     return layout === "alphabetical" 
-      ? <><span className={activeClass}>{abcLabel}</span><span className="text-foreground/70 text-2xl sm:text-3xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px', WebkitTextStroke: '0.5px currentColor' }}>↔</span><span className={inactiveKbClass}>{kbLabel}</span></>
-      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/70 text-2xl sm:text-3xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px', WebkitTextStroke: '0.5px currentColor' }}>↔</span><span className={activeClass}>{kbLabel}</span></>;
+      ? <><span className={activeClass}>{abcLabel}</span><span className="text-foreground/50 text-2xl sm:text-3xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px' }}>↔</span><span className={inactiveKbClass}>{kbLabel}</span></>
+      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/50 text-2xl sm:text-3xl leading-none flex items-center" style={{ fontWeight: 900, marginTop: '-3px' }}>↔</span><span className={activeClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
