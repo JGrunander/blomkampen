@@ -296,17 +296,17 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
             {getToggleText()}
           </motion.button>
           {showSignToggle && onSignToggle &&
-          <motion.button
-            onClick={onSignToggle}
-            className="relative flex items-center justify-center w-[72px] h-[72px] sm:w-[88px] sm:h-[88px] rounded-full transition-all"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.92 }}>
+            <motion.button
+              onClick={onSignToggle}
+              className="relative flex items-center justify-center w-[80px] h-[80px] sm:w-[96px] sm:h-[96px] rounded-full bg-transparent transition-all"
+              whileHover={{ scale: 1.08 }}
+              whileTap={{ scale: 0.92 }}>
               <img 
                 src={circularArrowsImg} 
                 alt="" 
                 className="absolute inset-0 w-full h-full object-contain opacity-60 pointer-events-none"
               />
-              <span className="relative z-10 text-[11px] sm:text-[13px] font-bold text-foreground leading-tight text-center">✋<br/>Dra &<br/>Släpp</span>
+              <span className="relative z-10 text-[10px] sm:text-[12px] font-bold text-foreground leading-tight text-center px-2">✋<br/>Dra & Släpp</span>
             </motion.button>
           }
         </div>
