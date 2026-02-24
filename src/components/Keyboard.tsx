@@ -298,15 +298,15 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           {showSignToggle && onSignToggle &&
             <motion.button
               onClick={onSignToggle}
-              className="relative flex items-center justify-center w-[112px] h-[112px] sm:w-[132px] sm:h-[132px] rounded-full bg-transparent transition-all"
+              className="relative flex items-center justify-center w-[80px] h-[80px] sm:w-[96px] sm:h-[96px] rounded-full bg-transparent transition-all"
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}>
               <img 
                 src={circularArrowsImg} 
                 alt="" 
-                className="absolute inset-0 w-full h-full object-contain opacity-60 pointer-events-none"
+                className="absolute inset-0 w-full h-full object-contain opacity-80 pointer-events-none"
               />
-              <span className="relative z-10 text-[12px] sm:text-[14px] font-bold text-foreground leading-snug text-center px-3">Dra &<br/>Släpp</span>
+              <span className="relative z-10 text-[11px] sm:text-[13px] font-bold text-foreground leading-snug text-center">✋<br/>Dra & Släpp</span>
             </motion.button>
           }
         </div>
