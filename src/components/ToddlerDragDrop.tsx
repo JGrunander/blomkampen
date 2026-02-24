@@ -190,11 +190,11 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeClass = "px-1.5 py-0.5 bg-primary text-white rounded font-bold shadow-sm";
-    const inactiveClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/50";
+    const activeClass = "px-2 py-0.5 bg-accent text-accent-foreground rounded font-extrabold shadow-sm text-[13px] sm:text-base";
+    const inactiveClass = "px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/40 text-[11px] sm:text-sm";
     return layout === "alphabetical"
-      ? <><span className={activeClass}>{abcLabel}</span> <span className="text-foreground/40">➔</span> <span className={inactiveClass}>{kbLabel}</span></>
-      : <><span className={inactiveClass}>{abcLabel}</span> <span className="text-foreground/40">➔</span> <span className={activeClass}>{kbLabel}</span></>;
+      ? <><span className={activeClass}>{abcLabel}</span> <span className="text-foreground/30">➔</span> <span className={inactiveClass}>{kbLabel}</span></>
+      : <><span className={inactiveClass}>{abcLabel}</span> <span className="text-foreground/30">➔</span> <span className={activeClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
