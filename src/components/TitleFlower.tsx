@@ -14,7 +14,7 @@ const TitleFlower = ({ colors }: TitleFlowerProps) => {
   return (
     <motion.svg
       viewBox={`0 0 ${size} ${size}`}
-      className="inline-block w-12 h-12 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px]"
+      className="inline-block w-14 h-14 sm:w-[72px] sm:h-[72px] md:w-[88px] md:h-[88px]"
       animate={{ rotate: [0, 10, -10, 0] }}
       transition={{ duration: 4, repeat: Infinity, repeatDelay: 2 }}
     >
