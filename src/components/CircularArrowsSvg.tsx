@@ -1,32 +1,42 @@
 const CircularArrowsSvg = ({ className }: { className?: string }) => (
   <svg
-    viewBox="-8 -8 116 116"
+    viewBox="0 0 100 100"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
   >
-    {/* Soft inner circle background */}
-    <circle cx="50" cy="50" r="28" fill="#00a651" opacity="0.9" />
+    {/* Green filled circle in the center */}
+    <circle cx="50" cy="50" r="24" fill="#00a651" />
 
-    {/* Top arrow - curves from right to left */}
+    {/* Top-right arrow arc */}
     <path
-      d="M 80 38 A 35 35 0 0 0 20 38"
+      d="M 72 18 A 38 38 0 0 1 82 50"
       stroke="currentColor"
-      strokeWidth="4"
+      strokeWidth="5"
       strokeLinecap="round"
       fill="none"
     />
-    <polygon points="17,28 22,40 11,37" fill="currentColor" />
+    <polygon points="85,50 78,42 78,58" fill="currentColor" />
 
-    {/* Bottom arrow - curves from left to right */}
+    {/* Bottom-right to bottom-left arc */}
     <path
-      d="M 20 62 A 35 35 0 0 0 80 62"
+      d="M 78 68 A 38 38 0 0 1 22 68"
       stroke="currentColor"
-      strokeWidth="4"
+      strokeWidth="5"
       strokeLinecap="round"
       fill="none"
     />
-    <polygon points="83,72 78,60 89,63" fill="currentColor" />
+    <polygon points="19,65 28,73 22,58" fill="currentColor" />
+
+    {/* Top-left arrow arc */}
+    <path
+      d="M 28 32 A 38 38 0 0 1 72 18"
+      stroke="currentColor"
+      strokeWidth="5"
+      strokeLinecap="round"
+      fill="none"
+    />
+    <polygon points="72,14 62,24 74,24" fill="currentColor" />
   </svg>
 );
 
