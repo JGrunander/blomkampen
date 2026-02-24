@@ -534,7 +534,7 @@ const HangmanGame = () => {
                   className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
                   style={{ background: 'linear-gradient(135deg, #d4a017, #b8860b)' }}
                 >
-                  {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
+                  {language === "sv" ? "(TRYCK) ÄNDRA STORLEK PÅ SPELET (TRYCK)" : language === "en" ? "(PRESS) CHANGE GAME SIZE (PRESS)" : "(ПРИТИСНИ) ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ (ПРИТИСНИ)"}
                 </motion.button>
               )}
             </AnimatePresence>
