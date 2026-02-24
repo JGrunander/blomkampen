@@ -301,6 +301,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               whileTap={{ scale: 0.95 }}
             >
               <span>✋ Dra & Släpp</span>
+              <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 border-white/80 flex items-center justify-center flex-shrink-0">
+                <span className="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-white/90" />
+              </span>
             </motion.button>
           )}
         </div>
