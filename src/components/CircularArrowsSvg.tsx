@@ -6,7 +6,7 @@ const CircularArrowsSvg = ({ className }: { className?: string }) => (
     className={className}
   >
     {/* Soft inner circle background */}
-    <circle cx="50" cy="50" r="28" fill="currentColor" opacity="0.07" />
+    <circle cx="50" cy="50" r="28" fill="white" opacity="0.85" />
 
     {/* Top arrow - curves from right to left */}
     <path
