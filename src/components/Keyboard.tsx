@@ -59,103 +59,103 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
   // Alphabetical layout - 3 rows
   const swedishAlpha3 = [
-    ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
-    ["K", "L", "M", "N", "O", "P", "Q", "R", "S"],
-    ["T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"]
-  ];
+  ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
+  ["K", "L", "M", "N", "O", "P", "Q", "R", "S"],
+  ["T", "U", "V", "W", "X", "Y", "Z", "Å", "Ä", "Ö"]];
+
   const swedishAlpha4 = [
-    ["A", "B", "C", "D", "E", "F", "G", "H"],
-    ["I", "J", "K", "L", "M", "N", "O"],
-    ["P", "Q", "R", "S", "T", "U", "V"],
-    ["W", "X", "Y", "Z", "Å", "Ä", "Ö"]
-  ];
+  ["A", "B", "C", "D", "E", "F", "G", "H"],
+  ["I", "J", "K", "L", "M", "N", "O"],
+  ["P", "Q", "R", "S", "T", "U", "V"],
+  ["W", "X", "Y", "Z", "Å", "Ä", "Ö"]];
+
   const swedishAlpha5 = [
-    ["A", "B", "C", "D", "E", "F"],
-    ["G", "H", "I", "J", "K", "L"],
-    ["M", "N", "O", "P", "Q", "R"],
-    ["S", "T", "U", "V", "W", "X"],
-    ["Y", "Z", "Å", "Ä", "Ö"]
-  ];
+  ["A", "B", "C", "D", "E", "F"],
+  ["G", "H", "I", "J", "K", "L"],
+  ["M", "N", "O", "P", "Q", "R"],
+  ["S", "T", "U", "V", "W", "X"],
+  ["Y", "Z", "Å", "Ä", "Ö"]];
+
   const swedishAlpha6 = [
-    ["A", "B", "C", "D", "E"],
-    ["F", "G", "H", "I", "J"],
-    ["K", "L", "M", "N", "O"],
-    ["P", "Q", "R", "S", "T"],
-    ["U", "V", "W", "X", "Y"],
-    ["Z", "Å", "Ä", "Ö"]
-  ];
-  
+  ["A", "B", "C", "D", "E"],
+  ["F", "G", "H", "I", "J"],
+  ["K", "L", "M", "N", "O"],
+  ["P", "Q", "R", "S", "T"],
+  ["U", "V", "W", "X", "Y"],
+  ["Z", "Å", "Ä", "Ö"]];
+
+
   const englishAlpha3 = [
-    ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
-    ["J", "K", "L", "M", "N", "O", "P", "Q", "R"],
-    ["S", "T", "U", "V", "W", "X", "Y", "Z"]
-  ];
+  ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
+  ["J", "K", "L", "M", "N", "O", "P", "Q", "R"],
+  ["S", "T", "U", "V", "W", "X", "Y", "Z"]];
+
   const englishAlpha4 = [
-    ["A", "B", "C", "D", "E", "F", "G"],
-    ["H", "I", "J", "K", "L", "M", "N"],
-    ["O", "P", "Q", "R", "S", "T"],
-    ["U", "V", "W", "X", "Y", "Z"]
-  ];
+  ["A", "B", "C", "D", "E", "F", "G"],
+  ["H", "I", "J", "K", "L", "M", "N"],
+  ["O", "P", "Q", "R", "S", "T"],
+  ["U", "V", "W", "X", "Y", "Z"]];
+
   const englishAlpha5 = [
-    ["A", "B", "C", "D", "E", "F"],
-    ["G", "H", "I", "J", "K", "L"],
-    ["M", "N", "O", "P", "Q", "R"],
-    ["S", "T", "U", "V", "W"],
-    ["X", "Y", "Z"]
-  ];
+  ["A", "B", "C", "D", "E", "F"],
+  ["G", "H", "I", "J", "K", "L"],
+  ["M", "N", "O", "P", "Q", "R"],
+  ["S", "T", "U", "V", "W"],
+  ["X", "Y", "Z"]];
+
   const englishAlpha6 = [
-    ["A", "B", "C", "D", "E"],
-    ["F", "G", "H", "I", "J"],
-    ["K", "L", "M", "N", "O"],
-    ["P", "Q", "R", "S", "T"],
-    ["U", "V", "W", "X", "Y"],
-    ["Z"]
-  ];
+  ["A", "B", "C", "D", "E"],
+  ["F", "G", "H", "I", "J"],
+  ["K", "L", "M", "N", "O"],
+  ["P", "Q", "R", "S", "T"],
+  ["U", "V", "W", "X", "Y"],
+  ["Z"]];
+
 
   const serbianAlpha3 = [
-    ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж", "З", "И"],
-    ["Ј", "К", "Л", "Љ", "М", "Н", "Њ", "О", "П", "Р"],
-    ["С", "Т", "Ћ", "У", "Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
-  ];
+  ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж", "З", "И"],
+  ["Ј", "К", "Л", "Љ", "М", "Н", "Њ", "О", "П", "Р"],
+  ["С", "Т", "Ћ", "У", "Ф", "Х", "Ц", "Ч", "Џ", "Ш"]];
+
   const serbianAlpha4 = [
-    ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж"],
-    ["З", "И", "Ј", "К", "Л", "Љ", "М", "Н"],
-    ["Њ", "О", "П", "Р", "С", "Т", "Ћ", "У"],
-    ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
-  ];
+  ["А", "Б", "В", "Г", "Д", "Ђ", "Е", "Ж"],
+  ["З", "И", "Ј", "К", "Л", "Љ", "М", "Н"],
+  ["Њ", "О", "П", "Р", "С", "Т", "Ћ", "У"],
+  ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]];
+
   const serbianAlpha5 = [
-    ["А", "Б", "В", "Г", "Д", "Ђ"],
-    ["Е", "Ж", "З", "И", "Ј", "К"],
-    ["Л", "Љ", "М", "Н", "Њ", "О"],
-    ["П", "Р", "С", "Т", "Ћ", "У"],
-    ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]
-  ];
+  ["А", "Б", "В", "Г", "Д", "Ђ"],
+  ["Е", "Ж", "З", "И", "Ј", "К"],
+  ["Л", "Љ", "М", "Н", "Њ", "О"],
+  ["П", "Р", "С", "Т", "Ћ", "У"],
+  ["Ф", "Х", "Ц", "Ч", "Џ", "Ш"]];
+
   const serbianAlpha6 = [
-    ["А", "Б", "В", "Г", "Д"],
-    ["Ђ", "Е", "Ж", "З", "И"],
-    ["Ј", "К", "Л", "Љ", "М"],
-    ["Н", "Њ", "О", "П", "Р"],
-    ["С", "Т", "Ћ", "У", "Ф"],
-    ["Х", "Ц", "Ч", "Џ", "Ш"]
-  ];
+  ["А", "Б", "В", "Г", "Д"],
+  ["Ђ", "Е", "Ж", "З", "И"],
+  ["Ј", "К", "Л", "Љ", "М"],
+  ["Н", "Њ", "О", "П", "Р"],
+  ["С", "Т", "Ћ", "У", "Ф"],
+  ["Х", "Ц", "Ч", "Џ", "Ш"]];
+
 
   const swedishQwerty = [
-    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
-    ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
-    ["Z", "X", "C", "V", "B", "N", "M"]
-  ];
+  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
+  ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
+  ["Z", "X", "C", "V", "B", "N", "M"]];
+
 
   const englishQwerty = [
-    ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
-    ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
-    ["Z", "X", "C", "V", "B", "N", "M"]
-  ];
+  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+  ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+  ["Z", "X", "C", "V", "B", "N", "M"]];
+
 
   const serbianQwerty = [
-    ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"],
-    ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"],
-    ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]
-  ];
+  ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"],
+  ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"],
+  ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]];
+
 
   const getRows = () => {
     if (language === "sr") {
@@ -184,7 +184,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
   const rows = getRows();
   const isQwerty = layout === "qwerty";
-  
+
   const sizeClasses = {
     1: {
       button: "w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14",
@@ -217,8 +217,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
       textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
     }
   };
-  
-  const hasLongRows = rows.some(row => row.length > 9);
+
+  const hasLongRows = rows.some((row) => row.length > 9);
 
   const getButtonStyle = (letter: string) => {
     if (!guessedLetters.has(letter)) {
@@ -231,34 +231,34 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   };
 
   const currentSize = sizeClasses[letterSize];
-  
-  const renderButton = (letter: string, index: number) => (
-    <motion.button
-      key={letter}
-      onClick={() => onGuess(letter)}
-      disabled={disabled || guessedLetters.has(letter)}
-      className={`
-        ${isQwerty && hasLongRows 
-          ? `${currentSize.buttonQwerty} ${currentSize.textQwerty}` 
-          : `${currentSize.button} ${currentSize.text}`
-        }
+
+  const renderButton = (letter: string, index: number) =>
+  <motion.button
+    key={letter}
+    onClick={() => onGuess(letter)}
+    disabled={disabled || guessedLetters.has(letter)}
+    className={`
+        ${isQwerty && hasLongRows ?
+    `${currentSize.buttonQwerty} ${currentSize.textQwerty}` :
+    `${currentSize.button} ${currentSize.text}`}
         rounded-lg sm:rounded-xl md:rounded-2xl font-bold
         transition-all duration-300 ease-out
-        ${getButtonStyle(letter)}
+        ${
+    getButtonStyle(letter)}
         ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-105 active:scale-95"}
       `}
-      initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
-      animate={{ opacity: 1, scale: 1, rotate: 0 }}
-      transition={{ delay: index * 0.02, type: "spring", stiffness: 400, damping: 15 }}
-      whileTap={{ scale: 0.9 }}
-      whileHover={!disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}
-    >
+    initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+    animate={{ opacity: 1, scale: 1, rotate: 0 }}
+    transition={{ delay: index * 0.02, type: "spring", stiffness: 400, damping: 15 }}
+    whileTap={{ scale: 0.9 }}
+    whileHover={!disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}>
+
       {letter}
-    </motion.button>
-  );
+    </motion.button>;
+
 
   const toggleLayout = () => {
-    setLayout(prev => prev === "alphabetical" ? "qwerty" : "alphabetical");
+    setLayout((prev) => prev === "alphabetical" ? "qwerty" : "alphabetical");
   };
 
   const getToggleText = () => {
@@ -268,9 +268,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     const activeKbClass = "ml-1.5 px-1.5 py-0.5 border border-solid border-foreground/60 rounded text-foreground font-extrabold text-[13px] sm:text-base";
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
     const inactiveKbClass = "ml-1.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
-    return layout === "alphabetical" 
-      ? <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></>
-      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
+    return layout === "alphabetical" ?
+    <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
+    <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
@@ -278,56 +278,56 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   return (
     <div className="relative w-full">
 
-      <motion.div 
+      <motion.div
         className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full mt-2"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}
-      >
+        transition={{ duration: 0.4 }}>
+
         {/* Layout toggle + Sign toggle */}
         <div className="flex items-center justify-center gap-2 mb-0.5 sm:mb-2">
           <motion.button
             onClick={toggleLayout}
             className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
             whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
+            whileTap={{ scale: 0.95 }}>
+
             {getToggleText()}
           </motion.button>
-          {showSignToggle && onSignToggle && (
-            <motion.button
-              onClick={onSignToggle}
-              className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-full shadow-lg hover:shadow-xl transition-all"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
+          {showSignToggle && onSignToggle &&
+          <motion.button
+            onClick={onSignToggle}
+            className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-5 py-1.5 sm:py-2.5 text-[11px] sm:text-sm font-bold text-white bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-full shadow-lg hover:shadow-xl transition-all"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}>
+
               <span>✋ Dra & Släpp</span>
               <RefreshCw className="w-4 h-4 sm:w-5 sm:h-5 text-white" strokeWidth={3} />
             </motion.button>
-          )}
+          }
         </div>
 
         {/* Keyboard rows */}
-        <div 
+        <div
           ref={keyboardRef}
           className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
-            isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"
-          }`}
-        >
+          isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"}`
+          }>
+
           {rows.map((row, rowIndex) => {
             const startIndex = cumulativeIndex;
             cumulativeIndex += row.length;
             return (
               <div key={rowIndex} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
                 {row.map((letter, index) => renderButton(letter, startIndex + index))}
-              </div>
-            );
+              </div>);
+
           })}
         </div>
 
       </motion.div>
-    </div>
-  );
+    </div>);
+
 };
 
 export default Keyboard;
