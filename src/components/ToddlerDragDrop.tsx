@@ -287,7 +287,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                       alt="" 
                       className="absolute inset-0 w-full h-full object-contain opacity-60 pointer-events-none"
                     />
-                    <span className="relative z-10 text-[10px] sm:text-[12px] font-bold text-foreground leading-tight text-center px-2">⌨️<br/>Tangentbord</span>
+                    <span className="relative z-10 text-[12px] sm:text-[14px] font-bold text-foreground leading-snug text-center px-3">Tangentbord</span>
                 </motion.button>
               )}
             </div>

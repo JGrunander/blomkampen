@@ -306,7 +306,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
                 alt="" 
                 className="absolute inset-0 w-full h-full object-contain opacity-60 pointer-events-none"
               />
-              <span className="relative z-10 text-[10px] sm:text-[12px] font-bold text-foreground leading-tight text-center px-2">✋<br/>Dra & Släpp</span>
+              <span className="relative z-10 text-[12px] sm:text-[14px] font-bold text-foreground leading-snug text-center px-3">Dra &<br/>Släpp</span>
             </motion.button>
           }
         </div>
