@@ -462,7 +462,7 @@ const HangmanGame = () => {
           </h1>
           
           {/* Size control under title */}
-          <div className="flex flex-col items-center -mt-8 sm:-mt-9 scale-90 sm:scale-95">
+          <div className="flex items-center justify-center gap-1.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
             <button
               onClick={() => {
                 if (sizeMenuOpen) {
@@ -470,7 +470,6 @@ const HangmanGame = () => {
                   setActiveIndicator(null);
                 } else {
                   setSizeMenuOpen(true);
-                  // Auto-hide after 5 seconds if no sub-button is pressed
                   if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
                   sizeMenuTimeoutRef.current = setTimeout(() => {
                     if (!activeIndicator) {
@@ -479,8 +478,9 @@ const HangmanGame = () => {
                   }, 5000);
                 }
               }}
-              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all"
+              className="px-3 py-1 sm:px-4 sm:py-1.5 rounded-full font-bold text-[10px] sm:text-xs text-white bg-gradient-to-br from-violet-500 to-violet-600 hover:from-violet-600 hover:to-violet-700 shadow-sm transition-all flex items-center gap-1.5"
             >
+              <ZoomIn className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               {language === "sv" ? "ÄNDRA STORLEK PÅ SPELET" : language === "en" ? "CHANGE GAME SIZE" : "ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ"}
             </button>
             <AnimatePresence>
