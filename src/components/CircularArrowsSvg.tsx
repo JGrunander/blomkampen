@@ -1,6 +1,6 @@
 const CircularArrowsSvg = ({ className }: { className?: string }) => (
   <svg
-    viewBox="0 0 100 100"
+    viewBox="-8 -8 116 116"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
