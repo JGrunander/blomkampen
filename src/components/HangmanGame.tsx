@@ -146,10 +146,11 @@ const HangmanGame = () => {
 
   // Auto-hide the size button after 30 seconds on initial load
   useEffect(() => {
-    const initialTimeout = setTimeout(() => {
+    const t = setTimeout(() => {
       setSizeButtonVisible(false);
+      setSizeMenuOpen(false);
     }, 30000);
-    return () => clearTimeout(initialTimeout);
+    return () => clearTimeout(t);
   }, []);
   
   const showIndicator = (type: 'page' | 'rows' | 'letters') => {
@@ -463,24 +464,43 @@ const HangmanGame = () => {
           y: 0
         }}>
           <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
-            <span style={{ marginRight: '-8px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
+            <span
+              style={{ marginRight: '-8px', cursor: 'pointer' }}
+              onClick={() => {
+                if (sizeMenuOpen) {
+                  setSizeMenuOpen(false);
+                  setActiveIndicator(null);
+                  setSizeButtonVisible(false);
+                } else {
+                  setSizeButtonVisible(true);
+                  setSizeMenuOpen(false);
+                  // Auto-hide after 30 seconds
+                  if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+                  sizeMenuTimeoutRef.current = setTimeout(() => {
+                    setSizeButtonVisible(false);
+                    setSizeMenuOpen(false);
+                  }, 30000);
+                }
+              }}
+            >
+              <TitleFlower colors={getFlowerColors(flowerType, 6)} />
+            </span>
             <span className="parklek-title">
               <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
             </span>
             <span style={{ marginLeft: '-14px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
           </h1>
           
-          {/* Size control under title */}
+          {/* Size control under title - flies out from left flower */}
           <div className="flex items-center justify-center gap-1.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
             <AnimatePresence>
               {sizeButtonVisible && (
                 <motion.button
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
-                  transition={{ duration: 0.3 }}
+                  initial={{ opacity: 0, x: -40, scale: 0.5 }}
+                  animate={{ opacity: 1, x: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: -40, scale: 0.5 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onClick={() => {
-                    setSizeButtonVisible(true);
                     if (sizeMenuOpen) {
                       setSizeMenuOpen(false);
                       setActiveIndicator(null);
