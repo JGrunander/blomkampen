@@ -11,22 +11,22 @@ const CircularArrowsSvg = ({ className }: { className?: string }) => (
     {/* Top arrow - curves from right to left */}
     <path
       d="M 80 38 A 35 35 0 0 0 20 38"
-      stroke="currentColor"
+      stroke="#00a651"
       strokeWidth="4"
       strokeLinecap="round"
       fill="none"
     />
-    <polygon points="17,28 22,40 11,37" fill="currentColor" />
+    <polygon points="17,28 22,40 11,37" fill="#00a651" />
 
     {/* Bottom arrow - curves from left to right */}
     <path
       d="M 20 62 A 35 35 0 0 0 80 62"
-      stroke="currentColor"
+      stroke="#00a651"
       strokeWidth="4"
       strokeLinecap="round"
       fill="none"
     />
-    <polygon points="83,72 78,60 89,63" fill="currentColor" />
+    <polygon points="83,72 78,60 89,63" fill="#00a651" />
   </svg>
 );
 
