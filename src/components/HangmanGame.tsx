@@ -442,13 +442,13 @@ const HangmanGame = () => {
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
-        className="fixed top-1 right-1 z-[9999] p-1.5 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
+        className="fixed top-1 right-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
         title={isFullscreen ? (language === "sv" ? "Avsluta helskärm" : language === "en" ? "Exit fullscreen" : "Изађи из целог екрана") : (language === "sv" ? "Helskärm" : language === "en" ? "Fullscreen" : "Цео екран")}
       >
         {isFullscreen ? (
-          <Minimize2 className="w-4 h-4 text-foreground" />
+          <Minimize2 className="w-3.5 h-3.5 text-foreground" />
         ) : (
-          <Maximize2 className="w-4 h-4 text-foreground" />
+          <Maximize2 className="w-3.5 h-3.5 text-foreground" />
         )}
       </button>
       {/* Main content with scale transform */}
