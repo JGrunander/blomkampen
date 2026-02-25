@@ -553,20 +553,15 @@ const HangmanGame = () => {
           {/* Size control under title - flies out from left flower */}
           <div className="flex items-center justify-center gap-1.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
             <AnimatePresence>
-              {sizeButtonVisible && (
+              {sizeButtonVisible && !sizeMenuOpen && (
                 <motion.button
                   initial={{ opacity: 0, x: -60, y: -20, scale: 0.2 }}
                   animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                   exit={{ opacity: 0, x: -60, y: -20, scale: 0.1 }}
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onClick={() => {
-                    if (sizeMenuOpen) {
-                      setSizeMenuOpen(false);
-                      setActiveIndicator(null);
-                    } else {
-                      setSizeMenuOpen(true);
-                      resetSizeMenuTimeout();
-                    }
+                    setSizeMenuOpen(true);
+                    resetSizeMenuTimeout();
                   }}
                   className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
                   style={{ background: 'linear-gradient(135deg, #d4a017, #b8860b)' }}
