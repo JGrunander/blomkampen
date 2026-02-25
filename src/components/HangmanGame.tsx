@@ -468,7 +468,7 @@ const HangmanGame = () => {
           opacity: 1,
           y: 0
         }}>
-          <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
+          <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5" style={{ marginTop: '-4mm' }}>
             <span
               style={{ marginRight: '-8px', cursor: 'pointer', position: 'relative' }}
               onClick={() => {
