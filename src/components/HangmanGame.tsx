@@ -510,7 +510,44 @@ const HangmanGame = () => {
             <span className="parklek-title">
               <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
             </span>
-            <span style={{ marginLeft: '-14px' }}><TitleFlower colors={getFlowerColors(flowerType, 6)} /></span>
+            <span
+              style={{ marginLeft: '-14px', cursor: 'pointer', position: 'relative' }}
+              onClick={() => {
+                if (sizeMenuOpen) {
+                  setSizeMenuOpen(false);
+                  setActiveIndicator(null);
+                  setSizeButtonVisible(false);
+                } else {
+                  setSizeButtonVisible(true);
+                  setSizeMenuOpen(false);
+                  if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+                  sizeMenuTimeoutRef.current = setTimeout(() => {
+                    setSizeButtonVisible(false);
+                    setSizeMenuOpen(false);
+                  }, 30000);
+                }
+              }}
+            >
+              <TitleFlower colors={getFlowerColors(flowerType, 6)} />
+              {!sizeButtonVisible && (
+                <span
+                  style={{
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    fontSize: '16px',
+                    fontWeight: 900,
+                    color: 'white',
+                    textShadow: '0 1px 3px rgba(0,0,0,0.4)',
+                    pointerEvents: 'none',
+                    lineHeight: 1,
+                  }}
+                >
+                  +
+                </span>
+              )}
+            </span>
           </h1>
           
           {/* Size control under title - flies out from left flower */}
