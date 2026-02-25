@@ -453,7 +453,7 @@ const HangmanGame = () => {
       </button>
       {/* Main content with scale transform */}
       <div 
-        className="flex flex-col items-center py-0 sm:py-3 md:py-4 px-2 sm:px-4 w-full origin-top"
+        className="flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full origin-top"
         style={{ 
           transform: `scale(${viewScale / 100})`,
           transition: 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -461,14 +461,14 @@ const HangmanGame = () => {
         }}
       >
         {/* Header - compact on all screens */}
-        <motion.div className="text-center -mt-1 mb-1 sm:mb-2" initial={{
+        <motion.div className="text-center mb-1 sm:mb-2" initial={{
           opacity: 0,
           y: -20
         }} animate={{
           opacity: 1,
           y: 0
         }}>
-          <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5" style={{ marginTop: '-4mm' }}>
+          <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
             <span
               style={{ marginRight: '-8px', cursor: 'pointer', position: 'relative' }}
               onClick={() => {
@@ -761,7 +761,7 @@ const HangmanGame = () => {
           </div>
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-24 sm:-my-20 md:-my-18 pointer-events-none">
+          <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
             <div className="relative flex-shrink-0 pointer-events-auto">
