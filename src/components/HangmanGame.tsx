@@ -550,8 +550,8 @@ const HangmanGame = () => {
             </span>
           </h1>
           
-          {/* Size control under title - flies out from left flower */}
-          <div className="flex items-center justify-center gap-1.5 -mt-8 sm:-mt-9 scale-90 sm:scale-95">
+          {/* Size control under title */}
+          <div className="flex items-center justify-center gap-1.5 -mt-4 sm:-mt-5 mb-1 scale-90 sm:scale-95 min-h-[32px] sm:min-h-[36px]">
             <AnimatePresence>
               {sizeButtonVisible && !sizeMenuOpen && (
                 <motion.button
