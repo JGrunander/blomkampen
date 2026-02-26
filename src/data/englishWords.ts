@@ -407,6 +407,30 @@ export const englishWords: WordData[] = [
   { word: "FLY", hint: "Move through the air", category: "🏃 Actions", difficulty: "hard", vagueHint: "Like a bird" },
   { word: "WHISTLE", hint: "Make sound by blowing air between your lips", category: "🏃 Actions", difficulty: "hard", vagueHint: "A melody without words" },
 
+  // ⏰ Tenses - EASY (10 words)
+  { word: "RAN", hint: "Past tense of run – I ___ yesterday", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Already done, fast" },
+  { word: "EATING", hint: "Present continuous of eat – I am ___ now", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Happening now, food" },
+  { word: "SLEPT", hint: "Past tense of sleep – she ___ well last night", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Already done, rest" },
+  { word: "JUMPED", hint: "Past tense of jump – he ___ high yesterday", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Already done, upward" },
+  { word: "PLAYING", hint: "Present continuous of play – they are ___ outside", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Happening now, fun" },
+  { word: "SANG", hint: "Past tense of sing – she ___ a song yesterday", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Already done, melody" },
+  { word: "READ", hint: "Past tense of read – I ___ the book last week", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Already done, same spelling" },
+  { word: "DRINKING", hint: "Present continuous of drink – he is ___ water", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Happening now, thirsty" },
+  { word: "DREW", hint: "Past tense of draw – we ___ a picture yesterday", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Already done, art" },
+  { word: "SWIMMING", hint: "Present continuous of swim – she is ___ in the pool", category: "⏰ Tenses", difficulty: "easy", vagueHint: "Happening now, water" },
+
+  // ⏰ Tenses - HARD (10 words)
+  { word: "WROTE", hint: "Past tense of write – I ___ a letter yesterday", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Before, with a pen" },
+  { word: "RUNNING", hint: "Present continuous of run – she is ___ fast now", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Right now, speed" },
+  { word: "THREW", hint: "Past tense of throw – he ___ the ball far", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Already done, away" },
+  { word: "BUILT", hint: "Past tense of build – we ___ a tower yesterday", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Before, created" },
+  { word: "THOUGHT", hint: "Past tense of think – I ___ about it yesterday", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Before, in the mind" },
+  { word: "CLIMBING", hint: "Present continuous of climb – he is ___ the tree", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Happening now, upward" },
+  { word: "DANCED", hint: "Past tense of dance – they ___ all evening", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Before, music and movement" },
+  { word: "DREAMT", hint: "Past tense of dream – I ___ last night", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Before, during sleep" },
+  { word: "PAINTED", hint: "Past tense of paint – she ___ a picture last week", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Before, brush and color" },
+  { word: "FLYING", hint: "Present continuous of fly – the bird is ___ high", category: "⏰ Tenses", difficulty: "hard", vagueHint: "Happening now, in the air" },
+
   // 📺 Babblarna - EASY
   { word: "BABBA", hint: "Brown character in Babblarna who loves music", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Brown and musical" },
   { word: "BIBBI", hint: "Yellow character in Babblarna who likes to build", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Yellow and constructive" },
