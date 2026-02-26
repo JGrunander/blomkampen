@@ -219,7 +219,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
           </div>
 
           {/* Ordklasser */}
-          <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
+          <p className="text-xs sm:text-sm font-bold text-purple-600 px-1 pt-3 pb-1 uppercase tracking-wider">
             {getWordClassSectionLabel()}
           </p>
           <div className="flex flex-wrap gap-1">
