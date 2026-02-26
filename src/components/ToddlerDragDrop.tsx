@@ -281,12 +281,12 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
               {onBackToModePicker && (
                 <motion.button
                   onClick={onBackToModePicker}
-                  className="p-2 sm:p-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all"
+                  className="p-1.5 sm:p-2 rounded-full bg-accent hover:bg-accent/90 text-accent-foreground shadow-md hover:shadow-lg transition-all"
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
                 >
-                  <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={3} />
+                  <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />
                 </motion.button>
               )}
               {showSignToggle && onSignToggle && (
