@@ -336,13 +336,23 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, difficulty, undefined, newFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    // Auto-enable toddler mode when Babblarna is selected
+    const isBabblarnaFilter = newFilter.type === "category" && newFilter.categoryKey === "Babblarna";
+    if (isBabblarnaFilter) {
+      setToddlerMode(true);
+      if (!toddlerInputMode) setToddlerInputMode(null); // Show mode picker
+    } else if (toddlerMode && wordFilter.type === "category" && wordFilter.categoryKey === "Babblarna") {
+      // Leaving Babblarna, disable toddler mode
+      setToddlerMode(false);
+      setToddlerInputMode(null);
+    }
     // Show word class info overlay for 2 seconds
     if (newFilter.type === "wordclass") {
       setWordClassInfo(newFilter.wordClass);
     } else {
       setWordClassInfo(null);
     }
-  }, [language, difficulty]);
+  }, [language, difficulty, toddlerInputMode, toddlerMode, wordFilter]);
 
   // Auto-dismiss word class info after 2 seconds
   useEffect(() => {
