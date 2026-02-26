@@ -362,8 +362,8 @@ const HangmanGame = () => {
     if (isSpecialFilter) {
       setToddlerMode(true);
       if (!toddlerInputMode) setToddlerInputMode(null); // Show mode picker
-    } else if (toddlerMode && wasSpecialFilter) {
-      // Leaving special category, disable toddler mode
+    } else {
+      // No special categories selected, disable toddler mode
       setToddlerMode(false);
       setToddlerInputMode(null);
     }
