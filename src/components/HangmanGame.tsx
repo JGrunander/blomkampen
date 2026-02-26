@@ -688,7 +688,7 @@ const HangmanGame = () => {
         </motion.div>
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div className="relative z-50 pointer-events-auto -mt-1 sm:mt-0 mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+        <motion.div className="relative z-50 pointer-events-auto mt-1 sm:mt-0 mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
           opacity: 0
         }} animate={{
           opacity: 1
