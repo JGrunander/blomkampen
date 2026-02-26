@@ -294,24 +294,67 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 {language === "sv" ? "⬇️ Ingår inte i \"Alla\" – välj separat" : language === "en" ? "⬇️ Not included in \"All\" – select separately" : "⬇️ Није укључено у \"Све\" – изаберите посебно"}
               </p>
             )}
-            {specialSectionCategories.map((section) => (
-              <div key={section.key}>
-                <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
-                  {section.emoji} {section[language]}
-                </p>
-                <div className="flex flex-wrap gap-1 pl-1">
-                  {section.children.map((sub) => {
-                    const filter: WordFilter = { type: "category", categoryKey: sub.key };
-                    const item: SelectionItem = { kind: "category", key: sub.key };
-                    return renderItem(
-                      <><span>{sub.emoji}</span><span>{sub[language]}</span></>,
-                      item,
-                      filter
-                    );
-                  })}
+            {specialSectionCategories.map((section) => {
+              const hasMultipleChildren = section.children.length > 1;
+              const isExpanded = expandedParents.has(section.key);
+              return (
+                <div key={section.key}>
+                  <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
+                    {section.emoji} {section[language]}
+                  </p>
+                  {hasMultipleChildren ? (
+                    <>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => toggleParent(section.key)}
+                        className="rounded-lg justify-start text-left h-8 text-sm gap-1.5 px-2.5 font-semibold"
+                      >
+                        <span>🤟</span>
+                        <span>{language === "sv" ? "Teckenspråk" : language === "en" ? "Sign Language" : "Знаковни језик"}</span>
+                        <ChevronDown className={`w-3 h-3 text-muted-foreground transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
+                      </Button>
+                      {isExpanded && (
+                        <div className="flex flex-wrap gap-1 pl-4 pt-1">
+                          {!multiMode && (
+                            <Button
+                              size="sm"
+                              variant={isFilterActive({ type: "category", categoryKey: section.key }) ? "default" : "ghost"}
+                              onClick={() => handleSelect({ type: "category", categoryKey: section.key })}
+                              className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+                            >
+                              <span>✨</span>
+                              <span>{getAllLabel()}</span>
+                            </Button>
+                          )}
+                          {section.children.map((sub) => {
+                            const filter: WordFilter = { type: "category", categoryKey: sub.key };
+                            const item: SelectionItem = { kind: "category", key: sub.key };
+                            return renderItem(
+                              <><span>{sub.emoji}</span><span>{sub[language]}</span></>,
+                              item,
+                              filter
+                            );
+                          })}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="flex flex-wrap gap-1 pl-1">
+                      {section.children.map((sub) => {
+                        const filter: WordFilter = { type: "category", categoryKey: sub.key };
+                        const item: SelectionItem = { kind: "category", key: sub.key };
+                        return renderItem(
+                          <><span>{sub.emoji}</span><span>{sub[language]}</span></>,
+                          item,
+                          filter
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
         </div>
