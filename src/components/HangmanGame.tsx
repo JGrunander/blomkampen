@@ -143,12 +143,21 @@ const HangmanGame = () => {
   const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
+  const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
+  const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+  const startBlinkToggle = () => {
+    setBlinkLayoutToggle(true);
+    if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current);
+    blinkTimeoutRef.current = setTimeout(() => setBlinkLayoutToggle(false), 30000);
+  };
 
   // Auto-hide the size button after 30 seconds on initial load
   useEffect(() => {
     const t = setTimeout(() => {
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
+      startBlinkToggle();
     }, 30000);
     return () => clearTimeout(t);
   }, []);
@@ -159,6 +168,7 @@ const HangmanGame = () => {
       setActiveIndicator(null);
       setSizeMenuOpen(false);
       setSizeButtonVisible(false);
+      startBlinkToggle();
     }, 30000);
   };
 
@@ -476,13 +486,16 @@ const HangmanGame = () => {
                   setSizeMenuOpen(false);
                   setActiveIndicator(null);
                   setSizeButtonVisible(false);
+                  startBlinkToggle();
                 } else {
                   setSizeButtonVisible(true);
+                  setBlinkLayoutToggle(false);
                   setSizeMenuOpen(false);
                   if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
                   sizeMenuTimeoutRef.current = setTimeout(() => {
                     setSizeButtonVisible(false);
                     setSizeMenuOpen(false);
+                    startBlinkToggle();
                   }, 30000);
                 }
               }}
@@ -517,13 +530,16 @@ const HangmanGame = () => {
                   setSizeMenuOpen(false);
                   setActiveIndicator(null);
                   setSizeButtonVisible(false);
+                  startBlinkToggle();
                 } else {
                   setSizeButtonVisible(true);
+                  setBlinkLayoutToggle(false);
                   setSizeMenuOpen(false);
                   if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
                   sizeMenuTimeoutRef.current = setTimeout(() => {
                     setSizeButtonVisible(false);
                     setSizeMenuOpen(false);
+                    startBlinkToggle();
                   }, 30000);
                 }
               }}
@@ -561,6 +577,7 @@ const HangmanGame = () => {
                   transition={{ type: "spring", stiffness: 300, damping: 20 }}
                   onClick={() => {
                     setSizeMenuOpen(true);
+                    setBlinkLayoutToggle(false);
                     resetSizeMenuTimeout();
                   }}
                   className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
@@ -811,6 +828,7 @@ const HangmanGame = () => {
                   rowCount={keyboardRowCount}
                   onRowCountChange={setKeyboardRowCount}
                   userSetRowCount={userSetRowCount}
+                  blinkToggle={blinkLayoutToggle}
                 />
               </>
             ) : toddlerMode && !toddlerInputMode ? (
@@ -936,6 +954,7 @@ const HangmanGame = () => {
                     userSetRowCount={userSetRowCount}
                     showSignToggle={currentWord.category.includes("Teckenspråk Alfabet")}
                     onSignToggle={() => setSignAlphabetDragMode(true)}
+                    blinkToggle={blinkLayoutToggle}
                   />
                 )}
               </>
