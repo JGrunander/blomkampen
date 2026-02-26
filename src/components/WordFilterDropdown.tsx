@@ -288,8 +288,8 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
           })}
 
           {/* Special sections at bottom: Barn 1-3 år, Tema Skola */}
-          <div className={`border-t border-border/40 pt-2 mt-2 ${wordFilter.type === "all" ? "opacity-50" : ""}`}>
-            {wordFilter.type === "all" && (
+          <div className={`border-t border-border/40 pt-2 mt-2 ${wordFilter.type === "all" && !multiMode ? "opacity-50" : ""}`}>
+            {wordFilter.type === "all" && !multiMode && (
               <p className="text-xs text-muted-foreground italic px-1 pb-1">
                 {language === "sv" ? "⬇️ Ingår inte i \"Alla\" – välj separat" : language === "en" ? "⬇️ Not included in \"All\" – select separately" : "⬇️ Није укључено у \"Све\" – изаберите посебно"}
               </p>
