@@ -407,6 +407,30 @@ export const serbianWords: WordData[] = [
   { word: "ЛЕТЕТИ", hint: "Кретати се кроз ваздух", category: "🏃 Радње", difficulty: "hard", vagueHint: "Као птица" },
   { word: "ЗВИЖДАТИ", hint: "Правити звук дувајући ваздух између усана", category: "🏃 Радње", difficulty: "hard", vagueHint: "Мелодија без речи" },
 
+  // ⏰ Времена - EASY (10 words)
+  { word: "ТРЧАО", hint: "Прошло време од трчати – он је ___ јуче", category: "⏰ Времена", difficulty: "easy", vagueHint: "Већ готово, брзо" },
+  { word: "ЈЕДЕ", hint: "Садашње време од јести – она ___ сада", category: "⏰ Времена", difficulty: "easy", vagueHint: "Дешава се сада, храна" },
+  { word: "СПАВАО", hint: "Прошло време од спавати – он је ___ синоћ", category: "⏰ Времена", difficulty: "easy", vagueHint: "Већ готово, одмор" },
+  { word: "СКОЧИО", hint: "Прошло време од скочити – он је ___ јуче", category: "⏰ Времена", difficulty: "easy", vagueHint: "Већ готово, нагоре" },
+  { word: "ИГРАЈУ", hint: "Садашње време од играти – деца ___ напољу", category: "⏰ Времена", difficulty: "easy", vagueHint: "Дешава се сада, забава" },
+  { word: "ПЕВАЛА", hint: "Прошло време од певати – она је ___ јуче", category: "⏰ Времена", difficulty: "easy", vagueHint: "Већ готово, мелодија" },
+  { word: "ЧИТАО", hint: "Прошло време од читати – он је ___ књигу јуче", category: "⏰ Времена", difficulty: "easy", vagueHint: "Већ готово, текст" },
+  { word: "ПИЈЕ", hint: "Садашње време од пити – он ___ воду сада", category: "⏰ Времена", difficulty: "easy", vagueHint: "Дешава се сада, жедан" },
+  { word: "ЦРТАО", hint: "Прошло време од цртати – он је ___ слику јуче", category: "⏰ Времена", difficulty: "easy", vagueHint: "Већ готово, уметност" },
+  { word: "ПЛИВА", hint: "Садашње време од пливати – она ___ у базену", category: "⏰ Времена", difficulty: "easy", vagueHint: "Дешава се сада, вода" },
+
+  // ⏰ Времена - HARD (10 words)
+  { word: "ПИСАО", hint: "Прошло време од писати – он је ___ писмо јуче", category: "⏰ Времена", difficulty: "hard", vagueHint: "Раније, оловком" },
+  { word: "ТРЧИ", hint: "Садашње време од трчати – она ___ брзо сада", category: "⏰ Времена", difficulty: "hard", vagueHint: "Управо сада, брзина" },
+  { word: "БАЦИО", hint: "Прошло време од бацити – он је ___ лопту јуче", category: "⏰ Времена", difficulty: "hard", vagueHint: "Већ готово, далеко" },
+  { word: "ГРАДИО", hint: "Прошло време од градити – он је ___ кулу јуче", category: "⏰ Времена", difficulty: "hard", vagueHint: "Раније, стварао" },
+  { word: "МИСЛИО", hint: "Прошло време од мислити – он је ___ о томе јуче", category: "⏰ Времена", difficulty: "hard", vagueHint: "Раније, у глави" },
+  { word: "ПЕЊЕ", hint: "Садашње време од пењати – он се ___ на дрво", category: "⏰ Времена", difficulty: "hard", vagueHint: "Дешава се сада, нагоре" },
+  { word: "ПЛЕСАЛА", hint: "Прошло време од плесати – она је ___ цело вече", category: "⏰ Времена", difficulty: "hard", vagueHint: "Раније, музика и покрет" },
+  { word: "САЊАО", hint: "Прошло време од сањати – он је ___ синоћ", category: "⏰ Времена", difficulty: "hard", vagueHint: "Раније, током сна" },
+  { word: "СЛИКАО", hint: "Прошло време од сликати – он је ___ слику прошле недеље", category: "⏰ Времена", difficulty: "hard", vagueHint: "Раније, четка и боја" },
+  { word: "ЛЕТИ", hint: "Садашње време од летети – птица ___ високо сада", category: "⏰ Времена", difficulty: "hard", vagueHint: "Дешава се сада, у ваздуху" },
+
   // 📺 Бабларна - EASY
   { word: "БАБА", hint: "Црвени лик из Бабларне који воли музику", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Црвен и музикалан" },
   { word: "БИБИ", hint: "Жути лик из Бабларне који воли да гради", category: "📺 Бабларна", difficulty: "easy", vagueHint: "Жут и конструктиван" },

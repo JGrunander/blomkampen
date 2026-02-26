@@ -1,4 +1,4 @@
-export type WordClass = "substantiv" | "adjektiv" | "verb" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
+export type WordClass = "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
 
 interface LocalizedInfo {
   label: string;
@@ -48,6 +48,11 @@ const wordClassDescriptions: Record<WordClass, MultiLangInfo> = {
     en: { label: "Closed compound", description: "A closed compound is two words written as one. For example: Toothbrush, Notebook, Football." },
     sr: { label: "Затворена сложеница", description: "Затворена сложеница су две речи написане као једна. На пример: Toothbrush, Notebook, Football." },
   },
+  tempus: {
+    sv: { label: "Tempus", description: "Tempus visar när något händer – nu, förut eller i framtiden. Till exempel: springer (nu), sprang (förut), ska springa (framtid)." },
+    en: { label: "Tense", description: "Tense shows when something happens – now, before, or in the future. For example: runs (now), ran (before), will run (future)." },
+    sr: { label: "Глаголско време", description: "Глаголско време показује када се нешто дешава – сада, раније или у будућности. На пример: трчи (сада), трчао (раније), ће трчати (будућност)." },
+  },
 };
 
 // Map category keys to word classes
@@ -62,6 +67,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Familj": "substantiv",
   "Högtider": "substantiv",
   "Handlingar": "verb",
+  "Tempus": "tempus",
   "Babblarna": "substantiv",
   "Teckenspråk Vanliga": "substantiv",
   "Teckenspråk Alfabet": "substantiv",
@@ -88,6 +94,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Family": "substantiv",
   "Holidays": "substantiv",
   "Actions": "verb",
+  "Tenses": "tempus",
   "Scandinavia": "substantiv",
   "Europe": "substantiv",
   "Asia": "substantiv",
@@ -108,6 +115,7 @@ const categoryToWordClass: Record<string, WordClass> = {
   "Породица": "substantiv",
   "Боје": "adjektiv",
   "Радње": "verb",
+  "Времена": "tempus",
   "Празници": "substantiv",
   "Тело": "substantiv",
   "Храна": "substantiv",
@@ -267,6 +275,7 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
   { key: "adjektiv", sv: "Adjektiv", en: "Adjective", sr: "Придев" },
   { key: "substantiv", sv: "Substantiv", en: "Noun", sr: "Именица" },
   { key: "verb", sv: "Verb", en: "Verb", sr: "Глагол" },
+  { key: "tempus", sv: "Tempus", en: "Tense", sr: "Глаголско време" },
   { key: "särskrivning", sv: "Särskrivning", en: "Compound word", sr: "Сложеница" },
   { key: "open compound", sv: "Open compound", en: "Open compound", sr: "Отворена сложеница" },
   { key: "hyphenated compound", sv: "Hyphenated compound", en: "Hyphenated compound", sr: "Сложеница са цртицом" },

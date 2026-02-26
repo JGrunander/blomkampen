@@ -415,6 +415,30 @@ export const swedishWords: WordData[] = [
   { word: "FLYGA", hint: "Röra sig genom luften", vagueHint: "Som en fågel", category: "🏃 Handlingar", difficulty: "hard" },
   { word: "VISSLA", hint: "Göra ljud genom att blåsa luft mellan läpparna", vagueHint: "En melodi utan ord", category: "🏃 Handlingar", difficulty: "hard" },
 
+  // ⏰ Tempus - EASY (10 words)
+  { word: "SPRANG", hint: "Dåtid av springa – jag ___ igår", vagueHint: "Redan gjort, snabbt", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "ÄTER", hint: "Nutid av äta – jag ___ nu", vagueHint: "Händer just nu, mat", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "SOVER", hint: "Nutid av sova – hon ___ nu", vagueHint: "Pågår, ögonen stängda", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "HOPPADE", hint: "Dåtid av hoppa – han ___ igår", vagueHint: "Redan gjort, uppåt", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "LEKER", hint: "Nutid av leka – de ___ ute nu", vagueHint: "Händer nu, roligt", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "SJÖNG", hint: "Dåtid av sjunga – hon ___ en sång igår", vagueHint: "Redan gjort, melodi", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "LÄSTE", hint: "Dåtid av läsa – jag ___ boken igår", vagueHint: "Redan gjort, text", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "DRICKER", hint: "Nutid av dricka – han ___ vatten nu", vagueHint: "Pågår, törstig", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "RITADE", hint: "Dåtid av rita – vi ___ en bild igår", vagueHint: "Redan gjort, konst", category: "⏰ Tempus", difficulty: "easy" },
+  { word: "SIMMAR", hint: "Nutid av simma – hon ___ i poolen nu", vagueHint: "Pågår, i vattnet", category: "⏰ Tempus", difficulty: "easy" },
+
+  // ⏰ Tempus - HARD (10 words)
+  { word: "SKREV", hint: "Dåtid av skriva – jag ___ ett brev igår", vagueHint: "Förr, med penna", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "SPRINGER", hint: "Nutid av springa – hon ___ snabbt nu", vagueHint: "Just nu, fart", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "KASTADE", hint: "Dåtid av kasta – han ___ bollen igår", vagueHint: "Redan gjort, iväg", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "BYGGDE", hint: "Dåtid av bygga – vi ___ ett torn igår", vagueHint: "Förr, skapade", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "TÄNKTE", hint: "Dåtid av tänka – jag ___ på det igår", vagueHint: "Förr, i huvudet", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "KLÄTTRAR", hint: "Nutid av klättra – han ___ i trädet nu", vagueHint: "Pågår, uppåt", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "DANSADE", hint: "Dåtid av dansa – de ___ hela kvällen", vagueHint: "Förr, musik och rörelse", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "DRÖMDE", hint: "Dåtid av drömma – jag ___ i natt", vagueHint: "Förr, under sömn", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "MÅLADE", hint: "Dåtid av måla – hon ___ en tavla förra veckan", vagueHint: "Förr, färg och pensel", category: "⏰ Tempus", difficulty: "hard" },
+  { word: "FLYGER", hint: "Nutid av flyga – fågeln ___ högt nu", vagueHint: "Pågår, i luften", category: "⏰ Tempus", difficulty: "hard" },
+
   // 📺 Babblarna - EASY
   { word: "BABBA", hint: "Brun figur i Babblarna som älskar musik", vagueHint: "Brun och musikalisk", category: "📺 Babblarna", difficulty: "easy" },
   { word: "BIBBI", hint: "Gul figur i Babblarna som gillar att bygga", vagueHint: "Gul och konstruktiv", category: "📺 Babblarna", difficulty: "easy" },
