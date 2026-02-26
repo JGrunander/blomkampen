@@ -715,6 +715,8 @@ const HangmanGame = () => {
             language={language}
             wordFilter={wordFilter}
             onWordFilterChange={handleWordFilterChange}
+            toddlerInputMode={toddlerInputMode}
+            onToddlerInputModeChange={setToddlerInputMode}
           />
           <DifficultySettings 
             difficulty={difficulty} 

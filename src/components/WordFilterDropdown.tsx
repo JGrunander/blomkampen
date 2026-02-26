@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
@@ -18,15 +18,25 @@ interface WordFilterDropdownProps {
   language: "sv" | "en" | "sr";
   wordFilter: WordFilter;
   onWordFilterChange: (filter: WordFilter) => void;
+  toddlerInputMode?: "drag" | "keyboard" | null;
+  onToddlerInputModeChange?: (mode: "drag" | "keyboard") => void;
 }
 
 type SelectionItem = { kind: "wordclass"; key: string } | { kind: "category"; key: string };
 
-const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFilterDropdownProps) => {
+const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerInputMode, onToddlerInputModeChange }: WordFilterDropdownProps) => {
   const [open, setOpen] = useState(false);
   const [expandedParents, setExpandedParents] = useState<Set<string>>(new Set());
   const [multiMode, setMultiMode] = useState(false);
   const [multiSelections, setMultiSelections] = useState<SelectionItem[]>([]);
+  const [blinkToggle, setBlinkToggle] = useState(false);
+  const blinkTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Check if current filter is a special section category (Babblarna/Teckenspråk)
+  const isSpecialCategoryActive = wordFilter.type === "category" && 
+    ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"].includes(wordFilter.categoryKey);
+
+  const showInputToggle = isSpecialCategoryActive && onToddlerInputModeChange;
 
   const getAllLabel = () => language === "sv" ? "Alla" : language === "en" ? "All" : "Све";
   const getWordClassSectionLabel = () => language === "sv" ? "Ordklasser" : language === "en" ? "Word classes" : "Врсте речи";
@@ -54,8 +64,23 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
     });
   };
 
+  const startBlink = () => {
+    if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current);
+    setBlinkToggle(true);
+    blinkTimerRef.current = setTimeout(() => setBlinkToggle(false), 30000);
+  };
+
+  useEffect(() => {
+    return () => { if (blinkTimerRef.current) clearTimeout(blinkTimerRef.current); };
+  }, []);
+
   const handleSelect = (filter: WordFilter) => {
     onWordFilterChange(filter);
+    // Start blink if selecting a special category
+    const specialKeys = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
+    if (filter.type === "category" && specialKeys.includes(filter.categoryKey)) {
+      startBlink();
+    }
     setOpen(false);
   };
 
@@ -356,6 +381,43 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
               );
             })}
           </div>
+
+          {/* Input mode toggle for Babblarna/Teckenspråk */}
+          {showInputToggle && (
+            <div className={`border-t border-border/40 pt-3 mt-2 ${blinkToggle ? "animate-[pulse_1s_ease-in-out_infinite]" : ""}`}>
+              <p className="text-xs sm:text-sm font-bold text-foreground px-1 pb-2 uppercase tracking-wider">
+                {language === "sv" ? "🎮 Välj inmatningsläge" : language === "en" ? "🎮 Choose input mode" : "🎮 Изабери начин уноса"}
+              </p>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => { onToddlerInputModeChange!("keyboard"); setOpen(false); }}
+                  className={`flex-1 rounded-xl px-3 py-2.5 text-center transition-all text-sm font-bold ${
+                    toddlerInputMode === "keyboard"
+                      ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
+                      : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
+                  }`}
+                >
+                  <span className="text-lg">⌨️</span>
+                  <p className="text-xs mt-0.5">
+                    {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}
+                  </p>
+                </button>
+                <button
+                  onClick={() => { onToddlerInputModeChange!("drag"); setOpen(false); }}
+                  className={`flex-1 rounded-xl px-3 py-2.5 text-center transition-all text-sm font-bold ${
+                    toddlerInputMode === "drag"
+                      ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
+                      : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
+                  }`}
+                >
+                  <span className="text-lg">✋</span>
+                  <p className="text-xs mt-0.5">
+                    {language === "sv" ? "Dra & Släpp" : language === "en" ? "Drag & Drop" : "Превуци"}
+                  </p>
+                </button>
+              </div>
+            </div>
+          )}
 
         </div>
       </PopoverContent>
