@@ -218,12 +218,22 @@ const HangmanGame = () => {
       setOriginalHintDifficulty(null);
     }
     
-    setCurrentWord(prev => getWord(language, difficulty, prev.word, wordFilter));
+    const nextWord = getWord(language, difficulty, currentWord.word, wordFilter);
+    setCurrentWord(nextWord);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
-  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty]);
+
+    // In mixed filters, reset input mode picker when a special word comes up
+    if (toddlerMode && wordFilter.type === "multi") {
+      const nextIsSpecial = specialCategoryNames.some(key => nextWord.category.includes(key));
+      if (nextIsSpecial) {
+        // Always re-ask for special words in mixed mode
+        setToddlerInputMode(null);
+      }
+    }
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, toddlerMode, currentWord.word]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
