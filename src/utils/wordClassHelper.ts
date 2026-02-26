@@ -201,8 +201,7 @@ export const specialSectionCategories: ParentCategoryOption[] = [
     en: "School Theme",
     sr: "Тема Школа",
     children: [
-      { key: "Teckenspråk Vanliga", parentKey: "TemaSkola", emoji: "🤟", sv: "Vanliga tecken", en: "Common signs", sr: "Уобичајени знакови" },
-      { key: "Teckenspråk Alfabet", parentKey: "TemaSkola", emoji: "🔤", sv: "Alfabet", en: "Alphabet", sr: "Алфабет" },
+      { key: "Teckenspråk", parentKey: "TemaSkola", emoji: "🤟", sv: "Teckenspråk", en: "Sign Language", sr: "Знаковни језик" },
     ],
   },
 ];
@@ -300,8 +299,13 @@ export function getWordClassDescription(wordClass: WordClass, language: "sv" | "
 }
 
 // Category keys excluded from "Alla" filter (too easy for ages 6-12)
+// Sub-category expansion for exclusion matching
+const expandKey = (key: string): string[] => {
+  if (key === "Teckenspråk") return ["Teckenspråk", "Teckenspråk Vanliga", "Teckenspråk Alfabet"];
+  return [key];
+};
 const excludedFromAll = new Set(
-  specialSectionCategories.flatMap(s => s.children.map(c => c.key))
+  specialSectionCategories.flatMap(s => s.children.flatMap(c => expandKey(c.key)))
 );
 
 /** Check if a category string matches a filter */
@@ -320,11 +324,14 @@ export function matchesFilter(category: string, filter: WordFilter): boolean {
   if (filter.type === "category") {
     // Direct match
     if (name === filter.categoryKey) return true;
+    // "Teckenspråk" matches both sub-categories
+    if (filter.categoryKey === "Teckenspråk" && (name === "Teckenspråk Vanliga" || name === "Teckenspråk Alfabet")) return true;
     // Parent category match: check if name is a child of the selected parent
     const parent = parentCategories.find(p => p.key === filter.categoryKey)
       || specialSectionCategories.find(p => p.key === filter.categoryKey);
     if (parent) {
-      return parent.children.some(c => c.key === name);
+      // Also check children's sub-mappings
+      return parent.children.some(c => c.key === name || (c.key === "Teckenspråk" && (name === "Teckenspråk Vanliga" || name === "Teckenspråk Alfabet")));
     }
     return false;
   }
