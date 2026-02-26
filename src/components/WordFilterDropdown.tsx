@@ -9,6 +9,7 @@ import {
   getClassCategoryTitle,
   thematicCategories,
   parentCategories,
+  specialSectionCategories,
   wordClassOptions,
   getWordClassDescription,
 } from "@/utils/wordClassHelper";
@@ -236,6 +237,30 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange }: WordFi
                 );
               })}
           </div>
+
+          {/* Special sections: Barn 1-3 år, Tema Skola */}
+          {specialSectionCategories.map((section) => {
+            const isExpanded = expandedParents.has(section.key);
+            const hasChildren = section.children.length > 0;
+            return (
+              <div key={section.key}>
+                <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
+                  {section.emoji} {section[language]}
+                </p>
+                <div className="flex flex-wrap gap-1 pl-1">
+                  {section.children.map((sub) => {
+                    const filter: WordFilter = { type: "category", categoryKey: sub.key };
+                    const item: SelectionItem = { kind: "category", key: sub.key };
+                    return renderItem(
+                      <><span>{sub.emoji}</span><span>{sub[language]}</span></>,
+                      item,
+                      filter
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
 
           {/* Populärkultur & Världen */}
           <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
