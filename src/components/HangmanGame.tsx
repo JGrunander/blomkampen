@@ -1030,7 +1030,7 @@ const HangmanGame = () => {
                 >
                   ✕
                 </button>
-                <p className="text-3xl font-bold text-primary mb-3">
+                <p className="text-4xl font-bold text-foreground mb-3">
                   {getWordClassLabel(wordClassInfo, language)}
                 </p>
                 <p className="text-lg text-foreground/90 leading-relaxed">
