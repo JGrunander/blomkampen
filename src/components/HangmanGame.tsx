@@ -338,8 +338,13 @@ const HangmanGame = () => {
     setWrongGuesses(0);
     // Auto-enable toddler mode when Babblarna or Teckenspråk is selected
     const specialKeys = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
-    const isSpecialFilter = newFilter.type === "category" && specialKeys.includes(newFilter.categoryKey);
-    const wasSpecialFilter = wordFilter.type === "category" && specialKeys.includes(wordFilter.categoryKey);
+    const hasSpecial = (f: WordFilter): boolean => {
+      if (f.type === "category") return specialKeys.includes(f.categoryKey);
+      if (f.type === "multi") return f.selections.some(s => s.type === "category" && specialKeys.includes(s.categoryKey));
+      return false;
+    };
+    const isSpecialFilter = hasSpecial(newFilter);
+    const wasSpecialFilter = hasSpecial(wordFilter);
     if (isSpecialFilter) {
       setToddlerMode(true);
       if (!toddlerInputMode) setToddlerInputMode(null); // Show mode picker
