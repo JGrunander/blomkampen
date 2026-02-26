@@ -717,6 +717,53 @@ export const serbianWords: WordData[] = [
 
   // Extra 💼 Занимања
   { word: "ВАТРОГАСАЦ", hint: "Особа која гаси пожаре", category: "💼 Занимања", difficulty: "hard", vagueHint: "Храбри спасилац" },
+
+  // 📺 Babblarna - EASY
+  { word: "BABBA", hint: "Смеђи лик из Бабларне који воли музику", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Смеђ и музикалан" },
+  { word: "BIBBI", hint: "Жути лик из Бабларне који воли да гради", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Жут и конструктиван" },
+  { word: "BOBBO", hint: "Црвени лик из Бабларне који воли да скаче", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Црвен и скакутав" },
+  { word: "DADDA", hint: "Зелени лик из Бабларне који воли да чита", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Зелен и мудар" },
+  { word: "DIDDI", hint: "Розе лик из Бабларне који воли да црта", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Розе и креативан" },
+  { word: "DODDO", hint: "Плави лик из Бабларне који брине о свима", category: "📺 Babblarna", difficulty: "easy", vagueHint: "Плав и брижан" },
+
+  // 🤟 Teckenspråk Vanliga - EASY (6 words)
+  { word: "HEJ", hint: "Поздрав кад некога сретнеш", category: "🤟 Teckenspråk Vanliga", difficulty: "easy", vagueHint: "Машеш руком" },
+  { word: "HEJDÅ", hint: "Кажеш кад одлазиш", category: "🤟 Teckenspråk Vanliga", difficulty: "easy", vagueHint: "Машеш за збогом" },
+  { word: "TACK", hint: "Учтива реч кад добијеш нешто", category: "🤟 Teckenspråk Vanliga", difficulty: "easy", vagueHint: "Лепа реч" },
+  { word: "SNÄLL", hint: "Кад је неко добар и љубазан", category: "🤟 Teckenspråk Vanliga", difficulty: "easy", vagueHint: "Добро срце" },
+  { word: "FÖRLÅT", hint: "Кад урадиш нешто погрешно", category: "🤟 Teckenspråk Vanliga", difficulty: "easy", vagueHint: "Тражиш извињење" },
+  { word: "JA", hint: "Супротно од не", category: "🤟 Teckenspråk Vanliga", difficulty: "easy", vagueHint: "Позитиван одговор" },
+
+  // 🔤 Teckenspråk Alfabet - EASY (29 letters A-Ö)
+  { word: "A", hint: "А као Ајкула", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Плива у океану" },
+  { word: "B", hint: "Б као Балон", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Лети увис" },
+  { word: "C", hint: "Ц као Цвет", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Расте у башти" },
+  { word: "D", hint: "Д као Дуга", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Шарена на небу" },
+  { word: "E", hint: "Е као Елефант", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Велика животиња са сурлом" },
+  { word: "F", hint: "Ф као Фудбал", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Шутираш лопту" },
+  { word: "G", hint: "Г као Гуска", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Гакће гласно" },
+  { word: "H", hint: "Х као Хлеб", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Једеш за доручак" },
+  { word: "I", hint: "И као Игра", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Забавна активност" },
+  { word: "J", hint: "Ј као Јагода", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Црвена и слатка" },
+  { word: "K", hint: "К као Коњ", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Снажан и брз" },
+  { word: "L", hint: "Л као Лав", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Краљ џунгле" },
+  { word: "M", hint: "М као Месец", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Сјаји ноћу" },
+  { word: "N", hint: "Н као Ноћ", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Тамно на небу" },
+  { word: "O", hint: "О као Облак", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Бео на небу" },
+  { word: "P", hint: "П као Пингвин", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Хода по леду" },
+  { word: "Q", hint: "Кју као Квиз", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Питања и одговори" },
+  { word: "R", hint: "Р као Ракета", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Лети у свемир" },
+  { word: "S", hint: "С као Сунце", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Сјаји на небу" },
+  { word: "T", hint: "Т као Тигар", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Пругаста мачка" },
+  { word: "U", hint: "У као Уво", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Слушаш са њим" },
+  { word: "V", hint: "В као Воз", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Вози по шинама" },
+  { word: "W", hint: "В као Вук", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Завија у шуми" },
+  { word: "X", hint: "Икс као Ксилофон", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Удараш по плочицама" },
+  { word: "Y", hint: "Ипсилон као Јогурт", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Једеш за доручак" },
+  { word: "Z", hint: "З као Зебра", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "Пругасти коњ" },
+  { word: "Å", hint: "О као Осао (магарац)", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "А са прстеном" },
+  { word: "Ä", hint: "Е као Епле (јабука)", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "А са две тачке" },
+  { word: "Ö", hint: "Е као Острво", category: "🔤 Teckenspråk Alfabet", difficulty: "easy", vagueHint: "О са две тачке" },
 ];
 
 export const getRandomSerbianWord = (difficulty: Difficulty, categoryFilter?: string): WordData => {
