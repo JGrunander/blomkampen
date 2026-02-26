@@ -34,8 +34,8 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
   // Filter by difficulty
   let filtered = allWords.filter(w => w.difficulty === difficulty);
   
-  // Apply category or word class filter
-  if (filter && filter.type !== "all") {
+  // Apply filter (including "all" which excludes special categories)
+  if (filter) {
     const fFiltered = filtered.filter(w => matchesFilter(w.category, filter));
     if (fFiltered.length > 0) filtered = fFiltered;
   }
