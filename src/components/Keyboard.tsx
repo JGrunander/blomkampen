@@ -292,12 +292,12 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           {onBackToModePicker && (
             <motion.button
               onClick={onBackToModePicker}
-              className="p-1.5 sm:p-2 rounded-full bg-white/80 hover:bg-white text-muted-foreground border-2 border-primary/30 hover:border-primary shadow-md transition-all"
+              className="p-1.5 sm:p-2 rounded-full bg-white/80 hover:bg-white text-primary border-2 border-primary/30 hover:border-primary shadow-md transition-all"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
               title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
             >
-              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />
             </motion.button>
           )}
           <motion.button
