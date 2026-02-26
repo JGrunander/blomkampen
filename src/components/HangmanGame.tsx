@@ -342,6 +342,16 @@ const HangmanGame = () => {
     setCurrentWord(getWord(newLanguage, difficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    // Show size adjustment button on language change
+    setSizeButtonVisible(true);
+    setBlinkLayoutToggle(false);
+    setSizeMenuOpen(false);
+    if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+    sizeMenuTimeoutRef.current = setTimeout(() => {
+      setSizeButtonVisible(false);
+      setSizeMenuOpen(false);
+      startBlinkToggle();
+    }, 30000);
   }, [difficulty, wordFilter]);
 
   // Handle word filter change
