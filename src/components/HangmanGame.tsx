@@ -371,13 +371,11 @@ const HangmanGame = () => {
   
   const handleKeyboardLetterSizeChange = (size: number) => {
     setKeyboardLetterSize(Math.max(1, Math.min(5, size)) as 1 | 2 | 3 | 4 | 5);
-    resetSizeMenuTimeout();
   };
   
   const handleKeyboardRowCountChange = (count: number) => {
     setKeyboardRowCount(Math.max(3, Math.min(6, count)) as 3 | 4 | 5 | 6);
     setUserSetRowCount(true);
-    resetSizeMenuTimeout();
   };
 
   // Refs for current values to use in global wheel handler
@@ -641,7 +639,7 @@ const HangmanGame = () => {
                             max={150}
                             step={1}
                             value={viewScale}
-                            onChange={(e) => { setViewScale(Number(e.target.value)); resetSizeMenuTimeout(); }}
+                            onChange={(e) => { setViewScale(Number(e.target.value)); }}
                             className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
                           />
                           <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
