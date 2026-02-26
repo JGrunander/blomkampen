@@ -190,7 +190,11 @@ const HangmanGame = () => {
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
   const gameWon = currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
   const isSignAlphabet = currentWord.category.includes("Teckenspråk Alfabet");
-  const gameLost = !toddlerMode && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
+  // Per-word detection: is this specific word from a special (toddler) category?
+  const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
+  const isCurrentWordSpecial = specialCategoryNames.some(key => currentWord.category.includes(key));
+  // Special words never lose; standard words use maxWrongGuesses
+  const gameLost = !isCurrentWordSpecial && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
   const gameOver = gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     if (gameOver || guessedLetters.has(letter)) return;
@@ -820,37 +824,8 @@ const HangmanGame = () => {
         <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
-            {toddlerMode && toddlerInputMode === "drag" ? (
-              <ToddlerDragDrop
-                word={currentWord.word}
-                guessedLetters={guessedLetters}
-                onGuess={handleGuess}
-                language={language}
-                gameOver={gameOver}
-                letterSize={keyboardLetterSize}
-                rowCount={keyboardRowCount}
-                onRowCountChange={setKeyboardRowCount}
-                userSetRowCount={userSetRowCount}
-                onBackToModePicker={() => setToddlerInputMode(null)}
-              />
-            ) : toddlerMode && toddlerInputMode === "keyboard" ? (
-              <>
-                <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
-                <Keyboard 
-                  guessedLetters={guessedLetters} 
-                  correctLetters={correctLetters} 
-                  onGuess={handleGuess} 
-                  disabled={gameOver} 
-                  language={language}
-                  letterSize={keyboardLetterSize}
-                  rowCount={keyboardRowCount}
-                  onRowCountChange={setKeyboardRowCount}
-                  userSetRowCount={userSetRowCount}
-                  blinkToggle={blinkLayoutToggle}
-                  onBackToModePicker={() => setToddlerInputMode(null)}
-                />
-              </>
-            ) : toddlerMode && !toddlerInputMode ? (
+            {toddlerMode && !toddlerInputMode ? (
+              /* Mode picker - shown when toddler mode is on but no input mode selected */
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
                   {language === "sv" ? "Välj ett läge:" : language === "en" ? "Choose a mode:" : "Изабери режим:"}
@@ -876,15 +851,48 @@ const HangmanGame = () => {
                   </button>
                 </div>
               </div>
-            ) : (
+            ) : toddlerMode && isCurrentWordSpecial && toddlerInputMode === "drag" ? (
+              /* Special category word in drag mode - no fail, with back button */
+              <ToddlerDragDrop
+                word={currentWord.word}
+                guessedLetters={guessedLetters}
+                onGuess={handleGuess}
+                language={language}
+                gameOver={gameOver}
+                letterSize={keyboardLetterSize}
+                rowCount={keyboardRowCount}
+                onRowCountChange={setKeyboardRowCount}
+                userSetRowCount={userSetRowCount}
+                onBackToModePicker={() => setToddlerInputMode(null)}
+              />
+            ) : toddlerMode && isCurrentWordSpecial && toddlerInputMode === "keyboard" ? (
+              /* Special category word in keyboard mode - no fail, with back button */
               <>
-                {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active (ToddlerDragDrop has its own slots) */}
+                <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                <Keyboard 
+                  guessedLetters={guessedLetters} 
+                  correctLetters={correctLetters} 
+                  onGuess={handleGuess} 
+                  disabled={gameOver} 
+                  language={language}
+                  letterSize={keyboardLetterSize}
+                  rowCount={keyboardRowCount}
+                  onRowCountChange={setKeyboardRowCount}
+                  userSetRowCount={userSetRowCount}
+                  blinkToggle={blinkLayoutToggle}
+                  onBackToModePicker={() => setToddlerInputMode(null)}
+                />
+              </>
+            ) : (
+              /* Standard mode - normal keyboard with wrong guesses counter, no back button */
+              <>
+                {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active */}
                 {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
                 <div className="flex items-center gap-2 sm:gap-4">
                   <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
-                  {/* Wrong guesses counter - hidden for Teckenspråk Alfabet */}
-                  {!isSignAlphabet && (
+                  {/* Wrong guesses counter - hidden for special categories */}
+                  {!isCurrentWordSpecial && !isSignAlphabet && (
                   <motion.div 
                     className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
                     initial={{ opacity: 0 }}
