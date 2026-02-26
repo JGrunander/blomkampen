@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from "react";
-import { Maximize2, Minimize2, ZoomIn, Rows3, Type } from "lucide-react";
+import { Maximize2, Minimize2, ZoomIn, Rows3, Type, ArrowLeft } from "lucide-react";
 import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
@@ -829,12 +829,16 @@ const HangmanGame = () => {
               />
             ) : toddlerMode && toddlerInputMode === "keyboard" ? (
               <>
-                <button
-                  onClick={() => setToddlerInputMode(null)}
-                  className="self-center mb-1 px-3 py-1 rounded-full text-xs font-bold bg-muted/80 hover:bg-muted text-muted-foreground border border-border/50 transition-colors"
-                >
-                  ← {language === "sv" ? "Byt läge" : language === "en" ? "Change mode" : "Промени"}
-                </button>
+                <div className="flex items-center justify-center gap-2 mb-1">
+                  <button
+                    onClick={() => setToddlerInputMode(null)}
+                    className="p-1.5 rounded-full bg-muted/80 hover:bg-muted text-muted-foreground border border-border/50 transition-colors"
+                    title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-sm font-bold text-muted-foreground">⌨️ {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}</span>
+                </div>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard 
                   guessedLetters={guessedLetters} 
