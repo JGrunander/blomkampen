@@ -299,9 +299,17 @@ export function getWordClassDescription(wordClass: WordClass, language: "sv" | "
   return wordClassDescriptions[wordClass][language].description;
 }
 
+// Category keys excluded from "Alla" filter (too easy for ages 6-12)
+const excludedFromAll = new Set(
+  specialSectionCategories.flatMap(s => s.children.map(c => c.key))
+);
+
 /** Check if a category string matches a filter */
 export function matchesFilter(category: string, filter: WordFilter): boolean {
-  if (filter.type === "all") return true;
+  if (filter.type === "all") {
+    const name = extractCategoryName(category);
+    return !excludedFromAll.has(name);
+  }
   
   if (filter.type === "multi") {
     return filter.selections.some(sub => matchesFilter(category, sub));
