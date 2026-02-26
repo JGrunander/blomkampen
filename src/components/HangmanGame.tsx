@@ -815,8 +815,8 @@ const HangmanGame = () => {
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
-            <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
-            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver} />
+            <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
+            <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <div className="relative flex-shrink-0 pointer-events-auto">
               <motion.div
                 className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
@@ -999,7 +999,7 @@ const HangmanGame = () => {
                     rowCount={keyboardRowCount}
                     onRowCountChange={setKeyboardRowCount}
                     userSetRowCount={userSetRowCount}
-                    showSignToggle={currentWord.category.includes("Teckenspråk Alfabet")}
+                    showSignToggle={isCurrentWordSpecial && currentWord.category.includes("Teckenspråk Alfabet")}
                     onSignToggle={() => setSignAlphabetDragMode(true)}
                     blinkToggle={blinkLayoutToggle}
                   />
