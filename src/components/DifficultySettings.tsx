@@ -165,55 +165,6 @@ const DifficultySettings = ({
             {t.title}
           </h3>
 
-          {/* Toddler Mode Button */}
-          <button
-            onClick={() => onToddlerModeChange(!toddlerMode)}
-            className={`w-full rounded-xl px-3 py-2 text-left transition-all -mt-1 ${
-              toddlerMode 
-                ? "bg-gradient-to-r from-pink-400 to-pink-300 text-white shadow-md shadow-pink-200/50" 
-                : "bg-pink-50 border-2 border-pink-200 hover:border-pink-300 hover:bg-pink-100/60"
-            }`}
-          >
-            <div className="flex items-center gap-1.5">
-              <span className="text-base">👶</span>
-              <span className="font-bold text-sm">{t.toddlerMode.replace("👶 ", "")}</span>
-            </div>
-            <p className={`text-xs mt-0.5 ${toddlerMode ? "text-white/80" : "text-pink-400"}`}>
-              {t.toddlerDesc}
-            </p>
-          </button>
-
-          {/* Toddler Input Mode selector - only shown when toddler mode is active */}
-          {toddlerMode && (
-            <div className="flex gap-2 -mt-1">
-              <button
-                onClick={() => handleToddlerInputModeSelect("keyboard")}
-                className={`flex-1 rounded-xl px-2 py-2 text-center transition-all text-sm font-bold ${
-                  toddlerInputMode === "keyboard"
-                    ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
-                    : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
-                }`}
-              >
-                <span className="text-base">⌨️</span>
-                <p className="text-xs mt-0.5">
-                  {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}
-                </p>
-              </button>
-              <button
-                onClick={() => handleToddlerInputModeSelect("drag")}
-                className={`flex-1 rounded-xl px-2 py-2 text-center transition-all text-sm font-bold ${
-                  toddlerInputMode === "drag"
-                    ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
-                    : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
-                }`}
-              >
-                <span className="text-base">✋</span>
-                <p className="text-xs mt-0.5">
-                  {language === "sv" ? "Dra & Släpp" : language === "en" ? "Drag & Drop" : "Превуци"}
-                </p>
-              </button>
-            </div>
-          )}
 
           <p className="text-sm text-muted-foreground -mt-2">
             {t.chooseWrong}
