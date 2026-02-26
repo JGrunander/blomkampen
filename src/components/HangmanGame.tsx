@@ -551,7 +551,7 @@ const HangmanGame = () => {
           </h1>
           
           {/* Size control under title */}
-          <div className="flex items-center justify-center gap-1.5 -mt-4 sm:-mt-5 mb-1 scale-90 sm:scale-95 min-h-[32px] sm:min-h-[36px]">
+          <div className="flex items-center justify-center gap-1.5 -mt-4 sm:-mt-5 scale-90 sm:scale-95">
             <AnimatePresence>
               {sizeButtonVisible && !sizeMenuOpen && (
                 <motion.button
@@ -688,7 +688,7 @@ const HangmanGame = () => {
         </motion.div>
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div className="relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+        <motion.div className="relative z-50 pointer-events-auto -mt-1 sm:mt-0 mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
           opacity: 0
         }} animate={{
           opacity: 1
