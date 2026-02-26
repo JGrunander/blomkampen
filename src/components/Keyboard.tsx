@@ -1,4 +1,5 @@
 import { useState, useLayoutEffect, useRef } from "react";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
@@ -20,9 +21,10 @@ interface KeyboardProps {
   showSignToggle?: boolean;
   onSignToggle?: () => void;
   blinkToggle?: boolean;
+  onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle }: KeyboardProps) => {
+const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const keyboardRef = useRef<HTMLDivElement>(null);
 
@@ -286,7 +288,18 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
         transition={{ duration: 0.4 }}>
 
         {/* Layout toggle + Sign toggle */}
-        <div className="flex items-center justify-center gap-0 mb-0.5 sm:mb-2">
+        <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+          {onBackToModePicker && (
+            <motion.button
+              onClick={onBackToModePicker}
+              className="p-1.5 sm:p-2 rounded-full bg-white/80 hover:bg-white text-muted-foreground border-2 border-primary/30 hover:border-primary shadow-md transition-all"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
+            >
+              <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            </motion.button>
+          )}
           <motion.button
             onClick={toggleLayout}
             className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle ? "animate-[pulse_1s_ease-in-out_infinite]" : ""}`}

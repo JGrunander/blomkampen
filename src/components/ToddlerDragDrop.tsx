@@ -1,4 +1,5 @@
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
+import { ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
@@ -17,6 +18,7 @@ interface ToddlerDragDropProps {
   userSetRowCount: boolean;
   showSignToggle?: boolean;
   onSignToggle?: () => void;
+  onBackToModePicker?: () => void;
 }
 
 interface DragState {
@@ -50,7 +52,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [filledSlots, setFilledSlots] = useState<Set<number>>(new Set());
@@ -267,7 +269,18 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
             transition={{ duration: 0.4 }}
           >
             {/* Layout toggle + Sign toggle */}
-            <div className="flex items-center justify-center gap-0 mb-0.5 sm:mb-2">
+            <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+              {onBackToModePicker && (
+                <motion.button
+                  onClick={onBackToModePicker}
+                  className="p-1.5 sm:p-2 rounded-full bg-white/80 hover:bg-white text-muted-foreground border-2 border-primary/30 hover:border-primary shadow-md transition-all"
+                  whileHover={{ scale: 1.1 }}
+                  whileTap={{ scale: 0.9 }}
+                  title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </motion.button>
+              )}
               <motion.button
                 onClick={toggleLayout}
                 className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
