@@ -19,9 +19,10 @@ interface KeyboardProps {
   userSetRowCount: boolean;
   showSignToggle?: boolean;
   onSignToggle?: () => void;
+  blinkToggle?: boolean;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle }: KeyboardProps) => {
+const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const keyboardRef = useRef<HTMLDivElement>(null);
 
@@ -288,7 +289,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
         <div className="flex items-center justify-center gap-0 mb-0.5 sm:mb-2">
           <motion.button
             onClick={toggleLayout}
-            className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+            className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle ? "animate-[pulse_1s_ease-in-out_infinite]" : ""}`}
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}>
 
