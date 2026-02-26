@@ -289,17 +289,6 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
         {/* Layout toggle + Sign toggle */}
         <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
-          {onBackToModePicker && (
-            <motion.button
-              onClick={onBackToModePicker}
-              className="p-1.5 sm:p-2 rounded-full bg-white/80 hover:bg-white text-primary border-2 border-primary/30 hover:border-primary shadow-md transition-all"
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
-            >
-              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />
-            </motion.button>
-          )}
           <motion.button
             onClick={toggleLayout}
             className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle ? "animate-[pulse_1s_ease-in-out_infinite]" : ""}`}
@@ -308,6 +297,17 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
             {getToggleText()}
           </motion.button>
+          {onBackToModePicker && (
+            <motion.button
+              onClick={onBackToModePicker}
+              className="p-2 sm:p-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg hover:shadow-xl transition-all"
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.9 }}
+              title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
+            >
+              <ArrowLeft className="w-5 h-5 sm:w-6 sm:h-6" strokeWidth={3} />
+            </motion.button>
+          )}
           {showSignToggle && onSignToggle &&
             <motion.button
               onClick={onSignToggle}
