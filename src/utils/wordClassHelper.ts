@@ -183,11 +183,11 @@ export const thematicCategories: CategoryOption[] = [
   { key: "ClosedCompounds", emoji: "🔗", sv: "Closed compounds", en: "Closed compounds", sr: "Затворене сложенице" },
 ];
 
-export const parentCategories: ParentCategoryOption[] = [
+export const specialSectionCategories: ParentCategoryOption[] = [
   {
     key: "PassarAlder1-3",
     emoji: "👶",
-    sv: "Passar Ålder 1-3",
+    sv: "Barn 1-3 år",
     en: "Ages 1-3",
     sr: "Узраст 1-3",
     children: [
@@ -205,6 +205,9 @@ export const parentCategories: ParentCategoryOption[] = [
       { key: "Teckenspråk Alfabet", parentKey: "TemaSkola", emoji: "🔤", sv: "Alfabet", en: "Alphabet", sr: "Алфабет" },
     ],
   },
+];
+
+export const parentCategories: ParentCategoryOption[] = [
   {
     key: "Böcker",
     emoji: "📚",
@@ -310,7 +313,8 @@ export function matchesFilter(category: string, filter: WordFilter): boolean {
     // Direct match
     if (name === filter.categoryKey) return true;
     // Parent category match: check if name is a child of the selected parent
-    const parent = parentCategories.find(p => p.key === filter.categoryKey);
+    const parent = parentCategories.find(p => p.key === filter.categoryKey)
+      || specialSectionCategories.find(p => p.key === filter.categoryKey);
     if (parent) {
       return parent.children.some(c => c.key === name);
     }
@@ -338,10 +342,12 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
   const cat = thematicCategories.find(c => c.key === filter.categoryKey);
   if (cat) return `${cat.emoji} ${cat[language]}`;
   // Check if it's a parent category key (e.g. "Länder")
-  const parentCat = parentCategories.find(p => p.key === filter.categoryKey);
+  const parentCat = parentCategories.find(p => p.key === filter.categoryKey)
+    || specialSectionCategories.find(p => p.key === filter.categoryKey);
   if (parentCat) return `${parentCat.emoji} ${parentCat[language]}`;
-  // Search in parent category children
-  for (const parent of parentCategories) {
+  // Search in parent category children and special sections
+  const allParents = [...parentCategories, ...specialSectionCategories];
+  for (const parent of allParents) {
     const sub = parent.children.find(c => c.key === filter.categoryKey);
     if (sub) return `${sub.emoji} ${sub[language]}`;
   }
@@ -357,7 +363,8 @@ export function getMultiFilterDetails(filter: WordFilter, language: "sv" | "en" 
     }
     const cat = thematicCategories.find(c => c.key === sub.categoryKey);
     if (cat) return `${cat.emoji} ${cat[language]}`;
-    for (const parent of parentCategories) {
+    const allParents = [...parentCategories, ...specialSectionCategories];
+    for (const parent of allParents) {
       const s = parent.children.find(c => c.key === sub.categoryKey);
       if (s) return `${s.emoji} ${s[language]}`;
     }
