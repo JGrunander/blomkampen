@@ -336,13 +336,15 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, difficulty, undefined, newFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-    // Auto-enable toddler mode when Babblarna is selected
-    const isBabblarnaFilter = newFilter.type === "category" && newFilter.categoryKey === "Babblarna";
-    if (isBabblarnaFilter) {
+    // Auto-enable toddler mode when Babblarna or Teckenspråk is selected
+    const specialKeys = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
+    const isSpecialFilter = newFilter.type === "category" && specialKeys.includes(newFilter.categoryKey);
+    const wasSpecialFilter = wordFilter.type === "category" && specialKeys.includes(wordFilter.categoryKey);
+    if (isSpecialFilter) {
       setToddlerMode(true);
       if (!toddlerInputMode) setToddlerInputMode(null); // Show mode picker
-    } else if (toddlerMode && wordFilter.type === "category" && wordFilter.categoryKey === "Babblarna") {
-      // Leaving Babblarna, disable toddler mode
+    } else if (toddlerMode && wasSpecialFilter) {
+      // Leaving special category, disable toddler mode
       setToddlerMode(false);
       setToddlerInputMode(null);
     }
@@ -827,6 +829,12 @@ const HangmanGame = () => {
               />
             ) : toddlerMode && toddlerInputMode === "keyboard" ? (
               <>
+                <button
+                  onClick={() => setToddlerInputMode(null)}
+                  className="self-center mb-1 px-3 py-1 rounded-full text-xs font-bold bg-muted/80 hover:bg-muted text-muted-foreground border border-border/50 transition-colors"
+                >
+                  ← {language === "sv" ? "Byt läge" : language === "en" ? "Change mode" : "Промени"}
+                </button>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard 
                   guessedLetters={guessedLetters} 
