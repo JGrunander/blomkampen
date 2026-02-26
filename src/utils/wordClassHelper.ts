@@ -177,7 +177,6 @@ export const thematicCategories: CategoryOption[] = [
   { key: "Skola", emoji: "🏫", sv: "Skola", en: "School", sr: "Школа" },
   { key: "Sport", emoji: "🏅", sv: "Sport", en: "Sports", sr: "Спорт" },
   { key: "Yrken", emoji: "💼", sv: "Yrken", en: "Jobs", sr: "Занимања" },
-  { key: "Särskrivningar", emoji: "✏️", sv: "Särskrivningar", en: "Compound words", sr: "Сложенице" },
   { key: "OpenCompounds", emoji: "📖", sv: "Open compounds", en: "Open compounds", sr: "Отворене сложенице" },
   { key: "HyphenatedCompounds", emoji: "➖", sv: "Hyphenated compounds", en: "Hyphenated compounds", sr: "Сложенице са цртицом" },
   { key: "ClosedCompounds", emoji: "🔗", sv: "Closed compounds", en: "Closed compounds", sr: "Затворене сложенице" },
