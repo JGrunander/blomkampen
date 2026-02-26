@@ -185,6 +185,27 @@ export const thematicCategories: CategoryOption[] = [
 
 export const parentCategories: ParentCategoryOption[] = [
   {
+    key: "PassarAlder1-3",
+    emoji: "👶",
+    sv: "Passar Ålder 1-3",
+    en: "Ages 1-3",
+    sr: "Узраст 1-3",
+    children: [
+      { key: "Babblarna", parentKey: "PassarAlder1-3", emoji: "🟡", sv: "Babblarna", en: "Babblarna", sr: "Бабларна" },
+    ],
+  },
+  {
+    key: "TemaSkola",
+    emoji: "🏫",
+    sv: "Tema Skola",
+    en: "School Theme",
+    sr: "Тема Школа",
+    children: [
+      { key: "Teckenspråk Vanliga", parentKey: "TemaSkola", emoji: "🤟", sv: "Vanliga tecken", en: "Common signs", sr: "Уобичајени знакови" },
+      { key: "Teckenspråk Alfabet", parentKey: "TemaSkola", emoji: "🔤", sv: "Alfabet", en: "Alphabet", sr: "Алфабет" },
+    ],
+  },
+  {
     key: "Böcker",
     emoji: "📚",
     sv: "Böcker",
@@ -210,20 +231,7 @@ export const parentCategories: ParentCategoryOption[] = [
     sv: "TV-serier",
     en: "TV shows",
     sr: "ТВ серије",
-    children: [
-      { key: "Babblarna", parentKey: "TV-serier", emoji: "🟡", sv: "Babblarna", en: "Babblarna", sr: "Бабларна" },
-    ],
-  },
-  {
-    key: "Teckenspråk",
-    emoji: "🤟",
-    sv: "Teckenspråk",
-    en: "Sign Language",
-    sr: "Знаковни језик",
-    children: [
-      { key: "Teckenspråk Vanliga", parentKey: "Teckenspråk", emoji: "🤟", sv: "Vanliga tecken", en: "Common signs", sr: "Уобичајени знакови" },
-      { key: "Teckenspråk Alfabet", parentKey: "Teckenspråk", emoji: "🔤", sv: "Alfabet", en: "Alphabet", sr: "Алфабет" },
-    ],
+    children: [],
   },
   {
     key: "Låttexter",
