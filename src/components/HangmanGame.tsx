@@ -837,7 +837,7 @@ const HangmanGame = () => {
                       : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
                     }
                   >
-                    <span className="text-[10px] sm:text-xs font-bold leading-tight">{
+                    <span className="text-xs sm:text-sm font-extrabold leading-tight">{
                       showFlag
                         ? (language === "sv" ? "Dölj flagga" : language === "en" ? "Hide flag" : "Сакриј заставу")
                         : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
