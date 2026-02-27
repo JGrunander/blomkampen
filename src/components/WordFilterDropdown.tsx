@@ -297,6 +297,32 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
                         <span>{getAllLabel()}</span>
                       </Button>
                     )}
+                    {multiMode && parent.children.length > 1 && (() => {
+                      const allSelected = parent.children.every(sub => isMultiSelected({ kind: "category", key: sub.key }));
+                      const selectAllLabel = language === "sv" ? "Välj alla" : language === "en" ? "Select all" : "Изабери све";
+                      return (
+                        <Button
+                          size="sm"
+                          variant={allSelected ? "default" : "outline"}
+                          onClick={() => {
+                            if (allSelected) {
+                              setMultiSelections(prev => prev.filter(s => !parent.children.some(sub => s.kind === "category" && s.key === sub.key)));
+                            } else {
+                              setMultiSelections(prev => {
+                                const newItems = parent.children
+                                  .filter(sub => !prev.some(s => s.kind === "category" && s.key === sub.key))
+                                  .map(sub => ({ kind: "category" as const, key: sub.key }));
+                                return [...prev, ...newItems];
+                              });
+                            }
+                          }}
+                          className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+                        >
+                          <span>☑️</span>
+                          <span>{selectAllLabel}</span>
+                        </Button>
+                      );
+                    })()}
                     {parent.children.map((sub) => {
                       const filter: WordFilter = { type: "category", categoryKey: sub.key };
                       const item: SelectionItem = { kind: "category", key: sub.key };
