@@ -824,7 +824,7 @@ const HangmanGame = () => {
             {isCountryCategory(currentWord.category) && (() => {
               const countryCode = getCountryCode(currentWord.word);
               return countryCode ? (
-                <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-1.5 mt-4">
+                <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4">
                   <button
                     onClick={() => setShowFlag(prev => !prev)}
                     className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
@@ -848,7 +848,7 @@ const HangmanGame = () => {
                       initial={{ opacity: 0, scale: 0.5 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.5 }}
-                      className="relative cursor-pointer group mt-2 ml-3"
+                      className="relative cursor-pointer group"
                       onClick={() => setShowFlagEnlarged(true)}
                     >
                       <ReactCountryFlag
