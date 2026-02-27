@@ -827,7 +827,7 @@ const HangmanGame = () => {
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-1.5 mt-4">
                   <button
                     onClick={() => setShowFlag(prev => !prev)}
-                    className={`flex items-center justify-center rounded-xl border-2 px-4 py-2 transition-all ${
+                    className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
                       showFlag
                         ? 'border-amber-400 bg-amber-50 text-amber-700'
                         : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
@@ -837,7 +837,7 @@ const HangmanGame = () => {
                       : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
                     }
                   >
-                    <span className="text-sm sm:text-base font-extrabold leading-tight">{
+                    <span className="text-xs sm:text-sm font-extrabold leading-tight">{
                       showFlag
                         ? (language === "sv" ? "Dölj flagga" : language === "en" ? "Hide flag" : "Сакриј заставу")
                         : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
@@ -854,7 +854,7 @@ const HangmanGame = () => {
                       <ReactCountryFlag
                         countryCode={countryCode}
                         svg
-                        style={{ width: '4.5em', height: '4.5em', borderRadius: '10px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
+                        style={{ width: '5.5em', height: '5.5em', borderRadius: '10px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
                       />
                       <div className="absolute bottom-0.5 right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
                         <ZoomIn className="w-3 h-3 text-foreground/70" />
