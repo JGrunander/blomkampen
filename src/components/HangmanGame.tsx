@@ -227,14 +227,7 @@ const HangmanGame = () => {
     setHintOfferShown(false);
     setShowHintOffer(false);
 
-    // In mixed filters, reset input mode picker when a special word comes up
-    if (toddlerMode && wordFilter.type === "multi") {
-      const nextIsSpecial = specialCategoryNames.some(key => nextWord.category.includes(key));
-      if (nextIsSpecial) {
-        // Always re-ask for special words in mixed mode
-        setToddlerInputMode(null);
-      }
-    }
+    // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
   }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, toddlerMode, currentWord.word]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
