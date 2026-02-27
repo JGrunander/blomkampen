@@ -825,15 +825,21 @@ const HangmanGame = () => {
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-1">
                   <button
                     onClick={() => setShowFlag(prev => !prev)}
-                    className={`flex flex-col items-center justify-center rounded-xl border-2 px-2 py-1.5 transition-all ${
+                    className={`flex items-center justify-center rounded-xl border-2 px-3 py-1.5 transition-all ${
                       showFlag
                         ? 'border-amber-400 bg-amber-50 text-amber-700'
                         : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
                     }`}
-                    title={language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу"}
+                    title={showFlag
+                      ? (language === "sv" ? "Dölj flagga" : language === "en" ? "Hide flag" : "Сакриј заставу")
+                      : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
+                    }
                   >
-                    <Plus className="w-4 h-4" />
-                    <span className="text-[10px] sm:text-xs font-bold leading-tight">{language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Застава"}</span>
+                    <span className="text-[10px] sm:text-xs font-bold leading-tight">{
+                      showFlag
+                        ? (language === "sv" ? "Dölj flagga" : language === "en" ? "Hide flag" : "Сакриј заставу")
+                        : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
+                    }</span>
                   </button>
                   {showFlag && (
                     <motion.div
