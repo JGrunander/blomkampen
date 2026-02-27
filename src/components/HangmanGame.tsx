@@ -599,6 +599,7 @@ const HangmanGame = () => {
                     textShadow: '0 1px 3px rgba(0,0,0,0.4)',
                     pointerEvents: 'none',
                     lineHeight: 1,
+                    animation: 'blink-once-per-minute 60s infinite',
                   }}
                 >
                   +
