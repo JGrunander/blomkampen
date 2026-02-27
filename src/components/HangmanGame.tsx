@@ -750,18 +750,6 @@ const HangmanGame = () => {
           delay: 0.2
         }}>
           <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
-          <button
-            onClick={() => setShowFlag(prev => !prev)}
-            className={`flex items-center gap-1 rounded-full border-2 px-2.5 py-1 sm:px-3 sm:py-1.5 text-xs sm:text-sm font-bold transition-all ${
-              showFlag
-                ? 'border-amber-400 bg-amber-50 text-amber-700'
-                : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
-            }`}
-            title={language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу"}
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>{language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Застава"}</span>
-          </button>
           <WordFilterDropdown
             language={language}
             wordFilter={wordFilter}
@@ -827,20 +815,34 @@ const HangmanGame = () => {
           <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
-            {showFlag && (
-              <motion.div
-                className="pointer-events-auto flex-shrink-0"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.5 }}
+            {/* Flag toggle + flag display to the left of flower */}
+            <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-1">
+              <button
+                onClick={() => setShowFlag(prev => !prev)}
+                className={`flex flex-col items-center justify-center rounded-xl border-2 px-2 py-1.5 transition-all ${
+                  showFlag
+                    ? 'border-amber-400 bg-amber-50 text-amber-700'
+                    : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
+                }`}
+                title={language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу"}
               >
-                <ReactCountryFlag
-                  countryCode={language === "sv" ? "SE" : language === "en" ? "GB" : "RS"}
-                  svg
-                  style={{ width: '4em', height: '4em', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
-                />
-              </motion.div>
-            )}
+                <Plus className="w-4 h-4" />
+                <span className="text-[10px] sm:text-xs font-bold leading-tight">{language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Застава"}</span>
+              </button>
+              {showFlag && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.5 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.5 }}
+                >
+                  <ReactCountryFlag
+                    countryCode={language === "sv" ? "SE" : language === "en" ? "GB" : "RS"}
+                    svg
+                    style={{ width: '3.5em', height: '3.5em', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
+                  />
+                </motion.div>
+              )}
+            </div>
             <div className="relative flex-shrink-0 pointer-events-auto">
               <motion.div
                 className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
