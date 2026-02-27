@@ -869,7 +869,7 @@ const HangmanGame = () => {
                       initial={{ opacity: 0, scale: 0.5 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.5 }}
-                      className="relative cursor-pointer group mt-[1mm] ml-[2mm]"
+                      className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
                       onClick={() => setShowFlagEnlarged(true)}
                     >
                       <ReactCountryFlag
