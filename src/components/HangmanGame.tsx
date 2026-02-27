@@ -61,7 +61,9 @@ const getValidLetters = (language: Language): string => {
 const HangmanGame = () => {
   const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
-  const [currentWord, setCurrentWord] = useState<WordData>(() => getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY));
+  const [currentWord, setCurrentWord] = useState<WordData>(() =>
+    getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY, undefined, { type: "all" })
+  );
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
   const { playCorrectSound, playWrongSound } = useLetterSounds();
