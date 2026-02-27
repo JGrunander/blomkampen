@@ -408,42 +408,6 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
             })}
           </div>
 
-          {/* Input mode toggle for Babblarna/Teckenspråk */}
-          {showInputToggle && (
-            <div className={`border-t border-border/40 pt-3 mt-2 ${blinkToggle ? "animate-[pulse_1s_ease-in-out_infinite]" : ""}`}>
-              <p className="text-xs sm:text-sm font-bold text-foreground px-1 pb-2 uppercase tracking-wider">
-                {language === "sv" ? "🎮 Välj inmatningsläge" : language === "en" ? "🎮 Choose input mode" : "🎮 Изабери начин уноса"}
-              </p>
-              <div className="flex gap-2">
-                <button
-                  onClick={() => { onToddlerInputModeChange!("keyboard"); setOpen(false); }}
-                  className={`flex-1 rounded-xl px-3 py-2.5 text-center transition-all text-sm font-bold ${
-                    toddlerInputMode === "keyboard"
-                      ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
-                      : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
-                  }`}
-                >
-                  <span className="text-lg">⌨️</span>
-                  <p className="text-xs mt-0.5">
-                    {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}
-                  </p>
-                </button>
-                <button
-                  onClick={() => { onToddlerInputModeChange!("drag"); setOpen(false); }}
-                  className={`flex-1 rounded-xl px-3 py-2.5 text-center transition-all text-sm font-bold ${
-                    toddlerInputMode === "drag"
-                      ? "bg-gradient-to-r from-purple-400 to-purple-300 text-white shadow-md shadow-purple-200/50"
-                      : "bg-purple-50 border-2 border-purple-200 hover:border-purple-300 hover:bg-purple-100/60 text-purple-600"
-                  }`}
-                >
-                  <span className="text-lg">✋</span>
-                  <p className="text-xs mt-0.5">
-                    {language === "sv" ? "Dra & Släpp" : language === "en" ? "Drag & Drop" : "Превуци"}
-                  </p>
-                </button>
-              </div>
-            </div>
-          )}
 
         </div>
       </PopoverContent>
