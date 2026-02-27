@@ -622,8 +622,8 @@ const HangmanGame = () => {
                     setBlinkLayoutToggle(false);
                     resetSizeMenuTimeout();
                   }}
-                  className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
-                  style={{ background: 'linear-gradient(135deg, #d3d3d3, #b0b0b0)' }}
+                  className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-foreground shadow-md transition-all tracking-wide"
+                  style={{ background: 'linear-gradient(135deg, #e8e8e8, #d3d3d3)' }}
                 >
                   {language === "sv" ? <><span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(TRYCK)</span> ÄNDRA STORLEK PÅ SPELET <span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(TRYCK)</span></> : language === "en" ? <><span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(PRESS)</span> CHANGE GAME SIZE <span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(PRESS)</span></> : <><span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(ПРИТИСНИ)</span> ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ <span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(ПРИТИСНИ)</span></>}
                 </motion.button>
