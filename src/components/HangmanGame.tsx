@@ -825,7 +825,7 @@ const HangmanGame = () => {
               const countryCode = getCountryCode(currentWord.word);
               return countryCode ? (
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4">
-                  <button
+                  <button style={{ marginTop: '3mm' }}
                     onClick={() => setShowFlag(prev => !prev)}
                     className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
                       showFlag
