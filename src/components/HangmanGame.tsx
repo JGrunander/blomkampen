@@ -877,7 +877,7 @@ const HangmanGame = () => {
                         svg
                         style={{ width: '7em', height: '7em', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
                       />
-                      <div className="absolute bottom-2 right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+                      <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
                         <ZoomIn className="w-3 h-3 text-foreground/70" />
                       </div>
                     </motion.div>
