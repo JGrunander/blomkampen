@@ -231,6 +231,8 @@ const HangmanGame = () => {
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
+    setShowFlag(false);
+    setShowFlagEnlarged(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
   }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, toddlerMode, currentWord.word]);
