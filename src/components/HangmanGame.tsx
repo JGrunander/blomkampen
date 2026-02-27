@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
-import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus } from "lucide-react";
+import { createPortal } from "react-dom";
+import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X } from "lucide-react";
 import ReactCountryFlag from "react-country-flag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
@@ -149,6 +150,7 @@ const HangmanGame = () => {
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
   const [showFlag, setShowFlag] = useState(false);
+  const [showFlagEnlarged, setShowFlagEnlarged] = useState(false);
   const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   const startBlinkToggle = () => {
@@ -838,13 +840,39 @@ const HangmanGame = () => {
                       initial={{ opacity: 0, scale: 0.5 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.5 }}
+                      className="relative cursor-pointer group"
+                      onClick={() => setShowFlagEnlarged(true)}
                     >
                       <ReactCountryFlag
                         countryCode={countryCode}
                         svg
                         style={{ width: '3.5em', height: '3.5em', borderRadius: '8px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
                       />
+                      <div className="absolute bottom-0.5 right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+                        <ZoomIn className="w-3 h-3 text-foreground/70" />
+                      </div>
                     </motion.div>
+                  )}
+                  {showFlagEnlarged && createPortal(
+                    <div
+                      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85"
+                      onClick={() => setShowFlagEnlarged(false)}
+                    >
+                      <div className="relative">
+                        <button
+                          onClick={() => setShowFlagEnlarged(false)}
+                          className="absolute -top-3 -right-3 z-10 bg-background rounded-full p-1.5 shadow-lg border border-border hover:bg-accent transition-colors"
+                        >
+                          <X className="w-5 h-5" />
+                        </button>
+                        <ReactCountryFlag
+                          countryCode={countryCode}
+                          svg
+                          style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
+                        />
+                      </div>
+                    </div>,
+                    document.body
                   )}
                 </div>
               ) : null;
