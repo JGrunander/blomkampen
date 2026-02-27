@@ -149,7 +149,7 @@ const HangmanGame = () => {
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
-  const [showFlag, setShowFlag] = useState(false);
+  const [showFlag, setShowFlag] = useState(true);
   const [showFlagEnlarged, setShowFlagEnlarged] = useState(false);
   const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -231,7 +231,7 @@ const HangmanGame = () => {
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
-    setShowFlag(false);
+    setShowFlag(true);
     setShowFlagEnlarged(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
