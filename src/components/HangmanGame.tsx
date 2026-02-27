@@ -831,7 +831,7 @@ const HangmanGame = () => {
                     <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
                   </div>
                   <span className="font-bold text-amber-700 text-xs sm:text-sm">
-                    {language === "sv" ? "Ny bokstav" : language === "en" ? "New letter" : "Ново слово"}
+                    {language === "sv" ? "Ny" : language === "en" ? "New" : "Ново"}
                   </span>
                 </Button>
               </motion.div>
@@ -1075,7 +1075,7 @@ const HangmanGame = () => {
                             <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
                           </div>
                           <span className="font-bold text-amber-700 text-xs sm:text-sm">
-                            {language === "sv" ? "Ny bokstav" : language === "en" ? "New letter" : "Ново слово"}
+                            {language === "sv" ? "Ny" : language === "en" ? "New" : "Ново"}
                           </span>
                         </Button>
                       </motion.div>
