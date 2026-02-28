@@ -830,14 +830,14 @@ const HangmanGame = () => {
             </div>
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="relative z-10 flex items-center justify-center gap-1 sm:gap-2 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
+          <div className="relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag toggle + flag display to the left of flower — only for country categories */}
             {isCountryCategory(currentWord.category) && (() => {
               const countryCode = getCountryCode(currentWord.word);
               return countryCode ? (
-                <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4">
+                <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4 -mr-[3mm]">
                   <button style={{ marginTop: '6mm' }}
                     onClick={() => setShowFlag(prev => !prev)}
                     className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
@@ -920,7 +920,7 @@ const HangmanGame = () => {
             </div>
             {/* Hint offer next to flower - hidden in toddler mode */}
             {!toddlerMode && (
-              <div className="pointer-events-auto flex-shrink-0">
+              <div className="pointer-events-auto flex-shrink-0 -ml-[3mm]">
                 <HintOffer
                   show={showHintOffer}
                   type={hintOfferType}
