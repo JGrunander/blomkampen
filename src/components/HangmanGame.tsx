@@ -806,15 +806,7 @@ const HangmanGame = () => {
                 />
               );
             })()}
-            {/* Hint offer to the right of HintCard - hidden in toddler mode */}
-            {!toddlerMode && (
-              <HintOffer
-                show={showHintOffer}
-                type={hintOfferType}
-                language={language}
-                onAccept={handleHintOfferAccept}
-              />
-            )}
+            
           </div>
           )}
           {/* "Ny bokstav" button for Teckenspråk Alfabet (since HintCard is hidden) */}
@@ -926,6 +918,17 @@ const HangmanGame = () => {
                 />
               </motion.div>
             </div>
+            {/* Hint offer next to flower - hidden in toddler mode */}
+            {!toddlerMode && (
+              <div className="pointer-events-auto flex-shrink-0">
+                <HintOffer
+                  show={showHintOffer}
+                  type={hintOfferType}
+                  language={language}
+                  onAccept={handleHintOfferAccept}
+                />
+              </div>
+            )}
           </div>
         </div>
 
