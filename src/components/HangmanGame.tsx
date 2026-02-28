@@ -830,7 +830,7 @@ const HangmanGame = () => {
             </div>
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="relative z-10 flex items-center justify-center gap-4 sm:gap-6 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
+          <div className="relative z-10 flex items-center justify-center gap-1 sm:gap-2 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag toggle + flag display to the left of flower — only for country categories */}
