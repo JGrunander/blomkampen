@@ -11,17 +11,17 @@ interface HintOfferProps {
 const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
   const getText = () => {
     if (type === "showHint") {
-      if (language === "sv") return { title: "Hjälp?", button: "Visa ledtråd" };
-      if (language === "en") return { title: "Help?", button: "Show hint" };
-      return { title: "Помоћ?", button: "Наговештај" };
+      if (language === "sv") return { title: "Hjälp?", button: "Visa\nledtråd" };
+      if (language === "en") return { title: "Help?", button: "Show\nhint" };
+      return { title: "Помоћ?", button: "Наго-\nвештај" };
     } else if (type === "easyHint") {
-      if (language === "sv") return { title: "Hjälp?", button: "Enklare ledtråd" };
-      if (language === "en") return { title: "Help?", button: "Easier hint" };
-      return { title: "Помоћ?", button: "Лакши наговештај" };
+      if (language === "sv") return { title: "Hjälp?", button: "Enklare\nledtråd" };
+      if (language === "en") return { title: "Help?", button: "Easier\nhint" };
+      return { title: "Помоћ?", button: "Лакши\nнаговештај" };
     } else {
-      if (language === "sv") return { title: "Hjälp?", button: "Visa en bokstav?" };
-      if (language === "en") return { title: "Help?", button: "Reveal a letter?" };
-      return { title: "Помоћ?", button: "Открij слово?" };
+      if (language === "sv") return { title: "Hjälp?", button: "Visa en\nbokstav?" };
+      if (language === "en") return { title: "Help?", button: "Reveal a\nletter?" };
+      return { title: "Помоћ?", button: "Открij\nслово?" };
     }
   };
   
@@ -40,7 +40,7 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
           <Button
             onClick={onAccept}
             size="sm"
-            className="h-6 px-3 text-[11px] rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm"
+            className="h-auto py-1 px-2.5 text-[9px] leading-tight rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm whitespace-pre-line text-center max-w-[4.5rem]"
           >
             {text.button}
           </Button>
