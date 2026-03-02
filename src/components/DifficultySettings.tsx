@@ -165,27 +165,8 @@ const DifficultySettings = ({
             {t.title}
           </h3>
 
-
-          <p className="text-sm text-muted-foreground -mt-2">
-            {t.chooseWrong}
-          </p>
-
-          <div className="space-y-4">
-            <div className="flex justify-between text-xs text-muted-foreground px-1">
-              <span>💀 {t.superhard} (1)</span>
-              <span>✨ {t.easy} (12)</span>
-            </div>
-            
-            <Slider value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
-            
-            <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
-              <span className="text-xl">{currentLabel.emoji}</span>
-              <p className="font-bold text-sm text-foreground">{currentLabel.text}</p>
-              <p className="text-xs text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
-            </motion.div>
-          </div>
-
-          <div className="pt-3 border-t border-border space-y-3">
+          {/* Visa ledtråd - överst */}
+          <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {showHint ? <Lightbulb className="w-3.5 h-3.5 text-info" /> : <LightbulbOff className="w-3.5 h-3.5 text-muted-foreground" />}
@@ -210,6 +191,27 @@ const DifficultySettings = ({
                   {hintDifficulty === "easy" ? t.hintEasyDesc : t.hintHardDesc}
                 </p>
               </div>}
+          </div>
+
+          <div className="pt-3 border-t border-border space-y-2">
+            <p className="text-sm text-muted-foreground">
+              {t.chooseWrong}
+            </p>
+
+            <div className="space-y-4">
+              <div className="flex justify-between text-xs text-muted-foreground px-1">
+                <span>💀 {t.superhard} (1)</span>
+                <span>✨ {t.easy} (12)</span>
+              </div>
+              
+              <Slider value={[maxWrongGuesses]} onValueChange={handleSliderChange} min={1} max={12} step={1} className="w-full" />
+              
+              <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
+                <span className="text-xl">{currentLabel.emoji}</span>
+                <p className="font-bold text-sm text-foreground">{currentLabel.text}</p>
+                <p className="text-xs text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
+              </motion.div>
+            </div>
           </div>
 
           {!isSuperHard && <div className="pt-3 border-t border-border space-y-2">
