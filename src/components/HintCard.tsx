@@ -76,11 +76,11 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Center: Word class + Category - takes remaining space, text centered */}
+        {/* Center: Word class + Category - always show category, word class only with hints */}
         <div className="flex-1 flex items-center justify-center gap-1.5">
-          {showHint && category && (
+          {category && (
             <>
-              {!["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
+              {showHint && !["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
                 <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide">
                   ({getWordClassLabel(getWordClass(category), language)})
                 </span>
