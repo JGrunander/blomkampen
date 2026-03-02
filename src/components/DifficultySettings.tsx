@@ -165,24 +165,24 @@ const DifficultySettings = ({
             {t.title}
           </h3>
 
-          {/* Visa ledtråd - överst */}
-          <div className="space-y-3">
+          {/* Visa ledtråd - överst med distinkt färg */}
+          <div className="space-y-3 bg-info/10 border border-info/30 rounded-xl p-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                {showHint ? <Lightbulb className="w-3.5 h-3.5 text-info" /> : <LightbulbOff className="w-3.5 h-3.5 text-muted-foreground" />}
-                <span className="text-sm font-medium text-foreground">{t.showHint}</span>
+                {showHint ? <Lightbulb className="w-4 h-4 text-info" /> : <LightbulbOff className="w-4 h-4 text-muted-foreground" />}
+                <span className="text-sm font-semibold text-foreground">{t.showHint}</span>
               </div>
-              <Switch checked={showHint} onCheckedChange={onShowHintChange} />
+              <Switch checked={showHint} onCheckedChange={onShowHintChange} className="data-[state=checked]:bg-info" />
             </div>
             
             {showHint && <div className="space-y-2">
                 <p className="text-xs text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
-                  <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className="flex-1 rounded-xl text-xs h-8">
+                  <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 ${hintDifficulty === "easy" ? "bg-info hover:bg-info/90 text-info-foreground" : ""}`}>
                     <Zap className="w-2.5 h-2.5 mr-1" />
                     {t.clear}
                   </Button>
-                  <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className="flex-1 rounded-xl text-xs h-8">
+                  <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 ${hintDifficulty === "hard" ? "bg-info hover:bg-info/90 text-info-foreground" : ""}`}>
                     <Brain className="w-2.5 h-2.5 mr-1" />
                     {t.vague}
                   </Button>
