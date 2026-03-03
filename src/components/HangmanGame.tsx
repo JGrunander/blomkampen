@@ -96,6 +96,11 @@ const HangmanGame = () => {
   // "BRA JOBBAT!" feedback popup
   const [showBraJobbat, setShowBraJobbat] = useState(false);
   
+  // Win streak tracking (without using extra help)
+  const [winStreak, setWinStreak] = useState(0);
+  const [usedExtraHelp, setUsedExtraHelp] = useState(false);
+  const [showChallengeSuggestion, setShowChallengeSuggestion] = useState(false);
+  
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
   
@@ -238,6 +243,7 @@ const HangmanGame = () => {
     setShowFlag(true);
     setShowFlagEnlarged(false);
     setActiveHintDifficulty(nextHintDifficulty);
+    setUsedExtraHelp(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
   }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word]);
@@ -263,6 +269,26 @@ const HangmanGame = () => {
       setShowHintOffer(true);
     }
   }, [shouldShowOffer, showHintOffer]);
+
+  // Track win streak without extra help
+  useEffect(() => {
+    if (gameWon) {
+      if (!usedExtraHelp) {
+        setWinStreak(prev => {
+          const newStreak = prev + 1;
+          if (newStreak >= 3) {
+            setShowChallengeSuggestion(true);
+          }
+          return newStreak;
+        });
+      } else {
+        setWinStreak(0);
+      }
+    }
+    if (gameLost) {
+      setWinStreak(0);
+    }
+  }, [gameWon, gameLost]);
 
   const handleHintOfferAccept = useCallback(() => {
     if (!showHint) {
@@ -294,6 +320,7 @@ const HangmanGame = () => {
     }
     setShowHintOffer(false);
     setHintOfferShown(true);
+    setUsedExtraHelp(true);
   }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty]);
 
   const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
@@ -1163,7 +1190,67 @@ const HangmanGame = () => {
           )}
         </AnimatePresence>
 
-        {/* "BRA JOBBAT!" Feedback Popup */}
+        {/* Challenge Suggestion after 3 wins without help */}
+        <AnimatePresence>
+          {showChallengeSuggestion && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 backdrop-blur-sm"
+              onClick={() => { setShowChallengeSuggestion(false); setWinStreak(0); }}
+            >
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8, y: 30 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.8, y: 30 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="bg-background border-2 border-primary/30 rounded-2xl shadow-2xl px-6 sm:px-8 py-6 sm:py-8 max-w-sm w-[90vw] text-center"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <p className="text-3xl mb-2">🏆</p>
+                <p className="text-xl sm:text-2xl font-black text-foreground mb-3">
+                  {language === "sv" ? "3 rätt i rad!" : language === "en" ? "3 in a row!" : "3 узастопне!"}
+                </p>
+                <p className="text-sm sm:text-base text-foreground/80 mb-4">
+                  {language === "sv" ? "Vill du ha mer utmaning? Prova att:" : language === "en" ? "Want more challenge? Try:" : "Желиш већи изазов? Пробај:"}
+                </p>
+                <ul className="text-left text-sm sm:text-base text-foreground/90 space-y-2 mb-5">
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5">📚</span>
+                    <span>{language === "sv" ? "Byt till svåra ord" : language === "en" ? "Switch to hard words" : "Пребаци на тешке речи"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5">🔮</span>
+                    <span>{language === "sv" ? "Byt till vaga ledtrådar" : language === "en" ? "Switch to vague hints" : "Пробај нејасне наговештаје"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5">🙈</span>
+                    <span>{language === "sv" ? "Ta bort ledtrådar helt" : language === "en" ? "Remove hints entirely" : "Уклони наговештаје"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5">❤️‍🔥</span>
+                    <span>{language === "sv" ? "Minska antal tillåtna fel" : language === "en" ? "Reduce allowed wrong guesses" : "Смањи дозвољене грешке"}</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="mt-0.5">🌍</span>
+                    <span>{language === "sv" ? "Ha ledtråd på engelska" : language === "en" ? "Read hints in Swedish" : "Читај на шведском"}</span>
+                  </li>
+                </ul>
+                <p className="text-xs text-muted-foreground mb-4">
+                  {language === "sv" ? "Ändra i ⚙️ Svårighetsgrad" : language === "en" ? "Change in ⚙️ Difficulty" : "Промени у ⚙️ Тежина"}
+                </p>
+                <button
+                  onClick={() => { setShowChallengeSuggestion(false); setWinStreak(0); }}
+                  className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
+                >
+                  {language === "sv" ? "Okej, tack!" : language === "en" ? "Got it!" : "Важи!"}
+                </button>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
         <AnimatePresence>
           {showBraJobbat && (
             <motion.div
