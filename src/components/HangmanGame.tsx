@@ -80,6 +80,7 @@ const HangmanGame = () => {
   const [signAlphabetDragMode, setSignAlphabetDragMode] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
+  const [activeHintDifficulty, setActiveHintDifficulty] = useState<HintDifficulty>("easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
   const [potType, setPotType] = useState<PotType>("terracotta");
   
@@ -216,6 +217,8 @@ const HangmanGame = () => {
     }
   }, [gameOver, guessedLetters, currentWord.word, playCorrectSound, playWrongSound]);
   const startNewGame = useCallback(() => {
+    const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
+
     // Restore original settings if they were changed by help offer
     if (originalShowHint !== null) {
       setShowHint(originalShowHint);
@@ -234,9 +237,10 @@ const HangmanGame = () => {
     setShowHintOffer(false);
     setShowFlag(true);
     setShowFlagEnlarged(false);
+    setActiveHintDifficulty(nextHintDifficulty);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
-  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, toddlerMode, currentWord.word]);
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
@@ -245,7 +249,7 @@ const HangmanGame = () => {
   // Determine what type of help to offer based on current settings
   const getHintOfferType = (): "showHint" | "easyHint" | "revealLetter" => {
     if (!showHint) return "showHint";
-    if (hintDifficulty === "hard") return "easyHint";
+    if (activeHintDifficulty === "hard") return "easyHint";
     return "revealLetter"; // Easy mode - offer to reveal a letter
   };
   const hintOfferType = getHintOfferType();
@@ -269,12 +273,14 @@ const HangmanGame = () => {
       }
       setShowHint(true);
       setHintDifficulty("easy");
-    } else if (hintDifficulty === "hard") {
+      setActiveHintDifficulty("easy");
+    } else if (activeHintDifficulty === "hard") {
       // Vague hints mode -> switch to easy hints (save original)
       if (originalHintDifficulty === null) {
         setOriginalHintDifficulty(hintDifficulty);
       }
       setHintDifficulty("easy");
+      setActiveHintDifficulty("easy");
     } else {
       // Easy hints mode -> reveal a random unguessed letter
       const unguessedLetters = currentWord.word
@@ -288,7 +294,11 @@ const HangmanGame = () => {
     }
     setShowHintOffer(false);
     setHintOfferShown(true);
-  }, [showHint, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty]);
+  }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty]);
+
+  const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
+    setHintDifficulty(newDifficulty);
+  }, []);
 
   // Update maxWrongGuesses without resetting the current word
   const handleMaxWrongChange = useCallback((newMax: number) => {
@@ -307,7 +317,8 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, "hard", undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [isSuperHard, language, wordFilter]);
+    setActiveHintDifficulty(hintDifficulty);
+  }, [isSuperHard, language, wordFilter, hintDifficulty]);
 
   // Handle toddler mode toggle
   const handleToddlerModeChange = useCallback((enabled: boolean) => {
@@ -324,6 +335,7 @@ const HangmanGame = () => {
       setCurrentWord(getWord(language, "easy", undefined, babblarnaFilter));
       setGuessedLetters(new Set());
       setWrongGuesses(0);
+      setActiveHintDifficulty("easy");
     }
   }, [language]);
 
@@ -335,7 +347,8 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, newDifficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
-  }, [language, wordFilter]);
+    setActiveHintDifficulty(hintDifficulty);
+  }, [language, wordFilter, hintDifficulty]);
 
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
@@ -343,6 +356,7 @@ const HangmanGame = () => {
     setCurrentWord(getWord(newLanguage, difficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    setActiveHintDifficulty(hintDifficulty);
     // Show size adjustment button on language change
     setSizeButtonVisible(true);
     setBlinkLayoutToggle(false);
@@ -353,7 +367,7 @@ const HangmanGame = () => {
       setSizeMenuOpen(false);
       startBlinkToggle();
     }, 30000);
-  }, [difficulty, wordFilter]);
+  }, [difficulty, wordFilter, hintDifficulty]);
 
   // Handle word filter change
   const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
@@ -361,6 +375,7 @@ const HangmanGame = () => {
     setCurrentWord(getWord(language, difficulty, undefined, newFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    setActiveHintDifficulty(hintDifficulty);
     // Auto-enable toddler mode when Babblarna or Teckenspråk is selected
     const specialKeys = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
     const hasSpecial = (f: WordFilter): boolean => {
@@ -384,7 +399,7 @@ const HangmanGame = () => {
     } else {
       setWordClassInfo(null);
     }
-  }, [language, difficulty, toddlerInputMode, toddlerMode, wordFilter]);
+  }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter]);
 
   // Auto-dismiss word class info after 2 seconds
   useEffect(() => {
@@ -771,7 +786,7 @@ const HangmanGame = () => {
             showHint={showHint} 
             onShowHintChange={setShowHint} 
             hintDifficulty={hintDifficulty} 
-            onHintDifficultyChange={setHintDifficulty}
+            onHintDifficultyChange={handleHintDifficultyChange}
             language={language}
             toddlerMode={toddlerMode}
             onToddlerModeChange={handleToddlerModeChange}
@@ -790,7 +805,7 @@ const HangmanGame = () => {
               const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
               
               const transformed = showHint 
-                ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, hintDifficulty, hintLanguage, translatedHint.vagueHint)
+                ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
                 : null;
               return (
                 <HintCard 
