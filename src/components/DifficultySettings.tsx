@@ -165,7 +165,20 @@ const DifficultySettings = ({
             {t.title}
           </h3>
 
-          {/* Visa ledtråd - överst med grön färg */}
+          {/* Anpassa ordsvårighet - överst */}
+          {!isSuperHard && <div className="space-y-2">
+              <p className="text-sm font-medium text-foreground">{t.wordDifficulty}</p>
+              <div className="flex gap-2">
+                <Button size="sm" variant={difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl">
+                  🌟 {t.easyWords}
+                </Button>
+                <Button size="sm" variant={difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl">
+                  🔥 {t.hardWords}
+                </Button>
+              </div>
+            </div>}
+
+          {/* Visa ledtråd - med grön färg */}
           <div className="space-y-3 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-2.5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
@@ -192,19 +205,6 @@ const DifficultySettings = ({
                 </p>
               </div>}
           </div>
-
-          {/* Anpassa ordsvårighet - direkt under Visa ledtråd */}
-          {!isSuperHard && <div className="space-y-2">
-              <p className="text-sm font-medium text-foreground">{t.wordDifficulty}</p>
-              <div className="flex gap-2">
-                <Button size="sm" variant={difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl">
-                  🌟 {t.easyWords}
-                </Button>
-                <Button size="sm" variant={difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl">
-                  🔥 {t.hardWords}
-                </Button>
-              </div>
-            </div>}
 
           <div className="pt-3 border-t border-border space-y-2">
             <p className="text-sm text-muted-foreground">
