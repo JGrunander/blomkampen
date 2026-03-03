@@ -290,15 +290,13 @@ const HangmanGame = () => {
     setHintOfferShown(true);
   }, [showHint, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty]);
 
-  // Reset game when maxWrongGuesses changes to avoid invalid state
+  // Update maxWrongGuesses without resetting the current word
   const handleMaxWrongChange = useCallback((newMax: number) => {
     setMaxWrongGuesses(newMax);
     setIsSuperHard(false); // Disable super hard when manually changing
-    // Reset the game so the new settings make sense
-    setCurrentWord(getWord(language, difficulty, undefined, wordFilter));
-    setGuessedLetters(new Set());
-    setWrongGuesses(0);
-  }, [language, difficulty, wordFilter]);
+    // If the player already has more wrong guesses than the new max, keep playing
+    // The game will end naturally on the next wrong guess
+  }, []);
 
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
