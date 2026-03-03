@@ -268,9 +268,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
     const activeAbcClass = "px-1.5 py-0.5 text-foreground font-extrabold text-[13px] sm:text-base rounded bg-emerald-100/60 shadow-[0_0_8px_2px_rgba(34,197,94,0.45)]";
-    const activeKbClass = "ml-1.5 px-1.5 py-0.5 border border-solid border-emerald-400/70 rounded text-foreground font-extrabold text-[13px] sm:text-base bg-emerald-100/60 shadow-[0_0_8px_2px_rgba(34,197,94,0.45)]";
+    const activeKbClass = "ml-0.5 px-1.5 py-0.5 border border-solid border-emerald-400/70 rounded text-foreground font-extrabold text-[13px] sm:text-base bg-emerald-100/60 shadow-[0_0_8px_2px_rgba(34,197,94,0.45)]";
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
-    const inactiveKbClass = "ml-1.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
+    const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
     return layout === "alphabetical" ?
     <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
     <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
