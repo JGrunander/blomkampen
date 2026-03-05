@@ -1270,7 +1270,7 @@ const HangmanGame = () => {
                 <p className="text-5xl font-extrabold text-white mb-4 drop-shadow-md">
                   {getWordClassLabel(wordClassInfo, language)}
                 </p>
-                <p className="text-xl font-semibold text-white/95 leading-relaxed drop-shadow-sm">
+                <p className="text-xl font-extrabold text-white leading-relaxed drop-shadow-md">
                   {getWordClassDescription(wordClassInfo, language)}
                 </p>
               </div>
