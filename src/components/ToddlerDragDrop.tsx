@@ -193,10 +193,10 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
   const getToggleText = () => {
     const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
-    const activeAbcClass = "px-1.5 py-0.5 text-foreground font-extrabold text-[13px] sm:text-base";
-    const activeKbClass = "ml-1.5 px-1.5 py-0.5 border border-solid border-foreground/60 rounded text-foreground font-extrabold text-[13px] sm:text-base";
+    const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651] shadow-[0_0_10px_3px_rgba(0,166,81,0.5)]";
+    const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651] shadow-[0_0_10px_3px_rgba(0,166,81,0.5)]";
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
-    const inactiveKbClass = "ml-1.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
+    const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
     return layout === "alphabetical"
       ? <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></>
       : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
