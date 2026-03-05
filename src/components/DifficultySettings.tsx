@@ -154,7 +154,7 @@ const DifficultySettings = ({
           <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none gap-1">
             <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
-            <span className="text-xs sm:text-sm text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
+            <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
           </div>
         </Button>
       </PopoverTrigger>
@@ -167,7 +167,7 @@ const DifficultySettings = ({
 
           {/* Anpassa ordsvårighet - överst */}
           {!isSuperHard && <div className="space-y-2">
-              <p className="text-sm font-medium text-foreground">{t.wordDifficulty}</p>
+              <p className="text-sm font-semibold text-foreground">{t.wordDifficulty}</p>
               <div className="flex gap-2">
                 <Button size="sm" variant={difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl">
                   🌟 {t.easyWords}
@@ -189,7 +189,7 @@ const DifficultySettings = ({
             </div>
             
             {showHint && <div className="space-y-2">
-                <p className="text-xs text-muted-foreground">{t.hintDifficulty}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
                   <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 ${hintDifficulty === "easy" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
                     <Zap className="w-2.5 h-2.5 mr-1" />
@@ -200,19 +200,19 @@ const DifficultySettings = ({
                     {t.vague}
                   </Button>
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-xs font-semibold text-muted-foreground">
                   {hintDifficulty === "easy" ? t.hintEasyDesc : t.hintHardDesc}
                 </p>
               </div>}
           </div>
 
           <div className="pt-3 border-t border-border space-y-2">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm font-semibold text-muted-foreground">
               {t.chooseWrong}
             </p>
 
             <div className="space-y-4">
-              <div className="flex justify-between text-xs text-muted-foreground px-1">
+              <div className="flex justify-between text-xs font-semibold text-muted-foreground px-1">
                 <span>💀 {t.superhard} (1)</span>
                 <span>✨ {t.easy} (12)</span>
               </div>
@@ -222,7 +222,7 @@ const DifficultySettings = ({
               <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
                 <span className="text-xl">{currentLabel.emoji}</span>
                 <p className="font-bold text-sm text-foreground">{currentLabel.text}</p>
-                <p className="text-xs text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
+                <p className="text-xs font-semibold text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
               </motion.div>
             </div>
           </div>
