@@ -950,7 +950,7 @@ const HangmanGame = () => {
                             src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
                           />
                         )}
-                        <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+                        <div className={`absolute ${customMapImg ? 'bottom-1 right-1' : 'bottom-[calc(0.5rem+2mm)] right-0.5'} bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity`}>
                           <ZoomIn className="w-3 h-3 text-foreground/70" />
                         </div>
                       </motion.div>
