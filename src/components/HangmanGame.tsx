@@ -438,13 +438,7 @@ const HangmanGame = () => {
     }
   }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter]);
 
-  // Auto-dismiss word class info after 2 seconds
-  useEffect(() => {
-    if (wordClassInfo) {
-      const timer = setTimeout(() => setWordClassInfo(null), 14000);
-      return () => clearTimeout(timer);
-    }
-  }, [wordClassInfo]);
+  // Word class info stays until manually closed
 
   // Keyboard support
   useEffect(() => {
@@ -1242,18 +1236,18 @@ const HangmanGame = () => {
               transition={{ duration: 0.25 }}
               className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
             >
-              <div className="relative bg-background/95 backdrop-blur-md border-2 border-primary/40 rounded-2xl shadow-2xl px-10 py-9 max-w-md w-[92vw] text-center pointer-events-auto">
+              <div className="relative bg-purple-600/95 backdrop-blur-md border-2 border-purple-300/60 rounded-2xl shadow-2xl px-12 py-12 max-w-lg w-[94vw] text-center pointer-events-auto">
                 <button
                   onClick={() => setWordClassInfo(null)}
-                  className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors p-1.5 rounded-full hover:bg-muted/50 text-xl"
+                  className="absolute top-3 right-3 text-white/70 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/20 text-2xl font-bold"
                   aria-label="Stäng"
                 >
                   ✕
                 </button>
-                <p className="text-4xl font-bold text-foreground mb-3">
+                <p className="text-5xl font-extrabold text-white mb-4 drop-shadow-md">
                   {getWordClassLabel(wordClassInfo, language)}
                 </p>
-                <p className="text-lg text-foreground/90 leading-relaxed">
+                <p className="text-xl font-semibold text-white/95 leading-relaxed drop-shadow-sm">
                   {getWordClassDescription(wordClassInfo, language)}
                 </p>
               </div>
