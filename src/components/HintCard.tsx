@@ -105,12 +105,12 @@ const HintCard = ({
                 onClick={speakHint}
                 className={`h-10 w-10 sm:h-11 sm:w-11 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
                   isSpeaking 
-                    ? "border-red-300 text-white animate-pulse shadow-red-300/50" 
-                    : "border-red-300 text-white hover:shadow-xl hover:scale-105 shadow-red-200/50"
+                    ? "border-purple-300 text-white animate-pulse shadow-purple-300/50" 
+                    : "border-purple-300 text-white hover:shadow-xl hover:scale-105 shadow-purple-200/50"
                 }`}
-                style={{ background: isSpeaking ? '#e05555' : '#FF6B6B' }}
-                onMouseEnter={e => { if (!isSpeaking) e.currentTarget.style.background = '#e05555'; }}
-                onMouseLeave={e => { if (!isSpeaking) e.currentTarget.style.background = '#FF6B6B'; }}
+                style={{ background: isSpeaking ? '#b06ae0' : '#C77DFF' }}
+                onMouseEnter={e => { if (!isSpeaking) e.currentTarget.style.background = '#b06ae0'; }}
+                onMouseLeave={e => { if (!isSpeaking) e.currentTarget.style.background = '#C77DFF'; }}
                 title={getReadHintTitle()}
               >
                 {isSpeaking ? (
