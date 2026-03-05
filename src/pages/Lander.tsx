@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ReactCountryFlag from "react-country-flag";
+import germanyMap from "@/assets/maps/germany.png";
+
+const customMaps: Record<string, string> = {
+  DE: germanyMap,
+};
 
 const countries = [
   // Skandinavien
@@ -97,12 +102,20 @@ const Lander = () => {
                     <span className="text-xs text-muted-foreground ml-auto">{country.code}</span>
                   </div>
                   <div className="w-full rounded-lg overflow-hidden border border-border">
-                    <iframe
-                      src={getMapUrl(country)}
-                      title={`Karta ${country.name}`}
-                      className="w-full h-36 pointer-events-none"
-                      loading="lazy"
-                    />
+                    {customMaps[country.code] ? (
+                      <img
+                        src={customMaps[country.code]}
+                        alt={`Karta ${country.name}`}
+                        className="w-full h-36 object-cover"
+                      />
+                    ) : (
+                      <iframe
+                        src={getMapUrl(country)}
+                        title={`Karta ${country.name}`}
+                        className="w-full h-36 pointer-events-none"
+                        loading="lazy"
+                      />
+                    )}
                   </div>
                 </div>
               ))}
