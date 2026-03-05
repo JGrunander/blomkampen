@@ -106,6 +106,17 @@ export const getCountryCode = (word: string): string | null => {
   return wordToCountryCode[word.toUpperCase()] || null;
 };
 
+// Custom map images (imported assets) — keyed by country code
+const customMapImages: Record<string, string> = {};
+
+export const setCustomMapImage = (countryCode: string, imageUrl: string) => {
+  customMapImages[countryCode] = imageUrl;
+};
+
+export const getCustomMapImage = (countryCode: string): string | null => {
+  return customMapImages[countryCode] || null;
+};
+
 export const getCountryMapUrl = (countryCode: string): string | null => {
   const data = countryData[countryCode];
   if (!data) return null;
