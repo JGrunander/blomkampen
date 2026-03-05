@@ -879,9 +879,9 @@ const HangmanGame = () => {
               const coords = countryCode ? getCountryCoords(countryCode) : null;
               const cycleMode = () => setCountryViewMode(prev => prev === "flag" ? "map" : prev === "map" ? "hidden" : "flag");
               const modeLabel = () => {
-                if (countryViewMode === "flag") return language === "sv" ? "🏳️ Flagga" : language === "en" ? "🏳️ Flag" : "🏳️ Застава";
-                if (countryViewMode === "map") return language === "sv" ? "🗺️ Karta" : language === "en" ? "🗺️ Map" : "🗺️ Мапа";
-                return language === "sv" ? "👁️ Visa" : language === "en" ? "👁️ Show" : "👁️ Прикажи";
+                if (countryViewMode === "flag") return language === "sv" ? "Visa karta" : language === "en" ? "Show map" : "Прикажи мапу";
+                if (countryViewMode === "map") return language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј";
+                return language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу";
               };
               return countryCode ? (
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4 -mr-[3mm]">
