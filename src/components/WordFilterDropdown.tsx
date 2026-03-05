@@ -199,7 +199,10 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
               <Button
                 size="sm"
                 onClick={handleMultiStart}
-                className="rounded-lg h-8 text-sm px-4 font-bold bg-purple-500 hover:bg-purple-600 text-white"
+                className="rounded-lg h-8 text-sm px-4 font-bold text-white"
+                style={{ backgroundColor: '#FF9F68' }}
+                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#f08c50')}
+                onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#FF9F68')}
                 disabled={multiSelections.length === 0}
               >
                 🚀 {getStartLabel()} ({multiSelections.length})
