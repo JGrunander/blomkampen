@@ -21,10 +21,14 @@ import WordFilterDropdown from "./WordFilterDropdown";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
-import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/countryFlagHelper";
+import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage, setCustomMapImage } from "@/utils/countryFlagHelper";
+import germanyMapImg from "@/assets/maps/germany.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
+
+// Register custom map images
+setCustomMapImage("DE", germanyMapImg);
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
@@ -881,6 +885,7 @@ const HangmanGame = () => {
             {isCountryCategory(currentWord.category) && countryViewMode && (() => {
               const countryCode = getCountryCode(currentWord.word);
               const coords = countryCode ? getCountryCoords(countryCode) : null;
+              const customMapImg = countryCode ? getCustomMapImage(countryCode) : null;
               const toggleVisible = () => setCountryVisible(prev => !prev);
               const hideLabel = countryVisible
                 ? (language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј")
@@ -928,13 +933,23 @@ const HangmanGame = () => {
                         className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
                         onClick={() => setShowFlagEnlarged(true)}
                       >
-                        <iframe
-                          title="Country map"
-                          width="112"
-                          height="112"
-                          style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', border: 'none', pointerEvents: 'none' }}
-                          src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
-                        />
+                        {customMapImg ? (
+                          <img
+                            src={customMapImg}
+                            alt="Country map"
+                            width={112}
+                            height={112}
+                            style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', objectFit: 'cover' }}
+                          />
+                        ) : (
+                          <iframe
+                            title="Country map"
+                            width="112"
+                            height="112"
+                            style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', border: 'none', pointerEvents: 'none' }}
+                            src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
+                          />
+                        )}
                         <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
                           <ZoomIn className="w-3 h-3 text-foreground/70" />
                         </div>
@@ -958,6 +973,14 @@ const HangmanGame = () => {
                             countryCode={countryCode}
                             svg
                             style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
+                          />
+                        ) : customMapImg ? (
+                          <img
+                            src={customMapImg}
+                            alt="Country map enlarged"
+                            width={350}
+                            height={300}
+                            style={{ borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', objectFit: 'cover' }}
                           />
                         ) : coords ? (
                           <iframe
