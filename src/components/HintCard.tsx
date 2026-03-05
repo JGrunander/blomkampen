@@ -132,7 +132,7 @@ const HintCard = ({
                 <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
                   <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
                 </div>
-                <span className="font-bold text-amber-700 text-xs sm:text-sm">{getNewWordLabel()}</span>
+                <span className="font-extrabold text-white text-xs sm:text-sm">{getNewWordLabel()}</span>
               </Button>
             </motion.div>
           )}
