@@ -85,7 +85,7 @@ const HintCard = ({
                   ({getWordClassLabel(getWordClass(category), language)})
                 </span>
               )}
-              <span className="text-sm sm:text-base font-semibold text-foreground/80">
+              <span className="text-sm sm:text-base font-semibold text-foreground/80 -ml-0.5">
                 {(() => {
                   const cat = thematicCategories.find(c => c.key === category);
                   return cat ? `${cat.emoji} ${cat[language]}` : category;
