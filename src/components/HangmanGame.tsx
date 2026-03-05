@@ -837,7 +837,7 @@ const HangmanGame = () => {
               return (
                 <HintCard 
                   hint={transformed?.hint} 
-                  category={transformed?.category} 
+                  category={transformed?.category || translatedHint.category}
                   language={language} 
                   hintLanguage={hintLanguage}
                   onHintLanguageChange={setHintLanguage}
