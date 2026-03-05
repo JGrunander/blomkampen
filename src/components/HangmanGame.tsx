@@ -1259,7 +1259,7 @@ const HangmanGame = () => {
               transition={{ duration: 0.25 }}
               className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
             >
-              <div className="relative backdrop-blur-md border-2 border-white/30 rounded-2xl shadow-2xl px-12 py-12 max-w-lg w-[94vw] text-center pointer-events-auto" style={{ background: 'linear-gradient(135deg, #6BCB77ee, #4D96FFee)' }}>
+              <div className="relative backdrop-blur-md border-2 border-white/30 rounded-2xl shadow-2xl px-12 py-12 max-w-lg w-[94vw] text-center pointer-events-auto" style={{ background: '#4D96FFee' }}>
                 <button
                   onClick={() => setWordClassInfo(null)}
                   className="absolute top-3 right-3 text-white hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/20 text-3xl font-extrabold"
