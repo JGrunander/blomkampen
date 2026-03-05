@@ -156,7 +156,8 @@ const HangmanGame = () => {
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
-  const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | "hidden">("flag");
+  const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | null>(null);
+  const [countryVisible, setCountryVisible] = useState(true);
   const [showFlagEnlarged, setShowFlagEnlarged] = useState(false);
   const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -240,7 +241,7 @@ const HangmanGame = () => {
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
-    setCountryViewMode("flag");
+    setCountryVisible(true);
     setShowFlagEnlarged(false);
     setActiveHintDifficulty(nextHintDifficulty);
     setUsedExtraHelp(false);
@@ -416,9 +417,18 @@ const HangmanGame = () => {
       setToddlerMode(true);
       if (!toddlerInputMode) setToddlerInputMode(null); // Show mode picker
     } else {
-      // No special categories selected, disable toddler mode
       setToddlerMode(false);
       setToddlerInputMode(null);
+    }
+    // Detect country category and show picker
+    const isCountryFilter = (f: WordFilter): boolean => {
+      if (f.type === "category") return isCountryCategory("🌍 " + f.categoryKey) || f.categoryKey === "Länder" || f.categoryKey === "Europa" || f.categoryKey === "Asien" || f.categoryKey === "Afrika" || f.categoryKey === "Nordamerika" || f.categoryKey === "Sydamerika" || f.categoryKey === "Oceanien";
+      if (f.type === "multi") return f.selections.some(s => isCountryFilter(s));
+      return false;
+    };
+    if (isCountryFilter(newFilter)) {
+      setCountryViewMode(null); // Show picker
+      setCountryVisible(true);
     }
     // Show word class info overlay for 2 seconds
     if (newFilter.type === "wordclass") {
@@ -874,29 +884,29 @@ const HangmanGame = () => {
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
-            {isCountryCategory(currentWord.category) && (() => {
+            {isCountryCategory(currentWord.category) && countryViewMode && (() => {
               const countryCode = getCountryCode(currentWord.word);
               const coords = countryCode ? getCountryCoords(countryCode) : null;
-              const cycleMode = () => setCountryViewMode(prev => prev === "flag" ? "map" : prev === "map" ? "hidden" : "flag");
-              const modeLabel = () => {
-                if (countryViewMode === "flag") return language === "sv" ? "Visa karta" : language === "en" ? "Show map" : "Прикажи мапу";
-                if (countryViewMode === "map") return language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј";
-                return language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу";
-              };
+              const toggleVisible = () => setCountryVisible(prev => !prev);
+              const hideLabel = countryVisible
+                ? (language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј")
+                : (countryViewMode === "flag"
+                    ? (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
+                    : (language === "sv" ? "Visa karta" : language === "en" ? "Show map" : "Прикажи мапу"));
               return countryCode ? (
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4 -mr-[3mm]">
                   <button style={{ marginTop: '6mm' }}
-                    onClick={cycleMode}
+                    onClick={toggleVisible}
                     className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
-                      countryViewMode !== "hidden"
+                      countryVisible
                         ? 'border-amber-400 bg-amber-50 text-amber-700'
                         : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
                     }`}
                   >
-                    <span className="text-xs sm:text-sm font-extrabold leading-tight">{modeLabel()}</span>
+                    <span className="text-xs sm:text-sm font-extrabold leading-tight">{hideLabel}</span>
                   </button>
                   <AnimatePresence mode="wait">
-                    {countryViewMode === "flag" && (
+                    {countryVisible && countryViewMode === "flag" && (
                       <motion.div
                         key="flag"
                         initial={{ opacity: 0, scale: 0.5 }}
@@ -915,7 +925,7 @@ const HangmanGame = () => {
                         </div>
                       </motion.div>
                     )}
-                    {countryViewMode === "map" && coords && (
+                    {countryVisible && countryViewMode === "map" && coords && (
                       <motion.div
                         key="map"
                         initial={{ opacity: 0, scale: 0.5 }}
@@ -1009,7 +1019,34 @@ const HangmanGame = () => {
         <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
-            {toddlerMode && !toddlerInputMode ? (
+            {/* Country mode picker - shown when country category is selected but no mode chosen */}
+            {isCountryCategory(currentWord.category) && countryViewMode === null ? (
+              <div className="flex flex-col items-center gap-4 py-8">
+                <p className="text-lg font-bold text-foreground">
+                  {language === "sv" ? "Välj ett läge:" : language === "en" ? "Choose a mode:" : "Изабери режим:"}
+                </p>
+                <div className="flex gap-4">
+                  <button
+                    onClick={() => setCountryViewMode("flag")}
+                    className="rounded-2xl px-6 py-4 text-center transition-all bg-amber-50 border-2 border-amber-200 hover:border-amber-400 hover:bg-amber-100 text-amber-700"
+                  >
+                    <span className="text-3xl block mb-1">🏳️</span>
+                    <p className="text-sm font-bold">
+                      {language === "sv" ? "Flaggor" : language === "en" ? "Flags" : "Заставе"}
+                    </p>
+                  </button>
+                  <button
+                    onClick={() => setCountryViewMode("map")}
+                    className="rounded-2xl px-6 py-4 text-center transition-all bg-amber-50 border-2 border-amber-200 hover:border-amber-400 hover:bg-amber-100 text-amber-700"
+                  >
+                    <span className="text-3xl block mb-1">🗺️</span>
+                    <p className="text-sm font-bold">
+                      {language === "sv" ? "Kartor" : language === "en" ? "Maps" : "Мапе"}
+                    </p>
+                  </button>
+                </div>
+              </div>
+            ) : toddlerMode && !toddlerInputMode ? (
               /* Mode picker - shown when toddler mode is on but no input mode selected */
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
