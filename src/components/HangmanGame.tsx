@@ -21,7 +21,7 @@ import WordFilterDropdown from "./WordFilterDropdown";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
-import { isCountryCategory, getCountryCode } from "@/utils/countryFlagHelper";
+import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/countryFlagHelper";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
@@ -156,7 +156,7 @@ const HangmanGame = () => {
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
-  const [showFlag, setShowFlag] = useState(true);
+  const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | "hidden">("flag");
   const [showFlagEnlarged, setShowFlagEnlarged] = useState(false);
   const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -240,7 +240,7 @@ const HangmanGame = () => {
     setWrongGuesses(0);
     setHintOfferShown(false);
     setShowHintOffer(false);
-    setShowFlag(true);
+    setCountryViewMode("flag");
     setShowFlagEnlarged(false);
     setActiveHintDifficulty(nextHintDifficulty);
     setUsedExtraHelp(false);
@@ -873,47 +873,70 @@ const HangmanGame = () => {
           <div className="relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
-            {/* Flag toggle + flag display to the left of flower — only for country categories */}
+            {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isCountryCategory(currentWord.category) && (() => {
               const countryCode = getCountryCode(currentWord.word);
+              const coords = countryCode ? getCountryCoords(countryCode) : null;
+              const cycleMode = () => setCountryViewMode(prev => prev === "flag" ? "map" : prev === "map" ? "hidden" : "flag");
+              const modeLabel = () => {
+                if (countryViewMode === "flag") return language === "sv" ? "🏳️ Flagga" : language === "en" ? "🏳️ Flag" : "🏳️ Застава";
+                if (countryViewMode === "map") return language === "sv" ? "🗺️ Karta" : language === "en" ? "🗺️ Map" : "🗺️ Мапа";
+                return language === "sv" ? "👁️ Visa" : language === "en" ? "👁️ Show" : "👁️ Прикажи";
+              };
               return countryCode ? (
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4 -mr-[3mm]">
                   <button style={{ marginTop: '6mm' }}
-                    onClick={() => setShowFlag(prev => !prev)}
+                    onClick={cycleMode}
                     className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
-                      showFlag
+                      countryViewMode !== "hidden"
                         ? 'border-amber-400 bg-amber-50 text-amber-700'
                         : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
                     }`}
-                    title={showFlag
-                      ? (language === "sv" ? "Dölj flagga" : language === "en" ? "Hide flag" : "Сакриј заставу")
-                      : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
-                    }
                   >
-                    <span className="text-xs sm:text-sm font-extrabold leading-tight">{
-                      showFlag
-                        ? (language === "sv" ? "Dölj flagga" : language === "en" ? "Hide flag" : "Сакриј заставу")
-                        : (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
-                    }</span>
+                    <span className="text-xs sm:text-sm font-extrabold leading-tight">{modeLabel()}</span>
                   </button>
-                  {showFlag && (
-                    <motion.div
-                      initial={{ opacity: 0, scale: 0.5 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={{ opacity: 0, scale: 0.5 }}
-                      className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
-                      onClick={() => setShowFlagEnlarged(true)}
-                    >
-                      <ReactCountryFlag
-                        countryCode={countryCode}
-                        svg
-                        style={{ width: '7em', height: '7em', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
-                      />
-                      <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
-                        <ZoomIn className="w-3 h-3 text-foreground/70" />
-                      </div>
-                    </motion.div>
-                  )}
+                  <AnimatePresence mode="wait">
+                    {countryViewMode === "flag" && (
+                      <motion.div
+                        key="flag"
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
+                        onClick={() => setShowFlagEnlarged(true)}
+                      >
+                        <ReactCountryFlag
+                          countryCode={countryCode}
+                          svg
+                          style={{ width: '7em', height: '7em', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
+                        />
+                        <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+                          <ZoomIn className="w-3 h-3 text-foreground/70" />
+                        </div>
+                      </motion.div>
+                    )}
+                    {countryViewMode === "map" && coords && (
+                      <motion.div
+                        key="map"
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.5 }}
+                        className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
+                        onClick={() => setShowFlagEnlarged(true)}
+                      >
+                        <iframe
+                          title="Country map"
+                          width="112"
+                          height="112"
+                          style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', border: 'none', pointerEvents: 'none' }}
+                          src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
+                        />
+                        <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
+                          <ZoomIn className="w-3 h-3 text-foreground/70" />
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                   {showFlagEnlarged && createPortal(
                     <div
                       className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85"
@@ -926,11 +949,21 @@ const HangmanGame = () => {
                         >
                           <X className="w-5 h-5" />
                         </button>
-                        <ReactCountryFlag
-                          countryCode={countryCode}
-                          svg
-                          style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
-                        />
+                        {countryViewMode === "flag" ? (
+                          <ReactCountryFlag
+                            countryCode={countryCode}
+                            svg
+                            style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
+                          />
+                        ) : coords ? (
+                          <iframe
+                            title="Country map enlarged"
+                            width="350"
+                            height="300"
+                            style={{ borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', border: 'none' }}
+                            src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
+                          />
+                        ) : null}
                       </div>
                     </div>,
                     document.body
