@@ -1221,6 +1221,7 @@ const HangmanGame = () => {
                     showSignToggle={isCurrentWordSpecial && currentWord.category.includes("Teckenspråk Alfabet")}
                     onSignToggle={() => setSignAlphabetDragMode(true)}
                     blinkToggle={blinkLayoutToggle}
+                    onBackToModePicker={isCountryCategory(currentWord.category) && countryViewMode ? () => setCountryViewMode(null) : undefined}
                   />
                 )}
               </>
