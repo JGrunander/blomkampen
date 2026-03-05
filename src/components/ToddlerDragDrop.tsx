@@ -198,8 +198,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
     const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
     return layout === "alphabetical"
-      ? <><span className={activeAbcClass}>{abcLabel}</span><span className="text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor', color: '#FF6B6B' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></>
-      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor', color: '#FF6B6B' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
+      ? <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></>
+      : <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-2.75px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
@@ -281,7 +281,10 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
               {onBackToModePicker && (
                 <motion.button
                   onClick={onBackToModePicker}
-                  className="p-1.5 sm:p-2 rounded-full bg-[hsl(280,60%,45%)] hover:bg-[hsl(280,60%,40%)] text-white shadow-md hover:shadow-lg transition-all"
+                  className="p-1.5 sm:p-2 rounded-full text-white shadow-md hover:shadow-lg transition-all"
+                  style={{ background: '#FF6B6B' }}
+                  onMouseEnter={e => e.currentTarget.style.background = '#e05555'}
+                  onMouseLeave={e => e.currentTarget.style.background = '#FF6B6B'}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
                   title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
