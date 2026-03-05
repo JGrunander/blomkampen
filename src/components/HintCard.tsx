@@ -56,7 +56,7 @@ const HintCard = ({
 
   return (
     <motion.div
-      className="bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 px-4 sm:px-6 max-w-2xl mx-2 shadow-sm"
+      className="bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 px-2 sm:px-3 max-w-2xl mx-2 shadow-sm"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
