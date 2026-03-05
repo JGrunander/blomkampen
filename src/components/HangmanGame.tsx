@@ -23,12 +23,14 @@ import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage, setCustomMapImage } from "@/utils/countryFlagHelper";
 import germanyMapImg from "@/assets/maps/germany.png";
+import swedenMapImg from "@/assets/maps/sweden.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
 // Register custom map images
 setCustomMapImage("DE", germanyMapImg);
+setCustomMapImage("SE", swedenMapImg);
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";

@@ -2,9 +2,11 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ReactCountryFlag from "react-country-flag";
 import germanyMap from "@/assets/maps/germany.png";
+import swedenMap from "@/assets/maps/sweden.png";
 
 const customMaps: Record<string, string> = {
   DE: germanyMap,
+  SE: swedenMap,
 };
 
 const countries = [
