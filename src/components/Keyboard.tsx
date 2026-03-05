@@ -272,8 +272,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
     const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
     return layout === "alphabetical" ?
-    <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
-    <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
+    <><span className={activeAbcClass}>{abcLabel}</span><span className="text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor', color: '#FF6B6B' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
+    <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor', color: '#FF6B6B' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
   };
 
   let cumulativeIndex = 0;
