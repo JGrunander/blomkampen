@@ -7,7 +7,9 @@ import Index from "./pages/Index";
 import Docs from "./pages/Docs";
 import Teckensprak from "./pages/Teckensprak";
 import Lander from "./pages/Lander";
+import TitelPreview from "./pages/TitelPreview";
 import NotFound from "./pages/NotFound";
+
 
 const queryClient = new QueryClient();
 
