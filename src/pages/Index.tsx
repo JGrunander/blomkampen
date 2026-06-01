@@ -14,9 +14,9 @@ const Index = () => {
         <a
           href="/"
           title="Tillbaka till översikten"
-          className="fixed bottom-3 left-3 z-[9998] flex items-center gap-1.5 px-3 py-2 rounded-full bg-background/90 border-2 border-border shadow-lg hover:bg-primary hover:text-primary-foreground hover:border-primary transition text-xs font-semibold backdrop-blur"
+          className="fixed bottom-4 left-4 z-[9998] flex items-center gap-2 px-4 py-2.5 rounded-full bg-primary text-primary-foreground border-2 border-primary shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur animate-pulse"
         >
-          <LayoutGrid className="w-3.5 h-3.5" />
+          <LayoutGrid className="w-5 h-5" />
           Översikt
         </a>
       </>
