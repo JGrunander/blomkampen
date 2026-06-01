@@ -26,6 +26,14 @@ const TitelPreview = () => {
 
   const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
 
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.data?.type === "toggle-lock") setLocked((l) => !l);
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
     setMainIdx((i) => (i + dir + variants.length) % variants.length);
