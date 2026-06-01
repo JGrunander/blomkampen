@@ -218,7 +218,7 @@ const TitelPreview = () => {
                     <Button
                       size="sm"
                       className="w-full h-7 text-xs gap-1"
-                      onClick={() => selectAsDefault(v.code)}
+                      onClick={() => setMainIdx(variants.findIndex(x => x.code === v.code))}
                     >
                       <Check className="w-3 h-3" /> Välj som huvudskärm
                     </Button>
