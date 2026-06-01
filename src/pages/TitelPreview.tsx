@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Maximize2, ExternalLink, Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
