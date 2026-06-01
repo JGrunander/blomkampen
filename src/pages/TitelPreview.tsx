@@ -121,7 +121,7 @@ const TitelPreview = () => {
                         <button
                           key={v.code}
                           onClick={() => setMainIdx(i)}
-                          className={`text-base w-7 h-7 rounded-full flex items-center justify-center border transition ${
+                          className={`text-xl w-10 h-10 rounded-full flex items-center justify-center border-2 transition ${
                             i === mainIdx
                               ? "border-primary bg-primary/10 scale-110"
                               : "border-transparent hover:bg-muted opacity-60 hover:opacity-100"
