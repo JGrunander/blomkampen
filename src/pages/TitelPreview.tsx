@@ -216,19 +216,6 @@ const TitelPreview = () => {
         </div>
       </div>
 
-      {/* Fixed lock toggle bottom-right */}
-      <button
-        onClick={() => setLocked(l => !l)}
-        title={locked ? "Lås upp huvudskärmen" : "Lås huvudskärmen för visuell redigering"}
-        className={`fixed bottom-4 right-4 z-[9998] flex items-center gap-2 px-4 py-2.5 rounded-full border-2 shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
-          locked
-            ? "bg-rose-500 text-white border-rose-700"
-            : "bg-background/95 text-foreground border-border"
-        }`}
-      >
-        {locked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
-        {locked ? "Lås upp" : "Lås skärm"}
-      </button>
     </div>
   );
 };
