@@ -143,14 +143,6 @@ const TitelPreview = () => {
                   )}
                   <Button
                     size="sm"
-                    variant="outline"
-                    className="gap-1 h-7 text-xs"
-                    onClick={() => selectAsDefault(mainVariant.code)}
-                  >
-                    <Check className="w-3.5 h-3.5" /> Sätt som huvudskärm
-                  </Button>
-                  <Button
-                    size="sm"
                     className="gap-1 h-7 text-xs"
                     onClick={openBrowserFullscreen}
                   >
