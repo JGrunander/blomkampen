@@ -71,14 +71,27 @@ const getValidLetters = (language: Language): string => {
 const HangmanGame = () => {
   const [language, setLanguage] = useState<Language>(() => {
     try {
+      // URL override (used by /titel-preview iframes): ?lang=sv|en|sr
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      if (urlLang === "sv" || urlLang === "en" || urlLang === "sr") return urlLang as Language;
       const saved = localStorage.getItem("blomkampen.language");
       if (saved === "sv" || saved === "en" || saved === "sr") return saved as Language;
     } catch {}
     return DEFAULT_LANGUAGE;
   });
 
+  const urlLangLocked = (() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const urlLang = params.get("lang");
+      return urlLang === "sv" || urlLang === "en" || urlLang === "sr";
+    } catch { return false; }
+  })();
+
   // Geo-IP detection: default to English for visitors outside Sweden (only on first visit)
   useEffect(() => {
+    if (urlLangLocked) return;
     try {
       if (localStorage.getItem("blomkampen.language")) return;
       if (localStorage.getItem("blomkampen.geoChecked")) return;
@@ -96,12 +109,15 @@ const HangmanGame = () => {
       })
       .catch(() => {});
     return () => controller.abort();
-  }, []);
+  }, [urlLangLocked]);
 
-  // Persist language selection
+  // Persist language selection (but not when overridden by URL — iframe previews shouldn't write)
   useEffect(() => {
+    if (urlLangLocked) return;
     try { localStorage.setItem("blomkampen.language", language); } catch {}
-  }, [language]);
+  }, [language, urlLangLocked]);
+
+
 
   const [titlePickerOpen, setTitlePickerOpen] = useState(false);
   const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | null>(null);
