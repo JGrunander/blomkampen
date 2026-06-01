@@ -24,7 +24,7 @@ const TitelPreview = () => {
   const mainVariant = variants[mainIdx];
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
-  const previewUrl = (code: Variant["code"]) => `/?lang=${code}&preview=1`;
+  const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
 
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
@@ -66,15 +66,6 @@ const TitelPreview = () => {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <Button
-              variant={locked ? "default" : "outline"}
-              onClick={() => setLocked(l => !l)}
-              className="gap-2"
-              title={locked ? "Lås upp huvudskärmen" : "Lås huvudskärmen för visuell redigering"}
-            >
-              {locked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
-              {locked ? "Låst" : "Lås skärm"}
-            </Button>
             <Button onClick={openBrowserFullscreen} className="gap-2">
               <Expand className="w-4 h-4" />
               Helskärm
@@ -163,7 +154,7 @@ const TitelPreview = () => {
               <div className={fullscreen || locked ? "h-[calc(100vh-180px)] min-h-[600px]" : "h-[calc(100vh-220px)] min-h-[520px]"}>
                 <iframe
                   key={mainVariant.code}
-                  src={previewUrl(mainVariant.code)}
+                  src={previewUrl(mainVariant.code, locked || fullscreen)}
                   title={`Preview ${mainVariant.label}`}
                   className="w-full h-full border-0"
                   allow="fullscreen"
@@ -247,6 +238,20 @@ const TitelPreview = () => {
           )}
         </div>
       </div>
+
+      {/* Fixed lock toggle bottom-right */}
+      <button
+        onClick={() => setLocked(l => !l)}
+        title={locked ? "Lås upp huvudskärmen" : "Lås huvudskärmen för visuell redigering"}
+        className={`fixed bottom-4 right-4 z-[9998] flex items-center gap-2 px-4 py-2.5 rounded-full border-2 shadow-xl hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
+          locked
+            ? "bg-rose-500 text-white border-rose-700"
+            : "bg-background/95 text-foreground border-border"
+        }`}
+      >
+        {locked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
+        {locked ? "Lås upp" : "Lås skärm"}
+      </button>
     </div>
   );
 };
