@@ -154,7 +154,7 @@ const TitelPreview = () => {
               <div className={fullscreen || locked ? "h-[calc(100vh-180px)] min-h-[600px]" : "h-[calc(100vh-220px)] min-h-[520px]"}>
                 <iframe
                   key={mainVariant.code}
-                  src={previewUrl(mainVariant.code)}
+                  src={previewUrl(mainVariant.code, locked || fullscreen)}
                   title={`Preview ${mainVariant.label}`}
                   className="w-full h-full border-0"
                   allow="fullscreen"
