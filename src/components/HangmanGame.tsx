@@ -69,7 +69,40 @@ const getValidLetters = (language: Language): string => {
 };
 
 const HangmanGame = () => {
-  const [language, setLanguage] = useState<Language>(DEFAULT_LANGUAGE);
+  const [language, setLanguage] = useState<Language>(() => {
+    try {
+      const saved = localStorage.getItem("blomkampen.language");
+      if (saved === "sv" || saved === "en" || saved === "sr") return saved as Language;
+    } catch {}
+    return DEFAULT_LANGUAGE;
+  });
+
+  // Geo-IP detection: default to English for visitors outside Sweden (only on first visit)
+  useEffect(() => {
+    try {
+      if (localStorage.getItem("blomkampen.language")) return;
+      if (localStorage.getItem("blomkampen.geoChecked")) return;
+    } catch {}
+    const controller = new AbortController();
+    fetch("https://ipapi.co/json/", { signal: controller.signal })
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        try { localStorage.setItem("blomkampen.geoChecked", "1"); } catch {}
+        if (!data) return;
+        const country = (data.country_code || data.country || "").toUpperCase();
+        if (country && country !== "SE") {
+          setLanguage("en");
+        }
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  // Persist language selection
+  useEffect(() => {
+    try { localStorage.setItem("blomkampen.language", language); } catch {}
+  }, [language]);
+
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
     getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY, undefined, { type: "all" })
