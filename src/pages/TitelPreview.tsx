@@ -75,18 +75,10 @@ const TitelPreview = () => {
               {locked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
               {locked ? "Låst" : "Lås skärm"}
             </Button>
-            <Button onClick={() => setFullscreen(f => !f)} className="gap-2" variant="outline">
-              <Maximize2 className="w-4 h-4" />
-              {fullscreen ? "Stäng helvy" : "Förstora i sidan"}
-            </Button>
             <Button onClick={openBrowserFullscreen} className="gap-2">
               <Expand className="w-4 h-4" />
               Helskärm
             </Button>
-            <div className="px-3 py-2 rounded-full bg-muted text-xs font-medium flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full ${locked ? "bg-rose-500" : "bg-emerald-500"}`} />
-              {locked ? "Skärm låst" : fullscreen ? "Förstorad" : "Delad vy"}
-            </div>
           </div>
         </div>
 
