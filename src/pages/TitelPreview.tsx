@@ -237,7 +237,7 @@ const TitelPreview = () => {
                       className="flex-1 h-7 text-xs gap-1"
                       onClick={() => selectAsDefault(v.code)}
                     >
-                      <Check className="w-3 h-3" /> Välj
+                      <Check className="w-3 h-3" /> Välj som huvudskärm
                     </Button>
                   </div>
                 </div>
