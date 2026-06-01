@@ -223,18 +223,10 @@ const TitelPreview = () => {
                     </div>
                   </button>
 
-                  <div className="px-3 py-2 flex gap-2">
+                  <div className="px-3 py-2">
                     <Button
                       size="sm"
-                      variant="outline"
-                      className="flex-1 h-7 text-xs"
-                      onClick={() => setMainIdx(variants.findIndex(x => x.code === v.code))}
-                    >
-                      Förhandsvisa
-                    </Button>
-                    <Button
-                      size="sm"
-                      className="flex-1 h-7 text-xs gap-1"
+                      className="w-full h-7 text-xs gap-1"
                       onClick={() => selectAsDefault(v.code)}
                     >
                       <Check className="w-3 h-3" /> Välj som huvudskärm
