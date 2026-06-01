@@ -24,6 +24,8 @@ const App = () => (
           <Route path="/docs/*" element={<Docs />} />
           <Route path="/teckensprak" element={<Teckensprak />} />
           <Route path="/lander" element={<Lander />} />
+          <Route path="/titel-preview" element={<TitelPreview />} />
+
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
