@@ -66,15 +66,6 @@ const TitelPreview = () => {
           </div>
 
           <div className="flex items-center gap-2 flex-wrap">
-            <Button
-              variant={locked ? "default" : "outline"}
-              onClick={() => setLocked(l => !l)}
-              className="gap-2"
-              title={locked ? "Lås upp huvudskärmen" : "Lås huvudskärmen för visuell redigering"}
-            >
-              {locked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
-              {locked ? "Låst" : "Lås skärm"}
-            </Button>
             <Button onClick={openBrowserFullscreen} className="gap-2">
               <Expand className="w-4 h-4" />
               Helskärm
