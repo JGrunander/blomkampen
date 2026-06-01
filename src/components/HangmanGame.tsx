@@ -646,8 +646,12 @@ const HangmanGame = () => {
               )}
             </span>
             <span className="parklek-title">
-              <span>B</span><span>L</span><span>O</span><span>M</span><span>K</span><span>A</span><span>M</span><span>P</span><span>E</span><span>N</span>
+              {(language === "en"
+                ? ["B","L","O","O","M","B","A","T","T","L","E"]
+                : ["B","L","O","M","K","A","M","P","E","N"]
+              ).map((ch, i) => <span key={i}>{ch}</span>)}
             </span>
+
             <span
               style={{ marginLeft: '-14px', cursor: 'pointer', position: 'relative' }}
               onClick={() => {
