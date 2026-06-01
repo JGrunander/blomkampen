@@ -73,12 +73,6 @@ const TitelPreview = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-2 flex-wrap">
-            <Button onClick={openBrowserFullscreen} className="gap-2">
-              <Expand className="w-4 h-4" />
-              Helskärm
-            </Button>
-          </div>
         </div>
 
         {/* Main grid */}
