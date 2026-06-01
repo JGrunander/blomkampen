@@ -24,7 +24,7 @@ const TitelPreview = () => {
   const mainVariant = variants[mainIdx];
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
-  const previewUrl = (code: Variant["code"]) => `/?lang=${code}&preview=1`;
+  const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
 
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
