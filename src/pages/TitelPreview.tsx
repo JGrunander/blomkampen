@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Maximize2, ExternalLink, Check, ArrowLeft } from "lucide-react";
+import { Maximize2, ExternalLink, Check } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+
 
 type Variant = {
   code: "sv" | "en" | "sr";
