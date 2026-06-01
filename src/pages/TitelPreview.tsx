@@ -183,14 +183,6 @@ const TitelPreview = () => {
                       <span className="text-base">{v.flag}</span>
                       {v.label}
                     </div>
-                    <a
-                      href={previewUrl(v.code)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-primary hover:underline"
-                    >
-                      öppna
-                    </a>
                   </div>
 
                   <button
