@@ -60,19 +60,18 @@ const TitelPreview = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f5f3ee] p-4 sm:p-6">
+    <div className="min-h-screen bg-[#f5f3ee] px-4 sm:px-6 pt-2 pb-4 sm:pb-6">
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
-        <div className="flex items-start justify-between mb-4 gap-4 flex-wrap">
+        <div className="flex items-start justify-between mb-2 gap-4 flex-wrap">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground leading-tight">
               Översikt – Alla språkversioner
             </h1>
             <p className="text-sm text-muted-foreground">
-              Snurra mellan språk eller lås huvudskärmen för visuell redigering.
+              Använd pilar för att byta språk eller "tryck välj som huvudskärm".
             </p>
           </div>
-
         </div>
 
         {/* Main grid */}
