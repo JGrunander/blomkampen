@@ -649,12 +649,18 @@ const HangmanGame = () => {
                 </span>
               )}
             </span>
-            <span className="parklek-title">
+            <span
+              className="parklek-title"
+              onClick={() => setTitlePickerOpen(true)}
+              style={{ cursor: 'pointer' }}
+              title="Jämför svensk och engelsk rubrik"
+            >
               {(language === "en"
                 ? ["B","L","O","O","M","B","A","T","T","L","E"]
                 : ["B","L","O","M","K","A","M","P","E","N"]
               ).map((ch, i) => <span key={i}>{ch}</span>)}
             </span>
+
 
             <span
               style={{ marginLeft: '-14px', cursor: 'pointer', position: 'relative' }}
