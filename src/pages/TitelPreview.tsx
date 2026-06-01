@@ -1,129 +1,185 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ZoomIn, Check, ArrowLeft } from "lucide-react";
-import TitleFlower from "@/components/TitleFlower";
-import { getFlowerColors } from "@/components/FlowerDisplay";
+import { Maximize2, ExternalLink, Check, ArrowLeft } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
-type Variant = "sv" | "en";
+type Variant = {
+  code: "sv" | "en" | "sr";
+  label: string;
+  flag: string;
+};
 
-const variants: { code: Variant; label: string; letters: string[]; flag: string }[] = [
-  { code: "sv", label: "Svenska", letters: ["B","L","O","M","K","A","M","P","E","N"], flag: "🇸🇪" },
-  { code: "en", label: "English", letters: ["B","L","O","O","M","B","A","T","T","L","E"], flag: "🇬🇧" },
+const variants: Variant[] = [
+  { code: "sv", label: "Svenska", flag: "🇸🇪" },
+  { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "sr", label: "Srpski", flag: "🇷🇸" },
 ];
-
-const TitleBlock = ({ letters, scale = 1 }: { letters: string[]; scale?: number }) => (
-  <h1
-    className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5"
-    style={{ transform: `scale(${scale})`, transformOrigin: "center" }}
-  >
-    <span style={{ marginRight: "-8px" }}>
-      <TitleFlower colors={getFlowerColors("classic", 6)} />
-    </span>
-    <span className="parklek-title">
-      {letters.map((ch, i) => <span key={i}>{ch}</span>)}
-    </span>
-    <span style={{ marginLeft: "-14px" }}>
-      <TitleFlower colors={getFlowerColors("classic", 6)} />
-    </span>
-  </h1>
-);
 
 const TitelPreview = () => {
   const navigate = useNavigate();
-  const [zoomed, setZoomed] = useState<Variant | null>(null);
+  const [mainCode, setMainCode] = useState<Variant["code"]>("sv");
+  const [fullscreen, setFullscreen] = useState(false);
 
-  const selectVariant = (code: Variant) => {
-    try {
-      localStorage.setItem("blomkampen.language", code);
-    } catch {}
+  const previewUrl = (code: Variant["code"]) => `/?lang=${code}&preview=1`;
+
+  const selectAsDefault = (code: Variant["code"]) => {
+    try { localStorage.setItem("blomkampen.language", code); } catch {}
     toast({
-      title: code === "sv" ? "Svensk rubrik vald" : "English title selected",
-      description: code === "sv" ? "BLOMKAMPEN är nu aktiv." : "BLOOMBATTLE is now active.",
+      title: code === "sv" ? "Svenska är nu standard" : code === "en" ? "English is now default" : "Српски је сада подразумеван",
     });
     setTimeout(() => navigate("/"), 600);
   };
 
+  const mainVariant = variants.find(v => v.code === mainCode)!;
+  const sideVariants = variants.filter(v => v.code !== mainCode);
+
   return (
-    <div className="min-h-screen bg-background p-4 sm:p-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-6">
-          <Button variant="ghost" onClick={() => navigate("/")} className="gap-2">
-            <ArrowLeft className="w-4 h-4" /> Tillbaka
-          </Button>
-          <h2 className="text-xl sm:text-2xl font-bold text-foreground">
-            Jämför rubrikerna
-          </h2>
-          <div className="w-24" />
-        </div>
-
-        <p className="text-center text-muted-foreground mb-8">
-          Se båda versionerna sida vid sida. Klicka på förstoringsglaset för att zooma in,
-          eller välj en variant för att ändra rubriken i spelet.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {variants.map((v) => (
-            <div
-              key={v.code}
-              className="rounded-3xl border-2 border-primary/20 bg-card p-6 shadow-lg flex flex-col items-center gap-4"
-            >
-              <div className="flex items-center gap-2 text-lg font-semibold">
-                <span className="text-2xl">{v.flag}</span>
-                <span>{v.label}</span>
-              </div>
-
-              <div className="w-full h-40 flex items-center justify-center overflow-hidden">
-                <TitleBlock letters={v.letters} scale={0.7} />
-              </div>
-
-              <div className="flex gap-2 w-full">
-                <Button
-                  variant="outline"
-                  className="flex-1 gap-2"
-                  onClick={() => setZoomed(v.code)}
-                >
-                  <ZoomIn className="w-4 h-4" /> Zooma in
-                </Button>
-                <Button
-                  className="flex-1 gap-2"
-                  onClick={() => selectVariant(v.code)}
-                >
-                  <Check className="w-4 h-4" /> Välj denna
-                </Button>
-              </div>
+    <div className="min-h-screen bg-[#f5f3ee] p-4 sm:p-6">
+      <div className="max-w-[1600px] mx-auto">
+        {/* Header */}
+        <div className="flex items-start justify-between mb-4 gap-4 flex-wrap">
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="gap-1">
+              <ArrowLeft className="w-4 h-4" /> Tillbaka
+            </Button>
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+                Översikt – Alla språkversioner
+              </h1>
+              <p className="text-sm text-muted-foreground">
+                Live-förhandsvisning av huvudskärmen samt övriga språk.
+              </p>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {zoomed && (
-        <div
-          className="fixed inset-0 z-[9999] bg-background/95 backdrop-blur-sm flex flex-col items-center justify-center p-4"
-          onClick={() => setZoomed(null)}
-        >
-          <div className="w-full max-w-6xl flex flex-col items-center gap-8" onClick={(e) => e.stopPropagation()}>
-            <div className="text-center text-muted-foreground text-sm">
-              Klicka utanför för att stänga
-            </div>
-            <div className="w-full overflow-x-auto flex items-center justify-center py-8">
-              <TitleBlock
-                letters={variants.find((v) => v.code === zoomed)!.letters}
-                scale={1.8}
-              />
-            </div>
-            <div className="flex gap-3">
-              <Button variant="outline" onClick={() => setZoomed(null)}>
-                Stäng
-              </Button>
-              <Button onClick={() => selectVariant(zoomed)} className="gap-2">
-                <Check className="w-4 h-4" /> Välj {zoomed === "sv" ? "svenska" : "engelska"}
-              </Button>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button onClick={() => setFullscreen(f => !f)} className="gap-2">
+              <Maximize2 className="w-4 h-4" />
+              {fullscreen ? "Stäng helskärm" : "Förstora huvudskärm"}
+            </Button>
+            <div className="px-3 py-2 rounded-full bg-muted text-xs font-medium flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              Läge: Delad vy
             </div>
           </div>
         </div>
-      )}
+
+        {/* Main grid */}
+        <div className={fullscreen ? "" : "grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-4"}>
+          {/* Main preview */}
+          <div className="rounded-2xl border-2 border-border bg-card overflow-hidden shadow-md">
+            <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/30">
+              <div className="flex items-center gap-2">
+                <span className="text-xl">{mainVariant.flag}</span>
+                <span className="font-semibold text-sm">
+                  Huvudskärm – {mainVariant.label}
+                </span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-1 h-7 text-xs"
+                  onClick={() => selectAsDefault(mainCode)}
+                >
+                  <Check className="w-3.5 h-3.5" /> Sätt som standard
+                </Button>
+                <a
+                  href={previewUrl(mainCode)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-xs text-primary hover:underline flex items-center gap-1"
+                >
+                  öppna <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+            <div className={fullscreen ? "h-[calc(100vh-160px)]" : "h-[calc(100vh-220px)] min-h-[520px]"}>
+              <iframe
+                key={mainCode}
+                src={previewUrl(mainCode)}
+                title={`Preview ${mainVariant.label}`}
+                className="w-full h-full border-0"
+              />
+            </div>
+          </div>
+
+          {/* Side thumbnails */}
+          {!fullscreen && (
+            <div className="flex flex-col gap-4">
+              {sideVariants.map((v) => (
+                <div
+                  key={v.code}
+                  className="rounded-2xl border-2 border-border bg-card overflow-hidden shadow-md"
+                >
+                  <div className="flex items-center justify-between px-3 py-1.5 border-b border-border bg-muted/30">
+                    <div className="flex items-center gap-1.5 text-xs font-semibold">
+                      <span className="text-base">{v.flag}</span>
+                      {v.label}
+                    </div>
+                    <a
+                      href={previewUrl(v.code)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-xs text-primary hover:underline"
+                    >
+                      öppna
+                    </a>
+                  </div>
+
+                  {/* Scaled iframe wrapper */}
+                  <button
+                    onClick={() => setMainCode(v.code)}
+                    className="relative w-full overflow-hidden block group"
+                    style={{ height: 220 }}
+                    title={`Visa ${v.label} som huvudskärm`}
+                  >
+                    <div
+                      style={{
+                        width: 1280,
+                        height: 800,
+                        transform: "scale(0.24)",
+                        transformOrigin: "top left",
+                        pointerEvents: "none",
+                      }}
+                    >
+                      <iframe
+                        src={previewUrl(v.code)}
+                        title={`Thumbnail ${v.label}`}
+                        className="border-0"
+                        style={{ width: 1280, height: 800 }}
+                      />
+                    </div>
+                    <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
+                      <span className="opacity-0 group-hover:opacity-100 transition-opacity bg-primary text-primary-foreground text-xs font-semibold px-3 py-1.5 rounded-full shadow">
+                        Visa som huvudskärm
+                      </span>
+                    </div>
+                  </button>
+
+                  <div className="px-3 py-2 flex gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="flex-1 h-7 text-xs"
+                      onClick={() => setMainCode(v.code)}
+                    >
+                      Förhandsvisa
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="flex-1 h-7 text-xs gap-1"
+                      onClick={() => selectAsDefault(v.code)}
+                    >
+                      <Check className="w-3 h-3" /> Välj
+                    </Button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 };
