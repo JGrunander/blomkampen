@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Maximize2, ExternalLink, Check, ArrowLeft } from "lucide-react";
+import { Maximize2, ExternalLink, Check } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+
 
 type Variant = {
   code: "sv" | "en" | "sr";
@@ -17,7 +17,6 @@ const variants: Variant[] = [
 ];
 
 const TitelPreview = () => {
-  const navigate = useNavigate();
   const [mainCode, setMainCode] = useState<Variant["code"]>("sv");
   const [fullscreen, setFullscreen] = useState(false);
 
@@ -28,7 +27,7 @@ const TitelPreview = () => {
     toast({
       title: code === "sv" ? "Svenska är nu standard" : code === "en" ? "English is now default" : "Српски је сада подразумеван",
     });
-    setTimeout(() => navigate("/"), 600);
+    window.location.href = "/?preview=1";
   };
 
   const mainVariant = variants.find(v => v.code === mainCode)!;
@@ -39,19 +38,15 @@ const TitelPreview = () => {
       <div className="max-w-[1600px] mx-auto">
         {/* Header */}
         <div className="flex items-start justify-between mb-4 gap-4 flex-wrap">
-          <div className="flex items-center gap-3">
-            <Button variant="ghost" size="sm" onClick={() => navigate("/")} className="gap-1">
-              <ArrowLeft className="w-4 h-4" /> Tillbaka
-            </Button>
-            <div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground">
-                Översikt – Alla språkversioner
-              </h1>
-              <p className="text-sm text-muted-foreground">
-                Live-förhandsvisning av huvudskärmen samt övriga språk.
-              </p>
-            </div>
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground">
+              Översikt – Alla språkversioner
+            </h1>
+            <p className="text-sm text-muted-foreground">
+              Live-förhandsvisning av huvudskärmen samt övriga språk.
+            </p>
           </div>
+
           <div className="flex items-center gap-2">
             <Button onClick={() => setFullscreen(f => !f)} className="gap-2">
               <Maximize2 className="w-4 h-4" />
