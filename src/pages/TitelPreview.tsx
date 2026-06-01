@@ -149,14 +149,13 @@ const TitelPreview = () => {
                   >
                     <Check className="w-3.5 h-3.5" /> Sätt som huvudskärm
                   </Button>
-                  <a
-                    href={previewUrl(mainVariant.code)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs text-primary hover:underline flex items-center gap-1"
+                  <Button
+                    size="sm"
+                    className="gap-1 h-7 text-xs"
+                    onClick={openBrowserFullscreen}
                   >
-                    öppna <ExternalLink className="w-3 h-3" />
-                  </a>
+                    <Expand className="w-3.5 h-3.5" /> Helskärm
+                  </Button>
                 </div>
               </div>
               <div className={fullscreen || locked ? "h-[calc(100vh-180px)] min-h-[600px]" : "h-[calc(100vh-220px)] min-h-[520px]"}>
@@ -184,14 +183,6 @@ const TitelPreview = () => {
                       <span className="text-base">{v.flag}</span>
                       {v.label}
                     </div>
-                    <a
-                      href={previewUrl(v.code)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-xs text-primary hover:underline"
-                    >
-                      öppna
-                    </a>
                   </div>
 
                   <button
@@ -227,7 +218,7 @@ const TitelPreview = () => {
                     <Button
                       size="sm"
                       className="w-full h-7 text-xs gap-1"
-                      onClick={() => selectAsDefault(v.code)}
+                      onClick={() => setMainIdx(variants.findIndex(x => x.code === v.code))}
                     >
                       <Check className="w-3 h-3" /> Välj som huvudskärm
                     </Button>
