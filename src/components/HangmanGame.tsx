@@ -103,7 +103,11 @@ const HangmanGame = () => {
     try { localStorage.setItem("blomkampen.language", language); } catch {}
   }, [language]);
 
+  const [titlePickerOpen, setTitlePickerOpen] = useState(false);
+  const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | null>(null);
+
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
+
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
     getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY, undefined, { type: "all" })
   );
