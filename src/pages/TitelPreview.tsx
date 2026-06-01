@@ -47,17 +47,45 @@ const TitelPreview = () => {
     window.location.href = "/?preview=1";
   };
 
-  const openBrowserFullscreen = async () => {
-    const el = mainFrameRef.current;
-    if (!el) return;
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-      } else {
-        await el.requestFullscreen();
-      }
-    } catch {}
+  const openBrowserFullscreen = () => {
+    setFullscreen((f) => !f);
   };
+
+  // Fullscreen view: main iframe across the whole screen,
+  // with Tillbaka and Lås skärm controls so visual edits still work.
+  if (fullscreen) {
+    return (
+      <div className="fixed inset-0 z-[9999] bg-[#f5f3ee]">
+        <iframe
+          key={mainVariant.code}
+          src={previewUrl(mainVariant.code, locked)}
+          title={`Preview ${mainVariant.label}`}
+          className="w-full h-full border-0"
+          allow="fullscreen"
+        />
+        <button
+          onClick={() => setFullscreen(false)}
+          title="Tillbaka till översikten"
+          className="fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[hsl(45,95%,55%)] text-[hsl(280,30%,15%)] border-2 border-[hsl(280,30%,20%)] shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          Tillbaka
+        </button>
+        <button
+          onClick={() => setLocked((l) => !l)}
+          title={locked ? "Lås upp vyn" : "Lås vyn för visuell redigering"}
+          className={`fixed top-3 right-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
+            locked
+              ? "bg-rose-500 text-white border-rose-700"
+              : "bg-background/95 text-foreground border-border"
+          }`}
+        >
+          {locked ? <Unlock className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
+          {locked ? "Lås upp" : "Lås skärm"}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f5f3ee] px-4 sm:px-6 pt-2 pb-4 sm:pb-6">
