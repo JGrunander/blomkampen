@@ -149,14 +149,13 @@ const TitelPreview = () => {
                   >
                     <Check className="w-3.5 h-3.5" /> Sätt som huvudskärm
                   </Button>
-                  <a
-                    href={previewUrl(mainVariant.code)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-xs text-primary hover:underline flex items-center gap-1"
+                  <Button
+                    size="sm"
+                    className="gap-1 h-7 text-xs"
+                    onClick={openBrowserFullscreen}
                   >
-                    öppna <ExternalLink className="w-3 h-3" />
-                  </a>
+                    <Expand className="w-3.5 h-3.5" /> Helskärm
+                  </Button>
                 </div>
               </div>
               <div className={fullscreen || locked ? "h-[calc(100vh-180px)] min-h-[600px]" : "h-[calc(100vh-220px)] min-h-[520px]"}>
