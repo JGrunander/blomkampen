@@ -8,6 +8,8 @@ import Docs from "./pages/Docs";
 import Teckensprak from "./pages/Teckensprak";
 import Lander from "./pages/Lander";
 import TitelPreview from "./pages/TitelPreview";
+import Larare from "./pages/Larare";
+import Spela from "./pages/Spela";
 import NotFound from "./pages/NotFound";
 
 
@@ -25,6 +27,8 @@ const App = () => (
           <Route path="/teckensprak" element={<Teckensprak />} />
           <Route path="/lander" element={<Lander />} />
           <Route path="/titel-preview" element={<TitelPreview />} />
+          <Route path="/larare" element={<Larare />} />
+          <Route path="/spela" element={<Spela />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />

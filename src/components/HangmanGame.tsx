@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "react-country-flag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
