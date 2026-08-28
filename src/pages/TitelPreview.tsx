@@ -78,6 +78,7 @@ const TitelPreview = () => {
           title={`Preview ${mainVariant.label}`}
           className="w-full h-full border-0"
           allow="fullscreen"
+          onLoad={() => broadcastMute(isMuted)}
         />
         <button
           onClick={() => setIsMuted((m) => !m)}
