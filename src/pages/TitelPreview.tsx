@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand, Volume2, VolumeX } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { setAudioMuted } from "@/utils/audioMute";
 
 type Variant = {
   code: "sv" | "en" | "sr";
@@ -28,6 +29,14 @@ const TitelPreview = () => {
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
   const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
+
+  const toggleMute = () => {
+    setIsMuted((m) => {
+      const next = !m;
+      setAudioMuted(next);
+      return next;
+    });
+  };
 
   const broadcastMute = (muted: boolean) => {
     const message = { type: "set-muted", muted };
