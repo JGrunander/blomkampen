@@ -100,6 +100,8 @@ export async function speakText(
 
   window.speechSynthesis.cancel();
 
+  if (isAudioMuted()) return;
+
   // Ensure voices are loaded
   await loadVoices();
 
