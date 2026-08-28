@@ -80,9 +80,21 @@ const TitelPreview = () => {
           allow="fullscreen"
         />
         <button
+          onClick={() => setIsMuted((m) => !m)}
+          title={isMuted ? "Ljud av" : "Ljud på"}
+          className={`fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
+            isMuted
+              ? "bg-rose-500 text-white border-rose-600"
+              : "bg-background/95 text-foreground border-border"
+          }`}
+        >
+          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          {isMuted ? "Ljud av" : "Ljud på"}
+        </button>
+        <button
           onClick={() => setFullscreen(false)}
           title="Tillbaka till översikten"
-          className="fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[hsl(45,95%,55%)] text-[hsl(280,30%,15%)] border-2 border-[hsl(280,30%,20%)] shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur"
+          className="fixed top-14 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[hsl(45,95%,55%)] text-[hsl(280,30%,15%)] border-2 border-[hsl(280,30%,20%)] shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur"
         >
           <ChevronLeft className="w-4 h-4" />
           Tillbaka
