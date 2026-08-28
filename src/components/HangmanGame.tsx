@@ -629,13 +629,17 @@ const HangmanGame = () => {
           setAudioMuted(v);
           setMuted(v);
         }}
-        className="fixed top-1 left-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
+        className={`fixed top-2 left-2 z-[9999] flex items-center gap-1.5 px-3 py-2 rounded-full border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 ${
+          muted
+            ? "bg-rose-500 text-white border-rose-600"
+            : "bg-emerald-500 text-white border-emerald-600"
+        }`}
         title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
       >
         {muted ? (
-          <VolumeX className="w-3.5 h-3.5 text-foreground" />
+          <VolumeX className="w-5 h-5" strokeWidth={2.5} />
         ) : (
-          <Volume2 className="w-3.5 h-3.5 text-foreground" />
+          <Volume2 className="w-5 h-5" strokeWidth={2.5} />
         )}
       </button>
       {/* Fullscreen toggle button - fixed top right */}
