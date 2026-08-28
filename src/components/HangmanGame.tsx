@@ -25,6 +25,7 @@ import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage,
 import germanyMapImg from "@/assets/maps/germany.png";
 import swedenMapImg from "@/assets/maps/sweden.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
+import { setAudioMuted } from "@/utils/audioMute";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
