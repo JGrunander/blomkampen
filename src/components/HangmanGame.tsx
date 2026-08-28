@@ -125,8 +125,17 @@ const HangmanGame = () => {
         setAudioMuted(!!e.data.muted);
       }
     };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "blomkampen.audioMuted") {
+        setAudioMuted(e.newValue === "1");
+      }
+    };
     window.addEventListener("message", onMsg);
-    return () => window.removeEventListener("message", onMsg);
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener("message", onMsg);
+      window.removeEventListener("storage", onStorage);
+    };
   }, []);
 
 

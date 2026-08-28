@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand, Volume2, VolumeX } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
+import { setAudioMuted } from "@/utils/audioMute";
 
 type Variant = {
   code: "sv" | "en" | "sr";
@@ -19,13 +20,23 @@ const TitelPreview = () => {
   const [mainIdx, setMainIdx] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(() => {
+    try { return localStorage.getItem("blomkampen.audioMuted") === "1"; } catch { return false; }
+  });
   const mainFrameRef = useRef<HTMLDivElement>(null);
 
   const mainVariant = variants[mainIdx];
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
   const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
+
+  const toggleMute = () => {
+    setIsMuted((m) => {
+      const next = !m;
+      setAudioMuted(next);
+      return next;
+    });
+  };
 
   const broadcastMute = (muted: boolean) => {
     const message = { type: "set-muted", muted };
@@ -81,7 +92,7 @@ const TitelPreview = () => {
           onLoad={() => broadcastMute(isMuted)}
         />
         <button
-          onClick={() => setIsMuted((m) => !m)}
+          onClick={toggleMute}
           title={isMuted ? "Ljud av" : "Ljud på"}
           className={`fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
             isMuted
@@ -163,7 +174,7 @@ const TitelPreview = () => {
                 <div className="flex items-center gap-2">
                   <Button
                     size="sm"
-                    onClick={() => setIsMuted((m) => !m)}
+                    onClick={toggleMute}
                     className={`gap-1.5 h-8 px-3 rounded-full border-2 font-bold text-xs transition-all duration-200 ${
                       isMuted
                         ? "bg-rose-500 text-white border-rose-600 hover:bg-rose-600"
