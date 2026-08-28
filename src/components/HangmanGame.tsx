@@ -1,6 +1,6 @@
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw } from "lucide-react";
+import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "react-country-flag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
@@ -25,7 +25,7 @@ import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage,
 import germanyMapImg from "@/assets/maps/germany.png";
 import swedenMapImg from "@/assets/maps/sweden.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
-import { setAudioMuted } from "@/utils/audioMute";
+import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
