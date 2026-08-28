@@ -25,6 +25,7 @@ import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage,
 import germanyMapImg from "@/assets/maps/germany.png";
 import swedenMapImg from "@/assets/maps/sweden.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
+import { setAudioMuted } from "@/utils/audioMute";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
@@ -116,6 +117,17 @@ const HangmanGame = () => {
     if (urlLangLocked) return;
     try { localStorage.setItem("blomkampen.language", language); } catch {}
   }, [language, urlLangLocked]);
+
+  // Listen for mute commands from parent preview window
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.data?.type === "set-muted") {
+        setAudioMuted(!!e.data.muted);
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
 
 
 

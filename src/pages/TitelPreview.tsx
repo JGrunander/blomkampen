@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Maximize2, ExternalLink, Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand, Volume2, VolumeX } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
@@ -19,12 +19,24 @@ const TitelPreview = () => {
   const [mainIdx, setMainIdx] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const mainFrameRef = useRef<HTMLDivElement>(null);
 
   const mainVariant = variants[mainIdx];
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
   const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
+
+  const broadcastMute = (muted: boolean) => {
+    const message = { type: "set-muted", muted };
+    document.querySelectorAll("iframe").forEach((iframe) => {
+      try {
+        iframe.contentWindow?.postMessage(message, "*");
+      } catch {
+        // ignore cross-origin errors
+      }
+    });
+  };
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -33,6 +45,10 @@ const TitelPreview = () => {
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
   }, []);
+
+  useEffect(() => {
+    broadcastMute(isMuted);
+  }, [isMuted, mainIdx]);
 
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
@@ -62,11 +78,24 @@ const TitelPreview = () => {
           title={`Preview ${mainVariant.label}`}
           className="w-full h-full border-0"
           allow="fullscreen"
+          onLoad={() => broadcastMute(isMuted)}
         />
+        <button
+          onClick={() => setIsMuted((m) => !m)}
+          title={isMuted ? "Ljud av" : "Ljud på"}
+          className={`fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
+            isMuted
+              ? "bg-rose-500 text-white border-rose-600"
+              : "bg-background/95 text-foreground border-border"
+          }`}
+        >
+          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          {isMuted ? "Ljud av" : "Ljud på"}
+        </button>
         <button
           onClick={() => setFullscreen(false)}
           title="Tillbaka till översikten"
-          className="fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[hsl(45,95%,55%)] text-[hsl(280,30%,15%)] border-2 border-[hsl(280,30%,20%)] shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur"
+          className="fixed top-14 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full bg-[hsl(45,95%,55%)] text-[hsl(280,30%,15%)] border-2 border-[hsl(280,30%,20%)] shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur"
         >
           <ChevronLeft className="w-4 h-4" />
           Tillbaka
@@ -132,6 +161,19 @@ const TitelPreview = () => {
             >
               <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/30">
                 <div className="flex items-center gap-2">
+                  <Button
+                    size="sm"
+                    onClick={() => setIsMuted((m) => !m)}
+                    className={`gap-1.5 h-8 px-3 rounded-full border-2 font-bold text-xs transition-all duration-200 ${
+                      isMuted
+                        ? "bg-rose-500 text-white border-rose-600 hover:bg-rose-600"
+                        : "bg-background text-foreground border-border hover:bg-muted"
+                    }`}
+                    title={isMuted ? "Ljud av" : "Ljud på"}
+                  >
+                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                    <span className="hidden sm:inline">{isMuted ? "Ljud av" : "Ljud på"}</span>
+                  </Button>
                   <span className="text-xl">{mainVariant.flag}</span>
                   <span className="font-semibold text-sm">
                     Huvudskärm – {mainVariant.label}
@@ -178,6 +220,7 @@ const TitelPreview = () => {
                   title={`Preview ${mainVariant.label}`}
                   className="w-full h-full border-0"
                   allow="fullscreen"
+                  onLoad={() => broadcastMute(isMuted)}
                 />
               </div>
             </div>
@@ -218,6 +261,7 @@ const TitelPreview = () => {
                         title={`Thumbnail ${v.label}`}
                         className="border-0"
                         style={{ width: 1280, height: 800 }}
+                        onLoad={() => broadcastMute(isMuted)}
                       />
                     </div>
                     <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center">

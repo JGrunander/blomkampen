@@ -3,6 +3,8 @@
  * Prioritizes high-quality / natural voices when available.
  */
 
+import { isAudioMuted } from "./audioMute";
+
 type GameLanguage = "sv" | "en" | "sr";
 
 const LANG_TAGS: Record<GameLanguage, string[]> = {
@@ -97,6 +99,8 @@ export async function speakText(
   if (!("speechSynthesis" in window)) return;
 
   window.speechSynthesis.cancel();
+
+  if (isAudioMuted()) return;
 
   // Ensure voices are loaded
   await loadVoices();
