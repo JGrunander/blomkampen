@@ -622,30 +622,24 @@ const HangmanGame = () => {
 
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
-      {/* Mute toggle button - fixed top left */}
+      {/* Mute toggle button - fixed top left, circular green speaker icon */}
       <button
         onClick={() => {
           const v = !muted;
           setAudioMuted(v);
           setMuted(v);
         }}
-        className={`fixed top-2 left-2 z-[9999] flex flex-col items-center justify-center gap-0.5 px-4 py-2.5 rounded-2xl border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 ${
-          muted
-            ? "bg-rose-500 text-white border-rose-600"
-            : "bg-emerald-500 text-white border-emerald-600"
+        className={`fixed top-3 left-3 z-[9999] w-14 h-14 rounded-full bg-emerald-500 text-white shadow-xl border-4 border-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 ${
+          muted ? "opacity-90" : ""
         }`}
         title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
+        aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
       >
         {muted ? (
           <VolumeX className="w-7 h-7" strokeWidth={2.5} />
         ) : (
           <Volume2 className="w-7 h-7" strokeWidth={2.5} />
         )}
-        <span className="text-[10px] sm:text-xs font-extrabold leading-tight tracking-wide text-center">
-          {muted
-            ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
-            : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
-        </span>
       </button>
       {/* Fullscreen toggle button - fixed top right */}
       <button
