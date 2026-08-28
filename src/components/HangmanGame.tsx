@@ -1051,14 +1051,19 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         }} transition={{
           delay: 0.2
         }}>
-          <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
-          <WordFilterDropdown
-            language={language}
-            wordFilter={wordFilter}
-            onWordFilterChange={handleWordFilterChange}
-            toddlerInputMode={toddlerInputMode}
-            onToddlerInputModeChange={setToddlerInputMode}
-          />
+          {!hasCustomWords && (
+            <>
+              <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
+              <WordFilterDropdown
+                language={language}
+                wordFilter={wordFilter}
+                onWordFilterChange={handleWordFilterChange}
+                toddlerInputMode={toddlerInputMode}
+                onToddlerInputModeChange={setToddlerInputMode}
+              />
+            </>
+          )}
+
           <DifficultySettings 
             difficulty={difficulty} 
             maxWrongGuesses={maxWrongGuesses} 
