@@ -19,7 +19,9 @@ const TitelPreview = () => {
   const [mainIdx, setMainIdx] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [locked, setLocked] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(() => {
+    try { return localStorage.getItem("blomkampen.audioMuted") === "1"; } catch { return false; }
+  });
   const mainFrameRef = useRef<HTMLDivElement>(null);
 
   const mainVariant = variants[mainIdx];
