@@ -1,4 +1,5 @@
 import { useCallback, useRef } from "react";
+import { isAudioMuted } from "@/utils/audioMute";
 
 /**
  * Generates child-friendly sound effects for correct/wrong letter guesses
@@ -16,6 +17,7 @@ export const useLetterSounds = () => {
 
   /** Happy rising "ding" for a correct letter */
   const playCorrectSound = useCallback(() => {
+    if (isAudioMuted()) return;
     try {
       const ctx = getCtx();
       const now = ctx.currentTime;
@@ -41,6 +43,7 @@ export const useLetterSounds = () => {
 
   /** Soft low "boop" for a wrong letter */
   const playWrongSound = useCallback(() => {
+    if (isAudioMuted()) return;
     try {
       const ctx = getCtx();
       const now = ctx.currentTime;
