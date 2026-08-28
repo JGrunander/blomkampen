@@ -3,6 +3,8 @@
  * Prioritizes high-quality / natural voices when available.
  */
 
+import { isAudioMuted } from "./audioMute";
+
 type GameLanguage = "sv" | "en" | "sr";
 
 const LANG_TAGS: Record<GameLanguage, string[]> = {
