@@ -630,8 +630,10 @@ const HangmanGame = () => {
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`w-14 h-14 rounded-full bg-emerald-500 text-white shadow-xl border-4 border-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 ${
-            muted ? "opacity-90" : ""
+          className={`w-14 h-14 rounded-full text-white border-4 border-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 ${
+            muted
+              ? "bg-emerald-500/30 opacity-60 shadow-md"
+              : "bg-emerald-500 shadow-[0_0_22px_rgba(16,185,129,0.55)] ring-4 ring-emerald-300/60"
           }`}
           title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
           aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
@@ -642,7 +644,7 @@ const HangmanGame = () => {
             <Volume2 className="w-7 h-7" strokeWidth={2.5} />
           )}
         </button>
-        <span className="text-[10px] font-extrabold leading-tight tracking-wide text-center text-emerald-600 drop-shadow-sm">
+        <span className={`text-[10px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm ${muted ? "text-emerald-600/50" : "text-emerald-600"}`}>
           {muted
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
