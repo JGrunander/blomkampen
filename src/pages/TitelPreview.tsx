@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Maximize2, ExternalLink, Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand } from "lucide-react";
+import { Maximize2, ExternalLink, Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand, Volume2, VolumeX } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
@@ -19,12 +19,24 @@ const TitelPreview = () => {
   const [mainIdx, setMainIdx] = useState(0);
   const [fullscreen, setFullscreen] = useState(false);
   const [locked, setLocked] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const mainFrameRef = useRef<HTMLDivElement>(null);
 
   const mainVariant = variants[mainIdx];
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
   const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
+
+  const broadcastMute = (muted: boolean) => {
+    const message = { type: "set-muted", muted };
+    document.querySelectorAll("iframe").forEach((iframe) => {
+      try {
+        iframe.contentWindow?.postMessage(message, "*");
+      } catch {
+        // ignore cross-origin errors
+      }
+    });
+  };
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -33,6 +45,10 @@ const TitelPreview = () => {
     window.addEventListener("message", onMsg);
     return () => window.removeEventListener("message", onMsg);
   }, []);
+
+  useEffect(() => {
+    broadcastMute(isMuted);
+  }, [isMuted, mainIdx]);
 
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
