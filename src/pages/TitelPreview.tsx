@@ -261,6 +261,7 @@ const TitelPreview = () => {
                         title={`Thumbnail ${v.label}`}
                         className="border-0"
                         style={{ width: 1280, height: 800 }}
+                        onLoad={() => broadcastMute(isMuted)}
                       />
                     </div>
                     <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
