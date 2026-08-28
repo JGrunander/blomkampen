@@ -92,7 +92,7 @@ const TitelPreview = () => {
           onLoad={() => broadcastMute(isMuted)}
         />
         <button
-          onClick={() => setIsMuted((m) => !m)}
+          onClick={toggleMute}
           title={isMuted ? "Ljud av" : "Ljud på"}
           className={`fixed top-3 left-3 z-[10000] flex items-center gap-1.5 px-3 py-2 rounded-full border-2 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur ${
             isMuted
@@ -174,7 +174,7 @@ const TitelPreview = () => {
                 <div className="flex items-center gap-2">
                   <Button
                     size="sm"
-                    onClick={() => setIsMuted((m) => !m)}
+                    onClick={toggleMute}
                     className={`gap-1.5 h-8 px-3 rounded-full border-2 font-bold text-xs transition-all duration-200 ${
                       isMuted
                         ? "bg-rose-500 text-white border-rose-600 hover:bg-rose-600"
