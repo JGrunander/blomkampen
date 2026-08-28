@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Lock, Unlock, Expand, Volume2, VolumeX } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand, Volume2, VolumeX } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 
 type Variant = {
