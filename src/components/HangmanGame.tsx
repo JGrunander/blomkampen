@@ -69,8 +69,31 @@ const getValidLetters = (language: Language): string => {
   return "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ";
 };
 
-const HangmanGame = () => {
+interface HangmanGameProps {
+  /** Teacher-created word list (from a QR code) – overrides the built-in lists */
+  customWords?: WordData[];
+  customListName?: string;
+  forcedLanguage?: Language;
+}
+
+const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGameProps = {}) => {
+  const hasCustomWords = !!customWords && customWords.length > 0;
+
+  // Pick a word: teacher list when present, otherwise the built-in lists
+  const pickWord = useCallback(
+    (lang: Language, diff: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
+      if (customWords && customWords.length > 0) {
+        let pool = customWords;
+        if (pool.length > 1 && lastWord) pool = pool.filter(w => w.word !== lastWord);
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+      return getWord(lang, diff, lastWord, filter);
+    },
+    [customWords],
+  );
+
   const [language, setLanguage] = useState<Language>(() => {
+    if (forcedLanguage) return forcedLanguage;
     try {
       // URL override (used by /titel-preview iframes): ?lang=sv|en|sr
       const params = new URLSearchParams(window.location.search);
@@ -83,6 +106,7 @@ const HangmanGame = () => {
   });
 
   const urlLangLocked = (() => {
+    if (forcedLanguage) return true;
     try {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
@@ -153,7 +177,7 @@ const HangmanGame = () => {
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
 
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
-    getWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY, undefined, { type: "all" })
+    pickWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY, undefined, { type: "all" })
   );
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
@@ -322,7 +346,7 @@ const HangmanGame = () => {
       setOriginalHintDifficulty(null);
     }
     
-    const nextWord = getWord(language, difficulty, currentWord.word, wordFilter);
+    const nextWord = pickWord(language, difficulty, currentWord.word, wordFilter);
     setCurrentWord(nextWord);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -334,7 +358,7 @@ const HangmanGame = () => {
     setUsedExtraHelp(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
-  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word]);
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
@@ -429,7 +453,7 @@ const HangmanGame = () => {
     setIsSuperHard(newSuperHard);
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
     setDifficulty("hard"); // Super hard always uses hard words
-    setCurrentWord(getWord(language, "hard", undefined, wordFilter));
+    setCurrentWord(pickWord(language, "hard", undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -447,7 +471,7 @@ const HangmanGame = () => {
       setIsSuperHard(false);
       setShowHint(true);
       setHintDifficulty("easy");
-      setCurrentWord(getWord(language, "easy", undefined, babblarnaFilter));
+      setCurrentWord(pickWord(language, "easy", undefined, babblarnaFilter));
       setGuessedLetters(new Set());
       setWrongGuesses(0);
       setActiveHintDifficulty("easy");
@@ -459,7 +483,7 @@ const HangmanGame = () => {
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
-    setCurrentWord(getWord(language, newDifficulty, undefined, wordFilter));
+    setCurrentWord(pickWord(language, newDifficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -468,7 +492,7 @@ const HangmanGame = () => {
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     setLanguage(newLanguage);
-    setCurrentWord(getWord(newLanguage, difficulty, undefined, wordFilter));
+    setCurrentWord(pickWord(newLanguage, difficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -487,7 +511,7 @@ const HangmanGame = () => {
   // Handle word filter change
   const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
     setWordFilter(newFilter);
-    setCurrentWord(getWord(language, difficulty, undefined, newFilter));
+    setCurrentWord(pickWord(language, difficulty, undefined, newFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
