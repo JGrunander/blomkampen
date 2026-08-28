@@ -1499,6 +1499,25 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           </div>
         </div>
 
+        {/* Teacher mode entry – discreet, never shown in pupil mode (QR link) */}
+        {!hasCustomWords && (
+          <a
+            href="/larare"
+            className="fixed bottom-2 right-2 z-[60] pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-700/85 text-white/95 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-sm hover:bg-slate-800 transition-colors"
+            title="Lärarläge – skapa ordlistor och QR-koder"
+          >
+            <GraduationCap className="w-3.5 h-3.5" />
+            {language === "en" ? "Teacher mode" : language === "sr" ? "Режим за учитеље" : "Lärarläge"}
+          </a>
+        )}
+
+        {/* Pupil mode: name of the teacher's word list */}
+        {hasCustomWords && customListName && (
+          <div className="fixed bottom-2 right-2 z-[60] px-3 py-1.5 rounded-full bg-slate-700/70 text-white/95 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-sm">
+            📚 {customListName}
+          </div>
+        )}
+
         {/* Game Status Modal */}
         <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
 
