@@ -118,16 +118,23 @@ const HangmanGame = () => {
     try { localStorage.setItem("blomkampen.language", language); } catch {}
   }, [language, urlLangLocked]);
 
+  // Mute state for the game UI (shared via localStorage + postMessage)
+  const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
+
   // Listen for mute commands from parent preview window
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
       if (e.data?.type === "set-muted") {
-        setAudioMuted(!!e.data.muted);
+        const v = !!e.data.muted;
+        setAudioMuted(v);
+        setMuted(v);
       }
     };
     const onStorage = (e: StorageEvent) => {
       if (e.key === "blomkampen.audioMuted") {
-        setAudioMuted(e.newValue === "1");
+        const v = e.newValue === "1";
+        setAudioMuted(v);
+        setMuted(v);
       }
     };
     window.addEventListener("message", onMsg);
@@ -615,6 +622,22 @@ const HangmanGame = () => {
 
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+      {/* Mute toggle button - fixed top left */}
+      <button
+        onClick={() => {
+          const v = !muted;
+          setAudioMuted(v);
+          setMuted(v);
+        }}
+        className="fixed top-1 left-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
+        title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
+      >
+        {muted ? (
+          <VolumeX className="w-3.5 h-3.5 text-foreground" />
+        ) : (
+          <Volume2 className="w-3.5 h-3.5 text-foreground" />
+        )}
+      </button>
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
