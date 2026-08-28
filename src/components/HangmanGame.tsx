@@ -118,6 +118,17 @@ const HangmanGame = () => {
     try { localStorage.setItem("blomkampen.language", language); } catch {}
   }, [language, urlLangLocked]);
 
+  // Listen for mute commands from parent preview window
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => {
+      if (e.data?.type === "set-muted") {
+        setAudioMuted(!!e.data.muted);
+      }
+    };
+    window.addEventListener("message", onMsg);
+    return () => window.removeEventListener("message", onMsg);
+  }, []);
+
 
 
   const [titlePickerOpen, setTitlePickerOpen] = useState(false);
