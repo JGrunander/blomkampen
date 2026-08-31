@@ -114,7 +114,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     } catch { return false; }
   })();
 
-  // Geo-IP detection: default to English for visitors outside Sweden (only on first visit)
+  // Geo-IP detection: pick the language that matches the visitor's country (first visit only)
   useEffect(() => {
     if (urlLangLocked) return;
     try {
@@ -122,19 +122,42 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       if (localStorage.getItem("blomkampen.geoChecked")) return;
     } catch {}
     const controller = new AbortController();
-    fetch("https://ipapi.co/json/", { signal: controller.signal })
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        try { localStorage.setItem("blomkampen.geoChecked", "1"); } catch {}
-        if (!data) return;
-        const country = (data.country_code || data.country || "").toUpperCase();
-        if (country && country !== "SE") {
-          setLanguage("en");
+
+    const languageForCountry = (country: string): Language => {
+      if (country === "SE") return "sv";
+      // Serbian-speaking / ex-Yugoslav region
+      if (["RS", "ME", "BA", "HR", "MK", "XK", "SI"].includes(country)) return "sr";
+      return "en";
+    };
+
+    const fetchGeo = async () => {
+      const endpoints = ["https://ipapi.co/json/", "https://ipwho.is/"];
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const country = String(
+            data?.country_code || data?.country_code_iso3 || data?.country || ""
+          ).toUpperCase().slice(0, 2);
+          if (country) return country;
+        } catch {
+          if (controller.signal.aborted) return "";
         }
-      })
-      .catch(() => {});
+      }
+      return "";
+    };
+
+    fetchGeo().then((country) => {
+      if (controller.signal.aborted) return;
+      try { localStorage.setItem("blomkampen.geoChecked", "1"); } catch {}
+      if (!country) return;
+      setLanguage(languageForCountry(country));
+    });
+
     return () => controller.abort();
   }, [urlLangLocked]);
+
 
   // Persist language selection (but not when overridden by URL — iframe previews shouldn't write)
   useEffect(() => {
