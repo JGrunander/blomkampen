@@ -164,9 +164,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     fetchGeo().then((country) => {
       if (controller.signal.aborted) return;
       try { localStorage.setItem("blomkampen.geoChecked", "1"); } catch {}
-      if (!country) return;
-      setLanguage(languageForCountry(country));
+      const geoLang = country ? languageForCountry(country) : null;
+      // Browser language wins over a generic "en" guess from geo
+      const next = geoLang && geoLang !== "en" ? geoLang : (browserLang ?? geoLang);
+      if (next) setLanguage(next);
     });
+
 
     return () => controller.abort();
   }, [urlLangLocked]);
