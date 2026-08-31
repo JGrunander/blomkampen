@@ -99,8 +99,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
       if (urlLang === "sv" || urlLang === "en" || urlLang === "sr") return urlLang as Language;
-      const saved = localStorage.getItem("blomkampen.language");
-      if (saved === "sv" || saved === "en" || saved === "sr") return saved as Language;
     } catch {}
     return DEFAULT_LANGUAGE;
   });
@@ -114,13 +112,10 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     } catch { return false; }
   })();
 
-  // Geo-IP detection: pick the language that matches the visitor's country (first visit only)
+  // Geo-IP detection: pick the language that matches the visitor's country on every new visit.
+  // A previously saved language must not override the current computer's IP location.
   useEffect(() => {
     if (urlLangLocked) return;
-    try {
-      if (localStorage.getItem("blomkampen.language")) return;
-      if (localStorage.getItem("blomkampen.geoChecked")) return;
-    } catch {}
     const controller = new AbortController();
 
     const languageForCountry = (country: string): Language => {
@@ -163,23 +158,15 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
     fetchGeo().then((country) => {
       if (controller.signal.aborted) return;
-      try { localStorage.setItem("blomkampen.geoChecked", "1"); } catch {}
       const geoLang = country ? languageForCountry(country) : null;
-      // Browser language wins over a generic "en" guess from geo
-      const next = geoLang && geoLang !== "en" ? geoLang : (browserLang ?? geoLang);
-      if (next) setLanguage(next);
+      const next = geoLang ?? browserLang ?? DEFAULT_LANGUAGE;
+      setLanguage(next);
     });
 
 
     return () => controller.abort();
   }, [urlLangLocked]);
 
-
-  // Persist language selection (but not when overridden by URL — iframe previews shouldn't write)
-  useEffect(() => {
-    if (urlLangLocked) return;
-    try { localStorage.setItem("blomkampen.language", language); } catch {}
-  }, [language, urlLangLocked]);
 
   // Mute state for the game UI (shared via localStorage + postMessage)
   const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
