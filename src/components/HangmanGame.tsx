@@ -125,10 +125,23 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
     const languageForCountry = (country: string): Language => {
       if (country === "SE") return "sv";
-      // Serbian-speaking / ex-Yugoslav region
-      if (["RS", "ME", "BA", "HR", "MK", "XK", "SI"].includes(country)) return "sr";
+      // Only actual Serbian-speaking countries
+      if (["RS", "ME", "BA"].includes(country)) return "sr";
       return "en";
     };
+
+    // Browser language is the most reliable signal – use it when it is clear
+    const browserLang = (() => {
+      const langs = (navigator.languages && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || ""]).map((l) => l.toLowerCase());
+      for (const l of langs) {
+        if (l.startsWith("sv")) return "sv" as Language;
+        if (l.startsWith("sr")) return "sr" as Language;
+        if (l.startsWith("en")) return "en" as Language;
+      }
+      return null;
+    })();
 
     const fetchGeo = async () => {
       const endpoints = ["https://ipapi.co/json/", "https://ipwho.is/"];
@@ -137,16 +150,16 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           const res = await fetch(url, { signal: controller.signal });
           if (!res.ok) continue;
           const data = await res.json();
-          const country = String(
-            data?.country_code || data?.country_code_iso3 || data?.country || ""
-          ).toUpperCase().slice(0, 2);
-          if (country) return country;
+          // Only trust a proper 2-letter ISO country code
+          const raw = String(data?.country_code ?? "").toUpperCase();
+          if (/^[A-Z]{2}$/.test(raw)) return raw;
         } catch {
           if (controller.signal.aborted) return "";
         }
       }
       return "";
     };
+
 
     fetchGeo().then((country) => {
       if (controller.signal.aborted) return;
