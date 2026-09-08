@@ -152,9 +152,9 @@ const DifficultySettings = ({
           title={t.changeDifficulty}
         >
           <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning flex-shrink-0" />
-          <div className="flex flex-col items-start leading-none gap-0">
-            <span className="text-base sm:text-lg font-semibold whitespace-nowrap leading-none">{t.changeDifficulty}</span>
-            <span className="text-base sm:text-lg font-semibold text-muted-foreground whitespace-nowrap leading-none">{wordEmoji} {actualWordLevel}</span>
+          <div className="flex flex-col items-start leading-none gap-1">
+            <span className="text-sm sm:text-base font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
+            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
           </div>
         </Button>
       </PopoverTrigger>
