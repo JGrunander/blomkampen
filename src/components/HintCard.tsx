@@ -24,31 +24,10 @@ const HintCard = ({
   onNewGame, 
   showHint = true,
 }: HintCardProps) => {
-  const [isSpeaking, setIsSpeaking] = useState(false);
-
-  const speechLang = hintLanguage || language;
-
-  const speakHint = useCallback(() => {
-    if (!hint) return;
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-    setIsSpeaking(true);
-    speakText(hint, speechLang).finally(() => setIsSpeaking(false));
-  }, [hint, speechLang, isSpeaking]);
-
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
     if (language === "en") return "New word";
     return "Нова реч";
-  };
-
-  const getReadHintTitle = () => {
-    if (language === "sv") return "Läs upp ledtråden";
-    if (language === "en") return "Read hint aloud";
-    return "Прочитај наговештај";
   };
 
 
