@@ -1,7 +1,5 @@
-import { useState, useCallback } from "react";
-import { speakText } from "@/utils/speechHelper";
 import { motion } from "framer-motion";
-import { Lightbulb, Volume2, VolumeX, RotateCcw } from "lucide-react";
+import { Lightbulb, RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
@@ -26,31 +24,10 @@ const HintCard = ({
   onNewGame, 
   showHint = true,
 }: HintCardProps) => {
-  const [isSpeaking, setIsSpeaking] = useState(false);
-
-  const speechLang = hintLanguage || language;
-
-  const speakHint = useCallback(() => {
-    if (!hint) return;
-    if (isSpeaking) {
-      window.speechSynthesis.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-    setIsSpeaking(true);
-    speakText(hint, speechLang).finally(() => setIsSpeaking(false));
-  }, [hint, speechLang, isSpeaking]);
-
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
     if (language === "en") return "New word";
     return "Нова реч";
-  };
-
-  const getReadHintTitle = () => {
-    if (language === "sv") return "Läs upp ledtråden";
-    if (language === "en") return "Read hint aloud";
-    return "Прочитај наговештај";
   };
 
 
@@ -95,32 +72,8 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Right: Speaker + Nytt ord buttons */}
+        {/* Right: Nytt ord button */}
         <div className="flex items-center gap-3 flex-shrink-0">
-          {showHint && hint && (
-            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={speakHint}
-                className={`h-10 w-10 sm:h-11 sm:w-11 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
-                  isSpeaking 
-                    ? "border-purple-300 text-white animate-pulse shadow-purple-300/50" 
-                    : "border-purple-300 text-white hover:shadow-xl hover:scale-105 shadow-purple-200/50"
-                }`}
-                style={{ background: isSpeaking ? '#b06ae0' : '#C77DFF' }}
-                onMouseEnter={e => { if (!isSpeaking) e.currentTarget.style.background = '#b06ae0'; }}
-                onMouseLeave={e => { if (!isSpeaking) e.currentTarget.style.background = '#C77DFF'; }}
-                title={getReadHintTitle()}
-              >
-                {isSpeaking ? (
-                  <VolumeX className="w-6 h-6 sm:w-6 sm:h-6" strokeWidth={3} />
-                ) : (
-                  <Volume2 className="w-6 h-6 sm:w-6 sm:h-6" strokeWidth={3} />
-                )}
-              </Button>
-            </motion.div>
-          )}
           {onNewGame && (
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
