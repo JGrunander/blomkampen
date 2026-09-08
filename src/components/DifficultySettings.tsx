@@ -148,13 +148,13 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
-          className={`rounded-full border-2 btn-bounce h-9 sm:h-11 px-2.5 sm:px-3.5 gap-1.5 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
+          className={`rounded-full border-2 btn-bounce h-10 sm:h-12 px-3 sm:px-4 gap-2 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
           title={t.changeDifficulty}
         >
-          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-warning flex-shrink-0" />
+          <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none gap-1">
-            <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
-            <span className="text-xs sm:text-sm font-semibold text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
+            <span className="text-sm sm:text-base font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
+            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
           </div>
         </Button>
       </PopoverTrigger>
