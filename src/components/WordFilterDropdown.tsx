@@ -133,7 +133,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
     label: React.ReactNode,
     item: SelectionItem,
     filter: WordFilter,
-    extra?: { title?: string }
+    extra?: { title?: string; className?: string }
   ) => {
     if (multiMode) {
       return (
@@ -142,7 +142,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
           size="sm"
           variant={isMultiSelected(item) ? "default" : "ghost"}
           onClick={() => toggleMultiItem(item)}
-          className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+          className={`rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold ${extra?.className || ''}`}
           title={extra?.title}
         >
           {renderCheckbox(item)}
@@ -156,7 +156,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
         size="sm"
         variant={isFilterActive(filter) ? "default" : "ghost"}
         onClick={() => handleSelect(filter)}
-        className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+        className={`rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold ${extra?.className || ''}`}
         title={extra?.title}
       >
         {label}
@@ -177,7 +177,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
         </button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[96vw] sm:w-[680px] p-4 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
+        className="w-[96vw] sm:w-[760px] lg:w-[920px] p-4 rounded-xl z-[9999] bg-background border-2 border-info/30 shadow-lg"
         align="center"
         side="bottom"
         sideOffset={4}
@@ -225,7 +225,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
           <p className="text-xs sm:text-sm font-bold text-purple-600 px-1 pt-3 pb-1 uppercase tracking-wider">
             {getWordClassSectionLabel()}
           </p>
-          <div className="flex flex-wrap gap-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1">
             {wordClassOptions
               .filter((wc) => {
                 if (wc.key === "särskrivning") return language === "sv";
@@ -239,7 +239,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
                   <span>{wc[language]}</span>,
                   item,
                   filter,
-                  { title: getWordClassDescription(wc.key, language) }
+                  { title: getWordClassDescription(wc.key, language), className: "w-full" }
                 );
               })}
           </div>
@@ -248,7 +248,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
           <p className="text-xs sm:text-sm font-bold text-foreground px-1 pt-3 pb-1 uppercase tracking-wider">
             {getCategorySectionLabel()}
           </p>
-          <div className="flex flex-wrap gap-1">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-1">
             {thematicCategories
               .filter((cat) => {
                 if (cat.key === "Särskrivningar") return language === "sv";
@@ -261,7 +261,8 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
                 return renderItem(
                   <><span>{cat.emoji}</span><span>{cat[language]}</span></>,
                   item,
-                  filter
+                  filter,
+                  { className: "w-full" }
                 );
               })}
           </div>
