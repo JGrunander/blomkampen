@@ -133,7 +133,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
     label: React.ReactNode,
     item: SelectionItem,
     filter: WordFilter,
-    extra?: { title?: string }
+    extra?: { title?: string; className?: string }
   ) => {
     if (multiMode) {
       return (
@@ -142,7 +142,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
           size="sm"
           variant={isMultiSelected(item) ? "default" : "ghost"}
           onClick={() => toggleMultiItem(item)}
-          className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+          className={`rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold ${extra?.className || ''}`}
           title={extra?.title}
         >
           {renderCheckbox(item)}
@@ -156,7 +156,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
         size="sm"
         variant={isFilterActive(filter) ? "default" : "ghost"}
         onClick={() => handleSelect(filter)}
-        className="rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold"
+        className={`rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold ${extra?.className || ''}`}
         title={extra?.title}
       >
         {label}
