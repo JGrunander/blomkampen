@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Lightbulb, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
