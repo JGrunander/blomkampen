@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Lightbulb, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
@@ -39,20 +39,6 @@ const HintCard = ({
       transition={{ delay: 0.3 }}
     >
       <div className="flex items-center mb-0.5 w-full gap-1.5">
-        {/* Left: Lightbulb */}
-        <div className="flex-shrink-0">
-          {showHint && category && (
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-info/30 flex items-center justify-center">
-              <motion.div
-                animate={{ rotate: [0, 15, -15, 0] }}
-                transition={{ duration: 1, repeat: Infinity, repeatDelay: 3 }}
-              >
-                <Lightbulb className="w-4 h-4 sm:w-5 sm:h-5 text-info-foreground" />
-              </motion.div>
-            </div>
-          )}
-        </div>
-
         {/* Center: Word class + Category - always show category, word class only with hints */}
         <div className="flex-1 flex items-center justify-center gap-1.5">
           {category && (
