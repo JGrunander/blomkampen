@@ -38,9 +38,12 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center mb-0.5 w-full gap-1.5">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center mb-0.5 w-full gap-1.5">
+        {/* Left spacer to balance the right button so category stays centered */}
+        <div />
+
         {/* Center: Word class + Category - always show category, word class only with hints */}
-        <div className="flex-1 flex items-center justify-center gap-1.5">
+        <div className="flex items-center justify-center gap-1.5">
           {category && (
             <>
               {showHint && !["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
@@ -59,7 +62,7 @@ const HintCard = ({
         </div>
 
         {/* Right: Nytt ord button */}
-        <div className="flex items-center gap-3 flex-shrink-0">
+        <div className="flex items-center justify-end gap-3">
           {onNewGame && (
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
