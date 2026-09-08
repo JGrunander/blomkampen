@@ -95,32 +95,8 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Right: Speaker + Nytt ord buttons */}
+        {/* Right: Nytt ord button */}
         <div className="flex items-center gap-3 flex-shrink-0">
-          {showHint && hint && (
-            <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={speakHint}
-                className={`h-10 w-10 sm:h-11 sm:w-11 p-0 rounded-full border-2 transition-all duration-200 shadow-lg ${
-                  isSpeaking 
-                    ? "border-purple-300 text-white animate-pulse shadow-purple-300/50" 
-                    : "border-purple-300 text-white hover:shadow-xl hover:scale-105 shadow-purple-200/50"
-                }`}
-                style={{ background: isSpeaking ? '#b06ae0' : '#C77DFF' }}
-                onMouseEnter={e => { if (!isSpeaking) e.currentTarget.style.background = '#b06ae0'; }}
-                onMouseLeave={e => { if (!isSpeaking) e.currentTarget.style.background = '#C77DFF'; }}
-                title={getReadHintTitle()}
-              >
-                {isSpeaking ? (
-                  <VolumeX className="w-6 h-6 sm:w-6 sm:h-6" strokeWidth={3} />
-                ) : (
-                  <Volume2 className="w-6 h-6 sm:w-6 sm:h-6" strokeWidth={3} />
-                )}
-              </Button>
-            </motion.div>
-          )}
           {onNewGame && (
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
