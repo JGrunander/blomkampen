@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, Volume2 } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
+import { isAudioMuted } from "@/utils/audioMute";
+import { speakText } from "@/utils/speechHelper";
 import { thematicCategories, getWordClass, getWordClassLabel } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
@@ -13,6 +16,7 @@ interface HintCardProps {
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   showHint?: boolean;
+  word?: string;
 }
 
 const HintCard = ({ 
@@ -23,7 +27,25 @@ const HintCard = ({
   onHintLanguageChange,
   onNewGame, 
   showHint = true,
+  word,
 }: HintCardProps) => {
+  const [muted, setMuted] = useState(isAudioMuted);
+
+  useEffect(() => {
+    const update = () => setMuted(isAudioMuted());
+    window.addEventListener("storage", update);
+    const interval = setInterval(update, 200);
+    return () => {
+      window.removeEventListener("storage", update);
+      clearInterval(interval);
+    };
+  }, []);
+
+  const handleSpeak = () => {
+    if (!word) return;
+    const text = showHint && hint ? `${word}. ${hint}` : word;
+    speakText(text, language);
+  };
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
     if (language === "en") return "New word";
