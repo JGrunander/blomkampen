@@ -43,8 +43,14 @@ const HintCard = ({
 
   const handleSpeak = () => {
     if (!word) return;
-    const text = showHint && hint ? `${word}. ${hint}` : word;
-    speakText(text, language);
+    const categoryLabel = (() => {
+      const cat = thematicCategories.find(c => c.key === category);
+      return cat ? cat[language] : category;
+    })();
+    const parts = [word];
+    if (categoryLabel) parts.push(categoryLabel);
+    if (showHint && hint) parts.push(hint);
+    speakText(parts.join(". "), language);
   };
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
