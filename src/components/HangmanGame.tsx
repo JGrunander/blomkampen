@@ -672,7 +672,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
-      {/* Mute toggle button - fixed top left, circular green speaker icon with label */}
+      {/* Mute toggle button - fixed top left, circular yellow speaker icon with label */}
       <div className="fixed top-3 left-3 z-[9999] flex flex-col items-center gap-1">
         <button
           onClick={() => {
@@ -682,8 +682,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           }}
           className={`w-14 h-14 rounded-full text-white border-4 border-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 ${
             muted
-              ? "bg-emerald-500/30 opacity-60 shadow-md"
-              : "bg-emerald-500 shadow-[0_0_22px_rgba(16,185,129,0.55)] ring-4 ring-emerald-300/60"
+              ? "bg-[#FFD93D]/30 opacity-60 shadow-md"
+              : "bg-[#FFD93D] shadow-[0_0_22px_rgba(255,217,61,0.55)] ring-4 ring-[#FFD93D]/60"
           }`}
           title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
           aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
@@ -694,7 +694,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             <Volume2 className="w-7 h-7" strokeWidth={2.5} />
           )}
         </button>
-        <span className={`text-[10px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm ${muted ? "text-emerald-600/50" : "text-emerald-600"}`}>
+        <span className={`text-[10px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm ${muted ? "text-[#FFD93D]/50" : "text-[#FFD93D]"}`}>
           {muted
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
