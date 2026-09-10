@@ -198,7 +198,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
   const [titlePickerOpen, setTitlePickerOpen] = useState(false);
-  const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | null>(null);
+  const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | "sr" | null>(null);
 
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
 
@@ -775,10 +775,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               className="parklek-title"
               onClick={() => setTitlePickerOpen(true)}
               style={{ cursor: 'pointer' }}
-              title="Jämför svensk och engelsk rubrik"
+              title={language === "en" ? "Choose title" : language === "sr" ? "Изабери наслов" : "Jämför svensk, engelsk och serbisk rubrik"}
             >
               {(language === "en"
                 ? ["B","L","O","O","M","B","A","T","T","L","E"]
+                : language === "sr"
+                ? ["Б","Л","О","М","К","А","М","П","Е","Н"]
                 : ["B","L","O","M","K","A","M","P","E","N"]
               ).map((ch, i) => <span key={i}>{ch}</span>)}
             </span>
@@ -842,7 +844,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   <>
                     <div className="flex items-center justify-between mb-6">
                       <h2 className="text-lg sm:text-xl font-bold text-foreground">
-                        {language === "en" ? "Choose title" : "Välj rubrik"}
+                        {language === "en" ? "Choose title" : language === "sr" ? "Изабери наслов" : "Välj rubrik"}
                       </h2>
                       <button
                         onClick={() => setTitlePickerOpen(false)}
@@ -852,10 +854,11 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                         <X className="w-5 h-5" />
                       </button>
                     </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {([
                         { code: "sv" as const, label: "Svenska 🇸🇪", letters: ["B","L","O","M","K","A","M","P","E","N"] },
                         { code: "en" as const, label: "English 🇬🇧", letters: ["B","L","O","O","M","B","A","T","T","L","E"] },
+                        { code: "sr" as const, label: "БЛОМКАМПЕН 🇷🇸", letters: ["Б","Л","О","М","К","А","М","П","Е","Н"] },
                       ]).map((v) => {
                         const isActive = language === v.code;
                         return (
@@ -869,7 +872,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                               <span>{v.label}</span>
                               {isActive && (
                                 <span className="text-xs px-2 py-0.5 rounded-full bg-primary text-primary-foreground">
-                                  {language === "en" ? "Active" : "Aktiv"}
+                                  {language === "en" ? "Active" : language === "sr" ? "Активно" : "Aktiv"}
                                 </span>
                               )}
                             </div>
@@ -880,7 +883,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                             </div>
                             <div className="flex gap-2 w-full">
                               <Button variant="outline" className="flex-1 gap-2" onClick={() => setTitleZoomed(v.code)}>
-                                <ZoomIn className="w-4 h-4" /> {language === "en" ? "Zoom" : "Zooma"}
+                                <ZoomIn className="w-4 h-4" /> {language === "en" ? "Zoom" : language === "sr" ? "Увећај" : "Zooma"}
                               </Button>
                               <Button
                                 className="flex-1 gap-2"
@@ -890,7 +893,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                                   setTitlePickerOpen(false);
                                 }}
                               >
-                                {language === "en" ? "Select" : "Välj"}
+                                {language === "en" ? "Select" : language === "sr" ? "Изабери" : "Välj"}
                               </Button>
                             </div>
                           </div>
@@ -904,22 +907,24 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       <span className="parklek-title" style={{ transform: "scale(1.4)", transformOrigin: "center" }}>
                         {(titleZoomed === "en"
                           ? ["B","L","O","O","M","B","A","T","T","L","E"]
+                          : titleZoomed === "sr"
+                          ? ["Б","Л","О","М","К","А","М","П","Е","Н"]
                           : ["B","L","O","M","K","A","M","P","E","N"]
                         ).map((ch, i) => <span key={i}>{ch}</span>)}
                       </span>
                     </div>
                     <div className="flex gap-3">
                       <Button variant="outline" onClick={() => setTitleZoomed(null)}>
-                        {language === "en" ? "Back" : "Tillbaka"}
+                        {language === "en" ? "Back" : language === "sr" ? "Назад" : "Tillbaka"}
                       </Button>
                       <Button
                         onClick={() => {
-                          setLanguage(titleZoomed);
+                          if (titleZoomed) setLanguage(titleZoomed);
                           setTitleZoomed(null);
                           setTitlePickerOpen(false);
                         }}
                       >
-                        {language === "en" ? "Select this" : "Välj denna"}
+                        {language === "en" ? "Select this" : language === "sr" ? "Изабери овај" : "Välj denna"}
                       </Button>
                     </div>
                   </div>
