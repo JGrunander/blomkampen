@@ -680,21 +680,21 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`w-8 h-8 sm:w-7 sm:h-7 rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
+          className={`w-7 h-7 sm:w-6 sm:h-6 rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
             muted
-              ? "bg-[#FF9F68]/30 opacity-60 shadow-sm group-hover:w-12 group-hover:h-12 group-hover:opacity-100 group-hover:shadow-md group-active:w-12 group-active:h-12"
-              : "bg-[#FF9F68] shadow-sm group-hover:w-12 group-hover:h-12 group-hover:shadow-[0_0_18px_rgba(255,159,104,0.55)] group-hover:ring-4 group-hover:ring-[#FF9F68]/60 group-active:w-12 group-active:h-12 group-active:shadow-[0_0_18px_rgba(255,159,104,0.55)] group-active:ring-4 group-active:ring-[#FF9F68]/60"
+              ? "bg-[#FF9F68]/30 opacity-60 shadow-sm group-hover:w-10 group-hover:h-10 group-hover:opacity-100 group-hover:shadow-md group-active:w-10 group-active:h-10"
+              : "bg-[#FF9F68] shadow-sm group-hover:w-10 group-hover:h-10 group-hover:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-hover:ring-4 group-hover:ring-[#FF9F68]/60 group-active:w-10 group-active:h-10 group-active:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-active:ring-4 group-active:ring-[#FF9F68]/60"
           }`}
           title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
           aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
         >
           {muted ? (
-            <VolumeX className="w-4 h-4 sm:w-3.5 sm:h-3.5 group-hover:w-6 group-hover:h-6 group-active:w-6 group-active:h-6 transition-all duration-300" strokeWidth={2.5} />
+            <VolumeX className="w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5 transition-all duration-300" strokeWidth={2.5} />
           ) : (
-            <Volume2 className="w-4 h-4 sm:w-3.5 sm:h-3.5 group-hover:w-6 group-hover:h-6 group-active:w-6 group-active:h-6 transition-all duration-300" strokeWidth={2.5} />
+            <Volume2 className="w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5 transition-all duration-300" strokeWidth={2.5} />
           )}
         </button>
-        <span className={`text-[9px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 ${muted ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
+        <span className={`text-[8px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 ${muted ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
           {muted
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
