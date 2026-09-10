@@ -111,19 +111,6 @@ const TitelPreview = () => {
             >
               <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-muted/30">
                 <div className="flex items-center gap-2">
-                  <Button
-                    size="sm"
-                    onClick={toggleMute}
-                    className={`gap-1.5 h-8 px-3 rounded-full border-2 font-bold text-xs transition-all duration-200 ${
-                      isMuted
-                        ? "bg-rose-500 text-white border-rose-600 hover:bg-rose-600"
-                        : "bg-background text-foreground border-border hover:bg-muted"
-                    }`}
-                    title={isMuted ? "Ljud av" : "Ljud på"}
-                  >
-                    {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-                    <span className="hidden sm:inline">{isMuted ? "Ljud av" : "Ljud på"}</span>
-                  </Button>
                   <span className="text-xl">{mainVariant.flag}</span>
                   <span className="font-semibold text-sm">
                     Huvudskärm – {mainVariant.label}
@@ -170,7 +157,6 @@ const TitelPreview = () => {
                   title={`Preview ${mainVariant.label}`}
                   className="w-full h-full border-0"
                   allow="fullscreen"
-                  onLoad={() => broadcastMute(isMuted)}
                 />
               </div>
             </div>
@@ -211,7 +197,6 @@ const TitelPreview = () => {
                         title={`Thumbnail ${v.label}`}
                         className="border-0"
                         style={{ width: 1280, height: 800 }}
-                        onLoad={() => broadcastMute(isMuted)}
                       />
                     </div>
                     <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors flex items-center justify-center">
