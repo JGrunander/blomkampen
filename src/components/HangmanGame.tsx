@@ -1525,15 +1525,20 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           </div>
         </div>
 
-        {/* Teacher mode entry – discreet, never shown in pupil mode (QR link) */}
+        {/* Teacher mode entry – compact initial, expands on hover */}
         {!hasCustomWords && (
           <a
             href="/larare"
-            className="fixed bottom-2 right-2 z-[60] pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-700/85 text-white/95 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-sm hover:bg-slate-800 transition-colors"
+            className="group fixed bottom-2 right-2 z-[60] pointer-events-auto flex items-center gap-1 px-2 py-1.5 rounded-full bg-slate-700/85 text-white/95 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-sm hover:bg-slate-800 transition-all duration-300"
             title="Lärarläge – skapa ordlistor och QR-koder"
           >
-            <GraduationCap className="w-3.5 h-3.5" />
-            {language === "en" ? "Teacher mode" : language === "sr" ? "Режим за учитеље" : "Lärarläge"}
+            <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" />
+            <span className="inline-block">
+              {language === "en" ? "T" : language === "sr" ? "У" : "L"}
+            </span>
+            <span className="max-w-0 overflow-hidden opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 group-active:max-w-[12rem] group-active:opacity-100 transition-all duration-300 whitespace-nowrap">
+              {language === "en" ? "eacher mode" : language === "sr" ? "читељски режим" : "ärarläge"}
+            </span>
           </a>
         )}
 
