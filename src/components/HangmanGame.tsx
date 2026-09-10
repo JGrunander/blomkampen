@@ -775,10 +775,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               className="parklek-title"
               onClick={() => setTitlePickerOpen(true)}
               style={{ cursor: 'pointer' }}
-              title="Jämför svensk och engelsk rubrik"
+              title={language === "en" ? "Choose title" : language === "sr" ? "Изабери наслов" : "Jämför svensk, engelsk och serbisk rubrik"}
             >
               {(language === "en"
                 ? ["B","L","O","O","M","B","A","T","T","L","E"]
+                : language === "sr"
+                ? ["Б","Л","О","М","К","А","М","П","Е","Н"]
                 : ["B","L","O","M","K","A","M","P","E","N"]
               ).map((ch, i) => <span key={i}>{ch}</span>)}
             </span>
