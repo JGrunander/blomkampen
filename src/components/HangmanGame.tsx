@@ -1538,11 +1538,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             title="Lärarläge – skapa ordlistor och QR-koder"
           >
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" />
-            <span className="inline-block">
-              {language === "en" ? "T" : language === "sr" ? "У" : "L"}
-            </span>
-            <span className="max-w-0 overflow-hidden opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 group-active:max-w-[12rem] group-active:opacity-100 transition-all duration-300 whitespace-nowrap">
-              {language === "en" ? "eacher mode" : language === "sr" ? "читељски режим" : "ärarläge"}
+            <span className="inline-flex items-center">
+              <span className="inline-block">{language === "en" ? "T" : language === "sr" ? "У" : "L"}</span><span className="max-w-0 overflow-hidden opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 group-active:max-w-[12rem] group-active:opacity-100 transition-all duration-300 whitespace-nowrap">{language === "en" ? "eacher mode" : language === "sr" ? "читељски режим" : "ärarläge"}</span>
             </span>
           </a>
         )}
