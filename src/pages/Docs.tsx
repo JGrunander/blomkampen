@@ -109,7 +109,7 @@ const Docs = () => {
       ({
         sv: { label: "Svenska", file: "ORDLISTA_SVENSKA.md", title: "🇸🇪 Svenska ord och ledtrådar - Blomkampen", words: swedishWords },
         en: { label: "English", file: "WORDLIST_ENGLISH.md", title: "🇬🇧 English words and hints - Blomkampen", words: englishWords },
-        sr: { label: "Srpski", file: "RECNIK_SRPSKI.md", title: "🇷🇸 Српске речи и ледтроди - Blomkampen", words: serbianWords },
+        sr: { label: "БЛОМКАМПЕН", file: "RECNIK_SRPSKI.md", title: "🇷🇸 Српске речи и ледтроди - Blomkampen", words: serbianWords },
       }) satisfies Record<Lang, { label: string; file: string; title: string; words: WordData[] }>,
     []
   );
@@ -259,7 +259,7 @@ const Docs = () => {
             <TabsList className="w-full justify-start">
               <TabsTrigger value="sv">Svenska</TabsTrigger>
               <TabsTrigger value="en">English</TabsTrigger>
-              <TabsTrigger value="sr">Srpski</TabsTrigger>
+              <TabsTrigger value="sr">БЛОМКАМПЕН</TabsTrigger>
             </TabsList>
 
             <div className="mt-6">
