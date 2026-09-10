@@ -672,29 +672,29 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
-      {/* Mute toggle button - fixed top left, circular yellow speaker icon with label */}
-      <div className="fixed top-3 left-3 z-[9999] flex flex-col items-center gap-1">
+      {/* Mute toggle button - small speaker icon that grows on hover/touch */}
+      <div className="fixed top-3 left-3 z-[9999] flex flex-col items-center gap-1 group">
         <button
           onClick={() => {
             const v = !muted;
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`w-14 h-14 rounded-full text-white border-4 border-white flex items-center justify-center hover:scale-110 active:scale-95 transition-all duration-200 ${
+          className={`w-10 h-10 sm:w-9 sm:h-9 rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
             muted
-              ? "bg-[#FFD93D]/30 opacity-60 shadow-md"
-              : "bg-[#FFD93D] shadow-[0_0_22px_rgba(255,217,61,0.55)] ring-4 ring-[#FFD93D]/60"
+              ? "bg-[#FFD93D]/30 opacity-60 shadow-md group-hover:w-14 group-hover:h-14 group-hover:opacity-100 group-hover:shadow-lg group-active:w-14 group-active:h-14"
+              : "bg-[#FFD93D] shadow-md group-hover:w-14 group-hover:h-14 group-hover:shadow-[0_0_22px_rgba(255,217,61,0.55)] group-hover:ring-4 group-hover:ring-[#FFD93D]/60 group-active:w-14 group-active:h-14 group-active:shadow-[0_0_22px_rgba(255,217,61,0.55)] group-active:ring-4 group-active:ring-[#FFD93D]/60"
           }`}
           title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
           aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
         >
           {muted ? (
-            <VolumeX className="w-7 h-7" strokeWidth={2.5} />
+            <VolumeX className="w-5 h-5 sm:w-4.5 sm:h-4.5 group-hover:w-7 group-hover:h-7 group-active:w-7 group-active:h-7 transition-all duration-300" strokeWidth={2.5} />
           ) : (
-            <Volume2 className="w-7 h-7" strokeWidth={2.5} />
+            <Volume2 className="w-5 h-5 sm:w-4.5 sm:h-4.5 group-hover:w-7 group-hover:h-7 group-active:w-7 group-active:h-7 transition-all duration-300" strokeWidth={2.5} />
           )}
         </button>
-        <span className={`text-[10px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm ${muted ? "text-[#FFD93D]/50" : "text-[#FFD93D]"}`}>
+        <span className={`text-[10px] font-extrabold leading-tight tracking-wide text-center drop-shadow-sm opacity-0 group-hover:opacity-100 group-active:opacity-100 transition-opacity duration-300 ${muted ? "text-[#FFD93D]/70" : "text-[#FFD93D]"}`}>
           {muted
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
