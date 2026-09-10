@@ -240,7 +240,7 @@ const Larare = () => {
                     variant={lang === code ? "default" : "outline"}
                     onClick={() => setLang(code)}
                   >
-                    {code === "sv" ? "Svenska" : code === "en" ? "English" : "Srpski"}
+                    {code === "sv" ? "Svenska" : code === "en" ? "English" : "БЛОМКАМПЕН"}
                   </Button>
                 ))}
               </div>

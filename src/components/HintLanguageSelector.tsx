@@ -18,7 +18,7 @@ interface HintLanguageSelectorProps {
 const languageOptions: { code: HintLanguage; countryCode: string; name: string }[] = [
   { code: "sv", countryCode: "SE", name: "Svenska" },
   { code: "en", countryCode: "GB", name: "English" },
-  { code: "sr", countryCode: "RS", name: "Srpski" },
+  { code: "sr", countryCode: "RS", name: "БЛОМКАМПЕН" },
 ];
 
 const getHintLabel = (lang: HintLanguage) => {

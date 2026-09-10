@@ -12,7 +12,7 @@ type Variant = {
 const variants: Variant[] = [
   { code: "sv", label: "Svenska", flag: "🇸🇪" },
   { code: "en", label: "English", flag: "🇬🇧" },
-  { code: "sr", label: "Srpski", flag: "🇷🇸" },
+  { code: "sr", label: "БЛОМКАМПЕН", flag: "🇷🇸" },
 ];
 
 const TitelPreview = () => {
