@@ -60,9 +60,9 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center mb-0.5 w-full gap-1.5">
-        {/* Left spacer to balance the right button so category stays centered */}
-        <div />
+      <div className="flex items-center mb-0.5 w-full gap-1.5">
+        {/* Left spacer to balance the right side so category stays centered */}
+        <div className="flex-1" />
 
         {/* Center: Word class + Category - always show category, word class only with hints */}
         <div className="flex items-center justify-center gap-1.5">
@@ -83,8 +83,20 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Right: Nytt ord button */}
-        <div className="flex items-center justify-end gap-3">
+        {/* Right: Audio read-aloud + Nytt ord button */}
+        <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2">
+          {!muted && word && (
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleSpeak}
+              className="flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center border border-white/30"
+              title={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
+              aria-label={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
+            >
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
+            </motion.button>
+          )}
           {onNewGame && (
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
