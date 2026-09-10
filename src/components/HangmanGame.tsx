@@ -907,22 +907,24 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       <span className="parklek-title" style={{ transform: "scale(1.4)", transformOrigin: "center" }}>
                         {(titleZoomed === "en"
                           ? ["B","L","O","O","M","B","A","T","T","L","E"]
+                          : titleZoomed === "sr"
+                          ? ["Б","Л","О","М","К","А","М","П","Е","Н"]
                           : ["B","L","O","M","K","A","M","P","E","N"]
                         ).map((ch, i) => <span key={i}>{ch}</span>)}
                       </span>
                     </div>
                     <div className="flex gap-3">
                       <Button variant="outline" onClick={() => setTitleZoomed(null)}>
-                        {language === "en" ? "Back" : "Tillbaka"}
+                        {language === "en" ? "Back" : language === "sr" ? "Назад" : "Tillbaka"}
                       </Button>
                       <Button
                         onClick={() => {
-                          setLanguage(titleZoomed);
+                          if (titleZoomed) setLanguage(titleZoomed);
                           setTitleZoomed(null);
                           setTitlePickerOpen(false);
                         }}
                       >
-                        {language === "en" ? "Select this" : "Välj denna"}
+                        {language === "en" ? "Select this" : language === "sr" ? "Изабери овај" : "Välj denna"}
                       </Button>
                     </div>
                   </div>
