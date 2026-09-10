@@ -198,7 +198,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
   const [titlePickerOpen, setTitlePickerOpen] = useState(false);
-  const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | null>(null);
+  const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | "sr" | null>(null);
 
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
 
