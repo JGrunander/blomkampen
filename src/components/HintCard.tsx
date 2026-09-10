@@ -87,14 +87,17 @@ const HintCard = ({
         <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2">
           {!muted && word && (
             <motion.button
-              whileHover={{ scale: 1.1 }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleSpeak}
-              className="flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-violet-400 to-purple-500 text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center border border-white/30"
+              className="group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
               title={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
               aria-label={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
             >
-              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">
+                {language === "sv" ? "Läs upp" : language === "en" ? "Listen" : "Слушај"}
+              </span>
             </motion.button>
           )}
           {onNewGame && (
