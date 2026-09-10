@@ -114,6 +114,18 @@ const HintCard = ({
             />
           )}
           <p className="text-foreground font-medium text-base sm:text-lg leading-snug">{hint}</p>
+          {!muted && word && (
+            <motion.button
+              whileHover={{ scale: 1.1 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleSpeak}
+              className="ml-1 flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#FF9F68] text-white shadow-md hover:shadow-lg transition-all flex items-center justify-center"
+              title={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
+              aria-label={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
+            >
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />
+            </motion.button>
+          )}
         </div>
       )}
     </motion.div>
