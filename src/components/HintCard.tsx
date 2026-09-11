@@ -16,7 +16,6 @@ interface HintCardProps {
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   showHint?: boolean;
-  word?: string;
 }
 
 const HintCard = ({ 
@@ -27,7 +26,6 @@ const HintCard = ({
   onHintLanguageChange,
   onNewGame, 
   showHint = true,
-  word,
 }: HintCardProps) => {
   const [muted, setMuted] = useState(isAudioMuted);
 
