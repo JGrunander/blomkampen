@@ -84,7 +84,7 @@ const HintCard = ({
 
         {/* Right: Audio read-aloud + Nytt ord button */}
         <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2">
-          {!muted && word && (
+          {!muted && showHint && hint && (
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
