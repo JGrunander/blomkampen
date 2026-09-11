@@ -16,7 +16,6 @@ interface HintCardProps {
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   showHint?: boolean;
-  word?: string;
 }
 
 const HintCard = ({ 
@@ -27,7 +26,6 @@ const HintCard = ({
   onHintLanguageChange,
   onNewGame, 
   showHint = true,
-  word,
 }: HintCardProps) => {
   const [muted, setMuted] = useState(isAudioMuted);
 
@@ -42,15 +40,8 @@ const HintCard = ({
   }, []);
 
   const handleSpeak = () => {
-    if (!word) return;
-    const categoryLabel = (() => {
-      const cat = thematicCategories.find(c => c.key === category);
-      return cat ? cat[language] : category;
-    })();
-    const parts = [word];
-    if (categoryLabel) parts.push(categoryLabel);
-    if (showHint && hint) parts.push(hint);
-    speakText(parts.join(". "), language);
+    if (!showHint || !hint) return;
+    speakText(hint, language);
   };
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
@@ -91,14 +82,14 @@ const HintCard = ({
 
         {/* Right: Audio read-aloud + Nytt ord button */}
         <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2">
-          {!muted && word && (
+          {!muted && showHint && hint && (
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleSpeak}
               className="group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
-              title={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
-              aria-label={language === "sv" ? "Läs upp ord och ledtråd" : language === "en" ? "Read word and hint aloud" : "Прочитај реч и наговештај"}
+              title={language === "sv" ? "Läs upp ledtråd" : language === "en" ? "Read hint aloud" : "Прочитај наговештај"}
+              aria-label={language === "sv" ? "Läs upp ledtråd" : language === "en" ? "Read hint aloud" : "Прочитај наговештај"}
             >
               <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">

@@ -1135,7 +1135,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   onHintLanguageChange={setHintLanguage}
                   onNewGame={startNewGame}
                   showHint={showHint}
-                  word={currentWord.word}
                 />
               );
             })()}
