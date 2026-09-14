@@ -1,4 +1,4 @@
-const CACHE_NAME = "blomkampen-v3";
+const CACHE_NAME = "blomkampen-v4";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
