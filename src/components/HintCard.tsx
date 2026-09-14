@@ -41,7 +41,10 @@ const HintCard = ({
 
   const handleSpeak = () => {
     if (!showHint || !hint) return;
-    speakText(hint, language);
+    const categoryData = thematicCategories.find((item) => item.key === category);
+    const categoryLabel = categoryData?.[language] ?? category;
+    const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
+    speakText(textToRead, language);
   };
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
@@ -58,11 +61,8 @@ const HintCard = ({
       transition={{ delay: 0.3 }}
     >
       <div className="flex items-center mb-0.5 w-full gap-1.5">
-        {/* Left spacer to balance the right side so category stays centered */}
-        <div className="flex-1" />
-
-        {/* Center: Word class + Category - always show category, word class only with hints */}
-        <div className="flex items-center justify-center gap-1.5">
+        {/* Category uses the available space so the row has no awkward empty corner. */}
+        <div className="flex min-w-0 flex-1 items-center justify-start gap-1.5 pl-1 sm:pl-1.5">
           {category && (
             <>
               {showHint && !["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
