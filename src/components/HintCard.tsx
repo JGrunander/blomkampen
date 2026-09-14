@@ -88,8 +88,8 @@ const HintCard = ({
               whileTap={{ scale: 0.95 }}
               onClick={handleSpeak}
               className="group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
-              title={language === "sv" ? "Läs upp ledtråd" : language === "en" ? "Read hint aloud" : "Прочитај наговештај"}
-              aria-label={language === "sv" ? "Läs upp ledtråd" : language === "en" ? "Read hint aloud" : "Прочитај наговештај"}
+              title={language === "sv" ? "Läs upp kategori och ledtråd" : language === "en" ? "Read category and hint aloud" : "Прочитај категорију и наговештај"}
+              aria-label={language === "sv" ? "Läs upp kategori och ledtråd" : language === "en" ? "Read category and hint aloud" : "Прочитај категорију и наговештај"}
             >
               <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">
