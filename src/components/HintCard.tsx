@@ -48,11 +48,12 @@ const HintCard = ({
       category?.includes(item.en) ||
       category?.includes(item.sr)
     );
-    const categoryLabel = (categoryData?.[language] ?? category ?? "")
+    const speechLanguage = hintLanguage ?? language;
+    const categoryLabel = (categoryData?.[speechLanguage] ?? category ?? "")
       .replace(/^[^\p{L}\p{N}]+/u, "")
       .trim();
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
-    speakText(textToRead, language);
+    speakText(textToRead, speechLanguage);
   };
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
