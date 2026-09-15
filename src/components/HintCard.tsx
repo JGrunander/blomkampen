@@ -41,8 +41,16 @@ const HintCard = ({
 
   const handleSpeak = () => {
     if (!showHint || !hint) return;
-    const categoryData = thematicCategories.find((item) => item.key === category);
-    const categoryLabel = categoryData?.[language] ?? category;
+    const categoryData = thematicCategories.find((item) =>
+      category === item.key ||
+      category?.includes(item.key) ||
+      category?.includes(item.sv) ||
+      category?.includes(item.en) ||
+      category?.includes(item.sr)
+    );
+    const categoryLabel = (categoryData?.[language] ?? category ?? "")
+      .replace(/^[^\p{L}\p{N}]+/u, "")
+      .trim();
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
     speakText(textToRead, language);
   };
