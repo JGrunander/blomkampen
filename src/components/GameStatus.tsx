@@ -1,8 +1,6 @@
-import { useEffect, useCallback, useState } from "react";
+import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Volume2 } from "lucide-react";
-import { speakText } from "@/utils/speechHelper";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -16,11 +14,6 @@ interface GameStatusProps {
 
 const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
-  const [hasSpoken, setHasSpoken] = useState(false);
-
-  const speakWord = useCallback(() => {
-    speakText(word, language);
-  }, [word, language]);
 
   useEffect(() => {
     if (gameWon) {
@@ -29,25 +22,6 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
       playLoseSound();
     }
   }, [gameWon, gameLost, playWinSound, playLoseSound]);
-
-  // Auto-speak word after game ends (delay for sound effects first)
-  useEffect(() => {
-    if ((gameWon || gameLost) && !hasSpoken) {
-      const delay = gameWon ? 1500 : 1000; // Longer delay for win (applause first)
-      const timer = setTimeout(() => {
-        speakWord();
-        setHasSpoken(true);
-      }, delay);
-      return () => clearTimeout(timer);
-    }
-  }, [gameWon, gameLost, hasSpoken, speakWord]);
-
-  // Reset spoken state when game resets
-  useEffect(() => {
-    if (!gameWon && !gameLost) {
-      setHasSpoken(false);
-    }
-  }, [gameWon, gameLost]);
 
   const handleNewGame = () => {
     resetSoundState();
@@ -102,12 +76,6 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
     return "🎮 Играј поново!";
   };
 
-  const getReadWordLabel = () => {
-    if (language === "sv") return "Läs upp ordet";
-    if (language === "en") return "Read the word";
-    return "Прочитај реч";
-  };
-
   return (
     <AnimatePresence>
       {(gameWon || gameLost) && (
@@ -150,15 +118,6 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
                 {getWordLabel()}
                 <span className="font-bold text-primary">{word}</span>
               </p>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={speakWord}
-                className="h-8 w-8 rounded-full hover:bg-primary/10"
-                aria-label={getReadWordLabel()}
-              >
-                <Volume2 className="h-5 w-5 text-primary" />
-              </Button>
             </div>
             <Button
               onClick={handleNewGame}
