@@ -69,28 +69,30 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="flex items-center mb-0.5 w-full gap-1.5">
-        {/* Category uses the available space so the row has no awkward empty corner. */}
-        <div className="flex min-w-0 flex-1 items-center justify-start gap-1.5 pl-1 sm:pl-1.5">
+      <div className="grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2">
+        {/* Left: word class */}
+        <div className="flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
+          {category && showHint && !["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
+            <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">
+              ({getWordClassLabel(getWordClass(category), language)})
+            </span>
+          )}
+        </div>
+
+        {/* Center: category, centered between word class and right controls */}
+        <div className="flex items-center justify-center min-w-0">
           {category && (
-            <>
-              {showHint && !["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes(getWordClass(category)) && (
-                <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide">
-                  ({getWordClassLabel(getWordClass(category), language)})
-                </span>
-              )}
-              <span className="text-sm sm:text-base font-semibold text-foreground/80 -ml-1">
-                {(() => {
-                  const cat = thematicCategories.find(c => c.key === category);
-                  return cat ? `${cat.emoji} ${cat[language]}` : category;
-                })()}
-              </span>
-            </>
+            <span className="text-sm sm:text-base font-semibold text-foreground/80 truncate">
+              {(() => {
+                const cat = thematicCategories.find(c => c.key === category);
+                return cat ? `${cat.emoji} ${cat[language]}` : category;
+              })()}
+            </span>
           )}
         </div>
 
         {/* Right: Audio read-aloud + Nytt ord button */}
-        <div className="flex-1 flex items-center justify-end gap-1.5 sm:gap-2">
+        <div className="flex items-center justify-end gap-1.5 sm:gap-2">
           {!muted && showHint && hint && (
             <motion.button
               whileHover={{ scale: 1.05 }}
