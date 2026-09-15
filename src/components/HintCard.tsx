@@ -129,14 +129,21 @@ const HintCard = ({
         </div>
       </div>
       {showHint && hint && (
-        <div className="flex items-center gap-2 justify-center">
+        <div className="flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
           {onHintLanguageChange && hintLanguage && (
-            <HintLanguageSelector
-              hintLanguage={hintLanguage}
-              onHintLanguageChange={onHintLanguageChange}
-            />
+            <div className="flex-shrink-0 pt-0.5 sm:pt-0">
+              <HintLanguageSelector
+                hintLanguage={hintLanguage}
+                onHintLanguageChange={onHintLanguageChange}
+              />
+            </div>
           )}
-          <p className="text-foreground font-medium text-base sm:text-lg leading-snug">{hint}</p>
+          <p
+            className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance break-words hyphens-auto min-w-0"
+            lang={hintLanguage || language}
+          >
+            {hint}
+          </p>
         </div>
       )}
     </motion.div>
