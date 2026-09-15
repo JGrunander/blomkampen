@@ -337,7 +337,9 @@ export function matchesFilter(category: string, filter: WordFilter): boolean {
     return false;
   }
   
-  // Word class filter
+  // Word class filter – special categories (Babblarna, Teckenspråk, etc.)
+  // are only reachable when explicitly selected, never via word class
+  if (excludedFromAll.has(name)) return false;
   const wordClass = categoryToWordClass[name] || "substantiv";
   return wordClass === filter.wordClass;
 }
