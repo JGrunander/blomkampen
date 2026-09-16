@@ -771,12 +771,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 </span>
               )}
             </span>
-            <span
-              className="parklek-title"
-              onClick={() => setTitlePickerOpen(true)}
-              style={{ cursor: 'pointer' }}
-              title={language === "en" ? "Choose title" : language === "sr" ? "Изабери наслов" : "Jämför svensk, engelsk och serbisk rubrik"}
-            >
+            <span className="parklek-title">
               {(language === "en"
                 ? ["B","L","O","O","M","B","A","T","T","L","E"]
                 : language === "sr"
