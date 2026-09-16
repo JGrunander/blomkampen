@@ -161,6 +161,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       const geoLang = country ? languageForCountry(country) : null;
       const next = geoLang ?? browserLang ?? DEFAULT_LANGUAGE;
       setLanguage(next);
+      // Hints follow the same language as the words by default
+      setHintLanguage(next);
     });
 
 
@@ -197,8 +199,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
 
-  const [titlePickerOpen, setTitlePickerOpen] = useState(false);
-  const [titleZoomed, setTitleZoomed] = useState<"sv" | "en" | "sr" | null>(null);
 
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
 
