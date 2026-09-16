@@ -518,6 +518,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     setLanguage(newLanguage);
+    // Hints follow the words language ("Ord på") by default
+    setHintLanguage(newLanguage);
     setCurrentWord(pickWord(newLanguage, difficulty, undefined, wordFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
