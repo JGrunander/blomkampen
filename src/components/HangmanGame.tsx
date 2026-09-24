@@ -755,7 +755,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         }}>
           <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
             <span
-              style={{ marginRight: '-8px', cursor: 'pointer', position: 'relative' }}
+              style={{ marginRight: '-0.5px', cursor: 'pointer', position: 'relative' }}
               onClick={() => {
                 if (sizeMenuOpen) {
                   setSizeMenuOpen(false);
@@ -806,7 +806,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
             <span
-              style={{ marginLeft: '-14px', cursor: 'pointer', position: 'relative' }}
+              style={{ marginLeft: '-6.5px', cursor: 'pointer', position: 'relative' }}
               onClick={() => {
                 if (sizeMenuOpen) {
                   setSizeMenuOpen(false);
