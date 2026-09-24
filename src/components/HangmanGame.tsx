@@ -713,12 +713,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <VolumeX className={`${audioIntroActive ? "w-6 h-6 sm:w-7 sm:h-7" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <VolumeX className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           ) : (
-            <Volume2 className={`${audioIntroActive ? "w-6 h-6 sm:w-7 sm:h-7" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           )}
         </button>
-        <span className={`${audioIntroActive ? "text-xs sm:text-sm opacity-100" : "text-[8px] opacity-0 group-hover:opacity-100 group-active:opacity-100"} font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${(audioIntroActive ? audioIntroMuted : muted) ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
+        <span className={`${audioIntroActive ? "text-sm sm:text-base opacity-100" : "text-[8px] opacity-0 group-hover:opacity-100 group-active:opacity-100"} font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${(audioIntroActive ? audioIntroMuted : muted) ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
           {(audioIntroActive ? audioIntroMuted : muted)
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
