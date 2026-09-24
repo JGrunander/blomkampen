@@ -187,7 +187,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       setMuted(true);
       setAudioIntroMuted(true);
       setAudioIntroActive(false);
-    }, 30000);
+    }, 20000);
 
     return () => {
       window.clearInterval(blinkInterval);
