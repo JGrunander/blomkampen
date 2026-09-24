@@ -187,7 +187,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       setMuted(true);
       setAudioIntroMuted(true);
       setAudioIntroActive(false);
-    }, 30000);
+    }, 20000);
 
     return () => {
       window.clearInterval(blinkInterval);
@@ -697,14 +697,14 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
-      <div className="fixed top-3 left-3 z-[9999] flex flex-col items-center gap-1 group pointer-events-auto">
+      <div className={`fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
           onClick={() => {
             const v = !muted;
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-12 h-12 sm:w-14 sm:h-14" : "w-7 h-7 sm:w-6 sm:h-6 group-hover:w-10 group-hover:h-10 group-active:w-10 group-active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
+          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 group-hover:w-10 group-hover:h-10 group-active:w-10 group-active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
             (audioIntroActive ? audioIntroMuted : muted)
               ? "bg-[#FF9F68]/30 opacity-60 shadow-sm group-hover:opacity-100 group-hover:shadow-md"
               : "bg-[#FF9F68] shadow-sm group-hover:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-hover:ring-4 group-hover:ring-[#FF9F68]/60 group-active:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-active:ring-4 group-active:ring-[#FF9F68]/60"
@@ -713,12 +713,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <VolumeX className={`${audioIntroActive ? "w-6 h-6 sm:w-7 sm:h-7" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <VolumeX className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           ) : (
-            <Volume2 className={`${audioIntroActive ? "w-6 h-6 sm:w-7 sm:h-7" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           )}
         </button>
-        <span className={`${audioIntroActive ? "text-xs sm:text-sm opacity-100" : "text-[8px] opacity-0 group-hover:opacity-100 group-active:opacity-100"} font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${(audioIntroActive ? audioIntroMuted : muted) ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
+        <span className={`${audioIntroActive ? "text-sm sm:text-base opacity-100" : "text-[8px] opacity-0 group-hover:opacity-100 group-active:opacity-100"} font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${(audioIntroActive ? audioIntroMuted : muted) ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
           {(audioIntroActive ? audioIntroMuted : muted)
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
