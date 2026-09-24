@@ -1447,7 +1447,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         {!hasCustomWords && (
           <a
             href="/larare"
-            className="group fixed bottom-2 right-2 z-[60] pointer-events-auto flex items-center gap-1 px-2 py-1.5 rounded-full border border-slate-400/60 bg-transparent text-slate-600/90 text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-slate-700/85 hover:text-white/95 hover:border-transparent hover:shadow-md active:bg-slate-700/85 active:text-white/95 active:border-transparent transition-all duration-300"
+            className="group fixed bottom-0 right-0 z-[60] pointer-events-auto flex items-center gap-1 pr-1 pl-2.5 py-1 rounded-tl-full rounded-bl-full border border-slate-400/60 border-r-0 bg-transparent text-slate-600/90 text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-slate-700/85 hover:text-white/95 hover:border-transparent hover:shadow-md active:bg-slate-700/85 active:text-white/95 active:border-transparent transition-all duration-300"
             title="Lärarläge – skapa ordlistor och QR-koder"
           >
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" />
