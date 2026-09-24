@@ -697,14 +697,14 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   return (
     <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
-      <div className="fixed top-3 left-3 z-[9999] flex flex-col items-center gap-1 group pointer-events-auto">
+      <div className={`fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
           onClick={() => {
             const v = !muted;
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-12 h-12 sm:w-14 sm:h-14" : "w-7 h-7 sm:w-6 sm:h-6 group-hover:w-10 group-hover:h-10 group-active:w-10 group-active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
+          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 group-hover:w-10 group-hover:h-10 group-active:w-10 group-active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
             (audioIntroActive ? audioIntroMuted : muted)
               ? "bg-[#FF9F68]/30 opacity-60 shadow-sm group-hover:opacity-100 group-hover:shadow-md"
               : "bg-[#FF9F68] shadow-sm group-hover:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-hover:ring-4 group-hover:ring-[#FF9F68]/60 group-active:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-active:ring-4 group-active:ring-[#FF9F68]/60"
