@@ -1444,7 +1444,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         </div>
 
         {/* Teacher mode entry – compact initial, expands on hover */}
-        {!hasCustomWords && (
+        {!hasCustomWords && createPortal(
           <a
             href="/larare"
             className="group fixed bottom-0 right-0 z-[60] pointer-events-auto translate-x-[5px] translate-y-[4px] flex items-center gap-1 pr-1 pl-2.5 py-1 rounded-tl-full rounded-bl-full border border-slate-400/60 border-r-0 bg-transparent text-slate-600/90 text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-slate-700/85 hover:text-white/95 hover:border-transparent hover:shadow-md active:bg-slate-700/85 active:text-white/95 active:border-transparent transition-all duration-300"
@@ -1454,7 +1454,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             <span className="inline-flex items-center">
               <span className="inline-block">{language === "en" ? "T" : language === "sr" ? "У" : "L"}</span><span className="max-w-0 overflow-hidden opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 group-active:max-w-[12rem] group-active:opacity-100 transition-all duration-300 whitespace-nowrap">{language === "en" ? "eacher mode" : language === "sr" ? "читељски режим" : "ärarläge"}</span>
             </span>
-          </a>
+          </a>,
+          document.body
         )}
 
         {/* Pupil mode: name of the teacher's word list */}
