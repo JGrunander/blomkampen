@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Säkerställ att specialkategorier bara visas efter ett aktivt val, även vid spelstart
+
 - [x] Håll lärarlägesknappen helt synlig på mobil
 - [x] Låt pluset öppna storleksinställningar direkt och lägg till separat val att dölja texten
 - [x] Kontrollera mobilflödet och tidigare storlekskontroller
