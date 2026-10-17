@@ -28,6 +28,7 @@ import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
+import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import { eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
@@ -354,12 +355,19 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     }, 30000);
   };
 
+  const dismissSizeSettings = useCallback(() => {
+    if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+    if (indicatorTimeoutRef.current) clearTimeout(indicatorTimeoutRef.current);
+    setSizeMenuOpen(false);
+    setActiveIndicator(null);
+    setSizeButtonVisible(false);
+    startBlinkToggle();
+  }, []);
+  const { panelRef: sizePanelRef, leftTriggerRef, rightTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
+
   const toggleSizeSettings = () => {
     if (sizeMenuOpen) {
-      setSizeMenuOpen(false);
-      setActiveIndicator(null);
-      setSizeButtonVisible(false);
-      startBlinkToggle();
+      dismissSizeSettings();
     } else {
       setSizeMenuOpen(true);
       setSizeButtonVisible(true);
@@ -775,8 +783,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           opacity: 1,
           y: 0
         }}>
-          <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
+          <h1 className="game-title-row mb-0 flex items-center justify-center">
             <Button
+              ref={leftTriggerRef}
               variant="ghost"
               size="icon"
               className="title-size-trigger title-size-trigger-left relative z-50 pointer-events-auto"
@@ -815,6 +824,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
             <Button
+              ref={rightTriggerRef}
               variant="ghost"
               size="icon"
               className="title-size-trigger title-size-trigger-right relative z-50 pointer-events-auto"
@@ -846,7 +856,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           </h1>
 
           {/* Size control under title */}
-          <div className={`flex flex-wrap items-center justify-center gap-1.5 max-w-full ${sizeMenuOpen || (sizeButtonVisible && !sizeTextHidden) ? "-mt-4 sm:-mt-5 scale-90 sm:scale-95" : ""}`}>
+          <div ref={sizePanelRef} className="relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full mt-1">
             <AnimatePresence>
               {sizeButtonVisible && !sizeMenuOpen && !sizeTextHidden && (
                 <motion.div
