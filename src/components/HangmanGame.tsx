@@ -797,9 +797,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   }}
                 >
                   +
-                </Button>
+                </span>
               )}
-            </span>
+            </Button>
             <span className="parklek-title">
               {(language === "en"
                 ? ["B","L","O","O","M","B","A","T","T","L","E"]
@@ -836,9 +836,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   }}
                 >
                   +
-                </Button>
+                </span>
               )}
-            </span>
+            </Button>
           </h1>
 
           {/* Size control under title */}
