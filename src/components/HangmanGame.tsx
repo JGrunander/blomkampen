@@ -26,6 +26,7 @@ import germanyMapImg from "@/assets/maps/germany.png";
 import swedenMapImg from "@/assets/maps/sweden.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
+import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
@@ -314,6 +315,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
+  const { hidden: sizeTextHidden, hide: hideSizeText } = useSizeTextPreference();
+  const sizeSettingsLabel = language === "sv" ? "Ändra storlek på spelet" : language === "en" ? "Change game size" : "Промени величину игре";
+  const hideSizeTextLabel = language === "sv" ? "Visa inte denna text igen" : language === "en" ? "Do not show this text again" : "Не приказуј овај текст поново";
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
   const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | null>(null);
   const [countryVisible, setCountryVisible] = useState(true);
@@ -344,6 +348,20 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       setSizeButtonVisible(false);
       startBlinkToggle();
     }, 30000);
+  };
+
+  const toggleSizeSettings = () => {
+    if (sizeMenuOpen) {
+      setSizeMenuOpen(false);
+      setActiveIndicator(null);
+      setSizeButtonVisible(false);
+      startBlinkToggle();
+    } else {
+      setSizeMenuOpen(true);
+      setSizeButtonVisible(true);
+      setBlinkLayoutToggle(false);
+      resetSizeMenuTimeout();
+    }
   };
 
   const showIndicator = (type: 'page' | 'rows' | 'letters') => {
@@ -754,29 +772,16 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           y: 0
         }}>
           <h1 className="mb-0 flex items-center justify-center gap-0 sm:gap-0.5">
-            <span
-              style={{ marginRight: '-0.5px', cursor: 'pointer', position: 'relative' }}
-              onClick={() => {
-                if (sizeMenuOpen) {
-                  setSizeMenuOpen(false);
-                  setActiveIndicator(null);
-                  setSizeButtonVisible(false);
-                  startBlinkToggle();
-                } else {
-                  setSizeButtonVisible(true);
-                  setBlinkLayoutToggle(false);
-                  setSizeMenuOpen(false);
-                  if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
-                  sizeMenuTimeoutRef.current = setTimeout(() => {
-                    setSizeButtonVisible(false);
-                    setSizeMenuOpen(false);
-                    startBlinkToggle();
-                  }, 30000);
-                }
-              }}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="title-size-trigger title-size-trigger-left relative z-50 pointer-events-auto"
+              aria-label={sizeSettingsLabel}
+              aria-expanded={sizeMenuOpen}
+              onClick={toggleSizeSettings}
             >
               <TitleFlower colors={getFlowerColors(flowerType, 6)} />
-              {!sizeButtonVisible && (
+              {!sizeMenuOpen && (
                 <span
                   style={{
                     position: 'absolute',
@@ -792,7 +797,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   }}
                 >
                   +
-                </span>
+                </Button>
               )}
             </span>
             <span className="parklek-title">
@@ -805,29 +810,16 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             </span>
 
 
-            <span
-              style={{ marginLeft: '-6.5px', cursor: 'pointer', position: 'relative' }}
-              onClick={() => {
-                if (sizeMenuOpen) {
-                  setSizeMenuOpen(false);
-                  setActiveIndicator(null);
-                  setSizeButtonVisible(false);
-                  startBlinkToggle();
-                } else {
-                  setSizeButtonVisible(true);
-                  setBlinkLayoutToggle(false);
-                  setSizeMenuOpen(false);
-                  if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
-                  sizeMenuTimeoutRef.current = setTimeout(() => {
-                    setSizeButtonVisible(false);
-                    setSizeMenuOpen(false);
-                    startBlinkToggle();
-                  }, 30000);
-                }
-              }}
+            <Button
+              variant="ghost"
+              size="icon"
+              className="title-size-trigger title-size-trigger-right relative z-50 pointer-events-auto"
+              aria-label={sizeSettingsLabel}
+              aria-expanded={sizeMenuOpen}
+              onClick={toggleSizeSettings}
             >
               <TitleFlower colors={getFlowerColors(flowerType, 6)} />
-              {!sizeButtonVisible && (
+              {!sizeMenuOpen && (
                 <span
                   style={{
                     position: 'absolute',
@@ -844,30 +836,36 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   }}
                 >
                   +
-                </span>
+                </Button>
               )}
             </span>
           </h1>
 
           {/* Size control under title */}
-          <div className="flex items-center justify-center gap-1.5 -mt-4 sm:-mt-5 scale-90 sm:scale-95">
+          <div className={`flex flex-wrap items-center justify-center gap-1.5 max-w-full ${sizeMenuOpen || (sizeButtonVisible && !sizeTextHidden) ? "-mt-4 sm:-mt-5 scale-90 sm:scale-95" : ""}`}>
             <AnimatePresence>
-              {sizeButtonVisible && !sizeMenuOpen && (
-                <motion.button
-                  initial={{ opacity: 0, x: -60, y: -20, scale: 0.2 }}
-                  animate={{ opacity: 1, x: 0, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: -60, y: -20, scale: 0.1 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  onClick={() => {
-                    setSizeMenuOpen(true);
-                    setBlinkLayoutToggle(false);
-                    resetSizeMenuTimeout();
-                  }}
-                  className="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full font-extrabold text-xs sm:text-sm text-white shadow-md transition-all tracking-wide"
-                  style={{ background: 'linear-gradient(135deg, #F5A623, #E09500)' }}
+              {sizeButtonVisible && !sizeMenuOpen && !sizeTextHidden && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="flex items-center justify-center gap-1.5 max-w-full relative z-50 pointer-events-auto"
                 >
-                  {language === "sv" ? <><span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(TRYCK)</span> ÄNDRA STORLEK PÅ SPELET <span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(TRYCK)</span></> : language === "en" ? <><span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(PRESS)</span> CHANGE GAME SIZE <span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(PRESS)</span></> : <><span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(ПРИТИСНИ)</span> ПРОМЕНИ ВЕЛИЧИНУ ИГРЕ <span className="animate-pulse" style={{ fontWeight: 900, textShadow: '0 0 6px rgba(255,255,255,0.6)' }}>(ПРИТИСНИ)</span></>}
-                </motion.button>
+                  <Button
+                    onClick={toggleSizeSettings}
+                    className="size-reminder-button h-auto min-h-8 px-2 py-1.5 rounded-full text-xs font-extrabold whitespace-normal"
+                  >
+                    <Plus className="shrink-0" />
+                    {sizeSettingsLabel}
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={hideSizeText}
+                    className="h-auto min-h-8 max-w-28 sm:max-w-36 px-2 py-1 rounded-2xl bg-popover text-popover-foreground text-[10px] leading-tight whitespace-normal shadow-sm"
+                  >
+                    {hideSizeTextLabel}
+                  </Button>
+                </motion.div>
               )}
             </AnimatePresence>
             <AnimatePresence>
@@ -1445,16 +1443,18 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
         {/* Teacher mode entry – compact initial, expands on hover */}
         {!hasCustomWords && createPortal(
+          <Button asChild variant="ghost" className="teacher-mode-corner group fixed z-[9999] pointer-events-auto h-auto flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-border bg-background/95 text-muted-foreground text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground transition-all duration-300">
           <a
             href="/larare"
-            className="group fixed bottom-0 right-0 z-[60] pointer-events-auto translate-x-[5px] translate-y-[4px] flex items-center gap-1 pr-1 pl-2.5 py-1 rounded-tl-full rounded-bl-full border border-slate-400/60 border-r-0 bg-transparent text-slate-600/90 text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-slate-700/85 hover:text-white/95 hover:border-transparent hover:shadow-md active:bg-slate-700/85 active:text-white/95 active:border-transparent transition-all duration-300"
-            title="Lärarläge – skapa ordlistor och QR-koder"
+            aria-label={language === "sv" ? "Lärarläge" : language === "en" ? "Teacher mode" : "Учитељски режим"}
+            title={language === "sv" ? "Lärarläge" : language === "en" ? "Teacher mode" : "Учитељски режим"}
           >
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" />
             <span className="inline-flex items-center">
               <span className="inline-block">{language === "en" ? "T" : language === "sr" ? "У" : "L"}</span><span className="max-w-0 overflow-hidden opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 group-active:max-w-[12rem] group-active:opacity-100 transition-all duration-300 whitespace-nowrap">{language === "en" ? "eacher mode" : language === "sr" ? "читељски режим" : "ärarläge"}</span>
             </span>
-          </a>,
+          </a>
+          </Button>,
           document.body
         )}
 
