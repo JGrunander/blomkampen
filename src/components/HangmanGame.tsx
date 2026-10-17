@@ -28,6 +28,7 @@ import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
+import { eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
@@ -44,14 +45,8 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
   // Get the full word list for the language
   const allWords = language === "sv" ? swedishWords : language === "en" ? englishWords : serbianWords;
   
-  // Filter by difficulty
-  let filtered = allWords.filter(w => w.difficulty === difficulty);
-  
-  // Apply filter (including "all" which excludes special categories)
-  if (filter) {
-    const fFiltered = filtered.filter(w => matchesFilter(w.category, filter));
-    if (fFiltered.length > 0) filtered = fFiltered;
-  }
+  // Never fall back to words outside the selected categories.
+  let filtered = eligibleWords(allWords, difficulty, filter);
   
   // Avoid same word as last
   if (filtered.length > 1) {
