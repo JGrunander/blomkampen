@@ -27,6 +27,7 @@ import swedenMapImg from "@/assets/maps/sweden.png";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
+import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
 
@@ -100,7 +101,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
       if (urlLang === "sv" || urlLang === "en" || urlLang === "sr") return urlLang as Language;
-    } catch {}
+    } catch (error) {
+      console.warn("Could not read word language from URL", error);
+    }
     return DEFAULT_LANGUAGE;
   });
 
@@ -110,7 +113,10 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
       return urlLang === "sv" || urlLang === "en" || urlLang === "sr";
-    } catch { return false; }
+    } catch (error) {
+      console.warn("Could not check URL language override", error);
+      return false;
+    }
   })();
 
   // Geo-IP detection: pick the language that matches the visitor's country on every new visit.
@@ -149,8 +155,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           // Only trust a proper 2-letter ISO country code
           const raw = String(data?.country_code ?? "").toUpperCase();
           if (/^[A-Z]{2}$/.test(raw)) return raw;
-        } catch {
+        } catch (error) {
           if (controller.signal.aborted) return "";
+          console.warn("Could not detect language from location", error);
         }
       }
       return "";
@@ -173,12 +180,14 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
   // Mute state for the game UI (shared via localStorage + postMessage)
   const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
-  const [audioIntroActive, setAudioIntroActive] = useState(true);
+  const firstAudioVisit = useAudioFirstVisit();
+  const [audioIntroActive, setAudioIntroActive] = useState(firstAudioVisit);
   const [audioIntroMuted, setAudioIntroMuted] = useState(false);
 
   // Keep the sound control prominent while the opening size control is visible.
   // The intro alternates visually, then settles in the small muted state.
   useEffect(() => {
+    if (!firstAudioVisit) return;
     const blinkInterval = window.setInterval(() => {
       setAudioIntroMuted((current) => !current);
     }, 900);
@@ -194,7 +203,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       window.clearInterval(blinkInterval);
       window.clearTimeout(finishTimeout);
     };
-  }, []);
+  }, [firstAudioVisit]);
 
   // Listen for mute commands from parent preview window
   useEffect(() => {
@@ -290,7 +299,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         }
       }
     } catch (err) {
-      console.log('Fullscreen not supported');
+      console.warn('Fullscreen not supported', err);
     }
   }, []);
   
@@ -736,11 +745,11 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           )}
         </button>
-        <span className={`${audioIntroActive ? "text-sm sm:text-base opacity-100" : "text-[8px] opacity-0 group-hover:opacity-100 group-active:opacity-100"} font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${(audioIntroActive ? audioIntroMuted : muted) ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
+        {audioIntroActive && <span className={`text-sm sm:text-base font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${audioIntroMuted ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
           {(audioIntroActive ? audioIntroMuted : muted)
             ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
             : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
-        </span>
+        </span>}
       </div>
       {/* Fullscreen toggle button - fixed top right */}
       <button
