@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Håll lärarlägesknappen helt synlig på mobil
+- [x] Låt pluset öppna storleksinställningar direkt och lägg till separat val att dölja texten
+- [x] Kontrollera mobilflödet och tidigare storlekskontroller
+
 - [x] Säkerställ att uppläsningsknappen endast läser ledtråden
 - [x] Publicera de senaste ändringarna
 - [x] Läs endast upp kategori och ledtråd, aldrig svarsordet

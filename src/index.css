@@ -48,6 +48,8 @@
     --ring: 45 95% 55%;
 
     --radius: 1rem;
+    --gradient-size-control: linear-gradient(135deg, #F5A623, #E09500);
+    --size-control-foreground: 0 0% 100%;
 
     /* Custom gradients for fun backgrounds */
     --gradient-rainbow: linear-gradient(135deg, 
@@ -187,6 +189,45 @@
   0% { transform: translateY(0) rotate(0deg); opacity: 1; }
   100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
 }
+
+.teacher-mode-corner {
+  right: max(6px, env(safe-area-inset-right, 0px));
+  bottom: max(6px, env(safe-area-inset-bottom, 0px));
+}
+
+.size-reminder-button {
+  background: var(--gradient-size-control);
+  color: hsl(var(--size-control-foreground));
+}
+
+.title-size-trigger {
+  width: auto;
+  height: auto;
+  padding: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.title-size-trigger:hover {
+  background: transparent;
+}
+
+.title-size-trigger > svg {
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+}
+
+@media (min-width: 640px) {
+  .title-size-trigger > svg { width: 72px !important; height: 72px !important; }
+}
+
+@media (min-width: 768px) {
+  .title-size-trigger > svg { width: 88px !important; height: 88px !important; }
+}
+
+.title-size-trigger-left { margin-right: -0.5px; }
+.title-size-trigger-right { margin-left: -6.5px; }
 
 .parklek-title {
   font-family: 'Baloo 2', 'Fredoka', sans-serif;
