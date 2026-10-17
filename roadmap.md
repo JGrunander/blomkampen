@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Stäng storleksinställningarna vid tryck bredvid på dator, surfplatta och mobil
-- [ ] Ge rubrikens blommor egen plats utan att täcka storleksrutan
-- [ ] Kontrollera storlekskontrollerna på alla tre skärmstorlekar
+- [x] Stäng storleksinställningarna vid tryck bredvid på dator, surfplatta och mobil
+- [x] Ge rubrikens blommor egen plats utan att täcka storleksrutan
+- [x] Kontrollera storlekskontrollerna på alla tre skärmstorlekar
 
 - [x] Säkerställ att specialkategorier bara visas efter ett aktivt val, även vid spelstart
 
