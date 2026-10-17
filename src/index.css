@@ -213,6 +213,19 @@
   background: transparent;
 }
 
+.title-size-trigger > svg {
+  width: 3.5rem !important;
+  height: 3.5rem !important;
+}
+
+@media (min-width: 640px) {
+  .title-size-trigger > svg { width: 72px !important; height: 72px !important; }
+}
+
+@media (min-width: 768px) {
+  .title-size-trigger > svg { width: 88px !important; height: 88px !important; }
+}
+
 .title-size-trigger-left { margin-right: -0.5px; }
 .title-size-trigger-right { margin-left: -6.5px; }
 
