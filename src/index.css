@@ -200,9 +200,13 @@
   color: hsl(var(--size-control-foreground));
 }
 
+.game-title-row {
+  gap: 2px;
+}
+
 .title-size-trigger {
-  width: auto;
-  height: auto;
+  width: 56px;
+  height: 56px;
   padding: 0;
   border-radius: var(--radius);
   background: transparent;
@@ -219,15 +223,17 @@
 }
 
 @media (min-width: 640px) {
+  .title-size-trigger { width: 72px; height: 72px; }
   .title-size-trigger > svg { width: 72px !important; height: 72px !important; }
 }
 
 @media (min-width: 768px) {
+  .title-size-trigger { width: 88px; height: 88px; }
   .title-size-trigger > svg { width: 88px !important; height: 88px !important; }
 }
 
-.title-size-trigger-left { margin-right: -0.5px; }
-.title-size-trigger-right { margin-left: -6.5px; }
+.title-size-trigger-left { margin-right: 0; }
+.title-size-trigger-right { margin-left: 0; }
 
 .parklek-title {
   font-family: 'Baloo 2', 'Fredoka', sans-serif;
