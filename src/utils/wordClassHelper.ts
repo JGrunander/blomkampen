@@ -291,7 +291,14 @@ export type WordFilter =
 
 /** Extract the thematic category name from category string (strip emoji prefix) */
 export function extractCategoryName(category: string): string {
-  return category.replace(/^[^\p{L}]*/u, "").trim();
+  const name = category.replace(/^[^\p{L}]*/u, "").trim();
+  // Localized special categories must use the same selection/exclusion key.
+  for (const section of specialSectionCategories) {
+    for (const option of [section, ...section.children]) {
+      if ([option.key, option.sv, option.en, option.sr].includes(name)) return option.key;
+    }
+  }
+  return name;
 }
 
 export function getWordClass(category: string): WordClass {
@@ -309,7 +316,7 @@ export function getWordClassDescription(wordClass: WordClass, language: "sv" | "
 
 // Category keys excluded from "Alla" filter (too easy for ages 6-12)
 const excludedFromAll = new Set(
-  specialSectionCategories.flatMap(s => s.children.map(c => c.key))
+  specialSectionCategories.flatMap(s => [s.key, ...s.children.map(c => c.key)])
 );
 
 /** Check if a category string matches a filter */
