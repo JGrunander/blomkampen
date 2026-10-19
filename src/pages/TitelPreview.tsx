@@ -55,7 +55,7 @@ const TitelPreview = ({ locked, onToggleLock, fullscreen, onFullscreenChange }: 
         />
         <button
           onClick={() => onFullscreenChange(false)}
-          className="fixed top-3 left-1/2 -translate-x-1/2 z-[10000] flex items-center gap-1.5 px-4 py-2 rounded-full bg-background text-foreground border-2 border-border shadow-lg text-sm font-bold"
+          className="fixed bottom-3 left-1/2 -translate-x-1/2 z-[10000] flex items-center gap-1.5 px-4 py-2 rounded-full bg-background text-foreground border-2 border-border shadow-lg text-sm font-bold"
           title="Stäng helskärm (Esc)"
         >
           <X className="w-4 h-4" /> Stäng helskärm
