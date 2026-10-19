@@ -204,6 +204,12 @@
   gap: 2px;
 }
 
+/* Title + settings menu as one group: gap stays small and positive even
+   when .game-content uses space-evenly (landscape/large screens). */
+.title-menu-group {
+  row-gap: clamp(4px, 0.8vh, 10px);
+}
+
 .title-size-trigger {
   width: 56px;
   height: 56px;
@@ -283,11 +289,9 @@
     justify-content: space-evenly;
     row-gap: clamp(4px, 1.5vh, 20px);
   }
-  /* Pull the settings row closer to the title: space-evenly otherwise
-     spreads leftover height evenly and the title/menu gap feels too large */
-  .menu-row.menu-row {
-    margin-top: -1.5rem;
-  }
+  /* Title and menu are wrapped in .title-menu-group (HangmanGame.tsx), so
+     space-evenly treats them as one unit and never inflates the gap between
+     them; the inner gap is content-driven via the group's own row-gap. */
 }
 
 @media (min-width: 1440px) and (min-height: 800px) {

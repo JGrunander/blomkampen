@@ -775,6 +775,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           willChange: 'transform'
         }}
       >
+        {/* Header + menu grouped so global spacing never inflates this gap */}
+        <div className="title-menu-group flex flex-col items-center w-full">
         {/* Header - compact on all screens */}
         <motion.div className="text-center mb-1 sm:mb-2" initial={{
           opacity: 0,
@@ -1038,6 +1040,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             onToddlerInputModeChange={setToddlerInputMode}
           />
         </motion.div>
+        </div>
 
         {/* Hint + Flower with selector - compact layout */}
         <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
