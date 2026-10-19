@@ -1244,7 +1244,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         {/* Game Area */}
         <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
-          <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
+          <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isCountryCategory(currentWord.category) && countryViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">

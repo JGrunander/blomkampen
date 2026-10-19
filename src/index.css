@@ -312,9 +312,10 @@
 /* iPad landscape and other short landscape screens: compact flower and let
    content flow naturally instead of spreading, so the keyboard never clips */
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
-  .flower-row { margin-top: -3.5rem; margin-bottom: -3.5rem; }
-  .game-flower-scale { transform: scale(0.55); }
+  .flower-row { margin-top: -4rem; margin-bottom: -4rem; }
+  .game-flower-scale { transform: scale(0.5); }
   .game-content { min-height: 0; row-gap: 2px; }
+  .game-area { margin-top: 0.5rem; gap: 0.5rem; }
 }
 
 @keyframes glow-green {
