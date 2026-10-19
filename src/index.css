@@ -283,6 +283,11 @@
     justify-content: space-evenly;
     row-gap: clamp(4px, 1.5vh, 20px);
   }
+  /* Pull the settings row closer to the title: space-evenly otherwise
+     spreads leftover height evenly and the title/menu gap feels too large */
+  .menu-row.menu-row {
+    margin-top: -1.5rem;
+  }
 }
 
 @media (min-width: 1440px) and (min-height: 800px) {
