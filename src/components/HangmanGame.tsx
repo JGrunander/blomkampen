@@ -778,7 +778,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         {/* Header + menu grouped so global spacing never inflates this gap */}
         <div className="title-menu-group flex flex-col items-center w-full">
         {/* Header - compact on all screens */}
-        <motion.div className="text-center mb-1 sm:mb-2" initial={{
+        <motion.div className="title-block flex flex-col items-center text-center" initial={{
           opacity: 0,
           y: -20
         }} animate={{
@@ -858,7 +858,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           </h1>
 
           {/* Size control under title */}
-          <div ref={sizePanelRef} className="relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full mt-1">
+          <div ref={sizePanelRef} className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
             <AnimatePresence>
               {sizeButtonVisible && !sizeMenuOpen && !sizeTextHidden && (
                 <motion.div
@@ -1002,7 +1002,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         </motion.div>
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div className="menu-row relative z-50 pointer-events-auto mt-1 sm:mt-0 mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+        <motion.div className="menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
           opacity: 0
         }} animate={{
           opacity: 1
