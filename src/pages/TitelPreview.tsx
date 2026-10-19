@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Check, ChevronLeft, ChevronRight, Lock, Expand } from "lucide-react";
-import { toast } from "@/hooks/use-toast";
+import { previewUrl as buildPreviewUrl } from "./dev/previewUrl";
 
 type Variant = {
   code: "sv" | "en" | "sr";
@@ -24,10 +24,11 @@ const TitelPreview = () => {
   const mainVariant = variants[mainIdx];
   const sideVariants = variants.filter((_, i) => i !== mainIdx);
 
-  const previewUrl = (code: Variant["code"], edit = false) => `/?lang=${code}&preview=1${edit ? "&edit=1" : ""}`;
+  const previewUrl = (code: Variant["code"], _legacy?: boolean) => buildPreviewUrl(code);
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
+      if (e.origin !== window.location.origin) return;
       if (e.data?.type === "toggle-lock") setLocked((l) => !l);
     };
     window.addEventListener("message", onMsg);
@@ -37,14 +38,6 @@ const TitelPreview = () => {
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
     setMainIdx((i) => (i + dir + variants.length) % variants.length);
-  };
-
-  const selectAsDefault = (code: Variant["code"]) => {
-    try { localStorage.setItem("blomkampen.language", code); } catch {}
-    toast({
-      title: code === "sv" ? "Svenska är nu standard" : code === "en" ? "English is now default" : "Српски је сада подразумеван",
-    });
-    window.location.href = "/?preview=1";
   };
 
   const openBrowserFullscreen = () => {
