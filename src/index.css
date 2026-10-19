@@ -204,6 +204,12 @@
   gap: 2px;
 }
 
+/* Title + settings menu as one group: gap stays small and positive even
+   when .game-content uses space-evenly (landscape/large screens). */
+.title-menu-group {
+  row-gap: clamp(6px, 1.2vh, 14px);
+}
+
 .title-size-trigger {
   width: 56px;
   height: 56px;
