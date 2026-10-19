@@ -725,7 +725,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   }, [activeIndicator]);
 
   return (
-    <div className="min-h-screen flex items-start justify-center relative overflow-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div className="min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
       <div className={`fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
@@ -768,7 +768,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       </button>
       {/* Main content with scale transform */}
       <div 
-        className="flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full origin-top"
+        className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
           transform: `scale(${viewScale / 100})`,
           transition: 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
@@ -1087,7 +1087,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             </div>
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
+          <div className="flower-row relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
@@ -1209,7 +1209,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             })()}
             <div className="relative flex-shrink-0 pointer-events-auto">
               <motion.div
-                className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6]"
+                className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6] game-flower-scale"
                 style={{ transformOrigin: "center" }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -1244,7 +1244,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         {/* Game Area */}
         <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
-          <div className="flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
+          <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isCountryCategory(currentWord.category) && countryViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">
