@@ -5,3 +5,4 @@
 - Use the size-settings pointer dismissal hook with panel and trigger refs so mouse, touch and pen dismiss outside without blocking controls; reserve flower dimensions in the header flow to prevent overlap.
 - Keep one-time audio onboarding in a device-local preference hook, separate from mute state, so returning visits preserve sound controls.
 - Use the shared eligible-word selector for built-in lists and normalize localized special-category labels before filtering; empty selections must not fall back to unfiltered lists.
+- Responsive layout overrides for the game (game-content, flower-row, game-flower-scale, game-area) live in index.css media queries with doubled class selectors (e.g. `.flower-row.flower-row`); Tailwind responsive utility blocks are emitted after custom rules, so single-class overrides lose to md:/lg: utilities.
