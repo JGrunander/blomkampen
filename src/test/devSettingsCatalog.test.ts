@@ -4,7 +4,7 @@ import { join } from "path";
 import { devSettingsCatalog, searchCatalog } from "@/pages/dev/devSettingsCatalog";
 const collect = (dir: string): string[] => readdirSync(dir).flatMap((f) => {
   const p = join(dir, f);
-  if (statSync(p).isDirectory()) return p.includes("/dev") || p.includes("/test") || p.includes("/data") ? [] : collect(p);
+  if (statSync(p).isDirectory()) return /src\/(pages\/dev|test|data)$/.test(p) ? [] : collect(p);
   return /\.(tsx?|css)$/.test(f) ? [readFileSync(p, "utf8")] : [];
 });
 const source = collect(join(process.cwd(), "src")).join("\n");
