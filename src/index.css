@@ -202,17 +202,28 @@
 
 .game-title-row {
   gap: 2px;
+  line-height: 1;
 }
 
 /* Title + settings menu as one group: gap stays small and positive even
    when .game-content uses space-evenly (landscape/large screens). */
-.title-menu-group,
+.title-menu-group {
+  row-gap: 6px;
+}
+
 .title-block {
-  row-gap: clamp(6px, 0.8vh, 10px);
+  margin: 0;
+  min-width: 0;
+}
+
+.size-panel {
+  margin: 0;
+  min-width: 0;
 }
 
 /* Size panel takes no height (and no gap) when nothing is shown. */
-.size-panel:empty {
+.size-panel:empty,
+.size-panel[data-visible="false"] {
   display: none;
 }
 

@@ -856,15 +856,16 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               )}
             </Button>
           </h1>
+        </motion.div>
 
           {/* Size control under title */}
-          <div ref={sizePanelRef} className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
+          <div ref={sizePanelRef} data-visible={sizeMenuOpen || (sizeButtonVisible && !sizeTextHidden)} className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
             <AnimatePresence>
               {sizeButtonVisible && !sizeMenuOpen && !sizeTextHidden && (
                 <motion.div
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   className="flex items-center justify-center gap-1.5 max-w-full relative z-50 pointer-events-auto"
                 >
                   <Button
@@ -887,13 +888,13 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             <AnimatePresence>
               {sizeMenuOpen && (
                 <motion.div
-                  initial={{ opacity: 0, width: 0 }}
-                  animate={{ opacity: 1, width: "auto" }}
-                  exit={{ opacity: 0, width: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="overflow-hidden"
+                  className="max-w-full"
                 >
-                  <div className="flex items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
+                  <div className="flex flex-wrap justify-center items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
                     <button
                       onClick={() => showIndicator('page')}
                       className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
@@ -999,7 +1000,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               )}
             </AnimatePresence>
           </div>
-        </motion.div>
 
         {/* Action Buttons - smaller on mobile */}
         <motion.div className="menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
