@@ -1,9 +1,9 @@
 import HangmanGame from "@/components/HangmanGame";
-import TitelPreview from "./TitelPreview";
+import DevPanel from "./dev/DevPanel";
+import { resolveIndexView } from "./dev/previewUrl";
 import { LayoutGrid, Lock } from "lucide-react";
 
-// Only true inside Lovable's editor preview iframe, not on the published site.
-const isInLovableEditor = (() => {
+const inIframe = (() => {
   try {
     return window.self !== window.top;
   } catch {
@@ -12,15 +12,12 @@ const isInLovableEditor = (() => {
 })();
 
 const Index = () => {
-  // Published site: always render the game as before — no editor scaffolding.
-  if (!isInLovableEditor) {
-    return <HangmanGame />;
-  }
+  const view = resolveIndexView(inIframe, window.location.hostname, window.location.search);
 
-  const params = new URLSearchParams(window.location.search);
-  const isPreview = params.get("preview") === "1";
+  // Published site / normal visit: always the plain game.
+  if (view === "game") return <HangmanGame />;
 
-  if (isPreview) {
+  if (view === "game-preview") {
     return (
       <>
         <HangmanGame />
@@ -35,8 +32,10 @@ const Index = () => {
         <button
           onClick={() => {
             try {
-              window.parent?.postMessage({ type: "toggle-lock" }, "*");
-            } catch {}
+              window.parent?.postMessage({ type: "toggle-lock" }, window.location.origin);
+            } catch (error) {
+              console.warn("Could not send lock message", error);
+            }
           }}
           title="Lås huvudskärmen för visuell redigering"
           className="fixed bottom-3 right-3 z-[9998] flex items-center gap-1.5 px-3 py-2 rounded-full bg-background/95 text-foreground border-2 border-border shadow-lg hover:scale-105 active:scale-95 transition-all duration-200 text-sm font-bold backdrop-blur"
@@ -48,7 +47,7 @@ const Index = () => {
     );
   }
 
-  return <TitelPreview />;
+  return <DevPanel />;
 };
 
 export default Index;
