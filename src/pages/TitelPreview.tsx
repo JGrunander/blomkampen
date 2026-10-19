@@ -1,6 +1,6 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
-import { Check, ChevronLeft, ChevronRight, Lock, Expand } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Lock, Unlock, Expand, X } from "lucide-react";
 import { previewUrl as buildPreviewUrl } from "./dev/previewUrl";
 
 type Variant = {
@@ -15,10 +15,17 @@ const variants: Variant[] = [
   { code: "sr", label: "БЛОМКАМПЕН", flag: "🇷🇸" },
 ];
 
-const TitelPreview = () => {
+type Props = {
+  locked: boolean;
+  onToggleLock: () => void;
+  fullscreen: boolean;
+  onFullscreenChange: (v: boolean) => void;
+};
+
+// Lock, fullscreen and back navigation are owned by DevPanel (the iframe parent),
+// so they work the same in every tab.
+const TitelPreview = ({ locked, onToggleLock, fullscreen, onFullscreenChange }: Props) => {
   const [mainIdx, setMainIdx] = useState(0);
-  const [fullscreen, setFullscreen] = useState(false);
-  const [locked, setLocked] = useState(false);
   const mainFrameRef = useRef<HTMLDivElement>(null);
 
   const mainVariant = variants[mainIdx];
@@ -26,22 +33,13 @@ const TitelPreview = () => {
 
   const previewUrl = (code: Variant["code"], _legacy?: boolean) => buildPreviewUrl(code);
 
-  useEffect(() => {
-    const onMsg = (e: MessageEvent) => {
-      if (e.origin !== window.location.origin) return;
-      if (e.data?.type === "toggle-lock") setLocked((l) => !l);
-    };
-    window.addEventListener("message", onMsg);
-    return () => window.removeEventListener("message", onMsg);
-  }, []);
-
   const rotate = (dir: 1 | -1) => {
     if (locked) return;
     setMainIdx((i) => (i + dir + variants.length) % variants.length);
   };
 
   const openBrowserFullscreen = () => {
-    setFullscreen((f) => !f);
+    onFullscreenChange(!fullscreen);
   };
 
   // Fullscreen view: main iframe across the whole screen.
@@ -55,6 +53,13 @@ const TitelPreview = () => {
           className="w-full h-full border-0"
           allow="fullscreen"
         />
+        <button
+          onClick={() => onFullscreenChange(false)}
+          className="fixed top-3 left-1/2 -translate-x-1/2 z-[10000] flex items-center gap-1.5 px-4 py-2 rounded-full bg-background text-foreground border-2 border-border shadow-lg text-sm font-bold"
+          title="Stäng helskärm (Esc)"
+        >
+          <X className="w-4 h-4" /> Stäng helskärm
+        </button>
       </div>
     );
   }
@@ -108,6 +113,11 @@ const TitelPreview = () => {
                   <span className="font-semibold text-sm">
                     Huvudskärm – {mainVariant.label}
                   </span>
+                  {locked && (
+                    <button onClick={onToggleLock} className="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full border border-border bg-background flex items-center gap-1" title="Lås upp">
+                      <Unlock className="w-3 h-3" /> Lås upp
+                    </button>
+                  )}
                   {locked && (
                     <span className="ml-2 text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full bg-rose-500 text-white flex items-center gap-1">
                       <Lock className="w-3 h-3" /> Låst
