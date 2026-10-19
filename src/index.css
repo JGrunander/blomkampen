@@ -300,22 +300,24 @@
 
 /* Flower sizing on large screens (plain transform overrides the Tailwind
    scale utilities above; framer-motion only animates opacity here) */
+/* Doubled class selectors: Tailwind's responsive utility blocks are emitted
+   after this file's custom rules, so extra specificity is needed to win. */
 @media (min-width: 1024px) {
-  .flower-row { margin-top: -2rem; margin-bottom: -2rem; }
-  .game-flower-scale { transform: scale(0.75); }
+  .flower-row.flower-row { margin-top: -2rem; margin-bottom: -2rem; }
+  .game-flower-scale.game-flower-scale { transform: scale(0.75); }
 }
 
 @media (min-width: 1536px) and (min-height: 900px) {
-  .game-flower-scale { transform: scale(0.85); }
+  .game-flower-scale.game-flower-scale { transform: scale(0.85); }
 }
 
 /* iPad landscape and other short landscape screens: compact flower and let
    content flow naturally instead of spreading, so the keyboard never clips */
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
-  .flower-row { margin-top: -4rem; margin-bottom: -4rem; }
-  .game-flower-scale { transform: scale(0.5); }
+  .flower-row.flower-row { margin-top: -4rem; margin-bottom: -4rem; }
+  .game-flower-scale.game-flower-scale { transform: scale(0.5); }
   .game-content { min-height: 0; row-gap: 2px; }
-  .game-area { margin-top: 0.5rem; gap: 0.5rem; }
+  .game-area.game-area { margin-top: 0.5rem; gap: 0.5rem; }
 }
 
 @keyframes glow-green {
