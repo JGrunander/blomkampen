@@ -1087,7 +1087,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             </div>
           )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 lg:-my-8 pointer-events-none">
+          <div className="flower-row relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
@@ -1209,7 +1209,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             })()}
             <div className="relative flex-shrink-0 pointer-events-auto">
               <motion.div
-                className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6] lg:scale-[0.75] xl:scale-[0.85]"
+                className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6] game-flower-scale"
                 style={{ transformOrigin: "center" }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}

@@ -298,6 +298,25 @@
   }
 }
 
+/* Flower sizing on large screens (plain transform overrides the Tailwind
+   scale utilities above; framer-motion only animates opacity here) */
+@media (min-width: 1024px) {
+  .flower-row { margin-top: -2rem; margin-bottom: -2rem; }
+  .game-flower-scale { transform: scale(0.75); }
+}
+
+@media (min-width: 1536px) and (min-height: 900px) {
+  .game-flower-scale { transform: scale(0.85); }
+}
+
+/* iPad landscape and other short landscape screens: compact flower and let
+   content flow naturally instead of spreading, so the keyboard never clips */
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
+  .flower-row { margin-top: -3.5rem; margin-bottom: -3.5rem; }
+  .game-flower-scale { transform: scale(0.55); }
+  .game-content { min-height: 0; row-gap: 2px; }
+}
+
 @keyframes glow-green {
   0%, 100% { box-shadow: 0 0 8px 2px rgba(34,197,94,0.3); }
   50% { box-shadow: 0 0 20px 8px rgba(34,197,94,0.7); }
