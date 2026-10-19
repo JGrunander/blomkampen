@@ -328,7 +328,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
         <div
           ref={keyboardRef}
           className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${
-          isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg" : "max-w-[340px] sm:max-w-md md:max-w-lg"}`
+          isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-2xl" : "max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-2xl"}`
           }>
 
           {rows.map((row, rowIndex) => {

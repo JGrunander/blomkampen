@@ -274,6 +274,30 @@
   6%, 100% { opacity: 1; }
 }
 
+/* Responsive game layout: distribute sections over available height on
+   wide/landscape screens (iPad landscape, desktop) without clipping.
+   Kept purely presentational — game logic and manual zoom are untouched. */
+@media (min-width: 1024px) and (orientation: landscape) and (min-height: 600px) {
+  .game-content {
+    min-height: calc(100dvh - 16px);
+    justify-content: space-evenly;
+    row-gap: clamp(4px, 1.5vh, 20px);
+  }
+}
+
+@media (min-width: 1440px) and (min-height: 800px) {
+  .game-content {
+    padding-top: clamp(12px, 3vh, 40px);
+  }
+}
+
+/* Low viewports (browser zoom, split screen): tighten spacing so nothing clips */
+@media (max-height: 640px) {
+  .game-content {
+    row-gap: 2px;
+  }
+}
+
 @keyframes glow-green {
   0%, 100% { box-shadow: 0 0 8px 2px rgba(34,197,94,0.3); }
   50% { box-shadow: 0 0 20px 8px rgba(34,197,94,0.7); }
