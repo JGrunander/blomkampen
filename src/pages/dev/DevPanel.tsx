@@ -5,7 +5,8 @@ import { Input } from "@/components/ui/input";
 import TitelPreview from "../TitelPreview";
 import PreviewFrame from "./PreviewFrame";
 import { previewUrl, PREVIEW_LANGS, isTrustedPreviewMessage, type PreviewLang } from "./previewUrl";
-import { devSettingsCatalog, searchCatalog, type CatalogSection } from "./devSettingsCatalog";
+import { devSettingsCatalog, searchCatalog, changeInstruction, type CatalogEntry, type CatalogSection } from "./devSettingsCatalog";
+import { toast } from "@/hooks/use-toast";
 
 type Tab = "oversikt" | CatalogSection | "hjalp";
 const tabs: { id: Tab; label: string }[] = [
@@ -24,6 +25,18 @@ const devices = [
   { label: "Mobil", w: 390, h: 844 },
 ];
 const langNames: Record<PreviewLang, string> = { sv: "🇸🇪 Svenska", en: "🇬🇧 English", sr: "🇷🇸 Српски" };
+
+const copyInstruction = async (e: CatalogEntry) => {
+  const text = changeInstruction(e);
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard API unavailable");
+    await navigator.clipboard.writeText(text);
+    toast({ title: "Kopierat", description: `Ändringsinstruktion för "${e.label.sv}" finns i urklipp.` });
+  } catch (error) {
+    console.warn("Could not copy instruction", error);
+    toast({ title: "Kunde inte kopiera", description: "Urklipp stöds inte här – markera och kopiera texten manuellt:\n\n" + text });
+  }
+};
 
 const DevPanel = () => {
   const [tab, setTab] = useState<Tab>("oversikt");
@@ -111,8 +124,12 @@ const DevPanel = () => {
                 <li key={e.id} className="rounded-2xl border-2 border-border bg-card p-3 text-sm">
                   <div className="font-bold">{e.label.sv}</div>
                   <div className="text-xs text-muted-foreground">{e.label.en} · {e.label.sr}</div>
-                  <code className="mt-1 block text-xs">{e.kind}: {e.key}</code>
+                  <code className="mt-1 block break-all text-xs">{e.kind}: {e.key}</code>
+                  <code className="mt-1 block break-all text-xs text-muted-foreground">{e.source}</code>
                   <p className="mt-1">{e.description}</p>
+                  <Button size="sm" variant="outline" className="mt-2 h-auto w-full whitespace-normal py-1.5 text-xs" onClick={() => copyInstruction(e)}>
+                    Kopiera ändringsinstruktion
+                  </Button>
                 </li>
               ))}
             </ul>
