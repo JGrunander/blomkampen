@@ -26,6 +26,17 @@ Denna etapp inför den gemensamma ordbanken och kontrollpanelen via GitHub. De n
 
 Detta är Chromium-tester med simulerade skärmstorlekar, inte ett påstående om test på en fysisk iPad eller genom Jamf. Bygget varnar fortsatt för stora datakataloger/JavaScript-chunkar.
 
+## Nästa obligatoriska produktetapp – ännu inte klar
+
+Se [den prioriterade att-göra-listan](../roadmap.md), uppdaterad efter önskemålet 24 oktober.
+
+1. Samma Blomkampen-design och sammanhängande spelmiljö för alla åtta språk.
+2. Träning mellan språk i båda riktningar med verifierade begreppskopplingar.
+3. Språkspecifika skriv-, grammatik- och inmatningsregler i den gemensamma spelmiljön.
+4. Systematisk granskning och faktisk rättning av äldre kategorier, ord och bilder.
+
+Detta ska genomföras före bred aktivering av pilotmaterialet. Dagens separata provövningar och tillfälligt avstängda teckenspråksbilder är delsteg, inte en färdig lösning på dessa krav.
+
 ## Separat kvarvarande innehållsarbete
 
 1. Språkkunnig granskning av 465 pilotposter före publicering. Nya språk är hela-ord-övningar; de har ännu inte egna alfabet-/draglägen i det äldre bokstavsspelet.
