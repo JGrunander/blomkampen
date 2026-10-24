@@ -4,6 +4,7 @@ export const explicitWordClass=(part?:string):WordClass|undefined=>({noun:'subst
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
+ if(filter.type==='wordclass'&&filter.wordClass==='tempus'&&['past','present','progressive'].includes(word.exerciseType??''))return true;
  if(filter.type==='wordclass'&&word.partOfSpeech){if(!matchesFilter(word.category,{type:'all'}))return false;return explicitWordClass(word.partOfSpeech)===filter.wordClass;}
  return matchesFilter(word.category,filter);
 }

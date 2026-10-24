@@ -1,12 +1,14 @@
-export type PreviewLang = "sv" | "en" | "sr";
-export const PREVIEW_LANGS: PreviewLang[] = ["sv", "en", "sr"];
+import type {ContentLanguage} from '@/content/validation';
+import {SUPPORTED_LANGUAGES} from '@/content/workflow';
+export type PreviewLang = ContentLanguage;
+export const PREVIEW_LANGS: PreviewLang[] = SUPPORTED_LANGUAGES;
 
 /** Every dev-panel iframe must carry lang (skips geo lookup) and preview=1 (prevents recursion). */
 export const previewUrl = (lang: string): string => {
   if (!PREVIEW_LANGS.includes(lang as PreviewLang)) {
     throw new Error(`Unknown preview language: ${lang}`);
   }
-  return `/?lang=${lang}&preview=1`;
+  return `/?lang=${lang}&preview=1${['sv','en','sr'].includes(lang)?'':'&mode=words'}`;
 };
 
 /**
@@ -41,3 +43,4 @@ export const isTrustedPreviewMessage = (
   !!e.source &&
   frames.includes(e.source as Window) &&
   (e.data?.type === "preview-back" || e.data?.type === "toggle-lock");
+

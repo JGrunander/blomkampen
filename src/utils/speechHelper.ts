@@ -5,13 +5,18 @@
 
 import { isAudioMuted } from "./audioMute";
 
-type GameLanguage = "sv" | "en" | "sr";
+import type {ContentLanguage} from '@/content/validation';
+type GameLanguage = ContentLanguage;
 
 const LANG_TAGS: Record<GameLanguage, string[]> = {
   sv: ["sv-SE", "sv"],
   en: ["en-US", "en-GB", "en-AU", "en"],
-  // Serbian: try sr first, then Croatian/Bosnian as close alternatives
-  sr: ["sr-RS", "sr", "sr-Latn", "hr-HR", "hr", "bs", "sh"],
+  sr: ["sr-RS", "sr"],
+  de: ["de-DE", "de"],
+  es: ["es-ES", "es"],
+  'zh-Hans': ["zh-CN", "zh-Hans"],
+  ja: ["ja-JP", "ja"],
+  ko: ["ko-KR", "ko"],
 };
 
 // Prefer voices whose name contains these keywords (higher quality)
@@ -143,3 +148,4 @@ export async function speakText(
 if (typeof window !== "undefined" && "speechSynthesis" in window) {
   loadVoices();
 }
+

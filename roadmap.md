@@ -2,9 +2,30 @@
 
 Uppdaterad 24 oktober 2026 efter önskemålet om samma speldesign i alla språk, träning mellan språk samt rättade äldre kategorier och bilder.
 
+## Genomfört efter analysen 24 oktober 2026
+
+- [x] Bevara varningen och basrevisionen när äldre lokala utkast sparas.
+- [x] Spärra vanlig export av äldre utkast; erbjud återställningskopia och jämförelse med senaste katalog.
+- [x] För över endast uttryckligen valda lokala ord/kategorier till senaste katalog; bevara nya gemensamma poster och återställ valda ord till utkast.
+- [x] Visa konkreta importskillnader och skilj godkända poster från faktisk publicering.
+- [x] Rätta 24 Babblarna-poster: färger, egenskaper och vaga ledtrådar, inklusive serbiska namnvarianter.
+- [x] Skilj sju osäkra pilotbetydelser från säkra översättningskopplingar; språkgranskning återstår.
+- [x] Inför explicita ledtrådsöversättningar per övning, övningsvariant och valbar skiftlägeskänslighet i helordsrättningen.
+- [x] Lägg in CAT med svensk betydelseledtråd och SLEPT med svensk instruktion och engelsk luckmening.
+- [x] Återanvänd blomman och temat i ett gemensamt helordsläge på /?mode=words, med åtta språkval, kategori, nivå, separat stödspråk och riktningsbyte.
+- [x] Bevara samma begrepp när en godkänd motsvarighet och aktuellt urval finns. Visa annars ett tydligt aktivt val; välj inte ett annat ord i tysthet.
+- [x] Låt kontrollpanelens provövningar använda samma övningskomponent. Utöka förhandsvisning till åtta språk.
+- [x] Använd stödspråkets röst för ledtråden och bevara tecken/accentskillnader samt IME-skydd.
+
+**Punkt 1–4 nedan är fortfarande inte helt klara.** Den ordinarie bokstavsvyn har kvar sitt befintliga tredelade språkval; helordsläget nås genom Träna mellan språk. Storlekskontroller, fullständig gränssnittslokalisering, språkens särskilda kategori-/grammatikupplägg och granskade nya språkpaket behöver fortsatt arbete. Teckenspråket är fortfarande pausat. Ingen bred aktivering av pilotmaterial ingår i denna etapp.
+
+**Nästa avgränsade steg:** förena språk-/lägesnavigeringen och storlekskontrollerna utan att förlora det befintliga bokstavsspelet, därefter granska och aktivera ett första litet språkpaket. Fortsätt samtidigt kön för ordklass, ledtrådar och korrekta medier.
+
+Detaljer om implementation och verifiering: [Uppföljning efter analysen](docs/UPPFOLJNING-EFTER-ANALYS-2026-10-24.md).
+
 ## Viktig avgränsning
 
-Den gemensamma ordbanken och kontrollpanelen är införda. Det betyder inte att alla åtta språk har samma färdiga spelupplevelse. De fem nya språken finns ännu som provövningar via en separat ingång. Detta uppfyller inte det nya kravet på en sammanhängande spelmiljö.
+Den gemensamma ordbanken och kontrollpanelen är införda. Det betyder inte att alla åtta språk har samma färdiga spelupplevelse. De fem nya språkens material är fortfarande utkast. Ett gemensamt helordsläge är infört, men ordinarie bokstavsspel och samtliga kontroller är ännu inte förenade till en enda färdig spelupplevelse.
 
 **Nästa obligatoriska etapp är därför punkt 1–4 nedan. Den får inte hoppas över när fler ord eller språk aktiveras.** Skärmbilden från 24 oktober visar referensen: blomrubrik, rundade språkval, kategori/svårighetsgrad, ledtrådsruta, Nytt ord, blomma, svar och tangentbord.
 
@@ -163,3 +184,4 @@ Arbetsflöde för katalog/import: [Innehållsflöde](docs/INNEHALLSFLÖDE.md).
 - [x] Läs endast upp kategori och ledtråd, aldrig svarsordet
 - [x] Jämna ut tomrummet i ledtrådsrutans överkant
 - [x] Ta bort all uppläsning av svarsordet, även efter avslutat spel
+

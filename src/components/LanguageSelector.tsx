@@ -88,7 +88,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
                   <span className="font-medium">{lang.name}</span>
                 </Button>
               ))}
-              <Link className="block rounded-xl px-3 py-2 text-sm underline" to="/ovningar">{language==='sv'?'Fler språkövningar':language==='en'?'More language exercises':'Више језичких вежби'}</Link>
+              <Link className="block rounded-xl px-3 py-2 text-sm underline" to={`/?mode=words&lang=${language}`}>{language==='sv'?'Träna mellan språk':language==='en'?'More language exercises':'Више језичких вежби'}</Link>
             </div>
           </motion.div>
         </PopoverContent>

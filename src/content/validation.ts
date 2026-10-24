@@ -14,6 +14,9 @@ export interface ContentEntry {
   displayWord: string;
   acceptedAnswers: string[];
   hint: string;
+  hintTranslations?: Partial<Record<ContentLanguage,{hint:string;vagueHint?:string}>>;
+  exerciseKey?: string;
+  caseSensitive?: boolean;
   difficulty: "easy" | "hard";
   exerciseType: string;
   reviewStatus: ReviewStatus;
@@ -113,6 +116,14 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (!Array.isArray(e.categoryIds) || !e.categoryIds.length || e.categoryIds.some(c => !categories.has(c))) fail("categoryIds", "Missing or unknown category", id);
     if (typeof e.displayWord !== "string" || !e.displayWord.trim()) fail("displayWord", "Missing displayed word", id);
     if (typeof e.hint !== "string" || !e.hint.trim()) fail("hint", "Missing hint", id);
+    if(e.caseSensitive!==undefined&&typeof e.caseSensitive!=='boolean')fail('caseSensitive','Expected a boolean',id);
+    if(e.exerciseKey!==undefined&&(typeof e.exerciseKey!=='string'||!e.exerciseKey.trim()))fail('exerciseKey','Expected an explicit exercise variant',id);
+    if(e.hintTranslations!==undefined){
+      if(!e.hintTranslations||typeof e.hintTranslations!=='object'||Array.isArray(e.hintTranslations))fail('hintTranslations','Expected language-specific hints',id);
+      else for(const [language,translation] of Object.entries(e.hintTranslations)){
+        if(!languageIds.includes(language as ContentLanguage)||!translation||typeof translation.hint!=='string'||!translation.hint.trim()||(translation.vagueHint!==undefined&&(typeof translation.vagueHint!=='string'||!translation.vagueHint.trim())))fail('hintTranslations','Invalid translated hint',id);
+      }
+    }
     if (!["easy", "hard"].includes(e.difficulty)) fail("difficulty", "Invalid difficulty", id);
     if (typeof e.exerciseType !== "string" || !e.exerciseType) fail("exerciseType", "Missing exercise type", id);
     if (!["draft", "reviewed", "published"].includes(e.reviewStatus)) fail("reviewStatus", "Invalid status", id);

@@ -3,9 +3,10 @@ import { kanaInputUnits, normalizeAnswer, validatePackage, type ContentEntry, ty
 export const SUPPORTED_LANGUAGES: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','ko'];
 export function editedEntry(entry:ContentEntry, patch:Partial<ContentEntry>, bank:ContentPackage):ContentEntry {
  const next={...entry,...patch,reviewStatus:'draft' as const};
+ if(Object.prototype.hasOwnProperty.call(patch,'partOfSpeech'))next.partOfSpeechReviewed=false;
  if(patch.acceptedAnswers) {
   const definition=bank.languageVariants[next.inputAlphabetId];
-  next.acceptedAnswers=patch.acceptedAnswers.map(s=>normalizeAnswer(s,next.language,definition.locale));
+  next.acceptedAnswers=patch.acceptedAnswers.map(s=>next.caseSensitive?s.normalize('NFC').trim():normalizeAnswer(s,next.language,definition.locale));
   if(['zh-Hans','ja','ko'].includes(next.language))next.answerUnits=next.language==='ja'?kanaInputUnits(next.acceptedAnswers[0]):[...next.acceptedAnswers[0]];
   if(next.composition)delete next.composition;
  }
