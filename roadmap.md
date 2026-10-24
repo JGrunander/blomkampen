@@ -1,3 +1,118 @@
+# Blomkampen – prioriterad att-göra-lista
+
+Uppdaterad 24 oktober 2026 efter önskemålet om samma speldesign i alla språk, träning mellan språk samt rättade äldre kategorier och bilder.
+
+## Viktig avgränsning
+
+Den gemensamma ordbanken och kontrollpanelen är införda. Det betyder inte att alla åtta språk har samma färdiga spelupplevelse. De fem nya språken finns ännu som provövningar via en separat ingång. Detta uppfyller inte det nya kravet på en sammanhängande spelmiljö.
+
+**Nästa obligatoriska etapp är därför punkt 1–4 nedan. Den får inte hoppas över när fler ord eller språk aktiveras.** Skärmbilden från 24 oktober visar referensen: blomrubrik, rundade språkval, kategori/svårighetsgrad, ledtrådsruta, Nytt ord, blomma, svar och tangentbord.
+
+## 1. Samma Blomkampen-design och grundlogik för alla åtta språk
+
+- [ ] Återanvänd gemensamma spelkomponenter och tema; bygg inte fem fristående sidor med en annan design.
+- [ ] Samla svenska, engelska, serbiska, tyska, spanska, mandarin med förenklade tecken, japanska och koreanska i ett tydligt språkval.
+- [ ] Byt språk inuti spelmiljön. Eleven ska inte behöva lämna den och öppna en enklare extrasida för att fortsätta.
+- [ ] Behåll blomma, tydlig ledtråd, Nytt ord, återkoppling, kategori och svårighetsgrad där det passar övningen.
+- [ ] Anpassa svarsdelen efter skriftsystemet. Samma visuella design innebär inte att samma latinska bokstavstangentbord ska tvingas på alla språk.
+- [ ] Bevara ljud-, storleks- och navigeringskontrollerna samt säkra hörnknappar på mobil och iPad.
+- [ ] Skilj språkens pedagogiska inmatning från flaggor: ett språk är inte alltid liktydigt med ett land.
+
+Klart när: de åtta språken kan väljas från samma spelmiljö, har samma igenkännbara design och fungerar i mobil, stående iPad och liggande iPad. En länk till en separat provsida räcker inte.
+
+## 2. Träning mellan språk i båda riktningar
+
+- [ ] Skilj på svarsspråk, ledtråds-/stödspråk och gränssnittsspråk.
+- [ ] Lägg till ett tydligt val för att träna inom ett språk eller från ett språk till ett annat.
+- [ ] Koppla ord med samma verifierade conceptId och betydelse. Koppla aldrig efter listposition eller enbart samma stavning.
+- [ ] Låt eleven byta riktning, exempelvis svenska → tyska och tyska → svenska, utan att lämna spelet.
+- [ ] Bevara kategori och svårighetsgrad när motsvarande övning finns; förklara tydligt om valet saknas.
+- [ ] Vid språkbyte: behåll aktuellt begrepp när motsvarigheten finns och återställ bara det som hör till det nya svaret. Flytta inte över gissade bokstäver eller fel till ett annat alfabet.
+- [ ] Om en säker översättning saknas: visa det och erbjud ett giltigt nästa val. Hämta inte ett annat ord i tysthet.
+- [ ] Håll betydelser isär: djuret turkey/landet Turkey, England/Förenade kungariket, ko/allmän benämning för nötkreatur, får/get samt kokt/okokt ris.
+- [ ] Tillåt endast uttryckligt godkända synonymer, regionala varianter och läsningar.
+- [ ] Gör täckningen synlig i kontrollpanelen: färdiga begreppspar, saknade språk och granskningsstatus.
+
+Klart när: varje aktiverat språkpar fungerar i båda riktningarna med rätt betydelse och svar, och saknade kopplingar hanteras utan felaktig reservöversättning. Åtta språk ger upp till 56 riktade språkpar; testa de par som har granskat material.
+
+## 3. Språkens egna skriv- och grammatikregler
+
+- [ ] Definiera för varje övning vad som tränas: betydelse, stavning, böjning, grammatik eller läsning. Samma rättningsregel passar inte alla.
+- [ ] Svenska: Å/Ä/Ö/É där de behövs, bestämd form, plural, sammansättningar och tempus.
+- [ ] Engelska: plural, oregelbundna former, tempus och rätt hantering av öppna, slutna och bindestreckssammansättningar.
+- [ ] Serbiska: konsekvent kyrilliska, digrafliknande enskilda bokstäver, böjning och genus där övningen kräver det. Latinska egennamn ska ha ett fungerande inmatningsläge.
+- [ ] Tyska: substantivens versaler när det är övningens syfte, artikel/genus, plural, omljud och ß/ẞ. Gör skillnad på storleksokänslig ordgissning och övning av korrekt normal skrift.
+- [ ] Spanska: Ñ, accenter, ü, genus, kongruens och verbböjning. Ta inte bort betydelseskiljande accenter.
+- [ ] Mandarin: förenklade tecken, uttrycklig pinyin med toner och ü, neutrala toner, samt tydligt val av vad eleven ska skriva eller välja.
+- [ ] Japanska: godkända kana-/kanjisvar, små kana, っ/ッ, långa vokaler, dakuten/handakuten och partiklar. Blanda inte automatiskt ihop uttal, stavning och ordlängd.
+- [ ] Koreanska: färdiga hangulblock, sammansatta vokaler, spända konsonanter, 받침 och partiklar. Bedöm inte halvfärdig IME-/jamo-komposition.
+- [ ] Använd NFC och språkmedveten normalisering. Förenkla inte bort tecken som skiljer mellan rätt och fel svar.
+- [ ] Anpassa hjälp, ljud och felräkning efter tecken, bokstav, stavelse eller helt svar enligt den aktuella övningen.
+
+Klart när: varje publicerad övning anger rätt svarsläge och granskade svar. Regressionstester visar att giltiga varianter godtas, felaktiga former nekas och sammansättning inte rättas i förtid.
+
+## 4. Granska och rätta äldre kategorier och bilder
+
+Detta är ett eget arbetsspår som ska följas tillsammans med punkt 1–3, inte försvinna när nya språk läggs till.
+
+- [ ] Gå igenom samtliga äldre kategorier, ordklasser, ord, ledtrådar och befintliga bildkopplingar.
+- [ ] Kontrollera kategoriernas gemensamma ID, översatta etiketter, språk-/nivåurval och antal mot det som faktiskt är spelbart.
+- [ ] Kontrollera per post: rätt bild, rätt begrepp, rätt kategori, bildkälla, användningsrätt och granskningsstatus.
+- [ ] Behåll landsgränser i gult och huvudstäder på verkliga stadspunkter. Säkerställ skillnaden mellan England och Förenade kungariket.
+- [ ] Kontrollera Babblarnas bild, namn, färg och egenskaper i varje språk mot samma figur. Rätta bland annat felaktiga serbiska färgbeskrivningar och de äldre läs-/musikbeskrivningar som blandats mellan figurer.
+- [ ] Behåll fungerande befintligt material under arbetet. Ersätt felaktigt material med granskade resurser; en tillfällig avstängning är inte en färdig bildrättning.
+- [ ] Svenskt teckenspråk: granska alla 29 bokstäver och sex ordtecken med sakkunnigt underlag. Handform, orientering, position, betraktarvy och rörelse ska stämma.
+- [ ] Koppla inte svenska tecken automatiskt till andra länders teckenspråk vid språkbyte.
+- [ ] Kontrollera licens och attribution för varje faktisk bild/film. En generell webbplatslicens ska inte antas gälla allt material.
+- [ ] Återaktivera teckenspråksövningar först när korrekt material är infört och testat.
+- [ ] Skapa en granskningskö med: post-ID, språk, kategori, bild-/media-ID, konstaterat fel, källa, åtgärd och resultat.
+
+Klart när: granskade poster visar rätt innehåll och rätt bild i alla relevanta språk-/övningslägen. Kvarstående bildfel ska synas i en konkret kö, inte markeras som färdiga genom att bara dölja dem.
+
+Referenser för fortsatt bildgranskning:
+- Babblarnas egna figurpresentationer: https://babblarna.se/om-babblarna/
+- Svenskt teckenspråkslexikon: https://teckensprakslexikon.su.se/
+- Institutet för språk och folkminnen, handalfabetet: https://www.isof.se/svenskt-teckensprak/laromedel-och-utbildningsmaterial/det-svenska-teckensprakets-grammatik/teckenbildning/handalfabetet
+
+## 5. Granska och aktivera pilotmaterial stegvis
+
+- [ ] Granska 465 pilotposter med prioritet på gemensamma vardagsbegrepp som möjliggör språkbyte.
+- [ ] Lös betydelseskillnader före koppling, även om en allmän ordboksöversättning verkar likadan.
+- [ ] Lägg in granskade böjnings-/grammatikövningar för respektive språk.
+- [ ] Aktivera ett testat delpaket i taget. Registrerat språk eller lyckat bygge räknas inte som färdigt undervisningsmaterial.
+- [ ] Uppdatera språkmatris, dokumentation och spel från samma katalog.
+
+## 6. Testa hela elevflödet före färdigmarkering
+
+- [ ] Testa native-/enspråksträning och tillgängliga riktade språkpar.
+- [ ] Testa språkbyte mitt i en övning, riktningsbyte, kategori, svårighetsgrad, saknad översättning, återställning och nästa ord.
+- [ ] Testa respektive alfabet/skriftsystem med skärmtangentbord, fysiskt tangentbord, IME och pekinmatning där det stöds.
+- [ ] Kontrollera att stödspråk och uppläsning inte avslöjar svarsordet om inte vald hjälp uttryckligen ska göra det.
+- [ ] Kontrollera bildkopplingar i både övningsvy och referenssidor.
+- [ ] Testa i Chromium i mobil-/iPad-storlek och separat på skolans fysiska iPads med Safari/Jamf.
+- [ ] Kontrollera publicerad sida, offlinecache och uppdateringsflöde efter publicering.
+
+## 7. Införande och uppföljning
+
+- [ ] Spara kod och innehåll i granskbara GitHub-ändringar, med verifiering och tydliga återstående begränsningar.
+- [ ] Kontrollera att main har synkats till rätt Lovable-projekt.
+- [ ] Publicera genom Lovables Publish-flöde när den avsedda versionen är klar.
+- [ ] Uppdatera denna lista med faktiskt verifierade resultat. Markera inte språkbyte, egna skrivregler eller bildrättningar som klara enbart för att de finns i planen.
+
+## Redan införd grund
+
+- [x] Gemensam ordbank och kontrollpanel med Innehåll / Design / Testa.
+- [x] Sökning, antal, lokala ordutkast, kategoriarbete och JSON-import/export.
+- [x] Gemensam katalog för spel och dokumentation, med skydd mot ogranskad publicering.
+- [x] Första rättningar av språkstart, kategorifilter, tangentbord och tomma urval.
+- [x] Lokala landskartor, nordiska huvudstadspunkter och rätt England-flagga.
+- [x] Provövningar för nya skriftsystem och första automatiska tester.
+
+Detaljer och begränsningar för den införda grunden: [Arbetsläge](docs/ARBETSLAGE-2026-10-24.md).
+Arbetsflöde för katalog/import: [Innehållsflöde](docs/INNEHALLSFLÖDE.md).
+
+## Historiskt färdiga UI-rättningar
+
 # Roadmap
 
 - [x] Stäng storleksinställningarna vid tryck bredvid på dator, surfplatta och mobil
