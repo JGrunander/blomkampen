@@ -1,0 +1,156 @@
+export type ContentLanguage = "sv" | "en" | "sr" | "de" | "es" | "zh-Hans" | "ja" | "ko";
+export type ReviewStatus = "draft" | "reviewed" | "published";
+export interface LanguageDefinition { locale: string; name: string; alphabet: string; script: string; allowedScripts?: string[]; }
+export interface ContentEntry {
+  partOfSpeechReviewed?: boolean;
+  categoryLabel?: string;
+  vagueHint?: string;
+  source?: string;
+  reviewNote?: string;
+  entryId: string;
+  conceptId: string;
+  language: ContentLanguage;
+  categoryIds: string[];
+  displayWord: string;
+  acceptedAnswers: string[];
+  hint: string;
+  difficulty: "easy" | "hard";
+  exerciseType: string;
+  reviewStatus: ReviewStatus;
+  inputAlphabetId: ContentLanguage;
+  partOfSpeech?: string;
+  geoEntityId?: string;
+  requiredMediaId?: string;
+  reading?: string;
+  pronunciationSystem?: "pinyin" | "kana" | "hangul";
+  inputMode?: "alphabet" | "hanzi-tiles" | "pinyin" | "kana" | "hangul";
+  answerUnits?: string[];
+  composition?: { initial: string; medial: string; final: string };
+}
+export interface ContentPackage {
+  revision?: number;
+  schemaVersion: 1;
+  packageId: string;
+  status: string;
+  languageVariants: Record<ContentLanguage, LanguageDefinition>;
+  categories: Array<{ id: string; filterKey?: string; labels: Record<ContentLanguage, string> }>;
+  entries: ContentEntry[];
+}
+export interface ValidationIssue { entryId?: string; field: string; message: string }
+const initialJamo = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"];
+const medialJamo = [..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"];
+const finalJamo = ["", ..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
+export function composeHangul(initial: string, medial: string, final = ""): string {
+  const a = initialJamo.indexOf(initial), b = medialJamo.indexOf(medial), c = finalJamo.indexOf(final);
+  if (a < 0 || b < 0 || c < 0) throw new Error("Invalid modern Hangul jamo combination");
+  return String.fromCodePoint(0xAC00 + (a * 21 + b) * 28 + c);
+}
+export function decomposeHangul(value: string) {
+  const normalized = value.normalize("NFC");
+  const points = [...normalized];
+  const n = (points[0]?.codePointAt(0) ?? 0) - 0xAC00;
+  if (points.length !== 1 || n < 0 || n > 11171) throw new Error("Expected one modern Hangul syllable");
+  return { initial: initialJamo[Math.floor(n / 588)], medial: medialJamo[Math.floor(n / 28) % 21], final: finalJamo[n % 28] };
+}
+/** Input units, not a universal phonological/mora counter. Small tsu remains separate. */
+export function kanaInputUnits(value: string): string[] {
+  const units: string[] = [];
+  const joinsPrevious = new Set([..."ゃゅょャュョぁぃぅぇぉァィゥェォ"]);
+  for (const c of value.normalize("NFC")) {
+    if (joinsPrevious.has(c) && units.length) units[units.length - 1] += c;
+    else units.push(c);
+  }
+  return units;
+}
+export const normalizeAnswer = (value: string, language: ContentLanguage, locale: string): string =>
+  language === "zh-Hans" || language === "ja" || language === "ko"
+    ? value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase(locale)
+    : (language === "de" ? value.normalize("NFC").replace(/ß/g, "ẞ") : value.normalize("NFC"))
+      .trim().replace(/\s+/g, " ").toLocaleUpperCase(locale);
+
+export function validatePackage(input: unknown, options: { forPublication?: boolean; availableMediaIds?: string[]; availableInputModes?: string[]; enabledLanguages?: ContentLanguage[] } = {}) {
+  const issues: ValidationIssue[] = [];
+  const fail = (field: string, message: string, entryId?: string) => issues.push({ entryId, field, message });
+  if (!input || typeof input !== "object") return { valid: false, issues: [{ field: "package", message: "Expected a JSON object" }] };
+  const p = input as Partial<ContentPackage>;
+  if (p.schemaVersion !== 1) fail("schemaVersion", "Unsupported schema version");
+  if (typeof p.packageId !== "string" || !p.packageId.trim()) fail("packageId", "Missing package ID");
+  if (!Array.isArray(p.categories) || !p.languageVariants || typeof p.languageVariants !== "object" || !Array.isArray(p.entries)) {
+    fail("package", "Expected categories, languageVariants and entries");
+    return { valid: false, issues };
+  }
+  if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
+  const languageIds: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko"];
+  for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key as ContentLanguage)) fail("languageVariants",`Unsupported language: ${key}`);
+  const ids = new Set<string>();
+  const categories = new Set<string>();
+  const media = new Set(options.availableMediaIds ?? []);
+  for (const c of p.categories) {
+    if (!c || typeof c.id !== "string" || !c.id || categories.has(c.id)) { fail("categories", "Missing or duplicate category ID"); continue; }
+    categories.add(c.id);
+    for (const l of languageIds) if (!c.labels || typeof c.labels[l] !== "string" || !c.labels[l].trim()) fail("categories", `Missing ${l} label for ${c.id}`);
+  }
+  for (const l of languageIds) {
+    const definition = p.languageVariants[l];
+    if(definition) {
+      try { if(!definition.locale || Intl.getCanonicalLocales(definition.locale).length!==1) fail("languageVariants",`Invalid locale for ${l}`); } catch { fail("languageVariants",`Invalid locale for ${l}`); }
+      if(typeof definition.name!=="string"||!definition.name.trim())fail("languageVariants",`Missing name for ${l}`);
+      if(definition.allowedScripts!==undefined&&(!Array.isArray(definition.allowedScripts)||definition.allowedScripts.some(s=>typeof s!=="string")))fail("languageVariants",`Invalid scripts for ${l}`);
+    }
+    if (!definition || typeof definition.locale !== "string" || typeof definition.alphabet !== "string" || (!definition.alphabet.length && !(Array.isArray(definition.allowedScripts)&&definition.allowedScripts.includes("Hangul")))) fail("languageVariants", `Invalid definition for ${l}`);
+  }
+  for (const e of p.entries) {
+    if (!e || typeof e !== "object") { fail("entry", "Expected an object"); continue; }
+    const id = typeof e.entryId === "string" ? e.entryId : "";
+    if (!id || ids.has(id)) fail("entryId", "Missing or duplicate entry ID", id);
+    ids.add(id);
+    if(e.categoryLabel!==undefined&&typeof e.categoryLabel!=="string")fail("categoryLabel","Invalid category label",id);
+    if(e.vagueHint!==undefined&&typeof e.vagueHint!=="string")fail("vagueHint","Invalid vague hint",id);
+    if(e.partOfSpeech!==undefined&&!["noun","proper-noun","adjective","verb","tense","compound","other"].includes(e.partOfSpeech))fail("partOfSpeech","Unknown word class",id);
+    if (typeof e.conceptId !== "string" || !e.conceptId) fail("conceptId", "Missing concept ID", id);
+    if (!languageIds.includes(e.language)) fail("language", "Unsupported language", id);
+    if (!languageIds.includes(e.inputAlphabetId)) fail("inputAlphabetId", "Unsupported input alphabet", id);
+    if (!Array.isArray(e.categoryIds) || !e.categoryIds.length || e.categoryIds.some(c => !categories.has(c))) fail("categoryIds", "Missing or unknown category", id);
+    if (typeof e.displayWord !== "string" || !e.displayWord.trim()) fail("displayWord", "Missing displayed word", id);
+    if (typeof e.hint !== "string" || !e.hint.trim()) fail("hint", "Missing hint", id);
+    if (!["easy", "hard"].includes(e.difficulty)) fail("difficulty", "Invalid difficulty", id);
+    if (typeof e.exerciseType !== "string" || !e.exerciseType) fail("exerciseType", "Missing exercise type", id);
+    if (!["draft", "reviewed", "published"].includes(e.reviewStatus)) fail("reviewStatus", "Invalid status", id);
+    if (e.language === "zh-Hans" || e.language === "ja" || e.language === "ko") {
+      if (typeof e.reading !== "string" || !e.reading.trim()) fail("reading", "CJK entries need an explicit reading", id);
+      if (e.language === "zh-Hans" && !["hanzi-tiles", "pinyin"].includes(e.inputMode ?? "")) fail("inputMode", "Mandarin needs hanzi tiles or explicit pinyin mode", id);
+      if (e.language === "ja" && e.inputMode !== "kana") fail("inputMode", "This Japanese pilot needs kana input", id);
+      if (e.language === "ko" && e.inputMode !== "hangul") fail("inputMode", "Korean needs Hangul input", id);
+      if (!Array.isArray(e.answerUnits) || !e.answerUnits.length || e.answerUnits.some(u => typeof u !== "string" || !u.length) || e.answerUnits.join("") !== e.acceptedAnswers?.[0]) fail("answerUnits", "Answer units must exactly reconstruct the canonical answer", id);
+      if (e.language === "zh-Hans" && e.pronunciationSystem !== "pinyin") fail("pronunciationSystem", "Mandarin reading must identify pinyin", id);
+      if (e.language === "ja" && e.pronunciationSystem !== "kana") fail("pronunciationSystem", "Japanese reading must identify kana", id);
+      if (e.language === "ko" && e.pronunciationSystem !== "hangul") fail("pronunciationSystem", "Korean reading must identify Hangul", id);
+      if (e.language === "ko" && e.composition) {
+        try { if (composeHangul(e.composition.initial, e.composition.medial, e.composition.final) !== e.acceptedAnswers?.[0]) fail("composition", "Hangul components do not match the answer", id); }
+        catch { fail("composition", "Invalid Hangul composition", id); }
+      }
+    }
+    const definition = p.languageVariants[e.inputAlphabetId];
+    if (!Array.isArray(e.acceptedAnswers) || !e.acceptedAnswers.length) fail("acceptedAnswers", "Missing answers", id);
+    else for (const answer of e.acceptedAnswers) {
+      if (typeof answer !== "string" || !answer.trim()) { fail("acceptedAnswers", "Empty or non-string answer", id); continue; }
+      if (answer !== answer.normalize("NFC") || answer !== answer.trim()) fail("acceptedAnswers", "Answer must be NFC and trimmed", id);
+      if (definition && typeof definition.alphabet === "string") {
+        const allowed = (c: string) => e.language === "ko" && e.inputMode === "hangul"
+          ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Hangul") && (/^[가-힣]$/u.test(c) || c === " ")
+          : e.language === "zh-Hans" && e.inputMode === "hanzi-tiles"
+          ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Han") && /\p{Script=Han}/u.test(c)
+          : definition.alphabet.includes(c) || c === " " || c === "-";
+        const missing = [...new Set([...answer].filter(c => !allowed(c)))];
+        if (missing.length) fail("acceptedAnswers", `Unavailable input characters: ${missing.join(" ")}`, id);
+      }
+    }
+    if (options.forPublication) {
+      if (!(options.enabledLanguages ?? ["sv", "en", "sr"]).includes(e.language)) fail("language", "Language not enabled in the current app", id);
+      if (!(options.availableInputModes ?? ["alphabet"]).includes(e.inputMode ?? "alphabet")) fail("inputMode", "Required game input mode is not implemented/enabled", id);
+      if (e.reviewStatus === "draft") fail("reviewStatus", "Draft content needs language review", id);
+      if (e.requiredMediaId && !media.has(e.requiredMediaId)) fail("requiredMediaId", "Required reviewed media is missing", id);
+    }
+  }
+  return { valid: issues.length === 0, issues };
+}

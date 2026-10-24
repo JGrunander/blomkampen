@@ -21,6 +21,7 @@ const countryData: Record<string, CountryInfo> = {
   "IT": { code: "IT", lat: 42.5, lng: 12.5, zoom: 5 },
   "DE": { code: "DE", lat: 51.2, lng: 10.4, zoom: 5 },
   "GB": { code: "GB", lat: 54.0, lng: -2.0, zoom: 5 },
+  "GB-ENG": { code: "GB-ENG", lat: 53.0, lng: -1.5, zoom: 5 },
   // Asien
   "CN": { code: "CN", lat: 35.0, lng: 105.0, zoom: 3 },
   "JP": { code: "JP", lat: 36.2, lng: 138.3, zoom: 4 },
@@ -66,7 +67,7 @@ const wordToCountryCode: Record<string, string> = {
   "SPANIEN": "ES", "SPAIN": "ES", "ШПАНИЈА": "ES",
   "ITALIEN": "IT", "ITALY": "IT", "ИТАЛИЈА": "IT",
   "TYSKLAND": "DE", "GERMANY": "DE", "НЕМАЧКА": "DE",
-  "ENGLAND": "GB", "ЕНГЛЕСКА": "GB",
+  "ENGLAND": "GB-ENG", "ЕНГЛЕСКА": "GB-ENG",
 
   // Asien / Asia / Азија
   "KINA": "CN", "CHINA": "CN", "КИНА": "CN",
@@ -102,29 +103,10 @@ export const isCountryCategory = (category: string): boolean => {
   return category.startsWith("🌍");
 };
 
-export const getCountryCode = (word: string): string | null => {
-  return wordToCountryCode[word.toUpperCase()] || null;
+export const getCountryCode = (word: string, geoEntityId?:string): string | null => {
+  const explicit=geoEntityId?.startsWith("country:")?geoEntityId.slice(8):null;
+  return explicit&&countryData[explicit]?explicit:wordToCountryCode[word.toUpperCase()] || null;
 };
 
-// Custom map images (imported assets) — keyed by country code
-const customMapImages: Record<string, string> = {};
-
-export const setCustomMapImage = (countryCode: string, imageUrl: string) => {
-  customMapImages[countryCode] = imageUrl;
-};
-
-export const getCustomMapImage = (countryCode: string): string | null => {
-  return customMapImages[countryCode] || null;
-};
-
-export const getCountryMapUrl = (countryCode: string): string | null => {
-  const data = countryData[countryCode];
-  if (!data) return null;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${data.lng - 15 / data.zoom},${data.lat - 10 / data.zoom},${data.lng + 15 / data.zoom},${data.lat + 10 / data.zoom}&layer=mapnik&marker=${data.lat},${data.lng}`;
-};
-
-export const getCountryCoords = (countryCode: string): { lat: number; lng: number; zoom: number } | null => {
-  const data = countryData[countryCode];
-  if (!data) return null;
-  return { lat: data.lat, lng: data.lng, zoom: data.zoom };
-};
+// Local geometry and capital coordinates are shared with the map reference page.
+export const getCountryCoords=(countryCode:string)=>countryData[countryCode]??null;

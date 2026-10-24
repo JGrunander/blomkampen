@@ -42,7 +42,7 @@ const serbianAlpha5 = [["А","Б","В","Г","Д","Ђ"],["Е","Ж","З","И","Ј"
 const serbianAlpha6 = [["А","Б","В","Г","Д"],["Ђ","Е","Ж","З","И"],["Ј","К","Л","Љ","М"],["Н","Њ","О","П","Р"],["С","Т","Ћ","У","Ф"],["Х","Ц","Ч","Џ","Ш"]];
 const swedishQwerty = [["Q","W","E","R","T","Y","U","I","O","P","Å"],["A","S","D","F","G","H","J","K","L","Ö","Ä"],["Z","X","C","V","B","N","M"]];
 const englishQwerty = [["Q","W","E","R","T","Y","U","I","O","P"],["A","S","D","F","G","H","J","K","L"],["Z","X","C","V","B","N","M"]];
-const serbianQwerty = [["Љ","Њ","Е","Р","Т","З","У","И","О","П","Ш"],["А","С","Д","Ф","Г","Х","Ј","К","Л","Ч","Ћ"],["Ѕ","Џ","Ц","В","Б","Н","М","Ђ","Ж"]];
+const serbianQwerty = [["Љ","Њ","Е","Р","Т","З","У","И","О","П","Ш"],["А","С","Д","Ф","Г","Х","Ј","К","Л","Ч","Ћ"],["Џ","Ц","В","Б","Н","М","Ђ","Ж"]];
 
 const sizeClasses = {
   1: { button: "w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 lg:w-14 lg:h-14", text: "text-base sm:text-lg md:text-xl lg:text-2xl", buttonQwerty: "w-[30px] h-[38px] sm:w-9 sm:h-10 md:w-11 md:h-12 lg:w-14 lg:h-14", textQwerty: "text-sm sm:text-base md:text-lg lg:text-xl", ghost: "w-14 h-14 text-2xl", slot: "w-10 h-12 sm:w-12 sm:h-14", slotText: "text-xl sm:text-2xl" },
@@ -111,7 +111,9 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
     return englishAlpha3;
   };
 
-  const rows = getRows();
+  const rows = getRows().map(row => [...row]);
+  // É is a supported Swedish spelling variant, for example ENTRÉ.
+  if (language === "sv" && !rows.flat().includes("É")) rows[rows.length - 1].push("É");
   const isQwerty = layout === "qwerty";
   const hasLongRows = rows.some(row => row.length > 9);
   const sizes = sizeClasses[letterSize];
@@ -375,3 +377,4 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
 };
 
 export default ToddlerDragDrop;
+

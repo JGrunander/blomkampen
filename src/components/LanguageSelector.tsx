@@ -1,6 +1,7 @@
+import {Link} from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronDown, Languages } from "lucide-react";
-import ReactCountryFlag from "react-country-flag";
+import ReactCountryFlag from "@/components/LocalFlag";
 import {
   Popover,
   PopoverContent,
@@ -19,7 +20,7 @@ interface LanguageSelectorProps {
 const languageOptions: { code: Language; countryCode: string; name: string }[] = [
   { code: "sv", countryCode: "SE", name: "Svenska" },
   { code: "en", countryCode: "GB", name: "English" },
-  { code: "sr", countryCode: "RS", name: "БЛОМКАМПЕН" },
+  { code: "sr", countryCode: "RS", name: "Српски" },
 ];
 
 const getWordLabel = (lang: Language) => {
@@ -87,6 +88,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
                   <span className="font-medium">{lang.name}</span>
                 </Button>
               ))}
+              <Link className="block rounded-xl px-3 py-2 text-sm underline" to="/ovningar">{language==='sv'?'Fler språkövningar':language==='en'?'More language exercises':'Више језичких вежби'}</Link>
             </div>
           </motion.div>
         </PopoverContent>
@@ -96,3 +98,4 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
 };
 
 export default LanguageSelector;
+

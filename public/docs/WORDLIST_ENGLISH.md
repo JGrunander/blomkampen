@@ -1,667 +1,652 @@
-# 🇬🇧 ENGLISH WORDS AND HINTS - BLOMKAMPEN
-
-## 🐾 ANIMALS - EASY
-
-| Word | Hint |
-|------|------|
-| CAT | It meows and purrs |
-| DOG | Man's best friend |
-| HORSE | You can ride on it |
-| FISH | It swims in water |
-| DUCK | It says quack quack |
-| COW | It says moo and gives milk |
-| PIG | Pink animal that oinks |
-| SHEEP | Fluffy animal in the meadow |
-| HEN | It lays eggs |
-| BIRD | It can fly in the sky |
-| GOAT | It climbs and bleats |
-| MOUSE | Small animal that likes cheese |
-| BEE | It buzzes and makes honey |
-| WORM | It crawls in the soil |
-| ANT | Small and strong insect |
-| LION | King of the jungle |
-| ELEPHANT | Big animal with a trunk |
-| GIRAFFE | Animal with a long neck |
-| ZEBRA | Horse with stripes |
-| MONKEY | Climbs trees and eats bananas |
-| CHICK | Small yellow bird that peeps |
-| PIGEON | Gray bird in the city |
-| GOOSE | White bird that honks loudly |
-| DONKEY | Stubborn and says hee-haw |
-| PONY | Small horse for children |
-| PARROT | Colorful bird that can talk |
-| TURKEY | Big bird we eat on holidays |
-| CANARY | Small yellow bird that sings |
-| HAMSTER | Small furry pet that runs in a wheel |
-| STORK | Big white bird with a long beak |
-
----
-
-## 🐾 ANIMALS - HARD
-
-| Word | Hint |
-|------|------|
-| BEAR | Furry sleeper in winter |
-| RABBIT | Hops with long ears |
-| OWL | Night's silent hunter |
-| TIGER | Striped hunter from Asia |
-| MOOSE | Majestic antlered forest dweller |
-| FOX | Clever and red in fur |
-| WOLF | Howls at the moon |
-| SNAKE | Long and slithers |
-| FROG | Jumps and croaks by the pond |
-| SWAN | Elegant white swimmer |
-| EAGLE | King of the sky |
-| SEAL | Swims in cold water |
-| WHALE | World's biggest animal |
-| SHARK | Ocean's feared hunter |
-| PENGUIN | Black and white bird that can't fly |
-| DOLPHIN | Smart and playful in the ocean |
-| CROCODILE | Dangerous reptile in the river |
-| TURTLE | Slow with a shell on its back |
-| HIPPO | Big and lives in water |
-| RHINO | Big animal with a horn on its nose |
-| HEDGEHOG | Small and spiky |
-| SQUIRREL | Collects nuts in trees |
-| BEAVER | Builds dams |
-| FLAMINGO | Pink bird standing on one leg |
-| PANTHER | Black wild cat from the jungle |
-| LEOPARD | Wild cat with spots on its fur |
-| CHEETAH | World's fastest animal |
-| CAMEL | Animal with humps that lives in the desert |
-| KANGAROO | Jumps and carries baby in pouch |
-| KOALA | Australian animal that eats eucalyptus |
-
----
-
-## 🎨 COLORS - EASY
-
-| Word | Hint |
-|------|------|
-| RED | Color of Santa's clothes |
-| BLUE | Color of the sky |
-| YELLOW | Color of the sun |
-| WHITE | Color of snow |
-| GREEN | Color of grass |
-| BLACK | Color of night |
-| BROWN | Color of chocolate |
-| GRAY | Color of clouds when it rains |
-| PINK | Light red color |
-| ORANGE | Color of an orange fruit |
-| PURPLE | Color between red and blue |
-| GOLD | Shiny like treasure |
-| DARK | Opposite of light |
-| LIGHT | Opposite of dark |
-| COLORFUL | Many colors together |
-
----
-
-## 🎨 COLORS - HARD
-
-| Word | Hint |
-|------|------|
-| TURQUOISE | Blue-green like the sea |
-| BEIGE | Light sand color |
-| SILVER | Shiny like a mirror |
-| VIOLET | Deep purple like a flower |
-| CORAL | Red-pink like in the ocean |
-| MAGENTA | Strong pink-purple color |
-| INDIGO | Dark blue-purple shade |
-| APRICOT | Light orange-pink |
-| MAROON | Dark red like wine |
-| OLIVE | Green like olives |
-| LEMON | Light yellow like a lemon |
-| SKYBLUE | Light blue like a clear sky |
-
----
-
-## 🍎 FOOD - EASY
-
-| Word | Hint |
-|------|------|
-| APPLE | Round fruit growing on trees |
-| BANANA | Yellow and curved fruit |
-| PIZZA | Round with cheese and tomato |
-| CAKE | Sweet treat for parties |
-| BREAD | Baked from flour |
-| CHEESE | Made from milk, yellow and tasty |
-| MILK | White drink from the cow |
-| EGG | The hen lays them |
-| CANDY | Sweet treat for weekends |
-| JUICE | Drink made from fruit |
-| SOUP | Warm food in a bowl |
-| RICE | Small white grains from Asia |
-| COOKIE | Small sweet baked treat |
-| PASTA | Italian noodles |
-| BUTTER | Yellow spread on bread |
-| JAM | Sweet from berries on bread |
-| MEAT | Protein from animals |
-| PEAR | Green fruit like an apple |
-| GRAPE | Small fruit in bunches |
-| CORN | Yellow on the cob |
-| CHOCOLATE | Brown sweet from cocoa |
-| HONEY | Sweet food made by bees |
-| CRACKER | Crunchy dry baked snack |
-| WATER | We drink it every day |
-| TEA | Hot drink made from leaves |
-| CHICKEN | Meat from a hen |
-| ROLL | Small round bread |
-| YOGURT | Thick white drink from milk |
-| WALNUT | Hard shell, tasty inside |
-| ALMOND | Oval shaped nut |
-
----
-
-## 🍎 FOOD - HARD
-
-| Word | Hint |
-|------|------|
-| CARROT | Orange vegetable underground |
-| POTATO | Round root that becomes fries |
-| CUCUMBER | Long and green vegetable |
-| TOMATO | Red and round, actually a fruit |
-| BROCCOLI | Green vegetable like a tree |
-| LETTUCE | Green leaves you eat |
-| PANCAKE | Flat and round, eaten with syrup |
-| MEATBALLS | Round and brown, classic Swedish food |
-| SANDWICH | Bread with filling |
-| STRAWBERRY | Red summer berry |
-| RASPBERRY | Small red berry in the forest |
-| BLUEBERRY | Small dark blue berry |
-| WATERMELON | Big green fruit, red inside |
-| PINEAPPLE | Spiky tropical fruit |
-| AVOCADO | Green fruit with a big seed |
-| PEPPER | Colorful vegetable, can be red, yellow or green |
-| MUSHROOM | Fungus you can eat |
-| CHERRY | Small red fruit with a pit |
-| PEACH | Juicy fruit with fuzzy skin |
-| APRICOT | Small orange fruit like a peach |
-| MELON | Big juicy fruit, yellow outside |
-| KIWI | Small fuzzy fruit, green inside |
-| MANGO | Sweet tropical fruit, orange color |
-| LEMON | Sour yellow fruit for lemonade |
-| ORANGE | Orange fruit full of vitamin C |
-
----
-
-## 🌿 NATURE - EASY
-
-| Word | Hint |
-|------|------|
-| SUN | It shines in the sky |
-| MOON | You see it at night |
-| TREE | It has leaves and branches |
-| RAIN | Water falling from sky |
-| SNOW | White and cold in winter |
-| WIND | It blows and cools |
-| CLOUD | White puffs in the sky |
-| GRASS | Green on the ground |
-| SAND | Found on the beach |
-| ROCK | Hard and round on the ground |
-| LEAF | Green in summer, falls in autumn |
-| ICE | Frozen water |
-| SEA | Big salty water |
-| HILL | Small mountain |
-| WOODS | Many trees together |
-| FLOWER | Smells nice and grows in garden |
-| EARTH | We walk on it, plants grow in it |
-| SKY | Blue above us where birds fly |
-| BEACH | Sand by the sea where we swim |
-| RIVER | Water flowing through nature |
-
----
-
-## 🌿 NATURE - HARD
-
-| Word | Hint |
-|------|------|
-| LAKE | Still water surrounded by land |
-| STREAM | Flowing water through the land |
-| MEADOW | Open field with grass and flowers |
-| FOG | Gray cloud near the ground |
-| THUNDER | Loud sound during storms |
-| LIGHTNING | Light from the sky during storms |
-| RAINBOW | Colorful arc after rain |
-| STAR | Shines in the night sky |
-| VOLCANO | Mountain that spews lava |
-| DESERT | Dry landscape with sand |
-| WATERFALL | Water falling from height |
-| GLACIER | Large ice block in nature |
-| REEF | Colorful under the sea |
-| JUNGLE | Dense forest in the tropics |
-| CLIFF | Steep rock wall |
-| CAVE | Hole in the mountain |
-| ISLAND | Land surrounded by water |
-| VALLEY | Low area between mountains |
-| SPRING | Where water comes up from ground |
-| MOUNTAIN | High rocky rise |
-
----
-
-## 🎯 THINGS - EASY
-
-| Word | Hint |
-|------|------|
-| BALL | Round thing you can throw |
-| BOOK | You can read it |
-| CHAIR | You sit on it |
-| BED | You sleep in it |
-| TABLE | You eat at it |
-| DOOR | You open it to go inside |
-| LAMP | It lights up the room |
-| CLOCK | It shows what time it is |
-| MIRROR | You see yourself in it |
-| DOLL | Toy that looks like a person |
-| CAR | Vehicle with four wheels |
-| BIKE | Vehicle with two wheels you pedal |
-| BOAT | It floats on water |
-| TRAIN | Rides on tracks |
-| LEGO | Plastic building blocks |
-| TEDDY | Soft toy bear |
-| PUZZLE | Pieces that fit together |
-| BUS | Big vehicle for many people |
-| TRUCK | Big car that carries things |
-| SCOOTER | You kick to move forward |
-| PENCIL | You write with it |
-| ERASER | Removes what you wrote with pencil |
-| BAG | You carry things in it |
-| CUP | You drink water from it |
-| PLATE | You eat food from it |
-
----
-
-## 🎯 THINGS - HARD
-
-| Word | Hint |
-|------|------|
-| AIRPLANE | Flies high in the air |
-| HELICOPTER | Flies with spinning blades |
-| PHONE | You call with it |
-| COMPUTER | Screen you can type on |
-| CAMERA | Takes photos |
-| UMBRELLA | Protects from rain |
-| BACKPACK | Bag you carry on your back |
-| BINOCULARS | Makes far things look bigger |
-| COMPASS | Shows directions |
-| FLASHLIGHT | Shines in the dark |
-| PILLOW | Soft to rest your head on |
-| BLANKET | Keeps you warm |
-| SKATEBOARD | Board with wheels |
-| TRUMPET | Metal wind instrument |
-| DRUM | You hit it for music |
-| GUITAR | Musical instrument with strings |
-| VIOLIN | Musical instrument played with a bow |
-| PIANO | Big instrument with black and white keys |
-| FLUTE | Wooden wind instrument |
-| MICROSCOPE | Makes tiny things look big |
-
----
-
-## 👋 BODY - EASY
-
-| Word | Hint |
-|------|------|
-| HAND | It has five fingers |
-| FOOT | You walk with it |
-| MOUTH | You eat with it |
-| EYE | You see with them |
-| EAR | You hear with them |
-| NOSE | You smell with it |
-| HAIR | Grows on your head |
-| ARM | Between shoulder and hand |
-| LEG | You stand on them |
-| TUMMY | Where food goes |
-| HEART | It beats in your chest |
-| TOOTH | You chew with them |
-| TONGUE | Tastes the food |
-| FINGER | Five on each hand |
-| TOE | Small ones on your foot |
-| HEAD | Top of your body, brain is there |
-| KNEE | Bends your leg there |
-| ELBOW | Bends your arm there |
-| NECK | Connects head and body |
-| SHOULDER | Between neck and arm |
-
----
-
-## 👋 BODY - HARD
-
-| Word | Hint |
-|------|------|
-| THUMB | The short finger |
-| FOREHEAD | Part of face above eyebrows |
-| EYEBROW | Hair above eyes |
-| EYELASH | Small hairs on the eyelid |
-| WRIST | Part of arm above the hand |
-| HEEL | Back part of the foot |
-| ANKLE | Connects foot and leg |
-| RIB | Bones protecting heart and lungs |
-| SPINE | Bones along the back |
-| BRAIN | Organ in head we think with |
-| LUNG | Organs we breathe with |
-| LIVER | Organ that cleans blood |
-| KIDNEY | Bean-shaped organ |
-| MUSCLE | Gives strength to body |
-| SKELETON | All the bones in the body |
-
----
-
-## 🏫 SCHOOL - EASY
-
-| Word | Hint |
-|------|------|
-| SCHOOL | Place where we learn and have friends |
-| TEACHER | Person who teaches us at school |
-| DESK | We sit at it in the classroom |
-| BOARD | Teacher writes on it with chalk |
-| CHALK | White stick to write on board |
-| NOTEBOOK | We write homework in it |
-| PENCILCASE | We keep pencils and erasers in it |
-| RULER | We use it to draw straight lines |
-| CRAYONS | We draw colorful pictures with them |
-| PROBLEM | We solve it in math class |
-| GRADE | We get it for good work |
-| BREAK | Pause between classes |
-| SNACK | We eat it during break |
-| FRIEND | Pal from school |
-| CLASS | 45 minutes of learning in school |
-| NUMBER | 1, 2, 3... we learn them in math |
-| LETTER | A, B, C... we learn them in school |
-| SONG | We sing it in music class |
-| DRAWING | We make it in art class |
-| SPORTS | Physical exercise in gym class |
-
----
-
-## 🏫 SCHOOL - HARD
-
-| Word | Hint |
-|------|------|
-| HOMEWORK | Task we do at home for school |
-| SCHEDULE | Shows which classes we have on which day |
-| GRADEBOOK | Teacher writes grades in it |
-| TEXTBOOK | Book we learn lessons from |
-| DICTIONARY | Book for finding meaning of words |
-| ATLAS | Book with geographic maps |
-| LESSON | Material we learn in class |
-| TEST | Exam we write in school |
-| DICTATION | Teacher reads, we write |
-| QUIZ | Short test on one lesson |
-| FIELDTRIP | School trip |
-| RECESS | Activity after classes |
-| COMPASS | We use it to draw circles |
-| PROTRACTOR | Measures angles |
-| CALCULATOR | Machine that does math for us |
-
----
-
-## 👨‍👩‍👧‍👦 FAMILY - EASY
-
-| Word | Hint |
-|------|------|
-| MOM | Woman who gave birth to us |
-| DAD | Man who is our parent |
-| GRANDMA | Mom's or dad's mom |
-| GRANDPA | Mom's or dad's dad |
-| BROTHER | Boy with same parents as us |
-| SISTER | Girl with same parents as us |
-| BABY | Very small child |
-| UNCLE | Mom's or dad's brother |
-| AUNT | Mom's or dad's sister |
-| COUSIN | Child of aunt or uncle |
-| PARENT | Mom or dad |
-| GRANDSON | Boy, child of your child |
-| GRANDDAUGHTER | Girl, child of your child |
-| FAMILY | All your relatives together |
-| CHILD | Young person, son or daughter |
-
----
-
-## 👨‍👩‍👧‍👦 FAMILY - HARD
-
-| Word | Hint |
-|------|------|
-| RELATIVE | Member of the bigger family |
-| NEPHEW | Brother's or sister's son |
-| NIECE | Brother's or sister's daughter |
-| GREATGRANDMA | Grandma's mom |
-| GREATGRANDPA | Grandpa's dad |
-| TWINS | Siblings born on the same day |
-| STEPSON | Spouse's son from previous marriage |
-| STEPDAD | Mom's new husband |
-| STEPMOM | Dad's new wife |
-| GODPARENT | Special adult chosen for you at baptism |
-
----
-
-## 🎉 HOLIDAYS - EASY
-
-| Word | Hint |
-|------|------|
-| BIRTHDAY | Day when we celebrate our age |
-| PRESENT | We get it on birthday |
-| BALLOON | Colorful flying decoration at party |
-| CANDLE | Lit on birthday cake |
-| CAKE | Big sweet treat for celebration |
-| CHRISTMAS | Holiday in December, Santa comes |
-| EASTER | Holiday when we color eggs |
-| TREE | We decorate it for Christmas |
-| STAR | We put it on top of the tree |
-| ORNAMENT | Colorful decoration on the tree |
-| LIGHTS | They shine on the tree |
-| MASK | We put it on face for costume party |
-| COSTUME | We dress up for Halloween |
-| JOY | Happy feeling at celebration |
-| PARTY | Celebration with friends |
-
----
-
-## 🎉 HOLIDAYS - HARD
-
-| Word | Hint |
-|------|------|
-| FIREWORKS | Colorful fires in sky for New Year |
-| FEAST | Big meal on holidays |
-| TURKEY | Bird we eat on Thanksgiving |
-| PUMPKIN | Orange vegetable for Halloween |
-| CARNIVAL | Celebration with masks and parade |
-| COUNTDOWN | Celebration at midnight on New Year |
-| STOCKING | We hang it for Santa to fill |
-| WREATH | Round decoration on door |
-| SANTA | Red man who gives presents |
-| ADVENT | Time before Christmas with calendar |
-
----
-
-## 🏅 SPORTS - EASY
-
-| Word | Hint |
-|------|------|
-| SOCCER | World's most popular ball sport |
-| HOCKEY | Sport on ice with sticks and a puck |
-| BASKETBALL | Throw the ball in the hoop |
-| TENNIS | Sport with racket and ball over a net |
-| SWIMMING | Racing in water |
-| GYMNASTICS | Flips and jumps on a mat |
-| SKIING | Sliding down snowy hills |
-| SKATING | Gliding on ice with blades under feet |
-| RUNNING | Moving fast on a track |
-| KARATE | Martial art with kicks and punches |
-| HANDBALL | Throw ball into the goal with your hand |
-| DANCING | Movement to music as competition |
-| RIDING | Sitting on a horse and steering |
-| BASEBALL | Hit the ball with a bat and run |
-| BOWLING | Roll heavy ball at pins |
-
----
-
-## 🏅 SPORTS - HARD
-
-| Word | Hint |
-|------|------|
-| BADMINTON | Sport with shuttlecock and racket |
-| FENCING | Combat with thin swords |
-| CLIMBING | Going up a wall with your hands |
-| WRESTLING | Body-to-body combat on a mat |
-| SAILING | Sport on water with sails |
-| PINGPONG | Small ball on a small table |
-| ATHLETICS | Running, jumping and throwing at arena |
-| BOXING | Fighting with gloves in a ring |
-| SURFING | Stand on a board and ride waves |
-| TRIATHLON | Swim, cycle and run in one race |
-| CURLING | Slide stones on ice toward a target |
-| WATERPOLO | Ball game in water with goals |
-| ROWING | Paddling in a narrow boat on water |
-| ARCHERY | Shooting arrows at a target |
-| LACROSSE | Team sport with sticks and a small ball |
-
----
-
-## 👗 CLOTHES - EASY
-
-| Word | Hint |
-|------|------|
-| PANTS | Clothing for the legs |
-| SWEATER | Warm top made of fabric |
-| JACKET | Outer garment against cold and rain |
-| HAT | Warms the head in winter |
-| GLOVES | Warms the hands in the cold |
-| SOCKS | Soft garments for the feet |
-| SHOES | Protects feet when walking |
-| DRESS | Pretty garment for girls and women |
-| SHORTS | Short pants for summer |
-| SCARF | Wrapped around the neck for warmth |
-| CAP | Protection from the sun on head |
-| BOOTS | Tall shoes that protect from water |
-| PAJAMAS | Clothes you sleep in |
-| SWIMSUIT | Garment for swimming |
-| OVERALLS | Clothing that covers the whole body |
-
----
-
-## 👗 CLOTHES - HARD
-
-| Word | Hint |
-|------|------|
-| TUXEDO | Fine black suit for parties |
-| NECKTIE | Tied around the neck with a suit |
-| BELT | Keeps the pants up |
-| BLAZER | Finer jacket over a shirt |
-| VEST | Sleeveless garment over a shirt |
-| SANDALS | Open shoes for summer |
-| PONCHO | Big fabric with hole for the head |
-| SUSPENDERS | Straps that hold up pants over shoulders |
-| RAINCOAT | Waterproof jacket against rain |
-| BATHROBE | Soft garment worn at home after shower |
-
----
-
-## 💼 JOBS - EASY
-
-| Word | Hint |
-|------|------|
-| DOCTOR | Helps sick people get well |
-| FIREFIGHTER | Puts out fires and saves lives |
-| POLICE | Makes sure rules are followed |
-| BAKER | Bakes bread and cakes |
-| FARMER | Works with animals and grows food |
-| PILOT | Flies airplanes |
-| CHEF | Cooks food in a restaurant |
-| BARBER | Cuts and styles hair |
-| DENTIST | Takes care of teeth |
-| NURSE | Takes care of patients at hospital |
-| DRIVER | Drives a bus with passengers |
-| PAINTER | Paints walls and houses |
-| CARPENTER | Builds things from wood |
-| MAILMAN | Delivers mail to homes |
-| VET | Doctor for animals |
-
----
-
-## 💼 JOBS - HARD
-
-| Word | Hint |
-|------|------|
-| ASTRONAUT | Travels to space |
-| ARCHAEOLOGIST | Digs up old objects |
-| JOURNALIST | Writes news and reports |
-| ARCHITECT | Draws and plans buildings |
-| PHARMACIST | Works with medicines |
-| ELECTRICIAN | Works with electricity and cables |
-| DIPLOMAT | Works for their country abroad |
-| PHOTOGRAPHER | Takes professional pictures |
-| MECHANIC | Repairs cars and machines |
-| PROGRAMMER | Writes code for computers |
-
----
-
-## 😊 FEELINGS - EASY
-
-| Word | Hint |
-|------|------|
-| HAPPY | Feeling when everything is good |
-| SAD | Feeling when you want to cry |
-| ANGRY | Feeling when you're irritated |
-| SCARED | Feeling when something is scary |
-| TIRED | Feeling when you need to sleep |
-| HUNGRY | Feeling when your stomach rumbles |
-| THIRSTY | Feeling when you need a drink |
-| BRAVE | Feeling when you dare despite fear |
-| CALM | Feeling of peace and quiet |
-| EXCITED | Feeling when waiting for something fun |
-
----
-
-## 😊 FEELINGS - HARD
-
-| Word | Hint |
-|------|------|
-| JEALOUS | Feeling when you want what someone else has |
-| PROUD | Feeling when you've succeeded at something |
-| NERVOUS | Feeling of worry before something |
-| EMBARRASSED | Feeling when you're a bit ashamed |
-| SURPRISED | Feeling when something unexpected happens |
-| LONELY | Feeling when you're without company |
-| GRATEFUL | Feeling of appreciation |
-| FRUSTRATED | Feeling when something doesn't work |
-| NOSTALGIC | Feeling of missing the past |
-| INSPIRED | Feeling of creativity and motivation |
-
----
-
-## 🏠 HOME - EASY
-
-| Word | Hint |
-|------|------|
-| KITCHEN | The room where you cook food |
-| BEDROOM | The room where you sleep |
-| BATHROOM | The room where you shower |
-| LIVINGROOM | The room where the family hangs out |
-| STAIRS | You walk up them to the next floor |
-| WINDOW | You look out through it |
-| ROOF | The top of the house |
-| FLOOR | You walk on it indoors |
-| SOFA | Soft furniture to sit on |
-| FRIDGE | Keeps the food cold |
-| STOVE | You cook food on it |
-| SINK | You wash dishes in it |
-| CLOSET | Cabinet where you store clothes |
-| CARPET | Soft fabric on the floor |
-| BOOKSHELF | Furniture for storing books |
-
----
-
-## 🏠 HOME - HARD
-
-| Word | Hint |
-|------|------|
-| BALCONY | Small outdoor space outside the apartment |
-| BASEMENT | Room below ground level in the house |
-| ATTIC | Space at the very top under the roof |
-| PORCH | Covered outdoor space on the house |
-| CHIMNEY | Smoke goes out through it |
-| MAILBOX | Where the mail lands |
-| GARAGE | Where the car is parked |
-| LAUNDRY | Room where you wash clothes |
-| PATIO | Outdoor area in the garden by the house |
-| HALLWAY | The entrance area you come into first |
+# Blomkampen – English
+
+646 publicerade poster. Källa: src/content/catalog.json.
+
+| Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
+|---|---|---|---|---|
+| CAT | 🐾 Animals | easy | A small predator often kept as a pet | Sneaks around quietly |
+| DOG | 🐾 Animals | easy | An animal that often lives close to people | Man's best friend |
+| HORSE | 🐾 Animals | easy | You can ride on it | Strong and fast |
+| FISH | 🐾 Animals | easy | An animal with fins that lives its whole life in water | Swims below the surface |
+| DUCK | 🐾 Animals | easy | It says quack quack | Loves the pond |
+| COW | 🐾 Animals | easy | It says moo and gives milk | Big and calm in the meadow |
+| PIG | 🐾 Animals | easy | Pink animal that oinks | Loves to roll in mud |
+| SHEEP | 🐾 Animals | easy | Woolly animal in the meadow | Gives us soft fiber |
+| HEN | 🐾 Animals | easy | An animal that reproduces by laying eggs | Pecks at the ground |
+| ROOSTER | 🐾 Animals | easy | It wakes us up in the morning | Loud at dawn |
+| GOAT | 🐾 Animals | easy | A smaller hoofed animal often kept on farms | Likes to climb |
+| MOUSE | 🐾 Animals | easy | Small animal that likes cheese | Small and quick |
+| BEE | 🐾 Animals | easy | It buzzes and makes honey | Flies from flower to flower |
+| WORM | 🐾 Animals | easy | It crawls in the ground | Likes moist soil |
+| ANT | 🐾 Animals | easy | Small and strong insect | Lives in large groups |
+| LION | 🐾 Animals | easy | King of the jungle | Has a big mane |
+| ELEPHANT | 🐾 Animals | easy | Big animal with a trunk | Has a good memory |
+| GIRAFFE | 🐾 Animals | easy | The animal with the long neck | Reaches up high |
+| ZEBRA | 🐾 Animals | easy | Horse with stripes | Black and white like a newspaper |
+| MONKEY | 🐾 Animals | easy | Climbs trees and eats bananas | Similar to humans |
+| CHICK | 🐾 Animals | easy | Small yellow bird that peeps | Small and fluffy |
+| PIGEON | 🐾 Animals | easy | A bird often seen near people in cities | Coos softly |
+| GOOSE | 🐾 Animals | easy | White bird that honks | Can be watchful |
+| DONKEY | 🐾 Animals | easy | Stubborn and says hee-haw | Hardworking |
+| PONY | 🐾 Animals | easy | Small horse for children | Right size for beginners |
+| PARROT | 🐾 Animals | easy | Colorful bird that can talk | Mimics sounds |
+| TURKEY | 🐾 Animals | easy | Big bird we eat on holidays | Popular at the feast |
+| CANARY | 🐾 Animals | easy | Small yellow bird that sings | Fills the room with song |
+| HAMSTER | 🐾 Animals | easy | Small furry pet that runs on a wheel | Stores food in its cheeks |
+| STORK | 🐾 Animals | easy | Big white bird with a long beak | Builds nest on rooftops |
+| BEAR | 🐾 Animals | hard | Furry sleeper in winter | Strong and climbs |
+| RABBIT | 🐾 Animals | hard | Hops with long ears | Fast in the field |
+| OWL | 🐾 Animals | hard | The night's silent hunter | Awake when you sleep |
+| TIGER | 🐾 Animals | hard | Striped hunter from Asia | Powerful and quiet |
+| MOOSE | 🐾 Animals | hard | Majestic antlered forest dweller | The forest's largest |
+| FOX | 🐾 Animals | hard | Sly and red in fur | Smart and careful |
+| WOLF | 🐾 Animals | hard | Howls at the moon | Hunts in packs |
+| SNAKE | 🐾 Animals | hard | Long and slithers | Has no legs |
+| FROG | 🐾 Animals | hard | Hops and croaks by the pond | Loves the wet |
+| SWAN | 🐾 Animals | hard | Elegant white swimmer | Graceful on water |
+| EAGLE | 🐾 Animals | hard | King of the sky | Sharp eyes |
+| SEAL | 🐾 Animals | hard | Swims in cold water | Loves rocks |
+| WHALE | 🐾 Animals | hard | The world's biggest animal | Sings underwater |
+| SHARK | 🐾 Animals | hard | The ocean's feared hunter | Fast under water |
+| PENGUIN | 🐾 Animals | hard | Black and white bird that doesn't fly | Loves cold and ice |
+| DOLPHIN | 🐾 Animals | hard | Smart and playful in the ocean | Jumps over waves |
+| CROCODILE | 🐾 Animals | hard | Dangerous reptile in the river | Waits patiently |
+| TURTLE | 🐾 Animals | hard | Slow with a shell on its back | Carries its home |
+| HIPPO | 🐾 Animals | hard | Big and lives in water | Yawns wide |
+| RHINO | 🐾 Animals | hard | Big animal with a horn on its nose | Thick skin |
+| HEDGEHOG | 🐾 Animals | hard | Small and spiky | Curls into a ball |
+| SQUIRREL | 🐾 Animals | hard | Collects nuts in the trees | Fast upwards |
+| BEAVER | 🐾 Animals | hard | Builds dams | Works with wood |
+| FLAMINGO | 🐾 Animals | hard | Pink bird that stands on one leg | Balanced and pink |
+| PANTHER | 🐾 Animals | hard | Black wild cat in the jungle | Dark and sleek |
+| LEOPARD | 🐾 Animals | hard | Wild cat with spots on its fur | Spotted hunter |
+| CHEETAH | 🐾 Animals | hard | The world's fastest animal | Runs like the wind |
+| CAMEL | 🐾 Animals | hard | Animal with humps that lives in the desert | Can go long without water |
+| KANGAROO | 🐾 Animals | hard | Hops and has baby in pouch | Australia's symbol |
+| KOALA | 🐾 Animals | hard | Australian animal that eats eucalyptus | Sleeps most of the time |
+| RED | 🎨 Colors | easy | The color of Santa's clothes | Warm and strong |
+| BLUE | 🎨 Colors | easy | The color of the sky | Like the sea on a sunny day |
+| YELLOW | 🎨 Colors | easy | The color of the sun | Happy and bright |
+| WHITE | 🎨 Colors | easy | The color of snow | Pure as paper |
+| GREEN | 🎨 Colors | easy | The color of grass | Nature's most common |
+| BLACK | 🎨 Colors | easy | The color of night | Opposite of white |
+| BROWN | 🎨 Colors | easy | The color of chocolate | Like tree trunks |
+| GRAY | 🎨 Colors | easy | The color of clouds when it rains | Between black and white |
+| PINK | 🎨 Colors | easy | Light red color | Like cherry blossoms |
+| ORANGE | 🎨 Colors | easy | The color of an orange fruit | Between red and yellow |
+| PURPLE | 🎨 Colors | easy | Color between red and blue | Royal color |
+| GOLD | 🎨 Colors | easy | Shiny like a treasure | Valuable and shiny |
+| DARK | 🎨 Colors | easy | Opposite of light | Little light |
+| LIGHT | 🎨 Colors | easy | A shade with a lot of brightness | Not dark |
+| COLORFUL | 🎨 Colors | easy | Many colors together | Like a rainbow |
+| TURQUOISE | 🎨 Colors | hard | Blue-green like tropical sea | Between blue and green |
+| BEIGE | 🎨 Colors | hard | Light sand color | Almost white, a bit yellow |
+| SILVER | 🎨 Colors | hard | Shiny like a mirror | Metallic and cool |
+| VIOLET | 🎨 Colors | hard | Deep purple like a flower | Dark and royal |
+| CORAL | 🎨 Colors | hard | Pink-red color from the sea | Warm pink-orange |
+| MAGENTA | 🎨 Colors | hard | Strong pink-purple color | Intense and bright |
+| INDIGO | 🎨 Colors | hard | Dark blue-purple color | Like midnight blue |
+| RUST | 🎨 Colors | hard | A red-brown shade | Like old iron |
+| MAROON | 🎨 Colors | hard | Dark wine-red color | Deep and elegant |
+| OLIVE | 🎨 Colors | hard | Green like olives | Muted and earthy |
+| OCHRE | 🎨 Colors | hard | A yellow-brown earth color | Warm and earthy |
+| SKYBLUE | 🎨 Colors | hard | Light blue like a clear day | Light and airy |
+| APPLE | 🍎 Food | easy | Round fruit, often red or green | Crunches when you bite |
+| BANANA | 🍎 Food | easy | Yellow curved fruit | Monkeys' favorite |
+| ICECREAM | 🍎 Food | easy | Cold and sweet dessert | Melts in the heat |
+| PIZZA | 🍎 Food | easy | Round with cheese and tomato | Italian favorite |
+| SAUSAGE | 🍎 Food | easy | You eat it with bread | Long and grilled |
+| BREAD | 🍎 Food | easy | Baked from flour | Smells great from the oven |
+| CHEESE | 🍎 Food | easy | Made from milk, yellow and tasty | Comes in many kinds |
+| MILK | 🍎 Food | easy | White drink from the cow | Good for breakfast |
+| EGG | 🍎 Food | easy | The hen lays them | Oval with shell |
+| CANDY | 🍎 Food | easy | Sweet stuff you eat on Saturdays | Weekend treat |
+| JUICE | 🍎 Food | easy | Pressed drink from fruit | Liquid fruit |
+| SOUP | 🍎 Food | easy | Warm food in a bowl | Eaten with a spoon |
+| RICE | 🍎 Food | easy | White small grains from Asia | Common around the world |
+| CAKE | 🍎 Food | easy | Sweet baked treat for coffee | Festive on the plate |
+| BUTTER | 🍎 Food | easy | Yellow spread on bread | Made from cream |
+| JAM | 🍎 Food | easy | Sweet from berries on sandwich | Sticky and good |
+| MEAT | 🍎 Food | easy | Protein from animals | Fried or grilled |
+| PASTA | 🍎 Food | easy | Italian noodles | Boiled in water |
+| PEAR | 🍎 Food | easy | Green or yellow fruit with narrow top | Sweet and juicy |
+| GRAPE | 🍎 Food | easy | Small round fruits in clusters | Grows on vines |
+| CHOCOLATE | 🍎 Food | easy | Brown sweet made from cocoa | Melts in your mouth |
+| HONEY | 🍎 Food | easy | Sweet food that bees make | Golden and sticky |
+| CRACKER | 🍎 Food | easy | Crunchy and dry baked good | Tastes good with cheese |
+| WATER | 🍎 Food | easy | We drink it every day | The basis of life |
+| TEA | 🍎 Food | easy | Hot drink made from leaves | Calms and warms |
+| HAM | 🍎 Food | easy | Meat often served in thin slices | Pink on the sandwich |
+| BUN | 🍎 Food | easy | Soft baked good, often with cinnamon | Swedish classic |
+| YOGURT | 🍎 Food | easy | Thick white drink made from milk | Tangy and creamy |
+| WALNUT | 🍎 Food | easy | Hard shell, tasty kernel | Looks like a brain |
+| ALMOND | 🍎 Food | easy | Oval small nut | Often in Christmas treats |
+| CARROT | 🍎 Food | hard | Orange vegetable under the ground | Rabbits' favorite |
+| POTATO | 🍎 Food | hard | Round root that becomes fries | Boiled, fried or baked |
+| CUCUMBER | 🍎 Food | hard | Long and green vegetable | Fresh in salad |
+| TOMATO | 🍎 Food | hard | Red and round, actually a fruit | Base for ketchup |
+| BROCCOLI | 🍎 Food | hard | Green vegetable that looks like a tree | Mini-tree on the plate |
+| SALAD | 🍎 Food | hard | Green leaves you eat | Fresh and light |
+| PANCAKE | 🍎 Food | hard | Flat and round, eaten with jam | Fried in a pan |
+| MEATBALL | 🍎 Food | hard | Round and brown, classic food | Served with lingonberry |
+| SANDWICH | 🍎 Food | hard | Bread with toppings | Quick breakfast |
+| STRAWBERRY | 🍎 Food | hard | Red summer berry | Midsummer's taste |
+| RASPBERRY | 🍎 Food | hard | Small red berry in the forest | Soft and sweet |
+| BLUEBERRY | 🍎 Food | hard | Small dark blue berry | Stains your lips |
+| WATERMELON | 🍎 Food | hard | Big green fruit, red inside | Summer hit on the beach |
+| PINEAPPLE | 🍎 Food | hard | Spiky tropical fruit | Sweet and exotic |
+| AVOCADO | 🍎 Food | hard | Green fruit with big seed | Creamy inside |
+| PEPPER | 🍎 Food | hard | Colorful vegetable, can be red, yellow or green | Crunchy and mild |
+| MUSHROOM | 🍎 Food | hard | Fungus you can eat | Grows in the dark |
+| LINGONBERRY | 🍎 Food | hard | Small red berries for meatballs | Tart and round |
+| CHERRY | 🍎 Food | hard | Small red fruit with a stem | The cherry on top |
+| PEACH | 🍎 Food | hard | Juicy fruit with fuzzy skin | Soft and sweet |
+| APRICOT | 🍎 Food | hard | Small orange fruit like peach | Sun's color |
+| MELON | 🍎 Food | hard | Big juicy fruit, yellow outside | Sweet and watery |
+| KIWI | 🍎 Food | hard | Small fuzzy fruit, green inside | Tart and exotic |
+| MANGO | 🍎 Food | hard | Sweet tropical fruit, orange color | King of the tropics |
+| LEMON | 🍎 Food | hard | Sour yellow fruit for lemonade | Tart and fresh |
+| SUN | 🌿 Nature | easy | It shines in the sky | Gives us light and warmth |
+| MOON | 🌿 Nature | easy | It's visible at night | Shines when the sun sleeps |
+| TREE | 🌿 Nature | easy | It has leaves and branches | Tall and green |
+| RAIN | 🌿 Nature | easy | Water that falls from the sky | Makes you wet outside |
+| SNOW | 🌿 Nature | easy | White and cold in winter | Build snowmen with it |
+| WIND | 🌿 Nature | easy | It blows and cools | Invisible force |
+| CLOUD | 🌿 Nature | easy | White puffs in the sky | Like cotton in the air |
+| GRASS | 🌿 Nature | easy | Green on the ground | You mow it |
+| SAND | 🌿 Nature | easy | Found on the beach | Build castles with it |
+| STONE | 🌿 Nature | easy | Hard and round on the ground | Can skip on water |
+| LEAF | 🌿 Nature | easy | Green in summer, falls in autumn | Rustles under your feet |
+| ICE | 🌿 Nature | easy | Frozen water | Cold and slippery |
+| SEA | 🌿 Nature | easy | Big salty water | Waves roll in |
+| MOUNTAIN | 🌿 Nature | easy | High and big made of stone | You can climb it |
+| FOREST | 🌿 Nature | easy | Many trees together | Where animals live |
+| FLOWER | 🌿 Nature | easy | Smells nice and grows in the garden | Bees love it |
+| DIRT | 🌿 Nature | easy | We walk on it, plants grow in it | Brown and soft |
+| SKY | 🌿 Nature | easy | Blue above us where birds fly | Look up! |
+| BEACH | 🌿 Nature | easy | Sand by the ocean where we swim | Summer's place |
+| RIVER | 🌿 Nature | easy | Water that flows through nature | Long and winding |
+| LAKE | 🌿 Nature | hard | Still water surrounded by land | Mirrors the sky |
+| STREAM | 🌿 Nature | hard | Running water through the landscape | Wide and mighty |
+| MEADOW | 🌿 Nature | hard | Open land with grass and flowers | Butterflies love it here |
+| FOG | 🌿 Nature | hard | Gray cloud close to the ground | Hard to see |
+| THUNDER | 🌿 Nature | hard | Loud sound during a storm | Rumbles and booms |
+| LIGHTNING | 🌿 Nature | hard | Light from the sky during a storm | Fast and bright |
+| RAINBOW | 🌿 Nature | hard | Colorful arc after rain | All colors in one |
+| STAR | 🌿 Nature | hard | Shines in the night sky | Twinkles in the dark |
+| VOLCANO | 🌿 Nature | hard | Mountain that can spit fire | Hot and dangerous |
+| DESERT | 🌿 Nature | hard | Dry landscape with sand | Hot and empty |
+| WATERFALL | 🌿 Nature | hard | Water that falls from height | Roars and sprays |
+| GLACIER | 🌿 Nature | hard | Big ice block in nature | Frozen and ancient |
+| REEF | 🌿 Nature | hard | Colorful under the sea | Fish's home |
+| JUNGLE | 🌿 Nature | hard | Dense forest in the tropics | Green and humid |
+| CLIFF | 🌿 Nature | hard | Steep stone wall | High and dangerous |
+| CAVE | 🌿 Nature | hard | Hole in the rock | Dark inside |
+| BROOK | 🌿 Nature | hard | Small running stream of water | Babbles and winds |
+| ISLAND | 🌿 Nature | hard | Land surrounded by water | Alone in the sea |
+| VALLEY | 🌿 Nature | hard | Low land between mountains | Below the peaks |
+| SPRING | 🌿 Nature | hard | Where water comes up from the ground | Fresh and clean |
+| BALL | 🎯 Things | easy | Round thing you can throw | Bounces and rolls |
+| BOOK | 🎯 Things | easy | You can read it | Full of stories |
+| CHAIR | 🎯 Things | easy | You sit on it | Has four legs |
+| BED | 🎯 Things | easy | You sleep in it | Soft and cozy |
+| TABLE | 🎯 Things | easy | You eat at it | Flat surface |
+| DOOR | 🎯 Things | easy | You open it to go in | Can be locked |
+| LAMP | 🎯 Things | easy | It lights up the room | Switch it on |
+| CLOCK | 🎯 Things | easy | It shows what time it is | Ticks all day |
+| MIRROR | 🎯 Things | easy | You see yourself in it | Shows your reflection |
+| DOLL | 🎯 Things | easy | Toy that looks like a person | Play family with it |
+| CAR | 🎯 Things | easy | Vehicle with four wheels | Drives on the road |
+| BIKE | 🎯 Things | easy | Vehicle with two wheels you pedal | Good exercise |
+| BOAT | 🎯 Things | easy | It floats on water | Takes you across the sea |
+| TRAIN | 🎯 Things | easy | Rides on rails | Long and fast |
+| LEGO | 🎯 Things | easy | Plastic building blocks | Clicks together |
+| TEDDY | 🎯 Things | easy | Soft toy bear | Huggable |
+| PUZZLE | 🎯 Things | easy | Pieces that fit together | Builds a picture |
+| BUS | 🎯 Things | easy | Big vehicle for many people | Has many seats |
+| TRUCK | 🎯 Things | easy | Big car that transports things | Big back section |
+| SCOOTER | 🎯 Things | easy | You kick to move forward | Two wheels in line |
+| PEN | 🎯 Things | easy | You write with it | Leaves marks on paper |
+| ERASER | 🎯 Things | easy | Erases what you wrote with pencil | Removes mistakes |
+| BAG | 🎯 Things | easy | You carry things in it | Has handles |
+| GLASS | 🎯 Things | easy | You drink water from it | See-through |
+| PLATE | 🎯 Things | easy | You eat food from it | Round and flat |
+| AIRPLANE | 🎯 Things | hard | Flies high in the air | Has wings |
+| HELICOPTER | 🎯 Things | hard | Flies with spinning blades | Hovers in place |
+| PHONE | 🎯 Things | hard | You call with it | Beeps and vibrates |
+| COMPUTER | 🎯 Things | hard | Screen you can type on | Answers everything |
+| CAMERA | 🎯 Things | hard | Takes photos | Captures moments |
+| UMBRELLA | 🎯 Things | hard | Protects against rain | Opens and closes |
+| BACKPACK | 🎯 Things | hard | Bag you wear on your back | Good for hiking |
+| BINOCULARS | 🎯 Things | hard | Makes things far away look bigger | Sees far |
+| COMPASS | 🎯 Things | hard | Shows directions | Always points north |
+| FLASHLIGHT | 🎯 Things | hard | Shines in the dark | Small and bright |
+| PILLOW | 🎯 Things | hard | Soft to put your head on | Fluffy sleep companion |
+| BLANKET | 🎯 Things | hard | Keeps you warm | Cozy to hide under |
+| SKATEBOARD | 🎯 Things | hard | Board with wheels | Rolls fast on asphalt |
+| TRUMPET | 🎯 Things | hard | Metal wind instrument | Sound from the mouth |
+| DRUM | 🎯 Things | hard | You hit it for music | Rhythm and beat |
+| GUITAR | 🎯 Things | hard | Music instrument with strings | Strums beautifully |
+| VIOLIN | 🎯 Things | hard | Music instrument played with a bow | Classical sound |
+| PIANO | 🎯 Things | hard | Big music instrument with black and white keys | You press on it |
+| FLUTE | 🎯 Things | hard | Wooden wind instrument | Soft and beautiful tone |
+| MICROSCOPE | 🎯 Things | hard | Makes small things look big | Magnifies the tiny |
+| HAND | 👋 Body | easy | It has five fingers | Grabs and holds |
+| FOOT | 👋 Body | easy | You walk with it | At the bottom |
+| MOUTH | 👋 Body | easy | You eat with it | Where words come out |
+| EYE | 👋 Body | easy | You see with them | Looks and blinks |
+| EAR | 👋 Body | easy | You hear with them | On each side |
+| NOSE | 👋 Body | easy | You smell with it | Middle of your face |
+| HAIR | 👋 Body | easy | Grows on the head | Can be cut |
+| ARM | 👋 Body | easy | Between shoulder and hand | Reaches out |
+| LEG | 👋 Body | easy | You stand on them | Long and strong |
+| TUMMY | 👋 Body | easy | Where the food goes | Can rumble |
+| HEART | 👋 Body | easy | It beats in your chest | Pumps blood |
+| TOOTH | 👋 Body | easy | You chew with them | White and hard |
+| TONGUE | 👋 Body | easy | Tastes the food | Red and soft |
+| FINGER | 👋 Body | easy | Five on each hand | Bends and points |
+| TOE | 👋 Body | easy | Small ones on the foot | Ten in total |
+| HEAD | 👋 Body | easy | At the top of the body, brain is there | Where thoughts live |
+| KNEE | 👋 Body | easy | Bends the leg there | Between thigh and shin |
+| ELBOW | 👋 Body | easy | Bends the arm there | Pointy when you bend |
+| NECK | 👋 Body | easy | Connects head and body | Swallows food |
+| SHOULDER | 👋 Body | easy | Between neck and arm | Can shrug |
+| THUMB | 👋 Body | hard | The short finger | Thumbs up! |
+| FOREHEAD | 👋 Body | hard | Part of face above the eyebrows | Feel it for fever |
+| EYEBROW | 👋 Body | hard | Hair above the eyes | Shows emotions |
+| EYELASH | 👋 Body | hard | Small hairs on the eyelid | Protects the eye |
+| WRIST | 👋 Body | hard | Part of arm above the hand | Watch goes there |
+| HEEL | 👋 Body | hard | Back part of the foot | Shoe covers it |
+| ANKLE | 👋 Body | hard | Connects foot and leg | Can be sprained |
+| RIB | 👋 Body | hard | Bones that protect heart and lungs | Curves like a cage |
+| SPINE | 👋 Body | hard | Bones along the back | Keeps you straight |
+| BRAIN | 👋 Body | hard | Organ in the head we think with | Body's boss |
+| LUNG | 👋 Body | hard | Organ we breathe with | Fills with air |
+| LIVER | 👋 Body | hard | Organ that cleans the blood | Big and important |
+| KIDNEY | 👋 Body | hard | Organ shaped like a bean | We have two |
+| MUSCLE | 👋 Body | hard | Gives strength to the body | Grows from exercise |
+| SKELETON | 👋 Body | hard | All the bones in the body | Over 200 parts |
+| SCHOOL | 🏫 School | easy | Place where we learn and have friends | Go there every day |
+| TEACHER | 🏫 School | easy | Person who teaches us at school | Helps you understand |
+| DESK | 🏫 School | easy | We sit at it in the classroom | Place for books |
+| BOARD | 🏫 School | easy | Teacher writes on it with chalk | Big and green |
+| CHALK | 🏫 School | easy | White stick to write on the board | Crumbles away |
+| NOTEBOOK | 🏫 School | easy | We write homework in it | Thin pages |
+| PENCILCASE | 🏫 School | easy | We store pens and erasers in it | Small case |
+| RULER | 🏫 School | easy | We use it to draw straight lines | Long and straight |
+| CRAYONS | 🏫 School | easy | We draw colorful pictures with them | Many shades |
+| MATH | 🏫 School | easy | We solve them in mathematics class | Plus and minus |
+| GRADE | 🏫 School | easy | We get it for good work | Shows how you did |
+| RECESS | 🏫 School | easy | Break between classes | Time to play |
+| SNACK | 🏫 School | easy | We eat it during recess | Small hunger |
+| FRIEND | 🏫 School | easy | Buddy from school | Plays with you |
+| CLASS | 🏫 School | easy | 45 minutes of learning at school | Has start and end |
+| NUMBER | 🏫 School | easy | 1, 2, 3... we learn them in math | For counting |
+| LETTER | 🏫 School | easy | A, B, C... we learn them at school | Forms words |
+| SONG | 🏫 School | easy | We sing it in music class | Melody and lyrics |
+| DRAWING | 🏫 School | easy | We make it in art class | Made with pencil |
+| GYM | 🏫 School | easy | Physical exercise in PE class | Run and play |
+| HOMEWORK | 🏫 School | hard | Task we do at home for school | Must be done |
+| SCHEDULE | 🏫 School | hard | Shows which classes we have which day | Plans the week |
+| GRADEBOOK | 🏫 School | hard | Teacher writes grades in it | Stores information |
+| TEXTBOOK | 🏫 School | hard | Book we learn lessons from | Full of knowledge |
+| DICTIONARY | 🏫 School | hard | Book to find meaning of words | Explains everything |
+| ATLAS | 🏫 School | hard | Book with geographical maps | Shows the world |
+| CHAPTER | 🏫 School | hard | Part of the book we learn | One bit at a time |
+| TEST | 🏫 School | hard | Exam we write at school | Shows what you know |
+| DICTATION | 🏫 School | hard | Teacher reads, we write | Listen carefully |
+| QUIZ | 🏫 School | hard | Short test in a lesson | New words each week |
+| FIELDTRIP | 🏫 School | hard | School trip | Away from school |
+| AFTERSCHOOL | 🏫 School | hard | Activity after classes | After school |
+| PROTRACTOR | 🏫 School | hard | We use it to draw circles | Pointy tool |
+| ANGLERULER | 🏫 School | hard | Measures angles | Half-circle shaped |
+| CALCULATOR | 🏫 School | hard | Machine that calculates for us | Buttons with numbers |
+| MOM | 👨‍👩‍👧‍👦 Family | easy | Woman who gave birth to us | Always there for you |
+| DAD | 👨‍👩‍👧‍👦 Family | easy | Man who is our parent | Strong and safe |
+| GRANDMA | 👨‍👩‍👧‍👦 Family | easy | Mother's or father's mother | Bakes yummy cookies |
+| GRANDPA | 👨‍👩‍👧‍👦 Family | easy | Mother's or father's father | Tells stories |
+| BROTHER | 👨‍👩‍👧‍👦 Family | easy | Boy with same parents as us | Plays with you |
+| SISTER | 👨‍👩‍👧‍👦 Family | easy | Girl with same parents as us | Shares room sometimes |
+| BABY | 👨‍👩‍👧‍👦 Family | easy | Very small child | Cries and sleeps |
+| UNCLE | 👨‍👩‍👧‍👦 Family | easy | Parent's brother | Fun and nice |
+| AUNT | 👨‍👩‍👧‍👦 Family | easy | Parent's sister | Gives hugs |
+| COUSIN | 👨‍👩‍👧‍👦 Family | easy | Child of aunt or uncle | Almost like siblings |
+| PARENT | 👨‍👩‍👧‍👦 Family | easy | Mom or dad | Takes care of you |
+| RELATIVE | 👨‍👩‍👧‍👦 Family | hard | Member of the larger family | Meet at parties |
+| NEPHEW | 👨‍👩‍👧‍👦 Family | hard | Brother's or sister's son | Little boy in the family |
+| NIECE | 👨‍👩‍👧‍👦 Family | hard | Brother's or sister's daughter | Little girl in the family |
+| GREATGRANDMA | 👨‍👩‍👧‍👦 Family | hard | Grandma's mother | Oldest in the family |
+| GREATGRANDPA | 👨‍👩‍👧‍👦 Family | hard | Grandpa's father | Very old and wise |
+| TWINS | 👨‍👩‍👧‍👦 Family | hard | Siblings born on the same day | Look the same |
+| STEPSON | 👨‍👩‍👧‍👦 Family | hard | Spouse's son from previous marriage | New to the family |
+| STEPDAD | 👨‍👩‍👧‍👦 Family | hard | Mom's new husband | New parent |
+| BIRTHDAY | 🎉 Holidays | easy | Day when we celebrate our years | Your special day |
+| GIFT | 🎉 Holidays | easy | We get it on birthday | Wrapped package |
+| BALLOON | 🎉 Holidays | easy | Colorful and floating decoration at party | Floats away easily |
+| CANDLE | 🎉 Holidays | easy | Small lights stuck in cake and lit | Blow them out! |
+| CAKE | 🎉 Holidays | easy | Big sweet treat for celebration | Cream and candy |
+| CHRISTMAS | 🎉 Holidays | easy | Holiday in December, Santa comes | Snow and tree |
+| EASTER | 🎉 Holidays | easy | Holiday when we color eggs | Chicks and bunnies |
+| TREE | 🎉 Holidays | easy | We decorate it for Christmas | Green and prickly |
+| TINSEL | 🎉 Holidays | easy | It sparkles on the tree as decoration | Shimmers and shines |
+| ORNAMENT | 🎉 Holidays | easy | Colorful decoration on the tree | Round and pretty |
+| LIGHTS | 🎉 Holidays | easy | Shines on the tree | Blinking lamps |
+| WITCH | 🎉 Holidays | easy | A figure often part of Halloween | Flies on broomstick |
+| COSTUME | 🎉 Holidays | easy | We dress up for masquerade | Become someone else |
+| JOY | 🎉 Holidays | easy | Happy feeling at party | Laughs and smiles |
+| PARTY | 🎉 Holidays | easy | Celebration with friends | Games and cake |
+| FIREWORKS | 🎉 Holidays | hard | Colorful fires in the sky for New Year | Pops and lights up |
+| FEAST | 🎉 Holidays | hard | Big meal table at holidays | Lots of dishes |
+| HAM | 🎉 Holidays | hard | Meat we eat at Christmas | Pink and salty |
+| LUCIA | 🎉 Holidays | hard | Light festival in December | White dress and candles |
+| MIDSUMMER | 🎉 Holidays | hard | Swedish summer festival with pole | Dance around the maypole |
+| CARNIVAL | 🎉 Holidays | hard | Festival with masks and parade | Colorful and wild |
+| NEWYEAR | 🎉 Holidays | hard | Celebration at midnight on New Year | New year begins |
+| EASTEREGG | 🎉 Holidays | hard | We paint and hide them | Full of candy |
+| SANTA | 🎉 Holidays | hard | Red man who gives presents | Ho ho ho! |
+| ADVENT | 🎉 Holidays | hard | Four candles we light before Christmas | One candle at a time |
+| RUN | 🏃 Actions | easy | Move fast forward with your legs | Faster than walking |
+| EAT | 🏃 Actions | easy | Put food in your mouth and chew | Tummy gets happy |
+| SLEEP | 🏃 Actions | easy | Rest with closed eyes at night | Zzz... |
+| PLAY | 🏃 Actions | easy | Have fun with toys or friends | Children's favorite |
+| DRAW | 🏃 Actions | easy | Make pictures with pencil on paper | Creates art |
+| SING | 🏃 Actions | easy | Make music with your voice | Melody from the mouth |
+| DANCE | 🏃 Actions | easy | Move your body to music | Feet are moving |
+| JUMP | 🏃 Actions | easy | Lift yourself up from the ground with your legs | Up in the air! |
+| SWIM | 🏃 Actions | easy | Move forward in water | Like a fish |
+| READ | 🏃 Actions | easy | Look at letters and understand words | Books and texts |
+| WRITE | 🏃 Actions | easy | Form letters with a pen | Words on paper |
+| BAKE | 🏃 Actions | easy | Make bread or cookies in the oven | Smells great |
+| COOK | 🏃 Actions | easy | Make food in the kitchen | Pots and pans |
+| LAUGH | 🏃 Actions | easy | Show happiness with sound | Ha ha ha! |
+| DRINK | 🏃 Actions | easy | Swallow liquid | Thirsty? Do this! |
+| CLIMB | 🏃 Actions | hard | Go upward using hands and feet | Going up! |
+| BUILD | 🏃 Actions | hard | Put things together to make something new | Creates with hands |
+| PAINT | 🏃 Actions | hard | Use color and brush to create pictures | Art with color |
+| DREAM | 🏃 Actions | hard | See pictures in your head when sleeping | Happens at night |
+| THINK | 🏃 Actions | hard | Use your brain to figure things out | Inside your head |
+| CLEAN | 🏃 Actions | hard | Make things neat and tidy | Away with the mess |
+| THROW | 🏃 Actions | hard | Send something through the air | Away it goes! |
+| DIG | 🏃 Actions | hard | Make a hole in the ground with a shovel | Down into the earth |
+| FLY | 🏃 Actions | hard | Move through the air | Like a bird |
+| WHISTLE | 🏃 Actions | hard | Make sound by blowing air between your lips | A melody without words |
+| RAN | ⏰ Tenses | easy | Past tense of run – I ___ yesterday | Already done, fast |
+| EATING | ⏰ Tenses | easy | Present continuous of eat – I am ___ now | Happening now, food |
+| SLEPT | ⏰ Tenses | easy | Past tense of sleep – she ___ well last night | Already done, rest |
+| JUMPED | ⏰ Tenses | easy | Past tense of jump – he ___ high yesterday | Already done, upward |
+| PLAYING | ⏰ Tenses | easy | Present continuous of play – they are ___ outside | Happening now, fun |
+| SANG | ⏰ Tenses | easy | Past tense of sing – she ___ a song yesterday | Already done, melody |
+| READ | ⏰ Tenses | easy | Past tense of read – I ___ the book last week | Already done, same spelling |
+| DRINKING | ⏰ Tenses | easy | Present continuous of drink – he is ___ water | Happening now, thirsty |
+| DREW | ⏰ Tenses | easy | Past tense of draw – we ___ a picture yesterday | Already done, art |
+| SWIMMING | ⏰ Tenses | easy | Present continuous of swim – she is ___ in the pool | Happening now, water |
+| WROTE | ⏰ Tenses | hard | Past tense of write – I ___ a letter yesterday | Before, with a pen |
+| RUNNING | ⏰ Tenses | hard | Present continuous of run – she is ___ fast now | Right now, speed |
+| THREW | ⏰ Tenses | hard | Past tense of throw – he ___ the ball far | Already done, away |
+| BUILT | ⏰ Tenses | hard | Past tense of build – we ___ a tower yesterday | Before, created |
+| THOUGHT | ⏰ Tenses | hard | Past tense of think – I ___ about it yesterday | Before, in the mind |
+| CLIMBING | ⏰ Tenses | hard | Present continuous of climb – he is ___ the tree | Happening now, upward |
+| DANCED | ⏰ Tenses | hard | Past tense of dance – they ___ all evening | Before, music and movement |
+| DREAMT | ⏰ Tenses | hard | Past tense of dream – I ___ last night | Before, during sleep |
+| PAINTED | ⏰ Tenses | hard | Past tense of paint – she ___ a picture last week | Before, brush and color |
+| FLYING | ⏰ Tenses | hard | Present continuous of fly – the bird is ___ high | Happening now, in the air |
+| BABBA | 📺 Babblarna | easy | Brown character in Babblarna who loves music | Brown and musical |
+| BIBBI | 📺 Babblarna | easy | Yellow character in Babblarna who likes to build | Yellow and constructive |
+| BOBBO | 📺 Babblarna | easy | Red character in Babblarna who loves to jump and bounce | Red and bouncy |
+| DADDA | 📺 Babblarna | easy | Green character in Babblarna who likes to read and tell stories | Green and wise |
+| DIDDI | 📺 Babblarna | easy | Pink character in Babblarna who loves to draw and paint | Pink and creative |
+| DODDO | 📺 Babblarna | easy | Blue/purple character in Babblarna who takes care of everyone | Blue and caring |
+| SWEDEN | 🌍 Nordic countries | easy | The country where you can see northern lights and eat meatballs | Blue and yellow flag |
+| NORWAY | 🌍 Nordic countries | easy | The neighboring country with fjords and mountains | Fjords everywhere |
+| DENMARK | 🌍 Nordic countries | easy | The country with Legoland and Copenhagen | Flat and cozy |
+| FINLAND | 🌍 Nordic countries | easy | The country with a thousand lakes and saunas | Lakes and silence |
+| ICELAND | 🌍 Nordic countries | easy | The island with volcanoes and hot springs | Fire and ice |
+| STOCKHOLM | 🌍 Nordic countries | hard | Sweden's capital built on several islands | City on water |
+| OSLO | 🌍 Nordic countries | hard | Norway's capital by the fjord | Norwegian big city |
+| COPENHAGEN | 🌍 Nordic countries | hard | Denmark's capital with The Little Mermaid | Danish big city |
+| HELSINKI | 🌍 Nordic countries | hard | Finland's capital on the coast | Finnish big city |
+| REYKJAVIK | 🌍 Nordic countries | hard | Iceland's capital, the world's northernmost | Northernmost of all |
+| FRANCE | 🌍 Europe | easy | The country with the Eiffel Tower and baguettes | Known for love |
+| SPAIN | 🌍 Europe | easy | Warm country with paella and flamenco | Sun and beach |
+| ITALY | 🌍 Europe | easy | The country with pizza, pasta, and the Colosseum | Shaped like a boot |
+| GERMANY | 🌍 Europe | easy | Big country in the middle of Europe | Sausages and cars |
+| ENGLAND | 🌍 Europe | easy | The country with the king and Big Ben | Tea and rain |
+| CHINA | 🌍 Asia | easy | The world's most populous country with the Great Wall | Dragons and rice |
+| JAPAN | 🌍 Asia | easy | Island nation with sushi and samurai | Land of the rising sun |
+| INDIA | 🌍 Asia | easy | Big country with the Taj Mahal and spices | Colorful and spicy |
+| THAILAND | 🌍 Asia | easy | Tropical country in Southeast Asia known for food and beaches | Land of smiles |
+| TURKEY | 🌍 Asia | easy | Country that lies in both Europe and Asia | Bridge between east and west |
+| EGYPT | 🌍 Africa | easy | The country with the pyramids and the Nile | Pharaohs and sand |
+| KENYA | 🌍 Africa | easy | African country known for safaris and lions | Wild animals everywhere |
+| SOUTH AFRICA | 🌍 Africa | easy | The country at the bottom of Africa | The rainbow nation |
+| MOROCCO | 🌍 Africa | easy | Country in North Africa with deserts and markets | Spices and colors |
+| USA | 🌍 NorthAmerica | easy | Big country with the Statue of Liberty and Hollywood | Stars and stripes |
+| CANADA | 🌍 NorthAmerica | easy | Big country north of USA with a maple leaf on the flag | Maple syrup and ice |
+| MEXICO | 🌍 NorthAmerica | easy | Country south of USA with tacos and sombreros | Hot and spicy food |
+| CUBA | 🌍 NorthAmerica | easy | Island in the Caribbean known for music and old cars | Caribbean rhythm |
+| BRAZIL | 🌍 SouthAmerica | easy | The biggest country in South America with carnival and football | Samba and rainforest |
+| ARGENTINA | 🌍 SouthAmerica | easy | Country known for tango and beef | Tango in the night |
+| CHILE | 🌍 SouthAmerica | easy | Long narrow country along South America's coast | Thin like a strip |
+| PERU | 🌍 SouthAmerica | easy | Country with Machu Picchu and llamas | High in the mountains |
+| AUSTRALIA | 🌍 Oceania | easy | Big country with kangaroos and koalas | Home of the kangaroo |
+| NEW ZEALAND | 🌍 Oceania | easy | Island country with sheep and amazing nature | Hobbits live here |
+| HARRY | ⚡ HarryPotter | easy | The boy who lived | Has a scar on his forehead |
+| HEDWIG | ⚡ HarryPotter | easy | Harry's white owl | Delivers letters by flight |
+| HAGRID | ⚡ HarryPotter | easy | The giant groundskeeper at Hogwarts | Loves dangerous creatures |
+| DOBBY | ⚡ HarryPotter | easy | A free house-elf | Wants a sock |
+| DUMBLEDORE | ⚡ HarryPotter | easy | Hogwarts headmaster with a long beard | The wisest wizard |
+| HERMIONE | ⚡ HarryPotter | easy | Harry's smartest friend | Always knows the answer |
+| RON | ⚡ HarryPotter | easy | Harry's best friend with red hair | Afraid of spiders |
+| SNAPE | ⚡ HarryPotter | easy | The potions teacher with black hair | Not what he seems |
+| QUIDDITCH | ⚡ HarryPotter | easy | Sport played on broomsticks in the air | Catch the golden ball |
+| HOGWARTS | ⚡ HarryPotter | easy | The school for witches and wizards | A castle full of magic |
+| ELSA | ❄️ Frost | easy | The princess with ice powers | Can freeze everything |
+| ANNA | ❄️ Frost | easy | Elsa's brave little sister | Never gives up |
+| OLAF | ❄️ Frost | easy | A happy snowman who loves hugs | Dreams about summer |
+| SVEN | ❄️ Frost | easy | Kristoff's reindeer buddy | Loves carrots |
+| KRISTOFF | ❄️ Frost | easy | The ice harvester who helps Anna | Best friends with an animal |
+| HANS | ❄️ Frost | easy | The prince who wasn't so nice | Fooled everyone |
+| ARENDELLE | ❄️ Frost | easy | The kingdom where Elsa and Anna live | A land by the fjord |
+| SNOWMAN | ❄️ Frost | easy | Olaf is one of these | Made of snow |
+| TROLLS | ❄️ Frost | easy | Magical rock creatures who helped Kristoff | Look like stones |
+| MARSHMALLOW | ❄️ Frost | easy | Elsa's big ice monster guarding the castle | Huge and cold |
+| LAMB | 🧒 Barnvisor | easy | Baa baa white... | Woolly and white |
+| WOOL | 🧒 Barnvisor | easy | What the lamb gives in the song | Soft and warm |
+| STAR | 🧒 Barnvisor | easy | Twinkle twinkle little... | Shines in the sky |
+| SPIDER | 🧒 Barnvisor | easy | Itsy bitsy... | Climbs up the spout |
+| BUS | 🧒 Barnvisor | easy | The wheels on the... go round and round | Drives through town |
+| SQUIRREL | 🧒 Barnvisor | easy | Little... sat in a tree | Small and quick in the tree |
+| SUNSHINE | 🧒 Barnvisor | easy | You are my... | Makes me happy |
+| TROLL | 🧒 Barnvisor | easy | Troll mother sang a little song | Lives in a cottage |
+| FOX | 🧒 Barnvisor | easy | The... dashes across the ice | Run run run |
+| SANTA | 🧒 Barnvisor | easy | A thousand Christmas lights are lit – who comes? | Comes at Christmas |
+| BEAR | 🧒 Barnvisor | easy | The... sleeps in its cozy den | Sleeps all winter |
+| BAKER | 🧒 Barnvisor | easy | A sugar... lives here | Bakes sweet things |
+| MOON | 🧒 Barnvisor | easy | Little Olle met it on the way | Shines at night |
+| BROTHER | 🧒 Barnvisor | easy | ... John, are you sleeping? | Ring the bell! |
+| PIPPI | 🧒 Barnvisor | easy | Here comes... Longstocking | Strongest in the world |
+| SOCCER | 🏅 Sports | easy | World's most popular ball sport | Kick and score |
+| HOCKEY | 🏅 Sports | easy | Sport on ice with sticks and a puck | Fast on ice |
+| BASKETBALL | 🏅 Sports | easy | Throw the ball in the hoop | High up to reach |
+| TENNIS | 🏅 Sports | easy | Sport with racket and ball over a net | Back and forth |
+| SWIMMING | 🏅 Sports | easy | Racing in water | Wet and fast |
+| GYMNASTICS | 🏅 Sports | easy | Flips and jumps on a mat | Flexible and strong |
+| SKIING | 🏅 Sports | easy | Sliding down snowy hills | Winter fun on slopes |
+| SKATING | 🏅 Sports | easy | Gliding on ice with blades under feet | Elegant on ice |
+| RUNNING | 🏅 Sports | easy | Moving fast on a track | One foot in front of the other |
+| KARATE | 🏅 Sports | easy | Martial art with kicks and punches | Belts in different colors |
+| HANDBALL | 🏅 Sports | easy | Throw ball into the goal with your hand | Fast team sport |
+| DANCING | 🏅 Sports | easy | Movement to music as competition | Rhythm and steps |
+| RIDING | 🏅 Sports | easy | Sitting on a horse and steering | Together with the animal |
+| BASEBALL | 🏅 Sports | easy | Hit the ball with a bat and run | Home run! |
+| BOWLING | 🏅 Sports | easy | Roll heavy ball at pins | Strike and spare |
+| BADMINTON | 🏅 Sports | hard | Sport with shuttlecock and racket | Light birdie that flies |
+| FENCING | 🏅 Sports | hard | Combat with thin swords | En garde! |
+| CLIMBING | 🏅 Sports | hard | Going up a wall with your hands | High up! |
+| WRESTLING | 🏅 Sports | hard | Body-to-body combat on a mat | Strength and technique |
+| SAILING | 🏅 Sports | hard | Sport on water with sails | The wind drives |
+| PINGPONG | 🏅 Sports | hard | Small ball on a small table | Ping and pong |
+| ATHLETICS | 🏅 Sports | hard | Running, jumping and throwing at arena | Many events |
+| BOXING | 🏅 Sports | hard | Fighting with gloves in a ring | Punch and defend |
+| SURFING | 🏅 Sports | hard | Stand on a board and ride waves | The ocean carries you |
+| TRIATHLON | 🏅 Sports | hard | Swim, cycle and run in one race | Three in one |
+| CURLING | 🏅 Sports | hard | Slide stones on ice toward a target | Sweep in front of the stone |
+| WATERPOLO | 🏅 Sports | hard | Ball game in water with goals | Swim and throw |
+| ROWING | 🏅 Sports | hard | Paddling in a narrow boat on water | Pull the oars |
+| ARCHERY | 🏅 Sports | hard | Shooting arrows at a target | Hit the bullseye |
+| LACROSSE | 🏅 Sports | hard | Team sport with sticks and a small ball | Catch and throw with net |
+| PANTS | 👗 Clothes | easy | Clothing for the legs | Two tubes together |
+| SWEATER | 👗 Clothes | easy | Warm top made of fabric | Keeps your upper body warm |
+| JACKET | 👗 Clothes | easy | Outer garment against cold and rain | Zip it up |
+| HAT | 👗 Clothes | easy | Warms the head in winter | On top of you |
+| GLOVES | 👗 Clothes | easy | Warms the hands in the cold | One for each hand |
+| SOCKS | 👗 Clothes | easy | Soft garments for the feet | Inside the shoes |
+| SHOES | 👗 Clothes | easy | Protects feet when walking | Tie them up! |
+| DRESS | 👗 Clothes | easy | Pretty garment for girls and women | Swirls when you spin |
+| SHORTS | 👗 Clothes | easy | Short pants for summer | Cool when it's hot |
+| SCARF | 👗 Clothes | easy | Wrapped around the neck for warmth | Long and soft |
+| CAP | 👗 Clothes | easy | Protection from the sun on head | Brim in front |
+| BOOTS | 👗 Clothes | easy | Tall shoes that protect from water | Good in rain and snow |
+| PAJAMAS | 👗 Clothes | easy | Clothes you sleep in | Soft and cozy |
+| SWIMSUIT | 👗 Clothes | easy | Garment for swimming | For the pool or beach |
+| OVERALLS | 👗 Clothes | easy | Clothing that covers the whole body | All in one |
+| TUXEDO | 👗 Clothes | hard | Fine black suit for parties | Elegant and stylish |
+| NECKTIE | 👗 Clothes | hard | Tied around the neck with a suit | Knot under the chin |
+| BELT | 👗 Clothes | hard | Keeps the pants up | Around the waist |
+| BLAZER | 👗 Clothes | hard | Finer jacket over a shirt | Buttons in front |
+| VEST | 👗 Clothes | hard | Sleeveless garment over a shirt | No sleeves |
+| SANDALS | 👗 Clothes | hard | Open shoes for summer | Toes are visible |
+| PONCHO | 👗 Clothes | hard | Big fabric with hole for the head | Hangs loosely |
+| SUSPENDERS | 👗 Clothes | hard | Straps that hold up pants over shoulders | Over the shoulders |
+| RAINCOAT | 👗 Clothes | hard | Waterproof jacket against rain | Water rolls off |
+| BATHROBE | 👗 Clothes | hard | Soft garment worn at home after shower | Fluffy and warm |
+| DOCTOR | 💼 Jobs | easy | Helps sick people get well | White coat and stethoscope |
+| FIREFIGHTER | 💼 Jobs | easy | Puts out fires and saves lives | Red truck and hose |
+| POLICE | 💼 Jobs | easy | Makes sure rules are followed | Blue lights and uniform |
+| BAKER | 💼 Jobs | easy | Bakes bread and cakes | Smells great in the morning |
+| FARMER | 💼 Jobs | easy | Works with animals and grows food | Out in the fields |
+| PILOT | 💼 Jobs | easy | Flies airplanes | High up in the clouds |
+| CHEF | 💼 Jobs | easy | Cooks food in a restaurant | Tall white hat |
+| BARBER | 💼 Jobs | easy | Cuts and styles hair | Scissors and comb |
+| DENTIST | 💼 Jobs | easy | Takes care of teeth | Drills and fills |
+| NURSE | 💼 Jobs | easy | Takes care of patients at hospital | Gives medicine and bandages |
+| DRIVER | 💼 Jobs | easy | Drives a bus with passengers | Stops at the bus stop |
+| PAINTER | 💼 Jobs | easy | Paints walls and houses | Brush and paint |
+| CARPENTER | 💼 Jobs | easy | Builds things from wood | Hammer and nails |
+| MAILMAN | 💼 Jobs | easy | Delivers mail to homes | Letters and packages |
+| VET | 💼 Jobs | easy | Doctor for animals | Helps sick animals |
+| ASTRONAUT | 💼 Jobs | hard | Travels to space | Among the stars |
+| ARCHAEOLOGIST | 💼 Jobs | hard | Digs up old objects | History's detective |
+| JOURNALIST | 💼 Jobs | hard | Writes news and reports | Asks and tells |
+| ARCHITECT | 💼 Jobs | hard | Draws and plans buildings | Creates houses on paper |
+| PHARMACIST | 💼 Jobs | hard | Works with medicines | Medicine and advice |
+| ELECTRICIAN | 💼 Jobs | hard | Works with electricity and cables | Lights up your home |
+| DIPLOMAT | 💼 Jobs | hard | Works for their country abroad | Negotiates and represents |
+| PHOTOGRAPHER | 💼 Jobs | hard | Takes professional pictures | Captures moments |
+| MECHANIC | 💼 Jobs | hard | Repairs cars and machines | Wrench and oil |
+| PROGRAMMER | 💼 Jobs | hard | Writes code for computers | Creates with the keyboard |
+| HAPPY | 😊 Feelings | easy | Feeling when everything is good | Smiling face |
+| SAD | 😊 Feelings | easy | Feeling when you want to cry | Tears in the eyes |
+| ANGRY | 😊 Feelings | easy | Feeling when you're irritated | Frowning forehead |
+| SCARED | 😊 Feelings | easy | Feeling when something is scary | Heart beats fast |
+| TIRED | 😊 Feelings | easy | Feeling when you need to sleep | Big yawn |
+| HUNGRY | 😊 Feelings | easy | Feeling when your stomach rumbles | Need food |
+| THIRSTY | 😊 Feelings | easy | Feeling when you need a drink | Need water |
+| BRAVE | 😊 Feelings | easy | Feeling when you dare despite fear | Strong inside |
+| CALM | 😊 Feelings | easy | Feeling of peace and quiet | Still as a lake |
+| EXCITED | 😊 Feelings | easy | Feeling when waiting for something fun | Can't wait! |
+| JEALOUS | 😊 Feelings | hard | Feeling when you want what someone else has | Green monster |
+| PROUD | 😊 Feelings | hard | Feeling when you've succeeded at something | Chest out! |
+| NERVOUS | 😊 Feelings | hard | Feeling of worry before something | Butterflies in stomach |
+| EMBARRASSED | 😊 Feelings | hard | Feeling when you're a bit ashamed | Red cheeks |
+| SURPRISED | 😊 Feelings | hard | Feeling when something unexpected happens | Wow! |
+| LONELY | 😊 Feelings | hard | Feeling when you're without company | No one beside you |
+| GRATEFUL | 😊 Feelings | hard | Feeling of appreciation | Warm in the heart |
+| FRUSTRATED | 😊 Feelings | hard | Feeling when something doesn't work | Want to give up |
+| NOSTALGIC | 😊 Feelings | hard | Feeling of missing the past | Remember old times |
+| INSPIRED | 😊 Feelings | hard | Feeling of creativity and motivation | Full of ideas |
+| KITCHEN | 🏠 Home | easy | The room where you cook food | Stove and fridge |
+| BEDROOM | 🏠 Home | easy | The room where you sleep | Bed and pillow |
+| BATHROOM | 🏠 Home | easy | The room where you shower | Water and soap |
+| LIVINGROOM | 🏠 Home | easy | The room where the family hangs out | Sofa and TV |
+| STAIRS | 🏠 Home | easy | You walk up them to the next floor | Step by step |
+| WINDOW | 🏠 Home | easy | You look out through it | Glass in the wall |
+| ROOF | 🏠 Home | easy | The top of the house | Protects from rain |
+| FLOOR | 🏠 Home | easy | You walk on it indoors | Under your feet |
+| SOFA | 🏠 Home | easy | Soft furniture to sit on | Cozy to curl up in |
+| FRIDGE | 🏠 Home | easy | Keeps the food cold | Cold inside |
+| STOVE | 🏠 Home | easy | You cook food on it | Gets hot |
+| SINK | 🏠 Home | easy | You wash dishes in it | Full of water |
+| CLOSET | 🏠 Home | easy | Cabinet where you store clothes | Full of garments |
+| CARPET | 🏠 Home | easy | Soft fabric on the floor | Warm under your feet |
+| BOOKSHELF | 🏠 Home | easy | Furniture for storing books | Full of stories |
+| BALCONY | 🏠 Home | hard | Small outdoor space outside the apartment | View without going outside |
+| BASEMENT | 🏠 Home | hard | Room below ground level in the house | Dark and cool |
+| ATTIC | 🏠 Home | hard | Space at the very top under the roof | Old things stored here |
+| PORCH | 🏠 Home | hard | Covered outdoor space on the house | Outside but sheltered |
+| CHIMNEY | 🏠 Home | hard | Smoke goes out through it | Santa climbs down |
+| MAILBOX | 🏠 Home | hard | Where the mail lands | Open and check! |
+| GARAGE | 🏠 Home | hard | Where the car is parked | Big door that opens |
+| LAUNDRY | 🏠 Home | hard | Room where you wash clothes | Machines that spin |
+| PATIO | 🏠 Home | hard | Outdoor area in the garden by the house | Grill and hang out |
+| HALLWAY | 🏠 Home | hard | The entrance area you come into first | Hang up your jacket |
+| DRAGONFLY | 🐾 Animals | hard | Insect with large wings often seen near water | Hovers over ponds |
+| GRASSHOPPER | 🐾 Animals | hard | Green insect that jumps high in the grass | Bounces through meadows |
+| PANCAKE | 🍎 Food | easy | Flat food cooked in a pan | Flat and round |
+| STRAWBERRY | 🍎 Food | easy | Red berry that grows on the ground | Summer favorite |
+| BLUEBERRY | 🍎 Food | easy | Small blue berry from the forest | Picked in the woods |
+| SANDWICH | 🍎 Food | easy | Bread with filling in between | Eaten for breakfast |
+| MEATBALL | 🍎 Food | hard | Round ball of meat | Classic comfort food |
+| WATERMELON | 🍎 Food | hard | Large green fruit with red inside | Juicy summer fruit |
+| HAMBURGER | 🍎 Food | hard | Fast food with bun and meat | Favorite food for many |
+| SUNSHINE | 🌿 Nature | easy | When the sun shines brightly | Bright and warm |
+| SUNFLOWER | 🌿 Nature | easy | Tall yellow flower that follows the sun | Bright and tall |
+| EARTHQUAKE | 🌿 Nature | hard | When the ground shakes violently | Everything trembles |
+| THUNDERSTORM | 🌿 Nature | hard | Storm with lightning and loud booms | Flash and boom |
+| WATERFALL | 🌿 Nature | hard | Water falling from a cliff | Nature's shower |
+| PLAYGROUND | 🎯 Things | easy | Place where children play outside | Swings and slides |
+| BATHTUB | 🎯 Things | easy | Large container to bathe in | Filled with water |
+| STROLLER | 🎯 Things | easy | Vehicle for pushing a baby around | Babies ride in it |
+| TOOTHBRUSH | 🎯 Things | easy | Tool for brushing your teeth | Morning and evening |
+| AIRPLANE | 🎯 Things | easy | Vehicle that flies through the sky | High in the sky |
+| BACKPACK | 🎯 Things | easy | Bag you carry on your back | Books and pens inside |
+| EYEGLASSES | 🎯 Things | hard | Sit on your nose and help you see | Better vision |
+| DISHWASHER | 🎯 Things | hard | Machine that washes dishes for you | Does the dishes for you |
+| SKATEBOARD | 🎯 Things | hard | Board with wheels you ride on | Tricks and ramps |
+| SUNSCREEN | 🎯 Things | hard | Cream that protects against the sun | Rub it on! |
+| BOOKSHELF | 🎯 Things | hard | Furniture for storing books | Full of stories |
+| LIGHTHOUSE | 🎯 Things | hard | Tower with a light that guides ships | Shines at sea |
+| FINGERPRINT | 🎯 Things | hard | Unique mark on your finger | Everyone has a different one |
+| HOSPITAL | 🎯 Things | easy | Place you go when you are sick | Doctors work here |
+| FOOTBALL | 🏅 Sports | easy | Sport with a ball you kick | Popular sport |
+| NIGHTMARE | 😊 Feelings | hard | A scary dream at night | Wake up frightened |
+| ICE CREAM | 📖 OpenCompounds | easy | Frozen sweet treat you lick | Cold and delicious |
+| HOT DOG | 📖 OpenCompounds | easy | Sausage in a long bun | Popular at games |
+| LIVING ROOM | 📖 OpenCompounds | easy | Room where the family gathers | Sofa and TV |
+| BUS STOP | 📖 OpenCompounds | easy | Place where you wait for the bus | Stand and wait |
+| FULL MOON | 📖 OpenCompounds | easy | When the moon is completely round | Bright at night |
+| POST OFFICE | 📖 OpenCompounds | hard | Building where you send letters | Stamps and packages |
+| HIGH SCHOOL | 📖 OpenCompounds | hard | School for teenagers | After middle school |
+| REAL ESTATE | 📖 OpenCompounds | hard | Property like houses and land | Buying and selling homes |
+| PRIME MINISTER | 📖 OpenCompounds | hard | Leader of a country's government | Runs the country |
+| PEANUT BUTTER | 📖 OpenCompounds | hard | Spread made from ground nuts | Goes with jelly |
+| SIX-PACK | ➖ HyphenatedCompounds | easy | Group of six items sold together | Buy them together |
+| T-SHIRT | ➖ HyphenatedCompounds | easy | Casual top with short sleeves | Comfy everyday wear |
+| ICE-COLD | ➖ HyphenatedCompounds | easy | Extremely cold, like ice | Brrr, freezing! |
+| X-RAY | ➖ HyphenatedCompounds | easy | Image that shows your bones | See inside you |
+| MAN-MADE | ➖ HyphenatedCompounds | easy | Created by humans, not nature | Not natural |
+| MOTHER-IN-LAW | ➖ HyphenatedCompounds | hard | Your spouse's mother | Part of the family |
+| WELL-KNOWN | ➖ HyphenatedCompounds | hard | Famous, recognized by many | Everyone knows |
+| SELF-ESTEEM | ➖ HyphenatedCompounds | hard | How you feel about yourself | Inner confidence |
+| RUNNER-UP | ➖ HyphenatedCompounds | hard | Person who finishes second | Almost won |
+| LONG-TERM | ➖ HyphenatedCompounds | hard | Lasting for a long time | Not short |
+| TOOTHPASTE | 🔗 ClosedCompounds | easy | You put it on your toothbrush | Minty fresh |
+| RAINBOW | 🔗 ClosedCompounds | easy | Colorful arc in the sky after rain | All the colors |
+| NOTEBOOK | 🔗 ClosedCompounds | easy | Small book for writing notes | Write things down |
+| BEDROOM | 🔗 ClosedCompounds | easy | Room where you sleep | Pillow and blanket |
+| MAILBOX | 🔗 ClosedCompounds | easy | Box where letters are delivered | Check for mail |
+| MEANWHILE | 🔗 ClosedCompounds | hard | At the same time | Happening together |
+| HEADQUARTERS | 🔗 ClosedCompounds | hard | Main office of an organization | The boss works here |
+| HEARTBREAK | 🔗 ClosedCompounds | hard | Deep sadness from loss or rejection | Feeling crushed |
+| FURTHERMORE | 🔗 ClosedCompounds | hard | In addition to what was said | And also... |
+| THROUGHOUT | 🔗 ClosedCompounds | hard | In every part of something | Everywhere |

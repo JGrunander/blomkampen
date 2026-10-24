@@ -1,15 +1,17 @@
+import {lazy,Suspense} from "react";
+const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ReactCountryFlag from "react-country-flag";
+import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
 import { motion, AnimatePresence } from "framer-motion";
-import { getRandomWord, WordData, Difficulty, swedishWords } from "@/data/swedishWords";
-import { getRandomEnglishWord, englishWords } from "@/data/englishWords";
-import { getRandomSerbianWord, serbianWords } from "@/data/serbianWords";
+import { WordData, Difficulty, swedishWords } from "@/data/swedishWords";
+import { englishWords } from "@/data/englishWords";
+import { serbianWords } from "@/data/serbianWords";
 import FlowerDisplay, { FlowerType, PotType, getFlowerColors } from "./FlowerDisplay";
 import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
@@ -21,9 +23,7 @@ import WordFilterDropdown from "./WordFilterDropdown";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
-import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage, setCustomMapImage } from "@/utils/countryFlagHelper";
-import germanyMapImg from "@/assets/maps/germany.png";
-import swedenMapImg from "@/assets/maps/sweden.png";
+import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/countryFlagHelper";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
@@ -31,17 +31,19 @@ import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import { eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
-import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription } from "@/utils/wordClassHelper";
+import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, extractCategoryName } from "@/utils/wordClassHelper";
+
+import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey } from "@/utils/gameLanguageRules";
 
 // Register custom map images
-setCustomMapImage("DE", germanyMapImg);
-setCustomMapImage("SE", swedenMapImg);
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
+type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFullscreen?:()=>Promise<void>;msExitFullscreen?:()=>Promise<void>};
+type VendorElement=HTMLElement & {webkitRequestFullscreen?:()=>Promise<void>;msRequestFullscreen?:()=>Promise<void>};
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   // Get the full word list for the language
   const allWords = language === "sv" ? swedishWords : language === "en" ? englishWords : serbianWords;
@@ -51,21 +53,18 @@ const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, 
   
   // Avoid same word as last
   if (filtered.length > 1) {
-    filtered = filtered.filter(w => w.word !== lastWord);
+    const alternatives = filtered.filter(w => w.word !== lastWord);
+    if (alternatives.length) filtered = alternatives;
   }
   
   if (filtered.length === 0) {
-    return { word: "TOM", hint: "Ordlistan är tom just nu", category: "⏳ Väntar", difficulty };
+    return emptyWord(language, difficulty);
   }
   
   return filtered[Math.floor(Math.random() * filtered.length)];
 };
 
-const getValidLetters = (language: Language): string => {
-  if (language === "sv") return "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ";
-  if (language === "en") return "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  return "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ";
-};
+const getValidLetters = alphabetFor;
 
 interface HangmanGameProps {
   /** Teacher-created word list (from a QR code) – overrides the built-in lists */
@@ -82,7 +81,10 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     (lang: Language, diff: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
       if (customWords && customWords.length > 0) {
         let pool = customWords;
-        if (pool.length > 1 && lastWord) pool = pool.filter(w => w.word !== lastWord);
+        if (pool.length > 1 && lastWord) {
+          const alternatives = pool.filter(w => w.word !== lastWord);
+          if (alternatives.length) pool = alternatives;
+        }
         return pool[Math.floor(Math.random() * pool.length)];
       }
       return getWord(lang, diff, lastWord, filter);
@@ -114,6 +116,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       return false;
     }
   })();
+
+  const manualLanguageChoice = useRef(false);
 
   // Geo-IP detection: pick the language that matches the visitor's country on every new visit.
   // A previously saved language must not override the current computer's IP location.
@@ -161,12 +165,15 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
     fetchGeo().then((country) => {
-      if (controller.signal.aborted) return;
+      if (controller.signal.aborted || manualLanguageChoice.current) return;
       const geoLang = country ? languageForCountry(country) : null;
       const next = geoLang ?? browserLang ?? DEFAULT_LANGUAGE;
       setLanguage(next);
       // Hints follow the same language as the words by default
       setHintLanguage(next);
+      setCurrentWord(pickWord(next, DEFAULT_DIFFICULTY, undefined, { type: "all" }));
+      setGuessedLetters(new Set());
+      setWrongGuesses(0);
     });
 
 
@@ -231,7 +238,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
 
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
-    pickWord(DEFAULT_LANGUAGE, DEFAULT_DIFFICULTY, undefined, { type: "all" })
+    pickWord(language, DEFAULT_DIFFICULTY, undefined, { type: "all" })
   );
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
@@ -250,7 +257,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [potType, setPotType] = useState<PotType>("terracotta");
   
   // Hint language (separate from game language)
-  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(DEFAULT_LANGUAGE);
+  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(language);
   
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
@@ -274,24 +281,24 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
+      if (!document.fullscreenElement && !(document as VendorDocument).webkitFullscreenElement) {
         // Enter fullscreen
         const elem = document.documentElement;
         if (elem.requestFullscreen) {
           await elem.requestFullscreen();
-        } else if ((elem as any).webkitRequestFullscreen) {
-          await (elem as any).webkitRequestFullscreen();
-        } else if ((elem as any).msRequestFullscreen) {
-          await (elem as any).msRequestFullscreen();
+        } else if ((elem as VendorElement).webkitRequestFullscreen) {
+          await (elem as VendorElement).webkitRequestFullscreen();
+        } else if ((elem as VendorElement).msRequestFullscreen) {
+          await (elem as VendorElement).msRequestFullscreen();
         }
       } else {
         // Exit fullscreen
         if (document.exitFullscreen) {
           await document.exitFullscreen();
-        } else if ((document as any).webkitExitFullscreen) {
-          await (document as any).webkitExitFullscreen();
-        } else if ((document as any).msExitFullscreen) {
-          await (document as any).msExitFullscreen();
+        } else if ((document as VendorDocument).webkitExitFullscreen) {
+          await (document as VendorDocument).webkitExitFullscreen();
+        } else if ((document as VendorDocument).msExitFullscreen) {
+          await (document as VendorDocument).msExitFullscreen();
         }
       }
     } catch (err) {
@@ -302,7 +309,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Listen for fullscreen changes
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement || !!(document as any).webkitFullscreenElement);
+      setIsFullscreen(!!document.fullscreenElement || !!(document as VendorDocument).webkitFullscreenElement);
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -391,15 +398,18 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [originalShowHint, setOriginalShowHint] = useState<boolean | null>(null);
   const [originalHintDifficulty, setOriginalHintDifficulty] = useState<HintDifficulty | null>(null);
   
+  const inputLanguage = exerciseInputLanguage(currentWord, language);
+  const canonicalCategory = extractCategoryName(currentWord.category);
+  const isEmptyWord = currentWord.word.length === 0;
   const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
-  const gameWon = currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
-  const isSignAlphabet = currentWord.category.includes("Teckenspråk Alfabet");
+  const gameWon = !isEmptyWord && currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
+  const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
-  const isCurrentWordSpecial = specialCategoryNames.some(key => currentWord.category.includes(key));
+  const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
   // Special words never lose; standard words use maxWrongGuesses
-  const gameLost = !isCurrentWordSpecial && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
-  const gameOver = gameWon || gameLost;
+  const gameLost = !isEmptyWord && !isCurrentWordSpecial && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
+  const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     if (gameOver || guessedLetters.has(letter)) return;
     const newGuessed = new Set([...guessedLetters, letter]);
@@ -569,6 +579,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
+    manualLanguageChoice.current = true;
     setLanguage(newLanguage);
     // Hints follow the words language ("Ord på") by default
     setHintLanguage(newLanguage);
@@ -613,7 +624,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     }
     // Detect country category and show picker
     const isCountryFilter = (f: WordFilter): boolean => {
-      if (f.type === "category") return isCountryCategory("🌍 " + f.categoryKey) || f.categoryKey === "Länder" || f.categoryKey === "Europa" || f.categoryKey === "Asien" || f.categoryKey === "Afrika" || f.categoryKey === "Nordamerika" || f.categoryKey === "Sydamerika" || f.categoryKey === "Oceanien";
+      if (f.type === "category") return isGeographyFilterKey(f.categoryKey);
       if (f.type === "multi") return f.selections.some(s => isCountryFilter(s));
       return false;
     };
@@ -635,14 +646,14 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const key = event.key.toUpperCase();
-      const validLetters = getValidLetters(language);
-      if (validLetters.includes(key)) {
+      const validLetters = getValidLetters(inputLanguage);
+      if (key.length === 1 && validLetters.includes(key)) {
         handleGuess(key);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, language]);
+  }, [handleGuess, inputLanguage]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -1055,7 +1066,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
                 : null;
               return (
-                <HintCard 
+                <HintCard partOfSpeech={currentWord.partOfSpeech} 
                   hint={transformed?.hint} 
                   category={transformed?.category || translatedHint.category}
                   language={language} 
@@ -1095,9 +1106,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isCountryCategory(currentWord.category) && countryViewMode && (() => {
-              const countryCode = getCountryCode(currentWord.word);
+              const countryCode = getCountryCode(currentWord.word,currentWord.geoEntityId);
               const coords = countryCode ? getCountryCoords(countryCode) : null;
-              const customMapImg = countryCode ? getCustomMapImage(countryCode) : null;
               const toggleVisible = () => setCountryVisible(prev => !prev);
               const hideLabel = countryVisible
                 ? (language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј")
@@ -1145,24 +1155,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                         className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
                         onClick={() => setShowFlagEnlarged(true)}
                       >
-                        {customMapImg ? (
-                          <img
-                            src={customMapImg}
-                            alt="Country map"
-                            width={112}
-                            height={112}
-                            style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', objectFit: 'cover' }}
-                          />
-                        ) : (
-                          <iframe
-                            title="Country map"
-                            width="112"
-                            height="112"
-                            style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', border: 'none', pointerEvents: 'none' }}
-                            src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
-                          />
-                        )}
-                        <div className={`absolute ${customMapImg ? 'bottom-1 right-1' : 'bottom-[calc(0.5rem+2mm)] right-0.5'} bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity`}>
+                        <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-28 w-28 rounded-xl shadow-md" /></Suspense>
+                        <div className={`absolute bottom-1 right-1 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity`}>
                           <ZoomIn className="w-3 h-3 text-foreground/70" />
                         </div>
                       </motion.div>
@@ -1186,23 +1180,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                             svg
                             style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
                           />
-                        ) : customMapImg ? (
-                          <img
-                            src={customMapImg}
-                            alt="Country map enlarged"
-                            width={350}
-                            height={300}
-                            style={{ borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', objectFit: 'cover' }}
-                          />
-                        ) : coords ? (
-                          <iframe
-                            title="Country map enlarged"
-                            width="350"
-                            height="300"
-                            style={{ borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', border: 'none' }}
-                            src={`https://www.openstreetmap.org/export/embed.html?bbox=${coords.lng - 20/coords.zoom},${coords.lat - 15/coords.zoom},${coords.lng + 20/coords.zoom},${coords.lat + 15/coords.zoom}&layer=mapnik&marker=${coords.lat},${coords.lng}`}
-                          />
-                        ) : null}
+                        ) : <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-[300px] w-[min(90vw,450px)] rounded-xl shadow-md" /></Suspense>}
                       </div>
                     </div>,
                     document.body
@@ -1308,7 +1286,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
                 onGuess={handleGuess}
-                language={language}
+                language={inputLanguage}
                 gameOver={gameOver}
                 letterSize={keyboardLetterSize}
                 rowCount={keyboardRowCount}
@@ -1325,7 +1303,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   correctLetters={correctLetters} 
                   onGuess={handleGuess} 
                   disabled={gameOver} 
-                  language={language}
+                  language={inputLanguage}
                   letterSize={keyboardLetterSize}
                   rowCount={keyboardRowCount}
                   onRowCountChange={setKeyboardRowCount}
@@ -1428,7 +1406,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       word={currentWord.word}
                       guessedLetters={guessedLetters}
                       onGuess={handleGuess}
-                      language={language}
+                      language={inputLanguage}
                       gameOver={gameOver}
                       letterSize={keyboardLetterSize}
                       rowCount={keyboardRowCount}
@@ -1442,7 +1420,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     correctLetters={correctLetters} 
                     onGuess={handleGuess} 
                     disabled={gameOver} 
-                    language={language}
+                    language={inputLanguage}
                     letterSize={keyboardLetterSize}
                     rowCount={keyboardRowCount}
                     onRowCountChange={setKeyboardRowCount}

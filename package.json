@@ -4,13 +4,18 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "dev": "node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite",
+    "build": "node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build",
+    "build:dev": "node scripts/build-content.cjs && node scripts/export-wordlists.cjs && vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "export:words": "node scripts/export-wordlists.cjs",
+    "content:build": "node scripts/build-content.cjs",
+    "content:check": "node scripts/build-content.cjs",
+    "test:e2e": "playwright test",
+    "content:import": "node scripts/import-content.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -70,6 +75,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.32.0",
+    "@playwright/test": "^1.64.1",
     "@tailwindcss/typography": "^0.5.16",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.0.0",

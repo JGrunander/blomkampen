@@ -48,7 +48,7 @@ export const saveWordlist = (list: Wordlist): Wordlist[] => {
   else all.unshift(list);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-  } catch {}
+  } catch {/* Unavailable local storage/preview uses the saved defaults. */}
   return all;
 };
 
@@ -56,7 +56,7 @@ export const deleteWordlist = (id: string): Wordlist[] => {
   const all = loadWordlists().filter(l => l.id !== id);
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
-  } catch {}
+  } catch {/* Unavailable local storage/preview uses the saved defaults. */}
   return all;
 };
 
@@ -154,3 +154,4 @@ export const toWordData = (list: Wordlist): WordData[] =>
     category: `📚 ${list.name}`,
     difficulty: "easy" as const,
   }));
+

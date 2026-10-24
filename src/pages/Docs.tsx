@@ -50,9 +50,9 @@ const generateMarkdown = (words: WordData[], title: string) => {
         const lines = [
           `## ${g.category} - ${label}`,
           "",
-          "| Word | Hint |",
-          "|------|------|",
-          ...rows.map((r) => `| ${r.word} | ${r.hint} |`),
+          "| Word | Hint | Vague hint |",
+          "|------|------|------|",
+          ...rows.map((r) => `| ${r.word.replace(/\|/g, "\\|")} | ${r.hint.replace(/\|/g, "\\|")} | ${(r.vagueHint ?? "").replace(/\|/g, "\\|")} |`),
           "",
         ];
         return lines.join("\n");
@@ -116,7 +116,8 @@ const Docs = () => {
 
   const shareUrl = useMemo(() => {
     const origin = window.location.origin;
-    return `${origin}/docs/${meta[lang].file}`;
+    const route = lang === "sv" ? "ordlista" : lang === "en" ? "wordlist" : "recnik";
+    return `${origin}/docs/${route}`;
   }, [lang, meta]);
 
   const onShare = async () => {
@@ -193,7 +194,7 @@ const Docs = () => {
                               <tr key={`${row.word}-${row.hint}`} className="bg-card">
                                 <td className="px-3 py-2 font-semibold">{row.word}</td>
                                 <td className="px-3 py-2 text-muted-foreground">{row.hint}</td>
-                                <td className="px-3 py-2 text-info-foreground italic">{getVagueHint(row.hint, row.category, row.word, l)}</td>
+                                <td className="px-3 py-2 text-info-foreground italic">{row.vagueHint ?? getVagueHint(row.hint, row.category, row.word, l)}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -219,7 +220,7 @@ const Docs = () => {
                               <tr key={`${row.word}-${row.hint}`} className="bg-card">
                                 <td className="px-3 py-2 font-semibold">{row.word}</td>
                                 <td className="px-3 py-2 text-muted-foreground">{row.hint}</td>
-                                <td className="px-3 py-2 text-info-foreground italic">{getVagueHint(row.hint, row.category, row.word, l)}</td>
+                                <td className="px-3 py-2 text-info-foreground italic">{row.vagueHint ?? getVagueHint(row.hint, row.category, row.word, l)}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -275,3 +276,4 @@ const Docs = () => {
 };
 
 export default Docs;
+

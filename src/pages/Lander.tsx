@@ -1,16 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import ReactCountryFlag from "react-country-flag";
-import germanyMap from "@/assets/maps/germany.png";
-import swedenMap from "@/assets/maps/sweden.png";
-
-const customMaps: Record<string, string> = {
-  DE: germanyMap,
-  SE: swedenMap,
-};
-
+import ReactCountryFlag from "@/components/LocalFlag";
+import CountryMap from "@/components/CountryMap";
 const countries = [
-  // Skandinavien
+  // Norden
   { name: "Sverige", code: "SE", lat: 62.0, lng: 15.0, zoom: 4 },
   { name: "Norge", code: "NO", lat: 62.0, lng: 10.0, zoom: 4 },
   { name: "Danmark", code: "DK", lat: 56.0, lng: 10.0, zoom: 6 },
@@ -21,7 +14,7 @@ const countries = [
   { name: "Spanien", code: "ES", lat: 40.0, lng: -3.7, zoom: 5 },
   { name: "Italien", code: "IT", lat: 42.5, lng: 12.5, zoom: 5 },
   { name: "Tyskland", code: "DE", lat: 51.2, lng: 10.4, zoom: 5 },
-  { name: "England", code: "GB", lat: 54.0, lng: -2.0, zoom: 5 },
+  { name: "England", code: "GB-ENG", lat: 54.0, lng: -2.0, zoom: 5 },
   // Asien
   { name: "Kina", code: "CN", lat: 35.0, lng: 105.0, zoom: 3 },
   { name: "Japan", code: "JP", lat: 36.2, lng: 138.3, zoom: 4 },
@@ -49,7 +42,7 @@ const countries = [
 ];
 
 const sections = [
-  { title: "🇸🇪 Skandinavien", countries: countries.slice(0, 5) },
+  { title: "🇸🇪 Norden", countries: countries.slice(0, 5) },
   { title: "🇪🇺 Europa", countries: countries.slice(5, 10) },
   { title: "🌏 Asien", countries: countries.slice(10, 15) },
   { title: "🌍 Afrika", countries: countries.slice(15, 19) },
@@ -57,11 +50,6 @@ const sections = [
   { title: "🌎 Sydamerika", countries: countries.slice(23, 27) },
   { title: "🌏 Oceanien", countries: countries.slice(27) },
 ];
-
-const getMapUrl = (c: typeof countries[0]) => {
-  const d = c.zoom;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${c.lng - 15 / d},${c.lat - 10 / d},${c.lng + 15 / d},${c.lat + 10 / d}&layer=mapnik&marker=${c.lat},${c.lng}`;
-};
 
 const Lander = () => {
   return (
@@ -82,6 +70,7 @@ const Lander = () => {
           Alla länder som finns i Blomkampen med tillhörande flaggor och kartor.
         </p>
 
+        <p className="mb-6 text-xs text-muted-foreground">Kartunderlag: Natural Earth. Gult visar landet; en röd punkt används för huvudstadsövningar.</p>
         {sections.map((section) => (
           <section key={section.title} className="mb-14">
             <h2 className="text-2xl font-bold text-foreground mb-6 border-b border-border pb-2">
@@ -104,20 +93,7 @@ const Lander = () => {
                     <span className="text-xs text-muted-foreground ml-auto">{country.code}</span>
                   </div>
                   <div className="w-full rounded-lg overflow-hidden border border-border">
-                    {customMaps[country.code] ? (
-                      <img
-                        src={customMaps[country.code]}
-                        alt={`Karta ${country.name}`}
-                        className="w-full h-36 object-cover"
-                      />
-                    ) : (
-                      <iframe
-                        src={getMapUrl(country)}
-                        title={`Karta ${country.name}`}
-                        className="w-full h-36 pointer-events-none"
-                        loading="lazy"
-                      />
-                    )}
+                    <CountryMap code={country.code} className="h-48 w-full"/>
                   </div>
                 </div>
               ))}
@@ -130,3 +106,4 @@ const Lander = () => {
 };
 
 export default Lander;
+
