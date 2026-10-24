@@ -51,6 +51,39 @@ Klart när: varje aktiverat språkpar fungerar i båda riktningarna med rätt be
 
 Klart när: varje publicerad övning anger rätt svarsläge och granskade svar. Regressionstester visar att giltiga varianter godtas, felaktiga former nekas och sammansättning inte rättas i förtid.
 
+## 3A. Anpassa kategorier efter målspråkets regler
+
+- [ ] Skilj gemensamt tema från språkets övningsform: Djur/Mat/Natur kan delas; artikel, kasus, sammansättning eller partikel ska följa målspråket.
+- [ ] Knyt varje grammatikövning till språk, syfte och relevanta grammatiska drag, exempelvis tempus, genus, numerus, kasus eller skriftsystem.
+- [ ] Visa rätt underkategorier för valt svarsspråk. En svensk kategori som Särskrivningar ska inte översättas mekaniskt till en annan språkövning.
+- [ ] Exempel på språkanpassning: tyska artiklar/kasus, spansk kongruens, svenska bestämda former, engelska sammansättningar, mandarinräkneord samt japanska/koreanska partiklar.
+- [ ] Kontrollera ordklass per ord och betydelse. En tematisk känslokategori innebär inte att alla ord är adjektiv.
+- [ ] Vid språkbyte: behåll det gemensamma temat om det finns, men välj endast en motsvarande grammatikövning när en verklig motsvarighet är granskad.
+- [ ] Om en regel eller övningsform saknar motsvarighet: förklara det och låt eleven välja ett giltigt alternativ.
+
+Klart när: kategorimenyn, övningen, svaret och rättningen följer målspråkets regler, även när ledtråden visas på ett annat språk.
+
+## 3B. Ledtrådar på valfritt stödspråk – eget prioriterat arbetsspår
+
+- [ ] Engelskt svarsord ska exempelvis kunna ha svensk ledtråd utan att svarsspråk, bokstäver, kategori eller svårighetsgrad ändras.
+- [ ] Skilj mellan svarsord, ledtråd, exempelmening och eventuell ordöversättning. De har olika pedagogiska roller.
+- [ ] Koppla ledtrådar till exakt post/begrepp, betydelse, övningsform och grammatisk variant; inte en annan posts listposition.
+- [ ] Inför uttryckliga språkversioner av ledtråden per övning. En annan språkposts standardledtråd får endast återanvändas när betydelse och övningsform faktiskt motsvarar varandra.
+- [ ] Tematräning: använd en begriplig betydelseledtråd. Exempel: engelskt CAT med svensk ledtråd ”Ett husdjur som jamar”.
+- [ ] Grammatikträning: översätt instruktionen men behåll målspråkets exempelmening när grammatiken tränas. Exempel: svenskt stöd för engelskt SLEPT kan vara ”Skriv dåtidsformen av sleep: She ___ well last night.”
+- [ ] Koppla inte svensk presens SOVER till engelskt preteritum SLEPT bara för att de utgår från samma grundverb.
+- [ ] Bevara betydelseskillnader som djuret/landet TURKEY och säkra att ledtråden avser rätt kategori.
+- [ ] Granska alla äldre konkreta och vaga ledtrådar: faktariktighet, språk, åldersnivå, begriplighet, entydighet, grammatik och eventuellt avslöjat svar.
+- [ ] Låt ledtrådar byggas stegvis: vag betydelse → tydligare hjälp → separat uttryckligt val för översättning/svar där det är avsett. En grammatikhjälp behöver inte följa samma steg som en bildövning.
+- [ ] Översättningsträning får visa källspråkets ord när det är själva uppgiften. Det ska inte förväxlas med oavsiktligt avslöjade svar i en betydelse-/stavningsövning.
+- [ ] Byt bara ledtrådens språk när eleven ändrar stödspråk. Behåll svar och pågående övning.
+- [ ] Uppläsning ska använda ledtrådstextens språk. Läs inte upp det dolda svaret som en bieffekt.
+- [ ] Saknad granskad ledtråd ska få en tydlig markering och ett aktivt alternativ; ingen tyst automatisk reservöversättning.
+- [ ] Lägg till kontrollpanelens granskningsstatus och täckning för konkreta/vaga ledtrådar på varje stödspråk.
+- [ ] Testa minst: CAT + svensk ledtråd, SLEPT + svensk grammatikinstruktion, djur/land-TURKEY, orelaterade listpositioner, saknad ledtråd och språkbyte mitt i en övning.
+
+Klart när: ledtråden hjälper eleven att lösa rätt övning med rätt målspråksregler. Både text, uppläsning, kategorier och svårighetsgrad ska vara logiskt förenliga.
+
 ## 4. Granska och rätta äldre kategorier och bilder
 
 Detta är ett eget arbetsspår som ska följas tillsammans med punkt 1–3, inte försvinna när nya språk läggs till.
