@@ -8,7 +8,7 @@ type Props = { src: string; width: number; height: number; title: string; design
 // queries (orientation, max-height) match the real device.
 const PreviewFrame = ({ src, width, height, title, design }: Props) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
-  const updateDesign = () => { try { const root=frameRef.current?.contentDocument?.documentElement; if(root&&design)applyDesign(root,design); } catch {} };
+  const updateDesign = () => { try { const root=frameRef.current?.contentDocument?.documentElement; if(root&&design)applyDesign(root,design); } catch {/* Unavailable local storage/preview uses the saved defaults. */} };
   useEffect(updateDesign, [design]);
   const boxRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);

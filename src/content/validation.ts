@@ -2,6 +2,7 @@ export type ContentLanguage = "sv" | "en" | "sr" | "de" | "es" | "zh-Hans" | "ja
 export type ReviewStatus = "draft" | "reviewed" | "published";
 export interface LanguageDefinition { locale: string; name: string; alphabet: string; script: string; allowedScripts?: string[]; }
 export interface ContentEntry {
+  partOfSpeechReviewed?: boolean;
   categoryLabel?: string;
   vagueHint?: string;
   source?: string;
@@ -32,7 +33,7 @@ export interface ContentPackage {
   packageId: string;
   status: string;
   languageVariants: Record<ContentLanguage, LanguageDefinition>;
-  categories: Array<{ id: string; labels: Record<ContentLanguage, string> }>;
+  categories: Array<{ id: string; filterKey?: string; labels: Record<ContentLanguage, string> }>;
   entries: ContentEntry[];
 }
 export interface ValidationIssue { entryId?: string; field: string; message: string }
@@ -78,7 +79,9 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     fail("package", "Expected categories, languageVariants and entries");
     return { valid: false, issues };
   }
+  if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
   const languageIds: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko"];
+  for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key as ContentLanguage)) fail("languageVariants",`Unsupported language: ${key}`);
   const ids = new Set<string>();
   const categories = new Set<string>();
   const media = new Set(options.availableMediaIds ?? []);
@@ -89,13 +92,21 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
   }
   for (const l of languageIds) {
     const definition = p.languageVariants[l];
-    if (!definition || typeof definition.locale !== "string" || typeof definition.alphabet !== "string" || (!definition.alphabet.length && !definition.allowedScripts?.includes("Hangul"))) fail("languageVariants", `Invalid definition for ${l}`);
+    if(definition) {
+      try { if(!definition.locale || Intl.getCanonicalLocales(definition.locale).length!==1) fail("languageVariants",`Invalid locale for ${l}`); } catch { fail("languageVariants",`Invalid locale for ${l}`); }
+      if(typeof definition.name!=="string"||!definition.name.trim())fail("languageVariants",`Missing name for ${l}`);
+      if(definition.allowedScripts!==undefined&&(!Array.isArray(definition.allowedScripts)||definition.allowedScripts.some(s=>typeof s!=="string")))fail("languageVariants",`Invalid scripts for ${l}`);
+    }
+    if (!definition || typeof definition.locale !== "string" || typeof definition.alphabet !== "string" || (!definition.alphabet.length && !(Array.isArray(definition.allowedScripts)&&definition.allowedScripts.includes("Hangul")))) fail("languageVariants", `Invalid definition for ${l}`);
   }
   for (const e of p.entries) {
     if (!e || typeof e !== "object") { fail("entry", "Expected an object"); continue; }
     const id = typeof e.entryId === "string" ? e.entryId : "";
     if (!id || ids.has(id)) fail("entryId", "Missing or duplicate entry ID", id);
     ids.add(id);
+    if(e.categoryLabel!==undefined&&typeof e.categoryLabel!=="string")fail("categoryLabel","Invalid category label",id);
+    if(e.vagueHint!==undefined&&typeof e.vagueHint!=="string")fail("vagueHint","Invalid vague hint",id);
+    if(e.partOfSpeech!==undefined&&!["noun","proper-noun","adjective","verb","tense","compound","other"].includes(e.partOfSpeech))fail("partOfSpeech","Unknown word class",id);
     if (typeof e.conceptId !== "string" || !e.conceptId) fail("conceptId", "Missing concept ID", id);
     if (!languageIds.includes(e.language)) fail("language", "Unsupported language", id);
     if (!languageIds.includes(e.inputAlphabetId)) fail("inputAlphabetId", "Unsupported input alphabet", id);
@@ -126,9 +137,9 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
       if (answer !== answer.normalize("NFC") || answer !== answer.trim()) fail("acceptedAnswers", "Answer must be NFC and trimmed", id);
       if (definition && typeof definition.alphabet === "string") {
         const allowed = (c: string) => e.language === "ko" && e.inputMode === "hangul"
-          ? definition.allowedScripts?.includes("Hangul") && (/^[가-힣]$/u.test(c) || c === " ")
+          ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Hangul") && (/^[가-힣]$/u.test(c) || c === " ")
           : e.language === "zh-Hans" && e.inputMode === "hanzi-tiles"
-          ? definition.allowedScripts?.includes("Han") && /\p{Script=Han}/u.test(c)
+          ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Han") && /\p{Script=Han}/u.test(c)
           : definition.alphabet.includes(c) || c === " " || c === "-";
         const missing = [...new Set([...answer].filter(c => !allowed(c)))];
         if (missing.length) fail("acceptedAnswers", `Unavailable input characters: ${missing.join(" ")}`, id);

@@ -21,6 +21,7 @@ const countryData: Record<string, CountryInfo> = {
   "IT": { code: "IT", lat: 42.5, lng: 12.5, zoom: 5 },
   "DE": { code: "DE", lat: 51.2, lng: 10.4, zoom: 5 },
   "GB": { code: "GB", lat: 54.0, lng: -2.0, zoom: 5 },
+  "GB-ENG": { code: "GB-ENG", lat: 53.0, lng: -1.5, zoom: 5 },
   // Asien
   "CN": { code: "CN", lat: 35.0, lng: 105.0, zoom: 3 },
   "JP": { code: "JP", lat: 36.2, lng: 138.3, zoom: 4 },
@@ -66,7 +67,7 @@ const wordToCountryCode: Record<string, string> = {
   "SPANIEN": "ES", "SPAIN": "ES", "ШПАНИЈА": "ES",
   "ITALIEN": "IT", "ITALY": "IT", "ИТАЛИЈА": "IT",
   "TYSKLAND": "DE", "GERMANY": "DE", "НЕМАЧКА": "DE",
-  "ENGLAND": "GB", "ЕНГЛЕСКА": "GB",
+  "ENGLAND": "GB-ENG", "ЕНГЛЕСКА": "GB-ENG",
 
   // Asien / Asia / Азија
   "KINA": "CN", "CHINA": "CN", "КИНА": "CN",
@@ -102,16 +103,10 @@ export const isCountryCategory = (category: string): boolean => {
   return category.startsWith("🌍");
 };
 
-export const getCountryCode = (word: string): string | null => {
-  return wordToCountryCode[word.toUpperCase()] || null;
+export const getCountryCode = (word: string, geoEntityId?:string): string | null => {
+  const explicit=geoEntityId?.startsWith("country:")?geoEntityId.slice(8):null;
+  return explicit&&countryData[explicit]?explicit:wordToCountryCode[word.toUpperCase()] || null;
 };
 
-// All countries use local polygon maps; no third-party map iframe is required.
-const capitalCodes: Record<string,string> = {
-  STOCKHOLM:'SE', 'СТОКХОЛМ':'SE', OSLO:'NO', 'ОСЛО':'NO',
-  'KÖPENHAMN':'DK', COPENHAGEN:'DK', 'КОПЕНХАГЕН':'DK',
-  HELSINGFORS:'FI', HELSINKI:'FI', 'ХЕЛСИНКИ':'FI', REYKJAVIK:'IS', 'РЕЈКЈАВИК':'IS',
-};
-export const getCustomMapImage=(countryCode:string, word=''):string|null => countryData[countryCode] && !capitalCodes[word.toUpperCase()] ? `/maps/${countryCode}.svg` : null;
-export const getCountryMapUrl=(countryCode:string):string|null => getCustomMapImage(countryCode);
-export const getCountryCoords=(countryCode:string) => countryData[countryCode] ?? null;
+// Local geometry and capital coordinates are shared with the map reference page.
+export const getCountryCoords=(countryCode:string)=>countryData[countryCode]??null;

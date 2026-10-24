@@ -396,16 +396,16 @@
 | DADDA | 📺 Babblarna | easy | Green character in Babblarna who likes to read and tell stories | Green and wise |
 | DIDDI | 📺 Babblarna | easy | Pink character in Babblarna who loves to draw and paint | Pink and creative |
 | DODDO | 📺 Babblarna | easy | Blue/purple character in Babblarna who takes care of everyone | Blue and caring |
-| SWEDEN | 🌍 Scandinavia | easy | The country where you can see northern lights and eat meatballs | Blue and yellow flag |
-| NORWAY | 🌍 Scandinavia | easy | The neighboring country with fjords and mountains | Fjords everywhere |
-| DENMARK | 🌍 Scandinavia | easy | The country with Legoland and Copenhagen | Flat and cozy |
-| FINLAND | 🌍 Scandinavia | easy | The country with a thousand lakes and saunas | Lakes and silence |
-| ICELAND | 🌍 Scandinavia | easy | The island with volcanoes and hot springs | Fire and ice |
-| STOCKHOLM | 🌍 Scandinavia | hard | Sweden's capital built on several islands | City on water |
-| OSLO | 🌍 Scandinavia | hard | Norway's capital by the fjord | Norwegian big city |
-| COPENHAGEN | 🌍 Scandinavia | hard | Denmark's capital with The Little Mermaid | Danish big city |
-| HELSINKI | 🌍 Scandinavia | hard | Finland's capital on the coast | Finnish big city |
-| REYKJAVIK | 🌍 Scandinavia | hard | Iceland's capital, the world's northernmost | Northernmost of all |
+| SWEDEN | 🌍 Nordic countries | easy | The country where you can see northern lights and eat meatballs | Blue and yellow flag |
+| NORWAY | 🌍 Nordic countries | easy | The neighboring country with fjords and mountains | Fjords everywhere |
+| DENMARK | 🌍 Nordic countries | easy | The country with Legoland and Copenhagen | Flat and cozy |
+| FINLAND | 🌍 Nordic countries | easy | The country with a thousand lakes and saunas | Lakes and silence |
+| ICELAND | 🌍 Nordic countries | easy | The island with volcanoes and hot springs | Fire and ice |
+| STOCKHOLM | 🌍 Nordic countries | hard | Sweden's capital built on several islands | City on water |
+| OSLO | 🌍 Nordic countries | hard | Norway's capital by the fjord | Norwegian big city |
+| COPENHAGEN | 🌍 Nordic countries | hard | Denmark's capital with The Little Mermaid | Danish big city |
+| HELSINKI | 🌍 Nordic countries | hard | Finland's capital on the coast | Finnish big city |
+| REYKJAVIK | 🌍 Nordic countries | hard | Iceland's capital, the world's northernmost | Northernmost of all |
 | FRANCE | 🌍 Europe | easy | The country with the Eiffel Tower and baguettes | Known for love |
 | SPAIN | 🌍 Europe | easy | Warm country with paella and flamenco | Sun and beach |
 | ITALY | 🌍 Europe | easy | The country with pizza, pasta, and the Colosseum | Shaped like a boot |

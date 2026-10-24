@@ -4,6 +4,7 @@ import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import {
   type WordFilter,
+  type WordClass,
   getFilterLabel,
   getMultiFilterDetails,
   getClassCategoryTitle,
@@ -89,10 +90,10 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
       onWordFilterChange({ type: "all" });
     } else if (multiSelections.length === 1) {
       const s = multiSelections[0];
-      onWordFilterChange(s.kind === "wordclass" ? { type: "wordclass", wordClass: s.key as any } : { type: "category", categoryKey: s.key });
+      onWordFilterChange(s.kind === "wordclass" ? { type: "wordclass", wordClass: s.key as WordClass } : { type: "category", categoryKey: s.key });
     } else {
       const selections = multiSelections.map(s =>
-        s.kind === "wordclass" ? { type: "wordclass" as const, wordClass: s.key as any } : { type: "category" as const, categoryKey: s.key }
+        s.kind === "wordclass" ? { type: "wordclass" as const, wordClass: s.key as WordClass } : { type: "category" as const, categoryKey: s.key }
       );
       onWordFilterChange({ type: "multi", selections });
     }
@@ -135,18 +136,21 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
     filter: WordFilter,
     extra?: { title?: string; className?: string }
   ) => {
+    const unavailable=item.kind==='category' && item.key.startsWith('Teckenspråk');
+    const reviewLabel=language==='sv'?'Granskas':language==='en'?'Under review':'На провери';
     if (multiMode) {
       return (
         <Button
           key={item.key}
           size="sm"
           variant={isMultiSelected(item) ? "default" : "ghost"}
+          disabled={unavailable}
           onClick={() => toggleMultiItem(item)}
           className={`rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold ${extra?.className || ''}`}
           title={extra?.title}
         >
           {renderCheckbox(item)}
-          {label}
+          {label}{unavailable&&<span className="text-xs"> · {reviewLabel}</span>}
         </Button>
       );
     }
@@ -155,11 +159,12 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
         key={item.key}
         size="sm"
         variant={isFilterActive(filter) ? "default" : "ghost"}
+        disabled={unavailable}
         onClick={() => handleSelect(filter)}
         className={`rounded-lg justify-start text-left h-8 text-sm gap-1 px-2.5 font-semibold ${extra?.className || ''}`}
         title={extra?.title}
       >
-        {label}
+        {label}{unavailable&&<span className="text-xs"> · {reviewLabel}</span>}
       </Button>
     );
   };
@@ -420,3 +425,4 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
 };
 
 export default WordFilterDropdown;
+

@@ -396,16 +396,16 @@
 | DADDA | 📺 Babblarna | easy | Grön figur i Babblarna som tycker om att läsa och berätta | Grön och klok |
 | DIDDI | 📺 Babblarna | easy | Rosa figur i Babblarna som älskar att rita och måla | Rosa och kreativ |
 | DODDO | 📺 Babblarna | easy | Blå/lila figur i Babblarna som tar hand om alla | Blå och omtänksam |
-| SVERIGE | 🌍 Skandinavien | easy | Landet där du kan se norrsken och äta köttbullar | Blågult flaggland |
-| NORGE | 🌍 Skandinavien | easy | Grannlandet med fjordar och fjäll | Fjordar överallt |
-| DANMARK | 🌍 Skandinavien | easy | Landet med Legoland och Köpenhamn | Platt och mysigt |
-| FINLAND | 🌍 Skandinavien | easy | Landet med tusen sjöar och bastu | Sjöar och tystnad |
-| ISLAND | 🌍 Skandinavien | easy | Ön med vulkaner och varma källor | Eld och is |
-| STOCKHOLM | 🌍 Skandinavien | hard | Sveriges huvudstad som ligger på flera öar | Stad på vatten |
-| OSLO | 🌍 Skandinavien | hard | Norges huvudstad vid fjorden | Norsk storstad |
-| KÖPENHAMN | 🌍 Skandinavien | hard | Danmarks huvudstad med Den lilla sjöjungfrun | Dansk storstad |
-| HELSINGFORS | 🌍 Skandinavien | hard | Finlands huvudstad vid kusten | Finsk storstad |
-| REYKJAVIK | 🌍 Skandinavien | hard | Islands huvudstad, världens nordligaste | Nordligast av alla |
+| SVERIGE | 🌍 Norden | easy | Landet där du kan se norrsken och äta köttbullar | Blågult flaggland |
+| NORGE | 🌍 Norden | easy | Grannlandet med fjordar och fjäll | Fjordar överallt |
+| DANMARK | 🌍 Norden | easy | Landet med Legoland och Köpenhamn | Platt och mysigt |
+| FINLAND | 🌍 Norden | easy | Landet med tusen sjöar och bastu | Sjöar och tystnad |
+| ISLAND | 🌍 Norden | easy | Ön med vulkaner och varma källor | Eld och is |
+| STOCKHOLM | 🌍 Norden | hard | Sveriges huvudstad som ligger på flera öar | Stad på vatten |
+| OSLO | 🌍 Norden | hard | Norges huvudstad vid fjorden | Norsk storstad |
+| KÖPENHAMN | 🌍 Norden | hard | Danmarks huvudstad med Den lilla sjöjungfrun | Dansk storstad |
+| HELSINGFORS | 🌍 Norden | hard | Finlands huvudstad vid kusten | Finsk storstad |
+| REYKJAVIK | 🌍 Norden | hard | Islands huvudstad, världens nordligaste | Nordligast av alla |
 | FRANKRIKE | 🌍 Europa | easy | Landet med Eiffeltornet och baguetter | Känt för kärlek |
 | SPANIEN | 🌍 Europa | easy | Varmt land med paella och flamenco | Sol och strand |
 | ITALIEN | 🌍 Europa | easy | Landet med pizza, pasta och Colosseum | Stövelformat |

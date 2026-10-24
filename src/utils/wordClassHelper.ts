@@ -1,3 +1,4 @@
+import categoryIndex from "@/content/category-index.json";
 export type WordClass = "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
 
 interface LocalizedInfo {
@@ -190,6 +191,9 @@ export const thematicCategories: CategoryOption[] = [
   { key: "ClosedCompounds", emoji: "🔗", sv: "Closed compounds", en: "Closed compounds", sr: "Затворене сложенице" },
 ];
 
+const knownKeys=new Set(thematicCategories.map(c=>c.key).concat(["Länder","Skandinavien","Norden","Europa","Asien","Afrika","Nordamerika","Sydamerika","Oceanien","Babblarna","Teckenspråk Vanliga","Teckenspråk Alfabet","Tempus","Presens","Preteritum","Särskrivningar"]));
+for(const c of categoryIndex) if(!knownKeys.has(c.filterKey??c.id)) thematicCategories.push({key:'id:'+c.id,emoji:'📚',sv:c.labels.sv,en:c.labels.en,sr:c.labels.sr});
+
 export const specialSectionCategories: ParentCategoryOption[] = [
   {
     key: "PassarAlder1-3",
@@ -260,7 +264,7 @@ export const parentCategories: ParentCategoryOption[] = [
     en: "Countries",
     sr: "Земље",
     children: [
-      { key: "Skandinavien", parentKey: "Länder", emoji: "🇸🇪", sv: "Skandinavien", en: "Scandinavia", sr: "Скандинавија" },
+      { key: "Skandinavien", parentKey: "Länder", emoji: "🇸🇪", sv: "Norden", en: "Nordic countries", sr: "Нордијске земље" },
       { key: "Europa", parentKey: "Länder", emoji: "🇪🇺", sv: "Europa", en: "Europe", sr: "Европа" },
       { key: "Asien", parentKey: "Länder", emoji: "🌏", sv: "Asien", en: "Asia", sr: "Азија" },
       { key: "Afrika", parentKey: "Länder", emoji: "🌍", sv: "Afrika", en: "Africa", sr: "Африка" },
@@ -292,6 +296,7 @@ export type WordFilter =
 /** Extract the thematic category name from category string (strip emoji prefix) */
 export function extractCategoryName(category: string): string {
   const name = category.replace(/^[^\p{L}]*/u, "").trim();
+  if (["Tempus","Tenses","Времена"].includes(name)) return "Tempus";
   // Stable keys are independent of the label shown in the chosen language.
   const normalized = (value: string) => value.replace(/\s+/g, "").toLowerCase();
   const options = [
@@ -305,6 +310,7 @@ export function extractCategoryName(category: string): string {
     [option.key, option.sv, option.en, option.sr].some(label => normalized(label) === normalized(name))
   );
   if (match) return match.key;
+  if (["Skandinavien","Scandinavia","Скандинавија"].includes(name)) return "Skandinavien";
   return name;
 }
 

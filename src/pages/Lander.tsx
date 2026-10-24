@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import ReactCountryFlag from "react-country-flag";
-import { getCustomMapImage } from "@/utils/countryFlagHelper";
+import ReactCountryFlag from "@/components/LocalFlag";
+import CountryMap from "@/components/CountryMap";
 const countries = [
   // Norden
   { name: "Sverige", code: "SE", lat: 62.0, lng: 15.0, zoom: 4 },
@@ -14,7 +14,7 @@ const countries = [
   { name: "Spanien", code: "ES", lat: 40.0, lng: -3.7, zoom: 5 },
   { name: "Italien", code: "IT", lat: 42.5, lng: 12.5, zoom: 5 },
   { name: "Tyskland", code: "DE", lat: 51.2, lng: 10.4, zoom: 5 },
-  { name: "England", code: "GB", lat: 54.0, lng: -2.0, zoom: 5 },
+  { name: "England", code: "GB-ENG", lat: 54.0, lng: -2.0, zoom: 5 },
   // Asien
   { name: "Kina", code: "CN", lat: 35.0, lng: 105.0, zoom: 3 },
   { name: "Japan", code: "JP", lat: 36.2, lng: 138.3, zoom: 4 },
@@ -70,6 +70,7 @@ const Lander = () => {
           Alla länder som finns i Blomkampen med tillhörande flaggor och kartor.
         </p>
 
+        <p className="mb-6 text-xs text-muted-foreground">Kartunderlag: Natural Earth. Gult visar landet; en röd punkt används för huvudstadsövningar.</p>
         {sections.map((section) => (
           <section key={section.title} className="mb-14">
             <h2 className="text-2xl font-bold text-foreground mb-6 border-b border-border pb-2">
@@ -92,7 +93,7 @@ const Lander = () => {
                     <span className="text-xs text-muted-foreground ml-auto">{country.code}</span>
                   </div>
                   <div className="w-full rounded-lg overflow-hidden border border-border">
-                    <img src={getCustomMapImage(country.code) ?? undefined} alt={`Landet ${country.name} markerat i gult`} className="h-48 w-full object-contain" loading="lazy" />
+                    <CountryMap code={country.code} className="h-48 w-full"/>
                   </div>
                 </div>
               ))}

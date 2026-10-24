@@ -1,6 +1,7 @@
+import {Link} from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronDown, Languages } from "lucide-react";
-import ReactCountryFlag from "react-country-flag";
+import ReactCountryFlag from "@/components/LocalFlag";
 import {
   Popover,
   PopoverContent,
@@ -87,6 +88,7 @@ const LanguageSelector = ({ language, onLanguageChange, disabled }: LanguageSele
                   <span className="font-medium">{lang.name}</span>
                 </Button>
               ))}
+              <Link className="block rounded-xl px-3 py-2 text-sm underline" to="/ovningar">{language==='sv'?'Fler språkövningar':language==='en'?'More language exercises':'Више језичких вежби'}</Link>
             </div>
           </motion.div>
         </PopoverContent>

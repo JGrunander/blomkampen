@@ -17,6 +17,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     VitePWA({
+      injectRegister: "auto",
       registerType: "autoUpdate",
       includeAssets: [
         "favicon.ico",
@@ -24,6 +25,7 @@ export default defineConfig(({ mode }) => ({
         "robots.txt",
       ],
       workbox: {
+        cleanupOutdatedCaches: true,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}"],
         navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
@@ -84,3 +86,4 @@ export default defineConfig(({ mode }) => ({
     },
   },
 }));
+

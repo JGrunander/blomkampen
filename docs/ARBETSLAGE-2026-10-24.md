@@ -1,35 +1,38 @@
-# Blomkampen – arbetsversion, pausad
+# Blomkampen – genomförd teknisk etapp
 
-Denna gren är en påbörjad implementation. Den ska inte slås ihop eller publiceras innan återstående granskning är klar. Arbetet pausas enligt önskemålet att spara veckokapacitet; ChatGPT kan inte avläsa användarens återstående procent.
+Denna etapp inför den gemensamma ordbanken och kontrollpanelen via GitHub. De nya språken och teckenspråksmaterialet kräver fortsatt innehållsgranskning.
 
-## Genomfört i arbetsversionen
+## Färdigt
 
-- Gemensam versionshanterad katalog med 1 988 befintliga poster och 465 pilotposter för åtta språk.
-- Kontrollpanel med Innehåll, Design och Testa; sökning, språk/kategori/status, antal, ordredigering, lokala utkast och JSON-import/export.
-- Spelet och dokumentationen läser samma publicerade katalog. Import uppdaterar stabila ID:n och behåller övrigt innehåll.
-- Kategorimatchning över befintliga språk, rätt språk vid start, skydd mot sent geografiskt språkbyte, korrekt tomt läge, tillgängliga inmatningstecken och borttagen extra serbisk tangent.
-- Kontextbundna översättningslänkar ersätter osäker positionsmatchning. Ledtrådar utan länk markeras som saknade.
-- Tyska, spanska, mandarin med förenklade tecken, japanska och koreanska finns som utkast. Provövningar tar hela svar med stöd för IME-komposition och språkspecifik normalisering.
-- 29 lokala landskartor med gula polygoner och omgivning, baserade på Natural Earth. Tidigare externa kart-iframe används inte.
-- 105 teckenspråksposter är kvar som utkast men avstängda i elevspelet; felaktiga bilder visas inte som referens.
-- Befintlig låsfil uppdaterad för att motsvara beroendena.
+- Katalog med 2 453 poster: 1 988 äldre poster och 465 pilotposter. 1 883 äldre poster används i spelet. 105 teckenspråksposter och 465 pilotposter ligger som utkast.
+- Åtta språk i innehållsverkstaden: svenska, engelska, serbiska, tyska, spanska, mandarin (förenklade tecken), japanska och koreanska.
+- Kontrollpanelens tre ingångar: Innehåll, Design och Testa. En panel visas endast i en editor-iframe på tillåten värd; elevsidan visar spelet.
+- Antal per språk/kategori/status, sökning, sidindelning, översättningsmatris för kopplade begrepp, ordredigering, nya ord och kategorier samt kategorinamn på åtta språk.
+- Stabila post-ID:n, import med granskning före införande, lokala utkast, JSON-export och import via CLI utan Lovables bygg-AI.
+- Ändring av en godkänd post återgår till utkast. Godkännande är ett separat aktivt val. Importerade poster blir utkast. Teckenspråk kan inte godkännas innan korrekt media har granskats.
+- Spelet och dokumentationen genereras från samma publicerade katalog. Nya publicerade kategorier blir valbara i spelet vid nästa bygge.
+- Rätt startord för valt språk, skydd mot sent IP-språkbyte, översatta kategorifilter, säkert tomt urval, tillgängliga bokstäver och korrigerat serbiskt tangentbord.
+- 189 äldre poster har kopplats genom uttryckliga begreppslänkar. Övriga ledtrådsöversättningar markeras som saknade i stället för att hämtas från samma listposition.
+- Explicit ordklass kan ersätta kategorins standard. NIGHTMARE och КОШМАР behandlas som substantiv.
+- Gemensam kartgeometri för 29 länder/landenheter och separat karta för hela Förenade kungariket. England och Förenade kungariket har skilda kartor och flaggor.
+- Fem nordiska huvudstäder har stadspunkter. Länder markeras med gula polygoner. Kartor och flaggor använder lokala resurser utan externa kart-iframe.
+- Färgval och hörnradie kan provas lokalt och exporteras. Språk-/enhetstest använder samma spelkomponent.
+- Provövningar för de fem nya språken använder hela svar. IME-komposition avslutas före rättning. NFC, tyska ß/ẞ, spanska Ñ/accenter, pinyin-toner, kana och moderna hangulblock hanteras uttryckligen.
+- Elevdata skiljs från redigeringsmaterialet. Kartor och redigeringspanel laddas separat. En enda genererad service worker används.
 
-## Återstår före sammanslagning
+## Validering
 
-1. Visuell granskning av hela kontrollpanelen och import/redigering/export i riktig webbläsare och på iPad.
-2. Granska alla 29 förenklade kartor, inklusive små öar och kartans världsöversikt. Huvudstädernas punktkartor återstår; de visar tills vidare att övningen granskas. Byt Englands flagga från brittisk till engelsk.
-3. Säkerställ tydlig koppling mellan kategoriernas lokala etiketter, stabila ID:n och befintliga spelfilter vid nya kategorier. Förbättra redigering av kategoriernas åtta språktexter.
-4. Granska pilotorden och grammatikövningarna med språkkunniga innan de publiceras. De nya språken är inte färdiga alfabetlägen i det gamla bokstavsspelet.
-5. Sakkunnig granskning och korrekta licensierade teckenspråksbilder/filmer, inklusive rörelse. Inga AI-gissade ersättningsbilder ska återaktiveras.
-6. Testa dialogflödet för godkännande, ändring efter godkännande, CJK-enheter, återställning och fel vid full lokal lagring. Lokala utkast uppdaterar inte server eller GitHub automatiskt.
-7. Komplettera ledtrådsöversättningar och ordklassgranskning. Äldre publicerad status betyder att innehållet fanns i appen, inte att ny språkgranskning har utförts.
-8. Dela upp den stora JavaScript-bunten och verifiera PWA-uppdatering/offline. Ingen verifierad Jamf-kioskgranskning ännu.
-9. Slutlig kontroll av hela ändringen innan huvudgrenen och publiceringen uppdateras.
+50 enhetstester, TypeScript-kontroll och produktionsbygge har passerat. Tio Chromium-tester har passerat för panelåtkomst, ordredigering, godkännande, import/export, kategorier, kartor, huvudstäder, koreansk IME, design och responsiva skärmstorlekar. Även produktionskontrollen med avstängt nät har passerat: spelet, kartorna och de lokala flaggorna laddas från den genererade service workern. Lint har inga fel; äldre React-hook-/Fast Refresh-varningar kvarstår.
 
-## Verifiering vid pausen
+Detta är Chromium-tester med simulerade skärmstorlekar, inte ett påstående om test på en fysisk iPad eller genom Jamf. Bygget varnar fortsatt för stora datakataloger/JavaScript-chunkar.
 
-Produktionsbygget har passerat. TypeScript-kontroll har passerat före sista kontrollen. Befintliga 33 tester har passerat; nya katalogtester tillagda och resultat anges i pull request. Browser/iPad-kontroller har inte körts.
+## Separat kvarvarande innehållsarbete
 
-## Arbeta vidare utan Lovables bygg-AI
+1. Språkkunnig granskning av 465 pilotposter före publicering. Nya språk är hela-ord-övningar; de har ännu inte egna alfabet-/draglägen i det äldre bokstavsspelet.
+2. Sakkunnig granskning och korrekta licensierade bilder/filmer för de 35 svenska tecknen. Handform, riktning och rörelse måste stämma. Inga nya AI-gissade tecken har publicerats.
+3. Fortsatt begreppskoppling och ordklassgranskning av äldre innehåll. Äldre publicerad status betyder tidigare spelinnehåll, inte ny språkgranskning.
+4. Provkörning på skolans fysiska iPads, inklusive ljud, pekinmatning, PWA-uppdatering och Jamf-regler.
 
-Ändra src/content/catalog.json för ord, kategorier och språk; kör npm test och npm run build. Kontrollpanelens exportfil ersätter samma katalog efter kodgranskning. Designexport ersätter src/content/design.json. För in via separat gren och pull request. Git-synk ersätter inte databasdrift eller publicering.
+## Publicering
+
+Kod i main synkas till Lovables förhandsvisning. Den publika webbplatsen uppdateras via Lovables Publish-flöde. Git-synk innebär inte att lokala panelutkast automatiskt förs till GitHub eller att externa databasändringar deployas.

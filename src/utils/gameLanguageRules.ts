@@ -7,7 +7,8 @@ export const alphabetFor = (language: Language): string => ({
   sr: "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ",
 })[language];
 
-export function exerciseInputLanguage(word: { word: string; category: string }, uiLanguage: Language): Language {
+export function exerciseInputLanguage(word: { word: string; category: string; inputAlphabetId?:string }, uiLanguage: Language): Language {
+  if(word.inputAlphabetId === "sv" || word.inputAlphabetId === "en" || word.inputAlphabetId === "sr") return word.inputAlphabetId;
   const category = extractCategoryName(word.category);
   if (category === "Teckenspråk Vanliga" || category === "Teckenspråk Alfabet") return "sv";
   if (category === "Babblarna" && /[A-ZÅÄÖÉ]/u.test(word.word)) return "sv";

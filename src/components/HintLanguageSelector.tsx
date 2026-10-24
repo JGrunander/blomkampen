@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import ReactCountryFlag from "react-country-flag";
+import ReactCountryFlag from "@/components/LocalFlag";
 import {
   Popover,
   PopoverContent,

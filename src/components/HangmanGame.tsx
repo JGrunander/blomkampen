@@ -1,8 +1,10 @@
+import {lazy,Suspense} from "react";
+const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX, GraduationCap } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import ReactCountryFlag from "react-country-flag";
+import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
@@ -21,7 +23,7 @@ import WordFilterDropdown from "./WordFilterDropdown";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
-import { isCountryCategory, getCountryCode, getCountryCoords, getCustomMapImage } from "@/utils/countryFlagHelper";
+import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/countryFlagHelper";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
@@ -40,6 +42,8 @@ const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "sv";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
+type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFullscreen?:()=>Promise<void>;msExitFullscreen?:()=>Promise<void>};
+type VendorElement=HTMLElement & {webkitRequestFullscreen?:()=>Promise<void>;msRequestFullscreen?:()=>Promise<void>};
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   // Get the full word list for the language
   const allWords = language === "sv" ? swedishWords : language === "en" ? englishWords : serbianWords;
@@ -277,24 +281,24 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && !(document as any).webkitFullscreenElement) {
+      if (!document.fullscreenElement && !(document as VendorDocument).webkitFullscreenElement) {
         // Enter fullscreen
         const elem = document.documentElement;
         if (elem.requestFullscreen) {
           await elem.requestFullscreen();
-        } else if ((elem as any).webkitRequestFullscreen) {
-          await (elem as any).webkitRequestFullscreen();
-        } else if ((elem as any).msRequestFullscreen) {
-          await (elem as any).msRequestFullscreen();
+        } else if ((elem as VendorElement).webkitRequestFullscreen) {
+          await (elem as VendorElement).webkitRequestFullscreen();
+        } else if ((elem as VendorElement).msRequestFullscreen) {
+          await (elem as VendorElement).msRequestFullscreen();
         }
       } else {
         // Exit fullscreen
         if (document.exitFullscreen) {
           await document.exitFullscreen();
-        } else if ((document as any).webkitExitFullscreen) {
-          await (document as any).webkitExitFullscreen();
-        } else if ((document as any).msExitFullscreen) {
-          await (document as any).msExitFullscreen();
+        } else if ((document as VendorDocument).webkitExitFullscreen) {
+          await (document as VendorDocument).webkitExitFullscreen();
+        } else if ((document as VendorDocument).msExitFullscreen) {
+          await (document as VendorDocument).msExitFullscreen();
         }
       }
     } catch (err) {
@@ -305,7 +309,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Listen for fullscreen changes
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement || !!(document as any).webkitFullscreenElement);
+      setIsFullscreen(!!document.fullscreenElement || !!(document as VendorDocument).webkitFullscreenElement);
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -1062,7 +1066,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
                 : null;
               return (
-                <HintCard 
+                <HintCard partOfSpeech={currentWord.partOfSpeech} 
                   hint={transformed?.hint} 
                   category={transformed?.category || translatedHint.category}
                   language={language} 
@@ -1102,9 +1106,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isCountryCategory(currentWord.category) && countryViewMode && (() => {
-              const countryCode = getCountryCode(currentWord.word);
+              const countryCode = getCountryCode(currentWord.word,currentWord.geoEntityId);
               const coords = countryCode ? getCountryCoords(countryCode) : null;
-              const customMapImg = countryCode ? getCustomMapImage(countryCode, currentWord.word) : null;
               const toggleVisible = () => setCountryVisible(prev => !prev);
               const hideLabel = countryVisible
                 ? (language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј")
@@ -1152,18 +1155,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                         className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
                         onClick={() => setShowFlagEnlarged(true)}
                       >
-                        {customMapImg ? (
-                          <img
-                            src={customMapImg}
-                            alt="Country map"
-                            width={112}
-                            height={112}
-                            style={{ borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', objectFit: 'contain' }}
-                          />
-                        ) : (
-                          <span className="block rounded-lg bg-muted p-3 text-xs">Kartövningen granskas</span>
-                        )}
-                        <div className={`absolute ${customMapImg ? 'bottom-1 right-1' : 'bottom-[calc(0.5rem+2mm)] right-0.5'} bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity`}>
+                        <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-28 w-28 rounded-xl shadow-md" /></Suspense>
+                        <div className={`absolute bottom-1 right-1 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity`}>
                           <ZoomIn className="w-3 h-3 text-foreground/70" />
                         </div>
                       </motion.div>
@@ -1187,17 +1180,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                             svg
                             style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
                           />
-                        ) : customMapImg ? (
-                          <img
-                            src={customMapImg}
-                            alt="Country map enlarged"
-                            width={350}
-                            height={300}
-                            style={{ borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)', objectFit: 'contain' }}
-                          />
-                        ) : coords ? (
-                          <span className="block rounded-lg bg-muted p-3 text-xs">Kartövningen granskas</span>
-                        ) : null}
+                        ) : <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-[300px] w-[min(90vw,450px)] rounded-xl shadow-md" /></Suspense>}
                       </div>
                     </div>,
                     document.body

@@ -9,7 +9,7 @@ interface WordDisplayProps {
 const WordDisplay = ({ word, guessedLetters, gameOver }: WordDisplayProps) => {
   return (
     <div className="flex gap-1.5 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4">
-      {word.split("").map((letter, index) => {
+      {Array.from(word.normalize("NFC")).map((letter, index) => {
         const isNonLetter = letter === "-" || letter === " ";
         const isGuessed = guessedLetters.has(letter);
         const showLetter = isNonLetter || isGuessed || gameOver;
@@ -48,3 +48,4 @@ const WordDisplay = ({ word, guessedLetters, gameOver }: WordDisplayProps) => {
 };
 
 export default WordDisplay;
+

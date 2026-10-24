@@ -1,5 +1,6 @@
 import HangmanGame from "@/components/HangmanGame";
-import DevPanel from "./dev/DevPanel";
+import { lazy, Suspense } from "react";
+const DevPanel=lazy(()=>import("./dev/DevPanel"));
 import { resolveIndexView } from "./dev/previewUrl";
 import { LayoutGrid, Lock } from "lucide-react";
 
@@ -54,7 +55,8 @@ const Index = () => {
     );
   }
 
-  return <DevPanel />;
+  return <Suspense fallback={<p className="p-6" role="status">Laddar kontrollpanelen…</p>}><DevPanel /></Suspense>;
 };
 
 export default Index;
+
