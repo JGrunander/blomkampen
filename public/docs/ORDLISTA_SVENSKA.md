@@ -390,12 +390,12 @@
 | DRÖMDE | ⏰ Tempus | hard | Dåtid av drömma – jag ___ i natt | Förr, under sömn |
 | MÅLADE | ⏰ Tempus | hard | Dåtid av måla – hon ___ en tavla förra veckan | Förr, färg och pensel |
 | FLYGER | ⏰ Tempus | hard | Nutid av flyga – fågeln ___ högt nu | Pågår, i luften |
-| BABBA | 📺 Babblarna | easy | Brun figur i Babblarna som älskar musik | Brun och musikalisk |
-| BIBBI | 📺 Babblarna | easy | Gul figur i Babblarna som gillar att bygga | Gul och konstruktiv |
-| BOBBO | 📺 Babblarna | easy | Röd figur i Babblarna som älskar att hoppa och studsa | Röd och hoppig |
-| DADDA | 📺 Babblarna | easy | Grön figur i Babblarna som tycker om att läsa och berätta | Grön och klok |
-| DIDDI | 📺 Babblarna | easy | Rosa figur i Babblarna som älskar att rita och måla | Rosa och kreativ |
-| DODDO | 📺 Babblarna | easy | Blå/lila figur i Babblarna som tar hand om alla | Blå och omtänksam |
+| BABBA | 📺 Babblarna | easy | Brun figur i Babblarna som gillar att läsa sagor och prata | Brun och pratsam |
+| BIBBI | 📺 Babblarna | easy | Gul figur i Babblarna som gillar klurigheter och uppfinningar | Gul och fundersam |
+| BOBBO | 📺 Babblarna | easy | Röd figur i Babblarna som gillar att röra sig och dansa | Röd och sprallig |
+| DADDA | 📺 Babblarna | easy | Grön figur i Babblarna som gillar naturen, växter och djur | Grön och nyfiken på naturen |
+| DIDDI | 📺 Babblarna | easy | Rosa figur i Babblarna som gillar att måla och röra sig | Rosa och kreativ |
+| DODDO | 📺 Babblarna | easy | Blå figur i Babblarna som bryr sig om sina vänner och gillar att sjunga | Blå och omtänksam |
 | SVERIGE | 🌍 Norden | easy | Landet där du kan se norrsken och äta köttbullar | Blågult flaggland |
 | NORGE | 🌍 Norden | easy | Grannlandet med fjordar och fjäll | Fjordar överallt |
 | DANMARK | 🌍 Norden | easy | Landet med Legoland och Köpenhamn | Platt och mysigt |

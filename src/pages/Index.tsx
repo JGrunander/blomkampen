@@ -1,5 +1,6 @@
 import HangmanGame from "@/components/HangmanGame";
 import { lazy, Suspense } from "react";
+const MultilingualPracticeGame=lazy(()=>import("@/components/MultilingualPracticeGame"));
 const DevPanel=lazy(()=>import("./dev/DevPanel"));
 import { resolveIndexView } from "./dev/previewUrl";
 import { LayoutGrid, Lock } from "lucide-react";
@@ -15,13 +16,17 @@ const inIframe = (() => {
 const Index = () => {
   const view = resolveIndexView(inIframe, window.location.hostname, window.location.search);
 
+  const game=new URLSearchParams(window.location.search).get('mode')==='words'
+    ? <Suspense fallback={<p role="status">Laddar språkspel…</p>}><MultilingualPracticeGame/></Suspense>
+    : <HangmanGame/>;
+
   // Published site / normal visit: always the plain game.
-  if (view === "game") return <HangmanGame />;
+  if (view === "game") return game;
 
   if (view === "game-preview") {
     return (
       <>
-        <HangmanGame />
+        {game}
         <button
           type="button"
           onClick={() => {

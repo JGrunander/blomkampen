@@ -443,7 +443,7 @@ export const getVagueCategory = (
 ): string => {
   const vague = vagueCategories[category];
   if (vague) {
-    // Serbian uses English fallback for vague categories
+    if (language === 'sr') return '🔍 Погоди!';
     const lang = language === "sr" ? "en" : language;
     return vague[lang];
   }
@@ -515,7 +515,8 @@ export const getVagueHint = (
   const letterClue = extractPartialClue(word, language);
   
   // Serbian uses English templates as fallback
-  const templateLang = language === "sr" ? "en" : language;
+  if (language === 'sr') return letterClue ?? 'Погоди реч!';
+  const templateLang = language;
   
   if (templates) {
     // Use a hash to consistently pick the same template for the same word
@@ -561,3 +562,4 @@ export const transformHintData = (
     category: getVagueCategory(category, language),
   };
 };
+

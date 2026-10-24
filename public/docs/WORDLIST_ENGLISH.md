@@ -390,12 +390,12 @@
 | DREAMT | ⏰ Tenses | hard | Past tense of dream – I ___ last night | Before, during sleep |
 | PAINTED | ⏰ Tenses | hard | Past tense of paint – she ___ a picture last week | Before, brush and color |
 | FLYING | ⏰ Tenses | hard | Present continuous of fly – the bird is ___ high | Happening now, in the air |
-| BABBA | 📺 Babblarna | easy | Brown character in Babblarna who loves music | Brown and musical |
-| BIBBI | 📺 Babblarna | easy | Yellow character in Babblarna who likes to build | Yellow and constructive |
-| BOBBO | 📺 Babblarna | easy | Red character in Babblarna who loves to jump and bounce | Red and bouncy |
-| DADDA | 📺 Babblarna | easy | Green character in Babblarna who likes to read and tell stories | Green and wise |
-| DIDDI | 📺 Babblarna | easy | Pink character in Babblarna who loves to draw and paint | Pink and creative |
-| DODDO | 📺 Babblarna | easy | Blue/purple character in Babblarna who takes care of everyone | Blue and caring |
+| BABBA | 📺 Babblarna | easy | Brown Babblarna character who likes reading stories and talking | Brown and talkative |
+| BIBBI | 📺 Babblarna | easy | Yellow Babblarna character who likes puzzles and inventions | Yellow and thoughtful |
+| BOBBO | 📺 Babblarna | easy | Red Babblarna character who likes moving and dancing | Red and lively |
+| DADDA | 📺 Babblarna | easy | Green Babblarna character who likes nature, plants and animals | Green and curious about nature |
+| DIDDI | 📺 Babblarna | easy | Pink Babblarna character who likes painting and moving | Pink and creative |
+| DODDO | 📺 Babblarna | easy | Blue Babblarna character who cares about friends and likes singing | Blue and caring |
 | SWEDEN | 🌍 Nordic countries | easy | The country where you can see northern lights and eat meatballs | Blue and yellow flag |
 | NORWAY | 🌍 Nordic countries | easy | The neighboring country with fjords and mountains | Fjords everywhere |
 | DENMARK | 🌍 Nordic countries | easy | The country with Legoland and Copenhagen | Flat and cozy |
