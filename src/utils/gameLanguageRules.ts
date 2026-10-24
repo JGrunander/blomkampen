@@ -26,3 +26,7 @@ export function emptyWord(language: Language, difficulty: "easy" | "hard") {
   };
   return { word: "", ...texts[language], difficulty };
 }
+/** Swedish letter guessing uses E for both E and É; exact whole-word spelling stays separate. */
+export function guessLetters(letter:string,language:string):string[]{
+  return language==='sv'&&(letter==='E'||letter==='É')?['E','É']:[letter];
+}

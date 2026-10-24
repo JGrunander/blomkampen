@@ -33,7 +33,7 @@ import { eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, extractCategoryName } from "@/utils/wordClassHelper";
 
-import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey } from "@/utils/gameLanguageRules";
+import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey, guessLetters } from "@/utils/gameLanguageRules";
 
 // Register custom map images
 
@@ -401,7 +401,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const inputLanguage = exerciseInputLanguage(currentWord, language);
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isEmptyWord = currentWord.word.length === 0;
-  const correctLetters = new Set([...guessedLetters].filter(letter => currentWord.word.includes(letter)));
+  const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,inputLanguage).some(candidate=>currentWord.word.includes(candidate))));
   const gameWon = !isEmptyWord && currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Per-word detection: is this specific word from a special (toddler) category?
@@ -411,16 +411,17 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const gameLost = !isEmptyWord && !isCurrentWordSpecial && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
   const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
-    if (gameOver || guessedLetters.has(letter)) return;
-    const newGuessed = new Set([...guessedLetters, letter]);
+    const variants=guessLetters(letter,inputLanguage);
+    if (gameOver || variants.every(candidate=>guessedLetters.has(candidate))) return;
+    const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
-    if (currentWord.word.includes(letter)) {
+    if (variants.some(candidate=>currentWord.word.includes(candidate))) {
       playCorrectSound();
     } else {
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, guessedLetters, currentWord.word, playCorrectSound, playWrongSound]);
+  }, [gameOver, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
