@@ -2,7 +2,7 @@ import {publishedCatalog} from "@/content/runtime";
 import type { WordData } from "@/data/swedishWords";
 import {exerciseHint} from "@/content/exercises";
 
-export type HintLanguage = "sv" | "en" | "sr";
+export type HintLanguage = import('@/content/validation').ContentLanguage;
 type Result = { hint: string; vagueHint?: string; category: string; translationAvailable: boolean };
 
 export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLanguage, targetLanguage: HintLanguage): Result {
@@ -18,6 +18,11 @@ export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLan
     sv: "Översättning saknas för denna övning. Välj ordets språk för ledtråden.",
     en: "This exercise has no reviewed translation. Select the word language for its hint.",
     sr: "За ову вежбу нема провереног превода. За наговештај изабери језик речи.",
+    de: "Für diese Übung fehlt ein geprüfter Hinweis auf Deutsch. Wähle die Sprache des gesuchten Wortes.",
+    es: "Esta actividad no tiene una pista revisada en español. Elige el idioma de la respuesta.",
+    'zh-Hans': "这道练习还没有经过审核的中文提示。请选择答案的语言。",
+    ja: "この問題には確認済みの日本語のヒントがありません。答えの言語を選んでください。",
+    ko: "이 문제에는 검토된 한국어 힌트가 아직 없어요. 정답의 언어를 선택해 주세요.",
   }[targetLanguage];
   return { hint: text, vagueHint: text, category: "", translationAvailable: false };
 }

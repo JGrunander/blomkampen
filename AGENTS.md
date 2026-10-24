@@ -1,5 +1,9 @@
 # Project rules
 
+- Swedish fingerspelling uses HandAlphabetLetter and the shared 29-cell atlas from the user's 51597.jpg reference. Keep movement arrows and tight printed-letter masks intact; a mask must not cut a finger or an arrow. Never restore the old alfa_*.png illustrations. UI language changes do not change the sign language. Ordinary word signs remain drafts.
+
+- Use the shared eight-language registry and LanguageFlagSelector for word and hint choices. Flags are local SVGs, with KR for Korean. Keep answer and clue language independent; a missing equivalent must require an explicit new-word choice. Shared starter hints are reviewed per concept, never matched by list position.
+
 - The visible Swedish alphabet keyboard has 29 letters, A–Z plus Å/Ä/Ö. Do not append É. In Swedish letter guessing only, E reveals E and É while preserving the word's spelling. Exact whole-word exercises retain their accent distinctions.
 
 - Render viewport-corner game navigation through a body portal with safe-area insets; game scaling must not clip navigation.

@@ -4,6 +4,21 @@ Uppdaterad 24 oktober 2026 efter önskemålet om samma speldesign i alla språk,
 
 ## Genomfört efter analysen 24 oktober 2026
 
+- [x] Akut prioritet efter foto 51597.jpg: ny renodlad handalfabetbild, 29 stabila bokstavskopplingar, rörelsepilar och gemensam översikt/spelrenderare. Tryckta svarsbokstäver döljs med täta masker som inte ska skära i handen.
+- [x] Återinför 87 alfabetposter (29 bokstäver i tre gränssnittsspråk), alltid svenskt handalfabet och svensk svarsinmatning. 18 poster med vanliga ordtecken hålls kvar som utkast.
+
+Senaste läget efter handalfabetet: 1 995 godkända poster och 458 utkast (440 pilotposter och 18 vanliga ordtecken). Den visuella jämförelsen är gjord mot användarens foto, inte en oberoende sakkunnig granskning av tecknens utförande. [Underlag och verifiering](docs/HANDALFABET-FRAN-FOTO-2026-10-24.md). Ingen ny punkt på listan påbörjas inom denna rättning.
+
+- [x] Prioriterat språkpaket: samtliga åtta flaggor i ord- och ledtrådsmenyerna, inklusive lokal sydkoreansk flagga.
+- [x] Fem startbegrepp har godkända svar och ledtrådar i alla åtta språk: katt, hund, äpple, sol och måne. 25 pilotposter aktiverade, fem per nytt språk. Övriga 440 pilotposter ligger kvar som utkast.
+- [x] Uppdatera 15 befintliga språkposter med samma kontrollerade betydelseledtrådar. Separata ledtrådsflaggor finns även i det ordinarie bokstavsspelet.
+- [x] Fortsätt navigeringsarbetet: växla bokstäver/helord med samma post och stödspråk; nya skriftsystem använder helordsläget. Saknad motsvarighet kräver uttryckligt nytt ord.
+- [x] Inför lokal textstorlek i helordsläget utan att skala eller klippa navigeringen. Anpassa blomma och kontroller för mobil.
+
+Aktuellt efter språkpaketet: 1 908 godkända poster, 545 utkast (440 pilotposter och 105 teckenspråksposter). De fem nya språken har vardera fem startövningar; det betyder inte färdig grammatiktäckning. Tidigare nollantal nedan beskriver föregående etapp.
+
+Nästa större etapp är språkens egna grammatikkategorier och ett utökat granskat begreppspaket, tillsammans med fortsatt ordklass-/bildgranskning. Fullständig förening av storlekskontroller och alla befintliga spellägen återstår. Se [flaggor och ledtrådar](docs/FLAGGOR-OCH-LEDTRADAR-2026-10-24.md).
+
 - [x] Ta bort extra É från det svenska alfabetstangentbordet. E-knappen avslöjar även É i bokstavsspelet, så att exempelvis CAFÉ fortfarande kan lösas. Helordsövningarnas exakta stavningsregler ändras inte.
 
 - [x] Bevara varningen och basrevisionen när äldre lokala utkast sparas.

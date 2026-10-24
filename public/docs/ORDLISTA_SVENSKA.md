@@ -1,11 +1,11 @@
 # Blomkampen – Svenska
 
-616 publicerade poster. Källa: src/content/catalog.json.
+645 publicerade poster. Källa: src/content/catalog.json.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
-| KATT | 🐾 Djur | easy | Ett litet rovdjur som ofta hålls som husdjur | Smyger runt tyst |
-| HUND | 🐾 Djur | easy | Ett djur som ofta lever nära människor | Människans bästa vän |
+| KATT | 🐾 Djur | easy | Ett husdjur som jamar | Ett husdjur som jamar |
+| HUND | 🐾 Djur | easy | Ett husdjur som skäller | Ett husdjur som skäller |
 | HÄST | 🐾 Djur | easy | Man kan rida på den | Stark och snabb |
 | FISK | 🐾 Djur | easy | Ett djur med fenor som lever hela sitt liv i vatten | Simmar under ytan |
 | ANKA | 🐾 Djur | easy | Den säger kvack kvack | Trivs vid dammen |
@@ -91,7 +91,7 @@
 | OLIVGRÖN | 🎨 Färger | hard | Grön som oliver | Dämpad och jordig |
 | OCKRA | 🎨 Färger | hard | En gulbrun jordfärg | Varm och jordnära |
 | HIMMELSBLÅ | 🎨 Färger | hard | Ljusblå som en klar dag | Lätt och luftig |
-| ÄPPLE | 🍎 Mat | easy | Rund frukt, ofta röd eller grön | Knäpper när du biter |
+| ÄPPLE | 🍎 Mat | easy | En rund frukt med rött eller grönt skal | En rund frukt med rött eller grönt skal |
 | BANAN | 🍎 Mat | easy | Gul böjd frukt | Apors favorit |
 | GLASS | 🍎 Mat | easy | Kall och söt efterrätt | Smälter i värmen |
 | PIZZA | 🍎 Mat | easy | Rund med ost och tomat | Italiensk favoriträtt |
@@ -146,8 +146,8 @@
 | KIWI | 🍎 Mat | hard | Liten luddig frukt, grön inuti | Syrlig och exotisk |
 | MANGO | 🍎 Mat | hard | Söt tropisk frukt, orange färg | Tropikens kung |
 | CITRON | 🍎 Mat | hard | Sur gul frukt till lemonad | Syrlig och fräsch |
-| SOL | 🌿 Natur | easy | Den lyser på himlen | Ger oss ljus och värme |
-| MÅNE | 🌿 Natur | easy | Den syns på natten | Lyser när solen sover |
+| SOL | 🌿 Natur | easy | Stjärnan som ger oss dagsljus | Stjärnan som ger oss dagsljus |
+| MÅNE | 🌿 Natur | easy | En naturlig himlakropp som går runt jorden | En naturlig himlakropp som går runt jorden |
 | TRÄD | 🌿 Natur | easy | Det har löv och grenar | Högt och grönt |
 | REGN | 🌿 Natur | easy | Vatten som faller från himlen | Gör dig våt ute |
 | SNÖ | 🌿 Natur | easy | Vitt och kallt på vintern | Man bygger gubbar av det |
@@ -620,3 +620,32 @@
 | HAMBURGARE | ✏️ Särskrivningar | hard | Snabbmat med bröd och kött | Favoritmat för många |
 | DISKMASKIN | ✏️ Särskrivningar | hard | Maskin som diskar tallrikar | Sköter disken åt dig |
 | JULKALENDER | ✏️ Särskrivningar | hard | Kalender man öppnar i december | Lucka varje dag |
+| A | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| B | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| C | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| D | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| E | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| F | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| G | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| H | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| I | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| J | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| K | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| L | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| M | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| N | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| O | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| P | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| Q | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| R | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| S | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| T | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| U | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| V | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| W | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| X | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| Y | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| Z | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| Å | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| Ä | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| Ö | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
