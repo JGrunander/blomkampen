@@ -1,5 +1,7 @@
 # Project rules
 
+- The visible Swedish alphabet keyboard has 29 letters, A–Z plus Å/Ä/Ö. Do not append É. In Swedish letter guessing only, E reveals E and É while preserving the word's spelling. Exact whole-word exercises retain their accent distinctions.
+
 - Render viewport-corner game navigation through a body portal with safe-area insets; game scaling must not clip navigation.
 - Keep the size-reminder dismissal as a device-local display preference, separate from access to size settings; dismissing copy must never disable controls.
 - Use the size-settings pointer dismissal hook with panel and trigger refs so mouse, touch and pen dismiss outside without blocking controls; reserve flower dimensions in the header flow to prevent overlap.

@@ -1,3 +1,4 @@
+import {encodeWordlist} from '../src/utils/teacherWordlists';
 import type {ContentEntry} from "../src/content/validation";
 import {readFileSync} from "node:fs";
 import {test,expect,type Page} from '@playwright/test';
@@ -83,4 +84,13 @@ test('Swedish grammar support keeps the English task and speech reads only the c
  await page.getByLabel('Ditt svar',{exact:true}).fill('slept');
  await page.getByRole('button',{name:'Kontrollera svar',exact:true}).click();
  await expect(page.getByText('Rätt!',{exact:true})).toBeVisible();
+});
+
+test('Swedish alphabet has no extra accented E and CAFÉ is solvable with E',async({page})=>{
+ const payload=encodeWordlist({id:'accent-check',name:'Alfabetkontroll',lang:'sv',game:'hangman',words:[{word:'CAFÉ',hint:'Ett ställe där man kan fika'}],createdAt:1});
+ await page.goto('/spela?lista='+encodeURIComponent(payload));
+ await expect(page.getByRole('button',{name:'É',exact:true})).toHaveCount(0);
+ for(const letter of ['C','A','F','E'])await page.getByRole('button',{name:letter,exact:true}).click();
+ await expect(page.getByText('É',{exact:true})).toBeVisible();
+ await expect(page.getByRole('button',{name:'E',exact:true})).toBeDisabled();
 });

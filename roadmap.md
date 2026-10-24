@@ -4,6 +4,8 @@ Uppdaterad 24 oktober 2026 efter önskemålet om samma speldesign i alla språk,
 
 ## Genomfört efter analysen 24 oktober 2026
 
+- [x] Ta bort extra É från det svenska alfabetstangentbordet. E-knappen avslöjar även É i bokstavsspelet, så att exempelvis CAFÉ fortfarande kan lösas. Helordsövningarnas exakta stavningsregler ändras inte.
+
 - [x] Bevara varningen och basrevisionen när äldre lokala utkast sparas.
 - [x] Spärra vanlig export av äldre utkast; erbjud återställningskopia och jämförelse med senaste katalog.
 - [x] För över endast uttryckligen valda lokala ord/kategorier till senaste katalog; bevara nya gemensamma poster och återställ valda ord till utkast.

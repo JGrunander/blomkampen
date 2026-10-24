@@ -186,8 +186,6 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   };
 
   const rows = getRows().map(row => [...row]);
-  // É is a supported Swedish spelling variant, for example ENTRÉ.
-  if (language === "sv" && !rows.flat().includes("É")) rows[rows.length - 1].push("É");
   const isQwerty = layout === "qwerty";
 
   const sizeClasses = {
