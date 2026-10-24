@@ -15,6 +15,7 @@ interface HintCardProps {
   category?: string;
   language?: "sv" | "en" | "sr";
   hintLanguage?: HintLanguage;
+  availableHintLanguages?: HintLanguage[];
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
   showHint?: boolean;
@@ -24,7 +25,7 @@ const HintCard = ({
   hint, partOfSpeech,
   category, 
   language = "sv", 
-  hintLanguage,
+  hintLanguage, availableHintLanguages,
   onHintLanguageChange,
   onNewGame, 
   showHint = true,
@@ -51,7 +52,7 @@ const HintCard = ({
       category?.includes(item.sr)
     );
     const speechLanguage = hintLanguage ?? language;
-    const categoryLabel = (categoryData?.[speechLanguage] ?? category ?? "")
+    const categoryLabel = (categoryData?.[speechLanguage as "sv"|"en"|"sr"] ?? category ?? "")
       .replace(/^[^\p{L}\p{N}]+/u, "")
       .trim();
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
@@ -135,6 +136,7 @@ const HintCard = ({
           {onHintLanguageChange && hintLanguage && (
             <div className="flex-shrink-0 pt-0.5 sm:pt-0">
               <HintLanguageSelector
+                available={availableHintLanguages}
                 hintLanguage={hintLanguage}
                 onHintLanguageChange={onHintLanguageChange}
               />

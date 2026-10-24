@@ -1,5 +1,7 @@
 # Project rules
 
+- Use the shared eight-language registry and LanguageFlagSelector for word and hint choices. Flags are local SVGs, with KR for Korean. Keep answer and clue language independent; a missing equivalent must require an explicit new-word choice. Shared starter hints are reviewed per concept, never matched by list position.
+
 - The visible Swedish alphabet keyboard has 29 letters, A–Z plus Å/Ä/Ö. Do not append É. In Swedish letter guessing only, E reveals E and É while preserving the word's spelling. Exact whole-word exercises retain their accent distinctions.
 
 - Render viewport-corner game navigation through a body portal with safe-area insets; game scaling must not clip navigation.

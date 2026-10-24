@@ -10,7 +10,7 @@ describe('language-specific exercises and support hints',()=>{
   expect(equivalentEntry(catalog,cat,'sv')?.acceptedAnswers).toEqual(['KATT']);
   expect(cat.acceptedAnswers).toEqual(['CAT']);
  });
- it('does not treat a draft as a translation',()=>expect(equivalentEntry(catalog,cat,'de')).toBeNull());
+ it('does not treat a draft as a translation',()=>{const horse=catalog.entries.find(e=>e.entryId==='legacy.en.0002')!;expect(equivalentEntry(catalog,horse,'de')).toBeNull();});
  it('does not connect present and past tense merely because the concept is the same',()=>{
   const past={...cat,exerciseType:'past',exerciseKey:'sleep.past'};
   const present={...cat,exerciseType:'present',exerciseKey:'sleep.present'};

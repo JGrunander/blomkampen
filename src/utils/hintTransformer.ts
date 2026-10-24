@@ -547,9 +547,10 @@ export const transformHintData = (
   category: string,
   word: string,
   hintDifficulty: HintDifficulty,
-  language: "sv" | "en" | "sr",
+  language: import("@/content/validation").ContentLanguage,
   vagueHint?: string
 ): { hint: string; category: string } => {
+  if(language!=='sv'&&language!=='en'&&language!=='sr')return {hint:hintDifficulty==='hard'?(vagueHint??hint):hint,category};
   if (hintDifficulty === "easy") {
     // Easy mode: show original detailed hints and categories
     return { hint, category };

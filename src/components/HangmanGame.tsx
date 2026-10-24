@@ -29,6 +29,8 @@ import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
+import {publishedWords} from '@/content/runtime';
+import {languageOptions,isContentLanguage} from '@/content/languages';
 import { eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, extractCategoryName } from "@/utils/wordClassHelper";
@@ -235,10 +237,11 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
 
-  const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
+  const requestedEntry=!customWords?publishedWords(language).find(e=>e.entryId===new URLSearchParams(window.location.search).get('entry')):undefined;
+  const [difficulty, setDifficulty] = useState<Difficulty>(requestedEntry?.difficulty??DEFAULT_DIFFICULTY);
 
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
-    pickWord(language, DEFAULT_DIFFICULTY, undefined, { type: "all" })
+    requestedEntry??pickWord(language, difficulty, undefined, { type: "all" })
   );
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
@@ -257,7 +260,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [potType, setPotType] = useState<PotType>("terracotta");
   
   // Hint language (separate from game language)
-  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(language);
+  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(()=>{const support=new URLSearchParams(window.location.search).get('support');return isContentLanguage(support)?support:language;});
   
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
@@ -1023,7 +1026,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         }}>
           {!hasCustomWords && (
             <>
-              <LanguageSelector language={language} onLanguageChange={handleLanguageChange} />
+              <LanguageSelector language={language} onLanguageChange={handleLanguageChange} entryId={currentWord.entryId} supportLanguage={hintLanguage} />
               <WordFilterDropdown
                 language={language}
                 wordFilter={wordFilter}
@@ -1071,6 +1074,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   hint={transformed?.hint} 
                   category={transformed?.category || translatedHint.category}
                   language={language} 
+                  availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
                   hintLanguage={hintLanguage}
                   onHintLanguageChange={setHintLanguage}
                   onNewGame={startNewGame}

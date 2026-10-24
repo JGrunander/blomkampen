@@ -4,8 +4,8 @@
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
-| CAT | 🐾 Animals | easy | A small predator often kept as a pet | Sneaks around quietly |
-| DOG | 🐾 Animals | easy | An animal that often lives close to people | Man's best friend |
+| CAT | 🐾 Animals | easy | A pet that meows | A pet that meows |
+| DOG | 🐾 Animals | easy | A pet that barks | A pet that barks |
 | HORSE | 🐾 Animals | easy | You can ride on it | Strong and fast |
 | FISH | 🐾 Animals | easy | An animal with fins that lives its whole life in water | Swims below the surface |
 | DUCK | 🐾 Animals | easy | It says quack quack | Loves the pond |
@@ -91,7 +91,7 @@
 | OLIVE | 🎨 Colors | hard | Green like olives | Muted and earthy |
 | OCHRE | 🎨 Colors | hard | A yellow-brown earth color | Warm and earthy |
 | SKYBLUE | 🎨 Colors | hard | Light blue like a clear day | Light and airy |
-| APPLE | 🍎 Food | easy | Round fruit, often red or green | Crunches when you bite |
+| APPLE | 🍎 Food | easy | A round fruit with red or green skin | A round fruit with red or green skin |
 | BANANA | 🍎 Food | easy | Yellow curved fruit | Monkeys' favorite |
 | ICECREAM | 🍎 Food | easy | Cold and sweet dessert | Melts in the heat |
 | PIZZA | 🍎 Food | easy | Round with cheese and tomato | Italian favorite |
@@ -146,8 +146,8 @@
 | KIWI | 🍎 Food | hard | Small fuzzy fruit, green inside | Tart and exotic |
 | MANGO | 🍎 Food | hard | Sweet tropical fruit, orange color | King of the tropics |
 | LEMON | 🍎 Food | hard | Sour yellow fruit for lemonade | Tart and fresh |
-| SUN | 🌿 Nature | easy | It shines in the sky | Gives us light and warmth |
-| MOON | 🌿 Nature | easy | It's visible at night | Shines when the sun sleeps |
+| SUN | 🌿 Nature | easy | The star that gives us daylight | The star that gives us daylight |
+| MOON | 🌿 Nature | easy | A natural object in space that orbits Earth | A natural object in space that orbits Earth |
 | TREE | 🌿 Nature | easy | It has leaves and branches | Tall and green |
 | RAIN | 🌿 Nature | easy | Water that falls from the sky | Makes you wet outside |
 | SNOW | 🌿 Nature | easy | White and cold in winter | Build snowmen with it |

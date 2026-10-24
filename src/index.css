@@ -351,3 +351,10 @@
   50% { box-shadow: 0 0 20px 8px rgba(34,197,94,0.7); }
 }
 
+
+/* Text grows in normal flow; navigation is never scaled or clipped. */
+.multilingual-game .text-xs { font-size: calc(.75rem * var(--practice-text-scale, 1)); }
+.multilingual-game .text-sm { font-size: calc(.875rem * var(--practice-text-scale, 1)); }
+.multilingual-game .text-base { font-size: calc(1rem * var(--practice-text-scale, 1)); }
+.multilingual-game .text-lg { font-size: calc(1.125rem * var(--practice-text-scale, 1)); }
+.multilingual-game .text-xl { font-size: calc(1.25rem * var(--practice-text-scale, 1)); }
