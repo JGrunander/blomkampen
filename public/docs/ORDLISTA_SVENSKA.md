@@ -1,484 +1,622 @@
-# 🇸🇪 Svenska ord och ledtrådar - Blomkampen
+# Blomkampen – Svenska
 
-<!-- Uppdaterad: 2026-01-27 – alla ord unika + korrigerade ledtrådar där de pekade fel. -->
+616 publicerade poster. Källa: src/content/catalog.json.
 
-
-<!-- Uppdaterad: 2026-01-27 – dubbletter ersatta (unika ord) och felaktig färgledtråd rättad. -->
-
-
-<!-- Uppdaterad: 2026-01-27 – direkta ledtrådar justerade (mindre facit, bättre precision). -->
-
-
-<!-- Uppdaterad: 2026-01-27 – helt omskrivna vaga ledtrådar (bättre och mer ord-specifika). -->
-
-
-## 🐾 Djur - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| KATT | Ett litet rovdjur som ofta hålls som husdjur | Ett vanligt husdjur som gärna håller sig nära hemmet. |
-| HUND | Ett djur som ofta lever nära människor | Ett djur som ofta följer med människor ut. |
-| HÄST | Man kan rida på den | Ett större djur som ofta hör hemma i stall. |
-| FISK | Ett djur med fenor som lever hela sitt liv i vatten | Ett djur som hör till vatten och gälar. |
-| ANKA | Den säger kvack kvack | Ett djur du ofta ser vid dammar. |
-| KO | Den säger mu och ger mjölk | Ett djur från bondgården som ger något man kan dricka. |
-| GRIS | Rosa djur som nöffar | Ett bondgårdsdjur som ofta förknippas med leriga hagar. |
-| FÅR | Ulligt djur på ängen | Ett djur som ger något mjukt att göra kläder av. |
-| HÖNA | Ett djur som förökar sig genom ägg | Ett djur du hittar i ett hönshus. |
-| TUPP | Den väcker oss på morgonen | Ett djur som hörs tidigt på dagen. |
-| GET | Ett mindre klövdjur som ofta hålls på gårdar | Ett djur som ofta klarar branta ställen. |
-| MUS | Litet djur som gillar ost | Ett litet djur som kan dyka upp där man förvarar mat. |
-| BI | Det surrar och gör honung | Ett litet djur som jobbar runt blommor. |
-| MASK | Den kryper i jorden | Ett djur du hittar under markytan. |
-| MYRA | Liten och stark insekt | Ett litet djur som ofta jobbar i grupp. |
-| LEJON | Djungelns kung | Ett stort rovdjur från varmare områden. |
-| ELEFANT | Stort djur med snabel | Ett mycket stort djur med ett ovanligt 'verktyg' på nosen. |
-| GIRAFF | Djuret med lång hals | Ett djur som når det andra inte når. |
-| ZEBRA | Häst med ränder | Ett djur som känns igen på sitt mönster. |
-| APA | Klättrar i träd och äter bananer | Ett djur som ofta klarar branta ställen. |
-| KYCKLING | Liten gul fågel som piper | Ett djur du kan känna igen på beteende eller ljud. |
-| DUVA | En fågel som ofta syns nära människor i tät miljö | En fågel du ofta ser nära människor. |
-| GÅS | Vit fågel som gagglar | Ett djur du kan känna igen på beteende eller ljud. |
-| ÅSNA | Envis och säger iaa | Ett djur du kan känna igen på beteende eller ljud. |
-| PONNY | Liten häst för barn | Ett djur du kan känna igen på beteende eller ljud. |
-| PAPEGOJA | Färgglad fågel som kan prata | En fågel som kan härma ljud. |
-| KALKON | Stor fågel vi äter på högtider | Ett djur du kan känna igen på beteende eller ljud. |
-| KANARIEFÅGEL | Liten gul fågel som sjunger | Ett djur du kan känna igen på beteende eller ljud. |
-| HAMSTER | Litet lurvigt husdjur som springer i hjul | Ett litet djur som kan dyka upp där man förvarar mat. |
-| STORK | Stor vit fågel med lång näbb | Ett djur du kan känna igen på beteende eller ljud. |
-
----
-
-## 🐾 Djur - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| BJÖRN | Lurvig sovare på vintern | Ett djur där du får tänka på miljö och kännetecken. |
-| KANIN | Hoppar med långa öron | Ett djur där du får tänka på miljö och kännetecken. |
-| UGGLA | Nattens tysta jägare | Ett djur där du får tänka på miljö och kännetecken. |
-| TIGER | Randig jägare från Asien | Ett djur där du får tänka på miljö och kännetecken. |
-| ÄLG | Majestätisk hornprydd skogsinvånare | Ett djur där du får tänka på miljö och kännetecken. |
-| RÄV | Listig och röd i pälsen | Ett djur där du får tänka på miljö och kännetecken. |
-| VARG | Ylar mot månen | Ett djur där du får tänka på miljö och kännetecken. |
-| ORM | Lång och slingrar sig | Ett djur där du får tänka på miljö och kännetecken. |
-| GRODA | Hoppar och kväker vid dammen | Ett djur där du får tänka på miljö och kännetecken. |
-| SVAN | Elegant vit simmare | Ett djur där vatten är mer regel än undantag. |
-| ÖRN | Kung av himlen | Ett rovdjur med mycket symbolik. |
-| SÄL | Simmar i kallt vatten | Ett djur där vatten är mer regel än undantag. |
-| VAL | Världens största djur | Ett djur där du får tänka på miljö och kännetecken. |
-| HAJ | Havets fruktade jägare | Ett djur där du får tänka på miljö och kännetecken. |
-| PINGVIN | Svartvit fågel som inte flyger | Ett djur där du får tänka på miljö och kännetecken. |
-| DELFIN | Smart och lekfull i havet | Ett djur vars päls blivit material. |
-| KROKODIL | Farlig reptil i floden | Ett djur där du får tänka på miljö och kännetecken. |
-| SKÖLDPADDA | Långsam med skal på ryggen | Ett djur där du får tänka på miljö och kännetecken. |
-| FLODHÄST | Stor och bor i vatten | Ett djur där du får tänka på miljö och kännetecken. |
-| NOSHÖRNING | Stort djur med horn på nosen | Ett djur där du får tänka på miljö och kännetecken. |
-| IGELKOTT | Liten och taggig | Ett djur där du får tänka på miljö och kännetecken. |
-| EKORRE | Samlar nötter i träden | Ett djur där du får tänka på miljö och kännetecken. |
-| BÄVER | Bygger dammar | Ett djur där du får tänka på miljö och kännetecken. |
-| FLAMINGO | Rosa fågel som står på ett ben | Ett djur där du får tänka på miljö och kännetecken. |
-| PANTER | Svart vildkatt i djungeln | Ett djur där du får tänka på miljö och kännetecken. |
-| LEOPARD | Vildkatt med fläckar i pälsen | Ett djur där du får tänka på miljö och kännetecken. |
-| GEPARD | Världens snabbaste djur | Ett djur där du får tänka på miljö och kännetecken. |
-| KAMEL | Djur med pucklar som lever i öknen | Ett djur där du får tänka på miljö och kännetecken. |
-| KÄNGURU | Hoppar och har unge i påse | Ett djur där du får tänka på miljö och kännetecken. |
-| KOALA | Australiskt djur som äter eukalyptus | Ett djur där du får tänka på miljö och kännetecken. |
-
----
-
-## 🎨 Färger - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| RÖD | Färgen på tomtens kläder | En färg du kan se framför dig. |
-| BLÅ | Färgen på himlen | En färg du kan se framför dig. |
-| GUL | Färgen på solen | En ljus färg som känns varm. |
-| VIT | Färgen på snö | En färg man ofta kopplar till något ljust och rent. |
-| GRÖN | Färgen på gräs | En färg du ser mycket i naturen. |
-| SVART | Färgen på natten | En färg som tar över när det blir mörkt. |
-| BRUN | Färgen på choklad | En färg du kan se framför dig. |
-| GRÅ | Färgen på moln när det regnar | En färg man ofta kopplar till något ljust och rent. |
-| ROSA | Ljus röd färg | En färg du kan se framför dig. |
-| ORANGE | Färgen på en apelsin | En färg du kan se framför dig. |
-| LILA | Färg mellan röd och blå | En färg du kan se framför dig. |
-| GULD | Glänsande som en skatt | En färg du kan se framför dig. |
-| MÖRK | Motsatsen till ljus | En färg du kan se framför dig. |
-| LJUS | En färg som förknippas med mycket ljus | En nyans som ofta känns lätt och klar. |
-| FÄRGGLAD | Många färger tillsammans | En färg du kan se framför dig. |
-
----
-
-## 🎨 Färger - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| TURKOS | En färg som ofta förknippas med stora ytor i naturen | En färg som förknippas med stora ytor i naturen. |
-| BEIGE | Ljus sandfärg | En nyans du får ringa in med associationer. |
-| SILVER | Blank som en spegel | En nyans du får ringa in med associationer. |
-| VIOLETT | Djup lila som en blomma | En nyans du får ringa in med associationer. |
-| KORALL | En färg som ofta förknippas med stora ytor i naturen | En färg som förknippas med stora ytor i naturen. |
-| MAGENTA | Stark rosa-lila färg | En färg som syns när något är viktigt. |
-| INDIGO | En färg som förknippas med frånvaro av ljus | En färg som kan sluka andra färger. |
-| ROST | En rödbrun nyans | En nyans som kan uppstå när metall förändras. |
-| BORDEAUX | En färg som förknippas med frånvaro av ljus | En färg som kan sluka andra färger. |
-| OLIVGRÖN | Grön som oliver | En nyans du får ringa in med associationer. |
-| OCKRA | En gulbrun jordfärg | En nyans som ofta kopplas till pigment och naturmaterial. |
-| HIMMELSBLÅ | En färg som ofta förknippas med stora ytor i naturen | En färg som förknippas med stora ytor i naturen. |
-
----
-
-## 🍎 Mat - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| ÄPPLE | En söt växtdel som ofta äts rå | Något du hittar bland frukt och grönt. |
-| BANAN | En söt växtdel som ofta äts rå | Något du hittar bland frukt och grönt. |
-| GLASS | Kall och söt efterrätt | Något ätbart du kan hitta i ett kök. |
-| PIZZA | Rund med ost och tomat | Något ätbart du kan hitta i ett kök. |
-| KORV | Man äter den med bröd | Något ätbart du kan hitta i ett kök. |
-| BRÖD | Bakat av mjöl | Något som ofta hör till kaffepausen. |
-| OST | Görs av mjölk, gult och gott | Något ätbart du kan hitta i ett kök. |
-| MJÖLK | Vit dryck från kon | Något du kan ha i ett glas. |
-| ÄGG | Hönan lägger dem | Något ätbart du kan hitta i ett kök. |
-| GODIS | Sött som man äter på lördagar | Något ätbart du kan hitta i ett kök. |
-| JUICE | En söt växtdel som ofta äts rå | Något du kan ha i ett glas. |
-| SOPPA | Varm mat i en skål | Något ätbart du kan hitta i ett kök. |
-| RIS | Vita små korn från Asien | Något ätbart du kan hitta i ett kök. |
-| KAKA | Ett bakverk som ofta äts till kaffe | Något som ofta hör till kaffepausen. |
-| SMÖR | Gult bredbart på bröd | Något ätbart du kan hitta i ett kök. |
-| SYLT | Söt av bär på mackan | Något du hittar bland frukt och grönt. |
-| KÖTT | Protein från djur | Något som ofta hamnar i matlagningen. |
-| PASTA | Italienska nudlar | Något ätbart du kan hitta i ett kök. |
-| PÄRON | En söt växtdel som ofta äts rå | Något du hittar bland frukt och grönt. |
-| DRUVA | En söt växtdel som ofta äts rå | Något du hittar bland frukt och grönt. |
-| CHOKLAD | Ett bakverk som ofta äts till kaffe | Något som ofta hör till kaffepausen. |
-| HONUNG | Söt mat som bin gör | Något ätbart du kan hitta i ett kök. |
-| KEX | Knaprigt och torrt bakverk | Något som ofta hör till kaffepausen. |
-| VATTEN | Vi dricker det varje dag | Något ätbart du kan hitta i ett kök. |
-| TE | Varm dryck av blad | Något du kan ha i ett glas. |
-| SKINKA | Kött som ofta serveras i tunna skivor | Något man ofta har på smörgås eller buffé. |
-| BULLE | Mjukt bakverk, ofta med kanel | Något som ofta hör till kaffepausen. |
-| YOGHURT | Tjock vit dryck av mjölk | Något du kan ha i ett glas. |
-| VALNÖT | Hårt skal, god kärna | Något ätbart du kan hitta i ett kök. |
-| MANDEL | Avlång liten nöt | Något ätbart du kan hitta i ett kök. |
-
----
-
-## 🍎 Mat - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| MOROT | Orange grönsak under jorden | Något som kan vara bas i många rätter. |
-| POTATIS | Rund rotfrukt som blir pommes | Något som ofta äts utan bestick. |
-| GURKA | Lång och grön grönsak | Något som kan vara bas i många rätter. |
-| TOMAT | Röd och rund, egentligen en frukt | Något som ofta äts utan bestick. |
-| BROCCOLI | Grön grönsak som ser ut som ett träd | Något som kan vara bas i många rätter. |
-| SALLAD | Gröna blad man äter | Något ätbart där sammanhanget hjälper. |
-| PANNKAKA | Platt och rund, äts med sylt | Något ätbart där sammanhanget hjälper. |
-| KÖTTBULLAR | Runda och bruna, klassisk svensk mat | Något ätbart där sammanhanget hjälper. |
-| SMÖRGÅS | Bröd med pålägg | Något ätbart där sammanhanget hjälper. |
-| JORDGUBBE | Röd sommarbär | Något som ofta äts utan bestick. |
-| HALLON | Litet rött bär i skogen | Något som ofta äts utan bestick. |
-| BLÅBÄR | Litet mörkblått bär | Något som ofta äts utan bestick. |
-| VATTENMELON | Stor grön frukt, röd inuti | Något som ofta äts utan bestick. |
-| ANANAS | Taggig tropisk frukt | Något som ofta äts utan bestick. |
-| AVOKADO | Grön frukt med stor kärna | Något som ofta äts utan bestick. |
-| PAPRIKA | Färgglad grönsak, kan vara röd, gul eller grön | Något som kan vara bas i många rätter. |
-| CHAMPINJON | Svamp man äter | Något som kan vara bas i många rätter. |
-| LINGON | Små röda bär till köttbullar | Något som ofta äts utan bestick. |
-| KÖRSBÄR | Liten röd frukt med stjälk | Något som ofta äts utan bestick. |
-| PERSIKA | Saftig frukt med luddig yta | Något som ofta äts utan bestick. |
-| APRIKOS | Liten orange frukt lik persika | Något som ofta äts utan bestick. |
-| MELON | Stor saftig frukt, gul utanpå | Något som ofta äts utan bestick. |
-| KIWI | Liten luddig frukt, grön inuti | Något som ofta äts utan bestick. |
-| MANGO | Söt tropisk frukt, orange färg | Något som ofta äts utan bestick. |
-| CITRON | Sur gul frukt till lemonad | Något som ofta äts utan bestick. |
-
----
-
-## 🌿 Natur - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| SOL | Den lyser på himlen | Något du kan stöta på ute. |
-| MÅNE | Den syns på natten | Något du kan stöta på ute. |
-| TRÄD | Det har löv och grenar | Något du kan stöta på ute. |
-| REGN | Vatten som faller från himlen | Något som har med vatten ute att göra. |
-| SNÖ | Vitt och kallt på vintern | Något du kan stöta på ute. |
-| VIND | Den blåser och svalkar | Något du kan stöta på ute. |
-| MOLN | Vita puffar på himlen | Något du kan stöta på ute. |
-| GRÄS | Grönt på marken | Något du kan stöta på ute. |
-| SAND | Finns på stranden | Något du kan stöta på ute. |
-| STEN | Hård och rund på marken | Något du kan stöta på ute. |
-| LÖV | Gröna på sommaren, faller på hösten | Något du kan stöta på ute. |
-| IS | Fruset vatten | Något som har med vatten ute att göra. |
-| HAV | Stort salt vatten | Något som har med vatten ute att göra. |
-| BERG | Högt och stort av sten | Något du kan stöta på ute. |
-| SKOG | Många träd tillsammans | Något du hittar bland träd. |
-| BLOMMA | Doftar fint och växer i trädgården | Något du hittar bland träd. |
-| JORD | Vi går på den, växter växer i den | Något du kan stöta på ute. |
-| HIMMEL | Blå ovanför oss där fåglar flyger | Något du kan stöta på ute. |
-| STRAND | Sand vid havet där vi badar | Något du kan stöta på ute. |
-| FLOD | Vatten som rinner genom naturen | Något som har med vatten ute att göra. |
-
----
-
-## 🌿 Natur - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| SJÖ | Stilla vatten omgiven av land | Något där rörelse eller djup spelar roll. |
-| ÄLV | Rinnande vatten genom landskapet | Något där rörelse eller djup spelar roll. |
-| ÄNG | Öppen mark med gräs och blommor | Något naturligt som kräver lite plats i tanken. |
-| DIMMA | Grått moln nära marken | Något naturligt som kräver lite plats i tanken. |
-| ÅSKA | Högt ljud vid storm | Något naturligt som kräver lite plats i tanken. |
-| BLIXT | Ljus från himlen vid storm | Något naturligt som kräver lite plats i tanken. |
-| REGNBÅGE | Färgglad båge efter regn | Något naturligt som kräver lite plats i tanken. |
-| STJÄRNA | Lyser på nattens himmel | Något som finns över oss, inte runt oss. |
-| VULKAN | En stor upphöjning i landskapet | En plats där marken gör något speciellt. |
-| ÖKEN | Torrt landskap med sand | Något naturligt som kräver lite plats i tanken. |
-| VATTENFALL | Vatten som faller från höjd | Något där rörelse eller djup spelar roll. |
-| GLACIÄR | Stort isblock i naturen | Något naturligt som kräver lite plats i tanken. |
-| KORALLREV | Färgglatt under havet | Något naturligt som kräver lite plats i tanken. |
-| DJUNGEL | Tät skog i tropikerna | Något som ofta nämns när man pratar om vildmark. |
-| KLIPPA | Brant stenvägg | Något naturligt som kräver lite plats i tanken. |
-| GROTTA | En stor upphöjning i landskapet | En plats där marken gör något speciellt. |
-| BÄCK | Liten rinnande vattendrag | Något där rörelse eller djup spelar roll. |
-| Ö | Land omgivet av vatten | Något där rörelse eller djup spelar roll. |
-| DAL | En stor upphöjning i landskapet | En plats där marken gör något speciellt. |
-| KÄLLA | Där vatten kommer upp ur marken | Något där rörelse eller djup spelar roll. |
-
----
-
-## 🎯 Saker - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| BOLL | Rund sak man kan kasta | Ett föremål du kan ha i vardagen. |
-| BOK | Den kan man läsa | Ett föremål du kan ha i vardagen. |
-| STOL | Man sitter på den | Ett föremål du kan ha i vardagen. |
-| SÄNG | Man sover i den | Ett föremål du kan ha i vardagen. |
-| BORD | Man äter vid det | Ett föremål du kan ha i vardagen. |
-| DÖRR | Man öppnar den för att gå in | Ett föremål du kan ha i vardagen. |
-| LAMPA | Den lyser upp rummet | Ett föremål du kan ha i vardagen. |
-| KLOCKA | Den visar vad tiden är | Ett föremål du kan ha i vardagen. |
-| SPEGEL | Man ser sig själv i den | Ett föremål du kan ha i vardagen. |
-| DOCKA | Leksak som ser ut som en människa | Ett föremål du kan ha i vardagen. |
-| BIL | Fordon med fyra hjul | Något som hjälper dig att ta dig någonstans. |
-| CYKEL | Fordon med två hjul man trampar | Något som hjälper dig att ta dig någonstans. |
-| BÅTEN | Den flyter på vattnet | Ett föremål du kan ha i vardagen. |
-| TÅGET | Åker på räls | Ett föremål du kan ha i vardagen. |
-| LEGO | Byggklossar i plast | Ett föremål du kan ha i vardagen. |
-| NALLE | Mjuk leksaksbjörn | Ett föremål du kan ha i vardagen. |
-| PUSSEL | Bitar som passar ihop | Ett föremål du kan ha i vardagen. |
-| BUSS | Stort fordon för många | Ett föremål du kan ha i vardagen. |
-| LASTBIL | Stor bil som fraktar saker | Något som hjälper dig att ta dig någonstans. |
-| SPARKCYKEL | Man sparkar sig fram på den | Ett föremål du kan ha i vardagen. |
-| PENNA | Man skriver med den | Ett föremål du kan ha i vardagen. |
-| SUDD | Raderar det man skrivit med penna | Något du använder när du vill få ner något. |
-| VÄSKA | Man bär saker i den | Ett föremål du kan ha i vardagen. |
-| GLAS | Man dricker vatten ur det | Ett föremål du kan ha i vardagen. |
-| TALLRIK | Man äter mat från den | Ett föremål du kan ha i vardagen. |
-
----
-
-## 🎯 Saker - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| FLYGPLAN | Flyger högt i luften | Något som byter plats på människor eller saker. |
-| HELIKOPTER | Flyger med snurrande blad | Något som byter plats på människor eller saker. |
-| TELEFON | Man ringer med den | Ett föremål där funktionen är ledtråden. |
-| DATOR | Skärm man kan skriva på | Något som lämnar spår på rätt yta. |
-| KAMERA | Tar foton | Ett föremål där funktionen är ledtråden. |
-| PARAPLY | Skyddar mot regn | Ett föremål där funktionen är ledtråden. |
-| RYGGSÄCK | Väska man bär på ryggen | Ett föremål där funktionen är ledtråden. |
-| KIKARE | Gör saker långt borta större | Ett föremål där funktionen är ledtråden. |
-| KOMPASS | Visar väderstreck | Ett föremål där funktionen är ledtråden. |
-| FICKLAMPA | Lyser i mörkret | Ett föremål där funktionen är ledtråden. |
-| KUDDE | Mjuk att lägga huvudet på | Ett föremål där funktionen är ledtråden. |
-| FILT | Håller dig varm | Ett föremål där funktionen är ledtråden. |
-| SKATEBOARD | Bräda med hjul | Något som byter plats på människor eller saker. |
-| TRUMPET | Blåsinstrument av metall | Något som låter rätt först när du kan det. |
-| TRUMMA | Man slår på den för musik | Något som låter rätt först när du kan det. |
-| GITARR | Musikinstrument med strängar | Något som låter rätt först när du kan det. |
-| FIOL | Musikinstrument som spelas med stråke | Något som låter rätt först när du kan det. |
-| PIANO | Stort musikinstrument med svarta och vita tangenter | Något som låter rätt först när du kan det. |
-| FLÖJT | Blåsinstrument av trä | Något som låter rätt först när du kan det. |
-| MIKROSKOP | Gör små saker stora att se | Ett föremål där funktionen är ledtråden. |
-
----
-
-## 👋 Kroppen - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| HAND | Den har fem fingrar | En kroppsdel som alla har. |
-| FOT | Man går med den | En kroppsdel som alla har. |
-| MUN | Man äter med den | En kroppsdel som alla har. |
-| ÖGA | Man ser med dem | En kroppsdel som alla har. |
-| ÖRA | Man hör med dem | En kroppsdel som alla har. |
-| NÄSA | Man luktar med den | En kroppsdel som alla har. |
-| HÅR | Växer på huvudet | En kroppsdel som alla har. |
-| ARM | Mellan axel och hand | En kroppsdel som alla har. |
-| BEN | Man står på dem | En kroppsdel som alla har. |
-| MAGE | Där maten hamnar | En kroppsdel som alla har. |
-| HJÄRTA | Det slår i bröstet | En kroppsdel som alla har. |
-| TAND | Man tuggar med dem | En kroppsdel som alla har. |
-| TUNGA | Smakar på maten | En kroppsdel som alla har. |
-| FINGER | Fem på varje hand | En kroppsdel som alla har. |
-| TÅ | Små på foten | En kroppsdel som alla har. |
-| HUVUD | Högst upp på kroppen, hjärnan finns där | Något som styr mycket av dig. |
-| KNÄ | Böjer benet där | En kroppsdel som alla har. |
-| ARMBÅGE | Böjer armen där | En kroppsdel som alla har. |
-| HALS | Förbinder huvud och kropp | En kroppsdel som alla har. |
-| AXEL | Mellan hals och arm | En kroppsdel som alla har. |
-
----
-
-## 👋 Kroppen - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| TUMME | Den korta fingret | En kroppsdel du får placera rätt. |
-| PANNA | Del av ansiktet ovanför ögonbrynen | En kroppsdel du får placera rätt. |
-| ÖGONBRYN | Hår ovanför ögonen | En kroppsdel du får placera rätt. |
-| ÖGONFRANS | Små hår på ögonlocket | En kroppsdel du får placera rätt. |
-| HANDLED | Del av armen ovanför handen | En kroppsdel du får placera rätt. |
-| HÄL | Bakre delen av foten | En kroppsdel du får placera rätt. |
-| VRIST | Förbinder fot och ben | En kroppsdel du får placera rätt. |
-| REVBEN | Ben som skyddar hjärta och lungor | Något som du använder utan att tänka på det. |
-| RYGGRAD | Ben längs ryggen | En kroppsdel du får placera rätt. |
-| HJÄRNA | Organ i huvudet som vi tänker med | Något som inte syns men bestämmer. |
-| LUNGA | Organ vi andas med | Något som du använder utan att tänka på det. |
-| LEVER | Organ som renar blodet | En kroppsdel du får placera rätt. |
-| NJURE | Organ format som en böna | En kroppsdel du får placera rätt. |
-| MUSKEL | Ger styrka till kroppen | En kroppsdel du får placera rätt. |
-| SKELETT | Alla ben i kroppen | En kroppsdel du får placera rätt. |
-
----
-
-## 🏫 Skola - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| SKOLA | Plats där vi lär oss och har kompisar | Något du kan hitta i skolan. |
-| LÄRARE | Person som lär oss i skolan | Något du kan hitta i skolan. |
-| BÄNK | Vi sitter vid den i klassrummet | Något som hör till skolvardagen. |
-| TAVLA | Läraren skriver på den med krita | Något som hör till skolvardagen. |
-| KRITA | Vit pinne att skriva på tavlan med | Något du kan hitta i skolan. |
-| HÄFTE | Vi skriver läxor i det | Något du kan hitta i skolan. |
-| PENNSKRIN | Vi förvarar pennor och sudd i det | Något du kan hitta i skolan. |
-| LINJAL | Vi använder den för att rita raka linjer | Något du kan hitta i skolan. |
-| FÄRGER | Vi ritar färgglada bilder med dem | Något du kan hitta i skolan. |
-| TAL | Vi löser dem på matematiklektionen | Något du kan hitta i skolan. |
-| BETYG | Vi får det för bra arbete | Något du kan hitta i skolan. |
-| RAST | Paus mellan lektionerna | Något du kan hitta i skolan. |
-| MELLIS | Vi äter det på rasten | Något du kan hitta i skolan. |
-| KOMPIS | Vän från skolan | Något du kan hitta i skolan. |
-| LEKTION | 45 minuter lärande i skolan | Något du kan hitta i skolan. |
-| SIFFRA | 1, 2, 3... vi lär oss dem i matte | Något du ofta stöter på på mattelektioner. |
-| BOKSTAV | A, B, C... vi lär oss dem i skolan | Något du kan hitta i skolan. |
-| SÅNG | Vi sjunger den på musiklektionen | Något du kan hitta i skolan. |
-| TECKNING | Vi gör den på bildlektionen | Något du kan hitta i skolan. |
-| IDROTT | Fysisk träning på idrottslektionen | Något du kan hitta i skolan. |
-
----
-
-## 🏫 Skola - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| LÄXA | Uppgift vi gör hemma för skolan | Något som hör till lektioner eller planering. |
-| SCHEMA | Visar vilka lektioner vi har vilken dag | Något som hör till lektioner eller planering. |
-| KLASSBOK | Läraren skriver betyg i den | Något som styr hur en lektion blir. |
-| LÄROBOK | Bok vi lär oss lektioner från | Något som hör till lektioner eller planering. |
-| ORDBOK | Bok för att hitta betydelse av ord | Något som hör till lektioner eller planering. |
-| ATLAS | Bok med geografiska kartor | Något som hör till lektioner eller planering. |
-| KAPITEL | Del av boken vi lär oss | Något som hör till lektioner eller planering. |
-| PROV | Test vi skriver i skolan | Något som gör att man blir nervös. |
-| DIKTAT | Läraren läser, vi skriver | Något som styr hur en lektion blir. |
-| LÄXFÖRHÖR | Kort test på en lektion | Något som gör att man blir nervös. |
-| UTFLYKT | Skolresa | Något som hör till lektioner eller planering. |
-| FRITIDS | Aktivitet efter lektionerna | Något som hör till lektioner eller planering. |
-| PASSARE | Vi använder den för att rita cirklar | Något som blir tydligare med linjal och papper. |
-| GRADSKIVA | Mäter vinklar | Något som blir tydligare med linjal och papper. |
-| MINIRÄKNARE | Maskin som räknar åt oss | Något som blir tydligare med linjal och papper. |
-
----
-
-## 👨‍👩‍👧‍👦 Familj - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| MAMMA | Kvinna som födde oss | En person som ofta finns allra närmast. |
-| PAPPA | Man som är vår förälder | En person som ofta finns allra närmast. |
-| MORMOR | Mammas mamma | En släkting du kan ha nära. |
-| MORFAR | Mammas pappa | En släkting du kan ha nära. |
-| FARMOR | Pappas mamma | En släkting du kan ha nära. |
-| FARFAR | Pappas pappa | En släkting du kan ha nära. |
-| BROR | Pojke med samma föräldrar som oss | En släkting du kan ha nära. |
-| SYSTER | Flicka med samma föräldrar som oss | En släkting du kan ha nära. |
-| BEBIS | Mycket litet barn | En släkting du kan ha nära. |
-| MORBROR | Mammas bror | Någon du kan dela uppväxt med. |
-| MOSTER | Mammas syster | Någon du kan dela uppväxt med. |
-| FARBROR | Pappas bror | Någon du kan dela uppväxt med. |
-| FASTER | Pappas syster | Någon du kan dela uppväxt med. |
-| KUSIN | Barn till moster eller farbror | Någon du kan dela uppväxt med. |
-| FÖRÄLDER | Mamma eller pappa | En släkting du kan ha nära. |
-
----
-
-## 👨‍👩‍👧‍👦 Familj - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| SLÄKTING | Medlem i den större familjen | En släkting i ett särskilt släktled. |
-| BRORSON | Brors son | En relation som kan vara både rival och vän. |
-| BRORSDOTTER | Brors dotter | En relation som kan vara både rival och vän. |
-| SYSTERSON | Systers son | En relation som kan vara både rival och vän. |
-| SYSTERDOTTER | Systers dotter | En relation som kan vara både rival och vän. |
-| GAMMELMORMOR | Mormors mamma | En släkting i ett särskilt släktled. |
-| GAMMELMORFAR | Morfars pappa | En släkting i ett särskilt släktled. |
-| TVILLINGAR | Syskon födda samma dag | En relation som kan vara både rival och vän. |
-| STYVSON | Makes son från tidigare äktenskap | En släkting i ett särskilt släktled. |
-| STYVPAPPA | Mammas nya man | En relation som formar mycket tidigt. |
-
----
-
-## 🎉 Högtider - EASY
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| FÖDELSEDAG | Dag när vi firar våra år | Något som hör till en tradition. |
-| PRESENT | Vi får den på födelsedagen | Något som hör till en tradition. |
-| BALLONG | Färgglad och flygande dekoration på fest | Något som hör till en tradition. |
-| TÅRTLJUS | Små ljus som sticks ner i tårtan och tänds | Något som hör till firande och önskningar. |
-| TÅRTA | Stor söt kaka för firande | Något som hör till en tradition. |
-| JUL | Högtid i december, tomten kommer | Något som hör till decemberfirande. |
-| PÅSK | Högtid när vi färgar ägg | Något som ofta dyker upp på våren. |
-| JULGRAN | Vi pyntar den till jul | Något som hör till decemberfirande. |
-| GLITTER | Det kan glittra i granen som dekoration | Något som hör till decemberfirande. |
-| JULKULA | Färgglad dekoration på granen | Något som hör till decemberfirande. |
-| JULBELYSNING | Lyser på granen | Något som hör till decemberfirande. |
-| HÄXA | En figur som ofta hör till Halloween | Något som hör till höstfirande och utklädnad. |
-| KOSTYM | Vi klär ut oss för maskerad | Något som hör till en tradition. |
-| GLÄDJE | Glad känsla på fest | Något som hör till en tradition. |
-| KALAS | Fest med vänner | Något som hör till en tradition. |
-
----
-
-## 🎉 Högtider - HARD
-
-| Word | Hint | Vag ledtråd |
-|------|------|------------|
-| FYRVERKERI | Färgglada eldar på himlen för nyår | Något som ofta sker vid en viss tidpunkt. |
-| JULBORD | Stort matbord på julen | Något som blir vanligt när det är mörkt ute. |
-| JULSKINKA | Kött vi äter på julen | Något som blir vanligt när det är mörkt ute. |
-| LUCIA | Ljusfest i december | Något som får betydelse vid rätt datum. |
-| MIDSOMMAR | Svensk sommarfest med stång | Något som får betydelse vid rätt datum. |
-| KARNEVAL | Fest med masker och parad | Något som får betydelse vid rätt datum. |
-| NYÅRSFIRANDE | Fest vid midnatt på nyår | Något som ofta sker vid en viss tidpunkt. |
-| PÅSKÄGG | Vi målar och gömmer dem | Något som får betydelse vid rätt datum. |
-| JULTOMTE | Röd gubbe som ger presenter | Något som får betydelse vid rätt datum. |
-| ADVENTSLJUSSTAKE | Fyra ljus vi tänder före jul | Något som blir vanligt när det är mörkt ute. |
+| Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
+|---|---|---|---|---|
+| KATT | 🐾 Djur | easy | Ett litet rovdjur som ofta hålls som husdjur | Smyger runt tyst |
+| HUND | 🐾 Djur | easy | Ett djur som ofta lever nära människor | Människans bästa vän |
+| HÄST | 🐾 Djur | easy | Man kan rida på den | Stark och snabb |
+| FISK | 🐾 Djur | easy | Ett djur med fenor som lever hela sitt liv i vatten | Simmar under ytan |
+| ANKA | 🐾 Djur | easy | Den säger kvack kvack | Trivs vid dammen |
+| KO | 🐾 Djur | easy | Den säger mu och ger mjölk | Stor och lugn på ängen |
+| GRIS | 🐾 Djur | easy | Rosa djur som nöffar | Rullar gärna i lera |
+| FÅR | 🐾 Djur | easy | Ulligt djur på ängen | Ger oss mjuk fiber |
+| HÖNA | 🐾 Djur | easy | Ett djur som förökar sig genom ägg | Pickar i marken |
+| TUPP | 🐾 Djur | easy | Den väcker oss på morgonen | Högljudd vid gryningen |
+| GET | 🐾 Djur | easy | Ett mindre klövdjur som ofta hålls på gårdar | Klättrar gärna |
+| MUS | 🐾 Djur | easy | Litet djur som gillar ost | Liten och snabb |
+| BI | 🐾 Djur | easy | Det surrar och gör honung | Flyger från blomma till blomma |
+| MASK | 🐾 Djur | easy | Den kryper i jorden | Gillar fuktig jord |
+| MYRA | 🐾 Djur | easy | Liten och stark insekt | Lever i stora grupper |
+| LEJON | 🐾 Djur | easy | Djungelns kung | Har en stor man |
+| ELEFANT | 🐾 Djur | easy | Stort djur med snabel | Har bra minne |
+| GIRAFF | 🐾 Djur | easy | Djuret med lång hals | Når högt upp |
+| ZEBRA | 🐾 Djur | easy | Häst med ränder | Svartvit som en tidning |
+| APA | 🐾 Djur | easy | Klättrar i träd och äter bananer | Lik oss människor |
+| KYCKLING | 🐾 Djur | easy | Liten gul fågel som piper | Liten och fluffig |
+| DUVA | 🐾 Djur | easy | En fågel som ofta syns nära människor i tät miljö | Kurrar lugnt |
+| GÅS | 🐾 Djur | easy | Vit fågel som gagglar | Kan vara vaksam |
+| ÅSNA | 🐾 Djur | easy | Envis och säger iaa | Uthållig arbetare |
+| PONNY | 🐾 Djur | easy | Liten häst för barn | Lagom stor för nybörjare |
+| PAPEGOJA | 🐾 Djur | easy | Färgglad fågel som kan prata | Härmar ljud |
+| KALKON | 🐾 Djur | easy | Stor fågel vi äter på högtider | Populär på festen |
+| KANARIEFÅGEL | 🐾 Djur | easy | Liten gul fågel som sjunger | Fyller rummet med sång |
+| HAMSTER | 🐾 Djur | easy | Litet lurvigt husdjur som springer i hjul | Samlar mat i kinderna |
+| STORK | 🐾 Djur | easy | Stor vit fågel med lång näbb | Bygger bo på taket |
+| BJÖRN | 🐾 Djur | hard | Lurvig sovare på vintern | Stark och klättrar |
+| KANIN | 🐾 Djur | hard | Hoppar med långa öron | Snabb på fältet |
+| UGGLA | 🐾 Djur | hard | Nattens tysta jägare | Vaken när du sover |
+| TIGER | 🐾 Djur | hard | Randig jägare från Asien | Kraftfull och tyst |
+| ÄLG | 🐾 Djur | hard | Majestätisk hornprydd skogsinvånare | Sveriges största |
+| RÄV | 🐾 Djur | hard | Listig och röd i pälsen | Smart och försiktig |
+| VARG | 🐾 Djur | hard | Ylar mot månen | Jagar i flock |
+| ORM | 🐾 Djur | hard | Lång och slingrar sig | Har ingen fot |
+| GRODA | 🐾 Djur | hard | Hoppar och kväker vid dammen | Trivs i det våta |
+| SVAN | 🐾 Djur | hard | Elegant vit simmare | Graciös på vattnet |
+| ÖRN | 🐾 Djur | hard | Kung av himlen | Skarpa ögon |
+| SÄL | 🐾 Djur | hard | Simmar i kallt vatten | Trivs på klippor |
+| VAL | 🐾 Djur | hard | Världens största djur | Sjunger under ytan |
+| HAJ | 🐾 Djur | hard | Havets fruktade jägare | Snabb under ytan |
+| PINGVIN | 🐾 Djur | hard | Svartvit fågel som inte flyger | Gillar kyla och is |
+| DELFIN | 🐾 Djur | hard | Smart och lekfull i havet | Hoppar över vågorna |
+| KROKODIL | 🐾 Djur | hard | Farlig reptil i floden | Väntar tålmodigt |
+| SKÖLDPADDA | 🐾 Djur | hard | Långsam med skal på ryggen | Bär sitt hus |
+| FLODHÄST | 🐾 Djur | hard | Stor och bor i vatten | Gäspar brett |
+| NOSHÖRNING | 🐾 Djur | hard | Stort djur med horn på nosen | Tjock hud |
+| IGELKOTT | 🐾 Djur | hard | Liten och taggig | Rullar ihop sig |
+| EKORRE | 🐾 Djur | hard | Samlar nötter i träden | Snabb uppåt |
+| BÄVER | 🐾 Djur | hard | Bygger dammar | Arbetar med trä |
+| FLAMINGO | 🐾 Djur | hard | Rosa fågel som står på ett ben | Balanserad och rosa |
+| PANTER | 🐾 Djur | hard | Svart vildkatt i djungeln | Mörk och smidig |
+| LEOPARD | 🐾 Djur | hard | Vildkatt med fläckar i pälsen | Prickig jägare |
+| GEPARD | 🐾 Djur | hard | Världens snabbaste djur | Springer som vinden |
+| KAMEL | 🐾 Djur | hard | Djur med pucklar som lever i öknen | Tål törst länge |
+| KÄNGURU | 🐾 Djur | hard | Hoppar och har unge i påse | Australiens symbol |
+| KOALA | 🐾 Djur | hard | Australiskt djur som äter eukalyptus | Sover mest |
+| RÖD | 🎨 Färger | easy | Färgen på tomtens kläder | Varm och stark |
+| BLÅ | 🎨 Färger | easy | Färgen på himlen | Som havet en solig dag |
+| GUL | 🎨 Färger | easy | Färgen på solen | Glad och ljus |
+| VIT | 🎨 Färger | easy | Färgen på snö | Ren som papper |
+| GRÖN | 🎨 Färger | easy | Färgen på gräs | Naturens vanligaste |
+| SVART | 🎨 Färger | easy | Färgen på natten | Motsatsen till vit |
+| BRUN | 🎨 Färger | easy | Färgen på choklad | Som trädstammar |
+| GRÅ | 🎨 Färger | easy | Färgen på moln när det regnar | Mellan svart och vit |
+| ROSA | 🎨 Färger | easy | Ljus röd färg | Som körsbärsblom |
+| ORANGE | 🎨 Färger | easy | Färgen på en apelsin | Mellan rött och gult |
+| LILA | 🎨 Färger | easy | Färg mellan röd och blå | Kunglig färg |
+| GULD | 🎨 Färger | easy | Glänsande som en skatt | Värdefullt och skinande |
+| MÖRK | 🎨 Färger | easy | Motsatsen till ljus | Lite ljus |
+| LJUS | 🎨 Färger | easy | En färg som förknippas med mycket ljus | Inte mörk |
+| FÄRGGLAD | 🎨 Färger | easy | Många färger tillsammans | Som en regnbåge |
+| TURKOS | 🎨 Färger | hard | Blågrön färg som tropiskt hav | Mellan blått och grönt |
+| BEIGE | 🎨 Färger | hard | Ljus sandfärg | Nästan vit, lite gul |
+| SILVER | 🎨 Färger | hard | Blank som en spegel | Metallisk och kall |
+| VIOLETT | 🎨 Färger | hard | Djup lila som en blomma | Mörk och kunglig |
+| KORALL | 🎨 Färger | hard | Rosaröd färg från havet | Varm rosa-orange |
+| MAGENTA | 🎨 Färger | hard | Stark rosa-lila färg | Intensiv och lysande |
+| INDIGO | 🎨 Färger | hard | Mörk blålila färg | Som midnattsblå |
+| ROST | 🎨 Färger | hard | En rödbrun nyans | Som gammalt järn |
+| BORDEAUX | 🎨 Färger | hard | Mörk vinröd färg | Djup och elegant |
+| OLIVGRÖN | 🎨 Färger | hard | Grön som oliver | Dämpad och jordig |
+| OCKRA | 🎨 Färger | hard | En gulbrun jordfärg | Varm och jordnära |
+| HIMMELSBLÅ | 🎨 Färger | hard | Ljusblå som en klar dag | Lätt och luftig |
+| ÄPPLE | 🍎 Mat | easy | Rund frukt, ofta röd eller grön | Knäpper när du biter |
+| BANAN | 🍎 Mat | easy | Gul böjd frukt | Apors favorit |
+| GLASS | 🍎 Mat | easy | Kall och söt efterrätt | Smälter i värmen |
+| PIZZA | 🍎 Mat | easy | Rund med ost och tomat | Italiensk favoriträtt |
+| KORV | 🍎 Mat | easy | Man äter den med bröd | Lång och grillad |
+| BRÖD | 🍎 Mat | easy | Bakat av mjöl | Doftar gott från ugnen |
+| OST | 🍎 Mat | easy | Görs av mjölk, gult och gott | Finns i många sorter |
+| MJÖLK | 🍎 Mat | easy | Vit dryck från kon | Bra till frukost |
+| ÄGG | 🍎 Mat | easy | Hönan lägger dem | Ovala med skal |
+| GODIS | 🍎 Mat | easy | Sött som man äter på lördagar | Lördagsmys |
+| JUICE | 🍎 Mat | easy | Pressad dryck av frukt | Flytande frukt |
+| SOPPA | 🍎 Mat | easy | Varm mat i en skål | Äts med sked |
+| RIS | 🍎 Mat | easy | Vita små korn från Asien | Vanligt i hela världen |
+| KAKA | 🍎 Mat | easy | Söt bakverk till kaffe | Festlig på tallriken |
+| SMÖR | 🍎 Mat | easy | Gult bredbart på bröd | Gjort av grädde |
+| SYLT | 🍎 Mat | easy | Söt av bär på mackan | Klibbig och god |
+| KÖTT | 🍎 Mat | easy | Protein från djur | Steks eller grillas |
+| PASTA | 🍎 Mat | easy | Italienska nudlar | Kokas i vatten |
+| PÄRON | 🍎 Mat | easy | Grön eller gul frukt med smal topp | Söt och saftig |
+| DRUVA | 🍎 Mat | easy | Små runda frukter i klasar | Växer på vinrankor |
+| CHOKLAD | 🍎 Mat | easy | Brun sötsak av kakao | Smälter i munnen |
+| HONUNG | 🍎 Mat | easy | Söt mat som bin gör | Gyllene och klibbig |
+| KEX | 🍎 Mat | easy | Knaprigt och torrt bakverk | Smakar gott med ost |
+| VATTEN | 🍎 Mat | easy | Vi dricker det varje dag | Livets grund |
+| TE | 🍎 Mat | easy | Varm dryck av blad | Lugnar och värmer |
+| SKINKA | 🍎 Mat | easy | Kött som ofta serveras i tunna skivor | Rosa på mackan |
+| BULLE | 🍎 Mat | easy | Mjukt bakverk, ofta med kanel | Svensk klassiker |
+| YOGHURT | 🍎 Mat | easy | Tjock vit dryck av mjölk | Syrlig och krämig |
+| VALNÖT | 🍎 Mat | easy | Hårt skal, god kärna | Ser ut som en hjärna |
+| MANDEL | 🍎 Mat | easy | Avlång liten nöt | Finns i julgranen |
+| MOROT | 🍎 Mat | hard | Orange grönsak under jorden | Kaninens favorit |
+| POTATIS | 🍎 Mat | hard | Rund rotfrukt som blir pommes | Kokas, steks eller gratängs |
+| GURKA | 🍎 Mat | hard | Lång och grön grönsak | Fräsch i salladen |
+| TOMAT | 🍎 Mat | hard | Röd och rund, egentligen en frukt | Grund till ketchup |
+| BROCCOLI | 🍎 Mat | hard | Grön grönsak som ser ut som ett träd | Mini-träd på tallriken |
+| SALLAD | 🍎 Mat | hard | Gröna blad man äter | Fräsch och lätt |
+| PANNKAKA | 🍎 Mat | hard | Platt och rund, äts med sylt | Steks i stekpanna |
+| KÖTTBULLAR | 🍎 Mat | hard | Runda och bruna, klassisk svensk mat | Serveras med lingon |
+| SMÖRGÅS | 🍎 Mat | hard | Bröd med pålägg | Snabb frukost |
+| JORDGUBBE | 🍎 Mat | hard | Röd sommarbär | Midsommarens smak |
+| HALLON | 🍎 Mat | hard | Litet rött bär i skogen | Mjukt och sött |
+| BLÅBÄR | 🍎 Mat | hard | Litet mörkblått bär | Färgar läpparna |
+| VATTENMELON | 🍎 Mat | hard | Stor grön frukt, röd inuti | Sommarhit på stranden |
+| ANANAS | 🍎 Mat | hard | Taggig tropisk frukt | Söt och exotisk |
+| AVOKADO | 🍎 Mat | hard | Grön frukt med stor kärna | Krämig inuti |
+| PAPRIKA | 🍎 Mat | hard | Färgglad grönsak, kan vara röd, gul eller grön | Knaprigt och mild |
+| CHAMPINJON | 🍎 Mat | hard | Svamp man äter | Växer i mörker |
+| LINGON | 🍎 Mat | hard | Små röda bär till köttbullar | Syrlig och rund |
+| KÖRSBÄR | 🍎 Mat | hard | Liten röd frukt med stjälk | Pricken på tårtan |
+| PERSIKA | 🍎 Mat | hard | Saftig frukt med luddig yta | Mjuk och söt |
+| APRIKOS | 🍎 Mat | hard | Liten orange frukt lik persika | Solens färg |
+| MELON | 🍎 Mat | hard | Stor saftig frukt, gul utanpå | Söt och vattenrik |
+| KIWI | 🍎 Mat | hard | Liten luddig frukt, grön inuti | Syrlig och exotisk |
+| MANGO | 🍎 Mat | hard | Söt tropisk frukt, orange färg | Tropikens kung |
+| CITRON | 🍎 Mat | hard | Sur gul frukt till lemonad | Syrlig och fräsch |
+| SOL | 🌿 Natur | easy | Den lyser på himlen | Ger oss ljus och värme |
+| MÅNE | 🌿 Natur | easy | Den syns på natten | Lyser när solen sover |
+| TRÄD | 🌿 Natur | easy | Det har löv och grenar | Högt och grönt |
+| REGN | 🌿 Natur | easy | Vatten som faller från himlen | Gör dig våt ute |
+| SNÖ | 🌿 Natur | easy | Vitt och kallt på vintern | Man bygger gubbar av det |
+| VIND | 🌿 Natur | easy | Den blåser och svalkar | Osynlig kraft |
+| MOLN | 🌿 Natur | easy | Vita puffar på himlen | Som bomull i luften |
+| GRÄS | 🌿 Natur | easy | Grönt på marken | Man klipper det |
+| SAND | 🌿 Natur | easy | Finns på stranden | Man bygger slott av det |
+| STEN | 🌿 Natur | easy | Hård och rund på marken | Kan kastas i vattnet |
+| LÖV | 🌿 Natur | easy | Gröna på sommaren, faller på hösten | Prasslar under fötterna |
+| IS | 🌿 Natur | easy | Fruset vatten | Kallt och halt |
+| HAV | 🌿 Natur | easy | Stort salt vatten | Vågor rullar in |
+| BERG | 🌿 Natur | easy | Högt och stort av sten | Man kan klättra uppför |
+| SKOG | 🌿 Natur | easy | Många träd tillsammans | Där djuren bor |
+| BLOMMA | 🌿 Natur | easy | Doftar fint och växer i trädgården | Bin gillar den |
+| JORD | 🌿 Natur | easy | Vi går på den, växter växer i den | Brun och mjuk |
+| HIMMEL | 🌿 Natur | easy | Blå ovanför oss där fåglar flyger | Se upp! |
+| STRAND | 🌿 Natur | easy | Sand vid havet där vi badar | Sommarens plats |
+| FLOD | 🌿 Natur | easy | Vatten som rinner genom naturen | Lång och ringlande |
+| SJÖ | 🌿 Natur | hard | Stilla vatten omgiven av land | Speglar himlen |
+| ÄLV | 🌿 Natur | hard | Rinnande vatten genom landskapet | Bred och mäktig |
+| ÄNG | 🌿 Natur | hard | Öppen mark med gräs och blommor | Fjärilar trivs här |
+| DIMMA | 🌿 Natur | hard | Grått moln nära marken | Svårt att se |
+| ÅSKA | 🌿 Natur | hard | Högt ljud vid storm | Mullrar och dånar |
+| BLIXT | 🌿 Natur | hard | Ljus från himlen vid storm | Snabb och ljus |
+| REGNBÅGE | 🌿 Natur | hard | Färgglad båge efter regn | Alla färger i en |
+| STJÄRNA | 🌿 Natur | hard | Lyser på nattens himmel | Glittrar i mörkret |
+| VULKAN | 🌿 Natur | hard | Berg som kan spotta eld | Hett och farligt |
+| ÖKEN | 🌿 Natur | hard | Torrt landskap med sand | Varmt och tomt |
+| VATTENFALL | 🌿 Natur | hard | Vatten som faller från höjd | Brusar och sprayas |
+| GLACIÄR | 🌿 Natur | hard | Stort isblock i naturen | Fruset och gammalt |
+| KORALLREV | 🌿 Natur | hard | Färgglatt under havet | Fiskarnas hem |
+| DJUNGEL | 🌿 Natur | hard | Tät skog i tropikerna | Grönt och fuktigt |
+| KLIPPA | 🌿 Natur | hard | Brant stenvägg | Högt och farligt |
+| GROTTA | 🌿 Natur | hard | Hål i berget | Mörkt inuti |
+| BÄCK | 🌿 Natur | hard | Liten rinnande vattendrag | Porlar och slingrar |
+| Ö | 🌿 Natur | hard | Land omgivet av vatten | Ensam i havet |
+| DAL | 🌿 Natur | hard | Lågt land mellan berg | Nedanför topparna |
+| KÄLLA | 🌿 Natur | hard | Där vatten kommer upp ur marken | Fräscht och rent |
+| BOLL | 🎯 Saker | easy | Rund sak man kan kasta | Studsar och rullar |
+| BOK | 🎯 Saker | easy | Den kan man läsa | Full av berättelser |
+| STOL | 🎯 Saker | easy | Man sitter på den | Har fyra ben |
+| SÄNG | 🎯 Saker | easy | Man sover i den | Mjuk och skön |
+| BORD | 🎯 Saker | easy | Man äter vid det | Platt yta |
+| DÖRR | 🎯 Saker | easy | Man öppnar den för att gå in | Kan låsas |
+| LAMPA | 🎯 Saker | easy | Den lyser upp rummet | Tänds med knapp |
+| KLOCKA | 🎯 Saker | easy | Den visar vad tiden är | Tickar hela dagen |
+| SPEGEL | 🎯 Saker | easy | Man ser sig själv i den | Visar din reflektion |
+| DOCKA | 🎯 Saker | easy | Leksak som ser ut som en människa | Man leker familj med |
+| BIL | 🎯 Saker | easy | Fordon med fyra hjul | Kör på vägen |
+| CYKEL | 🎯 Saker | easy | Fordon med två hjul man trampar | Bra motion |
+| BÅTEN | 🎯 Saker | easy | Den flyter på vattnet | Tar dig över havet |
+| TÅGET | 🎯 Saker | easy | Åker på räls | Långt och snabbt |
+| LEGO | 🎯 Saker | easy | Byggklossar i plast | Klickar ihop |
+| NALLE | 🎯 Saker | easy | Mjuk leksaksbjörn | Kramvänlig |
+| PUSSEL | 🎯 Saker | easy | Bitar som passar ihop | Bygger en bild |
+| BUSS | 🎯 Saker | easy | Stort fordon för många | Har många säten |
+| LASTBIL | 🎯 Saker | easy | Stor bil som fraktar saker | Stort flak bak |
+| SPARKCYKEL | 🎯 Saker | easy | Man sparkar sig fram på den | Två hjul i rad |
+| PENNA | 🎯 Saker | easy | Man skriver med den | Lämnar spår på papper |
+| SUDD | 🎯 Saker | easy | Raderar det man skrivit med penna | Tar bort misstag |
+| VÄSKA | 🎯 Saker | easy | Man bär saker i den | Har handtag |
+| GLAS | 🎯 Saker | easy | Man dricker vatten ur det | Genomskinligt |
+| TALLRIK | 🎯 Saker | easy | Man äter mat från den | Rund och platt |
+| FLYGPLAN | 🎯 Saker | hard | Flyger högt i luften | Har vingar |
+| HELIKOPTER | 🎯 Saker | hard | Flyger med snurrande blad | Svävar på plats |
+| TELEFON | 🎯 Saker | hard | Man ringer med den | Piper och vibrerar |
+| DATOR | 🎯 Saker | hard | Skärm man kan skriva på | Ger svar på allt |
+| KAMERA | 🎯 Saker | hard | Tar foton | Fångar ögonblick |
+| PARAPLY | 🎯 Saker | hard | Skyddar mot regn | Fälls ut och in |
+| RYGGSÄCK | 🎯 Saker | hard | Väska man bär på ryggen | Bra för vandring |
+| KIKARE | 🎯 Saker | hard | Gör saker långt borta större | Ser långt |
+| KOMPASS | 🎯 Saker | hard | Visar väderstreck | Pekar alltid norr |
+| FICKLAMPA | 🎯 Saker | hard | Lyser i mörkret | Liten och stark |
+| KUDDE | 🎯 Saker | hard | Mjuk att lägga huvudet på | Fluffig sovkompis |
+| FILT | 🎯 Saker | hard | Håller dig varm | Mysig att krypa under |
+| SKATEBOARD | 🎯 Saker | hard | Bräda med hjul | Åker snabbt på asfalt |
+| TRUMPET | 🎯 Saker | hard | Blåsinstrument av metall | Ljud från munnen |
+| TRUMMA | 🎯 Saker | hard | Man slår på den för musik | Rytm och takt |
+| GITARR | 🎯 Saker | hard | Musikinstrument med strängar | Klimprar vackert |
+| FIOL | 🎯 Saker | hard | Musikinstrument som spelas med stråke | Klassiskt ljud |
+| PIANO | 🎯 Saker | hard | Stort musikinstrument med svarta och vita tangenter | Man trycker på det |
+| FLÖJT | 🎯 Saker | hard | Blåsinstrument av trä | Mjuk och fin ton |
+| MIKROSKOP | 🎯 Saker | hard | Gör små saker stora att se | Förstoring av det lilla |
+| HAND | 👋 Kroppen | easy | Den har fem fingrar | Griper och håller |
+| FOT | 👋 Kroppen | easy | Man går med den | Längst ner |
+| MUN | 👋 Kroppen | easy | Man äter med den | Där orden kommer ut |
+| ÖGA | 👋 Kroppen | easy | Man ser med dem | Tittar och blinkar |
+| ÖRA | 👋 Kroppen | easy | Man hör med dem | På varje sida |
+| NÄSA | 👋 Kroppen | easy | Man luktar med den | Mitt i ansiktet |
+| HÅR | 👋 Kroppen | easy | Växer på huvudet | Kan klippas |
+| ARM | 👋 Kroppen | easy | Mellan axel och hand | Sträcker sig ut |
+| BEN | 👋 Kroppen | easy | Man står på dem | Långa och starka |
+| MAGE | 👋 Kroppen | easy | Där maten hamnar | Kan kurra |
+| HJÄRTA | 👋 Kroppen | easy | Det slår i bröstet | Pumpar blod |
+| TAND | 👋 Kroppen | easy | Man tuggar med dem | Vit och hård |
+| TUNGA | 👋 Kroppen | easy | Smakar på maten | Röd och mjuk |
+| FINGER | 👋 Kroppen | easy | Fem på varje hand | Böjer och pekar |
+| TÅ | 👋 Kroppen | easy | Små på foten | Tio stycken totalt |
+| HUVUD | 👋 Kroppen | easy | Högst upp på kroppen, hjärnan finns där | Där tankarna bor |
+| KNÄ | 👋 Kroppen | easy | Böjer benet där | Mellan lår och smalben |
+| ARMBÅGE | 👋 Kroppen | easy | Böjer armen där | Spetsig när du böjer |
+| HALS | 👋 Kroppen | easy | Förbinder huvud och kropp | Sväljer maten |
+| AXEL | 👋 Kroppen | easy | Mellan hals och arm | Man kan rycka på den |
+| TUMME | 👋 Kroppen | hard | Den korta fingret | Tummen upp! |
+| PANNA | 👋 Kroppen | hard | Del av ansiktet ovanför ögonbrynen | Känns vid feber |
+| ÖGONBRYN | 👋 Kroppen | hard | Hår ovanför ögonen | Visar känslor |
+| ÖGONFRANS | 👋 Kroppen | hard | Små hår på ögonlocket | Skyddar ögat |
+| HANDLED | 👋 Kroppen | hard | Del av armen ovanför handen | Klockan sitter där |
+| HÄL | 👋 Kroppen | hard | Bakre delen av foten | Skon täcker den |
+| VRIST | 👋 Kroppen | hard | Förbinder fot och ben | Kan stukats |
+| REVBEN | 👋 Kroppen | hard | Ben som skyddar hjärta och lungor | Böjer sig som en bur |
+| RYGGRAD | 👋 Kroppen | hard | Ben längs ryggen | Håller dig rak |
+| HJÄRNA | 👋 Kroppen | hard | Organ i huvudet som vi tänker med | Kroppens chef |
+| LUNGA | 👋 Kroppen | hard | Organ vi andas med | Fyller sig med luft |
+| LEVER | 👋 Kroppen | hard | Organ som renar blodet | Stor och viktig |
+| NJURE | 👋 Kroppen | hard | Organ format som en böna | Vi har två |
+| MUSKEL | 👋 Kroppen | hard | Ger styrka till kroppen | Växer av träning |
+| SKELETT | 👋 Kroppen | hard | Alla ben i kroppen | Över 200 delar |
+| SKOLA | 🏫 Skola | easy | Plats där vi lär oss och har kompisar | Går dit varje dag |
+| LÄRARE | 🏫 Skola | easy | Person som lär oss i skolan | Hjälper dig förstå |
+| BÄNK | 🏫 Skola | easy | Vi sitter vid den i klassrummet | Plats för böcker |
+| TAVLA | 🏫 Skola | easy | Läraren skriver på den med krita | Stor och grön |
+| KRITA | 🏫 Skola | easy | Vit pinne att skriva på tavlan med | Smular av sig |
+| HÄFTE | 🏫 Skola | easy | Vi skriver läxor i det | Tunna sidor |
+| PENNSKRIN | 🏫 Skola | easy | Vi förvarar pennor och sudd i det | Litet fodral |
+| LINJAL | 🏫 Skola | easy | Vi använder den för att rita raka linjer | Lång och rak |
+| FÄRGER | 🏫 Skola | easy | Vi ritar färgglada bilder med dem | Många nyanser |
+| TAL | 🏫 Skola | easy | Vi löser dem på matematiklektionen | Plus och minus |
+| BETYG | 🏫 Skola | easy | Vi får det för bra arbete | Visar hur det gick |
+| RAST | 🏫 Skola | easy | Paus mellan lektionerna | Tid att leka |
+| MELLIS | 🏫 Skola | easy | Vi äter det på rasten | Liten hunger |
+| KOMPIS | 🏫 Skola | easy | Vän från skolan | Leker med dig |
+| LEKTION | 🏫 Skola | easy | 45 minuter lärande i skolan | Har start och slut |
+| SIFFRA | 🏫 Skola | easy | 1, 2, 3... vi lär oss dem i matte | För att räkna |
+| BOKSTAV | 🏫 Skola | easy | A, B, C... vi lär oss dem i skolan | Bildar ord |
+| SÅNG | 🏫 Skola | easy | Vi sjunger den på musiklektionen | Melodi och text |
+| TECKNING | 🏫 Skola | easy | Vi gör den på bildlektionen | Skapad med penna |
+| IDROTT | 🏫 Skola | easy | Fysisk rörelse på gympan | Spring och lek |
+| LÄXA | 🏫 Skola | hard | Uppgift vi gör hemma för skolan | Måste vara klar |
+| SCHEMA | 🏫 Skola | hard | Visar vilka lektioner vi har vilken dag | Planerar veckan |
+| KLASSBOK | 🏫 Skola | hard | Läraren skriver betyg i den | Sparar information |
+| LÄROBOK | 🏫 Skola | hard | Bok vi lär oss lektioner från | Full av kunskap |
+| ORDBOK | 🏫 Skola | hard | Bok för att hitta betydelsen av ord | Förklarar allt |
+| ATLAS | 🏫 Skola | hard | Bok med geografiska kartor | Visar världen |
+| KAPITEL | 🏫 Skola | hard | Del av boken vi lär oss | En bit i taget |
+| PROV | 🏫 Skola | hard | Test vi skriver i skolan | Visar vad du kan |
+| DIKTAMEN | 🏫 Skola | hard | Läraren läser, vi skriver | Lyssna noga |
+| GLOSOR | 🏫 Skola | hard | Ord vi lär oss på språklektionen | Nya ord varje vecka |
+| UTFLYKT | 🏫 Skola | hard | Skolresa | Bort från skolan |
+| FRITIDS | 🏫 Skola | hard | Aktivitet efter lektionerna | Efter skolan |
+| PASSARE | 🏫 Skola | hard | Vi använder den för att rita cirklar | Spetsigt verktyg |
+| GRADSKIVA | 🏫 Skola | hard | Mäter vinklar | Halvcirkelformad |
+| MINIRÄKNARE | 🏫 Skola | hard | Maskin som räknar åt oss | Knappar med siffror |
+| MAMMA | 👨‍👩‍👧‍👦 Familj | easy | Kvinna som födde oss | Alltid där för dig |
+| PAPPA | 👨‍👩‍👧‍👦 Familj | easy | Man som är vår förälder | Stark och trygg |
+| MORMOR | 👨‍👩‍👧‍👦 Familj | easy | Mammas mamma | Bakar goda kakor |
+| MORFAR | 👨‍👩‍👧‍👦 Familj | easy | Mammas pappa | Berättar historier |
+| BROR | 👨‍👩‍👧‍👦 Familj | easy | Pojke med samma föräldrar som oss | Leker med dig |
+| SYSTER | 👨‍👩‍👧‍👦 Familj | easy | Flicka med samma föräldrar som oss | Delar rum ibland |
+| BEBIS | 👨‍👩‍👧‍👦 Familj | easy | Väldigt litet barn | Gråter och sover |
+| MORBROR | 👨‍👩‍👧‍👦 Familj | easy | Mammas bror | Rolig och snäll |
+| MOSTER | 👨‍👩‍👧‍👦 Familj | easy | Mammas syster | Ger kramar |
+| KUSIN | 👨‍👩‍👧‍👦 Familj | easy | Barn till moster eller morbror | Nästan som syskon |
+| FÖRÄLDER | 👨‍👩‍👧‍👦 Familj | easy | Mamma eller pappa | Tar hand om dig |
+| SLÄKTING | 👨‍👩‍👧‍👦 Familj | hard | Medlem i den större familjen | Träffas på kalas |
+| BRORSON | 👨‍👩‍👧‍👦 Familj | hard | Brors son | Liten kille i familjen |
+| BRORSDOTTER | 👨‍👩‍👧‍👦 Familj | hard | Brors dotter | Liten tjej i familjen |
+| GAMMELMORMOR | 👨‍👩‍👧‍👦 Familj | hard | Mormors mamma | Äldst i familjen |
+| GAMMELMORFAR | 👨‍👩‍👧‍👦 Familj | hard | Morfars pappa | Mycket gammal och vis |
+| TVILLINGAR | 👨‍👩‍👧‍👦 Familj | hard | Syskon födda samma dag | Ser likadana ut |
+| STYVSON | 👨‍👩‍👧‍👦 Familj | hard | Makas son från tidigare | Ny i familjen |
+| STYVPAPPA | 👨‍👩‍👧‍👦 Familj | hard | Mammas nya man | Ny förälder |
+| FÖDELSEDAG | 🎉 Högtider | easy | Dag när vi firar våra år | Din speciella dag |
+| PRESENT | 🎉 Högtider | easy | Vi får den på födelsedag | Inslaget paket |
+| BALLONG | 🎉 Högtider | easy | Färgglad och svävande dekoration på fest | Flyger iväg lätt |
+| LJUS | 🎉 Högtider | easy | Små lampor på tårtan som vi tänder | Blås ut dem! |
+| TÅRTA | 🎉 Högtider | easy | Stor söt sak för att fira | Grädde och godis |
+| JUL | 🎉 Högtider | easy | Högtid i december, tomten kommer | Snö och gran |
+| PÅSK | 🎉 Högtider | easy | Högtid när vi målar ägg | Kycklingar och harar |
+| JULGRAN | 🎉 Högtider | easy | Vi dekorerar den till jul | Grön och taggig |
+| GLITTER | 🎉 Högtider | easy | Det glänser på granen som dekoration | Skimrar och blänker |
+| JULKULA | 🎉 Högtider | easy | Färgglad dekoration på granen | Rund och fin |
+| BELYSNING | 🎉 Högtider | easy | Lyser på granen | Blinkande lampor |
+| HÄXA | 🎉 Högtider | easy | Figur som ofta är del av halloween | Flyger på kvast |
+| KOSTYM | 🎉 Högtider | easy | Vi klär ut oss i den på maskerad | Blir någon annan |
+| GLÄDJE | 🎉 Högtider | easy | Lycklig känsla på fest | Skrattar och ler |
+| KALAS | 🎉 Högtider | easy | Fest med vänner | Lek och tårta |
+| FYRVERKERI | 🎉 Högtider | hard | Färgglada eldar på himlen vid nyår | Smäller och lyser |
+| JULBORD | 🎉 Högtider | hard | Stor matbuffé på högtiden | Massor av rätter |
+| JULSKINKA | 🎉 Högtider | hard | Kött vi äter på jul | Rosa och salt |
+| LUCIA | 🎉 Högtider | hard | Ljusfest i december | Vit klänning och ljus |
+| MIDSOMMAR | 🎉 Högtider | hard | Svensk sommarfest med stång | Dans runt blomstång |
+| KARNEVAL | 🎉 Högtider | hard | Fest med masker och parad | Färgglad och vild |
+| NYÅR | 🎉 Högtider | hard | Fest vid midnatt på nyårsafton | Nytt år börjar |
+| PÅSKÄGG | 🎉 Högtider | hard | Vi målar och gömmer dem | Fulla av godis |
+| TOMTEN | 🎉 Högtider | hard | Röd man som ger presenter | Ho ho ho! |
+| ADVENT | 🎉 Högtider | hard | Fyra ljus vi tänder före jul | Ett ljus i taget |
+| SPRINGA | 🏃 Handlingar | easy | Röra sig snabbt framåt med benen | Snabbare än att gå |
+| ÄTA | 🏃 Handlingar | easy | Stoppa mat i munnen och tugga | Magen blir glad |
+| SOVA | 🏃 Handlingar | easy | Vila med stängda ögon på natten | Zzz... |
+| LEKA | 🏃 Handlingar | easy | Ha roligt med leksaker eller kompisar | Barns favorit |
+| RITA | 🏃 Handlingar | easy | Göra bilder med penna på papper | Skapar konst |
+| SJUNGA | 🏃 Handlingar | easy | Göra musik med rösten | Melodi från munnen |
+| DANSA | 🏃 Handlingar | easy | Röra kroppen till musik | Fötterna rör sig |
+| HOPPA | 🏃 Handlingar | easy | Lyfta sig upp från marken med benen | Upp i luften! |
+| SIMMA | 🏃 Handlingar | easy | Röra sig framåt i vatten | Som en fisk |
+| LÄSA | 🏃 Handlingar | easy | Titta på bokstäver och förstå ord | Böcker och texter |
+| SKRIVA | 🏃 Handlingar | easy | Forma bokstäver med penna | Ord på papper |
+| BAKA | 🏃 Handlingar | easy | Göra bröd eller kakor i ugnen | Doftar gott |
+| LAGA | 🏃 Handlingar | easy | Göra mat i köket | Grytor och stekpannor |
+| SKRATTA | 🏃 Handlingar | easy | Visa glädje med ljud | Ha ha ha! |
+| DRICKA | 🏃 Handlingar | easy | Svälja vätska | Törstig? Gör detta! |
+| KLÄTTRA | 🏃 Handlingar | hard | Ta sig uppåt med händer och fötter | Uppåt! |
+| BYGGA | 🏃 Handlingar | hard | Sätta ihop saker till något nytt | Skapar med händerna |
+| MÅLA | 🏃 Handlingar | hard | Använda färg och pensel för att skapa bilder | Konst med färg |
+| DRÖMMA | 🏃 Handlingar | hard | Se bilder i huvudet när man sover | Händer på natten |
+| TÄNKA | 🏃 Handlingar | hard | Använda hjärnan för att fundera | Inne i huvudet |
+| STÄDA | 🏃 Handlingar | hard | Göra rent och snyggt | Bort med smutsen |
+| KASTA | 🏃 Handlingar | hard | Slänga något genom luften | Iväg det flyger! |
+| GRÄVA | 🏃 Handlingar | hard | Göra hål i marken med spade | Ner i jorden |
+| FLYGA | 🏃 Handlingar | hard | Röra sig genom luften | Som en fågel |
+| VISSLA | 🏃 Handlingar | hard | Göra ljud genom att blåsa luft mellan läpparna | En melodi utan ord |
+| SPRANG | ⏰ Tempus | easy | Dåtid av springa – jag ___ igår | Redan gjort, snabbt |
+| ÄTER | ⏰ Tempus | easy | Nutid av äta – jag ___ nu | Händer just nu, mat |
+| SOVER | ⏰ Tempus | easy | Nutid av sova – hon ___ nu | Pågår, ögonen stängda |
+| HOPPADE | ⏰ Tempus | easy | Dåtid av hoppa – han ___ igår | Redan gjort, uppåt |
+| LEKER | ⏰ Tempus | easy | Nutid av leka – de ___ ute nu | Händer nu, roligt |
+| SJÖNG | ⏰ Tempus | easy | Dåtid av sjunga – hon ___ en sång igår | Redan gjort, melodi |
+| LÄSTE | ⏰ Tempus | easy | Dåtid av läsa – jag ___ boken igår | Redan gjort, text |
+| DRICKER | ⏰ Tempus | easy | Nutid av dricka – han ___ vatten nu | Pågår, törstig |
+| RITADE | ⏰ Tempus | easy | Dåtid av rita – vi ___ en bild igår | Redan gjort, konst |
+| SIMMAR | ⏰ Tempus | easy | Nutid av simma – hon ___ i poolen nu | Pågår, i vattnet |
+| SKREV | ⏰ Tempus | hard | Dåtid av skriva – jag ___ ett brev igår | Förr, med penna |
+| SPRINGER | ⏰ Tempus | hard | Nutid av springa – hon ___ snabbt nu | Just nu, fart |
+| KASTADE | ⏰ Tempus | hard | Dåtid av kasta – han ___ bollen igår | Redan gjort, iväg |
+| BYGGDE | ⏰ Tempus | hard | Dåtid av bygga – vi ___ ett torn igår | Förr, skapade |
+| TÄNKTE | ⏰ Tempus | hard | Dåtid av tänka – jag ___ på det igår | Förr, i huvudet |
+| KLÄTTRAR | ⏰ Tempus | hard | Nutid av klättra – han ___ i trädet nu | Pågår, uppåt |
+| DANSADE | ⏰ Tempus | hard | Dåtid av dansa – de ___ hela kvällen | Förr, musik och rörelse |
+| DRÖMDE | ⏰ Tempus | hard | Dåtid av drömma – jag ___ i natt | Förr, under sömn |
+| MÅLADE | ⏰ Tempus | hard | Dåtid av måla – hon ___ en tavla förra veckan | Förr, färg och pensel |
+| FLYGER | ⏰ Tempus | hard | Nutid av flyga – fågeln ___ högt nu | Pågår, i luften |
+| BABBA | 📺 Babblarna | easy | Brun figur i Babblarna som älskar musik | Brun och musikalisk |
+| BIBBI | 📺 Babblarna | easy | Gul figur i Babblarna som gillar att bygga | Gul och konstruktiv |
+| BOBBO | 📺 Babblarna | easy | Röd figur i Babblarna som älskar att hoppa och studsa | Röd och hoppig |
+| DADDA | 📺 Babblarna | easy | Grön figur i Babblarna som tycker om att läsa och berätta | Grön och klok |
+| DIDDI | 📺 Babblarna | easy | Rosa figur i Babblarna som älskar att rita och måla | Rosa och kreativ |
+| DODDO | 📺 Babblarna | easy | Blå/lila figur i Babblarna som tar hand om alla | Blå och omtänksam |
+| SVERIGE | 🌍 Skandinavien | easy | Landet där du kan se norrsken och äta köttbullar | Blågult flaggland |
+| NORGE | 🌍 Skandinavien | easy | Grannlandet med fjordar och fjäll | Fjordar överallt |
+| DANMARK | 🌍 Skandinavien | easy | Landet med Legoland och Köpenhamn | Platt och mysigt |
+| FINLAND | 🌍 Skandinavien | easy | Landet med tusen sjöar och bastu | Sjöar och tystnad |
+| ISLAND | 🌍 Skandinavien | easy | Ön med vulkaner och varma källor | Eld och is |
+| STOCKHOLM | 🌍 Skandinavien | hard | Sveriges huvudstad som ligger på flera öar | Stad på vatten |
+| OSLO | 🌍 Skandinavien | hard | Norges huvudstad vid fjorden | Norsk storstad |
+| KÖPENHAMN | 🌍 Skandinavien | hard | Danmarks huvudstad med Den lilla sjöjungfrun | Dansk storstad |
+| HELSINGFORS | 🌍 Skandinavien | hard | Finlands huvudstad vid kusten | Finsk storstad |
+| REYKJAVIK | 🌍 Skandinavien | hard | Islands huvudstad, världens nordligaste | Nordligast av alla |
+| FRANKRIKE | 🌍 Europa | easy | Landet med Eiffeltornet och baguetter | Känt för kärlek |
+| SPANIEN | 🌍 Europa | easy | Varmt land med paella och flamenco | Sol och strand |
+| ITALIEN | 🌍 Europa | easy | Landet med pizza, pasta och Colosseum | Stövelformat |
+| TYSKLAND | 🌍 Europa | easy | Stort land i mitten av Europa | Korv och bilar |
+| ENGLAND | 🌍 Europa | easy | Landet med kungen och Big Ben | Te och regn |
+| KINA | 🌍 Asien | easy | Världens folkrikaste land med Kinesiska muren | Drakar och ris |
+| JAPAN | 🌍 Asien | easy | Ölandet med sushi och samuraj | Soluppgångens land |
+| INDIEN | 🌍 Asien | easy | Stort land med Taj Mahal och kryddor | Färgglatt och kryddigt |
+| THAILAND | 🌍 Asien | easy | Tropiskt land i Sydostasien känt för mat och stränder | Leendets land |
+| TURKIET | 🌍 Asien | easy | Land som ligger i både Europa och Asien | Bro mellan öst och väst |
+| EGYPTEN | 🌍 Afrika | easy | Landet med pyramiderna och Nilen | Faraoner och sand |
+| KENYA | 🌍 Afrika | easy | Afrikanskt land känt för safaris och lejon | Vilda djur överallt |
+| SYDAFRIKA | 🌍 Afrika | easy | Landet längst ner i Afrika med kapstaden | Regnbågsnationen |
+| MAROCKO | 🌍 Afrika | easy | Land i Nordafrika med öknar och marknader | Kryddor och färger |
+| USA | 🌍 Nordamerika | easy | Stort land med Frihetsgudinnan och Hollywood | Stjärnor och ränder |
+| KANADA | 🌍 Nordamerika | easy | Stort land norr om USA med lönnlöv på flaggan | Lönnsirap och is |
+| MEXIKO | 🌍 Nordamerika | easy | Land söder om USA med tacos och sombreros | Varm och kryddig mat |
+| KUBA | 🌍 Nordamerika | easy | Ö i Karibien känd för musik och gamla bilar | Karibisk rytm |
+| BRASILIEN | 🌍 Sydamerika | easy | Största landet i Sydamerika med karneval och fotboll | Samba och regn skog |
+| ARGENTINA | 🌍 Sydamerika | easy | Land känt för tango och biff | Tango i natten |
+| CHILE | 🌍 Sydamerika | easy | Långt smalt land längs Sydamerikas kust | Smalt som en remsa |
+| PERU | 🌍 Sydamerika | easy | Land med Machu Picchu och lamor | Högt i bergen |
+| AUSTRALIEN | 🌍 Oceanien | easy | Stort land med kängurur och koalor | Känguruns hemland |
+| NYA ZEELAND | 🌍 Oceanien | easy | Öland med får och fantastisk natur | Hobbits bor här |
+| HARRY | ⚡ HarryPotter | easy | Pojken som överlevde | Har ett ärr i pannan |
+| HEDWIG | ⚡ HarryPotter | easy | Harrys vita uggla | Flyger med brev |
+| HAGRID | ⚡ HarryPotter | easy | Den jättelika vaktmästaren på Hogwarts | Älskar farliga djur |
+| DOBBY | ⚡ HarryPotter | easy | En fri husalf | Vill ha en strumpa |
+| DUMBLEDORE | ⚡ HarryPotter | easy | Hogwarts rektor med långt skägg | Den visaste trollkarlen |
+| HERMIONE | ⚡ HarryPotter | easy | Harrys smartaste vän | Vet alltid svaret |
+| RON | ⚡ HarryPotter | easy | Harrys bästa vän med rött hår | Rädd för spindlar |
+| SNAPE | ⚡ HarryPotter | easy | Trolldrycksläraren med svart hår | Inte vad han verkar |
+| QUIDDITCH | ⚡ HarryPotter | easy | Sport som spelas på kvastar i luften | Fånga den gyllene bollen |
+| HOGWARTS | ⚡ HarryPotter | easy | Skolan för häxor och trollkarlar | Ett slott fullt av magi |
+| ELSA | ❄️ Frost | easy | Prinsessan med iskrafter | Kan frysa allt |
+| ANNA | ❄️ Frost | easy | Elsas modiga lillasyster | Ger aldrig upp |
+| OLAF | ❄️ Frost | easy | En glad snögubbe som älskar kramar | Drömmer om sommaren |
+| SVEN | ❄️ Frost | easy | Kristoffs renkompis | Älskar morötter |
+| KRISTOFF | ❄️ Frost | easy | Ishandlaren som hjälper Anna | Bästa vän med ett djur |
+| HANS | ❄️ Frost | easy | Prinsen som inte var så snäll | Lurade alla |
+| ARENDAL | ❄️ Frost | easy | Kungariket där Elsa och Anna bor | Ett land vid fjorden |
+| SNÖGUBBE | ❄️ Frost | easy | Olaf är en sådan | Gjord av snö |
+| TROLLKARLAR | ❄️ Frost | easy | Magiska stenvarelser som hjälpte Kristoff | Ser ut som stenar |
+| MARSHMALLOW | ❄️ Frost | easy | Elsas stora ismonster som vaktar slottet | Jättestor och kall |
+| LAMM | 🧒 Barnvisor | easy | Bä bä vita... | Ulligt och vitt |
+| ULL | 🧒 Barnvisor | easy | Det som lammet ger i sången | Mjukt och varmt |
+| STJÄRNA | 🧒 Barnvisor | easy | Blinka lilla... | Lyser på himlen |
+| SPINDEL | 🧒 Barnvisor | easy | Imse vimse... | Klättrar uppför tråden |
+| BUSS | 🧒 Barnvisor | easy | Hjulen på den går runt runt runt | Kör genom stan |
+| EKORRE | 🧒 Barnvisor | easy | Lilla... satt i en gran | Liten och snabb i trädet |
+| SOLSKEN | 🧒 Barnvisor | easy | Du är mitt fina... | Gör mig glad |
+| TROLLMOR | 🧒 Barnvisor | easy | Hon sjöng en liten visa | Bor i en stuga |
+| RÄVEN | 🧒 Barnvisor | easy | ... raskar över isen | Spring spring spring |
+| TOMTEN | 🧒 Barnvisor | easy | Nu tändas tusen juleljus – vem kommer? | Kommer på julen |
+| BJÖRNEN | 🧒 Barnvisor | easy | ... sover, ... sover i sitt lugna bo | Sover hela vintern |
+| SOCKERBAGARE | 🧒 Barnvisor | easy | En... här bor jag | Bakar söta saker |
+| MÅNE | 🧒 Barnvisor | easy | Mors lilla Olle mötte den | Lyser på natten |
+| BRODER | 🧒 Barnvisor | easy | ... Jakob, sover du? | Ring i klockan! |
+| PIPPI | 🧒 Barnvisor | easy | Här kommer... Långstrump | Starkast i världen |
+| FOTBOLL | 🏅 Sport | easy | Världens mest populära bollsport | Sparka och mål |
+| ISHOCKEY | 🏅 Sport | easy | Sport på is med klubba och puck | Snabbt på isen |
+| BASKET | 🏅 Sport | easy | Kasta bollen i korgen | Högt upp att nå |
+| TENNIS | 🏅 Sport | easy | Sport med racket och boll över nät | Fram och tillbaka |
+| SIMNING | 🏅 Sport | easy | Tävla i vatten | Blöt och snabb |
+| GYMNASTIK | 🏅 Sport | easy | Volter och hopp på matta | Böjlig och stark |
+| SKIDOR | 🏅 Sport | easy | Glida nedför snöiga backar | Vintersport i backen |
+| SKRIDSKOR | 🏅 Sport | easy | Glida på is med blad under fötterna | Elegant på isen |
+| LÖPNING | 🏅 Sport | easy | Springa snabbt på banan | En fot framför den andra |
+| KARATE | 🏅 Sport | easy | Kampsport med sparkar och slag | Bälten i olika färger |
+| HANDBOLL | 🏅 Sport | easy | Kasta bollen i mål med handen | Snabbt lagspel |
+| DANS | 🏅 Sport | easy | Rörelse till musik som tävling | Rytm och steg |
+| RIDNING | 🏅 Sport | easy | Sitta på en häst och styra | Tillsammans med djuret |
+| INNEBANDY | 🏅 Sport | easy | Snabb sport i hall med klubba och boll | Svensk favoritsport |
+| BOWLING | 🏅 Sport | easy | Kasta tungt klot mot käglor | Strike och spare |
+| BADMINTON | 🏅 Sport | hard | Sport med fjäderboll och racket | Lätt boll som flyger |
+| FÄKTNING | 🏅 Sport | hard | Kamp med tunna svärd | En garde! |
+| KLÄTTRING | 🏅 Sport | hard | Ta sig uppför en vägg med händerna | Högt upp! |
+| BROTTNING | 🏅 Sport | hard | Kamp kropp mot kropp på matta | Styrka och teknik |
+| SEGLING | 🏅 Sport | hard | Sport på vatten med segel | Vinden driver |
+| BORDTENNIS | 🏅 Sport | hard | Liten boll på ett litet bord | Ping och pong |
+| FRIIDROTT | 🏅 Sport | hard | Löpning, hopp och kast på arena | Många grenar |
+| BOXNING | 🏅 Sport | hard | Kamp med handskar i en ring | Slag och försvar |
+| SURFING | 🏅 Sport | hard | Stå på bräda och rida på vågor | Havet bär dig |
+| TRIATLON | 🏅 Sport | hard | Simma, cykla och springa i en tävling | Tre i ett |
+| CURLING | 🏅 Sport | hard | Skjuta stenar på is mot mål | Sopas framför stenen |
+| VATTENPO | 🏅 Sport | hard | Bollspel i vatten med mål | Simma och kasta |
+| RODD | 🏅 Sport | hard | Paddla i en smal båt på vatten | Dra i årorna |
+| SKYTTE | 🏅 Sport | hard | Skjuta mot en måltavla | Träffa mitten |
+| LANDHOCKEY | 🏅 Sport | hard | Hockey på gräs med klubba och boll | Ute på fältet |
+| BYXOR | 👗 Kläder | easy | Klädesplagg för benen | Två rör ihop |
+| TRÖJA | 👗 Kläder | easy | Varm överdel av tyg | Håller överkroppen varm |
+| JACKA | 👗 Kläder | easy | Ytterplagg mot kyla och regn | Dra upp dragkedjan |
+| MÖSSA | 👗 Kläder | easy | Värmer huvudet på vintern | På toppen av dig |
+| VANTAR | 👗 Kläder | easy | Värmer händerna i kylan | En för varje hand |
+| STRUMPOR | 👗 Kläder | easy | Mjuka plagg för fötterna | Innanför skorna |
+| SKOR | 👗 Kläder | easy | Skyddar fötterna när man går | Knyt skorna! |
+| KLÄNNING | 👗 Kläder | easy | Flickors och kvinnors fina plagg | Svänger när du snurrar |
+| SHORTS | 👗 Kläder | easy | Korta byxor för sommar | Svalt när det är varmt |
+| HALSDUK | 👗 Kläder | easy | Lindas runt halsen för värme | Lång och mjuk |
+| KEPS | 👗 Kläder | easy | Skydd mot solen på huvudet | Skärm framtill |
+| STÖVLAR | 👗 Kläder | easy | Höga skor som skyddar mot vatten | Bra i regn och snö |
+| PYJAMAS | 👗 Kläder | easy | Kläder man sover i | Mjukt och mysigt |
+| BADKLÄDER | 👗 Kläder | easy | Plagg för simning | Till poolen eller stranden |
+| OVERALL | 👗 Kläder | easy | Klädesplagg som täcker hela kroppen | Allt i ett |
+| SMOKING | 👗 Kläder | hard | Fin svart kostym för fester | Elegant och stilig |
+| KRAVATT | 👗 Kläder | hard | Binder man runt halsen till kostym | Knut under hakan |
+| BÄLTE | 👗 Kläder | hard | Håller byxorna uppe | Runt midjan |
+| KAVAJ | 👗 Kläder | hard | Finare jacka till skjorta | Knappar framtill |
+| VÄST | 👗 Kläder | hard | Ärmlöst plagg över skjortan | Utan ärmar |
+| SANDALER | 👗 Kläder | hard | Öppna skor för sommaren | Tårna syns |
+| PONCHO | 👗 Kläder | hard | Stort tyg med hål för huvudet | Hänger löst |
+| MANCHETTER | 👗 Kläder | hard | Ärmslutet på en skjorta | Knappar vid handleden |
+| REGNJACKA | 👗 Kläder | hard | Vattentät jacka mot regn | Vattnet rinner av |
+| MORGONROCK | 👗 Kläder | hard | Mjukt plagg man har hemma efter duschen | Fluffig och varm |
+| LÄKARE | 💼 Yrken | easy | Hjälper sjuka människor att bli friska | Vit rock och stetoskop |
+| BRANDMAN | 💼 Yrken | easy | Släcker bränder och räddar liv | Röd bil och slang |
+| POLIS | 💼 Yrken | easy | Ser till att regler följs | Blått ljus och uniform |
+| BAGARE | 💼 Yrken | easy | Bakar bröd och kakor | Doftar gott på morgonen |
+| BONDE | 💼 Yrken | easy | Arbetar med djur och odlar mat | Ute på fältet |
+| PILOT | 💼 Yrken | easy | Flyger flygplan | Högt uppe i molnen |
+| KOCK | 💼 Yrken | easy | Lagar mat i restaurang | Hög vit mössa |
+| FRISÖR | 💼 Yrken | easy | Klipper och fixar hår | Sax och kam |
+| TANDLÄKARE | 💼 Yrken | easy | Tar hand om tänderna | Borrar och lagar |
+| SJUKSKÖTERSKA | 💼 Yrken | easy | Tar hand om patienter på sjukhus | Ger medicin och plåster |
+| BUSSCHAUFFÖR | 💼 Yrken | easy | Kör buss med passagerare | Stannar vid hållplatsen |
+| MÅLARE | 💼 Yrken | easy | Målar väggar och hus | Pensel och färg |
+| SNICKARE | 💼 Yrken | easy | Bygger saker av trä | Hammare och spik |
+| BREVBÄRARE | 💼 Yrken | easy | Levererar post till hemmet | Brev och paket |
+| VETERINÄR | 💼 Yrken | easy | Läkare för djur | Hjälper sjuka djur |
+| ASTRONAUT | 💼 Yrken | hard | Reser till rymden | Bland stjärnorna |
+| ARKEOLOG | 💼 Yrken | hard | Gräver upp gamla föremål | Historiens detektiv |
+| JOURNALIST | 💼 Yrken | hard | Skriver nyheter och reportage | Frågar och berättar |
+| ARKITEKT | 💼 Yrken | hard | Ritar och planerar byggnader | Skapar hus på papper |
+| APOTEKARE | 💼 Yrken | hard | Jobbar med läkemedel | Medicin och råd |
+| ELEKTRIKER | 💼 Yrken | hard | Arbetar med el och kablar | Lyser upp ditt hem |
+| DIPLOMAT | 💼 Yrken | hard | Arbetar för sitt land utomlands | Förhandlar och representerar |
+| FOTOGRAF | 💼 Yrken | hard | Tar professionella bilder | Fångar ögonblick |
+| MEKANIKER | 💼 Yrken | hard | Reparerar bilar och maskiner | Skruvnyckel och olja |
+| PROGRAMMERARE | 💼 Yrken | hard | Skriver kod för datorer | Skapar med tangentbordet |
+| GLAD | 😊 Känslor | easy | Känsla när allt är bra | Leende ansikte |
+| LEDSEN | 😊 Känslor | easy | Känsla när man vill gråta | Tårar i ögonen |
+| ARG | 😊 Känslor | easy | Känsla när man är irriterad | Rynkar pannan |
+| RÄDD | 😊 Känslor | easy | Känsla när något är läskigt | Hjärtat slår fort |
+| TRÖTT | 😊 Känslor | easy | Känsla när man behöver sova | Gäspar stort |
+| HUNGRIG | 😊 Känslor | easy | Känsla när magen kurrar | Behöver mat |
+| TÖRSTIG | 😊 Känslor | easy | Känsla när man behöver dricka | Behöver vatten |
+| MODIG | 😊 Känslor | easy | Känsla när man vågar trots rädsla | Stark inuti |
+| LUGN | 😊 Känslor | easy | Känsla av fred och ro | Stilla som en sjö |
+| FÖRVÄNTANSFULL | 😊 Känslor | easy | Känsla när man väntar på något roligt | Kan inte vänta! |
+| AVUNDSJUK | 😊 Känslor | hard | Känsla när man vill ha det någon annan har | Grönt monster |
+| STOLT | 😊 Känslor | hard | Känsla när man lyckats med något | Bröstet ut! |
+| NERVÖS | 😊 Känslor | hard | Känsla av oro inför något | Fjärilar i magen |
+| GENERAD | 😊 Känslor | hard | Känsla när man skäms lite | Röda kinder |
+| FÖRVÅNAD | 😊 Känslor | hard | Känsla när något oväntat händer | Wow! |
+| ENSAM | 😊 Känslor | hard | Känsla när man är utan sällskap | Ingen bredvid |
+| TACKSAM | 😊 Känslor | hard | Känsla av uppskattning | Varmt i hjärtat |
+| FRUSTRERAD | 😊 Känslor | hard | Känsla när något inte funkar | Vill ge upp |
+| NOSTALGISK | 😊 Känslor | hard | Känsla av saknad efter det förflutna | Minns gamla tider |
+| INSPIRERAD | 😊 Känslor | hard | Känsla av kreativitet och motivation | Full av idéer |
+| KÖK | 🏠 Hemma | easy | Rummet där man lagar mat | Spis och kylskåp |
+| SOVRUM | 🏠 Hemma | easy | Rummet där man sover | Säng och kudde |
+| BADRUM | 🏠 Hemma | easy | Rummet där man duschar | Vatten och tvål |
+| VARDAGSRUM | 🏠 Hemma | easy | Rummet där familjen umgås | Soffa och TV |
+| TRAPPA | 🏠 Hemma | easy | Man går uppför den till nästa våning | Steg för steg |
+| FÖNSTER | 🏠 Hemma | easy | Man tittar ut genom det | Glas i väggen |
+| TAK | 🏠 Hemma | easy | Överst på huset | Skyddar mot regn |
+| GOLV | 🏠 Hemma | easy | Man går på det inomhus | Under dina fötter |
+| SOFFA | 🏠 Hemma | easy | Mjuk möbel att sitta i | Mysig att krypa in i |
+| KYLSKÅP | 🏠 Hemma | easy | Håller maten kall | Kallt inuti |
+| SPIS | 🏠 Hemma | easy | Man lagar mat på den | Blir varmt |
+| DISKHO | 🏠 Hemma | easy | Man diskar i den | Full av vatten |
+| GARDEROB | 🏠 Hemma | easy | Skåp där man förvarar kläder | Full av plagg |
+| MATTA | 🏠 Hemma | easy | Mjukt tyg på golvet | Varmt under fötterna |
+| BOKHYLLA | 🏠 Hemma | easy | Möbel för att ställa böcker i | Full av berättelser |
+| BALKONG | 🏠 Hemma | hard | Liten uteplats utanför lägenheten | Utsikt utan att gå ut |
+| KÄLLARE | 🏠 Hemma | hard | Rum under marknivå i huset | Mörkt och svalt |
+| VIND | 🏠 Hemma | hard | Utrymme högst upp under taket | Gamla saker förvaras här |
+| VERANDA | 🏠 Hemma | hard | Inglasad uteplats på huset | Ute men ändå inne |
+| SKORSTEN | 🏠 Hemma | hard | Rök går ut genom den | Tomten klättrar ner |
+| BREVLÅDA | 🏠 Hemma | hard | Där posten landar | Öppna och kolla! |
+| GARAGEDÖRR | 🏠 Hemma | hard | Stor dörr där bilen parkeras | Öppnas uppåt |
+| TVÄTTSTUGA | 🏠 Hemma | hard | Rum där man tvättar kläder | Maskiner som snurrar |
+| ALTAN | 🏠 Hemma | hard | Uteplats i trädgården vid huset | Grilla och umgås |
+| ENTRÉ | 🏠 Hemma | hard | Hallen man kommer in i först | Häng av dig jackan |
+| PANNKAKA | ✏️ Särskrivningar | easy | Platt mat man steker i stekpanna | Platt och rund |
+| JORDGUBBE | ✏️ Särskrivningar | easy | Rött bär som växer på marken | Sommarens favorit |
+| FOTBOLL | ✏️ Särskrivningar | easy | Sport med en boll man sparkar | Populär sport |
+| SOLSKEN | ✏️ Särskrivningar | easy | När solen lyser starkt | Ljust och varmt |
+| LEKPLATS | ✏️ Särskrivningar | easy | Plats där barn leker utomhus | Gungor och rutschkana |
+| BARNBOK | ✏️ Särskrivningar | easy | En bok för barn | Läsning för de små |
+| BLÅBÄR | ✏️ Särskrivningar | easy | Litet blått bär som växer i skogen | Plockas i skogen |
+| BADKAR | ✏️ Särskrivningar | easy | Stor behållare att bada i | Fylls med vatten |
+| SMÖRGÅS | ✏️ Särskrivningar | easy | Bröd med pålägg | Äter man till frukost |
+| BARNVAGN | ✏️ Särskrivningar | easy | Vagn man kör barn i | Bebisar åker i den |
+| SJUKHUS | ✏️ Särskrivningar | easy | Plats man åker till om man är sjuk | Doktorer jobbar här |
+| TANDBORSTE | ✏️ Särskrivningar | easy | Verktyg man borstar tänderna med | Morgon och kväll |
+| FLYGPLAN | ✏️ Särskrivningar | easy | Fordon som flyger i luften | Högt uppe i himlen |
+| SKOLVÄSKA | ✏️ Särskrivningar | easy | Väska man tar med till skolan | Böcker och pennor i |
+| GLASÖGON | ✏️ Särskrivningar | easy | Sitter på näsan och hjälper dig se | Bättre syn |
+| KÖTTBULLAR | ✏️ Särskrivningar | hard | Runda bollar av kött | Klassisk svensk mat |
+| POTATISGRATÄNG | ✏️ Särskrivningar | hard | Gratäng gjord på potatis | I ugnen med ost |
+| TVÄTTSTUGA | ✏️ Särskrivningar | hard | Rum där man tvättar kläder | Maskiner som snurrar |
+| FRUKTSALLAD | ✏️ Särskrivningar | hard | Blandning av olika frukter | Färgglatt och nyttigt |
+| TOMATSOPPA | ✏️ Särskrivningar | hard | Soppa gjord på tomater | Röd och varm |
+| GARAGEDÖRR | ✏️ Särskrivningar | hard | Dörren till garaget | Öppnas för bilen |
+| KAFFEKOPP | ✏️ Särskrivningar | hard | Kopp man dricker kaffe ur | Varm dryck i |
+| CHOKLADKAKA | ✏️ Särskrivningar | hard | Kaka med chokladsmak | Söt och mörk |
+| TRÄDGÅRDSMÄSTARE | ✏️ Särskrivningar | hard | Person som sköter trädgården | Gröna fingrar |
+| SKATEBOARD | ✏️ Särskrivningar | hard | Bräda med hjul man åker på | Tricks och ramper |
+| SOLSKYDD | ✏️ Särskrivningar | hard | Skyddar mot solen | Smörj in dig! |
+| VATTENPISTOL | ✏️ Särskrivningar | hard | Leksak som skjuter vatten | Blöt lek på sommaren |
+| HAMBURGARE | ✏️ Särskrivningar | hard | Snabbmat med bröd och kött | Favoritmat för många |
+| DISKMASKIN | ✏️ Särskrivningar | hard | Maskin som diskar tallrikar | Sköter disken åt dig |
+| JULKALENDER | ✏️ Särskrivningar | hard | Kalender man öppnar i december | Lucka varje dag |

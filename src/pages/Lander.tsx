@@ -1,16 +1,9 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import ReactCountryFlag from "react-country-flag";
-import germanyMap from "@/assets/maps/germany.png";
-import swedenMap from "@/assets/maps/sweden.png";
-
-const customMaps: Record<string, string> = {
-  DE: germanyMap,
-  SE: swedenMap,
-};
-
+import { getCustomMapImage } from "@/utils/countryFlagHelper";
 const countries = [
-  // Skandinavien
+  // Norden
   { name: "Sverige", code: "SE", lat: 62.0, lng: 15.0, zoom: 4 },
   { name: "Norge", code: "NO", lat: 62.0, lng: 10.0, zoom: 4 },
   { name: "Danmark", code: "DK", lat: 56.0, lng: 10.0, zoom: 6 },
@@ -49,7 +42,7 @@ const countries = [
 ];
 
 const sections = [
-  { title: "🇸🇪 Skandinavien", countries: countries.slice(0, 5) },
+  { title: "🇸🇪 Norden", countries: countries.slice(0, 5) },
   { title: "🇪🇺 Europa", countries: countries.slice(5, 10) },
   { title: "🌏 Asien", countries: countries.slice(10, 15) },
   { title: "🌍 Afrika", countries: countries.slice(15, 19) },
@@ -57,11 +50,6 @@ const sections = [
   { title: "🌎 Sydamerika", countries: countries.slice(23, 27) },
   { title: "🌏 Oceanien", countries: countries.slice(27) },
 ];
-
-const getMapUrl = (c: typeof countries[0]) => {
-  const d = c.zoom;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${c.lng - 15 / d},${c.lat - 10 / d},${c.lng + 15 / d},${c.lat + 10 / d}&layer=mapnik&marker=${c.lat},${c.lng}`;
-};
 
 const Lander = () => {
   return (
@@ -104,20 +92,7 @@ const Lander = () => {
                     <span className="text-xs text-muted-foreground ml-auto">{country.code}</span>
                   </div>
                   <div className="w-full rounded-lg overflow-hidden border border-border">
-                    {customMaps[country.code] ? (
-                      <img
-                        src={customMaps[country.code]}
-                        alt={`Karta ${country.name}`}
-                        className="w-full h-36 object-cover"
-                      />
-                    ) : (
-                      <iframe
-                        src={getMapUrl(country)}
-                        title={`Karta ${country.name}`}
-                        className="w-full h-36 pointer-events-none"
-                        loading="lazy"
-                      />
-                    )}
+                    <img src={getCustomMapImage(country.code) ?? undefined} alt={`Landet ${country.name} markerat i gult`} className="h-48 w-full object-contain" loading="lazy" />
                   </div>
                 </div>
               ))}
@@ -130,3 +105,4 @@ const Lander = () => {
 };
 
 export default Lander;
+

@@ -292,12 +292,19 @@ export type WordFilter =
 /** Extract the thematic category name from category string (strip emoji prefix) */
 export function extractCategoryName(category: string): string {
   const name = category.replace(/^[^\p{L}]*/u, "").trim();
-  // Localized special categories must use the same selection/exclusion key.
-  for (const section of specialSectionCategories) {
-    for (const option of [section, ...section.children]) {
-      if ([option.key, option.sv, option.en, option.sr].includes(name)) return option.key;
-    }
-  }
+  // Stable keys are independent of the label shown in the chosen language.
+  const normalized = (value: string) => value.replace(/\s+/g, "").toLowerCase();
+  const options = [
+    ...thematicCategories,
+    ...parentCategories,
+    ...parentCategories.flatMap(section => section.children),
+    ...specialSectionCategories,
+    ...specialSectionCategories.flatMap(section => section.children),
+  ];
+  const match = options.find(option =>
+    [option.key, option.sv, option.en, option.sr].some(label => normalized(label) === normalized(name))
+  );
+  if (match) return match.key;
   return name;
 }
 
@@ -403,3 +410,4 @@ export function getClassCategoryTitle(language: "sv" | "en" | "sr"): string {
   if (language === "en") return "Word class or category";
   return "Врста или категорија";
 }
+

@@ -106,25 +106,12 @@ export const getCountryCode = (word: string): string | null => {
   return wordToCountryCode[word.toUpperCase()] || null;
 };
 
-// Custom map images (imported assets) — keyed by country code
-const customMapImages: Record<string, string> = {};
-
-export const setCustomMapImage = (countryCode: string, imageUrl: string) => {
-  customMapImages[countryCode] = imageUrl;
+// All countries use local polygon maps; no third-party map iframe is required.
+const capitalCodes: Record<string,string> = {
+  STOCKHOLM:'SE', 'СТОКХОЛМ':'SE', OSLO:'NO', 'ОСЛО':'NO',
+  'KÖPENHAMN':'DK', COPENHAGEN:'DK', 'КОПЕНХАГЕН':'DK',
+  HELSINGFORS:'FI', HELSINKI:'FI', 'ХЕЛСИНКИ':'FI', REYKJAVIK:'IS', 'РЕЈКЈАВИК':'IS',
 };
-
-export const getCustomMapImage = (countryCode: string): string | null => {
-  return customMapImages[countryCode] || null;
-};
-
-export const getCountryMapUrl = (countryCode: string): string | null => {
-  const data = countryData[countryCode];
-  if (!data) return null;
-  return `https://www.openstreetmap.org/export/embed.html?bbox=${data.lng - 15 / data.zoom},${data.lat - 10 / data.zoom},${data.lng + 15 / data.zoom},${data.lat + 10 / data.zoom}&layer=mapnik&marker=${data.lat},${data.lng}`;
-};
-
-export const getCountryCoords = (countryCode: string): { lat: number; lng: number; zoom: number } | null => {
-  const data = countryData[countryCode];
-  if (!data) return null;
-  return { lat: data.lat, lng: data.lng, zoom: data.zoom };
-};
+export const getCustomMapImage=(countryCode:string, word=''):string|null => countryData[countryCode] && !capitalCodes[word.toUpperCase()] ? `/maps/${countryCode}.svg` : null;
+export const getCountryMapUrl=(countryCode:string):string|null => getCustomMapImage(countryCode);
+export const getCountryCoords=(countryCode:string) => countryData[countryCode] ?? null;

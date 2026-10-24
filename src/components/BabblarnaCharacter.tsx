@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { extractCategoryName } from "@/utils/wordClassHelper";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ZoomIn } from "lucide-react";
@@ -26,8 +27,9 @@ interface BabblarnaCharacterProps {
 
 const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps) => {
   const [enlarged, setEnlarged] = useState(false);
-  const isBabblarna = category.includes("Babblarna");
-  const image = characterImages[word.toUpperCase()];
+  const isBabblarna = extractCategoryName(category) === "Babblarna";
+  const aliases: Record<string, string> = { "БАБА": "BABBA", "БИБИ": "BIBBI", "БОБО": "BOBBO", "ДАДА": "DADDA", "ДИДИ": "DIDDI", "ДОДО": "DODDO" };
+  const image = characterImages[aliases[word.toUpperCase()] || word.toUpperCase()];
 
   if (!isBabblarna || !image || !visible) return null;
 
@@ -91,3 +93,4 @@ const BabblarnaCharacter = ({ word, category, visible }: BabblarnaCharacterProps
 };
 
 export default BabblarnaCharacter;
+

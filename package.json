@@ -4,13 +4,14 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "build:dev": "vite build --mode development",
+    "dev": "node scripts/export-wordlists.cjs && vite",
+    "build": "node scripts/export-wordlists.cjs && vite build",
+    "build:dev": "node scripts/export-wordlists.cjs && vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "export:words": "node scripts/export-wordlists.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

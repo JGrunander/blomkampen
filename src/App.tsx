@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import LanguagePractice from "./pages/LanguagePractice";
 import Index from "./pages/Index";
 import Docs from "./pages/Docs";
 import Teckensprak from "./pages/Teckensprak";
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/lander" element={<Lander />} />
           <Route path="/titel-preview" element={<Index />} />
           <Route path="/larare" element={<Larare />} />
+          <Route path="/ovningar" element={<LanguagePractice />} />
           <Route path="/spela" element={<Spela />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
@@ -39,3 +41,4 @@ const App = () => (
 );
 
 export default App;
+

@@ -1,58 +1,23 @@
-// Helper to get hints in a different language for the same word
-import { swedishWords, WordData } from "@/data/swedishWords";
-import { englishWords } from "@/data/englishWords";
-import { serbianWords } from "@/data/serbianWords";
+import type { WordData } from "@/data/swedishWords";
+import { legacyTranslationLinks } from "@/data/legacyTranslationLinks";
 
 export type HintLanguage = "sv" | "en" | "sr";
+type Result = { hint: string; vagueHint?: string; category: string; translationAvailable: boolean };
 
-/**
- * Find the corresponding hint in the target language
- * Since all word lists are synchronized with the same order,
- * we find the word index in its source language and get the hint from the target language
- */
-export const getHintInLanguage = (
-  currentWord: WordData,
-  sourceLanguage: HintLanguage,
-  targetLanguage: HintLanguage
-): { hint: string; vagueHint?: string; category: string } => {
-  // If same language, just return the original
-  if (sourceLanguage === targetLanguage) {
-    return {
-      hint: currentWord.hint,
-      vagueHint: currentWord.vagueHint,
-      category: currentWord.category,
-    };
-  }
-
-  // Get source and target word lists
-  const getWordList = (lang: HintLanguage): WordData[] => {
-    switch (lang) {
-      case "sv": return swedishWords;
-      case "en": return englishWords;
-      case "sr": return serbianWords;
-    }
-  };
-
-  const sourceList = getWordList(sourceLanguage);
-  const targetList = getWordList(targetLanguage);
-
-  // Find the index of the current word in the source list
-  const wordIndex = sourceList.findIndex(w => w.word === currentWord.word);
-
-  // If found and exists in target, return translated hint
-  if (wordIndex !== -1 && wordIndex < targetList.length) {
-    const targetWord = targetList[wordIndex];
-    return {
-      hint: targetWord.hint,
-      vagueHint: targetWord.vagueHint,
-      category: targetWord.category,
-    };
-  }
-
-  // Fallback to original if not found
-  return {
-    hint: currentWord.hint,
-    vagueHint: currentWord.vagueHint,
-    category: currentWord.category,
-  };
-};
+export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLanguage, targetLanguage: HintLanguage): Result {
+  if (sourceLanguage === targetLanguage) return { ...currentWord, translationAvailable: true };
+  const link = legacyTranslationLinks.find(group => group.members.some(member =>
+    member.language === sourceLanguage && member.selectors.some(selector =>
+      selector.word === currentWord.word && selector.category === currentWord.category &&
+      selector.difficulty === currentWord.difficulty && selector.hint === currentWord.hint
+    )
+  ));
+  const target = link?.members.find(member => member.language === targetLanguage)?.selectors[0];
+  if (target) return { ...target, translationAvailable: true };
+  const text = {
+    sv: "Översättning saknas för denna övning. Välj ordets språk för ledtråden.",
+    en: "This exercise has no reviewed translation. Select the word language for its hint.",
+    sr: "За ову вежбу нема провереног превода. За наговештај изабери језик речи.",
+  }[targetLanguage];
+  return { hint: text, vagueHint: text, category: "", translationAvailable: false };
+}

@@ -157,7 +157,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const serbianQwerty = [
   ["Љ", "Њ", "Е", "Р", "Т", "З", "У", "И", "О", "П", "Ш"],
   ["А", "С", "Д", "Ф", "Г", "Х", "Ј", "К", "Л", "Ч", "Ћ"],
-  ["Ѕ", "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]];
+  [ "Џ", "Ц", "В", "Б", "Н", "М", "Ђ", "Ж"]];
 
 
   const getRows = () => {
@@ -185,7 +185,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     return englishAlpha3;
   };
 
-  const rows = getRows();
+  const rows = getRows().map(row => [...row]);
+  // É is a supported Swedish spelling variant, for example ENTRÉ.
+  if (language === "sv" && !rows.flat().includes("É")) rows[rows.length - 1].push("É");
   const isQwerty = layout === "qwerty";
 
   const sizeClasses = {
