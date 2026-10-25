@@ -1068,6 +1068,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             onHintDifficultyChange={handleHintDifficultyChange}
             language={language}
             toddlerMode={toddlerMode}
+            showToddlerAge={canonicalCategory === "Babblarna"}
             onToddlerModeChange={handleToddlerModeChange}
             toddlerInputMode={toddlerInputMode}
             onToddlerInputModeChange={setToddlerInputMode}

@@ -24,6 +24,7 @@ interface DifficultySettingsProps {
   onHintDifficultyChange: (difficulty: HintDifficulty) => void;
   language?: import('@/content/validation').ContentLanguage;
   toddlerMode: boolean;
+  showToddlerAge?: boolean;
   onToddlerModeChange: (enabled: boolean) => void;
   toddlerInputMode: ToddlerInputMode;
   onToddlerInputModeChange: (mode: ToddlerInputMode) => void;
@@ -57,6 +58,7 @@ const DifficultySettings = ({
   onHintDifficultyChange,
   language = "sv",
   toddlerMode,
+  showToddlerAge = false,
   onToddlerModeChange,
   toddlerInputMode,
   onToddlerInputModeChange,
@@ -128,8 +130,8 @@ const DifficultySettings = ({
   };
   const t = isLegacyLanguage(language)?text[language]:localizeFields(language,text.en);
 
-  const actualWordLevel = toddlerMode ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
-  const wordEmoji = toddlerMode ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
+  const actualWordLevel = toddlerMode && showToddlerAge ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
+  const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
     const newGuesses = value[0];
