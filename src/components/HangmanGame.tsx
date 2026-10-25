@@ -1465,7 +1465,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         )}
 
         {/* Game Status Modal */}
-        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} />
+        <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} speechLanguage={inputLanguage} />
 
         {/* Word Class Info Overlay */}
         <AnimatePresence>

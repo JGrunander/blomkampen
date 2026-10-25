@@ -1,4 +1,5 @@
 import {gameText} from '@/content/gameLocale';
+import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -10,21 +11,36 @@ interface GameStatusProps {
   gameLost: boolean;
   word: string;
   onNewGame: () => void;
+  speechLanguage?: import('@/content/validation').ContentLanguage;
   language?: import('@/content/validation').ContentLanguage;
 }
 
-const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: GameStatusProps) => {
+const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
 
   useEffect(() => {
-    if (gameWon) {
-      playWinSound();
-    } else if (gameLost) {
-      playLoseSound();
-    }
-  }, [gameWon, gameLost, playWinSound, playLoseSound]);
+    if ((!gameWon && !gameLost) || !word.trim()) return;
+    let active = true;
+    // Let the final key sound finish, then pronounce the answer before feedback.
+    const timer = window.setTimeout(() => {
+      void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 })
+        .catch(() => undefined)
+        .then(() => {
+          if (!active) return;
+          if (gameWon) playWinSound();
+          else playLoseSound();
+        });
+    }, 250);
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      cancelSpeech();
+      resetSoundState();
+    };
+  }, [gameWon, gameLost, word, speechLanguage, playWinSound, playLoseSound, resetSoundState]);
 
   const handleNewGame = () => {
+    cancelSpeech();
     resetSoundState();
     onNewGame();
   };

@@ -50,6 +50,13 @@ function scoreVoice(voice: SpeechSynthesisVoice, langTags: string[]): number {
 let cachedVoices: SpeechSynthesisVoice[] = [];
 let speechRequestId = 0;
 
+export function cancelSpeech(): void {
+  speechRequestId++;
+  if (typeof window !== "undefined" && "speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+}
+
 function loadVoices(): Promise<SpeechSynthesisVoice[]> {
   return new Promise((resolve) => {
     const voices = window.speechSynthesis.getVoices();
@@ -112,7 +119,7 @@ export async function speakText(
 
   // Ensure voices are loaded
   await loadVoices();
-  if (requestId !== speechRequestId) return;
+  if (requestId !== speechRequestId || isAudioMuted()) return;
 
   return new Promise<void>((resolve) => {
     const utterance = new SpeechSynthesisUtterance(text);
@@ -136,7 +143,7 @@ export async function speakText(
 
     // Small buffer for voice loading stability
     setTimeout(() => {
-      if (requestId !== speechRequestId) {
+      if (requestId !== speechRequestId || isAudioMuted()) {
         resolve();
         return;
       }
