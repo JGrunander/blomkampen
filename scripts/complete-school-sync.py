@@ -73,6 +73,12 @@ for line in (ROOT/'content/source/shared-school.psv').read_text().splitlines():
 
 changed_ids=set()
 for key,sv_id,en_id,sr_id,fr_id,native in rows:
+ # Preserve four meanings already synchronized on main while this batch was
+ # waiting for approval. Their canonical IDs and reviewed wording take priority.
+ if by_id.get(sv_id,{}).get('conceptId') in {
+  'subject.school.school-desk','subject.school.classroom-board',
+  'subject.school.lesson','subject.school.physical-education'}:
+  continue
  source=sources[key]
  concept=sv_id
  difficulty=by_id.get(sv_id,{}).get('difficulty','hard')
@@ -117,6 +123,16 @@ for e in b['entries']:
    del e['translationEntryIds'][lang]
    e.get('hintTranslations',{}).pop(lang,None)
 
+# Refresh all school hint links, including the four newer canonical groups.
+school_groups={}
+for e in b['entries']:
+ if e['reviewStatus']=='published' and category in e['categoryIds']:
+  school_groups.setdefault(e['conceptId'],[]).append(e)
+for peers in school_groups.values():
+ assert len(peers)==9 and len({e['language'] for e in peers})==9
+ for e in peers:
+  e['translationEntryIds']={p['language']:p['entryId'] for p in peers if p is not e and p['exerciseType']==e['exerciseType']=='vocabulary'}
+  e['hintTranslations']={p['language']:{'hint':p['hint'],'vagueHint':p['vagueHint']} for p in peers if p is not e}
 if json.dumps(b,sort_keys=True,ensure_ascii=False)!=before:
  b['revision']+=1;P.write_text(json.dumps(b,ensure_ascii=False,indent=2)+'\n')
 print(f'{len(rows)} additional school concepts synchronized across nine languages.')

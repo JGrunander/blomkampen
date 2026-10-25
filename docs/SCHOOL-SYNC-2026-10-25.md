@@ -37,3 +37,10 @@ Kontroller: full katalogvalidering och publiceringsvalidering, 40 × 9
 skolposter, språkvis unika begrepp, åtta matchande ledtrådsöversättningar per
 post, översättningslänkar, separata betydelser samt oförändrade poster utanför
 skolkategorin. Återstående ämneskategorier är fortfarande inte färdigsynkade.
+
+## Sammanfogning med senare huvudversion
+
+Fyra skolbegrepp hade redan synkats i main under granskningen. Deras nya ord,
+ledtrådar och kanoniska ID:n bevaras. Kompletteringen tillför därför 72 poster
+utöver denna huvudversion och tar bort två dubbletter från spelet. Slutresultatet
+är fortfarande 40 gemensamma skolbegrepp och 313 totalt.
