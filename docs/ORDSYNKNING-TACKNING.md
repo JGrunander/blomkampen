@@ -13,7 +13,7 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | Färger | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 | 27 |
 | Saker | 45 | 59 | 59 | 2 | 2 | 2 | 2 | 2 | 56 | 2 |
 | Kroppen | 35 | 35 | 35 | 35 | 35 | 35 | 35 | 35 | 35 | 35 |
-| Skola | 35 | 35 | 35 | 25 | 25 | 25 | 25 | 25 | 40 | 25 |
+| Skola | 35 | 35 | 35 | 29 | 29 | 29 | 29 | 29 | 40 | 29 |
 | Familj | 19 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 23 | 0 |
 | Högtider | 25 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 30 | 0 |
 | Handlingar | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 |
@@ -49,7 +49,7 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | practice-particles | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 |
 | french-expressions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 |
 
-Totalt: 298 gemensamma begrepp; 4258 publicerade poster.
+Totalt: 302 gemensamma begrepp; 4278 publicerade poster.
 
 ## Fortsatt arbete
 
