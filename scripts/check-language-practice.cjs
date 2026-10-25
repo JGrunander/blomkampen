@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict');
+const {readBank,assertValid,loadTS}=require('./content-tools.cjs');
+const {equivalentEntry,exerciseHint}=loadTS('src/content/exercises.ts');
+const bank=readBank();assertValid(bank);
+const languages=Object.keys(bank.languageVariants);
+const rows=bank.entries.filter(e=>e.entryId.startsWith('practice.'));
+assert.equal(rows.length,40);
+for(const language of languages){
+ const local=rows.filter(e=>e.language===language);
+ assert.equal(local.length,5);
+ assert.deepEqual(new Set(local.map(e=>e.difficulty)),new Set(['easy','hard']));
+}
+for(const entry of rows){
+ assert.equal(entry.reviewStatus,'published');
+ assert.equal(entry.exerciseKey,entry.entryId);
+ assert.ok(entry.hint.includes('___'));
+ for(const language of languages){
+  assert.ok(exerciseHint(bank,entry,language).hint.includes(entry.hint));
+  if(language!==entry.language)assert.equal(equivalentEntry(bank,entry,language),null);
+ }
+ if(['ja','ko','zh-Hans'].includes(entry.language)){
+  assert.equal(entry.answerUnits.join(''),entry.acceptedAnswers[0]);
+  assert.ok(!entry.hint.includes(entry.acceptedAnswers[0]),entry.entryId+' exposes answer');
+ }
+}
+const get=(id)=>rows.find(e=>e.entryId===id);
+assert.equal(get('practice.sr.accusative').acceptedAnswers[0],'ПСА');
+assert.equal(get('practice.sv.agreement').acceptedAnswers[0],'RÖTT');
+assert.equal(get('practice.en.past').acceptedAnswers[0],'RAN');
+assert.equal(get('practice.de.article-neuter').acceptedAnswers[0],'DAS');
+assert.equal(get('practice.es.agreement').acceptedAnswers[0],'ROJA');
+assert.equal(get('practice.zh-Hans.classifier-book').acceptedAnswers[0],'本');
+assert.equal(get('practice.ja.object-particle').acceptedAnswers[0],'を');
+assert.equal(get('practice.ko.object-vowel').acceptedAnswers[0],'를');
+console.log('40 native exercises; 320 hint-language checks; grammar isolation and script checks passed.');

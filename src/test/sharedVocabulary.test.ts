@@ -6,11 +6,11 @@ import {scriptKeys} from '@/components/CharacterInput';
 import {alphabetFor,exerciseInputLanguage} from '@/utils/gameLanguageRules';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 import {getHintInLanguage} from '@/utils/hintLanguageHelper';
-const linked=catalog.entries.filter(e=>e.language==='de'&&e.reviewStatus==='published'&&e.conceptId!=='shared-game.butterfly');
+const linked=catalog.entries.filter(e=>e.language==='de'&&e.reviewStatus==='published'&&e.conceptId!=='shared-game.butterfly'&&!e.entryId.startsWith('practice.'));
 describe('shared vocabulary across eight languages',()=>{
  it('links every expanded concept uniquely in all eight languages, even when bank order changes',()=>{
   const reversed={...catalog,entries:[...catalog.entries].reverse()};
-  expect(linked).toHaveLength(78);
+  expect(linked).toHaveLength(162);
   for(const source of linked)for(const {code} of languageOptions){
    const target=equivalentEntry(reversed,source,code);
    expect(target,source.conceptId+' '+code).not.toBeNull();
@@ -42,9 +42,10 @@ describe('shared vocabulary across eight languages',()=>{
   }
  });
  it('does not print complete CJK answers in their native clues',()=>{
-  for(const entry of catalog.entries.filter(e=>e.reviewStatus==='published'&&['ja','ko','zh-Hans'].includes(e.language)))for(const text of [entry.hint,entry.vagueHint!])expect(text,entry.entryId).not.toContain(entry.acceptedAnswers[0]);
+  for(const entry of catalog.entries.filter(e=>e.reviewStatus==='published'&&['ja','ko','zh-Hans'].includes(e.language)))for(const text of [entry.hint,...(entry.vagueHint?[entry.vagueHint]:[])])expect(text,entry.entryId).not.toContain(entry.acceptedAnswers[0]);
  });
  it('keeps language-specific grammar drafts out of general vocabulary publication',()=>{
   expect(catalog.entries.filter(e=>e.entryId.startsWith('grammar.')&&e.reviewStatus==='published')).toHaveLength(0);
  });
 });
+

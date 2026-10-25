@@ -1,0 +1,61 @@
+# Ordsynkning – aktuell täckning
+
+Automatiskt inventerad ur katalogen. Antal ord är inte ett intyg om språklig korrekthet.
+Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknade översättningar syns som luckor; de ersätts inte med svenska kopior.
+
+| Kategori | sv | en | sr | de | es | zh-Hans | ja | ko | Gemensamma begrepp |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Djur | 60 | 62 | 61 | 60 | 60 | 60 | 60 | 60 | 59 |
+| Mat | 55 | 62 | 62 | 11 | 11 | 11 | 11 | 11 | 11 |
+| Natur | 40 | 45 | 44 | 10 | 10 | 10 | 10 | 10 | 10 |
+| Länder | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Språkutmaningar | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Färger | 27 | 27 | 27 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Saker | 45 | 59 | 59 | 2 | 2 | 2 | 2 | 2 | 2 |
+| Kroppen | 35 | 35 | 35 | 35 | 35 | 35 | 35 | 35 | 35 |
+| Skola | 35 | 35 | 35 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Familj | 19 | 19 | 19 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Högtider | 25 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Handlingar | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 |
+| Tempus | 20 | 20 | 20 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Babblarna | 6 | 6 | 12 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Skandinavien | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Europa | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Asien | 5 | 5 | 5 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Afrika | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Nordamerika | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sydamerika | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Oceanien | 2 | 2 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| HarryPotter | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Frost | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Barnvisor | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Sport | 30 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Kläder | 25 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Yrken | 25 | 25 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Känslor | 20 | 21 | 21 | 20 | 20 | 20 | 20 | 20 | 20 |
+| Hemma | 25 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Särskrivningar | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Teckenspråk Vanliga | 6 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Teckenspråk Alfabet | 29 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
+| OpenCompounds | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| HyphenatedCompounds | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| ClosedCompounds | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| practice-number | 1 | 1 | 1 | 0 | 1 | 1 | 0 | 0 | 0 |
+| practice-determination | 1 | 1 | 0 | 3 | 2 | 0 | 0 | 0 | 0 |
+| practice-verbs | 2 | 3 | 2 | 2 | 1 | 0 | 0 | 0 | 0 |
+| practice-agreement | 1 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
+| practice-case | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| practice-classifiers | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
+| practice-particles | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 0 |
+
+Totalt: 162 gemensamma begrepp; 2843 publicerade poster.
+
+## Fortsatt arbete
+
+- Fyll återstående ämneskategorier efter betydelse, inte listposition.
+- MASK/WORM behöver tydlig betydelseavgränsning innan det kopplas till exempelvis daggmask på andra språk.
+- Nya djur- och kroppsposter har direkta och indirekta ledtrådar. Indirekta ledtrådar är avsiktligt bredare och delar ibland betydelsegrupp.
+- Äldre extraord på engelska/serbiska måste också ingå i unionen; svenska är inte hela inventeringen.
+- Ordklasser, tempus, sammansättningar och teckenspråk kräver språkegna regler. Se SPRAKMODELL-2026-10-25.md.
+- Likadant stavade ord kan vara olika begrepp: japanska あし för fot respektive ben har separata ledtrådar.
+- Den äldre kategoribaserade ordklassreservvägen är ännu inte ersatt i hela spelet.
