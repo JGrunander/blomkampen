@@ -559,7 +559,7 @@
 | STOLT | 😊 Känslor | hard | Känsla när man lyckats med något | Bröstet ut! |
 | NERVÖS | 😊 Känslor | hard | Känsla av oro inför något | Fjärilar i magen |
 | GENERAD | 😊 Känslor | hard | Känsla när man skäms lite | Röda kinder |
-| FÖRVÅNAD | 😊 Känslor | hard | Känsla när något oväntat händer | Wow! |
+| FÖRVÅNAD | 😊 Känslor | hard | Känsla när något oväntat händer | Det väntade jag mig inte! |
 | ENSAM | 😊 Känslor | hard | Känsla när man är utan sällskap | Ingen bredvid |
 | TACKSAM | 😊 Känslor | hard | Känsla av uppskattning | Varmt i hjärtat |
 | FRUSTRERAD | 😊 Känslor | hard | Känsla när något inte funkar | Vill ge upp |

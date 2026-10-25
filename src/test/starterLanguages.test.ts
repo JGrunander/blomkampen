@@ -16,7 +16,7 @@ describe('eight-language starter coverage',()=>{
   }
  });
  it('provides easy and hard content in each new language',()=>{
-  for(const language of ['de','es','zh-Hans','ja','ko'])expect(catalog.entries.filter(e=>e.language===language&&e.reviewStatus==='published')).toHaveLength(10);
+  for(const language of ['de','es','zh-Hans','ja','ko'])expect(catalog.entries.filter(e=>e.language===language&&e.reviewStatus==='published')).toHaveLength(79);
  });
  it('does not disclose the Chinese apple answer in its clue',()=>{
   const entry=catalog.entries.find(e=>e.entryId==='core.apple.zh-Hans')!;

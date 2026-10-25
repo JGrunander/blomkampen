@@ -559,7 +559,7 @@
 | PROUD | 😊 Feelings | hard | Feeling when you've succeeded at something | Chest out! |
 | NERVOUS | 😊 Feelings | hard | Feeling of worry before something | Butterflies in stomach |
 | EMBARRASSED | 😊 Feelings | hard | Feeling when you're a bit ashamed | Red cheeks |
-| SURPRISED | 😊 Feelings | hard | Feeling when something unexpected happens | Wow! |
+| SURPRISED | 😊 Feelings | hard | Feeling when something unexpected happens | I did not expect that! |
 | LONELY | 😊 Feelings | hard | Feeling when you're without company | No one beside you |
 | GRATEFUL | 😊 Feelings | hard | Feeling of appreciation | Warm in the heart |
 | FRUSTRATED | 😊 Feelings | hard | Feeling when something doesn't work | Want to give up |

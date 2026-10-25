@@ -14,4 +14,19 @@ describe('script keyboard controls',()=>{
  fireEvent.click(screen.getByRole('button',{name:/↔/}));expect(rows).toBeVisible();
  const key=rows.querySelector('button')!;fireEvent.click(key);expect(props.onGuess).toHaveBeenCalledWith(key.textContent);
  });
+ it('reaches every Chinese key across pages and retains guesses after navigation',()=>{
+ const keys=scriptKeys('zh-Hans','alphabetical');
+ const props={language:'zh-Hans' as const,onGuess:vi.fn(),disabled:false,guessedLetters:new Set([keys[0]]),correctLetters:new Set([keys[0]]),letterSize:1,rowCount:4};
+ render(<CharacterInput {...props}/>);
+ const seen:string[]=[];
+ do {
+  seen.push(...Array.from(screen.getByTestId('character-rows').querySelectorAll('button')).map(b=>b.textContent!));
+  const next=screen.getByRole('button',{name:'下一组字'});
+  if(next.hasAttribute('disabled'))break;
+  fireEvent.click(next);
+ } while(true);
+ expect(seen).toEqual(keys);
+ while(!screen.getByRole('button',{name:'上一组字'}).hasAttribute('disabled'))fireEvent.click(screen.getByRole('button',{name:'上一组字'}));
+ expect(screen.getByRole('button',{name:keys[0],exact:true})).toBeDisabled();
+ });
 });
