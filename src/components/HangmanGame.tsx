@@ -1086,7 +1086,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
               
               const transformed = showHint 
-                ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint)
+                ? translatedHint.translationAvailable ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint) : translatedHint
                 : null;
               return (
                 <HintCard partOfSpeech={currentWord.partOfSpeech} 
