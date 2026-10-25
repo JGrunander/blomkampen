@@ -418,12 +418,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
-  // Special words never lose; standard words use maxWrongGuesses
-  const gameLost = !isEmptyWord && !isCurrentWordSpecial && !isSignAlphabet && wrongGuesses >= maxWrongGuesses;
+  // Babblarna uses the same finite attempt limit as ordinary rounds.
+  const gameLost = !isEmptyWord && (canonicalCategory === "Babblarna" || !isCurrentWordSpecial && !isSignAlphabet) && wrongGuesses >= maxWrongGuesses;
   const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
-    if (gameOver || variants.every(candidate=>guessedLetters.has(candidate))) return;
+    if (gameOver || (toddlerMode && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
     if (variants.some(candidate=>currentWord.word.includes(candidate))) {
@@ -432,7 +432,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
@@ -644,7 +644,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     const wasSpecialFilter = hasSpecial(wordFilter);
     if (isSpecialFilter) {
       setToddlerMode(true);
-      if (!toddlerInputMode) setToddlerInputMode(null); // Show mode picker
+      setToddlerInputMode(null); // Require an explicit start for each category selection
     } else {
       setToddlerMode(false);
       setToddlerInputMode(null);
@@ -1200,7 +1200,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 transition={{ delay: 0.1 }}
               >
                 <FlowerDisplay
-                  wrongGuesses={(toddlerMode || isSignAlphabet) ? 0 : wrongGuesses}
+                  wrongGuesses={canonicalCategory === "Babblarna" ? wrongGuesses : (toddlerMode || isSignAlphabet) ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
                   gameWon={gameWon}
                   scale={1}
@@ -1284,11 +1284,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 </div>
               </div>
             ) : toddlerMode && isCurrentWordSpecial && toddlerInputMode === "drag" ? (
-              /* Special category word in drag mode - no fail, with back button */
+              /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
                 onGuess={handleGuess}
+                onWrongDrop={canonicalCategory === "Babblarna" ? () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } } : undefined}
                 language={inputLanguage}
                 gameOver={gameOver}
                 letterSize={keyboardLetterSize}
@@ -1298,7 +1299,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 onBackToModePicker={() => setToddlerInputMode(null)}
               />
             ) : toddlerMode && isCurrentWordSpecial && toddlerInputMode === "keyboard" ? (
-              /* Special category word in keyboard mode - no fail, with back button */
+              /* Special category keyboard mode with a back button. */
               <>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
@@ -1576,4 +1577,5 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   );
 };
 export default HangmanGame;
+
 
