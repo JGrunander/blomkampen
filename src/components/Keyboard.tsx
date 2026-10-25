@@ -195,7 +195,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     return englishAlpha3;
   };
 
-  if(language==='zh-Hans'||language==='ko')return <CharacterInput key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize}}/>;
+  if(language==='zh-Hans'||language==='ko'||language==='ja')return <CharacterInput key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/>;
   const rows = getRows().map(row => [...row]);
   const isQwerty = layout === "qwerty";
 
@@ -277,7 +277,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
   const getToggleText = () => {
     const kbLabel = gameText(language, "Tangentbord", "Keyboard", "Тастатура");
-    const abcLabel = language === 'ja'?'あいうえお':language === 'sr'?'АБВГ':'ABCD';
+    const abcLabel = language === 'sr'?'АБВГ':'ABCD';
     const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
     const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
@@ -300,7 +300,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
         {/* Layout toggle + Sign toggle */}
         <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
-          {language !== 'ja' && <motion.button
+          <motion.button
             onClick={toggleLayout}
             className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle ? "animate-[glow-green_2s_ease-in-out_infinite]" : ""}`}
             style={blinkToggle ? { boxShadow: '0 0 12px 4px rgba(34,197,94,0.5)' } : undefined}
@@ -308,7 +308,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
             whileTap={{ scale: 0.95 }}>
 
             {getToggleText()}
-          </motion.button>}
+          </motion.button>
           {onBackToModePicker && (
             <motion.button
               onClick={onBackToModePicker}
