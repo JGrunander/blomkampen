@@ -2,7 +2,7 @@ import {useEffect,useRef,useState} from 'react';
 import hanziReadings from './hanziReadings.json';
 
 // JIS kana keys (including the number row), and Korean standard two-set keys.
-export const kanaRows=['ぬふあうえおやゆよわほへー','たていすかんなにらせ','ちとしはきくまのりれけむ','つさそひこみもねるめろ'];
+export const kanaRows=['ぬふあうえおやゆよわほへー','たていすかんなにらせ゛゜','ちとしはきくまのりれけむ','つさそひこみもねるめろ'];
 export const hangulRows=['ㅂㅈㄷㄱㅅㅛㅕㅑㅐㅔ','ㅁㄴㅇㄹㅎㅗㅓㅏㅣ','ㅋㅌㅊㅍㅠㅜㅡ'];
 const latinRows=['qwertyuiop','asdfghjkl','zxcvbnm'];
 const initial='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
@@ -22,15 +22,21 @@ export function composeHangul(keys:string):string|null {
  return parts.length||v<0||t<0?null:String.fromCharCode(0xac00+(l*21+v)*28+t);
 }
 
-const koreanVariants:Record<string,string>={ㅂ:'ㅃ',ㅈ:'ㅉ',ㄷ:'ㄸ',ㄱ:'ㄲ',ㅅ:'ㅆ',ㅐ:'ㅒ',ㅔ:'ㅖ',ㅗ:'ㅘㅙㅚ',ㅜ:'ㅝㅞㅟ',ㅡ:'ㅢ'};
+export const koreanVariants:Record<string,string>={ㅂ:'ㅃ',ㅈ:'ㅉ',ㄷ:'ㄸ',ㄱ:'ㄲ',ㅅ:'ㅆ',ㅐ:'ㅒ',ㅔ:'ㅖ'};
 const small:Record<string,string>={あ:'ぁ',い:'ぃ',う:'ぅ',え:'ぇ',お:'ぉ',や:'ゃ',ゆ:'ゅ',よ:'ょ',つ:'っ',わ:'ゎを'};
-const katakana=(c:string)=>c==='ー'?c:String.fromCharCode(c.charCodeAt(0)+0x60);
+const katakana=(c:string)=>/^[ぁ-ゖ]$/u.test(c)?String.fromCharCode(c.charCodeAt(0)+0x60):c;
+export const kanaShift:Record<string,string>={あ:'ぁ',い:'ぃ',う:'ぅ',え:'ぇ',お:'ぉ',や:'ゃ',ゆ:'ゅ',よ:'ょ',つ:'っ',わ:'を'};
+export function applyKanaMark(c:string,mark:string):string {
+ const base=c.normalize('NFD').replace(/[\u3099\u309a]/g,'');
+ const combined=(base+(mark==='゛'?'\u3099':'\u309a')).normalize('NFC');
+ return /^[ぁ-ゖァ-ヺ]$/u.test(combined)?combined:c;
+}
 export function kanaVariants(base:string,kat:boolean):string[]{
  const variants=[...(small[base]??'')];
  for(const mark of ['\u3099','\u309a']){const c=(base+mark).normalize('NFC');if(Array.from(c).length===1)variants.push(c);}
  return variants.map(c=>kat?katakana(c):c);
 }
-export const normalizePinyin=(s:string)=>s.toLowerCase().replace(/u:|ü/g,'v').normalize('NFD').replace(/[\u0300-\u036f1-5]/g,'');
+export const normalizePinyin=(s:string)=>s.toLowerCase().normalize('NFD').replace(/u:|u\u0308/g,'v').replace(/[\u0300-\u036f1-5]/g,'');
 export function pinyinCandidates(query:string,letters:string[]):string[]{
  const q=normalizePinyin(query);if(!q)return [];
  const readings=hanziReadings as Record<string,string[]>;
@@ -41,35 +47,39 @@ type Props={language:string;letters:string[];onGuess:(c:string)=>void;disabled:b
 export default function ScriptKeyboard({language,letters,onGuess,disabled,guessedLetters,correctLetters,letterSize}:Props){
  const [draft,setDraft]=useState(''),[kat,setKat]=useState(false),[open,setOpen]=useState<string|null>(null);
  const [candidatePage,setCandidatePage]=useState(0);
+ const [shift,setShift]=useState(false);
  const timer=useRef<ReturnType<typeof setTimeout>|null>(null),held=useRef(false);
  const clearHold=()=>{if(timer.current!==null){clearTimeout(timer.current);timer.current=null;}};
- useEffect(()=>{clearHold();setOpen(null);setDraft('');setCandidatePage(0);return clearHold;},[language,disabled,guessedLetters]);
+ useEffect(()=>{clearHold();setOpen(null);setDraft('');setShift(false);setCandidatePage(0);return clearHold;},[language,disabled,guessedLetters]);
  const ko=language==='ko',ja=language==='ja';
  const rows=ja?kanaRows:ko?hangulRows:latinRows;
- const label=(c:string)=>ja&&kat?katakana(c):c;
- const variants=(c:string)=>ja?kanaVariants(c,kat):ko?Array.from(koreanVariants[c]??''):c==='u'?['ü']:[];
+ const label=(c:string)=>{const key=shift?(ja?kanaShift[c]:ko?koreanVariants[c]:undefined)??c:c;return ja&&kat?katakana(key):key;};
+ const variants=(c:string)=>ja?kanaVariants(c,kat):ko?Array.from(koreanVariants[c]??''):c==='v'?['ü']:[];
  const guess=(c:string)=>{if(!disabled&&!guessedLetters.has(c)){onGuess(c);setDraft('');setOpen(null);}};
  const press=(c:string)=>{
   if(disabled)return;
-  if(ja){guess(c);return;}
+  setShift(false);
+  if(ja){setDraft(previous=>c==='゛'||c==='゜'?applyKanaMark(previous,c):c);setOpen(null);return;}
   setDraft(previous=>ko?(composeHangul(previous+c)===null?previous:previous+c):previous.length<8?previous+c:previous);
   setCandidatePage(0);setOpen(null);
  };
  const composed=ko?composeHangul(draft):draft;
- const ready=ko&&!!composed&&/^[가-힣]$/u.test(composed)&&!guessedLetters.has(composed);
- const candidates=ko?[]:pinyinCandidates(draft,letters);
+ const ready=!!composed&&(ko?/^[가-힣]$/u.test(composed):ja&&/^[ぁ-ゖァ-ヺー]$/u.test(composed))&&!guessedLetters.has(composed);
+ const candidates=ko||ja?[]:pinyinCandidates(draft,letters);
  const pages=Math.ceil(candidates.length/12),safePage=Math.min(candidatePage,Math.max(0,pages-1));
- const copy=ja?{back:'削除',send:'送信',close:'閉じる',help:'長押し、または ▾ で別の文字を選びます。',prev:'前の文字',next:'次の文字'}:ko?{back:'지우기',send:'보내기',close:'닫기',help:'자음과 모음으로 한 글자를 만든 뒤 보내세요. 길게 누르거나 ▾ 를 누르면 다른 글자가 나옵니다.',prev:'이전 글자',next:'다음 글자'}:{back:'删除',send:'提交',close:'关闭',help:'输入拼音，再选择汉字。长按或点击 ▾ 选择变体。',prev:'上一组字',next:'下一组字'};
+ const copy=ja?{back:'削除',send:'送信',close:'閉じる',help:'文字を選び、必要なら ゛・゜ を付けて送信。長押し・▾ でも変体を選べます。',prev:'前の文字',next:'次の文字'}:ko?{back:'지우기',send:'보내기',close:'닫기',help:'자음과 모음으로 한 글자를 만든 뒤 보내세요. 길게 누르거나 ▾ 를 누르면 다른 글자가 나옵니다.',prev:'이전 글자',next:'다음 글자'}:{back:'删除',send:'提交',close:'关闭',help:'输入拼音，再选择汉字。ü 用 V 输入，也可长按 V 选择。',prev:'上一组字',next:'下一组字'};
  const style=(c:string)=>guessedLetters.has(c)?correctLetters.has(c)?'bg-success text-white':'bg-muted/30 text-muted-foreground/40':'bg-white/90 text-foreground border-primary/20';
  return <div className="space-y-3 w-full min-w-0" data-testid="script-keyboard">
   <p className="text-sm text-center">{copy.help}</p>
-  {ja?<div className="flex justify-center"><button type="button" disabled={disabled} aria-pressed={kat} onClick={()=>{clearHold();setKat(v=>!v);setOpen(null);}} className="rounded-xl border border-primary/30 px-4 py-2 bg-white">{kat?'カタカナ → ひらがな':'ひらがな → カタカナ'}</button></div>:<div className="flex justify-center items-center gap-2">
+  {ja&&<div className="flex justify-center"><button type="button" disabled={disabled} aria-pressed={kat} onClick={()=>{clearHold();setKat(v=>!v);setDraft('');setShift(false);setOpen(null);}} className="rounded-xl border border-primary/30 px-4 py-2 bg-white">{kat?'カタカナ → ひらがな':'ひらがな → カタカナ'}</button></div>}
+  <div className="flex justify-center items-center gap-2">
    <output aria-live="polite" className="min-w-20 min-h-12 p-2 rounded-xl bg-white text-center text-2xl" data-testid="script-draft">{composed||'\u00a0'}</output>
    <button type="button" disabled={disabled||!draft} aria-label={copy.back} onClick={()=>{setDraft(s=>s.slice(0,-1));setCandidatePage(0);}} className="rounded-xl border p-3 disabled:opacity-40">⌫</button>
-   {ko&&<button type="button" disabled={disabled||!ready} onClick={()=>{if(ready)guess(composed!);}} className="rounded-xl bg-primary text-white p-3 disabled:opacity-40">{copy.send}</button>}
-  </div>}
+   {(ko||ja)&&<button type="button" disabled={disabled||!ready} onClick={()=>{if(ready)guess(composed!);}} className="rounded-xl bg-primary text-white p-3 disabled:opacity-40">{copy.send}</button>}
+  </div>
+  {(ko||ja)&&<div className="flex justify-center"><button type="button" aria-label="Shift" aria-pressed={shift} disabled={disabled} onClick={()=>{clearHold();setOpen(null);setShift(v=>!v);}} className={`rounded-xl border px-4 py-2 ${shift?'bg-primary text-white':'bg-white'}`}>⇧ Shift</button></div>}
   <div className="flex flex-col items-center gap-2 w-full" data-testid="script-key-rows">{rows.map((row,i)=><div key={i} className="flex gap-1 w-full" style={{maxWidth:`${Array.from(row).length/Math.max(...rows.map(r=>r.length))*100}%`}}>{Array.from(row).map(c=><div className="relative min-w-0 flex-1" key={c}>
-   <button type="button" aria-label={label(c)} aria-expanded={variants(c).length?open===c:undefined} disabled={disabled||(ja&&guessedLetters.has(label(c))&&!variants(c).length)}
+   <button type="button" aria-label={label(c)} aria-expanded={variants(c).length?open===c:undefined} disabled={disabled}
     onPointerDown={e=>{if(e.button!==0)return;clearHold();held.current=false;if(variants(c).length){e.currentTarget.setPointerCapture(e.pointerId);timer.current=setTimeout(()=>{held.current=true;setOpen(c);},450);}}}
     onPointerUp={clearHold} onPointerLeave={clearHold} onPointerCancel={()=>{clearHold();held.current=true;}}
     onContextMenu={e=>{if(variants(c).length)e.preventDefault();}}
