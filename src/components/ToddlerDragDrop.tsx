@@ -11,6 +11,7 @@ interface ToddlerDragDropProps {
   word: string;
   guessedLetters: Set<string>;
   onGuess: (letter: string) => void;
+  onWrongDrop?: () => void;
   language: Language;
   gameOver: boolean;
   letterSize: LetterSize;
@@ -53,7 +54,7 @@ const sizeClasses = {
   5: { button: "w-16 h-16 sm:w-18 sm:h-18 md:w-20 md:h-20 lg:w-24 lg:h-24", text: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl", buttonQwerty: "w-[46px] h-[54px] sm:w-14 sm:h-16 md:w-18 md:h-18 lg:w-24 lg:h-24", textQwerty: "text-2xl sm:text-3xl md:text-4xl lg:text-5xl", ghost: "w-24 h-24 text-6xl", slot: "w-20 h-22 sm:w-24 sm:h-26", slotText: "text-5xl sm:text-6xl" },
 };
 
-const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
+const ToddlerDragDrop = ({ word, guessedLetters, onGuess, onWrongDrop, language, gameOver, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker }: ToddlerDragDropProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const [dragState, setDragState] = useState<DragState | null>(null);
   const [filledSlots, setFilledSlots] = useState<Set<number>>(new Set());
@@ -113,15 +114,13 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
   };
 
   const rows = getRows().map(row => [...row]);
-  // É is a supported Swedish spelling variant, for example ENTRÉ.
-  if (language === "sv" && !rows.flat().includes("É")) rows[rows.length - 1].push("É");
   const isQwerty = layout === "qwerty";
   const hasLongRows = rows.some(row => row.length > 9);
   const sizes = sizeClasses[letterSize];
 
   // Drag handling via global listeners
   useEffect(() => {
-    if (!dragState) return;
+    if (!dragState || gameOver) return;
     const handleMove = (e: PointerEvent) => {
       e.preventDefault();
       setDragState(prev => prev ? { ...prev, x: e.clientX, y: e.clientY } : null);
@@ -152,6 +151,8 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
           onGuess(ch);
         }
       } else {
+        const droppedOnSlot = [...slotRefs.current.values()].some(el => { const r = el.getBoundingClientRect(); return e.clientX >= r.left - 24 && e.clientX <= r.right + 24 && e.clientY >= r.top - 24 && e.clientY <= r.bottom + 24; });
+        if (droppedOnSlot) onWrongDrop?.();
         setShakeLetters(prev => new Set([...prev, dragState.letter]));
         setTimeout(() => setShakeLetters(prev => { const n = new Set(prev); n.delete(dragState!.letter); return n; }), 500);
       }
@@ -166,16 +167,16 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
       window.removeEventListener("pointerup", handleUp);
       window.removeEventListener("pointercancel", handleCancel);
     };
-  }, [dragState, word, filledSlots, onGuess, playCorrectSound]);
+  }, [dragState, word, filledSlots, onGuess, onWrongDrop, gameOver, playCorrectSound]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent, letter: string) => {
     if (gameOver) return;
     const hasUnfilledSlot = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
-    if (!hasUnfilledSlot) return;
+    if (!hasUnfilledSlot && (word.includes(letter) || !onWrongDrop)) return;
     e.preventDefault();
     e.stopPropagation();
     setDragState({ letter, x: e.clientX, y: e.clientY });
-  }, [gameOver, word, filledSlots]);
+  }, [gameOver, word, filledSlots, onWrongDrop]);
 
   const getButtonStyle = (letter: string) => {
     const hasUnfilled = word.split("").some((ch, i) => ch === letter && !filledSlots.has(i));
@@ -374,4 +375,5 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
 };
 
 export default ToddlerDragDrop;
+
 
