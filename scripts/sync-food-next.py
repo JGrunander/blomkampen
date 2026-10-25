@@ -1,4 +1,4 @@
-"""Synchronize 20 food meanings by explicit words; preserve existing entry IDs."""
+"""Synchronize 29 food meanings by explicit words; preserve existing entry IDs."""
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -7,6 +7,7 @@ b=json.loads(p.read_text());before=json.dumps(b,ensure_ascii=False,sort_keys=Tru
 by_id={e['entryId']:e for e in b['entries']}
 vague=dict(zip(['de','es','zh-Hans','ja','ko'],['Denke an Lebensmittel in der Küche.','Piensa en los alimentos de la cocina.','想想厨房里的食物。','台所にある食べ物を思い出そう。','부엌에 있는 먹거리를 떠올려 보세요.']))
 fixes={
+ 'SKINKA':['Kött från grisens bakben, som ofta äts i tunna skivor.','Meat from a pig’s hind leg, often eaten in thin slices.','Месо од задњег бута свиње, које се често једе у танким кришкама.'],
  'YOGHURT':['Mjölkprodukt som får en syrlig smak genom jäsning.','A milk product with a tangy taste made by fermentation.','Млечни производ киселкастог укуса добијен ферментацијом.'],
  'MANDEL':['Avlång ätlig kärna med brunt skal och ljus insida.','An elongated edible seed with brown skin and a pale inside.','Дугуљасто јестиво семе са смеђом кожицом и светлом унутрашњошћу.'],
  'PÄRON':['Saftig frukt som ofta är rund nedtill och smalare vid skaftet.','A juicy fruit, often rounded below and narrower near the stem.','Сочно воће, често округло при дну и уже код петељке.'],
@@ -40,4 +41,4 @@ for line in (ROOT/'content/source/shared-food-next.psv').read_text().splitlines(
   e['hintTranslations']={t['language']:{'hint':t['hint'],'vagueHint':t['vagueHint']} for t in peers if t is not e}
 if json.dumps(b,ensure_ascii=False,sort_keys=True)!=before:
  b['revision']+=1;p.write_text(json.dumps(b,ensure_ascii=False,indent=2)+'\n')
-print('20 food meanings synchronized across nine languages.')
+print('29 food meanings synchronized across nine languages.')
