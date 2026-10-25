@@ -7,39 +7,56 @@ inte ett intyg om att varje befintlig översättning är språkligt korrekt.
 
 ## Verifierat nuläge
 
-Källbas före ändringen: e72a3af424cdbcddcc28ab830540202d1316a84e.
-Efter denna etapp: 2 864 publicerade poster, 320 utkast/granskningsposter och
-166 begrepp med exakt en publicerad motsvarighet i alla åtta språk.
-Fem nya språk har 171 poster vardera. Antal poster inkluderar olika övningstyper.
+Källbas för denna etapp: dc864ac9efffd127fc74db93fd4ba3e8f3401592.
+Aktuellt: 3 278 publicerade poster, 321 utkast/granskningsposter och
+246 begrepp med exakt en publicerad motsvarighet i alla åtta språk.
+De fem nyare språken har 251 poster vardera.
 
-Djur är nu synkat till 63 gemensamma begrepp i varje språk, med direkta och
-indirekta ledtrådar. Fjäril, gräshoppa och trollslända omfattar även extraord som
-saknades i svenska listan. Den gamla jordlevande MASK/WORM-posten har uttryckligen
-preciserats till DAGGMASK/EARTHWORM; det är en dokumenterad betydelseprecisering,
-inte en generell likställning av alla maskar och daggmaskar. 21 poster har tillkommit.
+Djur (63), Kroppen (35), Handlingar (25), Känslor (20), Hemma (29),
+Yrken (25) och Kläder (26) har gemensamma kopplingar. Hemma, Yrken och Kläder
+har i denna etapp fått 80 gemensamma betydelser och direkta/indirekta ledtrådar.
+Garage/garagedörr, entré/hall, altan/stenlagd uteplats/gård och manschetter/hängslen
+är separata betydelser. Engelska busschaufför och serbiska flerordsuttryck har
+preciserats. En identisk serbisk brandmansdubblett har bevarats som utkast.
 
-Kroppen har 35, Handlingar 25 och Känslor 20 gemensamma begrepp. Dessa antal
-visar kopplingstäckning, inte att all språkgranskning är avslutad.
-Mat, natur och saker har endast delvis gemensam täckning. Färger, skola, familj,
-högtider, sport, kläder, yrken och hemma saknar fortfarande motsvarande paket i
-de fem nya språken. Geografi, kultur och specialövningar behöver egna genomgångar.
-Full matris finns i ORDSYNKNING-TACKNING.md.
+Samtliga publicerade poster har nu explicit ordklass eller typ av språklig enhet.
+En ordkontrollerad granskningsmanifest skyddar äldre klassningar mot oavsiktliga
+ordbyten. Tempus och sammansättning är separata träningsmål; exempelvis kan
+ICE-COLD ingå både i adjektivträning och sammansättningar med bindestreck.
+Filtren och ledtrådskortet härleder inte publicerade ords klass från ämnet.
+Detta är en AI-granskning av klassningen, inte sakkunnig certifiering av alla ledtrådar.
+
+Alla 40 språkegna grammatikövningar har nu översatta instruktioner i alla åtta
+stödspråk. Endast övningsmeningen och grundformen behålls på träningsspråket.
+
+Mat, natur och saker är delvis synkade. Färger, skola, familj, högtider och sport
+återstår, liksom geografi, kultur, äldre grammatik och specialövningar.
+Den vanliga ämneskön innehåller fortfarande 814 poster; det är inte 814 unika ord.
+Italienska/franska är inte införda eller klarmarkerade. Full matris finns i
+ORDSYNKNING-TACKNING.md.
+
+Verifierat: innehållsbygge; 84 djur-/kroppsbegrepp med 5 376 ledtrådspar;
+djurens 4 032 par; de 80 nya betydelsernas 5 120 par inklusive indirekta ledtrådar;
+40 grammatikövningar med 320 översatta instruktioner; faktiska runtimefilter;
+CJK-svar och läckagekontroll; återimport utan ändrat innehåll.
+Full appbyggnad, Vitest, browser-/mobiltest och driftsättning är inte verifierade
+för denna etapp.
 
 ## Konkreta fynd och beslut
 
 | Fynd | Bedömning | Åtgärd/status |
 |---|---|---|
-| 1 410 publicerade poster saknar explicit partOfSpeech | Inte 1 410 bevisade språkfel; omfattar även tecken/bokstäver och äldre kategoribaserad klassning | Granska ordposter individuellt, markera andra övningar som annan typ |
-| 1 040 poster i vanliga ämneskategorier har kvar någon synk-/metadatafråga | Köposter är inte unika saknade betydelser; samma betydelse kan finnas under flera äldre ID:n | Genererad postkö i LANGUAGE-SYNC-AUDIT.json |
-| Ordklass kan fortfarande härledas från temat som reserv | Känslor behöver inte vara adjektiv; artiklar, partiklar och bokstäver är inte automatiskt substantiv | Ersätt reservvägen efter explicit granskning, inte massklassning |
-| Tempus och sammansättningar ligger i samma menytyp som ordklasser | Blandar grammatiskt begrepp med träningsmål | Separera ordklass från mål och grammatiska drag |
-| Nya grammar-completion-verb har inte egna tempusmetadata | De kan hamna under Verb men missas av äldre Tempus-filter | Inför explicita träningsmål/drag och testa filtret |
-| Stödspråk för de 40 nya språkövningarna översätter ramen men behåller hela originalprompten | Användaren får inte alltid den grammatiska instruktionen helt på stödspråket | Separera instruktion från målspråksmening och grundform; översätt instruktionen på riktigt |
-| legacy.sv.0582 GARAGEDÖRR, en.0582 GARAGE, sr.0582 ГАРАЖА | Dörren och byggnaden är olika begrepp | Bevara som olika betydelser och komplettera båda; matcha inte efter nummer |
+| Saknad explicit ordklass | Noll publicerade poster saknar klassning nu | Ordklass och enhetstyp finns per post; ledtrådsgranskningen är separat |
+| 814 poster i vanliga ämneskategorier har kvar någon synk-/metadatafråga | Köposter är inte unika saknade betydelser; samma betydelse kan finnas under flera äldre ID:n | Genererad postkö i LANGUAGE-SYNC-AUDIT.json |
+| Tidigare kategoribaserad ordklassreserv | Känslor behöver inte vara adjektiv; artiklar, partiklar och bokstäver är inte automatiskt substantiv | Ersatt för publicerade filter och ledtrådskort med explicit metadata |
+| Tempus och sammansättningar ligger i samma menytyp som ordklasser | Blandar grammatiskt begrepp med träningsmål | Infört learningGoals för tempus och sammansättningar; mer grammatik återstår |
+| Nya grammar-completion-verb har inte egna tempusmetadata | De kan hamna under Verb men missas av äldre Tempus-filter | Tempusmål införda och runtimefilter testade |
+| Stödspråk för de 40 nya språkövningarna översätter ramen men behåller hela originalprompten | Användaren får inte alltid den grammatiska instruktionen helt på stödspråket | Genomfört för samtliga 40 övningar och åtta stödspråk |
+| legacy.sv.0582 GARAGEDÖRR, en.0582 GARAGE, sr.0582 ГАРАЖА | Dörren och byggnaden är olika begrepp | Genomfört i alla åtta språk |
 | legacy.sv.0163 ÄLV, en.0163 STREAM, sr.0163 ПОТОК | Olika storlek/betydelse hos vattendrag | Separera/precisera betydelser före gemensam koppling |
-| legacy.sv.0585 ENTRÉ, en.0585 HALLWAY, sr.0585 ХОДНИК | Ingång och korridor/hall är inte samma betydelse | Granska även ledtråden, som nu blandar dem |
+| legacy.sv.0585 ENTRÉ, en.0585 HALLWAY, sr.0585 ХОДНИК | Ingång och korridor/hall är inte samma betydelse | Betydelser och ledtrådar är nu separerade i åtta språk |
 | legacy.sv.0487 VATTENPO | Avhuggen svensk stavning | Rätta till VATTENPOLO och testa återimport; ännu kvar i aktuell katalog |
-| Kinesiska måttordsövningar kan ha flera språkligt möjliga svar | En generell mening kan tillåta exempelvis 个 eller 位 | Precisera frågan eller stöd flera riktiga svar i aktuellt spelläge |
+| Kinesiska måttordsövningar kan ha flera språkligt möjliga svar | En generell mening kan tillåta exempelvis 个 eller 位 | Personövningen preciserar det allmänna måttordet och utesluter 位/名 |
 | Bokstavsspelet använder versaler | Kan användas för ordgissning men inte bevisa korrekt tysk/fransk normal ortografi | Skiftlägesövningar måste ha egen exakt rättning och visning |
 | Svenskt teckenspråk | Gränssnittsspråk ändrar inte teckenspråk | Behåll svensk språkidentitet och befintliga bilder |
 

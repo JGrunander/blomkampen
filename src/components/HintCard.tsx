@@ -1,5 +1,5 @@
 import {gameText} from '@/content/gameLocale';
-import { explicitWordClass } from "@/utils/wordSelection";
+import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -8,7 +8,7 @@ import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
 import { isAudioMuted } from "@/utils/audioMute";
 import { speakText } from "@/utils/speechHelper";
-import { thematicCategories, getWordClass, getWordClassLabel } from "@/utils/wordClassHelper";
+import { thematicCategories } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   partOfSpeech?: string;
@@ -76,9 +76,9 @@ const HintCard = ({
       <div className="grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2">
         {/* Left: word class */}
         <div className="flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
-          {category && showHint && !["särskrivning", "open compound", "hyphenated compound", "closed compound"].includes((explicitWordClass(partOfSpeech) ?? getWordClass(category))) && (
+          {showHint && partOfSpeechLabel(partOfSpeech, language) && (
             <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">
-              ({getWordClassLabel((explicitWordClass(partOfSpeech) ?? getWordClass(category)), language)})
+              ({partOfSpeechLabel(partOfSpeech, language)})
             </span>
           )}
         </div>

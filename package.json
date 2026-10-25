@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "content:import": "node scripts/import-content.cjs",
     "pretest": "node scripts/build-content.cjs",
-    "pretest:watch": "node scripts/build-content.cjs"
+    "pretest:watch": "node scripts/build-content.cjs",
+    "content:test-sync": "node scripts/check-language-sync.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",

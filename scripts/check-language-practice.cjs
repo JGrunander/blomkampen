@@ -3,6 +3,7 @@ const {readBank,assertValid,loadTS}=require('./content-tools.cjs');
 const {equivalentEntry,exerciseHint}=loadTS('src/content/exercises.ts');
 const bank=readBank();assertValid(bank);
 const languages=Object.keys(bank.languageVariants);
+const instructions=require('../content/source/practice-instructions.json');
 const rows=bank.entries.filter(e=>e.entryId.startsWith('practice.'));
 assert.equal(rows.length,40);
 for(const language of languages){
@@ -15,7 +16,8 @@ for(const entry of rows){
  assert.equal(entry.exerciseKey,entry.entryId);
  assert.ok(entry.hint.includes('___'));
  for(const language of languages){
-  assert.ok(exerciseHint(bank,entry,language).hint.includes(entry.hint));
+  const [rule,prompt]=instructions.exercises[entry.entryId.slice('practice.'.length)];
+  assert.equal(exerciseHint(bank,entry,language).hint,instructions.rules[rule][languages.indexOf(language)]+'\n'+prompt);
   if(language!==entry.language)assert.equal(equivalentEntry(bank,entry,language),null);
  }
  if(['ja','ko','zh-Hans'].includes(entry.language)){
@@ -32,4 +34,4 @@ assert.equal(get('practice.es.agreement').acceptedAnswers[0],'ROJA');
 assert.equal(get('practice.zh-Hans.classifier-book').acceptedAnswers[0],'本');
 assert.equal(get('practice.ja.object-particle').acceptedAnswers[0],'を');
 assert.equal(get('practice.ko.object-vowel').acceptedAnswers[0],'를');
-console.log('40 native exercises; 320 hint-language checks; grammar isolation and script checks passed.');
+console.log('40 native exercises; 320 translated-instruction checks; grammar isolation and script checks passed.');

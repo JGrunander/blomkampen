@@ -3,7 +3,7 @@ const {readBank,assertValid,loadTS}=require('./content-tools.cjs');
 const {equivalentEntry,exerciseHint}=loadTS('src/content/exercises.ts');
 const bank=readBank();assertValid(bank);
 const langs=Object.keys(bank.languageVariants);
-const linked=bank.entries.filter(e=>e.language==='sv'&&e.conceptId.startsWith('subject.'));
+const linked=bank.entries.filter(e=>e.language==='sv'&&(e.conceptId.startsWith('subject.animal.')||e.conceptId.startsWith('subject.body.')));
 assert.equal(linked.length,84);
 const reversed={...bank,entries:[...bank.entries].reverse()};
 let pairs=0;

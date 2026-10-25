@@ -4,10 +4,18 @@ export const explicitWordClass=(part?:string):WordClass|undefined=>({noun:'subst
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
- if(filter.type==='wordclass'&&filter.wordClass==='tempus'&&['past','present','progressive'].includes(word.exerciseType??''))return true;
+ if(filter.type==='wordclass'){
+  if(!matchesFilter(word.category,{type:'all'}))return false;
+  const goal=({tempus:'tense','särskrivning':'compound','open compound':'open-compound','hyphenated compound':'hyphenated-compound','closed compound':'closed-compound'} as Record<string,string>)[filter.wordClass];
+  if(goal&&word.learningGoals?.includes(goal))return true;
+  if(filter.wordClass==='tempus'&&['past','present','progressive'].includes(word.exerciseType??''))return true;
+  // Published content must carry its own classification; a topic is not a word class.
+  if(word.entryId&&!word.partOfSpeech)return false;
+ }
  if(filter.type==='wordclass'&&word.partOfSpeech){if(!matchesFilter(word.category,{type:'all'}))return false;return explicitWordClass(word.partOfSpeech)===filter.wordClass;}
  return matchesFilter(word.category,filter);
 }
 export function eligibleWords(words:WordData[],difficulty:Difficulty,filter:WordFilter={type:'all'}){
  return words.filter(word=>word.difficulty===difficulty&&wordMatchesFilter(word,filter));
 }
+

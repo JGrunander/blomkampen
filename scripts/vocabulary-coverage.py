@@ -28,7 +28,7 @@ lines+=['',f'Totalt: {len(shared)} gemensamma begrepp; {len(entries)} publicerad
 '- Äldre extraord på engelska/serbiska måste också ingå i unionen; svenska är inte hela inventeringen.',
 '- Ordklasser, tempus, sammansättningar och teckenspråk kräver språkegna regler. Se SPRAKMODELL-2026-10-25.md.',
 '- Likadant stavade ord kan vara olika begrepp: japanska あし för fot respektive ben har separata ledtrådar.',
-'- Den äldre kategoribaserade ordklassreservvägen är ännu inte ersatt i hela spelet.']
+'- Publicerade poster har explicit ordklass. Filter och ledtrådskort härleder inte ordklass från ämnet; tempus och sammansättningar har separata träningsmål.']
 (root/'docs').mkdir(exist_ok=True)
 (root/'docs/ORDSYNKNING-TACKNING.md').write_text('\n'.join(lines)+'\n')
 print('\n'.join(lines))

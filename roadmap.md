@@ -7,18 +7,20 @@ Denna status gäller framför äldre etappbeskrivningar längre ned.
 
 - [x] Inventera samtliga publicerade poster och skapa en reproducerbar kö för synk- och ordklassfrågor.
 - [x] Slutför djurkategorins kopplingar: 63 begrepp i samtliga åtta språk med direkta och indirekta ledtrådar.
+- [x] Synka Hemma (29), Yrken (25) och Kläder (26) med separata betydelser och åtta språk.
+- [x] Separera tempus/sammansättning från ordklass i metadata, filter och redigerare.
 - [ ] Rätta de konkreta innehålls- och grammatikfynden i [granskningen](docs/SYNK-GRANSKNING-OCH-IT-FR.md).
 - [ ] Slutför resterande ämneskategorier, inklusive extraord i engelska och serbiska.
-- [ ] Granska ordklasser per språk och ersätt äldre kategoribaserad reservklassning.
+- [x] Granska publicerade ords klassning och ersätt kategoribaserad reserv i filter/ledtrådskort.
 - [ ] Separera träningsmål från ordklass och slutför språkegna grammatikövningar.
-- [ ] Översätt grammatikinstruktioner på riktigt; behåll endast exempelmening/grundform på träningsspråket.
+- [x] Översätt de 40 språkegna övningarnas instruktioner till åtta stödspråk; behåll exempel/grundform på träningsspråket.
 - [ ] Kontrollera kultur, geografi, släktskap, skrivsätt, teckenspråk och övriga språkberoende skillnader.
 - [ ] Verifiera svar, ledtrådar, filter, inmatning, uppläsning och mobil/iPad för befintliga språk.
 - [ ] När befintlig synk och granskning är klara: inför italienska och franska med hela ämnesbanken och språkegna träningsregler.
 - [ ] Testa tio språk och alla 90 riktade språkpar innan fullständigt stöd markeras klart.
 
-Aktuellt: 166 gemensamma begrepp, 2 864 publicerade poster, 320 utkast/granskningsposter.
-De fem nyare språken har 171 poster vardera. Hela synken är inte färdig.
+Aktuellt: 246 gemensamma begrepp, 3 278 publicerade poster, 321 utkast/granskningsposter.
+De fem nyare språken har 251 poster vardera. Hela synken är inte färdig.
 [Språkgranskning och införandekrav](docs/SYNK-GRANSKNING-OCH-IT-FR.md) ·
 [Täckningsmatris](docs/ORDSYNKNING-TACKNING.md) ·
 [Maskinell granskningskö](docs/LANGUAGE-SYNC-AUDIT.json).

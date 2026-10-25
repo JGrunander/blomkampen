@@ -30,10 +30,10 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | Frost | 10 | 10 | 10 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Barnvisor | 15 | 15 | 15 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sport | 30 | 31 | 31 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Kläder | 25 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Yrken | 25 | 25 | 26 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Kläder | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 26 | 26 |
+| Yrken | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 | 25 |
 | Känslor | 20 | 21 | 21 | 20 | 20 | 20 | 20 | 20 | 20 |
-| Hemma | 25 | 25 | 25 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Hemma | 29 | 29 | 29 | 29 | 29 | 29 | 29 | 29 | 29 |
 | Särskrivningar | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Teckenspråk Vanliga | 6 | 6 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Teckenspråk Alfabet | 29 | 29 | 29 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -48,7 +48,7 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | practice-classifiers | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | practice-particles | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 0 |
 
-Totalt: 166 gemensamma begrepp; 2864 publicerade poster.
+Totalt: 246 gemensamma begrepp; 3278 publicerade poster.
 
 ## Fortsatt arbete
 
@@ -58,4 +58,4 @@ Totalt: 166 gemensamma begrepp; 2864 publicerade poster.
 - Äldre extraord på engelska/serbiska måste också ingå i unionen; svenska är inte hela inventeringen.
 - Ordklasser, tempus, sammansättningar och teckenspråk kräver språkegna regler. Se SPRAKMODELL-2026-10-25.md.
 - Likadant stavade ord kan vara olika begrepp: japanska あし för fot respektive ben har separata ledtrådar.
-- Den äldre kategoribaserade ordklassreservvägen är ännu inte ersatt i hela spelet.
+- Publicerade poster har explicit ordklass. Filter och ledtrådskort härleder inte ordklass från ämnet; tempus och sammansättningar har separata träningsmål.

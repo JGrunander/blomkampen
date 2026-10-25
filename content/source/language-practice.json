@@ -1,58 +1,303 @@
 {
- "sv": [
-  ["plural", "number", "KATTER", "En katt, flera ___.", "noun"],
-  ["definite", "determination", "HUNDEN", "En hund. Skriv ordet i bestämd form: den där ___.", "noun"],
-  ["present", "verbs", "SPRINGER", "Varje dag ___ jag till skolan. Grundform: springa.", "verb"],
-  ["past", "verbs", "SPRANG", "I går ___ jag till skolan. Grundform: springa.", "verb"],
-  ["agreement", "agreement", "RÖTT", "En röd bil, ett ___ hus.", "adjective"]
- ],
- "en": [
-  ["plural", "number", "CATS", "One cat, two ___.", "noun"],
-  ["article", "determination", "AN", "I ate ___ apple. Choose the indefinite article.", "other"],
-  ["present", "verbs", "RUNS", "She ___ every day. Base form: run.", "verb"],
-  ["past", "verbs", "RAN", "Yesterday I ___ to school. Base form: run.", "verb"],
-  ["progressive", "verbs", "RUNNING", "I am ___ right now. Base form: run.", "verb"]
- ],
- "sr": [
-  ["accusative", "case", "ПСА", "Видим ___. Основни облик: пас.", "noun"],
-  ["plural", "number", "МАЧКЕ", "Једна мачка, две ___.", "noun"],
-  ["agreement", "agreement", "ЛЕПА", "Леп дечак, ___ девојчица.", "adjective"],
-  ["present", "verbs", "ЧИТА", "Он ___ књигу. Основни облик: читати.", "verb"],
-  ["past", "verbs", "ЧИТАО", "Он је јуче ___ књигу. Основни облик: читати.", "verb"]
- ],
- "de": [
-  ["article-masculine", "determination", "der", "___ Hund schläft. Ergänze den bestimmten Artikel im Nominativ.", "other"],
-  ["article-feminine", "determination", "die", "___ Katze schläft. Ergänze den bestimmten Artikel im Nominativ.", "other"],
-  ["article-neuter", "determination", "das", "___ Kind schläft. Ergänze den bestimmten Artikel im Nominativ.", "other"],
-  ["present", "verbs", "spielt", "Er ___ jeden Tag. Grundform: spielen. Verwende das Präsens.", "verb"],
-  ["past", "verbs", "spielte", "Gestern ___ er im Garten. Grundform: spielen. Verwende das Präteritum.", "verb"]
- ],
- "es": [
-  ["article-masculine", "determination", "el", "___ libro está en la mesa. Escribe el artículo definido.", "other"],
-  ["article-feminine", "determination", "la", "___ casa es grande. Escribe el artículo definido.", "other"],
-  ["plural", "number", "gatos", "Un gato, dos ___.", "noun"],
-  ["agreement", "agreement", "roja", "Un coche rojo, una casa ___.", "adjective"],
-  ["present", "verbs", "come", "Ella ___ una manzana cada día. Infinitivo: comer. Usa el presente.", "verb"]
- ],
- "zh-Hans": [
-  ["classifier-animal", "classifiers", "只", "填写量词：一___猫。", "other", "zhī"],
-  ["classifier-book", "classifiers", "本", "填写量词：三___书。", "other", "běn"],
-  ["classifier-fish", "classifiers", "条", "填写量词：两___鱼。", "other", "tiáo"],
-  ["classifier-person", "classifiers", "个", "填写常用量词：一___人。", "other", "gè"],
-  ["pronoun-plural", "number", "们", "把“我”变成表示一群人的代词：我___。", "other", "men"]
- ],
- "ja": [
-  ["object-particle", "particles", "を", "助詞を入れましょう：りんご___たべます。", "other"],
-  ["destination-particle", "particles", "に", "行き先を示す助詞：がっこう___いきます。「へ」以外で答えましょう。", "other"],
-  ["place-particle", "particles", "で", "動作の場所を示す助詞：こうえん___あそびます。", "other"],
-  ["possessive-particle", "particles", "の", "持ち主を示す助詞：わたし___ほんです。", "other"],
-  ["topic-particle", "particles", "は", "話題を示す助詞：わたし___がくせいです。", "other"]
- ],
- "ko": [
-  ["object-consonant", "particles", "을", "목적격 조사: 책___ 읽어요.", "other"],
-  ["object-vowel", "particles", "를", "목적격 조사: 사과___ 먹어요.", "other"],
-  ["subject-consonant", "particles", "이", "주격 조사: 학생___ 와요.", "other"],
-  ["subject-vowel", "particles", "가", "주격 조사: 친구___ 와요.", "other"],
-  ["location", "particles", "에서", "행동이 일어나는 장소를 나타내는 조사: 학교___ 공부해요.", "other"]
- ]
+  "sv": [
+    [
+      "plural",
+      "number",
+      "KATTER",
+      "Skriv pluralformen.\nEn katt, flera ___.",
+      "noun"
+    ],
+    [
+      "definite",
+      "determination",
+      "HUNDEN",
+      "Skriv substantivet i bestämd form singular.\nEn hund. Den där ___.",
+      "noun"
+    ],
+    [
+      "present",
+      "verbs",
+      "SPRINGER",
+      "Böj verbet i presens så att det passar meningen. Grundformen står inom parentes.\nVarje dag ___ jag till skolan. (springa)",
+      "verb"
+    ],
+    [
+      "past",
+      "verbs",
+      "SPRANG",
+      "Fyll i verbformen för dåtid. Grundformen står inom parentes.\nI går ___ jag till skolan. (springa)",
+      "verb"
+    ],
+    [
+      "agreement",
+      "agreement",
+      "RÖTT",
+      "Anpassa adjektivets form till det nya substantivet.\nEn röd bil, ett ___ hus.",
+      "adjective"
+    ]
+  ],
+  "en": [
+    [
+      "plural",
+      "number",
+      "CATS",
+      "Write the plural form.\nOne cat, two ___.",
+      "noun"
+    ],
+    [
+      "article",
+      "determination",
+      "AN",
+      "Choose the indefinite article.\nI ate ___ apple.",
+      "determiner"
+    ],
+    [
+      "present",
+      "verbs",
+      "RUNS",
+      "Put the verb in the present tense to fit the sentence. The base form is in parentheses.\nShe ___ every day. (run)",
+      "verb"
+    ],
+    [
+      "past",
+      "verbs",
+      "RAN",
+      "Fill in the verb form for the past. The base form is in parentheses.\nYesterday I ___ to school. (run)",
+      "verb"
+    ],
+    [
+      "progressive",
+      "verbs",
+      "RUNNING",
+      "Fill in the verb’s ing-form for an ongoing action.\nI am ___ right now. (run)",
+      "verb"
+    ]
+  ],
+  "sr": [
+    [
+      "accusative",
+      "case",
+      "ПСА",
+      "Напиши именицу у акузативу. Основни облик је у загради.\nВидим ___. (пас)",
+      "noun"
+    ],
+    [
+      "plural",
+      "number",
+      "МАЧКЕ",
+      "Напиши облик множине.\nЈедна мачка, две ___.",
+      "noun"
+    ],
+    [
+      "agreement",
+      "agreement",
+      "ЛЕПА",
+      "Прилагоди придев новој именици.\nЛеп дечак, ___ девојчица.",
+      "adjective"
+    ],
+    [
+      "present",
+      "verbs",
+      "ЧИТА",
+      "Стави глагол у презент тако да одговара реченици. Основни облик је у загради.\nОн ___ књигу. (читати)",
+      "verb"
+    ],
+    [
+      "past",
+      "verbs",
+      "ЧИТАО",
+      "Упиши глаголски облик за прошло време. Основни облик је у загради.\nОн је јуче ___ књигу. (читати)",
+      "verb"
+    ]
+  ],
+  "de": [
+    [
+      "article-masculine",
+      "determination",
+      "der",
+      "Ergänze den bestimmten Artikel im Nominativ.\n___ Hund schläft.",
+      "determiner"
+    ],
+    [
+      "article-feminine",
+      "determination",
+      "die",
+      "Ergänze den bestimmten Artikel im Nominativ.\n___ Katze schläft.",
+      "determiner"
+    ],
+    [
+      "article-neuter",
+      "determination",
+      "das",
+      "Ergänze den bestimmten Artikel im Nominativ.\n___ Kind schläft.",
+      "determiner"
+    ],
+    [
+      "present",
+      "verbs",
+      "spielt",
+      "Setze das Verb passend zum Satz ins Präsens. Die Grundform steht in Klammern.\nEr ___ jeden Tag. (spielen)",
+      "verb"
+    ],
+    [
+      "past",
+      "verbs",
+      "spielte",
+      "Verwende das Präteritum. Die Grundform steht in Klammern.\nGestern ___ er im Garten. (spielen)",
+      "verb"
+    ]
+  ],
+  "es": [
+    [
+      "article-masculine",
+      "determination",
+      "el",
+      "Escribe el artículo definido.\n___ libro está en la mesa.",
+      "determiner"
+    ],
+    [
+      "article-feminine",
+      "determination",
+      "la",
+      "Escribe el artículo definido.\n___ casa es grande.",
+      "determiner"
+    ],
+    [
+      "plural",
+      "number",
+      "gatos",
+      "Escribe la forma plural.\nUn gato, dos ___.",
+      "noun"
+    ],
+    [
+      "agreement",
+      "agreement",
+      "roja",
+      "Haz que el adjetivo concuerde con el nuevo sustantivo.\nUn coche rojo, una casa ___.",
+      "adjective"
+    ],
+    [
+      "present",
+      "verbs",
+      "come",
+      "Conjuga el verbo en presente para completar la frase. El infinitivo está entre paréntesis.\nElla ___ una manzana cada día. (comer)",
+      "verb"
+    ]
+  ],
+  "zh-Hans": [
+    [
+      "classifier-animal",
+      "classifiers",
+      "只",
+      "填写这个名词常用的量词。\n一___猫。",
+      "classifier",
+      "zhī"
+    ],
+    [
+      "classifier-book",
+      "classifiers",
+      "本",
+      "填写这个名词常用的量词。\n三___书。",
+      "classifier",
+      "běn"
+    ],
+    [
+      "classifier-fish",
+      "classifiers",
+      "条",
+      "填写这个名词常用的量词。\n两___鱼。",
+      "classifier",
+      "tiáo"
+    ],
+    [
+      "classifier-person",
+      "classifiers",
+      "个",
+      "填写通用量词，不用“位”或“名”。\n一___人。",
+      "classifier",
+      "gè"
+    ],
+    [
+      "pronoun-plural",
+      "number",
+      "们",
+      "添加后缀，把“我”变成表示一群人的代词。\n我___。",
+      "suffix",
+      "men"
+    ]
+  ],
+  "ja": [
+    [
+      "object-particle",
+      "particles",
+      "を",
+      "目的語の助詞：\nりんご___たべます。",
+      "particle"
+    ],
+    [
+      "destination-particle",
+      "particles",
+      "に",
+      "行き先の助詞。「へ」以外：\nがっこう___いきます。",
+      "particle"
+    ],
+    [
+      "place-particle",
+      "particles",
+      "で",
+      "動作場所の助詞：\nこうえん___あそびます。",
+      "particle"
+    ],
+    [
+      "possessive-particle",
+      "particles",
+      "の",
+      "持ち主を示す助詞：\nわたし___ほんです。",
+      "particle"
+    ],
+    [
+      "topic-particle",
+      "particles",
+      "は",
+      "話題を示す助詞：\nわたし___がくせいです。",
+      "particle"
+    ]
+  ],
+  "ko": [
+    [
+      "object-consonant",
+      "particles",
+      "을",
+      "목적격 조사:\n책___ 읽어요.",
+      "particle"
+    ],
+    [
+      "object-vowel",
+      "particles",
+      "를",
+      "목적격 조사:\n사과___ 먹어요.",
+      "particle"
+    ],
+    [
+      "subject-consonant",
+      "particles",
+      "이",
+      "주격 조사:\n학생___ 와요.",
+      "particle"
+    ],
+    [
+      "subject-vowel",
+      "particles",
+      "가",
+      "주격 조사:\n친구___ 와요.",
+      "particle"
+    ],
+    [
+      "location",
+      "particles",
+      "에서",
+      "행동 장소의 조사:\n학교___ 공부해요.",
+      "particle"
+    ]
+  ]
 }
