@@ -1,26 +1,45 @@
-import {useState} from 'react';
-import {ChevronDown} from 'lucide-react';
-import WordFilterDropdown from './WordFilterDropdown';
+import {useMemo, useState} from 'react';
+import {Check, ChevronDown, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
-import {publishedCatalog,publishedWords} from '@/content/runtime';
-import {gameText,isLegacyLanguage} from '@/content/gameLocale';
-import {getWordClassLabel,type WordFilter,type WordClass} from '@/utils/wordClassHelper';
-import {wordMatchesFilter} from '@/utils/wordSelection';
-import {Button} from './ui/button';
-import {Popover,PopoverContent,PopoverTrigger} from './ui/popover';
+import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
+import type {WordFilter} from '@/utils/wordClassHelper';
+import {Popover, PopoverContent, PopoverTrigger} from './ui/popover';
+import './GameCategorySelector.css';
+
 type Props={language:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 export default function GameCategorySelector(props:Props){
+ // Remount only the picker on a language change, clearing unconfirmed choices.
+ return <CategoryPicker key={props.language} {...props}/>;
+}
+function CategoryPicker({language,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
- if(isLegacyLanguage(props.language))return <WordFilterDropdown {...props} language={props.language}/>;
- const {language,wordFilter,onWordFilterChange}=props;
- const words=publishedWords(language);
- const categories=publishedCatalog.categories.filter(c=>words.some(w=>w.categoryIds?.includes(c.id)));
- const title=gameText(language,'Kategorier','Categories','Категорије');
- const all=gameText(language,'Alla','All','Све');
- const options:{label:string;filter:WordFilter}[]=[{label:all,filter:{type:'all'}},...categories.map(c=>({label:c.labels[language],filter:{type:'category' as const,categoryKey:'id:'+c.id}}))];
- const classes:{part:string;key:WordClass}[]=[{part:'noun',key:'substantiv'},{part:'verb',key:'verb'},{part:'adjective',key:'adjektiv'},{part:'tense',key:'tempus'}];
- for(const c of classes)if(words.some(w=>wordMatchesFilter(w,{type:'wordclass',wordClass:c.key})))options.push({label:getWordClassLabel(c.key,language),filter:{type:'wordclass',wordClass:c.key}});
- const selected=(filter:WordFilter)=>wordFilter.type==='multi'?wordFilter.selections.some(f=>JSON.stringify(f)===JSON.stringify(filter)):JSON.stringify(wordFilter)===JSON.stringify(filter);
- const toggle=(filter:WordFilter)=>{if(filter.type==='multi')return;if(filter.type==='all'){onWordFilterChange(filter);setOpen(false);return;}const current=wordFilter.type==='multi'?wordFilter.selections:wordFilter.type==='all'?[]:[wordFilter];const next=selected(filter)?current.filter(f=>JSON.stringify(f)!==JSON.stringify(filter)):[...current,filter];onWordFilterChange(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});};
- return <Popover open={open} onOpenChange={setOpen}><PopoverTrigger asChild><Button variant="outline" className="h-auto min-h-11 rounded-full border-2 border-primary/30 gap-2 max-w-[90vw] whitespace-normal">{title}: {options.filter(o=>selected(o.filter)).map(o=>o.label).join(', ')||all}<ChevronDown className="shrink-0 w-4"/></Button></PopoverTrigger><PopoverContent className="max-w-[90vw] max-h-[70vh] overflow-auto rounded-2xl"><p className="font-bold mb-2">{title}</p>{options.map(o=><Button key={o.label} variant={selected(o.filter)?'default':'ghost'} aria-pressed={selected(o.filter)} className="w-full justify-start" onClick={()=>toggle(o.filter)}>{o.label}</Button>)}</PopoverContent></Popover>;
+ const [draft,setDraft]=useState<WordFilter>(wordFilter);
+ const [multiple,setMultiple]=useState(wordFilter.type==='multi');
+ const groups=useMemo(()=>buildCategoryMenu(language),[language]);
+ const text=categoryMenuText(language);
+ const all:MenuOption={id:'all',label:text.all,filter:{type:'all'}};
+ const options=[all,...menuGroupOrder.flatMap(group=>groups[group])];
+ const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
+ const label=(filter:WordFilter):string=>filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
+ const changeOpen=(value:boolean)=>{if(value){setDraft(wordFilter);setMultiple(wordFilter.type==='multi');}setOpen(value);};
+ const choose=(filter:MenuOption['filter'])=>{
+  if(!multiple||filter.type==='all'){setDraft(filter);return;}
+  const current=draft.type==='multi'?draft.selections:draft.type==='all'?[]:[draft];
+  const next=selected(filter)?current.filter(f=>!sameMenuFilter(f,filter)):[...current,filter];
+  setDraft(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});
+ };
+ const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span>{option.label}</span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
+ return <Popover modal open={open} onOpenChange={changeOpen}>
+  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span>{label(wordFilter)}</span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
+  <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
+   <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
+   <div className="category-picker-scroll">
+    <div className="category-picker-all">{card(all)}<label className="category-picker-multiple"><input type="checkbox" checked={multiple} onChange={e=>{setMultiple(e.target.checked);if(!e.target.checked&&draft.type==='multi')setDraft(draft.selections[0]??{type:'all'});}}/>{text.multiple}</label></div>
+    {menuGroupOrder.filter(group=>groups[group].length>0).map(group=><details className="category-picker-group" key={group} open={group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
+     <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary><div className="category-picker-grid">{groups[group].map(card)}</div>
+    </details>)}
+   </div>
+   <div className="category-picker-footer"><span aria-live="polite">{text.selected}: {label(draft)}</span><button type="button" className="category-picker-apply" onClick={()=>{onWordFilterChange(draft);setOpen(false);}}>{text.apply}</button></div>
+  </PopoverContent>
+ </Popover>;
 }

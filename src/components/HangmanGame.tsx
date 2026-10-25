@@ -627,7 +627,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Handle word filter change
   const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
     setWordFilter(newFilter);
-    const nextDifficulty=!isLegacyLanguage(language)&&!eligibleWords(publishedWords(language),difficulty,newFilter).length?(difficulty==='easy'?'hard':'easy'):difficulty;
+    const nextDifficulty=!eligibleWords(publishedWords(language),difficulty,newFilter).length?(difficulty==='easy'?'hard':'easy'):difficulty;
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setGuessedLetters(new Set());
@@ -1576,3 +1576,4 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   );
 };
 export default HangmanGame;
+

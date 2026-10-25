@@ -1,7 +1,8 @@
+import { partOfSpeechLabel } from '@/content/grammar';
 import {isLegacyLanguage,localize} from '@/content/gameLocale';
 import type {ContentLanguage} from '@/content/validation';
 import categoryIndex from "@/content/category-index.json";
-export type WordClass = "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
+export type WordClass = "adverb" | "preposition" | "interjection" | "particle" | "determiner" | "classifier" | "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
 
 interface LocalizedInfo {
   label: string;
@@ -15,7 +16,7 @@ interface MultiLangInfo {
 }
 
 // Grammatical word classes
-const wordClassDescriptions: Record<WordClass, MultiLangInfo> = {
+const wordClassDescriptions: Partial<Record<WordClass, MultiLangInfo>> = {
   substantiv: {
     sv: { label: "Substantiv", description: "Ett substantiv är ett namn på en sak, ett djur, en person eller en plats. Till exempel: Katt, Boll, Mamma." },
     en: { label: "Noun", description: "A noun is a word for a thing, animal, person, or place. For example: Cat, Ball, Mom." },
@@ -322,11 +323,13 @@ export function getWordClass(category: string): WordClass {
 }
 
 export function getWordClassLabel(wordClass: WordClass, language: ContentLanguage): string {
-  return isLegacyLanguage(language)?wordClassDescriptions[wordClass][language].label:localize(language,wordClassDescriptions[wordClass].en.label);
+  const info=wordClassDescriptions[wordClass];
+  return info ? (isLegacyLanguage(language)?info[language].label:localize(language,info.en.label)) : (partOfSpeechLabel(wordClass,language)??wordClass);
 }
 
 export function getWordClassDescription(wordClass: WordClass, language: ContentLanguage): string {
-  return isLegacyLanguage(language)?wordClassDescriptions[wordClass][language].description:getWordClassLabel(wordClass,language);
+  const info=wordClassDescriptions[wordClass];
+  return info && isLegacyLanguage(language)?info[language].description:getWordClassLabel(wordClass,language);
 }
 
 // Category keys excluded from "Alla" filter (too easy for ages 6-12)
@@ -377,7 +380,7 @@ export function getFilterLabel(filter: WordFilter, language: "sv" | "en" | "sr")
     return language === "sv" ? `${count} valda` : language === "en" ? `${count} selected` : `${count} изабрано`;
   }
   if (filter.type === "wordclass") {
-    return wordClassDescriptions[filter.wordClass][language].label;
+    return getWordClassLabel(filter.wordClass,language);
   }
   const cat = thematicCategories.find(c => c.key === filter.categoryKey);
   if (cat) return `${cat.emoji} ${cat[language]}`;
@@ -399,7 +402,7 @@ export function getMultiFilterDetails(filter: WordFilter, language: "sv" | "en" 
   if (filter.type !== "multi") return [];
   return filter.selections.map(sub => {
     if (sub.type === "wordclass") {
-      return wordClassDescriptions[sub.wordClass]?.[language]?.label ?? sub.wordClass;
+      return getWordClassLabel(sub.wordClass,language);
     }
     const cat = thematicCategories.find(c => c.key === sub.categoryKey);
     if (cat) return `${cat.emoji} ${cat[language]}`;
@@ -418,4 +421,5 @@ export function getClassCategoryTitle(language: "sv" | "en" | "sr"): string {
   if (language === "en") return "Word class or category";
   return "Врста или категорија";
 }
+
 

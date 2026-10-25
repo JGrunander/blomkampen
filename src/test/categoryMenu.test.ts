@@ -1,0 +1,27 @@
+import {describe,it,expect} from 'vitest';
+import {buildCategoryMenu,categoryMenuText,menuGroupOrder} from '@/content/categoryMenu';
+import {languageOptions} from '@/content/languages';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {wordMatchesFilter} from '@/utils/wordSelection';
+
+describe('shared category menu',()=>{
+ for(const {code} of languageOptions)it(`${code}: retains every available category and only offers playable choices`,()=>{
+  const groups=buildCategoryMenu(code),words=publishedWords(code);
+  const options=menuGroupOrder.flatMap(group=>groups[group]);
+  expect(new Set(options.map(o=>o.id)).size).toBe(options.length);
+  for(const option of options)expect(words.some(w=>wordMatchesFilter(w,option.filter)),option.id).toBe(true);
+  expect(options.filter(o=>o.filter.type==='category').map(o=>o.id).sort()).toEqual(publishedCatalog.categories.filter(c=>words.some(w=>w.categoryIds?.includes(c.id))).map(c=>c.id).sort());
+  expect(groups.classes.every(o=>o.filter.type==='wordclass'&&!['tempus','särskrivning'].includes(o.filter.wordClass))).toBe(true);
+  expect(Object.values(categoryMenuText(code)).every(Boolean)).toBe(true);
+ });
+ it('keeps language-specific grammar and special game mode keys',()=>{
+  expect(buildCategoryMenu('fr').grammar.find(o=>o.id==='practice-particles')?.label).toBe('Négation');
+  expect(buildCategoryMenu('zh-Hans').grammar.some(o=>o.id==='practice-classifiers')).toBe(true);
+  expect(buildCategoryMenu('sr').grammar.some(o=>o.id==='practice-determination')).toBe(false);
+  for(const language of ['ja','ko'] as const)expect(buildCategoryMenu(language).grammar.some(o=>o.id==='practice-particles')).toBe(true);
+  for(const language of ['sv','en','sr'] as const){
+   expect(buildCategoryMenu(language).signs).toHaveLength(2);
+   expect(buildCategoryMenu(language).signs.every(o=>o.filter.type==='category'&&o.filter.categoryKey.startsWith('Teckenspråk'))).toBe(true);
+  }
+ });
+});

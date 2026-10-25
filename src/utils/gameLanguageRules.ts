@@ -1,3 +1,4 @@
+import categoryIndex from '@/content/category-index.json';
 import {gameText} from '@/content/gameLocale';
 import {isContentLanguage} from '@/content/languages';
 import type { Language } from "@/components/LanguageSelector";
@@ -24,7 +25,7 @@ export function exerciseInputLanguage(word: { word: string; category: string; in
 }
 
 export const isGeographyFilterKey = (key: string): boolean =>
-  ["Länder", "Skandinavien", "Europa", "Asien", "Afrika", "Nordamerika", "Sydamerika", "Oceanien"].includes(key);
+  ["Länder", "Skandinavien", "Europa", "Asien", "Afrika", "Nordamerika", "Sydamerika", "Oceanien"].includes(key.startsWith('id:') ? categoryIndex.find(c=>c.id===key.slice(3))?.filterKey??key : key);
 
 export function emptyWord(language: Language, difficulty: "easy" | "hard") {
   const texts = {
@@ -38,3 +39,4 @@ export function emptyWord(language: Language, difficulty: "easy" | "hard") {
 export function guessLetters(letter:string,language:string):string[]{
   return language==='sv'&&(letter==='E'||letter==='É')?['E','É']:[letter];
 }
+
