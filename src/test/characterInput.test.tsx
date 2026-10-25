@@ -27,6 +27,6 @@ describe('script keyboard controls',()=>{
  } while(true);
  expect(seen).toEqual(keys);
  while(!screen.getByRole('button',{name:'上一组字'}).hasAttribute('disabled'))fireEvent.click(screen.getByRole('button',{name:'上一组字'}));
- expect(screen.getByRole('button',{name:keys[0],exact:true})).toBeDisabled();
+ expect(screen.getByRole('button',{name:keys[0]})).toBeDisabled();
  });
 });
