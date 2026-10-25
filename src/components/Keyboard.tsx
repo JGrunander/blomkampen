@@ -301,6 +301,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
       {letter}
     </motion.button>
+    {alternatives(letter) && <button type="button" aria-label={letter+' · '+alternatives(letter)} aria-expanded={variants===letter} disabled={disabled} onClick={()=>{clearHold();held.current=false;setVariants(variants===letter?null:letter);}} className="absolute -bottom-1 -right-1 rounded-full bg-white border border-primary/30 w-5 h-5 text-xs leading-none shadow">▾</button>}
     </div>;
 
 
