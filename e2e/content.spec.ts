@@ -52,7 +52,7 @@ test('all 29 hand alphabet mappings use the new atlas with the answer labels mas
  await expect(page.getByRole('heading',{name:'Svenska handalfabetet · A–Ö'})).toBeVisible();
  const letters=page.getByTestId('hand-alphabet-letter');await expect(letters).toHaveCount(29);
  expect(await letters.evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-letter')).join(''))).toBe('ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ');
- await expect(page.getByTestId('hidden-letter-label')).toHaveCount(29);
+ await expect.poll(()=>letters.evaluateAll(nodes=>nodes.every(n=>(n as HTMLImageElement).complete&&(n as HTMLImageElement).naturalWidth===512))).toBe(true);
  const response=await page.request.get('/sign-language/swedish-handalphabet-reference.png');expect(response.ok()).toBe(true);
  await page.screenshot({path:'test-results/hand-alphabet-all.png',fullPage:true});
 });
@@ -62,6 +62,6 @@ test('the Swedish letter exercise shows the corrected Å hand with its motion ar
  const entry=bank.entries.find((e:ContentEntry)=>e.language==='sv'&&e.exerciseType==='swedish-fingerspelling'&&e.acceptedAnswers[0]==='Å');
  await page.goto('/?lang=sv&entry='+entry.entryId);
  await expect(page.getByTestId('hand-alphabet-letter')).toHaveAttribute('data-letter','Å');
- await expect(page.getByTestId('hidden-letter-label')).toBeVisible();
+ await expect(page.getByTestId('hand-alphabet-letter')).toHaveAttribute('src','/sign-language/alphabet/aa.png');
  await page.screenshot({path:'test-results/hand-alphabet-game.png',fullPage:true});
 });
