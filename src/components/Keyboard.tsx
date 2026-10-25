@@ -1,3 +1,6 @@
+import {gameText} from '@/content/gameLocale';
+import CharacterInput from './CharacterInput';
+import {alphabetFor} from '@/utils/gameLanguageRules';
 import { useState, useLayoutEffect, useRef } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
@@ -161,6 +164,13 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
 
   const getRows = () => {
+    if(language==='de'||language==='es'||language==='ja'){
+      let letters=Array.from(alphabetFor(language));
+      if(layout==='qwerty'&&language==='de')return [...['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNMẞ'].map(row=>Array.from(row))];
+      if(layout==='qwerty'&&language==='es')return ['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM','ÁÉÍÓÚÜ'].map(row=>Array.from(row));
+      const width=language==='ja'?5:Math.ceil(letters.length/rowCount);
+      return Array.from({length:Math.ceil(letters.length/width)},(_,i)=>letters.slice(i*width,(i+1)*width));
+    }
     if (language === "sr") {
       if (layout === "qwerty") {
         return serbianQwerty;
@@ -185,6 +195,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     return englishAlpha3;
   };
 
+  if(language==='zh-Hans'||language==='ko')return <CharacterInput key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize}}/>;
   const rows = getRows().map(row => [...row]);
   const isQwerty = layout === "qwerty";
 
@@ -252,7 +263,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
       `}
     initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
     animate={{ opacity: 1, scale: 1, rotate: 0 }}
-    transition={{ delay: index * 0.02, type: "spring", stiffness: 400, damping: 15 }}
+    transition={{ delay: Math.min(index, 15) * 0.02, type: "spring", stiffness: 400, damping: 15 }}
     whileTap={{ scale: 0.9 }}
     whileHover={!disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}>
 
@@ -265,8 +276,8 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   };
 
   const getToggleText = () => {
-    const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
-    const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
+    const kbLabel = gameText(language, "Tangentbord", "Keyboard", "Тастатура");
+    const abcLabel = language === 'ja'?'あいうえお':language === 'sr'?'АБВГ':'ABCD';
     const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
     const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
     const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
@@ -289,7 +300,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
         {/* Layout toggle + Sign toggle */}
         <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
-          <motion.button
+          {language !== 'ja' && <motion.button
             onClick={toggleLayout}
             className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle ? "animate-[glow-green_2s_ease-in-out_infinite]" : ""}`}
             style={blinkToggle ? { boxShadow: '0 0 12px 4px rgba(34,197,94,0.5)' } : undefined}
@@ -297,7 +308,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
             whileTap={{ scale: 0.95 }}>
 
             {getToggleText()}
-          </motion.button>
+          </motion.button>}
           {onBackToModePicker && (
             <motion.button
               onClick={onBackToModePicker}
@@ -307,7 +318,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               onMouseLeave={e => e.currentTarget.style.background = '#FF6B6B'}
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9 }}
-              title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
+              title={gameText(language, "Tillbaka", "Back", "Назад")}
             >
               <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />
             </motion.button>
@@ -319,7 +330,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
               whileHover={{ scale: 1.08 }}
               whileTap={{ scale: 0.92 }}>
               <CircularArrowsSvg className="absolute inset-0 w-full h-full text-foreground pointer-events-none" />
-              <span className="relative z-10 text-[8px] sm:text-[9px] font-bold text-white leading-tight text-center -mt-1">✋<br/>Dra & Släpp</span>
+              <span className="relative z-10 text-[8px] sm:text-[9px] font-bold text-white leading-tight text-center -mt-1">✋<br/>{gameText(language,'Dra & Släpp','Drag & Drop','Превуци')}</span>
             </motion.button>
           }
         </div>

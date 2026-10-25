@@ -1,0 +1,49 @@
+import {test,expect,type Page} from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
+const languages=[
+ {lang:'sv',name:'Svenska',title:'BLOMKAMPEN',entry:'legacy.sv.0000',answer:'KATT',next:'Nytt ord',word:'Ord på:',hint:'Ledtråd på:'},
+ {lang:'en',name:'English',title:'BLOOMBATTLE',entry:'legacy.en.0000',answer:'CAT',next:'New word',word:'Word in:',hint:'Hint in:'},
+ {lang:'sr',name:'Српски',title:'БЛОМКАМПЕН',entry:'legacy.sr.0000',answer:'МАЧКА',next:'Нова реч',word:'Реч на:',hint:'Наговештај на:'},
+ {lang:'de',name:'Deutsch',title:'BLUMENDUELL',entry:'core.cat.de',answer:'KATZE',next:'Neues Wort',word:'Wort auf:',hint:'Hinweis auf:'},
+ {lang:'es',name:'Español',title:'RETO FLORAL',entry:'core.cat.es',answer:'GATO',next:'Nueva palabra',word:'Palabra en:',hint:'Pista en:'},
+ {lang:'zh-Hans',name:'简体中文 · Mandarin',title:'花朵挑战',entry:'core.cat.zh-Hans',answer:'猫',next:'下一个词',word:'答案语言：',hint:'提示语言：'},
+ {lang:'ja',name:'日本語',title:'お花チャレンジ',entry:'core.cat.ja',answer:'ねこ',next:'次の言葉',word:'答えの言語：',hint:'ヒントの言語：'},
+ {lang:'ko',name:'한국어',title:'꽃 도전',entry:'core.cat.ko',answer:'고양이',next:'새 단어',word:'단어 언어:',hint:'힌트 언어:'},
+];
+test.beforeEach(async({page})=>{await page.addInitScript(()=>{localStorage.setItem('blomkampen.audioIntroSeen','1');});});
+async function flag(page:Page,label:string,name:string){await page.getByRole('button',{name:new RegExp('^'+label)}).click();await page.getByRole('dialog').getByRole('button',{name,exact:true}).click();}
+for(const l of languages)test('same game starts and wins in '+l.lang,async({page})=>{
+ await page.goto('/?lang='+l.lang+'&entry='+l.entry);
+ await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();
+ await expect(page.locator('html')).toHaveAttribute('lang',l.lang);
+ await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();
+ await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);
+ for(const c of new Set(l.answer))await page.getByRole('button',{name:c,exact:true}).click();
+ await expect(page.getByRole('button',{name:/Spela igen|Play again|Играј поново|Noch einmal|Jugar otra vez|再玩一次|もう一度遊ぶ|다시 하기/})).toBeVisible();
+});
+test('language flags change the existing game directly, including legacy links with missing concepts',async({page})=>{
+ await page.goto('/?mode=words&lang=en&concept=nonexistent');
+ for(const l of languages){const current=await page.locator('html').getAttribute('lang');const old=languages.find(x=>x.lang===current)!;await flag(page,old.word,l.name);await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);await expect(page.getByRole('button',{name:'Hela ord',exact:true})).toHaveCount(0);}
+});
+test('clue switch preserves guesses, answer and word language; speech follows clue language',async({page})=>{
+ await page.addInitScript(()=>{const w=window as any;w.spoken=[];speechSynthesis.speak=u=>w.spoken.push({text:u.text,lang:u.lang});});
+ await page.goto('/?lang=de&entry=core.cat.de');await page.getByRole('button',{name:'K',exact:true}).click();
+ await flag(page,'Hinweis auf:','Svenska');await expect(page.getByText('Ett husdjur som jamar',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'K',exact:true})).toBeDisabled();await expect(page.locator('html')).toHaveAttribute('lang','de');
+ const unmute=page.getByRole('button',{name:'Ton einschalten',exact:true});if(await unmute.count())await unmute.click();
+ await page.getByRole('button',{name:'Kategorie und Hinweis vorlesen',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as any).spoken.length)).toBeGreaterThan(0);
+ const spoken=await page.evaluate(()=>(window as any).spoken.at(-1));expect(spoken.lang).toBe('sv-SE');expect(spoken.text).toContain('Ett husdjur som jamar');expect(spoken.text).not.toContain('KATZE');
+});
+test('IME does not guess unfinished Korean or count repeat submissions twice',async({page})=>{
+ await page.goto('/?lang=ko&entry=core.cat.ko');const input=page.getByRole('textbox');await input.fill('고');await input.dispatchEvent('compositionstart');await input.dispatchEvent('keydown',{key:'Enter',isComposing:true,keyCode:229});await expect(page.getByRole('button',{name:'고',exact:true})).toBeEnabled();await input.dispatchEvent('compositionend');await input.press('Enter');await expect(page.getByRole('button',{name:'고',exact:true})).toBeDisabled();await input.fill('고');await expect(page.getByRole('button',{name:'맞혀 보기',exact:true})).toBeDisabled();await input.fill('ㄱ');await expect(page.getByRole('button',{name:'맞혀 보기',exact:true})).toBeDisabled();
+});
+test('German layout includes umlauts and sharp S, Spanish includes ñ and accents',async({page})=>{
+ await page.goto('/?lang=de');for(const c of ['Ä','Ö','Ü','ẞ'])await expect(page.getByRole('button',{name:c,exact:true})).toBeVisible();await flag(page,'Wort auf:','Español');for(const c of ['Ñ','Á','É','Í','Ó','Ú','Ü'])await expect(page.getByRole('button',{name:c,exact:true})).toBeVisible();
+});
+test('hard words and indirect hints work through the existing difficulty controls',async({page})=>{
+ await page.goto('/?lang=de&entry=core.cat.de');await page.getByRole('button',{name:/Schwierigkeit:/}).click();await page.getByRole('button',{name:'Indirekt',exact:true}).click();await expect(page.getByText('Ein geschickter Freund mit Schnurrhaaren',{exact:true})).toBeVisible();await page.getByRole('button',{name:/Schwierige Wörter/,exact:false}).click();await page.keyboard.press('Escape');await expect(page.getByText('Keine Wörter für diese Auswahl.',{exact:false})).toHaveCount(0);await expect(page.getByRole('button',{name:'Neues Wort',exact:true})).toBeVisible();
+});
+for(const viewport of [{width:390,height:844},{width:768,height:1024},{width:1024,height:768}])test('all language layouts fit '+viewport.width,async({page})=>{
+ await page.setViewportSize(viewport);
+ for(const l of languages.slice(3)){await page.goto('/?lang='+l.lang);await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();await page.waitForTimeout(600);expect(await page.locator('body').evaluate(el=>el.scrollWidth<=el.clientWidth+1),l.lang+' overflow').toBe(true);await page.screenshot({path:'test-results/shared-'+l.lang+'-'+viewport.width+'.png',fullPage:true});}
+});

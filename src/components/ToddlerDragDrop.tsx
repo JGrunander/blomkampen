@@ -1,3 +1,4 @@
+import {gameText} from '@/content/gameLocale';
 import { useState, useRef, useCallback, useEffect, useLayoutEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -193,7 +194,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
   const toggleLayout = () => setLayout(prev => prev === "alphabetical" ? "qwerty" : "alphabetical");
 
   const getToggleText = () => {
-    const kbLabel = language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура";
+    const kbLabel = gameText(language, "Tangentbord", "Keyboard", "Тастатура");
     const abcLabel = language === "sr" ? "АБВГ" : "ABCD";
     const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
     const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
@@ -254,11 +255,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
 
       {/* Instruction */}
       <p className="text-base sm:text-xl md:text-2xl text-foreground font-extrabold text-center drop-shadow-[0_0_6px_rgba(251,191,36,0.4)]" style={{ fontFamily: "'Baloo 2', cursive" }}>
-        {language === "sv"
-          ? "Håll inne och dra bokstaven till rätt ruta! 👆"
-          : language === "en"
-            ? "Hold and drag the letter to the right box! 👆"
-            : "Држи и превуци слово на право место! 👆"}
+        {gameText(language, "Håll inne och dra bokstaven till rätt ruta! 👆", "Hold and drag the letter to the right box! 👆", "Држи и превуци слово на право место! 👆")}
       </p>
 
       {/* Keyboard - identical layout to Keyboard.tsx */}
@@ -289,7 +286,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
                   onMouseLeave={e => e.currentTarget.style.background = '#FF6B6B'}
                   whileHover={{ scale: 1.1 }}
                   whileTap={{ scale: 0.9 }}
-                  title={language === "sv" ? "Tillbaka" : language === "en" ? "Back" : "Назад"}
+                  title={gameText(language, "Tillbaka", "Back", "Назад")}
                 >
                   <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />
                 </motion.button>
@@ -356,7 +353,7 @@ const ToddlerDragDrop = ({ word, guessedLetters, onGuess, language, gameOver, le
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="text-center">
           <span className="text-4xl">🎉</span>
           <p className="text-lg font-bold text-success mt-1">
-            {language === "sv" ? "Bra jobbat!" : language === "en" ? "Well done!" : "Браво!"}
+            {gameText(language, "Bra jobbat!", "Well done!", "Браво!")}
           </p>
         </motion.div>
       )}

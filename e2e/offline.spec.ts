@@ -5,7 +5,7 @@ test('production service worker caches the game, local flags and geography',asyn
  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await context.setOffline(true);await page.reload();await expect(page.locator('body')).toContainText('BLOOMBATTLE');
- await page.getByRole('button',{name:'Ord på: English',exact:true}).click();
+ await page.getByRole('button',{name:'Word in: English',exact:true}).click();
  const korean=page.locator('img[src="/flags/kr.svg"]');await expect(korean).toBeVisible();
  expect(await korean.evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
  await page.keyboard.press('Escape');

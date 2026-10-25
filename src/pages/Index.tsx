@@ -1,6 +1,5 @@
 import HangmanGame from "@/components/HangmanGame";
 import { lazy, Suspense } from "react";
-const MultilingualPracticeGame=lazy(()=>import("@/components/MultilingualPracticeGame"));
 const DevPanel=lazy(()=>import("./dev/DevPanel"));
 import { resolveIndexView } from "./dev/previewUrl";
 import {useLocation} from "react-router-dom";
@@ -19,9 +18,7 @@ const Index = () => {
   const view = resolveIndexView(inIframe, window.location.hostname, window.location.search);
 
   const params=new URLSearchParams(location.search);
-  const game=params.get('mode')==='words'||['de','es','zh-Hans','ja','ko'].includes(params.get('lang')??'')
-    ? <Suspense fallback={<p role="status">Laddar språkspel…</p>}><MultilingualPracticeGame key={params.get('lang')??'en'}/></Suspense>
-    : <HangmanGame key={params.get('entry')??params.get('lang')??'default'}/>;
+  const game=<HangmanGame key={params.get('entry')??params.get('lang')??'default'}/>;
 
   // Published site / normal visit: always the plain game.
   if (view === "game") return game;

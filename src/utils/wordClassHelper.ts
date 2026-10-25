@@ -1,3 +1,5 @@
+import {isLegacyLanguage,localize} from '@/content/gameLocale';
+import type {ContentLanguage} from '@/content/validation';
 import categoryIndex from "@/content/category-index.json";
 export type WordClass = "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
 
@@ -319,12 +321,12 @@ export function getWordClass(category: string): WordClass {
   return categoryToWordClass[name] || "substantiv";
 }
 
-export function getWordClassLabel(wordClass: WordClass, language: "sv" | "en" | "sr"): string {
-  return wordClassDescriptions[wordClass][language].label;
+export function getWordClassLabel(wordClass: WordClass, language: ContentLanguage): string {
+  return isLegacyLanguage(language)?wordClassDescriptions[wordClass][language].label:localize(language,wordClassDescriptions[wordClass].en.label);
 }
 
-export function getWordClassDescription(wordClass: WordClass, language: "sv" | "en" | "sr"): string {
-  return wordClassDescriptions[wordClass][language].description;
+export function getWordClassDescription(wordClass: WordClass, language: ContentLanguage): string {
+  return isLegacyLanguage(language)?wordClassDescriptions[wordClass][language].description:getWordClassLabel(wordClass,language);
 }
 
 // Category keys excluded from "Alla" filter (too easy for ages 6-12)

@@ -1,3 +1,4 @@
+import {gameText} from '@/content/gameLocale';
 // Utility for transforming hints and categories based on hint difficulty
 
 export type HintDifficulty = "easy" | "hard";
@@ -549,7 +550,7 @@ export const transformHintData = (
   language: import("@/content/validation").ContentLanguage,
   vagueHint?: string
 ): { hint: string; category: string } => {
-  if(language!=='sv'&&language!=='en'&&language!=='sr')return {hint:hintDifficulty==='hard'?(vagueHint??hint):hint,category};
+  if(language!=='sv'&&language!=='en'&&language!=='sr')return {hint:hintDifficulty==='hard'?(vagueHint??hint):hint,category:hintDifficulty==='hard'?gameText(language,'Gissa!','Guess!','Погоди!'):category};
   if (hintDifficulty === "easy") {
     // Easy mode: show original detailed hints and categories
     return { hint, category };

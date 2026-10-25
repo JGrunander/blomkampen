@@ -1,3 +1,4 @@
+import {gameText} from '@/content/gameLocale';
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -9,7 +10,7 @@ interface GameStatusProps {
   gameLost: boolean;
   word: string;
   onNewGame: () => void;
-  language?: "sv" | "en" | "sr";
+  language?: import('@/content/validation').ContentLanguage;
 }
 
 const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: GameStatusProps) => {
@@ -60,6 +61,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
   };
 
   const getMessage = () => {
+    if(language!=='sv'&&language!=='en'&&language!=='sr')return gameWon?'🎉 '+gameText(language,'','GREAT JOB!',''):'💪 '+gameText(language,'','Try again!','');
     if (gameWon) {
       return messages.won[Math.floor(Math.random() * messages.won.length)];
     }
@@ -67,13 +69,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
   };
 
   const getWordLabel = () => {
-    return language === "sv" ? "Ordet var: " : language === "en" ? "The word was: " : "Реч је била: ";
+    return gameText(language, "Ordet var: ", "The word was: ", "Реч је била: ");
   };
 
   const getPlayAgainText = () => {
     if (language === "sv") return "🎮 Spela igen!";
     if (language === "en") return "🎮 Play again!";
-    return "🎮 Играј поново!";
+    return '🎮 '+gameText(language,'Spela igen!','Play again!','Играј поново!');
   };
 
   return (
@@ -134,3 +136,4 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv" }: Gam
 };
 
 export default GameStatus;
+

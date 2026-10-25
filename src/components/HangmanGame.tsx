@@ -1,3 +1,4 @@
+import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
@@ -19,7 +20,7 @@ import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import HintOffer from "./HintOffer";
 import TitleFlower from "./TitleFlower";
-import WordFilterDropdown from "./WordFilterDropdown";
+import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
@@ -48,7 +49,7 @@ type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFulls
 type VendorElement=HTMLElement & {webkitRequestFullscreen?:()=>Promise<void>;msRequestFullscreen?:()=>Promise<void>};
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   // Get the full word list for the language
-  const allWords = language === "sv" ? swedishWords : language === "en" ? englishWords : serbianWords;
+  const allWords = publishedWords(language);
   
   // Never fall back to words outside the selected categories.
   let filtered = eligibleWords(allWords, difficulty, filter);
@@ -100,7 +101,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       // URL override (used by /titel-preview iframes): ?lang=sv|en|sr
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
-      if (urlLang === "sv" || urlLang === "en" || urlLang === "sr") return urlLang as Language;
+      if (isContentLanguage(urlLang)) return urlLang;
     } catch (error) {
       console.warn("Could not read word language from URL", error);
     }
@@ -112,13 +113,14 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     try {
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
-      return urlLang === "sv" || urlLang === "en" || urlLang === "sr";
+      return isContentLanguage(urlLang);
     } catch (error) {
       console.warn("Could not check URL language override", error);
       return false;
     }
   })();
 
+  useEffect(()=>{document.documentElement.lang=language;document.title=gameTitles[language];},[language]);
   const manualLanguageChoice = useRef(false);
 
   // Geo-IP detection: pick the language that matches the visitor's country on every new visit.
@@ -128,7 +130,10 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     const controller = new AbortController();
 
     const languageForCountry = (country: string): Language => {
-      if (country === "SE") return "sv";
+      const regional=languageOptions.find(l=>l.countryCode===country);
+      if(regional)return regional.code;
+      if(country==='AT'||country==='CH')return 'de';
+      if(['MX','AR','CL','CO','PE'].includes(country))return 'es';
       // Only actual Serbian-speaking countries
       if (["RS", "ME", "BA"].includes(country)) return "sr";
       return "en";
@@ -140,6 +145,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         ? navigator.languages
         : [navigator.language || ""]).map((l) => l.toLowerCase());
       for (const l of langs) {
+        const matched=languageOptions.find(x=>l.startsWith(x.code==='zh-Hans'?'zh':x.code));
+        if(matched)return matched.code;
         if (l.startsWith("sv")) return "sv" as Language;
         if (l.startsWith("sr")) return "sr" as Language;
         if (l.startsWith("en")) return "en" as Language;
@@ -331,8 +338,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const { hidden: sizeTextHidden, hide: hideSizeText } = useSizeTextPreference();
-  const sizeSettingsLabel = language === "sv" ? "Ändra storlek på spelet" : language === "en" ? "Change game size" : "Промени величину игре";
-  const hideSizeTextLabel = language === "sv" ? "Visa inte denna text igen" : language === "en" ? "Do not show this text again" : "Не приказуј овај текст поново";
+  const sizeSettingsLabel = gameText(language, "Ändra storlek på spelet", "Change game size", "Промени величину игре");
+  const hideSizeTextLabel = gameText(language, "Visa inte denna text igen", "Do not show this text again", "Не приказуј овај текст поново");
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
   const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | null>(null);
   const [countryVisible, setCountryVisible] = useState(true);
@@ -405,7 +412,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isEmptyWord = currentWord.word.length === 0;
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,inputLanguage).some(candidate=>currentWord.word.includes(candidate))));
-  const gameWon = !isEmptyWord && currentWord.word.split("").every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
+  const gameWon = !isEmptyWord && Array.from(currentWord.word.normalize("NFC")).every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
@@ -529,6 +536,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
   const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
     setHintDifficulty(newDifficulty);
+    setActiveHintDifficulty(newDifficulty);
   }, []);
 
   // Update maxWrongGuesses without resetting the current word
@@ -575,7 +583,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
-    setCurrentWord(pickWord(language, newDifficulty, undefined, wordFilter));
+    const nextFilter=!isLegacyLanguage(language)&&!eligibleWords(publishedWords(language),newDifficulty,wordFilter).length?{type:'all' as const}:wordFilter;
+    setWordFilter(nextFilter);
+    setCurrentWord(pickWord(language, newDifficulty, undefined, nextFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -587,7 +597,17 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     setLanguage(newLanguage);
     // Hints follow the words language ("Ord på") by default
     setHintLanguage(newLanguage);
-    setCurrentWord(pickWord(newLanguage, difficulty, undefined, wordFilter));
+    // A language selection starts a fresh round. Preserve filters only when playable.
+    let nextFilter=wordFilter, nextDifficulty=difficulty;
+    if(!eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextFilter={type:'all'};
+    if(!eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextDifficulty='easy';
+    setWordFilter(nextFilter);setDifficulty(nextDifficulty);
+    setCurrentWord(pickWord(newLanguage,nextDifficulty,undefined,nextFilter));
+    setToddlerMode(false);setToddlerInputMode(null);setCountryViewMode(null);
+    setHintOfferShown(false);setShowHintOffer(false);setOriginalShowHint(null);setOriginalHintDifficulty(null);
+    setUsedExtraHelp(false);setWinStreak(0);setShowChallengeSuggestion(false);setShowBraJobbat(false);
+    setShowFlagEnlarged(false);setCountryVisible(true);
+    const url=new URL(window.location.href);url.searchParams.set('lang',newLanguage);url.searchParams.delete('entry');url.searchParams.delete('concept');url.searchParams.delete('mode');url.searchParams.delete('support');window.history.replaceState(null,'',url);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -606,7 +626,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Handle word filter change
   const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
     setWordFilter(newFilter);
-    setCurrentWord(pickWord(language, difficulty, undefined, newFilter));
+    const nextDifficulty=!isLegacyLanguage(language)&&!eligibleWords(publishedWords(language),difficulty,newFilter).length?(difficulty==='easy'?'hard':'easy'):difficulty;
+    setDifficulty(nextDifficulty);
+    setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -649,7 +671,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      const key = event.key.toUpperCase();
+      if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
+      const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
       const validLetters = getValidLetters(inputLanguage);
       if (key.length === 1 && validLetters.includes(key)) {
         handleGuess(key);
@@ -754,8 +777,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               ? "bg-[#FF9F68]/30 opacity-60 shadow-sm group-hover:opacity-100 group-hover:shadow-md"
               : "bg-[#FF9F68] shadow-sm group-hover:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-hover:ring-4 group-hover:ring-[#FF9F68]/60 group-active:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-active:ring-4 group-active:ring-[#FF9F68]/60"
           }`}
-          title={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
-          aria-label={muted ? (language === "sv" ? "Sätt på ljud" : language === "en" ? "Unmute" : "Укључи звук") : (language === "sv" ? "Stäng av ljud" : language === "en" ? "Mute" : "Искључи звук")}
+          title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
+          aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
             <VolumeX className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
@@ -765,15 +788,15 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         </button>
         {audioIntroActive && <span className={`text-sm sm:text-base font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${audioIntroMuted ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
           {(audioIntroActive ? audioIntroMuted : muted)
-            ? (language === "sv" ? "LJUD PÅ" : language === "en" ? "SOUND ON" : "УКЉУЧИ ЗВУК")
-            : (language === "sv" ? "LJUD AV" : language === "en" ? "SOUND OFF" : "ИСКЉУЧИ ЗВУК")}
+            ? (gameText(language, "LJUD PÅ", "SOUND ON", "УКЉУЧИ ЗВУК"))
+            : (gameText(language, "LJUD AV", "SOUND OFF", "ИСКЉУЧИ ЗВУК"))}
         </span>}
       </div>
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
         className="fixed top-1 right-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
-        title={isFullscreen ? (language === "sv" ? "Avsluta helskärm" : language === "en" ? "Exit fullscreen" : "Изађи из целог екрана") : (language === "sv" ? "Helskärm" : language === "en" ? "Fullscreen" : "Цео екран")}
+        title={isFullscreen ? (gameText(language, "Avsluta helskärm", "Exit fullscreen", "Изађи из целог екрана")) : (gameText(language, "Helskärm", "Fullscreen", "Цео екран"))}
       >
         {isFullscreen ? (
           <Minimize2 className="w-3.5 h-3.5 text-foreground" />
@@ -800,7 +823,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           opacity: 1,
           y: 0
         }}>
-          <h1 className="game-title-row mb-0 flex items-center justify-center">
+          <h1 aria-label={gameTitles[language]} className="game-title-row mb-0 flex items-center justify-center">
             <Button
               ref={leftTriggerRef}
               variant="ghost"
@@ -831,12 +854,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               )}
             </Button>
             <span className="parklek-title">
-              {(language === "en"
-                ? ["B","L","O","O","M","B","A","T","T","L","E"]
-                : language === "sr"
-                ? ["Б","Л","О","М","К","А","М","П","Е","Н"]
-                : ["B","L","O","M","K","A","M","P","E","N"]
-              ).map((ch, i) => <span key={i}>{ch}</span>)}
+              {Array.from(gameTitles[language]).map((ch, i) => <span key={i}>{ch}</span>)}
             </span>
 
 
@@ -917,7 +935,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
                         <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                       </span>
-                      {language === "sv" ? "Helsida" : language === "en" ? "Page" : "Страница"}
+                      {gameText(language, "Helsida", "Page", "Страница")}
                     </button>
                     <button
                       onClick={() => showIndicator('rows')}
@@ -926,7 +944,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
                         <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                       </span>
-                      {language === "sv" ? "Rader" : language === "en" ? "Rows" : "Редови"}
+                      {gameText(language, "Rader", "Rows", "Редови")}
                     </button>
                     <button
                       onClick={() => showIndicator('letters')}
@@ -935,7 +953,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
                         <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                       </span>
-                      {language === "sv" ? "Bokstäver" : language === "en" ? "Letters" : "Слова"}
+                      {gameText(language, "Bokstäver", "Letters", "Слова")}
                     </button>
                     
                     <AnimatePresence mode="wait">
@@ -1027,7 +1045,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           {!hasCustomWords && (
             <>
               <LanguageSelector language={language} onLanguageChange={handleLanguageChange} entryId={currentWord.entryId} supportLanguage={hintLanguage} />
-              <WordFilterDropdown
+              <GameCategorySelector
                 language={language}
                 wordFilter={wordFilter}
                 onWordFilterChange={handleWordFilterChange}
@@ -1099,7 +1117,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
                   </div>
                   <span className="font-bold text-amber-700 text-xs sm:text-sm">
-                    {language === "sv" ? "Ny" : language === "en" ? "New" : "Ново"}
+                    {gameText(language, "Ny", "New", "Ново")}
                   </span>
                 </Button>
               </motion.div>
@@ -1115,10 +1133,10 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               const coords = countryCode ? getCountryCoords(countryCode) : null;
               const toggleVisible = () => setCountryVisible(prev => !prev);
               const hideLabel = countryVisible
-                ? (language === "sv" ? "Dölj" : language === "en" ? "Hide" : "Сакриј")
+                ? (gameText(language, "Dölj", "Hide", "Сакриј"))
                 : (countryViewMode === "flag"
-                    ? (language === "sv" ? "Visa flagga" : language === "en" ? "Show flag" : "Прикажи заставу")
-                    : (language === "sv" ? "Visa karta" : language === "en" ? "Show map" : "Прикажи мапу"));
+                    ? (gameText(language, "Visa flagga", "Show flag", "Прикажи заставу"))
+                    : (gameText(language, "Visa karta", "Show map", "Прикажи мапу")));
               return countryCode ? (
                 <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4 -mr-[3mm]">
                   <button style={{ marginTop: '6mm' }}
@@ -1235,7 +1253,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             {isCountryCategory(currentWord.category) && countryViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
-                  {language === "sv" ? "Välj ett läge:" : language === "en" ? "Choose a mode:" : "Изабери режим:"}
+                  {gameText(language, "Välj ett läge:", "Choose a mode:", "Изабери режим:")}
                 </p>
                 <div className="flex gap-4">
                   <button
@@ -1244,7 +1262,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   >
                     <span className="text-3xl block mb-1">🏳️</span>
                     <p className="text-sm font-bold">
-                      {language === "sv" ? "Flaggor" : language === "en" ? "Flags" : "Заставе"}
+                      {gameText(language, "Flaggor", "Flags", "Заставе")}
                     </p>
                   </button>
                   <button
@@ -1253,7 +1271,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   >
                     <span className="text-3xl block mb-1">🗺️</span>
                     <p className="text-sm font-bold">
-                      {language === "sv" ? "Kartor" : language === "en" ? "Maps" : "Мапе"}
+                      {gameText(language, "Kartor", "Maps", "Мапе")}
                     </p>
                   </button>
                 </div>
@@ -1262,7 +1280,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               /* Mode picker - shown when toddler mode is on but no input mode selected */
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
-                  {language === "sv" ? "Välj ett läge:" : language === "en" ? "Choose a mode:" : "Изабери режим:"}
+                  {gameText(language, "Välj ett läge:", "Choose a mode:", "Изабери режим:")}
                 </p>
                 <div className="flex gap-4">
                   <button
@@ -1271,7 +1289,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   >
                     <span className="text-3xl block mb-1">⌨️</span>
                     <p className="text-sm font-bold">
-                      {language === "sv" ? "Tangentbord" : language === "en" ? "Keyboard" : "Тастатура"}
+                      {gameText(language, "Tangentbord", "Keyboard", "Тастатура")}
                     </p>
                   </button>
                   <button
@@ -1280,7 +1298,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   >
                     <span className="text-3xl block mb-1">✋</span>
                     <p className="text-sm font-bold">
-                      {language === "sv" ? "Dra & Släpp" : language === "en" ? "Drag & Drop" : "Превуци"}
+                      {gameText(language, "Dra & Släpp", "Drag & Drop", "Превуци")}
                     </p>
                   </button>
                 </div>
@@ -1303,7 +1321,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               /* Special category word in keyboard mode - no fail, with back button */
               <>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
-                <Keyboard 
+                <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   guessedLetters={guessedLetters} 
                   correctLetters={correctLetters} 
                   onGuess={handleGuess} 
@@ -1333,7 +1351,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     animate={{ opacity: 1 }}
                   >
                     <span className="text-[10px] sm:text-xs md:text-sm font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50" style={{ fontFamily: "'Baloo 2', cursive" }}>
-                      {language === "sv" ? "Fel" : language === "en" ? "Wrong" : "Грешке"}
+                      {gameText(language, "Fel", "Wrong", "Грешке")}
                     </span>
                     <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
                       {(() => {
@@ -1400,7 +1418,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                             <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
                           </div>
                           <span className="font-bold text-amber-700 text-xs sm:text-sm">
-                            {language === "sv" ? "Ny" : language === "en" ? "New" : "Ново"}
+                            {gameText(language, "Ny", "New", "Ново")}
                           </span>
                         </Button>
                       </motion.div>
@@ -1420,7 +1438,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     />
                   </>
                 ) : (
-                  <Keyboard 
+                  <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                     guessedLetters={guessedLetters} 
                     correctLetters={correctLetters} 
                     onGuess={handleGuess} 
@@ -1446,12 +1464,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           <Button asChild variant="ghost" className="teacher-mode-corner group fixed z-[9999] pointer-events-auto h-auto flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-border bg-background/95 text-muted-foreground text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground transition-all duration-300">
           <a
             href="/larare"
-            aria-label={language === "sv" ? "Lärarläge" : language === "en" ? "Teacher mode" : "Учитељски режим"}
-            title={language === "sv" ? "Lärarläge" : language === "en" ? "Teacher mode" : "Учитељски режим"}
+            aria-label={gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим")}
+            title={gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим")}
           >
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" />
             <span className="inline-flex items-center">
-              <span className="inline-block">{language === "en" ? "T" : language === "sr" ? "У" : "L"}</span><span className="max-w-0 overflow-hidden opacity-0 group-hover:max-w-[12rem] group-hover:opacity-100 group-active:max-w-[12rem] group-active:opacity-100 transition-all duration-300 whitespace-nowrap">{language === "en" ? "eacher mode" : language === "sr" ? "читељски режим" : "ärarläge"}</span>
+              <span>{gameText(language,'Lärarläge','Teacher mode','Учитељски режим')}</span>
             </span>
           </a>
           </Button>,
@@ -1517,41 +1535,41 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               >
                 <p className="text-3xl mb-2">🏆</p>
                 <p className="text-xl sm:text-2xl font-black text-foreground mb-3">
-                  {language === "sv" ? "3 rätt i rad!" : language === "en" ? "3 in a row!" : "3 узастопне!"}
+                  {gameText(language, "3 rätt i rad!", "3 in a row!", "3 узастопне!")}
                 </p>
                 <p className="text-sm sm:text-base text-foreground/80 mb-4">
-                  {language === "sv" ? "Vill du ha mer utmaning? Prova att:" : language === "en" ? "Want more challenge? Try:" : "Желиш већи изазов? Пробај:"}
+                  {gameText(language, "Vill du ha mer utmaning? Prova att:", "Want more challenge? Try:", "Желиш већи изазов? Пробај:")}
                 </p>
                 <ul className="text-left text-sm sm:text-base text-foreground/90 space-y-2 mb-5">
                   <li className="flex items-start gap-2">
                     <span className="mt-0.5">📚</span>
-                    <span>{language === "sv" ? "Byt till svåra ord" : language === "en" ? "Switch to hard words" : "Пребаци на тешке речи"}</span>
+                    <span>{gameText(language, "Byt till svåra ord", "Switch to hard words", "Пребаци на тешке речи")}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="mt-0.5">🔮</span>
-                    <span>{language === "sv" ? "Byt till vaga ledtrådar" : language === "en" ? "Switch to vague hints" : "Пробај нејасне наговештаје"}</span>
+                    <span>{gameText(language, "Byt till vaga ledtrådar", "Switch to vague hints", "Пробај нејасне наговештаје")}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="mt-0.5">🙈</span>
-                    <span>{language === "sv" ? "Ta bort ledtrådar helt" : language === "en" ? "Remove hints entirely" : "Уклони наговештаје"}</span>
+                    <span>{gameText(language, "Ta bort ledtrådar helt", "Remove hints entirely", "Уклони наговештаје")}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="mt-0.5">❤️‍🔥</span>
-                    <span>{language === "sv" ? "Minska antal tillåtna fel" : language === "en" ? "Reduce allowed wrong guesses" : "Смањи дозвољене грешке"}</span>
+                    <span>{gameText(language, "Minska antal tillåtna fel", "Reduce allowed wrong guesses", "Смањи дозвољене грешке")}</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <span className="mt-0.5">🌍</span>
-                    <span>{language === "sv" ? "Ha ledtråd på engelska" : language === "en" ? "Read hints in Swedish" : "Читај на шведском"}</span>
+                    <span>{gameText(language, "Ha ledtråd på engelska", "Read hints in Swedish", "Читај на шведском")}</span>
                   </li>
                 </ul>
                 <p className="text-xs text-muted-foreground mb-4">
-                  {language === "sv" ? "Ändra i ⚙️ Svårighetsgrad" : language === "en" ? "Change in ⚙️ Difficulty" : "Промени у ⚙️ Тежина"}
+                  {gameText(language, "Ändra i ⚙️ Svårighetsgrad", "Change in ⚙️ Difficulty", "Промени у ⚙️ Тежина")}
                 </p>
                 <button
                   onClick={() => { setShowChallengeSuggestion(false); setWinStreak(0); }}
                   className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
                 >
-                  {language === "sv" ? "Okej, tack!" : language === "en" ? "Got it!" : "Важи!"}
+                  {gameText(language, "Okej, tack!", "Got it!", "Важи!")}
                 </button>
               </motion.div>
             </motion.div>
@@ -1568,7 +1586,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-[10000] pointer-events-none"
             >
               <div className="bg-gradient-to-br from-green-400 to-emerald-500 text-white font-black text-4xl sm:text-6xl px-8 sm:px-12 py-6 sm:py-8 rounded-3xl shadow-2xl animate-pulse">
-                {language === "sv" ? "BRA JOBBAT!" : language === "en" ? "GREAT JOB!" : "БРАВА!"}
+                {gameText(language, "BRA JOBBAT!", "GREAT JOB!", "БРАВА!")}
               </div>
             </motion.div>
           )}

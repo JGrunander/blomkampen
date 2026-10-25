@@ -1,15 +1,17 @@
+import {gameText} from '@/content/gameLocale';
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
 
 interface HintOfferProps {
   show: boolean;
   type: "showHint" | "easyHint" | "revealLetter";
-  language: "sv" | "en" | "sr";
+  language: import('@/content/validation').ContentLanguage;
   onAccept: () => void;
 }
 
 const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
   const getText = () => {
+    if(language!=='sv'&&language!=='en'&&language!=='sr')return {title:gameText(language,'','Help?',''),button:gameText(language,'',type==='showHint'?'Show hint':type==='easyHint'?'Easier hint':'Reveal a letter?','')};
     if (type === "showHint") {
       if (language === "sv") return { title: "Hjälp?", button: "Visa\nledtråd" };
       if (language === "en") return { title: "Help?", button: "Show\nhint" };
@@ -51,3 +53,4 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
 };
 
 export default HintOffer;
+

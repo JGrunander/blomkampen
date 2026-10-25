@@ -1,3 +1,4 @@
+import {gameText} from '@/content/gameLocale';
 import { explicitWordClass } from "@/utils/wordSelection";
 import { motion } from "framer-motion";
 import { RotateCcw, Volume2 } from "lucide-react";
@@ -13,7 +14,7 @@ interface HintCardProps {
   partOfSpeech?: string;
   hint?: string;
   category?: string;
-  language?: "sv" | "en" | "sr";
+  language?: import('@/content/validation').ContentLanguage;
   hintLanguage?: HintLanguage;
   availableHintLanguages?: HintLanguage[];
   onHintLanguageChange?: (lang: HintLanguage) => void;
@@ -61,7 +62,7 @@ const HintCard = ({
   const getNewWordLabel = () => {
     if (language === "sv") return "Nytt ord";
     if (language === "en") return "New word";
-    return "Нова реч";
+    return gameText(language,"Nytt ord","New word","Нова реч");
   };
 
 
@@ -88,7 +89,7 @@ const HintCard = ({
             <span className="text-sm sm:text-base font-semibold text-foreground/80 truncate">
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
-                return cat ? `${cat.emoji} ${cat[language]}` : category;
+                return cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category;
               })()}
             </span>
           )}
@@ -102,12 +103,12 @@ const HintCard = ({
               whileTap={{ scale: 0.95 }}
               onClick={handleSpeak}
               className="group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
-              title={language === "sv" ? "Läs upp kategori och ledtråd" : language === "en" ? "Read category and hint aloud" : "Прочитај категорију и наговештај"}
-              aria-label={language === "sv" ? "Läs upp kategori och ledtråd" : language === "en" ? "Read category and hint aloud" : "Прочитај категорију и наговештај"}
+              title={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
+              aria-label={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
             >
               <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">
-                {language === "sv" ? "Läs upp" : language === "en" ? "Listen" : "Слушај"}
+                {gameText(language, "Läs upp", "Listen", "Слушај")}
               </span>
             </motion.button>
           )}
@@ -138,6 +139,7 @@ const HintCard = ({
               <HintLanguageSelector
                 available={availableHintLanguages}
                 hintLanguage={hintLanguage}
+                uiLanguage={language}
                 onHintLanguageChange={onHintLanguageChange}
               />
             </div>

@@ -1,14 +1,21 @@
+import {gameText} from '@/content/gameLocale';
+import {isContentLanguage} from '@/content/languages';
 import type { Language } from "@/components/LanguageSelector";
 import { extractCategoryName } from "./wordClassHelper";
 
 export const alphabetFor = (language: Language): string => ({
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ",
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  de: "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜẞ",
+  es: "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ",
+  ja: "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉゃゅょっゔー",
+  "zh-Hans": "",
+  ko: "",
   sr: "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ",
 })[language];
 
 export function exerciseInputLanguage(word: { word: string; category: string; inputAlphabetId?:string }, uiLanguage: Language): Language {
-  if(word.inputAlphabetId === "sv" || word.inputAlphabetId === "en" || word.inputAlphabetId === "sr") return word.inputAlphabetId;
+  if(isContentLanguage(word.inputAlphabetId??null)) return word.inputAlphabetId as Language;
   const category = extractCategoryName(word.category);
   if (category === "Teckenspråk Vanliga" || category === "Teckenspråk Alfabet") return "sv";
   if (category === "Babblarna" && /[A-ZÅÄÖÉ]/u.test(word.word)) return "sv";
@@ -24,7 +31,7 @@ export function emptyWord(language: Language, difficulty: "easy" | "hard") {
     en: { hint: "No words for this selection. Change the category or difficulty.", category: "No words" },
     sr: { hint: "Нема речи за овај избор. Промени категорију или тежину.", category: "Нема речи" },
   };
-  return { word: "", ...texts[language], difficulty };
+  return { word: '', ...(language==='sv'||language==='en'||language==='sr'?texts[language]:{hint:gameText(language,'','No words for this selection. Change the category or difficulty.',''),category:gameText(language,'','No words','')}), difficulty };
 }
 /** Swedish letter guessing uses E for both E and É; exact whole-word spelling stays separate. */
 export function guessLetters(letter:string,language:string):string[]{

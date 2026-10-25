@@ -1,3 +1,4 @@
+import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby } from "lucide-react";
@@ -21,20 +22,20 @@ interface DifficultySettingsProps {
   onShowHintChange: (show: boolean) => void;
   hintDifficulty: HintDifficulty;
   onHintDifficultyChange: (difficulty: HintDifficulty) => void;
-  language?: "sv" | "en" | "sr";
+  language?: import('@/content/validation').ContentLanguage;
   toddlerMode: boolean;
   onToddlerModeChange: (enabled: boolean) => void;
   toddlerInputMode: ToddlerInputMode;
   onToddlerInputModeChange: (mode: ToddlerInputMode) => void;
 }
 
-const getLabel = (guesses: number, language: "sv" | "en" | "sr"): { emoji: string; text: string } => {
+const getLabel = (guesses: number, language: import('@/content/validation').ContentLanguage): { emoji: string; text: string } => {
   const labels = {
     sv: { superhard: "Supersvårt", veryhard: "Mycket svårt", hard: "Svårt", normal: "Normal", easy: "Lätt", veryeasy: "Mycket lätt" },
     en: { superhard: "Super hard", veryhard: "Very hard", hard: "Hard", normal: "Normal", easy: "Easy", veryeasy: "Very easy" },
     sr: { superhard: "Супер тешко", veryhard: "Веома тешко", hard: "Тешко", normal: "Нормално", easy: "Лако", veryeasy: "Веома лако" },
   };
-  const l = labels[language];
+  const l = isLegacyLanguage(language)?labels[language]:localizeFields(language,labels.en);
   if (guesses === 1) return { emoji: "💀", text: l.superhard };
   if (guesses <= 2) return { emoji: "🔥", text: l.veryhard };
   if (guesses <= 4) return { emoji: "⭐", text: l.hard };
@@ -63,7 +64,7 @@ const DifficultySettings = ({
   const [open, setOpen] = useState(false);
   const currentLabel = getLabel(maxWrongGuesses, language);
 
-  const t = {
+  const text = {
     sv: {
       changeDifficulty: "Ändra svårighetsgrad:",
       easyWords: "Enkla ord",
@@ -124,7 +125,8 @@ const DifficultySettings = ({
       toddlerDesc: "Баблarna без губљења",
       toddlerActive: "Деца 1-3 год",
     },
-  }[language];
+  };
+  const t = isLegacyLanguage(language)?text[language]:localizeFields(language,text.en);
 
   const actualWordLevel = toddlerMode ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
   const wordEmoji = toddlerMode ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
@@ -158,7 +160,7 @@ const DifficultySettings = ({
           </div>
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[26rem] p-3 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
+      <PopoverContent className="w-[26rem] max-w-[calc(100vw-1rem)] p-3 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
           <h3 className="font-bold text-base text-foreground flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-warning" />
@@ -233,3 +235,4 @@ const DifficultySettings = ({
 };
 
 export default DifficultySettings;
+
