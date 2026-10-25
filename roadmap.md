@@ -1,5 +1,34 @@
 # Blomkampen – prioriterad att-göra-lista
 
+## Aktuell prioritet: slutför åtta språk, därefter italienska och franska
+
+Uppdaterad 25 oktober 2026 enligt användarens uttryckliga ordning.
+Denna status gäller framför äldre etappbeskrivningar längre ned.
+
+- [x] Inventera samtliga publicerade poster och skapa en reproducerbar kö för synk- och ordklassfrågor.
+- [x] Slutför djurkategorins kopplingar: 63 begrepp i samtliga åtta språk med direkta och indirekta ledtrådar.
+- [ ] Rätta de konkreta innehålls- och grammatikfynden i [granskningen](docs/SYNK-GRANSKNING-OCH-IT-FR.md).
+- [ ] Slutför resterande ämneskategorier, inklusive extraord i engelska och serbiska.
+- [ ] Granska ordklasser per språk och ersätt äldre kategoribaserad reservklassning.
+- [ ] Separera träningsmål från ordklass och slutför språkegna grammatikövningar.
+- [ ] Översätt grammatikinstruktioner på riktigt; behåll endast exempelmening/grundform på träningsspråket.
+- [ ] Kontrollera kultur, geografi, släktskap, skrivsätt, teckenspråk och övriga språkberoende skillnader.
+- [ ] Verifiera svar, ledtrådar, filter, inmatning, uppläsning och mobil/iPad för befintliga språk.
+- [ ] När befintlig synk och granskning är klara: inför italienska och franska med hela ämnesbanken och språkegna träningsregler.
+- [ ] Testa tio språk och alla 90 riktade språkpar innan fullständigt stöd markeras klart.
+
+Aktuellt: 166 gemensamma begrepp, 2 864 publicerade poster, 320 utkast/granskningsposter.
+De fem nyare språken har 171 poster vardera. Hela synken är inte färdig.
+[Språkgranskning och införandekrav](docs/SYNK-GRANSKNING-OCH-IT-FR.md) ·
+[Täckningsmatris](docs/ORDSYNKNING-TACKNING.md) ·
+[Maskinell granskningskö](docs/LANGUAGE-SYNC-AUDIT.json).
+
+## Historik från tidigare etapper
+
+Nedanstående äldre antal och statusuppgifter beskriver respektive etapp och är
+inte aktuella totalsiffror. Exempelvis är vanliga svenska ordtecken återställda
+och åtta språk finns nu i samma spel; den fullständiga innehållsgranskningen återstår.
+
 Uppdaterad 24 oktober 2026 efter önskemålet om samma speldesign i alla språk, träning mellan språk samt rättade äldre kategorier och bilder.
 
 ## Genomfört efter analysen 24 oktober 2026
@@ -201,4 +230,5 @@ Arbetsflöde för katalog/import: [Innehållsflöde](docs/INNEHALLSFLÖDE.md).
 - [x] Läs endast upp kategori och ledtråd, aldrig svarsordet
 - [x] Jämna ut tomrummet i ledtrådsrutans överkant
 - [x] Ta bort all uppläsning av svarsordet, även efter avslutat spel
+
 

@@ -5,7 +5,7 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 
 | Kategori | sv | en | sr | de | es | zh-Hans | ja | ko | Gemensamma begrepp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Djur | 60 | 62 | 61 | 60 | 60 | 60 | 60 | 60 | 59 |
+| Djur | 63 | 63 | 63 | 63 | 63 | 63 | 63 | 63 | 63 |
 | Mat | 55 | 62 | 62 | 11 | 11 | 11 | 11 | 11 | 11 |
 | Natur | 40 | 45 | 44 | 10 | 10 | 10 | 10 | 10 | 10 |
 | Länder | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -48,12 +48,12 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | practice-classifiers | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 0 | 0 |
 | practice-particles | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 0 |
 
-Totalt: 162 gemensamma begrepp; 2843 publicerade poster.
+Totalt: 166 gemensamma begrepp; 2864 publicerade poster.
 
 ## Fortsatt arbete
 
 - Fyll återstående ämneskategorier efter betydelse, inte listposition.
-- MASK/WORM behöver tydlig betydelseavgränsning innan det kopplas till exempelvis daggmask på andra språk.
+- Den äldre jordlevande MASK/WORM-posten har preciserats till DAGGMASK/EARTHWORM. Djur har nu 63 gemensamma begrepp.
 - Nya djur- och kroppsposter har direkta och indirekta ledtrådar. Indirekta ledtrådar är avsiktligt bredare och delar ibland betydelsegrupp.
 - Äldre extraord på engelska/serbiska måste också ingå i unionen; svenska är inte hela inventeringen.
 - Ordklasser, tempus, sammansättningar och teckenspråk kräver språkegna regler. Se SPRAKMODELL-2026-10-25.md.

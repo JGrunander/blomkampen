@@ -23,7 +23,7 @@ for c in bank['categories']:
 lines+=['',f'Totalt: {len(shared)} gemensamma begrepp; {len(entries)} publicerade poster.',
 '', '## Fortsatt arbete', '',
 '- Fyll återstående ämneskategorier efter betydelse, inte listposition.',
-'- MASK/WORM behöver tydlig betydelseavgränsning innan det kopplas till exempelvis daggmask på andra språk.',
+'- Den äldre jordlevande MASK/WORM-posten har preciserats till DAGGMASK/EARTHWORM. Djur har nu 63 gemensamma begrepp.',
 '- Nya djur- och kroppsposter har direkta och indirekta ledtrådar. Indirekta ledtrådar är avsiktligt bredare och delar ibland betydelsegrupp.',
 '- Äldre extraord på engelska/serbiska måste också ingå i unionen; svenska är inte hela inventeringen.',
 '- Ordklasser, tempus, sammansättningar och teckenspråk kräver språkegna regler. Se SPRAKMODELL-2026-10-25.md.',
