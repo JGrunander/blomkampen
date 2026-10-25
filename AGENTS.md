@@ -1,6 +1,6 @@
 # Project rules
 
-- Swedish fingerspelling uses HandAlphabetLetter and the shared 29-cell atlas from the user's 51597.jpg reference. Keep movement arrows and tight printed-letter masks intact; a mask must not cut a finger or an arrow. Never restore the old alfa_*.png illustrations. UI language changes do not change the sign language. Ordinary word signs remain drafts.
+- Swedish fingerspelling uses HandAlphabetLetter and the shared 29-cell atlas from the user's 51597.jpg reference. Keep movement arrows and tight printed-letter masks intact; a mask must not cut a finger or an arrow. Never restore the old alfa_*.png illustrations. UI language changes do not change the sign language. The six existing ordinary word-sign images are restored at the user’s request; keep their explicit word mappings.
 
 - Use the shared eight-language registry and LanguageFlagSelector for word and hint choices. Flags are local SVGs, with KR for Korean. Keep answer and clue language independent; selecting a language starts a new playable round automatically; reset unavailable filters to All and fall back to the available difficulty. Do not redirect language selection to the translation practice screen. Shared starter hints are reviewed per concept, never matched by list position.
 

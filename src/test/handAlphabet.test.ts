@@ -16,6 +16,6 @@ describe('photo-referenced Swedish hand alphabet',()=>{
   expect(entries).toHaveLength(87);
   for(const e of entries){expect(e.inputAlphabetId).toBe('sv');expect(e.requiredMediaId).toBe('sv-handalphabet.'+e.acceptedAnswers[0]);expect(e.hint).not.toContain('Bokstaven '+e.acceptedAnswers[0]);}
   for(const id of handAlphabetMediaIds)expect(availableMediaIds).toContain(id);
-  expect(catalog.entries.filter(e=>e.exerciseType==='swedish-sign').every(e=>e.reviewStatus==='draft')).toBe(true);
+  expect(catalog.entries.filter(e=>e.exerciseType==='swedish-sign').every(e=>e.reviewStatus==='published')).toBe(true);
  });
 });

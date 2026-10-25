@@ -16,7 +16,7 @@ export function editedEntry(entry:ContentEntry, patch:Partial<ContentEntry>, ban
 export function publicationIssues(bank:ContentPackage,entry:ContentEntry) {
  const issues=validatePackage({...bank,entries:[{...entry,reviewStatus:'reviewed'}]}, {forPublication:true, enabledLanguages:SUPPORTED_LANGUAGES, availableInputModes:['alphabet','hanzi-tiles','pinyin','kana','hangul'],availableMediaIds}).issues;
  if(['sv','en','sr'].includes(entry.language)&&!['sv','en','sr'].includes(entry.inputAlphabetId))issues.push({entryId:entry.entryId,field:'inputAlphabetId',message:'Det befintliga bokstavsspelet stöder svenska, engelska och serbiska tangentbord.'});
- if(entry.exerciseType==='swedish-sign')issues.push({entryId:entry.entryId,field:'requiredMediaId',message:'Teckenspråksbilder behöver sakkunnig granskning innan publicering.'});
+ if(entry.exerciseType==='swedish-sign'&&!availableMediaIds.includes(entry.requiredMediaId??''))issues.push({entryId:entry.entryId,field:'requiredMediaId',message:'Teckenspråksbilder behöver sakkunnig granskning innan publicering.'});
  return issues;
 }
 export function mergePackage(input:unknown,base:ContentPackage) {

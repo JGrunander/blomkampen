@@ -136,7 +136,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
     filter: WordFilter,
     extra?: { title?: string; className?: string }
   ) => {
-    const unavailable=item.kind==='category' && item.key==='Teckenspråk Vanliga';
+    const unavailable=false;
     const reviewLabel=language==='sv'?'Granskas':language==='en'?'Under review':'На провери';
     if (multiMode) {
       return (
