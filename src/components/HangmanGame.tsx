@@ -1078,8 +1078,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
         {/* Hint + Flower with selector - compact layout */}
         <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
-          {/* Hint card with optional help offer - hidden for Teckenspråk Alfabet */}
-          {!isSignAlphabet && (
+          {/* Shared hint card for word signs and the hand alphabet */}
           <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
               // Get hint in the selected hint language
@@ -1090,7 +1089,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 : null;
               return (
                 <HintCard partOfSpeech={currentWord.partOfSpeech} 
-                  hint={transformed?.hint} 
+                  hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
                   category={transformed?.category || translatedHint.category}
                   language={language} 
                   availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
@@ -1103,27 +1102,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             })()}
             
           </div>
-          )}
-          {/* "Ny bokstav" button for Teckenspråk Alfabet (since HintCard is hidden) */}
-          {isSignAlphabet && (
-            <div className="relative z-50 pointer-events-auto flex items-center justify-center scale-95 sm:scale-105">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={startNewGame}
-                  className="h-10 sm:h-11 px-3.5 rounded-full bg-gradient-to-r from-amber-100/80 to-orange-100/80 hover:from-amber-200 hover:to-orange-200 border border-amber-300/50 gap-1.5 transition-all duration-200"
-                >
-                  <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-                    <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
-                  </div>
-                  <span className="font-bold text-amber-700 text-xs sm:text-sm">
-                    {gameText(language, "Ny", "New", "Ново")}
-                  </span>
-                </Button>
-              </motion.div>
-            </div>
-          )}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className="flower-row relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
