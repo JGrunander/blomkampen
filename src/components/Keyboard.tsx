@@ -260,11 +260,17 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const currentSize = sizeClasses[letterSize];
 
   const renderButton = (letter: string, index: number) =>
-  <div key={letter} className={isQwerty && language!=='sv' ? "relative min-w-0 flex-1" : "relative"}>
+  <div key={letter} className={isQwerty && language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
   <motion.button
     type="button"
     aria-label={letter}
-    onPointerDown={() => {
+    aria-expanded={alternatives(letter) ? variants===letter : undefined}
+    aria-keyshortcuts={alternatives(letter) ? "ArrowDown" : undefined}
+    onKeyDown={e=>{if(alternatives(letter)&&e.key==="ArrowDown"){e.preventDefault();setVariants(letter);}if(e.key==="Escape")setVariants(null);}}
+    onPointerDown={(e) => {
+      if(e.button!==0)return;
+      clearHold();
+      e.currentTarget.setPointerCapture(e.pointerId);
       held.current=false;
       if(alternatives(letter) && !disabled) holdTimer.current=setTimeout(()=>{held.current=true;setVariants(letter);},450);
     }}
@@ -273,13 +279,14 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     onPointerCancel={clearHold}
     onContextMenu={e=>{if(alternatives(letter))e.preventDefault();}}
 
-    onClick={() => { clearHold(); if(held.current){held.current=false;return;} if(!guessedLetters.has(letter))onGuess(letter);else if(alternatives(letter))setVariants(letter); }}
+    onClick={() => { clearHold(); if(held.current){held.current=false;return;} if(!guessedLetters.has(letter))onGuess(letter); }}
     disabled={disabled || (guessedLetters.has(letter) && !alternatives(letter))}
     className={`
         ${isQwerty && hasLongRows ?
     `${currentSize.buttonQwerty} ${currentSize.textQwerty}` :
     `${currentSize.button} ${currentSize.text}`}
         ${isQwerty && language!=='sv' ? "!w-full min-w-0 select-none touch-manipulation" : ""}
+        select-none touch-manipulation
         rounded-lg sm:rounded-xl md:rounded-2xl font-bold
         transition-all duration-300 ease-out
         ${
@@ -294,7 +301,6 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
       {letter}
     </motion.button>
-    {alternatives(letter) && <button type="button" aria-label={letter+' · '+alternatives(letter)} aria-expanded={variants===letter} disabled={disabled} onClick={()=>setVariants(variants===letter?null:letter)} className="absolute -bottom-1 -right-1 rounded-full bg-white border border-primary/30 w-5 h-5 text-xs leading-none shadow">▾</button>}
     </div>;
 
 
@@ -362,14 +368,10 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
           }
         </div>
 
-        {variants && isQwerty && <div role="group" aria-label={variants} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">
-          {Array.from(alternatives(variants)).map(c=><button type="button" key={c} disabled={disabled||guessedLetters.has(c)} onClick={()=>{setVariants(null);onGuess(c);}} className={`rounded-xl min-w-10 min-h-10 px-2 text-xl font-bold ${getButtonStyle(c)}`}>{c}</button>)}
-          <button type="button" aria-label={gameText(language,'Stäng','Close','Затвори')} onClick={()=>setVariants(null)} className="px-3">×</button>
-        </div>}
         {/* Keyboard rows */}
         <div
           ref={keyboardRef}
-          className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center ${isQwerty && language!=='sv' ? "w-full" : ""} ${
+          className={`flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center w-full min-w-0 ${
           isQwerty && hasLongRows ? "max-w-[320px] sm:max-w-md md:max-w-lg lg:max-w-2xl" : "max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-2xl"}`
           }>
 
@@ -377,12 +379,17 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
             const startIndex = cumulativeIndex;
             cumulativeIndex += row.length;
             return (
-              <div key={rowIndex} style={isQwerty && language!=='sv' ? {width: `${row.length / Math.max(...rows.map(r=>r.length)) * 100}%`} : undefined} className={`flex ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
+              <div key={rowIndex} style={isQwerty && language!=='sv' ? {width: `${row.length / Math.max(...rows.map(r=>r.length)) * 100}%`} : undefined} className={`flex ${!isQwerty ? "w-full flex-wrap" : ""} ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
                 {row.map((letter, index) => renderButton(letter, startIndex + index))}
               </div>);
 
           })}
         </div>
+
+        {variants && isQwerty && <div role="group" aria-label={variants} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">
+          {Array.from(alternatives(variants)).map(c=><button type="button" key={c} disabled={disabled||guessedLetters.has(c)} onClick={()=>{setVariants(null);onGuess(c);}} className={`rounded-xl min-w-10 min-h-10 px-2 text-xl font-bold ${getButtonStyle(c)}`}>{c}</button>)}
+          <button type="button" aria-label={gameText(language,'Stäng','Close','Затвори')} onClick={()=>setVariants(null)} className="px-3">×</button>
+        </div>}
 
       </motion.div>
     </div>);
