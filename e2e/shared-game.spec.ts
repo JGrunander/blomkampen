@@ -34,8 +34,14 @@ test('clue switch preserves guesses, answer and word language; speech follows cl
  await page.getByRole('button',{name:'Kategorie und Hinweis vorlesen',exact:true}).click();await expect.poll(()=>page.evaluate(()=>(window as any).spoken.length)).toBeGreaterThan(0);
  const spoken=await page.evaluate(()=>(window as any).spoken.at(-1));expect(spoken.lang).toBe('sv-SE');expect(spoken.text).toContain('Ett husdjur som jamar');expect(spoken.text).not.toContain('KATZE');
 });
-test('IME does not guess unfinished Korean or count repeat submissions twice',async({page})=>{
- await page.goto('/?lang=ko&entry=core.cat.ko');const input=page.getByRole('textbox');await input.fill('고');await input.dispatchEvent('compositionstart');await input.dispatchEvent('keydown',{key:'Enter',isComposing:true,keyCode:229});await expect(page.getByRole('button',{name:'고',exact:true})).toBeEnabled();await input.dispatchEvent('compositionend');await input.press('Enter');await expect(page.getByRole('button',{name:'고',exact:true})).toBeDisabled();await input.fill('고');await expect(page.getByRole('button',{name:'맞혀 보기',exact:true})).toBeDisabled();await input.fill('ㄱ');await expect(page.getByRole('button',{name:'맞혀 보기',exact:true})).toBeDisabled();
+for(const lang of ['ja','ko','zh-Hans'])test('both script layouts use game buttons without text fields in '+lang,async({page})=>{
+ await page.goto('/?lang='+lang);const keyboard=page.getByTestId('character-input');
+ await expect(keyboard.getByRole('textbox')).toHaveCount(0);
+ const keys=keyboard.getByTestId('character-rows').getByRole('button');const before=await keys.allTextContents();
+ await keyboard.getByRole('button',{name:/↔/}).click();
+ await expect(keyboard.getByRole('textbox')).toHaveCount(0);expect((await keys.allTextContents()).sort()).toEqual([...before].sort());
+ const key=keys.first();const chosen=await key.innerText();await key.click();await expect(key).toBeDisabled();
+ await keyboard.getByRole('button',{name:/↔/}).click();await expect(keyboard.getByRole('button',{name:chosen,exact:true})).toBeDisabled();
 });
 test('German layout includes umlauts and sharp S, Spanish includes ñ and accents',async({page})=>{
  await page.goto('/?lang=de');for(const c of ['Ä','Ö','Ü','ẞ'])await expect(page.getByRole('button',{name:c,exact:true})).toBeVisible();await flag(page,'Wort auf:','Español');for(const c of ['Ñ','Á','É','Í','Ó','Ú','Ü'])await expect(page.getByRole('button',{name:c,exact:true})).toBeVisible();
