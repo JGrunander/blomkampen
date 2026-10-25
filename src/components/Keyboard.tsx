@@ -260,7 +260,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
   const currentSize = sizeClasses[letterSize];
 
   const renderButton = (letter: string, index: number) =>
-  <div key={letter} className={isQwerty && language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
+  <div key={letter} className={!isQwerty || language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
   <motion.button
     type="button"
     aria-label={letter}
@@ -285,7 +285,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
         ${isQwerty && hasLongRows ?
     `${currentSize.buttonQwerty} ${currentSize.textQwerty}` :
     `${currentSize.button} ${currentSize.text}`}
-        ${isQwerty && language!=='sv' ? "!w-full min-w-0 select-none touch-manipulation" : ""}
+        ${!isQwerty || language!=='sv' ? "!w-full min-w-0 select-none touch-manipulation" : ""}
         select-none touch-manipulation
         rounded-lg sm:rounded-xl md:rounded-2xl font-bold
         transition-all duration-300 ease-out
@@ -380,7 +380,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
             const startIndex = cumulativeIndex;
             cumulativeIndex += row.length;
             return (
-              <div key={rowIndex} style={isQwerty && language!=='sv' ? {width: `${row.length / Math.max(...rows.map(r=>r.length)) * 100}%`} : undefined} className={`flex ${!isQwerty ? "w-full flex-wrap" : ""} ${isQwerty && hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
+              <div key={rowIndex} data-testid="letter-row" style={!isQwerty || language!=='sv' ? {width: `${row.length / Math.max(...rows.map(r=>r.length)) * 100}%`} : undefined} className={`flex ${!isQwerty ? "flex-nowrap min-w-0" : ""} ${!isQwerty || hasLongRows ? "gap-[3px] sm:gap-1.5" : "gap-1.5 sm:gap-2"} md:gap-2.5 justify-center`}>
                 {row.map((letter, index) => renderButton(letter, startIndex + index))}
               </div>);
 
@@ -398,3 +398,4 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 };
 
 export default Keyboard;
+
