@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
 PATH=ROOT/'src/content/catalog.json'
-LANGS=['sv','en','sr','de','es','zh-Hans','ja','ko']
+LANGS=['sv','en','sr','de','es','zh-Hans','ja','ko','fr']
 LABELS={
  'number':['Antal och plural','Number and plurals','Број и множина','Zahl und Plural','Número y plural','数量与复数','数と複数','수와 복수'],
  'determination':['Artiklar och bestämdhet','Articles and definiteness','Чланови и одређеност','Artikel und Bestimmtheit','Artículos y determinación','冠词与指称','冠詞と特定','관사와 한정'],
@@ -17,6 +17,8 @@ LABELS={
  'classifiers':['Måttord','Classifiers','Класификатори','Zählwörter','Clasificadores','量词','助数詞','분류사'],
  'particles':['Partiklar','Particles','Речце','Partikeln','Partículas','助词','助詞','조사'],
 }
+frlabels=json.loads((ROOT/'content/source/french-categories.json').read_text())
+for skill,labels in LABELS.items():labels.append(frlabels['practice-'+skill])
 bank=json.loads(PATH.read_text());before=json.dumps(bank,ensure_ascii=False,sort_keys=True)
 rows=json.loads((ROOT/'content/source/language-practice.json').read_text())
 instructions=json.loads((ROOT/'content/source/practice-instructions.json').read_text())
@@ -35,7 +37,7 @@ for lang,exercises in rows.items():
         eid=f'practice.{lang}.{key}'
         e=next((e for e in bank['entries'] if e['entryId']==eid),None)
         if e is None:e={'entryId':eid};bank['entries'].append(e)
-        answer=word.replace('ß','ẞ').upper() if lang in ['sv','en','sr','de','es'] else word
+        answer=word.replace('ß','ẞ').upper() if lang not in ['zh-Hans','ja','ko'] else word
         e.update(conceptId=eid,language=lang,categoryIds=['practice-'+skill],displayWord=word,
           acceptedAnswers=[answer],hint=hint,difficulty='easy' if index<3 else 'hard',
           exerciseType='grammar-completion',exerciseKey=eid,inputAlphabetId=lang,
@@ -50,4 +52,4 @@ for lang,exercises in rows.items():
 if json.dumps(bank,ensure_ascii=False,sort_keys=True)!=before:
     bank['revision']=bank.get('revision',0)+1
     PATH.write_text(json.dumps(bank,ensure_ascii=False,indent=2)+'\n')
-print('40 language-native exercises across eight languages; no translated grammar equivalence')
+print(f"{sum(map(len,rows.values()))} native exercises across {len(LANGS)} languages; instructions fully translated")

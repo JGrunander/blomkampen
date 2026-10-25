@@ -15,7 +15,7 @@ export function draftDifferences(local:ContentPackage,current:ContentPackage):Dr
 export function reconcileDraft(local:ContentPackage,current:ContentPackage,selected:ReadonlySet<string>):ContentPackage{
  const entries=new Map(current.entries.map(e=>[e.entryId,e]));
  const categories=new Map(current.categories.map(c=>[c.id,c]));
- for(const c of local.categories)if(selected.has('category:'+c.id))categories.set(c.id,c);
+ for(const c of local.categories)if(selected.has('category:'+c.id))categories.set(c.id,{...c,labels:{...categories.get(c.id)?.labels,...c.labels}});
  for(const e of local.entries)if(selected.has('entry:'+e.entryId))entries.set(e.entryId,{...e,reviewStatus:'draft'});
  return {...current,entries:[...entries.values()],categories:[...categories.values()]};
 }

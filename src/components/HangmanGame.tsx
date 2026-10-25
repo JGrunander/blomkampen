@@ -1,3 +1,4 @@
+import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
@@ -412,7 +413,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isEmptyWord = currentWord.word.length === 0;
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,inputLanguage).some(candidate=>currentWord.word.includes(candidate))));
-  const gameWon = !isEmptyWord && Array.from(currentWord.word.normalize("NFC")).every(letter => letter === "-" || letter === " " || guessedLetters.has(letter));
+  const gameWon = isWordSolved(currentWord.word,guessedLetters);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
@@ -522,7 +523,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       // Easy hints mode -> reveal a random unguessed letter
       const unguessedLetters = currentWord.word
         .split("")
-        .filter(letter => !guessedLetters.has(letter));
+        .filter(letter => !isWordSeparator(letter) && !guessedLetters.has(letter));
       
       if (unguessedLetters.length > 0) {
         const randomLetter = unguessedLetters[Math.floor(Math.random() * unguessedLetters.length)];

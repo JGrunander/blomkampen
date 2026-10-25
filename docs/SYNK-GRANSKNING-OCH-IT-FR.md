@@ -1,4 +1,6 @@
-# Granskning före italienska och franska
+# Granskning av befintlig synkning
+
+**Ny prioritet från användaren:** franska först. Franska är nu infört med 720 poster (673 ord/uttryck och 47 övningar); se [FRANSKA.md](FRANSKA.md). Nedanstående etappstatus beskriver granskningen före införandet. Aktuella antal finns i täckningsmatrisen och den maskinella kön.
 
 Beslut 2026-10-25: färdigställ och granska befintlig synkning först; lägg därefter
 till italienska och franska med samma spel, full begreppstäckning och egna språkregler.

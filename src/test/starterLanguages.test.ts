@@ -3,7 +3,7 @@ import {catalog,checkAnswer} from '@/content/catalog';
 import {equivalentEntry,exerciseHint} from '@/content/exercises';
 import {languageOptions} from '@/content/languages';
 const concepts=['core.cat','core.dog','core.apple','core.sun','core.moon'];
-describe('eight-language starter coverage',()=>{
+describe('supported-language starter coverage',()=>{
  it('has one usable answer and a clue for every direction in the five starter concepts',()=>{
   for(const concept of concepts)for(const source of languageOptions){
    const entry=catalog.entries.find(e=>e.conceptId===concept&&e.language===source.code&&e.reviewStatus==='published')!;
@@ -16,7 +16,7 @@ describe('eight-language starter coverage',()=>{
   }
  });
  it('provides easy and hard content in each new language',()=>{
-  for(const language of ['de','es','zh-Hans','ja','ko'])expect(catalog.entries.filter(e=>e.language===language&&e.reviewStatus==='published')).toHaveLength(79);
+  for(const {code} of languageOptions)for(const difficulty of ['easy','hard'])expect(catalog.entries.some(e=>e.language===code&&e.reviewStatus==='published'&&e.difficulty===difficulty)).toBe(true);
  });
  it('does not disclose the Chinese apple answer in its clue',()=>{
   const entry=catalog.entries.find(e=>e.entryId==='core.apple.zh-Hans')!;

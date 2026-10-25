@@ -1,4 +1,4 @@
-export type ContentLanguage = "sv" | "en" | "sr" | "de" | "es" | "zh-Hans" | "ja" | "ko";
+export type ContentLanguage = "sv" | "en" | "sr" | "de" | "es" | "zh-Hans" | "ja" | "ko" | "fr";
 export type ReviewStatus = "draft" | "reviewed" | "published";
 export interface LanguageDefinition { locale: string; name: string; alphabet: string; script: string; allowedScripts?: string[]; }
 export interface ContentEntry {
@@ -16,6 +16,8 @@ export interface ContentEntry {
   hint: string;
   hintTranslations?: Partial<Record<ContentLanguage,{hint:string;vagueHint?:string}>>;
   exerciseKey?: string;
+  /** Reviewed entry links for legacy meanings; never inferred from list position. */
+  translationEntryIds?: Partial<Record<ContentLanguage,string>>;
   caseSensitive?: boolean;
   difficulty: "easy" | "hard";
   exerciseType: string;
@@ -23,6 +25,8 @@ export interface ContentEntry {
   inputAlphabetId: ContentLanguage;
   partOfSpeech?: string;
   learningGoals?: string[];
+  grammaticalGender?: "masculine" | "feminine" | "common";
+  grammaticalNumber?: "singular" | "plural";
   geoEntityId?: string;
   requiredMediaId?: string;
   reading?: string;
@@ -66,10 +70,12 @@ export function kanaInputUnits(value: string): string[] {
   }
   return units;
 }
+export const normalizeOrthography = (value: string, language: ContentLanguage): string =>
+  language === "fr" ? value.normalize("NFC").replace(/[’‘ʼ]/g, "'") : value.normalize("NFC");
 export const normalizeAnswer = (value: string, language: ContentLanguage, locale: string): string =>
   language === "zh-Hans" || language === "ja" || language === "ko"
     ? value.normalize("NFC").trim().replace(/\s+/g, " ").toLocaleLowerCase(locale)
-    : (language === "de" ? value.normalize("NFC").replace(/ß/g, "ẞ") : value.normalize("NFC"))
+    : (language === "de" ? value.normalize("NFC").replace(/ß/g, "ẞ") : normalizeOrthography(value, language))
       .trim().replace(/\s+/g, " ").toLocaleUpperCase(locale);
 
 export function validatePackage(input: unknown, options: { forPublication?: boolean; availableMediaIds?: string[]; availableInputModes?: string[]; enabledLanguages?: ContentLanguage[] } = {}) {
@@ -84,7 +90,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     return { valid: false, issues };
   }
   if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
-  const languageIds: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko"];
+  const languageIds: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko", "fr"];
   for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key as ContentLanguage)) fail("languageVariants",`Unsupported language: ${key}`);
   const ids = new Set<string>();
   const categories = new Set<string>();
@@ -111,6 +117,8 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if(e.categoryLabel!==undefined&&typeof e.categoryLabel!=="string")fail("categoryLabel","Invalid category label",id);
     if(e.vagueHint!==undefined&&typeof e.vagueHint!=="string")fail("vagueHint","Invalid vague hint",id);
     if(e.partOfSpeech!==undefined&&!["noun","proper-noun","adjective","verb","tense","compound","other","adverb","preposition","interjection","particle","letter","determiner","classifier","suffix"].includes(e.partOfSpeech))fail("partOfSpeech","Unknown word class",id);
+    if(e.grammaticalGender!==undefined&&!["masculine","feminine","common"].includes(e.grammaticalGender))fail("grammaticalGender","Invalid grammatical gender",id);
+    if(e.grammaticalNumber!==undefined&&!["singular","plural"].includes(e.grammaticalNumber))fail("grammaticalNumber","Invalid grammatical number",id);
     if(e.learningGoals!==undefined&&(!Array.isArray(e.learningGoals)||e.learningGoals.some(g=>!["tense","compound","open-compound","hyphenated-compound","closed-compound"].includes(g))||new Set(e.learningGoals).size!==e.learningGoals.length))fail("learningGoals","Invalid or duplicate learning goal",id);
     if (typeof e.conceptId !== "string" || !e.conceptId) fail("conceptId", "Missing concept ID", id);
     if (!languageIds.includes(e.language)) fail("language", "Unsupported language", id);
@@ -120,6 +128,13 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (typeof e.hint !== "string" || !e.hint.trim()) fail("hint", "Missing hint", id);
     if(e.caseSensitive!==undefined&&typeof e.caseSensitive!=='boolean')fail('caseSensitive','Expected a boolean',id);
     if(e.exerciseKey!==undefined&&(typeof e.exerciseKey!=='string'||!e.exerciseKey.trim()))fail('exerciseKey','Expected an explicit exercise variant',id);
+    if(e.translationEntryIds!==undefined){
+      if(!e.translationEntryIds||typeof e.translationEntryIds!=='object'||Array.isArray(e.translationEntryIds))fail('translationEntryIds','Expected reviewed entry links',id);
+      else for(const [language,targetId] of Object.entries(e.translationEntryIds)){
+        const target=p.entries.find(item=>item?.entryId===targetId);
+        if(!languageIds.includes(language as ContentLanguage)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||e.exerciseType!=='vocabulary'||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
+      }
+    }
     if(e.hintTranslations!==undefined){
       if(!e.hintTranslations||typeof e.hintTranslations!=='object'||Array.isArray(e.hintTranslations))fail('hintTranslations','Expected language-specific hints',id);
       else for(const [language,translation] of Object.entries(e.hintTranslations)){
@@ -153,7 +168,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
           ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Hangul") && (/^[가-힣]$/u.test(c) || c === " ")
           : e.language === "zh-Hans" && e.inputMode === "hanzi-tiles"
           ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Han") && /\p{Script=Han}/u.test(c)
-          : definition.alphabet.includes(c) || c === " " || c === "-";
+          : definition.alphabet.includes(c) || c === " " || c === "-" || (e.language === "fr" && ["'", "’"].includes(c));
         const missing = [...new Set([...answer].filter(c => !allowed(c)))];
         if (missing.length) fail("acceptedAnswers", `Unavailable input characters: ${missing.join(" ")}`, id);
       }

@@ -15,6 +15,7 @@ export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLan
     }
   }
   const text = {
+    fr: "Cette activité ne dispose pas encore d’un indice traduit et vérifié. Choisis la langue du mot.",
     sv: "Översättning saknas för denna övning. Välj ordets språk för ledtråden.",
     en: "This exercise has no reviewed translation. Select the word language for its hint.",
     sr: "За ову вежбу нема провереног превода. За наговештај изабери језик речи.",

@@ -1,3 +1,6 @@
+import {isContentLanguage} from '@/content/languages';
+import type {ContentLanguage} from '@/content/validation';
+import {normalizeLetter} from './letterInput';
 import type { WordData } from "@/data/swedishWords";
 
 export type GameMode =
@@ -19,7 +22,7 @@ export interface Wordlist {
   id: string;
   name: string;
   /** Language used for keyboard + UI in the game */
-  lang: "sv" | "en" | "sr";
+  lang: ContentLanguage;
   /** Which game the QR code should start (v1: always "hangman") */
   game: GameMode;
   words: WordlistEntry[];
@@ -129,7 +132,7 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
     return {
       id: "shared",
       name: raw.n || "Ordlista",
-      lang: raw.l === "en" || raw.l === "sr" ? raw.l : "sv",
+      lang: isContentLanguage(raw.l) ? raw.l : "sv",
       game: (raw.g as GameMode) || "hangman",
       words,
       createdAt: Date.now(),
@@ -149,7 +152,8 @@ export const studentUrl = (list: Wordlist): string => {
 
 export const toWordData = (list: Wordlist): WordData[] =>
   list.words.map(w => ({
-    word: w.word.toUpperCase(),
+    word: normalizeLetter(w.word),
+    inputAlphabetId: list.lang,
     hint: w.hint || list.name,
     category: `📚 ${list.name}`,
     difficulty: "easy" as const,

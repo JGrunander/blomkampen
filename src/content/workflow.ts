@@ -1,6 +1,6 @@
 import {availableMediaIds} from "./media";
 import { kanaInputUnits, normalizeAnswer, validatePackage, type ContentEntry, type ContentLanguage, type ContentPackage } from './validation';
-export const SUPPORTED_LANGUAGES: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','ko'];
+export const SUPPORTED_LANGUAGES: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 export function editedEntry(entry:ContentEntry, patch:Partial<ContentEntry>, bank:ContentPackage):ContentEntry {
  const next={...entry,...patch,reviewStatus:'draft' as const};
  if(Object.prototype.hasOwnProperty.call(patch,'partOfSpeech'))next.partOfSpeechReviewed=false;

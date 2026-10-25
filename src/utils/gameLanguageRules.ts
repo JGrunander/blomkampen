@@ -6,6 +6,7 @@ import { extractCategoryName } from "./wordClassHelper";
 export const alphabetFor = (language: Language): string => ({
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ",
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+  fr: "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸ",
   de: "ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜẞ",
   es: "ABCDEFGHIJKLMNÑOPQRSTUVWXYZÁÉÍÓÚÜ",
   ja: "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽぁぃぅぇぉゃゅょっゔーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンガギグゲゴザジズゼゾダヂヅデドバビブベボパピプペポァィゥェォャュョッヴヮゎ",

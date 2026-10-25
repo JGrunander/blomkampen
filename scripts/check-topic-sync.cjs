@@ -32,4 +32,4 @@ assert.notEqual(find('subject.clothing.cuffs','en').acceptedAnswers[0],find('sub
 assert.equal(find('subject.job.bus-driver','en').acceptedAnswers[0],'BUS DRIVER');
 assert.equal(find('subject.job.bus-driver','sr').acceptedAnswers[0],'ВОЗАЧ АУТОБУСА');
 assert.equal(bank.entries.find(e=>e.entryId==='legacy.sr.0614').reviewStatus,'draft');
-console.log('80 shared meanings; 5,120 direct/indirect hint lookups; semantic separation and CJK checks passed.');
+console.log(`80 shared meanings; ${80*langs.length*langs.length} direct/indirect hint lookups; semantic separation and CJK checks passed.`);

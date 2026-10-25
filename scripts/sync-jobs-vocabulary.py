@@ -56,7 +56,7 @@ for line in (ROOT/'content/source/shared-jobs.psv').read_text().splitlines():
    reviewNote='Explicit semantic mapping and native hints; occupational dictionary forms do not determine a person’s gender. AI review, not external certification.')
   e.pop('hintTranslations',None)
   if i>=5:e.update(reading=reading if lang=='zh-Hans' else word,answerUnits=list(answer),pronunciationSystem={'zh-Hans':'pinyin','ja':'kana','ko':'hangul'}[lang],inputMode={'zh-Hans':'hanzi-tiles','ja':'kana','ko':'hangul'}[lang])
-left=[e['entryId'] for e in bank['entries'] if e['reviewStatus']=='published' and e['categoryIds']==[CATEGORY] and e['entryId'] not in used]
+left=[e['entryId'] for e in bank['entries'] if e['reviewStatus']=='published' and e['language'] in LANGS and e['categoryIds']==[CATEGORY] and e['entryId'] not in used]
 assert not left,left
 if json.dumps(bank,ensure_ascii=False,sort_keys=True)!=before:
  bank['revision']=bank.get('revision',0)+1;PATH.write_text(json.dumps(bank,ensure_ascii=False,indent=2)+'\n')

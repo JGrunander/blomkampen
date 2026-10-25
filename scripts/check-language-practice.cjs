@@ -5,10 +5,10 @@ const bank=readBank();assertValid(bank);
 const languages=Object.keys(bank.languageVariants);
 const instructions=require('../content/source/practice-instructions.json');
 const rows=bank.entries.filter(e=>e.entryId.startsWith('practice.'));
-assert.equal(rows.length,40);
+assert.equal(rows.length,87);
 for(const language of languages){
  const local=rows.filter(e=>e.language===language);
- assert.equal(local.length,5);
+ assert.equal(local.length,language==='fr'?47:5);
  assert.deepEqual(new Set(local.map(e=>e.difficulty)),new Set(['easy','hard']));
 }
 for(const entry of rows){
@@ -34,4 +34,4 @@ assert.equal(get('practice.es.agreement').acceptedAnswers[0],'ROJA');
 assert.equal(get('practice.zh-Hans.classifier-book').acceptedAnswers[0],'本');
 assert.equal(get('practice.ja.object-particle').acceptedAnswers[0],'を');
 assert.equal(get('practice.ko.object-vowel').acceptedAnswers[0],'를');
-console.log('40 native exercises; 320 translated-instruction checks; grammar isolation and script checks passed.');
+console.log(`${rows.length} native exercises; ${rows.length*languages.length} translated-instruction checks; grammar isolation and script checks passed.`);

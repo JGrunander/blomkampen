@@ -1,86 +1,86 @@
 import type {ContentLanguage} from './validation';
-export const gameTitles:Record<ContentLanguage,string>={sv:'BLOMKAMPEN',en:'BLOOMBATTLE',sr:'БЛОМКАМПЕН',de:'BLUMENDUELL',es:'RETO FLORAL','zh-Hans':'花朵挑战',ja:'お花チャレンジ',ko:'꽃 도전'};
-const rows=`Change game size|Spielgröße ändern|Cambiar tamaño del juego|调整游戏大小|ゲームの大きさ|게임 크기 변경
-Do not show this text again|Diesen Text nicht mehr zeigen|No volver a mostrar este texto|不再显示此提示|この説明を次回から表示しない|이 안내 다시 보지 않기
-Unmute|Ton einschalten|Activar sonido|开启声音|音をオンにする|소리 켜기
-Mute|Ton ausschalten|Silenciar|关闭声音|音をオフにする|소리 끄기
-SOUND ON|TON AN|SONIDO ACTIVADO|声音开启|サウンド オン|소리 켜짐
-SOUND OFF|TON AUS|SONIDO DESACTIVADO|声音关闭|サウンド オフ|소리 꺼짐
-Exit fullscreen|Vollbild beenden|Salir de pantalla completa|退出全屏|全画面を終了|전체 화면 종료
-Fullscreen|Vollbild|Pantalla completa|全屏|全画面|전체 화면
-Page|Seite|Página|页面|画面|화면
-Rows|Reihen|Filas|行数|行数|줄 수
-Letters|Zeichen|Letras|字符|文字|글자
-New|Neu|Nuevo|换一个|次へ|다음
-Hide|Ausblenden|Ocultar|隐藏|隠す|숨기기
-Show flag|Flagge zeigen|Mostrar bandera|显示国旗|旗を表示|국기 보기
-Show map|Karte zeigen|Mostrar mapa|显示地图|地図を表示|지도 보기
-Choose a mode:|Modus wählen:|Elige un modo:|选择模式：|モードを選ぼう：|방식을 골라요:
-Flags|Flaggen|Banderas|国旗|旗|국기
-Maps|Karten|Mapas|地图|地図|지도
-Keyboard|Tastatur|Teclado|键盘|キーボード|키보드
-Drag & Drop|Ziehen und ablegen|Arrastrar y soltar|拖放|ドラッグ＆ドロップ|끌어 놓기
-Wrong|Fehler|Errores|错误|まちがい|틀린 횟수
-Teacher mode|Lehrermodus|Modo docente|教师模式|先生用|교사용
-3 in a row!|3 in Folge!|¡3 seguidas!|连续答对3次！|3回連続正解！|3번 연속 정답!
-Want more challenge? Try:|Mehr Herausforderung? Probiere:|¿Quieres un reto mayor? Prueba:|想增加挑战？试试：|もっと挑戦したい？|더 도전해 볼까요?
-Switch to hard words|Schwierige Wörter wählen|Elegir palabras difíciles|选择难词|難しい言葉にする|어려운 단어 고르기
-Switch to vague hints|Weniger deutliche Hinweise|Pistas menos directas|使用间接提示|ヒントを難しくする|간접적인 힌트 고르기
-Remove hints entirely|Hinweise ausschalten|Desactivar pistas|关闭提示|ヒントを隠す|힌트 끄기
-Reduce allowed wrong guesses|Weniger Fehler erlauben|Permitir menos errores|减少允许错误次数|間違えられる回数を減らす|틀릴 수 있는 횟수 줄이기
-Read hints in Swedish|Hinweise auf Schwedisch|Pistas en sueco|使用瑞典语提示|スウェーデン語のヒント|스웨덴어 힌트 보기
-Change in ⚙️ Difficulty|Unter ⚙️ Schwierigkeit ändern|Cambiar en ⚙️ Dificultad|在⚙️难度中调整|⚙️難しさで変更|⚙️ 난이도에서 변경
-Got it!|Verstanden!|¡Entendido!|知道了！|わかった！|알겠어요!
-GREAT JOB!|GUT GEMACHT!|¡MUY BIEN!|真棒！|よくできたね！|참 잘했어요!
-Back|Zurück|Volver|返回|戻る|뒤로
-Read category and hint aloud|Kategorie und Hinweis vorlesen|Leer categoría y pista|朗读类别和提示|カテゴリーとヒントを読み上げる|분류와 힌트 읽기
-Listen|Anhören|Escuchar|听一听|聞く|듣기
-The word was: |Das Wort war: |La palabra era: |答案是：|答えは：|정답은: 
-Hold and drag the letter to the right box! 👆|Ziehe das Zeichen ins richtige Feld! 👆|¡Arrastra la letra a su casilla! 👆|把字符拖到正确的格子里！👆|文字を正しいマスに動かそう！👆|글자를 알맞은 칸으로 옮겨요! 👆
-Well done!|Gut gemacht!|¡Bien hecho!|做得好！|よくできたね！|잘했어요!
-New word|Neues Wort|Nueva palabra|下一个词|次の言葉|새 단어
-Play again!|Noch einmal!|¡Jugar otra vez!|再玩一次！|もう一度遊ぶ！|다시 하기!
-Try again!|Versuch es noch einmal!|¡Inténtalo de nuevo!|再试一次！|もう一度やってみよう！|다시 해 봐요!
-Word in:|Wort auf:|Palabra en:|答案语言：|答えの言語：|단어 언어:
-Hint in:|Hinweis auf:|Pista en:|提示语言：|ヒントの言語：|힌트 언어:
-All|Alle|Todas|全部|すべて|전체
-Categories|Kategorien|Categorías|类别|カテゴリー|분류
-Word classes|Wortarten|Clases de palabras|词类|品詞|품사
-Noun|Nomen|Sustantivo|名词|名詞|명사
-Adjective|Adjektiv|Adjetivo|形容词|形容詞|형용사
-Verb|Verb|Verbo|动词|動詞|동사
-Tense|Zeitform|Tiempo verbal|时态|時制|시제
-Compound word|Zusammengesetztes Wort|Palabra compuesta|复合词|複合語|합성어
-Change difficulty:|Schwierigkeit:|Dificultad:|调整难度：|難しさ：|난이도:
-Change difficulty|Schwierigkeit ändern|Cambiar dificultad|调整难度|難しさを変える|난이도 변경
-Easy words|Einfache Wörter|Palabras fáciles|简单词|簡単な言葉|쉬운 단어
-Hard words|Schwierige Wörter|Palabras difíciles|难词|難しい言葉|어려운 단어
-Choose number of wrong guesses (1-12)|Erlaubte Fehler wählen (1–12)|Elige errores permitidos (1–12)|选择允许错误次数（1–12）|間違えられる回数（1〜12）|틀릴 수 있는 횟수 (1–12)
-Super hard|Superschwer|Muy difícil|极难|とても難しい|아주 어려움
-Very hard|Sehr schwer|Bastante difícil|很难|かなり難しい|매우 어려움
-Hard|Schwer|Difícil|难|難しい|어려움
-Normal|Normal|Normal|普通|普通|보통
-Easy|Leicht|Fácil|简单|簡単|쉬움
-Very easy|Sehr leicht|Muy fácil|很简单|とても簡単|아주 쉬움
-wrong guesses allowed|Fehler erlaubt|errores permitidos|次允许错误|回まで間違えられる|번까지 틀릴 수 있어요
-Show hint|Hinweis zeigen|Mostrar pista|显示提示|ヒントを表示|힌트 보기
-Hint difficulty|Hinweisschwierigkeit|Dificultad de las pistas|提示难度|ヒントの難しさ|힌트 난이도
-Clear|Deutlich|Directas|直接|わかりやすい|직접적인 힌트
-Vague|Indirekt|Indirectas|间接|間接的|간접적인 힌트
-Detailed hints and categories|Deutliche Hinweise und Kategorien|Pistas detalladas y categorías|详细提示和类别|詳しいヒントとカテゴリー|자세한 힌트와 분류
-Vague hints and general categories|Indirekte Hinweise und allgemeine Kategorien|Pistas indirectas y categorías generales|间接提示和一般类别|間接的なヒントと大まかなカテゴリー|간접적인 힌트와 일반 분류
-Adjust word difficulty|Wortschwierigkeit wählen|Ajustar dificultad de palabras|选择词语难度|言葉の難しさ|단어 난이도 조절
-Help?|Hilfe?|¿Ayuda?|需要帮助吗？|ヒントはいる？|도움이 필요해요?
-Easier hint|Deutlicherer Hinweis|Pista más clara|更直接的提示|わかりやすいヒント|더 쉬운 힌트
-Reveal a letter?|Zeichen aufdecken?|¿Mostrar una letra?|显示一个字符？|文字を一つ見せる？|글자 하나 보기?
-Guess!|Rate!|¡Adivina!|猜一猜！|当ててみよう！|맞혀 보세요!
-Enter one character|Ein Zeichen eingeben|Escribe un carácter|输入一个汉字|文字を一つ入力|완성된 글자 한 개 입력
-Guess|Raten|Adivinar|猜|決定|맞혀 보기
-Finish composing, then guess one character.|Ein Zeichen fertig eingeben, dann raten.|Termina de escribir un carácter y pulsa Adivinar.|先完成汉字输入，再点击“猜”。|文字の変換を確定してから「決定」を押してね。|글자 조합을 완성한 다음 눌러 주세요.
-No words for this selection. Change the category or difficulty.|Keine Wörter für diese Auswahl. Ändere Kategorie oder Schwierigkeit.|No hay palabras para esta selección. Cambia la categoría o dificultad.|此选择暂无词语，请更改类别或难度。|この条件の言葉はありません。カテゴリーや難しさを変えてね。|이 조건에 맞는 단어가 없어요. 분류나 난이도를 바꿔 주세요.
-No words|Keine Wörter|Sin palabras|暂无词语|言葉なし|단어 없음
-Hint unavailable|Hinweis nicht verfügbar|Pista no disponible|暂无此语言提示|この言語のヒントはありません|이 언어의 힌트가 없어요`;
-const extra=['de','es','zh-Hans','ja','ko'] as const;
+export const gameTitles:Record<ContentLanguage,string>={sv:'BLOMKAMPEN',en:'BLOOMBATTLE',sr:'БЛОМКАМПЕН',de:'BLUMENDUELL',es:'RETO FLORAL','zh-Hans':'花朵挑战',ja:'お花チャレンジ',ko:'꽃 도전',fr:'DUEL FLORAL'};
+const rows=`Change game size|Spielgröße ändern|Cambiar tamaño del juego|调整游戏大小|ゲームの大きさ|게임 크기 변경|Modifier la taille du jeu
+Do not show this text again|Diesen Text nicht mehr zeigen|No volver a mostrar este texto|不再显示此提示|この説明を次回から表示しない|이 안내 다시 보지 않기|Ne plus afficher ce texte
+Unmute|Ton einschalten|Activar sonido|开启声音|音をオンにする|소리 켜기|Activer le son
+Mute|Ton ausschalten|Silenciar|关闭声音|音をオフにする|소리 끄기|Couper le son
+SOUND ON|TON AN|SONIDO ACTIVADO|声音开启|サウンド オン|소리 켜짐|SON ACTIVÉ
+SOUND OFF|TON AUS|SONIDO DESACTIVADO|声音关闭|サウンド オフ|소리 꺼짐|SON COUPÉ
+Exit fullscreen|Vollbild beenden|Salir de pantalla completa|退出全屏|全画面を終了|전체 화면 종료|Quitter le plein écran
+Fullscreen|Vollbild|Pantalla completa|全屏|全画面|전체 화면|Plein écran
+Page|Seite|Página|页面|画面|화면|Page
+Rows|Reihen|Filas|行数|行数|줄 수|Rangées
+Letters|Zeichen|Letras|字符|文字|글자|Lettres
+New|Neu|Nuevo|换一个|次へ|다음|Nouveau
+Hide|Ausblenden|Ocultar|隐藏|隠す|숨기기|Masquer
+Show flag|Flagge zeigen|Mostrar bandera|显示国旗|旗を表示|국기 보기|Afficher le drapeau
+Show map|Karte zeigen|Mostrar mapa|显示地图|地図を表示|지도 보기|Afficher la carte
+Choose a mode:|Modus wählen:|Elige un modo:|选择模式：|モードを選ぼう：|방식을 골라요:|Choisis un mode :
+Flags|Flaggen|Banderas|国旗|旗|국기|Drapeaux
+Maps|Karten|Mapas|地图|地図|지도|Cartes
+Keyboard|Tastatur|Teclado|键盘|キーボード|키보드|Clavier
+Drag & Drop|Ziehen und ablegen|Arrastrar y soltar|拖放|ドラッグ＆ドロップ|끌어 놓기|Glisser-déposer
+Wrong|Fehler|Errores|错误|まちがい|틀린 횟수|Erreurs
+Teacher mode|Lehrermodus|Modo docente|教师模式|先生用|교사용|Mode enseignant
+3 in a row!|3 in Folge!|¡3 seguidas!|连续答对3次！|3回連続正解！|3번 연속 정답!|3 réussites de suite !
+Want more challenge? Try:|Mehr Herausforderung? Probiere:|¿Quieres un reto mayor? Prueba:|想增加挑战？试试：|もっと挑戦したい？|더 도전해 볼까요?|Envie d'un plus grand défi ? Essaie :
+Switch to hard words|Schwierige Wörter wählen|Elegir palabras difíciles|选择难词|難しい言葉にする|어려운 단어 고르기|Choisir des mots difficiles
+Switch to vague hints|Weniger deutliche Hinweise|Pistas menos directas|使用间接提示|ヒントを難しくする|간접적인 힌트 고르기|Choisir des indices indirects
+Remove hints entirely|Hinweise ausschalten|Desactivar pistas|关闭提示|ヒントを隠す|힌트 끄기|Masquer tous les indices
+Reduce allowed wrong guesses|Weniger Fehler erlauben|Permitir menos errores|减少允许错误次数|間違えられる回数を減らす|틀릴 수 있는 횟수 줄이기|Réduire le nombre d'erreurs autorisées
+Read hints in Swedish|Hinweise auf Schwedisch|Pistas en sueco|使用瑞典语提示|スウェーデン語のヒント|스웨덴어 힌트 보기|Lire les indices en suédois
+Change in ⚙️ Difficulty|Unter ⚙️ Schwierigkeit ändern|Cambiar en ⚙️ Dificultad|在⚙️难度中调整|⚙️難しさで変更|⚙️ 난이도에서 변경|Modifier dans ⚙️ Difficulté
+Got it!|Verstanden!|¡Entendido!|知道了！|わかった！|알겠어요!|Compris !
+GREAT JOB!|GUT GEMACHT!|¡MUY BIEN!|真棒！|よくできたね！|참 잘했어요!|BRAVO !
+Back|Zurück|Volver|返回|戻る|뒤로|Retour
+Read category and hint aloud|Kategorie und Hinweis vorlesen|Leer categoría y pista|朗读类别和提示|カテゴリーとヒントを読み上げる|분류와 힌트 읽기|Lire la catégorie et l'indice à voix haute
+Listen|Anhören|Escuchar|听一听|聞く|듣기|Écouter
+The word was: |Das Wort war: |La palabra era: |答案是：|答えは：|정답은: |Le mot était : 
+Hold and drag the letter to the right box! 👆|Ziehe das Zeichen ins richtige Feld! 👆|¡Arrastra la letra a su casilla! 👆|把字符拖到正确的格子里！👆|文字を正しいマスに動かそう！👆|글자를 알맞은 칸으로 옮겨요! 👆|Fais glisser la lettre dans la bonne case ! 👆
+Well done!|Gut gemacht!|¡Bien hecho!|做得好！|よくできたね！|잘했어요!|Bien joué !
+New word|Neues Wort|Nueva palabra|下一个词|次の言葉|새 단어|Nouveau mot
+Play again!|Noch einmal!|¡Jugar otra vez!|再玩一次！|もう一度遊ぶ！|다시 하기!|Rejouer !
+Try again!|Versuch es noch einmal!|¡Inténtalo de nuevo!|再试一次！|もう一度やってみよう！|다시 해 봐요!|Réessaie !
+Word in:|Wort auf:|Palabra en:|答案语言：|答えの言語：|단어 언어:|Mot en :
+Hint in:|Hinweis auf:|Pista en:|提示语言：|ヒントの言語：|힌트 언어:|Indice en :
+All|Alle|Todas|全部|すべて|전체|Tout
+Categories|Kategorien|Categorías|类别|カテゴリー|분류|Catégories
+Word classes|Wortarten|Clases de palabras|词类|品詞|품사|Classes grammaticales
+Noun|Nomen|Sustantivo|名词|名詞|명사|Nom
+Adjective|Adjektiv|Adjetivo|形容词|形容詞|형용사|Adjectif
+Verb|Verb|Verbo|动词|動詞|동사|Verbe
+Tense|Zeitform|Tiempo verbal|时态|時制|시제|Temps verbal
+Compound word|Zusammengesetztes Wort|Palabra compuesta|复合词|複合語|합성어|Mot composé
+Change difficulty:|Schwierigkeit:|Dificultad:|调整难度：|難しさ：|난이도:|Choisir la difficulté :
+Change difficulty|Schwierigkeit ändern|Cambiar dificultad|调整难度|難しさを変える|난이도 변경|Modifier la difficulté
+Easy words|Einfache Wörter|Palabras fáciles|简单词|簡単な言葉|쉬운 단어|Mots faciles
+Hard words|Schwierige Wörter|Palabras difíciles|难词|難しい言葉|어려운 단어|Mots difficiles
+Choose number of wrong guesses (1-12)|Erlaubte Fehler wählen (1–12)|Elige errores permitidos (1–12)|选择允许错误次数（1–12）|間違えられる回数（1〜12）|틀릴 수 있는 횟수 (1–12)|Choisir le nombre d'erreurs autorisées (1–12)
+Super hard|Superschwer|Muy difícil|极难|とても難しい|아주 어려움|Extrêmement difficile
+Very hard|Sehr schwer|Bastante difícil|很难|かなり難しい|매우 어려움|Très difficile
+Hard|Schwer|Difícil|难|難しい|어려움|Difficile
+Normal|Normal|Normal|普通|普通|보통|Normal
+Easy|Leicht|Fácil|简单|簡単|쉬움|Facile
+Very easy|Sehr leicht|Muy fácil|很简单|とても簡単|아주 쉬움|Très facile
+wrong guesses allowed|Fehler erlaubt|errores permitidos|次允许错误|回まで間違えられる|번까지 틀릴 수 있어요|erreurs autorisées
+Show hint|Hinweis zeigen|Mostrar pista|显示提示|ヒントを表示|힌트 보기|Afficher l'indice
+Hint difficulty|Hinweisschwierigkeit|Dificultad de las pistas|提示难度|ヒントの難しさ|힌트 난이도|Difficulté des indices
+Clear|Deutlich|Directas|直接|わかりやすい|직접적인 힌트|Directs
+Vague|Indirekt|Indirectas|间接|間接的|간접적인 힌트|Indirects
+Detailed hints and categories|Deutliche Hinweise und Kategorien|Pistas detalladas y categorías|详细提示和类别|詳しいヒントとカテゴリー|자세한 힌트와 분류|Indices détaillés et catégories
+Vague hints and general categories|Indirekte Hinweise und allgemeine Kategorien|Pistas indirectas y categorías generales|间接提示和一般类别|間接的なヒントと大まかなカテゴリー|간접적인 힌트와 일반 분류|Indices indirects et catégories générales
+Adjust word difficulty|Wortschwierigkeit wählen|Ajustar dificultad de palabras|选择词语难度|言葉の難しさ|단어 난이도 조절|Choisir la difficulté des mots
+Help?|Hilfe?|¿Ayuda?|需要帮助吗？|ヒントはいる？|도움이 필요해요?|Besoin d'aide ?
+Easier hint|Deutlicherer Hinweis|Pista más clara|更直接的提示|わかりやすいヒント|더 쉬운 힌트|Indice plus facile
+Reveal a letter?|Zeichen aufdecken?|¿Mostrar una letra?|显示一个字符？|文字を一つ見せる？|글자 하나 보기?|Révéler une lettre ?
+Guess!|Rate!|¡Adivina!|猜一猜！|当ててみよう！|맞혀 보세요!|Devine !
+Enter one character|Ein Zeichen eingeben|Escribe un carácter|输入一个汉字|文字を一つ入力|완성된 글자 한 개 입력|Saisis un caractère
+Guess|Raten|Adivinar|猜|決定|맞혀 보기|Valider
+Finish composing, then guess one character.|Ein Zeichen fertig eingeben, dann raten.|Termina de escribir un carácter y pulsa Adivinar.|先完成汉字输入，再点击“猜”。|文字の変換を確定してから「決定」を押してね。|글자 조합을 완성한 다음 눌러 주세요.|Termine la saisie du caractère, puis valide.
+No words for this selection. Change the category or difficulty.|Keine Wörter für diese Auswahl. Ändere Kategorie oder Schwierigkeit.|No hay palabras para esta selección. Cambia la categoría o dificultad.|此选择暂无词语，请更改类别或难度。|この条件の言葉はありません。カテゴリーや難しさを変えてね。|이 조건에 맞는 단어가 없어요. 분류나 난이도를 바꿔 주세요.|Aucun mot pour cette sélection. Change de catégorie ou de difficulté.
+No words|Keine Wörter|Sin palabras|暂无词语|言葉なし|단어 없음|Aucun mot
+Hint unavailable|Hinweis nicht verfügbar|Pista no disponible|暂无此语言提示|この言語のヒントはありません|이 언어의 힌트가 없어요|Indice indisponible`;
+const extra=['de','es','zh-Hans','ja','ko','fr'] as const;
 export const translations=Object.fromEntries(rows.split('\n').map(row=>{const [key,...values]=row.split('|');return [key,Object.fromEntries(extra.map((l,i)=>[l,values[i]]))];})) as Record<string,Record<typeof extra[number],string>>;
 export function localize(language:ContentLanguage,english:string){return language==='sv'||language==='en'||language==='sr'?english:translations[english]?.[language]??english;}
 export function gameText(language:ContentLanguage,sv:string,en:string,sr:string){return language==='sv'?sv:language==='en'?en:language==='sr'?sr:localize(language,en);}

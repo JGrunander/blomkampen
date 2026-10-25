@@ -1,3 +1,4 @@
+import {isWordSeparator} from '@/utils/letterInput';
 import {describe,it,expect} from 'vitest';
 import {catalog,publishedWords} from '@/content/catalog';
 import {equivalentEntry,exerciseHint} from '@/content/exercises';
@@ -7,8 +8,8 @@ import {alphabetFor,exerciseInputLanguage} from '@/utils/gameLanguageRules';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 import {getHintInLanguage} from '@/utils/hintLanguageHelper';
 const linked=catalog.entries.filter(e=>e.language==='de'&&e.reviewStatus==='published'&&e.conceptId!=='shared-game.butterfly'&&!e.entryId.startsWith('practice.'));
-describe('shared vocabulary across eight languages',()=>{
- it('links every expanded concept uniquely in all eight languages, even when bank order changes',()=>{
+describe('shared vocabulary across supported languages',()=>{
+ it('links every expanded concept uniquely in all supported languages, even when bank order changes',()=>{
   const reversed={...catalog,entries:[...catalog.entries].reverse()};
   expect(linked).toHaveLength(245);
   for(const source of linked)for(const {code} of languageOptions){
@@ -22,7 +23,7 @@ describe('shared vocabulary across eight languages',()=>{
   for(const {code} of languageOptions)for(const word of publishedWords(code)){
    const input=exerciseInputLanguage(word,code);
    const keys=['ja','ko','zh-Hans'].includes(input)?scriptKeys(input,'alphabetical'):[...alphabetFor(input)];
-   for(const letter of word.word)if(letter!==' '&&letter!=='-')expect(keys,word.entryId+' missing '+letter).toContain(letter);
+   for(const letter of word.word)if(!isWordSeparator(letter))expect(keys,word.entryId+' missing '+letter).toContain(letter);
   }
  });
  it('uses target-language grammar rather than copying Swedish adjective labels',()=>{

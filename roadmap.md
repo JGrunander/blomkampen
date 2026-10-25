@@ -1,29 +1,39 @@
+## Franska först – leverans 2026-10-25
+
+- [x] Franska i samma spel, FR-flagga, egna tecken/AZERTY och uppläsningsprofil.
+- [x] 673 franska ord-/uttrycksposter, inklusive äldre ämnen och betydelseskillnader.
+- [x] 47 språkegna grammatikövningar med instruktioner på nio språk.
+- [x] Svenska/engelska/franska ledtrådar för alla franska ord; nio språk för den gemensamma banken.
+- [x] Explicit granskade språklänkar, tester och produktionsbygge. Se docs/FRANSKA.md.
+- [ ] Fortsatt full synkning av äldre ämnen/stödledtrådar till de övriga språken.
+- [ ] Italienska därefter enligt tidigare prioritet.
+
+Nedanstående anteckningar är tidigare etapper; aktuell fransk omfattning finns ovan.
+
 # Blomkampen – prioriterad att-göra-lista
 
-## Aktuell prioritet: slutför åtta språk, därefter italienska och franska
+## Aktuell prioritet: franska först, därefter kvarvarande synkning och italienska
 
-Uppdaterad 25 oktober 2026 enligt användarens uttryckliga ordning.
-Denna status gäller framför äldre etappbeskrivningar längre ned.
+Uppdaterad 25 oktober 2026 efter användarens uttryckliga omprioritering.
 
-- [x] Inventera samtliga publicerade poster och skapa en reproducerbar kö för synk- och ordklassfrågor.
-- [x] Slutför djurkategorins kopplingar: 63 begrepp i samtliga åtta språk med direkta och indirekta ledtrådar.
-- [x] Synka Hemma (29), Yrken (25) och Kläder (26) med separata betydelser och åtta språk.
-- [x] Separera tempus/sammansättning från ordklass i metadata, filter och redigerare.
-- [ ] Rätta de konkreta innehålls- och grammatikfynden i [granskningen](docs/SYNK-GRANSKNING-OCH-IT-FR.md).
-- [ ] Slutför resterande ämneskategorier, inklusive extraord i engelska och serbiska.
-- [x] Granska publicerade ords klassning och ersätt kategoribaserad reserv i filter/ledtrådskort.
-- [ ] Separera träningsmål från ordklass och slutför språkegna grammatikövningar.
-- [x] Översätt de 40 språkegna övningarnas instruktioner till åtta stödspråk; behåll exempel/grundform på träningsspråket.
-- [ ] Kontrollera kultur, geografi, släktskap, skrivsätt, teckenspråk och övriga språkberoende skillnader.
-- [ ] Verifiera svar, ledtrådar, filter, inmatning, uppläsning och mobil/iPad för befintliga språk.
-- [ ] När befintlig synk och granskning är klara: inför italienska och franska med hela ämnesbanken och språkegna träningsregler.
-- [ ] Testa tio språk och alla 90 riktade språkpar innan fullständigt stöd markeras klart.
+- [x] Franska i samma ord-/ledtrådsväljare, med lokalt flaggmaterial och uppläsningsprofil.
+- [x] 246 gemensamma betydelser med franska direkta och indirekta ledtrådar.
+- [x] 12 franska grammatikövningar med instruktioner på alla nio språk.
+- [x] Franska instruktioner även till de 40 tidigare språkegna övningarna.
+- [x] Franska accenter, ligaturer och apostrofer; alfabetiskt tangentbord och AZERTY.
+- [x] Franska i helordsvyn, lärarordlistor, QR-länkar och editorförhandsvisning.
+- [x] Separat ordklass/träningsmål, explicit klassning och testade filter.
+- [ ] Slutför återstående ämnen för alla nio språk, inklusive engelska/serbiska extraord.
+- [ ] Granska äldre grammatik, geografi, kultur, släktskap och teckenspråk.
+- [ ] Kör full app-/browser-/mobil-/iPadverifiering.
+- [ ] Bygg italienska efter den nu prioriterade franskan och återstående arbete.
 
-Aktuellt: 246 gemensamma begrepp, 3 278 publicerade poster, 321 utkast/granskningsposter.
-De fem nyare språken har 251 poster vardera. Hela synken är inte färdig.
-[Språkgranskning och införandekrav](docs/SYNK-GRANSKNING-OCH-IT-FR.md) ·
+Aktuellt: 246 gemensamma begrepp, 3 536 publicerade poster och 321 utkast.
+Franska har 258 poster; de fem föregående nyare språken har 251 vardera.
+814 poster i vanliga ämneskategorier har fortfarande en synkfråga. Hela synken
+är inte färdig. [Franska och verifiering](docs/FRANSKA.md) ·
 [Täckningsmatris](docs/ORDSYNKNING-TACKNING.md) ·
-[Maskinell granskningskö](docs/LANGUAGE-SYNC-AUDIT.json).
+[Granskningskö](docs/LANGUAGE-SYNC-AUDIT.json).
 
 ## Historik från tidigare etapper
 

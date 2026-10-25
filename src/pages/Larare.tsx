@@ -1,3 +1,4 @@
+import {languageOptions} from '@/content/languages';
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import QRCode from "qrcode";
@@ -231,16 +232,16 @@ const Larare = () => {
                 onChange={e => setName(e.target.value)}
                 placeholder="Engelska vecka 36"
               />
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-bold">Språk i spelet:</span>
-                {(["sv", "en", "sr"] as const).map(code => (
+                {languageOptions.map(({code,name:languageName}) => (
                   <Button
                     key={code}
                     size="sm"
                     variant={lang === code ? "default" : "outline"}
                     onClick={() => setLang(code)}
                   >
-                    {code === "sv" ? "Svenska" : code === "en" ? "English" : "БЛОМКАМПЕН"}
+                    {languageName}
                   </Button>
                 ))}
               </div>

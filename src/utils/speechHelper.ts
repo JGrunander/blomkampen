@@ -10,6 +10,7 @@ type GameLanguage = ContentLanguage;
 
 const LANG_TAGS: Record<GameLanguage, string[]> = {
   sv: ["sv-SE", "sv"],
+  fr: ["fr-FR", "fr-CA", "fr"],
   en: ["en-US", "en-GB", "en-AU", "en"],
   sr: ["sr-RS", "sr"],
   de: ["de-DE", "de"],

@@ -6,6 +6,13 @@ export function sameExercise(a:ContentEntry,b:ContentEntry){
  return vocabularyTypes.has(a.exerciseType)&&vocabularyTypes.has(b.exerciseType);
 }
 export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language:ContentLanguage){
+ if(source.language===language&&source.reviewStatus==='published')return source;
+ const targetId=source.translationEntryIds?.[language];
+ if(targetId&&source.exerciseType==='vocabulary'&&!source.exerciseKey){
+  const target=bank.entries.find(e=>e.entryId===targetId&&e.language===language&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.exerciseKey);
+  if(target)return target;
+ }
+
  const candidates=bank.entries.filter(e=>e.language===language&&e.reviewStatus==='published'&&sameExercise(source,e));
  const sameLevel=candidates.filter(e=>e.difficulty===source.difficulty);
  return sameLevel.length===1?sameLevel[0]:candidates.length===1?candidates[0]:null;

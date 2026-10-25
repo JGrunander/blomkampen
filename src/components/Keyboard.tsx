@@ -164,8 +164,9 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
 
 
   const getRows = () => {
-    if(language==='de'||language==='es'||language==='ja'){
+    if(language==='de'||language==='es'||language==='ja'||language==='fr'){
       let letters=Array.from(alphabetFor(language));
+      if(layout==='qwerty'&&language==='fr')return ['AZERTYUIOP','QSDFGHJKLM','WXCVBN','ÀÂÆÇÉÈÊË','ÎÏÔŒÙÛÜŸ'].map(row=>Array.from(row));
       if(layout==='qwerty'&&language==='de')return [...['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNMẞ'].map(row=>Array.from(row))];
       if(layout==='qwerty'&&language==='es')return ['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM','ÁÉÍÓÚÜ'].map(row=>Array.from(row));
       const width=language==='ja'?5:Math.ceil(letters.length/rowCount);

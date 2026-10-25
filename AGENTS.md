@@ -2,7 +2,7 @@
 
 - Swedish fingerspelling uses HandAlphabetLetter and the shared 29-cell atlas from the user's 51597.jpg reference. Keep movement arrows and tight printed-letter masks intact; a mask must not cut a finger or an arrow. Never restore the old alfa_*.png illustrations. UI language changes do not change the sign language. The six existing ordinary word-sign images are restored at the user’s request; keep their explicit word mappings.
 
-- Use the shared eight-language registry and LanguageFlagSelector for word and hint choices. Flags are local SVGs, with KR for Korean. Keep answer and clue language independent; selecting a language starts a new playable round automatically; reset unavailable filters to All and fall back to the available difficulty. Do not redirect language selection to the translation practice screen. Shared starter hints are reviewed per concept, never matched by list position.
+- Use the shared nine-language registry and LanguageFlagSelector for word and hint choices. Flags are local SVGs, with KR for Korean. Keep answer and clue language independent; selecting a language starts a new playable round automatically; reset unavailable filters to All and fall back to the available difficulty. Do not redirect language selection to the translation practice screen. Shared starter hints are reviewed per concept, never matched by list position.
 
 - The visible Swedish alphabet keyboard has 29 letters, A–Z plus Å/Ä/Ö. Do not append É. In Swedish letter guessing only, E reveals E and É while preserving the word's spelling. Exact whole-word exercises retain their accent distinctions.
 
@@ -15,3 +15,6 @@
 - Responsive layout overrides for the game (game-content, flower-row, game-flower-scale, game-area) live in index.css media queries with doubled class selectors (e.g. `.flower-row.flower-row`); Tailwind responsive utility blocks are emitted after custom rules, so single-class overrides lose to md:/lg: utilities.
 - The editor dev panel (src/pages/dev) is editor-only; content/design changes are device-local drafts with explicit JSON export (never claim they update the shared game directly). The `/` routing goes through `resolveIndexView`, and every preview iframe URL comes from `previewUrl` (always lang + preview=1) to avoid geo lookups and recursive panels; the panel is gated by an editor-host allowlist (no URL flag), and lock/back/fullscreen state lives in DevPanel, driven only by same-origin messages from its own iframes.
 
+
+
+- French uses accented capitals and ligatures (including Œ), with an AZERTY option. Letter guessing must not conflate E/É. Spaces, hyphens and apostrophes are visible separators; whole-word answers keep apostrophes while accepting straight/typographic shapes. Preserve separate word and clue languages.

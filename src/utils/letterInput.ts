@@ -7,3 +7,7 @@ export function isScriptGuess(value:string,language:ContentLanguage){
  if(language==='ja')return /^[\p{Script=Hiragana}\p{Script=Katakana}ー]$/u.test(value);
  return /^\p{L}$/u.test(value);
 }
+
+/** Visible separators are never guesses; accents and ligatures remain letters. */
+export const isWordSeparator=(value:string):boolean=>[" ","-","'","’"].includes(value);
+export const isWordSolved=(word:string,guesses:Set<string>):boolean=>word.length>0&&Array.from(word.normalize('NFC')).every(c=>isWordSeparator(c)||guesses.has(c));
