@@ -16,6 +16,22 @@ for(const e of bank.entries.filter(e=>e.reviewStatus==='published'&&e.language==
 }
 fs.writeFileSync(readingPath,JSON.stringify(Object.fromEntries(Object.entries(readings).sort(([a],[b])=>a<b?-1:a>b?1:0)),null,2)+'\n');
 const entries=bank.entries.filter(e=>e.reviewStatus==='published').map(({reviewNote,source,partOfSpeechReviewed,categoryLabel,...entry})=>entry);
+// Canonical peers already supply native clues through exerciseHint. Avoid shipping
+// the identical eight translations on every peer; retain all independent clues
+// for legacy variants and language-specific grammar exercises.
+const {sameExercise}=loadTS('src/content/exercises.ts');
+const byConcept=new Map();
+for(const e of entries){if(!byConcept.has(e.conceptId))byConcept.set(e.conceptId,[]);byConcept.get(e.conceptId).push(e);}
+for(const e of entries){
+ if(!e.hintTranslations)continue;
+ const retained={...e.hintTranslations};
+ for(const [language,hint] of Object.entries(retained)){
+  const candidates=byConcept.get(e.conceptId).filter(t=>t.language===language&&sameExercise(e,t));
+  if(e.translationEntryIds?.[language]&&e.translationEntryIds[language]!==candidates[0]?.entryId)continue;
+  if(candidates.length===1&&hint.hint===candidates[0].hint&&hint.vagueHint===candidates[0].vagueHint)delete retained[language];
+ }
+ if(Object.keys(retained).length)e.hintTranslations=retained;else delete e.hintTranslations;
+}
 const media=loadTS('src/content/media.ts').availableMediaIds;
 const publication=validation.validatePackage({...bank,entries},{forPublication:true,enabledLanguages:Object.keys(bank.languageVariants),availableInputModes:['alphabet','hanzi-tiles','pinyin','kana','hangul'],availableMediaIds:media});
 if(!publication.valid)throw Error(publication.issues.slice(0,20).map(i=>`${i.entryId}: ${i.message}`).join('\n'));
@@ -26,3 +42,4 @@ const published={schemaVersion:1,languageVariants:bank.languageVariants,categori
 fs.writeFileSync(path.join(root,'src/content/published.json'),JSON.stringify(published)+'\n');
 fs.writeFileSync(path.join(root,'src/content/category-index.json'),JSON.stringify(published.categories)+'\n');
 console.log(`Content: ${entries.length} published, ${bank.entries.length-entries.length} drafts/review`);
+

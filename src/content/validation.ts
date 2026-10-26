@@ -7,6 +7,8 @@ export interface ContentEntry {
   vagueHint?: string;
   source?: string;
   reviewNote?: string;
+  /** Same meaning for translated clues; original grammar exercise stays independent. */
+  supportCluesFromEntryId?: string;
   entryId: string;
   conceptId: string;
   language: ContentLanguage;
@@ -141,10 +143,21 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
         if(!languageIds.includes(language as ContentLanguage)||!translation||typeof translation.hint!=='string'||!translation.hint.trim()||(translation.vagueHint!==undefined&&(typeof translation.vagueHint!=='string'||!translation.vagueHint.trim())))fail('hintTranslations','Invalid translated hint',id);
       }
     }
+    if(e.supportCluesFromEntryId!==undefined){
+      const target=p.entries.find(t=>t.entryId===e.supportCluesFromEntryId);
+      if(!target||target===e||target.language!==e.language||target.reviewStatus!=='published')fail('supportCluesFromEntryId','Invalid same-language clue source',id);
+      else for(const language of languageIds.filter(l=>l!==e.language)){
+        const peer=p.entries.filter(t=>t.conceptId===target.conceptId&&t.language===language&&t.reviewStatus==='published');
+        const clue=e.hintTranslations?.[language];
+        if(peer.length!==1||clue?.hint!==peer[0].hint||clue?.vagueHint!==peer[0].vagueHint)fail('supportCluesFromEntryId','Variant needs reviewed direct and indirect support in every other language',id);
+      }
+    }
     if (!["easy", "hard"].includes(e.difficulty)) fail("difficulty", "Invalid difficulty", id);
     if (typeof e.exerciseType !== "string" || !e.exerciseType) fail("exerciseType", "Missing exercise type", id);
     if (!["draft", "reviewed", "published"].includes(e.reviewStatus)) fail("reviewStatus", "Invalid status", id);
-    if (e.language === "zh-Hans" || e.language === "ja" || e.language === "ko") {
+    const swedishSign = ["swedish-sign","swedish-fingerspelling"].includes(e.exerciseType) && e.inputAlphabetId==="sv";
+    if (swedishSign && (e.inputMode??"alphabet")!=="alphabet")fail('inputMode','Swedish sign exercises use the Swedish alphabet',id);
+    if (!swedishSign && (e.language === "zh-Hans" || e.language === "ja" || e.language === "ko")) {
       if (typeof e.reading !== "string" || !e.reading.trim()) fail("reading", "CJK entries need an explicit reading", id);
       if (e.language === "zh-Hans" && !["hanzi-tiles", "pinyin"].includes(e.inputMode ?? "")) fail("inputMode", "Mandarin needs hanzi tiles or explicit pinyin mode", id);
       if (e.language === "ja" && e.inputMode !== "kana") fail("inputMode", "This Japanese pilot needs kana input", id);
@@ -182,4 +195,5 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
   }
   return { valid: issues.length === 0, issues };
 }
+
 

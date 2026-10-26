@@ -11,9 +11,9 @@ describe('photo-referenced Swedish hand alphabet',()=>{
   expect(handAlphabetCell('É')).toBeNull();
   expect(handAlphabetCell('Å')?.y).toBe(handAlphabetCell('Ö')?.y);
  });
- it('only reactivates the alphabet and retains Swedish input in all three UI languages',()=>{
+ it('retains the same Swedish alphabet in all nine UI languages',()=>{
   const entries=catalog.entries.filter(e=>e.exerciseType==='swedish-fingerspelling');
-  expect(entries).toHaveLength(87);
+  expect(entries).toHaveLength(29*Object.keys(catalog.languageVariants).length);
   for(const e of entries){expect(e.inputAlphabetId).toBe('sv');expect(e.requiredMediaId).toBe('sv-handalphabet.'+e.acceptedAnswers[0]);expect(e.hint).not.toContain('Bokstaven '+e.acceptedAnswers[0]);}
   for(const id of handAlphabetMediaIds)expect(availableMediaIds).toContain(id);
   expect(catalog.entries.filter(e=>e.exerciseType==='swedish-sign').every(e=>e.reviewStatus==='published')).toBe(true);

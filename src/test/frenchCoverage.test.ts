@@ -9,7 +9,7 @@ const fr=catalog.entries.filter(e=>e.language==='fr'&&e.reviewStatus==='publishe
 describe('complete French vocabulary and native grammar',()=>{
  it('covers every published Swedish vocabulary meaning, with tense practice adapted separately',()=>{
   const concepts=new Set(fr.map(e=>e.conceptId));
-  const missing=catalog.entries.filter(e=>e.language==='sv'&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.learningGoals?.includes('tense')&&!concepts.has(e.conceptId));
+  const missing=catalog.entries.filter(e=>e.language==='sv'&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.learningGoals?.includes('tense')&&!e.supportCluesFromEntryId&&!concepts.has(e.conceptId));
   expect(missing.map(e=>e.entryId)).toEqual([]);
   expect(coverage).toHaveLength(427);
  });
@@ -17,7 +17,9 @@ describe('complete French vocabulary and native grammar',()=>{
   for(const row of coverage){
    const source=get(row.sourceEntryId),entry=get(row.frenchEntryId);
    expect(source.displayWord).toBe(row.sourceWord);
-   expect(entry.conceptId).toBe(source.conceptId);
+   const meaning=source.supportCluesFromEntryId?get(source.supportCluesFromEntryId):source;
+   const target=entry.supportCluesFromEntryId?get(entry.supportCluesFromEntryId):entry;
+   expect(target.conceptId).toBe(meaning.conceptId);
    for(const language of ['sv','en','fr'] as const){
     const clue=exerciseHint(catalog,entry,language);
     expect(clue?.hint.length,row.frenchEntryId+' '+language).toBeGreaterThan(4);
@@ -31,7 +33,7 @@ describe('complete French vocabulary and native grammar',()=>{
   expect(equivalentEntry(catalog,source,'fr')?.entryId).toBe(target.entryId);
   expect(equivalentEntry(catalog,target,'sv')?.entryId).toBe(source.entryId);
   expect(equivalentEntry(catalog,target,'en')?.displayWord).toBe('ICECREAM');
-  expect(equivalentEntry(catalog,get('extension.fr.sv.0474'),'en')).toBeNull();
+  expect(equivalentEntry(catalog,get('extension.fr.sv.0474'),'en')?.displayWord).toBe('FLOORBALL');
   expect(get('extension.fr.sv.0474').displayWord).toBe('floorball');
   expect(get('extension.fr.en.0474').displayWord).toBe('base-ball');
   expect(get('extension.fr.sr.0474').displayWord).toBe('volley-ball');
@@ -60,3 +62,4 @@ describe('complete French vocabulary and native grammar',()=>{
   expect(get('extension.fr.sv.0402').partOfSpeech).toBe('proper-noun');
  });
 });
+

@@ -1,6 +1,6 @@
 # Blomkampen – English
 
-691 publicerade poster. Källa: src/content/catalog.json.
+748 publicerade poster. Källa: src/content/catalog.json.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -113,7 +113,7 @@
 | GRAPE | 🍎 Food | easy | Small round fruits in clusters | Grows on vines |
 | CHOCOLATE | 🍎 Food | easy | Brown sweet made from cocoa | Melts in your mouth |
 | HONEY | 🍎 Food | easy | Sweet food that bees make | Golden and sticky |
-| CRACKER | 🍎 Food | easy | Crunchy and dry baked good | Tastes good with cheese |
+| BISCUIT | 🍎 Food | easy | A small dry and crunchy baked treat. | Tastes good with cheese |
 | WATER | 🍎 Food | easy | We drink it every day | The basis of life |
 | TEA | 🍎 Food | easy | Hot drink made from leaves | Calms and warms |
 | HAM | 🍎 Food | easy | Meat from a pig’s hind leg, often eaten in thin slices. | Pink on the sandwich |
@@ -126,7 +126,7 @@
 | CUCUMBER | 🍎 Food | hard | Long and green vegetable | Fresh in salad |
 | TOMATO | 🍎 Food | hard | Red and round, actually a fruit | Base for ketchup |
 | BROCCOLI | 🍎 Food | hard | Green vegetable that looks like a tree | Mini-tree on the plate |
-| SALAD | 🍎 Food | hard | Green leaves you eat | Fresh and light |
+| LETTUCE | 🍎 Food | hard | A leafy vegetable often eaten raw. | Fresh and light |
 | PANCAKE | 🍎 Food | hard | Flat and round, eaten with jam | Fried in a pan |
 | MEATBALL | 🍎 Food | hard | Small balls of seasoned minced meat that are cooked. | Served with lingonberry |
 | SANDWICH | 🍎 Food | hard | Bread with toppings | Quick breakfast |
@@ -178,7 +178,7 @@
 | DESERT | 🌿 Nature | hard | Dry landscape with sand | Hot and empty |
 | WATERFALL | 🌿 Nature | hard | Water that falls from height | Roars and sprays |
 | GLACIER | 🌿 Nature | hard | Big ice block in nature | Frozen and ancient |
-| REEF | 🌿 Nature | hard | Colorful under the sea | Fish's home |
+| CORAL REEF | 🌿 Nature | hard | An underwater structure built over time by colonies of tiny marine animals. | Fish's home |
 | JUNGLE | 🌿 Nature | hard | Dense forest in the tropics | Green and humid |
 | CLIFF | 🌿 Nature | hard | Steep stone wall | High and dangerous |
 | CAVE | 🌿 Nature | hard | Hole in the rock | Dark inside |
@@ -300,7 +300,7 @@
 | AFTERSCHOOL | 🏫 School | hard | Activity after classes | After school |
 | PROTRACTOR | 🏫 School | hard | A tool marked in degrees for measuring angles. | You can use it in geometry. |
 | CALCULATOR | 🏫 School | hard | Machine that calculates for us | Buttons with numbers |
-| MOM | 👨‍👩‍👧‍👦 Family | easy | Woman who gave birth to us | Always there for you |
+| MOM | 👨‍👩‍👧‍👦 Family | easy | A female parent of a child. | Always there for you |
 | DAD | 👨‍👩‍👧‍👦 Family | easy | Man who is our parent | Strong and safe |
 | GRANDMA | 👨‍👩‍👧‍👦 Family | easy | Mother's or father's mother | Bakes yummy cookies |
 | GRANDPA | 👨‍👩‍👧‍👦 Family | easy | Mother's or father's father | Tells stories |
@@ -316,7 +316,7 @@
 | NIECE | 👨‍👩‍👧‍👦 Family | hard | Brother's or sister's daughter | Little girl in the family |
 | GREATGRANDMA | 👨‍👩‍👧‍👦 Family | hard | Grandma's mother | Oldest in the family |
 | GREATGRANDPA | 👨‍👩‍👧‍👦 Family | hard | Grandpa's father | Very old and wise |
-| TWINS | 👨‍👩‍👧‍👦 Family | hard | Siblings born on the same day | Look the same |
+| TWINS | 👨‍👩‍👧‍👦 Family | hard | Two siblings born from the same pregnancy. | Look the same |
 | STEPSON | 👨‍👩‍👧‍👦 Family | hard | Spouse's son from previous marriage | New to the family |
 | STEPDAD | 👨‍👩‍👧‍👦 Family | hard | Mom's new husband | New parent |
 | BIRTHDAY | 🎉 Holidays | easy | Day when we celebrate our years | Your special day |
@@ -326,10 +326,10 @@
 | CAKE | 🎉 Holidays | easy | Big sweet treat for celebration | Cream and candy |
 | CHRISTMAS | 🎉 Holidays | easy | Holiday in December, Santa comes | Snow and tree |
 | EASTER | 🎉 Holidays | easy | Holiday when we color eggs | Chicks and bunnies |
-| TREE | 🎉 Holidays | easy | We decorate it for Christmas | Green and prickly |
+| CHRISTMAS TREE | 🎉 Holidays | easy | An evergreen decorated with lights and ornaments for a December holiday. | Green and prickly |
 | TINSEL | 🎉 Holidays | easy | It sparkles on the tree as decoration | Shimmers and shines |
-| ORNAMENT | 🎉 Holidays | easy | Colorful decoration on the tree | Round and pretty |
-| LIGHTS | 🎉 Holidays | easy | Shines on the tree | Blinking lamps |
+| CHRISTMAS BAUBLE | 🎉 Holidays | easy | A round ornament hung on a decorated evergreen during a December holiday. | Round and pretty |
+| STRING LIGHTS | 🎉 Holidays | easy | Small electric bulbs joined by a cable and used as decorations. | Blinking lamps |
 | WITCH | 🎉 Holidays | easy | A figure often part of Halloween | Flies on broomstick |
 | COSTUME | 🎉 Holidays | easy | We dress up for masquerade | Become someone else |
 | JOY | 🎉 Holidays | easy | Happy feeling at party | Laughs and smiles |
@@ -369,26 +369,26 @@
 | DIG | 🏃 Actions | hard | Make a hole in the ground with a shovel | Down into the earth |
 | FLY | 🏃 Actions | hard | Move through the air | Like a bird |
 | WHISTLE | 🏃 Actions | hard | Make sound by blowing air between your lips | A melody without words |
-| RAN | ⏰ Tenses | easy | Past tense of run – I ___ yesterday | Already done, fast |
-| EATING | ⏰ Tenses | easy | Present continuous of eat – I am ___ now | Happening now, food |
-| SLEPT | ⏰ Tenses | easy | Past tense of sleep – she ___ well last night | Already done, rest |
-| JUMPED | ⏰ Tenses | easy | Past tense of jump – he ___ high yesterday | Already done, upward |
-| PLAYING | ⏰ Tenses | easy | Present continuous of play – they are ___ outside | Happening now, fun |
-| SANG | ⏰ Tenses | easy | Past tense of sing – she ___ a song yesterday | Already done, melody |
-| READ | ⏰ Tenses | easy | Past tense of read – I ___ the book last week | Already done, same spelling |
-| DRINKING | ⏰ Tenses | easy | Present continuous of drink – he is ___ water | Happening now, thirsty |
-| DREW | ⏰ Tenses | easy | Past tense of draw – we ___ a picture yesterday | Already done, art |
-| SWIMMING | ⏰ Tenses | easy | Present continuous of swim – she is ___ in the pool | Happening now, water |
-| WROTE | ⏰ Tenses | hard | Past tense of write – I ___ a letter yesterday | Before, with a pen |
-| RUNNING | ⏰ Tenses | hard | Present continuous of run – she is ___ fast now | Right now, speed |
-| THREW | ⏰ Tenses | hard | Past tense of throw – he ___ the ball far | Already done, away |
-| BUILT | ⏰ Tenses | hard | Past tense of build – we ___ a tower yesterday | Before, created |
-| THOUGHT | ⏰ Tenses | hard | Past tense of think – I ___ about it yesterday | Before, in the mind |
-| CLIMBING | ⏰ Tenses | hard | Present continuous of climb – he is ___ the tree | Happening now, upward |
-| DANCED | ⏰ Tenses | hard | Past tense of dance – they ___ all evening | Before, music and movement |
-| DREAMT | ⏰ Tenses | hard | Past tense of dream – I ___ last night | Before, during sleep |
-| PAINTED | ⏰ Tenses | hard | Past tense of paint – she ___ a picture last week | Before, brush and color |
-| FLYING | ⏰ Tenses | hard | Present continuous of fly – the bird is ___ high | Happening now, in the air |
+| RAN | ⏰ Tenses | easy | Language and form: English — simple past. Meaning: move quickly on foot. | Think about how the verb is formed in this language. |
+| EATING | ⏰ Tenses | easy | Language and form: English — ing participle form. Meaning: take in food. | Think about how the verb is formed in this language. |
+| SLEPT | ⏰ Tenses | easy | Language and form: English — simple past. Meaning: rest with closed eyes at night. | Think about how the verb is formed in this language. |
+| JUMPED | ⏰ Tenses | easy | Language and form: English — simple past. Meaning: leave the ground in a leap. | Think about how the verb is formed in this language. |
+| PLAYING | ⏰ Tenses | easy | Language and form: English — ing participle form. Meaning: take part in a game. | Think about how the verb is formed in this language. |
+| SANG | ⏰ Tenses | easy | Language and form: English — simple past. Meaning: make music with the voice. | Think about how the verb is formed in this language. |
+| READ | ⏰ Tenses | easy | Language and form: English — simple past. Meaning: understand written text. | Think about how the verb is formed in this language. |
+| DRINKING | ⏰ Tenses | easy | Language and form: English — ing participle form. Meaning: take liquid through the mouth. | Think about how the verb is formed in this language. |
+| DREW | ⏰ Tenses | easy | Language and form: English — simple past. Meaning: make a picture with lines. | Think about how the verb is formed in this language. |
+| SWIMMING | ⏰ Tenses | easy | Language and form: English — ing participle form. Meaning: move through water using the body. | Think about how the verb is formed in this language. |
+| WROTE | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: form letters or text. | Think about how the verb is formed in this language. |
+| RUNNING | ⏰ Tenses | hard | Language and form: English — ing participle form. Meaning: move quickly on foot. | Think about how the verb is formed in this language. |
+| THREW | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: send something through the air with a hand. | Think about how the verb is formed in this language. |
+| BUILT | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: join parts into a structure. | Think about how the verb is formed in this language. |
+| THOUGHT | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: use the mind to consider something. | Think about how the verb is formed in this language. |
+| CLIMBING | ⏰ Tenses | hard | Language and form: English — ing participle form. Meaning: go upwards using hands and feet. | Think about how the verb is formed in this language. |
+| DANCED | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: move the body to music. | Think about how the verb is formed in this language. |
+| DREAMT | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: experience images and events while asleep. | Think about how the verb is formed in this language. |
+| PAINTED | ⏰ Tenses | hard | Language and form: English — simple past. Meaning: make a picture using colored paint. | Think about how the verb is formed in this language. |
+| FLYING | ⏰ Tenses | hard | Language and form: English — ing participle form. Meaning: move through the air using wings. | Think about how the verb is formed in this language. |
 | BABBA | 📺 Babblarna | easy | Brown Babblarna character who likes reading stories and talking | Brown and talkative |
 | BIBBI | 📺 Babblarna | easy | Yellow Babblarna character who likes puzzles and inventions | Yellow and thoughtful |
 | BOBBO | 📺 Babblarna | easy | Red Babblarna character who likes moving and dancing | Red and lively |
@@ -456,12 +456,12 @@
 | BUS | 🧒 Barnvisor | easy | The wheels on the... go round and round | Drives through town |
 | SQUIRREL | 🧒 Barnvisor | easy | Little... sat in a tree | Small and quick in the tree |
 | SUNSHINE | 🧒 Barnvisor | easy | You are my... | Makes me happy |
-| TROLL | 🧒 Barnvisor | easy | Troll mother sang a little song | Lives in a cottage |
+| TROLL | Words and expressions | easy | A mythical creature of Nordic stories, often living in mountains or forests. | Lives in a cottage |
 | FOX | 🧒 Barnvisor | easy | The... dashes across the ice | Run run run |
 | SANTA | 🧒 Barnvisor | easy | A thousand Christmas lights are lit – who comes? | Comes at Christmas |
 | BEAR | 🧒 Barnvisor | easy | The... sleeps in its cozy den | Sleeps all winter |
 | BAKER | 🧒 Barnvisor | easy | A sugar... lives here | Bakes sweet things |
-| MOON | 🧒 Barnvisor | easy | Little Olle met it on the way | Shines at night |
+| MOON | 🧒 Barnvisor | easy | The natural satellite of Earth, often mentioned in lullabies. | Shines at night |
 | BROTHER | 🧒 Barnvisor | easy | ... John, are you sleeping? | Ring the bell! |
 | PIPPI | 🧒 Barnvisor | easy | Here comes... Longstocking | Strongest in the world |
 | SOCCER | 🏅 Sports | easy | World's most popular ball sport | Kick and score |
@@ -593,13 +593,13 @@
 | GRASSHOPPER | 🐾 Animals | hard | An insect with long hind legs for jumping. | Can be found among grasses and other plants. |
 | PANCAKE | 🍎 Food | easy | Flat food cooked in a pan | Flat and round |
 | STRAWBERRY | 🍎 Food | easy | Red berry that grows on the ground | Summer favorite |
-| BLUEBERRY | 🍎 Food | easy | Small blue berry from the forest | Picked in the woods |
+| BLUEBERRY | 🍎 Food | easy | A cultivated blue berry of North American origin, usually with pale flesh. | Picked in the woods |
 | SANDWICH | 🍎 Food | easy | Bread with filling in between | Eaten for breakfast |
 | MEATBALL | 🍎 Food | hard | Round ball of meat | Classic comfort food |
 | WATERMELON | 🍎 Food | hard | Large green fruit with red inside | Juicy summer fruit |
 | HAMBURGER | 🍎 Food | hard | Fast food with bun and meat | Favorite food for many |
 | SUNSHINE | 🌿 Nature | easy | When the sun shines brightly | Bright and warm |
-| SUNFLOWER | 🌿 Nature | easy | Tall yellow flower that follows the sun | Bright and tall |
+| SUNFLOWER | 🌿 Nature | easy | A tall plant with a large yellow flower head and edible seeds. | Bright and tall |
 | EARTHQUAKE | 🌿 Nature | hard | When the ground shakes violently | Everything trembles |
 | THUNDERSTORM | 🌿 Nature | hard | Storm with lightning and loud booms | Flash and boom |
 | WATERFALL | 🌿 Nature | hard | Water falling from a cliff | Nature's shower |
@@ -649,35 +649,35 @@
 | HEARTBREAK | 🔗 ClosedCompounds | hard | Deep sadness from loss or rejection | Feeling crushed |
 | FURTHERMORE | 🔗 ClosedCompounds | hard | In addition to what was said | And also... |
 | THROUGHOUT | 🔗 ClosedCompounds | hard | In every part of something | Everywhere |
-| A | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| B | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| C | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| D | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| E | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| F | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| G | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| H | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| I | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| J | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| K | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| L | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| M | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| N | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| O | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| P | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| Q | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| R | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| S | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| T | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| U | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| V | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| W | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| X | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| Y | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| Z | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| Å | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| Ä | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
-| Ö | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
+| A | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| B | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| C | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| D | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| E | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| F | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| G | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| H | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| I | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| J | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| K | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| L | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| M | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| N | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| O | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| P | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| Q | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| R | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| S | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| T | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| U | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| V | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| W | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| X | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| Y | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| Z | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| Å | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| Ä | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
+| Ö | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does this hand show? | Compare the hand with the Swedish fingerspelling alphabet. |
 | CATS | Number and plurals | easy | Write the plural form. One cat, two ___. |  |
 | AN | Articles and definiteness | easy | Choose the indefinite article. I ate ___ apple. |  |
 | RUNS | Verb forms | easy | Put the verb in the present tense to fit the sentence. The base form is in parentheses. She ___ every day. (run) |  |
@@ -695,3 +695,60 @@
 | DIGIT | 🏫 School | easy | A single symbol such as 0 or 7 used to write numbers. | Think about working with numbers. |
 | VOCABULARY WORDS | 🏫 School | hard | Words in a language whose meanings and spellings you are learning. | They help you express more ideas. |
 | DRAWING COMPASS | 🏫 School | hard | A tool with two arms used to draw circles on paper. | You can use it in geometry. |
+| LARGE RIVER | 🌿 Nature | hard | A broad natural watercourse carrying a large volume of water. | A major flowing watercourse. |
+| FLOORBALL | 🏅 Sports | easy | Indoor team sport with light sticks and a perforated plastic ball. | A fast indoor team game. |
+| SHOOTING | 🏅 Sports | hard | A sport in which a sporting gun is aimed at a target. | A competition requiring precise aim. |
+| FIELD HOCKEY | 🏅 Sports | hard | Team sport on grass with curved sticks and a small ball. | A team game on a grassy pitch. |
+| MATERNAL GRANDMOTHER | 👨‍👩‍👧‍👦 Family | easy | The mother of your mother. | Think about the relationship or occasion described. |
+| MATERNAL GRANDFATHER | 👨‍👩‍👧‍👦 Family | easy | The father of your mother. | Think about the relationship or occasion described. |
+| MATERNAL UNCLE | 👨‍👩‍👧‍👦 Family | easy | The brother of your mother. | Think about the relationship or occasion described. |
+| MATERNAL AUNT | 👨‍👩‍👧‍👦 Family | easy | The sister of your mother. | Think about the relationship or occasion described. |
+| SON OF A BROTHER | 👨‍👩‍👧‍👦 Family | hard | The male child of your brother. | Think about the relationship or occasion described. |
+| DAUGHTER OF A BROTHER | 👨‍👩‍👧‍👦 Family | hard | The female child of your brother. | Think about the relationship or occasion described. |
+| MOTHER OF THE MATERNAL GRANDMOTHER | 👨‍👩‍👧‍👦 Family | hard | The mother of the mother of your mother. | Think about the relationship or occasion described. |
+| FATHER OF THE MATERNAL GRANDFATHER | 👨‍👩‍👧‍👦 Family | hard | The father of the father of your mother. | Think about the relationship or occasion described. |
+| SWEDISH CHRISTMAS BUFFET | 🎉 Holidays | hard | A Swedish December holiday meal with many hot and cold dishes to choose from. | Think about the relationship or occasion described. |
+| CHRISTMAS HAM | 🎉 Holidays | hard | Cured pork hind leg served at a Swedish December holiday meal. | Think about the relationship or occasion described. |
+| VOLLEYBALL | 🏅 Sports | hard | Team sport in which players hit a ball over a high net using hands and arms. | Think about the situation in the clue. |
+| KAYAKING | 🏅 Sports | hard | Propelling a narrow boat with a paddle that has a blade at both ends. | Think about the situation in the clue. |
+| SLAVA FEAST TABLE | 🎉 Holidays | hard | A table of food at a Serbian family celebration honoring its patron saint. | Think about the situation in the clue. |
+| ROAST MEAT | 🎉 Holidays | hard | Meat cooked as a large piece in an oven or on a spit. | Think about the situation in the clue. |
+| IVANJDAN | 🎉 Holidays | hard | Serbian religious feast of the birth of John the Baptist, associated with summer customs and flower wreaths. | Think about the situation in the clue. |
+| TROLL MOTHER | 🧒 Barnvisor | easy | A fairy-tale mother who sings to her eleven little children in a Swedish lullaby. | Think of a character or role in a childrens song. |
+| PASTRY CHEF | 🧒 Barnvisor | easy | A professional who makes sweet baked treats and appears in a Swedish childrens song. | Think of a character or role in a childrens song. |
+| CHILDRENS BOOK | Words and expressions | hard | Reading written especially for young readers. | Think about the meaning in context. |
+| SCHOOL BAG | Words and expressions | hard | A container pupils carry their textbooks and pencils in. | Think about the meaning in context. |
+| POTATO GRATIN | Words and expressions | hard | Sliced starchy tubers baked in an oven with a creamy sauce. | Think about the meaning in context. |
+| FRUIT SALAD | Words and expressions | hard | A dish of assorted sweet plant fruits cut into small pieces. | Think about the meaning in context. |
+| TOMATO SOUP | Words and expressions | hard | A liquid dish made from the red round fruit also used for ketchup. | Think about the meaning in context. |
+| COFFEE CUP | Words and expressions | hard | A small handled vessel for a hot drink made from roasted beans. | Think about the meaning in context. |
+| CHOCOLATE CAKE | Words and expressions | hard | A soft sweet baked treat flavored with cocoa. | Think about the meaning in context. |
+| SUN PROTECTION | Words and expressions | hard | Measures such as shade, clothing or cream that reduce harmful UV exposure. | Think about the meaning in context. |
+| WATER PISTOL | Words and expressions | hard | A toy that squirts a thin liquid jet when its trigger is pressed. | Think about the meaning in context. |
+| ADVENT CALENDAR | Words and expressions | hard | A set of little doors opened one a day before a December holiday. | Think about the meaning in context. |
+| HOT DOG | Words and expressions | hard | A warm sausage served in a split elongated bread roll. | Think about the meaning in context. |
+| BUS STOP | Words and expressions | hard | A marked place where large public road vehicles pick up passengers. | Think about the meaning in context. |
+| FULL MOON | Words and expressions | hard | The phase when Earths natural satellite appears as a complete bright disc. | Think about the meaning in context. |
+| POST OFFICE | Words and expressions | hard | A place where letters and parcels can be sent. | Think about the meaning in context. |
+| HIGH SCHOOL | Words and expressions | hard | A school for teenagers after primary education; ages vary between education systems. | Think about the meaning in context. |
+| REAL ESTATE | Words and expressions | hard | Land and buildings that can be bought, sold or rented. | Think about the meaning in context. |
+| PRIME MINISTER | Words and expressions | hard | The head of government in many parliamentary countries. | Think about the meaning in context. |
+| PEANUT BUTTER | Words and expressions | hard | A spread made from roasted seeds of a legume that develops its pods underground. | Think about the meaning in context. |
+| SIX-PACK | Words and expressions | hard | A package containing half a dozen matching items. | Think about the meaning in context. |
+| ICE-COLD | Words and expressions | hard | Extremely low in temperature, like frozen water. | Think about the meaning in context. |
+| X-RAY | Words and expressions | hard | An image of the body interior made with penetrating electromagnetic radiation. | Think about the meaning in context. |
+| MAN-MADE | Words and expressions | hard | Created by people rather than occurring naturally. | Think about the meaning in context. |
+| MOTHER-IN-LAW | Words and expressions | hard | The mother of the person one is married to. | Think about the meaning in context. |
+| WELL-KNOWN | Words and expressions | hard | Known or recognized by many people. | Think about the meaning in context. |
+| SELF-ESTEEM | Words and expressions | hard | A persons sense of personal worth and value. | Think about the meaning in context. |
+| RUNNER-UP | Words and expressions | hard | The person or team finishing in second place in a competition. | Think about the meaning in context. |
+| LONG-TERM | Words and expressions | hard | Lasting or extending over a prolonged period. | Think about the meaning in context. |
+| TOOTHPASTE | Words and expressions | hard | A cleaning substance put on a small brush to clean the teeth. | Think about the meaning in context. |
+| NOTEBOOK | Words and expressions | hard | A set of bound blank pages for writing. | Think about the meaning in context. |
+| MEANWHILE | Words and expressions | hard | During the time when something else is happening. | Think about the meaning in context. |
+| HEADQUARTERS | Words and expressions | hard | The main place from which an organization is directed. | Think about the meaning in context. |
+| HEARTBREAK | Words and expressions | hard | Deep sadness after lost or unreturned romantic love. | Think about the meaning in context. |
+| FURTHERMORE | Words and expressions | hard | A linking word that adds another point or argument. | Think about the meaning in context. |
+| THROUGHOUT | Words and expressions | hard | In every part of a place or area. | Think about the meaning in context. |
+| GARDENER | Words and expressions | hard | A person whose work involves planting and caring for flowers, shrubs and trees. | Think about the meaning in context. |
+| T-SHIRT | Words and expressions | hard | A light short-sleeved top without a buttoned front. | Think of clothes for the upper body. |

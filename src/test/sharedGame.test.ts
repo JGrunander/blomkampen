@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest';
 import {publishedWords,publishedCatalog} from '@/content/runtime';
-import {alphabetFor,guessLetters} from '@/utils/gameLanguageRules';
+import {alphabetFor,guessLetters,exerciseInputLanguage} from '@/utils/gameLanguageRules';
 import {isScriptGuess,normalizeLetter,isWordSeparator} from '@/utils/letterInput';
 import {languageOptions} from '@/content/languages';
 import {gameTitles,translations} from '@/content/gameLocale';
@@ -11,7 +11,7 @@ describe('shared game in every language',()=>{
   for(const {code} of languageOptions){expect(gameTitles[code].length).toBeGreaterThan(1);for(const difficulty of ['easy','hard'] as const)expect(eligibleWords(publishedWords(code),difficulty).length).toBeGreaterThan(0);}
  });
  it('every published new-language answer is solvable using its input adapter',()=>{
-  for(const lang of ['de','es','zh-Hans','ja','ko','fr'] as const)for(const word of publishedWords(lang))for(const char of word.word){if(isWordSeparator(char))continue;expect(lang==='zh-Hans'||lang==='ko'?isScriptGuess(char,lang):alphabetFor(lang).includes(char),lang+' '+word.word+' '+char).toBe(true);}
+  for(const lang of ['de','es','zh-Hans','ja','ko','fr'] as const)for(const word of publishedWords(lang))for(const char of word.word){if(isWordSeparator(char))continue;const input=exerciseInputLanguage(word,lang);expect(input==='zh-Hans'||input==='ko'?isScriptGuess(char,input):alphabetFor(input).includes(char),lang+' '+word.word+' '+char).toBe(true);}
  });
  it('distinguishes accents, Spanish ñ and German sharp S without splitting it',()=>{
   expect(normalizeLetter('ß')).toBe('ẞ');expect(guessLetters('Ñ','es')).toEqual(['Ñ']);expect(guessLetters('Á','es')).toEqual(['Á']);expect(guessLetters('Ü','de')).toEqual(['Ü']);
@@ -24,3 +24,4 @@ describe('shared game in every language',()=>{
  });
  it('every UI translation has six nonempty language values',()=>{for(const [key,row]of Object.entries(translations))for(const l of ['de','es','zh-Hans','ja','ko','fr'] as const)expect(row[l]?.trim().length,key+' '+l).toBeGreaterThan(0);});
 });
+

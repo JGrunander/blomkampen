@@ -89,5 +89,17 @@ export default defineConfig(({ mode }) => ({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        // Keep the expanded word bank independently cacheable under the
+        // existing offline limit, instead of combining it with all app code.
+        manualChunks(id) {
+          if (id.endsWith('/src/content/published.json')) return 'published-vocabulary';
+        },
+      },
+    },
+  },
 }));
+
 

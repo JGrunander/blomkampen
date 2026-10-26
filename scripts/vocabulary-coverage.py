@@ -22,13 +22,16 @@ for c in bank['categories']:
     lines.append('| '+c.get('filterKey',c['id'])+' | '+' | '.join(map(str,counts))+' | '+str(len(common))+' |')
 lines+=['',f'Totalt: {len(shared)} gemensamma begrepp; {len(entries)} publicerade poster.',
 '', '## Fortsatt arbete', '',
-'- Fyll återstående ämneskategorier efter betydelse, inte listposition.',
+'- Publicerade ämnesord, geografi, kultur och uttryck har inventerats över hela unionen av språk. Se LANGUAGE-SYNC-AUDIT.json för kvarvarande luckor.',
 '- Den äldre jordlevande MASK/WORM-posten har preciserats till DAGGMASK/EARTHWORM. Djur har nu 63 gemensamma begrepp.',
 '- Nya djur- och kroppsposter har direkta och indirekta ledtrådar. Indirekta ledtrådar är avsiktligt bredare och delar ibland betydelsegrupp.',
-'- Äldre extraord på engelska/serbiska måste också ingå i unionen; svenska är inte hela inventeringen.',
+'- Engelska och serbiska extraord ingår. Granskade legacyvarianter behåller sina övningar med åtta översatta stödledtrådar; de räknas separat från de unika gemensamma begreppen.',
 '- Ordklasser, tempus, sammansättningar och teckenspråk kräver språkegna regler. Se SPRAKMODELL-2026-10-25.md.',
 '- Likadant stavade ord kan vara olika begrepp: japanska あし för fot respektive ben har separata ledtrådar.',
-'- Publicerade poster har explicit ordklass. Filter och ledtrådskort härleder inte ordklass från ämnet; tempus och sammansättningar har separata träningsmål.']
+'- Publicerade poster har explicit ordklass. Filter och ledtrådskort härleder inte ordklass från ämnet; tempus och sammansättningar har separata träningsmål.',
+'- Svenska teckenbilder och svenska svar behålls oavsett gränssnittsspråk. Stödtexten är lokaliserad; bilden byts aldrig till ett annat lands teckenspråk.',
+'- Utkast publiceras inte automatiskt av synken. Full täckning är inte ett intyg om extern språkgranskning.']
 (root/'docs').mkdir(exist_ok=True)
 (root/'docs/ORDSYNKNING-TACKNING.md').write_text('\n'.join(lines)+'\n')
 print('\n'.join(lines))
+
