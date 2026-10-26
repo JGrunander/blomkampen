@@ -43,7 +43,7 @@ import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey, gu
 
 const DEFAULT_MAX_WRONG = 6;
 const DEFAULT_DIFFICULTY: Difficulty = "easy";
-const DEFAULT_LANGUAGE: Language = "sv";
+const DEFAULT_LANGUAGE: Language = "en";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
 type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFullscreen?:()=>Promise<void>;msExitFullscreen?:()=>Promise<void>};
@@ -133,41 +133,38 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     const languageForCountry = (country: string): Language => {
       const regional=languageOptions.find(l=>l.countryCode===country);
       if(regional)return regional.code;
-      if(country==='AT'||country==='CH')return 'de';
-      if(['MX','AR','CL','CO','PE'].includes(country))return 'es';
+      if(['AT','CH','LI'].includes(country))return 'de';
+      if(['MX','AR','BO','CL','CO','CR','CU','DO','EC','SV','GQ','GT','HN','NI','PA','PY','PE','PR','UY','VE'].includes(country))return 'es';
+      if(['BE','LU','MC','BJ','BF','BI','CM','CF','TD','KM','CG','CD','CI','DJ','GA','GN','HT','MG','ML','NE','RW','SN','SC','TG','VU','GF','GP','MQ','RE','YT','NC','PF','PM','BL','MF','WF'].includes(country))return 'fr';
+      if(country==='SG')return 'zh-Hans';
+      if(country==='KP')return 'ko';
       // Only actual Serbian-speaking countries
       if (["RS", "ME", "BA"].includes(country)) return "sr";
       return "en";
     };
 
-    // Browser language is the most reliable signal – use it when it is clear
-    const browserLang = (() => {
-      const langs = (navigator.languages && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || ""]).map((l) => l.toLowerCase());
-      for (const l of langs) {
-        const matched=languageOptions.find(x=>l.startsWith(x.code==='zh-Hans'?'zh':x.code));
-        if(matched)return matched.code;
-        if (l.startsWith("sv")) return "sv" as Language;
-        if (l.startsWith("sr")) return "sr" as Language;
-        if (l.startsWith("en")) return "en" as Language;
-      }
-      return null;
-    })();
-
     const fetchGeo = async () => {
       const endpoints = ["https://ipapi.co/json/", "https://ipwho.is/"];
       for (const url of endpoints) {
+        if (controller.signal.aborted) return "";
+        const request = new AbortController();
+        const cancel = () => request.abort();
+        controller.signal.addEventListener("abort", cancel, { once: true });
+        const timeout = window.setTimeout(cancel, 2500);
         try {
-          const res = await fetch(url, { signal: controller.signal });
+          const res = await fetch(url, { signal: request.signal });
           if (!res.ok) continue;
           const data = await res.json();
           // Only trust a proper 2-letter ISO country code
-          const raw = String(data?.country_code ?? "").toUpperCase();
+          if (data?.success === false || data?.error) continue;
+          const raw = String(data?.country_code ?? "").trim().toUpperCase();
           if (/^[A-Z]{2}$/.test(raw)) return raw;
         } catch (error) {
           if (controller.signal.aborted) return "";
           console.warn("Could not detect language from location", error);
+        } finally {
+          window.clearTimeout(timeout);
+          controller.signal.removeEventListener("abort", cancel);
         }
       }
       return "";
@@ -177,7 +174,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     fetchGeo().then((country) => {
       if (controller.signal.aborted || manualLanguageChoice.current) return;
       const geoLang = country ? languageForCountry(country) : null;
-      const next = geoLang ?? browserLang ?? DEFAULT_LANGUAGE;
+      const next = geoLang ?? DEFAULT_LANGUAGE;
       setLanguage(next);
       // Hints follow the same language as the words by default
       setHintLanguage(next);
