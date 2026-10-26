@@ -14,7 +14,7 @@ const allowed=new Map(corrections.map(c=>[c.entryId,c]));
 for(let i=0;i<after.entries.length;i++){
  const a=after.entries[i],b=before.entries[i],c=allowed.get(a.entryId);
  assert.equal(a.entryId,b.entryId);assert.equal(a.conceptId,b.conceptId);assert.equal(a.inputMode,b.inputMode);
- assert.deepEqual(a.answerUnits,b.answerUnits);assert.equal(a.reading,b.reading);
+ assert.deepEqual(a.answerUnits,c?.answerUnits??b.answerUnits);assert.equal(a.reading,c?.reading??b.reading);
  if(!c?.acceptedAnswers)assert.deepEqual(a.acceptedAnswers,b.acceptedAnswers);
  if(!c?.difficulty)assert.equal(a.difficulty,b.difficulty);
  if(!c?.categoryIds)assert.deepEqual(a.categoryIds,b.categoryIds);
@@ -41,4 +41,10 @@ if(decisions.reviewedEntrySignatures){
  assert.equal(auditBank(changed,corrections,decisions).ledger.find(e=>e.entryId===reviewedId).semanticReview,'partially-reviewed','Changed content must lose its reviewed status');
  assert.equal(audit.summary.unresolvedLevelConflicts,0,'Every remaining identical-answer level difference needs an explicit meaning/exercise review');
 }
+// Korean spelling fixes cannot leave stale pronunciation or unplayable units.
+const korean={entryId:'ko-fix',conceptId:'squirrel',displayWord:'다람쥐',language:'ko',inputAlphabetId:'ko',reading:'다람쥐',answerUnits:['다','람','쥐'],acceptedAnswers:['다람쥐'],reviewStatus:'published'};
+const reviewed={entryId:'ko-fix',conceptId:'squirrel',displayWord:'다람쥐',replacementDisplayWord:'청설모',acceptedAnswers:['청설모'],reading:'청설모',answerUnits:['청','설','모'],inputReviewNote:'Dictionary meaning and three complete Hangul syllables reviewed.'};
+for(const bad of [{...reviewed,reading:'다람쥐'},{...reviewed,answerUnits:['청','설']},{...reviewed,inputReviewNote:''}])assert.throws(()=>applyCorrections({entries:[structuredClone(korean)],categories:[]},[bad]),/reading\/unit review/);
+const fixed={entries:[structuredClone(korean)],categories:[]};applyCorrections(fixed,[reviewed]);assert.equal(fixed.entries[0].reading,'청설모');assert.deepEqual(fixed.entries[0].answerUnits,['청','설','모']);assert.equal(applyCorrections(fixed,[reviewed]),0);
 console.log('PASS: '+after.entries.length+' published entries; '+corrections.length+' editorial targets; identity, idempotency, translations, input and clue-access checks.');
+

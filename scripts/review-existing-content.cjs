@@ -16,13 +16,21 @@ function applyCorrections(bank,corrections){
   if(c.categoryIds&&(!c.categoryIds.length||new Set(c.categoryIds).size!==c.categoryIds.length||c.categoryIds.some(id=>!categories.has(id))))throw Error('Invalid editorial categories');
   for(const f of ['hint','vagueHint'])if(c[f]!==undefined&&(typeof c[f]!=='string'||!c[f].trim()))throw Error('Empty editorial clue');
   if(c.acceptedAnswers&&(!c.replacementDisplayWord||!c.acceptedAnswers.length||c.acceptedAnswers.some(a=>typeof a!=='string'||!a.trim())))throw Error('Invalid editorial answer');
-  if(c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId))throw Error('CJK answer changes need a separate reading/unit review');
+  const cjkAnswer=c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId);
+  if(cjkAnswer){
+   // A Korean correction must explicitly review the displayed spelling, spoken
+   // reading and each complete syllable together. Other CJK changes stay blocked.
+   const answer=c.acceptedAnswers[0];
+   if(e.inputAlphabetId!=='ko'||c.acceptedAnswers.length!==1||!(/^[가-힣]+$/u.test(answer))||c.replacementDisplayWord!==answer||c.reading!==answer||!same(c.answerUnits,Array.from(answer))||typeof c.inputReviewNote!=='string'||!c.inputReviewNote.trim())throw Error('CJK answer changes need a separate reading/unit review');
+  }
+  if((c.reading!==undefined||c.answerUnits!==undefined)&&!cjkAnswer)throw Error('Reading/unit changes require an explicitly reviewed CJK answer');
  }
  let changes=0;
  const assign=(target,key,value)=>{if(value!==undefined&&!same(target[key],value)){target[key]=structuredClone(value);changes++;}};
  for(const c of corrections){
   const e=entries.get(c.entryId);
   for(const f of ['hint','vagueHint','difficulty','categoryIds','acceptedAnswers','partOfSpeech'])assign(e,f,c[f]);
+  for(const f of ['reading','answerUnits'])assign(e,f,c[f]);
   if(c.partOfSpeech!==undefined)assign(e,'partOfSpeechReviewed',true);
   assign(e,'displayWord',c.replacementDisplayWord);
   // Only explicit or unambiguous same-concept vocabulary peers can share clues.
@@ -74,3 +82,4 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
 }
 module.exports={applyCorrections,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
+
