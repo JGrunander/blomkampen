@@ -53,7 +53,7 @@ const HintCard = ({
       category?.includes(item.sr)
     );
     const speechLanguage = hintLanguage ?? language;
-    const categoryLabel = (categoryData?.[speechLanguage as "sv"|"en"|"sr"] ?? category ?? "")
+    const categoryLabel = (categoryData?.[speechLanguage as "sv"|"en"|"sr"] ?? "")
       .replace(/^[^\p{L}\p{N}]+/u, "")
       .trim();
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
