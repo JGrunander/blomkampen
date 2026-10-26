@@ -7,7 +7,7 @@ import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
 import { isAudioMuted } from "@/utils/audioMute";
-import { speakText } from "@/utils/speechHelper";
+import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { thematicCategories } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
@@ -42,6 +42,8 @@ const HintCard = ({
       clearInterval(interval);
     };
   }, []);
+
+  useEffect(() => () => cancelSpeech(), [hint, hintLanguage, language, showHint]);
 
   const handleSpeak = () => {
     if (!showHint || !hint) return;
