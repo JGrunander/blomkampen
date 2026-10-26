@@ -27,9 +27,18 @@ const fixture={entries:[source,peer,independent],categories:[],languageVariants:
 applyCorrections(fixture,[{entryId:'source',conceptId:'meaning',displayWord:'TEST',hint:'new',vagueHint:'indirect'}]);
 assert.equal(peer.hintTranslations.en.hint,'new');assert.equal(independent.hintTranslations.en.hint,'keep');
 assert.throws(()=>applyCorrections(fixture,[{entryId:'missing',conceptId:'meaning',displayWord:'TEST',hint:'bad'}]),/no longer matches/);
-const audit=auditBank(after,corrections);
+const decisionsPath=path.join(root,'content/source/existing-review-decisions.json');
+const decisions=fs.existsSync(decisionsPath)?JSON.parse(fs.readFileSync(decisionsPath,'utf8')):{};
+const audit=auditBank(after,corrections,decisions);
 assert.equal(audit.summary.missingClueLookups,0,'All existing clue-language pairs must remain reachable');
 assert.equal(audit.summary.flags['identical-direct-indirect-clue']||0,0,'No identical clue pairs');
 assert.equal(audit.summary.flags['possible-answer-leak:hint']||0,0,'No whole-word answer leakage in direct vocabulary clues');
 assert.equal(audit.summary.flags['possible-answer-leak:vagueHint']||0,0,'No whole-word answer leakage in indirect vocabulary clues');
+if(decisions.reviewedEntrySignatures){
+ assert.equal(audit.summary.fullySemanticallyReviewed,Object.keys(decisions.reviewedEntrySignatures).length,'Reviewed entry signatures must match');
+ const changed=structuredClone(after);const reviewedId=Object.keys(decisions.reviewedEntrySignatures)[0];
+ changed.entries.find(e=>e.entryId===reviewedId).hint+=' Changed';
+ assert.equal(auditBank(changed,corrections,decisions).ledger.find(e=>e.entryId===reviewedId).semanticReview,'partially-reviewed','Changed content must lose its reviewed status');
+ assert.equal(audit.summary.unresolvedLevelConflicts,0,'Every remaining identical-answer level difference needs an explicit meaning/exercise review');
+}
 console.log('PASS: '+after.entries.length+' published entries; '+corrections.length+' editorial targets; identity, idempotency, translations, input and clue-access checks.');

@@ -8,19 +8,25 @@ Hela publicerade ögonblicksbilden har kontrollerats strukturellt: 6 446 poster,
 
 Ordets nivå bedöms separat från ledtrådens nivå. Tillgängliga ledtrådar betyder inte att de är språkligt eller pedagogiskt godkända. Ingen post märks som fullständigt semantiskt granskad enbart för att den passerar ett programtest.
 
-Det aktuella förslaget rättar **903 befintliga poster och 956 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **500 nivåändringar**, **207 kategorikompletteringar** och **13 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
+Det aktuella förslaget rättar **1 235 befintliga poster och 1 485 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **568 nivåändringar**, **207 kategorikompletteringar** och **17 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
 
 | Språk | Poster | Lätta / svåra före | Lätta / svåra efter | Poster med föreslagen ändring |
 |---|---:|---:|---:|---:|
-| sv | 742 | 404 / 338 | 439 / 303 | 105 |
-| en | 754 | 425 / 329 | 476 / 278 | 95 |
-| sr | 730 | 415 / 315 | 456 / 274 | 85 |
-| de | 692 | 365 / 327 | 420 / 272 | 106 |
-| es | 692 | 365 / 327 | 418 / 274 | 104 |
-| zh-Hans | 692 | 365 / 327 | 429 / 263 | 114 |
-| ja | 692 | 365 / 327 | 423 / 269 | 108 |
-| ko | 692 | 365 / 327 | 434 / 258 | 118 |
-| fr | 760 | 410 / 350 | 454 / 306 | 68 |
+| sv | 742 | 404 / 338 | 435 / 307 | 178 |
+| en | 754 | 425 / 329 | 475 / 279 | 159 |
+| sr | 730 | 415 / 315 | 459 / 271 | 145 |
+| de | 692 | 365 / 327 | 417 / 275 | 120 |
+| es | 692 | 365 / 327 | 418 / 274 | 119 |
+| zh-Hans | 692 | 365 / 327 | 430 / 262 | 133 |
+| ja | 692 | 365 / 327 | 421 / 271 | 128 |
+| ko | 692 | 365 / 327 | 431 / 261 | 135 |
+| fr | 760 | 410 / 350 | 453 / 307 | 118 |
+
+## Senaste genomgången
+
+- Hemma har fått 261 begreppsspecifika indirekta ledtrådar på nio språk. Svenska HALL ersätts med KORRIDOR där definitionen gäller en gång mellan rum, så att det skiljs från entrén.
+- Färger har gåtts igenom på alla nio språk. Bland annat får kinesiska 浅 en ledtråd om en blek färgton i stället för ett ljust rum. Serbiska ВИОЛЕТ, КОРАЛ och РЂАВА korrigeras till färgformerna ВИОЛЕТНА, КОРАЛНА och РЂАСТА; ordklassen för КОРАЛНА korrigeras till adjektiv.
+- Svårighetsnivåerna har bedömts språk för språk. Samma skrivna ord med olika betydelser eller olika grammatiska övningsmål får behålla motiverade nivåskillnader.
 
 ## Bedömningsgrund
 
@@ -42,7 +48,7 @@ Det aktuella förslaget rättar **903 befintliga poster och 956 innehållsfält*
 
 ## Kontroller som har körts
 
-- Samtliga 903 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
+- Samtliga 1 235 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
 - Migreringen är idempotent och validerar alla mål innan någon fil sparas.
 - Antal poster, kategori-ID:n, begreppsidentiteter, läsningar och CJK-svarsenheter bevaras. Endast uttryckligen angivna svar/nivåer/kategorier ändras.
 - Schemat och publiceringsvalideringen passerar för den rättade publicerade ögonblicksbilden med befintliga inmatningslägen och medieregister.
@@ -54,13 +60,13 @@ Kör i komplett checkout: `npm run content:build`, `node scripts/check-editorial
 
 ## Kvarvarande granskningsbehov – ingen färdigstämpel
 
-- **2 443 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 443 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
+- **2 403 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 403 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
 - **24 svar** innehåller möjliga alternativ som ett enda långt svar, exempelvis MORMOR ELLER FARMOR. De behöver ersättas med språkligt och semantiskt konsekventa spelbara svar; de har inte ändrats godtyckligt.
 - **16 långa svar** behöver spelbarhetsbedömning.
-- **73 grupper** har samma skrivna svar men olika svårighetsnivåer. Skilda betydelser och sammansättningsövningar kan motivera detta; inga blinda massändringar görs.
-- Hela betydelse-, stavnings-, kategori- och ledtrådsgranskningen på alla språk återstår utöver de dokumenterade delbedömningarna. Säkerhetstester ersätter inte denna läsning.
+- De 108 ursprungliga grupperna med olika nivåer för likadant skrivna svar har gåtts igenom. Fem skillnader behålls med dokumenterade skäl: svenska VIND, engelska RUNNING och spanska MUÑECA, HELADO och VELA. Det är olika betydelser eller övningsmål, inte fem kvarvarande obeslutade grupper.
+- Hemma (29 begrepp) och Färger (27 begrepp) är genomlästa på alla nio språk: totalt **504 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
 
-Inventeringsskriptet kan återskapa en granskningspost för varje publicerad post i `docs/EXISTING-CONTENT-AUDIT.json`. Sammanställningen för denna körning sparas i `docs/content-review/summary.json`. `technicalCheck` anger strukturell kontroll. `semanticReview` anger bara partiell granskning eller att den inte är klar. `correctedFields` visar exakt vilka fält som omfattas. Pågående status får inte användas som intyg om att allt är rätt.
+Inventeringsskriptet kan återskapa en granskningspost för varje publicerad post i `docs/EXISTING-CONTENT-AUDIT.json`. Sammanställningen för denna körning sparas i `docs/content-review/summary.json`. `technicalCheck` anger strukturell kontroll. `semanticReview` anger genomläst, partiellt granskat eller inte klart. En SHA-256-signatur över de relevanta innehållsfälten gör att en ändrad post automatiskt förlorar sin genomlästa status; nya poster får inte statusen från sin kategori. `correctedFields` visar exakt vilka fält som omfattas. Pågående status får inte användas som intyg om att allt är rätt.
 
 ## Externa källor och deras användning
 
@@ -76,3 +82,5 @@ Inventeringsskriptet kan återskapa en granskningspost för varje publicerad pos
 - [Cambridge – field trip](https://dictionary.cambridge.org/dictionary/english/field-trip), [water polo](https://dictionary.cambridge.org/dictionary/english/water-polo), [sky blue](https://dictionary.cambridge.org/dictionary/english/sky-blue?topic=less-common-colours), [Easter egg](https://dictionary.cambridge.org/dictionary/english/easter-egg) och [New Year](https://dictionary.cambridge.org/us/dictionary/english/new-year): engelska stavningsformer.
 - [RTV:s språkspalt](https://www.rtv.rs/sr_ci/vojvodina/novi-sad/jezikomanija-srecna-vam-nova-godina%21_1300715.html): serbiska helgdagsnamn. Detta är språkvägledning, inte en fullständig akademisk granskning av hela serbiska banken.
 - [FN/UNCTAD](https://unctad.org/system/files/official-document/tdstat49_en.pdf) och [UNData](https://data.un.org/legacy/en/iso/cn.html): befolkningspåståendet och Kinas huvudstad.
+
+Ytterligare kontrollerade språkfall: [RAE muñeca](https://dle.rae.es/mu%C3%B1eca), [RAE helado](https://dle.rae.es/helado), [RAE vela](https://dle.rae.es/vela), [serbisk färgmorfologi](https://fedora.unibl.org/fedora/get/o%3A981/bdef%3AContent/get), [Matica srpska om färgbenämningar](https://www.maticasrpska.org.rs/stariSajt/casopisi/ZMSFL_65_1.pdf) och [serbiska adjektivformer](https://ssds.org.rs/publikacije_preuzimanje/Krugovi_Irene_Grickat_-_Rajna_Dragicevic.pdf). Källorna används som stöd för de specifika fallen; de intygar inte hela ordlistan.

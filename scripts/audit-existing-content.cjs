@@ -1,8 +1,10 @@
 const fs=require('node:fs');
 const path=require('node:path');
+const crypto=require('node:crypto');
 const vocabulary=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map']);
 const normal=value=>String(value||'').normalize('NFC').toLocaleLowerCase().trim();
-function auditBank(bank,corrections=[]){
+function entrySignature(e){return crypto.createHash('sha256').update(JSON.stringify([e.conceptId,e.language,e.displayWord,e.acceptedAnswers,e.categoryIds,e.hint,e.vagueHint,e.difficulty,e.partOfSpeech,e.inputAlphabetId,e.reading,e.inputMode,e.answerUnits,e.exerciseType,e.exerciseKey])).digest('hex');}
+function auditBank(bank,corrections=[],decisions={}){
  const languages=Object.keys(bank.languageVariants);
  const cats=new Set(bank.categories.map(c=>c.id));
  const entries=new Map(bank.entries.map(e=>[e.entryId,e]));
@@ -46,23 +48,29 @@ function auditBank(bank,corrections=[]){
    for(const language of languages){clueLookups++;const clue=translated(e,language);if(!clue?.hint?.trim()||!clue?.vagueHint?.trim()){missingClueLookups++;flags.push('missing-clue-language:'+language);}}
   }
   const c=changed.get(e.entryId);
-  const correctedFields=c?Object.keys(c).filter(k=>['hint','vagueHint','difficulty','categoryIds','replacementDisplayWord','acceptedAnswers'].includes(k)):[];
-  return {entryId:e.entryId,language:e.language,word:e.displayWord,wordLevel:e.difficulty,categoryIds:e.categoryIds,technicalCheck:'checked',semanticReview:correctedFields.length?'partially-reviewed':'not-yet-complete',correctedFields,flags};
+  const correctedFields=c?Object.keys(c).filter(k=>['hint','vagueHint','difficulty','categoryIds','replacementDisplayWord','acceptedAnswers','partOfSpeech'].includes(k)):[];
+  const reviewed=decisions.reviewedEntrySignatures?.[e.entryId]===entrySignature(e);
+  return {entryId:e.entryId,language:e.language,word:e.displayWord,wordLevel:e.difficulty,categoryIds:e.categoryIds,technicalCheck:'checked',semanticReview:reviewed?'reviewed':correctedFields.length?'partially-reviewed':'not-yet-complete',correctedFields,flags};
  });
- const summary={scope:'All published entries; technical inventory plus explicit editorial corrections, not a certificate of complete semantic review.',entries:bank.entries.length,vocabularyEntries:vocabularyEntries.length,languages:languages.length,clueLookups,missingClueLookups,correctionTargets:corrections.length,fullySemanticallyReviewed:0,flaggedEntries:ledger.filter(e=>e.flags.length).length,flags:{},perLanguage:{}};
+ const summary={scope:'All published entries; technical inventory plus explicit editorial corrections, not a certificate of complete semantic review.',entries:bank.entries.length,vocabularyEntries:vocabularyEntries.length,languages:languages.length,clueLookups,missingClueLookups,correctionTargets:corrections.length,fullySemanticallyReviewed:ledger.filter(e=>e.semanticReview==='reviewed').length,flaggedEntries:ledger.filter(e=>e.flags.length).length,flags:{},perLanguage:{}};
  for(const row of ledger)for(const flag of row.flags)summary.flags[flag]=(summary.flags[flag]||0)+1;
  for(const language of languages){const rows=ledger.filter(e=>e.language===language);summary.perLanguage[language]={entries:rows.length,easy:rows.filter(e=>e.wordLevel==='easy').length,hard:rows.filter(e=>e.wordLevel==='hard').length,corrected:rows.filter(e=>e.correctedFields.length).length,flagged:rows.filter(e=>e.flags.length).length};}
  const levelConflicts=[...answers.values()].filter(es=>new Set(es.map(e=>e.difficulty)).size>1).map(es=>({language:es[0].language,answer:es[0].acceptedAnswers[0],entries:es.map(e=>({id:e.entryId,concept:e.conceptId,level:e.difficulty,learningGoals:e.learningGoals||[]})),status:'inspect-meaning-and-exercise-before-changing'}));
  summary.answerLevelConflictGroups=levelConflicts.length;
+ for(const group of levelConflicts){const ids=group.entries.map(e=>e.id).sort();const decision=decisions.levelExceptions?.find(d=>d.language===group.language&&JSON.stringify([...d.entryIds].sort())===JSON.stringify(ids)&&ids.every(id=>d.entrySignatures?.[id]===entrySignature(entries.get(id))));if(decision){group.status='reviewed-distinct-meaning-or-exercise';group.reason=decision.reason;}}
+ summary.reviewedLevelExceptions=levelConflicts.filter(g=>g.status==='reviewed-distinct-meaning-or-exercise').length;
+ summary.unresolvedLevelConflicts=levelConflicts.length-summary.reviewedLevelExceptions;
  return {summary,ledger,levelConflicts};
 }
 if(require.main===module){
  const root=path.resolve(__dirname,'..');
  const bank=JSON.parse(fs.readFileSync(process.argv[2]||path.join(root,'src/content/published.json'),'utf8'));
  const corrections=require('./review-existing-content.cjs').readCorrections(root);
- const result=auditBank(bank,corrections);
+ const decisionsPath=path.join(root,'content/source/existing-review-decisions.json');
+ const decisions=fs.existsSync(decisionsPath)?JSON.parse(fs.readFileSync(decisionsPath,'utf8')):{};
+ const result=auditBank(bank,corrections,decisions);
  const output=process.argv[3]||path.join(root,'docs/EXISTING-CONTENT-AUDIT.json');
  fs.writeFileSync(output,JSON.stringify(result,null,2)+'\n');
  console.log(JSON.stringify(result.summary,null,2));
 }
-module.exports={auditBank};
+module.exports={auditBank,entrySignature};
