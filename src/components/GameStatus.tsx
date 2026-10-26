@@ -90,7 +90,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
   };
 
   const newWordLabels: Record<string, string> = {
-    sv: "Nytt ord", en: "New word", sr: "Нова реч",
+    sv: "Nästa", en: "New word", sr: "Нова реч",
     fr: "Nouveau mot", de: "Neues Wort", es: "Nueva palabra",
     zh: "新词", ja: "新しい単語", ko: "새 단어",
   };
