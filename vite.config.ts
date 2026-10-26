@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => ({
       workbox: {
         cleanupOutdatedCaches: true,
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // The editor dev panel is allowlist-gated and never used by players;
+        // keep its large chunk out of the offline precache manifest.
+        globIgnores: ["**/DevPanel-*.js"],
         globPatterns: ["**/*.{js,css,html,ico,png,svg,mp3,woff,woff2}"],
         navigateFallbackDenylist: [/^\/~oauth/],
         runtimeCaching: [
