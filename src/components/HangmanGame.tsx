@@ -1070,6 +1070,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
           )}
 
           <DifficultySettings 
+            hasEasyWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "easy", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
+            hasHardWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "hard", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
             difficulty={difficulty} 
             maxWrongGuesses={maxWrongGuesses} 
             onDifficultyChange={handleDifficultyChange} 
