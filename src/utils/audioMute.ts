@@ -12,6 +12,7 @@ export const isAudioMuted = () => muted;
 
 export const setAudioMuted = (value: boolean) => {
   muted = value;
+  if (typeof window !== "undefined") window.dispatchEvent(new Event("blomkampen:audio-muted"));
   try {
     localStorage.setItem(STORAGE_KEY, value ? "1" : "0");
   } catch {
