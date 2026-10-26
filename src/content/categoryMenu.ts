@@ -24,9 +24,12 @@ const rows = {
  music: ['Musik','Music','Музика','Musik','Música','音乐','音楽','음악','Musique'],
  soon: ['Inga övningar ännu','No exercises yet','Још нема вежби','Noch keine Übungen','Aún no hay ejercicios','暂无练习','練習はまだありません','아직 연습이 없어요','Pas encore d’exercices'],
  start: ['Starta Babblarna','Start Babblarna','Покрени Бабларна','Babblarna starten','Iniciar Babblarna','开始 Babblarna','Babblarna を始める','Babblarna 시작','Démarrer Babblarna'],
- multiple: ['Välj flera','Select multiple','Изабери више','Mehrere auswählen','Elegir varios','多选','複数選択','여러 개 선택','Choisir plusieurs'],
- selected: ['Valt','Selected','Изабрано','Ausgewählt','Selección','已选','選択中','선택','Sélection'],
- apply: ['Välj','Choose','Изабери','Auswählen','Elegir','选择','決定','선택하기','Choisir'],
+ multiple: ['Välj en eller flera kategorier','Choose one or more categories','Изабери једну или више категорија','Wähle eine oder mehrere Kategorien','Elige una o varias categorías','选择一个或多个类别','カテゴリーを1つ以上選ぼう','하나 이상의 카테고리를 선택해요','Choisis une ou plusieurs catégories'],
+ selected: ['Du tränar på','You will practise','Вежбаш','Du übst','Vas a practicar','练习内容','練習する内容','연습할 내용','Tu vas travailler'],
+ apply: ['Träna på valda kategorier','Practise selected categories','Вежбај изабране категорије','Ausgewählte Kategorien üben','Practicar las categorías elegidas','练习所选类别','選んだカテゴリーで練習','선택한 카테고리 연습하기','Travailler les catégories choisies'],
+ trainingNotice: ['Du tränar på ord från alla kategorier du väljer.','You practise words from every category you select.','Вежбаш речи из свих категорија које изабереш.','Du übst Wörter aus allen gewählten Kategorien.','Practicas palabras de todas las categorías que elijas.','你将练习所有所选类别中的词语。','選んだすべてのカテゴリーの言葉を練習します。','선택한 모든 카테고리의 단어를 연습해요.','Tu travailles les mots de toutes les catégories choisies.'],
+ train: ['Träna på','Practise','Вежбај','Üben:','Practicar','练习','練習：','연습하기:','Travailler'],
+ remove: ['Ta bort','Remove','Уклони','Entfernen','Quitar','移除','削除','제거','Retirer'],
  close: ['Stäng','Close','Затвори','Schließen','Cerrar','关闭','閉じる','닫기','Fermer'],
 };
 export const categoryMenuText = (language: ContentLanguage) => Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[languages.indexOf(language)]])) as Record<keyof typeof rows,string>;
