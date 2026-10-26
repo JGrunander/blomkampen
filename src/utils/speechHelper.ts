@@ -42,14 +42,14 @@ function scoreVoice(voice: SpeechSynthesisVoice, langTags: string[]): number {
   // Prefer high-quality voices
   if (QUALITY_KEYWORDS.some((kw) => voiceName.includes(kw))) score += 5;
 
-  // Prefer female voices for children's app (often clearer)
-  if (voiceName.includes("female") || voiceName.includes("woman")) score += 2;
+  // Voice gender is not a reliable measure of pronunciation quality.
 
   return score;
 }
 
 let speechRequestId = 0;
-let finishActiveSpeech: (() => void) | undefined;
+export type SpeechResult = "spoken" | "cancelled" | "unavailable" | "error";
+let finishActiveSpeech: ((result: SpeechResult) => void) | undefined;
 
 const MISSING_VOICE: Record<GameLanguage, string> = {
   sv: "Röst för språket saknas på enheten. Prova en annan webbläsare eller installera språkets talsyntesröst.",
@@ -65,7 +65,7 @@ const MISSING_VOICE: Record<GameLanguage, string> = {
 
 export function cancelSpeech(): void {
   speechRequestId++;
-  finishActiveSpeech?.();
+  finishActiveSpeech?.("cancelled");
   if (typeof window !== "undefined" && "speechSynthesis" in window) {
     window.speechSynthesis.cancel();
   }
@@ -89,7 +89,7 @@ function loadVoices(language: GameLanguage, text: string): Promise<void> {
   });
 }
 
-export function getBestVoice(language: GameLanguage, text = ""): SpeechSynthesisVoice | null {
+export function getBestVoice(language: GameLanguage, text = "", excluded: SpeechSynthesisVoice[] = []): SpeechSynthesisVoice | null {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
   const voices = window.speechSynthesis.getVoices();
   if (voices.length === 0) return null;
@@ -102,6 +102,8 @@ export function getBestVoice(language: GameLanguage, text = ""): SpeechSynthesis
   let bestScore = -1;
 
   for (const voice of voices) {
+    if (excluded.includes(voice)) continue;
+    if (typeof navigator !== "undefined" && navigator.onLine === false && !voice.localService) continue;
     const tag = voice.lang.replace(/_/g, "-").toLowerCase();
     // Never explicitly select a Serbian voice for the opposite writing system.
     if (language === "sr" && ((cyrillic && tag.includes("-latn")) || (!cyrillic && tag.includes("-cyrl")))) continue;
@@ -127,53 +129,74 @@ export async function speakText(
   text: string,
   language: GameLanguage,
   options?: { rate?: number; pitch?: number; volume?: number }
-): Promise<void> {
-  if (typeof window === "undefined" || !("speechSynthesis" in window) || !text.trim()) return;
+): Promise<SpeechResult> {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return "unavailable";
+  text = text.normalize("NFC").trim();
+  if (!text) return "cancelled";
 
   cancelSpeech();
   const requestId = speechRequestId;
 
-  if (isAudioMuted()) return;
+  if (isAudioMuted()) return "cancelled";
 
   // Ensure voices are loaded
   await loadVoices(language, text);
-  if (requestId !== speechRequestId || isAudioMuted()) return;
+  if (requestId !== speechRequestId || isAudioMuted()) return "cancelled";
 
   const voice = getBestVoice(language, text);
   if (!voice) {
     toast.info(MISSING_VOICE[language], { id: "speech-voice-unavailable" });
-    return;
+    return "unavailable";
   }
 
-  return new Promise<void>((resolve) => {
-    const finish = () => {
+  return new Promise<SpeechResult>((resolve) => {
+    const finish = (result: SpeechResult) => {
       if (finishActiveSpeech === finish) finishActiveSpeech = undefined;
-      resolve();
+      resolve(result);
     };
     finishActiveSpeech = finish;
+    const startVoice = (selectedVoice: SpeechSynthesisVoice, retried = false) => {
     const utterance = new SpeechSynthesisUtterance(text);
-
-    utterance.voice = voice;
-    utterance.lang = voice.lang;
+    let started = false;
+    utterance.onstart = () => { started = true; };
+    utterance.voice = selectedVoice;
+    utterance.lang = selectedVoice.lang;
     utterance.rate = options?.rate ?? 0.85;
     utterance.pitch = options?.pitch ?? 1;
     utterance.volume = options?.volume ?? 1;
 
-    utterance.onend = finish;
-    utterance.onerror = finish;
+    utterance.onend = () => finish("spoken");
+    utterance.onerror = (event) => {
+      if (requestId !== speechRequestId || isAudioMuted()) { finish("cancelled"); return; }
+      // Retry once with another matching voice only if no speech has begun.
+      if (!started && !retried && ["network", "voice-unavailable", "synthesis-unavailable", "synthesis-failed"].includes(event.error)) {
+        const fallback = getBestVoice(language, text, [selectedVoice]);
+        if (fallback) { startVoice(fallback, true); return; }
+      }
+      finish(event.error === "canceled" || event.error === "interrupted" ? "cancelled" : "error");
+    };
 
     // Small buffer for voice loading stability
     setTimeout(() => {
       if (requestId !== speechRequestId || isAudioMuted()) {
-        finish();
+        finish("cancelled");
         return;
       }
       try {
         window.speechSynthesis.speak(utterance);
       } catch {
-        finish();
+        finish("error");
       }
     }, 50);
+    };
+    startVoice(voice);
   });
 }
 
+
+// Stop active and pending speech immediately when the shared sound switch changes.
+if (typeof window !== "undefined") {
+  window.addEventListener("blomkampen:audio-muted", () => {
+    if (isAudioMuted()) cancelSpeech();
+  });
+}
