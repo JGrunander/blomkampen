@@ -1,6 +1,6 @@
 # Blomkampen – Svenska
 
-663 publicerade poster. Källa: src/content/catalog.json.
+736 publicerade poster. Källa: src/content/catalog.json.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -301,7 +301,7 @@
 | PASSARE | 🏫 Skola | hard | Ritverktyg med två ben som används för att rita cirklar. | Du kan använda det på geometrin. |
 | GRADSKIVA | 🏫 Skola | hard | Redskap med grader som används för att mäta vinklar. | Du kan använda det på geometrin. |
 | MINIRÄKNARE | 🏫 Skola | hard | Maskin som räknar åt oss | Knappar med siffror |
-| MAMMA | 👨‍👩‍👧‍👦 Familj | easy | Kvinna som födde oss | Alltid där för dig |
+| MAMMA | 👨‍👩‍👧‍👦 Familj | easy | En kvinnlig förälder till ett barn. | Alltid där för dig |
 | PAPPA | 👨‍👩‍👧‍👦 Familj | easy | Man som är vår förälder | Stark och trygg |
 | MORMOR | 👨‍👩‍👧‍👦 Familj | easy | Mammas mamma | Bakar goda kakor |
 | MORFAR | 👨‍👩‍👧‍👦 Familj | easy | Mammas pappa | Berättar historier |
@@ -317,7 +317,7 @@
 | BRORSDOTTER | 👨‍👩‍👧‍👦 Familj | hard | Brors dotter | Liten tjej i familjen |
 | GAMMELMORMOR | 👨‍👩‍👧‍👦 Familj | hard | Mormors mamma | Äldst i familjen |
 | GAMMELMORFAR | 👨‍👩‍👧‍👦 Familj | hard | Morfars pappa | Mycket gammal och vis |
-| TVILLINGAR | 👨‍👩‍👧‍👦 Familj | hard | Syskon födda samma dag | Ser likadana ut |
+| TVILLINGAR | 👨‍👩‍👧‍👦 Familj | hard | Två syskon som fötts efter samma graviditet. | Ser likadana ut |
 | STYVSON | 👨‍👩‍👧‍👦 Familj | hard | Makas son från tidigare | Ny i familjen |
 | STYVPAPPA | 👨‍👩‍👧‍👦 Familj | hard | Mammas nya man | Ny förälder |
 | FÖDELSEDAG | 🎉 Högtider | easy | Dag när vi firar våra år | Din speciella dag |
@@ -370,26 +370,26 @@
 | GRÄVA | 🏃 Handlingar | hard | Göra hål i marken med spade | Ner i jorden |
 | FLYGA | 🏃 Handlingar | hard | Röra sig genom luften | Som en fågel |
 | VISSLA | 🏃 Handlingar | hard | Göra ljud genom att blåsa luft mellan läpparna | En melodi utan ord |
-| SPRANG | ⏰ Tempus | easy | Dåtid av springa – jag ___ igår | Redan gjort, snabbt |
-| ÄTER | ⏰ Tempus | easy | Nutid av äta – jag ___ nu | Händer just nu, mat |
-| SOVER | ⏰ Tempus | easy | Nutid av sova – hon ___ nu | Pågår, ögonen stängda |
-| HOPPADE | ⏰ Tempus | easy | Dåtid av hoppa – han ___ igår | Redan gjort, uppåt |
-| LEKER | ⏰ Tempus | easy | Nutid av leka – de ___ ute nu | Händer nu, roligt |
-| SJÖNG | ⏰ Tempus | easy | Dåtid av sjunga – hon ___ en sång igår | Redan gjort, melodi |
-| LÄSTE | ⏰ Tempus | easy | Dåtid av läsa – jag ___ boken igår | Redan gjort, text |
-| DRICKER | ⏰ Tempus | easy | Nutid av dricka – han ___ vatten nu | Pågår, törstig |
-| RITADE | ⏰ Tempus | easy | Dåtid av rita – vi ___ en bild igår | Redan gjort, konst |
-| SIMMAR | ⏰ Tempus | easy | Nutid av simma – hon ___ i poolen nu | Pågår, i vattnet |
-| SKREV | ⏰ Tempus | hard | Dåtid av skriva – jag ___ ett brev igår | Förr, med penna |
-| SPRINGER | ⏰ Tempus | hard | Nutid av springa – hon ___ snabbt nu | Just nu, fart |
-| KASTADE | ⏰ Tempus | hard | Dåtid av kasta – han ___ bollen igår | Redan gjort, iväg |
-| BYGGDE | ⏰ Tempus | hard | Dåtid av bygga – vi ___ ett torn igår | Förr, skapade |
-| TÄNKTE | ⏰ Tempus | hard | Dåtid av tänka – jag ___ på det igår | Förr, i huvudet |
-| KLÄTTRAR | ⏰ Tempus | hard | Nutid av klättra – han ___ i trädet nu | Pågår, uppåt |
-| DANSADE | ⏰ Tempus | hard | Dåtid av dansa – de ___ hela kvällen | Förr, musik och rörelse |
-| DRÖMDE | ⏰ Tempus | hard | Dåtid av drömma – jag ___ i natt | Förr, under sömn |
-| MÅLADE | ⏰ Tempus | hard | Dåtid av måla – hon ___ en tavla förra veckan | Förr, färg och pensel |
-| FLYGER | ⏰ Tempus | hard | Nutid av flyga – fågeln ___ högt nu | Pågår, i luften |
+| SPRANG | ⏰ Tempus | easy | Språk och form: svenska — preteritum. Betydelse: röra sig snabbt till fots. | Tänk på hur verbet böjs i det här språket. |
+| ÄTER | ⏰ Tempus | easy | Språk och form: svenska — presens. Betydelse: ta in mat. | Tänk på hur verbet böjs i det här språket. |
+| SOVER | ⏰ Tempus | easy | Språk och form: svenska — presens. Betydelse: vila med slutna ögon under natten. | Tänk på hur verbet böjs i det här språket. |
+| HOPPADE | ⏰ Tempus | easy | Språk och form: svenska — preteritum. Betydelse: ta sig upp från marken i ett språng. | Tänk på hur verbet böjs i det här språket. |
+| LEKER | ⏰ Tempus | easy | Språk och form: svenska — presens. Betydelse: ägna sig åt en lek. | Tänk på hur verbet böjs i det här språket. |
+| SJÖNG | ⏰ Tempus | easy | Språk och form: svenska — preteritum. Betydelse: göra musik med rösten. | Tänk på hur verbet böjs i det här språket. |
+| LÄSTE | ⏰ Tempus | easy | Språk och form: svenska — preteritum. Betydelse: ta till sig skriven text. | Tänk på hur verbet böjs i det här språket. |
+| DRICKER | ⏰ Tempus | easy | Språk och form: svenska — presens. Betydelse: ta in vätska genom munnen. | Tänk på hur verbet böjs i det här språket. |
+| RITADE | ⏰ Tempus | easy | Språk och form: svenska — preteritum. Betydelse: göra en bild med linjer. | Tänk på hur verbet böjs i det här språket. |
+| SIMMAR | ⏰ Tempus | easy | Språk och form: svenska — presens. Betydelse: förflytta sig i vatten med kroppen. | Tänk på hur verbet böjs i det här språket. |
+| SKREV | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: forma bokstäver eller text. | Tänk på hur verbet böjs i det här språket. |
+| SPRINGER | ⏰ Tempus | hard | Språk och form: svenska — presens. Betydelse: röra sig snabbt till fots. | Tänk på hur verbet böjs i det här språket. |
+| KASTADE | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: skicka iväg något genom luften med handen. | Tänk på hur verbet böjs i det här språket. |
+| BYGGDE | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: sätta ihop delar till något. | Tänk på hur verbet böjs i det här språket. |
+| TÄNKTE | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: använda tankarna för att fundera. | Tänk på hur verbet böjs i det här språket. |
+| KLÄTTRAR | ⏰ Tempus | hard | Språk och form: svenska — presens. Betydelse: ta sig upp med händer och fötter. | Tänk på hur verbet böjs i det här språket. |
+| DANSADE | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: röra kroppen till musik. | Tänk på hur verbet böjs i det här språket. |
+| DRÖMDE | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: uppleva bilder och händelser i sömnen. | Tänk på hur verbet böjs i det här språket. |
+| MÅLADE | ⏰ Tempus | hard | Språk och form: svenska — preteritum. Betydelse: göra en bild med färg. | Tänk på hur verbet böjs i det här språket. |
+| FLYGER | ⏰ Tempus | hard | Språk och form: svenska — presens. Betydelse: röra sig genom luften med vingar. | Tänk på hur verbet böjs i det här språket. |
 | BABBA | 📺 Babblarna | easy | Brun figur i Babblarna som gillar att läsa sagor och prata | Brun och pratsam |
 | BIBBI | 📺 Babblarna | easy | Gul figur i Babblarna som gillar klurigheter och uppfinningar | Gul och fundersam |
 | BOBBO | 📺 Babblarna | easy | Röd figur i Babblarna som gillar att röra sig och dansa | Röd och sprallig |
@@ -448,7 +448,7 @@
 | HANS | ❄️ Frost | easy | Prinsen som inte var så snäll | Lurade alla |
 | ARENDAL | ❄️ Frost | easy | Kungariket där Elsa och Anna bor | Ett land vid fjorden |
 | SNÖGUBBE | ❄️ Frost | easy | Olaf är en sådan | Gjord av snö |
-| TROLLKARLAR | ❄️ Frost | easy | Magiska stenvarelser som hjälpte Kristoff | Ser ut som stenar |
+| TROLL | ❄️ Frost | easy | Magiska stenvarelser som tog hand om Kristoff. | Ser ut som stenar |
 | MARSHMALLOW | ❄️ Frost | easy | Elsas stora ismonster som vaktar slottet | Jättestor och kall |
 | LAMM | 🧒 Barnvisor | easy | Bä bä vita... | Ulligt och vitt |
 | ULL | 🧒 Barnvisor | easy | Det som lammet ger i sången | Mjukt och varmt |
@@ -462,7 +462,7 @@
 | TOMTEN | 🧒 Barnvisor | easy | Nu tändas tusen juleljus – vem kommer? | Kommer på julen |
 | BJÖRNEN | 🧒 Barnvisor | easy | ... sover, ... sover i sitt lugna bo | Sover hela vintern |
 | SOCKERBAGARE | 🧒 Barnvisor | easy | En... här bor jag | Bakar söta saker |
-| MÅNE | 🧒 Barnvisor | easy | Mors lilla Olle mötte den | Lyser på natten |
+| MÅNE | 🧒 Barnvisor | easy | Ljus himlakropp på natthimlen som ofta nämns i vaggvisor. | Lyser på natten |
 | BRODER | 🧒 Barnvisor | easy | ... Jakob, sover du? | Ring i klockan! |
 | PIPPI | 🧒 Barnvisor | easy | Här kommer... Långstrump | Starkast i världen |
 | FOTBOLL | 🏅 Sport | easy | Världens mest populära bollsport | Sparka och mål |
@@ -471,8 +471,8 @@
 | TENNIS | 🏅 Sport | easy | Sport med racket och boll över nät | Fram och tillbaka |
 | SIMNING | 🏅 Sport | easy | Tävla i vatten | Blöt och snabb |
 | GYMNASTIK | 🏅 Sport | easy | Volter och hopp på matta | Böjlig och stark |
-| SKIDOR | 🏅 Sport | easy | Glida nedför snöiga backar | Vintersport i backen |
-| SKRIDSKOR | 🏅 Sport | easy | Glida på is med blad under fötterna | Elegant på isen |
+| SKIDÅKNING | 🏅 Sport | easy | Att glida över snö med två långa brädor under fötterna. | Vintersport i backen |
+| SKRIDSKOÅKNING | 🏅 Sport | easy | Att glida på is med smala metallblad under fötterna. | Elegant på isen |
 | LÖPNING | 🏅 Sport | easy | Springa snabbt på banan | En fot framför den andra |
 | KARATE | 🏅 Sport | easy | Kampsport med sparkar och slag | Bälten i olika färger |
 | HANDBOLL | 🏅 Sport | easy | Kasta bollen i mål med handen | Snabbt lagspel |
@@ -491,7 +491,7 @@
 | SURFING | 🏅 Sport | hard | Stå på bräda och rida på vågor | Havet bär dig |
 | TRIATLON | 🏅 Sport | hard | Simma, cykla och springa i en tävling | Tre i ett |
 | CURLING | 🏅 Sport | hard | Skjuta stenar på is mot mål | Sopas framför stenen |
-| VATTENPO | 🏅 Sport | hard | Bollspel i vatten med mål | Simma och kasta |
+| VATTENPOLO | 🏅 Sport | hard | Bollspel i vatten med mål | Simma och kasta |
 | RODD | 🏅 Sport | hard | Paddla i en smal båt på vatten | Dra i årorna |
 | SKYTTE | 🏅 Sport | hard | Skjuta mot en måltavla | Träffa mitten |
 | LANDHOCKEY | 🏅 Sport | hard | Hockey på gräs med klubba och boll | Ute på fältet |
@@ -620,35 +620,35 @@
 | HAMBURGARE | ✏️ Särskrivningar | hard | Snabbmat med bröd och kött | Favoritmat för många |
 | DISKMASKIN | ✏️ Särskrivningar | hard | Maskin som diskar tallrikar | Sköter disken åt dig |
 | JULKALENDER | ✏️ Särskrivningar | hard | Kalender man öppnar i december | Lucka varje dag |
-| A | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| B | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| C | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| D | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| E | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| F | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| G | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| H | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| I | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| J | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| K | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| L | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| M | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| N | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| O | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| P | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| Q | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| R | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| S | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| T | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| U | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| V | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| W | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| X | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| Y | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| Z | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| Å | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| Ä | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
-| Ö | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| A | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| B | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| C | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| D | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| E | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| F | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| G | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| H | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| I | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| J | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| K | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| L | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| M | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| N | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| O | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| P | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| Q | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| R | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| S | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| T | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| U | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| V | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| W | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| X | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| Y | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| Z | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| Å | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| Ä | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
+| Ö | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Jämför handen med det svenska handalfabetet. |
 | KATTER | Antal och plural | easy | Skriv pluralformen. En katt, flera ___. |  |
 | HUNDEN | Artiklar och bestämdhet | easy | Skriv substantivet i bestämd form singular. En hund. Den där ___. |  |
 | SPRINGER | Verbformer | easy | Böj verbet i presens så att det passar meningen. Grundformen står inom parentes. Varje dag ___ jag till skolan. (springa) |  |
@@ -667,3 +667,76 @@
 | ANTAL | 🏫 Skola | hard | Hur många det finns av något, till exempel elever i en klass. | Tänk på arbetet med tal. |
 | SKRIFTLIGT PROV | 🏫 Skola | hard | En kunskapskontroll där man skriver sina svar. | Du får visa vad du har lärt dig. |
 | KORTPROV | 🏫 Skola | hard | Ett kort test med några frågor om något man har lärt sig. | Du får visa vad du har lärt dig. |
+| HAMBURGARE | 🍎 Mat | hard | Rund brödbulle med stekt färsbiff och andra tillbehör. | Tänk på det som beskrivs i ledtråden. |
+| AMERIKANSKT BLÅBÄR | 🍎 Mat | hard | Odlat blått bär med nordamerikanskt ursprung och oftast ljust fruktkött. | Tänk på det som beskrivs i ledtråden. |
+| SOLSKEN | 🌿 Natur | hard | Ljus som kommer direkt från solen. | Tänk på det som beskrivs i ledtråden. |
+| SOLROS | 🌿 Natur | hard | Hög växt med stor gul blomma och ätliga frön. | Tänk på det som beskrivs i ledtråden. |
+| JORDBÄVNING | 🌿 Natur | hard | När marken plötsligt skakar kraftigt. | Tänk på det som beskrivs i ledtråden. |
+| ÅSKVÄDER | 🌿 Natur | hard | Oväder med blixtar och mullrande ljud. | Tänk på det som beskrivs i ledtråden. |
+| LEKPLATS | 🎯 Saker | hard | Plats utomhus med exempelvis gungor och rutschkana. | Tänk på det som beskrivs i ledtråden. |
+| BADKAR | 🎯 Saker | hard | Stort kärl som man fyller med vatten och sätter sig i för att bada. | Tänk på det som beskrivs i ledtråden. |
+| BARNVAGN | 🎯 Saker | hard | Litet fordon där ett barn ligger eller sitter och en vuxen skjuter på. | Tänk på det som beskrivs i ledtråden. |
+| TANDBORSTE | 🎯 Saker | hard | Redskap med små strån som rengör munnen där man tuggar. | Tänk på det som beskrivs i ledtråden. |
+| GLASÖGON | 🎯 Saker | hard | Två linser i en båge framför ögonen som hjälper oss att se. | Tänk på det som beskrivs i ledtråden. |
+| DISKMASKIN | 🎯 Saker | hard | Apparat som automatiskt rengör tallrikar, koppar och bestick. | Tänk på det som beskrivs i ledtråden. |
+| SOLKRÄM | 🎯 Saker | hard | Medel på huden som skyddar mot skadlig ultraviolett strålning. | Tänk på det som beskrivs i ledtråden. |
+| BOKHYLLA | 🎯 Saker | hard | Möbel med vågräta plan för att förvara läsning. | Tänk på det som beskrivs i ledtråden. |
+| FYR | 🎯 Saker | hard | Hög byggnad med starkt ljus som vägleder båtar. | Tänk på det som beskrivs i ledtråden. |
+| FINGERAVTRYCK | 🎯 Saker | hard | Personligt mönster av små linjer på huden längst ut på handen. | Tänk på det som beskrivs i ledtråden. |
+| SJUKHUS | 🎯 Saker | hard | Plats där sjuka och skadade får medicinsk vård. | Tänk på det som beskrivs i ledtråden. |
+| MARDRÖM | 😊 Känslor | hard | Skrämmande upplevelse när man sover. | Tänk på det som beskrivs i ledtråden. |
+| BASEBOLL | 🏅 Sport | hard | Lagsport där man slår en boll med slagträ och springer mellan fyra baser. | Tänk på det som beskrivs i ledtråden. |
+| VOLLEYBOLL | 🏅 Sport | hard | Lagsport där man slår bollen med händer och armar över ett högt nät. | Tänk på det som beskrivs i ledtråden. |
+| BÅGSKYTTE | 🏅 Sport | hard | Sport där en spänd sträng skjuter iväg en pil mot en tavla. | Tänk på det som beskrivs i ledtråden. |
+| LACROSSE | 🏅 Sport | hard | Lagsport med boll och klubbor som har ett litet nät längst ut. | Tänk på det som beskrivs i ledtråden. |
+| KAJAKPADDLING | 🏅 Sport | hard | Att driva en smal båt med en paddel som har blad i båda ändarna. | Tänk på det som beskrivs i ledtråden. |
+| MORMOR ELLER FARMOR | 👨‍👩‍👧‍👦 Familj | hard | Din mammas eller pappas mamma. | Tänk på det som beskrivs i ledtråden. |
+| MORFAR ELLER FARFAR | 👨‍👩‍👧‍👦 Familj | hard | Din mammas eller pappas pappa. | Tänk på det som beskrivs i ledtråden. |
+| MORBROR ELLER FARBROR | 👨‍👩‍👧‍👦 Familj | hard | Din mammas eller pappas bror. | Tänk på det som beskrivs i ledtråden. |
+| MOSTER ELLER FASTER | 👨‍👩‍👧‍👦 Familj | hard | Din mammas eller pappas syster. | Tänk på det som beskrivs i ledtråden. |
+| BRORSON ELLER SYSTERSON | 👨‍👩‍👧‍👦 Familj | hard | Din brors eller systers son. | Tänk på det som beskrivs i ledtråden. |
+| BRORSDOTTER ELLER SYSTERDOTTER | 👨‍👩‍👧‍👦 Familj | hard | Din brors eller systers dotter. | Tänk på det som beskrivs i ledtråden. |
+| EN FAR- ELLER MORFÖRÄLDERS MOR | 👨‍👩‍👧‍👦 Familj | hard | En av dina fyra mor- eller farföräldrars mamma. | Tänk på det som beskrivs i ledtråden. |
+| EN FAR- ELLER MORFÖRÄLDERS FAR | 👨‍👩‍👧‍👦 Familj | hard | En av dina fyra mor- eller farföräldrars pappa. | Tänk på det som beskrivs i ledtråden. |
+| FESTMÅLTID | 🎉 Högtider | hard | En stor och speciell måltid med många rätter. | Tänk på det som beskrivs i ledtråden. |
+| SKINKA | 🎉 Högtider | hard | Bearbetat kött från grisens bakben. | Tänk på det som beskrivs i ledtråden. |
+| SLAVABORD | 🎉 Högtider | hard | Bord med mat vid en serbisk familjehögtid för familjens skyddshelgon. | Tänk på det som beskrivs i ledtråden. |
+| STEK | 🎉 Högtider | hard | Kött som tillagas i ett större stycke i ugn eller på spett. | Tänk på det som beskrivs i ledtråden. |
+| IVANJDAN | 🎉 Högtider | hard | Serbisk kyrkohögtid för Johannes döparens födelse, med sommartraditioner och blomsterkransar. | Tänk på det som beskrivs i ledtråden. |
+| BARNBOK | Ord och uttryck | hard | Läsning som skrivits särskilt för unga läsare. | Tänk på ordets betydelse i sammanhanget. |
+| SKOLVÄSKA | Ord och uttryck | hard | Behållare som elever tar med läroböcker och pennor i. | Tänk på ordets betydelse i sammanhanget. |
+| POTATISGRATÄNG | Ord och uttryck | hard | Skivad stärkelserik knöl som bakas i ugn med krämig sås. | Tänk på ordets betydelse i sammanhanget. |
+| FRUKTSALLAD | Ord och uttryck | hard | Rätt av olika söta växtdelar skurna i små bitar. | Tänk på ordets betydelse i sammanhanget. |
+| TOMATSOPPA | Ord och uttryck | hard | Varm flytande rätt gjord på de röda runda frukter som också används till ketchup. | Tänk på ordets betydelse i sammanhanget. |
+| KAFFEKOPP | Ord och uttryck | hard | Litet kärl med öra för en varm dryck av rostade bönor. | Tänk på ordets betydelse i sammanhanget. |
+| CHOKLADKAKA | Ord och uttryck | hard | Mjukt sött bakverk som smakar kakao. | Tänk på ordets betydelse i sammanhanget. |
+| SOLSKYDD | Ord och uttryck | hard | Åtgärder som skugga, kläder och kräm mot skadlig UV-strålning. | Tänk på ordets betydelse i sammanhanget. |
+| VATTENPISTOL | Ord och uttryck | hard | Leksak som sprutar en tunn stråle när man trycker på avtryckaren. | Tänk på ordets betydelse i sammanhanget. |
+| JULKALENDER | Ord och uttryck | hard | Föremål med små luckor där en öppnas varje dag före decemberhögtiden. | Tänk på ordets betydelse i sammanhanget. |
+| VARMKORV MED BRÖD | Ord och uttryck | hard | Varm avlång charkvara som serveras i ett delat avlångt bröd. | Tänk på ordets betydelse i sammanhanget. |
+| BUSSHÅLLPLATS | Ord och uttryck | hard | Markerad plats där stora kollektivtrafikfordon stannar för resenärer. | Tänk på ordets betydelse i sammanhanget. |
+| FULLMÅNE | Ord och uttryck | hard | Fas när jordens naturliga följeslagare syns som en helt rund ljus skiva. | Tänk på ordets betydelse i sammanhanget. |
+| POSTKONTOR | Ord och uttryck | hard | Ställe där man kan lämna brev och paket för att skicka dem. | Tänk på ordets betydelse i sammanhanget. |
+| SEKUNDÄRSKOLA | Ord och uttryck | hard | Utbildningsnivå för ungdomar efter den första skolutbildningen, med landsspecifika åldrar. | Tänk på ordets betydelse i sammanhanget. |
+| FASTIGHETER | Ord och uttryck | hard | Mark och byggnader som kan säljas, köpas eller hyras ut. | Tänk på ordets betydelse i sammanhanget. |
+| STATSMINISTER | Ord och uttryck | hard | Ledare för regeringen i många parlamentariska länder. | Tänk på ordets betydelse i sammanhanget. |
+| JORDNÖTSSMÖR | Ord och uttryck | hard | Bredbar pasta av rostade frön från en baljväxt som utvecklar frukten under marken. | Tänk på ordets betydelse i sammanhanget. |
+| SEXPACK | Ord och uttryck | hard | Förpackning med ett halvt dussin likadana varor. | Tänk på ordets betydelse i sammanhanget. |
+| ISKALL | Ord och uttryck | hard | Så låg temperatur att det påminner om fruset vatten. | Tänk på ordets betydelse i sammanhanget. |
+| RÖNTGENBILD | Ord och uttryck | hard | Bild av kroppens insida tagen med genomträngande elektromagnetisk strålning. | Tänk på ordets betydelse i sammanhanget. |
+| KONSTGJORD | Ord och uttryck | hard | Tillverkad av människor och inte naturligt uppkommen. | Tänk på ordets betydelse i sammanhanget. |
+| SVÄRMOR | Ord och uttryck | hard | Mamman till den person man är gift med. | Tänk på ordets betydelse i sammanhanget. |
+| VÄLKÄND | Ord och uttryck | hard | Något eller någon som många människor känner till. | Tänk på ordets betydelse i sammanhanget. |
+| SJÄLVKÄNSLA | Ord och uttryck | hard | Känslan av att själv vara värdefull och värd respekt. | Tänk på ordets betydelse i sammanhanget. |
+| ANDRAPLACERAD | Ord och uttryck | hard | Person eller lag som slutar på andra plats i en tävling. | Tänk på ordets betydelse i sammanhanget. |
+| LÅNGSIKTIG | Ord och uttryck | hard | Något som sträcker sig över en lång tidsperiod. | Tänk på ordets betydelse i sammanhanget. |
+| TANDKRÄM | Ord och uttryck | hard | Medel man lägger på en liten borste för att rengöra munnen. | Tänk på ordets betydelse i sammanhanget. |
+| ANTECKNINGSBOK | Ord och uttryck | hard | Sammanbundna tomma sidor där man kan skriva. | Tänk på ordets betydelse i sammanhanget. |
+| UNDER TIDEN | Ord och uttryck | hard | Under samma tidsrymd som något annat händer. | Tänk på ordets betydelse i sammanhanget. |
+| HUVUDKONTOR | Ord och uttryck | hard | Central plats varifrån en organisation leds. | Tänk på ordets betydelse i sammanhanget. |
+| HJÄRTESORG | Ord och uttryck | hard | Djup sorg efter förlorad eller obesvarad kärlek. | Tänk på ordets betydelse i sammanhanget. |
+| DESSUTOM | Ord och uttryck | hard | Ord som lägger till ännu en upplysning eller ett argument. | Tänk på ordets betydelse i sammanhanget. |
+| ÖVERALLT I | Ord och uttryck | hard | I varje del av en plats eller ett område. | Tänk på ordets betydelse i sammanhanget. |
+| TRÄDGÅRDSMÄSTARE | Ord och uttryck | hard | Yrke där man planterar och sköter blommor, buskar och träd. | Tänk på ordets betydelse i sammanhanget. |
+| TROLL | Ord och uttryck | hard | Sagoväsen ur nordiska berättelser som ofta bor i berg och skogar. | Tänk på ordets betydelse i sammanhanget. |
+| T-SHIRT | Ord och uttryck | hard | Tunt kortärmat plagg för överkroppen utan knäppning. | Tänk på kläder för överkroppen. |

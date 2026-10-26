@@ -24,9 +24,13 @@ function loader(layout){
 for(const layout of ['alphabetical','qwerty']){
  const load=loader(layout),Keyboard=load(path.join(root,'src/components/Keyboard.tsx')).default;
  const html=renderToStaticMarkup(React.createElement(Keyboard,{language:'fr',guessedLetters:new Set(),correctLetters:new Set(),onGuess:()=>{},disabled:false,letterSize:3,rowCount:4,onRowCountChange:()=>{},userSetRowCount:true}));
- const letters=Array.from(html.matchAll(/<button\b[^>]*>([^<])<\/button>/g),m=>m[1]);
+ const labels=Array.from(html.matchAll(/<button\b[^>]*aria-label="([^"]+)"/g),m=>m[1]);
+ const letters=labels.filter(label=>Array.from(label).length===1);
  const alphabet=Array.from(load(path.join(root,'src/utils/gameLanguageRules.ts')).alphabetFor('fr'));
- assert.equal(letters.length,alphabet.length);assert.deepEqual(new Set(letters),new Set(alphabet));
+ const alternatives=labels.filter(label=>label.includes(' · ')).flatMap(label=>Array.from(label.split(' · ')[1]));
+ const reachable=new Set([...letters,...alternatives]);
+ if(layout==='alphabetical')assert.equal(letters.length,alphabet.length);
+ assert.deepEqual(reachable,new Set(alphabet));
  if(layout==='qwerty')assert.equal(letters.slice(0,10).join(''),'AZERTYUIOP');
  assert.ok(html.includes('Clavier'));
  const Display=load(path.join(root,'src/components/WordDisplay.tsx')).default;
@@ -36,3 +40,4 @@ for(const layout of ['alphabetical','qwerty']){
  assert.ok(revealed.includes('>Œ<'));
 }
 console.log('Real French keyboard and word display server-rendered: complete alphabet, AZERTY order, visible apostrophe and hidden/revealed ligature passed.');
+

@@ -16,7 +16,7 @@ describe('language-specific exercises and support hints',()=>{
   const present={...cat,exerciseType:'present',exerciseKey:'sleep.present'};
   expect(sameExercise(past,present)).toBe(false);
   const slept=catalog.entries.find(e=>e.entryId==='legacy.en.0368')!;
-  expect(exerciseHint(catalog,slept,'sv')?.hint).toContain('She ___ well last night');
+  expect(exerciseHint(catalog,slept,'sv')?.hint).toContain('engelska — enkel dåtid');
   expect(equivalentEntry(catalog,slept,'sv')).toBeNull();
   expect(wordMatchesFilter({word:'SLEPT',hint:slept.hint,category:'Tenses',difficulty:'easy',partOfSpeech:'verb',exerciseType:'past'},{type:'wordclass',wordClass:'tempus'})).toBe(true);
  });
