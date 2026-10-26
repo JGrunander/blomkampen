@@ -8,21 +8,23 @@ Hela publicerade ögonblicksbilden har kontrollerats strukturellt: 6 446 poster,
 
 Ordets nivå bedöms separat från ledtrådens nivå. Tillgängliga ledtrådar betyder inte att de är språkligt eller pedagogiskt godkända. Ingen post märks som fullständigt semantiskt granskad enbart för att den passerar ett programtest.
 
-Det aktuella förslaget rättar **1 235 befintliga poster och 1 485 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **568 nivåändringar**, **207 kategorikompletteringar** och **17 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
+Det aktuella förslaget rättar **1 484 befintliga poster och 1 800 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **574 nivåändringar**, **207 kategorikompletteringar** och **17 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
 
 | Språk | Poster | Lätta / svåra före | Lätta / svåra efter | Poster med föreslagen ändring |
 |---|---:|---:|---:|---:|
-| sv | 742 | 404 / 338 | 435 / 307 | 178 |
-| en | 754 | 425 / 329 | 475 / 279 | 159 |
-| sr | 730 | 415 / 315 | 459 / 271 | 145 |
-| de | 692 | 365 / 327 | 417 / 275 | 120 |
-| es | 692 | 365 / 327 | 418 / 274 | 119 |
-| zh-Hans | 692 | 365 / 327 | 430 / 262 | 133 |
-| ja | 692 | 365 / 327 | 421 / 271 | 128 |
-| ko | 692 | 365 / 327 | 431 / 261 | 135 |
-| fr | 760 | 410 / 350 | 453 / 307 | 118 |
+| sv | 742 | 404 / 338 | 436 / 306 | 203 |
+| en | 754 | 425 / 329 | 475 / 279 | 187 |
+| sr | 730 | 415 / 315 | 460 / 270 | 175 |
+| de | 692 | 365 / 327 | 418 / 274 | 154 |
+| es | 692 | 365 / 327 | 419 / 273 | 153 |
+| zh-Hans | 692 | 365 / 327 | 430 / 262 | 165 |
+| ja | 692 | 365 / 327 | 422 / 270 | 161 |
+| ko | 692 | 365 / 327 | 431 / 261 | 167 |
+| fr | 760 | 410 / 350 | 454 / 306 | 119 |
 
 ## Senaste genomgången
+
+- Kroppen: 35 begrepp har granskats på alla nio språk (315 poster). Indirekta ledtrådar görs begreppsspecifika; serbisk singular/plural rättas, lever och njure får tydligare åtskilda beskrivningar och sex språk får lätt nivå för tumme. Engelska THUMB behåller svårt utifrån stavningen i bokstavsgissningen. Detta är en redaktionell spelbedömning, inte en officiell språknivå.
 
 - Hemma har fått 261 begreppsspecifika indirekta ledtrådar på nio språk. Svenska HALL ersätts med KORRIDOR där definitionen gäller en gång mellan rum, så att det skiljs från entrén.
 - Färger har gåtts igenom på alla nio språk. Bland annat får kinesiska 浅 en ledtråd om en blek färgton i stället för ett ljust rum. Serbiska ВИОЛЕТ, КОРАЛ och РЂАВА korrigeras till färgformerna ВИОЛЕТНА, КОРАЛНА och РЂАСТА; ordklassen för КОРАЛНА korrigeras till adjektiv.
@@ -48,10 +50,10 @@ Det aktuella förslaget rättar **1 235 befintliga poster och 1 485 innehållsf�
 
 ## Kontroller som har körts
 
-- Samtliga 1 235 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
+- Samtliga 1 484 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
 - Migreringen är idempotent och validerar alla mål innan någon fil sparas.
 - Antal poster, kategori-ID:n, begreppsidentiteter, läsningar och CJK-svarsenheter bevaras. Endast uttryckligen angivna svar/nivåer/kategorier ändras.
-- Schemat och publiceringsvalideringen passerar för den rättade publicerade ögonblicksbilden med befintliga inmatningslägen och medieregister.
+- Schemat och publiceringsvalideringen passerar för den rättade publicerade ögonblicksbilden med den publicerade ögonblicksbildens inmatningslägen och mediereferenser; ett paket-ID används som valideringsomslag.
 - **58 014 anrop till den verkliga exerciseHint-funktionen** har kontrollerats: inga saknade direkta ledtrådar, och inga saknade indirekta ledtrådar för uppgifter som ska ha dem.
 - Tester för upprepad körning, fristående grammatikövningar, översättningskopplingar och fullständigt svarsläckage i CJK-ledtrådar passerar.
 - Hela npm-/Vite-byggnaden och en faktisk driftsättning är inte verifierade. Den större redigerbara katalogens utkast har inte kunnat läsas; granskningen gäller publicerat innehåll.
@@ -60,11 +62,11 @@ Kör i komplett checkout: `npm run content:build`, `node scripts/check-editorial
 
 ## Kvarvarande granskningsbehov – ingen färdigstämpel
 
-- **2 403 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 403 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
+- **2 320 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 320 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
 - **24 svar** innehåller möjliga alternativ som ett enda långt svar, exempelvis MORMOR ELLER FARMOR. De behöver ersättas med språkligt och semantiskt konsekventa spelbara svar; de har inte ändrats godtyckligt.
 - **16 långa svar** behöver spelbarhetsbedömning.
 - De 108 ursprungliga grupperna med olika nivåer för likadant skrivna svar har gåtts igenom. Fem skillnader behålls med dokumenterade skäl: svenska VIND, engelska RUNNING och spanska MUÑECA, HELADO och VELA. Det är olika betydelser eller övningsmål, inte fem kvarvarande obeslutade grupper.
-- Hemma (29 begrepp) och Färger (27 begrepp) är genomlästa på alla nio språk: totalt **504 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
+- Hemma (29 begrepp), Färger (27 begrepp) och Kroppen (35 begrepp) är genomlästa på alla nio språk: totalt **819 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
 
 Inventeringsskriptet kan återskapa en granskningspost för varje publicerad post i `docs/EXISTING-CONTENT-AUDIT.json`. Sammanställningen för denna körning sparas i `docs/content-review/summary.json`. `technicalCheck` anger strukturell kontroll. `semanticReview` anger genomläst, partiellt granskat eller inte klart. En SHA-256-signatur över de relevanta innehållsfälten gör att en ändrad post automatiskt förlorar sin genomlästa status; nya poster får inte statusen från sin kategori. `correctedFields` visar exakt vilka fält som omfattas. Pågående status får inte användas som intyg om att allt är rätt.
 
@@ -84,3 +86,9 @@ Inventeringsskriptet kan återskapa en granskningspost för varje publicerad pos
 - [FN/UNCTAD](https://unctad.org/system/files/official-document/tdstat49_en.pdf) och [UNData](https://data.un.org/legacy/en/iso/cn.html): befolkningspåståendet och Kinas huvudstad.
 
 Ytterligare kontrollerade språkfall: [RAE muñeca](https://dle.rae.es/mu%C3%B1eca), [RAE helado](https://dle.rae.es/helado), [RAE vela](https://dle.rae.es/vela), [serbisk färgmorfologi](https://fedora.unibl.org/fedora/get/o%3A981/bdef%3AContent/get), [Matica srpska om färgbenämningar](https://www.maticasrpska.org.rs/stariSajt/casopisi/ZMSFL_65_1.pdf) och [serbiska adjektivformer](https://ssds.org.rs/publikacije_preuzimanje/Krugovi_Irene_Grickat_-_Rajna_Dragicevic.pdf). Källorna används som stöd för de specifika fallen; de intygar inte hela ordlistan.
+
+### Källor för genomgången av kroppen
+
+- British Council, [Body parts (A1–A2)](https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2/body-parts-1): stöd för att vardagliga kroppsord ingår i tidig språkinlärning. Spelets enskilda nivåval är egna bedömningar av betydelse och stavning.
+- NHS, [Draining blocked bile ducts](https://www.guysandstthomas.nhs.uk/health-information/draining-blocked-bile-ducts): leverns produktion av galla.
+- Wye Valley NHS, [Information about kidneys](https://www.wyevalley.nhs.uk/visitors-and-patients/county-hospital-acute/a-z-departments/renal/information-about-kidneys-and-kidney-disease.aspx): filtrering av blod och utsöndring via urin.
