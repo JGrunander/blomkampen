@@ -11,6 +11,18 @@ import { HintDifficulty } from "@/utils/hintTransformer";
 
 export type ToddlerInputMode = "drag" | "keyboard" | null;
 
+const noHardWordsText = {
+  sv: 'Byt eller utöka kategorierna för att kunna få svåra ord.',
+  en: 'Change or add categories to get hard words.',
+  sr: 'Промени или додај категорије да би добио тешке речи.',
+  de: 'Wechsle die Kategorien oder füge weitere hinzu, um schwierige Wörter zu erhalten.',
+  es: 'Cambia o añade categorías para obtener palabras difíciles.',
+  'zh-Hans': '更换或添加类别，即可获得较难的词语。',
+  ja: '難しい単語を出すには、カテゴリーを変えるか追加してください。',
+  ko: '어려운 낱말을 받으려면 카테고리를 바꾸거나 더 선택하세요.',
+  fr: 'Change de catégories ou ajoute-en pour obtenir des mots difficiles.',
+};
+
 interface DifficultySettingsProps {
   difficulty: Difficulty;
   hasEasyWords?: boolean;
@@ -184,6 +196,7 @@ const DifficultySettings = ({
                   🔥 {t.hardWords}
                 </Button>
               </div>
+              {!hasHardWords && <p className="text-xs text-muted-foreground" role="status">{noHardWordsText[language]}</p>}
             </div>}
 
           {/* Visa ledtråd - med grön färg */}
@@ -241,4 +254,5 @@ const DifficultySettings = ({
 };
 
 export default DifficultySettings;
+
 
