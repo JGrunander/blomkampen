@@ -3,7 +3,7 @@ import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Volume2 } from "lucide-react";
+import { ArrowRight, Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -89,11 +89,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     return gameText(language, "Ordet var: ", "The word was: ", "Реч је била: ");
   };
 
-  const getPlayAgainText = () => {
-    if (language === "sv") return "🎮 Spela igen!";
-    if (language === "en") return "🎮 Play again!";
-    return '🎮 '+gameText(language,'Spela igen!','Play again!','Играј поново!');
+  const newWordLabels: Record<string, string> = {
+    sv: "Nytt ord", en: "New word", sr: "Нова реч",
+    fr: "Nouveau mot", de: "Neues Wort", es: "Nueva palabra",
+    zh: "新词", ja: "新しい単語", ko: "새 단어",
   };
+  const actionButtonClass = "w-full h-14 min-h-14 gap-3 rounded-2xl border-2 px-4 py-2 text-lg font-bold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:ring-offset-2 [&_svg]:size-7";
+
 
   return (
     <AnimatePresence>
@@ -141,17 +143,17 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             <Button
               variant="outline"
               onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
-              className="w-full min-h-14 h-auto gap-3 rounded-2xl border-2 border-sky-600 bg-sky-100 px-4 py-3 text-lg font-bold text-sky-950 shadow-sm hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600 [&_svg]:size-7"
+              className={`${actionButtonClass} border-sky-500 bg-sky-100 hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600`}
             >
               <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={2.5} />
-              <span className="whitespace-normal">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
+              <span className="min-w-0">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
             </Button>
             <Button
               onClick={handleNewGame}
-              size="lg"
-              className="mt-4 text-lg px-8 py-6 rounded-2xl font-bold btn-bounce bg-primary hover:bg-primary/90 text-primary-foreground shadow-button"
+              className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
-              {getPlayAgainText()}
+              <span className="min-w-0">{newWordLabels[language] ?? newWordLabels.en}</span>
+              <ArrowRight aria-hidden="true" className="shrink-0" strokeWidth={2.5} />
             </Button>
           </motion.div>
         </motion.div>
