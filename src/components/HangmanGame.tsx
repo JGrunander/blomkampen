@@ -260,7 +260,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [toddlerMode, setToddlerMode] = useState(false);
   const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
-  const [signAlphabetDragMode, setSignAlphabetDragMode] = useState(true);
+  const [signAlphabetInputMode, setSignAlphabetInputMode] = useState<"drag" | "keyboard" | null>(null);
+  const signAlphabetDragMode = signAlphabetInputMode === "drag";
   const [signWithoutFailure, setSignWithoutFailure] = useState(false);
   const [babblarnaMistakes, setBabblarnaMistakes] = useState(false);
   const [showHint, setShowHint] = useState(true);
@@ -428,7 +429,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
-    if (gameOver || (toddlerMode && !isSignCategory && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
+    if (gameOver || (isSignAlphabet && signAlphabetInputMode === null) || (toddlerMode && !isSignCategory && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
     if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
@@ -438,7 +439,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, signAlphabetInputMode]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
@@ -641,7 +642,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     setActiveHintDifficulty(hintDifficulty);
     // Sign exercises use the normal game, with an explicit no-fail option.
     setBabblarnaMistakes(false);
-    setSignAlphabetDragMode(true);
+    setSignAlphabetInputMode(null);
     setSignWithoutFailure(false);
     const specialKeys = ["Babblarna", "TemaSkola", "PassarAlder1-3"];
     const hasSpecial = (f: WordFilter): boolean => {
@@ -1283,7 +1284,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   </button>
                 </div>
               </div>
-            ) : toddlerMode && !isSignCategory && !toddlerInputMode ? (
+            ) : (isSignAlphabet && signAlphabetInputMode === null) || (toddlerMode && !isSignCategory && !toddlerInputMode) ? (
               /* Mode picker - shown when toddler mode is on but no input mode selected */
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
@@ -1291,7 +1292,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 </p>
                 <div className="flex gap-4">
                   <button
-                    onClick={() => setToddlerInputMode("keyboard")}
+                    onClick={() => isSignAlphabet ? setSignAlphabetInputMode("keyboard") : setToddlerInputMode("keyboard")}
                     className="rounded-2xl px-6 py-4 text-center transition-all bg-purple-50 border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-100 text-purple-600"
                   >
                     <span className="text-3xl block mb-1">⌨️</span>
@@ -1300,7 +1301,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     </p>
                   </button>
                   <button
-                    onClick={() => setToddlerInputMode("drag")}
+                    onClick={() => isSignAlphabet ? setSignAlphabetInputMode("drag") : setToddlerInputMode("drag")}
                     className="rounded-2xl px-6 py-4 text-center transition-all bg-purple-50 border-2 border-purple-200 hover:border-purple-400 hover:bg-purple-100 text-purple-600"
                   >
                     <span className="text-3xl block mb-1">✋</span>
@@ -1434,8 +1435,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     <ToddlerDragDrop
                       key={currentWord.word}
                       onWrongDrop={withoutFailure ? undefined : () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } }}
-                      showSignToggle={true}
-                      onSignToggle={() => setSignAlphabetDragMode(false)}
+                      onBackToModePicker={() => setSignAlphabetInputMode(null)}
                       word={currentWord.word}
                       guessedLetters={guessedLetters}
                       onGuess={handleGuess}
@@ -1458,10 +1458,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                     rowCount={keyboardRowCount}
                     onRowCountChange={setKeyboardRowCount}
                     userSetRowCount={userSetRowCount}
-                    showSignToggle={isCurrentWordSpecial && currentWord.category.includes("Teckenspråk Alfabet")}
-                    onSignToggle={() => setSignAlphabetDragMode(true)}
+                    showSignToggle={false}
                     blinkToggle={blinkLayoutToggle}
-                    onBackToModePicker={isCountryCategory(currentWord.category) && countryViewMode ? () => setCountryViewMode(null) : undefined}
+                    onBackToModePicker={isSignAlphabet ? () => setSignAlphabetInputMode(null) : isCountryCategory(currentWord.category) && countryViewMode ? () => setCountryViewMode(null) : undefined}
                   />
                 )}
               </>
