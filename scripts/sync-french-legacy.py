@@ -26,6 +26,10 @@ for line in (ROOT/'content/source/french-legacy.psv').read_text().splitlines():
  source=byid[eid];assert source['displayWord']==expected,(eid,expected,source['displayWord'])
  assert source['reviewStatus']=='published' and source['exerciseType']=='vocabulary',eid
  fid='extension.fr.'+eid.removeprefix('legacy.')
+ if fid=='extension.fr.en.0294':
+  assert byid['extension.fr.sv.0295']['conceptId']==source['conceptId']
+  manifest.append({'sourceEntryId':eid,'sourceWord':expected,'frenchEntryId':'extension.fr.sv.0295','englishPeerIds':[]})
+  continue
  original_cat=source['categoryIds'][0]
  category=lexical if cats[original_cat].get('filterKey') in special else original_cat
  part={'a':'adjective','p':'proper-noun','adv':'adverb','prep':'preposition'}.get(kind,'noun')

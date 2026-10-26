@@ -1,6 +1,20 @@
 const fs=require('node:fs'),path=require('node:path');
 const {root,readBank,assertValid,validation,loadTS}=require('./content-tools.cjs');
 const bank=readBank();assertValid(bank);
+// Keep Chinese input reachable as new reviewed vocabulary is published.
+// Use the entry's explicit per-character reading only when alignment is exact.
+const readingPath=path.join(root,'src/components/hanziReadings.json');
+const readings=JSON.parse(fs.readFileSync(readingPath,'utf8'));
+for(const e of bank.entries.filter(e=>e.reviewStatus==='published'&&e.language==='zh-Hans')){
+ const chars=Array.from(e.acceptedAnswers[0]);
+ const syllables=(e.reading??'').trim().split(/\s+/);
+ if(chars.length===syllables.length&&chars.every(c=>/^[\u3400-\u9fff]$/u.test(c))){
+  chars.forEach((c,i)=>{const p=syllables[i].toLowerCase().normalize('NFD').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f1-5]/g,'');
+   if(/^[a-zv]+$/.test(p)&&!readings[c]?.includes(p))readings[c]=[...(readings[c]??[]),p];});
+ }
+ for(const c of chars.filter(c=>/^[\u3400-\u9fff]$/u.test(c)))if(!readings[c]?.length)throw Error(`Missing pinyin input reading for ${c}: ${e.entryId}`);
+}
+fs.writeFileSync(readingPath,JSON.stringify(Object.fromEntries(Object.entries(readings).sort(([a],[b])=>a<b?-1:a>b?1:0)),null,2)+'\n');
 const entries=bank.entries.filter(e=>e.reviewStatus==='published').map(({reviewNote,source,partOfSpeechReviewed,categoryLabel,...entry})=>entry);
 const media=loadTS('src/content/media.ts').availableMediaIds;
 const publication=validation.validatePackage({...bank,entries},{forPublication:true,enabledLanguages:Object.keys(bank.languageVariants),availableInputModes:['alphabet','hanzi-tiles','pinyin','kana','hangul'],availableMediaIds:media});

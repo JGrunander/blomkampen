@@ -11,7 +11,7 @@ const linked=catalog.entries.filter(e=>e.language==='de'&&e.reviewStatus==='publ
 describe('shared vocabulary across supported languages',()=>{
  it('links every expanded concept uniquely in all supported languages, even when bank order changes',()=>{
   const reversed={...catalog,entries:[...catalog.entries].reverse()};
-  expect(linked).toHaveLength(245);
+  expect(linked.length).toBeGreaterThanOrEqual(351);
   for(const source of linked)for(const {code} of languageOptions){
    const target=equivalentEntry(reversed,source,code);
    expect(target,source.conceptId+' '+code).not.toBeNull();

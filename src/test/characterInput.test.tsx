@@ -10,9 +10,9 @@ describe('script keyboard controls',()=>{
  const rows=screen.getByTestId('character-rows');expect(screen.getAllByTestId('character-row')).toHaveLength(3);
  rerender(<CharacterInput {...props} rowCount={6}/>);
  expect(screen.getAllByTestId('character-row')).toHaveLength(6);expect(rows.dataset.rows).toBe('6');
- fireEvent.click(screen.getByRole('button',{name:/↔/}));expect(rows).toBeVisible();expect(screen.queryByRole('textbox')).toBeNull();
- fireEvent.click(screen.getByRole('button',{name:/↔/}));expect(rows).toBeVisible();
- const key=rows.querySelector('button')!;fireEvent.click(key);expect(props.onGuess).toHaveBeenCalledWith(key.textContent);
+ fireEvent.click(screen.getByRole('button',{name:/↔/}));expect(screen.getByTestId('script-keyboard')).toBeVisible();expect(screen.queryByTestId('character-rows')).toBeNull();expect(screen.queryByRole('textbox')).toBeNull();
+ fireEvent.click(screen.getByRole('button',{name:/↔/}));const restoredRows=screen.getByTestId('character-rows');expect(restoredRows).toBeVisible();
+ const key=restoredRows.querySelector('button')!;fireEvent.click(key);expect(props.onGuess).toHaveBeenCalledWith(key.textContent);
  });
  it('reaches every Chinese key across pages and retains guesses after navigation',()=>{
  const keys=scriptKeys('zh-Hans','alphabetical');

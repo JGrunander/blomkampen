@@ -95,7 +95,7 @@
 | BANAN | 🍎 Mat | easy | Gul böjd frukt | Apors favorit |
 | GLASS | 🍎 Mat | easy | Kall och söt efterrätt | Smälter i värmen |
 | PIZZA | 🍎 Mat | easy | Rund med ost och tomat | Italiensk favoriträtt |
-| KORV | 🍎 Mat | easy | Man äter den med bröd | Lång och grillad |
+| KORV | 🍎 Mat | easy | Kryddad färs som fyllts i ett avlångt skinn. | Lång och grillad |
 | BRÖD | 🍎 Mat | easy | Bakat av mjöl | Doftar gott från ugnen |
 | OST | 🍎 Mat | easy | Görs av mjölk, gult och gott | Finns i många sorter |
 | MJÖLK | 🍎 Mat | easy | Vit dryck från kon | Bra till frukost |
@@ -132,13 +132,13 @@
 | SMÖRGÅS | 🍎 Mat | hard | Bröd med pålägg | Snabb frukost |
 | JORDGUBBE | 🍎 Mat | hard | Röd sommarbär | Midsommarens smak |
 | HALLON | 🍎 Mat | hard | Litet rött bär i skogen | Mjukt och sött |
-| BLÅBÄR | 🍎 Mat | hard | Litet mörkblått bär | Färgar läpparna |
-| VATTENMELON | 🍎 Mat | hard | Stor grön frukt, röd inuti | Sommarhit på stranden |
+| BLÅBÄR | 🍎 Mat | hard | Litet mörkblått skogsbär vars mörka fruktkött kan färga tungan och fingrarna. | Färgar läpparna |
+| VATTENMELON | 🍎 Mat | hard | Stor frukt med grönt skal och mycket saftigt, oftast rött fruktkött. | Sommarhit på stranden |
 | ANANAS | 🍎 Mat | hard | Taggig tropisk frukt | Söt och exotisk |
 | AVOKADO | 🍎 Mat | hard | Grön frukt med stor kärna | Krämig inuti |
 | PAPRIKA | 🍎 Mat | hard | Färgglad grönsak, kan vara röd, gul eller grön | Knaprigt och mild |
-| CHAMPINJON | 🍎 Mat | hard | Svamp man äter | Växer i mörker |
-| LINGON | 🍎 Mat | hard | Små röda bär till köttbullar | Syrlig och rund |
+| CHAMPINJON | 🍎 Mat | hard | Vanlig odlad matsvamp med rundad vit eller brun hatt. | Växer i mörker |
+| LINGON | 🍎 Mat | hard | Små röda syrliga skogsbär på låga vintergröna ris, ofta kokta till sylt. | Syrlig och rund |
 | KÖRSBÄR | 🍎 Mat | hard | Liten röd frukt med stjälk | Pricken på tårtan |
 | PERSIKA | 🍎 Mat | hard | Saftig frukt med luddig yta | Mjuk och söt |
 | APRIKOS | 🍎 Mat | hard | Liten orange frukt lik persika | Solens färg |

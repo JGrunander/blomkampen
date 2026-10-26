@@ -95,7 +95,7 @@
 | BANANA | 🍎 Food | easy | Yellow curved fruit | Monkeys' favorite |
 | ICECREAM | 🍎 Food | easy | Cold and sweet dessert | Melts in the heat |
 | PIZZA | 🍎 Food | easy | Round with cheese and tomato | Italian favorite |
-| SAUSAGE | 🍎 Food | easy | You eat it with bread | Long and grilled |
+| SAUSAGE | 🍎 Food | easy | Seasoned minced meat packed into a long casing. | Long and grilled |
 | BREAD | 🍎 Food | easy | Baked from flour | Smells great from the oven |
 | CHEESE | 🍎 Food | easy | Made from milk, yellow and tasty | Comes in many kinds |
 | MILK | 🍎 Food | easy | White drink from the cow | Good for breakfast |
@@ -132,13 +132,13 @@
 | SANDWICH | 🍎 Food | hard | Bread with toppings | Quick breakfast |
 | STRAWBERRY | 🍎 Food | hard | Red summer berry | Midsummer's taste |
 | RASPBERRY | 🍎 Food | hard | Small red berry in the forest | Soft and sweet |
-| BLUEBERRY | 🍎 Food | hard | Small dark blue berry | Stains your lips |
-| WATERMELON | 🍎 Food | hard | Big green fruit, red inside | Summer hit on the beach |
+| BILBERRY | 🍎 Food | hard | A small dark-blue European woodland berry whose dark flesh can stain your tongue and fingers. | Stains your lips |
+| WATERMELON | 🍎 Food | hard | A large fruit with a green rind and very juicy, usually red flesh. | Summer hit on the beach |
 | PINEAPPLE | 🍎 Food | hard | Spiky tropical fruit | Sweet and exotic |
 | AVOCADO | 🍎 Food | hard | Green fruit with big seed | Creamy inside |
 | PEPPER | 🍎 Food | hard | Colorful vegetable, can be red, yellow or green | Crunchy and mild |
-| MUSHROOM | 🍎 Food | hard | Fungus you can eat | Grows in the dark |
-| LINGONBERRY | 🍎 Food | hard | Small red berries for meatballs | Tart and round |
+| BUTTON MUSHROOM | 🍎 Food | hard | A commonly cultivated edible fungus with a rounded white or brown cap. | Grows in the dark |
+| LINGONBERRY | 🍎 Food | hard | Small tart red woodland berries on low evergreen shrubs, often made into jam. | Tart and round |
 | CHERRY | 🍎 Food | hard | Small red fruit with a stem | The cherry on top |
 | PEACH | 🍎 Food | hard | Juicy fruit with fuzzy skin | Soft and sweet |
 | APRICOT | 🍎 Food | hard | Small orange fruit like peach | Sun's color |

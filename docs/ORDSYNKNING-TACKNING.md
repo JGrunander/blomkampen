@@ -6,7 +6,7 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | Kategori | sv | en | sr | de | es | zh-Hans | ja | ko | fr | Gemensamma begrepp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Djur | 63 | 63 | 63 | 63 | 63 | 63 | 63 | 63 | 63 | 63 |
-| Mat | 55 | 62 | 62 | 45 | 45 | 45 | 45 | 45 | 56 | 45 |
+| Mat | 55 | 62 | 62 | 50 | 50 | 50 | 50 | 50 | 56 | 50 |
 | Natur | 40 | 45 | 44 | 10 | 10 | 10 | 10 | 10 | 45 | 10 |
 | Länder | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Språkutmaningar | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -49,7 +49,7 @@ Gemensamt betyder exakt en publicerad post per språk för samma begrepp. Saknad
 | practice-particles | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 5 | 1 | 0 |
 | french-expressions | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 60 | 0 |
 
-Totalt: 347 gemensamma begrepp; 4518 publicerade poster.
+Totalt: 352 gemensamma begrepp; 4543 publicerade poster.
 
 ## Fortsatt arbete
 

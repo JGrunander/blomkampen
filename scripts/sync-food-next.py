@@ -1,4 +1,4 @@
-"""Synchronize 34 food meanings by explicit words; preserve existing entry IDs."""
+"""Synchronize 39 food meanings by explicit words; preserve existing entry IDs."""
 import json
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent
@@ -21,7 +21,9 @@ for line in (ROOT/'content/source/shared-food-next.psv').read_text().splitlines(
  for i,lang in enumerate(['sv','en','sr']):
   matches=[e for e in b['entries'] if e['language']==lang and e['displayWord']==r[i] and 'food' in e['categoryIds'] and e['reviewStatus']=='published']
   # Explicitly reviewed legacy records; same-spelling extra records remain separate.
-  preferred={('en','PANCAKE'):'legacy.en.0123',('en','MEATBALL'):'legacy.en.0124',('en','SANDWICH'):'legacy.en.0125',('sr','ПАЛАЧИНКА'):'legacy.sr.0123',('sr','СЕНДВИЧ'):'legacy.sr.0125'}.get((lang,r[i]))
+  preferred={('sr','БОРОВНИЦА'):'legacy.sr.0128',('sr','БРУСНИЦА'):'legacy.sr.0134',('en','PANCAKE'):'legacy.en.0123',('en','MEATBALL'):'legacy.en.0124',('en','SANDWICH'):'legacy.en.0125',('sr','ПАЛАЧИНКА'):'legacy.sr.0123',('sr','СЕНДВИЧ'):'legacy.sr.0125'}.get((lang,r[i]))
+  reviewed_food_ids={'KORV':'0091','BLÅBÄR':'0128','VATTENMELON':'0129','CHAMPINJON':'0133','LINGON':'0134'}
+  if r[0] in reviewed_food_ids:preferred='legacy.'+lang+'.'+reviewed_food_ids[r[0]]
   if preferred:matches=[e for e in matches if e['entryId']==preferred]
   assert len(matches)==1,(lang,r[i]);e=matches[0]
   if r[0] in fixes:e['hint']=fixes[r[0]][i]
@@ -46,4 +48,4 @@ for line in (ROOT/'content/source/shared-food-next.psv').read_text().splitlines(
   e['hintTranslations']={t['language']:{'hint':t['hint'],'vagueHint':t['vagueHint']} for t in peers if t is not e}
 if json.dumps(b,ensure_ascii=False,sort_keys=True)!=before:
  b['revision']+=1;p.write_text(json.dumps(b,ensure_ascii=False,indent=2)+'\n')
-print('34 food meanings synchronized across nine languages.')
+print('39 food meanings synchronized across nine languages.')
