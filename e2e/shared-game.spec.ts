@@ -51,7 +51,7 @@ test('language flags change the existing game directly, including legacy links w
  for(const l of languages){const current=await page.locator('html').getAttribute('lang');const old=languages.find(x=>x.lang===current)!;await flag(page,old.word,l.name);await expect(page.getByRole('heading',{name:l.title,exact:true})).toBeVisible();await expect(page.getByRole('button',{name:l.next,exact:true})).toBeVisible();await expect(page.getByText('Motsvarande granskade övning saknas.',{exact:false})).toHaveCount(0);await expect(page.getByRole('button',{name:'Hela ord',exact:true})).toHaveCount(0);}
 });
 test('clue switch preserves guesses, answer and word language; speech follows clue language',async({page})=>{
- await page.addInitScript(()=>{const w=window as any;w.spoken=[];speechSynthesis.speak=u=>w.spoken.push({text:u.text,lang:u.lang});});
+ await page.addInitScript(()=>{const w=window as any;w.spoken=[];speechSynthesis.getVoices=()=>[{lang:'sv-SE',name:'Test Swedish',localService:true,default:false,voiceURI:'test-sv'} as SpeechSynthesisVoice];speechSynthesis.speak=u=>{w.spoken.push({text:u.text,lang:u.lang});u.onend?.(new SpeechSynthesisEvent('end',{utterance:u}));};});
  await page.goto('/?lang=de&entry=core.cat.de');await page.getByRole('button',{name:'K',exact:true}).click();
  await flag(page,'Hinweis auf:','Svenska');await expect(page.getByText('Ett husdjur som jamar',{exact:true})).toBeVisible();await expect(page.getByRole('button',{name:'K',exact:true})).toBeDisabled();await expect(page.locator('html')).toHaveAttribute('lang','de');
  const unmute=page.getByRole('button',{name:'Ton einschalten',exact:true});if(await unmute.count())await unmute.click();
