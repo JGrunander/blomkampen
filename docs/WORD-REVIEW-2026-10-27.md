@@ -9,3 +9,13 @@ Word difficulty is assessed separately from clue difficulty. The German, Spanish
 All 108 review signatures cover spelling, meaning, category, part of speech, both clue levels and word difficulty. The cumulative full semantic review now covers 2,150 of the 6,446 published entries. Technical coverage and full semantic review are distinct; the remaining entries are not certified by this batch.
 
 Babblarna stays a separate category under Popular culture (the existing youngest subsection). The two Swedish sign categories stay under School. All three categories contain only easy words in all nine languages. Where selected categories have no hard words, the hard-words button remains disabled and unselected; a translated explanation asks the player to change or add categories. Selecting more categories enables hard words only when the combined selection actually contains them.
+
+## Second batch: Clothing category completed
+
+The remaining 15 concepts (135 entries) have also been reviewed: pajamas, swimwear, coveralls, tuxedo, necktie, belt, blazer, waistcoat, sandals, poncho, suspenders, rain jacket, bathrobe, cuffs and T-shirt. All 27 Clothing concepts, 243 entries across nine languages, now have an explicit full semantic review. The cumulative total is 2,285 reviewed published entries.
+
+Indirect clues now use distinct identifying details: trouser loops versus shoulder straps, pool packing versus keeping the torso dry, and sleeve ends versus an entire garment. Tuxedo clues no longer claim that the garment must be black. Swedish KRAVATT remains a valid, difficult older word; its direct clue now clarifies the meaning rather than replacing it with a new word.
+
+Ordinary belts, vests, sandals and short familiar CJK words move to easy where justified. Longer compounds for sleepwear/swimwear and less elementary coveralls spellings move to hard in the relevant languages. Swedish T-SHIRT remains hard because its loanword spelling differs from ordinary Swedish sound-to-letter patterns; Serbian МАЈИЦА moves to easy. These are editorial assessments, not purported CEFR classifications.
+
+Meaning checks used [Svenska Akademien: kravatt](https://svenska.se/?q=kravatt), [Svenska Akademien: smoking](https://svenska.se/?q=smoking) and [Nationalencyklopedin: smoking](https://www.ne.se/uppslagsverk/encyklopedi/enkel/smoking). The dictionary supports retaining the older Swedish word; the difficulty decision itself is our assessment.
