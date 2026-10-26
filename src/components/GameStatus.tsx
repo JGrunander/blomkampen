@@ -25,8 +25,8 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     const timer = window.setTimeout(() => {
       void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 })
         .catch(() => undefined)
-        .then(() => {
-          if (!active) return;
+        .then((result) => {
+          if (!active || result === "cancelled") return;
           if (gameWon) playWinSound();
           else playLoseSound();
         });
@@ -137,6 +137,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
                 <span className="font-bold text-primary">{word}</span>
               </p>
             </div>
+            <Button
+              variant="outline"
+              onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
+              className="rounded-full"
+            >
+              {gameText(language, "Läs upp", "Listen", "Слушај")}
+            </Button>
             <Button
               onClick={handleNewGame}
               size="lg"
