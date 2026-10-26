@@ -3,7 +3,7 @@ import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Volume2 } from "lucide-react";
+import { Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -94,7 +94,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     fr: "Nouveau mot", de: "Neues Wort", es: "Nueva palabra",
     zh: "新词", ja: "新しい単語", ko: "새 단어",
   };
-  const actionButtonClass = "w-full h-14 min-h-14 gap-3 rounded-2xl border-2 px-4 py-2 text-lg font-bold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:ring-offset-2 [&_svg]:size-7";
+  const actionButtonClass = "w-full h-14 min-h-14 gap-3 rounded-2xl border-2 px-4 py-2 text-lg font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:ring-offset-2 [&_svg]:size-7";
 
 
   return (
@@ -109,7 +109,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
           {gameWon && <Confetti />}
           
           <motion.div
-            className="bg-card rounded-3xl p-6 sm:p-8 shadow-card max-w-sm w-full text-center"
+            className="bg-card rounded-[2rem] p-6 sm:p-8 shadow-card max-w-sm w-full text-center"
             initial={{ scale: 0, rotate: -10 }}
             animate={{ scale: 1, rotate: 0 }}
             exit={{ scale: 0, rotate: 10 }}
@@ -130,22 +130,20 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               {gameWon ? "🎊" : "🌸"}
             </motion.div>
             
-            <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
               {getMessage()}
             </h2>
             
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <p className="text-muted-foreground">
-                {getWordLabel()}
-                <span className="font-bold text-primary">{word}</span>
-              </p>
+            <div className="flex flex-col items-center gap-2 mb-5">
+              <p className="text-muted-foreground">{getWordLabel()}</p>
+              <p className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 text-2xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
             </div>
             <Button
               variant="outline"
               onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
               className={`${actionButtonClass} border-sky-500 bg-sky-100 hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600`}
             >
-              <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={2.5} />
+              <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={3} />
               <span className="min-w-0">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
             </Button>
             <Button
@@ -153,7 +151,19 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
               <span className="min-w-0">{newWordLabels[language] ?? newWordLabels.en}</span>
-              <ArrowRight aria-hidden="true" className="shrink-0" strokeWidth={2.5} />
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 32 28"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 !h-8 !w-10"
+              >
+                <path d="M4 11H2v12h4c2 2 5 3 9 3h5a3 3 0 0 0 0-6h2a3 3 0 0 0 0-6h5a3 3 0 0 0 0-6H14l2-2a3 3 0 0 0-4-4L4 11Z" />
+                <path d="M17 14h5M17 20h3" />
+              </svg>
             </Button>
           </motion.div>
         </motion.div>
