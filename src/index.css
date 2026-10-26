@@ -390,10 +390,3 @@
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
   .sign-flower-row.sign-flower-row { --sign-flower-scale: 0.75; }
 }
-
-/* Keep the sign input choice beside the flower on wide screens and below it on phones. */
-@media (max-width: 639px) {
-  .sign-flower-row.sign-flower-row { flex-wrap: wrap; }
-  .sign-input-choice.sign-input-choice { flex-basis: 100%; margin-top: 12px; }
-  .sign-input-choice > div { justify-content: center; }
-}
