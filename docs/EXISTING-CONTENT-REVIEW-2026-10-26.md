@@ -8,21 +8,25 @@ Hela publicerade ögonblicksbilden har kontrollerats strukturellt: 6 446 poster,
 
 Ordets nivå bedöms separat från ledtrådens nivå. Tillgängliga ledtrådar betyder inte att de är språkligt eller pedagogiskt godkända. Ingen post märks som fullständigt semantiskt granskad enbart för att den passerar ett programtest.
 
-Det aktuella förslaget rättar **1 798 befintliga poster och 2 232 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **602 nivåändringar**, **207 kategorikompletteringar** och **18 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
+Det aktuella förslaget rättar **2 082 befintliga poster och 2 620 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **626 nivåändringar**, **207 kategorikompletteringar** och **18 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
 
 | Språk | Poster | Lätta / svåra före | Lätta / svåra efter | Poster med föreslagen ändring |
 |---|---:|---:|---:|---:|
-| sv | 742 | 404 / 338 | 437 / 305 | 229 |
-| en | 754 | 425 / 329 | 475 / 279 | 213 |
-| sr | 730 | 415 / 315 | 457 / 273 | 200 |
-| de | 692 | 365 / 327 | 412 / 280 | 200 |
-| es | 692 | 365 / 327 | 417 / 275 | 197 |
-| zh-Hans | 692 | 365 / 327 | 431 / 261 | 207 |
-| ja | 692 | 365 / 327 | 423 / 269 | 202 |
-| ko | 692 | 365 / 327 | 431 / 261 | 208 |
-| fr | 760 | 410 / 350 | 452 / 308 | 142 |
+| sv | 742 | 404 / 338 | 438 / 304 | 250 |
+| en | 754 | 425 / 329 | 473 / 281 | 236 |
+| sr | 730 | 415 / 315 | 458 / 272 | 225 |
+| de | 692 | 365 / 327 | 409 / 283 | 241 |
+| es | 692 | 365 / 327 | 415 / 277 | 241 |
+| zh-Hans | 692 | 365 / 327 | 430 / 262 | 248 |
+| ja | 692 | 365 / 327 | 430 / 262 | 246 |
+| ko | 692 | 365 / 327 | 433 / 259 | 249 |
+| fr | 760 | 410 / 350 | 451 / 309 | 146 |
 
 ## Senaste genomgången
+
+- Nytt efter den publicerade omgången med 1 798 rättelseposter: Djur har nu genomlästs på nio språk. 566 av 567 poster är märkta med innehållsbunden fullständig redaktionell granskning. Koreansk ekorre/jordekorre är undantagen i väntan på exakt begreppskontroll. Inga nya svar eller inmatningsenheter införs i denna djurgenomgång.
+- De 185 djurposter som hade återanvända breda ledtrådar har fått mer särskiljande beskrivningar. Även svagare ledtrådar utanför dessa grupper rättas. Varghylningsmyten tas bort, pingviner kopplas inte generellt till is och björnars vintervila avgränsas till vissa arter. Höns, kycklingar, ponnyer och sköldpaddor får mer korrekta definitioner.
+- Nivåer bedöms språkvis: exempelvis japanska korta vardagsord för haj, val och flodhäst flyttas till lätt; engelska GIRAFFE och CHICK till svårt utifrån stavningen. Dessa är redaktionella spelbedömningar, inte certifierade språknivåer.
 
 - Skola: 43 begrepp på nio språk (387 poster) är nu genomlästa. Antal/tal och siffra skiljs åt i konkreta ledtrådar. Skolord får begreppsspecifika indirekta ledtrådar, serbisk grammatik rättas och flera nivåer justeras språkvis.
 - Det breda begreppet high-school har fått förbättrade ledtrådar, men är inte märkt som färdiggranskat: utbildningsstadierna skiljer sig mellan språkområden.
@@ -55,7 +59,7 @@ Det aktuella förslaget rättar **1 798 befintliga poster och 2 232 innehållsf�
 
 ## Kontroller som har körts
 
-- Samtliga 1 798 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
+- Samtliga 2 082 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
 - Migreringen är idempotent och validerar alla mål innan någon fil sparas.
 - Antal poster, kategori-ID:n, begreppsidentiteter, läsningar och CJK-svarsenheter bevaras. Endast uttryckligen angivna svar/nivåer/kategorier ändras.
 - Schemat och publiceringsvalideringen passerar för den rättade publicerade ögonblicksbilden med den publicerade ögonblicksbildens inmatningslägen och mediereferenser; ett paket-ID används som valideringsomslag.
@@ -67,11 +71,11 @@ Kör i komplett checkout: `npm run content:build`, `node scripts/check-editorial
 
 ## Kvarvarande granskningsbehov – ingen färdigstämpel
 
-- **2 072 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 072 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
+- **1 887 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 1 887 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
 - **24 svar** innehåller möjliga alternativ som ett enda långt svar, exempelvis MORMOR ELLER FARMOR. De behöver ersättas med språkligt och semantiskt konsekventa spelbara svar; de har inte ändrats godtyckligt.
 - **16 långa svar** behöver spelbarhetsbedömning.
 - De 108 ursprungliga grupperna med olika nivåer för likadant skrivna svar har gåtts igenom. Fem skillnader behålls med dokumenterade skäl: svenska VIND, engelska RUNNING och spanska MUÑECA, HELADO och VELA. Det är olika betydelser eller övningsmål, inte fem kvarvarande obeslutade grupper.
-- Hemma (29 begrepp), Färger (27), Kroppen (35), Skola (43) och fem vårdyrken är genomlästa på alla nio språk: totalt **1 251 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
+- Hemma (29 begrepp), Färger (27), Kroppen (35), Skola (43) och fem vårdyrken är genomlästa; dessutom 566 djurposter på alla nio språk: totalt **1 817 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
 
 Inventeringsskriptet kan återskapa en granskningspost för varje publicerad post i `docs/EXISTING-CONTENT-AUDIT.json`. Sammanställningen för denna körning sparas i `docs/content-review/summary.json`. `technicalCheck` anger strukturell kontroll. `semanticReview` anger genomläst, partiellt granskat eller inte klart. En SHA-256-signatur över de relevanta innehållsfälten gör att en ändrad post automatiskt förlorar sin genomlästa status; nya poster får inte statusen från sin kategori. `correctedFields` visar exakt vilka fält som omfattas. Pågående status får inte användas som intyg om att allt är rätt.
 
@@ -104,3 +108,14 @@ Ytterligare kontrollerade språkfall: [RAE muñeca](https://dle.rae.es/mu%C3%B1e
 - [Goethe: A1 Fit in Deutsch 1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A1_Fit1_Wortliste.pdf): referensram för tidiga tyska skol- och vardagsord.
 - [Duden: Zwischenmahlzeit](https://www.duden.de/rechtschreibung/Zwischenmahlzeit): betydelse och stavning; svårt väljs redaktionellt för sammansättningen i bokstavsgissningen.
 - [Cambridge: child](https://dictionary.cambridge.org/dictionary/english/child): pluralformen children och uttrycket children’s book. BOOK FOR CHILDREN används här för befintlig inmatningskompatibilitet.
+
+### Källor för djurgenomgången
+
+- [Smithsonian: Why do wolves howl?](https://www.nationalzoo.si.edu/animals/news/why-do-wolves-howl-and-other-top-wolf-questions-answered): ylande är kommunikation, inte riktat mot månen.
+- [Panthera: black cats and melanism](https://panthera.org/blog-post/wild-cats-101-black-cats-and-more-melanism): svart panter är inte en separat art, utan kan avse en mörk leopard eller jaguar.
+- [San Diego Zoo: camel](https://zoo.sandiegozoo.org/animals/camel): fett som energireserv i puckeln.
+- [WWF: Galápagos penguin](https://www.worldwildlife.org/species/penguin/gal%C3%A1pagos-penguin/): pingviner förekommer även vid ekvatorn.
+- [San Diego Zoo: cheetah](https://animals.sandiegozoo.org/animals/cheetah): de mörka linjerna i ansiktet.
+- [San Diego Zoo: hippo](https://animals.sandiegozoo.org/animals/hippo): nattligt gräsbete.
+- [San Diego Zoo: sun bear](https://animals.sandiegozoo.org/animals/sun-bear): alla björnarter har inte vintervila.
+- [National Institute of Korean Language: 청설모](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=8202&mn_id=182&pageIndex=2) och [Academy of Korean Studies: 청서](https://encykorea.aks.ac.kr/Article/E0075050): referenser för den kvarstående koreanska terminologifrågan. Inget svarsbyte görs utan granskning av betydelse, läsning och svarsenheter.
