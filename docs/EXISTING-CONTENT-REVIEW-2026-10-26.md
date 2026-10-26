@@ -8,21 +8,25 @@ Hela publicerade ögonblicksbilden har kontrollerats strukturellt: 6 446 poster,
 
 Ordets nivå bedöms separat från ledtrådens nivå. Tillgängliga ledtrådar betyder inte att de är språkligt eller pedagogiskt godkända. Ingen post märks som fullständigt semantiskt granskad enbart för att den passerar ett programtest.
 
-Det aktuella förslaget rättar **2 082 befintliga poster och 2 620 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **626 nivåändringar**, **207 kategorikompletteringar** och **18 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
+Det aktuella förslaget rättar **2 167 befintliga poster och 2 749 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **643 nivåändringar**, **207 kategorikompletteringar** och **20 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
 
 | Språk | Poster | Lätta / svåra före | Lätta / svåra efter | Poster med föreslagen ändring |
 |---|---:|---:|---:|---:|
-| sv | 742 | 404 / 338 | 438 / 304 | 250 |
-| en | 754 | 425 / 329 | 473 / 281 | 236 |
-| sr | 730 | 415 / 315 | 458 / 272 | 225 |
-| de | 692 | 365 / 327 | 409 / 283 | 241 |
-| es | 692 | 365 / 327 | 415 / 277 | 241 |
-| zh-Hans | 692 | 365 / 327 | 430 / 262 | 248 |
-| ja | 692 | 365 / 327 | 430 / 262 | 246 |
-| ko | 692 | 365 / 327 | 433 / 259 | 249 |
-| fr | 760 | 410 / 350 | 451 / 309 | 146 |
+| sv | 742 | 404 / 338 | 437 / 305 | 268 |
+| en | 754 | 425 / 329 | 470 / 284 | 253 |
+| sr | 730 | 415 / 315 | 461 / 269 | 247 |
+| de | 692 | 365 / 327 | 409 / 283 | 245 |
+| es | 692 | 365 / 327 | 415 / 277 | 245 |
+| zh-Hans | 692 | 365 / 327 | 429 / 263 | 252 |
+| ja | 692 | 365 / 327 | 434 / 258 | 253 |
+| ko | 692 | 365 / 327 | 436 / 256 | 256 |
+| fr | 760 | 410 / 350 | 451 / 309 | 148 |
 
 ## Senaste genomgången
+
+- Handlingar: samtliga 25 begrepp på nio språk (225 poster) har genomlästs avseende ord, kategori, ordklass, nivå och båda ledtrådarna. Svenska LAGA blir LAGA MAT för begreppet matlagning; serbiska ИГРАТИ blir ИГРАТИ СЕ för lek. Sömn och drömmar begränsas inte till natten. Att läsa och skriva beskrivs utan att låsas till en penna eller enbart synen.
+- Stavningskraven bedöms språkvis, exempelvis engelska LAUGH/WRITE/BUILD och koreanska 읽다 som svårare, medan flera korta japanska och serbiska vardagsverb blir lätta. Detta är redaktionella nivåval för befintlig spelinmatning.
+- Djurgenomgången från PR #19 publiceras separat. Denna rapport redovisar även den efterföljande genomgången av Handlingar.
 
 - Nytt efter den publicerade omgången med 1 798 rättelseposter: Djur har nu genomlästs på nio språk. 566 av 567 poster är märkta med innehållsbunden fullständig redaktionell granskning. Koreansk ekorre/jordekorre är undantagen i väntan på exakt begreppskontroll. Inga nya svar eller inmatningsenheter införs i denna djurgenomgång.
 - De 185 djurposter som hade återanvända breda ledtrådar har fått mer särskiljande beskrivningar. Även svagare ledtrådar utanför dessa grupper rättas. Varghylningsmyten tas bort, pingviner kopplas inte generellt till is och björnars vintervila avgränsas till vissa arter. Höns, kycklingar, ponnyer och sköldpaddor får mer korrekta definitioner.
@@ -59,7 +63,7 @@ Det aktuella förslaget rättar **2 082 befintliga poster och 2 620 innehållsf�
 
 ## Kontroller som har körts
 
-- Samtliga 2 082 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
+- Samtliga 2 167 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
 - Migreringen är idempotent och validerar alla mål innan någon fil sparas.
 - Antal poster, kategori-ID:n, begreppsidentiteter, läsningar och CJK-svarsenheter bevaras. Endast uttryckligen angivna svar/nivåer/kategorier ändras.
 - Schemat och publiceringsvalideringen passerar för den rättade publicerade ögonblicksbilden med den publicerade ögonblicksbildens inmatningslägen och mediereferenser; ett paket-ID används som valideringsomslag.
@@ -75,7 +79,7 @@ Kör i komplett checkout: `npm run content:build`, `node scripts/check-editorial
 - **24 svar** innehåller möjliga alternativ som ett enda långt svar, exempelvis MORMOR ELLER FARMOR. De behöver ersättas med språkligt och semantiskt konsekventa spelbara svar; de har inte ändrats godtyckligt.
 - **16 långa svar** behöver spelbarhetsbedömning.
 - De 108 ursprungliga grupperna med olika nivåer för likadant skrivna svar har gåtts igenom. Fem skillnader behålls med dokumenterade skäl: svenska VIND, engelska RUNNING och spanska MUÑECA, HELADO och VELA. Det är olika betydelser eller övningsmål, inte fem kvarvarande obeslutade grupper.
-- Hemma (29 begrepp), Färger (27), Kroppen (35), Skola (43) och fem vårdyrken är genomlästa; dessutom 566 djurposter på alla nio språk: totalt **1 817 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
+- Hemma (29 begrepp), Färger (27), Kroppen (35), Skola (43) och fem vårdyrken är genomlästa; dessutom 566 djurposter och 225 handlingsposter på alla nio språk: totalt **2 042 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
 
 Inventeringsskriptet kan återskapa en granskningspost för varje publicerad post i `docs/EXISTING-CONTENT-AUDIT.json`. Sammanställningen för denna körning sparas i `docs/content-review/summary.json`. `technicalCheck` anger strukturell kontroll. `semanticReview` anger genomläst, partiellt granskat eller inte klart. En SHA-256-signatur över de relevanta innehållsfälten gör att en ändrad post automatiskt förlorar sin genomlästa status; nya poster får inte statusen från sin kategori. `correctedFields` visar exakt vilka fält som omfattas. Pågående status får inte användas som intyg om att allt är rätt.
 
@@ -119,3 +123,9 @@ Ytterligare kontrollerade språkfall: [RAE muñeca](https://dle.rae.es/mu%C3%B1e
 - [San Diego Zoo: hippo](https://animals.sandiegozoo.org/animals/hippo): nattligt gräsbete.
 - [San Diego Zoo: sun bear](https://animals.sandiegozoo.org/animals/sun-bear): alla björnarter har inte vintervila.
 - [National Institute of Korean Language: 청설모](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=8202&mn_id=182&pageIndex=2) och [Academy of Korean Studies: 청서](https://encykorea.aks.ac.kr/Article/E0075050): referenser för den kvarstående koreanska terminologifrågan. Inget svarsbyte görs utan granskning av betydelse, läsning och svarsenheter.
+
+### Källor för handlingsgenomgången
+
+- [British Council: Actions (A1)](https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2/actions): allmän förankring av vardagliga handlingsord som tidigt ordförråd; ingen exakt stavningsklassning av varje ord.
+- [Cambridge: laugh](https://dictionary.cambridge.org/us/pronunciation/english/laugh): uttalet som stöd för bedömningen av skillnaden mellan ljud och stavning.
+- [Goethe-Verlag: Serbian phrasebook](https://www.goethe-verlag.com/book2/EN/ENSR/ENSR072.HTM): играти kan avse att dansa; lekformen granskas i sammanhanget. [Complete Serbian, lärarskriven kurs](https://assets.zyrosite.com/m5KweLple4fV4lWl/sample_complete-serbian-master-course_25.02.01-Aq2q7r4k66s2y9jd.pdf) skiljer ut играти се för barns lek.
