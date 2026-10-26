@@ -358,3 +358,32 @@
 .multilingual-game .text-base { font-size: calc(1rem * var(--practice-text-scale, 1)); }
 .multilingual-game .text-lg { font-size: calc(1.125rem * var(--practice-text-scale, 1)); }
 .multilingual-game .text-xl { font-size: calc(1.25rem * var(--practice-text-scale, 1)); }
+
+/* Sign pictures follow the visible flower rather than its empty upper canvas.
+   Reserve the offset in flow so neither hints nor answer slots are covered. */
+.sign-flower-row.sign-flower-row {
+  --sign-offset: 16px;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-bottom: var(--sign-offset);
+}
+.sign-character.sign-character {
+  flex-shrink: 0;
+  max-width: 36vw;
+  transform: translateY(var(--sign-offset, 0px));
+}
+@media (min-width: 640px) {
+  .sign-flower-row.sign-flower-row { --sign-offset: 20px; }
+}
+@media (min-width: 768px) {
+  .sign-flower-row.sign-flower-row { --sign-offset: 24px; }
+}
+@media (min-width: 1024px) {
+  .sign-flower-row.sign-flower-row { --sign-offset: 30px; }
+}
+@media (min-width: 1536px) and (min-height: 900px) {
+  .sign-flower-row.sign-flower-row { --sign-offset: 34px; }
+}
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
+  .sign-flower-row.sign-flower-row { --sign-offset: 20px; }
+}
