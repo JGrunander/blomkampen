@@ -3,6 +3,7 @@ import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
 import { useGameSounds } from "@/hooks/useGameSounds";
 
@@ -140,9 +141,10 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             <Button
               variant="outline"
               onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
-              className="rounded-full"
+              className="w-full min-h-14 h-auto gap-3 rounded-2xl border-2 border-sky-600 bg-sky-100 px-4 py-3 text-lg font-bold text-sky-950 shadow-sm hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600 [&_svg]:size-7"
             >
-              {gameText(language, "Läs upp", "Listen", "Слушај")}
+              <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={2.5} />
+              <span className="whitespace-normal">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
             </Button>
             <Button
               onClick={handleNewGame}
