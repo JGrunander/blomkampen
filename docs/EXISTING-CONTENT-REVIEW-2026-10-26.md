@@ -8,21 +8,26 @@ Hela publicerade ögonblicksbilden har kontrollerats strukturellt: 6 446 poster,
 
 Ordets nivå bedöms separat från ledtrådens nivå. Tillgängliga ledtrådar betyder inte att de är språkligt eller pedagogiskt godkända. Ingen post märks som fullständigt semantiskt granskad enbart för att den passerar ett programtest.
 
-Det aktuella förslaget rättar **1 484 befintliga poster och 1 800 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **574 nivåändringar**, **207 kategorikompletteringar** och **17 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
+Det aktuella förslaget rättar **1 798 befintliga poster och 2 232 innehållsfält**, inklusive lagrade stödöversättningar. Delmängderna överlappar: **602 nivåändringar**, **207 kategorikompletteringar** och **18 rättade svar/visningsord**. Ledtrådsändringar tillkommer, bland annat konkreta indirekta färgledtrådar, rättad svenska och svarsläckage.
 
 | Språk | Poster | Lätta / svåra före | Lätta / svåra efter | Poster med föreslagen ändring |
 |---|---:|---:|---:|---:|
-| sv | 742 | 404 / 338 | 436 / 306 | 203 |
-| en | 754 | 425 / 329 | 475 / 279 | 187 |
-| sr | 730 | 415 / 315 | 460 / 270 | 175 |
-| de | 692 | 365 / 327 | 418 / 274 | 154 |
-| es | 692 | 365 / 327 | 419 / 273 | 153 |
-| zh-Hans | 692 | 365 / 327 | 430 / 262 | 165 |
-| ja | 692 | 365 / 327 | 422 / 270 | 161 |
-| ko | 692 | 365 / 327 | 431 / 261 | 167 |
-| fr | 760 | 410 / 350 | 454 / 306 | 119 |
+| sv | 742 | 404 / 338 | 437 / 305 | 229 |
+| en | 754 | 425 / 329 | 475 / 279 | 213 |
+| sr | 730 | 415 / 315 | 457 / 273 | 200 |
+| de | 692 | 365 / 327 | 412 / 280 | 200 |
+| es | 692 | 365 / 327 | 417 / 275 | 197 |
+| zh-Hans | 692 | 365 / 327 | 431 / 261 | 207 |
+| ja | 692 | 365 / 327 | 423 / 269 | 202 |
+| ko | 692 | 365 / 327 | 431 / 261 | 208 |
+| fr | 760 | 410 / 350 | 452 / 308 | 142 |
 
 ## Senaste genomgången
+
+- Skola: 43 begrepp på nio språk (387 poster) är nu genomlästa. Antal/tal och siffra skiljs åt i konkreta ledtrådar. Skolord får begreppsspecifika indirekta ledtrådar, serbisk grammatik rättas och flera nivåer justeras språkvis.
+- Det breda begreppet high-school har fått förbättrade ledtrådar, men är inte märkt som färdiggranskat: utbildningsstadierna skiljer sig mellan språkområden.
+- Fem vårdyrken är genomgångna på nio språk (45 poster). Den gemensamma hälsopåminnelsen ersätts med ledtrådar om respektive arbete. Två långa tyska familjeuttryck flyttas från lätt till svårt.
+- Engelska CHILDRENS BOOK rättas till BOOK FOR CHILDREN. Det är en naturlig fras inom det befintliga begreppet som fungerar med spelets befintliga engelska inmatning, där apostrof inte är tillgänglig. Ingen inmatningsfunktion ändras.
 
 - Kroppen: 35 begrepp har granskats på alla nio språk (315 poster). Indirekta ledtrådar görs begreppsspecifika; serbisk singular/plural rättas, lever och njure får tydligare åtskilda beskrivningar och sex språk får lätt nivå för tumme. Engelska THUMB behåller svårt utifrån stavningen i bokstavsgissningen. Detta är en redaktionell spelbedömning, inte en officiell språknivå.
 
@@ -50,7 +55,7 @@ Det aktuella förslaget rättar **1 484 befintliga poster och 1 800 innehållsf�
 
 ## Kontroller som har körts
 
-- Samtliga 1 484 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
+- Samtliga 1 798 mål finns med rätt post-ID, begrepps-ID och ursprungligt visningsord.
 - Migreringen är idempotent och validerar alla mål innan någon fil sparas.
 - Antal poster, kategori-ID:n, begreppsidentiteter, läsningar och CJK-svarsenheter bevaras. Endast uttryckligen angivna svar/nivåer/kategorier ändras.
 - Schemat och publiceringsvalideringen passerar för den rättade publicerade ögonblicksbilden med den publicerade ögonblicksbildens inmatningslägen och mediereferenser; ett paket-ID används som valideringsomslag.
@@ -62,11 +67,11 @@ Kör i komplett checkout: `npm run content:build`, `node scripts/check-editorial
 
 ## Kvarvarande granskningsbehov – ingen färdigstämpel
 
-- **2 320 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 320 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
+- **2 072 poster** har fortfarande en indirekt ledtråd som återanvänds minst fem gånger inom språket. Detta är en granskningsflagga, inte 2 072 bevisade fel. Många konkreta exempel är rena kategoripåminnelser.
 - **24 svar** innehåller möjliga alternativ som ett enda långt svar, exempelvis MORMOR ELLER FARMOR. De behöver ersättas med språkligt och semantiskt konsekventa spelbara svar; de har inte ändrats godtyckligt.
 - **16 långa svar** behöver spelbarhetsbedömning.
 - De 108 ursprungliga grupperna med olika nivåer för likadant skrivna svar har gåtts igenom. Fem skillnader behålls med dokumenterade skäl: svenska VIND, engelska RUNNING och spanska MUÑECA, HELADO och VELA. Det är olika betydelser eller övningsmål, inte fem kvarvarande obeslutade grupper.
-- Hemma (29 begrepp), Färger (27 begrepp) och Kroppen (35 begrepp) är genomlästa på alla nio språk: totalt **819 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
+- Hemma (29 begrepp), Färger (27), Kroppen (35), Skola (43) och fem vårdyrken är genomlästa på alla nio språk: totalt **1 251 poster**. Bedömningen omfattar svar, betydelse, kategori, nivå och båda ledtrådarna. Övriga delar är fortfarande helt eller delvis ogranskade. Säkerhetstester ersätter inte denna läsning.
 
 Inventeringsskriptet kan återskapa en granskningspost för varje publicerad post i `docs/EXISTING-CONTENT-AUDIT.json`. Sammanställningen för denna körning sparas i `docs/content-review/summary.json`. `technicalCheck` anger strukturell kontroll. `semanticReview` anger genomläst, partiellt granskat eller inte klart. En SHA-256-signatur över de relevanta innehållsfälten gör att en ändrad post automatiskt förlorar sin genomlästa status; nya poster får inte statusen från sin kategori. `correctedFields` visar exakt vilka fält som omfattas. Pågående status får inte användas som intyg om att allt är rätt.
 
@@ -92,3 +97,10 @@ Ytterligare kontrollerade språkfall: [RAE muñeca](https://dle.rae.es/mu%C3%B1e
 - British Council, [Body parts (A1–A2)](https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2/body-parts-1): stöd för att vardagliga kroppsord ingår i tidig språkinlärning. Spelets enskilda nivåval är egna bedömningar av betydelse och stavning.
 - NHS, [Draining blocked bile ducts](https://www.guysandstthomas.nhs.uk/health-information/draining-blocked-bile-ducts): leverns produktion av galla.
 - Wye Valley NHS, [Information about kidneys](https://www.wyevalley.nhs.uk/visitors-and-patients/county-hospital-acute/a-z-departments/renal/information-about-kidneys-and-kidney-disease.aspx): filtrering av blod och utsöndring via urin.
+
+### Källor för skolgenomgången
+
+- [British Council: School, A1](https://learnenglish.britishcouncil.org/free-resources/vocabulary/a1-a2/school): allmän nivåförankring för vanliga skolbegrepp, inte en officiell klassning av varje stavningsuppgift.
+- [Goethe: A1 Fit in Deutsch 1](https://www.goethe.de/pro/relaunch/prf/de/Goethe-Zertifikat_A1_Fit1_Wortliste.pdf): referensram för tidiga tyska skol- och vardagsord.
+- [Duden: Zwischenmahlzeit](https://www.duden.de/rechtschreibung/Zwischenmahlzeit): betydelse och stavning; svårt väljs redaktionellt för sammansättningen i bokstavsgissningen.
+- [Cambridge: child](https://dictionary.cambridge.org/dictionary/english/child): pluralformen children och uttrycket children’s book. BOOK FOR CHILDREN används här för befintlig inmatningskompatibilitet.
