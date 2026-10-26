@@ -1,6 +1,6 @@
 # Blomkampen – English
 
-675 publicerade poster. Källa: src/content/catalog.json.
+691 publicerade poster. Källa: src/content/catalog.json.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 | GOAT | 🐾 Animals | easy | A smaller hoofed animal often kept on farms | Likes to climb |
 | MOUSE | 🐾 Animals | easy | Small animal that likes cheese | Small and quick |
 | BEE | 🐾 Animals | easy | It buzzes and makes honey | Flies from flower to flower |
-| WORM | 🐾 Animals | easy | It crawls in the ground | Likes moist soil |
+| EARTHWORM | 🐾 Animals | easy | A long, legless animal that burrows through soil. | Helps break down dead plant material. |
 | ANT | 🐾 Animals | easy | Small and strong insect | Lives in large groups |
 | LION | 🐾 Animals | easy | King of the jungle | Has a big mane |
 | ELEPHANT | 🐾 Animals | easy | Big animal with a trunk | Has a good memory |
@@ -109,18 +109,18 @@
 | JAM | 🍎 Food | easy | Sweet from berries on sandwich | Sticky and good |
 | MEAT | 🍎 Food | easy | Protein from animals | Fried or grilled |
 | PASTA | 🍎 Food | easy | Italian noodles | Boiled in water |
-| PEAR | 🍎 Food | easy | Green or yellow fruit with narrow top | Sweet and juicy |
+| PEAR | 🍎 Food | easy | A juicy fruit, often rounded below and narrower near the stem. | Sweet and juicy |
 | GRAPE | 🍎 Food | easy | Small round fruits in clusters | Grows on vines |
 | CHOCOLATE | 🍎 Food | easy | Brown sweet made from cocoa | Melts in your mouth |
 | HONEY | 🍎 Food | easy | Sweet food that bees make | Golden and sticky |
 | CRACKER | 🍎 Food | easy | Crunchy and dry baked good | Tastes good with cheese |
 | WATER | 🍎 Food | easy | We drink it every day | The basis of life |
 | TEA | 🍎 Food | easy | Hot drink made from leaves | Calms and warms |
-| HAM | 🍎 Food | easy | Meat often served in thin slices | Pink on the sandwich |
+| HAM | 🍎 Food | easy | Meat from a pig’s hind leg, often eaten in thin slices. | Pink on the sandwich |
 | BUN | 🍎 Food | easy | Soft baked good, often with cinnamon | Swedish classic |
-| YOGURT | 🍎 Food | easy | Thick white drink made from milk | Tangy and creamy |
+| YOGURT | 🍎 Food | easy | A milk product with a tangy taste made by fermentation. | Tangy and creamy |
 | WALNUT | 🍎 Food | easy | Hard shell, tasty kernel | Looks like a brain |
-| ALMOND | 🍎 Food | easy | Oval small nut | Often in Christmas treats |
+| ALMOND | 🍎 Food | easy | An elongated edible seed with brown skin and a pale inside. | Often in Christmas treats |
 | CARROT | 🍎 Food | hard | Orange vegetable under the ground | Rabbits' favorite |
 | POTATO | 🍎 Food | hard | Round root that becomes fries | Boiled, fried or baked |
 | CUCUMBER | 🍎 Food | hard | Long and green vegetable | Fresh in salad |
@@ -128,7 +128,7 @@
 | BROCCOLI | 🍎 Food | hard | Green vegetable that looks like a tree | Mini-tree on the plate |
 | SALAD | 🍎 Food | hard | Green leaves you eat | Fresh and light |
 | PANCAKE | 🍎 Food | hard | Flat and round, eaten with jam | Fried in a pan |
-| MEATBALL | 🍎 Food | hard | Round and brown, classic food | Served with lingonberry |
+| MEATBALL | 🍎 Food | hard | Small balls of seasoned minced meat that are cooked. | Served with lingonberry |
 | SANDWICH | 🍎 Food | hard | Bread with toppings | Quick breakfast |
 | STRAWBERRY | 🍎 Food | hard | Red summer berry | Midsummer's taste |
 | RASPBERRY | 🍎 Food | hard | Small red berry in the forest | Soft and sweet |
@@ -142,7 +142,7 @@
 | CHERRY | 🍎 Food | hard | Small red fruit with a stem | The cherry on top |
 | PEACH | 🍎 Food | hard | Juicy fruit with fuzzy skin | Soft and sweet |
 | APRICOT | 🍎 Food | hard | Small orange fruit like peach | Sun's color |
-| MELON | 🍎 Food | hard | Big juicy fruit, yellow outside | Sweet and watery |
+| MELON | 🍎 Food | hard | A rounded fruit with sweet juicy flesh and many seeds in the centre. | Sweet and watery |
 | KIWI | 🍎 Food | hard | Small fuzzy fruit, green inside | Tart and exotic |
 | MANGO | 🍎 Food | hard | Sweet tropical fruit, orange color | King of the tropics |
 | LEMON | 🍎 Food | hard | Sour yellow fruit for lemonade | Tart and fresh |
@@ -240,7 +240,7 @@
 | HAIR | 👋 Body | easy | Grows on the head | Can be cut |
 | ARM | 👋 Body | easy | Between shoulder and hand | Reaches out |
 | LEG | 👋 Body | easy | You stand on them | Long and strong |
-| TUMMY | 👋 Body | easy | Where the food goes | Can rumble |
+| TUMMY | 👋 Body | easy | The front of your body below your chest. | Can rumble |
 | HEART | 👋 Body | easy | It beats in your chest | Pumps blood |
 | TOOTH | 👋 Body | easy | You chew with them | White and hard |
 | TONGUE | 👋 Body | easy | Tastes the food | Red and soft |
@@ -268,24 +268,24 @@
 | SKELETON | 👋 Body | hard | All the bones in the body | Over 200 parts |
 | SCHOOL | 🏫 School | easy | Place where we learn and have friends | Go there every day |
 | TEACHER | 🏫 School | easy | Person who teaches us at school | Helps you understand |
-| DESK | 🏫 School | easy | We sit at it in the classroom | Place for books |
-| BOARD | 🏫 School | easy | Teacher writes on it with chalk | Big and green |
+| DESK | 🏫 School | easy | A table in a classroom where a pupil sits and works. | Think about a normal day at school. |
+| BOARD | 🏫 School | easy | A large surface at the front of a classroom that the teacher writes on. | Think about a normal day at school. |
 | CHALK | 🏫 School | easy | White stick to write on the board | Crumbles away |
 | NOTEBOOK | 🏫 School | easy | We write homework in it | Thin pages |
 | PENCILCASE | 🏫 School | easy | We store pens and erasers in it | Small case |
 | RULER | 🏫 School | easy | We use it to draw straight lines | Long and straight |
-| CRAYONS | 🏫 School | easy | We draw colorful pictures with them | Many shades |
-| MATH | 🏫 School | easy | We solve them in mathematics class | Plus and minus |
+| CRAYONS | 🏫 School | hard | Small sticks of colored wax used for drawing. | It helps you make a picture. |
+| MATH | 🏫 School | hard | The school subject about numbers, shapes and calculations. | Think about working with numbers. |
 | GRADE | 🏫 School | easy | We get it for good work | Shows how you did |
 | RECESS | 🏫 School | easy | Break between classes | Time to play |
 | SNACK | 🏫 School | easy | We eat it during recess | Small hunger |
 | FRIEND | 🏫 School | easy | Buddy from school | Plays with you |
-| CLASS | 🏫 School | easy | 45 minutes of learning at school | Has start and end |
-| NUMBER | 🏫 School | easy | 1, 2, 3... we learn them in math | For counting |
+| LESSON | 🏫 School | easy | A period of teaching in which pupils study a subject. | Think about a normal day at school. |
+| NUMBER | 🏫 School | hard | A quantity that tells you how many things there are. | Think about working with numbers. |
 | LETTER | 🏫 School | easy | A, B, C... we learn them at school | Forms words |
 | SONG | 🏫 School | easy | We sing it in music class | Melody and lyrics |
 | DRAWING | 🏫 School | easy | We make it in art class | Made with pencil |
-| GYM | 🏫 School | easy | Physical exercise in PE class | Run and play |
+| PHYSICAL EDUCATION | 🏫 School | easy | A school subject in which pupils practise movement, games and sports. | Think about a normal day at school. |
 | HOMEWORK | 🏫 School | hard | Task we do at home for school | Must be done |
 | SCHEDULE | 🏫 School | hard | Shows which classes we have which day | Plans the week |
 | GRADEBOOK | 🏫 School | hard | Teacher writes grades in it | Stores information |
@@ -295,11 +295,10 @@
 | CHAPTER | 🏫 School | hard | Part of the book we learn | One bit at a time |
 | TEST | 🏫 School | hard | Exam we write at school | Shows what you know |
 | DICTATION | 🏫 School | hard | Teacher reads, we write | Listen carefully |
-| QUIZ | 🏫 School | hard | Short test in a lesson | New words each week |
+| QUIZ | 🏫 School | hard | A short test with a few questions about what you have learned. | You get to show what you have learned. |
 | FIELDTRIP | 🏫 School | hard | School trip | Away from school |
 | AFTERSCHOOL | 🏫 School | hard | Activity after classes | After school |
-| PROTRACTOR | 🏫 School | hard | We use it to draw circles | Pointy tool |
-| ANGLERULER | 🏫 School | hard | Measures angles | Half-circle shaped |
+| PROTRACTOR | 🏫 School | hard | A tool marked in degrees for measuring angles. | You can use it in geometry. |
 | CALCULATOR | 🏫 School | hard | Machine that calculates for us | Buttons with numbers |
 | MOM | 👨‍👩‍👧‍👦 Family | easy | Woman who gave birth to us | Always there for you |
 | DAD | 👨‍👩‍👧‍👦 Family | easy | Man who is our parent | Strong and safe |
@@ -495,56 +494,56 @@
 | ROWING | 🏅 Sports | hard | Paddling in a narrow boat on water | Pull the oars |
 | ARCHERY | 🏅 Sports | hard | Shooting arrows at a target | Hit the bullseye |
 | LACROSSE | 🏅 Sports | hard | Team sport with sticks and a small ball | Catch and throw with net |
-| PANTS | 👗 Clothes | easy | Clothing for the legs | Two tubes together |
-| SWEATER | 👗 Clothes | easy | Warm top made of fabric | Keeps your upper body warm |
-| JACKET | 👗 Clothes | easy | Outer garment against cold and rain | Zip it up |
-| HAT | 👗 Clothes | easy | Warms the head in winter | On top of you |
-| GLOVES | 👗 Clothes | easy | Warms the hands in the cold | One for each hand |
-| SOCKS | 👗 Clothes | easy | Soft garments for the feet | Inside the shoes |
-| SHOES | 👗 Clothes | easy | Protects feet when walking | Tie them up! |
-| DRESS | 👗 Clothes | easy | Pretty garment for girls and women | Swirls when you spin |
-| SHORTS | 👗 Clothes | easy | Short pants for summer | Cool when it's hot |
-| SCARF | 👗 Clothes | easy | Wrapped around the neck for warmth | Long and soft |
-| CAP | 👗 Clothes | easy | Protection from the sun on head | Brim in front |
-| BOOTS | 👗 Clothes | easy | Tall shoes that protect from water | Good in rain and snow |
-| PAJAMAS | 👗 Clothes | easy | Clothes you sleep in | Soft and cozy |
-| SWIMSUIT | 👗 Clothes | easy | Garment for swimming | For the pool or beach |
-| OVERALLS | 👗 Clothes | easy | Clothing that covers the whole body | All in one |
-| TUXEDO | 👗 Clothes | hard | Fine black suit for parties | Elegant and stylish |
-| NECKTIE | 👗 Clothes | hard | Tied around the neck with a suit | Knot under the chin |
-| BELT | 👗 Clothes | hard | Keeps the pants up | Around the waist |
-| BLAZER | 👗 Clothes | hard | Finer jacket over a shirt | Buttons in front |
-| VEST | 👗 Clothes | hard | Sleeveless garment over a shirt | No sleeves |
-| SANDALS | 👗 Clothes | hard | Open shoes for summer | Toes are visible |
-| PONCHO | 👗 Clothes | hard | Big fabric with hole for the head | Hangs loosely |
-| SUSPENDERS | 👗 Clothes | hard | Straps that hold up pants over shoulders | Over the shoulders |
-| RAINCOAT | 👗 Clothes | hard | Waterproof jacket against rain | Water rolls off |
-| BATHROBE | 👗 Clothes | hard | Soft garment worn at home after shower | Fluffy and warm |
-| DOCTOR | 💼 Jobs | easy | Helps sick people get well | White coat and stethoscope |
-| FIREFIGHTER | 💼 Jobs | easy | Puts out fires and saves lives | Red truck and hose |
-| POLICE | 💼 Jobs | easy | Makes sure rules are followed | Blue lights and uniform |
-| BAKER | 💼 Jobs | easy | Bakes bread and cakes | Smells great in the morning |
-| FARMER | 💼 Jobs | easy | Works with animals and grows food | Out in the fields |
-| PILOT | 💼 Jobs | easy | Flies airplanes | High up in the clouds |
-| CHEF | 💼 Jobs | easy | Cooks food in a restaurant | Tall white hat |
-| BARBER | 💼 Jobs | easy | Cuts and styles hair | Scissors and comb |
-| DENTIST | 💼 Jobs | easy | Takes care of teeth | Drills and fills |
-| NURSE | 💼 Jobs | easy | Takes care of patients at hospital | Gives medicine and bandages |
-| DRIVER | 💼 Jobs | easy | Drives a bus with passengers | Stops at the bus stop |
-| PAINTER | 💼 Jobs | easy | Paints walls and houses | Brush and paint |
-| CARPENTER | 💼 Jobs | easy | Builds things from wood | Hammer and nails |
-| MAILMAN | 💼 Jobs | easy | Delivers mail to homes | Letters and packages |
-| VET | 💼 Jobs | easy | Doctor for animals | Helps sick animals |
-| ASTRONAUT | 💼 Jobs | hard | Travels to space | Among the stars |
-| ARCHAEOLOGIST | 💼 Jobs | hard | Digs up old objects | History's detective |
-| JOURNALIST | 💼 Jobs | hard | Writes news and reports | Asks and tells |
-| ARCHITECT | 💼 Jobs | hard | Draws and plans buildings | Creates houses on paper |
-| PHARMACIST | 💼 Jobs | hard | Works with medicines | Medicine and advice |
-| ELECTRICIAN | 💼 Jobs | hard | Works with electricity and cables | Lights up your home |
-| DIPLOMAT | 💼 Jobs | hard | Works for their country abroad | Negotiates and represents |
-| PHOTOGRAPHER | 💼 Jobs | hard | Takes professional pictures | Captures moments |
-| MECHANIC | 💼 Jobs | hard | Repairs cars and machines | Wrench and oil |
-| PROGRAMMER | 💼 Jobs | hard | Writes code for computers | Creates with the keyboard |
+| TROUSERS | 👗 Clothes | easy | Clothing for the legs | Worn on the lower part of the body. |
+| SWEATER | 👗 Clothes | easy | Warm top made of fabric | Can help when the air is cold. |
+| JACKET | 👗 Clothes | easy | Outer garment against cold and rain | May be put on before going outside. |
+| WINTER HAT | 👗 Clothes | easy | A soft head covering that keeps you warm in cold weather. | Can help when the air is cold. |
+| GLOVES | 👗 Clothes | easy | Warms the hands in the cold | Can help when the air is cold. |
+| SOCKS | 👗 Clothes | easy | Soft garments for the feet | Found at the bottom of the body. |
+| SHOES | 👗 Clothes | easy | Protects feet when walking | Found at the bottom of the body. |
+| DRESS | 👗 Clothes | easy | Pretty garment for girls and women | Covers a larger part of the body. |
+| SHORTS | 👗 Clothes | easy | Short pants for summer | Worn on the lower part of the body. |
+| SCARF | 👗 Clothes | easy | Wrapped around the neck for warmth | Can help when the air is cold. |
+| CAP | 👗 Clothes | easy | Protection from the sun on head | May be put on before going outside. |
+| BOOTS | 👗 Clothes | easy | Tall shoes that protect from water | Found at the bottom of the body. |
+| PAJAMAS | 👗 Clothes | easy | Clothes you sleep in | Often used when relaxing at home. |
+| SWIMWEAR | 👗 Clothes | easy | Garment for swimming | Has a purpose when water is nearby. |
+| COVERALLS | 👗 Clothes | easy | A one-piece garment joining the upper body and two trouser legs. | Covers a larger part of the body. |
+| TUXEDO | 👗 Clothes | hard | Fine black suit for parties | May be part of an outfit for a formal event. |
+| NECKTIE | 👗 Clothes | hard | Tied around the neck with a suit | May be part of an outfit for a formal event. |
+| BELT | 👗 Clothes | hard | Keeps the pants up | Helps keep a garment in place. |
+| BLAZER | 👗 Clothes | hard | Finer jacket over a shirt | May be part of an outfit for a formal event. |
+| WAISTCOAT | 👗 Clothes | hard | Sleeveless garment over a shirt | Covers a larger part of the body. |
+| SANDALS | 👗 Clothes | hard | Open shoes for summer | Found at the bottom of the body. |
+| PONCHO | 👗 Clothes | hard | Big fabric with hole for the head | May be put on before going outside. |
+| SUSPENDERS | 👗 Clothes | hard | Straps over the shoulders that hold trousers up. | Helps keep a garment in place. |
+| RAIN JACKET | 👗 Clothes | hard | A short outer garment that keeps the upper body dry in rain. | Has a purpose when water is nearby. |
+| BATHROBE | 👗 Clothes | hard | Soft garment worn at home after shower | Often used when relaxing at home. |
+| DOCTOR | 💼 Jobs | easy | Helps sick people get well | Works to protect or restore health. |
+| FIREFIGHTER | 💼 Jobs | easy | Puts out fires and saves lives | May help when something dangerous happens. |
+| POLICE OFFICER | 💼 Jobs | easy | Investigates crimes and helps keep people safe. | May help when something dangerous happens. |
+| BAKER | 💼 Jobs | easy | Bakes bread and cakes | The work contributes to what we eat. |
+| FARMER | 💼 Jobs | easy | Grows crops on fields as a job. | Often works outdoors with soil and plants. |
+| PILOT | 💼 Jobs | easy | Flies airplanes | Often travels as part of the job. |
+| CHEF | 💼 Jobs | easy | Cooks food in a restaurant | The work contributes to what we eat. |
+| HAIRDRESSER | 💼 Jobs | easy | Cuts and styles people’s hair. | Helps people change their appearance. |
+| DENTIST | 💼 Jobs | easy | Takes care of teeth | Works to protect or restore health. |
+| NURSE | 💼 Jobs | easy | Takes care of patients at hospital | Works to protect or restore health. |
+| BUS DRIVER | 💼 Jobs | easy | Drives a large vehicle that picks up passengers at stops. | Often travels as part of the job. |
+| HOUSE PAINTER | 💼 Jobs | easy | Applies paint to walls and other building surfaces as a job. | The work is connected with buildings and their interiors. |
+| CARPENTER | 💼 Jobs | easy | Builds things from wood | The work is connected with buildings and their interiors. |
+| MAIL CARRIER | 💼 Jobs | easy | Delivers mail to homes | Often travels as part of the job. |
+| VET | 💼 Jobs | easy | Doctor for animals | Works to protect or restore health. |
+| ASTRONAUT | 💼 Jobs | hard | Travels to space | Explores things far from everyday life. |
+| ARCHAEOLOGIST | 💼 Jobs | hard | Digs up old objects | Explores things far from everyday life. |
+| JOURNALIST | 💼 Jobs | hard | Writes news and reports | Works with creating, interpreting or communicating information. |
+| ARCHITECT | 💼 Jobs | hard | Draws and plans buildings | The work is connected with buildings and their interiors. |
+| PHARMACIST | 💼 Jobs | hard | Works with medicines | Works to protect or restore health. |
+| ELECTRICIAN | 💼 Jobs | hard | Works with electricity and cables | Makes technical equipment work. |
+| DIPLOMAT | 💼 Jobs | hard | Works for their country abroad | Works with creating, interpreting or communicating information. |
+| PHOTOGRAPHER | 💼 Jobs | hard | Takes professional pictures | Works with creating, interpreting or communicating information. |
+| MECHANIC | 💼 Jobs | hard | Repairs cars and machines | Makes technical equipment work. |
+| PROGRAMMER | 💼 Jobs | hard | Writes code for computers | Works with creating, interpreting or communicating information. |
 | HAPPY | 😊 Feelings | easy | Feeling when everything is good | Smiling face |
 | SAD | 😊 Feelings | easy | Feeling when you want to cry | Tears in the eyes |
 | ANGRY | 😊 Feelings | easy | Feeling when you're irritated | Frowning forehead |
@@ -565,33 +564,33 @@
 | FRUSTRATED | 😊 Feelings | hard | Feeling when something doesn't work | Want to give up |
 | NOSTALGIC | 😊 Feelings | hard | Feeling of missing the past | Remember old times |
 | INSPIRED | 😊 Feelings | hard | Feeling of creativity and motivation | Full of ideas |
-| KITCHEN | 🏠 Home | easy | The room where you cook food | Stove and fridge |
-| BEDROOM | 🏠 Home | easy | The room where you sleep | Bed and pillow |
-| BATHROOM | 🏠 Home | easy | The room where you shower | Water and soap |
-| LIVINGROOM | 🏠 Home | easy | The room where the family hangs out | Sofa and TV |
-| STAIRS | 🏠 Home | easy | You walk up them to the next floor | Step by step |
-| WINDOW | 🏠 Home | easy | You look out through it | Glass in the wall |
-| ROOF | 🏠 Home | easy | The top of the house | Protects from rain |
-| FLOOR | 🏠 Home | easy | You walk on it indoors | Under your feet |
-| SOFA | 🏠 Home | easy | Soft furniture to sit on | Cozy to curl up in |
-| FRIDGE | 🏠 Home | easy | Keeps the food cold | Cold inside |
-| STOVE | 🏠 Home | easy | You cook food on it | Gets hot |
-| SINK | 🏠 Home | easy | You wash dishes in it | Full of water |
-| CLOSET | 🏠 Home | easy | Cabinet where you store clothes | Full of garments |
-| CARPET | 🏠 Home | easy | Soft fabric on the floor | Warm under your feet |
-| BOOKSHELF | 🏠 Home | easy | Furniture for storing books | Full of stories |
-| BALCONY | 🏠 Home | hard | Small outdoor space outside the apartment | View without going outside |
-| BASEMENT | 🏠 Home | hard | Room below ground level in the house | Dark and cool |
-| ATTIC | 🏠 Home | hard | Space at the very top under the roof | Old things stored here |
-| PORCH | 🏠 Home | hard | Covered outdoor space on the house | Outside but sheltered |
-| CHIMNEY | 🏠 Home | hard | Smoke goes out through it | Santa climbs down |
-| MAILBOX | 🏠 Home | hard | Where the mail lands | Open and check! |
-| GARAGE | 🏠 Home | hard | Where the car is parked | Big door that opens |
-| LAUNDRY | 🏠 Home | hard | Room where you wash clothes | Machines that spin |
-| PATIO | 🏠 Home | hard | Outdoor area in the garden by the house | Grill and hang out |
-| HALLWAY | 🏠 Home | hard | The entrance area you come into first | Hang up your jacket |
-| DRAGONFLY | 🐾 Animals | hard | Insect with large wings often seen near water | Hovers over ponds |
-| GRASSHOPPER | 🐾 Animals | hard | Green insect that jumps high in the grass | Bounces through meadows |
+| KITCHEN | 🏠 Home | easy | The room where you cook food | Think about preparing and keeping food. |
+| BEDROOM | 🏠 Home | easy | The room where you sleep | A place to rest at the end of the day. |
+| BATHROOM | 🏠 Home | easy | The room where you shower | Water is used here at home. |
+| LIVING ROOM | 🏠 Home | easy | The room where the family hangs out | Several people can relax together. |
+| STAIRS | 🏠 Home | easy | You walk up them to the next floor | Think about different levels in a house. |
+| WINDOW | 🏠 Home | easy | You look out through it | Connected with the space outside a house. |
+| ROOF | 🏠 Home | easy | The top of the house | Found high up on or beside a house. |
+| FLOOR | 🏠 Home | easy | You walk on it indoors | Look down when standing in a room. |
+| SOFA | 🏠 Home | easy | Soft furniture to sit on | Several people can relax together. |
+| FRIDGE | 🏠 Home | easy | Keeps the food cold | Think about preparing and keeping food. |
+| STOVE | 🏠 Home | easy | You cook food on it | Think about preparing and keeping food. |
+| KITCHEN SINK | 🏠 Home | easy | A basin in the room where food is prepared, used for washing dishes. | Water is used here at home. |
+| WARDROBE | 🏠 Home | easy | A cupboard for hanging or storing clothes. | Helps keep your belongings organized. |
+| RUG | 🏠 Home | easy | A piece of thick fabric used to cover part of a floor. | Look down when standing in a room. |
+| BOOKSHELF | 🏠 Home | easy | Furniture for storing books | Helps keep your belongings organized. |
+| BALCONY | 🏠 Home | hard | Small outdoor space outside the apartment | Connected with the space outside a house. |
+| BASEMENT | 🏠 Home | hard | Room below ground level in the house | Think about different levels in a house. |
+| ATTIC | 🏠 Home | hard | Space at the very top under the roof | Think about different levels in a house. |
+| VERANDA | 🏠 Home | hard | A roofed outdoor area attached to a house. | Found high up on or beside a house. |
+| CHIMNEY | 🏠 Home | hard | Smoke goes out through it | Found high up on or beside a house. |
+| MAILBOX | 🏠 Home | hard | Where the mail lands | A message on paper may arrive here. |
+| GARAGE | 🏠 Home | hard | An enclosed space for parking a car. | Connected with where a car is kept. |
+| LAUNDRY ROOM | 🏠 Home | hard | A room with equipment for washing clothes. | Water is used here at home. |
+| PATIO | 🏠 Home | hard | An outdoor sitting area with a paved surface. | Connected with the space outside a house. |
+| HALLWAY | 🏠 Home | hard | An indoor passage connecting rooms. | People pass through here when coming or going. |
+| DRAGONFLY | 🐾 Animals | hard | An insect with a long body and two pairs of wings, often near water. | Its young live in water. |
+| GRASSHOPPER | 🐾 Animals | hard | An insect with long hind legs for jumping. | Can be found among grasses and other plants. |
 | PANCAKE | 🍎 Food | easy | Flat food cooked in a pan | Flat and round |
 | STRAWBERRY | 🍎 Food | easy | Red berry that grows on the ground | Summer favorite |
 | BLUEBERRY | 🍎 Food | easy | Small blue berry from the forest | Picked in the woods |
@@ -679,3 +678,20 @@
 | Å | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
 | Ä | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
 | Ö | 🔤 Teckenspråk Alfabet | easy | Which Swedish letter does the hand show? | Which Swedish letter does the hand show? |
+| CATS | Number and plurals | easy | Write the plural form. One cat, two ___. |  |
+| AN | Articles and definiteness | easy | Choose the indefinite article. I ate ___ apple. |  |
+| RUNS | Verb forms | easy | Put the verb in the present tense to fit the sentence. The base form is in parentheses. She ___ every day. (run) |  |
+| RAN | Verb forms | hard | Fill in the verb form for the past. The base form is in parentheses. Yesterday I ___ to school. (run) |  |
+| RUNNING | Verb forms | hard | Fill in the verb’s ing-form for an ongoing action. I am ___ right now. (run) |  |
+| BUTTERFLY | 🐾 Animals | hard | An insect with broad wings that often visits flowers. | Develops from an egg through a caterpillar and a pupa. |
+| GARAGE DOOR | 🏠 Home | hard | Large door at the entrance to an enclosed space for parking a car. | Connected with where a car is kept. |
+| DECK | 🏠 Home | hard | An outdoor platform made of wooden boards beside a house. | Connected with the space outside a house. |
+| ENTRANCE | 🏠 Home | hard | The place where you go into a building. | People pass through here when coming or going. |
+| YARD | 🏠 Home | hard | An open area of ground next to a house. | Connected with the space outside a house. |
+| CUFFS | 👗 Clothes | hard | The ends of shirt sleeves at the wrists. | A small part of a larger outfit. |
+| WRITTEN TEST | 🏫 School | hard | A test where you write your answers. | You get to show what you have learned. |
+| COLORED PENCILS | 🏫 School | easy | Wooden drawing tools with cores in different colors. | It helps you make a picture. |
+| MATH PROBLEM | 🏫 School | easy | An exercise where you calculate with numbers to find an answer. | Think about working with numbers. |
+| DIGIT | 🏫 School | easy | A single symbol such as 0 or 7 used to write numbers. | Think about working with numbers. |
+| VOCABULARY WORDS | 🏫 School | hard | Words in a language whose meanings and spellings you are learning. | They help you express more ideas. |
+| DRAWING COMPASS | 🏫 School | hard | A tool with two arms used to draw circles on paper. | You can use it in geometry. |

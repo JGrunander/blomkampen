@@ -1,6 +1,6 @@
 # Blomkampen – Svenska
 
-645 publicerade poster. Källa: src/content/catalog.json.
+663 publicerade poster. Källa: src/content/catalog.json.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -17,7 +17,7 @@
 | GET | 🐾 Djur | easy | Ett mindre klövdjur som ofta hålls på gårdar | Klättrar gärna |
 | MUS | 🐾 Djur | easy | Litet djur som gillar ost | Liten och snabb |
 | BI | 🐾 Djur | easy | Det surrar och gör honung | Flyger från blomma till blomma |
-| MASK | 🐾 Djur | easy | Den kryper i jorden | Gillar fuktig jord |
+| DAGGMASK | 🐾 Djur | easy | Ett långsmalt djur utan ben som gräver gångar i jorden. | Hjälper till att bryta ner döda växtdelar. |
 | MYRA | 🐾 Djur | easy | Liten och stark insekt | Lever i stora grupper |
 | LEJON | 🐾 Djur | easy | Djungelns kung | Har en stor man |
 | ELEFANT | 🐾 Djur | easy | Stort djur med snabel | Har bra minne |
@@ -109,18 +109,18 @@
 | SYLT | 🍎 Mat | easy | Söt av bär på mackan | Klibbig och god |
 | KÖTT | 🍎 Mat | easy | Protein från djur | Steks eller grillas |
 | PASTA | 🍎 Mat | easy | Italienska nudlar | Kokas i vatten |
-| PÄRON | 🍎 Mat | easy | Grön eller gul frukt med smal topp | Söt och saftig |
+| PÄRON | 🍎 Mat | easy | Saftig frukt som ofta är rund nedtill och smalare vid skaftet. | Söt och saftig |
 | DRUVA | 🍎 Mat | easy | Små runda frukter i klasar | Växer på vinrankor |
 | CHOKLAD | 🍎 Mat | easy | Brun sötsak av kakao | Smälter i munnen |
 | HONUNG | 🍎 Mat | easy | Söt mat som bin gör | Gyllene och klibbig |
 | KEX | 🍎 Mat | easy | Knaprigt och torrt bakverk | Smakar gott med ost |
 | VATTEN | 🍎 Mat | easy | Vi dricker det varje dag | Livets grund |
 | TE | 🍎 Mat | easy | Varm dryck av blad | Lugnar och värmer |
-| SKINKA | 🍎 Mat | easy | Kött som ofta serveras i tunna skivor | Rosa på mackan |
+| SKINKA | 🍎 Mat | easy | Kött från grisens bakben, som ofta äts i tunna skivor. | Rosa på mackan |
 | BULLE | 🍎 Mat | easy | Mjukt bakverk, ofta med kanel | Svensk klassiker |
-| YOGHURT | 🍎 Mat | easy | Tjock vit dryck av mjölk | Syrlig och krämig |
+| YOGHURT | 🍎 Mat | easy | Mjölkprodukt som får en syrlig smak genom jäsning. | Syrlig och krämig |
 | VALNÖT | 🍎 Mat | easy | Hårt skal, god kärna | Ser ut som en hjärna |
-| MANDEL | 🍎 Mat | easy | Avlång liten nöt | Finns i julgranen |
+| MANDEL | 🍎 Mat | easy | Avlång ätlig kärna med brunt skal och ljus insida. | Används bland annat i marsipan. |
 | MOROT | 🍎 Mat | hard | Orange grönsak under jorden | Kaninens favorit |
 | POTATIS | 🍎 Mat | hard | Rund rotfrukt som blir pommes | Kokas, steks eller gratängs |
 | GURKA | 🍎 Mat | hard | Lång och grön grönsak | Fräsch i salladen |
@@ -128,7 +128,7 @@
 | BROCCOLI | 🍎 Mat | hard | Grön grönsak som ser ut som ett träd | Mini-träd på tallriken |
 | SALLAD | 🍎 Mat | hard | Gröna blad man äter | Fräsch och lätt |
 | PANNKAKA | 🍎 Mat | hard | Platt och rund, äts med sylt | Steks i stekpanna |
-| KÖTTBULLAR | 🍎 Mat | hard | Runda och bruna, klassisk svensk mat | Serveras med lingon |
+| KÖTTBULLAR | 🍎 Mat | hard | Små bollar av kryddad köttfärs som steks eller kokas. | Serveras med lingon |
 | SMÖRGÅS | 🍎 Mat | hard | Bröd med pålägg | Snabb frukost |
 | JORDGUBBE | 🍎 Mat | hard | Röd sommarbär | Midsommarens smak |
 | HALLON | 🍎 Mat | hard | Litet rött bär i skogen | Mjukt och sött |
@@ -142,7 +142,7 @@
 | KÖRSBÄR | 🍎 Mat | hard | Liten röd frukt med stjälk | Pricken på tårtan |
 | PERSIKA | 🍎 Mat | hard | Saftig frukt med luddig yta | Mjuk och söt |
 | APRIKOS | 🍎 Mat | hard | Liten orange frukt lik persika | Solens färg |
-| MELON | 🍎 Mat | hard | Stor saftig frukt, gul utanpå | Söt och vattenrik |
+| MELON | 🍎 Mat | hard | Rund frukt med saftigt sött fruktkött och många frön i mitten. | Söt och vattenrik |
 | KIWI | 🍎 Mat | hard | Liten luddig frukt, grön inuti | Syrlig och exotisk |
 | MANGO | 🍎 Mat | hard | Söt tropisk frukt, orange färg | Tropikens kung |
 | CITRON | 🍎 Mat | hard | Sur gul frukt till lemonad | Syrlig och fräsch |
@@ -240,7 +240,7 @@
 | HÅR | 👋 Kroppen | easy | Växer på huvudet | Kan klippas |
 | ARM | 👋 Kroppen | easy | Mellan axel och hand | Sträcker sig ut |
 | BEN | 👋 Kroppen | easy | Man står på dem | Långa och starka |
-| MAGE | 👋 Kroppen | easy | Där maten hamnar | Kan kurra |
+| MAGE | 👋 Kroppen | easy | Kroppens framsida nedanför bröstet. | Kan kurra |
 | HJÄRTA | 👋 Kroppen | easy | Det slår i bröstet | Pumpar blod |
 | TAND | 👋 Kroppen | easy | Man tuggar med dem | Vit och hård |
 | TUNGA | 👋 Kroppen | easy | Smakar på maten | Röd och mjuk |
@@ -268,24 +268,24 @@
 | SKELETT | 👋 Kroppen | hard | Alla ben i kroppen | Över 200 delar |
 | SKOLA | 🏫 Skola | easy | Plats där vi lär oss och har kompisar | Går dit varje dag |
 | LÄRARE | 🏫 Skola | easy | Person som lär oss i skolan | Hjälper dig förstå |
-| BÄNK | 🏫 Skola | easy | Vi sitter vid den i klassrummet | Plats för böcker |
-| TAVLA | 🏫 Skola | easy | Läraren skriver på den med krita | Stor och grön |
+| SKOLBÄNK | 🏫 Skola | easy | Bord i klassrummet där eleven sitter och arbetar. | Tänk på en vanlig dag i klassrummet eller skolan. |
+| TAVLA | 🏫 Skola | easy | Stor yta längst fram i klassrummet som läraren skriver på. | Tänk på en vanlig dag i klassrummet eller skolan. |
 | KRITA | 🏫 Skola | easy | Vit pinne att skriva på tavlan med | Smular av sig |
 | HÄFTE | 🏫 Skola | easy | Vi skriver läxor i det | Tunna sidor |
 | PENNSKRIN | 🏫 Skola | easy | Vi förvarar pennor och sudd i det | Litet fodral |
 | LINJAL | 🏫 Skola | easy | Vi använder den för att rita raka linjer | Lång och rak |
-| FÄRGER | 🏫 Skola | easy | Vi ritar färgglada bilder med dem | Många nyanser |
-| TAL | 🏫 Skola | easy | Vi löser dem på matematiklektionen | Plus och minus |
+| FÄRGPENNOR | 🏫 Skola | easy | Pennor med olikfärgade stift som används för att rita. | Det hjälper dig att skapa en bild. |
+| RÄKNEUPPGIFT | 🏫 Skola | easy | En fråga där du använder tal och räknesätt för att hitta svaret. | Tänk på arbetet med tal. |
 | BETYG | 🏫 Skola | easy | Vi får det för bra arbete | Visar hur det gick |
 | RAST | 🏫 Skola | easy | Paus mellan lektionerna | Tid att leka |
 | MELLIS | 🏫 Skola | easy | Vi äter det på rasten | Liten hunger |
 | KOMPIS | 🏫 Skola | easy | Vän från skolan | Leker med dig |
-| LEKTION | 🏫 Skola | easy | 45 minuter lärande i skolan | Har start och slut |
-| SIFFRA | 🏫 Skola | easy | 1, 2, 3... vi lär oss dem i matte | För att räkna |
+| LEKTION | 🏫 Skola | easy | Undervisningstillfälle då elever arbetar med ett ämne. | Tänk på en vanlig dag i klassrummet eller skolan. |
+| SIFFRA | 🏫 Skola | easy | Ett enda tecken, till exempel 0 eller 7, som används för att skriva tal. | Tänk på arbetet med tal. |
 | BOKSTAV | 🏫 Skola | easy | A, B, C... vi lär oss dem i skolan | Bildar ord |
 | SÅNG | 🏫 Skola | easy | Vi sjunger den på musiklektionen | Melodi och text |
 | TECKNING | 🏫 Skola | easy | Vi gör den på bildlektionen | Skapad med penna |
-| IDROTT | 🏫 Skola | easy | Fysisk rörelse på gympan | Spring och lek |
+| IDROTT | 🏫 Skola | easy | Skolämne där vi övar rörelse, lekar och olika sporter. | Tänk på en vanlig dag i klassrummet eller skolan. |
 | LÄXA | 🏫 Skola | hard | Uppgift vi gör hemma för skolan | Måste vara klar |
 | SCHEMA | 🏫 Skola | hard | Visar vilka lektioner vi har vilken dag | Planerar veckan |
 | KLASSBOK | 🏫 Skola | hard | Läraren skriver betyg i den | Sparar information |
@@ -295,11 +295,11 @@
 | KAPITEL | 🏫 Skola | hard | Del av boken vi lär oss | En bit i taget |
 | PROV | 🏫 Skola | hard | Test vi skriver i skolan | Visar vad du kan |
 | DIKTAMEN | 🏫 Skola | hard | Läraren läser, vi skriver | Lyssna noga |
-| GLOSOR | 🏫 Skola | hard | Ord vi lär oss på språklektionen | Nya ord varje vecka |
+| GLOSOR | 🏫 Skola | hard | Ord på ett språk som man övar på att förstå och stava. | De hjälper dig att uttrycka fler saker. |
 | UTFLYKT | 🏫 Skola | hard | Skolresa | Bort från skolan |
 | FRITIDS | 🏫 Skola | hard | Aktivitet efter lektionerna | Efter skolan |
-| PASSARE | 🏫 Skola | hard | Vi använder den för att rita cirklar | Spetsigt verktyg |
-| GRADSKIVA | 🏫 Skola | hard | Mäter vinklar | Halvcirkelformad |
+| PASSARE | 🏫 Skola | hard | Ritverktyg med två ben som används för att rita cirklar. | Du kan använda det på geometrin. |
+| GRADSKIVA | 🏫 Skola | hard | Redskap med grader som används för att mäta vinklar. | Du kan använda det på geometrin. |
 | MINIRÄKNARE | 🏫 Skola | hard | Maskin som räknar åt oss | Knappar med siffror |
 | MAMMA | 👨‍👩‍👧‍👦 Familj | easy | Kvinna som födde oss | Alltid där för dig |
 | PAPPA | 👨‍👩‍👧‍👦 Familj | easy | Man som är vår förälder | Stark och trygg |
@@ -495,56 +495,56 @@
 | RODD | 🏅 Sport | hard | Paddla i en smal båt på vatten | Dra i årorna |
 | SKYTTE | 🏅 Sport | hard | Skjuta mot en måltavla | Träffa mitten |
 | LANDHOCKEY | 🏅 Sport | hard | Hockey på gräs med klubba och boll | Ute på fältet |
-| BYXOR | 👗 Kläder | easy | Klädesplagg för benen | Två rör ihop |
-| TRÖJA | 👗 Kläder | easy | Varm överdel av tyg | Håller överkroppen varm |
-| JACKA | 👗 Kläder | easy | Ytterplagg mot kyla och regn | Dra upp dragkedjan |
-| MÖSSA | 👗 Kläder | easy | Värmer huvudet på vintern | På toppen av dig |
-| VANTAR | 👗 Kläder | easy | Värmer händerna i kylan | En för varje hand |
-| STRUMPOR | 👗 Kläder | easy | Mjuka plagg för fötterna | Innanför skorna |
-| SKOR | 👗 Kläder | easy | Skyddar fötterna när man går | Knyt skorna! |
-| KLÄNNING | 👗 Kläder | easy | Flickors och kvinnors fina plagg | Svänger när du snurrar |
-| SHORTS | 👗 Kläder | easy | Korta byxor för sommar | Svalt när det är varmt |
-| HALSDUK | 👗 Kläder | easy | Lindas runt halsen för värme | Lång och mjuk |
-| KEPS | 👗 Kläder | easy | Skydd mot solen på huvudet | Skärm framtill |
-| STÖVLAR | 👗 Kläder | easy | Höga skor som skyddar mot vatten | Bra i regn och snö |
-| PYJAMAS | 👗 Kläder | easy | Kläder man sover i | Mjukt och mysigt |
-| BADKLÄDER | 👗 Kläder | easy | Plagg för simning | Till poolen eller stranden |
-| OVERALL | 👗 Kläder | easy | Klädesplagg som täcker hela kroppen | Allt i ett |
-| SMOKING | 👗 Kläder | hard | Fin svart kostym för fester | Elegant och stilig |
-| KRAVATT | 👗 Kläder | hard | Binder man runt halsen till kostym | Knut under hakan |
-| BÄLTE | 👗 Kläder | hard | Håller byxorna uppe | Runt midjan |
-| KAVAJ | 👗 Kläder | hard | Finare jacka till skjorta | Knappar framtill |
-| VÄST | 👗 Kläder | hard | Ärmlöst plagg över skjortan | Utan ärmar |
-| SANDALER | 👗 Kläder | hard | Öppna skor för sommaren | Tårna syns |
-| PONCHO | 👗 Kläder | hard | Stort tyg med hål för huvudet | Hänger löst |
-| MANCHETTER | 👗 Kläder | hard | Ärmslutet på en skjorta | Knappar vid handleden |
-| REGNJACKA | 👗 Kläder | hard | Vattentät jacka mot regn | Vattnet rinner av |
-| MORGONROCK | 👗 Kläder | hard | Mjukt plagg man har hemma efter duschen | Fluffig och varm |
-| LÄKARE | 💼 Yrken | easy | Hjälper sjuka människor att bli friska | Vit rock och stetoskop |
-| BRANDMAN | 💼 Yrken | easy | Släcker bränder och räddar liv | Röd bil och slang |
-| POLIS | 💼 Yrken | easy | Ser till att regler följs | Blått ljus och uniform |
-| BAGARE | 💼 Yrken | easy | Bakar bröd och kakor | Doftar gott på morgonen |
-| BONDE | 💼 Yrken | easy | Arbetar med djur och odlar mat | Ute på fältet |
-| PILOT | 💼 Yrken | easy | Flyger flygplan | Högt uppe i molnen |
-| KOCK | 💼 Yrken | easy | Lagar mat i restaurang | Hög vit mössa |
-| FRISÖR | 💼 Yrken | easy | Klipper och fixar hår | Sax och kam |
-| TANDLÄKARE | 💼 Yrken | easy | Tar hand om tänderna | Borrar och lagar |
-| SJUKSKÖTERSKA | 💼 Yrken | easy | Tar hand om patienter på sjukhus | Ger medicin och plåster |
-| BUSSCHAUFFÖR | 💼 Yrken | easy | Kör buss med passagerare | Stannar vid hållplatsen |
-| MÅLARE | 💼 Yrken | easy | Målar väggar och hus | Pensel och färg |
-| SNICKARE | 💼 Yrken | easy | Bygger saker av trä | Hammare och spik |
-| BREVBÄRARE | 💼 Yrken | easy | Levererar post till hemmet | Brev och paket |
-| VETERINÄR | 💼 Yrken | easy | Läkare för djur | Hjälper sjuka djur |
-| ASTRONAUT | 💼 Yrken | hard | Reser till rymden | Bland stjärnorna |
-| ARKEOLOG | 💼 Yrken | hard | Gräver upp gamla föremål | Historiens detektiv |
-| JOURNALIST | 💼 Yrken | hard | Skriver nyheter och reportage | Frågar och berättar |
-| ARKITEKT | 💼 Yrken | hard | Ritar och planerar byggnader | Skapar hus på papper |
-| APOTEKARE | 💼 Yrken | hard | Jobbar med läkemedel | Medicin och råd |
-| ELEKTRIKER | 💼 Yrken | hard | Arbetar med el och kablar | Lyser upp ditt hem |
-| DIPLOMAT | 💼 Yrken | hard | Arbetar för sitt land utomlands | Förhandlar och representerar |
-| FOTOGRAF | 💼 Yrken | hard | Tar professionella bilder | Fångar ögonblick |
-| MEKANIKER | 💼 Yrken | hard | Reparerar bilar och maskiner | Skruvnyckel och olja |
-| PROGRAMMERARE | 💼 Yrken | hard | Skriver kod för datorer | Skapar med tangentbordet |
+| BYXOR | 👗 Kläder | easy | Klädesplagg för benen | Bärs på kroppens nedre del. |
+| TRÖJA | 👗 Kläder | easy | Varm överdel av tyg | Kan hjälpa när luften är kall. |
+| JACKA | 👗 Kläder | easy | Ytterplagg mot kyla och regn | Kan tas på innan man går ut. |
+| MÖSSA | 👗 Kläder | easy | Mjuk huvudbonad som värmer när det är kallt. | Kan hjälpa när luften är kall. |
+| VANTAR | 👗 Kläder | easy | Värmer händerna i kylan | Kan hjälpa när luften är kall. |
+| STRUMPOR | 👗 Kläder | easy | Mjuka plagg för fötterna | Finns längst ned på kroppen. |
+| SKOR | 👗 Kläder | easy | Skyddar fötterna när man går | Finns längst ned på kroppen. |
+| KLÄNNING | 👗 Kläder | easy | Flickors och kvinnors fina plagg | Täcker en större del av kroppen. |
+| SHORTS | 👗 Kläder | easy | Korta byxor för sommar | Bärs på kroppens nedre del. |
+| HALSDUK | 👗 Kläder | easy | Lindas runt halsen för värme | Kan hjälpa när luften är kall. |
+| KEPS | 👗 Kläder | easy | Skydd mot solen på huvudet | Kan tas på innan man går ut. |
+| STÖVLAR | 👗 Kläder | easy | Höga skor som skyddar mot vatten | Finns längst ned på kroppen. |
+| PYJAMAS | 👗 Kläder | easy | Kläder man sover i | Brukar användas när man kopplar av hemma. |
+| BADKLÄDER | 👗 Kläder | easy | Plagg för simning | Har en uppgift när det finns vatten i närheten. |
+| OVERALL | 👗 Kläder | easy | Ett plagg där överdel och två byxben sitter ihop. | Täcker en större del av kroppen. |
+| SMOKING | 👗 Kläder | hard | Fin svart kostym för fester | Kan ingå i en klädsel för en fest. |
+| KRAVATT | 👗 Kläder | hard | Binder man runt halsen till kostym | Kan ingå i en klädsel för en fest. |
+| BÄLTE | 👗 Kläder | hard | Håller byxorna uppe | Hjälper till att hålla ett plagg på plats. |
+| KAVAJ | 👗 Kläder | hard | Finare jacka till skjorta | Kan ingå i en klädsel för en fest. |
+| VÄST | 👗 Kläder | hard | Ärmlöst plagg över skjortan | Täcker en större del av kroppen. |
+| SANDALER | 👗 Kläder | hard | Öppna skor för sommaren | Finns längst ned på kroppen. |
+| PONCHO | 👗 Kläder | hard | Stort tyg med hål för huvudet | Kan tas på innan man går ut. |
+| MANCHETTER | 👗 Kläder | hard | Ändarna på skjortärmarna, vid handlederna. | En liten del av en större klädsel. |
+| REGNJACKA | 👗 Kläder | hard | Kort ytterplagg som skyddar överkroppen mot regn. | Har en uppgift när det finns vatten i närheten. |
+| MORGONROCK | 👗 Kläder | hard | Mjukt plagg man har hemma efter duschen | Brukar användas när man kopplar av hemma. |
+| LÄKARE | 💼 Yrken | easy | Hjälper sjuka människor att bli friska | Arbetar med att skydda eller återställa hälsan. |
+| BRANDMAN | 💼 Yrken | easy | Släcker bränder och räddar liv | Kan hjälpa när det händer något farligt. |
+| POLIS | 💼 Yrken | easy | Utreder brott och hjälper till att skydda människor. | Kan hjälpa när det händer något farligt. |
+| BAGARE | 💼 Yrken | easy | Bakar bröd och kakor | Arbetet bidrar till det vi äter. |
+| BONDE | 💼 Yrken | easy | Odlar grödor på åkrar som yrke. | Arbetar ofta utomhus med jord och växter. |
+| PILOT | 💼 Yrken | easy | Flyger flygplan | Förflyttar sig ofta som en del av arbetet. |
+| KOCK | 💼 Yrken | easy | Lagar mat i restaurang | Arbetet bidrar till det vi äter. |
+| FRISÖR | 💼 Yrken | easy | Klipper och ordnar människors hår. | Hjälper människor att ändra sitt utseende. |
+| TANDLÄKARE | 💼 Yrken | easy | Tar hand om tänderna | Arbetar med att skydda eller återställa hälsan. |
+| SJUKSKÖTERSKA | 💼 Yrken | easy | Tar hand om patienter på sjukhus | Arbetar med att skydda eller återställa hälsan. |
+| BUSSCHAUFFÖR | 💼 Yrken | easy | Kör ett stort fordon som tar upp passagerare vid hållplatser. | Förflyttar sig ofta som en del av arbetet. |
+| MÅLARE | 💼 Yrken | easy | Målar väggar och andra ytor i byggnader som yrke. | Arbetet har samband med hus och inredning. |
+| SNICKARE | 💼 Yrken | easy | Bygger saker av trä | Arbetet har samband med hus och inredning. |
+| BREVBÄRARE | 💼 Yrken | easy | Levererar post till hemmet | Förflyttar sig ofta som en del av arbetet. |
+| VETERINÄR | 💼 Yrken | easy | Läkare för djur | Arbetar med att skydda eller återställa hälsan. |
+| ASTRONAUT | 💼 Yrken | hard | Reser till rymden | Undersöker sådant som ligger långt från vardagen. |
+| ARKEOLOG | 💼 Yrken | hard | Gräver upp gamla föremål | Undersöker sådant som ligger långt från vardagen. |
+| JOURNALIST | 💼 Yrken | hard | Skriver nyheter och reportage | Arbetar med att skapa, tolka eller förmedla information. |
+| ARKITEKT | 💼 Yrken | hard | Ritar och planerar byggnader | Arbetet har samband med hus och inredning. |
+| APOTEKARE | 💼 Yrken | hard | Jobbar med läkemedel | Arbetar med att skydda eller återställa hälsan. |
+| ELEKTRIKER | 💼 Yrken | hard | Arbetar med el och kablar | Får teknisk utrustning att fungera. |
+| DIPLOMAT | 💼 Yrken | hard | Arbetar för sitt land utomlands | Arbetar med att skapa, tolka eller förmedla information. |
+| FOTOGRAF | 💼 Yrken | hard | Tar professionella bilder | Arbetar med att skapa, tolka eller förmedla information. |
+| MEKANIKER | 💼 Yrken | hard | Reparerar bilar och maskiner | Får teknisk utrustning att fungera. |
+| PROGRAMMERARE | 💼 Yrken | hard | Skriver kod för datorer | Arbetar med att skapa, tolka eller förmedla information. |
 | GLAD | 😊 Känslor | easy | Känsla när allt är bra | Leende ansikte |
 | LEDSEN | 😊 Känslor | easy | Känsla när man vill gråta | Tårar i ögonen |
 | ARG | 😊 Känslor | easy | Känsla när man är irriterad | Rynkar pannan |
@@ -565,31 +565,31 @@
 | FRUSTRERAD | 😊 Känslor | hard | Känsla när något inte funkar | Vill ge upp |
 | NOSTALGISK | 😊 Känslor | hard | Känsla av saknad efter det förflutna | Minns gamla tider |
 | INSPIRERAD | 😊 Känslor | hard | Känsla av kreativitet och motivation | Full av idéer |
-| KÖK | 🏠 Hemma | easy | Rummet där man lagar mat | Spis och kylskåp |
-| SOVRUM | 🏠 Hemma | easy | Rummet där man sover | Säng och kudde |
-| BADRUM | 🏠 Hemma | easy | Rummet där man duschar | Vatten och tvål |
-| VARDAGSRUM | 🏠 Hemma | easy | Rummet där familjen umgås | Soffa och TV |
-| TRAPPA | 🏠 Hemma | easy | Man går uppför den till nästa våning | Steg för steg |
-| FÖNSTER | 🏠 Hemma | easy | Man tittar ut genom det | Glas i väggen |
-| TAK | 🏠 Hemma | easy | Överst på huset | Skyddar mot regn |
-| GOLV | 🏠 Hemma | easy | Man går på det inomhus | Under dina fötter |
-| SOFFA | 🏠 Hemma | easy | Mjuk möbel att sitta i | Mysig att krypa in i |
-| KYLSKÅP | 🏠 Hemma | easy | Håller maten kall | Kallt inuti |
-| SPIS | 🏠 Hemma | easy | Man lagar mat på den | Blir varmt |
-| DISKHO | 🏠 Hemma | easy | Man diskar i den | Full av vatten |
-| GARDEROB | 🏠 Hemma | easy | Skåp där man förvarar kläder | Full av plagg |
-| MATTA | 🏠 Hemma | easy | Mjukt tyg på golvet | Varmt under fötterna |
-| BOKHYLLA | 🏠 Hemma | easy | Möbel för att ställa böcker i | Full av berättelser |
-| BALKONG | 🏠 Hemma | hard | Liten uteplats utanför lägenheten | Utsikt utan att gå ut |
-| KÄLLARE | 🏠 Hemma | hard | Rum under marknivå i huset | Mörkt och svalt |
-| VIND | 🏠 Hemma | hard | Utrymme högst upp under taket | Gamla saker förvaras här |
-| VERANDA | 🏠 Hemma | hard | Inglasad uteplats på huset | Ute men ändå inne |
-| SKORSTEN | 🏠 Hemma | hard | Rök går ut genom den | Tomten klättrar ner |
-| BREVLÅDA | 🏠 Hemma | hard | Där posten landar | Öppna och kolla! |
-| GARAGEDÖRR | 🏠 Hemma | hard | Stor dörr där bilen parkeras | Öppnas uppåt |
-| TVÄTTSTUGA | 🏠 Hemma | hard | Rum där man tvättar kläder | Maskiner som snurrar |
-| ALTAN | 🏠 Hemma | hard | Uteplats i trädgården vid huset | Grilla och umgås |
-| ENTRÉ | 🏠 Hemma | hard | Hallen man kommer in i först | Häng av dig jackan |
+| KÖK | 🏠 Hemma | easy | Rummet där man lagar mat | Här finns sådant som hör till måltider. |
+| SOVRUM | 🏠 Hemma | easy | Rummet där man sover | Här kan dagen avslutas med vila. |
+| BADRUM | 🏠 Hemma | easy | Rummet där man duschar | Här används vatten i hemmet. |
+| VARDAGSRUM | 🏠 Hemma | easy | Rummet där familjen umgås | Flera personer kan koppla av tillsammans. |
+| TRAPPA | 🏠 Hemma | easy | Man går uppför den till nästa våning | Tänk på husets olika höjder. |
+| FÖNSTER | 🏠 Hemma | easy | Man tittar ut genom det | Har kontakt med världen utanför huset. |
+| TAK | 🏠 Hemma | easy | Överst på huset | Finns högt upp på eller intill ett hus. |
+| GOLV | 🏠 Hemma | easy | Man går på det inomhus | Titta nedåt när du står i ett rum. |
+| SOFFA | 🏠 Hemma | easy | Mjuk möbel att sitta i | Flera personer kan koppla av tillsammans. |
+| KYLSKÅP | 🏠 Hemma | easy | Håller maten kall | Här finns sådant som hör till måltider. |
+| SPIS | 🏠 Hemma | easy | Man lagar mat på den | Här finns sådant som hör till måltider. |
+| DISKHO | 🏠 Hemma | easy | Ho i köket där man sköljer och diskar. | Här används vatten i hemmet. |
+| GARDEROB | 🏠 Hemma | easy | Skåp där kläder kan hängas eller läggas. | Hjälper dig att hålla ordning på dina saker. |
+| MATTA | 🏠 Hemma | easy | Vävd eller knuten textil som läggs på golvet. | Titta nedåt när du står i ett rum. |
+| BOKHYLLA | 🏠 Hemma | easy | Möbel för att ställa böcker i | Hjälper dig att hålla ordning på dina saker. |
+| BALKONG | 🏠 Hemma | hard | Liten uteplats utanför lägenheten | Har kontakt med världen utanför huset. |
+| KÄLLARE | 🏠 Hemma | hard | Rum under marknivå i huset | Tänk på husets olika höjder. |
+| VIND | 🏠 Hemma | hard | Utrymme högst upp under taket | Tänk på husets olika höjder. |
+| VERANDA | 🏠 Hemma | hard | Uteplats med tak längs husets vägg. | Finns högt upp på eller intill ett hus. |
+| SKORSTEN | 🏠 Hemma | hard | Rök går ut genom den | Finns högt upp på eller intill ett hus. |
+| BREVLÅDA | 🏠 Hemma | hard | Där posten landar | Här kan ett meddelande på papper hamna. |
+| GARAGEDÖRR | 🏠 Hemma | hard | Stor dörr till ett rum där bilen parkeras. | Hör ihop med var bilen står. |
+| TVÄTTSTUGA | 🏠 Hemma | hard | Rum med utrustning för att tvätta kläder. | Här används vatten i hemmet. |
+| ALTAN | 🏠 Hemma | hard | Öppen plattform av trä intill huset. | Har kontakt med världen utanför huset. |
+| ENTRÉ | 🏠 Hemma | hard | Plats där man kommer in i en byggnad. | Här passerar man när man kommer eller går. |
 | PANNKAKA | ✏️ Särskrivningar | easy | Platt mat man steker i stekpanna | Platt och rund |
 | JORDGUBBE | ✏️ Särskrivningar | easy | Rött bär som växer på marken | Sommarens favorit |
 | FOTBOLL | ✏️ Särskrivningar | easy | Sport med en boll man sparkar | Populär sport |
@@ -649,3 +649,21 @@
 | Å | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
 | Ä | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
 | Ö | 🔤 Teckenspråk Alfabet | easy | Vilken svensk bokstav visar handen? | Vilken svensk bokstav visar handen? |
+| KATTER | Antal och plural | easy | Skriv pluralformen. En katt, flera ___. |  |
+| HUNDEN | Artiklar och bestämdhet | easy | Skriv substantivet i bestämd form singular. En hund. Den där ___. |  |
+| SPRINGER | Verbformer | easy | Böj verbet i presens så att det passar meningen. Grundformen står inom parentes. Varje dag ___ jag till skolan. (springa) |  |
+| SPRANG | Verbformer | hard | Fyll i verbformen för dåtid. Grundformen står inom parentes. I går ___ jag till skolan. (springa) |  |
+| RÖTT | Kongruens | hard | Anpassa adjektivets form till det nya substantivet. En röd bil, ett ___ hus. |  |
+| FJÄRIL | 🐾 Djur | hard | En insekt med stora vingar som ofta besöker blommor. | Börjar sitt liv som ägg och blir sedan larv och puppa. |
+| GRÄSHOPPA | 🐾 Djur | hard | En insekt med långa bakben som kan hoppa långt. | Kan finnas bland gräs och andra växter. |
+| TROLLSLÄNDA | 🐾 Djur | hard | En insekt med lång kropp och två par vingar, ofta nära vatten. | Ungarna lever i vatten. |
+| GARAGE | 🏠 Hemma | hard | Rum eller byggnad där bilen parkeras. | Hör ihop med var bilen står. |
+| HALL | 🏠 Hemma | hard | Gång inomhus som förbinder olika rum. | Här passerar man när man kommer eller går. |
+| STENLAGD UTEPLATS | 🏠 Hemma | hard | Uteplats intill huset med stenplattor på marken. | Har kontakt med världen utanför huset. |
+| GÅRD | 🏠 Hemma | hard | Öppen mark intill ett hus. | Har kontakt med världen utanför huset. |
+| HÄNGSLEN | 👗 Kläder | hard | Band över axlarna som håller byxorna uppe. | Hjälper till att hålla ett plagg på plats. |
+| VAXKRITOR | 🏫 Skola | hard | Små stavar av färgat vax som används för att rita. | Det hjälper dig att skapa en bild. |
+| MATEMATIK | 🏫 Skola | hard | Skolämnet där man arbetar med tal, former och beräkningar. | Tänk på arbetet med tal. |
+| ANTAL | 🏫 Skola | hard | Hur många det finns av något, till exempel elever i en klass. | Tänk på arbetet med tal. |
+| SKRIFTLIGT PROV | 🏫 Skola | hard | En kunskapskontroll där man skriver sina svar. | Du får visa vad du har lärt dig. |
+| KORTPROV | 🏫 Skola | hard | Ett kort test med några frågor om något man har lärt sig. | Du får visa vad du har lärt dig. |
