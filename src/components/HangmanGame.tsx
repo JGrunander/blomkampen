@@ -1189,7 +1189,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                             svg
                             style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
                           />
-                        ) : <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-[300px] w-[min(90vw,450px)] rounded-xl shadow-md" /></Suspense>}
+                        ) : <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-[min(78dvh,720px)] w-[min(94vw,1080px)] rounded-xl bg-[#cfe9f6] shadow-md" /></Suspense>}
                       </div>
                     </div>,
                     document.body
