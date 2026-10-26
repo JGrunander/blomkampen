@@ -1,34 +1,77 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import HangmanGame from "@/components/HangmanGame";
-import { decodeWordlist, toWordData } from "@/utils/teacherWordlists";
-
-/**
- * Pupil view: opened by scanning the teacher's QR code.
- * No login, no start page – the word training starts immediately.
- */
-const Spela = () => {
-  const list = useMemo(() => {
-    const params = new URLSearchParams(window.location.search);
-    const payload = params.get("lista");
-    return payload ? decodeWordlist(payload) : null;
-  }, []);
-
-  if (!list) {
-    return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 p-6 text-center">
-        <h1 className="text-2xl font-extrabold">Länken fungerar inte</h1>
-        <p className="text-muted-foreground">Skanna QR-koden igen eller be din lärare om en ny länk.</p>
-      </div>
+import {
+  decodeSharedWordlist,
+  toWordData,
+  type Wordlist,
+} from "@/utils/teacherWordlists";
+import { teacherText } from "@/content/teacherLocale";
+import { isContentLanguage } from "@/content/languages";
+import { Button } from "@/components/ui/button";
+import { createPortal } from "react-dom";
+/** Anonymous list snapshot: no pupil account or result registration. */
+export default function Spela() {
+  const location = useLocation();
+  const [list, setList] = useState<Wordlist | null>(null),
+    [loading, setLoading] = useState(true);
+  const requested = new URLSearchParams(location.search).get("lang"),
+    ui = isContentLanguage(requested) ? requested : "en";
+  useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setList(null);
+    const query = new URLSearchParams(location.search),
+      hash = new URLSearchParams(location.hash.slice(1));
+    const payload = hash.get("lista") ?? query.get("lista");
+    (payload ? decodeSharedWordlist(payload) : Promise.resolve(null)).then(
+      (l) => {
+        if (active) {
+          setList(l);
+          setLoading(false);
+        }
+      },
     );
-  }
-
-  return (
-    <HangmanGame
-      customWords={toWordData(list)}
-      customListName={list.name}
-      forcedLanguage={list.lang}
-    />
+    return () => {
+      active = false;
+    };
+  }, [location.search, location.hash]);
+  const words = useMemo(() => (list ? toWordData(list) : []), [list]);
+  const back = (
+    <Button
+      asChild
+      variant="outline"
+      className="fixed z-[9999] max-w-[70vw] rounded-full bg-background/95 shadow"
+      style={{
+        bottom: "max(0.75rem, env(safe-area-inset-bottom))",
+        left: "max(0.75rem, env(safe-area-inset-left))",
+      }}
+    >
+      <Link to={`/?lang=${list?.lang ?? ui}`}>
+        {teacherText(list?.lang ?? ui, "back")}
+      </Link>
+    </Button>
   );
-};
-
-export default Spela;
+  if (loading || !list)
+    return (
+      <main
+        className="flex min-h-screen flex-col items-center justify-center gap-4 p-6 text-center"
+        lang={ui}
+      >
+        <p role="status">{teacherText(ui, loading ? "loading" : "invalid")}</p>
+        {back}
+      </main>
+    );
+  return (
+    <>
+      <HangmanGame
+        key={location.search + location.hash}
+        customWords={words}
+        customListName={list.name}
+        forcedLanguage={list.lang}
+        forcedHintLanguage={list.hintLang ?? list.lang}
+      />
+      {createPortal(back, document.body)}
+    </>
+  );
+}

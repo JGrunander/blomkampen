@@ -6,7 +6,8 @@ export type HintLanguage = import('@/content/validation').ContentLanguage;
 type Result = { hint: string; vagueHint?: string; category: string; translationAvailable: boolean };
 
 export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLanguage, targetLanguage: HintLanguage): Result {
-  if (sourceLanguage === targetLanguage) return { ...currentWord, translationAvailable: true };
+  if (currentWord.clueLanguage === targetLanguage) return { ...currentWord, translationAvailable: true };
+  if (!currentWord.clueLanguage && sourceLanguage === targetLanguage) return { ...currentWord, translationAvailable: true };
   if(currentWord.entryId){
     const source=publishedCatalog.entries.find(e=>e.entryId===currentWord.entryId);
     if(source){
