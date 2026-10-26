@@ -1110,7 +1110,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             
           </div>
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
-          <div className="flower-row relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none">
+          <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
