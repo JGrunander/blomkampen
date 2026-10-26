@@ -1197,7 +1197,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 </div>
               ) : null;
             })()}
-            <div className="relative flex-shrink-0 pointer-events-auto">
+            <div className={`${isSignCategory ? "sign-flower-wrap " : ""}relative flex-shrink-0 pointer-events-auto`}>
               <motion.div
                 className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6] game-flower-scale"
                 style={{ transformOrigin: "center" }}
