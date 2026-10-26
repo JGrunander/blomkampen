@@ -478,8 +478,11 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   };
   const hintOfferType = getHintOfferType();
   
-  // Always show offer at 2 remaining guesses (all modes get some help option)
-  const shouldShowOffer = shouldOfferHelp;
+  // Count empty answer fields, including repeated letters, just like WordDisplay.
+  const emptyLetterFields = Array.from(currentWord.word.normalize("NFC"))
+    .filter(letter => !isWordSeparator(letter) && !guessedLetters.has(letter)).length;
+  const canOfferCurrentHelp = hintOfferType !== "revealLetter" || emptyLetterFields > 2;
+  const shouldShowOffer = shouldOfferHelp && canOfferCurrentHelp;
 
   // Trigger hint offer when conditions are met
   useEffect(() => {
@@ -509,6 +512,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   }, [gameWon, gameLost]);
 
   const handleHintOfferAccept = useCallback(() => {
+    if (gameOver || !canOfferCurrentHelp) return;
     if (!showHint) {
       // No hints mode -> show easy hints (save original)
       if (originalShowHint === null) {
@@ -539,7 +543,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     setShowHintOffer(false);
     setHintOfferShown(true);
     setUsedExtraHelp(true);
-  }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty]);
+  }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty, gameOver, canOfferCurrentHelp]);
 
   const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
     setHintDifficulty(newDifficulty);
@@ -1242,7 +1246,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
             {!toddlerMode && (
               <div className="pointer-events-auto flex-shrink-0 -ml-[3mm]">
                 <HintOffer
-                  show={showHintOffer}
+                  show={showHintOffer && canOfferCurrentHelp && !gameOver}
                   type={hintOfferType}
                   language={language}
                   onAccept={handleHintOfferAccept}
