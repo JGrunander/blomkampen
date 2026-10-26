@@ -13,6 +13,8 @@ export type ToddlerInputMode = "drag" | "keyboard" | null;
 
 interface DifficultySettingsProps {
   difficulty: Difficulty;
+  hasEasyWords?: boolean;
+  hasHardWords?: boolean;
   maxWrongGuesses: number;
   onDifficultyChange: (difficulty: Difficulty) => void;
   onMaxWrongGuessesChange: (max: number) => void;
@@ -47,6 +49,8 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 
 const DifficultySettings = ({
   difficulty,
+  hasEasyWords = true,
+  hasHardWords = true,
   maxWrongGuesses,
   onDifficultyChange,
   onMaxWrongGuessesChange,
@@ -173,10 +177,10 @@ const DifficultySettings = ({
           {!isSuperHard && <div className="space-y-2">
               <p className="text-sm font-semibold text-foreground">{t.wordDifficulty}</p>
               <div className="flex gap-2">
-                <Button size="sm" variant={difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl">
+                <Button size="sm" disabled={!hasEasyWords} variant={hasEasyWords && difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
                   🌟 {t.easyWords}
                 </Button>
-                <Button size="sm" variant={difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl">
+                <Button size="sm" disabled={!hasHardWords} variant={hasHardWords && difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
                   🔥 {t.hardWords}
                 </Button>
               </div>
