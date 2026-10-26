@@ -42,8 +42,8 @@ function CategoryPicker({language,wordFilter,onWordFilterChange}:Props){
     </details>)}
    </div>
    <div className="category-picker-footer">
-    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{(draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}>{label(filter)}{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
-    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{onWordFilterChange(draft);setOpen(false);}}>{draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{(custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}>{label(filter)}{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
+    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{onWordFilterChange(draft);setOpen(false);}}>{custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
    </div>
   </PopoverContent>
  </Popover>;
