@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..');
 const bank=JSON.parse(fs.readFileSync(path.join(root,'src/content/catalog.json'),'utf8'));
 const entries=bank.entries.filter(e=>e.reviewStatus==='published');
 const rows=fs.readFileSync(path.join(root,'content/source/shared-food-next.psv'),'utf8').split('\n').filter(s=>s&&!s.startsWith('#')).map(s=>s.split('|'));
-assert.equal(rows.length,29);
+assert.equal(rows.length,34);
 for(const row of rows){
  const sv=entries.filter(e=>e.language==='sv'&&e.displayWord===row[0]&&e.categoryIds.includes('food'));
  assert.equal(sv.length,1);
@@ -19,4 +19,4 @@ for(const row of rows){
  }
  for(const [lang,index] of [['en',1],['sr',2],['de',3],['es',4],['zh-Hans',5],['ja',7],['ko',8]])assert.equal(peers.find(e=>e.language===lang).displayWord,row[index]);
 }
-console.log('PASS: 29 food meanings × 9 languages, source words, reciprocal hints and translation links.');
+console.log('PASS: 34 food meanings × 9 languages, source words, reciprocal hints and translation links.');
