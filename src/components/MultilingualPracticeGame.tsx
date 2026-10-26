@@ -1,6 +1,6 @@
 import {practiceText} from '@/content/practiceLocale';
 import {gameTitles} from '@/content/gameLocale';
-import {lazy,Suspense,useState,type CSSProperties} from 'react';
+import {lazy,Suspense,useEffect,useState,type CSSProperties} from 'react';
 import {useNavigate} from 'react-router-dom';
 import LanguageFlagSelector from './LanguageFlagSelector';
 import {isContentLanguage} from '@/content/languages';
@@ -14,7 +14,7 @@ import FlowerDisplay,{getFlowerColors} from './FlowerDisplay';
 import TitleFlower from './TitleFlower';
 import {Button} from './ui/button';
 import {Input} from './ui/input';
-import {speakText} from '@/utils/speechHelper';
+import {speakText,cancelSpeech} from '@/utils/speechHelper';
 import {isAudioMuted,setAudioMuted} from '@/utils/audioMute';
 const CountryMap=lazy(()=>import('./CountryMap'));
 const languages=SUPPORTED_LANGUAGES;
@@ -23,6 +23,7 @@ const selectClass='max-w-full min-h-11 rounded-full border-2 border-primary/30 b
 
 export function PracticeRound({entry,bank,supportLanguage,onNext}:{entry:ContentEntry;bank:ContentPackage;supportLanguage:ContentLanguage;onNext:()=>void}){
  const t=(text:string)=>practiceText(entry.language,text);
+ useEffect(()=>()=>cancelSpeech(),[entry.entryId,supportLanguage]);
  const [answer,setAnswer]=useState(''),[composing,setComposing]=useState(false),[wrong,setWrong]=useState(0),[won,setWon]=useState(false),[result,setResult]=useState(''),[revealed,setRevealed]=useState(false);
  const [muted,setMuted]=useState(isAudioMuted);
  const hint=exerciseHint(bank,entry,supportLanguage),over=wrong>=6;
