@@ -261,7 +261,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [toddlerMode, setToddlerMode] = useState(false);
   const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
   const [signAlphabetDragMode, setSignAlphabetDragMode] = useState(false);
-  const [signNoFail, setSignNoFail] = useState(false);
+  const [babblarnaMistakes, setBabblarnaMistakes] = useState(false);
   const [showHint, setShowHint] = useState(true);
   const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
   const [activeHintDifficulty, setActiveHintDifficulty] = useState<HintDifficulty>("easy");
@@ -417,17 +417,17 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const gameWon = isWordSolved(currentWord.word,guessedLetters);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   const isSignCategory = isSignAlphabet || canonicalCategory === "Teckenspråk Vanliga";
-  const signPracticeWithoutFailure = isSignCategory && signNoFail;
+  const babblarnaWithoutFailure = canonicalCategory === "Babblarna" && !babblarnaMistakes;
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
-  // Babblarna uses the same finite attempt limit as ordinary rounds.
-  const gameLost = !isEmptyWord && (isSignCategory ? !signPracticeWithoutFailure : canonicalCategory === "Babblarna" || !isCurrentWordSpecial) && wrongGuesses >= maxWrongGuesses;
+  // Babblarna only counts mistakes when explicitly enabled.
+  const gameLost = !isEmptyWord && (!babblarnaWithoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
   const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
     if (gameOver || (toddlerMode && !isSignCategory && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
-    if (signPracticeWithoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
+    if (babblarnaWithoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
     if (variants.some(candidate=>currentWord.word.includes(candidate))) {
@@ -436,7 +436,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, signPracticeWithoutFailure, isSignCategory]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, babblarnaWithoutFailure, isSignCategory]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
@@ -638,7 +638,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
     // Sign exercises use the normal game, with an explicit no-fail option.
-    setSignNoFail(false);
+    setBabblarnaMistakes(false);
     setSignAlphabetDragMode(false);
     const specialKeys = ["Babblarna", "TemaSkola", "PassarAlder1-3"];
     const hasSpecial = (f: WordFilter): boolean => {
@@ -1206,7 +1206,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 transition={{ delay: 0.1 }}
               >
                 <FlowerDisplay
-                  wrongGuesses={isSignCategory ? (signPracticeWithoutFailure ? 0 : wrongGuesses) : canonicalCategory === "Babblarna" ? wrongGuesses : toddlerMode ? 0 : wrongGuesses}
+                  wrongGuesses={babblarnaWithoutFailure ? 0 : (isSignCategory || canonicalCategory === "Babblarna") ? wrongGuesses : toddlerMode ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
                   gameWon={gameWon}
                   scale={1}
@@ -1217,19 +1217,19 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 />
               </motion.div>
             </div>
-            {isSignCategory && (
+            {canonicalCategory === "Babblarna" && (
               <label className="pointer-events-auto relative z-20 flex max-w-40 items-center gap-2 rounded-xl border border-primary/30 bg-background/95 p-3 text-sm font-semibold shadow-sm">
                 <input
                   type="checkbox"
                   className="h-5 w-5 shrink-0 accent-primary"
-                  checked={signNoFail}
+                  checked={babblarnaMistakes}
                   onChange={event => {
-                    setSignNoFail(event.target.checked);
+                    setBabblarnaMistakes(event.target.checked);
                     setGuessedLetters(new Set());
                     setWrongGuesses(0);
                   }}
                 />
-                <span>Spela utan att kunna ha fel?</span>
+                <span>Aktivera felläge</span>
               </label>
             )}
             {/* Hint offer next to flower - hidden in toddler mode */}
@@ -1310,7 +1310,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
                 onGuess={handleGuess}
-                onWrongDrop={canonicalCategory === "Babblarna" ? () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } } : undefined}
+                onWrongDrop={canonicalCategory === "Babblarna" && babblarnaMistakes ? () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } } : undefined}
                 language={inputLanguage}
                 gameOver={gameOver}
                 letterSize={keyboardLetterSize}
@@ -1346,7 +1346,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}
-                  {(isSignCategory ? !signPracticeWithoutFailure : !isCurrentWordSpecial) && (
+                  {(isSignCategory ? !babblarnaWithoutFailure : !isCurrentWordSpecial) && (
                   <motion.div 
                     className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
                     initial={{ opacity: 0 }}
@@ -1426,8 +1426,8 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                       </motion.div>
                     </div>
                     <ToddlerDragDrop
-                      key={currentWord.word + ":" + signNoFail}
-                      onWrongDrop={() => { if (!signPracticeWithoutFailure) { playWrongSound(); setWrongGuesses(n => n + 1); } }}
+                      key={currentWord.word}
+                      onWrongDrop={() => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } }}
                       showSignToggle={true}
                       onSignToggle={() => setSignAlphabetDragMode(false)}
                       word={currentWord.word}
