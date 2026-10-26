@@ -15,6 +15,7 @@ const countries = [
   { name: "Italien", code: "IT", lat: 42.5, lng: 12.5, zoom: 5 },
   { name: "Tyskland", code: "DE", lat: 51.2, lng: 10.4, zoom: 5 },
   { name: "England", code: "GB-ENG", lat: 54.0, lng: -2.0, zoom: 5 },
+  { name: "Storbritannien", code: "GB", lat: 54.0, lng: -2.0, zoom: 5 },
   // Asien
   { name: "Kina", code: "CN", lat: 35.0, lng: 105.0, zoom: 3 },
   { name: "Japan", code: "JP", lat: 36.2, lng: 138.3, zoom: 4 },
@@ -43,12 +44,12 @@ const countries = [
 
 const sections = [
   { title: "🇸🇪 Norden", countries: countries.slice(0, 5) },
-  { title: "🇪🇺 Europa", countries: countries.slice(5, 10) },
-  { title: "🌏 Asien", countries: countries.slice(10, 15) },
-  { title: "🌍 Afrika", countries: countries.slice(15, 19) },
-  { title: "🌎 Nordamerika", countries: countries.slice(19, 23) },
-  { title: "🌎 Sydamerika", countries: countries.slice(23, 27) },
-  { title: "🌏 Oceanien", countries: countries.slice(27) },
+  { title: "🇪🇺 Europa", countries: countries.slice(5, 11) },
+  { title: "🌏 Asien", countries: countries.slice(11, 16) },
+  { title: "🌍 Afrika", countries: countries.slice(16, 20) },
+  { title: "🌎 Nordamerika", countries: countries.slice(20, 24) },
+  { title: "🌎 Sydamerika", countries: countries.slice(24, 28) },
+  { title: "🌏 Oceanien", countries: countries.slice(28) },
 ];
 
 const Lander = () => {
