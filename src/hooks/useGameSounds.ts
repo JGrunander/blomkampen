@@ -54,11 +54,11 @@ export const useGameSounds = () => {
   }, [stopSound]);
 
   const playWinSound = useCallback(() => {
-    playSound(applauseSound, 0.18, 2.2);
+    playSound(applauseSound, 0.34, 2.2);
   }, [playSound]);
 
   const playLoseSound = useCallback(() => {
-    playSound(loseSound, 0.14, 1.4);
+    playSound(loseSound, 0.32, 1.4);
   }, [playSound]);
 
   const resetSoundState = useCallback(() => {
