@@ -19,3 +19,11 @@ Indirect clues now use distinct identifying details: trouser loops versus should
 Ordinary belts, vests, sandals and short familiar CJK words move to easy where justified. Longer compounds for sleepwear/swimwear and less elementary coveralls spellings move to hard in the relevant languages. Swedish T-SHIRT remains hard because its loanword spelling differs from ordinary Swedish sound-to-letter patterns; Serbian МАЈИЦА moves to easy. These are editorial assessments, not purported CEFR classifications.
 
 Meaning checks used [Svenska Akademien: kravatt](https://svenska.se/?q=kravatt), [Svenska Akademien: smoking](https://svenska.se/?q=smoking) and [Nationalencyklopedin: smoking](https://www.ne.se/uppslagsverk/encyklopedi/enkel/smoking). The dictionary supports retaining the older Swedish word; the difficulty decision itself is our assessment.
+
+## Korean squirrel terminology resolved
+
+The two existing Korean tree-squirrel entries used 다람쥐, the Siberian chipmunk. They now use the standard tree-squirrel name 청설모. This follows the [National Institute of Korean Language](https://www.korean.go.kr/front/mcfaq/mcfaqView.do?mcfaq_seq=8202&mn_id=182&pageIndex=2) and the [Academy of Korean Studies](https://encykorea.aks.ac.kr/Article/E0013430), which distinguishes the striped ground-dwelling animal from the tree squirrel. The word in the Swedish nursery-rhyme concept is corrected too; its indirect clue now supplies a relevant detail instead of a generic reference to children's stories.
+
+Each correction explicitly includes the display spelling, canonical answer, reading and all three complete Hangul syllables (청, 설, 모). The migration refuses incomplete or mismatched input reviews; Japanese and Chinese answer changes remain subject to their existing separate review requirement. No game controls or exercise types are added.
+
+The cumulative full semantic review now covers 2,287 entries. Every published entry in the Animal category has a current review signature. The nursery-rhyme category as a whole is still pending its own full review.
