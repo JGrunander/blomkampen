@@ -12,6 +12,7 @@ export type RowCount = 3 | 4 | 5 | 6;
 export type LetterSize = 1 | 2 | 3 | 4 | 5;
 
 interface KeyboardProps {
+  extraScriptLetters?: string[];
   guessedLetters: Set<string>;
   correctLetters: Set<string>;
   onGuess: (letter: string) => void;
@@ -27,7 +28,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker }: KeyboardProps) => {
+const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker }: KeyboardProps) => {
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
   const [variants, setVariants] = useState<string | null>(null);
@@ -208,7 +209,7 @@ const Keyboard = ({ guessedLetters, correctLetters, onGuess, disabled, language,
     return englishAlpha3;
   };
 
-  if(language==='zh-Hans'||language==='ko'||language==='ja')return <CharacterInput key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/>;
+  if(language==='zh-Hans'||language==='ko'||language==='ja')return <CharacterInput extraLetters={extraScriptLetters} key={language} {...{language,onGuess,disabled,guessedLetters,correctLetters,letterSize,rowCount}}/>;
   const rows = getRows().map(row => [...row]);
   const isQwerty = layout === "qwerty";
 

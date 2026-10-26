@@ -75,16 +75,18 @@ interface HangmanGameProps {
   customWords?: WordData[];
   customListName?: string;
   forcedLanguage?: Language;
+  forcedHintLanguage?: HintLanguage;
 }
 
-const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGameProps = {}) => {
+const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
 
   // Pick a word: teacher list when present, otherwise the built-in lists
   const pickWord = useCallback(
     (lang: Language, diff: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
       if (customWords && customWords.length > 0) {
-        let pool = customWords;
+        let pool = customWords.filter(w=>w.difficulty===diff);
+        if (!pool.length) pool=customWords;
         if (pool.length > 1 && lastWord) {
           const alternatives = pool.filter(w => w.word !== lastWord);
           if (alternatives.length) pool = alternatives;
@@ -243,7 +245,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
 
 
   const requestedEntry=!customWords?publishedWords(language).find(e=>e.entryId===new URLSearchParams(window.location.search).get('entry')):undefined;
-  const [difficulty, setDifficulty] = useState<Difficulty>(requestedEntry?.difficulty??DEFAULT_DIFFICULTY);
+  const [difficulty, setDifficulty] = useState<Difficulty>(requestedEntry?.difficulty??(customWords?.length&&!customWords.some(w=>w.difficulty==='easy')?'hard':DEFAULT_DIFFICULTY));
 
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
     requestedEntry??pickWord(language, difficulty, undefined, { type: "all" })
@@ -267,7 +269,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const [potType, setPotType] = useState<PotType>("terracotta");
   
   // Hint language (separate from game language)
-  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(()=>{const support=new URLSearchParams(window.location.search).get('support');return isContentLanguage(support)?support:language;});
+  const [hintLanguage, setHintLanguage] = useState<HintLanguage>(()=>{if(forcedHintLanguage)return forcedHintLanguage;const support=new URLSearchParams(window.location.search).get('support');return isContentLanguage(support)?support:language;});
   
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
@@ -1333,6 +1335,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
               <>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
+                  extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
                   correctLetters={correctLetters} 
                   onGuess={handleGuess} 
@@ -1452,6 +1455,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   </>
                 ) : (
                   <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
+                    extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                     guessedLetters={guessedLetters} 
                     correctLetters={correctLetters} 
                     onGuess={handleGuess} 
@@ -1476,7 +1480,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
         {!hasCustomWords && createPortal(
           <Button asChild variant="ghost" className="teacher-mode-corner group fixed z-[9999] pointer-events-auto h-auto flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-border bg-background/95 text-muted-foreground text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground transition-all duration-300">
           <a
-            href="/larare"
+            href={`/larare?lang=${language}`}
             aria-label={gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим")}
             title={gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим")}
           >
@@ -1609,5 +1613,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   );
 };
 export default HangmanGame;
+
 
 

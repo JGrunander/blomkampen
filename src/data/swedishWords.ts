@@ -1,5 +1,5 @@
 import { publishedWords } from "@/content/runtime";
 export type Difficulty = "easy" | "hard";
-export interface WordData { exerciseType?:string; inputAlphabetId?:string; geoEntityId?:string; entryId?: string; categoryIds?: string[]; partOfSpeech?: string; learningGoals?: string[]; word: string; hint: string; vagueHint?: string; category: string; difficulty: Difficulty; }
+export interface WordData { clueLanguage?: import("@/content/validation").ContentLanguage; exerciseType?:string; inputAlphabetId?:string; geoEntityId?:string; entryId?: string; categoryIds?: string[]; partOfSpeech?: string; learningGoals?: string[]; word: string; hint: string; vagueHint?: string; category: string; difficulty: Difficulty; }
 export const swedishWords: WordData[] = publishedWords("sv");
 
