@@ -428,7 +428,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
   const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
-    if (gameOver || (toddlerMode && !isSignCategory && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
+    if (gameOver || ((isSignAlphabet || (toddlerMode && !isSignCategory)) && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
     if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
@@ -438,7 +438,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
@@ -1283,7 +1283,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   </button>
                 </div>
               </div>
-            ) : toddlerMode && !isSignCategory && !toddlerInputMode ? (
+            ) : (isSignAlphabet || (toddlerMode && !isSignCategory)) && !toddlerInputMode ? (
               /* Mode picker - shown when toddler mode is on but no input mode selected */
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
@@ -1310,13 +1310,13 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                   </button>
                 </div>
               </div>
-            ) : toddlerMode && !isSignCategory && isCurrentWordSpecial && toddlerInputMode === "drag" ? (
+            ) : (isSignAlphabet || (toddlerMode && !isSignCategory && isCurrentWordSpecial)) && toddlerInputMode === "drag" ? (
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
                 word={currentWord.word}
                 guessedLetters={guessedLetters}
                 onGuess={handleGuess}
-                onWrongDrop={canonicalCategory === "Babblarna" && babblarnaMistakes ? () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } } : undefined}
+                onWrongDrop={(isSignAlphabet && !withoutFailure) || (canonicalCategory === "Babblarna" && babblarnaMistakes) ? () => { if (!gameOver) { playWrongSound(); setWrongGuesses(n => n + 1); } } : undefined}
                 language={inputLanguage}
                 gameOver={gameOver}
                 letterSize={keyboardLetterSize}
@@ -1325,7 +1325,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage }: HangmanGam
                 userSetRowCount={userSetRowCount}
                 onBackToModePicker={() => setToddlerInputMode(null)}
               />
-            ) : toddlerMode && !isSignCategory && isCurrentWordSpecial && toddlerInputMode === "keyboard" ? (
+            ) : (isSignAlphabet || (toddlerMode && !isSignCategory && isCurrentWordSpecial)) && toddlerInputMode === "keyboard" ? (
               /* Special category keyboard mode with a back button. */
               <>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
