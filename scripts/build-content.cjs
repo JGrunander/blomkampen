@@ -1,5 +1,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {root,readBank,assertValid,validation,loadTS}=require('./content-tools.cjs');
+// Apply reviewed editorial corrections before validation and publication.
+require('./review-existing-content.cjs').applyToCatalog(root);
 const bank=readBank();assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.

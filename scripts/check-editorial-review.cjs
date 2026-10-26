@@ -1,0 +1,44 @@
+const assert=require('node:assert/strict');
+const {applyCorrections,readCorrections}=require('./review-existing-content.cjs');
+const {auditBank}=require('./audit-existing-content.cjs');
+const fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const published=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));
+const corrections=readCorrections(root);
+const before=structuredClone(published),after=structuredClone(published);
+applyCorrections(after,corrections);
+assert.equal(applyCorrections(after,corrections),0,'Editorial corrections must be idempotent');
+assert.equal(after.entries.length,before.entries.length,'Do not add or remove vocabulary');
+assert.deepEqual(after.categories,before.categories,'Do not create categories');
+const allowed=new Map(corrections.map(c=>[c.entryId,c]));
+for(let i=0;i<after.entries.length;i++){
+ const a=after.entries[i],b=before.entries[i],c=allowed.get(a.entryId);
+ assert.equal(a.entryId,b.entryId);assert.equal(a.conceptId,b.conceptId);assert.equal(a.inputMode,b.inputMode);
+ assert.deepEqual(a.answerUnits,b.answerUnits);assert.equal(a.reading,b.reading);
+ if(!c?.acceptedAnswers)assert.deepEqual(a.acceptedAnswers,b.acceptedAnswers);
+ if(!c?.difficulty)assert.equal(a.difficulty,b.difficulty);
+ if(!c?.categoryIds)assert.deepEqual(a.categoryIds,b.categoryIds);
+ if(['zh-Hans','ja','ko'].includes(a.language))for(const field of ['hint','vagueHint'])if(a[field])assert.ok(!a[field].includes(a.acceptedAnswers[0]),a.entryId+' leaks CJK answer in '+field);
+}
+const source={entryId:'source',conceptId:'meaning',language:'en',displayWord:'TEST',hint:'old',vagueHint:'old',reviewStatus:'published'};
+const peer={entryId:'peer',conceptId:'meaning',language:'sv',displayWord:'PROV',reviewStatus:'published',hintTranslations:{en:{hint:'old',vagueHint:'old'}}};
+const independent={entryId:'independent',conceptId:'meaning',language:'sv',displayWord:'PROVADE',exerciseKey:'past',hintTranslations:{en:{hint:'keep'}}};
+const fixture={entries:[source,peer,independent],categories:[],languageVariants:{en:{},sv:{}}};
+applyCorrections(fixture,[{entryId:'source',conceptId:'meaning',displayWord:'TEST',hint:'new',vagueHint:'indirect'}]);
+assert.equal(peer.hintTranslations.en.hint,'new');assert.equal(independent.hintTranslations.en.hint,'keep');
+assert.throws(()=>applyCorrections(fixture,[{entryId:'missing',conceptId:'meaning',displayWord:'TEST',hint:'bad'}]),/no longer matches/);
+const decisionsPath=path.join(root,'content/source/existing-review-decisions.json');
+const decisions=fs.existsSync(decisionsPath)?JSON.parse(fs.readFileSync(decisionsPath,'utf8')):{};
+const audit=auditBank(after,corrections,decisions);
+assert.equal(audit.summary.missingClueLookups,0,'All existing clue-language pairs must remain reachable');
+assert.equal(audit.summary.flags['identical-direct-indirect-clue']||0,0,'No identical clue pairs');
+assert.equal(audit.summary.flags['possible-answer-leak:hint']||0,0,'No whole-word answer leakage in direct vocabulary clues');
+assert.equal(audit.summary.flags['possible-answer-leak:vagueHint']||0,0,'No whole-word answer leakage in indirect vocabulary clues');
+if(decisions.reviewedEntrySignatures){
+ assert.equal(audit.summary.fullySemanticallyReviewed,Object.keys(decisions.reviewedEntrySignatures).length,'Reviewed entry signatures must match');
+ const changed=structuredClone(after);const reviewedId=Object.keys(decisions.reviewedEntrySignatures)[0];
+ changed.entries.find(e=>e.entryId===reviewedId).hint+=' Changed';
+ assert.equal(auditBank(changed,corrections,decisions).ledger.find(e=>e.entryId===reviewedId).semanticReview,'partially-reviewed','Changed content must lose its reviewed status');
+ assert.equal(audit.summary.unresolvedLevelConflicts,0,'Every remaining identical-answer level difference needs an explicit meaning/exercise review');
+}
+console.log('PASS: '+after.entries.length+' published entries; '+corrections.length+' editorial targets; identity, idempotency, translations, input and clue-access checks.');

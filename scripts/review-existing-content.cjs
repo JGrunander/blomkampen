@@ -1,0 +1,76 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/** Data-only editorial migration; no changes to game rules or input controls. */
+function applyCorrections(bank,corrections){
+ const entries=new Map(bank.entries.map(e=>[e.entryId,e]));
+ const categories=new Set(bank.categories.map(c=>c.id));
+ const seen=new Set();
+ // Validate every identity and requested field before changing any entry.
+ for(const c of corrections){
+  const e=entries.get(c.entryId);
+  if(seen.has(c.entryId))throw Error('Duplicate editorial target: '+c.entryId);seen.add(c.entryId);
+  if(!e||e.conceptId!==c.conceptId||![c.displayWord,c.replacementDisplayWord].includes(e.displayWord))throw Error('Editorial correction no longer matches entry: '+c.entryId);
+  if(c.difficulty!==undefined&&!['easy','hard'].includes(c.difficulty))throw Error('Invalid editorial difficulty');
+  if(c.partOfSpeech!==undefined&&!['noun','proper-noun','adjective','verb','adverb','preposition','interjection','particle','letter','determiner','classifier','suffix','other','tense','compound'].includes(c.partOfSpeech))throw Error('Invalid editorial word class');
+  if(c.categoryIds&&(!c.categoryIds.length||new Set(c.categoryIds).size!==c.categoryIds.length||c.categoryIds.some(id=>!categories.has(id))))throw Error('Invalid editorial categories');
+  for(const f of ['hint','vagueHint'])if(c[f]!==undefined&&(typeof c[f]!=='string'||!c[f].trim()))throw Error('Empty editorial clue');
+  if(c.acceptedAnswers&&(!c.replacementDisplayWord||!c.acceptedAnswers.length||c.acceptedAnswers.some(a=>typeof a!=='string'||!a.trim())))throw Error('Invalid editorial answer');
+  if(c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId))throw Error('CJK answer changes need a separate reading/unit review');
+ }
+ let changes=0;
+ const assign=(target,key,value)=>{if(value!==undefined&&!same(target[key],value)){target[key]=structuredClone(value);changes++;}};
+ for(const c of corrections){
+  const e=entries.get(c.entryId);
+  for(const f of ['hint','vagueHint','difficulty','categoryIds','acceptedAnswers','partOfSpeech'])assign(e,f,c[f]);
+  if(c.partOfSpeech!==undefined)assign(e,'partOfSpeechReviewed',true);
+  assign(e,'displayWord',c.replacementDisplayWord);
+  // Only explicit or unambiguous same-concept vocabulary peers can share clues.
+  const unique=bank.entries.filter(t=>t.conceptId===e.conceptId&&t.language===e.language&&!t.exerciseKey&&t.reviewStatus==='published').length===1;
+  for(const other of bank.entries){
+   if(other.reviewStatus!=='published'||other.conceptId!==e.conceptId||other.exerciseKey||e.exerciseKey)continue;
+   const linked=other.translationEntryIds?.[e.language];
+   if(linked?linked!==e.entryId:!unique)continue;
+   const translated=other.hintTranslations?.[e.language];
+   if(translated)for(const f of ['hint','vagueHint'])assign(translated,f,c[f]);
+  }
+ }
+ // Reviewed legacy variants explicitly reuse another entry's support clues.
+ // Their concept IDs differ, so same-concept propagation alone is insufficient.
+ for(const variant of bank.entries){
+  if(variant.reviewStatus!=='published'||!variant.supportCluesFromEntryId)continue;
+  const source=entries.get(variant.supportCluesFromEntryId);
+  if(!source)throw Error('Missing reviewed support source: '+variant.entryId);
+  for(const language of Object.keys(bank.languageVariants).filter(l=>l!==variant.language)){
+   const peers=bank.entries.filter(e=>e.conceptId===source.conceptId&&e.language===language&&e.reviewStatus==='published');
+   if(peers.length!==1)throw Error('Ambiguous reviewed support peer: '+variant.entryId+' '+language);
+   const translated=variant.hintTranslations?.[language];
+   if(!translated)throw Error('Missing reviewed support translation: '+variant.entryId+' '+language);
+   assign(translated,'hint',peers[0].hint);
+   assign(translated,'vagueHint',peers[0].vagueHint);
+  }
+ }
+ return changes;
+}
+function readCorrections(root=path.resolve(__dirname,'..')){
+ const directory=path.join(root,'content/source');
+ const manifest=JSON.parse(fs.readFileSync(path.join(directory,'existing-hint-corrections.json'),'utf8'));
+ if(Array.isArray(manifest))return manifest;
+ if(manifest.schemaVersion!==2||!Array.isArray(manifest.files))throw Error('Invalid editorial corrections manifest');
+ return manifest.files.flatMap(filename=>{
+  if(!/^existing-review\/[a-zA-Z-]+\.json$/.test(filename))throw Error('Invalid editorial correction filename');
+  const rows=JSON.parse(fs.readFileSync(path.join(directory,filename),'utf8'));
+  if(!Array.isArray(rows))throw Error('Invalid editorial correction package');
+  return rows;
+ });
+}
+function applyToCatalog(root=path.resolve(__dirname,'..')){
+ const filename=path.join(root,'src/content/catalog.json');
+ const bank=JSON.parse(fs.readFileSync(filename,'utf8'));
+ const corrections=readCorrections(root);
+ const changes=applyCorrections(bank,corrections);
+ if(changes){bank.revision=(bank.revision??1)+1;fs.writeFileSync(filename,JSON.stringify(bank,null,2)+'\n');console.log('Existing-content review: '+changes+' editorial fields corrected.');}
+ return changes;
+}
+module.exports={applyCorrections,applyToCatalog,readCorrections};
+if(require.main===module)applyToCatalog();
