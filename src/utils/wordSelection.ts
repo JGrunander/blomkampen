@@ -2,10 +2,19 @@ import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
 import type { Difficulty, WordData } from '@/data/swedishWords';
 import { matchesFilter, type WordFilter, type WordClass } from './wordClassHelper';
+// Individually selected Swedish spellings of the sj sound. Avoid spelling-only
+// matching: combinations such as sk and ch can represent different sounds.
+export const swedishSjSoundEntryIds = new Set([
+ 'legacy.sv.0047','legacy.sv.0107','legacy.sv.0112','legacy.sv.0133',
+ 'legacy.sv.0162','legacy.sv.0169','legacy.sv.0261','legacy.sv.0283',
+ 'legacy.sv.0346','legacy.sv.0371','legacy.sv.0467','legacy.sv.0489',
+ 'legacy.sv.0525','legacy.sv.0596','legacy.sv.0608','shared.expression.self-esteem.sv'
+]);
 export const explicitWordClass=(part?:string):WordClass|undefined=>({adverb:'adverb',preposition:'preposition',interjection:'interjection',particle:'particle',determiner:'determiner',classifier:'classifier',noun:'substantiv','proper-noun':'substantiv',adjective:'adjektiv',verb:'verb',tense:'tempus',compound:'särskrivning'} as Record<string,WordClass>)[part??''];
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if((filter.type==='all'||filter.type==='wordclass')&&word.categoryIds?.some(id=>explicitOnlyIds.has(id)))return false;
+ if(filter.type==='category'&&filter.categoryKey==='swedish-sj-sound')return !!word.entryId&&swedishSjSoundEntryIds.has(word.entryId);
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
  if(filter.type==='wordclass'){
   if(!matchesFilter(word.category,{type:'all'}))return false;
