@@ -1,0 +1,23 @@
+name: Extract catalog for verification
+on:
+  push:
+    branches: [codex/extract-catalog-20261027]
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Split and verify byte identity
+        run: |
+          mkdir -p /tmp/catalog-parts
+          split -b 700000 src/content/catalog.json /tmp/catalog-parts/part-
+          cat /tmp/catalog-parts/part-* > /tmp/catalog-reconstructed.json
+          cmp src/content/catalog.json /tmp/catalog-reconstructed.json
+          sha256sum src/content/catalog.json > /tmp/catalog-parts/SHA256SUM
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-parts
+          path: /tmp/catalog-parts/
+          retention-days: 1
