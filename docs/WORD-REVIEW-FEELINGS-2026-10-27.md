@@ -25,3 +25,9 @@ The cumulative total is now 2,620 reviewed published entries. Sixteen of the 23 
 The existing envy concept was reviewed in nine languages. The entries retain their local grammatical forms and hard level; the indirect hints now describe a situation rather than repeat the direct definition or rely on the culturally specific green-monster metaphor. The shared sense is wishing for something another person has. Chinese 羡慕 and Japanese うらやましい can express admiration or a wish without the same negative force as English jealous, so their definitions do not require resentment. English jealous also has a relationship-related sense, which is not the intended sense of this concept. See [Cambridge on jealous](https://dictionary.cambridge.org/dictionary/english/jealous) and [羡慕](https://dictionary.cambridge.org/dictionary/chinese-simplified-english/%E7%BE%A1%E6%85%95).
 
 The cumulative semantic review covers 2,629 of 6,446 entries; 17 of 23 feeling concepts have been reviewed.
+
+## Frustration, nostalgia and inspiration
+
+Three more concepts were reviewed across the nine languages: frustration, nostalgia and inspiration. Both clue levels now distinguish a direct description from a concrete situation. Frustration is not equated with always giving up; the Chinese and Japanese entries retain their more specific local meanings. Nostalgia can combine fond memories with sadness, rather than being solely a sense of loss; inspiration can arise from something encountered or experienced. See [Cambridge on nostalgia](https://dictionary.cambridge.org/dictionary/english/nostalgia), [inspiration](https://dictionary.cambridge.org/dictionary/english/inspiration), and [frustrating in Japanese](https://dictionary.cambridge.org/dictionary/english-japanese/frustrating).
+
+The cumulative semantic review covers 2,656 of 6,446 entries. The retained hard levels are editorial judgments for letter guessing; no game features or new entries are introduced.
