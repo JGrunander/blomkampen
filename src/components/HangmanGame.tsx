@@ -1103,7 +1103,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
                 ? translatedHint.translationAvailable ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint) : translatedHint
                 : null;
               return (
-                <HintCard partOfSpeech={currentWord.partOfSpeech} 
+                <HintCard partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
                   hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
                   category={transformed?.category || translatedHint.category}
                   language={language} 
