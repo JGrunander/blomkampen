@@ -19,3 +19,9 @@ The loneliness clues describe a felt lack of connection, not merely the physical
 Short, familiar words for proud move to easy in Swedish, English, Serbian, German and French; several common Swedish feeling words also move to easy. The longer or less straightforward English, German, Spanish and French spellings for excited anticipation move to hard. Japanese and Chinese verb forms remain verbs. These are editorial assessments for letter guessing.
 
 The cumulative total is now 2,620 reviewed published entries. Sixteen of the 23 existing Feelings concepts are reviewed; jealousy/envy, frustration, nostalgia, inspiration, nightmare, self-esteem and heartbreak still require individual review.
+
+## Envy
+
+The existing envy concept was reviewed in nine languages. The entries retain their local grammatical forms and hard level; the indirect hints now describe a situation rather than repeat the direct definition or rely on the culturally specific green-monster metaphor. The shared sense is wishing for something another person has. Chinese 羡慕 and Japanese うらやましい can express admiration or a wish without the same negative force as English jealous, so their definitions do not require resentment. English jealous also has a relationship-related sense, which is not the intended sense of this concept. See [Cambridge on jealous](https://dictionary.cambridge.org/dictionary/english/jealous) and [羡慕](https://dictionary.cambridge.org/dictionary/chinese-simplified-english/%E7%BE%A1%E6%85%95).
+
+The cumulative semantic review covers 2,629 of 6,446 entries; 17 of 23 feeling concepts have been reviewed.
