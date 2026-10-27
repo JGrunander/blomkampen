@@ -15,6 +15,6 @@ describe('geography hint headings',()=>{
  });
  it('retains grammar labels for ordinary words',()=>{
   render(<HintCard language="sv" partOfSpeech="proper-noun" category="Musik" hint="Ledtråd"/>);
-  expect(screen.getByText('(Egennamn)')).toBeTruthy();
+  expect(screen.getByText('(Namn)')).toBeTruthy();
  });
 });
