@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {render, screen, cleanup} from '@testing-library/react';
 import CountryMap from '@/components/CountryMap';
-import {geography, getMapDefinition, mapProjection} from '@/utils/geography';
+import {geography, getMapDefinition, mapProjection, worldFeatureIds} from '@/utils/geography';
 import published from '@/content/published.json';
 
 describe('geography map integrity',()=>{
@@ -31,5 +31,19 @@ describe('geography map integrity',()=>{
   render(<CountryMap code="DE" expanded/>);
   expect(screen.getByRole('img',{name:'Landets läge på världskartan'})).toBeTruthy();
   expect(screen.getByRole('img',{name:'Landets område markerat i gult'})).toBeTruthy();
+ });
+ it('includes Norwegian islands and French overseas departments',()=>{
+  const norway=getMapDefinition('NO')!;
+  expect(norway.featureIds).toEqual(expect.arrayContaining(['NOR','NSV','NJM']));
+  for(const id of ['NSV','NJM']){
+   const feature=geography.features.find(f=>f.id===id)!;
+   for(const ring of feature.rings)for(const [lon,lat] of ring){
+    expect(lon).toBeGreaterThanOrEqual(norway.bounds[0]);expect(lon).toBeLessThanOrEqual(norway.bounds[2]);
+    expect(lat).toBeGreaterThanOrEqual(norway.bounds[1]);expect(lat).toBeLessThanOrEqual(norway.bounds[3]);
+   }
+  }
+  const ids=worldFeatureIds('FR',getMapDefinition('FR')!.featureIds);
+  expect(ids).toEqual(expect.arrayContaining(['FXX','GUF','GLP','MTQ','REU','MYT']));
+  expect(ids.every(id=>geography.worldFeatures.some(f=>f.id===id))).toBe(true);
  });
 });
