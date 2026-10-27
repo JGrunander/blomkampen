@@ -39,7 +39,7 @@ const HintCard = ({
     de: ['Land', 'Stadt'], es: ['País', 'Ciudad'], fr: ['Pays', 'Ville'],
     'zh-Hans': ['国家', '城市'], ja: ['国', '都市'], ko: ['나라', '도시'],
   } as const;
-  const classLabel = geoKind ? geoLabels[language][geoKind === 'country' ? 0 : 1] : partOfSpeechLabel(partOfSpeech, language);
+  const classLabel = geoKind ? geoLabels[language][geoKind === 'country' ? 0 : 1] : partOfSpeech === 'proper-noun' && language === 'sv' ? 'Namn' : partOfSpeechLabel(partOfSpeech, language);
 
   useEffect(() => {
     const update = () => setMuted(isAudioMuted());
