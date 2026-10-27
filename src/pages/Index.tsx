@@ -1,6 +1,7 @@
+import { lazyWithReload } from "@/utils/lazyWithReload";
 import HangmanGame from "@/components/HangmanGame";
 import { lazy, Suspense } from "react";
-const DevPanel=lazy(()=>import("./dev/DevPanel"));
+const DevPanel=lazyWithReload(()=>import("./dev/DevPanel"));
 import { resolveIndexView } from "./dev/previewUrl";
 import {useLocation} from "react-router-dom";
 import { LayoutGrid, Lock } from "lucide-react";

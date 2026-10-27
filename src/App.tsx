@@ -1,17 +1,18 @@
+import { lazyWithReload } from "@/utils/lazyWithReload";
 import {lazy,Suspense} from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-const LanguagePractice=lazy(()=>import("./pages/LanguagePractice"));
+const LanguagePractice=lazyWithReload(()=>import("./pages/LanguagePractice"));
 import Index from "./pages/Index";
-const Docs=lazy(()=>import("./pages/Docs"));
-const Teckensprak=lazy(()=>import("./pages/Teckensprak"));
-const Lander=lazy(()=>import("./pages/Lander"));
+const Docs=lazyWithReload(()=>import("./pages/Docs"));
+const Teckensprak=lazyWithReload(()=>import("./pages/Teckensprak"));
+const Lander=lazyWithReload(()=>import("./pages/Lander"));
 
-const Larare=lazy(()=>import("./pages/Larare"));
-const Spela=lazy(()=>import("./pages/Spela"));
+const Larare=lazyWithReload(()=>import("./pages/Larare"));
+const Spela=lazyWithReload(()=>import("./pages/Spela"));
 import NotFound from "./pages/NotFound";
 
 
