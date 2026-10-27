@@ -54,6 +54,10 @@ export function buildCategoryMenu(language: ContentLanguage) {
   const filter:WordFilter={type:'wordclass',wordClass};
   if(words.some(w=>wordMatchesFilter(w,filter))) groups.classes.push({id:'class:'+wordClass,label:getWordClassLabel(wordClass,language),example:examples(filter),filter});
  }
+ if(language==='sv'){
+  const filter:WordFilter={type:'category',categoryKey:'swedish-sj-sound'};
+  if(words.some(w=>wordMatchesFilter(w,filter)))groups.grammar.push({id:'swedish-sj-sound',label:'Sj-ljudet',example:examples(filter),filter});
+ }
  for(const category of publishedCatalog.categories){
   if(!words.some(w=>w.categoryIds?.includes(category.id)))continue;
   const key=category.filterKey??category.id;
