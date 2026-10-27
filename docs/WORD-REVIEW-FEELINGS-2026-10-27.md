@@ -9,3 +9,13 @@ German GLÜCKLICH and ÄNGSTLICH, Spanish HAMBRIENTO and SEDIENTO, and French AV
 [Duden](https://www.duden.de/rechtschreibung/aengstlich) supports the situational fear meaning of ÄNGSTLICH, which also has other uses; the clue identifies the feeling intended here. [Duden](https://www.duden.de/rechtschreibung/Mut) supports describing courage in relation to overcoming fear. Clue wording and level decisions are editorial assessments.
 
 The cumulative full semantic review reaches 2,548 of 6,446 published entries. The rest of the Feelings category and the remaining word bank still require review.
+
+## Second group
+
+Calm, excited anticipation, proud, nervous, embarrassed, surprised, lonely and grateful were subsequently reviewed in all nine languages (another 72 entries). Their indirect clues use everyday situations without making a particular facial expression or reaction compulsory. Definitions of pride allow satisfaction over someone else's achievement.
+
+The loneliness clues describe a felt lack of connection, not merely the physical absence of people. That distinction follows the [Public Health Agency of Sweden](https://www.folkhalsomyndigheten.se/vara-amnesomraden/psykisk-halsa/om-psykisk-halsa/om-ensamhet/) and [WHO](https://www.who.int/news-room/questions-and-answers/item/social-connection). The category still describes a feeling; the Swedish and French words can also have a neutral meaning of being alone in other contexts.
+
+Short, familiar words for proud move to easy in Swedish, English, Serbian, German and French; several common Swedish feeling words also move to easy. The longer or less straightforward English, German, Spanish and French spellings for excited anticipation move to hard. Japanese and Chinese verb forms remain verbs. These are editorial assessments for letter guessing.
+
+The cumulative total is now 2,620 reviewed published entries. Sixteen of the 23 existing Feelings concepts are reviewed; jealousy/envy, frustration, nostalgia, inspiration, nightmare, self-esteem and heartbreak still require individual review.
