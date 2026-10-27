@@ -1,0 +1,22 @@
+// Integration test against a local catalog. Never writes the catalog.
+const assert = require('node:assert/strict');
+const { readBank, assertValid } = require('./content-tools.cjs');
+const { prepareImport } = require('./import-content.cjs');
+const bank = readBank();
+assertValid(bank);
+const old = bank.entries.find(e => e.entryId === 'legacy.sv.0000');
+assert.ok(old, 'Expected test fixture in the real catalog');
+const candidate = { ...old, entryId: 'test-import.unique.sv', conceptId: 'test-import.unique', displayWord: 'PRÖVORD', acceptedAnswers: ['PRÖVORD'], hint: 'Ett ord för en kontroll', vagueHint: 'Används bara i detta test', reviewStatus: 'published' };
+assert.ok(!bank.entries.some(e => e.entryId === candidate.entryId));
+const pack = { schemaVersion: 1, packageId: 'import-test', status: 'draft', languageVariants: bank.languageVariants, categories: bank.categories, baseRevision: bank.revision ?? 1, entries: [candidate] };
+const result = prepareImport(bank, pack);
+assert.equal(result.added.length, 1);
+assert.equal(result.added[0].reviewStatus, 'draft');
+assert.deepEqual(result.merged.entries.slice(0, bank.entries.length), bank.entries);
+assert.equal(result.merged.revision, (bank.revision ?? 1) + 1);
+assert.throws(() => prepareImport(bank, { ...pack, baseRevision: (bank.revision ?? 1) - 1 }), /annan katalogversion/);
+assert.throws(() => prepareImport(bank, { ...pack, entries: [{ ...old, hint: 'Ändrad' }] }), /befintliga poster/);
+const same = prepareImport(bank, { ...pack, entries: [old] });
+assert.equal(same.added.length, 0);
+assert.deepEqual(same.merged.entries, bank.entries);
+console.log('Catalog import checks passed. No catalog changes written.');
