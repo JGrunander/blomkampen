@@ -20,7 +20,7 @@ def inventory(bank, destination):
     counts = Counter((e['language'], e['reviewStatus']) for e in entries)
     concepts = defaultdict(lambda: defaultdict(list))
     for e in entries:
-        if e.get('exerciseType') == 'vocabulary' and e.get('reviewStatus') == 'published':
+        if e.get('exerciseType') in ('vocabulary', 'character-vocabulary', 'kana-reading', 'hangul-vocabulary') and e.get('reviewStatus') == 'published':
             concepts[e['conceptId']][e['language']].append(e)
     fields = ['entryId', 'conceptId', 'language', 'reviewStatus', 'displayWord', 'acceptedAnswers', 'categoryIds', 'categoriesSv', 'difficulty', 'exerciseType', 'partOfSpeech', 'hint', 'vagueHint']
     with (destination / 'alla-poster.csv').open('w', encoding='utf-8-sig', newline='') as f:
