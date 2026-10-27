@@ -1172,7 +1172,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
                         className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
                         onClick={() => setShowFlagEnlarged(true)}
                       >
-                        <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-28 w-28 rounded-xl shadow-md" /></Suspense>
+                        <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} isCapital={currentWord.geoEntityId?.startsWith('capital:')} className="h-28 w-28 rounded-xl shadow-md" /></Suspense>
                         <div className={`absolute bottom-1 right-1 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity`}>
                           <ZoomIn className="w-3 h-3 text-foreground/70" />
                         </div>
@@ -1197,7 +1197,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
                             svg
                             style={{ width: '14em', height: '14em', borderRadius: '16px', boxShadow: '0 8px 32px rgba(0,0,0,0.3)' }}
                           />
-                        ) : <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} className="h-[min(78dvh,720px)] w-[min(94vw,1080px)] rounded-xl bg-[#cfe9f6] shadow-md" /></Suspense>}
+                        ) : <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} isCapital={currentWord.geoEntityId?.startsWith('capital:')} expanded className="max-h-[78dvh] w-[min(94vw,650px)] rounded-xl bg-[#cfe9f6] shadow-md" /></Suspense>}
                       </div>
                     </div>,
                     document.body
