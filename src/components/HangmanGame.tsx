@@ -1048,7 +1048,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
           </div>
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div className="menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+        <motion.div style={{ zoom: 1.1 }} className="menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
           opacity: 0
         }} animate={{
           opacity: 1
@@ -1094,7 +1094,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
         {/* Hint + Flower with selector - compact layout */}
         <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
           {/* Shared hint card for word signs and the hand alphabet */}
-          <div className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
+          <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
               // Get hint in the selected hint language
               const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
