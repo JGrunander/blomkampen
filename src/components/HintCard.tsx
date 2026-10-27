@@ -12,6 +12,7 @@ import { thematicCategories } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   partOfSpeech?: string;
+  geoEntityId?: string;
   hint?: string;
   category?: string;
   language?: import('@/content/validation').ContentLanguage;
@@ -23,7 +24,7 @@ interface HintCardProps {
 }
 
 const HintCard = ({ 
-  hint, partOfSpeech,
+  hint, partOfSpeech, geoEntityId,
   category, 
   language = "sv", 
   hintLanguage, availableHintLanguages,
@@ -32,6 +33,13 @@ const HintCard = ({
   showHint = true,
 }: HintCardProps) => {
   const [muted, setMuted] = useState(isAudioMuted);
+  const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') ? 'city' : null;
+  const geoLabels = {
+    sv: ['Land', 'Stad'], en: ['Country', 'City'], sr: ['Држава', 'Град'],
+    de: ['Land', 'Stadt'], es: ['País', 'Ciudad'], fr: ['Pays', 'Ville'],
+    'zh-Hans': ['国家', '城市'], ja: ['国', '都市'], ko: ['나라', '도시'],
+  } as const;
+  const classLabel = geoKind ? geoLabels[language][geoKind === 'country' ? 0 : 1] : partOfSpeechLabel(partOfSpeech, language);
 
   useEffect(() => {
     const update = () => setMuted(isAudioMuted());
@@ -75,20 +83,20 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className="grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2">
+      <div className={geoKind ? "flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         {/* Left: word class */}
         <div className="flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
-          {showHint && partOfSpeechLabel(partOfSpeech, language) && (
+          {showHint && classLabel && (
             <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">
-              ({partOfSpeechLabel(partOfSpeech, language)})
+              ({classLabel})
             </span>
           )}
         </div>
 
         {/* Center: category, centered between word class and right controls */}
-        <div className="flex items-center justify-center min-w-0">
+        <div className={geoKind ? "flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "flex items-center justify-center min-w-0"}>
           {category && (
-            <span className="text-sm sm:text-base font-semibold text-foreground/80 truncate">
+            <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
                 return cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category;
