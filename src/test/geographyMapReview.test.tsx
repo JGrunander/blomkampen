@@ -32,6 +32,14 @@ describe('geography map integrity',()=>{
   expect(screen.getByRole('img',{name:'Landets läge på världskartan'})).toBeTruthy();
   expect(screen.getByRole('img',{name:'Landets område markerat i gult'})).toBeTruthy();
  });
+ it('marks only the city in blue, leaving country shapes neutral',()=>{
+  render(<CountryMap code="DK" isCapital expanded/>);
+  expect(screen.getByTestId('capital-marker').getAttribute('fill')).toBe('#1261c9');
+  const world=screen.getByRole('img',{name:'Stadens läge på världskartan'});
+  expect(world.querySelector('[data-feature-id="DNK"]')?.getAttribute('fill')).toBe('#edf1df');
+  const region=screen.getByRole('img',{name:'Stadens läge markerat med en blå punkt'});
+  expect(region.querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
+ });
  it('includes Norwegian islands and French overseas departments',()=>{
   const norway=getMapDefinition('NO')!;
   expect(norway.featureIds).toEqual(expect.arrayContaining(['NOR','NSV','NJM']));
