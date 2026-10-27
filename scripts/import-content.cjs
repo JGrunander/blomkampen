@@ -1,5 +1,6 @@
 // Stage new vocabulary without changing words already used by the game.
 const fs = require('node:fs'), path = require('node:path');
+const { isDeepStrictEqual } = require('node:util');
 const { root, readBank, assertValid } = require('./content-tools.cjs');
 
 function prepareImport(bank, incoming) {
@@ -9,7 +10,7 @@ function prepareImport(bank, incoming) {
   }
   const existing = new Map(bank.entries.map(e => [e.entryId, e]));
   const oldCategories = new Map(bank.categories.map(c => [c.id, c]));
-  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  const same = isDeepStrictEqual;
   const conflicts = incoming.entries.filter(e => existing.has(e.entryId) && !same(existing.get(e.entryId), e));
   const categoryConflicts = incoming.categories.filter(c => oldCategories.has(c.id) && !same(oldCategories.get(c.id), c));
   if (conflicts.length || categoryConflicts.length) {
