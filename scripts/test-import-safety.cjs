@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict');
+const Module = require('node:module');
+const originalLoad = Module._load;
+Module._load = function(request, ...args) {
+  if (request === './content-tools.cjs') return { assertValid: () => {}, readBank: () => {}, root: '' };
+  return originalLoad.call(this, request, ...args);
+};
+const { prepareImport } = require('./import-content.cjs');
+Module._load = originalLoad;
+const existing = { entryId: 'old', conceptId: 'cat', language: 'sv', reviewStatus: 'published', hint: 'Katt' };
+const bank = { revision: 2, categories: [{ id: 'animals', labels: {} }], entries: [existing] };
+const incoming = { baseRevision: 2, categories: bank.categories, entries: [existing, { entryId: 'new', conceptId: 'dog', language: 'sv', reviewStatus: 'published' }] };
+const result = prepareImport(bank, incoming);
+assert.deepEqual(result.merged.entries[0], existing);
+assert.equal(result.merged.entries[1].reviewStatus, 'draft');
+assert.equal(result.unchanged, 1);
+assert.throws(() => prepareImport(bank, { ...incoming, baseRevision: 1 }), /annan katalogversion/);
+assert.throws(() => prepareImport(bank, { ...incoming, entries: [{ ...existing, hint: 'Ändrad' }] }), /old/);
+assert.throws(() => prepareImport(bank, { ...incoming, categories: [{ id: 'animals', labels: { sv: 'Nytt' } }] }), /kategori:animals/);
+console.log('Import safety checks passed.');
