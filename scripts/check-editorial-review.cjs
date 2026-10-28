@@ -59,3 +59,13 @@ console.log('PASS: '+after.entries.length+' published entries; '+corrections.len
 const phrase={...reviewed,replacementDisplayWord:'남자 조카',acceptedAnswers:['남자 조카'],reading:'남자 조카',answerUnits:['남','자',' ','조','카']};
 const phraseBank={entries:[structuredClone(korean)],categories:[]};applyCorrections(phraseBank,[phrase]);assert.equal(phraseBank.entries[0].answerUnits.join(''),'남자 조카');assert.equal(applyCorrections(phraseBank,[phrase]),0);
 for(const answer of [' 남자 조카','남자  조카','남자 조카 ','남자A조카']){const invalid={...phrase,replacementDisplayWord:answer,acceptedAnswers:[answer],reading:answer,answerUnits:Array.from(answer)};assert.throws(()=>applyCorrections({entries:[structuredClone(korean)],categories:[]},[invalid]),/reading\/unit review/);}
+// Hanzi deletion must preserve ordered character/reading pairs, not just length.
+const canoe={entryId:'zh-kayak',conceptId:'kayaking',displayWord:'皮划艇',language:'zh-Hans',inputAlphabetId:'zh-Hans',inputMode:'hanzi-tiles',pronunciationSystem:'pinyin',reading:'pí huá tǐng',answerUnits:['皮','划','艇'],acceptedAnswers:['皮划艇'],reviewStatus:'published'};
+const kayak={entryId:'zh-kayak',conceptId:'kayaking',displayWord:'皮划艇',replacementDisplayWord:'皮艇',acceptedAnswers:['皮艇'],reading:'pí tǐng',answerUnits:['皮','艇'],inputReviewNote:'Retain the existing characters and their readings; remove the middle character.'};
+for(const bad of [{...kayak,reading:'pí huá'},{...kayak,reading:'pí  tǐng'},{...kayak,answerUnits:['皮','划']},{...kayak,inputReviewNote:''},{...kayak,replacementDisplayWord:'小艇',acceptedAnswers:['小艇'],answerUnits:['小','艇'],reading:'xiǎo tǐng'},{...kayak,replacementDisplayWord:'艇皮',acceptedAnswers:['艇皮'],answerUnits:['艇','皮'],reading:'tǐng pí'}]){
+ const bank={entries:[structuredClone(canoe)],categories:[]};
+ assert.throws(()=>applyCorrections(bank,[bad]),/reading\/unit review/);
+ assert.deepEqual(bank.entries[0],canoe,'Rejected reading changes must be atomic');
+}
+const kayakBank={entries:[structuredClone(canoe)],categories:[]};applyCorrections(kayakBank,[kayak]);assert.equal(kayakBank.entries[0].displayWord,'皮艇');assert.equal(kayakBank.entries[0].reading,'pí tǐng');assert.deepEqual(kayakBank.entries[0].answerUnits,['皮','艇']);assert.equal(applyCorrections(kayakBank,[kayak]),0);
+console.log('PASS: Hanzi deletion preserves ordered readings and units; new characters, reordered characters and stale readings rejected.');
