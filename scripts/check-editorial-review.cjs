@@ -55,3 +55,7 @@ assert.throws(()=>applyCorrections(bunBank,[{...bunCorrection,grammaticalGender:
 assert.deepEqual(bunBank.entries[0],bun,'Invalid metadata must leave the entry untouched');
 applyCorrections(bunBank,[bunCorrection]);assert.equal(bunBank.entries[0].grammaticalGender,'masculine');assert.equal(bunBank.entries[0].displayWord,'petit pain sucré');assert.equal(applyCorrections(bunBank,[bunCorrection]),0);
 console.log('PASS: '+after.entries.length+' published entries; '+corrections.length+' editorial targets; identity, idempotency, translations, input, grammatical gender and clue-access checks.');
+// Reviewed Korean phrases retain explicit separators as input units.
+const phrase={...reviewed,replacementDisplayWord:'남자 조카',acceptedAnswers:['남자 조카'],reading:'남자 조카',answerUnits:['남','자',' ','조','카']};
+const phraseBank={entries:[structuredClone(korean)],categories:[]};applyCorrections(phraseBank,[phrase]);assert.equal(phraseBank.entries[0].answerUnits.join(''),'남자 조카');assert.equal(applyCorrections(phraseBank,[phrase]),0);
+for(const answer of [' 남자 조카','남자  조카','남자 조카 ','남자A조카']){const invalid={...phrase,replacementDisplayWord:answer,acceptedAnswers:[answer],reading:answer,answerUnits:Array.from(answer)};assert.throws(()=>applyCorrections({entries:[structuredClone(korean)],categories:[]},[invalid]),/reading\/unit review/);}

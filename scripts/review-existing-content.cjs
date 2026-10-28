@@ -22,7 +22,7 @@ function applyCorrections(bank,corrections){
    // A Korean correction must explicitly review the displayed spelling, spoken
    // reading and each complete syllable together. Other CJK changes stay blocked.
    const answer=c.acceptedAnswers[0];
-   if(e.inputAlphabetId!=='ko'||c.acceptedAnswers.length!==1||!(/^[가-힣]+$/u.test(answer))||c.replacementDisplayWord!==answer||c.reading!==answer||!same(c.answerUnits,Array.from(answer))||typeof c.inputReviewNote!=='string'||!c.inputReviewNote.trim())throw Error('CJK answer changes need a separate reading/unit review');
+   if(e.inputAlphabetId!=='ko'||c.acceptedAnswers.length!==1||!(/^[가-힣]+(?: [가-힣]+)*$/u.test(answer))||c.replacementDisplayWord!==answer||c.reading!==answer||!same(c.answerUnits,Array.from(answer))||typeof c.inputReviewNote!=='string'||!c.inputReviewNote.trim())throw Error('CJK answer changes need a separate reading/unit review');
   }
   if((c.reading!==undefined||c.answerUnits!==undefined)&&!cjkAnswer)throw Error('Reading/unit changes require an explicitly reviewed CJK answer');
  }
