@@ -18,6 +18,7 @@ for(let i=0;i<after.entries.length;i++){
  if(!c?.acceptedAnswers)assert.deepEqual(a.acceptedAnswers,b.acceptedAnswers);
  if(!c?.difficulty)assert.equal(a.difficulty,b.difficulty);
  if(!c?.categoryIds)assert.deepEqual(a.categoryIds,b.categoryIds);
+ assert.equal(a.grammaticalGender,c?.grammaticalGender??b.grammaticalGender);
  if(['zh-Hans','ja','ko'].includes(a.language))for(const field of ['hint','vagueHint'])if(a[field])assert.ok(!a[field].includes(a.acceptedAnswers[0]),a.entryId+' leaks CJK answer in '+field);
 }
 const source={entryId:'source',conceptId:'meaning',language:'en',displayWord:'TEST',hint:'old',vagueHint:'old',reviewStatus:'published'};
@@ -46,5 +47,11 @@ const korean={entryId:'ko-fix',conceptId:'squirrel',displayWord:'다람쥐',lang
 const reviewed={entryId:'ko-fix',conceptId:'squirrel',displayWord:'다람쥐',replacementDisplayWord:'청설모',acceptedAnswers:['청설모'],reading:'청설모',answerUnits:['청','설','모'],inputReviewNote:'Dictionary meaning and three complete Hangul syllables reviewed.'};
 for(const bad of [{...reviewed,reading:'다람쥐'},{...reviewed,answerUnits:['청','설']},{...reviewed,inputReviewNote:''}])assert.throws(()=>applyCorrections({entries:[structuredClone(korean)],categories:[]},[bad]),/reading\/unit review/);
 const fixed={entries:[structuredClone(korean)],categories:[]};applyCorrections(fixed,[reviewed]);assert.equal(fixed.entries[0].reading,'청설모');assert.deepEqual(fixed.entries[0].answerUnits,['청','설','모']);assert.equal(applyCorrections(fixed,[reviewed]),0);
-console.log('PASS: '+after.entries.length+' published entries; '+corrections.length+' editorial targets; identity, idempotency, translations, input and clue-access checks.');
-
+// A renamed French noun must not retain the old noun's gender.
+const bun={entryId:'fr-bun',conceptId:'bun',displayWord:'brioche',language:'fr',acceptedAnswers:['BRIOCHE'],grammaticalGender:'feminine',reviewStatus:'published'};
+const bunCorrection={entryId:'fr-bun',conceptId:'bun',displayWord:'brioche',replacementDisplayWord:'petit pain sucré',acceptedAnswers:['PETIT PAIN SUCRÉ'],grammaticalGender:'masculine'};
+const bunBank={entries:[structuredClone(bun)],categories:[]};
+assert.throws(()=>applyCorrections(bunBank,[{...bunCorrection,grammaticalGender:'invalid'}]),/grammatical gender/);
+assert.deepEqual(bunBank.entries[0],bun,'Invalid metadata must leave the entry untouched');
+applyCorrections(bunBank,[bunCorrection]);assert.equal(bunBank.entries[0].grammaticalGender,'masculine');assert.equal(bunBank.entries[0].displayWord,'petit pain sucré');assert.equal(applyCorrections(bunBank,[bunCorrection]),0);
+console.log('PASS: '+after.entries.length+' published entries; '+corrections.length+' editorial targets; identity, idempotency, translations, input, grammatical gender and clue-access checks.');

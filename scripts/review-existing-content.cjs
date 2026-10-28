@@ -12,6 +12,7 @@ function applyCorrections(bank,corrections){
   if(seen.has(c.entryId))throw Error('Duplicate editorial target: '+c.entryId);seen.add(c.entryId);
   if(!e||e.conceptId!==c.conceptId||![c.displayWord,c.replacementDisplayWord].includes(e.displayWord))throw Error('Editorial correction no longer matches entry: '+c.entryId);
   if(c.difficulty!==undefined&&!['easy','hard'].includes(c.difficulty))throw Error('Invalid editorial difficulty');
+  if(c.grammaticalGender!==undefined&&!['masculine','feminine','common'].includes(c.grammaticalGender))throw Error('Invalid editorial grammatical gender');
   if(c.partOfSpeech!==undefined&&!['noun','proper-noun','adjective','verb','adverb','preposition','interjection','particle','letter','determiner','classifier','suffix','other','tense','compound'].includes(c.partOfSpeech))throw Error('Invalid editorial word class');
   if(c.categoryIds&&(!c.categoryIds.length||new Set(c.categoryIds).size!==c.categoryIds.length||c.categoryIds.some(id=>!categories.has(id))))throw Error('Invalid editorial categories');
   for(const f of ['hint','vagueHint'])if(c[f]!==undefined&&(typeof c[f]!=='string'||!c[f].trim()))throw Error('Empty editorial clue');
@@ -29,7 +30,7 @@ function applyCorrections(bank,corrections){
  const assign=(target,key,value)=>{if(value!==undefined&&!same(target[key],value)){target[key]=structuredClone(value);changes++;}};
  for(const c of corrections){
   const e=entries.get(c.entryId);
-  for(const f of ['hint','vagueHint','difficulty','categoryIds','acceptedAnswers','partOfSpeech'])assign(e,f,c[f]);
+  for(const f of ['hint','vagueHint','difficulty','categoryIds','acceptedAnswers','partOfSpeech','grammaticalGender'])assign(e,f,c[f]);
   for(const f of ['reading','answerUnits'])assign(e,f,c[f]);
   if(c.partOfSpeech!==undefined)assign(e,'partOfSpeechReviewed',true);
   assign(e,'displayWord',c.replacementDisplayWord);
@@ -82,4 +83,3 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
 }
 module.exports={applyCorrections,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
-
