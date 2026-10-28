@@ -28,6 +28,14 @@ const fixture={entries:[source,peer,independent],categories:[],languageVariants:
 applyCorrections(fixture,[{entryId:'source',conceptId:'meaning',displayWord:'TEST',hint:'new',vagueHint:'indirect'}]);
 assert.equal(peer.hintTranslations.en.hint,'new');assert.equal(independent.hintTranslations.en.hint,'keep');
 assert.throws(()=>applyCorrections(fixture,[{entryId:'missing',conceptId:'meaning',displayWord:'TEST',hint:'bad'}]),/no longer matches/);
+// Language-specific exercises may need explicit translated clues. Validate the
+// whole correction before mutation, and preserve translations not supplied.
+const explicitBank={entries:[{...structuredClone(source),hintTranslations:{sv:{hint:'keep direct',vagueHint:'keep indirect'}}}],categories:[],languageVariants:{en:{},sv:{},fr:{}}};
+const explicitCorrection={entryId:'source',conceptId:'meaning',displayWord:'TEST',hintTranslations:{fr:{hint:'Consigne',vagueHint:'Indice'}}};
+for(const bad of [{xx:{hint:'x',vagueHint:'y'}},{en:{hint:'x',vagueHint:'y'}},{fr:{hint:'x',vagueHint:''}},{fr:{hint:'x',vagueHint:'y',answer:'TEST'}}]){
+ const saved=structuredClone(explicitBank);assert.throws(()=>applyCorrections(explicitBank,[{...explicitCorrection,hint:'must not apply',hintTranslations:bad}]),/clue translations/);assert.deepEqual(explicitBank,saved);
+}
+applyCorrections(explicitBank,[explicitCorrection]);assert.equal(explicitBank.entries[0].hintTranslations.sv.hint,'keep direct');assert.equal(explicitBank.entries[0].hintTranslations.fr.vagueHint,'Indice');assert.equal(applyCorrections(explicitBank,[explicitCorrection]),0);
 const decisionsPath=path.join(root,'content/source/existing-review-decisions.json');
 const decisions=fs.existsSync(decisionsPath)?JSON.parse(fs.readFileSync(decisionsPath,'utf8')):{};
 const audit=auditBank(after,corrections,decisions);
