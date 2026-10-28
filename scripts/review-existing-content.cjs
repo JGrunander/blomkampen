@@ -19,10 +19,21 @@ function applyCorrections(bank,corrections){
   if(c.acceptedAnswers&&(!c.replacementDisplayWord||!c.acceptedAnswers.length||c.acceptedAnswers.some(a=>typeof a!=='string'||!a.trim())))throw Error('Invalid editorial answer');
   const cjkAnswer=c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId);
   if(cjkAnswer){
-   // A Korean correction must explicitly review the displayed spelling, spoken
-   // reading and each complete syllable together. Other CJK changes stay blocked.
+   // Korean words explicitly review every syllable. Chinese edits may only
+   // remove existing character/reading pairs, never introduce new readings.
    const answer=c.acceptedAnswers[0];
-   if(e.inputAlphabetId!=='ko'||c.acceptedAnswers.length!==1||!(/^[가-힣]+(?: [가-힣]+)*$/u.test(answer))||c.replacementDisplayWord!==answer||c.reading!==answer||!same(c.answerUnits,Array.from(answer))||typeof c.inputReviewNote!=='string'||!c.inputReviewNote.trim())throw Error('CJK answer changes need a separate reading/unit review');
+   const aligned=c.acceptedAnswers.length===1&&c.replacementDisplayWord===answer&&same(c.answerUnits,Array.from(answer))&&typeof c.inputReviewNote==='string'&&c.inputReviewNote.trim();
+   const korean=e.inputAlphabetId==='ko'&&/^[가-힣]+(?: [가-힣]+)*$/u.test(answer)&&c.reading===answer;
+   let retainedHanzi=false;
+   if(e.inputAlphabetId==='zh-Hans'&&e.inputMode==='hanzi-tiles'&&e.pronunciationSystem==='pinyin'&&/^[\p{Script=Han}]+$/u.test(answer)&&typeof c.reading==='string'){
+    const oldUnits=e.answerUnits||[],oldReadings=(e.reading||'').split(' '),newReadings=c.reading.split(' ');
+    let cursor=0;
+    retainedHanzi=oldUnits.length===oldReadings.length&&newReadings.length===Array.from(answer).length&&Array.from(answer).every((unit,i)=>{
+     while(cursor<oldUnits.length&&(oldUnits[cursor]!==unit||oldReadings[cursor]!==newReadings[i]))cursor++;
+     return cursor++<oldUnits.length;
+    });
+   }
+   if(!aligned||(!korean&&!retainedHanzi))throw Error('CJK answer changes need a separate reading/unit review');
   }
   if((c.reading!==undefined||c.answerUnits!==undefined)&&!cjkAnswer)throw Error('Reading/unit changes require an explicitly reviewed CJK answer');
  }
