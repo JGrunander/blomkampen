@@ -1,0 +1,557 @@
+{
+  "date": "2026-10-28",
+  "status": "pending-second-pass",
+  "rule": "No new categories before full second-pass clue calibration.",
+  "totalPublished": 6446,
+  "priorityEntries": [
+    {
+      "entryId": "extension.fr.sv.0306",
+      "language": "fr",
+      "word": "cousin ou cousine",
+      "acceptedAnswers": [
+        "COUSIN OU COUSINE"
+      ],
+      "hint": "Fils ou fille de ton oncle ou de ta tante.",
+      "vagueHint": "Vous avez un grand-parent en commun, sans être frère et sœur.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "extension.fr.sv.0311",
+      "language": "fr",
+      "word": "mère de la grand-mère maternelle",
+      "acceptedAnswers": [
+        "MÈRE DE LA GRAND-MÈRE MATERNELLE"
+      ],
+      "hint": "La mère de la mère de ta mère.",
+      "vagueHint": "Remonte trois générations en suivant uniquement les mères.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "extension.fr.sv.0312",
+      "language": "fr",
+      "word": "père du grand-père maternel",
+      "acceptedAnswers": [
+        "PÈRE DU GRAND-PÈRE MATERNEL"
+      ],
+      "hint": "Le père du père de ta mère.",
+      "vagueHint": "Pars de ta mère, puis remonte vers son père et le père de celui-ci.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "extension.fr.sv.0602",
+      "language": "fr",
+      "word": "gratin de pommes de terre",
+      "acceptedAnswers": [
+        "GRATIN DE POMMES DE TERRE"
+      ],
+      "hint": "Plat de pommes de terre cuit au four avec une surface dorée.",
+      "vagueHint": "Des tranches tendres se superposent sous une croûte dorée et se servent directement dans le plat.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0299.de",
+      "language": "de",
+      "word": "Großmutter mütterlicherseits",
+      "acceptedAnswers": [
+        "GROẞMUTTER MÜTTERLICHERSEITS"
+      ],
+      "hint": "Die Mutter deiner Mutter.",
+      "vagueHint": "Du bist ihr Enkelkind, und deine Mutter ist ihre Tochter.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0300.de",
+      "language": "de",
+      "word": "Großvater mütterlicherseits",
+      "acceptedAnswers": [
+        "GROẞVATER MÜTTERLICHERSEITS"
+      ],
+      "hint": "Der Vater deiner Mutter.",
+      "vagueHint": "Du bist sein Enkelkind, und deine Mutter ist seine Tochter.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0306.de",
+      "language": "de",
+      "word": "Cousin oder Cousine",
+      "acceptedAnswers": [
+        "COUSIN ODER COUSINE"
+      ],
+      "hint": "Ein Kind deiner Tante oder deines Onkels.",
+      "vagueHint": "Ihr habt ein Großelternteil gemeinsam, seid aber keine Geschwister.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0307.zh-Hans",
+      "language": "zh-Hans",
+      "word": "父亲或母亲",
+      "acceptedAnswers": [
+        "父亲或母亲"
+      ],
+      "hint": "养育孩子的成人，通常为孩子的双亲之一。",
+      "vagueHint": "孩子上一代的家长，指其中一人。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0307.ko",
+      "language": "ko",
+      "word": "아버지 또는 어머니",
+      "acceptedAnswers": [
+        "아버지 또는 어머니"
+      ],
+      "hint": "아이에게 아버지나 어머니가 되는 한 사람이에요.",
+      "vagueHint": "아이보다 한 세대 위인 두 분 가운데 한 사람을 가리켜요.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0311.en",
+      "language": "en",
+      "word": "MOTHER OF THE MATERNAL GRANDMOTHER",
+      "acceptedAnswers": [
+        "MOTHER OF THE MATERNAL GRANDMOTHER"
+      ],
+      "hint": "The mother of the mother of your mother.",
+      "vagueHint": "Follow the line through mothers three generations back from you.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0311.de",
+      "language": "de",
+      "word": "Mutter der Großmutter mütterlicherseits",
+      "acceptedAnswers": [
+        "MUTTER DER GROẞMUTTER MÜTTERLICHERSEITS"
+      ],
+      "hint": "Die Mutter der Mutter deiner Mutter.",
+      "vagueHint": "Folge der Linie über die Mütter drei Generationen zurück.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0311.es",
+      "language": "es",
+      "word": "madre de la abuela materna",
+      "acceptedAnswers": [
+        "MADRE DE LA ABUELA MATERNA"
+      ],
+      "hint": "La madre de la madre de tu madre.",
+      "vagueHint": "Sigue la línea de las madres tres generaciones hacia atrás.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0312.en",
+      "language": "en",
+      "word": "FATHER OF THE MATERNAL GRANDFATHER",
+      "acceptedAnswers": [
+        "FATHER OF THE MATERNAL GRANDFATHER"
+      ],
+      "hint": "The father of the father of your mother.",
+      "vagueHint": "Start with your mother, then follow her father and his father.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0312.de",
+      "language": "de",
+      "word": "Vater des Großvaters mütterlicherseits",
+      "acceptedAnswers": [
+        "VATER DES GROẞVATERS MÜTTERLICHERSEITS"
+      ],
+      "hint": "Der Vater des Vaters deiner Mutter.",
+      "vagueHint": "Gehe von deiner Mutter zu ihrem Vater und dann zu dessen Vater.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0335.sr",
+      "language": "sr",
+      "word": "ШВЕДСКА ПРОСЛАВА СРЕДИНЕ ЛЕТА",
+      "acceptedAnswers": [
+        "ШВЕДСКА ПРОСЛАВА СРЕДИНЕ ЛЕТА"
+      ],
+      "hint": "Шведска јунска прослава са плесом око украшеног стуба.",
+      "vagueHint": "Цветни венци и плес око стуба украшеног лишћем припадају овој шведској јунској прослави.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0335.de",
+      "language": "de",
+      "word": "schwedisches Mittsommerfest",
+      "acceptedAnswers": [
+        "SCHWEDISCHES MITTSOMMERFEST"
+      ],
+      "hint": "Schwedisches Sommerfest im Juni mit Tänzen um eine geschmückte Stange.",
+      "vagueHint": "Blumenkränze und Tänze um eine belaubte Stange gehören zu diesem schwedischen Junifest.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.0335.es",
+      "language": "es",
+      "word": "fiesta sueca de mediados de verano",
+      "acceptedAnswers": [
+        "FIESTA SUECA DE MEDIADOS DE VERANO"
+      ],
+      "hint": "Fiesta sueca de junio con bailes alrededor de un poste decorado.",
+      "vagueHint": "Las coronas de flores y los bailes en torno a un poste con hojas forman parte de esta celebración sueca de junio.",
+      "flags": [
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.grandmother.sv",
+      "language": "sv",
+      "word": "MORMOR ELLER FARMOR",
+      "acceptedAnswers": [
+        "MORMOR ELLER FARMOR"
+      ],
+      "hint": "Din mammas eller pappas mamma.",
+      "vagueHint": "Du är hennes barnbarn, oavsett vilken sida av familjen hon finns på.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.grandmother.zh-Hans",
+      "language": "zh-Hans",
+      "word": "祖母或外祖母",
+      "acceptedAnswers": [
+        "祖母或外祖母"
+      ],
+      "hint": "父亲或母亲的母亲。",
+      "vagueHint": "你是她的孙辈，不限定爸爸或妈妈这一边。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.grandfather.sv",
+      "language": "sv",
+      "word": "MORFAR ELLER FARFAR",
+      "acceptedAnswers": [
+        "MORFAR ELLER FARFAR"
+      ],
+      "hint": "Din mammas eller pappas pappa.",
+      "vagueHint": "Du är hans barnbarn, oavsett vilken sida av familjen han finns på.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.grandfather.zh-Hans",
+      "language": "zh-Hans",
+      "word": "祖父或外祖父",
+      "acceptedAnswers": [
+        "祖父或外祖父"
+      ],
+      "hint": "父亲或母亲的父亲。",
+      "vagueHint": "你是他的孙辈，不限定爸爸或妈妈这一边。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.uncle.sv",
+      "language": "sv",
+      "word": "MORBROR ELLER FARBROR",
+      "acceptedAnswers": [
+        "MORBROR ELLER FARBROR"
+      ],
+      "hint": "Din mammas eller pappas bror.",
+      "vagueHint": "Hans barn är dina kusiner; han och en av dina föräldrar är syskon.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.uncle.sr",
+      "language": "sr",
+      "word": "УЈАК ИЛИ СТРИЦ",
+      "acceptedAnswers": [
+        "УЈАК ИЛИ СТРИЦ"
+      ],
+      "hint": "Брат твоје мајке или твога оца.",
+      "vagueHint": "Његова деца су ти рођаци, а он и један твој родитељ су брат и сестра или браћа.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.aunt.sv",
+      "language": "sv",
+      "word": "MOSTER ELLER FASTER",
+      "acceptedAnswers": [
+        "MOSTER ELLER FASTER"
+      ],
+      "hint": "Din mammas eller pappas syster.",
+      "vagueHint": "Hennes barn är dina kusiner; hon och en av dina föräldrar är syskon.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.aunt.zh-Hans",
+      "language": "zh-Hans",
+      "word": "姑妈或姨妈",
+      "acceptedAnswers": [
+        "姑妈或姨妈"
+      ],
+      "hint": "父亲或母亲的姐姐或妹妹。",
+      "vagueHint": "她的孩子与你是同辈亲戚，她和你的爸爸或妈妈是兄弟姐妹。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.aunt.ko",
+      "language": "ko",
+      "word": "고모 또는 이모",
+      "acceptedAnswers": [
+        "고모 또는 이모"
+      ],
+      "hint": "아버지나 어머니의 여자 형제를 부르는 말이에요.",
+      "vagueHint": "그 여자의 자녀는 네 사촌이고, 그 여자는 네 부모님 중 한 분과 형제자매 사이예요.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.nephew.sv",
+      "language": "sv",
+      "word": "BRORSON ELLER SYSTERSON",
+      "acceptedAnswers": [
+        "BRORSON ELLER SYSTERSON"
+      ],
+      "hint": "Din brors eller systers son.",
+      "vagueHint": "För honom är du moster, faster, morbror eller farbror.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.nephew.sr",
+      "language": "sr",
+      "word": "БРАТАНАЦ ИЛИ СЕСТРИЋ",
+      "acceptedAnswers": [
+        "БРАТАНАЦ ИЛИ СЕСТРИЋ"
+      ],
+      "hint": "Син твога брата или твоје сестре.",
+      "vagueHint": "За тог дечака си тетка, ујак или стриц.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.nephew.zh-Hans",
+      "language": "zh-Hans",
+      "word": "侄子或外甥",
+      "acceptedAnswers": [
+        "侄子或外甥"
+      ],
+      "hint": "自己的兄弟姐妹的儿子。",
+      "vagueHint": "对这个男孩来说，你是他父母的兄弟姐妹之一。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.niece.sv",
+      "language": "sv",
+      "word": "BRORSDOTTER ELLER SYSTERDOTTER",
+      "acceptedAnswers": [
+        "BRORSDOTTER ELLER SYSTERDOTTER"
+      ],
+      "hint": "Din brors eller systers dotter.",
+      "vagueHint": "För henne är du moster, faster, morbror eller farbror.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer",
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.niece.sr",
+      "language": "sr",
+      "word": "БРАТАНИЦА ИЛИ СЕСТРИЧИНА",
+      "acceptedAnswers": [
+        "БРАТАНИЦА ИЛИ СЕСТРИЧИНА"
+      ],
+      "hint": "Ћерка твога брата или твоје сестре.",
+      "vagueHint": "За ту девојчицу си тетка, ујак или стриц.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.niece.zh-Hans",
+      "language": "zh-Hans",
+      "word": "侄女或外甥女",
+      "acceptedAnswers": [
+        "侄女或外甥女"
+      ],
+      "hint": "自己的兄弟姐妹的女儿。",
+      "vagueHint": "对这个女孩来说，你是她父母的兄弟姐妹之一。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.greatgrandmother.sv",
+      "language": "sv",
+      "word": "EN FAR- ELLER MORFÖRÄLDERS MOR",
+      "acceptedAnswers": [
+        "EN FAR- ELLER MORFÖRÄLDERS MOR"
+      ],
+      "hint": "En av dina fyra mor- eller farföräldrars mamma.",
+      "vagueHint": "En kvinna tre generationer före dig i släktträdet.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer",
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.greatgrandmother.zh-Hans",
+      "language": "zh-Hans",
+      "word": "曾祖母或外曾祖母",
+      "acceptedAnswers": [
+        "曾祖母或外曾祖母"
+      ],
+      "hint": "祖父母或外祖父母中任何一人的母亲。",
+      "vagueHint": "家族关系中，比你高三代的女性祖辈。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.extra.greatgrandfather.sv",
+      "language": "sv",
+      "word": "EN FAR- ELLER MORFÖRÄLDERS FAR",
+      "acceptedAnswers": [
+        "EN FAR- ELLER MORFÖRÄLDERS FAR"
+      ],
+      "hint": "En av dina fyra mor- eller farföräldrars pappa.",
+      "vagueHint": "En man tre generationer före dig i släktträdet.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer",
+        "long-answer-needs-playability-check"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.greatgrandfather.zh-Hans",
+      "language": "zh-Hans",
+      "word": "曾祖父或外曾祖父",
+      "acceptedAnswers": [
+        "曾祖父或外曾祖父"
+      ],
+      "hint": "祖父母或外祖父母中任何一人的父亲。",
+      "vagueHint": "家族关系中，比你高三代的男性祖辈。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.expression.mother-in-law.sr",
+      "language": "sr",
+      "word": "СВЕКРВА ИЛИ ТАШТА",
+      "acceptedAnswers": [
+        "СВЕКРВА ИЛИ ТАШТА"
+      ],
+      "hint": "Мајка особе са којом је неко у браку.",
+      "vagueHint": "Ово женско сродство стичеш преко особе са којом ступиш у брак.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.mother-in-law.zh-Hans",
+      "language": "zh-Hans",
+      "word": "婆婆或岳母",
+      "acceptedAnswers": [
+        "婆婆或岳母"
+      ],
+      "hint": "与自己结婚之人的母亲。",
+      "vagueHint": "结婚后，你与对方上一代的这位女性成为亲属。",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    },
+    {
+      "entryId": "shared.next.mother-in-law.ko",
+      "language": "ko",
+      "word": "시어머니 또는 장모",
+      "acceptedAnswers": [
+        "시어머니 또는 장모"
+      ],
+      "hint": "자신이 결혼한 상대방의 어머니예요.",
+      "vagueHint": "결혼한 상대를 통해 맺어지는 한 세대 위 여성과의 가족 관계예요.",
+      "flags": [
+        "possible-alternatives-written-as-one-answer"
+      ],
+      "status": "needs-playability-and-alternative-answer-review"
+    }
+  ]
+}

@@ -16,6 +16,12 @@ function applyCorrections(bank,corrections){
   if(c.partOfSpeech!==undefined&&!['noun','proper-noun','adjective','verb','adverb','preposition','interjection','particle','letter','determiner','classifier','suffix','other','tense','compound'].includes(c.partOfSpeech))throw Error('Invalid editorial word class');
   if(c.categoryIds&&(!c.categoryIds.length||new Set(c.categoryIds).size!==c.categoryIds.length||c.categoryIds.some(id=>!categories.has(id))))throw Error('Invalid editorial categories');
   for(const f of ['hint','vagueHint'])if(c[f]!==undefined&&(typeof c[f]!=='string'||!c[f].trim()))throw Error('Empty editorial clue');
+  if(c.hintTranslations!==undefined){
+   if(!c.hintTranslations||typeof c.hintTranslations!=='object'||Array.isArray(c.hintTranslations))throw Error('Invalid editorial clue translations');
+   for(const [language,pair] of Object.entries(c.hintTranslations)){
+    if(!Object.hasOwn(bank.languageVariants||{},language)||language===e.language||!pair||typeof pair!=='object'||Array.isArray(pair)||Object.keys(pair).some(k=>!['hint','vagueHint'].includes(k))||typeof pair.hint!=='string'||!pair.hint.trim()||typeof pair.vagueHint!=='string'||!pair.vagueHint.trim())throw Error('Invalid editorial clue translations');
+   }
+  }
   if(c.acceptedAnswers&&(!c.replacementDisplayWord||!c.acceptedAnswers.length||c.acceptedAnswers.some(a=>typeof a!=='string'||!a.trim())))throw Error('Invalid editorial answer');
   const cjkAnswer=c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId);
   if(cjkAnswer){
@@ -43,6 +49,7 @@ function applyCorrections(bank,corrections){
   const e=entries.get(c.entryId);
   for(const f of ['hint','vagueHint','difficulty','categoryIds','acceptedAnswers','partOfSpeech','grammaticalGender'])assign(e,f,c[f]);
   for(const f of ['reading','answerUnits'])assign(e,f,c[f]);
+  if(c.hintTranslations)assign(e,'hintTranslations',{...e.hintTranslations,...c.hintTranslations});
   if(c.partOfSpeech!==undefined)assign(e,'partOfSpeechReviewed',true);
   assign(e,'displayWord',c.replacementDisplayWord);
   // Only explicit or unambiguous same-concept vocabulary peers can share clues.
