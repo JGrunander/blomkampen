@@ -10,7 +10,8 @@ function applyCorrections(bank,corrections){
  for(const c of corrections){
   const e=entries.get(c.entryId);
   if(seen.has(c.entryId))throw Error('Duplicate editorial target: '+c.entryId);seen.add(c.entryId);
-  if(!e||e.conceptId!==c.conceptId||![c.displayWord,c.replacementDisplayWord].includes(e.displayWord))throw Error('Editorial correction no longer matches entry: '+c.entryId);
+  if(c.previousDisplayWords!==undefined&&(!c.replacementDisplayWord||!Array.isArray(c.previousDisplayWords)||!c.previousDisplayWords.length||new Set(c.previousDisplayWords).size!==c.previousDisplayWords.length||c.previousDisplayWords.some(w=>typeof w!=='string'||!w.trim()||w!==w.trim())))throw Error('Invalid reviewed replacement history');
+  if(!e||e.conceptId!==c.conceptId||![c.displayWord,c.replacementDisplayWord,...(c.previousDisplayWords||[])].includes(e.displayWord))throw Error('Editorial correction no longer matches entry: '+c.entryId);
   if(c.difficulty!==undefined&&!['easy','hard'].includes(c.difficulty))throw Error('Invalid editorial difficulty');
   if(c.grammaticalGender!==undefined&&!['masculine','feminine','common'].includes(c.grammaticalGender))throw Error('Invalid editorial grammatical gender');
   if(c.partOfSpeech!==undefined&&!['noun','proper-noun','adjective','verb','adverb','preposition','interjection','particle','letter','determiner','classifier','suffix','other','tense','compound'].includes(c.partOfSpeech))throw Error('Invalid editorial word class');
@@ -30,12 +31,12 @@ function applyCorrections(bank,corrections){
    const answer=c.acceptedAnswers[0];
    const aligned=c.replacementDisplayWord===answer&&same(c.answerUnits,Array.from(answer))&&typeof c.inputReviewNote==='string'&&c.inputReviewNote.trim();
    const retainedAlternative=a=>{
-    return e.acceptedAnswers.some(previous=>previous.includes(a));
+    return [...e.acceptedAnswers,...(c.previousDisplayWords||[])].some(previous=>previous.includes(a));
    };
    // Only the primary answer is displayed as tiles. Further accepted whole
    // answers may remove an existing conjunction, never introduce new units.
    const alternativesSafe=c.acceptedAnswers.length===1||(new Set(c.acceptedAnswers).size===c.acceptedAnswers.length&&c.acceptedAnswers.every(retainedAlternative));
-   const korean=e.inputAlphabetId==='ko'&&c.acceptedAnswers.every(a=>/^[가-힣]+(?: [가-힣]+)*$/u.test(a))&&c.reading===answer;
+   const korean=e.inputAlphabetId==='ko'&&[...c.acceptedAnswers,...(c.previousDisplayWords||[])].every(a=>/^[가-힣]+(?: [가-힣]+)*$/u.test(a))&&c.reading===answer;
    let retainedHanzi=false;
    if(e.inputAlphabetId==='zh-Hans'&&e.inputMode==='hanzi-tiles'&&e.pronunciationSystem==='pinyin'&&/^[\p{Script=Han}]+$/u.test(answer)&&typeof c.reading==='string'){
     const oldUnits=e.answerUnits||[],oldReadings=(e.reading||'').split(' '),newReadings=c.reading.split(' ');

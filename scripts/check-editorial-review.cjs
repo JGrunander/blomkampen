@@ -79,4 +79,16 @@ for(const bad of [{...parentFix,acceptedAnswers:['父亲','爸爸']},{...parentF
 const test={entries:[structuredClone(parent)],categories:[]};assert.throws(()=>applyCorrections(test,[bad]),/reading\/unit review/);assert.deepEqual(test.entries[0],parent);
 }
 console.log('PASS: complete alternative answers retained without new/reordered input units; primary reading and atomic rejection protected.');
+// Reviewed replacements may have an explicit intermediate state. Rebuilding
+// from the original or from either already published state must agree.
+const koParent={entryId:'ko-parent',conceptId:'parent',language:'ko',inputAlphabetId:'ko',inputMode:'hangul',displayWord:'부모',acceptedAnswers:['부모'],answerUnits:['부','모'],reading:'부모',reviewStatus:'published'};
+const koParentFix={entryId:'ko-parent',conceptId:'parent',displayWord:'부모',previousDisplayWords:['아버지 또는 어머니'],replacementDisplayWord:'아버지',acceptedAnswers:['아버지','어머니'],answerUnits:['아','버','지'],reading:'아버지',inputReviewNote:'Original and intermediate parent wording explicitly reviewed; primary reading and both complete Hangul answers assessed.'};
+for(const displayWord of ['부모','아버지 또는 어머니','아버지']){
+ const original={...structuredClone(koParent),displayWord,acceptedAnswers:[displayWord],answerUnits:Array.from(displayWord),reading:displayWord};
+ const test={entries:[original],categories:[]};applyCorrections(test,[koParentFix]);assert.deepEqual(test.entries[0].acceptedAnswers,['아버지','어머니']);assert.equal(test.entries[0].reading,'아버지');assert.equal(applyCorrections(test,[koParentFix]),0);
+}
+for(const bad of [{...koParentFix,previousDisplayWords:'text'},{...koParentFix,previousDisplayWords:[]},{...koParentFix,previousDisplayWords:['아버지 또는 A']},{...koParentFix,acceptedAnswers:['아버지','할머니']}]){
+ const test={entries:[structuredClone(koParent)],categories:[]};assert.throws(()=>applyCorrections(test,[bad]),/replacement history|reading\/unit review/);assert.deepEqual(test.entries[0],koParent);
+}
+console.log('PASS: explicit original/intermediate/final rename states rebuild identically; malformed history and unreviewed alternatives are rejected atomically.');
 
