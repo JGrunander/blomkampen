@@ -16,6 +16,12 @@ function applyCorrections(bank,corrections){
   if(c.partOfSpeech!==undefined&&!['noun','proper-noun','adjective','verb','adverb','preposition','interjection','particle','letter','determiner','classifier','suffix','other','tense','compound'].includes(c.partOfSpeech))throw Error('Invalid editorial word class');
   if(c.categoryIds&&(!c.categoryIds.length||new Set(c.categoryIds).size!==c.categoryIds.length||c.categoryIds.some(id=>!categories.has(id))))throw Error('Invalid editorial categories');
   for(const f of ['hint','vagueHint'])if(c[f]!==undefined&&(typeof c[f]!=='string'||!c[f].trim()))throw Error('Empty editorial clue');
+  if(c.hintTranslations!==undefined){
+   if(!c.hintTranslations||typeof c.hintTranslations!=='object'||Array.isArray(c.hintTranslations))throw Error('Invalid editorial support clues');
+   for(const [language,clues] of Object.entries(c.hintTranslations)){
+    if(!Object.hasOwn(bank.languageVariants||{},language)||language===e.language||!clues||typeof clues!=='object'||Array.isArray(clues)||Object.keys(clues).length!==2||['hint','vagueHint'].some(f=>typeof clues[f]!=='string'||!clues[f].trim())||clues.hint.trim()===clues.vagueHint.trim())throw Error('Invalid editorial support clues');
+   }
+  }
   if(c.acceptedAnswers&&(!c.replacementDisplayWord||!c.acceptedAnswers.length||c.acceptedAnswers.some(a=>typeof a!=='string'||!a.trim())))throw Error('Invalid editorial answer');
   const cjkAnswer=c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId);
   if(cjkAnswer){
@@ -45,6 +51,10 @@ function applyCorrections(bank,corrections){
   for(const f of ['reading','answerUnits'])assign(e,f,c[f]);
   if(c.partOfSpeech!==undefined)assign(e,'partOfSpeechReviewed',true);
   assign(e,'displayWord',c.replacementDisplayWord);
+  if(c.hintTranslations){
+   if(!e.hintTranslations)e.hintTranslations={};
+   for(const [language,clues]of Object.entries(c.hintTranslations))assign(e.hintTranslations,language,clues);
+  }
   // Only explicit or unambiguous same-concept vocabulary peers can share clues.
   const unique=bank.entries.filter(t=>t.conceptId===e.conceptId&&t.language===e.language&&!t.exerciseKey&&t.reviewStatus==='published').length===1;
   for(const other of bank.entries){
