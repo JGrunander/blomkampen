@@ -11,7 +11,7 @@ describe('reviewed food variants and further meanings',()=>{
    const entry=byId(id);expect(entry.reviewStatus).toBe('published');
    // Editorial levels are language-specific: a Serbian diminutive and an
    // English compound need not have the same spelling difficulty.
-   const hard=['legacy.en.0591','legacy.sv.0594','legacy.en.0592'];
+   const hard=['legacy.en.0591','legacy.sv.0594','extension.fr.sv.0594','legacy.en.0592'];
    expect(entry.difficulty).toBe(hard.includes(id)?'hard':'easy');
    const word=publishedWords(entry.language).find(e=>e.entryId===id)!;
    for(const {code} of languageOptions){
