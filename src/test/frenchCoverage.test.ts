@@ -4,6 +4,10 @@ import {equivalentEntry,exerciseHint} from '@/content/exercises';
 import {validatePackage,type ContentPackage} from '@/content/validation';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 import coverage from '../../content/source/french-coverage.json';
+import svCorrections from '../../content/source/existing-review/sv.json';
+import enCorrections from '../../content/source/existing-review/en.json';
+import srCorrections from '../../content/source/existing-review/sr.json';
+const reviewedAnswers=new Map([...svCorrections,...enCorrections,...srCorrections].filter(e=>'replacementDisplayWord' in e).map(e=>[e.entryId,(e as {replacementDisplayWord:string}).replacementDisplayWord]));
 const get=(id:string)=>catalog.entries.find(e=>e.entryId===id)!;
 const fr=catalog.entries.filter(e=>e.language==='fr'&&e.reviewStatus==='published');
 describe('complete French vocabulary and native grammar',()=>{
@@ -16,7 +20,7 @@ describe('complete French vocabulary and native grammar',()=>{
  it('guards every legacy source word and provides real Swedish, English and French direct/indirect clues',()=>{
   for(const row of coverage){
    const source=get(row.sourceEntryId),entry=get(row.frenchEntryId);
-   expect(source.displayWord).toBe(row.sourceWord);
+   expect(source.displayWord).toBe(reviewedAnswers.get(row.sourceEntryId)??row.sourceWord);
    const meaning=source.supportCluesFromEntryId?get(source.supportCluesFromEntryId):source;
    const target=entry.supportCluesFromEntryId?get(entry.supportCluesFromEntryId):entry;
    expect(target.conceptId).toBe(meaning.conceptId);
@@ -32,7 +36,7 @@ describe('complete French vocabulary and native grammar',()=>{
   const source=get('legacy.sv.0089'),target=get('extension.fr.sv.0089');
   expect(equivalentEntry(catalog,source,'fr')?.entryId).toBe(target.entryId);
   expect(equivalentEntry(catalog,target,'sv')?.entryId).toBe(source.entryId);
-  expect(equivalentEntry(catalog,target,'en')?.displayWord).toBe('ICECREAM');
+  expect(equivalentEntry(catalog,target,'en')?.displayWord).toBe('ICE CREAM');
   expect(equivalentEntry(catalog,get('extension.fr.sv.0474'),'en')?.displayWord).toBe('FLOORBALL');
   expect(get('extension.fr.sv.0474').displayWord).toBe('floorball');
   expect(get('extension.fr.en.0474').displayWord).toBe('base-ball');

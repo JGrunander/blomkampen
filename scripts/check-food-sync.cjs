@@ -4,6 +4,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const bank=require('./catalog-shards.cjs').readBank();
 const entries=bank.entries.filter(e=>e.reviewStatus==='published');
+const replacements=new Map(require('./review-existing-content.cjs').readCorrections(root).filter(c=>c.replacementDisplayWord).map(c=>[c.entryId,c.replacementDisplayWord]));
 const rows=fs.readFileSync(path.join(root,'content/source/shared-food-next.psv'),'utf8').split('\n').filter(s=>s&&!s.startsWith('#')).map(s=>s.split('|'));
 assert.equal(rows.length,39);
 for(const row of rows){
@@ -17,6 +18,6 @@ for(const row of rows){
   for(const p of peers.filter(p=>p!==e))assert.deepEqual(e.hintTranslations[p.language],{hint:p.hint,vagueHint:p.vagueHint});
   for(const [lang,id] of Object.entries(e.translationEntryIds))assert(peers.some(p=>p.entryId===id&&p.language===lang));
  }
- for(const [lang,index] of [['en',1],['sr',2],['de',3],['es',4],['zh-Hans',5],['ja',7],['ko',8]])assert.equal(peers.find(e=>e.language===lang).displayWord,row[index]);
+ for(const [lang,index] of [['en',1],['sr',2],['de',3],['es',4],['zh-Hans',5],['ja',7],['ko',8]]){const entry=peers.find(e=>e.language===lang);assert.equal(entry.displayWord,replacements.get(entry.entryId)??row[index]);}
 }
 console.log('PASS: 39 food meanings × 9 languages, source words, reciprocal hints and translation links.');

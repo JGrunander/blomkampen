@@ -8,7 +8,11 @@ const byId=(id:string)=>catalog.entries.find(e=>e.entryId===id)!;
 describe('reviewed food variants and further meanings',()=>{
  it('keeps all ten legacy variants playable with every clue language',()=>{
   for(const id of ['legacy.en.0588','legacy.sr.0587','legacy.sv.0586','extension.fr.sv.0586','legacy.en.0591','legacy.sr.0590','legacy.sv.0594','extension.fr.sv.0594','legacy.en.0592','legacy.sr.0592']){
-   const entry=byId(id);expect(entry.reviewStatus).toBe('published');expect(entry.difficulty).toBe(id.endsWith('.0592')?'hard':'easy');
+   const entry=byId(id);expect(entry.reviewStatus).toBe('published');
+   // Editorial levels are language-specific: a Serbian diminutive and an
+   // English compound need not have the same spelling difficulty.
+   const hard=['legacy.en.0591','legacy.sv.0594','legacy.en.0592'];
+   expect(entry.difficulty).toBe(hard.includes(id)?'hard':'easy');
    const word=publishedWords(entry.language).find(e=>e.entryId===id)!;
    for(const {code} of languageOptions){
     expect(exerciseHint(catalog,entry,code)?.hint.length,id+' '+code).toBeGreaterThan(4);

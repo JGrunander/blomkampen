@@ -10,20 +10,33 @@ function applyCorrections(bank,corrections){
  for(const c of corrections){
   const e=entries.get(c.entryId);
   if(seen.has(c.entryId))throw Error('Duplicate editorial target: '+c.entryId);seen.add(c.entryId);
-  if(!e||e.conceptId!==c.conceptId||![c.displayWord,c.replacementDisplayWord].includes(e.displayWord))throw Error('Editorial correction no longer matches entry: '+c.entryId);
+  if(c.previousDisplayWords!==undefined&&(!c.replacementDisplayWord||!Array.isArray(c.previousDisplayWords)||!c.previousDisplayWords.length||new Set(c.previousDisplayWords).size!==c.previousDisplayWords.length||c.previousDisplayWords.some(w=>typeof w!=='string'||!w.trim()||w!==w.trim())))throw Error('Invalid reviewed replacement history');
+  if(!e||e.conceptId!==c.conceptId||![c.displayWord,c.replacementDisplayWord,...(c.previousDisplayWords||[])].includes(e.displayWord))throw Error('Editorial correction no longer matches entry: '+c.entryId);
   if(c.difficulty!==undefined&&!['easy','hard'].includes(c.difficulty))throw Error('Invalid editorial difficulty');
   if(c.grammaticalGender!==undefined&&!['masculine','feminine','common'].includes(c.grammaticalGender))throw Error('Invalid editorial grammatical gender');
   if(c.partOfSpeech!==undefined&&!['noun','proper-noun','adjective','verb','adverb','preposition','interjection','particle','letter','determiner','classifier','suffix','other','tense','compound'].includes(c.partOfSpeech))throw Error('Invalid editorial word class');
   if(c.categoryIds&&(!c.categoryIds.length||new Set(c.categoryIds).size!==c.categoryIds.length||c.categoryIds.some(id=>!categories.has(id))))throw Error('Invalid editorial categories');
   for(const f of ['hint','vagueHint'])if(c[f]!==undefined&&(typeof c[f]!=='string'||!c[f].trim()))throw Error('Empty editorial clue');
+  if(c.hintTranslations!==undefined){
+   if(!c.hintTranslations||typeof c.hintTranslations!=='object'||Array.isArray(c.hintTranslations))throw Error('Invalid editorial support clues');
+   for(const [language,clues] of Object.entries(c.hintTranslations)){
+    if(!Object.hasOwn(bank.languageVariants||{},language)||language===e.language||!clues||typeof clues!=='object'||Array.isArray(clues)||Object.keys(clues).length!==2||['hint','vagueHint'].some(f=>typeof clues[f]!=='string'||!clues[f].trim())||clues.hint.trim()===clues.vagueHint.trim())throw Error('Invalid editorial support clues');
+   }
+  }
   if(c.acceptedAnswers&&(!c.replacementDisplayWord||!c.acceptedAnswers.length||c.acceptedAnswers.some(a=>typeof a!=='string'||!a.trim())))throw Error('Invalid editorial answer');
   const cjkAnswer=c.acceptedAnswers&&['zh-Hans','ja','ko'].includes(e.inputAlphabetId);
   if(cjkAnswer){
    // Korean words explicitly review every syllable. Chinese edits may only
    // remove existing character/reading pairs, never introduce new readings.
    const answer=c.acceptedAnswers[0];
-   const aligned=c.acceptedAnswers.length===1&&c.replacementDisplayWord===answer&&same(c.answerUnits,Array.from(answer))&&typeof c.inputReviewNote==='string'&&c.inputReviewNote.trim();
-   const korean=e.inputAlphabetId==='ko'&&/^[가-힣]+(?: [가-힣]+)*$/u.test(answer)&&c.reading===answer;
+   const aligned=c.replacementDisplayWord===answer&&same(c.answerUnits,Array.from(answer))&&typeof c.inputReviewNote==='string'&&c.inputReviewNote.trim();
+   const retainedAlternative=a=>{
+    return [...e.acceptedAnswers,...(c.previousDisplayWords||[])].some(previous=>previous.includes(a));
+   };
+   // Only the primary answer is displayed as tiles. Further accepted whole
+   // answers may remove an existing conjunction, never introduce new units.
+   const alternativesSafe=c.acceptedAnswers.length===1||(new Set(c.acceptedAnswers).size===c.acceptedAnswers.length&&c.acceptedAnswers.every(retainedAlternative));
+   const korean=e.inputAlphabetId==='ko'&&[...c.acceptedAnswers,...(c.previousDisplayWords||[])].every(a=>/^[가-힣]+(?: [가-힣]+)*$/u.test(a))&&c.reading===answer;
    let retainedHanzi=false;
    if(e.inputAlphabetId==='zh-Hans'&&e.inputMode==='hanzi-tiles'&&e.pronunciationSystem==='pinyin'&&/^[\p{Script=Han}]+$/u.test(answer)&&typeof c.reading==='string'){
     const oldUnits=e.answerUnits||[],oldReadings=(e.reading||'').split(' '),newReadings=c.reading.split(' ');
@@ -33,7 +46,7 @@ function applyCorrections(bank,corrections){
      return cursor++<oldUnits.length;
     });
    }
-   if(!aligned||(!korean&&!retainedHanzi))throw Error('CJK answer changes need a separate reading/unit review');
+   if(!aligned||!alternativesSafe||(!korean&&!retainedHanzi))throw Error('CJK answer changes need a separate reading/unit review');
   }
   if((c.reading!==undefined||c.answerUnits!==undefined)&&!cjkAnswer)throw Error('Reading/unit changes require an explicitly reviewed CJK answer');
  }
@@ -45,6 +58,10 @@ function applyCorrections(bank,corrections){
   for(const f of ['reading','answerUnits'])assign(e,f,c[f]);
   if(c.partOfSpeech!==undefined)assign(e,'partOfSpeechReviewed',true);
   assign(e,'displayWord',c.replacementDisplayWord);
+  if(c.hintTranslations){
+   if(!e.hintTranslations)e.hintTranslations={};
+   for(const [language,clues]of Object.entries(c.hintTranslations))assign(e.hintTranslations,language,clues);
+  }
   // Only explicit or unambiguous same-concept vocabulary peers can share clues.
   const unique=bank.entries.filter(t=>t.conceptId===e.conceptId&&t.language===e.language&&!t.exerciseKey&&t.reviewStatus==='published').length===1;
   for(const other of bank.entries){
@@ -94,3 +111,4 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
 }
 module.exports={applyCorrections,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
+
