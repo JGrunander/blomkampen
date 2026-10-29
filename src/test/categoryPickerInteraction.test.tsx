@@ -14,6 +14,7 @@ it('selects multiple categories directly and applies only on confirmation', () =
  const onChange=vi.fn();
  render(<GameCategorySelector language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
  fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ fireEvent.click(screen.getByRole('radio',{name:/Välj kategorier själv/}));
  fireEvent.click(screen.getByRole('button',{name:'Substantiv'}));
  fireEvent.click(screen.getByRole('button',{name:'Verb'}));
  expect(onChange).not.toHaveBeenCalled();
@@ -26,6 +27,7 @@ it('removes selections using chips and lets closing discard a draft', () => {
  const onChange=vi.fn();
  render(<GameCategorySelector language="sv" wordFilter={{type:'all'}} onWordFilterChange={onChange}/>);
  fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
+ fireEvent.click(screen.getByRole('radio',{name:/Välj kategorier själv/}));
  fireEvent.click(screen.getByRole('button',{name:'Substantiv'}));
  fireEvent.click(screen.getByRole('button',{name:'Verb'}));
  fireEvent.click(screen.getByRole('button',{name:'Ta bort: Substantiv'}));

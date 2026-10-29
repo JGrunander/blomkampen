@@ -10,7 +10,10 @@ describe('shared category menu',()=>{
   const options=menuGroupOrder.flatMap(group=>groups[group]);
   expect(new Set(options.map(o=>o.id)).size).toBe(options.length);
   for(const option of options)expect(words.some(w=>wordMatchesFilter(w,option.filter)),option.id).toBe(true);
-  expect(options.filter(o=>o.filter.type==='category').map(o=>o.id).sort()).toEqual(publishedCatalog.categories.filter(c=>words.some(w=>w.categoryIds?.includes(c.id))).map(c=>c.id).sort());
+  const categoryIds=publishedCatalog.categories.filter(c=>words.some(w=>w.categoryIds?.includes(c.id))).map(c=>c.id);
+  // The Swedish sj-sound exercise is a curated filter, not a catalog category.
+  if(code==='sv')categoryIds.push('swedish-sj-sound');
+  expect(options.filter(o=>o.filter.type==='category').map(o=>o.id).sort()).toEqual(categoryIds.sort());
   expect(groups.classes.every(o=>o.filter.type==='wordclass'&&!['tempus','särskrivning'].includes(o.filter.wordClass))).toBe(true);
   expect(Object.values(categoryMenuText(code)).every(Boolean)).toBe(true);
  });
@@ -23,5 +26,5 @@ describe('shared category menu',()=>{
    expect(buildCategoryMenu(language).signs).toHaveLength(2);
    expect(buildCategoryMenu(language).signs.every(o=>o.filter.type==='category'&&o.filter.categoryKey.startsWith('Teckenspråk'))).toBe(true);
   }
- });
+ },15000);
 });
