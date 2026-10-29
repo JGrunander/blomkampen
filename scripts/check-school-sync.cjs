@@ -20,7 +20,8 @@ for(const [concept,peers] of groups){
   for(const p of peers.filter(p=>p!==e))assert.deepEqual(e.hintTranslations[p.language],{hint:p.hint,vagueHint:p.vagueHint});
  }
 }
-assert.equal(groups.size,40);
+// Forty original meanings plus the four explicitly reviewed school follow-ups.
+assert.equal(groups.size,44);
 const get=id=>entries.find(e=>e.entryId===id);
 assert.notEqual(get('legacy.en.0291').conceptId,get('legacy.sv.0291').conceptId);
 assert.notEqual(get('legacy.en.0270').conceptId,get('legacy.sv.0270').conceptId);
@@ -28,4 +29,4 @@ assert.notEqual(get('legacy.en.0277').conceptId,get('legacy.sv.0277').conceptId)
 assert.notEqual(get('legacy.en.0271').conceptId,get('legacy.sv.0271').conceptId);
 assert.equal(get('legacy.en.0294').conceptId,get('legacy.sv.0295').conceptId);
 assert(!get('legacy.en.0295'));
-console.log('School sync: 40 concepts across nine languages, peer hints and semantic regressions passed.');
+console.log('School sync: 44 concepts across nine languages, peer hints and semantic regressions passed.');

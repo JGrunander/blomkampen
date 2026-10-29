@@ -5,7 +5,7 @@ assert.equal(bank.entries.length,6446);
 for(const e of bank.entries)assert.equal(decisions.reviewedEntrySignatures[e.entryId],entrySignature(e),'Stale or missing first review: '+e.entryId);
 const audit=auditBank(bank,[],decisions);
 for(const name of ['missingClueLookups','unresolvedLevelConflicts'])assert.equal(audit.summary[name],0,name);
-for(const name of ['identical-direct-indirect-clue','possible-answer-leak:hint','possible-answer-leak:vagueHint','reused-indirect-clue-needs-semantic-check'])assert.equal(audit.summary.flags[name]||0,0,name);
+for(const name of ['identical-direct-indirect-clue','possible-answer-leak:hint','possible-answer-leak:vagueHint','reused-indirect-clue-needs-semantic-check','possible-alternatives-written-as-one-answer'])assert.equal(audit.summary.flags[name]||0,0,name);
 const {loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');
 const signs=bank.entries.filter(e=>['swedish-sign','swedish-fingerspelling'].includes(e.exerciseType));assert.equal(signs.length,315);
 let supports=0;
@@ -15,4 +15,8 @@ for(const e of signs)for(const language of Object.keys(bank.languageVariants)){
  assert.equal(peer[0].inputAlphabetId,'sv');if(language!==e.language)supports++;
 }
 assert.equal(supports,2520);
+for(const [id,signature]of Object.entries(decisions.secondReviewSignatures||{})){
+ const entry=bank.entries.find(e=>e.entryId===id);assert(entry,'Missing second-review entry: '+id);
+ assert.equal(entrySignature(entry),signature,'Changed second-review pair: '+id);
+}
 console.log('PASS: 6446 current first-review signatures, 54387 reachable vocabulary lookups, and 2520 synchronized Swedish-sign support pairs. This does not certify the separate second editorial pass.');

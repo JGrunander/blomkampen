@@ -28,8 +28,14 @@ function applyCorrections(bank,corrections){
    // Korean words explicitly review every syllable. Chinese edits may only
    // remove existing character/reading pairs, never introduce new readings.
    const answer=c.acceptedAnswers[0];
-   const aligned=c.acceptedAnswers.length===1&&c.replacementDisplayWord===answer&&same(c.answerUnits,Array.from(answer))&&typeof c.inputReviewNote==='string'&&c.inputReviewNote.trim();
-   const korean=e.inputAlphabetId==='ko'&&/^[가-힣]+(?: [가-힣]+)*$/u.test(answer)&&c.reading===answer;
+   const aligned=c.replacementDisplayWord===answer&&same(c.answerUnits,Array.from(answer))&&typeof c.inputReviewNote==='string'&&c.inputReviewNote.trim();
+   const retainedAlternative=a=>{
+    return e.acceptedAnswers.some(previous=>previous.includes(a));
+   };
+   // Only the primary answer is displayed as tiles. Further accepted whole
+   // answers may remove an existing conjunction, never introduce new units.
+   const alternativesSafe=c.acceptedAnswers.length===1||(new Set(c.acceptedAnswers).size===c.acceptedAnswers.length&&c.acceptedAnswers.every(retainedAlternative));
+   const korean=e.inputAlphabetId==='ko'&&c.acceptedAnswers.every(a=>/^[가-힣]+(?: [가-힣]+)*$/u.test(a))&&c.reading===answer;
    let retainedHanzi=false;
    if(e.inputAlphabetId==='zh-Hans'&&e.inputMode==='hanzi-tiles'&&e.pronunciationSystem==='pinyin'&&/^[\p{Script=Han}]+$/u.test(answer)&&typeof c.reading==='string'){
     const oldUnits=e.answerUnits||[],oldReadings=(e.reading||'').split(' '),newReadings=c.reading.split(' ');
@@ -39,7 +45,7 @@ function applyCorrections(bank,corrections){
      return cursor++<oldUnits.length;
     });
    }
-   if(!aligned||(!korean&&!retainedHanzi))throw Error('CJK answer changes need a separate reading/unit review');
+   if(!aligned||!alternativesSafe||(!korean&&!retainedHanzi))throw Error('CJK answer changes need a separate reading/unit review');
   }
   if((c.reading!==undefined||c.answerUnits!==undefined)&&!cjkAnswer)throw Error('Reading/unit changes require an explicitly reviewed CJK answer');
  }
@@ -104,3 +110,4 @@ function applyToCatalog(root=path.resolve(__dirname,'..')){
 }
 module.exports={applyCorrections,applyToCatalog,readCorrections};
 if(require.main===module)applyToCatalog();
+
