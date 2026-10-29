@@ -1,6 +1,6 @@
 const fs=require('node:fs'), path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const bank=JSON.parse(fs.readFileSync(path.join(root,'src/content/catalog.json'),'utf8'));
+const bank=require('./catalog-shards.cjs').readBank();
 const escape=v=>String(v??'').replace(/\|/g,'\\|').replace(/\r?\n/g,' ');
 for(const [lang,file] of [['sv','ORDLISTA_SVENSKA.md'],['en','WORDLIST_ENGLISH.md'],['sr','RECNIK_SRPSKI.md']]) {
  const words=bank.entries.filter(e=>e.language===lang&&e.reviewStatus==='published'&&e.exerciseType!=='swedish-sign');

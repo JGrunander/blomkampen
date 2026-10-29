@@ -2,7 +2,7 @@ const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
-const bank=JSON.parse(fs.readFileSync(path.join(root,'src/content/catalog.json'),'utf8'));
+const bank=require('./catalog-shards.cjs').readBank();
 const entries=bank.entries.filter(e=>e.reviewStatus==='published');
 const rows=fs.readFileSync(path.join(root,'content/source/shared-food-next.psv'),'utf8').split('\n').filter(s=>s&&!s.startsWith('#')).map(s=>s.split('|'));
 assert.equal(rows.length,39);
