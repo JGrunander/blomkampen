@@ -11,7 +11,7 @@
 ## Verifiering
 Slutligt innehållsbygge och Vite/PWA-produktionsbygge passerar. check-editorial-review, check-complete-first-review och check-support-review passerar. 54 387 befintliga uppslag är nåbara; inga saknade uppslag, identiska egna ordledtrådspar, avslöjade primärsvar enligt inventeringen, olösta nivåkonflikter, generiska indirekta ordledtrådar återanvända i minst fem poster eller sammanfogade alternativ i primärsvaren.
 
-Testsviten passerade med 39 filer och 213 tester efter alternativrättningen. Efter de sista 43 ledtrådsändringarna körs sviten åter; exakt slutstatus kompletteras separat om den avviker. Relevanta äldre testförväntningar för rättade ordformer/nivåer och det befintliga kategorivalet är uppdaterade. Två tunga katalogtester får längre testtid. Kontrollskripten använder uttryckliga granskade namnbyten när äldre källistor anger en äldre stavning.
+Den slutliga omkörningen efter samtliga ändringar passerar: 39 testfiler, 213 av 213 tester. Relevanta äldre testförväntningar för rättade ordformer/nivåer och det befintliga kategorivalet är uppdaterade. Två tunga katalogtester får längre testtid. Kontrollskripten använder uttryckliga granskade namnbyten när äldre källistor anger en äldre stavning.
 
 Den samlade språksynkkontrollen passerade: skolans 44 begrepp, 39 matbegrepp, 63 djurbegrepp, 87 grammatikövningar med 783 stödinstruktioner, 80 temabegrepp, verkligt ordurval och franskt tangentbord/ordvisning via serverrendering. Dessa är tekniska och riktade betydelsekontroller, inte ett modersmålsintyg för hela banken.
 
