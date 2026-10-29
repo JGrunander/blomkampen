@@ -85,11 +85,11 @@ function readCorrections(root=path.resolve(__dirname,'..')){
  });
 }
 function applyToCatalog(root=path.resolve(__dirname,'..')){
- const filename=path.join(root,'src/content/catalog.json');
- const bank=JSON.parse(fs.readFileSync(filename,'utf8'));
+ const shards=require('./catalog-shards.cjs');
+ const bank=shards.readBank();
  const corrections=readCorrections(root);
  const changes=applyCorrections(bank,corrections);
- if(changes){bank.revision=(bank.revision??1)+1;fs.writeFileSync(filename,JSON.stringify(bank,null,2)+'\n');console.log('Existing-content review: '+changes+' editorial fields corrected.');}
+ if(changes){bank.revision=(bank.revision??1)+1;shards.writeBank(bank);console.log('Existing-content review: '+changes+' editorial fields corrected.');}
  return changes;
 }
 module.exports={applyCorrections,applyToCatalog,readCorrections};

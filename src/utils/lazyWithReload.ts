@@ -1,4 +1,4 @@
-import { lazy, type ComponentType } from "react";
+import { createElement, lazy, type ComponentType } from "react";
 
 const KEY = "blomkampen.chunkReload";
 
@@ -15,7 +15,13 @@ export function lazyWithReload<T extends ComponentType<any>>(load: () => Promise
         window.location.reload();
         return new Promise<{ default: T }>(() => {});
       }
-      throw err;
+      console.warn("Chunk load failed after reload", err);
+      sessionStorage.removeItem(KEY);
+      const Fallback = () =>
+        createElement("div", { className: "p-6 text-center", role: "alert" },
+          createElement("p", null, "En ny version laddas. Försök igen."),
+          createElement("button", { className: "mt-3 underline", onClick: () => window.location.reload() }, "Ladda om"));
+      return { default: Fallback as unknown as T };
     }
   });
 }
