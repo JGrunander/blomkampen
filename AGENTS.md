@@ -18,3 +18,4 @@
 
 
 - French uses accented capitals and ligatures (including Œ), with an AZERTY option. Letter guessing must not conflate E/É. Spaces, hyphens and apostrophes are visible separators; whole-word answers keep apostrophes while accepting straight/typographic shapes. Preserve separate word and clue languages.
+- The editable word catalog is stored as shards in src/content/catalog/ (meta.json + entries-NN.json) via scripts/catalog-shards.cjs, because a single file exceeds the 10 MB repository limit. src/content/catalog.json is a git-ignored working copy: legacy Python sync scripts need `node scripts/catalog-shards.cjs assemble` before and `split` after.

@@ -13,7 +13,7 @@ const {entryShards:_s,keyOrder:_k,...metaRest}=meta as Record<string,unknown>;
 const source={...metaRest,entries:[...e0,...e1,...e2,...e3,...e4,...e5,...e6]};
 import { normalizeAnswer, validatePackage, type ContentEntry, type ContentPackage, type ContentLanguage } from './validation';
 import type { WordData } from '@/data/swedishWords';
-export const catalog = source as ContentPackage;
+export const catalog = source as unknown as ContentPackage;
 export const languageIds = Object.keys(catalog.languageVariants) as ContentLanguage[];
 export { publishedWords } from './runtime';
 export const checkAnswer=(entry:ContentEntry,value:string)=>answerMatches(entry,value,catalog.languageVariants[entry.language]);
