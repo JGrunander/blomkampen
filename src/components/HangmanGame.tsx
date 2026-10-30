@@ -122,7 +122,7 @@ function TeacherModeEntry({ language }: { language: Language }) {
           className={appearance + " h-11 w-11 p-0"}
           aria-label={label} aria-expanded={false}
           onClick={() => setExpanded(true)}>
-          <span aria-hidden="true">L</span>
+          <span aria-hidden="true">{Array.from(label)[0]}</span>
         </Button>
       )}
     </div>
