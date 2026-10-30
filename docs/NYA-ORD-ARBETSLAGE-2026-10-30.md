@@ -1,9 +1,5 @@
-# Blomkampen – aktuell arbetsgång
+# Blomkampen – aktuellt arbetsläge
 
-Se [BLOMKAMPEN-ARBETSGANG.md](BLOMKAMPEN-ARBETSGANG.md) för hela kön och [current-workstream.json](content-review/current-workstream.json) för inventeringen.
+Se docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json för samlad arbetskö och verifierat nuläge.
 
-Senast klart: geografiblock 05 med Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. 108 nya textposter på nio språk, båda ledtrådsnivåerna. De fem geografiblocken omfattar 450 poster.
-
-Katalogen har nu 7417 poster: 7094 med status published och 323 bevarade utkast/granskningsposter. Published är katalogstatus. Alla 87 särskilda grammatikövningar har två ledtrådsnivåer på nio ledtrådsspråk; 198 talord är separat andragranskade. Tidigare granskningar och rättningar är bevarade.
-
-Nästa: fortsätt kvalitetssäkring och kvarvarande geografi enligt den gemensamma arbetsgången. De 13 långa svaren har fortfarande inte visuellt godkänts. Endast GitHub main; ingen Lovable-publicering. Vid konkurrerande ändringar stoppas skrivningen.
+Senast färdigt: geografiblock 06 med Belarus, Cypern och Malta samt huvudstäder på nio språk: 54 nya textposter. Totalt 7471 poster, 7148 med published-status och 323 bevarade utkast. Sex geografiblock: 504 poster. Innehållsbygget, fem innehållskontroller och 486 nya verkliga språkval passerar. Endast GitHub main; ingen ny publicering i Lovable. Nästa geografiblock: Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten efter namn- och dubblettkontroll.

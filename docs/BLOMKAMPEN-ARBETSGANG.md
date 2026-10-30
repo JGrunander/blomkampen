@@ -25,14 +25,14 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 417 poster totalt; 7 094 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 7 471 poster totalt; 7 148 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 60 219 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 60 705 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 450 textposter i fem block | alla länder/städer och bild-/kartstöd är inte klara |
-| Språkåtkomst i vanlig ordträning | 60 219 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 504 textposter i sex block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 60 705 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -61,7 +61,7 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 
 ### B. Geografi – världstäckning
 
-- Klart i block 05: Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. Nästa länder: Belarus, Cypern, Malta, Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten, efter dubblett- och namnavstämning.
+- Klart i block 05: Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. Nästa länder: Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten, efter dubblett- och namnavstämning.
 - Slutför övriga europeiska länder och huvudstäder, fortsätt sedan systematiskt genom övriga världsdelar och fler städer.
 - Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
@@ -125,3 +125,9 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 108 nya textposter (tolv begrepp på nio språk) tillkommer. Totalt 7417 katalogposter, varav 7094 med publiceringsstatus och 323 bevarade utkast/granskningsposter. Alla tidigare poster är bevarade. Fem innehålls-/granskningskontroller och innehållsbygget passerar; 972 verkliga ledtrådsspråksuppslag för det nya blocket matchar rätt egna språkposter. Ett negativt test visar att borttagning av ett helt nytt land upptäcks. Geografikontrollen läser nu alla geografibatchers förväntade ID:n i stället för en hårdkodad landslista.
 
 Namn och accepterade varianter hanteras språkvis; svenska Kyjiv är huvudformen enligt Isof. Japanska Nordmakedonien använder en explicit kanaform i inmatningen. Inga nya kart- eller bildtillgångar påstås färdiga. Fullständigt Vite-appbygge och visuell QA har inte körts.
+
+## Senast sparat: geografiblock 06
+
+54 nya textposter: Belarus/Minsk, Cypern/Nicosia och Malta/Valletta på nio språk. Ordsvårighet är bedömd språkvis; båda ledtrådsnivåerna finns. Etablerade alternativa namn är accepterade där de lagts till. Katalogen har 7471 poster, varav 7148 med published-status och 323 bevarade utkast. Sex geografiblock omfattar 504 poster och 56 begrepp. Innehållsbygget, fem innehålls-/granskningskontroller och alla 486 nya verkliga ledtrådsspråksuppslag passerar. Main var oförändrad vid start och kontrolleras igen före skrivning. Ingen Lovable-publicering har startats.
+
+Faktaunderlag: Cyperns turistmyndighet https://www.visitcyprus.com/useful-info/about-cyprus/ och https://www.visitcyprus.com/wp-content/uploads/files/MAPS/CITY_TOUR_MAPS/Nicosia_Map_new.pdf ; Maltas myndigheter https://govcms.gov.mt/en/About%20Malta/Pages/The%20Maltese%20Islands.aspx och https://beltvallettalc.gov.mt/en/homepage/geography-and-history/ ; Belarus geografiska läge och huvudstad https://www.eoiminsk.gov.in/page/factsheet-on-belarus/ samt nationalbibliotekets form https://euroviajar.com/en/places/minsk/national-library-belarus/ . Fullständigt Vite-appbygge och visuell spelbarhetskontroll är fortsatt inte körda.
