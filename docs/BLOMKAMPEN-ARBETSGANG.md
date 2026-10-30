@@ -28,12 +28,12 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 | Katalog | 7 309 poster totalt; 6 986 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 3 552 tidigare redaktionellt signerade stödpar oförändrade | alla 59 247 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 59 247 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
 | Nya geografiblock | 342 textposter i fyra block | alla länder/städer och bild-/kartstöd är inte klara |
 | Språkåtkomst i vanlig ordträning | 59 247 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
-| Särskild grammatik | 87 publicerade övningar saknar vag ledtråd, motsvarande 783 språkval | behöver redaktionellt skapade och granskade par |
+| Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
 
@@ -52,7 +52,7 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 
 ### A. Stäng verkliga kvalitetsluckor först
 
-- Skapa och språkgranska enkel/vag ledtråd för de 87 grammatikövningarna; exakta ID:n finns i current-workstream.json. Bevara målformen och instruktionen på det valda ledtrådsspråket.
+- Klart 2026-10-30: samtliga 87 grammatikövningar har egna indirekta ledtrådar och nio ledtrådsspråk. Alla 783 nya ledtrådar är tillagda och signerade; målformer, direkta instruktioner och ordnivåer är bevarade. Se content/source/grammar-review-2026-10-30.json.
 - Följ upp återstående stödledtrådar redaktionellt, inte bara genom tillgänglighetskontroller. Skilj uttryckliga formövningar från vanliga ord.
 - Prova de 13 långa svaren visuellt på mobil, iPad och dator; bevara den exakta betydelsen. Skriv inte om familjerelationer till fel släktskap bara för att korta ett svar.
 - Stäm av de 323 utkasten mot aktuella ord och funktioner. Publicera inte automatiskt gamla dubbletter eller grammatik-/kartpiloter.
@@ -113,4 +113,8 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 - `node scripts/check-workstream-content.cjs --write` verifierar aktuella signaturer och kompletteringar och uppdaterar den gemensamma inventeringen.
 - Första-/andragranskningsskripten kontrollerar sina namngivna gamla granskningsmängder även när nya ord tillkommer; de nya orden får egna kontroller, inte ärvda granskningsintyg.
 - Stora semantiska ändringar ska granskas innan nya signaturer skrivs. En ändrad ledtråd måste förlora sin gamla aktuella attest.
-- Denna runda har kört innehållsbygget och fem innehålls-/granskningskontroller, plus två negativa kontrollfall. Fullständigt Vite-appbygge, hela Vitest-sviten och ny webbläsar-QA är inte körda här.
+- Grammatikrundan har kört innehållsbygget, fem innehålls-/granskningskontroller, faktisk exerciseHint-åtkomst för alla 783 grammatikpar och full inmatnings-/publiceringsvalidering. Negativa tester för ändrad granskad ledtråd och saknad översatt vag ledtråd passerar. Fullständigt Vite-appbygge, hela Vitest-sviten och ny webbläsar-QA är inte körda här.
+
+## Senast avslutade stora block: grammatik
+
+87 målformer och nya luckmeningar har lästs och granskats. 783 indirekta ledtrådar är tillagda, varav 87 egna och 696 stödledtrådar. Målmeningen behåller övningsspråket; vägledningen följer valt ledtrådsspråk. Lätta/svåra ord och de befintliga direkta instruktionerna är bevarade. Granskningsloggen bevarar även tidigare signaturer; de ändrade grammatikposternas nya första- och separata grammatiksig­naturer ersätter endast deras gamla versioner. De 6043 vanliga ordens andra signaturer är oförändrade.

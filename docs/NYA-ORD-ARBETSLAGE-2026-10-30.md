@@ -1,9 +1,9 @@
 # Blomkampen – aktuell arbetsgång
 
-Den fullständiga, samlade och aktuella arbetslistan finns i [BLOMKAMPEN-ARBETSGANG.md](BLOMKAMPEN-ARBETSGANG.md). Maskinräknad inventering finns i [current-workstream.json](content-review/current-workstream.json).
+Se [BLOMKAMPEN-ARBETSGANG.md](BLOMKAMPEN-ARBETSGANG.md) för hela kön och [current-workstream.json](content-review/current-workstream.json) för aktuell inventering.
 
-Senast verifierat: 7309 poster totalt, 6986 spelklara enligt katalogstatus, 323 utkast/granskningsposter. Tidigare granskningar (6446 första, 6043 andra) är oförändrat aktuella efter byggets rättningar. 198 talord har nu separat andra granskning; 58 poster och 61 fält förbättrades.
+Senast klart: alla 87 grammatikövningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk, totalt 783 par. 783 nya indirekta ledtrådar har lagts till; svar, nivåer och direkta instruktioner är bevarade. Tidigare 6446 första- och 6043 vanliga andra granskningar är aktuella, och 4248 stödpar är signerade.
 
-Fyra nya geografiblock (342 textposter) är sparade. Geografi är inte globalt färdigbyggd. 87 särskilda grammatikövningar saknar fortfarande indirekt ledtråd; 13 långa svar återstår att prova visuellt. Övriga avtalade teman och språkdelar är listade i den gemensamma arbetsgången.
+Katalogen har fortsatt 7309 poster: 6986 med status published och 323 bevarade utkast/granskningsposter. Published betyder katalogstatus, inte extern publicering. 198 talord är separat andragranskade; 342 geografiposter är tillagda i fyra textblock.
 
-Arbetsformen är en chatt och endast GitHub main. Ingen mer Lovable-publicering ska startas. Vid ändringar från annan arbetsström ska arbetet stoppas före skrivning.
+Kvar: 13 långa svar att prova visuellt, stödledtråds-/utkastgenomgång, geografisk världstäckning och avtalade teman. Allt arbete fortsätter i en chatt och sparas endast i GitHub main. Vid ändringar från annan arbetsström stoppas skrivningen. Ingen Lovable-publicering.
