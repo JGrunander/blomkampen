@@ -78,6 +78,57 @@ interface HangmanGameProps {
   forcedHintLanguage?: HintLanguage;
 }
 
+function TeacherModeEntry({ language }: { language: Language }) {
+  const [expanded, setExpanded] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const linkRef = useRef<HTMLAnchorElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const label = gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим");
+
+  useEffect(() => {
+    if (!expanded) return;
+    linkRef.current?.focus({ preventScroll: true });
+    const dismissOutside = (event: PointerEvent) => {
+      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
+        setExpanded(false);
+      }
+    };
+    const dismissWithEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setExpanded(false);
+        requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
+      }
+    };
+    document.addEventListener("pointerdown", dismissOutside, true);
+    document.addEventListener("keydown", dismissWithEscape);
+    return () => {
+      document.removeEventListener("pointerdown", dismissOutside, true);
+      document.removeEventListener("keydown", dismissWithEscape);
+    };
+  }, [expanded]);
+
+  const appearance = "min-h-11 rounded-full border border-border bg-background/95 text-muted-foreground text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground";
+  return (
+    <div ref={containerRef} className="teacher-mode-corner fixed z-[9999] pointer-events-auto">
+      {expanded ? (
+        <Button asChild variant="ghost" className={appearance + " h-11 gap-1 px-3"}>
+          <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}>
+            <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
+            <span>{label}</span>
+          </a>
+        </Button>
+      ) : (
+        <Button ref={triggerRef} type="button" variant="ghost"
+          className={appearance + " h-11 w-11 p-0"}
+          aria-label={label} aria-expanded={false}
+          onClick={() => setExpanded(true)}>
+          <span aria-hidden="true">L</span>
+        </Button>
+      )}
+    </div>
+  );
+}
+
 const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
 
@@ -1475,20 +1526,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
           </div>
         </div>
 
-        {/* Teacher mode entry – compact initial, expands on hover */}
+        {/* Teacher entry stays outside game scaling and expands only on activation. */}
         {!hasCustomWords && createPortal(
-          <Button asChild variant="ghost" className="teacher-mode-corner group fixed z-[9999] pointer-events-auto h-auto flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-border bg-background/95 text-muted-foreground text-[11px] sm:text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground transition-all duration-300">
-          <a
-            href={`/larare?lang=${language}`}
-            aria-label={gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим")}
-            title={gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим")}
-          >
-            <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" />
-            <span className="inline-flex items-center">
-              <span>{gameText(language,'Lärarläge','Teacher mode','Учитељски режим')}</span>
-            </span>
-          </a>
-          </Button>,
+          <TeacherModeEntry language={language} />,
           document.body
         )}
 
