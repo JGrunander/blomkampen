@@ -17,7 +17,13 @@ function inspect(bank,baseline,expansion){
  assert.equal(cardinals.length,198);assert.equal(Object.keys(expansion.entrySignatures).length,198);
  const expected=[...Array.from({length:20},(_,i)=>i+1),100,1000],languages=Object.keys(bank.languageVariants);
  for(const n of expected)for(const l of languages)assert.equal(cardinals.filter(e=>e.entryId==='math.cardinal.'+n+'.'+l).length,1,'Missing cardinal '+n+' '+l);
- const added=bank.entries.filter(e=>e.source?.includes('geography-europe-')||/^geo\.(country|capital)\.(PT|PL|NL|BE|AT|CH|CZ|HU|IE|SK|EE|LV|LT|SI|HR|BA|RS|ME|AL)\./.test(e.entryId));
+ const geographyDirectory=path.join(root,'content/source');
+ const geographyFiles=fs.readdirSync(geographyDirectory).filter(name=>name.startsWith('geography-europe-')&&name.endsWith('.json'));
+ const geographyRows=geographyFiles.flatMap(name=>JSON.parse(fs.readFileSync(path.join(geographyDirectory,name),'utf8')).entries.filter(e=>e.reviewStatus==='published'));
+ const geographyEntryIds=new Set(geographyRows.map(e=>e.entryId));
+ assert.equal(geographyEntryIds.size,geographyRows.length,'Duplicate entry IDs in geography batches');
+ const added=bank.entries.filter(e=>geographyEntryIds.has(e.entryId));
+ assert.equal(added.length,geographyEntryIds.size,'Published geography batch entries must remain reachable');
  const expandedConcepts=[...new Set(added.map(e=>e.conceptId))];
  for(const c of expandedConcepts)for(const l of languages)assert.equal(bank.entries.filter(e=>e.conceptId===c&&e.language===l).length,1,'Missing or duplicate expansion peer '+c+' '+l);
  const grammarReviews=Object.entries(baseline.grammarReviewSignatures||{});
@@ -36,4 +42,5 @@ if(require.main===module){
  console.log('PASS: '+JSON.stringify({published:summary.publishedEntries,vocabularyLookups:summary.vocabularyClueLookups,firstReviews:summary.baselineFirstReviews,secondReviews:summary.baselineSecondReviews,cardinalReviews:198,openGrammarEntries:summary.grammarEntriesMissingIndirect.length,longAnswers:summary.longAnswerEntries.length}));
 }
 module.exports={inspect};
+
 

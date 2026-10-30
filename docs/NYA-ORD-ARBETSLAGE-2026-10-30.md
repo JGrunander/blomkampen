@@ -1,9 +1,9 @@
 # Blomkampen – aktuell arbetsgång
 
-Se [BLOMKAMPEN-ARBETSGANG.md](BLOMKAMPEN-ARBETSGANG.md) för hela kön och [current-workstream.json](content-review/current-workstream.json) för aktuell inventering.
+Se [BLOMKAMPEN-ARBETSGANG.md](BLOMKAMPEN-ARBETSGANG.md) för hela kön och [current-workstream.json](content-review/current-workstream.json) för inventeringen.
 
-Senast klart: alla 87 grammatikövningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk, totalt 783 par. 783 nya indirekta ledtrådar har lagts till; svar, nivåer och direkta instruktioner är bevarade. Tidigare 6446 första- och 6043 vanliga andra granskningar är aktuella, och 4248 stödpar är signerade.
+Senast klart: geografiblock 05 med Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. 108 nya textposter på nio språk, båda ledtrådsnivåerna. De fem geografiblocken omfattar 450 poster.
 
-Katalogen har fortsatt 7309 poster: 6986 med status published och 323 bevarade utkast/granskningsposter. Published betyder katalogstatus, inte extern publicering. 198 talord är separat andragranskade; 342 geografiposter är tillagda i fyra textblock.
+Katalogen har nu 7417 poster: 7094 med status published och 323 bevarade utkast/granskningsposter. Published är katalogstatus. Alla 87 särskilda grammatikövningar har två ledtrådsnivåer på nio ledtrådsspråk; 198 talord är separat andragranskade. Tidigare granskningar och rättningar är bevarade.
 
-Kvar: 13 långa svar att prova visuellt, stödledtråds-/utkastgenomgång, geografisk världstäckning och avtalade teman. Allt arbete fortsätter i en chatt och sparas endast i GitHub main. Vid ändringar från annan arbetsström stoppas skrivningen. Ingen Lovable-publicering.
+Nästa: fortsätt kvalitetssäkring och kvarvarande geografi enligt den gemensamma arbetsgången. De 13 långa svaren har fortfarande inte visuellt godkänts. Endast GitHub main; ingen Lovable-publicering. Vid konkurrerande ändringar stoppas skrivningen.

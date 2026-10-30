@@ -4,7 +4,7 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 
 ## Arbetsform
 
-- Arbeta i denna enda chatt. Det finns ingen tillförlitlig direktvy över andra chattars körstatus. GitHub kontrollerades: senaste main var vår Balkan-commit 4c214b4ef0e07b5f0ed1b79db754a7efc80573e1, och inga nytillkomna ändringar från annat arbete syntes. Öppna PR:er var äldre.
+- Arbeta i denna enda chatt. Det finns ingen tillförlitlig direktvy över andra chattars körstatus. Vid starten av geografiblock 05 var main vår grammatik-commit ac0f7d7209edeef0fdbeb2d5c4c6f78f8adf3bec. Inga nytillkomna ändringar från annat arbete syntes under kontrollerna. Öppna PR:er var äldre.
 - Läs main och denna fil före redigering. Om main rör sig av andra ändringar under arbetet: stoppa före skrivning, redovisa kollisionen och skriv inte över, slå inte ihop automatiskt och fortsätt inte i parallella chattar.
 - Endast GitHub main. Starta inte publicering i Lovable och skicka inga arbetsmeddelanden till Lovables AI. En tidigare beställd publicering startades innan detta nya beslut, men dess slutstatus verifierades inte. Inget nytt publiceringsförsök ska göras.
 - Nuvarande användarbeslut ger tillstånd att granska, rätta och spara färdiga block i main utan ytterligare godkännande per block. Det ersätter äldre formuleringar om separat merge-/publiceringsgodkännande i historiska granskningsrapporter.
@@ -25,14 +25,14 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 309 poster totalt; 6 986 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 7 417 poster totalt; 7 094 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 59 247 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 60 219 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 342 textposter i fyra block | alla länder/städer och bild-/kartstöd är inte klara |
-| Språkåtkomst i vanlig ordträning | 59 247 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 450 textposter i fem block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 60 219 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -45,6 +45,7 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 - Belgien, Österrike, Schweiz, Tjeckien, Ungern och Irland med huvudstäder/förbundsstad.
 - Lissabon, Warszawa, Amsterdam; Slovakien, Estland, Lettland och Litauen med huvudstäder.
 - Slovenien, Kroatien, Bosnien och Hercegovina, Serbien, Montenegro och Albanien med huvudstäder.
+- Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med Bukarest, Sofia, Aten, Skopje, Chisinau och Kyjiv.
 
 Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
 
@@ -60,7 +61,7 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 
 ### B. Geografi – världstäckning
 
-- Fortsätt med Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder.
+- Klart i block 05: Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. Nästa länder: Belarus, Cypern, Malta, Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten, efter dubblett- och namnavstämning.
 - Slutför övriga europeiska länder och huvudstäder, fortsätt sedan systematiskt genom övriga världsdelar och fler städer.
 - Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
@@ -118,3 +119,9 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 ## Senast avslutade stora block: grammatik
 
 87 målformer och nya luckmeningar har lästs och granskats. 783 indirekta ledtrådar är tillagda, varav 87 egna och 696 stödledtrådar. Målmeningen behåller övningsspråket; vägledningen följer valt ledtrådsspråk. Lätta/svåra ord och de befintliga direkta instruktionerna är bevarade. Granskningsloggen bevarar även tidigare signaturer; de ändrade grammatikposternas nya första- och separata grammatiksig­naturer ersätter endast deras gamla versioner. De 6043 vanliga ordens andra signaturer är oförändrade.
+
+## Senast sparat: geografiblock 05
+
+108 nya textposter (tolv begrepp på nio språk) tillkommer. Totalt 7417 katalogposter, varav 7094 med publiceringsstatus och 323 bevarade utkast/granskningsposter. Alla tidigare poster är bevarade. Fem innehålls-/granskningskontroller och innehållsbygget passerar; 972 verkliga ledtrådsspråksuppslag för det nya blocket matchar rätt egna språkposter. Ett negativt test visar att borttagning av ett helt nytt land upptäcks. Geografikontrollen läser nu alla geografibatchers förväntade ID:n i stället för en hårdkodad landslista.
+
+Namn och accepterade varianter hanteras språkvis; svenska Kyjiv är huvudformen enligt Isof. Japanska Nordmakedonien använder en explicit kanaform i inmatningen. Inga nya kart- eller bildtillgångar påstås färdiga. Fullständigt Vite-appbygge och visuell QA har inte körts.
