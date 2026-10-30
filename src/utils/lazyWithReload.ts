@@ -7,6 +7,7 @@ export function lazyWithReload<T extends ComponentType<any>>(load: () => Promise
   return lazy(async () => {
     try {
       const mod = await load();
+      if (!mod || !mod.default) throw new Error("Chunk loaded without a default export");
       sessionStorage.removeItem(KEY);
       return mod;
     } catch (err) {
