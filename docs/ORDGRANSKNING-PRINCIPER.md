@@ -26,3 +26,8 @@ Skäl: första omgångarna förbättrade många vaga eller felaktiga ledtrådar,
 Läs paret med ordet dolt: har den enkla ledtråden en direkt koppling och ger den vaga en annan, rimlig tankeväg? Pröva därefter ordet med några bokstäver synliga. Om den vaga fortfarande inte ger en rimlig lösning, eller i praktiken redan är en direkt definition, omarbeta den. Bedöm paret inom det aktuella språket; en ordlek eller kulturell association fungerar inte automatiskt i översättning.
 
 Behåll tidigare sakrättningar, explicit begreppsmappning och korrekta inmatningsenheter. Spara stora sammanhängande granskningar med relevanta innehållstester. Merge/publicering kräver separat tidigare avtalat godkännande; fortsatta granskningar och PR-utkast är beställda.
+
+
+## Uppdaterad arbetsform 2026-10-30
+
+Användaren har därefter samlat arbetet i en chatt och beställt fortsatt granskning och sparning direkt i GitHub main utan nytt godkännande per block. Lovable ska aldrig publiceras av assistenten. Detta senare beslut ersätter den äldre meningen ovan om separat merge-/publiceringsgodkännande. Se docs/BLOMKAMPEN-ARBETSGANG.md för hela aktuella kön.

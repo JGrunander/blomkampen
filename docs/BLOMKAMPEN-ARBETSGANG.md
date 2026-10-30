@@ -1,0 +1,116 @@
+# Blomkampen – samlad arbetsgång och verifierat nuläge
+
+Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
+
+## Arbetsform
+
+- Arbeta i denna enda chatt. Det finns ingen tillförlitlig direktvy över andra chattars körstatus. GitHub kontrollerades: senaste main var vår Balkan-commit 4c214b4ef0e07b5f0ed1b79db754a7efc80573e1, och inga nytillkomna ändringar från annat arbete syntes. Öppna PR:er var äldre.
+- Läs main och denna fil före redigering. Om main rör sig av andra ändringar under arbetet: stoppa före skrivning, redovisa kollisionen och skriv inte över, slå inte ihop automatiskt och fortsätt inte i parallella chattar.
+- Endast GitHub main. Starta inte publicering i Lovable och skicka inga arbetsmeddelanden till Lovables AI. En tidigare beställd publicering startades innan detta nya beslut, men dess slutstatus verifierades inte. Inget nytt publiceringsförsök ska göras.
+- Nuvarande användarbeslut ger tillstånd att granska, rätta och spara färdiga block i main utan ytterligare godkännande per block. Det ersätter äldre formuleringar om separat merge-/publiceringsgodkännande i historiska granskningsrapporter.
+- Bevara befintligt material och utkast. Kontrollera språkstöd, exakta betydelser och dubbletter. En teknisk kontroll är inte en språklig granskning.
+
+## Gemensam innehållslogik
+
+1. Rätt ord, betydelse, språkform, stavning, kategori, ordklass och fungerande inmatning.
+2. Egen bedömning av lätt/svårt ord inom varje språk. Varken svensk nivå, kategorin eller enbart ordlängd avgör.
+3. En enkel ledtråd med direkt anknytning.
+4. En vagare ledtråd med rimlig indirekt väg, möjlig att lösa genom eftertanke och några bokstäver. Undvik svarsläckor, tomma standardfraser och orimligt obskyra fakta.
+5. Även svåra ord har båda ledtrådsnivåerna. Ordsvårighet och ledtrådssvårighet är separata val.
+6. Ord- och ledtrådsspråk är oberoende. Översätt samma betydelse; gör inte språkens olika grammatiska former till falska översättningspar.
+7. Bokstavs-/teckensvar gäller, även i matematik. 1 stavas exempelvis ETT. Inget nytt siffersvarsläge.
+8. Nya globala begrepp ska ha nio språk. Lokala barnvisor, ordlekar, grammatik och äldre uttryckligt länkade varianter kan behöva egna begrepp. Ett saknat identiskt conceptId på ett språk är därför inte automatiskt ett saknat ord.
+
+## Verifierat nuläge
+
+| Del | Verifierat | Begränsning/kvar |
+|---|---|---|
+| Katalog | 7 309 poster totalt; 6 986 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
+| Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
+| Stödledtrådar | 3 552 tidigare redaktionellt signerade stödpar oförändrade | alla 59 247 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
+| Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
+| Nya geografiblock | 342 textposter i fyra block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 59 247 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Särskild grammatik | 87 publicerade övningar saknar vag ledtråd, motsvarande 783 språkval | behöver redaktionellt skapade och granskade par |
+| Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
+| 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
+
+Äldre rättningsfiler tillämpas av `scripts/build-content.cjs`. råkatalogen får därför inte jämföras med granskningssignaturerna utan att dessa rättningar tillämpas. Den gamla summary.json är en historisk ögonblicksbild, inte dagens totalsiffra.
+
+### Genomförda geografiblock
+
+- Portugal, Polen och Nederländerna.
+- Belgien, Österrike, Schweiz, Tjeckien, Ungern och Irland med huvudstäder/förbundsstad.
+- Lissabon, Warszawa, Amsterdam; Slovakien, Estland, Lettland och Litauen med huvudstäder.
+- Slovenien, Kroatien, Bosnien och Hercegovina, Serbien, Montenegro och Albanien med huvudstäder.
+
+Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
+
+## Återstående arbetskö
+
+### A. Stäng verkliga kvalitetsluckor först
+
+- Skapa och språkgranska enkel/vag ledtråd för de 87 grammatikövningarna; exakta ID:n finns i current-workstream.json. Bevara målformen och instruktionen på det valda ledtrådsspråket.
+- Följ upp återstående stödledtrådar redaktionellt, inte bara genom tillgänglighetskontroller. Skilj uttryckliga formövningar från vanliga ord.
+- Prova de 13 långa svaren visuellt på mobil, iPad och dator; bevara den exakta betydelsen. Skriv inte om familjerelationer till fel släktskap bara för att korta ett svar.
+- Stäm av de 323 utkasten mot aktuella ord och funktioner. Publicera inte automatiskt gamla dubbletter eller grammatik-/kartpiloter.
+- Ompröva de nya geografiska vaga ledtrådarna pedagogiskt: vissa floder och ortsnamn kan vara för obskyra för yngre elever. Fakta ska stämma men tankevägen måste också fungera i spelet.
+
+### B. Geografi – världstäckning
+
+- Fortsätt med Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder.
+- Slutför övriga europeiska länder och huvudstäder, fortsätt sedan systematiskt genom övriga världsdelar och fler städer.
+- Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
+- Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
+- Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
+
+### C. Populärkultur – avtalade delar
+
+- Behåll Babblarna (under För de minsta, inte i Alla), Harry Potter och befintliga Frost-frågor.
+- Paw Patrol: karaktärsbilder och textfrågor om namn, uppgift, utrustning och egenskaper.
+- Disney: Frost, Lejonkungen, Vaiana, Encanto, Lilo & Stitch – bild- och textfrågor med lokala titlar och namn.
+- Pixar: Toy Story, Hitta Nemo, Bilar, Insidan ut, Monsters Inc. och Coco.
+- Astrid Lindgren och andra nordiska barnfavoriter.
+- Barn-TV och fler figurer för yngre barn.
+- Spelvärldar.
+- Fler animerade filmer.
+- Superhjältar.
+- Böcker och serier.
+- Musik.
+- Säsongs- och högtidsberättelser.
+- Lägg tydliga underkategorier i befintlig menystruktur. Bilder ska lösas i arbetsflödet, kontrolleras mot rätt figur och kopplas till rätt fråga. Textfrågor får inte felaktigt märkas som färdigt bildstöd.
+
+### D. Barnvisor
+
+- Lokala urval per språk/land, med rätt titlar, figurer och kulturell anknytning.
+- Översätt inte svenska visor mekaniskt till alla språk som om de vore lokala.
+- Skilj frågor om titel, figur och innehåll från sångtextåtergivning. Två granskade ledtrådar per ord.
+
+### E. Stavning
+
+- Svenska: befintligt sj-ljud ska inventeras; komplettera luckor samt tj-ljud, ng-ljud och dubbelteckning.
+- Motsvarande språkegna övningar för varje språk; kopiera inte svensk ljudlära till andra språk.
+- Bevara accentdistinktioner, serbisk kyrilliska, japanska små kana och långa vokaler, kinesisk ton-/teckeninmatning och koreanska hela stavelseblock.
+
+### F. Ordklasser och grammatik
+
+- Ordklasser: substantiv, verb, adjektiv och övriga relevanta ordklasser inom varje språk.
+- Böjningar, genus, artiklar, bestämdhet, kasus, verbformer, antal, kongruens, partiklar och måttord där de hör hemma.
+- Serbisk böjning är inte samma sak som engelskt tempus; kinesiska måttord, japanska partiklar och koreanska partiklar får egna tydliga mål.
+- Skilj ett ords ordklass från övningens träningsmål, exempelvis ett substantiv i en sammansättningsövning.
+
+### G. Matematik och vardagsteman
+
+- Talordsdelen 1–20, 100 och 1 000 är klar och andragranskad.
+- Vidare avtalade matteområden: former, matematiska begrepp och räknefrågor med skrivna svar. Äldre förslag om fler tal är inte automatiskt en beställning av siffersvarsläge.
+- Bygg ut djur, kroppen, hemmet, mat och skola med samma ord-/nivå-/ledtrådslogik efter inventering.
+
+## Kontroll och återupptagning
+
+- Kör innehållsbygget och relevanta första-/andragransknings- och stödkontroller.
+- `node scripts/check-workstream-content.cjs --write` verifierar aktuella signaturer och kompletteringar och uppdaterar den gemensamma inventeringen.
+- Första-/andragranskningsskripten kontrollerar sina namngivna gamla granskningsmängder även när nya ord tillkommer; de nya orden får egna kontroller, inte ärvda granskningsintyg.
+- Stora semantiska ändringar ska granskas innan nya signaturer skrivs. En ändrad ledtråd måste förlora sin gamla aktuella attest.
+- Denna runda har kört innehållsbygget och fem innehålls-/granskningskontroller, plus två negativa kontrollfall. Fullständigt Vite-appbygge, hela Vitest-sviten och ny webbläsar-QA är inte körda här.

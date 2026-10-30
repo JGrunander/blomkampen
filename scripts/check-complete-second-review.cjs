@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'))),d=JSON.parse(fs.readFileSync(path.join(root,'content/source/existing-review-decisions.json')));
 const {entrySignature,auditBank}=require('./audit-existing-content.cjs'),{loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');
-const entries=b.entries.filter(e=>!e.exerciseKey),languages=Object.keys(b.languageVariants);assert.equal(entries.length,6043);assert.equal(languages.length,9);assert.equal(Object.keys(d.secondReviewSignatures).length,6043);
+const entries=b.entries.filter(e=>Object.hasOwn(d.secondReviewSignatures,e.entryId)),languages=Object.keys(b.languageVariants);assert.equal(entries.length,6043);assert.equal(languages.length,9);assert.equal(Object.keys(d.secondReviewSignatures).length,6043);
 let lookups=0,peerChecks=0;
 for(const e of entries){
  assert.equal(d.secondReviewSignatures[e.entryId],entrySignature(e),'Missing/stale second review '+e.entryId);

@@ -19,3 +19,11 @@
 
 - French uses accented capitals and ligatures (including Œ), with an AZERTY option. Letter guessing must not conflate E/É. Spaces, hyphens and apostrophes are visible separators; whole-word answers keep apostrophes while accepting straight/typographic shapes. Preserve separate word and clue languages.
 - The editable word catalog is stored as shards in src/content/catalog/ (meta.json + entries-NN.json) via scripts/catalog-shards.cjs, because a single file exceeds the 10 MB repository limit. src/content/catalog.json is a git-ignored working copy: legacy Python sync scripts need `node scripts/catalog-shards.cjs assemble` before and `split` after.
+
+## Current single-workstream instructions (user decision 2026-10-30)
+
+- Start all Blomkampen work from docs/BLOMKAMPEN-ARBETSGANG.md and docs/content-review/current-workstream.json. Older dated status documents are historical snapshots.
+- Work only in the user's designated single chat. Before writing, read main again. If another workstream changes main during the task, stop and report the competing change; do not auto-merge, overwrite, force-push, or start parallel chat work.
+- Save authorized, reviewed blocks to GitHub main. Do not publish/deploy in Lovable or send work to its AI. The user's latest instruction supersedes older per-block merge/publication approval wording.
+- Keep word difficulty separate from clue indirectness in every language; both easy and hard words require a direct and a meaningful indirect clue. Keep word language independent of clue language.
+- Do not treat draft counts, missing identical concept IDs in language-specific grammar, or passing validators as proof that content is reviewed or missing. Preserve explicit semantic links and apply existing editorial corrections before verifying baseline review signatures.
