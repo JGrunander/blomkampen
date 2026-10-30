@@ -25,14 +25,14 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 471 poster totalt; 7 148 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 7 561 poster totalt; 7 238 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 60 705 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 61 515 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 504 textposter i sex block | alla länder/städer och bild-/kartstöd är inte klara |
-| Språkåtkomst i vanlig ordträning | 60 705 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 594 textposter i sju block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 61 515 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -46,6 +46,8 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 - Lissabon, Warszawa, Amsterdam; Slovakien, Estland, Lettland och Litauen med huvudstäder.
 - Slovenien, Kroatien, Bosnien och Hercegovina, Serbien, Montenegro och Albanien med huvudstäder.
 - Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med Bukarest, Sofia, Aten, Skopje, Chisinau och Kyjiv.
+- Belarus/Minsk, Cypern/Nicosia och Malta/Valletta.
+- Luxemburg/Luxemburg, Liechtenstein/Vaduz, Andorra/Andorra la Vella och San Marino/San Marino; Monaco och Vatikanstaten som stadsstater.
 
 Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
 
@@ -61,8 +63,8 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 
 ### B. Geografi – världstäckning
 
-- Klart i block 05: Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. Nästa länder: Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten, efter dubblett- och namnavstämning.
-- Slutför övriga europeiska länder och huvudstäder, fortsätt sedan systematiskt genom övriga världsdelar och fler städer.
+- Klart i block 05: Rumänien, Bulgarien, Grekland, Nordmakedonien, Moldavien och Ukraina med huvudstäder. Dessa sex småstater är nu tillagda i block 07 efter dubblett- och namnavstämning.
+- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Nästa steg: Ryssland samt en systematisk inventering av befintliga huvudstäder och verkliga språk-/begreppsluckor. Fortsätt därefter genom övriga världsdelar och fler städer. Europeisk geografi är ännu inte intygad komplett.
 - Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
 - Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
@@ -131,3 +133,11 @@ Namn och accepterade varianter hanteras språkvis; svenska Kyjiv är huvudformen
 54 nya textposter: Belarus/Minsk, Cypern/Nicosia och Malta/Valletta på nio språk. Ordsvårighet är bedömd språkvis; båda ledtrådsnivåerna finns. Etablerade alternativa namn är accepterade där de lagts till. Katalogen har 7471 poster, varav 7148 med published-status och 323 bevarade utkast. Sex geografiblock omfattar 504 poster och 56 begrepp. Innehållsbygget, fem innehålls-/granskningskontroller och alla 486 nya verkliga ledtrådsspråksuppslag passerar. Main var oförändrad vid start och kontrolleras igen före skrivning. Ingen Lovable-publicering har startats.
 
 Faktaunderlag: Cyperns turistmyndighet https://www.visitcyprus.com/useful-info/about-cyprus/ och https://www.visitcyprus.com/wp-content/uploads/files/MAPS/CITY_TOUR_MAPS/Nicosia_Map_new.pdf ; Maltas myndigheter https://govcms.gov.mt/en/About%20Malta/Pages/The%20Maltese%20Islands.aspx och https://beltvallettalc.gov.mt/en/homepage/geography-and-history/ ; Belarus geografiska läge och huvudstad https://www.eoiminsk.gov.in/page/factsheet-on-belarus/ samt nationalbibliotekets form https://euroviajar.com/en/places/minsk/national-library-belarus/ . Fullständigt Vite-appbygge och visuell spelbarhetskontroll är fortsatt inte körda.
+
+## Senast sparat: geografiblock 07
+
+90 nya textposter på nio språk: sex länder/stadsstater och fyra separata huvudstadsbegrepp. Monaco och Vatikanstaten representeras som stadsstater; inga extra bosättningar uppfinns och Monte Carlo anges inte som huvudstad. Luxemburgs och San Marinos lands- och stadsfrågor hålls isär genom ledtrådens betydelse. När samma språkform används för land och stad får ordet samma ordnivå; ledtrådens tankeväg kan ändå skilja sig. Japanska Andorra la Vella visas med mellanpunkter, men det uttryckliga kana-svaret utan mellanpunkter stöds av det befintliga tangentbordet. Kinesiska poster har teckenvis pinyin och japanska små kana hålls i rätt inmatningsenhet.
+
+Totalt 7561 katalogposter, 7238 med published-status och 323 bevarade utkast/granskningsposter. Sju geografiblock omfattar 594 poster och 66 begrepp. Innehållsbygget och fem innehålls-/granskningskontroller passerar. Samtliga 810 nya verkliga ord-/ledtrådsspråksuppslag matchar rätt språkpost. Inga nya bild-/karttillgångar har lagts till. Fullständigt Vite-appbygge, hela Vitest-sviten och visuell spelbarhetskontroll är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
+Faktaunderlag: https://luxembourg.public.lu/en/society-and-culture/territoire-et-climat/territoire.html ; https://www.vaduz.li/en/vaduz/portrait/vaduz ; https://www.regierung.li/files/attachments/20251125-broschuere-begegnung-mit-einem-kleinstaat-639080401433496309.pdf ; https://www.turismeandorralavella.com/en/ ; https://visitsanmarino.com/pub2/VisitSM/en/contenuto/Vivi/ARTE-E-CULTURA.html ; https://whc.unesco.org/en/list/1245 ; https://api.mairie.mc/storage/uploads/12/luclwCNuSTPRqhZnGXGT73PxdQP02APqP58cMB5m.pdf ; https://www.formula1.com/en/latest/article/destination-guide-what-fans-can-eat-see-and-do-when-they-visit-monaco-for.6mir8BF2few8KzFlgAQZjM ; https://www.vaticanstate.va/en/state-and-government/general-informations/geography.html ; https://www.unesco.org/en/heritage-armed-conflicts/special-protection/vatican-city-state .
