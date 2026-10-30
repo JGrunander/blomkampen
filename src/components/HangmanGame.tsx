@@ -854,10 +854,10 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
                     top: '50%',
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
-                    fontSize: '16px',
+                    fontSize: '24px',
                     fontWeight: 900,
                     color: 'white',
-                    textShadow: '0 1px 3px rgba(0,0,0,0.4)',
+                    textShadow: '0 1px 2px rgba(74,45,80,0.9), 0 0 4px rgba(255,255,255,0.95), 0 0 8px rgba(255,196,79,0.85)',
                     pointerEvents: 'none',
                     lineHeight: 1,
                   }}
@@ -888,13 +888,12 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
                     top: '50%',
                     left: '50%',
                     transform: 'translate(-50%, -50%)',
-                    fontSize: '16px',
+                    fontSize: '24px',
                     fontWeight: 900,
                     color: 'white',
-                    textShadow: '0 1px 3px rgba(0,0,0,0.4)',
+                    textShadow: '0 1px 2px rgba(74,45,80,0.9), 0 0 4px rgba(255,255,255,0.95), 0 0 8px rgba(255,196,79,0.85)',
                     pointerEvents: 'none',
                     lineHeight: 1,
-                    animation: 'blink-once-per-minute 60s infinite',
                   }}
                 >
                   +
