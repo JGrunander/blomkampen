@@ -118,7 +118,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     ids.add(id);
     if(e.categoryLabel!==undefined&&typeof e.categoryLabel!=="string")fail("categoryLabel","Invalid category label",id);
     if(e.vagueHint!==undefined&&typeof e.vagueHint!=="string")fail("vagueHint","Invalid vague hint",id);
-    if(e.partOfSpeech!==undefined&&!["noun","proper-noun","adjective","verb","tense","compound","other","adverb","preposition","interjection","particle","letter","determiner","classifier","suffix"].includes(e.partOfSpeech))fail("partOfSpeech","Unknown word class",id);
+    if(e.partOfSpeech!==undefined&&!["noun","proper-noun","adjective","verb","tense","compound","other","adverb","preposition","interjection","particle","letter","determiner","classifier","suffix","numeral"].includes(e.partOfSpeech))fail("partOfSpeech","Unknown word class",id);
     if(e.grammaticalGender!==undefined&&!["masculine","feminine","common"].includes(e.grammaticalGender))fail("grammaticalGender","Invalid grammatical gender",id);
     if(e.grammaticalNumber!==undefined&&!["singular","plural"].includes(e.grammaticalNumber))fail("grammaticalNumber","Invalid grammatical number",id);
     if(e.learningGoals!==undefined&&(!Array.isArray(e.learningGoals)||e.learningGoals.some(g=>!["tense","compound","open-compound","hyphenated-compound","closed-compound"].includes(g))||new Set(e.learningGoals).size!==e.learningGoals.length))fail("learningGoals","Invalid or duplicate learning goal",id);

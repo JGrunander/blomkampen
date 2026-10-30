@@ -2,6 +2,7 @@ import type { ContentLanguage } from './validation';
 const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 /** Explicit lexical/unit labels. Never infer a word class from the subject category. */
 const labels: Record<string, string[]> = {
+ numeral: ['Räkneord','Numeral','Број','Zahlwort','Numeral','数词','数詞','수사','Numéral'],
  noun: ['Substantiv','Noun','Именица','Substantiv','Sustantivo','名词','名詞','명사', 'Nom'],
  'proper-noun': ['Egennamn','Proper noun','Властита именица','Eigenname','Nombre propio','专有名词','固有名詞','고유명사', 'Nom propre'],
  adjective: ['Adjektiv','Adjective','Придев','Adjektiv','Adjetivo','形容词','形容詞','형용사', 'Adjectif'],
