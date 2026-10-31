@@ -22,8 +22,8 @@ describe('geography map integrity',()=>{
     render(<CountryMap code={code} word={word} isCapital />);
     const point=mapProjection(map.bounds)((map as {capital:{coordinates:number[]}}).capital.coordinates);
     const marker=screen.getByTestId('capital-marker');
-    expect(Number(marker.getAttribute('cx'))).toBeCloseTo(point[0]);
-    expect(Number(marker.getAttribute('cy'))).toBeCloseTo(point[1]);
+    expect(Number(marker.getAttribute('data-anchor-x'))).toBeCloseTo(point[0]);
+    expect(Number(marker.getAttribute('data-anchor-y'))).toBeCloseTo(point[1]);
     cleanup();
    }
   }
@@ -33,13 +33,27 @@ describe('geography map integrity',()=>{
   expect(screen.getByRole('img',{name:'Landets läge på världskartan'})).toBeTruthy();
   expect(screen.getByRole('img',{name:'Landets område markerat i gult'})).toBeTruthy();
  });
- it('marks only the city in blue, leaving country shapes neutral',()=>{
+ it('marks only the city with a red location pin, leaving country shapes neutral',()=>{
   render(<CountryMap code="DK" isCapital expanded/>);
-  expect(screen.getByTestId('capital-marker').getAttribute('fill')).toBe('#1261c9');
+  expect(screen.getByTestId('capital-marker').querySelector('path')?.getAttribute('fill')).toBe('#E5252A');
   const world=screen.getByRole('img',{name:'Stadens läge på världskartan'});
   expect(world.querySelector('[data-feature-id="DNK"]')?.getAttribute('fill')).toBe('#edf1df');
-  const region=screen.getByRole('img',{name:'Stadens läge markerat med en blå punkt'});
+  const region=screen.getByRole('img',{name:'Stadens läge markerat med en röd kartnål'});
   expect(region.querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
+ });
+ it('pins the exact same city position on both the world overview and enlarged map',()=>{
+  render(<CountryMap code="RS" word="БЕОГРАД" geoEntityId="capital:RS" isCapital expanded/>);
+  const pin=screen.getByTestId('capital-marker');
+  const worldPin=screen.getByTestId('world-city-marker');
+  expect(pin.querySelector('path')?.getAttribute('fill')).toBe('#E5252A');
+  expect(worldPin.querySelector('path')?.getAttribute('fill')).toBe('#E5252A');
+  expect(worldPin.querySelector('circle')?.getAttribute('fill')).toBe('#FFFFFF');
+  expect(pin.getAttribute('transform')).toContain('translate(');
+  expect(worldPin.getAttribute('transform')).toContain('translate(');
+  expect(screen.queryByText(/Belgrade|Belgrad|БЕОГРАД/)).toBeNull();
+  cleanup();
+  render(<CountryMap code="SE" geoEntityId="capital:SE" isCapital/>);
+  expect(screen.getByTestId('inset-city-marker').querySelector('path')?.getAttribute('fill')).toBe('#E5252A');
  });
  it('includes Norwegian islands and French overseas departments',()=>{
   const norway=getMapDefinition('NO')!;
@@ -57,9 +71,9 @@ describe('geography map integrity',()=>{
  });
  it('marks Belgrade without revealing its name or colouring Serbia yellow',()=>{
   render(<CountryMap code="RS" word="БЕОГРАД" geoEntityId="capital:RS" isCapital expanded/>);
-  expect(screen.getByTestId('capital-marker').getAttribute('fill')).toBe('#1261c9');
+  expect(screen.getByTestId('capital-marker').querySelector('path')?.getAttribute('fill')).toBe('#E5252A');
   expect(screen.queryByText(/Belgrade|Belgrad|БЕОГРАД/)).toBeNull();
-  expect(screen.getByRole('img',{name:'Stadens läge markerat med en blå punkt'}).querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
+  expect(screen.getByRole('img',{name:'Stadens läge markerat med en röd kartnål'}).querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
   cleanup();
  });
  it('keeps a same-named country in country mode',()=>{
