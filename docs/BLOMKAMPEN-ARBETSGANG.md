@@ -33,15 +33,15 @@ Ordarbete är inte klart bara för att ett block eller en teknisk kontroll passe
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 984 poster totalt; 7 661 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 8 020 poster totalt; 7 697 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 65 322 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 65 646 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 1 017 textposter i tolv block | global ordtäckning återstår |
-| Geografisk flagg-/kartkoppling | 1 314 kanoniska ordposter kopplade till 73 landskoder; 657 stadsfrågor med kontrollerad punkt i kartvyn | inte genomprovat i publicerad webbläsare; nya länder måste kontrolleras vid fortsatt utbyggnad |
-| Språkåtkomst i vanlig ordträning | 65 322 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 1 053 textposter i tretton block | global ordtäckning återstår |
+| Geografisk flagg-/kartkoppling | 1 350 kanoniska ordposter kopplade till 75 landskoder; 675 stadsfrågor med kontrollerad punkt i kartvyn | inte genomprovat i publicerad webbläsare; nya länder måste kontrolleras vid fortsatt utbyggnad |
+| Språkåtkomst i vanlig ordträning | 65 646 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -81,7 +81,7 @@ Ord- och innehållspunkterna nedan utförs inom befintlig speldel. Förslag som 
 
 - Klart i block 05–08: återstående ovan listade länder, småstater och Ryssland; ytterligare sex huvudstäder i block 08. Se genomförda block.
 - Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Block 11 har lagt till nio ordposter för Förenade kungariket utan att ändra England eller kartutkasten. En global baslista med 195 geografiska mål finns nu. Nästa steg är nya länder från mållistans faktiska luckor. Block 09 och 10 har fyllt samtliga 18 tidigare huvudstadsluckor inom de 64 redan inventerade landsbegreppen. Det innebär inte global världstäckning. Europeisk geografi är ännu inte intygad komplett.
-- Baslista klar i content/source/geography-targets.json: 193 FN-medlemsstater och två observatörsstater, med uttrycklig mappning mellan Heliga stolen och geografiska Vatikanstaten. 73 av 195 mål har landsord på nio språk; 122 återstår. Referensnamnen i mållistan är planeringsstöd, inte granskade spelord på alla språk. Territorier, länderdelar och andra statusfall inventeras separat utan att blandas in som automatiska dubbletter.
+- Baslista klar i content/source/geography-targets.json: 193 FN-medlemsstater och två observatörsstater, med uttrycklig mappning mellan Heliga stolen och geografiska Vatikanstaten. 75 av 195 mål har landsord på nio språk; 120 återstår. Referensnamnen i mållistan är planeringsstöd, inte granskade spelord på alla språk. Territorier, länderdelar och andra statusfall inventeras separat utan att blandas in som automatiska dubbletter.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
 - Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
 
@@ -226,10 +226,14 @@ Verifiering: alla 1206 kopplade ordposter har landskod och verklig geometri; sam
 
 Benins huvudstad hålls skild från regeringssätet: Porto-Novo är svaret på huvudstadsfrågan, Cotonou är inte accepterat som liktydigt svar. Den importerade punktdatans tidigare förstaval Cotonou för BJ är rättat till Porto-Novo med koordinater [2.616626,6.483311] från samma Natural Earth-källa, kontrollerat mot officiella uppgifter om städernas funktion. Ett regressionstest skyddar denna skillnad.
 
-Totalt 7984 katalogposter, varav 7661 med published-status och 323 bevarade utkast/granskningsposter. Tolv geografiblock omfattar 1017 ordposter och 113 begrepp. Globala mållistan: 73 av 195 mål har landsord på alla nio språk, 122 återstår. Flagg-/kartkopplingen omfattar nu 1314 kanoniska geografiposter på 73 landskoder, inklusive 657 stadsfrågor; alla punkter ligger inom sina vyer.
+Totalt 7984 katalogposter, varav 7661 med published-status och 323 bevarade utkast/granskningsposter. Tolv geografiblock omfattar 1017 ordposter och 113 begrepp. Globala mållistan: 75 av 195 mål har landsord på alla nio språk, 120 återstår. Flagg-/kartkopplingen omfattar nu 1314 kanoniska geografiposter på 75 landskoder, inklusive 675 stadsfrågor; alla punkter ligger inom sina vyer.
 
 Verifiering: innehållsbygget och fem innehålls-/granskningskontroller passerar, liksom alla 972 nya verkliga ledtrådsspråksuppslag och kontrollen av geografiska kopplingar i nio språk. Porto-Novos exakta punkt och samtliga 323 kvarvarande utkast är kontrollerade. Fullständig Vitest/Vite och kontroll i publicerad webbläsare är inte körda. Alla äldre granskningssignaturer bevaras. Endast GitHub main; ingen Lovable-publicering. Memory är pausat och lärarläget väntar på hela ordarbetets slutförande.
 
 Nästa ordblock behöver utöka katalogens shard-import innan totalsumman passerar 8000: det återstår nu bara 16 platser i nuvarande åtta shards. Fortsätt därefter från de 122 verkliga landsluckorna, med ord, ledtrådar och geografisk koppling tillsammans.
 
 Faktaunderlag: https://www.dfat.gov.au/geo/benin ; https://porto-novo.mairie.bj/decouverte ; https://www.ecowas.int/member_states/togo/ ; https://www.banjulcity.gm/ ; https://presidence.gov.gn/presentation/ ; https://presidence.gov.gn/symboless/ ; https://www.swedenabroad.se/en/embassies/liberia-monrovia/about-us/facts-on-liberia/ ; https://www.mofa.gov.lr/node/6854 ; https://fcc.gov.sl/ ; https://www.parliament.gov.sl/images/pdf/THE-CONSTITUTION-OF-SIERRA-LEONE-1991.pdf . Kartpunkternas källa och datum finns i geography-points.json.
+
+### Senaste block 13
+
+Mali/Bamako och Niger/Niamey: 36 ordposter på nio språk, med direkta och indirekta ledtrådar. Niger hålls skilt från Nigeria. Katalogens nionde shard ingår nu i inläsningen. Innehållsbygget, fem innehållskontroller och geografikontrollen passerar. Full Vite/Vitest och webbläsar-QA återstår.

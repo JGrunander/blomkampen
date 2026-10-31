@@ -1,11 +1,9 @@
 # Blomkampen – aktuellt arbetsläge
 
-**Aktivt:** ord, ledtrådar och deras geografiska bildstöd i befintlig speldel. Memory och nya spelsätt är pausade. Lärarläget får starta först när hela ordarbetet är klart.
+Aktivt: ord och ledtrådar i befintlig speldel. Memory är pausat; lärarläget får starta först när hela ordarbetet är klart.
 
 Startpunkt: docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json.
 
-Block 12: 108 nya poster på nio språk för Benin/Porto-Novo, Togo/Lomé, Gambia/Banjul, Guinea/Conakry, Liberia/Monrovia och Sierra Leone/Freetown. Benins punkt rättad från Cotonou till den officiella huvudstaden Porto-Novo.
+Block 13: Mali/Bamako och Niger/Niamey, 36 nya poster på nio språk. Nionde katalogsharden inkluderas nu i inläsningen. Totalt 8020 poster, 7697 published och 323 bevarade utkast. 75 av 195 geografiska mål har nio språk; 120 återstår. 1350 geografiposter har flagg-/kartkoppling, 675 stadsfrågor har punkt inom kartvyn. Bygget, fem innehållskontroller och kartkontrollen passerar. 324 nya språkval fungerar. Full Vite/Vitest och webbläsar-QA återstår. Endast GitHub main.
 
-Totalt 7984 poster, 7661 med published-status och 323 utkast. 73 av 195 geografiska mål har nio språk, 122 återstår. 1314 kanoniska geografiposter har flagg-/kartkoppling; 657 stadsfrågor har punkt inom kartvyn. Innehållsbygget, fem innehållskontroller och 972 nya språkval passerar. Fullständig Vitest/Vite och publicerad webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
-
-Nästa ordblock måste utöka shard-importen innan katalogen passerar 8000 poster; 16 platser återstår i nuvarande åtta shards.
+Nästa block: Burkina Faso/Ouagadougou, Guinea-Bissau/Bissau, Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro. Kontrollera sistnämnda punkt mot Abidjan före tillägg.
