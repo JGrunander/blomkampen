@@ -156,7 +156,7 @@ export default function CharacterPortrait({characterId,className,...rest}:{chara
   {['simba','mufasa','nala','scar'].includes(characterId)?<Lion variant={characterId}/>:null}
   {characterId==='timon'?<Meerkat/>:null}
   {characterId==='pumbaa'?<Warthog/>:null}
-  {characterId==='woody'||characterId==='jessie'||characterId==='bopeep'?<Cowboy variant={characterId}/>:null}
+  {characterId==='woody'||characterId==='jessie'||characterId==='bopeep'?<Cowboy variant={characterId as 'woody'|'jessie'|'bopeep'}/>:null}
   {characterId==='buzz'?<SpaceToy/>:null}
   {characterId==='rex'?<Rex/>:null}
   {characterId==='hamm'?<Piggy/>:null}
