@@ -1,6 +1,7 @@
 import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
+import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
@@ -12,6 +13,7 @@ import { thematicCategories } from "@/utils/wordClassHelper";
 
 interface HintCardProps {
   partOfSpeech?: string;
+  characterId?: PortraitId;
   geoEntityId?: string;
   hint?: string;
   category?: string;
@@ -24,7 +26,7 @@ interface HintCardProps {
 }
 
 const HintCard = ({ 
-  hint, partOfSpeech, geoEntityId,
+  hint, partOfSpeech, geoEntityId, characterId,
   category, 
   language = "sv", 
   hintLanguage, availableHintLanguages,
@@ -142,6 +144,12 @@ const HintCard = ({
           )}
         </div>
       </div>
+      {characterId && (
+        <div className="flex justify-center px-2 pb-1.5" data-testid="character-picture-question"
+             role="img" aria-label={gameText(language,"Illustration av en karaktär. Vem är det?","Illustration of a character. Who is it?","Илустрација лика. Ко је то?")}>
+          <CharacterPortrait characterId={characterId} className="h-auto max-h-[132px] w-full max-w-[170px] rounded-xl shadow-sm sm:max-h-[158px]" />
+        </div>
+      )}
       {showHint && hint && (
         <div className="flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
           {onHintLanguageChange && hintLanguage && (
