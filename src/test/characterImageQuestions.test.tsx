@@ -2,6 +2,8 @@ import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import CharacterPortrait,{portraitIds,portraitIdForEntry} from '@/components/CharacterPortrait';
 import {canUseDragDrop,DRAG_ENABLED_CATEGORY_KEYS} from '@/utils/dragModePolicy';
+import {sameExercise,equivalentEntry} from '@/content/exercises';
+import type {ContentPackage} from '@/content/validation';
 import {availableMediaIds} from '@/content/media';
 import imageSource from '../../content/source/popculture-image-questions-2026-10-31.json';
 import categoryMeta from '@/content/catalog/meta.json';
@@ -33,6 +35,17 @@ describe('Illustrated Disney, Pixar and PAW Patrol questions',()=>{
      expect(entry!.answerUnits?.join('')).toBe(entry!.displayWord);
      if(language==='zh-Hans')expect(entry!.reading!.split(/\s+/)).toHaveLength([...entry!.displayWord].length);
     }
+   }
+  }
+ });
+ it('resolves the same image clue concept across all nine languages',()=>{
+  const bank={entries,languageVariants:{},categories:[]} as unknown as ContentPackage;
+  for(const id of portraitIds){
+   const source=entries.find(e=>e.entryId===`pop.image.${id}.sv`)!;
+   for(const lang of languageCodes){
+    const result=equivalentEntry(bank,source,lang as ContentEntry['language']);
+    expect(result?.entryId).toBe(`pop.image.${id}.${lang}`);
+    expect(sameExercise(source,result!)).toBe(true);
    }
   }
  });
