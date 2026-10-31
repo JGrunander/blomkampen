@@ -282,3 +282,12 @@ Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro: ytterligare 36 ordposter på 
 ## Barnvisor: ordluckor, inte radluckor (2026-10-31)
 
 User explicit change overrides earlier nursery draft: complete song text stays visible, only selected words are concealed inline. Difficulty by word (all/easy/hard), direct/indirect hints, six mistakes, reveal-one-letter, original-language keyboard. Two songs per language (18 total), 36 target words. Full details: `docs/BARNVISOR-ORDLUCKOR-2026-10-31.md`. The birthday song mode keeps its separate build-one-word-at-a-time behavior. No Lovable deploy; the remaining broad content work and paused features are unchanged.
+
+
+## Lärarläge: låsta elevinställningar och tillbakaikon (2026-10-31)
+
+När en elev öppnar lärarens delade ordlista via `/spela#lista=...` får endast läraren bestämma svårighetsgraden för ord och ledtrådar samt antal tillåtna felsvar. Inställningarna visas som en icke-interaktiv indikator med lås; eleven kan inte öppna svårighetsmenyn eller ändra dessa värden. Varken hjälpförslag eller svårighetsutmaningar får kringgå låsningen. En ordlista med både lätta och svåra ord ska använda **alla** lärarens ord, med varje ords egen nivå, inte filtreras efter elevens standardnivå. Lärarens inställningar i redigeringsläget påverkas inte.
+
+Pilen **Till huvudspelet** ligger i samma övre menyrad som svårighetsindikatorn, direkt till vänster. Ingen fast ruta över tangentbordet på elevens spelvy. Återgången lämnar den delade listan, sparar ingen elevsession och ursprunglig QR/länk kan användas igen. Ogiltig delningslänk har fortfarande en egen tillbaka-knapp.
+
+Kod: `src/pages/Spela.tsx`, `src/components/HangmanGame.tsx`, `src/components/DifficultySettings.tsx`. Regressioner: `e2e/teacher.spec.ts` och `src/test/teacherResume.test.tsx`. Statisk kontroll av att låsningen, länken och alla ord ingår har gjorts. **Fullständig TypeScript-, Vitest- och Playwright-körning samt publicering i Lovable är ännu inte verifierad/utförd.**
