@@ -42,3 +42,7 @@
 - Country questions highlight the country yellow without a city marker. Capital/city questions keep land neutral and show only the city point in blue with a white edge; never print the answer name on the map. Keep Pretoria, Cape Town and Bloemfontein as distinct locations and functions.
 - New geography words need flag codes, real existing boundary geometry and verified point coordinates in all nine word languages; run geographyWordLinks/map regression checks alongside content checks. Keep full map geometry lazy-loaded and preserve the Norwegian, French and compound-map-unit rules.
 
+
+## Nursery lyrics, latest explicit rule 2026-10-31
+
+Only individual missing WORDS are masked inside otherwise fully displayed lyric lines. Reveal guessed letters directly in those words; never hide complete lines or build whole nursery songs one token at a time (birthday songs deliberately retain their separate existing mode). Maintain independent word difficulty and direct/indirect hint difficulty, six mistakes, reveal-a-letter restriction, native alphabet/kana/hanzi/hangul keyboards. See docs/BARNVISOR-ORDLUCKOR-2026-10-31.md. Other new modes remain paused, and do not deploy to Lovable unless requested.
