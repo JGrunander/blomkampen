@@ -121,9 +121,12 @@ function TeacherModeEntry({ language, colors }: { language: Language; colors: st
       className="title-size-trigger title-size-trigger-right relative z-50 pointer-events-auto"
       aria-label={label} aria-expanded={expanded}
       onClick={() => { measure(); setExpanded(value => !value); }}>
-      <TitleFlower colors={colors} />
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-xl font-black"
-        style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(74,45,80,0.9), 0 0 3px rgba(74,45,80,0.5)" }}>{Array.from(label)[0]}</span>
+      {/* Scale only the teacher icon down by 15%; keep the full accessible tap target. */}
+      <span className="relative flex h-full w-full items-center justify-center" style={{ transform: "scale(0.85)" }}>
+        <TitleFlower colors={colors} />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-xl font-black"
+          style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(74,45,80,0.9), 0 0 3px rgba(74,45,80,0.5)" }}>{Array.from(label)[0]}</span>
+      </span>
     </Button>
     {expanded && createPortal(
       <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}
