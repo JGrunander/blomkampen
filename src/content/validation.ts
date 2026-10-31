@@ -17,6 +17,7 @@ export interface ContentEntry {
   acceptedAnswers: string[];
   hint: string;
   hintTranslations?: Partial<Record<ContentLanguage,{hint:string;vagueHint?:string}>>;
+  clueTemplate?: 'wordclass-context';
   exerciseKey?: string;
   /** Reviewed entry links for legacy meanings; never inferred from list position. */
   translationEntryIds?: Partial<Record<ContentLanguage,string>>;
@@ -147,6 +148,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
         if(!languageIds.includes(language as ContentLanguage)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||e.exerciseType!=='vocabulary'||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
       }
     }
+    if(e.clueTemplate!==undefined&&(e.clueTemplate!=='wordclass-context'||!e.hint?.includes('\n')||!e.vagueHint?.includes('\n')||e.exerciseType!=='grammar-completion'))fail('clueTemplate','Invalid word-class context template',id);
     if(e.hintTranslations!==undefined){
       if(!e.hintTranslations||typeof e.hintTranslations!=='object'||Array.isArray(e.hintTranslations))fail('hintTranslations','Expected language-specific hints',id);
       else for(const [language,translation] of Object.entries(e.hintTranslations)){
@@ -205,5 +207,6 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
   }
   return { valid: issues.length === 0, issues };
 }
+
 
 
