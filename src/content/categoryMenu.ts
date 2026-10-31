@@ -36,7 +36,7 @@ export const categoryMenuText = (language: ContentLanguage) => Object.fromEntrie
 export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','early','signs'];
 const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','OpenCompounds','HyphenatedCompounds','ClosedCompounds']);
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);
-const storyKeys = new Set(['HarryPotter','Frost']);
+const storyKeys = new Set(['HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
 export function categoryGroup(key: string): MenuGroup {
  if(key.startsWith('practice-') || grammarKeys.has(key)) return 'grammar';
  if(worldKeys.has(key)) return 'world';
@@ -71,7 +71,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
   if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',Barnvisor:'🎵 Swedish nursery rhymes',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
   if(language==='sv')label=({HarryPotter:'⚡ Harry Potter','Teckenspråk Vanliga':'🤟 Vanliga tecken','Teckenspråk Alfabet':'🔤 Alfabet'} as Record<string,string>)[key]??label;
   if(language==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство',Barnvisor:'🎵 Шведске дечје песме','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
-  groups[group].push({id:category.id,label,section:group==='stories'?(key==='Barnvisor'?'music':'film'):undefined,example:group==='grammar'?examples(filter):undefined,filter});
+  groups[group].push({id:category.id,label,section:group==='stories'?(key==='PawPatrol'?'tv':'film'):undefined,example:group==='grammar'?examples(filter):undefined,filter});
  }
  return groups;
 }
