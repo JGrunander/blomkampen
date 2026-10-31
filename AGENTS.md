@@ -33,3 +33,9 @@
 - Active work is the agreed word/content expansion and language/clue review within the existing word-game flow. Content themes may expand under that existing logic; do not introduce new game modes or functional categories.
 - Memory and other new game modes/functional parts are paused until the user explicitly activates them. Keep them in the backlog. A generic continuation request does not activate them, and completion of the words does not automatically activate them.
 - Teacher mode is the explicit exception: it may begin once the active word work is complete. Then inventory the existing implementation and all previously agreed teacher requirements and make the entire agreed feature set work, including teacher login, custom word lists and QR sharing without student tracking. Do not silently reduce the teacher scope to this abbreviated list or start it after only one completed word batch.
+
+## Geography display integrity
+
+- Resolve geography identity from stable content concept IDs with geographyEntityForEntry in the runtime adapter; never match translated capital spellings by list position. Preserve explicit identities, especially England versus the United Kingdom.
+- Country questions highlight the country yellow without a city marker. Capital/city questions keep land neutral and show only the city point in blue with a white edge; never print the answer name on the map. Keep Pretoria, Cape Town and Bloemfontein as distinct locations and functions.
+- New geography words need flag codes, real existing boundary geometry and verified point coordinates in all nine word languages; run geographyWordLinks/map regression checks alongside content checks. Keep full map geometry lazy-loaded and preserve the Norwegian, French and compound-map-unit rules.

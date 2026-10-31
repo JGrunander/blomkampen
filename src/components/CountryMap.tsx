@@ -1,9 +1,9 @@
 import {useId,useMemo} from 'react';
-import {geography,getMapDefinition,getCapitalPoint,mapProjection,mapLongitude,ringPath,worldFeatureIds} from '@/utils/geography';
-interface Props{code:string;word?:string;className?:string;isCapital?:boolean;expanded?:boolean;}
+import {geography,getMapDefinition,getCapitalPoint,getGeoPoint,mapProjection,mapLongitude,ringPath,worldFeatureIds} from '@/utils/geography';
+interface Props{code:string;word?:string;className?:string;isCapital?:boolean;geoEntityId?:string;expanded?:boolean;}
 const worldProject=([x,y]:number[])=>[(x+180)*178/360,(90-y)*96/180];
 const worldPaths=geography.worldFeatures.map(f=>({id:f.id,d:f.rings.map(r=>ringPath(r,worldProject)).join('')}));
-export default function CountryMap({code,word='',className,isCapital=false,expanded=false}:Props){
+export default function CountryMap({code,word='',className,isCapital=false,geoEntityId,expanded=false}:Props){
  const clip=useId().replace(/:/g,'');
  const drawing=useMemo(()=>{
   const map=getMapDefinition(code);
@@ -16,8 +16,10 @@ export default function CountryMap({code,word='',className,isCapital=false,expan
  if(!drawing)return <p>Kartan saknas.</p>;
  const map=getMapDefinition(code);
  const worldSelected=new Set(worldFeatureIds(code,[...drawing.selected]));
- const capital=isCapital&&map&&'capital' in map?map.capital:getCapitalPoint(word),point=capital?drawing.project(capital.coordinates):null;
- const cityMode=isCapital||!!capital;
+ const explicitPoint=getGeoPoint(geoEntityId);
+ const countryMode=geoEntityId?.startsWith('country:');
+ const capital=countryMode?null:explicitPoint??(isCapital?map?.capital:getCapitalPoint(word)),point=capital?drawing.project(capital.coordinates):null;
+ const cityMode=!countryMode&&(isCapital||geoEntityId?.startsWith('city:')||!!capital);
  const label=cityMode?'Stadens läge markerat med en blå punkt':'Landets område markerat i gult';
  const mainMap=<svg className={expanded?'block w-full rounded-xl':'w-full h-full'} viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label={label} xmlns="http://www.w3.org/2000/svg">
   <defs><clipPath id={clip}><rect width="600" height="400"/></clipPath></defs><rect width="600" height="400" fill="#cfe9f6"/>
@@ -32,4 +34,5 @@ export default function CountryMap({code,word='',className,isCapital=false,expan
   {mainMap}
  </div>;
 }
+
 

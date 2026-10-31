@@ -33,7 +33,7 @@ const HintCard = ({
   showHint = true,
 }: HintCardProps) => {
   const [muted, setMuted] = useState(isAudioMuted);
-  const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') ? 'city' : null;
+  const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
     sv: ['Land', 'Stad'], en: ['Country', 'City'], sr: ['Држава', 'Град'],
     de: ['Land', 'Stadt'], es: ['País', 'Ciudad'], fr: ['Pays', 'Ville'],
@@ -167,4 +167,5 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 

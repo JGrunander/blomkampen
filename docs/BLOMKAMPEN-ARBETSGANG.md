@@ -39,7 +39,8 @@ Ordarbete är inte klart bara för att ett block eller en teknisk kontroll passe
 | Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 64 350 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 909 textposter i elva block | alla länder/städer och bild-/kartstöd är inte klara |
+| Nya geografiblock | 909 textposter i elva block | global ordtäckning återstår |
+| Geografisk flagg-/kartkoppling | 1 206 kanoniska ordposter kopplade till 67 landskoder; 603 stadsfrågor med kontrollerad punkt i kartvyn | inte genomprovat i publicerad webbläsare; nya länder måste kontrolleras vid fortsatt utbyggnad |
 | Språkåtkomst i vanlig ordträning | 64 350 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
@@ -207,3 +208,13 @@ Inventeringen läser nu mållistan. 67 av 195 mål har landsord på alla nio spr
 Memory och andra nya spelsätt/funktionella kategorier är fortsatt pausade. Lärarläget får påbörjas först efter att hela den aktiva ord- och granskningskön är klar, enligt prioriteringen överst i denna fil.
 
 Faktaunderlag: https://ask.un.org/faq/14345 ; https://www.un.org/en/about-us/non-member-states ; https://www.ordnancesurvey.co.uk/blog/whats-the-difference-between-uk-britain-and-british-isles ; https://commonslibrary.parliament.uk/research-briefings/cbp-10649/ ; https://visitghana.com/greater-accra-region/ ; https://www.ghanamissionun.org/ghana-flag/ ; https://fcda.gov.ng/the-history-of-abuja/ ; https://canberra.foreignaffairs.gov.ng/about-nigeria.html ; https://www.au-senegal.com/dakar-ville-cosmopolite%2C022 .
+
+## Geografiskt bildstöd kopplat till ordspelet (2026-10-31)
+
+Användaren har bekräftat gulmarkerat land för landsfrågor och blå stadspunkt för stadsfrågor och bett oss fortsätta detta ihop med ordarbetet. Det befintliga kart-/flaggläget är nu kopplat till 1206 publicerade kanoniska geografiposter på nio språk och 67 landskoder, varav 603 stadsfrågor. Identiteten härleds från stabila conceptId via geographyLinks.ts, inte från översatt stavning. Befintliga explicita identiteter bevaras, inklusive England. Ord, ledtrådar, ordnivåer, innehållssignaturer och antalet ord är oförändrade.
+
+Flaggkoder stöder nu country:, capital: och city:. Landsgränserna kommer från projektets befintliga Natural Earth-material; länder som saknade explicit vy får en geometribaserad vy med cachning och hantering av datumgränsen. Sammansatta kartdelar hålls ihop för bland annat Serbien, Bosnien och Hercegovina, Belgien, Portugal, Nederländerna och Cypern. Nederländernas detalj-/världskart-ID:n mappas till varandra. Befintliga specialregler för Norge och Frankrike bevaras. Det tunga kartmaterialet ligger kvar bakom den befintliga lazy-laddningen.
+
+Stadspunkter kommer från Natural Earth populated places 1:110m, vars källhänvisning finns i geography-points.json. Pretoria, Kapstaden och Bloemfontein har skilda punkter och identiteter. Stadsfrågor har neutral landyta och blå punkt med vit kant; landsfrågor har gul landyta utan stadspunkt, även om landet och huvudstaden heter samma sak. Inga stadsnamn ritas på kartan och befintlig förstoring behålls. Geografiska rubriker kan nu även ange Stad för särskilda stadsbegrepp.
+
+Verifiering: alla 1206 kopplade ordposter har landskod och verklig geometri; samtliga 603 stadspunkter ligger inom sina respektive 600×400 kartvyer. Punktpositionen för Belgrad och separata sydafrikanska städer samt neutral stads-/gul landslogik är kontrollerad. Kartgeometri har renderats till kontrollbilder för Belgrad, Belgien och Kapstaden och granskats visuellt. Innehållsbygget och fem innehålls-/granskningskontroller passerar med oförändrade signaturer. Nya Vitest-regressionstester är tillagda; hela Vitest-sviten, fullständigt Vite-appbygge och visuell kontroll i den publicerade sidan har inte körts här. Bara GitHub main; ingen Lovable-publicering. Memory är fortsatt pausat och lärarlägets fullständiga funktionsarbete väntar på slutfört ordarbete.

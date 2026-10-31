@@ -1,8 +1,9 @@
-import {describe, expect, it} from 'vitest';
+import {describe, expect, it, afterEach} from 'vitest';
 import {render, screen, cleanup} from '@testing-library/react';
 import CountryMap from '@/components/CountryMap';
 import {geography, getMapDefinition, mapProjection, worldFeatureIds} from '@/utils/geography';
 import published from '@/content/published.json';
+afterEach(cleanup);
 
 describe('geography map integrity',()=>{
  it('resolves every published country and capital to existing geometry',()=>{
@@ -54,4 +55,18 @@ describe('geography map integrity',()=>{
   expect(ids).toEqual(expect.arrayContaining(['FXX','GUF','GLP','MTQ','REU','MYT']));
   expect(ids.every(id=>geography.worldFeatures.some(f=>f.id===id))).toBe(true);
  });
+ it('marks Belgrade without revealing its name or colouring Serbia yellow',()=>{
+  render(<CountryMap code="RS" word="БЕОГРАД" geoEntityId="capital:RS" isCapital expanded/>);
+  expect(screen.getByTestId('capital-marker').getAttribute('fill')).toBe('#1261c9');
+  expect(screen.queryByText(/Belgrade|Belgrad|БЕОГРАД/)).toBeNull();
+  expect(screen.getByRole('img',{name:'Stadens läge markerat med en blå punkt'}).querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
+  cleanup();
+ });
+ it('keeps a same-named country in country mode',()=>{
+  render(<CountryMap code="LU" word="LUXEMBURG" geoEntityId="country:LU" expanded/>);
+  expect(screen.queryByTestId('capital-marker')).toBeNull();
+  expect(screen.getByRole('img',{name:'Landets område markerat i gult'}).querySelector('path[fill="#f6d533"]')).toBeTruthy();
+  cleanup();
+ });
 });
+

@@ -1,5 +1,7 @@
 // Maps country/city words (in all languages) to ISO country codes for flag display
 // and provides coordinates for map display
+import points from '@/content/geography-points.json';
+const capitalPoints=points.capitals as Record<string,{coordinates:number[]}>;
 
 interface CountryInfo {
   code: string;
@@ -104,9 +106,14 @@ export const isCountryCategory = (category: string): boolean => {
 };
 
 export const getCountryCode = (word: string, geoEntityId?:string): string | null => {
-  const explicit=geoEntityId?.startsWith("country:")?geoEntityId.slice(8):null;
-  return explicit&&countryData[explicit]?explicit:wordToCountryCode[word.toUpperCase()] || null;
+  const explicit=/^(?:country|capital|city):([A-Z]{2}(?:-ENG)?)(?::|$)/.exec(geoEntityId??'')?.[1];
+  return explicit&&(countryData[explicit]||capitalPoints[explicit])?explicit:wordToCountryCode[word.toUpperCase()] || null;
 };
 
 // Local geometry and capital coordinates are shared with the map reference page.
-export const getCountryCoords=(countryCode:string)=>countryData[countryCode]??null;
+export const getCountryCoords=(countryCode:string):CountryInfo|null=>{
+ if(countryData[countryCode])return countryData[countryCode];
+ const point=capitalPoints[countryCode];if(!point)return null;
+ return {code:countryCode,lat:point.coordinates[1],lng:point.coordinates[0],zoom:5};
+};
+
