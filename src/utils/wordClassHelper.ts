@@ -1,63 +1,8 @@
 import { partOfSpeechLabel } from '@/content/grammar';
-import {isLegacyLanguage,localize} from '@/content/gameLocale';
+import {wordClassExplanations, learningGoalLabels} from '@/content/wordClassExplanations';
 import type {ContentLanguage} from '@/content/validation';
 import categoryIndex from "@/content/category-index.json";
 export type WordClass = "adverb" | "preposition" | "interjection" | "particle" | "determiner" | "classifier" | "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
-
-interface LocalizedInfo {
-  label: string;
-  description: string;
-}
-
-interface MultiLangInfo {
-  sv: LocalizedInfo;
-  en: LocalizedInfo;
-  sr: LocalizedInfo;
-}
-
-// Grammatical word classes
-const wordClassDescriptions: Partial<Record<WordClass, MultiLangInfo>> = {
-  substantiv: {
-    sv: { label: "Substantiv", description: "Ett substantiv är ett namn på en sak, ett djur, en person eller en plats. Till exempel: Katt, Boll, Mamma." },
-    en: { label: "Noun", description: "A noun is a word for a thing, animal, person, or place. For example: Cat, Ball, Mom." },
-    sr: { label: "Именица", description: "Именица је реч за ствар, животињу, особу или место. На пример: Мачка, Лопта, Мама." },
-  },
-  adjektiv: {
-    sv: { label: "Adjektiv", description: "Ett adjektiv beskriver hur något ser ut eller känns. Till exempel: Röd, Stor, Glad." },
-    en: { label: "Adjective", description: "An adjective describes how something looks or feels. For example: Red, Big, Happy." },
-    sr: { label: "Придев", description: "Придев описује како нешто изгледа или се осећа. На пример: Црвен, Велик, Срећан." },
-  },
-  verb: {
-    sv: { label: "Verb", description: "Ett verb är ett ord som beskriver vad någon gör. Till exempel: Springa, Äta, Sova." },
-    en: { label: "Verb", description: "A verb is a word that describes an action. For example: Run, Eat, Sleep." },
-    sr: { label: "Глагол", description: "Глагол је реч која описује радњу. На пример: Трчати, Јести, Спавати." },
-  },
-  särskrivning: {
-    sv: { label: "Särskrivning", description: "En särskrivning är ett sammansatt ord som ofta skrivs fel som två ord. Till exempel: Pannkaka (inte Pann Kaka), Jordgubbe (inte Jord Gubbe)." },
-    en: { label: "Compound word", description: "A compound word is two words joined together. For example: Pancake (not Pan Cake), Strawberry (not Straw Berry)." },
-    sr: { label: "Сложеница", description: "Сложеница је реч настала спајањем две речи. На пример: Палачинка, Јагода." },
-  },
-  "open compound": {
-    sv: { label: "Open compound", description: "Ett open compound är två separata ord som tillsammans bildar ett begrepp. Till exempel: Ice Cream, Post Office." },
-    en: { label: "Open compound", description: "An open compound is two separate words that form a single concept. For example: Ice Cream, Post Office, High School." },
-    sr: { label: "Отворена сложеница", description: "Отворена сложеница су две одвојене речи које заједно чине појам. На пример: Ice Cream, Post Office." },
-  },
-  "hyphenated compound": {
-    sv: { label: "Hyphenated compound", description: "Ett hyphenated compound är ord som binds ihop med bindestreck. Till exempel: Mother-in-law, Well-known." },
-    en: { label: "Hyphenated compound", description: "A hyphenated compound uses a hyphen to join words together. For example: Mother-in-law, Well-known, Six-year-old." },
-    sr: { label: "Сложеница са цртицом", description: "Сложеница са цртицом користи цртицу за спајање речи. На пример: Mother-in-law, Well-known." },
-  },
-  "closed compound": {
-    sv: { label: "Closed compound", description: "Ett closed compound är två ord ihopskrivna till ett. Till exempel: Toothbrush, Notebook, Football." },
-    en: { label: "Closed compound", description: "A closed compound is two words written as one. For example: Toothbrush, Notebook, Football." },
-    sr: { label: "Затворена сложеница", description: "Затворена сложеница су две речи написане као једна. На пример: Toothbrush, Notebook, Football." },
-  },
-  tempus: {
-    sv: { label: "Tempus", description: "Tempus visar när något händer – nu, förut eller i framtiden. Till exempel: springer (nu), sprang (förut), ska springa (framtid)." },
-    en: { label: "Tense", description: "Tense shows when something happens – now, before, or in the future. For example: runs (now), ran (before), will run (future)." },
-    sr: { label: "Глаголско време", description: "Глаголско време показује када се нешто дешава – сада, раније или у будућности. На пример: трчи (сада), трчао (раније), ће трчати (будућност)." },
-  },
-};
 
 // Map category keys to word classes
 const categoryToWordClass: Record<string, WordClass> = {
@@ -323,13 +268,23 @@ export function getWordClass(category: string): WordClass {
 }
 
 export function getWordClassLabel(wordClass: WordClass, language: ContentLanguage): string {
-  const info=wordClassDescriptions[wordClass];
-  return info ? (isLegacyLanguage(language)?info[language].label:localize(language,info.en.label)) : (partOfSpeechLabel(wordClass,language)??wordClass);
+  const part = wordClass === 'substantiv' ? 'noun' : wordClass === 'adjektiv' ? 'adjective' : wordClass;
+  return learningGoalLabels[wordClass]?.[language] ?? partOfSpeechLabel(part, language) ?? wordClass;
 }
 
 export function getWordClassDescription(wordClass: WordClass, language: ContentLanguage): string {
-  const info=wordClassDescriptions[wordClass];
-  return info && isLegacyLanguage(language)?info[language].description:getWordClassLabel(wordClass,language);
+  return wordClassExplanations[wordClass][language];
+}
+
+export function explanationForFilter(filter: WordFilter): WordClass | null {
+  if (filter.type === 'wordclass') return filter.wordClass;
+  if (filter.type !== 'category') return null;
+  const grammar: Record<string, WordClass> = {
+    Tempus: 'tempus', Presens: 'tempus', Preteritum: 'tempus',
+    Särskrivningar: 'särskrivning', OpenCompounds: 'open compound',
+    HyphenatedCompounds: 'hyphenated compound', ClosedCompounds: 'closed compound',
+  };
+  return grammar[filter.categoryKey] ?? null;
 }
 
 // Category keys excluded from "Alla" filter (too easy for ages 6-12)
