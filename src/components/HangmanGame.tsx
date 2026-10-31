@@ -1142,7 +1142,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             {(isSignCategory || canonicalCategory === "Babblarna") && (
               <label
                 data-testid="mistake-mode-toggle"
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-primary/30 bg-background/95 shadow-sm sm:h-12 sm:w-auto sm:gap-2 sm:px-3"
+                className="flex min-h-11 max-w-[8rem] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-primary/30 bg-background/95 px-2 py-1 shadow-sm sm:min-h-12 sm:max-w-[12rem] sm:gap-2 sm:px-3"
                 title={isSignCategory
                   ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
                   : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
@@ -1161,7 +1161,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     setWrongGuesses(0);
                   }}
                 />
-                <span className="sr-only sm:not-sr-only sm:text-xs sm:font-semibold">
+                <span className="min-w-0 text-left text-[11px] font-semibold leading-tight sm:text-xs">
                   {isSignCategory
                     ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
                     : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
