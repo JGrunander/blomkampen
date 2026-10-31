@@ -38,7 +38,7 @@ import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
 import { eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
-import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, extractCategoryName } from "@/utils/wordClassHelper";
+import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
 import { alphabetFor, emptyWord, exerciseInputLanguage, isGeographyFilterKey, guessLetters } from "@/utils/gameLanguageRules";
 
@@ -739,12 +739,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       setCountryViewMode(null); // Show picker
       setCountryVisible(true);
     }
-    // Show word class info overlay for 2 seconds
-    if (newFilter.type === "wordclass") {
-      setWordClassInfo(newFilter.wordClass);
-    } else {
-      setWordClassInfo(null);
-    }
+    // Keep the explanation visible until the child closes it.
+    setWordClassInfo(explanationForFilter(newFilter));
   }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter]);
 
   // Word class info stays until manually closed
@@ -1564,7 +1560,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               transition={{ duration: 0.25 }}
               className="fixed inset-0 z-[10000] flex items-center justify-center pointer-events-none"
             >
-              <div className="relative backdrop-blur-md border-2 border-white/30 rounded-2xl shadow-2xl px-12 py-12 max-w-lg w-[94vw] text-center pointer-events-auto" style={{ background: '#4D96FFee' }}>
+              <div className="relative backdrop-blur-md border-2 border-white/30 rounded-2xl shadow-2xl px-6 sm:px-12 py-12 max-w-lg w-[94vw] max-h-[85dvh] overflow-y-auto text-center pointer-events-auto" style={{ background: '#4D96FFee' }}>
                 <button
                   onClick={() => setWordClassInfo(null)}
                   className="absolute top-3 right-3 text-white hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/20 text-3xl font-extrabold"
@@ -1572,7 +1568,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 >
                   ✕
                 </button>
-                <p className="text-5xl font-extrabold text-white mb-4 drop-shadow-md">
+                <p className="text-3xl sm:text-5xl break-words font-extrabold text-white mb-4 drop-shadow-md">
                   {getWordClassLabel(wordClassInfo, language)}
                 </p>
                 <p className="text-xl font-extrabold text-white leading-relaxed drop-shadow-md">
