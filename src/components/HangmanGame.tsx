@@ -123,7 +123,7 @@ function TeacherModeEntry({ language, colors }: { language: Language; colors: st
       onClick={() => { measure(); setExpanded(value => !value); }}>
       <TitleFlower colors={colors} />
       <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-xl font-black"
-        style={{ color: "#D4AF37", textShadow: "0 1px 1px #684C12, 0 -1px 1px #FFF3B0, 0 0 3px rgba(104,76,18,0.6)" }}>{Array.from(label)[0]}</span>
+        style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(74,45,80,0.9), 0 0 3px rgba(74,45,80,0.5)" }}>{Array.from(label)[0]}</span>
     </Button>
     {expanded && createPortal(
       <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}
