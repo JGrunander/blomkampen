@@ -25,10 +25,10 @@ test('Music offers only one ordinary Barnvisor category and keeps birthday songs
  await music.getByRole('button',{name:/Barnvisor/}).click();
  await page.locator('.category-picker-apply').click();
  await expect(page.getByTestId('nursery-lyric-context')).toBeVisible();
- await expect(page).toHaveURL(/\\/?lang=sv/);
+ expect(new URL(page.url()).searchParams.get('lang')).toBe('sv');
 });
 test('obsolete nursery page routes back into main game',async({page})=>{
  await page.goto('/barnvisor?lang=sv');
- await expect(page).toHaveURL(/\\/$/);
+ expect(new URL(page.url()).pathname).toBe('/');
  await expect(page.getByTestId('nursery-lyric-context')).toHaveCount(0);
 });
