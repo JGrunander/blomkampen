@@ -9,7 +9,6 @@ import {
 import { teacherText } from "@/content/teacherLocale";
 import { isContentLanguage } from "@/content/languages";
 import { Button } from "@/components/ui/button";
-import { createPortal } from "react-dom";
 /** Anonymous list snapshot: no pupil account or result registration. */
 export default function Spela() {
   const location = useLocation();
@@ -41,11 +40,7 @@ export default function Spela() {
     <Button
       asChild
       variant="outline"
-      className="fixed z-[9999] max-w-[70vw] rounded-full bg-background/95 shadow"
-      style={{
-        bottom: "max(0.75rem, env(safe-area-inset-bottom))",
-        left: "max(0.75rem, env(safe-area-inset-left))",
-      }}
+      className="rounded-full bg-background/95 shadow"
     >
       <Link to={`/?lang=${list?.lang ?? ui}`}>
         {teacherText(list?.lang ?? ui, "back")}
@@ -71,8 +66,8 @@ export default function Spela() {
         initialHintDifficulty={list.hintDifficulty ?? "easy"}
         forcedLanguage={list.lang}
         forcedHintLanguage={list.hintLang ?? list.lang}
+        teacherBackLabel={teacherText(list.lang, "back")}
       />
-      {createPortal(back, document.body)}
     </>
   );
 }
