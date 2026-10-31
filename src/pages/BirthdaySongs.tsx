@@ -1,5 +1,6 @@
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {Link,useSearchParams} from 'react-router-dom';
+import {ArrowLeft} from 'lucide-react';
 import Keyboard,{type RowCount} from '@/components/Keyboard';
 import LanguageFlagSelector from '@/components/LanguageFlagSelector';
 import {isContentLanguage} from '@/content/languages';
@@ -51,7 +52,7 @@ export default function BirthdaySongs(){
  const remainingCells=token?lettersOf(token.text).filter(c=>!guessed.has(c)).length:0;
  return <main className="min-h-dvh bg-gradient-to-b from-violet-50 via-white to-pink-50 px-3 py-5 text-foreground sm:px-6">
   <div className="mx-auto max-w-4xl space-y-5">
-   <Link to={`/?lang=${language}`} className="inline-flex min-h-11 items-center rounded-xl border bg-white px-4 font-semibold">← {t('back')}</Link>
+   <Link to={`/?lang=${language}`} className="inline-flex min-h-11 max-w-full items-center gap-3 rounded-xl border bg-white px-4 py-2 font-semibold"><ArrowLeft className="h-7 w-7 shrink-0" strokeWidth={3} aria-hidden="true"/><span>{t('back')}</span></Link>
    <header className="text-center"><p className="text-4xl" aria-hidden="true">🌸 🎂 ♪</p><h1 className="mt-2 text-3xl font-black sm:text-4xl">{t('title')}</h1><p className="mx-auto mt-2 max-w-xl text-base">{t('instructions')}</p></header>
    <div className="flex flex-wrap justify-center gap-4">
     <LanguageFlagSelector language={language} onChange={changeLanguage} label={t('language')}/>
