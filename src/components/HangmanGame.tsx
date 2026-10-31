@@ -924,8 +924,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     transform: 'translate(-50%, -50%)',
                     fontSize: '24px',
                     fontWeight: 900,
-                    color: '#C0C0C0',
-                    textShadow: '0 1px 1px #505866, 0 -1px 1px #FFFFFF, 0 0 3px rgba(80,88,102,0.6)',
+                    color: '#FFFFFF',
+                    textShadow: '0 1px 2px rgba(74,45,80,0.9), 0 0 3px rgba(74,45,80,0.5)',
                     pointerEvents: 'none',
                     lineHeight: 1,
                   }}
