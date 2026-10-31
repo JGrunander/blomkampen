@@ -31,6 +31,8 @@ describe('Nursery rhymes: gaps inside the full lyrics',()=>{
      expect(gap.hint.trim().length).toBeGreaterThan(5);
      expect(gap.vagueHint.trim().length).toBeGreaterThan(5);
      expect(gap.hint).not.toEqual(gap.vagueHint);
+     expect(gap.hint.normalize('NFC').toUpperCase()).not.toContain(gap.answer.normalize('NFC').toUpperCase());
+     expect(gap.vagueHint.normalize('NFC').toUpperCase()).not.toContain(gap.answer.normalize('NFC').toUpperCase());
      for(const letter of nurseryLetters(gap.answer))expect(keys,`${song.id} cannot enter ${letter}`).toContain(letter);
      expect(isNurseryGapSolved(gap,new Set(nurseryLetters(gap.answer)))).toBe(true);
     }
