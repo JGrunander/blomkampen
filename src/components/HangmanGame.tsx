@@ -617,7 +617,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setIsSuperHard(false); // Disable super hard when manually changing
     // If the player already has more wrong guesses than the new max, keep playing
     // The game will end naturally on the next wrong guess
-  }, []);
+  }, [hasCustomWords]);
 
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
@@ -630,7 +630,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
-  }, [isSuperHard, language, wordFilter, hintDifficulty]);
+  }, [isSuperHard, language, wordFilter, hintDifficulty, hasCustomWords]);
 
   // Handle toddler mode toggle
   const handleToddlerModeChange = useCallback((enabled: boolean) => {
@@ -663,7 +663,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
-  }, [language, wordFilter, hintDifficulty]);
+  }, [language, wordFilter, hintDifficulty, hasCustomWords]);
 
   // Reset game when language changes
   const handleLanguageChange = useCallback((newLanguage: Language) => {
