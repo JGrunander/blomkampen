@@ -1,7 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
-const vocabulary=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map']);
+const vocabulary=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image']);
 const normal=value=>String(value||'').normalize('NFC').toLocaleLowerCase().trim();
 function entrySignature(e){return crypto.createHash('sha256').update(JSON.stringify([e.conceptId,e.language,e.displayWord,e.acceptedAnswers,e.categoryIds,e.hint,e.vagueHint,e.difficulty,e.partOfSpeech,e.inputAlphabetId,e.reading,e.inputMode,e.answerUnits,e.exerciseType,e.exerciseKey])).digest('hex');}
 function auditBank(bank,corrections=[],decisions={}){
