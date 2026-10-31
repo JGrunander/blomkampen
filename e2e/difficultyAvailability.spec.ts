@@ -14,7 +14,7 @@ test('easy-only categories clear hard selection and explain how to get hard word
  await expect(page.getByRole('status')).toHaveText('Byt eller utöka kategorierna för att kunna få svåra ord.');
  await page.keyboard.press('Escape');
  await page.locator('.category-picker-trigger').click();
- await page.getByText('Skolan',{exact:true}).click();
+ await page.getByText('Teckenspråk',{exact:true}).click();
  await page.getByRole('button',{name:'🤟 Vanliga tecken',exact:true}).click();
  await page.locator('.category-picker-apply').click();
  await settings().click();
