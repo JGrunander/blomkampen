@@ -68,9 +68,9 @@ export function buildCategoryMenu(language: ContentLanguage) {
   let label=category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';
-  if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',Barnvisor:'🎵 Swedish nursery rhymes',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
+  if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
   if(language==='sv')label=({HarryPotter:'⚡ Harry Potter','Teckenspråk Vanliga':'🤟 Vanliga tecken','Teckenspråk Alfabet':'🔤 Alfabet'} as Record<string,string>)[key]??label;
-  if(language==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство',Barnvisor:'🎵 Шведске дечје песме','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
+  if(language==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
   groups[group].push({id:category.id,label,section:group==='stories'?(key==='PawPatrol'?'tv':'film'):undefined,example:group==='grammar'?examples(filter):undefined,filter});
  }
  return groups;
