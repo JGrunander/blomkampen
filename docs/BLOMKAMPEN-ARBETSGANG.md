@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Senaste beslut: födelsedagskategorin borttagen
+
+Användaren har återkallat födelsedagsläget eftersom det inte passar upplägget. Ta bort menyalternativet och låt `/fodelsedag` gå tillbaka till huvudspelet. Tidigare aktivering och återstående födelsedagsarbete nedan är historik, inte aktiv arbetskö. Barnvisor i vanliga ordspelet behålls.
+
 ## Aktiv prioritering – användarbeslut 2026-10-31
 
 ### Senare uttrycklig prioritering: födelsedagssånger
