@@ -263,3 +263,10 @@ Användarens test aktiverar dessa avgränsade rättningar nu: val av 1–12 till
 Senaste användarbeslut: eleven lämnar ordlistan helt via Till huvudspelet. Ingen delad lista eller återöppningslänk sparas lokalt och ingen knapp för senaste lista finns. Eleven kan använda samma ursprungliga länk eller QR-kod igen för ny träning. Ingen elevinloggning eller resultatsparning införs. Lärarens egna sparade ordlistor och antal tillåtna felsvar bevaras.
 
 Verifiering: ordliste-/QR-tester och komponenttest av återgång till huvudspelet, avsaknad av lokal lagring och återanvändning av ursprunglig länk. Ingen publicering i Lovable; visuell kontroll på publicerad sida återstår.
+
+
+## Ledtrådsnivå i lärarlägets förberedelse (2026-10-31)
+
+Användaren aktiverar riktat val av lätta/svåra ledtrådar när ordlistan förbereds. Nivån sparas per lista, följer säkerhetskopior och QR-/elevlänkar och startar elevspelet med rätt ledtrådsnivå. Ordens egen svårighetsgrad och ledtrådsspråk är separata. Båda ledtrådstexterna kan redigeras utan att den andra raderas. Äldre listor startar med lätta ledtrådar; om en svår ledtråd saknas används den lätta, vilket förklaras i lärarläget. Elevens befintliga nivåval och hjälp är kvar.
+
+Verifiering: isolerade körningar av de verkliga TypeScript-ordlistefunktionerna passerar för nio språk × två ledtrådsnivåer: lokal sparning, återläsning, backup, komprimerad QR-delning, äldre länkar, ogiltig nivå och reservledtråd. Regressionstester för ordlistor och elevsidans startvärde uppdaterade. Full appbyggnad, Vitest och webbläsar-QA är inte körda i denna miljö. Endast GitHub main, ingen Lovable-publicering.

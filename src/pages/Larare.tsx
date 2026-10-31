@@ -69,6 +69,7 @@ export default function Larare() {
     [name, setName] = useState(""),
     [lang, setLang] = useState<ContentLanguage>(ui),
     [hintLang, setHintLang] = useState<ContentLanguage>(ui),
+    [hintDifficulty, setHintDifficulty] = useState<"easy" | "hard">("easy"),
     [maxWrongGuesses, setMaxWrongGuesses] = useState(6),
     [created, setCreated] = useState(Date.now());
   const [entries, setEntries] = useState<WordlistEntry[]>([]),
@@ -145,6 +146,7 @@ export default function Larare() {
     setLang(l?.lang ?? ui);
     setHintLang(l?.hintLang ?? l?.lang ?? ui);
     setMaxWrongGuesses(l?.maxWrongGuesses ?? 6);
+    setHintDifficulty(l?.hintDifficulty ?? "easy");
     setCreated(l?.createdAt ?? Date.now());
     setEntries(
       l?.words.map((w) =>
@@ -175,6 +177,7 @@ export default function Larare() {
       lang,
       hintLang,
       maxWrongGuesses,
+      hintDifficulty,
       words: entries,
       createdAt: created,
       updatedAt: Date.now(),
@@ -451,6 +454,14 @@ export default function Larare() {
                   {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
                 </select>
               </label>
+              <label className="block space-y-1 font-bold">
+                <span>{t("hintDifficulty")}</span>
+                <select className="block rounded-md border bg-background p-2" value={hintDifficulty} onChange={(e) => setHintDifficulty(e.target.value as "easy" | "hard")}>
+                  <option value="easy">{t("easyHints")}</option>
+                  <option value="hard">{t("hardHints")}</option>
+                </select>
+              </label>
+              <p className="text-sm text-muted-foreground">{t("hintFallback")}</p>
               <div className="flex flex-wrap gap-6">
                 <LanguageFlagSelector
                   label={t("wordLang")}
@@ -490,7 +501,7 @@ export default function Larare() {
                               className="text-sm text-muted-foreground"
                               lang={hintLang}
                             >
-                              {w.hint}
+                              {hintDifficulty === "hard" ? w.vagueHint || w.hint : w.hint}
                             </p>
                           </div>
                           <Button
@@ -589,7 +600,7 @@ export default function Larare() {
                             />
                           </label>
                           <label className="space-y-1 text-sm">
-                            <span>{t("hint")}</span>
+                            <span>{t("easyHints")}</span>
                             <Input
                               lang={hintLang}
                               value={w.hint ?? ""}
@@ -600,9 +611,17 @@ export default function Larare() {
                               onChange={(e) =>
                                 update(i, {
                                   hint: e.target.value,
-                                  vagueHint: undefined,
                                 })
                               }
+                            />
+                          </label>
+                          <label className="space-y-1 text-sm">
+                            <span>{t("hardHints")}</span>
+                            <Input
+                              lang={hintLang}
+                              value={w.vagueHint ?? ""}
+                              maxLength={300}
+                              onChange={(e) => update(i, { vagueHint: e.target.value })}
                             />
                           </label>
                           {lang === "ja" && (

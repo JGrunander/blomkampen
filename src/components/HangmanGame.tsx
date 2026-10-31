@@ -74,6 +74,7 @@ interface HangmanGameProps {
   /** Teacher-created word list (from a QR code) – overrides the built-in lists */
   customWords?: WordData[];
   initialMaxWrongGuesses?: number;
+  initialHintDifficulty?: HintDifficulty;
   forcedLanguage?: Language;
   forcedHintLanguage?: HintLanguage;
 }
@@ -129,7 +130,7 @@ function TeacherModeEntry({ language }: { language: Language }) {
   );
 }
 
-const HangmanGame = ({ customWords, initialMaxWrongGuesses, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
+const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
 
   // Pick a word: teacher list when present, otherwise the built-in lists
@@ -314,8 +315,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, forcedLanguage, forc
   const [signWithoutFailure, setSignWithoutFailure] = useState(false);
   const [babblarnaMistakes, setBabblarnaMistakes] = useState(false);
   const [showHint, setShowHint] = useState(true);
-  const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>("easy");
-  const [activeHintDifficulty, setActiveHintDifficulty] = useState<HintDifficulty>("easy");
+  const [hintDifficulty, setHintDifficulty] = useState<HintDifficulty>(initialHintDifficulty ?? "easy");
+  const [activeHintDifficulty, setActiveHintDifficulty] = useState<HintDifficulty>(initialHintDifficulty ?? "easy");
   const [flowerType, setFlowerType] = useState<FlowerType>("classic");
   const [potType, setPotType] = useState<PotType>("terracotta");
   

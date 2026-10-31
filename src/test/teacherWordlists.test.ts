@@ -56,6 +56,7 @@ describe("anonymous teacher vocabulary", () => {
           hintLang: "sv",
           createdAt: 123,
           maxWrongGuesses: 3,
+          hintDifficulty: "hard",
           words: [
             {
               word: samples[code],
@@ -74,6 +75,9 @@ describe("anonymous teacher vocabulary", () => {
           new URLSearchParams(url.hash.slice(1)).get("lista")!,
         );
         expect(shared?.maxWrongGuesses).toBe(3);
+        expect(shared?.hintDifficulty).toBe("hard");
+        saveWordlist(list);
+        expect(loadWordlists()[0].hintDifficulty).toBe("hard");
         expect(shared?.words[0].hint).toBe("En egen ledtråd");
         const word = toWordData(shared!)[0];
         expect(word.difficulty).toBe("hard");
@@ -95,6 +99,7 @@ describe("anonymous teacher vocabulary", () => {
     ).toString("base64url");
     expect(decodeWordlist(payload)?.words[0].word).toBe("CAT");
     expect(decodeWordlist(payload)?.maxWrongGuesses).toBe(6);
+    expect(decodeWordlist(payload)?.hintDifficulty).toBe("easy");
   });
   it("rejects malformed or impossible answers instead of opening another word bank", () => {
     for (const w of [null, {}, [["x", 99]], [[{}, "hint"]]]) {

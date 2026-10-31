@@ -4,13 +4,13 @@ import { cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import Spela from '@/pages/Spela';
 import { encodeWordlist, type Wordlist } from '@/utils/teacherWordlists';
-vi.mock('@/components/HangmanGame', () => ({ default: (p: { initialMaxWrongGuesses: number; customWords: { word: string }[] }) => <div data-testid="game">{p.initialMaxWrongGuesses}:{p.customWords[0].word}</div> }));
-const list: Wordlist = { id: 'x', name: 'Week 44', lang: 'en', words: [{word:'CAT',hint:'A pet'}], createdAt: 1, maxWrongGuesses: 4 };
+vi.mock('@/components/HangmanGame', () => ({ default: (p: { initialMaxWrongGuesses: number; initialHintDifficulty: string; customWords: { word: string }[] }) => <div data-testid="game">{p.initialMaxWrongGuesses}:{p.initialHintDifficulty}:{p.customWords[0].word}</div> }));
+const list: Wordlist = { id: 'x', name: 'Week 44', lang: 'en', words: [{word:'CAT',hint:'A pet'}], createdAt: 1, maxWrongGuesses: 4, hintDifficulty: 'hard' };
 afterEach(() => { cleanup(); localStorage.clear(); });
 it('leaves the teacher list completely and allows reuse of the original link', async () => {
   const url = '/spela#lista=' + encodeWordlist(list);
   const first = render(<MemoryRouter initialEntries={[url]}><Routes><Route path="/spela" element={<Spela />} /><Route path="/" element={<div>Main game</div>} /></Routes></MemoryRouter>);
-  expect((await screen.findByTestId('game')).textContent).toBe('4:CAT');
+  expect((await screen.findByTestId('game')).textContent).toBe('4:hard:CAT');
   expect(screen.getByRole('link').getAttribute('href')).toBe('/?lang=en');
   fireEvent.click(screen.getByRole('link'));
   expect(await screen.findByText('Main game')).toBeTruthy();
@@ -22,5 +22,5 @@ it('leaves the teacher list completely and allows reuse of the original link', a
   expect(screen.queryByTestId('game')).toBeNull();
   empty.unmount();
   render(<MemoryRouter initialEntries={[url]}><Spela /></MemoryRouter>);
-  expect((await screen.findByTestId('game')).textContent).toBe('4:CAT');
+  expect((await screen.findByTestId('game')).textContent).toBe('4:hard:CAT');
 });

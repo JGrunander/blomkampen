@@ -21,6 +21,7 @@ export interface Wordlist {
   hintLang?: ContentLanguage;
   game?: GameMode;
   maxWrongGuesses?: number;
+  hintDifficulty?: "easy" | "hard";
   words: WordlistEntry[];
   createdAt: number;
   updatedAt?: number;
@@ -71,6 +72,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     return null;
   if (v.hintLang !== undefined && !isContentLanguage(v.hintLang)) return null;
   if (v.maxWrongGuesses !== undefined && (!Number.isInteger(v.maxWrongGuesses) || v.maxWrongGuesses < 1 || v.maxWrongGuesses > 12)) return null;
+  if (v.hintDifficulty !== undefined && v.hintDifficulty !== "easy" && v.hintDifficulty !== "hard") return null;
   const words: WordlistEntry[] = [];
   for (const w of v.words) {
     if (
@@ -98,6 +100,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     lang: v.lang,
     hintLang: v.hintLang ?? v.lang,
     maxWrongGuesses: v.maxWrongGuesses ?? 6,
+    hintDifficulty: v.hintDifficulty ?? "easy",
     words,
     createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now(),
     updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : undefined,
@@ -193,6 +196,7 @@ export const encodeWordlist = (list: Wordlist): string => {
       l: list.lang,
       h: list.hintLang ?? list.lang,
       m: list.maxWrongGuesses ?? 6,
+      d: list.hintDifficulty ?? "easy",
       w: list.words.map((w) => [
         w.word,
         w.hint,
@@ -233,6 +237,7 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       lang: raw.l,
       hintLang: raw.h ?? raw.l,
       maxWrongGuesses: raw.m,
+      hintDifficulty: raw.d,
       words,
       createdAt: Date.now(),
     });
