@@ -1,7 +1,7 @@
 # Blomkampen – aktuellt arbetsläge
 
-Gemensam startpunkt: docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json.
+Starta från docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json.
 
-Senast klart 2026-10-31: geografiblock 09 med 54 nya textposter på nio språk – Peking, Tokyo, Nya Delhi, Bangkok, Canberra och Wellington. Totalt 7687 poster, 7364 med published-status och 323 bevarade utkast. Nio geografiblock: 720 poster och 80 begrepp. Innehållsbygget, fem innehållskontroller och 486 nya verkliga språkval passerar. Kontrollen upptäcker borttagna världsbegrepp och opublicerade poster.
+Geografiblock 10 klart 2026-10-31: 126 nya textposter på nio språk. Tolv lands huvudstadsfrågor är tillagda, och Sydafrikas administrativa, lagstiftande och juridiska funktioner hålls isär. Totalt 7813 poster, 7490 med published-status och 323 bevarade utkast. Tio geografiblock: 846 poster, 94 begrepp. Innehållsbygget, fem innehållskontroller och 1134 nya verkliga språkval passerar.
 
-Inventering: docs/content-review/geography-coverage.json. Kvar bland befintliga länder: 12 huvudstäder, landsposter för GB efter begreppsavstämning, samt en global mål-/namnlista. Kart-/bildstöd och visuell QA kvarstår separat. Arbetet utgår nu från main inklusive tidigare UI-fixar. Endast GitHub main; ingen Lovable-publicering.
+Inventeringen docs/content-review/geography-coverage.json har nu inga huvudstadsluckor inom sina 64 befintliga landsbegrepp; Sydafrikas tre funktioner redovisas separat. Det är inte en fullständig global mållista. Nästa: GB-begreppsavstämning, full land-/namnlista och fler länder per världsdel. Kart-/bildstöd och visuell QA kvarstår. Endast GitHub main; ingen Lovable-publicering.

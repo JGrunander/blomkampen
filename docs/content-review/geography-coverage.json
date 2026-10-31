@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Canonical geo.country.XX and geo.capital.XX concepts present in this catalog, not a complete world target list. Missing canonical concepts must also be checked by word and semantic links before adding entries. City-states MC/VA are represented once; no separate capital settlement is required.",
+  "scope": "Canonical geo.country.XX and geo.capital.XX concepts present in this catalog, not a complete world target list. Missing canonical concepts must also be checked by word and semantic links before adding entries. City-states MC/VA are represented once; no separate capital settlement is required. South African capital functions are inventoried separately; geo.capital.ZA means administrative only.",
   "languages": [
     "sv",
     "en",
@@ -16,20 +16,63 @@
   "countriesWithoutCompleteWordCoverage": [
     "GB"
   ],
-  "capitalConceptsWithoutCompleteWordCoverage": [
-    "AR",
-    "BR",
-    "CA",
-    "CL",
-    "CU",
-    "EG",
-    "KE",
-    "MA",
-    "MX",
-    "PE",
-    "US",
-    "ZA"
-  ],
+  "capitalConceptsWithoutCompleteWordCoverage": [],
+  "southAfricanCapitalRoles": {
+    "administrative": {
+      "publishedWordEntries": 9,
+      "publishedWordLanguages": [
+        "sv",
+        "en",
+        "sr",
+        "de",
+        "es",
+        "zh-Hans",
+        "ja",
+        "ko",
+        "fr"
+      ],
+      "missingWordLanguages": [],
+      "unpublishedEntries": 0,
+      "publishedMapEntries": 0,
+      "ambiguousWordLanguages": []
+    },
+    "legislative": {
+      "publishedWordEntries": 9,
+      "publishedWordLanguages": [
+        "sv",
+        "en",
+        "sr",
+        "de",
+        "es",
+        "zh-Hans",
+        "ja",
+        "ko",
+        "fr"
+      ],
+      "missingWordLanguages": [],
+      "unpublishedEntries": 0,
+      "publishedMapEntries": 0,
+      "ambiguousWordLanguages": []
+    },
+    "judicial": {
+      "publishedWordEntries": 9,
+      "publishedWordLanguages": [
+        "sv",
+        "en",
+        "sr",
+        "de",
+        "es",
+        "zh-Hans",
+        "ja",
+        "ko",
+        "fr"
+      ],
+      "missingWordLanguages": [],
+      "unpublishedEntries": 0,
+      "publishedMapEntries": 0,
+      "ambiguousWordLanguages": []
+    }
+  },
   "countries": [
     {
       "code": "AD",
@@ -133,9 +176,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -146,6 +188,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -373,9 +416,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -386,6 +428,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -453,9 +496,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -466,6 +508,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -533,9 +576,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -546,6 +588,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -613,9 +656,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -626,6 +668,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -853,9 +896,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -866,6 +908,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -1373,9 +1416,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -1386,6 +1428,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -1573,9 +1616,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -1586,6 +1628,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -1813,9 +1856,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -1826,6 +1868,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -1973,9 +2016,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -1986,6 +2028,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -2493,9 +2536,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -2506,6 +2548,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []
@@ -2573,9 +2616,8 @@
         "ambiguousWordLanguages": []
       },
       "capital": {
-        "publishedWordEntries": 0,
-        "publishedWordLanguages": [],
-        "missingWordLanguages": [
+        "publishedWordEntries": 9,
+        "publishedWordLanguages": [
           "sv",
           "en",
           "sr",
@@ -2586,6 +2628,7 @@
           "ko",
           "fr"
         ],
+        "missingWordLanguages": [],
         "unpublishedEntries": 0,
         "publishedMapEntries": 0,
         "ambiguousWordLanguages": []

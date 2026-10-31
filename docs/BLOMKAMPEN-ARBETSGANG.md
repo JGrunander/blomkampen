@@ -25,14 +25,14 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 687 poster totalt; 7 364 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 7 813 poster totalt; 7 490 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 62 649 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 63 783 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 720 textposter i nio block | alla länder/städer och bild-/kartstöd är inte klara |
-| Språkåtkomst i vanlig ordträning | 62 649 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 846 textposter i tio block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 63 783 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -50,6 +50,7 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 - Luxemburg/Luxemburg, Liechtenstein/Vaduz, Andorra/Andorra la Vella och San Marino/San Marino; Monaco och Vatikanstaten som stadsstater.
 - Ryssland/Moskva samt Paris, Berlin, Rom, Madrid, London och Ankara.
 - Peking, Tokyo, Nya Delhi, Bangkok, Canberra och Wellington.
+- Buenos Aires, Brasilia, Ottawa, Santiago, Havanna, Kairo, Nairobi, Rabat, Mexico City, Lima och Washington DC; Pretoria, Kapstaden och Bloemfontein med uttryckliga sydafrikanska huvudstadsfunktioner.
 
 Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
 
@@ -66,7 +67,7 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 ### B. Geografi – världstäckning
 
 - Klart i block 05–08: återstående ovan listade länder, småstater och Ryssland; ytterligare sex huvudstäder i block 08. Se genomförda block.
-- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Nästa steg: nio ordposter för Storbritannien/Förenade kungariket efter begreppsavstämning mot England och befintliga kartutkast, sedan de 12 återstående inventerade huvudstäderna utanför Europa och en fullständig geografisk mållista. Block 09 har fyllt sex av de tidigare 18 huvudstadsluckorna. Europeisk geografi är ännu inte intygad komplett.
+- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Nästa steg: nio ordposter för Storbritannien/Förenade kungariket efter begreppsavstämning mot England och befintliga kartutkast, därefter en fullständig geografisk mållista och nya länder. Block 09 och 10 har fyllt samtliga 18 tidigare huvudstadsluckor inom de 64 redan inventerade landsbegreppen. Det innebär inte global världstäckning. Europeisk geografi är ännu inte intygad komplett.
 - Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
 - Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
@@ -163,3 +164,15 @@ Totalt 7687 katalogposter, varav 7364 med published-status och 323 bevarade utka
 Återstående huvudstäder inom inventeringens befintliga landsmängd: AR, BR, CA, CL, CU, EG, KE, MA, MX, PE, US och ZA. Landsposter för GB kräver fortfarande begreppsavstämning mot England och kartutkast. Inventeringen är inte en fullständig global mållista. Bara GitHub main; ingen Lovable-publicering.
 
 Faktaunderlag för indirekta ledtrådar: https://whc.unesco.org/en/list/439 ; https://www.gotokyo.org/en/see-and-do/history/index.html ; https://www.incredibleindia.gov.in/en/delhi/delhi/india-gate ; https://www.tourismthailand.org/Attraction/the-grand-palace ; https://www.royalgrandpalace.th/en/visit/practical-information ; https://www.australia.com/en/places/australian-capital-territory.html ; https://teara.govt.nz/en/capital-city/page-1 .
+
+## Senast sparat: geografiblock 10 (2026-10-31)
+
+126 nya textposter på nio språk fyller de sista tolv huvudstadsluckorna i den befintliga inventeringsmängden och lägger dessutom till Sydafrikas två övriga huvudstadsfunktioner. Vanliga huvudstäder: Buenos Aires, Brasilia, Ottawa, Santiago, Havanna, Kairo, Nairobi, Rabat, Mexico City, Lima och Washington DC. Pretoria är uttryckligen administrativ huvudstad, Kapstaden lagstiftande, och Bloemfontein traditionell juridisk huvudstad med högsta appellationsdomstolen. Författningsdomstolen ligger i Johannesburg och tillskrivs inte Bloemfontein. Kapstaden och Bloemfontein har separata stadsbegrepp med huvudstadsfunktionen i ledtråden. Inventeringen har nu en egen sektion för samtliga tre sydafrikanska funktioner; borttagning av en språkpost för Kapstaden upptäcks.
+
+Kairo har kontrollerats mot aktuella egyptiska myndighetskällor som fortfarande anger staden som huvudstad. Ledtrådarna hävdar inte att regeringsbyggnaderna finns kvar där; flytten till den nya administrativa huvudstaden hålls åtskild. Washingtonfrågan syftar på den federala huvudstaden, inte delstaten. Språkens namnformer, teckenläsningar och ordnivåer är genomgångna. Brasilia används i de latinska svaren som etablerad namnform utan portugisisk accent; tangentbord som saknar Í får inget omöjligt svar. Inga nya tangenter läggs till.
+
+Totalt 7813 katalogposter, varav 7490 med published-status och 323 bevarade utkast/granskningsposter. Tio geografiblock omfattar 846 textposter och 94 begrepp. Innehållsbygget och fem innehålls-/granskningskontroller passerar; samtliga 1134 nya verkliga ledtrådsspråksuppslag matchar rätt språkpost. Japanska inmatningsenheter och separat täckning av Sydafrikas tre funktioner är verifierade. Inga dubbletter med tidigare primära svar hittades i språkvis jämförelse. Äldre granskningssignaturer och samtliga utkast är bevarade. Inga kart-/bildtillgångar har tillkommit. Fullständigt Vite-appbygge, hela Vitest-sviten och visuell QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
+Nästa: ordposter för GB efter avstämning av Förenade kungariket/Storbritannien/England och befintliga kartutkast; full global land-/namnlista med separat hantering av territorier och omstridda områden; därefter nya länder per världsdel. Inventeringen omfattar fortfarande bara de 64 landsbegrepp som redan finns, så noll huvudstadsluckor i den mängden betyder inte att alla världens länder är klara.
+
+Faktaunderlag: https://www.gov.za/about-sa/south-africa-glance-1 ; https://www.gov.za/about-sa/south-africas-provinces ; https://www.gov.za/provinces ; https://www.cairo.gov.eg/en/about-governorate/cairo-in-lines/ ; https://sis.gov.eg/en/egyptians-abroad-portal/our-egyptian-identity/about-egypt/ ; https://whc.unesco.org/en/list/445 ; https://www.destinationontario.com/en-ca/attractions/rideau-canal ; https://www.visitmorocco.com/en/travel/rabat ; https://www.visitrabat.com/en/lieux/rabat-beach/ ; https://kws.go.ke/park/nairobi-national-park/ ; https://visitmexico.com/en/destino/2768/zocalo-de-la-ciudad-de-mexico ; https://www.peru.travel/es/destinos/lima ; https://chile.travel/destinos/santiago-capital/ ; https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/ciudad-autonoma-de-buenos-aires ; https://www.usa.gov/agencies/white-house .
