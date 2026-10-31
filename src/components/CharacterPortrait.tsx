@@ -13,6 +13,10 @@ export const portraitIds=[
 export type PortraitId=typeof portraitIds[number];
 export const hasCharacterPortrait=(value:string):value is PortraitId=>
  (portraitIds as readonly string[]).includes(value);
+export function portraitIdForEntry(entryId:string|undefined):PortraitId|undefined {
+ const found=/^pop\.image\.([a-z]+)\./.exec(entryId??'');
+ return found&&hasCharacterPortrait(found[1])?found[1]:undefined;
+}
 
 const base={width:232,height:188,viewBox:'0 0 232 188',xmlns:'http://www.w3.org/2000/svg'} as const;
 const eyes=<><ellipse cx="99" cy="89" rx="6" ry="9" fill="#29333D"/>
