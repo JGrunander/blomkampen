@@ -107,11 +107,11 @@ function TeacherModeEntry({ language }: { language: Language }) {
     };
   }, [expanded]);
 
-  const appearance = "min-h-11 rounded-full border border-border bg-background/95 text-muted-foreground text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground";
+  const appearance = "rounded-full border border-border bg-background/95 text-muted-foreground text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground";
   return (
     <div ref={containerRef} className="teacher-mode-corner fixed z-[9999] pointer-events-auto">
       {expanded ? (
-        <Button asChild variant="ghost" className={appearance + " h-11 gap-1 px-3"}>
+        <Button asChild variant="ghost" className={appearance + " min-h-11 h-11 gap-1 px-3"}>
           <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}>
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             <span>{label}</span>
@@ -119,10 +119,10 @@ function TeacherModeEntry({ language }: { language: Language }) {
         </Button>
       ) : (
         <Button ref={triggerRef} type="button" variant="ghost"
-          className={appearance + " h-11 w-11 p-0"}
+          className="h-11 w-11 min-h-11 p-0 rounded-full border-0 bg-transparent shadow-none hover:bg-transparent"
           aria-label={label} aria-expanded={false}
           onClick={() => setExpanded(true)}>
-          <span aria-hidden="true">{Array.from(label)[0]}</span>
+          <span className={appearance + " flex h-[22px] w-[22px] items-center justify-center"} aria-hidden="true">{Array.from(label)[0]}</span>
         </Button>
       )}
     </div>
