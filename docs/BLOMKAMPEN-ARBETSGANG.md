@@ -278,3 +278,7 @@ Burkina Faso/Ouagadougou och Guinea-Bissau/Bissau: 36 ordposter på nio språk, 
 ## Geografiblock 15 – 2026-10-31
 
 Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro: ytterligare 36 ordposter på nio språk, direkt/vag ledtråd och separat lätt/svårt-bedömning. Totalt 79 av 195 landmål kompletta i nio språk och 116 återstående. För Elfenbenskusten avser Yamoussoukro politisk huvudstad; Abidjan beskrivs som ekonomiskt centrum. Nationella/UN/Japan/Korea-källor har kontrollerats. Befintliga kartkoordinater används. Strukturkontroller är utförda för nya ord, men fullständigt npm/Vite/Vitest/Playwright och visuell QA är inte körda. Ingen Lovable-publicering.
+
+## Barnvisor: ordluckor, inte radluckor (2026-10-31)
+
+User explicit change overrides earlier nursery draft: complete song text stays visible, only selected words are concealed inline. Difficulty by word (all/easy/hard), direct/indirect hints, six mistakes, reveal-one-letter, original-language keyboard. Two songs per language (18 total), 36 target words. Full details: `docs/BARNVISOR-ORDLUCKOR-2026-10-31.md`. The birthday song mode keeps its separate build-one-word-at-a-time behavior. No Lovable deploy; the remaining broad content work and paused features are unchanged.
