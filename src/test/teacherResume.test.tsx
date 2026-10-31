@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 import { afterEach, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, fireEvent } from '@testing-library/react';
-import { MemoryRouter, Routes, Route } from 'react-router-dom';
+import { MemoryRouter, Routes, Route, Link } from 'react-router-dom';
 import Spela from '@/pages/Spela';
 import { encodeWordlist, type Wordlist } from '@/utils/teacherWordlists';
-vi.mock('@/components/HangmanGame', () => ({ default: (p: { initialMaxWrongGuesses: number; initialHintDifficulty: string; customWords: { word: string }[] }) => <div data-testid="game">{p.initialMaxWrongGuesses}:{p.initialHintDifficulty}:{p.customWords[0].word}</div> }));
+vi.mock('@/components/HangmanGame', () => ({ default: (p: { initialMaxWrongGuesses: number; initialHintDifficulty: string; customWords: { word: string }[]; teacherBackLabel: string; forcedLanguage:string }) => <div data-testid="game">{p.initialMaxWrongGuesses}:{p.initialHintDifficulty}:{p.customWords[0].word}<Link to={`/?lang=${p.forcedLanguage}`}>{p.teacherBackLabel}</Link></div> }));
 const list: Wordlist = { id: 'x', name: 'Week 44', lang: 'en', words: [{word:'CAT',hint:'A pet'}], createdAt: 1, maxWrongGuesses: 4, hintDifficulty: 'hard' };
 afterEach(() => { cleanup(); localStorage.clear(); });
 it('leaves the teacher list completely and allows reuse of the original link', async () => {
