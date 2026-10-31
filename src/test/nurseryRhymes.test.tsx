@@ -1,107 +1,68 @@
-import {afterEach,describe,expect,it} from 'vitest';
-import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {describe,it,expect,afterEach} from 'vitest';
+import {render,cleanup,screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
-import NurseryRhymes from '@/pages/NurseryRhymes';
-import {
- nurserySongs,nurseryLetters,nurseryScriptLetters,isNurseryGapSolved,
- visibleNurseryLines,selectNurseryGaps
-} from '@/content/nursery/engine';
-import {languageOptions} from '@/content/languages';
-import {alphabetFor} from '@/utils/gameLanguageRules';
+import HintCard from '@/components/HintCard';
+import {publishedWords,publishedCatalog} from '@/content/runtime';
+import {buildCategoryMenu} from '@/content/categoryMenu';
 import {scriptKeys} from '@/components/CharacterInput';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {wordMatchesFilter} from '@/utils/wordSelection';
+import source from '../../content/source/nursery-main-game-2026-10-31.json';
+import type {ContentEntry,ContentLanguage} from '@/content/validation';
 
+const entries=source.entries as unknown as ContentEntry[];
+const languages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 afterEach(cleanup);
-describe('Nursery rhymes: gaps inside the full lyrics',()=>{
- it('has two rhymes per language, 36 separate clue pairs and playable keyboard characters',()=>{
-  expect(nurserySongs).toHaveLength(18);
-  for(const option of languageOptions){
-   const songs=nurserySongs.filter(s=>s.language===option.code);
-   expect(songs).toHaveLength(2);
-   expect(new Set(songs.map(s=>s.title)).size).toBe(2);
-   const keys=['zh-Hans','ko','ja'].includes(option.code)?
-    scriptKeys(option.code,'alphabetical',nurseryScriptLetters(option.code)):
-    Array.from(alphabetFor(option.code));
-   for(const song of songs){
-    expect(song.lines).toHaveLength(4);
-    expect(song.gaps.map(g=>g.line)).toEqual([1,3]);
-    expect(song.rights==='original'||!!song.source).toBe(true);
-    for(const gap of song.gaps){
-     expect(song.lines[gap.line].normalize('NFC').toUpperCase()).toContain(gap.answer.normalize('NFC').toUpperCase());
-     expect(['easy','hard']).toContain(gap.difficulty);
-     expect(gap.hint.trim().length).toBeGreaterThan(5);
-     expect(gap.vagueHint.trim().length).toBeGreaterThan(5);
-     expect(gap.hint).not.toEqual(gap.vagueHint);
-     expect(gap.hint.normalize('NFC').toUpperCase()).not.toContain(gap.answer.normalize('NFC').toUpperCase());
-     expect(gap.vagueHint.normalize('NFC').toUpperCase()).not.toContain(gap.answer.normalize('NFC').toUpperCase());
-     for(const letter of nurseryLetters(gap.answer))expect(keys,`${song.id} cannot enter ${letter}`).toContain(letter);
-     expect(isNurseryGapSolved(gap,new Set(nurseryLetters(gap.answer)))).toBe(true);
-    }
+
+describe('Barnvisor in the ordinary Blomkampen word game',()=>{
+ it('uses exactly one selectable Music category across all nine languages',()=>{
+  const categoryId='legacy-4261726e7669736f72';
+  for(const language of languages){
+   const category=buildCategoryMenu(language).music.filter(c=>c.id===categoryId);
+   expect(category).toHaveLength(1);
+   const selected=publishedWords(language).filter(w=>wordMatchesFilter(w,category[0].filter));
+   for(const songWord of entries.filter(e=>e.language===language)){
+    expect(selected.some(w=>w.entryId===songWord.entryId)).toBe(true);
    }
   }
  });
- it('keeps ALL the poem visible and masks only target words, not entire rows',()=>{
-  const song=nurserySongs.find(s=>s.id==='sv-lamm')!;
-  const lines=visibleNurseryLines(song,0).map(parts=>parts.map(p=>p.text).join(''));
-  expect(lines).toEqual([
-   'Bä, bä, vita lamm,','har du någon ＿＿＿?','Ja, ja, kära barn,','jag har säcken ＿＿＿＿.'
-  ]);
-  expect(visibleNurseryLines(song,1).map(p=>p.map(v=>v.text).join(''))[1]).toBe('har du någon ull?');
-  expect(visibleNurseryLines(song,2).map(p=>p.map(v=>v.text).join(''))).toEqual(song.lines);
+ it('has 36 distinct playable word prompts from 18 local songs; no missing lines or answer leaks',()=>{
+  expect(entries).toHaveLength(36);
+  expect(new Set(entries.map(e=>e.entryId)).size).toBe(36);
+  expect(new Set(entries.map(e=>e.lyricSongTitle+'|'+e.language)).size).toBe(18);
+  for(const language of languages)expect(entries.filter(e=>e.language===language)).toHaveLength(4);
+  for(const entry of entries){
+   expect(entry.categoryIds).toEqual(['legacy-4261726e7669736f72']);
+   expect(entry.exerciseType).toBe('nursery-lyric');
+   expect(entry.hint.trim()).not.toBe('');
+   expect(entry.vagueHint?.trim()).not.toBe('');
+   expect(entry.hint).not.toBe(entry.vagueHint);
+   expect(entry.lyricPrompt).toContain('＿');
+   expect(entry.lyricPrompt!.normalize('NFC').toLocaleUpperCase())
+      .not.toContain(entry.acceptedAnswers[0].normalize('NFC').toLocaleUpperCase());
+   expect(['easy','hard']).toContain(entry.difficulty);
+   const persisted=publishedCatalog.entries.find(e=>e.entryId===entry.entryId);
+   expect(persisted).toBeDefined();
+   const round=publishedWords(entry.language).find(w=>w.entryId===entry.entryId)!;
+   expect(round.word).toBe(entry.acceptedAnswers[0].toLocaleUpperCase());
+   expect(round.lyricPrompt).toBe(entry.lyricPrompt);
+   expect(round.lyricSongTitle).toBe(entry.lyricSongTitle);
+   const keys=['zh-Hans','ja','ko'].includes(entry.language)
+      ?scriptKeys(entry.language,'alphabetical',[...round.word])
+      :[...alphabetFor(entry.language)];
+   for(const letter of [...round.word].filter(c=>/\p{L}/u.test(c))){
+    expect(keys,`${entry.entryId}: unavailable ${letter}`).toContain(letter);
+   }
+  }
  });
- it('shows guessed letters INSIDE the verse, and then fills in the word',()=>{
-  const song=nurserySongs.find(s=>s.id==='sv-lamm')!;
-  const half=visibleNurseryLines(song,0,song.gaps,new Set(['U']));
-  expect(half[1].map(p=>p.text).join('')).toBe('har du någon u＿＿?');
-  render(<MemoryRouter initialEntries={['/barnvisor?lang=sv']}><NurseryRhymes/></MemoryRouter>);
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('har du någon ＿＿＿?');
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('jag har säcken ＿＿＿＿.');
-  fireEvent.keyDown(window,{key:'U'});
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('har du någon u＿＿?');
-  fireEvent.keyDown(window,{key:'L'});
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('har du någon ull?');
-  fireEvent.click(screen.getByRole('button',{name:/Nästa ord/}));
-  for(const key of ['F','U','L'])fireEvent.keyDown(window,{key});
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('jag har säcken full.');
-  expect(screen.getByText(/Alla luckor är ifyllda/)).toBeInTheDocument();
- });
- it('masks every copy of a word already visible elsewhere in the rhyme',()=>{
-  const german=nurserySongs.find(s=>s.id==='de-entchen')!;
-  const result=visibleNurseryLines(german,0).map(x=>x.map(p=>p.text).join(''));
-  expect(result[1]).toContain('＿＿＿');
-  expect(result[2]).toContain('＿＿＿'); // same word appears in another line
-  expect(result[0]).toBe('Alle meine Entchen');
-  const spanish=nurserySongs.find(s=>s.id==='es-pollitos')!;
-  expect(visibleNurseryLines(spanish,0)[1].map(p=>p.text).join('').match(/＿＿＿/g)).toHaveLength(3);
- });
- it('supports independent word difficulty and clear versus indirect clue modes',()=>{
-  const song=nurserySongs.find(s=>s.id==='sv-ekorrn')!;
-  expect(selectNurseryGaps(song,'easy').map(g=>g.answer)).toEqual(['kottar']);
-  expect(selectNurseryGaps(song,'hard').map(g=>g.answer)).toEqual(['bråttom']);
-  render(<MemoryRouter initialEntries={['/barnvisor?lang=sv']}><NurseryRhymes/></MemoryRouter>);
-  expect(screen.getByRole('button',{name:'Tydlig ledtråd'})).toHaveAttribute('aria-pressed','true');
-  fireEvent.click(screen.getByRole('button',{name:'Vag ledtråd'}));
-  expect(screen.getByRole('button',{name:'Vag ledtråd'})).toHaveAttribute('aria-pressed','true');
-  fireEvent.click(screen.getByRole('button',{name:'Svåra ord'}));
-  expect(screen.getByRole('button',{name:'Svåra ord'})).toHaveAttribute('aria-pressed','true');
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('har du någon ull?');
- });
- it('keeps the six-error rule and can retry without exposing the missing word',()=>{
-  render(<MemoryRouter initialEntries={['/barnvisor?lang=sv']}><NurseryRhymes/></MemoryRouter>);
-  for(const key of ['Z','X','Q','W','V','P'])fireEvent.keyDown(window,{key});
-  expect(screen.getByText(/För många fel/)).toBeInTheDocument();
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('har du någon ＿＿＿?');
-  fireEvent.click(screen.getByRole('button',{name:'Försök igen'}));
-  expect(screen.getByText('Fel kvar: 6')).toBeInTheDocument();
- });
- it('resets when the song or its language is changed',()=>{
-  render(<MemoryRouter initialEntries={['/barnvisor?lang=sv']}><NurseryRhymes/></MemoryRouter>);
-  for(const key of ['U','L'])fireEvent.keyDown(window,{key});
-  fireEvent.change(screen.getByRole('combobox',{name:'Välj barnvisa'}),{target:{value:'sv-ekorrn'}});
-  expect(screen.getByTestId('nursery-lyrics')).not.toHaveTextContent('har du någon ull?');
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('skulle skala ＿＿＿＿＿＿.');
-  fireEvent.click(screen.getByRole('button',{name:'Sångspråk Svenska'}));
-  fireEvent.click(screen.getByRole('button',{name:'English'}));
-  expect(screen.getByRole('combobox',{name:'Choose a rhyme'})).toHaveValue('en-twinkle');
-  expect(screen.getByTestId('nursery-lyrics')).toHaveTextContent('how I ＿＿＿＿＿＿ what you are!');
+ it('shows the masked lyric line in the existing hint card, even when hints are hidden',()=>{
+  render(<MemoryRouter><HintCard
+   language="sv" lyricLanguage="sv" lyricSongTitle="Bä, bä, vita lamm"
+   lyricPrompt="har du någon ＿＿＿?" hint="Det mjuka materialet från får."
+   category="🎵 Barnvisor" showHint={false}
+  /></MemoryRouter>);
+  expect(screen.getByTestId('nursery-lyric-context')).toHaveTextContent('Bä, bä, vita lamm');
+  expect(screen.getByTestId('nursery-missing-line')).toHaveTextContent('har du någon ＿＿＿?');
+  expect(screen.queryByText('Det mjuka materialet från får.')).not.toBeInTheDocument();
  });
 });
