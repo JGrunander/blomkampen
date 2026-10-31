@@ -158,7 +158,8 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Tydliga",exact:true})).toHaveCount(0);
   await expect(page.getByRole("button",{name:"Vaga",exact:true})).toHaveCount(0);
-  const back=page.getByRole("link",{name:"Till huvudspelet"});
+  const back=page.getByRole("link",{name:"Tillbaka till huvudspelet"});
+  await expect(back.getByText("Tillbaka till huvudspelet",{exact:true})).toBeVisible();
   await expect(back).toBeVisible();
   const box=await back.boundingBox(),lockedBox=await locked.boundingBox();
   expect(box).toBeTruthy();expect(lockedBox).toBeTruthy();
