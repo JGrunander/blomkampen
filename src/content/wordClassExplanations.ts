@@ -1,0 +1,218 @@
+import type { ContentLanguage } from './validation';
+import type { WordClass } from '@/utils/wordClassHelper';
+
+// Short child-facing explanations. Foreign grammar examples are explicitly identified.
+export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, string>> = {
+  "substantiv": {
+    "sv": "Ett substantiv är ett ord för en sak, ett djur, en person, en plats eller en känsla. Till exempel: boll, katt, lärare och glädje.",
+    "en": "A noun names a thing, animal, person, place or feeling. For example: ball, cat, teacher and joy.",
+    "sr": "Именица именује ствар, животињу, особу, место или осећање. На пример: лопта, мачка, учитељ и радост.",
+    "de": "Ein Substantiv nennt ein Ding, ein Tier, eine Person, einen Ort oder ein Gefühl. Zum Beispiel: Ball, Katze, Schule und Freude. Substantive schreibt man groß.",
+    "es": "Un sustantivo nombra una cosa, un animal, una persona, un lugar o un sentimiento. Por ejemplo: pelota, gato, escuela y alegría.",
+    "zh-Hans": "名词是事物、动物、人物、地点或感受的名称。例如：球、猫、老师、学校、快乐。",
+    "ja": "名詞は、もの・動物・人・場所などの名前を表す言葉です。例えば「ボール」「ねこ」「先生」「学校」です。",
+    "ko": "명사는 사물, 동물, 사람, 장소 등의 이름을 나타내는 말이에요. 예를 들면 공, 고양이, 선생님, 학교가 있어요.",
+    "fr": "Un nom désigne une chose, un animal, une personne, un lieu ou un sentiment. Par exemple : ballon, chat, école et joie."
+  },
+  "adjektiv": {
+    "sv": "Ett adjektiv beskriver hur någon eller något är. Till exempel: en röd boll, en stor hund och ett glatt barn.",
+    "en": "An adjective describes someone or something. For example: a red ball, a big dog and a happy child.",
+    "sr": "Придев описује какво је нешто или неко. На пример: црвена лопта, велики пас и срећно дете.",
+    "de": "Ein Adjektiv beschreibt, wie jemand oder etwas ist. Zum Beispiel: Der Ball ist rot, der Hund ist groß und das Kind ist fröhlich.",
+    "es": "Un adjetivo dice cómo es alguien o algo. Por ejemplo: una pelota roja, un perro grande y una niña contenta.",
+    "zh-Hans": "形容词说明人或事物是什么样的。例如：红色的球、大大的房子、开心的孩子。",
+    "ja": "形容詞は、ものの様子や気持ちなどを表す言葉です。例えば「赤い」「大きい」「うれしい」です。",
+    "ko": "형용사는 모습이나 상태, 느낌을 나타내는 말이에요. 예를 들면 빨갛다, 크다, 기쁘다가 있어요.",
+    "fr": "Un adjectif décrit une personne, un animal ou une chose. Par exemple : une balle rouge, un grand chien et un enfant joyeux."
+  },
+  "verb": {
+    "sv": "Ett verb berättar vad någon gör eller vad som händer. Det kan också beskriva ett tillstånd. Till exempel: springa, sova och vara.",
+    "en": "A verb tells us what someone does, what happens or how something is. For example: run, sleep and be.",
+    "sr": "Глагол говори шта неко ради, шта се дешава или у каквом је стању. На пример: трчати, спавати и бити.",
+    "de": "Ein Verb sagt, was jemand tut, was geschieht oder wie etwas ist. Zum Beispiel: laufen, schlafen und sein.",
+    "es": "Un verbo expresa lo que alguien hace, lo que sucede o un estado. Por ejemplo: correr, dormir y estar.",
+    "zh-Hans": "动词表示动作或行为等。例如：跑、吃、睡觉。想一想：小猫在做什么？小猫在睡觉。",
+    "ja": "動詞は、動きや、ものがあることなどを表す言葉です。例えば「走る」「食べる」「いる」です。",
+    "ko": "동사는 움직임이나 행동 등을 나타내는 말이에요. 예를 들면 달리다, 먹다, 자다가 있어요.",
+    "fr": "Un verbe indique une action ou un état. Par exemple : courir, dormir et être. Dans « Le chat dort », le verbe est « dort »."
+  },
+  "adverb": {
+    "sv": "Ett adverb kan berätta hur, när eller var något händer. Till exempel: hon springer snabbt, vi kommer snart och katten är här.",
+    "en": "An adverb can tell us how, when or where something happens. For example: she runs quickly, we arrive soon and the cat is here.",
+    "sr": "Прилог може да каже како, када или где се нешто дешава. На пример: трчи брзо, долази сутра и чека овде.",
+    "de": "Ein Adverb kann sagen, wie, wann oder wo etwas geschieht. Zum Beispiel: gern, morgen und hier. Wir spielen morgen hier.",
+    "es": "Un adverbio puede decir cómo, cuándo o dónde sucede algo. Por ejemplo: canta bien, viene mañana y espera aquí.",
+    "zh-Hans": "副词常放在动词或形容词前面，补充说明。例如：“慢慢走”中的“慢慢”，“很高”中的“很”。",
+    "ja": "副詞は、動きや様子をもっと詳しくする言葉です。例えば「ゆっくり歩く」の「ゆっくり」、「とても大きい」の「とても」です。",
+    "ko": "부사는 움직임이나 상태를 더 자세히 설명해요. '빨리 달려요'의 '빨리', '아주 커요'의 '아주'가 그 예예요.",
+    "fr": "Un adverbe peut préciser comment, quand ou où quelque chose se passe. Par exemple : elle court vite, il vient demain et tu restes ici."
+  },
+  "preposition": {
+    "sv": "En preposition visar hur något hör ihop med något annat, till exempel var något finns. Exempel: på bordet, under stolen och i väskan.",
+    "en": "A preposition shows a relationship, such as where something is. For example: on the table, under the chair and in the bag.",
+    "sr": "Предлог показује однос између речи, на пример где се нешто налази. Примери: на столу, испод столице и у торби.",
+    "de": "Eine Präposition zeigt eine Beziehung, zum Beispiel wo etwas ist. Beispiele: auf dem Tisch, unter dem Stuhl und in der Tasche.",
+    "es": "Una preposición relaciona palabras. Puede indicar un lugar o una dirección. Por ejemplo: en la caja, bajo la mesa y hacia la escuela.",
+    "zh-Hans": "介词常和后面的词一起说明地点、对象等。例如：“在学校学习”中的“在”，“给朋友写信”中的“给”。",
+    "ja": "英語などの前置詞は、名詞の前に置いて関係を表します。例えば in the box の in です。日本語では「箱の中に」のように表します。",
+    "ko": "영어 등의 전치사는 명사 앞에서 위치나 관계를 나타내요. 예를 들어 in the box의 in이에요. 한국어로는 '상자 안에'처럼 표현해요.",
+    "fr": "Une préposition relie des mots. Elle peut indiquer un lieu ou une direction. Par exemple : dans le sac, sous la table et vers l’école."
+  },
+  "interjection": {
+    "sv": "En interjektion är ett utrop eller en hälsning. Den kan visa en känsla. Till exempel: oj, aj, hurra och hej!",
+    "en": "An interjection is a short exclamation or greeting. It can show a feeling. For example: oh, ouch, hooray and hello!",
+    "sr": "Узвик је кратка реч којом изражавамо осећање или се оглашавамо. На пример: јао, ох и ура!",
+    "de": "Eine Interjektion ist ein kurzer Ausruf. Sie kann ein Gefühl zeigen. Zum Beispiel: oh, aua und hurra!",
+    "es": "Una interjección expresa una emoción o una reacción. Por ejemplo: ¡ay!, ¡oh! y ¡uf!",
+    "zh-Hans": "叹词可以表达惊讶、疼痛等感受。例如：哇！哎哟！哦！",
+    "ja": "感動詞は、驚きや返事、あいさつなどを表す言葉です。例えば「わあ」「はい」「こんにちは」です。",
+    "ko": "감탄사는 놀람이나 느낌, 대답 등을 나타내는 말이에요. 예를 들면 와, 아야, 네가 있어요.",
+    "fr": "Une interjection est un petit mot qui exprime une émotion ou une réaction. Par exemple : oh ! aïe ! ouf !"
+  },
+  "particle": {
+    "sv": "En partikel är ett litet ord som kan ändra betydelsen eller visa hur ord hör ihop. I ”tyck om” hör ”om” till verbet. I ”ät upp” hör ”upp” till verbet.",
+    "en": "A particle is a small word that helps build meaning. For example: up in eat up and off in take off. These words work with the verb.",
+    "sr": "Речца је мала реч која додаје значење реченици. На пример: „не” у „Не спавам” и „ли” у „Да ли долазиш?”.",
+    "de": "Eine Partikel ist ein kleines Wort, das eine Aussage verändern oder betonen kann. Zum Beispiel: sehr in „sehr schön“ und nur in „nur ein Ball“.",
+    "es": "Una partícula es una palabra pequeña que ayuda a construir el significado. Su función cambia según la lengua. En inglés, up forma parte de eat up: comerlo todo.",
+    "zh-Hans": "助词帮助词语连接，也能补充意思。例如：“我的书”中的“的”，“吃了饭”中的“了”。",
+    "ja": "助詞は、言葉と言葉の関係などを表します。例えば「ねこがいる」の「が」、「パンを食べる」の「を」です。",
+    "ko": "조사는 다른 말 뒤에 붙어 그 말의 역할이나 뜻을 나타내요. '고양이가'의 '가', '빵을'의 '을', '학교에서'의 '에서'가 그 예예요.",
+    "fr": "Une particule est un petit mot qui aide à construire le sens. Son rôle dépend de la langue. En anglais, up dans eat up indique qu’on mange tout."
+  },
+  "determiner": {
+    "sv": "Ett bestämningsord hjälper oss att förstå vilken sak eller hur många vi menar. Till exempel: denna bok, min boll och några äpplen.",
+    "en": "A determiner helps show which thing or how many we mean. For example: this book, my ball and some apples.",
+    "sr": "Детерминатив помаже да разумемо на шта или на колико нечега мислимо. На пример: ова књига, моја лопта и неколико јабука.",
+    "de": "Ein Determinativ steht bei einem Substantiv und hilft zu zeigen, was gemeint ist. Zum Beispiel: dieses Buch, mein Ball und einige Äpfel.",
+    "es": "Un determinante acompaña a un sustantivo y ayuda a saber de qué hablamos. Por ejemplo: este libro, mi pelota y algunas manzanas.",
+    "zh-Hans": "限定词帮助说明指的是哪一个或多少个。例如：“这本书”中的“这”，“那些苹果”中的“那些”。不同语言的分类可能不同。",
+    "ja": "限定詞は、英語などで、どれを指すかを名詞と一緒に示す言葉です。例えば this book の this です。日本語では「この本」と言います。",
+    "ko": "한정사는 영어 등에서 명사와 함께 쓰여 무엇을 가리키는지 알려 줘요. this book의 this가 그 예예요. 한국어로는 '이 책'이라고 해요.",
+    "fr": "Un déterminant accompagne un nom et aide à savoir de quoi on parle. Par exemple : ce livre, mon ballon et quelques pommes."
+  },
+  "classifier": {
+    "sv": "Vissa språk använder särskilda måttord när man räknar. På kinesiska betyder 三只猫 tre katter. 只 är måttordet som här används för katter.",
+    "en": "Some languages use classifiers when counting things. In Chinese, 三只猫 means three cats. 只 is the classifier used here for cats.",
+    "sr": "Неки језици користе класификаторе при бројању. На кинеском 三只猫 значи три мачке. 只 је класификатор који се овде користи за мачке.",
+    "de": "Manche Sprachen verwenden Zählwörter beim Zählen. Auf Chinesisch bedeutet 三只猫 drei Katzen. 只 ist hier das Zählwort für Katzen.",
+    "es": "Algunas lenguas usan clasificadores al contar. En chino, 三只猫 significa tres gatos. 只 es el clasificador que se usa aquí para los gatos.",
+    "zh-Hans": "量词和数字一起表示人或事物的数量。例如：一只猫、两本书、三杯水。“只”“本”“杯”都是量词。",
+    "ja": "助数詞は、数えるものに合わせて数字につける言葉です。例えば「ねこ三匹」「本二冊」「水一杯」の「匹」「冊」「杯」です。",
+    "ko": "분류사는 수와 함께 쓰여 무엇을 세는지 나타내요. 고양이 세 마리, 책 두 권, 물 한 잔에서 마리, 권, 잔이 그 예예요.",
+    "fr": "Certaines langues utilisent des classificateurs pour compter. En chinois, 三只猫 signifie trois chats. 只 est le classificateur utilisé ici pour les chats."
+  },
+  "tempus": {
+    "sv": "Tempus hjälper oss att visa när något händer. Till exempel: jag leker nu, jag lekte i går och jag ska leka i morgon. Titta på hur verbet används.",
+    "en": "Tense helps show when something happens. For example: I play now, I played yesterday and I will play tomorrow. Look at how the verb changes.",
+    "sr": "Глаголско време показује када се нешто дешава. На пример: сада се играм, јуче сам се играо и сутра ћу се играти.",
+    "de": "Zeitformen helfen zu zeigen, wann etwas geschieht. Zum Beispiel: Ich spiele jetzt. Ich habe gestern gespielt. Ich werde morgen spielen.",
+    "es": "Los tiempos verbales ayudan a indicar cuándo sucede algo. Por ejemplo: hoy juego, ayer jugué y mañana jugaré.",
+    "zh-Hans": "我们可以用时间词说明事情什么时候发生。例如：我昨天玩、我今天玩、我明天玩。汉语的动词不会像英语那样随时态变形。",
+    "ja": "動詞の形や時を表す言葉で、いつのことかを伝えます。例えば「昨日遊んだ」「今日遊ぶ」「明日遊ぶ」です。",
+    "ko": "동사의 형태와 시간 표현으로 언제 일어나는 일인지 알려 줘요. 예를 들면 어제 놀았어요, 지금 놀아요, 내일 놀 거예요.",
+    "fr": "Le temps du verbe aide à dire quand une action se passe. Par exemple : aujourd’hui je joue, hier j’ai joué et demain je jouerai."
+  },
+  "särskrivning": {
+    "sv": "Ett sammansatt ord består av flera ord som satts ihop. På svenska skriver vi till exempel fot + boll som fotboll. Ett mellanrum kan ändra betydelsen!",
+    "en": "In this Swedish exercise, join words that belong together. For example: fot + boll becomes fotboll, meaning football. A misplaced space can change the meaning.",
+    "sr": "У овој шведској вежби спајамо речи које чине једну реч. На пример: fot + boll постаје fotboll, што значи фудбал. Размак може променити значење!",
+    "de": "In dieser schwedischen Übung verbindest du Wörter. Zum Beispiel: fot + boll wird fotboll, also Fußball. Ein falsches Leerzeichen kann die Bedeutung ändern.",
+    "es": "En este ejercicio de sueco unimos palabras. Por ejemplo: fot + boll forma fotboll, que significa fútbol. Un espacio puede cambiar el significado.",
+    "zh-Hans": "这个瑞典语练习要把词正确地连写。例如：fot + boll 组成 fotboll，意思是足球。多加空格可能改变意思。",
+    "ja": "このスウェーデン語の練習では、言葉をつなげて一つの単語にします。例えば fot + boll は fotboll（サッカー）です。空白で意味が変わることがあります。",
+    "ko": "이 스웨덴어 연습에서는 낱말을 붙여 써요. fot + boll은 fotboll(축구)이 돼요. 잘못 띄어 쓰면 뜻이 달라질 수 있어요.",
+    "fr": "Dans cet exercice de suédois, on assemble des mots. Par exemple : fot + boll donne fotboll, qui signifie football. Une espace peut changer le sens."
+  },
+  "open compound": {
+    "sv": "I engelskan kan två ord med ett mellanrum tillsammans bilda ett begrepp. Till exempel: ice cream betyder glass och post office betyder postkontor.",
+    "en": "An open compound has separate words that together name one thing or idea. For example: ice cream, post office and living room.",
+    "sr": "У енглеском две одвојене речи могу заједно означавати један појам. На пример: ice cream значи сладолед, а post office пошта.",
+    "de": "Im Englischen können getrennte Wörter zusammen einen Begriff bilden. Zum Beispiel: ice cream bedeutet Eis, post office bedeutet Postamt.",
+    "es": "En inglés, varias palabras separadas pueden nombrar una sola cosa. Por ejemplo: ice cream significa helado y post office significa oficina de correos.",
+    "zh-Hans": "英语中，有些词组分开写，却一起表示一个事物。例如：ice cream（冰淇淋）、post office（邮局）。",
+    "ja": "英語には、間に空白を入れて書く複合語があります。例えば ice cream（アイスクリーム）、post office（郵便局）です。",
+    "ko": "영어에는 여러 단어를 띄어 써서 하나의 뜻을 나타내는 말이 있어요. ice cream(아이스크림), post office(우체국)가 그 예예요.",
+    "fr": "En anglais, plusieurs mots séparés peuvent désigner une seule chose. Par exemple : ice cream signifie glace et post office signifie bureau de poste."
+  },
+  "hyphenated compound": {
+    "sv": "I engelskan skrivs vissa sammansättningar med bindestreck. Till exempel: mother-in-law betyder svärmor. Bindestrecken binder ihop delarna.",
+    "en": "Some English compounds use hyphens to join their parts. For example: mother-in-law and merry-go-round. The little lines keep the parts together.",
+    "sr": "Неке енглеске сложенице пишу се са цртицама. На пример: mother-in-law и merry-go-round. Цртице повезују делове.",
+    "de": "Manche englischen Zusammensetzungen haben Bindestriche. Zum Beispiel: mother-in-law bedeutet Schwiegermutter. Die Striche verbinden die Teile.",
+    "es": "Algunas palabras compuestas inglesas llevan guiones. Por ejemplo: mother-in-law significa suegra. Los guiones unen sus partes.",
+    "zh-Hans": "英语中，有些复合词用连字符连接。例如：mother-in-law（岳母或婆婆）、merry-go-round（旋转木马）。",
+    "ja": "英語には、ハイフンでつなぐ複合語があります。例えば mother-in-law（義理の母）、merry-go-round（メリーゴーラウンド）です。",
+    "ko": "영어에는 붙임표로 연결하는 합성어가 있어요. mother-in-law(시어머니 또는 장모님), merry-go-round(회전목마)가 그 예예요.",
+    "fr": "Certains mots composés anglais utilisent des traits d’union. Par exemple : mother-in-law signifie belle-mère. Les traits relient les différentes parties."
+  },
+  "closed compound": {
+    "sv": "I engelskan skrivs vissa sammansättningar som ett enda ord. Till exempel: tooth + brush blir toothbrush, som betyder tandborste.",
+    "en": "A closed compound joins words without a space. For example: tooth + brush makes toothbrush, and sun + flower makes sunflower.",
+    "sr": "Неке енглеске сложенице пишу се као једна реч. На пример: tooth + brush даје toothbrush, што значи четкица за зубе.",
+    "de": "Manche englischen Zusammensetzungen schreibt man zusammen. Zum Beispiel: tooth + brush wird toothbrush, also Zahnbürste.",
+    "es": "Algunas palabras compuestas inglesas se escriben sin espacios. Por ejemplo: tooth + brush forma toothbrush, que significa cepillo de dientes.",
+    "zh-Hans": "英语中，有些复合词连在一起写，中间没有空格。例如：tooth + brush 组成 toothbrush（牙刷）。",
+    "ja": "英語には、空白を入れずにつなげる複合語があります。例えば tooth + brush は toothbrush（歯ブラシ）になります。",
+    "ko": "영어에는 단어들을 붙여 쓰는 합성어가 있어요. tooth + brush는 toothbrush(칫솔)가 돼요. 중간에 빈칸을 넣지 않아요.",
+    "fr": "Certains mots composés anglais s’écrivent sans espace. Par exemple : tooth + brush donne toothbrush, qui signifie brosse à dents."
+  }
+};
+
+export const learningGoalLabels: Partial<Record<WordClass, Record<ContentLanguage, string>>> = {
+  "tempus": {
+    "sv": "Tempus",
+    "en": "Tense",
+    "sr": "Глаголско време",
+    "de": "Zeitformen",
+    "es": "Tiempos verbales",
+    "zh-Hans": "时间表达",
+    "ja": "時の表し方",
+    "ko": "시제",
+    "fr": "Temps verbaux"
+  },
+  "särskrivning": {
+    "sv": "Sammansatta ord",
+    "en": "Swedish compounds",
+    "sr": "Шведске сложенице",
+    "de": "Schwedische Zusammensetzungen",
+    "es": "Palabras compuestas suecas",
+    "zh-Hans": "瑞典语复合词",
+    "ja": "スウェーデン語の複合語",
+    "ko": "스웨덴어 합성어",
+    "fr": "Mots composés suédois"
+  },
+  "open compound": {
+    "sv": "Öppen sammansättning",
+    "en": "Open compound",
+    "sr": "Отворена сложеница",
+    "de": "Offene Zusammensetzung",
+    "es": "Compuesto abierto",
+    "zh-Hans": "分写复合词",
+    "ja": "空白のある複合語",
+    "ko": "띄어 쓰는 합성어",
+    "fr": "Composé avec espaces"
+  },
+  "hyphenated compound": {
+    "sv": "Sammansättning med bindestreck",
+    "en": "Hyphenated compound",
+    "sr": "Сложеница са цртицом",
+    "de": "Zusammensetzung mit Bindestrich",
+    "es": "Compuesto con guion",
+    "zh-Hans": "带连字符的复合词",
+    "ja": "ハイフンのある複合語",
+    "ko": "붙임표가 있는 합성어",
+    "fr": "Composé avec traits d’union"
+  },
+  "closed compound": {
+    "sv": "Sluten sammansättning",
+    "en": "Closed compound",
+    "sr": "Затворена сложеница",
+    "de": "Geschlossene Zusammensetzung",
+    "es": "Compuesto cerrado",
+    "zh-Hans": "连写复合词",
+    "ja": "空白のない複合語",
+    "ko": "붙여 쓰는 합성어",
+    "fr": "Composé sans espaces"
+  }
+};
