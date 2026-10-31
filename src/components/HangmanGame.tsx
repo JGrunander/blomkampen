@@ -4,7 +4,7 @@ import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX, GraduationCap } from "lucide-react";
+import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
@@ -79,55 +79,59 @@ interface HangmanGameProps {
   forcedHintLanguage?: HintLanguage;
 }
 
-function TeacherModeEntry({ language }: { language: Language }) {
+function TeacherModeEntry({ language, colors }: { language: Language; colors: string[] }) {
   const [expanded, setExpanded] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState({ left: 0, top: 0, maxWidth: 200 });
   const linkRef = useRef<HTMLAnchorElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const label = gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим");
-
+  const measure = useCallback(() => {
+    const rect = triggerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const left = Math.max(8, Math.min(rect.left + (rect.width - 44) / 2, window.innerWidth - 52));
+    const next = { left, top: rect.top + (rect.height - 44) / 2, maxWidth: window.innerWidth - left - 8 };
+    setPosition(prev => prev.left === next.left && prev.top === next.top && prev.maxWidth === next.maxWidth ? prev : next);
+  }, []);
   useEffect(() => {
     if (!expanded) return;
     linkRef.current?.focus({ preventScroll: true });
     const dismissOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !containerRef.current?.contains(event.target)) {
-        setExpanded(false);
-      }
+      if (event.target instanceof Node && !triggerRef.current?.contains(event.target) && !linkRef.current?.contains(event.target)) setExpanded(false);
     };
-    const dismissWithEscape = (event: KeyboardEvent) => {
+    const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setExpanded(false);
-        requestAnimationFrame(() => triggerRef.current?.focus({ preventScroll: true }));
+        triggerRef.current?.focus({ preventScroll: true });
       }
     };
+    // Follow header scaling and scrolling while the label is open.
+    let frame = 0;
+    const follow = () => { measure(); frame = requestAnimationFrame(follow); };
+    frame = requestAnimationFrame(follow);
     document.addEventListener("pointerdown", dismissOutside, true);
-    document.addEventListener("keydown", dismissWithEscape);
+    document.addEventListener("keydown", escape);
     return () => {
+      cancelAnimationFrame(frame);
       document.removeEventListener("pointerdown", dismissOutside, true);
-      document.removeEventListener("keydown", dismissWithEscape);
+      document.removeEventListener("keydown", escape);
     };
-  }, [expanded]);
-
-  const appearance = "rounded-full border border-border bg-background/95 text-muted-foreground text-xs font-semibold shadow-sm backdrop-blur-sm hover:bg-accent hover:text-accent-foreground";
-  return (
-    <div ref={containerRef} className="teacher-mode-corner fixed z-[9999] pointer-events-auto">
-      {expanded ? (
-        <Button asChild variant="ghost" className={appearance + " min-h-11 h-11 gap-1 px-3"}>
-          <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}>
-            <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
-            <span>{label}</span>
-          </a>
-        </Button>
-      ) : (
-        <Button ref={triggerRef} type="button" variant="ghost"
-          className="h-11 w-11 min-h-11 p-0 rounded-full border-0 bg-transparent shadow-none hover:bg-transparent"
-          aria-label={label} aria-expanded={false}
-          onClick={() => setExpanded(true)}>
-          <span className={appearance + " flex h-[22px] w-[22px] items-center justify-center"} aria-hidden="true">{Array.from(label)[0]}</span>
-        </Button>
-      )}
-    </div>
-  );
+  }, [expanded, measure]);
+  return <>
+    <Button ref={triggerRef} type="button" variant="ghost" size="icon"
+      className="title-size-trigger title-size-trigger-right relative z-50 pointer-events-auto"
+      aria-label={label} aria-expanded={expanded}
+      onClick={() => { measure(); setExpanded(value => !value); }}>
+      <TitleFlower colors={colors} />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-2xl font-black text-white"
+        style={{ textShadow: "0 1px 2px rgba(74,45,80,0.9), 0 0 4px rgba(255,255,255,0.95)" }}>{Array.from(label)[0]}</span>
+    </Button>
+    {expanded && createPortal(
+      <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}
+        className="fixed z-[9999] flex min-h-11 items-center rounded-full border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground shadow-md"
+        style={{ left: position.left, top: position.top, maxWidth: position.maxWidth, overflowWrap: "anywhere" }}>
+        {label}
+      </a>, document.body)}
+  </>;
 }
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
@@ -434,7 +438,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setSizeButtonVisible(false);
     startBlinkToggle();
   }, []);
-  const { panelRef: sizePanelRef, leftTriggerRef, rightTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
+  const { panelRef: sizePanelRef, leftTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
 
   const toggleSizeSettings = () => {
     if (sizeMenuOpen) {
@@ -923,35 +927,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </span>
 
 
-            <Button
-              ref={rightTriggerRef}
-              variant="ghost"
-              size="icon"
-              className="title-size-trigger title-size-trigger-right relative z-50 pointer-events-auto"
-              aria-label={sizeSettingsLabel}
-              aria-expanded={sizeMenuOpen}
-              onClick={toggleSizeSettings}
-            >
-              <TitleFlower colors={getFlowerColors(flowerType, 6)} />
-              {!sizeMenuOpen && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    fontSize: '24px',
-                    fontWeight: 900,
-                    color: 'white',
-                    textShadow: '0 1px 2px rgba(74,45,80,0.9), 0 0 4px rgba(255,255,255,0.95), 0 0 8px rgba(255,196,79,0.85)',
-                    pointerEvents: 'none',
-                    lineHeight: 1,
-                  }}
-                >
-                  +
-                </span>
-              )}
-            </Button>
+            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
           </h1>
         </motion.div>
 
@@ -1528,11 +1504,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           </div>
         </div>
 
-        {/* Teacher entry stays outside game scaling and expands only on activation. */}
-        {!hasCustomWords && createPortal(
-          <TeacherModeEntry language={language} />,
-          document.body
-        )}
 
         {/* Game Status Modal */}
         <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} speechLanguage={inputLanguage} />
