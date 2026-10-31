@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { teacherText } from "../src/content/teacherLocale";
+import { encodeWordlist, type Wordlist } from "../src/utils/teacherWordlists";
 import type { ContentLanguage } from "../src/content/validation";
 
 const samples: Record<ContentLanguage, string> = {
@@ -133,4 +134,46 @@ test("mobile teacher editor fits and invalid pupil links stay out of the normal 
   await expect(
     page.getByRole("button", { name: "A", exact: true }),
   ).toHaveCount(0);
+});
+
+test("teacher game locks word/clue difficulty and moves the return icon above keyboard", async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  // A mixed-level list must include BOTH selected words without pupil-side filtering.
+  const list:Wordlist={
+    id:"teacher-lock",name:"Veckans ord",lang:"sv",hintLang:"sv",
+    maxWrongGuesses:4,hintDifficulty:"hard",createdAt:1,
+    words:[
+      {word:"KATT",hint:"Ett husdjur med päls.",vagueHint:"Djur som ofta spinner.",difficulty:"easy"},
+      {word:"HUND",hint:"Ett husdjur som skäller.",vagueHint:"Djur som gärna går i koppel.",difficulty:"hard"},
+    ],
+  };
+  await page.addInitScript(()=>{Math.random=()=>0;});
+  await page.goto("/spela?lang=sv#lista="+encodeWordlist(list));
+  const locked=page.getByTestId("teacher-locked-difficulty");
+  await expect(locked).toBeVisible();
+  await expect(locked).toContainText("Låst av läraren");
+  await expect(locked).toContainText("Vaga");
+  await expect(locked).toContainText("4 felgissningar tillåtna");
+  await expect(page.getByText("Djur som ofta spinner.",{exact:true})).toBeVisible();
+  await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Tydliga",exact:true})).toHaveCount(0);
+  await expect(page.getByRole("button",{name:"Vaga",exact:true})).toHaveCount(0);
+  const back=page.getByRole("link",{name:"Till huvudspelet"});
+  await expect(back).toBeVisible();
+  const box=await back.boundingBox(),lockedBox=await locked.boundingBox();
+  expect(box).toBeTruthy();expect(lockedBox).toBeTruthy();
+  expect(box!.x+box!.width).toBeLessThanOrEqual(lockedBox!.x);
+  const keyA=page.getByRole("button",{name:"A",exact:true});
+  await expect(keyA).toBeVisible();
+  const keyBox=await keyA.boundingBox();
+  expect(keyBox).toBeTruthy();
+  expect(box!.y+box!.height).toBeLessThan(keyBox!.y);
+  // Teacher-assigned hard words remain reachable through New word.
+  await page.getByRole("button",{name:/Nytt ord/}).click();
+  await expect(locked).toContainText("Svåra ord");
+  await expect(page.getByText("Djur som gärna går i koppel.",{exact:true})).toBeVisible();
+  await expect(locked).toContainText("Vaga");
+  await back.click();
+  await expect(page).toHaveURL(/\\/\\?lang=sv$/);
+  await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
 });
