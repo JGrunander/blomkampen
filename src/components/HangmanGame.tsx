@@ -1087,7 +1087,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           </div>
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div style={{ zoom: 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-1.5 sm:gap-3`} initial={{
+        <motion.div style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-1.5 sm:gap-3`} initial={{
           opacity: 0
         }} animate={{
           opacity: 1
@@ -1109,15 +1109,22 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           )}
 
           {hasCustomWords && (
-            <Button asChild variant="outline" size="icon"
-              className="h-11 w-11 shrink-0 rounded-full border-2 bg-background/95 shadow-sm"
-              title={teacherBackLabel ?? gameText(language, "Till huvudspelet", "Back to main game", "Назад на главну игру")}>
-              <Link to={`/?lang=${language}`} aria-label={teacherBackLabel ?? gameText(language, "Till huvudspelet", "Back to main game", "Назад на главну игру")}>
-                <ArrowLeft className="h-6 w-6" strokeWidth={2.75} aria-hidden="true" />
+            <Button asChild variant="outline" size="sm"
+              className="min-h-[4.5rem] w-[4.75rem] shrink-0 rounded-2xl border-2 bg-background/95 px-1 py-1 shadow-sm sm:min-h-12 sm:w-auto sm:max-w-48 sm:px-3"
+              title={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}>
+              <Link
+                to={`/?lang=${language}`}
+                className="flex flex-col items-center justify-center gap-0.5 text-center sm:flex-row sm:gap-1.5"
+                aria-label={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
+              >
+                <ArrowLeft className="h-5 w-5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
+                <span className="max-w-full whitespace-normal break-words text-[10px] font-semibold leading-tight sm:text-xs">
+                  {teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
+                </span>
               </Link>
             </Button>
           )}
-          <div className="flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2">
+          <div className={`flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2 ${hasCustomWords ? "flex-1" : ""}`}>
           <DifficultySettings
             locked={hasCustomWords}
             hasEasyWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "easy", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
