@@ -10,7 +10,7 @@ const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','k
 const rows = {
  title: ['Vad vill du träna?','What would you like to practise?','Шта желиш да вежбаш?','Was möchtest du üben?','¿Qué quieres practicar?','你想练习什么？','何を練習する？','무엇을 연습할까요?','Que veux-tu travailler ?'],
  subtitle: ['Välj en ordklass, övning eller ett tema','Choose a word class, exercise or theme','Изабери врсту речи, вежбу или тему','Wähle eine Wortart, Übung oder ein Thema','Elige una clase de palabras, ejercicio o tema','选择词类、练习或主题','品詞・練習・テーマを選ぼう','품사, 연습 또는 주제를 골라요','Choisis une classe de mots, un exercice ou un thème'],
- allNotice: ["Babblarna, Skolan och Barnvisor ingår inte i Alla ord. Välj dem separat.","Babblarna, School and Nursery rhymes are not included in All words. Select them separately.","Бабларна, Школа и Дечје песме нису део Свих речи. Изабери их засебно.","Babblarna, Schule und Kinderlieder sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Babblarna, Escuela y Canciones infantiles no se incluyen en Todas las palabras. Elígelas por separado.","全部词语不包含 Babblarna、学校和儿歌，请单独选择。","すべての言葉には Babblarna、学校、子どもの歌は含まれません。別に選んでください。","모든 단어에는 Babblarna, 학교, 동요가 포함되지 않아요. 따로 선택해 주세요.","Babblarna, École et Comptines ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
+ allNotice: ["Babblarna, Teckenspråk och Barnvisor ingår inte i Alla ord. Välj dem separat.","Babblarna, Sign language and Nursery rhymes are not included in All words. Select them separately.","Бабларна, Знаковни језик и Дечје песме нису део Свих речи. Изабери их засебно.","Babblarna, Gebärdensprache und Kinderlieder sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Babblarna, Lengua de signos y Canciones infantiles no se incluyen en Todas las palabras. Elígelas por separado.","全部词语不包含 Babblarna、手语和儿歌，请单独选择。","すべての言葉には Babblarna、手話、子どもの歌は含まれません。別に選んでください。","모든 단어에는 Babblarna, 수어, 동요가 포함되지 않아요. 따로 선택해 주세요.","Babblarna, Langue des signes et Comptines ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
  all: ['Alla ord','All words','Све речи','Alle Wörter','Todas las palabras','全部词语','すべての言葉','모든 단어','Tous les mots'],
  classes: ['Ordklasser','Word classes','Врсте речи','Wortarten','Clases de palabras','词类','品詞','품사','Classes grammaticales'],
  grammar: ['Grammatik & stavning','Grammar & spelling','Граматика и правопис','Grammatik & Rechtschreibung','Gramática y ortografía','语法与书写','文法・表記','문법과 맞춤법','Grammaire et orthographe'],
@@ -18,7 +18,7 @@ const rows = {
  stories: ['Populärkultur','Popular culture','Популарна култура','Popkultur','Cultura popular','流行文化','ポップカルチャー','대중문화','Culture populaire'],
  world: ['Länder & världen','Countries & the world','Земље и свет','Länder & Welt','Países y el mundo','国家与世界','国と世界','나라와 세계','Pays et monde'],
  early: ['För de minsta','For the youngest','За најмлађе','Für die Kleinsten','Para los más pequeños','幼儿专区','小さな子ども向け','어린아이들을 위해','Pour les tout-petits'],
- signs: ['Skolan','School','Школа','Schule','Escuela','学校','学校','학교','École'],
+ signs: ['Teckenspråk','Sign language','Знаковни језик','Gebärdensprache','Lengua de signos','手语','手話','수어','Langue des signes'],
  film: ['Film','Films','Филмови','Filme','Películas','电影','映画','영화','Films'],
  tv: ['TV-serier','TV series','ТВ серије','TV-Serien','Series de televisión','电视剧','テレビシリーズ','TV 시리즈','Séries TV'],
  music: ['Musik','Music','Музика','Musik','Música','音乐','音楽','음악','Musique'],
