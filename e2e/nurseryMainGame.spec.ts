@@ -12,7 +12,7 @@ test('nursery words use the ordinary flower game and show a masked lyric sentenc
  await expect(page.getByTestId('character-picture-question')).toHaveCount(0);
  await page.screenshot({path:'test-results/nursery-main-mobile.png',fullPage:true});
 });
-test('Music offers only one ordinary Barnvisor category and keeps birthday songs separate',async({page})=>{
+test('Music offers only one ordinary Barnvisor category without the removed birthday category',async({page})=>{
  await page.goto('/?lang=sv');
  await page.locator('.category-picker-trigger').click();
  await page.getByRole('radio',{name:/Välj kategorier själv/}).click();
@@ -21,7 +21,7 @@ test('Music offers only one ordinary Barnvisor category and keeps birthday songs
  await music.locator('summary').click();
  await expect(music.getByRole('button',{name:/Barnvisor/})).toHaveCount(1);
  await expect(music.locator('a[href*="/barnvisor"]')).toHaveCount(0);
- await expect(music.locator('a[href*="/fodelsedag"]')).toHaveCount(1);
+ await expect(music.locator('a[href*="/fodelsedag"]')).toHaveCount(0);
  await music.getByRole('button',{name:/Barnvisor/}).click();
  await page.locator('.category-picker-apply').click();
  await expect(page.getByTestId('nursery-lyric-context')).toBeVisible();
