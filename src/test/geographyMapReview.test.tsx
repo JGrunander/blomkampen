@@ -76,6 +76,18 @@ describe('geography map integrity',()=>{
   expect(screen.getByRole('img',{name:'Stadens läge markerat med en röd kartnål'}).querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
   cleanup();
  });
+ it('uses a red pin for an explicit city (not just national capitals)',()=>{
+  const map=getMapDefinition('ZA')!;
+  const projected=mapProjection(map.bounds)([18.433042,-33.918065]);
+  render(<CountryMap code="ZA" geoEntityId="city:ZA:capetown" expanded/>);
+  const marker=screen.getByTestId('capital-marker');
+  expect(Number(marker.getAttribute('data-anchor-x'))).toBeCloseTo(projected[0]);
+  expect(Number(marker.getAttribute('data-anchor-y'))).toBeCloseTo(projected[1]);
+  expect(marker.querySelector('path')?.getAttribute('fill')).toBe('#E5252A');
+  expect(screen.getByTestId('world-city-marker')).toBeTruthy();
+  const mapSvg=screen.getByRole('img',{name:'Stadens läge markerat med en röd kartnål'});
+  expect(mapSvg.querySelectorAll('path[fill="#f6d533"]').length).toBe(0);
+ });
  it('keeps a same-named country in country mode',()=>{
   render(<CountryMap code="LU" word="LUXEMBURG" geoEntityId="country:LU" expanded/>);
   expect(screen.queryByTestId('capital-marker')).toBeNull();
