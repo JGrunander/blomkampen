@@ -37,4 +37,10 @@ describe('geography words keep their identity in every language',()=>{
   expect(getGeoPoint('city:ZA:capetown')?.coordinates).not.toEqual(getGeoPoint('capital:ZA')?.coordinates);
   expect(getGeoPoint('city:ZA:bloemfontein')?.coordinates).not.toEqual(getGeoPoint('capital:ZA')?.coordinates);
  });
+ it('places the official Beninese capital at Porto-Novo, not Cotonou',()=>{
+  const point=getGeoPoint('capital:BJ')!;
+  expect(point.name).toBe('Porto-Novo');
+  expect(point.coordinates[0]).toBeCloseTo(2.62,1);
+  expect(point.coordinates[1]).toBeCloseTo(6.48,1);
+ });
 });

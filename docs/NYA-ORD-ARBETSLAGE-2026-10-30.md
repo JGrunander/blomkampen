@@ -1,9 +1,11 @@
 # Blomkampen – aktuellt arbetsläge
 
-**Prioritering 2026-10-31:** Ord, ledtrådar och tillhörande geografiskt bildstöd i befintlig speldel. Memory och andra nya spelsätt förblir pausade tills användaren aktiverar dem. Lärarlägets hela avtalade funktionalitet får starta först när ordarbetet är klart.
+**Aktivt:** ord, ledtrådar och deras geografiska bildstöd i befintlig speldel. Memory och nya spelsätt är pausade. Lärarläget får starta först när hela ordarbetet är klart.
 
 Startpunkt: docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json.
 
-Katalog: 7876 poster, 7553 med published-status och 323 utkast. Global bas: 67 av 195 landsmål har nio språk; 128 återstår. Inga nya ord i kartkopplingsrundan.
+Block 12: 108 nya poster på nio språk för Benin/Porto-Novo, Togo/Lomé, Gambia/Banjul, Guinea/Conakry, Liberia/Monrovia och Sierra Leone/Freetown. Benins punkt rättad från Cotonou till den officiella huvudstaden Porto-Novo.
 
-Senast klart: 1206 kanoniska geografiposter kopplade till flaggor och verklig geometri, inklusive 603 stadsfrågor. Länder markeras gula, städer med blå punkt och vit kant, utan att svaret skrivs på kartan. Alla stadspunkter ligger i sina vyer. Kontrollbilder för Belgrad, Belgien och Kapstaden är granskade; innehållsbygget och fem innehållskontroller passerar. Fullständig Vitest/Vite och kontroll i publicerad webbläsare är inte körda. Endast GitHub main; ingen Lovable-publicering.
+Totalt 7984 poster, 7661 med published-status och 323 utkast. 73 av 195 geografiska mål har nio språk, 122 återstår. 1314 kanoniska geografiposter har flagg-/kartkoppling; 657 stadsfrågor har punkt inom kartvyn. Innehållsbygget, fem innehållskontroller och 972 nya språkval passerar. Fullständig Vitest/Vite och publicerad webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
+Nästa ordblock måste utöka shard-importen innan katalogen passerar 8000 poster; 16 platser återstår i nuvarande åtta shards.
