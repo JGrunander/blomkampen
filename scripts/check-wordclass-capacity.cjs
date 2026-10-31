@@ -14,6 +14,8 @@ function load(file){
 const {publishedCatalog:bank,publishedWords}=load(path.join(root,'src/content/runtime.ts'));
 const {wordMatchesFilter}=load(path.join(root,'src/utils/wordSelection.ts'));
 const {exerciseHint}=load(path.join(root,'src/content/exercises.ts'));
+const {buildCategoryMenu}=load(path.join(root,'src/content/categoryMenu.ts'));
+const {grammarProfiles}=load(path.join(root,'src/content/grammarProfiles.ts'));
 const languages=Object.keys(bank.languageVariants),open=['substantiv','adjektiv','verb','adverb'];
 const closed={sv:['preposition'],en:['preposition','determiner'],sr:['preposition'],de:['preposition','determiner'],es:['preposition','determiner'],'zh-Hans':['classifier'],ja:['particle'],ko:['particle'],fr:['preposition','determiner']};
 function capacity(words,language,wordClass){
@@ -25,6 +27,14 @@ function capacity(words,language,wordClass){
  return row;
 }
 const counts={};for(const l of languages){const words=publishedWords(l);counts[l]=Object.fromEntries([...open,...closed[l]].map(c=>[c,capacity(words,l,c)]));}
+for(const l of languages){
+ const menu=buildCategoryMenu(l).classes;
+ for(const option of menu){assert.ok(grammarProfiles[l].classes.includes(option.filter.wordClass));assert.ok(publishedWords(l).some(w=>wordMatchesFilter(w,option.filter)));}
+ for(const c of [...open,...closed[l]])assert.ok(menu.some(o=>o.filter.wordClass===c),l+' missing '+c);
+}
+for(const l of ['ja','ko'])assert.ok(!buildCategoryMenu(l).classes.some(o=>o.filter.wordClass==='preposition'));
+assert.ok(!buildCategoryMenu('sr').classes.some(o=>o.filter.wordClass==='determiner'));
+assert.equal(buildCategoryMenu('ja').classes.find(o=>o.filter.wordClass==='adjektiv').label,'イ形容詞・ナ形容詞');
 // Prove the guard fails for a genuinely thin class.
 assert.throws(()=>capacity(publishedWords('sv').filter(w=>w.partOfSpeech!=='adverb'),'sv','adverb'));
 const added=bank.entries.filter(e=>e.entryId.startsWith('wordclass.20261101.'));

@@ -3,6 +3,7 @@ import { isLegacyLanguage } from './gameLocale';
 import { publishedCatalog, publishedWords } from './runtime';
 import { getWordClassLabel, type WordClass, type WordFilter } from '@/utils/wordClassHelper';
 import { wordMatchesFilter } from '@/utils/wordSelection';
+import {grammarProfiles} from './grammarProfiles';
 
 export type MenuGroup = 'classes' | 'grammar' | 'themes' | 'stories' | 'music' | 'world' | 'early' | 'signs';
 export type MenuOption = { id: string; label: string; example?: string; section?: 'film' | 'tv' | 'music'; filter: Exclude<WordFilter, {type:'multi'}> };
@@ -50,10 +51,10 @@ export function buildCategoryMenu(language: ContentLanguage) {
  const words=publishedWords(language);
  const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
- const classes:WordClass[]=['substantiv','verb','adjektiv','adverb','preposition','interjection','particle','determiner','classifier'];
+ const classes=grammarProfiles[language].classes;
  for(const wordClass of classes){
   const filter:WordFilter={type:'wordclass',wordClass};
-  if(words.some(w=>wordMatchesFilter(w,filter))) groups.classes.push({id:'class:'+wordClass,label:getWordClassLabel(wordClass,language),example:examples(filter),filter});
+  if(words.some(w=>wordMatchesFilter(w,filter))) groups.classes.push({id:'class:'+wordClass,label:wordClass==='adjektiv'?(grammarProfiles[language].adjectiveLabel??getWordClassLabel(wordClass,language)):getWordClassLabel(wordClass,language),example:examples(filter),filter});
  }
  if(language==='sv'){
   const filter:WordFilter={type:'category',categoryKey:'swedish-sj-sound'};
@@ -76,5 +77,6 @@ export function buildCategoryMenu(language: ContentLanguage) {
  return groups;
 }
 export const sameMenuFilter = (a: WordFilter,b:WordFilter) => a.type===b.type && (a.type==='all'||a.type==='wordclass'&&b.type==='wordclass'&&a.wordClass===b.wordClass||a.type==='category'&&b.type==='category'&&a.categoryKey===b.categoryKey);
+
 
 

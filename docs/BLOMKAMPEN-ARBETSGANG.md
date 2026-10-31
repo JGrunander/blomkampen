@@ -317,3 +317,12 @@ Den tidigare separata Barnvisor-sidan och det dubbla valet i Musik är **ersatta
 Användaren har godkänt att blå prickar och ringar för **samtliga stad-/huvudstadsövningar** ersätts med en tydligare röd kartnål i Google Maps-liknande stil. Kod: `src/components/CityMapPin.tsx` samt gemensam renderer i `src/components/CountryMap.tsx`, så att ändringen täcker regional karta, minikarta och expanderad världskarta. Nålen har en vit mitt och röd kropp `#E5252A`; spetsen sammanfaller med redan lagrad stadspunkt i projektets koordinatsystem. **Kartans landgränser och övriga geometriska linjer ligger kvar** (de representerar inte markerade stadsgränser). Alla landsfrågor behåller gul landyta och tidigare orienteringsring för landläge. Stadsfrågor visar inte stadens namn på kartan. De befintliga posterna och koordinaterna har inte ändrats.
 
 Regressionskontroll: `src/test/geographyMapReview.test.tsx` kontrollerar nya ankare, röd färg och markering i båda kartvyerna, även för explicita `city:`-poster. Statisk GitHub-kontroll utförd; fullständig Vitest-/Playwright-/mobil-QA återstår. Ändringen sparad i GitHub main utan separat publicering i Lovable.
+
+## Språkvis grammatik 2026-11-01
+
+Språkprofiler styr nu ordklassmenyn och kräver spelbart innehåll. Japanska adjektiv omfattar uttryckligen i- och na-adjektiv. Koreanska/japanska får inte svenska prepositionskategorier; serbiska får inte en artikelkategori. Profilernas svarskonventioner beskriver språkens krav men utgör inte automatisk språkgranskning av varje mening. Kapacitetstestet testar verkliga menyer och filter i nio språk samt 35 928 ledtrådsuppslag. 100-målet gäller unika svar i stora klasser och olika kontexter i små.
+
+Kvar: full redaktionell kontroll av samtliga 3 992 nya poster, inklusive accepterade alternativa svar, ordklass i respektive kontext och nivå. Det senaste blockets stödledtrådar översätter generella instruktioner men behåller själva kontexten på ordspråket; fullständigt översatta betydelseledtrådar är inte färdiga. Full Vite/Vitest och visuell QA är inte utförda. Inga nya ord publiceras i detta profilblock. Ingen Lovable-publicering.
+
+Referens för japanska adjektiv: https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf (Japan Foundation).
+

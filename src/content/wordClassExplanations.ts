@@ -21,7 +21,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "de": "Ein Adjektiv beschreibt, wie jemand oder etwas ist. Zum Beispiel: Der Ball ist rot, der Hund ist groß und das Kind ist fröhlich.",
     "es": "Un adjetivo dice cómo es alguien o algo. Por ejemplo: una pelota roja, un perro grande y una niña contenta.",
     "zh-Hans": "形容词说明人或事物是什么样的。例如：红色的球、大大的房子、开心的孩子。",
-    "ja": "形容詞は、ものの様子や気持ちなどを表す言葉です。例えば「赤い」「大きい」「うれしい」です。",
+    "ja": "ものの様子や気持ちを表します。イ形容詞は「大きい犬」の「大きい」、ナ形容詞は「静かな部屋」の「静か」です。名詞につなぐ形に気をつけましょう。",
     "ko": "형용사는 모습이나 상태, 느낌을 나타내는 말이에요. 예를 들면 빨갛다, 크다, 기쁘다가 있어요.",
     "fr": "Un adjectif décrit une personne, un animal ou une chose. Par exemple : une balle rouge, un grand chien et un enfant joyeux."
   },
@@ -216,3 +216,4 @@ export const learningGoalLabels: Partial<Record<WordClass, Record<ContentLanguag
     "fr": "Composé sans espaces"
   }
 };
+
