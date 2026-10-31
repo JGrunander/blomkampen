@@ -27,7 +27,7 @@ describe('Pop culture character category block 01',()=>{
     expect(item!.filter).toEqual({type:'category',categoryKey:'id:'+c.id});
     expect(item!.label.trim().length).toBeGreaterThan(4);
     const matches=publishedWords(option.code).filter(w=>wordMatchesFilter(w,item!.filter));
-    expect(matches.length,`${option.code}: ${c.key} should be playable`).toBe(3);
+    expect(matches.length,`${option.code}: ${c.key} should be playable`).toBe(9);
    }
   }
  });
