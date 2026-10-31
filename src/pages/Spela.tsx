@@ -3,8 +3,6 @@ import { Link, useLocation } from "react-router-dom";
 import HangmanGame from "@/components/HangmanGame";
 import {
   decodeSharedWordlist,
-  lastSharedWordlist,
-  rememberSharedWordlist,
   toWordData,
   type Wordlist,
 } from "@/utils/teacherWordlists";
@@ -26,10 +24,9 @@ export default function Spela() {
     const query = new URLSearchParams(location.search),
       hash = new URLSearchParams(location.hash.slice(1));
     const payload = hash.get("lista") ?? query.get("lista");
-    (payload !== null ? decodeSharedWordlist(payload) : Promise.resolve(lastSharedWordlist())).then(
+    (payload !== null ? decodeSharedWordlist(payload) : Promise.resolve(null)).then(
       (l) => {
         if (active) {
-          if (l) rememberSharedWordlist(l);
           setList(l);
           setLoading(false);
         }

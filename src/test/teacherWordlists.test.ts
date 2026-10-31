@@ -3,8 +3,6 @@ import { Blob as NodeBlob } from "node:buffer";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   appendUnique,
-  lastSharedWordlist,
-  rememberSharedWordlist,
   decodeWordlist,
   decodeSharedWordlist,
   encodeWordlist,
@@ -172,21 +170,3 @@ describe("anonymous teacher vocabulary", () => {
   });
 });
 
-
-it("remembers the last playable list and its settings without an account", () => {
-  const list: Wordlist = { id: "x", name: "Week 44", lang: "en", words: [{ word: "CAT", hint: "A pet" }], createdAt: 1, maxWrongGuesses: 12 };
-  expect(lastSharedWordlist()).toBeNull();
-  rememberSharedWordlist(list);
-  expect(lastSharedWordlist()).toMatchObject({ name: "Week 44", maxWrongGuesses: 12 });
-  saveWordlist(list);
-  expect(loadWordlists()[0].maxWrongGuesses).toBe(12);
-  for (const m of [0, 13, 1.5, "3", null]) {
-    const payload = Buffer.from(JSON.stringify({v:2,n:"Bad",l:"en",m,w:[["CAT","A pet"]]})).toString("base64url");
-    expect(decodeWordlist(payload)).toBeNull();
-  }
-  expect(() => rememberSharedWordlist({ ...list, maxWrongGuesses: 0 })).not.toThrow();
-  expect(lastSharedWordlist()?.maxWrongGuesses).toBe(12);
-  vi.stubGlobal("localStorage", { getItem: () => { throw Error("blocked"); }, setItem: () => { throw Error("blocked"); } });
-  expect(lastSharedWordlist()).toBeNull();
-  expect(() => rememberSharedWordlist(list)).not.toThrow();
-});

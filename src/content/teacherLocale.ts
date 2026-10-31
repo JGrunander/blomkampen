@@ -12,7 +12,6 @@ const languages: ContentLanguage[] = [
 ];
 const copy = {
   wrongGuesses: ["Tillåtna felsvar per ord (1–12)", "Wrong guesses per word (1–12)", "Дозвољене грешке по речи (1–12)", "Erlaubte Fehler pro Wort (1–12)", "Errores permitidos por palabra (1–12)", "每个词允许猜错的次数（1–12）", "単語ごとの間違いの上限（1～12）", "낱말마다 허용되는 오답 수 (1–12)", "Erreurs autorisées par mot (1–12)"],
-  resumeList: ["Öppna senaste ordlistan", "Open last word list", "Отвори последњи списак речи", "Letzte Wortliste öffnen", "Abrir la última lista", "打开上次的词表", "前回の単語リストを開く", "최근 낱말 목록 열기", "Ouvrir la dernière liste"],
   title: [
     "Lärarläge",
     "Teacher mode",

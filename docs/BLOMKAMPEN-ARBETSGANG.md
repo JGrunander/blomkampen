@@ -260,6 +260,6 @@ Verifiering av menyflytten: två befintliga interaktionstester passerar. Den bre
 
 Användarens test aktiverar dessa avgränsade rättningar nu: val av 1–12 tillåtna felsvar per ord sparas med ordlistan och följer QR-delning, med sex som standard för äldre länkar. Elevens befintliga svårighetskontroller är fortsatt tillgängliga; detta är lärarens startinställning, inte ett låst provläge. Namnrutan nere till höger (exempelvis Vecka 44) är borttagen.
 
-Senaste giltiga delade lista sparas lokalt och kan öppnas via lärarlägesknappen → Öppna senaste ordlistan eller /spela utan ny QR-skanning. En uttrycklig ogiltig länk öppnar inte automatiskt en annan lista. Ingen elevinloggning eller resultatsparning införs; pågående omgång återställs. Lagring gäller samma webbläsare och försvinner om dess data rensas. Blockerad lagring hindrar inte spel från QR-länk. Fullständigt lärarkonto och övrigt planerat lärararbete är fortfarande inte genomfört.
+Senaste användarbeslut: eleven lämnar ordlistan helt via Till huvudspelet. Ingen delad lista eller återöppningslänk sparas lokalt och ingen knapp för senaste lista finns. Eleven kan använda samma ursprungliga länk eller QR-kod igen för ny träning. Ingen elevinloggning eller resultatsparning införs. Lärarens egna sparade ordlistor och antal tillåtna felsvar bevaras.
 
-Verifiering: ordliste-/QR-tester, återöppningens komponenttester och TypeScript. Ingen publicering i Lovable; visuell kontroll på publicerad sida återstår.
+Verifiering: ordliste-/QR-tester och komponenttest av återgång till huvudspelet, avsaknad av lokal lagring och återanvändning av ursprunglig länk. Ingen publicering i Lovable; visuell kontroll på publicerad sida återstår.

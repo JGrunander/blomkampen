@@ -322,13 +322,3 @@ export function importWordlistBackup(value: unknown): Wordlist[] {
     .map((l) => ({ ...l, id: createId() }));
 }
 
-
-const LAST_LIST_KEY = "blomkampen.pupil.lastList";
-export function lastSharedWordlist(): Wordlist | null {
-  try { return decodeWordlist(localStorage.getItem(LAST_LIST_KEY) || ""); }
-  catch { return null; }
-}
-export function rememberSharedWordlist(list: Wordlist): void {
-  try { localStorage.setItem(LAST_LIST_KEY, encodeWordlist(list)); }
-  catch { /* Storage restrictions must never prevent playing a shared link. */ }
-}

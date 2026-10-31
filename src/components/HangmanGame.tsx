@@ -1,5 +1,3 @@
-import { lastSharedWordlist } from "@/utils/teacherWordlists";
-import { teacherText } from "@/content/teacherLocale";
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
@@ -113,17 +111,12 @@ function TeacherModeEntry({ language }: { language: Language }) {
   return (
     <div ref={containerRef} className="teacher-mode-corner fixed z-[9999] pointer-events-auto">
       {expanded ? (
-        <div className="flex flex-col gap-2 items-start">
-        {lastSharedWordlist() && <Button asChild variant="outline" className={appearance + " min-h-11 h-auto whitespace-normal px-3 py-2 max-w-[80vw]"}>
-          <a href={`/spela?lang=${language}`}>{teacherText(language, "resumeList")}</a>
-        </Button>}
         <Button asChild variant="ghost" className={appearance + " min-h-11 h-11 gap-1 px-3"}>
           <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}>
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             <span>{label}</span>
           </a>
         </Button>
-        </div>
       ) : (
         <Button ref={triggerRef} type="button" variant="ghost"
           className="h-11 w-11 min-h-11 p-0 rounded-full border-0 bg-transparent shadow-none hover:bg-transparent"
