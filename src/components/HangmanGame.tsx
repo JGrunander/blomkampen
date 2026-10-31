@@ -1,3 +1,5 @@
+import { lastSharedWordlist } from "@/utils/teacherWordlists";
+import { teacherText } from "@/content/teacherLocale";
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
@@ -73,7 +75,7 @@ const getValidLetters = alphabetFor;
 interface HangmanGameProps {
   /** Teacher-created word list (from a QR code) – overrides the built-in lists */
   customWords?: WordData[];
-  customListName?: string;
+  initialMaxWrongGuesses?: number;
   forcedLanguage?: Language;
   forcedHintLanguage?: HintLanguage;
 }
@@ -111,12 +113,17 @@ function TeacherModeEntry({ language }: { language: Language }) {
   return (
     <div ref={containerRef} className="teacher-mode-corner fixed z-[9999] pointer-events-auto">
       {expanded ? (
+        <div className="flex flex-col gap-2 items-start">
+        {lastSharedWordlist() && <Button asChild variant="outline" className={appearance + " min-h-11 h-auto whitespace-normal px-3 py-2 max-w-[80vw]"}>
+          <a href={`/spela?lang=${language}`}>{teacherText(language, "resumeList")}</a>
+        </Button>}
         <Button asChild variant="ghost" className={appearance + " min-h-11 h-11 gap-1 px-3"}>
           <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}>
             <GraduationCap className="w-3.5 h-3.5 flex-shrink-0" aria-hidden="true" />
             <span>{label}</span>
           </a>
         </Button>
+        </div>
       ) : (
         <Button ref={triggerRef} type="button" variant="ghost"
           className="h-11 w-11 min-h-11 p-0 rounded-full border-0 bg-transparent shadow-none hover:bg-transparent"
@@ -129,7 +136,7 @@ function TeacherModeEntry({ language }: { language: Language }) {
   );
 }
 
-const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
+const HangmanGame = ({ customWords, initialMaxWrongGuesses, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
 
   // Pick a word: teacher list when present, otherwise the built-in lists
@@ -306,7 +313,7 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
   const { playCorrectSound, playWrongSound } = useLetterSounds();
 
   // Settings state - applied immediately
-  const [maxWrongGuesses, setMaxWrongGuesses] = useState(DEFAULT_MAX_WRONG);
+  const [maxWrongGuesses, setMaxWrongGuesses] = useState(initialMaxWrongGuesses ?? DEFAULT_MAX_WRONG);
   const [isSuperHard, setIsSuperHard] = useState(false);
   const [toddlerMode, setToddlerMode] = useState(false);
   const [toddlerInputMode, setToddlerInputMode] = useState<"drag" | "keyboard" | null>(null);
@@ -1531,13 +1538,6 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
         {!hasCustomWords && createPortal(
           <TeacherModeEntry language={language} />,
           document.body
-        )}
-
-        {/* Pupil mode: name of the teacher's word list */}
-        {hasCustomWords && customListName && (
-          <div className="fixed bottom-2 right-2 z-[60] px-3 py-1.5 rounded-full bg-slate-700/70 text-white/95 text-[11px] sm:text-xs font-semibold shadow-md backdrop-blur-sm">
-            📚 {customListName}
-          </div>
         )}
 
         {/* Game Status Modal */}

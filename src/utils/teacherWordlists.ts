@@ -20,6 +20,7 @@ export interface Wordlist {
   lang: ContentLanguage;
   hintLang?: ContentLanguage;
   game?: GameMode;
+  maxWrongGuesses?: number;
   words: WordlistEntry[];
   createdAt: number;
   updatedAt?: number;
@@ -69,6 +70,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
   )
     return null;
   if (v.hintLang !== undefined && !isContentLanguage(v.hintLang)) return null;
+  if (v.maxWrongGuesses !== undefined && (!Number.isInteger(v.maxWrongGuesses) || v.maxWrongGuesses < 1 || v.maxWrongGuesses > 12)) return null;
   const words: WordlistEntry[] = [];
   for (const w of v.words) {
     if (
@@ -95,6 +97,7 @@ function safeList(value: unknown, requirePlayable = true): Wordlist | null {
     name: v.name.trim(),
     lang: v.lang,
     hintLang: v.hintLang ?? v.lang,
+    maxWrongGuesses: v.maxWrongGuesses ?? 6,
     words,
     createdAt: Number.isFinite(v.createdAt) ? v.createdAt : Date.now(),
     updatedAt: Number.isFinite(v.updatedAt) ? v.updatedAt : undefined,
@@ -189,6 +192,7 @@ export const encodeWordlist = (list: Wordlist): string => {
       n: list.name,
       l: list.lang,
       h: list.hintLang ?? list.lang,
+      m: list.maxWrongGuesses ?? 6,
       w: list.words.map((w) => [
         w.word,
         w.hint,
@@ -228,6 +232,7 @@ export const decodeWordlist = (payload: string): Wordlist | null => {
       name: typeof raw.n === "string" ? raw.n : "Word list",
       lang: raw.l,
       hintLang: raw.h ?? raw.l,
+      maxWrongGuesses: raw.m,
       words,
       createdAt: Date.now(),
     });
@@ -315,4 +320,15 @@ export function importWordlistBackup(value: unknown): Wordlist[] {
     .map((l) => safeList(l, false))
     .filter((l): l is Wordlist => !!l)
     .map((l) => ({ ...l, id: createId() }));
+}
+
+
+const LAST_LIST_KEY = "blomkampen.pupil.lastList";
+export function lastSharedWordlist(): Wordlist | null {
+  try { return decodeWordlist(localStorage.getItem(LAST_LIST_KEY) || ""); }
+  catch { return null; }
+}
+export function rememberSharedWordlist(list: Wordlist): void {
+  try { localStorage.setItem(LAST_LIST_KEY, encodeWordlist(list)); }
+  catch { /* Storage restrictions must never prevent playing a shared link. */ }
 }

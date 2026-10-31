@@ -254,3 +254,12 @@ Mali/Bamako och Niger/Niamey: 36 ordposter på nio språk, med direkta och indir
 En separat huvudkategori **Musik** i kategoriväljaren samlar **Födelsedagssånger** och befintliga **Barnvisor**. Barnvisor flyttas ut ur Populärkultur. Födelsedagssånger öppnar det ordvisa sångbygget och behåller valt ord- och ledtrådsspråk; Barnvisor använder befintliga ordfrågor. Den tidigare separata födelsedagsknappen i huvudmenyn tas bort. Musik heter motsvarande på alla nio språk. Ingen ny sångtext eller ändrad spelregel ingår i denna menyflytt.
 
 Verifiering av menyflytten: två befintliga interaktionstester passerar. Den bredare kategorisviten ger samma tre talordsfel (math-cardinals i sv/en/sr) med både ursprunglig och ändrad categoryMenu.ts; dessa är alltså inte införda av musikflytten. En felaktig testtyp för getByRole från sångrundan rättades samtidigt.
+
+
+## Riktade lärarlägesrättningar (2026-10-31)
+
+Användarens test aktiverar dessa avgränsade rättningar nu: val av 1–12 tillåtna felsvar per ord sparas med ordlistan och följer QR-delning, med sex som standard för äldre länkar. Elevens befintliga svårighetskontroller är fortsatt tillgängliga; detta är lärarens startinställning, inte ett låst provläge. Namnrutan nere till höger (exempelvis Vecka 44) är borttagen.
+
+Senaste giltiga delade lista sparas lokalt och kan öppnas via lärarlägesknappen → Öppna senaste ordlistan eller /spela utan ny QR-skanning. En uttrycklig ogiltig länk öppnar inte automatiskt en annan lista. Ingen elevinloggning eller resultatsparning införs; pågående omgång återställs. Lagring gäller samma webbläsare och försvinner om dess data rensas. Blockerad lagring hindrar inte spel från QR-länk. Fullständigt lärarkonto och övrigt planerat lärararbete är fortfarande inte genomfört.
+
+Verifiering: ordliste-/QR-tester, återöppningens komponenttester och TypeScript. Ingen publicering i Lovable; visuell kontroll på publicerad sida återstår.

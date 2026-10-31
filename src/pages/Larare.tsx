@@ -69,6 +69,7 @@ export default function Larare() {
     [name, setName] = useState(""),
     [lang, setLang] = useState<ContentLanguage>(ui),
     [hintLang, setHintLang] = useState<ContentLanguage>(ui),
+    [maxWrongGuesses, setMaxWrongGuesses] = useState(6),
     [created, setCreated] = useState(Date.now());
   const [entries, setEntries] = useState<WordlistEntry[]>([]),
     [pasted, setPasted] = useState(""),
@@ -143,6 +144,7 @@ export default function Larare() {
     setName(l?.name ?? "");
     setLang(l?.lang ?? ui);
     setHintLang(l?.hintLang ?? l?.lang ?? ui);
+    setMaxWrongGuesses(l?.maxWrongGuesses ?? 6);
     setCreated(l?.createdAt ?? Date.now());
     setEntries(
       l?.words.map((w) =>
@@ -172,6 +174,7 @@ export default function Larare() {
       name: name.trim() || t("name"),
       lang,
       hintLang,
+      maxWrongGuesses,
       words: entries,
       createdAt: created,
       updatedAt: Date.now(),
@@ -441,6 +444,12 @@ export default function Larare() {
                   onChange={(e) => setName(e.target.value)}
                   aria-invalid={attempted && !name.trim()}
                 />
+              </label>
+              <label className="block space-y-1 font-bold">
+                <span>{t("wrongGuesses")}</span>
+                <select className="block rounded-md border bg-background p-2" value={maxWrongGuesses} onChange={(e) => setMaxWrongGuesses(Number(e.target.value))}>
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
               </label>
               <div className="flex flex-wrap gap-6">
                 <LanguageFlagSelector
@@ -760,3 +769,4 @@ export default function Larare() {
     </main>
   );
 }
+

@@ -3,6 +3,8 @@ import { Blob as NodeBlob } from "node:buffer";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   appendUnique,
+  lastSharedWordlist,
+  rememberSharedWordlist,
   decodeWordlist,
   decodeSharedWordlist,
   encodeWordlist,
@@ -55,6 +57,7 @@ describe("anonymous teacher vocabulary", () => {
           lang: code,
           hintLang: "sv",
           createdAt: 123,
+          maxWrongGuesses: 3,
           words: [
             {
               word: samples[code],
@@ -72,6 +75,7 @@ describe("anonymous teacher vocabulary", () => {
         const shared = await decodeSharedWordlist(
           new URLSearchParams(url.hash.slice(1)).get("lista")!,
         );
+        expect(shared?.maxWrongGuesses).toBe(3);
         expect(shared?.words[0].hint).toBe("En egen ledtråd");
         const word = toWordData(shared!)[0];
         expect(word.difficulty).toBe("hard");
@@ -92,6 +96,7 @@ describe("anonymous teacher vocabulary", () => {
       }),
     ).toString("base64url");
     expect(decodeWordlist(payload)?.words[0].word).toBe("CAT");
+    expect(decodeWordlist(payload)?.maxWrongGuesses).toBe(6);
   });
   it("rejects malformed or impossible answers instead of opening another word bank", () => {
     for (const w of [null, {}, [["x", 99]], [[{}, "hint"]]]) {
@@ -165,4 +170,23 @@ describe("anonymous teacher vocabulary", () => {
       ).map((w) => w.word),
     ).toEqual(["ŒUF", "porte-monnaie"]);
   });
+});
+
+
+it("remembers the last playable list and its settings without an account", () => {
+  const list: Wordlist = { id: "x", name: "Week 44", lang: "en", words: [{ word: "CAT", hint: "A pet" }], createdAt: 1, maxWrongGuesses: 12 };
+  expect(lastSharedWordlist()).toBeNull();
+  rememberSharedWordlist(list);
+  expect(lastSharedWordlist()).toMatchObject({ name: "Week 44", maxWrongGuesses: 12 });
+  saveWordlist(list);
+  expect(loadWordlists()[0].maxWrongGuesses).toBe(12);
+  for (const m of [0, 13, 1.5, "3", null]) {
+    const payload = Buffer.from(JSON.stringify({v:2,n:"Bad",l:"en",m,w:[["CAT","A pet"]]})).toString("base64url");
+    expect(decodeWordlist(payload)).toBeNull();
+  }
+  expect(() => rememberSharedWordlist({ ...list, maxWrongGuesses: 0 })).not.toThrow();
+  expect(lastSharedWordlist()?.maxWrongGuesses).toBe(12);
+  vi.stubGlobal("localStorage", { getItem: () => { throw Error("blocked"); }, setItem: () => { throw Error("blocked"); } });
+  expect(lastSharedWordlist()).toBeNull();
+  expect(() => rememberSharedWordlist(list)).not.toThrow();
 });
