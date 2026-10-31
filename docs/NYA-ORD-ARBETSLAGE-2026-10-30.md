@@ -9,3 +9,7 @@ Block 13: Mali/Bamako och Niger/Niamey, 36 nya poster på nio språk. Nionde kat
 Block 14 (2026-10-31): Burkina Faso/Ouagadougou och Guinea-Bissau/Bissau. 36 nya poster på nio språk, med självständiga lätta/svåra ordnivåer och direkta/vaga ledtrådar. Totalt 8056 poster, 7733 publiceringsmarkerade och 323 bevarade utkast. 77 av 195 landmål täcks, 118 återstår. Föregående 13 block och alla befintliga poster är bevarade. Grundfakta kontrollerade mot DFAT, Burkina Fasos presidentsida, FN och serbiska utrikesministeriet. Ingen ny kartbild eller Lovable-publicering. Fullt lokalt innehållsbygge, Vitest och visuell QA har ännu inte körts för detta block. 
 
 Nästa block: Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro; kontrollera skillnaden mot Abidjan före tillägg.
+
+Block 15 (2026-10-31): Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro. 36 nya poster i nio språk. Yamoussoukro markeras som politisk huvudstad; Abidjan anges som ekonomiskt centrum, inte som landets huvudstad i spelet. Totalt 8092 poster, 7769 med katalogstatus published, 323 bevarade utkast. 79 av 195 landmål har nu nio språk; 116 återstår. Datakontroll: 36 av 36 poster har unika ID:n, komplett direkt/vag ledtråd, rätt språkinmatning och godkända kinesiska pinyin-enheter. Befintliga kartpunkter används. Alla tidigare ord bevarade. Full lokal npm/Vite/Vitest/Playwright, modersmåls- och visuell verifiering återstår. GitHub main; ingen Lovable-publicering.
+
+Nästa geografiblock: ytterligare luckor i Västafrika, efter kontroll av geografitäckning, medan pedagogisk ledtrådsgranskning fortsätter.
