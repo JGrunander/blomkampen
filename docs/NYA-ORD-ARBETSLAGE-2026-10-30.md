@@ -1,7 +1,7 @@
 # Blomkampen – aktuellt arbetsläge
 
-Starta från docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json.
+Gemensam startpunkt: docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workstream.json.
 
-Geografiblock 08: 72 nya textposter på nio språk – Ryssland/Moskva samt Paris, Berlin, Rom, Madrid, London och Ankara. Totalt 7633 poster, 7310 med published-status och 323 bevarade utkast. Åtta geografiblock omfattar 666 poster och 74 begrepp. Innehållsbygget, fem innehållskontroller och 648 nya språkval passerar.
+Senast klart 2026-10-31: geografiblock 09 med 54 nya textposter på nio språk – Peking, Tokyo, Nya Delhi, Bangkok, Canberra och Wellington. Totalt 7687 poster, 7364 med published-status och 323 bevarade utkast. Nio geografiblock: 720 poster och 80 begrepp. Innehållsbygget, fem innehållskontroller och 486 nya verkliga språkval passerar. Kontrollen upptäcker borttagna världsbegrepp och opublicerade poster.
 
-Ny inventering: docs/content-review/geography-coverage.json, återskapas med node scripts/inventory-geography.cjs --write. Den skiljer ordfrågor från kartutkast. Nästa luckor: Storbritannien/Förenade kungariket som ord på nio språk, 18 huvudstäder i befintlig landsmängd och global mål-/namnlista. Inga nya kart-/bildtillgångar; visuell QA kvarstår. Endast GitHub main, ingen Lovable-publicering.
+Inventering: docs/content-review/geography-coverage.json. Kvar bland befintliga länder: 12 huvudstäder, landsposter för GB efter begreppsavstämning, samt en global mål-/namnlista. Kart-/bildstöd och visuell QA kvarstår separat. Arbetet utgår nu från main inklusive tidigare UI-fixar. Endast GitHub main; ingen Lovable-publicering.

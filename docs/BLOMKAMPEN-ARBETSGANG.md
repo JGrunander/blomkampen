@@ -25,14 +25,14 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 633 poster totalt; 7 310 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 7 687 poster totalt; 7 364 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 62 163 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 62 649 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 666 textposter i åtta block | alla länder/städer och bild-/kartstöd är inte klara |
-| Språkåtkomst i vanlig ordträning | 62 163 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 720 textposter i nio block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 62 649 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -49,6 +49,7 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 - Belarus/Minsk, Cypern/Nicosia och Malta/Valletta.
 - Luxemburg/Luxemburg, Liechtenstein/Vaduz, Andorra/Andorra la Vella och San Marino/San Marino; Monaco och Vatikanstaten som stadsstater.
 - Ryssland/Moskva samt Paris, Berlin, Rom, Madrid, London och Ankara.
+- Peking, Tokyo, Nya Delhi, Bangkok, Canberra och Wellington.
 
 Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
 
@@ -65,7 +66,7 @@ Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska 
 ### B. Geografi – världstäckning
 
 - Klart i block 05–08: återstående ovan listade länder, småstater och Ryssland; ytterligare sex huvudstäder i block 08. Se genomförda block.
-- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Nästa steg: nio ordposter för Storbritannien/Förenade kungariket efter begreppsavstämning mot England och befintliga kartutkast, sedan de 18 inventerade huvudstäderna utanför Europa och en fullständig geografisk mållista. Europeisk geografi är ännu inte intygad komplett.
+- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Nästa steg: nio ordposter för Storbritannien/Förenade kungariket efter begreppsavstämning mot England och befintliga kartutkast, sedan de 12 återstående inventerade huvudstäderna utanför Europa och en fullständig geografisk mållista. Block 09 har fyllt sex av de tidigare 18 huvudstadsluckorna. Europeisk geografi är ännu inte intygad komplett.
 - Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
 - Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
@@ -150,3 +151,15 @@ Faktaunderlag: https://luxembourg.public.lu/en/society-and-culture/territoire-et
 Ny återanvändbar inventering: `node scripts/inventory-geography.cjs --write`. Resultatet ligger i `docs/content-review/geography-coverage.json`. Den räknar enbart publicerade ordövningar som ordtäckning och skiljer dem från kartor och utkast. Den omfattar 64 befintliga kanoniska landsbegrepp, inte världens fullständiga landlista. Storbritannien (GB) saknar nio publicerade ordposter; dess fem äldre kartutkast är bevarade. England får inte ersättas med Förenade kungariket. Återstående huvudstäder inom denna inventeringsmängd: AR, AU, BR, CA, CL, CN, CU, EG, IN, JP, KE, MA, MX, NZ, PE, TH, US och ZA. Sydafrikas olika huvudstadsfunktioner kräver särskild betydelsekontroll. Monaco och Vatikanstaten behandlas som stadsstater utan krav på påhittad separat huvudstadsbosättning. En global mållista och separat hantering av territorier/omstridda områden återstår.
 
 Innehållsbygget och fem innehålls-/granskningskontroller passerar; 648 verkliga nya ledtrådsspråksuppslag stämmer mot rätt språkpost. Ett negativt inventeringstest visar att en karta inte kan ersätta en ordfråga. Alla äldre granskningssignaturer är bevarade. Fullständigt Vite-appbygge, hela Vitest-sviten och visuell spelbarhetskontroll är inte körda. Inget nytt kart-/bildstöd har lagts till. Endast GitHub main; ingen Lovable-publicering.
+
+## Senast sparat: geografiblock 09 (2026-10-31)
+
+Användaren har återupptagit ordarbetet från senaste main, 5b36023ca843fd5963ce134b47c06419eef5918c. Tidigare ändringar från annat arbete är den nya basen; inget UI-arbete skrivs över. Main kontrolleras igen före sparandet och en ny konkurrerande ändring stoppar skrivningen.
+
+54 nya textposter på nio språk: Peking, Tokyo, Nya Delhi, Bangkok, Canberra och Wellington. Asiens respektive Oceaniens befintliga kategorier används. Nya Delhi hålls skilt från hela Delhi; inga förkortade svar med annan betydelse har lagts till. Språkens etablerade namnformer och alternativ hanteras separat. Japanska 北京/東京 visas med kanji och har uttryckliga kana-svar; små kana grupperas korrekt. Kinesiska tecken har exakt pinyin och koreanska svar använder hela hangulblock.
+
+Totalt 7687 katalogposter, varav 7364 med published-status och 323 bevarade utkast/granskningsposter. Nio geografiblock omfattar 720 poster och 80 begrepp. Innehållsbygget, fem innehålls-/granskningskontroller och 486 verkliga nya ledtrådsspråksuppslag passerar. Negativa tester upptäcker ett borttaget helt världsbegrepp och en oväntat opublicerad geografipost. Geografikontrollen omfattar nu både europeiska batcher och världsbatcher. Inga äldre poster/signaturer eller kartutkast har tagits bort. Fullständigt Vite-appbygge, hela Vitest-sviten och visuell QA är fortsatt inte körda.
+
+Återstående huvudstäder inom inventeringens befintliga landsmängd: AR, BR, CA, CL, CU, EG, KE, MA, MX, PE, US och ZA. Landsposter för GB kräver fortfarande begreppsavstämning mot England och kartutkast. Inventeringen är inte en fullständig global mållista. Bara GitHub main; ingen Lovable-publicering.
+
+Faktaunderlag för indirekta ledtrådar: https://whc.unesco.org/en/list/439 ; https://www.gotokyo.org/en/see-and-do/history/index.html ; https://www.incredibleindia.gov.in/en/delhi/delhi/india-gate ; https://www.tourismthailand.org/Attraction/the-grand-palace ; https://www.royalgrandpalace.th/en/visit/practical-information ; https://www.australia.com/en/places/australian-capital-territory.html ; https://teara.govt.nz/en/capital-city/page-1 .
