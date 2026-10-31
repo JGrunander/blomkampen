@@ -46,3 +46,7 @@
 ## Nursery lyrics, latest explicit rule 2026-10-31
 
 Only individual missing WORDS are masked inside otherwise fully displayed lyric lines. Reveal guessed letters directly in those words; never hide complete lines or build whole nursery songs one token at a time (birthday songs deliberately retain their separate existing mode). Maintain independent word difficulty and direct/indirect hint difficulty, six mistakes, reveal-a-letter restriction, native alphabet/kana/hanzi/hangul keyboards. See docs/BARNVISOR-ORDLUCKOR-2026-10-31.md. Other new modes remain paused, and do not deploy to Lovable unless requested.
+
+## Latest nursery requirement 2026-10-31
+
+Override earlier standalone nursery instructions: Music shows ONE Barnvisor word category in the ordinary HangmanGame, never a separate nursery page. Each word has an actual song line with its selected answer masked, native direct/vague clues and normal keyboard/game difficulty. The old /barnvisor route redirects to /. The new source is content/source/nursery-main-game-2026-10-31.json. Do not restore src/pages/NurseryRhymes.tsx, the separate menu link, or the old uncontextualized Barnvisor exercises. Keep birthday songs separate and preserve all catalog history. Do not deploy to Lovable without a separate request.
