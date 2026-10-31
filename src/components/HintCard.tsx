@@ -14,6 +14,9 @@ import { thematicCategories } from "@/utils/wordClassHelper";
 interface HintCardProps {
   partOfSpeech?: string;
   characterId?: PortraitId;
+  lyricPrompt?: string;
+  lyricSongTitle?: string;
+  lyricLanguage?: import('@/content/validation').ContentLanguage;
   geoEntityId?: string;
   hint?: string;
   category?: string;
@@ -26,7 +29,7 @@ interface HintCardProps {
 }
 
 const HintCard = ({ 
-  hint, partOfSpeech, geoEntityId, characterId,
+  hint, partOfSpeech, geoEntityId, characterId, lyricPrompt, lyricSongTitle, lyricLanguage,
   category, 
   language = "sv", 
   hintLanguage, availableHintLanguages,
@@ -144,6 +147,13 @@ const HintCard = ({
           )}
         </div>
       </div>
+      {lyricPrompt && (
+        <section data-testid="nursery-lyric-context" lang={lyricLanguage??language}
+          className="mb-2 rounded-xl border border-amber-300/40 bg-amber-50/90 px-3 py-2 text-center text-foreground">
+          {lyricSongTitle && <p className="mb-1 text-xs font-semibold opacity-75">{lyricSongTitle}</p>}
+          <p data-testid="nursery-missing-line" className="whitespace-pre-wrap break-words text-base font-bold leading-relaxed sm:text-lg">{lyricPrompt}</p>
+        </section>
+      )}
       {characterId && (
         <div className="flex justify-center px-2 pb-1.5" data-testid="character-picture-question"
              role="img" aria-label={gameText(language,"Illustration av en karaktär. Vem är det?","Illustration of a character. Who is it?","Илустрација лика. Ко је то?")}>
