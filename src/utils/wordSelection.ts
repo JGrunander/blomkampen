@@ -1,5 +1,5 @@
 import categories from '@/content/category-index.json';
-const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
+const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3','Barnvisor'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
 import type { Difficulty, WordData } from '@/data/swedishWords';
 import { matchesFilter, type WordFilter, type WordClass } from './wordClassHelper';
 // Individually selected Swedish spellings of the sj sound. Avoid spelling-only
@@ -14,6 +14,9 @@ export const explicitWordClass=(part?:string):WordClass|undefined=>({adverb:'adv
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if((filter.type==='all'||filter.type==='wordclass')&&word.categoryIds?.some(id=>explicitOnlyIds.has(id)))return false;
+ if(filter.type==='category'&&
+  (filter.categoryKey==='Barnvisor'||filter.categoryKey==='id:legacy-4261726e7669736f72'))
+   return word.exerciseType==='nursery-lyric'&&word.categoryIds?.includes('legacy-4261726e7669736f72')===true;
  if(filter.type==='category'&&filter.categoryKey==='swedish-sj-sound')return !!word.entryId&&swedishSjSoundEntryIds.has(word.entryId);
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
  if(filter.type==='wordclass'){
