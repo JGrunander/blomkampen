@@ -4,7 +4,8 @@ import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
@@ -77,6 +78,8 @@ interface HangmanGameProps {
   initialHintDifficulty?: HintDifficulty;
   forcedLanguage?: Language;
   forcedHintLanguage?: HintLanguage;
+  /** Localized return label supplied by the teacher-sharing route. */
+  teacherBackLabel?: string;
 }
 
 function TeacherModeEntry({ language, colors }: { language: Language; colors: string[] }) {
@@ -134,15 +137,16 @@ function TeacherModeEntry({ language, colors }: { language: Language; colors: st
   </>;
 }
 
-const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage }: HangmanGameProps = {}) => {
+const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
 
   // Pick a word: teacher list when present, otherwise the built-in lists
   const pickWord = useCallback(
     (lang: Language, diff: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
       if (customWords && customWords.length > 0) {
-        let pool = customWords.filter(w=>w.difficulty===diff);
-        if (!pool.length) pool=customWords;
+        // A teacher-shared list is the complete assignment, even when it mixes
+        // easy and hard words; pupils must not need to switch difficulty to see all.
+        let pool = customWords;
         if (pool.length > 1 && lastWord) {
           const alternatives = pool.filter(w => w.word !== lastWord);
           if (alternatives.length) pool = alternatives;
@@ -523,7 +527,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const remainingGuesses = maxWrongGuesses - wrongGuesses;
-  const shouldOfferHelp = remainingGuesses === 2 && !hintOfferShown && !gameOver;
+  const shouldOfferHelp = !hasCustomWords && remainingGuesses === 2 && !hintOfferShown && !gameOver;
   
   // Determine what type of help to offer based on current settings
   const getHintOfferType = (): "showHint" | "easyHint" | "revealLetter" => {
@@ -552,7 +556,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       if (!usedExtraHelp) {
         setWinStreak(prev => {
           const newStreak = prev + 1;
-          if (newStreak >= 3) {
+          if (newStreak >= 3 && !hasCustomWords) {
             setShowChallengeSuggestion(true);
           }
           return newStreak;
@@ -564,10 +568,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     if (gameLost) {
       setWinStreak(0);
     }
-  }, [gameWon, gameLost]);
+  }, [gameWon, gameLost, hasCustomWords]);
 
   const handleHintOfferAccept = useCallback(() => {
-    if (gameOver || !canOfferCurrentHelp) return;
+    if (hasCustomWords || gameOver || !canOfferCurrentHelp) return;
     if (!showHint) {
       // No hints mode -> show easy hints (save original)
       if (originalShowHint === null) {
@@ -598,15 +602,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setShowHintOffer(false);
     setHintOfferShown(true);
     setUsedExtraHelp(true);
-  }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty, gameOver, canOfferCurrentHelp]);
+  }, [showHint, activeHintDifficulty, hintDifficulty, currentWord.word, guessedLetters, originalShowHint, originalHintDifficulty, gameOver, canOfferCurrentHelp, hasCustomWords]);
 
   const handleHintDifficultyChange = useCallback((newDifficulty: HintDifficulty) => {
+    if (hasCustomWords) return;
     setHintDifficulty(newDifficulty);
     setActiveHintDifficulty(newDifficulty);
-  }, []);
+  }, [hasCustomWords]);
 
   // Update maxWrongGuesses without resetting the current word
   const handleMaxWrongChange = useCallback((newMax: number) => {
+    if (hasCustomWords) return;
     setMaxWrongGuesses(newMax);
     setIsSuperHard(false); // Disable super hard when manually changing
     // If the player already has more wrong guesses than the new max, keep playing
@@ -615,6 +621,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
+    if (hasCustomWords) return;
     const newSuperHard = !isSuperHard;
     setIsSuperHard(newSuperHard);
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
@@ -646,6 +653,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
+    if (hasCustomWords) return;
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
@@ -1075,7 +1083,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           </div>
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div style={{ zoom: 1.1 }} className="menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex flex-wrap justify-center gap-1.5 sm:gap-3" initial={{
+        <motion.div style={{ zoom: 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-1.5 sm:gap-3`} initial={{
           opacity: 0
         }} animate={{
           opacity: 1
@@ -1096,10 +1104,20 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </>
           )}
 
-          <DifficultySettings 
+          {hasCustomWords && (
+            <Button asChild variant="outline" size="icon"
+              className="h-11 w-11 shrink-0 rounded-full border-2 bg-background/95 shadow-sm"
+              title={teacherBackLabel ?? gameText(language, "Till huvudspelet", "Back to main game", "Назад на главну игру")}>
+              <Link to={`/?lang=${language}`} aria-label={teacherBackLabel ?? gameText(language, "Till huvudspelet", "Back to main game", "Назад на главну игру")}>
+                <ArrowLeft className="h-6 w-6" strokeWidth={2.75} aria-hidden="true" />
+              </Link>
+            </Button>
+          )}
+          <DifficultySettings
+            locked={hasCustomWords}
             hasEasyWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "easy", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
             hasHardWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "hard", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
-            difficulty={difficulty} 
+            difficulty={hasCustomWords ? currentWord.difficulty : difficulty} 
             maxWrongGuesses={maxWrongGuesses} 
             onDifficultyChange={handleDifficultyChange} 
             onMaxWrongGuessesChange={handleMaxWrongChange} 
@@ -1539,7 +1557,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
         {/* Challenge Suggestion after 3 wins without help */}
         <AnimatePresence>
-          {showChallengeSuggestion && (
+          {!hasCustomWords && showChallengeSuggestion && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
