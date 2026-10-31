@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 const LanguagePractice=lazyWithReload(()=>import("./pages/LanguagePractice"));
 import Index from "./pages/Index";
 const Docs=lazyWithReload(()=>import("./pages/Docs"));
@@ -14,7 +14,6 @@ const Lander=lazyWithReload(()=>import("./pages/Lander"));
 const Larare=lazyWithReload(()=>import("./pages/Larare"));
 const Spela=lazyWithReload(()=>import("./pages/Spela"));
 const BirthdaySongs=lazyWithReload(()=>import("./pages/BirthdaySongs"));
-const NurseryRhymes=lazyWithReload(()=>import("./pages/NurseryRhymes"));
 import NotFound from "./pages/NotFound";
 
 
@@ -36,7 +35,7 @@ const App = () => (
           <Route path="/ovningar" element={<LanguagePractice />} />
           <Route path="/spela" element={<Spela />} />
           <Route path="/fodelsedag" element={<BirthdaySongs />} />
-          <Route path="/barnvisor" element={<NurseryRhymes />} />
+          <Route path="/barnvisor" element={<Navigate to="/" replace />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
