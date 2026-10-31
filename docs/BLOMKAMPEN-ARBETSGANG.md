@@ -1,6 +1,14 @@
 # Blomkampen – samlad arbetsgång och verifierat nuläge
 
-Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
+Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
+
+## Aktiv prioritering – användarbeslut 2026-10-31
+
+1. **Pågår nu: ord och ledtrådar i den befintliga speldelen.** Fortsätt den avtalade innehållsutbyggnaden, språkgranskningen, lätt/svår ordnivå och direkta/indirekta ledtrådar. Innehållsteman i arbetskön är fortsatt ordarbete när de kan användas i den befintliga ordspelslogiken. Bygg inte nya spelsätt eller funktionella kategorier som en del av detta.
+2. **Pausat tills användaren uttryckligen aktiverar nästa steg: Memory och andra nya spelsätt/funktionella delar.** Behåll punkterna i att-göra-listan. Ett allmänt ”fortsätt jobba” avser aktivt ordarbete och aktiverar inte dessa pausade delar. De startar inte automatiskt när orden är klara.
+3. **Nästa tillåtna funktionsarbete efter att ordarbetet är klart: lärarläget.** Få lärarläget att fungera med samtliga tidigare överenskomna funktioner. Detta är ett uttryckligt undantag från pausen för nya funktionella delar och får påbörjas när ordarbetet är färdigt. Inventera då befintlig implementation och tidigare krav, bevara funktioner som redan fungerar och slutför hela det avtalade flödet, inklusive lärarinloggning, egna ord-/gloslistor och QR-delning utan elevspårning. Memory ingår inte i denna aktivering.
+
+Ordarbete är inte klart bara för att ett block eller en teknisk kontroll passerar: stäm av hela den aktiva innehållskön och kvarvarande granskning innan övergången till lärarläget. Följ fortsatt samma en-chattsregel och spara i GitHub main utan Lovable-publicering.
 
 ## Arbetsform
 
@@ -55,6 +63,8 @@ Senaste användarbeslut: 2026-10-30. Denna fil är den gemensamma startpunkten f
 Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
 
 ## Återstående arbetskö
+
+Ord- och innehållspunkterna nedan utförs inom befintlig speldel. Förslag som kräver ett nytt spelsätt eller en ny funktionell del är pausade enligt prioriteringen ovan. Lärarläget får starta först när ordarbetet är klart.
 
 ### A. Stäng verkliga kvalitetsluckor först
 
@@ -176,3 +186,9 @@ Totalt 7813 katalogposter, varav 7490 med published-status och 323 bevarade utka
 Nästa: ordposter för GB efter avstämning av Förenade kungariket/Storbritannien/England och befintliga kartutkast; full global land-/namnlista med separat hantering av territorier och omstridda områden; därefter nya länder per världsdel. Inventeringen omfattar fortfarande bara de 64 landsbegrepp som redan finns, så noll huvudstadsluckor i den mängden betyder inte att alla världens länder är klara.
 
 Faktaunderlag: https://www.gov.za/about-sa/south-africa-glance-1 ; https://www.gov.za/about-sa/south-africas-provinces ; https://www.gov.za/provinces ; https://www.cairo.gov.eg/en/about-governorate/cairo-in-lines/ ; https://sis.gov.eg/en/egyptians-abroad-portal/our-egyptian-identity/about-egypt/ ; https://whc.unesco.org/en/list/445 ; https://www.destinationontario.com/en-ca/attractions/rideau-canal ; https://www.visitmorocco.com/en/travel/rabat ; https://www.visitrabat.com/en/lieux/rabat-beach/ ; https://kws.go.ke/park/nairobi-national-park/ ; https://visitmexico.com/en/destino/2768/zocalo-de-la-ciudad-de-mexico ; https://www.peru.travel/es/destinos/lima ; https://chile.travel/destinos/santiago-capital/ ; https://www.argentina.gob.ar/jefatura/turismo/viaja-por-argentina/ciudad-autonoma-de-buenos-aires ; https://www.usa.gov/agencies/white-house .
+
+## Pausade och efterföljande funktionspunkter
+
+- **Memory: pausat, inväntar uttrycklig aktivering från användaren.** Punkten behålls, men ingen implementation startas under ordarbetet eller som automatisk fortsättning efteråt.
+- **Andra nya spelsätt/funktionella kategorier: pausade på samma villkor.** Innehållsutbyggnad i befintlig ordlogik fortsätter.
+- **Lärarläget: planerat efter slutfört ordarbete.** Genomför en krav- och funktionsinventering av allt tidigare avtalat och få samtliga avtalade funktioner att fungera tillsammans. Nuvarande lärarfunktioner får inte betraktas som färdiga enbart för att lärardelen finns eller tidigare har publicerats. Kontrollera inloggning, skapande/redigering/sparande av egna ord-/gloslistor, QR-delning och att elever kan öppna och spela rätt lista; behåll beslutet om ingen elevspårning. Detta konkretiserar tidigare överenskommet flöde och ersätter inte övriga tidigare krav. Memory och övriga pausade delar aktiveras inte av lärarlägesarbetet.

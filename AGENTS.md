@@ -27,3 +27,9 @@
 - Save authorized, reviewed blocks to GitHub main. Do not publish/deploy in Lovable or send work to its AI. The user's latest instruction supersedes older per-block merge/publication approval wording.
 - Keep word difficulty separate from clue indirectness in every language; both easy and hard words require a direct and a meaningful indirect clue. Keep word language independent of clue language.
 - Do not treat draft counts, missing identical concept IDs in language-specific grammar, or passing validators as proof that content is reviewed or missing. Preserve explicit semantic links and apply existing editorial corrections before verifying baseline review signatures.
+
+## Active scope and sequence (user decision 2026-10-31)
+
+- Active work is the agreed word/content expansion and language/clue review within the existing word-game flow. Content themes may expand under that existing logic; do not introduce new game modes or functional categories.
+- Memory and other new game modes/functional parts are paused until the user explicitly activates them. Keep them in the backlog. A generic continuation request does not activate them, and completion of the words does not automatically activate them.
+- Teacher mode is the explicit exception: it may begin once the active word work is complete. Then inventory the existing implementation and all previously agreed teacher requirements and make the entire agreed feature set work, including teacher login, custom word lists and QR sharing without student tracking. Do not silently reduce the teacher scope to this abbreviated list or start it after only one completed word batch.
