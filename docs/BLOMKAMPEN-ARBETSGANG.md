@@ -43,14 +43,14 @@ Ordarbete är inte klart bara för att ett block eller en teknisk kontroll passe
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 8 020 poster totalt; 7 697 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 8 056 poster totalt; 7 733 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
 | Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 65 646 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 1 053 textposter i tretton block | global ordtäckning återstår |
-| Geografisk flagg-/kartkoppling | 1 350 kanoniska ordposter kopplade till 75 landskoder; 675 stadsfrågor med kontrollerad punkt i kartvyn | inte genomprovat i publicerad webbläsare; nya länder måste kontrolleras vid fortsatt utbyggnad |
+| Nya geografiblock | 1 089 textposter i fjorton block | global ordtäckning återstår |
+| Geografisk flagg-/kartkoppling | 1 386 kanoniska ordposter kopplade till 77 landskoder; 693 stadsfrågor med kontrollerad punkt i kartvyn | inte genomprovat i publicerad webbläsare; nya länder måste kontrolleras vid fortsatt utbyggnad |
 | Språkåtkomst i vanlig ordträning | 65 646 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
@@ -91,7 +91,7 @@ Ord- och innehållspunkterna nedan utförs inom befintlig speldel. Förslag som 
 
 - Klart i block 05–08: återstående ovan listade länder, småstater och Ryssland; ytterligare sex huvudstäder i block 08. Se genomförda block.
 - Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Block 11 har lagt till nio ordposter för Förenade kungariket utan att ändra England eller kartutkasten. En global baslista med 195 geografiska mål finns nu. Nästa steg är nya länder från mållistans faktiska luckor. Block 09 och 10 har fyllt samtliga 18 tidigare huvudstadsluckor inom de 64 redan inventerade landsbegreppen. Det innebär inte global världstäckning. Europeisk geografi är ännu inte intygad komplett.
-- Baslista klar i content/source/geography-targets.json: 193 FN-medlemsstater och två observatörsstater, med uttrycklig mappning mellan Heliga stolen och geografiska Vatikanstaten. 75 av 195 mål har landsord på nio språk; 120 återstår. Referensnamnen i mållistan är planeringsstöd, inte granskade spelord på alla språk. Territorier, länderdelar och andra statusfall inventeras separat utan att blandas in som automatiska dubbletter.
+- Baslista klar i content/source/geography-targets.json: 193 FN-medlemsstater och två observatörsstater, med uttrycklig mappning mellan Heliga stolen och geografiska Vatikanstaten. 77 av 195 mål har landsord på nio språk; 118 återstår. Referensnamnen i mållistan är planeringsstöd, inte granskade spelord på alla språk. Territorier, länderdelar och andra statusfall inventeras separat utan att blandas in som automatiska dubbletter.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
 - Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
 
@@ -270,3 +270,7 @@ Verifiering: ordliste-/QR-tester och komponenttest av återgång till huvudspele
 Användaren aktiverar riktat val av lätta/svåra ledtrådar när ordlistan förbereds. Nivån sparas per lista, följer säkerhetskopior och QR-/elevlänkar och startar elevspelet med rätt ledtrådsnivå. Ordens egen svårighetsgrad och ledtrådsspråk är separata. Båda ledtrådstexterna kan redigeras utan att den andra raderas. Äldre listor startar med lätta ledtrådar; om en svår ledtråd saknas används den lätta, vilket förklaras i lärarläget. Elevens befintliga nivåval och hjälp är kvar.
 
 Verifiering: isolerade körningar av de verkliga TypeScript-ordlistefunktionerna passerar för nio språk × två ledtrådsnivåer: lokal sparning, återläsning, backup, komprimerad QR-delning, äldre länkar, ogiltig nivå och reservledtråd. Regressionstester för ordlistor och elevsidans startvärde uppdaterade. Full appbyggnad, Vitest och webbläsar-QA är inte körda i denna miljö. Endast GitHub main, ingen Lovable-publicering.
+
+## Geografiblock 14 – 2026-10-31
+
+Burkina Faso/Ouagadougou och Guinea-Bissau/Bissau: 36 ordposter på nio språk, två ledtrådsnivåer per ord och språkvis ordnivå. 77 av 195 globala landmål har nu lands- och huvudstadsord. 118 återstår. Tillagda poster i `content/source/geography-world-14-2026-10-31.json` och sista katalogsharden. Grundfakta kontrollerade mot DFAT, Burkina Fasos presidentkansli, FN och Serbiens utrikesministerium. Kartpunkter finns sedan tidigare; inga nya mediefiler har lagts till. Redaktionell textkontroll genomförd; lokal bygg-, test- och webbläsarverifiering återstår. Lovable-publicering har inte startats.
