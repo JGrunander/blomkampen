@@ -476,6 +476,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,inputLanguage).some(candidate=>currentWord.word.includes(candidate))));
   const gameWon = isWordSolved(currentWord.word,guessedLetters);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
+  // Drag & drop is available ONLY for Babblarna and fingerspelling letters.
+  const dragEligible = isSignAlphabet || canonicalCategory === "Babblarna";
   const isSignCategory = isSignAlphabet || canonicalCategory === "Teckenspråk Vanliga";
   const babblarnaWithoutFailure = canonicalCategory === "Babblarna" && !babblarnaMistakes;
   const withoutFailure = babblarnaWithoutFailure || (isSignCategory && signWithoutFailure);
@@ -487,7 +489,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const gameOver = isEmptyWord || gameWon || gameLost;
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
-    if (gameOver || ((isSignAlphabet || (toddlerMode && !isSignCategory)) && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
+    if (gameOver || (dragEligible && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
     if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
@@ -497,7 +499,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
@@ -710,7 +712,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setBabblarnaMistakes(false);
     setSignAlphabetDragMode(true);
     setSignWithoutFailure(false);
-    const specialKeys = ["Babblarna", "TemaSkola", "PassarAlder1-3"];
+    const specialKeys = ["Babblarna"];
     const hasSpecial = (f: WordFilter): boolean => {
       if (f.type === "category") return specialKeys.includes(f.categoryKey);
       if (f.type === "multi") return f.selections.some(s => s.type === "category" && specialKeys.includes(s.categoryKey));
@@ -1334,7 +1336,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   </button>
                 </div>
               </div>
-            ) : (isSignAlphabet || (toddlerMode && !isSignCategory)) && !toddlerInputMode ? (
+            ) : dragEligible && !toddlerInputMode ? (
               /* Mode picker - shown when toddler mode is on but no input mode selected */
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
@@ -1361,7 +1363,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   </button>
                 </div>
               </div>
-            ) : (isSignAlphabet || (toddlerMode && !isSignCategory && isCurrentWordSpecial)) && toddlerInputMode === "drag" ? (
+            ) : dragEligible && toddlerInputMode === "drag" ? (
               /* Special category drag mode; Babblarna counts incorrect drops. */
               <ToddlerDragDrop
                 word={currentWord.word}
@@ -1376,7 +1378,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 userSetRowCount={userSetRowCount}
                 onBackToModePicker={() => setToddlerInputMode(null)}
               />
-            ) : (isSignAlphabet || (toddlerMode && !isSignCategory && isCurrentWordSpecial)) && toddlerInputMode === "keyboard" ? (
+            ) : dragEligible && toddlerInputMode === "keyboard" ? (
               /* Special category keyboard mode with a back button. */
               <>
                 <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
