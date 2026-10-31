@@ -1,7 +1,7 @@
 import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby } from "lucide-react";
+import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby, Lock } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
@@ -24,6 +24,8 @@ const noHardWordsText = {
 };
 
 interface DifficultySettingsProps {
+  /** Read-only when pupils play a teacher-shared list. */
+  locked?: boolean;
   difficulty: Difficulty;
   hasEasyWords?: boolean;
   hasHardWords?: boolean;
@@ -60,6 +62,7 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 };
 
 const DifficultySettings = ({
+  locked = false,
   difficulty,
   hasEasyWords = true,
   hasHardWords = true,
@@ -85,6 +88,7 @@ const DifficultySettings = ({
   const text = {
     sv: {
       changeDifficulty: "Ändra svårighetsgrad:",
+      teacherLocked: "Låst av läraren",
       easyWords: "Enkla ord",
       hardWords: "Svåra ord",
       title: "Ändra svårighetsgrad",
@@ -105,6 +109,7 @@ const DifficultySettings = ({
     },
     en: {
       changeDifficulty: "Change difficulty:",
+      teacherLocked: "Locked by teacher",
       easyWords: "Easy words",
       hardWords: "Hard words",
       title: "Change difficulty",
@@ -125,6 +130,7 @@ const DifficultySettings = ({
     },
     sr: {
       changeDifficulty: "Промени тежину:",
+      teacherLocked: "Закључано од наставника",
       easyWords: "Лаке речи",
       hardWords: "Тешке речи",
       title: "Промени тежину",
@@ -161,6 +167,27 @@ const DifficultySettings = ({
     onToddlerInputModeChange(mode);
     setOpen(false);
   };
+
+  if (locked) {
+    // No Popover or event handlers in pupil mode: the entire setting is teacher-owned.
+    return (
+      <div
+        data-testid="teacher-locked-difficulty"
+        role="status"
+        aria-label={t.teacherLocked}
+        className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full border-2 border-warning/40 bg-background/95 px-3 py-1.5 shadow-sm"
+      >
+        <Sparkles className="h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
+        <div className="min-w-0 text-left leading-tight">
+          <span className="block text-sm font-semibold">{t.teacherLocked}</span>
+          <span className="block text-xs text-muted-foreground">
+            {wordEmoji} {actualWordLevel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {maxWrongGuesses} {t.wrongAllowed}
+          </span>
+        </div>
+        <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+      </div>
+    );
+  }
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
