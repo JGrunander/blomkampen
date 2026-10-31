@@ -30,6 +30,7 @@ import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
 import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/countryFlagHelper";
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
+import {canUseDragDrop} from "@/utils/dragModePolicy";
 import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
@@ -478,7 +479,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const gameWon = isWordSolved(currentWord.word,guessedLetters);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
   // Drag & drop is available ONLY for Babblarna and fingerspelling letters.
-  const dragEligible = isSignAlphabet || canonicalCategory === "Babblarna";
+  const dragEligible = canUseDragDrop(canonicalCategory);
   const isSignCategory = isSignAlphabet || canonicalCategory === "Teckenspråk Vanliga";
   const babblarnaWithoutFailure = canonicalCategory === "Babblarna" && !babblarnaMistakes;
   const withoutFailure = babblarnaWithoutFailure || (isSignCategory && signWithoutFailure);
