@@ -1,5 +1,6 @@
 import {describe,it,expect} from 'vitest';
-import source from '../../content/source/popculture-characters-01-2026-10-31.json';
+import sourceA from '../../content/source/popculture-characters-01-2026-10-31.json';
+import sourceB from '../../content/source/popculture-characters-02-2026-10-31.json';
 import {categoryGroup,buildCategoryMenu} from '@/content/categoryMenu';
 import {publishedWords,publishedCatalog} from '@/content/runtime';
 import {languageOptions} from '@/content/languages';
@@ -8,7 +9,7 @@ import {alphabetFor} from '@/utils/gameLanguageRules';
 import {scriptKeys} from '@/components/CharacterInput';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 
-const reviewedEntries=source.entries as unknown as ContentEntry[];
+const reviewedEntries=[...sourceA.entries,...sourceB.entries] as unknown as ContentEntry[];
 const categories=[
  {id:'pop-disney-lionking',key:'DisneyLionKing',section:'film'},
  {id:'pop-pixar-toystory',key:'PixarToyStory',section:'film'},
@@ -26,15 +27,15 @@ describe('Pop culture character category block 01',()=>{
     expect(item!.filter).toEqual({type:'category',categoryKey:'id:'+c.id});
     expect(item!.label.trim().length).toBeGreaterThan(4);
     const matches=publishedWords(option.code).filter(w=>wordMatchesFilter(w,item!.filter));
-    expect(matches.length,`${option.code}: ${c.key} should be playable`).toBe(2);
+    expect(matches.length,`${option.code}: ${c.key} should be playable`).toBe(3);
    }
   }
  });
  it('retains all nine translations for six concepts, without confusing character names or versions',()=>{
-  expect(reviewedEntries).toHaveLength(54);
+  expect(reviewedEntries).toHaveLength(81);
   const ids=new Set(reviewedEntries.map(e=>e.entryId));
-  expect(ids.size).toBe(54);
-  for(const name of ['simba','mufasa','woody','buzz','chase','skye']){
+  expect(ids.size).toBe(81);
+  for(const name of ['simba','mufasa','timon','woody','buzz','jessie','chase','skye','marshall']){
    const peers=reviewedEntries.filter(e=>e.conceptId==='pop.char.'+name);
    expect(peers).toHaveLength(9);
    expect(new Set(peers.map(e=>e.language)).size).toBe(9);
