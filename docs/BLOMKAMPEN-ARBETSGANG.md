@@ -33,14 +33,14 @@ Ordarbete är inte klart bara för att ett block eller en teknisk kontroll passe
 
 | Del | Verifierat | Begränsning/kvar |
 |---|---|---|
-| Katalog | 7 813 poster totalt; 7 490 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
+| Katalog | 7 876 poster totalt; 7 553 med publiceringsstatus published; 323 utkast/granskningsposter | published är katalogstatus, inte Lovable-publicering |
 | Äldre första översyn | 6 446 aktuella signaturer efter byggets rättningar | språkstöd och visuell spelbarhet redovisas separat |
 | Äldre andra översyn | 6 043 aktuella egna ord-/ledtrådspar | omfattar inte de 87 särskilda grammatikövningarna |
-| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 63 783 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
+| Stödledtrådar | 4 248 redaktionellt signerade stödpar; 696 nya i grammatikblocket | alla 64 350 fungerande ordspråksval är inte separat redaktionellt attesterade stödöversättningar |
 | Talord | 198 poster: 1–20, 100 och 1 000 på nio språk; nu separat andragranskade | nya granskningssignaturer i expansion-review-signatures.json |
 | Talordsrättningar i denna runda | 58 poster, 61 fält | inga nya ord lades till i denna avstämning |
-| Nya geografiblock | 846 textposter i tio block | alla länder/städer och bild-/kartstöd är inte klara |
-| Språkåtkomst i vanlig ordträning | 63 783 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
+| Nya geografiblock | 909 textposter i elva block | alla länder/städer och bild-/kartstöd är inte klara |
+| Språkåtkomst i vanlig ordträning | 64 350 direkta/vaga uppslag fungerar, inga svarsläckageflaggor eller olösta nivåkonflikter | strukturell kontroll är inte ett modersmålsintyg |
 | Särskild grammatik | Alla 87 övningar har nu direkt och indirekt ledtråd på nio ledtrådsspråk: 783 par | separat aktuell grammatikkontroll, inte ett modersmålsintyg |
 | Långa svar | 13 identifierade för visuell kontroll | inte visuellt godkända |
 | 323 utkast | bevarade | kontrollera dubbletter, språk, inmatning, media och status före användning |
@@ -59,6 +59,7 @@ Ordarbete är inte klart bara för att ett block eller en teknisk kontroll passe
 - Ryssland/Moskva samt Paris, Berlin, Rom, Madrid, London och Ankara.
 - Peking, Tokyo, Nya Delhi, Bangkok, Canberra och Wellington.
 - Buenos Aires, Brasilia, Ottawa, Santiago, Havanna, Kairo, Nairobi, Rabat, Mexico City, Lima och Washington DC; Pretoria, Kapstaden och Bloemfontein med uttryckliga sydafrikanska huvudstadsfunktioner.
+- Förenade kungariket samt Ghana/Accra, Nigeria/Abuja och Senegal/Dakar.
 
 Bern beskrivs som förbundsstad/regeringssäte. Amsterdam är huvudstad och ska inte anges som regeringssäte. Textfrågor utan kartdata får inte ges påhittade media-ID:n.
 
@@ -77,8 +78,8 @@ Ord- och innehållspunkterna nedan utförs inom befintlig speldel. Förslag som 
 ### B. Geografi – världstäckning
 
 - Klart i block 05–08: återstående ovan listade länder, småstater och Ryssland; ytterligare sex huvudstäder i block 08. Se genomförda block.
-- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Nästa steg: nio ordposter för Storbritannien/Förenade kungariket efter begreppsavstämning mot England och befintliga kartutkast, därefter en fullständig geografisk mållista och nya länder. Block 09 och 10 har fyllt samtliga 18 tidigare huvudstadsluckor inom de 64 redan inventerade landsbegreppen. Det innebär inte global världstäckning. Europeisk geografi är ännu inte intygad komplett.
-- Fastställ och dokumentera geografisk mål-/namnlista; skilj länder, territorier, länderdelar och omstridda områden utan att blanda begreppen.
+- Block 07 kompletterar Luxemburg, Liechtenstein, Andorra, Monaco, San Marino och Vatikanstaten. Block 08 lägger till Ryssland/Moskva och Paris, Berlin, Rom, Madrid, London och Ankara. Block 11 har lagt till nio ordposter för Förenade kungariket utan att ändra England eller kartutkasten. En global baslista med 195 geografiska mål finns nu. Nästa steg är nya länder från mållistans faktiska luckor. Block 09 och 10 har fyllt samtliga 18 tidigare huvudstadsluckor inom de 64 redan inventerade landsbegreppen. Det innebär inte global världstäckning. Europeisk geografi är ännu inte intygad komplett.
+- Baslista klar i content/source/geography-targets.json: 193 FN-medlemsstater och två observatörsstater, med uttrycklig mappning mellan Heliga stolen och geografiska Vatikanstaten. 67 av 195 mål har landsord på nio språk; 128 återstår. Referensnamnen i mållistan är planeringsstöd, inte granskade spelord på alla språk. Territorier, länderdelar och andra statusfall inventeras separat utan att blandas in som automatiska dubbletter.
 - Alla vanliga begrepp på nio språk; lokala namn och accepterade etablerade varianter. Exakt pinyin, kana och hangul.
 - Gemensamt bild-/kart-/textstöd där granskade tillgångar finns. Användaren ska inte behöva ladda upp varje bild separat.
 
@@ -192,3 +193,17 @@ Faktaunderlag: https://www.gov.za/about-sa/south-africa-glance-1 ; https://www.g
 - **Memory: pausat, inväntar uttrycklig aktivering från användaren.** Punkten behålls, men ingen implementation startas under ordarbetet eller som automatisk fortsättning efteråt.
 - **Andra nya spelsätt/funktionella kategorier: pausade på samma villkor.** Innehållsutbyggnad i befintlig ordlogik fortsätter.
 - **Lärarläget: planerat efter slutfört ordarbete.** Genomför en krav- och funktionsinventering av allt tidigare avtalat och få samtliga avtalade funktioner att fungera tillsammans. Nuvarande lärarfunktioner får inte betraktas som färdiga enbart för att lärardelen finns eller tidigare har publicerats. Kontrollera inloggning, skapande/redigering/sparande av egna ord-/gloslistor, QR-delning och att elever kan öppna och spela rätt lista; behåll beslutet om ingen elevspårning. Detta konkretiserar tidigare överenskommet flöde och ersätter inte övriga tidigare krav. Memory och övriga pausade delar aktiveras inte av lärarlägesarbetet.
+
+## Senast sparat: geografiblock 11 och global mållista (2026-10-31)
+
+63 nya textposter på nio språk: Förenade kungariket samt Ghana/Accra, Nigeria/Abuja och Senegal/Dakar. UK-orden avser England, Skottland, Wales och Nordirland tillsammans. De ersätter inte England och använder inte ön Storbritannien som ett exakt liktydigt svar. Fem befintliga UK-kartutkast har kvar sina ursprungliga ID:n och draft-status; nya ordposter har egna ID:n. Nya länder använder befintliga ordspelskategorier och båda ledtrådsnivåerna. Inget nytt spelsätt har byggts.
+
+Totalt 7876 katalogposter, varav 7553 med published-status och 323 bevarade utkast/granskningsposter. Elva geografiblock omfattar 909 textposter och 101 begrepp. Innehållsbygget, fem innehålls-/granskningskontroller och alla 567 nya verkliga ledtrådsspråksuppslag passerar. Det är verifierat att de fem kartutkasten är bevarade och att en helt borttagen lands-/huvudstadsgrupp fortfarande upptäcks genom den globala mållistan. Alla tidigare granskningssignaturer är aktuella. Fullständigt Vite-appbygge, hela Vitest-sviten och visuell QA är inte körda. Ingen Lovable-publicering.
+
+Ny baslista: content/source/geography-targets.json, 195 geografiska mål baserade på 193 FN-medlemsstater och två observatörsstater. Statusen hålls explicit; FN-observatören Heliga stolen mappas till geografiska Vatikanstaten med en not om att de inte är identiska juridiska enheter. Kosovo, Taiwan, Västsahara, Cooköarna och Niue är upptagna för separat status-/namngranskning, inte automatiskt likställda med varandra eller med beroende territorier. Denna extra lista är inte uttömmande och en full territorielista återstår. Referensnamnen är planeringsetiketter, inte publicerade språkattester eller huvudstadsanspråk.
+
+Inventeringen läser nu mållistan. 67 av 195 mål har landsord på alla nio språk och 128 återstår. Detsamma gäller huvudstad eller uttrycklig stadsstat i denna bas; Sydafrikas funktioner granskas fortsatt separat. Noll luckor bland redan förekommande länder får inte längre misstolkas som global fullständighet. Nästa ordblock tas från saknade målkoder, exempelvis fler västafrikanska länder. Nytt katalogshard och import behöver ordnas när totalsumman passerar 8000; nuvarande åtta shards rymmer 124 ytterligare poster innan gränsen.
+
+Memory och andra nya spelsätt/funktionella kategorier är fortsatt pausade. Lärarläget får påbörjas först efter att hela den aktiva ord- och granskningskön är klar, enligt prioriteringen överst i denna fil.
+
+Faktaunderlag: https://ask.un.org/faq/14345 ; https://www.un.org/en/about-us/non-member-states ; https://www.ordnancesurvey.co.uk/blog/whats-the-difference-between-uk-britain-and-british-isles ; https://commonslibrary.parliament.uk/research-briefings/cbp-10649/ ; https://visitghana.com/greater-accra-region/ ; https://www.ghanamissionun.org/ghana-flag/ ; https://fcda.gov.ng/the-history-of-abuja/ ; https://canberra.foreignaffairs.gov.ng/about-nigeria.html ; https://www.au-senegal.com/dakar-ville-cosmopolite%2C022 .
