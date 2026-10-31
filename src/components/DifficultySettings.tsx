@@ -168,18 +168,24 @@ const DifficultySettings = ({
     setOpen(false);
   };
 
+  const teacherLockedText:Record<import('@/content/validation').ContentLanguage,string>={
+    sv:"Låst av läraren",en:"Locked by teacher",sr:"Закључано од наставника",
+    de:"Von der Lehrkraft gesperrt",es:"Bloqueado por el docente",
+    "zh-Hans":"由教师锁定",ja:"先生が設定を固定",ko:"선생님이 설정을 잠갔어요",fr:"Verrouillé par l'enseignant",
+  };
+  const teacherLockedLabel=teacherLockedText[language];
   if (locked) {
     // No Popover or event handlers in pupil mode: the entire setting is teacher-owned.
     return (
       <div
         data-testid="teacher-locked-difficulty"
         role="status"
-        aria-label={t.teacherLocked}
+        aria-label={teacherLockedLabel}
         className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full border-2 border-warning/40 bg-background/95 px-3 py-1.5 shadow-sm"
       >
         <Sparkles className="h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
         <div className="min-w-0 text-left leading-tight">
-          <span className="block text-sm font-semibold">{t.teacherLocked}</span>
+          <span className="block text-sm font-semibold">{teacherLockedLabel}</span>
           <span className="block text-xs text-muted-foreground">
             {wordEmoji} {actualWordLevel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {maxWrongGuesses} {t.wrongAllowed}
           </span>
