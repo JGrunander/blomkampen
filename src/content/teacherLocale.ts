@@ -50,7 +50,7 @@ const copy = {
     "Langue du menu",
   ],
   back: [
-    "Till huvudspelet",
+    "Tillbaka till huvudspelet",
     "Main game",
     "Главна игра",
     "Zum Hauptspiel",
