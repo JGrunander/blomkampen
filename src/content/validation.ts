@@ -31,6 +31,9 @@ export interface ContentEntry {
   grammaticalNumber?: "singular" | "plural";
   geoEntityId?: string;
   requiredMediaId?: string;
+  /** Missing-word lyric line displayed as context in the normal game. */
+  lyricPrompt?: string;
+  lyricSongTitle?: string;
   reading?: string;
   pronunciationSystem?: "pinyin" | "kana" | "hangul";
   inputMode?: "alphabet" | "hanzi-tiles" | "pinyin" | "kana" | "hangul";
@@ -122,6 +125,13 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if(e.grammaticalGender!==undefined&&!["masculine","feminine","common"].includes(e.grammaticalGender))fail("grammaticalGender","Invalid grammatical gender",id);
     if(e.grammaticalNumber!==undefined&&!["singular","plural"].includes(e.grammaticalNumber))fail("grammaticalNumber","Invalid grammatical number",id);
     if(e.learningGoals!==undefined&&(!Array.isArray(e.learningGoals)||e.learningGoals.some(g=>!["tense","compound","open-compound","hyphenated-compound","closed-compound"].includes(g))||new Set(e.learningGoals).size!==e.learningGoals.length))fail("learningGoals","Invalid or duplicate learning goal",id);
+    if (e.exerciseType === 'nursery-lyric') {
+      if (typeof e.lyricPrompt !== 'string' || !e.lyricPrompt.includes('＿')) fail('lyricPrompt','Missing masked song line',id);
+      if (typeof e.lyricSongTitle !== 'string' || !e.lyricSongTitle.trim()) fail('lyricSongTitle','Missing song title',id);
+      if (typeof e.lyricPrompt === 'string' && typeof e.acceptedAnswers?.[0] === 'string' &&
+          e.lyricPrompt.normalize('NFC').toLocaleUpperCase().includes(e.acceptedAnswers[0].normalize('NFC').toLocaleUpperCase()))
+          fail('lyricPrompt','The visible song line gives away the answer',id);
+    }
     if (typeof e.conceptId !== "string" || !e.conceptId) fail("conceptId", "Missing concept ID", id);
     if (!languageIds.includes(e.language)) fail("language", "Unsupported language", id);
     if (!languageIds.includes(e.inputAlphabetId)) fail("inputAlphabetId", "Unsupported input alphabet", id);
