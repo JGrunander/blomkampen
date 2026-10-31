@@ -1117,6 +1117,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               </Link>
             </Button>
           )}
+          <div className="flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2">
           <DifficultySettings
             locked={hasCustomWords}
             hasEasyWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "easy", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
@@ -1138,6 +1139,36 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             toddlerInputMode={toddlerInputMode}
             onToddlerInputModeChange={setToddlerInputMode}
           />
+            {(isSignCategory || canonicalCategory === "Babblarna") && (
+              <label
+                data-testid="mistake-mode-toggle"
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-primary/30 bg-background/95 shadow-sm sm:h-12 sm:w-auto sm:gap-2 sm:px-3"
+                title={isSignCategory
+                  ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
+                  : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
+              >
+                <input
+                  type="checkbox"
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-primary"
+                  aria-label={isSignCategory
+                    ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
+                    : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
+                  checked={isSignCategory ? signWithoutFailure : babblarnaMistakes}
+                  onChange={event => {
+                    if (isSignCategory) setSignWithoutFailure(event.target.checked);
+                    else setBabblarnaMistakes(event.target.checked);
+                    setGuessedLetters(new Set());
+                    setWrongGuesses(0);
+                  }}
+                />
+                <span className="sr-only sm:not-sr-only sm:text-xs sm:font-semibold">
+                  {isSignCategory
+                    ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
+                    : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
+                </span>
+              </label>
+            )}
+          </div>
         </motion.div>
         </div>
 
@@ -1276,24 +1307,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 />
               </motion.div>
             </div>
-            {(isSignCategory || canonicalCategory === "Babblarna") && (
-              <label className="pointer-events-auto relative z-20 flex max-w-40 items-center gap-2 rounded-xl border border-primary/30 bg-background/95 p-3 text-sm font-semibold shadow-sm">
-                <input
-                  type="checkbox"
-                  className="h-5 w-5 shrink-0 accent-primary"
-                  checked={isSignCategory ? signWithoutFailure : babblarnaMistakes}
-                  onChange={event => {
-                    if (isSignCategory) setSignWithoutFailure(event.target.checked);
-                    else setBabblarnaMistakes(event.target.checked);
-                    setGuessedLetters(new Set());
-                    setWrongGuesses(0);
-                  }}
-                />
-                <span>{isSignCategory
-                  ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
-                  : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}</span>
-              </label>
-            )}
             {/* Hint offer next to flower - hidden in toddler mode */}
             {!toddlerMode && (
               <div className="pointer-events-auto flex-shrink-0 -ml-[3mm]">
