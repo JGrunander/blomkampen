@@ -3,10 +3,12 @@ import source from '../../content/source/popculture-characters-01-2026-10-31.jso
 import {categoryGroup,buildCategoryMenu} from '@/content/categoryMenu';
 import {publishedWords,publishedCatalog} from '@/content/runtime';
 import {languageOptions} from '@/content/languages';
+import type {ContentEntry} from '@/content/validation';
 import {alphabetFor} from '@/utils/gameLanguageRules';
 import {scriptKeys} from '@/components/CharacterInput';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 
+const reviewedEntries=source.entries as unknown as ContentEntry[];
 const categories=[
  {id:'pop-disney-lionking',key:'DisneyLionKing',section:'film'},
  {id:'pop-pixar-toystory',key:'PixarToyStory',section:'film'},
@@ -29,17 +31,17 @@ describe('Pop culture character category block 01',()=>{
   }
  });
  it('retains all nine translations for six concepts, without confusing character names or versions',()=>{
-  expect(source.entries).toHaveLength(54);
-  const ids=new Set(source.entries.map(e=>e.entryId));
+  expect(reviewedEntries).toHaveLength(54);
+  const ids=new Set(reviewedEntries.map(e=>e.entryId));
   expect(ids.size).toBe(54);
   for(const name of ['simba','mufasa','woody','buzz','chase','skye']){
-   const peers=source.entries.filter(e=>e.conceptId==='pop.char.'+name);
+   const peers=reviewedEntries.filter(e=>e.conceptId==='pop.char.'+name);
    expect(peers).toHaveLength(9);
    expect(new Set(peers.map(e=>e.language)).size).toBe(9);
   }
  });
  it('makes every word, both clues and every input letter available in the game',()=>{
-  for(const e of source.entries){
+  for(const e of reviewedEntries){
    expect(e.reviewStatus).toBe('published');
    expect(e.exerciseType).toBe('vocabulary');
    expect(e.partOfSpeech).toBe('proper-noun');
