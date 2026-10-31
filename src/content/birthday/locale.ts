@@ -2,7 +2,7 @@ import type {ContentLanguage} from '../validation';
 const order:ContentLanguage[]=['sv','en','es','fr','de','sr','zh-Hans','ko','ja'];
 const rows={
  title:['Födelsedagssånger','Birthday songs','Canciones de cumpleaños','Chansons d’anniversaire','Geburtstagslieder','Рођенданске песме','生日歌','생일 노래','誕生日の歌'],
- back:['Till ordspelet','Back to words','Volver al juego','Retour au jeu','Zurück zum Wortspiel','Назад на игру','返回猜词游戏','단어 게임으로','単語ゲームへ'],
+ back:['Tillbaka till ordspelet','Back to words','Volver al juego','Retour au jeu','Zurück zum Wortspiel','Назад на игру','返回猜词游戏','단어 게임으로','単語ゲームへ'],
  instructions:['Lös ett ord i taget. Varje färdigt ord bygger vidare på sången.','Solve one word at a time. Each solved word builds the song.','Resuelve una palabra cada vez para construir la canción.','Trouve un mot à la fois pour construire la chanson.','Löse ein Wort nach dem anderen und baue das Lied auf.','Решавај реч по реч и састави песму.','一次猜一个词，逐步拼出整首歌。','한 단어씩 맞혀 노래를 완성해요.','一つずつ単語を当てて、歌を完成させよう。'],
  language:['Sångspråk','Song language','Idioma de la canción','Langue de la chanson','Liedsprache','Језик песме','歌曲语言','노래 언어','歌の言語'],
  hintLanguage:['Ledtrådsspråk','Clue language','Idioma de las pistas','Langue des indices','Hinweissprache','Језик наговештаја','提示语言','힌트 언어','ヒントの言語'],
