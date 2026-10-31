@@ -4,6 +4,16 @@ Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten f
 
 ## Aktiv prioritering – användarbeslut 2026-10-31
 
+### Senare uttrycklig prioritering: födelsedagssånger
+
+Användaren har nu uttryckligen aktiverat födelsedagssångerna FÖRE fortsatt ordutbyggnad. Barnet löser ett ord i taget med bokstäver/tecken och ledtrådar; varje färdigt ord läggs till den synliga sången i rätt ordning. Upprepade ord ska spelas på nytt. Det är ett specifikt undantag från pausen för nya funktioner nedan; Memory är fortsatt pausat.
+
+Implementerat i denna ändring: `/fodelsedag`, menyknapp i ordspelet, 17 sånger/textvarianter på nio språk och 423 ordomgångar. Alla ord har direkt betydelseledtråd på nio valbara språk samt en språkoberoende bildledtråd. Bildledtråden är inte en separat attesterad vag textledtråd. Se `docs/FODELSEDAGSSANGER-2026-10-31.md` för exakt urval, verifiering och återstående delar. Katalogens ordposter och granskningssignaturer ändras inte av denna separata sångsamling.
+
+Kvar: ansluta kontrollerade sånginspelningar; kontrollera/tillståndsklarera ytterligare moderna sånger i `src/content/birthday/pending.json`; kompletterande modersmåls- och visuell granskning. Vissa traditionella sånger har många verser; varje vald versions omfattning är uttrycklig. Det finns ingen verifierad popularitetsrankning och ingen utfästelse om att alla existerande födelsedagssånger ingår. Endast GitHub main, ingen ny Lovable-publicering.
+
+Den tidigare arbetskön bevaras nedan och återupptas efter födelsedagspunkten.
+
 1. **Pågår nu: ord och ledtrådar i den befintliga speldelen.** Fortsätt den avtalade innehållsutbyggnaden, språkgranskningen, lätt/svår ordnivå och direkta/indirekta ledtrådar. Innehållsteman i arbetskön är fortsatt ordarbete när de kan användas i den befintliga ordspelslogiken. Bygg inte nya spelsätt eller funktionella kategorier som en del av detta.
 2. **Pausat tills användaren uttryckligen aktiverar nästa steg: Memory och andra nya spelsätt/funktionella delar.** Behåll punkterna i att-göra-listan. Ett allmänt ”fortsätt jobba” avser aktivt ordarbete och aktiverar inte dessa pausade delar. De startar inte automatiskt när orden är klara.
 3. **Nästa tillåtna funktionsarbete efter att ordarbetet är klart: lärarläget.** Få lärarläget att fungera med samtliga tidigare överenskomna funktioner. Detta är ett uttryckligt undantag från pausen för nya funktionella delar och får påbörjas när ordarbetet är färdigt. Inventera då befintlig implementation och tidigare krav, bevara funktioner som redan fungerar och slutför hela det avtalade flödet, inklusive lärarinloggning, egna ord-/gloslistor och QR-delning utan elevspårning. Memory ingår inte i denna aktivering.
@@ -237,3 +247,4 @@ Faktaunderlag: https://www.dfat.gov.au/geo/benin ; https://porto-novo.mairie.bj/
 ### Senaste block 13
 
 Mali/Bamako och Niger/Niamey: 36 ordposter på nio språk, med direkta och indirekta ledtrådar. Niger hålls skilt från Nigeria. Katalogens nionde shard ingår nu i inläsningen. Innehållsbygget, fem innehållskontroller och geografikontrollen passerar. Full Vite/Vitest och webbläsar-QA återstår.
+
