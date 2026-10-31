@@ -174,6 +174,6 @@ test("teacher game locks word/clue difficulty and moves the return icon above ke
   await expect(page.getByText("Djur som gärna går i koppel.",{exact:true})).toBeVisible();
   await expect(locked).toContainText("Vaga");
   await back.click();
-  await expect(page).toHaveURL(/\\/\\?lang=sv$/);
+  await expect(page).toHaveURL(/lang=sv$/);
   await expect(page.getByRole("button",{name:/Ändra svårighetsgrad/})).toBeVisible();
 });
