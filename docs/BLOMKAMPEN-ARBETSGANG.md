@@ -248,3 +248,9 @@ Faktaunderlag: https://www.dfat.gov.au/geo/benin ; https://porto-novo.mairie.bj/
 
 Mali/Bamako och Niger/Niamey: 36 ordposter på nio språk, med direkta och indirekta ledtrådar. Niger hålls skilt från Nigeria. Katalogens nionde shard ingår nu i inläsningen. Innehållsbygget, fem innehållskontroller och geografikontrollen passerar. Full Vite/Vitest och webbläsar-QA återstår.
 
+
+## Menyplacering för musik (senaste användarbeslut)
+
+En separat huvudkategori **Musik** i kategoriväljaren samlar **Födelsedagssånger** och befintliga **Barnvisor**. Barnvisor flyttas ut ur Populärkultur. Födelsedagssånger öppnar det ordvisa sångbygget och behåller valt ord- och ledtrådsspråk; Barnvisor använder befintliga ordfrågor. Den tidigare separata födelsedagsknappen i huvudmenyn tas bort. Musik heter motsvarande på alla nio språk. Ingen ny sångtext eller ändrad spelregel ingår i denna menyflytt.
+
+Verifiering av menyflytten: två befintliga interaktionstester passerar. Den bredare kategorisviten ger samma tre talordsfel (math-cardinals i sv/en/sr) med både ursprunglig och ändrad categoryMenu.ts; dessa är alltså inte införda av musikflytten. En felaktig testtyp för getByRole från sångrundan rättades samtidigt.

@@ -4,7 +4,7 @@ import { publishedCatalog, publishedWords } from './runtime';
 import { getWordClassLabel, type WordClass, type WordFilter } from '@/utils/wordClassHelper';
 import { wordMatchesFilter } from '@/utils/wordSelection';
 
-export type MenuGroup = 'classes' | 'grammar' | 'themes' | 'stories' | 'world' | 'early' | 'signs';
+export type MenuGroup = 'classes' | 'grammar' | 'themes' | 'stories' | 'music' | 'world' | 'early' | 'signs';
 export type MenuOption = { id: string; label: string; example?: string; section?: 'film' | 'tv' | 'music'; filter: Exclude<WordFilter, {type:'multi'}> };
 const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 const rows = {
@@ -33,13 +33,14 @@ const rows = {
  close: ['Stäng','Close','Затвори','Schließen','Cerrar','关闭','閉じる','닫기','Fermer'],
 };
 export const categoryMenuText = (language: ContentLanguage) => Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[languages.indexOf(language)]])) as Record<keyof typeof rows,string>;
-export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','world','early','signs'];
+export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','early','signs'];
 const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','OpenCompounds','HyphenatedCompounds','ClosedCompounds']);
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);
-const storyKeys = new Set(['HarryPotter','Frost','Barnvisor']);
+const storyKeys = new Set(['HarryPotter','Frost']);
 export function categoryGroup(key: string): MenuGroup {
  if(key.startsWith('practice-') || grammarKeys.has(key)) return 'grammar';
  if(worldKeys.has(key)) return 'world';
+ if(key==='Barnvisor') return 'music';
  if(storyKeys.has(key)) return 'stories';
  if(key==='Babblarna') return 'early';
  if(key.startsWith('Teckenspråk')) return 'signs';
@@ -47,7 +48,7 @@ export function categoryGroup(key: string): MenuGroup {
 }
 export function buildCategoryMenu(language: ContentLanguage) {
  const words=publishedWords(language);
- const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],world:[],early:[],signs:[]};
+ const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
  const classes:WordClass[]=['substantiv','verb','adjektiv','adverb','preposition','interjection','particle','determiner','classifier'];
  for(const wordClass of classes){
@@ -75,4 +76,5 @@ export function buildCategoryMenu(language: ContentLanguage) {
  return groups;
 }
 export const sameMenuFilter = (a: WordFilter,b:WordFilter) => a.type===b.type && (a.type==='all'||a.type==='wordclass'&&b.type==='wordclass'&&a.wordClass===b.wordClass||a.type==='category'&&b.type==='category'&&a.categoryKey===b.categoryKey);
+
 

@@ -72,7 +72,7 @@ describe('Birthday song progression',()=>{
   render(<MemoryRouter initialEntries={['/fodelsedag?lang=en&hint=sv']}><BirthdaySongs/></MemoryRouter>);
   for(const key of ['H','A','P','Y'])fireEvent.keyDown(window,{key});
   fireEvent.click(screen.getByRole('button',{name:'Song language English'}));
-  fireEvent.click(screen.getByRole('button',{name:'Français',exact:true}));
+  fireEvent.click(screen.getByRole('button',{name:'Français'}));
   expect(screen.getByRole('combobox')).toHaveValue('fr-joyeux');
   expect(screen.getByRole('button',{name:'Langue des indices Svenska'})).toBeInTheDocument();
   expect(screen.getByTestId('collected-song')).not.toHaveTextContent('Happy');

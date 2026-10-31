@@ -7,7 +7,7 @@ vi.mock('@/content/categoryMenu', async importOriginal => {
  return {...actual, buildCategoryMenu: () => ({classes:[
   {id:'noun',label:'Substantiv',filter:{type:'wordclass',wordClass:'substantiv'}},
   {id:'verb',label:'Verb',filter:{type:'wordclass',wordClass:'verb'}},
- ],grammar:[],themes:[],stories:[],world:[],early:[],signs:[]})};
+ ],grammar:[],themes:[],stories:[],music:[],world:[],early:[],signs:[]})};
 });
 afterEach(cleanup);
 it('selects multiple categories directly and applies only on confirmation', () => {
@@ -37,3 +37,4 @@ it('removes selections using chips and lets closing discard a draft', () => {
  fireEvent.click(screen.getByRole('button',{name:'Alla ord'}));
  expect(screen.getByRole('button',{name:'Träna på Alla ord'})).toBeVisible();
 });
+

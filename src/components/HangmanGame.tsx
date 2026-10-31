@@ -22,8 +22,6 @@ import HintCard from "./HintCard";
 import HintOffer from "./HintOffer";
 import TitleFlower from "./TitleFlower";
 import GameCategorySelector from "./GameCategorySelector";
-import {Link} from 'react-router-dom';
-import {birthdayText} from '@/content/birthday/locale';
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
 import { transformHintData, HintDifficulty } from "@/utils/hintTransformer";
@@ -1110,9 +1108,9 @@ const HangmanGame = ({ customWords, customListName, forcedLanguage, forcedHintLa
           {!hasCustomWords && (
             <>
               <LanguageSelector language={language} onLanguageChange={handleLanguageChange} entryId={currentWord.entryId} supportLanguage={hintLanguage} />
-              <Link to={`/fodelsedag?lang=${language}&hint=${hintLanguage}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-primary/30 bg-white px-3 text-sm font-bold">🎂 {birthdayText(language,'title')}</Link>
               <GameCategorySelector
                 language={language}
+                hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 onWordFilterChange={handleWordFilterChange}
                 toddlerInputMode={toddlerInputMode}
