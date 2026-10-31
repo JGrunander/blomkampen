@@ -13,7 +13,6 @@ const Lander=lazyWithReload(()=>import("./pages/Lander"));
 
 const Larare=lazyWithReload(()=>import("./pages/Larare"));
 const Spela=lazyWithReload(()=>import("./pages/Spela"));
-const BirthdaySongs=lazyWithReload(()=>import("./pages/BirthdaySongs"));
 import NotFound from "./pages/NotFound";
 
 
@@ -34,7 +33,7 @@ const App = () => (
           <Route path="/larare" element={<Larare />} />
           <Route path="/ovningar" element={<LanguagePractice />} />
           <Route path="/spela" element={<Spela />} />
-          <Route path="/fodelsedag" element={<BirthdaySongs />} />
+          <Route path="/fodelsedag" element={<Navigate to="/" replace />} />
           <Route path="/barnvisor" element={<Navigate to="/" replace />} />
 
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
