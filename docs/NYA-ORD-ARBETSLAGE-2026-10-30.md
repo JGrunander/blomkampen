@@ -6,4 +6,6 @@ Startpunkt: docs/BLOMKAMPEN-ARBETSGANG.md och docs/content-review/current-workst
 
 Block 13: Mali/Bamako och Niger/Niamey, 36 nya poster på nio språk. Nionde katalogsharden inkluderas nu i inläsningen. Totalt 8020 poster, 7697 published och 323 bevarade utkast. 75 av 195 geografiska mål har nio språk; 120 återstår. 1350 geografiposter har flagg-/kartkoppling, 675 stadsfrågor har punkt inom kartvyn. Bygget, fem innehållskontroller och kartkontrollen passerar. 324 nya språkval fungerar. Full Vite/Vitest och webbläsar-QA återstår. Endast GitHub main.
 
-Nästa block: Burkina Faso/Ouagadougou, Guinea-Bissau/Bissau, Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro. Kontrollera sistnämnda punkt mot Abidjan före tillägg.
+Block 14 (2026-10-31): Burkina Faso/Ouagadougou och Guinea-Bissau/Bissau. 36 nya poster på nio språk, med självständiga lätta/svåra ordnivåer och direkta/vaga ledtrådar. Totalt 8056 poster, 7733 publiceringsmarkerade och 323 bevarade utkast. 77 av 195 landmål täcks, 118 återstår. Föregående 13 block och alla befintliga poster är bevarade. Grundfakta kontrollerade mot DFAT, Burkina Fasos presidentsida, FN och serbiska utrikesministeriet. Ingen ny kartbild eller Lovable-publicering. Fullt lokalt innehållsbygge, Vitest och visuell QA har ännu inte körts för detta block. 
+
+Nästa block: Cabo Verde/Praia och Elfenbenskusten/Yamoussoukro; kontrollera skillnaden mot Abidjan före tillägg.
