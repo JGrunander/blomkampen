@@ -20,6 +20,7 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
+import {portraitIdForEntry} from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
 import TitleFlower from "./TitleFlower";
 import GameCategorySelector from "./GameCategorySelector";
@@ -1152,6 +1153,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 : null;
               return (
                 <HintCard partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
+                  characterId={currentWord.exerciseType==="character-image"?portraitIdForEntry(currentWord.entryId):undefined}
                   hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
                   category={transformed?.category || translatedHint.category}
                   language={language} 
