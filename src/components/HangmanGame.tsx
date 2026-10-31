@@ -1192,6 +1192,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 : null;
               return (
                 <HintCard partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
+                  lyricPrompt={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricPrompt:undefined}
+                  lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
+                  lyricLanguage={inputLanguage}
                   characterId={currentWord.exerciseType==="character-image"?portraitIdForEntry(currentWord.entryId):undefined}
                   hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
                   category={transformed?.category || translatedHint.category}
