@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Jämna avstånd även med ljud – 2026-11-01
+
+Stående mobil mäter ordklass, kategori och synliga knappar och fördelar återstående bredd lika mellan dem. Samma mellanrum används fram till ljudknappen och mellan ljud och Nytt ord. Om innehållet inte ryms behålls minimiavstånd och kategorins befintliga radbrytning. När kategorin flyttar ner vänsterställs den exakt under ordklassen; centreringen gäller bara när båda ryms på samma rad. Bredd, språk, teckensnitt och ljudval räknas om; liggande CSS behålls. Visuell enhetskontroll återstår.
+
 ## Centrerad kategori på stående mobil – 2026-11-01
 
 Kategorin fyller och centreras i det återstående utrymmet mellan ordklass och åtgärdsknappar. Utrymmet räknas om automatiskt när uppläsningsknappen visas eller döljs. Långa kategorier flyttar fortfarande under ordklassen och centreras i textkolumnen utan överlapp. Övre radens text och knappar centreras också vertikalt. Endast stående mobil ändras.

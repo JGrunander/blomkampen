@@ -3,7 +3,7 @@ import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
 import { RotateCcw, Volume2 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
@@ -37,6 +37,7 @@ const HintCard = ({
   onNewGame, 
   showHint = true,
 }: HintCardProps) => {
+  const headerRef = useRef<HTMLDivElement>(null);
   const [muted, setMuted] = useState(isAudioMuted);
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
@@ -45,6 +46,51 @@ const HintCard = ({
     'zh-Hans': ['国家', '城市'], ja: ['国', '都市'], ko: ['나라', '도시'],
   } as const;
   const classLabel = geoKind ? geoLabels[language][geoKind === 'country' ? 0 : 1] : partOfSpeech === 'proper-noun' && language === 'sv' ? 'Namn' : partOfSpeechLabel(partOfSpeech, language);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    if (!header || typeof ResizeObserver === "undefined") return;
+    const portrait = window.matchMedia("(max-width: 767px) and (orientation: portrait)");
+    let active = true;
+    const measure = () => {
+      if (!active) return;
+      if (!portrait.matches) {
+        header.style.removeProperty("--hint-item-gap");
+        return;
+      }
+      // Measure text at its natural width, independent of wrapping and game zoom.
+      const labels = Array.from(header.querySelectorAll<HTMLElement>(".hint-card-meta span"));
+      const widths = labels.map(label => {
+        const copy = label.cloneNode(true) as HTMLElement;
+        copy.setAttribute("aria-hidden", "true");
+        copy.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;width:max-content;max-width:none;";
+        label.parentElement!.appendChild(copy);
+        const width = copy.offsetWidth;
+        copy.remove();
+        return width;
+      });
+      const actions = Array.from(header.querySelectorAll<HTMLElement>(".hint-card-actions > *"));
+      const labelWidth = widths.reduce((a, b) => a + b, 0);
+      const actionWidth = actions.reduce((total, action) => total + action.offsetWidth, 0);
+      widths.push(...actions.map(action => action.offsetWidth));
+      const minimum = parseFloat(getComputedStyle(document.documentElement).fontSize) * .5;
+      const gap = Math.max(minimum, (header.clientWidth - widths.reduce((a, b) => a + b, 0)) / Math.max(1, widths.length - 1));
+      header.style.setProperty("--hint-item-gap", `${gap}px`);
+      const textSpace = header.clientWidth - actionWidth - actions.length * gap;
+      header.dataset.categoryWrapped = String(labels.length > 1 && labelWidth + gap > textSpace + .5);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    header.querySelectorAll(".hint-card-actions > *").forEach(el => observer.observe(el));
+    portrait.addEventListener("change", measure);
+    document.fonts?.ready.then(measure);
+    measure();
+    return () => {
+      active = false;
+      observer.disconnect();
+      portrait.removeEventListener("change", measure);
+    };
+  }, [category, classLabel, language, muted, showHint, hint, onNewGame]);
 
   useEffect(() => {
     const update = () => setMuted(isAudioMuted());
@@ -88,7 +134,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
+      <div ref={headerRef} className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
         <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
