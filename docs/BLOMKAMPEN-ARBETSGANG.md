@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Liggande: full bredd och jämna mellanrum – 2026-11-01
+
+Översta raden använder nu kortets fulla innerbredd med en liten kantmarginal, i stället för tidigare 80 procent. Ordklass, kategori, ljud och Nytt ord hålls på samma flexrad med space-between och lika minimiavstånd. Text kan radbrytas inom sin egen plats vid behov; ljud och Nytt ord flyttar inte ner. Ljudets bredd är stabil även vid hover/tryck. Stående layout behålls. CSS-ändringen är granskad; visuell mobilkontroll återstår eftersom körbar webbläsare saknas. Ingen Lovable-publicering.
+
 ## Mobil: gemensam rad för kategori, ledtrådsspråk och ljud – 2026-11-01
 
 Senaste bildåterkopplingen ersätter föregående placering: på stående mobil delar nedflyttad kategori, Ledtråd på och uppläsningsknapp en gemensam flexrad med lika mellanrum. Kategoritexten kan radbrytas inom återstående utrymme; språkval och ljud hålls samman på samma rad. Naturlig kategoribredd mäts även efter att kategorin flyttats, så orienteringsbyte och nästa ord kan återställa översta raden. Övriga vyer behåller befintlig placering. Kodgranskad; fullständigt bygge och visuell verifiering återstår (lokal Chromium saknas). Ingen Lovable-publicering.
