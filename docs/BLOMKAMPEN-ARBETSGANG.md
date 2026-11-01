@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Finjusterad mobil efter återkoppling – 2026-11-01
+
+Mindre blomknappar/symboler på stående mobil, i:et helt ovanför sista rubrikbokstaven och kompaktare ledtrådsruta med begränsad läsbredd. Förstoringsglasets funktion, de förbättrade spelavstånden och 16:9 behålls. Detaljer finns i uppföljningen i [mobilrapporten](content-review/mobile-portrait-2026-11-01.md). Visuell mobilverifiering återstår.
+
 ## Stående mobil förbättrad efter skärmbild – 2026-11-01
 
 Användaren vill behålla 16:9 men förbättra stående mobil. Mobilvyn använder nu bredden bättre, fullständiga kategorinamn, innehållsanpassad svårighetsknapp och större blomma utan det gamla tomrummet. Storleksreglaget är kvar. Se [mobilrapport](content-review/mobile-portrait-2026-11-01.md). Visuell enhetskontroll återstår; ingen separat Lovable-publicering.

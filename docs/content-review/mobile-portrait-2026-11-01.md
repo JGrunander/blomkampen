@@ -21,3 +21,9 @@ Webbläsartest har lagts till för 320×568, 390×844 och 430×932 samt en kontr
 Endast GitHub main; ingen separat Lovable-publicering. Tidigare lanseringsgranskningens kvarpunkter gäller fortfarande.
 
 Slutresultat: 69 riktade tester passerar. Separat omkörning av de två omgångs-/skaltesterna passerar efter tillägg av mobilvillkoret: mobilstart är 100 %, manuellt 110 % bevaras även vid resize. TypeScript och produktionsbygge passerar. Webbläsarfallen är fortfarande okörda.
+
+## Uppföljning efter användarens återkoppling
+
+Användaren upplever ledtrådstexten som utdragen och de nya symbolerna som för stora, samt att i:et ligger fel mot sista bokstaven. En avgränsad CSS-justering för stående mobil gör blomknapparnas bilder 44 px (tryckytan är också 44 px), förstoringsglaset 18 px, lärarbokstaven 16 px före befintlig .85-skala och i-symbolen 15 px. I:et förankras med underkanten 3 px ovanför rubrikens hela radbox, högerställt över sista bokstaven, så det inte går ned över bokstaven. Glöden tonas ned proportionellt.
+
+Ledtrådsrutan begränsas till högst 22rem med kompaktare inre avstånd. Ledtråden får högst 34ch läsbredd, 15px text och 1.3 radavstånd; språkvalet centreras. Hela texten och hela kategorin finns kvar. Blommans förbättrade placering, tangentbordet, storleksreglaget och 16:9-reglerna bevaras. Visuell kontroll på en faktisk telefon återstår; ändringen är inte visuellt intygad.
