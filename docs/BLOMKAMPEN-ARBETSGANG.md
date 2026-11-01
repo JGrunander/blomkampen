@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Geografins visningsbrister prioriteras – 2026-11-01
+
+Kategoriutbyggnad pausas på användarens begäran tills geografin fungerar. 49 saknade lokala flaggor tillagda och registrerade (81 totalt). 1 431 geografiposter i nio språk, varav 711 städer/huvudstäder, kontrollerade med verkliga identitets-/karthjälpare: flaggor, geometri, världskoppling och stadspunkter har noll saknade kopplingar. Alla stadspunkter ligger i respektive kartvy. Full app-/visuell enhetskontroll återstår; ingen Lovable-publicering. Rapport: docs/content-review/geography-display-2026-11-01.md.
+
 ## Högskoleprovet: obrutet kategorinamn – 2026-11-01
 
 Mobilens kategorinamn hålls nu uttryckligen på en rad i mittkolumnen. Textstorleken följer kolumnens tillgängliga bredd och mellanrummen hålls till .5rem, så att sista t inte flyttas till en egen rad. Övriga kategoriers radflyttning behålls. Kodkontroll utförd; visuell kontroll på enhet återstår. Ingen Lovable-publicering.
