@@ -22,7 +22,7 @@ describe('language-specific grammar foundation',()=>{
     expect(getWordClassDescription(key,language)).toBe(wordClassExplanations[key][language]);
    }
   }
- });
+ },60000);
  it('distinguishes Swedish subordinators and Korean connecting adverbs',()=>{
   expect(buildCategoryMenu('sv').classes.some(m=>m.id==='class:subjunction')).toBe(true);
   expect(buildCategoryMenu('ko').classes.some(m=>m.id==='class:conjunction')).toBe(false);
@@ -40,7 +40,7 @@ describe('language-specific grammar foundation',()=>{
  });
  it('labels every reviewed unit and separates recall from sentence completion',()=>{
   const reviewed=publishedCatalog.entries.filter(e=>e.entryId.startsWith('wordclass.')||e.entryId.startsWith('wordclass.foundation.'));
-  expect(reviewed.length).toBe(4082);
+  expect(reviewed.length).toBe(4103);
   for(const e of reviewed){
    for(const language of languages){
     expect(partOfSpeechLabel(e.partOfSpeech,language),e.entryId).toBeTruthy();

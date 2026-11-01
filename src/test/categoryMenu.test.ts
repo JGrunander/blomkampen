@@ -4,9 +4,15 @@ import {languageOptions} from '@/content/languages';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 
+const menus = new Map<string, ReturnType<typeof buildCategoryMenu>>();
+const menuFor = (language: Parameters<typeof buildCategoryMenu>[0]) => {
+ if (!menus.has(language)) menus.set(language, buildCategoryMenu(language));
+ return menus.get(language)!;
+};
+
 describe('shared category menu',()=>{
  for(const {code} of languageOptions)it(`${code}: retains every available category and only offers playable choices`,()=>{
-  const groups=buildCategoryMenu(code),words=publishedWords(code);
+  const groups=menuFor(code),words=publishedWords(code);
   const options=menuGroupOrder.flatMap(group=>groups[group]);
   expect(new Set(options.map(o=>o.id)).size).toBe(options.length);
   for(const option of options)expect(words.some(w=>wordMatchesFilter(w,option.filter)),option.id).toBe(true);
@@ -17,14 +23,22 @@ describe('shared category menu',()=>{
   expect(groups.classes.every(o=>o.filter.type==='wordclass'&&!['tempus','särskrivning'].includes(o.filter.wordClass))).toBe(true);
   expect(Object.values(categoryMenuText(code)).every(Boolean)).toBe(true);
  });
+ it('selects exactly the 22 cardinal words in every language',()=>{
+  for(const {code} of languageOptions){
+   const option=menuFor(code).themes.find(o=>o.id==='math-cardinals')!;
+   const selected=publishedWords(code).filter(w=>wordMatchesFilter(w,option.filter));
+   expect(selected).toHaveLength(22);
+   expect(selected.every(w=>w.entryId?.startsWith('math.cardinal.'))).toBe(true);
+  }
+ });
  it('keeps language-specific grammar and special game mode keys',()=>{
-  expect(buildCategoryMenu('fr').grammar.find(o=>o.id==='practice-particles')?.label).toBe('Négation');
-  expect(buildCategoryMenu('zh-Hans').grammar.some(o=>o.id==='practice-classifiers')).toBe(true);
-  expect(buildCategoryMenu('sr').grammar.some(o=>o.id==='practice-determination')).toBe(false);
-  for(const language of ['ja','ko'] as const)expect(buildCategoryMenu(language).grammar.some(o=>o.id==='practice-particles')).toBe(true);
+  expect(menuFor('fr').grammar.find(o=>o.id==='practice-particles')?.label).toBe('Négation');
+  expect(menuFor('zh-Hans').grammar.some(o=>o.id==='practice-classifiers')).toBe(true);
+  expect(menuFor('sr').grammar.some(o=>o.id==='practice-determination')).toBe(false);
+  for(const language of ['ja','ko'] as const)expect(menuFor(language).grammar.some(o=>o.id==='practice-particles')).toBe(true);
   for(const language of ['sv','en','sr'] as const){
-   expect(buildCategoryMenu(language).signs).toHaveLength(2);
-   expect(buildCategoryMenu(language).signs.every(o=>o.filter.type==='category'&&o.filter.categoryKey.startsWith('Teckenspråk'))).toBe(true);
+   expect(menuFor(language).signs).toHaveLength(2);
+   expect(menuFor(language).signs.every(o=>o.filter.type==='category'&&o.filter.categoryKey.startsWith('Teckenspråk'))).toBe(true);
   }
  },15000);
 });

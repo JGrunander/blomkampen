@@ -2,6 +2,16 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Återupptaget och avstämt mot GitHub – 2026-11-01
+
+Bas: `31499f6177cddc090547e68e2d86ba27bb02e02d`. De 107 ordklassrättningarna och 90 grundövningarna fanns redan i main och har inte gjorts om. Återhämtat exakt 21 tidigare osparade övningar: engelska determinerare 3 kontexter, tyska adverb 8, japanska adverb 7 och franska adverb 3. Befintliga granskningsfält och de 90 grundövningarna är oförändrade. Stabilt ID-prefix: `wordclass.capacity.20261101.`; lägg inte in blocket igen.
+
+De tre adverbgrupperna når 100 olika svar; engelska determinerare når 100 kontexter (inte 100 olika ord). Totalt 12 151 publiceringsmarkerade poster och 323 bevarade utkast. Talordsmenyn använder kategori-ID så att den väljer exakt de avsedda 22 orden per språk.
+
+Verifierat: innehållsbygge, produktionsbygge, TypeScript, ordklasskapacitet, bevarade granskningssignaturer, sex grundgrammatiktester, återhämtnings-/dubblettest och talordstest för nio språk. Bredare menytest: 3 befintliga fel för `pop-disney-lionking` på svenska, engelska och serbiska; övriga 8 menytester passerar. Ingen visuell QA eller extern modersmålsgranskning i detta block. Ingen Lovable-publicering.
+
+Nästa arbete: inventera och bygg vidare på språkegna pronomen och bindeord; de omfattas ännu inte av 100-målet i kapacitetsskriptet. Håll Lejonkungen-filterfelet separat från ordklassarbetet. Orsaken till att föregående chattsession avbröts är inte tekniskt fastställd; verifierat är att detta block fanns lokalt men inte i main.
+
 ## Senaste avgränsning – 2026-11-01
 
 Användaren förtydligar: ändra endast sådant som behövs för varje språks ordklassregler och tillhörande grammatiska övningar. Bevara övrig fungerande visning, kategorihantering och ledtrådar. Orelaterade ändringar i den ännu osparade arbetskopian har återställts.
@@ -357,4 +367,5 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
 
