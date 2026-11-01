@@ -29,7 +29,7 @@ function loadPure(file,deps,names){
 }
 const helper=loadPure('src/utils/wordClassHelper.ts',{categoryIndex:meta.categories},['matchesFilter']);
 const {wordMatchesFilter,eligibleWords}=loadPure('src/utils/wordSelection.ts',{categories:meta.categories,matchesFilter:helper.matchesFilter},['wordMatchesFilter','eligibleWords']);
-const words=entries.map(e=>({...e,word:e.acceptedAnswers[0],category:'Högskoleprovet – vuxna'}));
+const words=entries.map(e=>({...e,word:e.acceptedAnswers[0],category:'Högskoleprovet'}));
 for(const w of words){
  assert.equal(wordMatchesFilter(w,{type:'all'}),false);
  for(const wordClass of ['substantiv','verb','adjektiv','adverb'])assert.equal(wordMatchesFilter(w,{type:'wordclass',wordClass}),false);
@@ -47,7 +47,7 @@ for(const language of languages){
  const menu=Object.values(buildCategoryMenu(language)).flat();
  const option=menu.find(o=>o.id===id);
  assert.equal(!!option,language==='sv',`Menu isolation: ${language}`);
- if(option){assert.deepEqual(option.filter,{type:'category',categoryKey:'id:'+id});assert.equal(runtime.publishedWords(language).filter(w=>wordMatchesFilter(w,option.filter)).length,279);}
+ if(option){assert.equal(option.label,'Högskoleprovet');assert.ok(buildCategoryMenu(language).gymnasium.some(o=>o.id===id));assert.deepEqual(option.filter,{type:'category',categoryKey:'id:'+id});assert.equal(runtime.publishedWords(language).filter(w=>wordMatchesFilter(w,option.filter)).length,279);}
  else assert.equal(runtime.publishedWords(language).length,0);
 }
 console.log('Actual runtime adapter and menu: Swedish-only category is visible and all 279 entries are reachable.');

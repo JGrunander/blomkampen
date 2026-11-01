@@ -2,9 +2,13 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Högskoleprovet: meny och sammanhållna svar – 2026-11-01
+
+Kategorin heter nu Högskoleprovet och ligger under Gymnasiet. Endast svenska och separat val gäller fortsatt. För just dessa ord hålls svarsrutorna på en rad och deras bredd/textstorlek anpassas efter utrymmet bredvid felräknaren. Det kortare kategorinamnet ersätter vuxentillägget även i ledtrådsrutan. Riktade innehålls- och menykontroller passerar; full appbyggnad och visuell enhetskontroll återstår. Ingen Lovable-publicering.
+
 ## Högskoleprovet – svenska vuxenord, 2026-11-01
 
-279 källkopplade provord och uttryck med 558 egna vuxenledtrådar. Endast svenska, med 33 lättare och 246 svårare ord. Välj Teman → Högskoleprovet – vuxna; kategorin ingår inte i Alla ord eller ordklassval. Nio prov täcks helt eller delvis (se rapport). Det tidigare omnämnda 540-ordsblocket kunde inte återfinnas och räknas inte in. Lokala schema-, urvals-, meny- och innehållstester passerar. Hela appbygget och visuell kontroll återstår; ingen Lovable-publicering. Se docs/content-review/hogskoleprovet-2026-11-01.md.
+279 källkopplade provord och uttryck med 558 egna vuxenledtrådar. Endast svenska, med 33 lättare och 246 svårare ord. Välj Gymnasiet → Högskoleprovet; kategorin ingår inte i Alla ord eller ordklassval. Nio prov täcks helt eller delvis (se rapport). Det tidigare omnämnda 540-ordsblocket kunde inte återfinnas och räknas inte in. Lokala schema-, urvals-, meny- och innehållstester passerar. Hela appbygget och visuell kontroll återstår; ingen Lovable-publicering. Se docs/content-review/hogskoleprovet-2026-11-01.md.
 
 ## Liggande: full bredd och jämna mellanrum – 2026-11-01
 

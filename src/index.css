@@ -582,3 +582,15 @@
           .word-game-shell .hint-portrait-toolbar .hint-read-aloud { flex: 0 0 2.75rem; }
         }
       
+
+/* Keep exam answers together; reserve space for the existing mistake counter. */
+.word-game-shell .answer-fit-row.answer-fit-row { width: 100%; min-width: 0; }
+.answer-fit-row > :last-child:not(.answer-fit-container) { flex-shrink: 0; }
+.answer-fit-container { container-type: inline-size; --answer-font-size: 1.125rem; flex: 1; min-width: 0; }
+.answer-fit-container .answer-fit-letters { flex-wrap: nowrap; gap: 0; padding-inline: 0; }
+.answer-fit-letters > div { flex-shrink: 1; min-width: 0; max-width: calc(100cqw / var(--answer-length)); margin-inline: min(2px, .3cqw); }
+.answer-fit-letters > div > span { font-size: min(var(--answer-font-size), calc(80cqw / var(--answer-length))); }
+
+@media (min-width: 640px) { .answer-fit-container { --answer-font-size: 1.5rem; } }
+@media (min-width: 768px) { .answer-fit-container { --answer-font-size: 1.875rem; } }
+@media (min-width: 1024px) { .answer-fit-container { --answer-font-size: 2.25rem; } }

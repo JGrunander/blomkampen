@@ -5,7 +5,7 @@ import { getWordClassLabel, type WordClass, type WordFilter } from '@/utils/word
 import { wordMatchesFilter } from '@/utils/wordSelection';
 import {grammarProfiles} from './grammarProfiles';
 
-export type MenuGroup = 'classes' | 'grammar' | 'themes' | 'stories' | 'music' | 'world' | 'early' | 'signs';
+export type MenuGroup = 'classes' | 'grammar' | 'themes' | 'stories' | 'music' | 'world' | 'early' | 'signs' | 'gymnasium';
 export type MenuOption = { id: string; label: string; example?: string; section?: 'film' | 'tv' | 'music'; filter: Exclude<WordFilter, {type:'multi'}> };
 const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 const rows = {
@@ -15,6 +15,7 @@ const rows = {
  all: ['Alla ord','All words','Све речи','Alle Wörter','Todas las palabras','全部词语','すべての言葉','모든 단어','Tous les mots'],
  classes: ['Ordklasser','Word classes','Врсте речи','Wortarten','Clases de palabras','词类','品詞','품사','Classes grammaticales'],
  grammar: ['Grammatik & stavning','Grammar & spelling','Граматика и правопис','Grammatik & Rechtschreibung','Gramática y ortografía','语法与书写','文法・表記','문법과 맞춤법','Grammaire et orthographe'],
+ gymnasium: ['Gymnasiet','Upper secondary school','Средња школа','Oberstufe','Bachillerato','高中','高校','고등학교','Lycée'],
  themes: ['Teman','Themes','Теме','Themen','Temas','主题','テーマ','주제','Thèmes'],
  stories: ['Populärkultur','Popular culture','Популарна култура','Popkultur','Cultura popular','流行文化','ポップカルチャー','대중문화','Culture populaire'],
  world: ['Länder & världen','Countries & the world','Земље и свет','Länder & Welt','Países y el mundo','国家与世界','国と世界','나라와 세계','Pays et monde'],
@@ -34,11 +35,12 @@ const rows = {
  close: ['Stäng','Close','Затвори','Schließen','Cerrar','关闭','閉じる','닫기','Fermer'],
 };
 export const categoryMenuText = (language: ContentLanguage) => Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[languages.indexOf(language)]])) as Record<keyof typeof rows,string>;
-export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','early','signs'];
+export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','gymnasium','early','signs'];
 const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','OpenCompounds','HyphenatedCompounds','ClosedCompounds']);
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);
 const storyKeys = new Set(['HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
 export function categoryGroup(key: string): MenuGroup {
+ if(key==='hogskoleprovet-sv') return 'gymnasium';
  if(key.startsWith('practice-') || grammarKeys.has(key)) return 'grammar';
  if(worldKeys.has(key)) return 'world';
  if(key==='Barnvisor') return 'music';
@@ -49,7 +51,7 @@ export function categoryGroup(key: string): MenuGroup {
 }
 export function buildCategoryMenu(language: ContentLanguage) {
  const words=publishedWords(language);
- const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],early:[],signs:[]};
+ const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],gymnasium:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
  const classes=grammarProfiles[language].classes;
  for(const wordClass of classes){
@@ -77,6 +79,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
  return groups;
 }
 export const sameMenuFilter = (a: WordFilter,b:WordFilter) => a.type===b.type && (a.type==='all'||a.type==='wordclass'&&b.type==='wordclass'&&a.wordClass===b.wordClass||a.type==='category'&&b.type==='category'&&a.categoryKey===b.categoryKey);
+
 
 
 
