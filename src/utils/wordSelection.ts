@@ -10,7 +10,7 @@ export const swedishSjSoundEntryIds = new Set([
  'legacy.sv.0346','legacy.sv.0371','legacy.sv.0467','legacy.sv.0489',
  'legacy.sv.0525','legacy.sv.0596','legacy.sv.0608','shared.expression.self-esteem.sv'
 ]);
-export const explicitWordClass=(part?:string):WordClass|undefined=>({adverb:'adverb',preposition:'preposition',interjection:'interjection',particle:'particle',determiner:'determiner',classifier:'classifier',noun:'substantiv','proper-noun':'substantiv',adjective:'adjektiv',verb:'verb',tense:'tempus',compound:'särskrivning'} as Record<string,WordClass>)[part??''];
+export const explicitWordClass=(part?:string):WordClass|undefined=>({pronoun:'pronoun',conjunction:'conjunction',subjunction:'subjunction',numeral:'numeral',adnominal:'adnominal','na-adjective':'adjektiv',adverb:'adverb',preposition:'preposition',interjection:'interjection',particle:'particle',determiner:'determiner',classifier:'classifier',noun:'substantiv','proper-noun':'substantiv',adjective:'adjektiv',verb:'verb',tense:'tempus',compound:'särskrivning'} as Record<string,WordClass>)[part??''];
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if((filter.type==='all'||filter.type==='wordclass')&&word.categoryIds?.some(id=>explicitOnlyIds.has(id)))return false;
@@ -33,6 +33,7 @@ export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
 export function eligibleWords(words:WordData[],difficulty:Difficulty,filter:WordFilter={type:'all'}){
  return words.filter(word=>word.difficulty===difficulty&&wordMatchesFilter(word,filter));
 }
+
 
 
 

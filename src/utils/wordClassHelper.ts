@@ -2,7 +2,7 @@ import { partOfSpeechLabel } from '@/content/grammar';
 import {wordClassExplanations, learningGoalLabels} from '@/content/wordClassExplanations';
 import type {ContentLanguage} from '@/content/validation';
 import categoryIndex from "@/content/category-index.json";
-export type WordClass = "adverb" | "preposition" | "interjection" | "particle" | "determiner" | "classifier" | "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
+export type WordClass = "pronoun" | "conjunction" | "subjunction" | "numeral" | "adnominal" | "adverb" | "preposition" | "interjection" | "particle" | "determiner" | "classifier" | "substantiv" | "adjektiv" | "verb" | "tempus" | "särskrivning" | "open compound" | "hyphenated compound" | "closed compound";
 
 // Map category keys to word classes
 const categoryToWordClass: Record<string, WordClass> = {
@@ -376,5 +376,6 @@ export function getClassCategoryTitle(language: "sv" | "en" | "sr"): string {
   if (language === "en") return "Word class or category";
   return "Врста или категорија";
 }
+
 
 

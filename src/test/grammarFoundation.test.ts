@@ -1,0 +1,74 @@
+import {describe,it,expect} from 'vitest';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {buildCategoryMenu} from '@/content/categoryMenu';
+import {wordMatchesFilter} from '@/utils/wordSelection';
+import {exerciseHint} from '@/content/exercises';
+import {wordClassExplanations} from '@/content/wordClassExplanations';
+import {getWordClassDescription} from '@/utils/wordClassHelper';
+import {partOfSpeechLabel} from '@/content/grammar';
+import {applyGrammarReview,type GrammarReview} from '@/content/grammarReview';
+import corrections from '@/content/reviews/grammar-foundation.json';
+import type {ContentLanguage,ContentPackage} from '@/content/validation';
+const languages=Object.keys(publishedCatalog.languageVariants) as ContentLanguage[];
+const entry=(language:string,answer:string)=>publishedCatalog.entries.find(e=>e.entryId.startsWith('wordclass.')&&e.language===language&&e.acceptedAnswers[0]===answer)!;
+describe('language-specific grammar foundation',()=>{
+ it('makes numerals and pronouns reachable in all nine actual menus',()=>{
+  for(const language of languages){
+   const menu=buildCategoryMenu(language).classes;
+   for(const key of ['numeral','pronoun'] as const){
+    const filter={type:'wordclass' as const,wordClass:key};
+    expect(menu.some(m=>m.id==='class:'+key)).toBe(true);
+    expect(publishedWords(language).filter(w=>wordMatchesFilter(w,filter)).length).toBeGreaterThan(0);
+    expect(getWordClassDescription(key,language)).toBe(wordClassExplanations[key][language]);
+   }
+  }
+ });
+ it('distinguishes Swedish subordinators and Korean connecting adverbs',()=>{
+  expect(buildCategoryMenu('sv').classes.some(m=>m.id==='class:subjunction')).toBe(true);
+  expect(buildCategoryMenu('ko').classes.some(m=>m.id==='class:conjunction')).toBe(false);
+  expect(publishedCatalog.entries.find(e=>e.entryId==='wordclass.foundation.ko.connector.addition')?.partOfSpeech).toBe('adverb');
+ });
+ it('does not confuse adverbial function with lexical class',()=>{
+  expect(entry('de','PLÖTZLICH').partOfSpeech).toBe('adjective');
+  expect(entry('de','ZIEMLICH').partOfSpeech).toBe('adjective');
+  for(const word of ['GLEICH','BESONDERS','OFFENBAR','WAHRSCHEINLICH'])expect(entry('de',word).partOfSpeech).toBe('adverb');
+  expect(entry('ko','나중에').partOfSpeech).toBe('adverbial-expression');
+  expect(entry('ja','きれい').partOfSpeech).toBe('na-adjective');
+  expect(entry('fr','À PEINE').partOfSpeech).toBe('adverbial-expression');
+  const words=publishedWords('ko');
+  expect(wordMatchesFilter(words.find(w=>w.entryId===entry('ko','나중에').entryId)!,{type:'wordclass',wordClass:'adverb'})).toBe(false);
+ });
+ it('labels every reviewed unit and separates recall from sentence completion',()=>{
+  const reviewed=publishedCatalog.entries.filter(e=>e.entryId.startsWith('wordclass.')||e.entryId.startsWith('wordclass.foundation.'));
+  expect(reviewed.length).toBe(4082);
+  for(const e of reviewed){
+   for(const language of languages){
+    expect(partOfSpeechLabel(e.partOfSpeech,language),e.entryId).toBeTruthy();
+    const clue=exerciseHint(publishedCatalog,e,language);
+    expect(clue?.hint,e.entryId).toBeTruthy();expect(clue?.vagueHint,e.entryId).toBeTruthy();
+    expect(clue?.hint).not.toBe(clue?.vagueHint);
+    if(e.practiceKind==='sentence-completion'){
+     expect(e.exercisePrompt).not.toBe('___');
+     expect(clue?.hint.endsWith('\n'+e.exercisePrompt)).toBe(true);
+     expect(clue?.vagueHint?.endsWith('\n'+e.exercisePrompt)).toBe(true);
+    }
+   }
+   expect(e.practiceKind).toBe(e.exercisePrompt==='___'?'word-recall':'sentence-completion');
+  }
+ });
+ it('keeps companionship distinct from instrumental use on every clue language',()=>{
+  for(const [l,w] of [['ja','と'],['ko','와'],['ko','과']]){
+   const e=entry(l,w);for(const language of languages){
+    const clue=exerciseHint(publishedCatalog,e,language)!;
+    expect(clue.hint).not.toMatch(/redskap|instrument|Werkzeug|道具|도구/);
+   }
+  }
+ });
+ it('does not silently apply a review to a changed answer',()=>{
+  const review=corrections as GrammarReview;
+  const first=Object.keys(review.patches)[0];
+  const source={...publishedCatalog,entries:[{...publishedCatalog.entries.find(e=>e.entryId===first)!,acceptedAnswers:['CHANGED']}]} as ContentPackage;
+  expect(()=>applyGrammarReview(source,{...review,patches:{[first]:review.patches[first]},entries:[]})).toThrow(/answer changed/);
+ });
+
+});

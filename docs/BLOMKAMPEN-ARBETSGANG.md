@@ -2,6 +2,14 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Senaste avgränsning – 2026-11-01
+
+Användaren förtydligar: ändra endast sådant som behövs för varje språks ordklassregler och tillhörande grammatiska övningar. Bevara övrig fungerande visning, kategorihantering och ledtrådar. Orelaterade ändringar i den ännu osparade arbetskopian har återställts.
+
+## Senaste ordklassgranskning – 2026-11-01
+
+Se [pedagogisk grund och rättningar](content-review/grammar-foundation-2026-11-01.md) och aktuell maskinrapport. 12 130 publicerbara poster, 323 bevarade utkast; 90 nya språkegna meningsövningar. Ordträning skiljs från meningsluckor. Kvarvarande kapacitetsluckor och språkgranskning framgår uttryckligen av rapporten. Tidigare totalsiffror längre ned är historiska. Ingen Lovable-publicering.
+
 ## Senaste beslut: födelsedagskategorin borttagen
 
 Användaren har återkallat födelsedagsläget eftersom det inte passar upplägget. Ta bort menyalternativet och låt `/fodelsedag` gå tillbaka till huvudspelet. Tidigare aktivering och återstående födelsedagsarbete nedan är historik, inte aktiv arbetskö. Barnvisor i vanliga ordspelet behålls.
@@ -349,3 +357,4 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+

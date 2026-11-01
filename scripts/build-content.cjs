@@ -2,7 +2,9 @@ const fs=require('node:fs'),path=require('node:path');
 const {root,readBank,assertValid,validation,loadTS}=require('./content-tools.cjs');
 // Apply reviewed editorial corrections before validation and publication.
 require('./review-existing-content.cjs').applyToCatalog(root);
-const bank=readBank();assertValid(bank);
+const rawBank=readBank();
+const {applyGrammarReview}=loadTS('src/content/grammarReview.ts');
+const bank=applyGrammarReview(rawBank,JSON.parse(fs.readFileSync(path.join(root,'src/content/reviews/grammar-foundation.json'),'utf8')));assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
@@ -44,5 +46,6 @@ const published={schemaVersion:1,clueSets:bank.clueSets,languageVariants:bank.la
 fs.writeFileSync(path.join(root,'src/content/published.json'),JSON.stringify(published)+'\n');
 fs.writeFileSync(path.join(root,'src/content/category-index.json'),JSON.stringify(published.categories)+'\n');
 console.log(`Content: ${entries.length} published, ${bank.entries.length-entries.length} drafts/review`);
+
 
 

@@ -23,7 +23,10 @@ function capacity(words,language,wordClass){
  const unique=new Set(es.map(w=>w.word.normalize('NFC').toLocaleLowerCase(language)));
  const contexts=new Set(es.map(w=>w.word+'\0'+w.hint));
  const row={exercises:es.length,uniqueAnswers:unique.size,uniqueContexts:contexts.size,easy:es.filter(w=>w.difficulty==='easy').length,hard:es.filter(w=>w.difficulty==='hard').length};
- assert.ok((open.includes(wordClass)?unique.size:contexts.size)>=100,`${language}.${wordClass}: ${JSON.stringify(row)}`);
+ const actual=open.includes(wordClass)?unique.size:contexts.size;
+ assert.ok(actual>0,`${language}.${wordClass}: no playable content`);
+ row.target=100;row.shortfall=Math.max(0,100-actual);
+ if(!process.argv.includes('--report-only'))assert.equal(row.shortfall,0,`${language}.${wordClass}: ${JSON.stringify(row)}`);
  return row;
 }
 const counts={};for(const l of languages){const words=publishedWords(l);counts[l]=Object.fromEntries([...open,...closed[l]].map(c=>[c,capacity(words,l,c)]));}
@@ -90,3 +93,4 @@ const cut=added.find(e=>e.language==='ja'&&e.supportClueKey==='verb.cut');
 assert.equal(wear.acceptedAnswers[0],cut.acceptedAnswers[0]);
 assert.notEqual(exerciseHint(bank,wear,'en').hint,exerciseHint(bank,cut,'en').hint);
 console.error('Shared clues, same-context levels, homographs, editor and negative import/validation checks passed.');
+
