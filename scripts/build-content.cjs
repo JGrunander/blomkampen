@@ -40,8 +40,9 @@ if(!publication.valid)throw Error(publication.issues.slice(0,20).map(i=>`${i.ent
 const supported={sv:'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ',en:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',sr:'АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШ'};
 for(const e of entries)if(supported[e.language]){const alphabet=supported[e.inputAlphabetId];if(!alphabet||e.acceptedAnswers.some(a=>[...a].some(c=>!alphabet.includes(c)&&c!==' '&&c!=='-')))throw Error(`Unsupported input in existing alphabet game: ${e.entryId}`);}
 const ids=new Set(entries.flatMap(e=>e.categoryIds));
-const published={schemaVersion:1,languageVariants:bank.languageVariants,categories:bank.categories.filter(c=>ids.has(c.id)),entries};
+const published={schemaVersion:1,clueSets:bank.clueSets,languageVariants:bank.languageVariants,categories:bank.categories.filter(c=>ids.has(c.id)),entries};
 fs.writeFileSync(path.join(root,'src/content/published.json'),JSON.stringify(published)+'\n');
 fs.writeFileSync(path.join(root,'src/content/category-index.json'),JSON.stringify(published.categories)+'\n');
 console.log(`Content: ${entries.length} published, ${bank.entries.length-entries.length} drafts/review`);
+
 

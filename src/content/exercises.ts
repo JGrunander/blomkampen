@@ -18,6 +18,12 @@ export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language
  return sameLevel.length===1?sameLevel[0]:candidates.length===1?candidates[0]:null;
 }
 export function exerciseHint(bank:ContentPackage,entry:ContentEntry,language:ContentLanguage){
+ if(entry.supportClueKey){
+  const clue=bank.clueSets?.[entry.supportClueKey]?.[language];
+  if(!clue||!entry.exercisePrompt)return null;
+  const append=(text:string)=>entry.exercisePrompt==='___'?(text.includes('___')?text:text+' ___'):text+'\n'+entry.exercisePrompt;
+  return {hint:append(clue.hint),vagueHint:append(clue.vagueHint)};
+ }
  if(entry.language===language)return {hint:entry.hint,vagueHint:entry.vagueHint};
  const explicit=entry.hintTranslations?.[language];
  if(explicit)return explicit;

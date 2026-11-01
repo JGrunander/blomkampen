@@ -18,6 +18,9 @@ export interface ContentEntry {
   hint: string;
   hintTranslations?: Partial<Record<ContentLanguage,{hint:string;vagueHint?:string}>>;
   clueTemplate?: 'wordclass-context';
+  /** Meaning support is independent of the native exercise sentence. */
+  supportClueKey?: string;
+  exercisePrompt?: string;
   exerciseKey?: string;
   /** Reviewed entry links for legacy meanings; never inferred from list position. */
   translationEntryIds?: Partial<Record<ContentLanguage,string>>;
@@ -42,6 +45,7 @@ export interface ContentEntry {
   composition?: { initial: string; medial: string; final: string };
 }
 export interface ContentPackage {
+  clueSets?: Record<string,Record<ContentLanguage,{hint:string;vagueHint:string}>>;
   revision?: number;
   schemaVersion: 1;
   packageId: string;
@@ -98,6 +102,13 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
   if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
   const languageIds: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko", "fr"];
   for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key as ContentLanguage)) fail("languageVariants",`Unsupported language: ${key}`);
+  if(p.clueSets!==undefined){
+    if(!p.clueSets||typeof p.clueSets!=='object'||Array.isArray(p.clueSets))fail('clueSets','Expected shared meaning clues');
+    else for(const [key,set]of Object.entries(p.clueSets))for(const l of languageIds){
+      const h=set?.[l];
+      if(!h||typeof h.hint!=='string'||!h.hint.trim()||typeof h.vagueHint!=='string'||!h.vagueHint.trim()||h.hint===h.vagueHint)fail('clueSets',`Missing or identical direct/indirect clue: ${key}.${l}`);
+    }
+  }
   const ids = new Set<string>();
   const categories = new Set<string>();
   const media = new Set(options.availableMediaIds ?? []);
@@ -147,6 +158,11 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
         const target=p.entries.find(item=>item?.entryId===targetId);
         if(!languageIds.includes(language as ContentLanguage)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||e.exerciseType!=='vocabulary'||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
       }
+    }
+    if(e.supportClueKey!==undefined){
+      if(typeof e.supportClueKey!=='string'||!p.clueSets?.[e.supportClueKey])fail('supportClueKey','Unknown meaning clue set',id);
+      if(e.exerciseType!=='grammar-completion'||typeof e.exercisePrompt!=='string'||!e.exercisePrompt.includes('___'))fail('exercisePrompt','Missing native gap context',id);
+      if(e.clueTemplate)fail('clueTemplate','Shared meaning clues must not use instruction-only fallback',id);
     }
     if(e.clueTemplate!==undefined&&(e.clueTemplate!=='wordclass-context'||!e.hint?.includes('\n')||!e.vagueHint?.includes('\n')||e.exerciseType!=='grammar-completion'))fail('clueTemplate','Invalid word-class context template',id);
     if(e.hintTranslations!==undefined){

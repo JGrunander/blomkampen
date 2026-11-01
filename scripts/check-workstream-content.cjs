@@ -33,8 +33,11 @@ function inspect(bank,baseline,expansion){
   assert.equal(e.exerciseType,'grammar-completion');
   for(const l of languages){const clue=l===e.language?e:e.hintTranslations?.[l];assert(clue?.hint?.trim()&&clue?.vagueHint?.trim(),'Missing grammar clue pair '+id+' '+l);assert.notEqual(clue.hint.trim(),clue.vagueHint.trim());}
  }
+ const expansionWords=bank.entries.filter(e=>e.entryId.startsWith('wordclass.20261101.'));
+ const {exerciseHint}=require('./content-tools.cjs').loadTS('src/content/exercises.ts');
+ for(const e of expansionWords)for(const l of languages){const clue=exerciseHint(bank,e,l);assert(clue?.hint&&clue.vagueHint&&clue.hint!==clue.vagueHint,'Missing expansion meaning support '+e.entryId+' '+l);}
  const grammar=bank.entries.filter(e=>e.exerciseType==='grammar-completion'&&!e.vagueHint?.trim());
- return {publishedEntries:bank.entries.length,vocabularyEntries:audit.summary.vocabularyEntries,vocabularyClueLookups:audit.summary.clueLookups,missingVocabularyClueLookups:audit.summary.missingClueLookups,baselineFirstReviews:signatures.reviewedEntrySignatures,baselineSecondReviews:signatures.secondReviewSignatures,cardinalSecondReviews:198,grammarSecondReviews:grammarReviews.length,grammarClueLanguagePairs:grammarReviews.length*languages.length,expandedGeographyConcepts:expandedConcepts.length,expandedGeographyEntries:added.length,unresolvedLevelConflicts:0,answerLeakFlags:0,grammarEntriesMissingIndirect:grammar.map(e=>e.entryId),longAnswerEntries:audit.ledger.filter(e=>e.flags.includes('long-answer-needs-playability-check')).map(e=>({entryId:e.entryId,word:e.word,language:e.language})),perLanguage:audit.summary.perLanguage};
+ return {wordclassExpansionEntries:expansionWords.length,wordclassMeaningSets:Object.keys(bank.clueSets??{}).length,wordclassClueLanguagePairs:expansionWords.length*languages.length,wordclassReviewReport:"docs/content-review/wordclass-review-2026-11-01.json",publishedEntries:bank.entries.length,vocabularyEntries:audit.summary.vocabularyEntries,vocabularyClueLookups:audit.summary.clueLookups,missingVocabularyClueLookups:audit.summary.missingClueLookups,baselineFirstReviews:signatures.reviewedEntrySignatures,baselineSecondReviews:signatures.secondReviewSignatures,cardinalSecondReviews:198,grammarSecondReviews:grammarReviews.length,grammarClueLanguagePairs:grammarReviews.length*languages.length,expandedGeographyConcepts:expandedConcepts.length,expandedGeographyEntries:added.length,unresolvedLevelConflicts:0,answerLeakFlags:0,grammarEntriesMissingIndirect:grammar.map(e=>e.entryId),longAnswerEntries:audit.ledger.filter(e=>e.flags.includes('long-answer-needs-playability-check')).map(e=>({entryId:e.entryId,word:e.word,language:e.language})),perLanguage:audit.summary.perLanguage};
 }
 if(require.main===module){
  const bank=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'))),baseline=JSON.parse(fs.readFileSync(path.join(root,'content/source/existing-review-decisions.json'))),expansion=JSON.parse(fs.readFileSync(path.join(root,'content/source/expansion-review-signatures.json')));
@@ -43,6 +46,7 @@ if(require.main===module){
  console.log('PASS: '+JSON.stringify({published:summary.publishedEntries,vocabularyLookups:summary.vocabularyClueLookups,firstReviews:summary.baselineFirstReviews,secondReviews:summary.baselineSecondReviews,cardinalReviews:198,openGrammarEntries:summary.grammarEntriesMissingIndirect.length,longAnswers:summary.longAnswerEntries.length}));
 }
 module.exports={inspect};
+
 
 
 

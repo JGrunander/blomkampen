@@ -326,3 +326,17 @@ Kvar: full redaktionell kontroll av samtliga 3 992 nya poster, inklusive accepte
 
 Referens för japanska adjektiv: https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf (Japan Foundation).
 
+
+## Aktuellt avslut: ordklassgranskning 2026-11-01
+
+De 3 992 utökade ordklassövningarna är nu redaktionellt genomgångna och kopplade till 689 betydelsestöd med direkta och indirekta ledtrådar på nio språk (6 201 delade betydelse-/språkpar). Det ersätter profilblockets tidigare kvarpunkt om enbart översatta standardinstruktioner. Totalt 35 928 verkliga ledtrådsuppslag kontrolleras. Explicit betydelselänkning med källfingeravtryck skyddar bland annat japanska homografer. Övningsmeningen behåller ordspråket; själva betydelsehjälpen följer det valda ledtrådsspråket. Byte av ledtrådsnivå byter inte mening.
+
+Rättningar omfattar japanska adjektivformer, en japansk interjektion som fick adverbiell kontext, en spansk adverbdubblett, felaktiga eller läckande luckmeningar samt särskilt stöd för tandborstning och japansk memorering. Ytterligare nio äldre huvudstadsledtrådar för Bissau avslöjade svaret i landsnamnet och är rättade utan ändrade geografiska identiteter.
+
+Minst 100 olika svar finns i substantiv, adjektiv, verb och adverb på samtliga nio språk. Mindre slutna klasser har minst 100 olika kontextövningar; detta är inte 100 olika prepositioner, artiklar, partiklar eller måttord. Antalen omfattar båda ordnivåerna tillsammans. 12 040 publiceringsmarkerade poster och 323 bevarade utkast; ingen Lovable-publicering.
+
+Innehållsbygge, ordklasskapacitet, granskningens reproducerbarhet, befintliga första-/andra-/stödgranskningar, arbetsströmskontroll och riktad TypeScript-typkontroll passerar. Negativa tester kontrollerar saknade översättningar, identiska ledtrådsnivåer, importkonflikter och för tunna kategorier. Delade stöd får inte skriva över en redaktörs egna ändringar.
+
+Granskningen är AI-redaktionell, inte ett externt modersmålsintyg. Fullständigt Vite-bygge, hela Vitest-sviten och visuell webbläsar-QA är inte körda i denna miljö. Den bredare tidigare innehållskön och lärarläget aktiveras inte av detta avslut. Exakta mängder, kontroller och fingeravtryck finns i `docs/content-review/wordclass-review-2026-11-01.json` och `docs/wordclass-capacity.json`.
+
+Faktakontroll för Bissau: https://uniogbis.unmissions.org/en/country-profile-0 . Japanska なるほど har separata adverbiella och interjektionsbruk: https://kotobank.jp/word/成る程-590238 .

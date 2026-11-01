@@ -47,3 +47,46 @@ const meta=JSON.parse(fs.readFileSync(path.join(root,'src/content/catalog/meta.j
 const editor=fs.readFileSync(path.join(root,'src/content/catalog.ts'),'utf8');for(const shard of meta.entryShards)assert.ok(editor.includes("'./catalog/"+shard+"'"),'Missing editor shard '+shard);
 const report={publishedEntries:bank.entries.length,addedEntries:added.length,clueLanguageLookups:lookups,counts};
 console.log(JSON.stringify(report,null,2));
+// Expansion meanings are explicit, complete and independent of grammar identity.
+const {validatePackage}=load(path.join(root,'src/content/validation.ts'));
+const {editedEntry,mergePackage}=load(path.join(root,'src/content/workflow.ts'));
+for(const e of added){
+ assert.ok(e.supportClueKey&&e.exercisePrompt&&!e.clueTemplate,e.entryId);
+ assert.ok(bank.clueSets[e.supportClueKey],e.entryId);
+ for(const l of languages){
+  const pair=exerciseHint(bank,e,l),meaning=bank.clueSets[e.supportClueKey][l];
+  assert.ok(pair.hint.startsWith(meaning.hint)&&pair.vagueHint.startsWith(meaning.vagueHint));
+  if(e.exercisePrompt!=='___'){
+   assert.ok(pair.hint.endsWith('\n'+e.exercisePrompt));
+   assert.ok(pair.vagueHint.endsWith('\n'+e.exercisePrompt));
+  }
+ }
+ assert.equal(JSON.stringify(exerciseHint(bank,e,e.language)),JSON.stringify({hint:e.hint,vagueHint:e.vagueHint}));
+}
+const example=added.find(e=>e.language==='sv'&&e.partOfSpeech==='adverb');
+const fixture={...bank,packageId:'review-fixture',status:'draft',entries:[example],clueSets:{[example.supportClueKey]:bank.clueSets[example.supportClueKey]}};
+assert.ok(validatePackage(fixture).valid);
+assert.equal(validatePackage({...fixture,clueSets:{}}).valid,false);
+const missingPair=JSON.parse(JSON.stringify(fixture));delete missingPair.clueSets[example.supportClueKey].ko;
+assert.equal(validatePackage(missingPair).valid,false);
+const identicalPair=JSON.parse(JSON.stringify(fixture));identicalPair.clueSets[example.supportClueKey].en.vagueHint=identicalPair.clueSets[example.supportClueKey].en.hint;
+assert.equal(validatePackage(identicalPair).valid,false);
+assert.equal(exerciseHint({...bank,clueSets:{}},example,'en'),null);
+const edited=editedEntry(example,{hint:'En ny redaktionell ledtråd.'},fixture);
+assert.equal(edited.reviewStatus,'draft');assert.equal(edited.supportClueKey,undefined);
+assert.equal(exerciseHint(fixture,edited,'sv').hint,'En ny redaktionell ledtråd.');
+assert.deepEqual(exerciseHint(fixture,edited,'ko'),exerciseHint(fixture,example,'ko'));
+const imported=mergePackage(fixture,{...fixture,entries:[],clueSets:{}});
+assert.ok(imported.valid);assert.equal(JSON.stringify(imported.merged.clueSets),JSON.stringify(fixture.clueSets));
+const conflicting=JSON.parse(JSON.stringify(fixture));conflicting.clueSets[example.supportClueKey].en.hint='Different meaning';
+assert.equal(mergePackage(conflicting,fixture).valid,false);
+// Homographs must retain separate reviewed meanings.
+const hot=added.find(e=>e.language==='ja'&&e.supportClueKey==='adjective.hot');
+const thick=added.find(e=>e.language==='ja'&&e.supportClueKey==='adjective.thick');
+assert.equal(hot.acceptedAnswers[0],thick.acceptedAnswers[0]);
+assert.notEqual(exerciseHint(bank,hot,'sv').hint,exerciseHint(bank,thick,'sv').hint);
+const wear=added.find(e=>e.language==='ja'&&e.supportClueKey==='verb.dress');
+const cut=added.find(e=>e.language==='ja'&&e.supportClueKey==='verb.cut');
+assert.equal(wear.acceptedAnswers[0],cut.acceptedAnswers[0]);
+assert.notEqual(exerciseHint(bank,wear,'en').hint,exerciseHint(bank,cut,'en').hint);
+console.error('Shared clues, same-context levels, homographs, editor and negative import/validation checks passed.');
