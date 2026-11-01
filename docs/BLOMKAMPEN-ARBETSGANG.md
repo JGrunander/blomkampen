@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Högskoleprovet: obrutet kategorinamn – 2026-11-01
+
+Mobilens kategorinamn hålls nu uttryckligen på en rad i mittkolumnen. Textstorleken följer kolumnens tillgängliga bredd och mellanrummen hålls till .5rem, så att sista t inte flyttas till en egen rad. Övriga kategoriers radflyttning behålls. Kodkontroll utförd; visuell kontroll på enhet återstår. Ingen Lovable-publicering.
+
 ## Högskoleprovet: meny och sammanhållna svar – 2026-11-01
 
 Kategorin heter nu Högskoleprovet och ligger under Gymnasiet. Endast svenska och separat val gäller fortsatt. För just dessa ord hålls svarsrutorna på en rad och deras bredd/textstorlek anpassas efter utrymmet bredvid felräknaren. Det kortare kategorinamnet ersätter vuxentillägget även i ledtrådsrutan. Riktade innehålls- och menykontroller passerar; full appbyggnad och visuell enhetskontroll återstår. Ingen Lovable-publicering.

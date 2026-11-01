@@ -594,3 +594,19 @@
 @media (min-width: 640px) { .answer-fit-container { --answer-font-size: 1.5rem; } }
 @media (min-width: 768px) { .answer-fit-container { --answer-font-size: 1.875rem; } }
 @media (min-width: 1024px) { .answer-fit-container { --answer-font-size: 2.25rem; } }
+
+/* Fit the complete exam category name in its middle column, never split letters. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .hint-category-label[data-single-line] {
+    container-type: inline-size;
+    width: 100%;
+  }
+  .word-game-shell .hint-category-label[data-single-line] > span {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: min(.875rem, 12cqw);
+  }
+}

@@ -37,6 +37,7 @@ const HintCard = ({
   onNewGame, 
   showHint = true,
 }: HintCardProps) => {
+  const keepCategoryOnOneLine = language === "sv" && category === "Högskoleprovet";
   const headerRef = useRef<HTMLDivElement>(null);
   const [portraitLayout, setPortraitLayout] = useState(false);
   const [categoryWrapped, setCategoryWrapped] = useState(false);
@@ -79,8 +80,8 @@ const HintCard = ({
       const minimum = parseFloat(getComputedStyle(document.documentElement).fontSize) * .5;
       const labelWidth = widths.reduce((a, b) => a + b, 0);
       const gaps = Math.max(1, widths.length + (actions.length ? 1 : 0) - 1);
-      const wrapped = labels.length > 1 && labelWidth + actionWidth + gaps * minimum > header.clientWidth;
-      const gap = wrapped ? minimum : Math.max(minimum, (header.clientWidth - labelWidth - actionWidth) / gaps);
+      const wrapped = !keepCategoryOnOneLine && labels.length > 1 && labelWidth + actionWidth + gaps * minimum > header.clientWidth;
+      const gap = wrapped || keepCategoryOnOneLine ? minimum : Math.max(minimum, (header.clientWidth - labelWidth - actionWidth) / gaps);
       header.style.setProperty("--hint-item-gap", `${gap}px`);
       header.dataset.categoryWrapped = String(wrapped);
       setCategoryWrapped(wrapped);
@@ -96,7 +97,7 @@ const HintCard = ({
       observer.disconnect();
       portrait.removeEventListener("change", measure);
     };
-  }, [category, classLabel, language, muted, showHint, hint, onNewGame]);
+  }, [category, classLabel, language, muted, showHint, hint, onNewGame, keepCategoryOnOneLine]);
 
   useEffect(() => {
     const update = () => setMuted(isAudioMuted());
@@ -134,7 +135,7 @@ const HintCard = ({
 
 
   const categoryControl = (
-        <div className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
+        <div data-single-line={keepCategoryOnOneLine || undefined} className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
           {category && (
             <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
               {(() => {
