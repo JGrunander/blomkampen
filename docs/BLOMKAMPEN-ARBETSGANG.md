@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Godkända hjälpknappar införda – 2026-11-01
+
+Användaren har godkänt glödande blått i ovanför sista rubrikbokstaven, förstoringsglas i vänster blomma med oförändrad storleksfunktion, lärarblommans två val och informationsvyer som fyller skärmen. Liggande 16:9 är primär layout med responsiva anpassningar för övriga skärmar. Se [genomförande och tester](content-review/approved-help-design-2026-11-01.md). 30 riktade tester passerar; visuell enhetskontroll återstår. Ingen Lovable-publicering. Äldre formuleringar om att detta bara är ett förslag är ersatta av användarens uttryckliga genomförandebeslut.
+
 ## Lanseringsgranskning och rubrikens informationsvy – 2026-11-01
 
 Användaren har uttryckligen aktiverat en teknisk lanseringsgranskning och en lugn textvy via spelets rubrik. Se [rapport och återstart](content-review/launch-review-2026-11-01.md). Rubrikvyn finns på nio språk och bevarar omgången; tre populärkulturfilter är rättade. Kontroller och kvarvarande innehållsfynd redovisas i rapporten. Ingen Lovable-publicering. Den tidigare ordkön finns kvar; Memory är fortsatt pausat.

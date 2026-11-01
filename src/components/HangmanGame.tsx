@@ -1,3 +1,4 @@
+import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
@@ -5,7 +6,7 @@ import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -83,61 +84,6 @@ interface HangmanGameProps {
   forcedHintLanguage?: HintLanguage;
   /** Localized return label supplied by the teacher-sharing route. */
   teacherBackLabel?: string;
-}
-
-function TeacherModeEntry({ language, colors }: { language: Language; colors: string[] }) {
-  const [expanded, setExpanded] = useState(false);
-  const [position, setPosition] = useState({ left: 0, top: 0, maxWidth: 200 });
-  const linkRef = useRef<HTMLAnchorElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
-  const label = gameText(language, "Lärarläge", "Teacher mode", "Учитељски режим");
-  const measure = useCallback(() => {
-    const rect = triggerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const left = Math.max(8, Math.min(rect.left + (rect.width - 44) / 2, window.innerWidth - 52));
-    const next = { left, top: rect.top + (rect.height - 44) / 2, maxWidth: window.innerWidth - left - 8 };
-    setPosition(prev => prev.left === next.left && prev.top === next.top && prev.maxWidth === next.maxWidth ? prev : next);
-  }, []);
-  useEffect(() => {
-    if (!expanded) return;
-    linkRef.current?.focus({ preventScroll: true });
-    const dismissOutside = (event: PointerEvent) => {
-      if (event.target instanceof Node && !triggerRef.current?.contains(event.target) && !linkRef.current?.contains(event.target)) setExpanded(false);
-    };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setExpanded(false);
-        triggerRef.current?.focus({ preventScroll: true });
-      }
-    };
-    // Follow header scaling and scrolling while the label is open.
-    let frame = 0;
-    const follow = () => { measure(); frame = requestAnimationFrame(follow); };
-    frame = requestAnimationFrame(follow);
-    document.addEventListener("pointerdown", dismissOutside, true);
-    document.addEventListener("keydown", escape);
-    return () => {
-      cancelAnimationFrame(frame);
-      document.removeEventListener("pointerdown", dismissOutside, true);
-      document.removeEventListener("keydown", escape);
-    };
-  }, [expanded, measure]);
-  return <>
-    <Button ref={triggerRef} type="button" variant="ghost" size="icon"
-      className="title-size-trigger title-size-trigger-right relative z-50 pointer-events-auto"
-      aria-label={label} aria-expanded={expanded}
-      onClick={() => { measure(); setExpanded(value => !value); }}>
-      <TitleFlower colors={colors} />
-      <span aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center text-xl font-black"
-        style={{ color: "#FFFFFF", textShadow: "0 1px 2px rgba(74,45,80,0.9), 0 0 3px rgba(74,45,80,0.5)", transform: "scale(0.85)" }}>{Array.from(label)[0]}</span>
-    </Button>
-    {expanded && createPortal(
-      <a ref={linkRef} href={`/larare?lang=${language}`} aria-label={label}
-        className="fixed z-[9999] flex min-h-11 items-center rounded-full border border-border bg-background px-3 py-2 text-sm font-semibold text-foreground shadow-md"
-        style={{ left: position.left, top: position.top, maxWidth: position.maxWidth, overflowWrap: "anywhere" }}>
-        {label}
-      </a>, document.body)}
-  </>;
 }
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel }: HangmanGameProps = {}) => {
@@ -255,6 +201,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Mute state for the game UI (shared via localStorage + postMessage)
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [teacherInfoOpen, setTeacherInfoOpen] = useState(false);
   const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
   const firstAudioVisit = useAudioFirstVisit();
   const [audioIntroActive, setAudioIntroActive] = useState(firstAudioVisit);
@@ -350,7 +297,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [showChallengeSuggestion, setShowChallengeSuggestion] = useState(false);
   
   // Zoom/scale control for the entire game view
-  const [viewScale, setViewScale] = useState(90);
+  const [viewScale, setViewScale] = useState(() =>
+    window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches ? 100 : 90
+  );
   
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -750,7 +699,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (aboutOpen) return;
+      if (aboutOpen || teacherInfoOpen) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
       const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
       const validLetters = getValidLetters(inputLanguage);
@@ -760,7 +709,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, inputLanguage, aboutOpen]);
+  }, [handleGuess, inputLanguage, aboutOpen, teacherInfoOpen]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -792,6 +741,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     accumulatedDeltaRef.current = 0;
     
     const handleWheel = (e: WheelEvent) => {
+      if (aboutOpen || teacherInfoOpen) return;
       e.preventDefault();
       
       if (activeIndicator === 'page') {
@@ -840,7 +790,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     
     window.addEventListener('wheel', handleWheel, { passive: false });
     return () => window.removeEventListener('wheel', handleWheel);
-  }, [activeIndicator]);
+  }, [activeIndicator, aboutOpen, teacherInfoOpen]);
 
   return (
     <div className="min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
@@ -914,29 +864,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               onClick={toggleSizeSettings}
             >
               <TitleFlower colors={getFlowerColors(flowerType, 6)} />
-              {!sizeMenuOpen && (
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: '50%',
-                    left: '50%',
-                    transform: 'translate(-50%, -50%)',
-                    fontSize: '24px',
-                    fontWeight: 900,
-                    color: '#FFFFFF',
-                    textShadow: '0 1px 2px rgba(74,45,80,0.9), 0 0 3px rgba(74,45,80,0.5)',
-                    pointerEvents: 'none',
-                    lineHeight: 1,
-                  }}
-                >
-                  +
-                </span>
-              )}
+              <span aria-hidden="true" className="size-magnifier"><Search strokeWidth={3} /></span>
             </Button>
             <GameAbout language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
 
 
-            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
+            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
           </h1>
         </motion.div>
 

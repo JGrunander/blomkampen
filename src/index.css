@@ -301,7 +301,7 @@
    wide/landscape screens (iPad landscape, desktop) without clipping.
    Kept purely presentational — game logic and manual zoom are untouched. */
 @media (min-width: 1024px) and (orientation: landscape) and (min-height: 600px) {
-  .game-content {
+  .game-content.game-content {
     min-height: calc(100dvh - 16px);
     justify-content: space-evenly;
     row-gap: clamp(4px, 1.5vh, 20px);
@@ -312,14 +312,14 @@
 }
 
 @media (min-width: 1440px) and (min-height: 800px) {
-  .game-content {
+  .game-content.game-content {
     padding-top: clamp(12px, 3vh, 40px);
   }
 }
 
 /* Low viewports (browser zoom, split screen): tighten spacing so nothing clips */
 @media (max-height: 640px) {
-  .game-content {
+  .game-content.game-content {
     row-gap: 2px;
   }
 }
@@ -342,7 +342,7 @@
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
   .flower-row.flower-row { margin-top: -4rem; margin-bottom: -4rem; }
   .game-flower-scale.game-flower-scale { transform: scale(0.5); }
-  .game-content { min-height: 0; row-gap: 2px; }
+  .game-content.game-content { min-height: 0; row-gap: 2px; }
   .game-area.game-area { margin-top: 0.5rem; gap: 0.5rem; }
 }
 
@@ -391,20 +391,51 @@
   .sign-flower-row.sign-flower-row { --sign-flower-scale: 0.75; }
 }
 
-/* Title opens a quiet reading view without adding a menu item. */
-.game-about-trigger { border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: .35rem; }
-.game-about-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 6px; }
+/* Approved title and help controls. The existing game size control is retained. */
+.game-about-trigger { position: relative; display: inline-block; white-space: nowrap; border: 0; padding: 0; margin-top: 12px; margin-right: 5px; background: transparent; cursor: pointer; border-radius: .35rem; }
+.game-about-trigger:focus-visible, .title-size-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 5px; }
 .game-about-trigger:hover { text-decoration: underline; text-decoration-color: #46734d; text-decoration-thickness: 2px; text-underline-offset: 8px; }
-.game-about-overlay { position: fixed; inset: 0; z-index: 20000; background: rgb(25 35 28 / .4); }
-.game-about-panel { position: fixed; z-index: 20001; inset: 0; margin: auto; width: min(100%, 44rem); height: min(100dvh, 52rem); display: flex; flex-direction: column; background: #fffdf8; color: #25362b; box-shadow: 0 12px 60px rgb(0 0 0 / .18); font-size: 1rem; line-height: 1.7; }
-.game-about-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: max(1rem, env(safe-area-inset-top)) 1.5rem 1rem; border-bottom: 1px solid #e1e7dc; }
-.game-about-header h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; }
-.game-about-close { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; font-size: 2rem; line-height: 1; }
-.game-about-reading { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.5rem clamp(1.25rem, 5vw, 3rem); }
-.game-about-intro { font-size: 1.125rem; }
-.game-about-reading section { margin-top: 1.5rem; }
-.game-about-reading h3 { font-size: 1.125rem; font-weight: 700; margin-bottom: .35rem; }
-.game-about-footer { padding: 1rem 1.5rem max(1rem, env(safe-area-inset-bottom)); border-top: 1px solid #e1e7dc; }
-.game-about-back { min-height: 44px; padding: .5rem 1rem; border-radius: .5rem; background: #e7efdf; font-weight: 600; }
+.game-info-badge { position: absolute; width: clamp(20px, 2.5vw, 32px); height: clamp(20px, 2.5vw, 32px); top: -12px; right: -5px; color: #0669df; border-radius: 50%; box-shadow: 0 0 6px 2px rgb(35 158 255 / .5), 0 0 14px 4px rgb(35 158 255 / .25); pointer-events: none; }
+.size-magnifier { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: white; }
+.size-magnifier svg { width: clamp(23px, 3vw, 34px); height: clamp(23px, 3vw, 34px); filter: drop-shadow(0 1px 1px #273f36) drop-shadow(0 -1px 1px #273f36); }
+.teacher-flower-letter { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; font-weight: 900; transform: scale(.85); text-shadow: 0 1px 2px #4a2d50, 0 0 3px #4a2d50; pointer-events: none; }
+.teacher-entry-choices { z-index: 11000; display: grid; grid-template-columns: 1fr 1fr; width: min(31rem, calc(100vw - 24px)); max-height: var(--radix-popover-content-available-height); overflow-y: auto; background: #fffdf8; color: #25362b; border: 1px solid #b8cbb0; border-radius: .9rem; box-shadow: 0 6px 24px rgb(0 0 0 / .18); }
+.teacher-entry-choices > button, .teacher-entry-choices > a { display: flex; align-items: center; justify-content: center; gap: .6rem; min-width: 0; min-height: 56px; padding: .85rem; font-size: 1rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.teacher-entry-open { background: #e7efdf; border-left: 1px solid #b8cbb0; }
+.teacher-entry-choices svg { width: 26px; height: 26px; flex-shrink: 0; }
+.teacher-info-symbol { color: #0669df; }
+.teacher-entry-choices > :focus-visible { outline: 3px solid #0669df; outline-offset: -4px; }
+.teacher-entry-choices > :hover { background: #dcebd2; }
+.game-about-overlay { position: fixed; inset: 0; z-index: 20000; background: #fffdf8; }
+.game-about-panel { position: fixed; z-index: 20001; inset: 0; width: 100%; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #fffdf8; color: #25362b; font-size: clamp(1rem, 1.5vw, 1.2rem); line-height: 1.7; user-select: text; }
+.game-about-header { flex-shrink: 0; position: relative; padding: max(1rem, env(safe-area-inset-top)) max(4.75rem, env(safe-area-inset-right)) 1rem max(1.25rem, env(safe-area-inset-left)); border-bottom: 1px solid #e1e7dc; }
+.game-about-header h2 { max-width: 68ch; margin: 0 auto; font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+.game-about-close { position: absolute; right: max(1rem, env(safe-area-inset-right)); top: max(.75rem, env(safe-area-inset-top)); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #253f2e; background: #e7efdf; }
+.game-about-reading { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: clamp(1rem, 3vh, 2rem) max(1.25rem, env(safe-area-inset-right)) clamp(1rem, 3vh, 2rem) max(1.25rem, env(safe-area-inset-left)); }
+.game-about-article { max-width: 68ch; margin-inline: auto; overflow-wrap: anywhere; }
+.game-about-intro { font-size: 1.1em; }
+.game-about-reading section { margin-top: 1.4rem; }
+.game-about-reading h3 { font-size: 1.1em; font-weight: 700; margin-bottom: .35rem; }
+.game-about-footer { flex-shrink: 0; text-align: center; padding: .7rem max(1rem, env(safe-area-inset-right)) max(.7rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left)); border-top: 1px solid #e1e7dc; }
+.game-about-back { min-height: 44px; max-width: 100%; padding: .5rem 1.25rem; border-radius: .6rem; background: #e7efdf; font-weight: 600; }
 .game-about-panel button:focus-visible { outline: 3px solid #27613a; outline-offset: 3px; }
-@media (min-width: 640px) and (min-height: 600px) { .game-about-panel { height: min(calc(100dvh - 3rem), 52rem); border-radius: 1rem; overflow: hidden; } }
+/* Landscape 16:9 is the primary canvas. Do not force an aspect ratio on other screens. */
+@media (min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3) {
+ .game-content.game-content { max-width: min(100%, 1360px); padding-inline: clamp(1rem, 3vw, 3rem); }
+ .game-about-header { padding-top: max(1.5rem, env(safe-area-inset-top)); padding-bottom: 1.2rem; }
+ .game-about-reading { padding-top: 2rem; padding-bottom: 2rem; }
+ .game-about-close { top: max(1.25rem, env(safe-area-inset-top)); right: max(1.5rem, env(safe-area-inset-right)); }
+}
+/* Preserve natural scrolling at small heights and avoid oversized spacing. */
+@media (max-height: 599px) {
+ .game-content.game-content { min-height: 0; justify-content: flex-start; row-gap: 4px; }
+ .game-about-header { padding-top: max(.75rem, env(safe-area-inset-top)); padding-bottom: .75rem; }
+ .game-about-reading { padding-block: .75rem; }
+ .game-about-reading section { margin-top: 1rem; }
+ .game-about-footer { padding-top: .4rem; padding-bottom: max(.4rem, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 479px) {
+ .game-title-row { max-width: 100%; }
+ .game-about-trigger.parklek-title span { font-size: clamp(22px, 6vw, 30px); }
+ .teacher-entry-choices > button, .teacher-entry-choices > a { gap: .35rem; padding: .65rem .5rem; font-size: .9rem; }
+}

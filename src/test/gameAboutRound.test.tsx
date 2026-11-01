@@ -19,3 +19,19 @@ it('keeps the current word and guesses and ignores typing while reading', () => 
  fireEvent.keyDown(window, {key:'a'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:KA');
 });
+
+it('keeps the magnifying glass connected to page size settings', () => {
+ localStorage.setItem('blomkampen.audioIntroSeen', '1');
+ render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
+ const sizeTrigger=document.querySelector<HTMLButtonElement>('.title-size-trigger-left')!;
+ expect(sizeTrigger.querySelector('.size-magnifier svg')).toBeTruthy();
+ if(sizeTrigger.getAttribute('aria-expanded')==='true') fireEvent.click(sizeTrigger);
+ fireEvent.click(sizeTrigger);
+ expect(sizeTrigger).toHaveAttribute('aria-expanded','true');
+ fireEvent.click(screen.getByRole('button',{name:'Helsida'}));
+ const slider=screen.getByRole('slider');
+ fireEvent.change(slider,{target:{value:'110'}});
+ expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(1.1)'});
+ expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:');
+ expect(screen.queryByRole('dialog')).toBeNull();
+});
