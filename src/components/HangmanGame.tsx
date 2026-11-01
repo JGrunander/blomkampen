@@ -192,6 +192,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       // Hints follow the same language as the words by default
       setHintLanguage(next);
       setCurrentWord(pickWord(next, DEFAULT_DIFFICULTY, undefined, { type: "all" }));
+      setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
       setGuessedLetters(new Set());
       setWrongGuesses(0);
     });
@@ -474,6 +475,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     
     const nextWord = pickWord(language, difficulty, currentWord.word, wordFilter);
     setCurrentWord(nextWord);
+    setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setHintOfferShown(false);
@@ -588,6 +590,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
     setDifficulty("hard"); // Super hard always uses hard words
     setCurrentWord(pickWord(language, "hard", undefined, wordFilter));
+    setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -606,6 +609,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       setShowHint(true);
       setHintDifficulty("easy");
       setCurrentWord(pickWord(language, "easy", undefined, babblarnaFilter));
+      setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
       setGuessedLetters(new Set());
       setWrongGuesses(0);
       setActiveHintDifficulty("easy");
@@ -621,6 +625,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     const nextFilter=!isLegacyLanguage(language)&&!eligibleWords(publishedWords(language),newDifficulty,wordFilter).length?{type:'all' as const}:wordFilter;
     setWordFilter(nextFilter);
     setCurrentWord(pickWord(language, newDifficulty, undefined, nextFilter));
+    setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);
@@ -638,7 +643,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     if(!eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextDifficulty='easy';
     setWordFilter(nextFilter);setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(newLanguage,nextDifficulty,undefined,nextFilter));
-    setToddlerMode(false);setToddlerInputMode(null);setCountryViewMode(null);
+    setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
+    setToddlerMode(false);setToddlerInputMode(null);
     setHintOfferShown(false);setShowHintOffer(false);setOriginalShowHint(null);setOriginalHintDifficulty(null);
     setUsedExtraHelp(false);setWinStreak(0);setShowChallengeSuggestion(false);setShowBraJobbat(false);
     setShowFlagEnlarged(false);setCountryVisible(true);
@@ -664,6 +670,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     const nextDifficulty=!eligibleWords(publishedWords(language),difficulty,newFilter).length?(difficulty==='easy'?'hard':'easy'):difficulty;
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
+    setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setActiveHintDifficulty(hintDifficulty);

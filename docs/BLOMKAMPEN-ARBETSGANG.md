@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Flagga eller karta väljs för varje nytt land – 2026-11-01
+
+Lägesvalet återställs i samtliga sju vägar som tilldelar ett nytt ord, även nästa omgång och ändrad svårighetsgrad. Föregående lands flagg-/kartval följer inte med. Städer visar fortfarande karta direkt. Riktad källkontroll av samtliga omgångsbyten utförd; full appbyggnad och visuell kontroll återstår. Endast GitHub main.
+
 ## Förfinad lägesberoende geografiknapp – 2026-11-01
 
 Godkänt bildutkast återgivet som SVG: luftigare kort, mjuk elfenbensyta och tunn lavendelkant. Aktuell geographyViewMode förs till ikonen; flagga ligger främst i flaggläge och kartnål främst i kartläge. Bakre kortet tonas ned. Samma 36/40 px och callback till lägesvalet behålls. Riktad källkontroll utförd; full appbyggnad och visuell enhetskontroll återstår. Endast GitHub main, ingen Lovable-publicering.
