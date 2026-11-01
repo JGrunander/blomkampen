@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Ledtrådsruta på stående mobil – 2026-11-01
+
+Ledtrådsrutan använder spelområdets tillgängliga bredd. Ordklass och kategori delar en egen radbrytande textkolumn; långa kategorier flyttar under ordklassen och visas utan ellips. Ljud och Nytt ord har en separat, sammanhållen högerkolumn. Ljudknappen expanderar inte vid hover på stående mobil. Kortets höjd följer texten. Liggande layout och godkänd rubrik behålls. Visuell kontroll på fysisk mobil återstår.
+
 ## Centrerad lärarblomma på mobil – 2026-11-01
 
 Lärarknappen saknade den flexcentrering som vänster blomknapp redan hade. När SVG-blomman blev 125 procent bred hamnade dess mitt utanför bokstavens mitt. Båda blomknapparna centrerar nu illustrationen i samma koordinatyta som symbolen i stående mobil. Storlek, funktioner och liggande layout behålls.

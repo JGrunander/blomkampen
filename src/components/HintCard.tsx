@@ -89,6 +89,7 @@ const HintCard = ({
       transition={{ delay: 0.3 }}
     >
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
+        <div className="hint-card-meta contents">
         {/* Left: word class */}
         <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
           {showHint && classLabel && (
@@ -110,6 +111,8 @@ const HintCard = ({
           )}
         </div>
 
+        </div>
+
         {/* Right: Audio read-aloud + Nytt ord button */}
         <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
           {!muted && showHint && hint && (
@@ -117,7 +120,7 @@ const HintCard = ({
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleSpeak}
-              className="group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
+              className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
               title={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
               aria-label={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
             >
