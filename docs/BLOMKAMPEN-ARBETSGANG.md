@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Mobilrubrikens proportioner – 2026-11-01
+
+Efter användarens närbild justeras enbart rubrikraden i stående mobil: större BLOMKAMPEN-text enligt användarens förtydligande, anpassade blomillustrationer, mindre förstoringsglas/L/i samt gemensam vertikal centrering. i ligger strax ovanför sista bokstaven med kvarvarande blå glöd. Blomknapparnas tryckytor är fortsatt 44 px före sidans manuella skala. Alla funktioner, den återställda mobilgrunden och liggande layout behålls. Visuell enhetskontroll återstår.
+
 ## Ledtrådsrutans övre rad i liggande läge – 2026-11-01
 
 Ordklass, tema, uppläsning och Nytt ord fördelas som separata objekt med jämna mellanrum. Raden är centrerad och indragen 10 procent per sida jämfört med ledtrådstextens tillgängliga område (inklusive dess inre marginal). När ljudknappen saknas fördelas återstående objekt jämnt. Långa översättningar kan radbrytas för att undvika överlapp. Endast liggande CSS; stående mobilgrund och ledtrådstexten behålls. Visuell kontroll på enhet återstår.

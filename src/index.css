@@ -443,11 +443,13 @@
 /* Original portrait game layout, with only the approved new title controls. */
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-size-trigger { width: 44px; height: 44px; }
- .word-game-shell .title-size-trigger > svg { width: 44px !important; height: 44px !important; }
- .word-game-shell .size-magnifier svg { width: 18px; height: 18px; }
- .word-game-shell .teacher-flower-letter { font-size: 16px; }
- .word-game-shell .game-about-trigger { margin-top: 18px; margin-right: 4px; }
- .word-game-shell .game-info-badge { width: 15px; height: 15px; top: auto; bottom: calc(100% + 3px); right: 0; box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
+ .word-game-shell .title-size-trigger > svg { width: 36px !important; height: 36px !important; }
+ .word-game-shell .size-magnifier svg { width: 14px; height: 14px; }
+ .word-game-shell .teacher-flower-letter { font-size: 14px; }
+ .word-game-shell .game-title-row { gap: 2px; padding-top: 12px; }
+ .word-game-shell .game-about-trigger { margin: 0; line-height: 1; letter-spacing: 1px; }
+ .word-game-shell .game-about-trigger.parklek-title span { font-size: clamp(24px, 7vw, 36px); }
+ .word-game-shell .game-info-badge { width: 12px; height: 12px; top: auto; bottom: calc(100% + 1px); right: 0; box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
 }
 
 /* Landscape: distribute every visible header item equally within an inset row.
