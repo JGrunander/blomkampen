@@ -65,7 +65,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
   const key=category.filterKey??category.id;
   const group=categoryGroup(key);
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
-  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals')?category.filterKey:'id:'+category.id};
+  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&!['DisneyLionKing','PixarToyStory','PawPatrol'].includes(key))?category.filterKey:'id:'+category.id};
   let label=category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';

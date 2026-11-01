@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Lanseringsgranskning och rubrikens informationsvy – 2026-11-01
+
+Användaren har uttryckligen aktiverat en teknisk lanseringsgranskning och en lugn textvy via spelets rubrik. Se [rapport och återstart](content-review/launch-review-2026-11-01.md). Rubrikvyn finns på nio språk och bevarar omgången; tre populärkulturfilter är rättade. Kontroller och kvarvarande innehållsfynd redovisas i rapporten. Ingen Lovable-publicering. Den tidigare ordkön finns kvar; Memory är fortsatt pausat.
+
 ## Återupptaget och avstämt mot GitHub – 2026-11-01
 
 Bas: `31499f6177cddc090547e68e2d86ba27bb02e02d`. De 107 ordklassrättningarna och 90 grundövningarna fanns redan i main och har inte gjorts om. Återhämtat exakt 21 tidigare osparade övningar: engelska determinerare 3 kontexter, tyska adverb 8, japanska adverb 7 och franska adverb 3. Befintliga granskningsfält och de 90 grundövningarna är oförändrade. Stabilt ID-prefix: `wordclass.capacity.20261101.`; lägg inte in blocket igen.

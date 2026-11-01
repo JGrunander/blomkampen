@@ -82,7 +82,7 @@ describe("anonymous teacher vocabulary", () => {
         const word = toWordData(shared!)[0];
         expect(word.difficulty).toBe("hard");
         expect(getHintInLanguage(word, code, "sv").hint).toBe(
-          "En egen ledtråd",
+          "En egen ledtråd.",
         );
         expect(teacherText(code, "title")).toBeTruthy();
       },

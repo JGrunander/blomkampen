@@ -1,3 +1,4 @@
+import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
@@ -253,6 +254,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
 
   // Mute state for the game UI (shared via localStorage + postMessage)
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
   const firstAudioVisit = useAudioFirstVisit();
   const [audioIntroActive, setAudioIntroActive] = useState(firstAudioVisit);
@@ -748,6 +750,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if (aboutOpen) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
       const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
       const validLetters = getValidLetters(inputLanguage);
@@ -757,7 +760,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, inputLanguage]);
+  }, [handleGuess, inputLanguage, aboutOpen]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -930,9 +933,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 </span>
               )}
             </Button>
-            <span className="parklek-title">
-              {Array.from(gameTitles[language]).map((ch, i) => <span key={i}>{ch}</span>)}
-            </span>
+            <GameAbout language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
 
 
             {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
@@ -1660,6 +1661,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   );
 };
 export default HangmanGame;
+
 
 
 

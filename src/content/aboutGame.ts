@@ -1,0 +1,81 @@
+import type { ContentLanguage } from './validation';
+
+type AboutGameCopy = { title: string; back: string; intro: string; sections: [string, string][] };
+export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
+ sv: {
+  title: 'Om Blomkampen', back: 'Tillbaka till spelet',
+  intro: 'Blomkampen är ett ordspel där du tränar ord, stavning och språk med hjälp av ledtrådar.',
+  sections: [
+   ['Så spelar du', 'Välj ett tema eller en ordklass. Läs ledtråden och välj bokstäver eller tecken för att hitta ordet. Rätt gissningar fyller i svaret. Felgissningar påverkar blomman. När omgången är klar kan du gå vidare till nästa ord.'],
+   ['Språk och ledtrådar', 'Du kan välja språk för orden och för ledtrådarna var för sig. Använd högtalarknappen när du vill lyssna. Vilka röster som finns beror på din enhet.'],
+   ['Anpassa träningen', 'Ordens svårighetsgrad och ledtrådarnas svårighetsgrad är separata val. Du kan välja en eller flera kategorier. Ordklasser och grammatikövningar varierar mellan språken.'],
+   ['Särskilda kategorier', 'Babblarna och handalfabetet har drag och släpp. Teckenspråksdelen visar svenska tecken även när du byter textspråk. I Barnvisor hittar du ett saknat ord i en sångrad.'],
+   ['För lärare', 'Öppna lärarläget via blomman till höger om rubriken. Där kan du förbereda ordlistor och dela dem med en länk eller QR-kod. Ordlistorna sparas på den här enheten. En delad lista kan öppnas igen med samma länk.'],
+   ['Läs och fortsätt', 'Tryck på spelets rubrik när du vill läsa den här informationen. Stäng med knappen nedan eller Escape. Din pågående omgång finns kvar.'],
+  ],
+ },
+ en: { title: 'About Blomkampen', back: 'Back to the game', intro: 'Blomkampen is a word game for practising vocabulary, spelling and languages with clues.', sections: [
+  ['How to play', 'Choose a theme or word class. Read the clue and select letters or characters to find the word. Correct guesses fill in the answer. Wrong guesses affect the flower. Continue to the next word when the round ends.'],
+  ['Languages and clues', 'Choose the word language and clue language separately. Use the speaker button to listen. Available voices depend on your device.'],
+  ['Adjust your practice', 'Word difficulty and clue difficulty are separate settings. Choose one or more categories. Word classes and grammar exercises vary by language.'],
+  ['Special categories', 'Babblarna and the fingerspelling alphabet use drag and drop. The sign language section shows Swedish signs even when the text language changes. In Nursery rhymes, find a missing word in a song line.'],
+  ['For teachers', 'Open teacher mode using the flower to the right of the title. Prepare word lists and share them with a link or QR code. Word lists are saved on this device. A shared list can be opened again using the same link.'],
+  ['Read and continue', 'Select the game title to open this information. Close with the button below or Escape. Your current round is preserved.'],
+ ]},
+ de: { title: 'Über Blomkampen', back: 'Zurück zum Spiel', intro: 'Blomkampen ist ein Wortspiel zum Üben von Wortschatz, Rechtschreibung und Sprachen mithilfe von Hinweisen.', sections: [
+  ['So spielst du', 'Wähle ein Thema oder eine Wortart. Lies den Hinweis und wähle Buchstaben oder Zeichen, um das Wort zu finden. Richtige Versuche ergänzen die Antwort. Falsche Versuche verändern die Blume. Nach der Runde geht es mit dem nächsten Wort weiter.'],
+  ['Sprachen und Hinweise', 'Wähle die Sprache der Wörter und der Hinweise getrennt. Mit der Lautsprechertaste kannst du zuhören. Die verfügbaren Stimmen hängen von deinem Gerät ab.'],
+  ['Übung anpassen', 'Die Schwierigkeit der Wörter und der Hinweise wird getrennt eingestellt. Du kannst eine oder mehrere Kategorien wählen. Wortarten und Grammatikübungen unterscheiden sich je nach Sprache.'],
+  ['Besondere Kategorien', 'Babblarna und das Fingeralphabet verwenden Drag-and-drop. Der Gebärdensprachbereich zeigt schwedische Gebärden, auch bei einer anderen Textsprache. Bei Kinderliedern ergänzt du ein fehlendes Wort in einer Liedzeile.'],
+  ['Für Lehrkräfte', 'Öffne den Lehrermodus über die Blume rechts neben dem Titel. Dort kannst du Wortlisten vorbereiten und per Link oder QR-Code teilen. Wortlisten werden auf diesem Gerät gespeichert. Derselbe Link öffnet die Liste auch später wieder.'],
+  ['Lesen und weiterspielen', 'Klicke auf den Spieltitel, um diese Informationen zu öffnen. Schließe sie mit der Taste unten oder Escape. Deine laufende Runde bleibt erhalten.'],
+ ]},
+ es: { title: 'Acerca de Blomkampen', back: 'Volver al juego', intro: 'Blomkampen es un juego de palabras para practicar vocabulario, ortografía e idiomas con pistas.', sections: [
+  ['Cómo jugar', 'Elige un tema o una clase de palabras. Lee la pista y selecciona letras o caracteres para encontrar la palabra. Los aciertos completan la respuesta. Los errores afectan a la flor. Al terminar la ronda, continúa con otra palabra.'],
+  ['Idiomas y pistas', 'Elige por separado el idioma de las palabras y el de las pistas. Usa el botón del altavoz para escuchar. Las voces disponibles dependen de tu dispositivo.'],
+  ['Adapta la práctica', 'La dificultad de las palabras y la de las pistas se ajustan por separado. Puedes elegir una o varias categorías. Las clases de palabras y los ejercicios gramaticales varían según el idioma.'],
+  ['Categorías especiales', 'Babblarna y el alfabeto manual utilizan arrastrar y soltar. La sección de lengua de signos muestra signos suecos aunque cambies el idioma del texto. En Canciones infantiles, completa una palabra que falta en un verso.'],
+  ['Para docentes', 'Abre el modo docente con la flor a la derecha del título. Prepara listas de palabras y compártelas mediante un enlace o código QR. Las listas se guardan en este dispositivo. El mismo enlace permite volver a abrir la lista.'],
+  ['Lee y continúa', 'Pulsa el título del juego para abrir esta información. Ciérrala con el botón inferior o Escape. Tu ronda actual se conserva.'],
+ ]},
+ fr: { title: 'À propos de Blomkampen', back: 'Retour au jeu', intro: 'Blomkampen est un jeu de mots pour travailler le vocabulaire, l’orthographe et les langues à l’aide d’indices.', sections: [
+  ['Comment jouer', 'Choisis un thème ou une classe grammaticale. Lis l’indice et sélectionne des lettres ou des caractères pour trouver le mot. Les bonnes réponses complètent le mot. Les erreurs modifient la fleur. À la fin de la manche, passe au mot suivant.'],
+  ['Langues et indices', 'Choisis séparément la langue des mots et celle des indices. Utilise le bouton du haut-parleur pour écouter. Les voix disponibles dépendent de ton appareil.'],
+  ['Adapter les exercices', 'La difficulté des mots et celle des indices se règlent séparément. Tu peux choisir une ou plusieurs catégories. Les classes grammaticales et les exercices varient selon la langue.'],
+  ['Catégories particulières', 'Babblarna et l’alphabet manuel utilisent le glisser-déposer. La partie langue des signes montre des signes suédois, même si tu changes la langue du texte. Dans Comptines, retrouve un mot manquant dans un vers.'],
+  ['Pour les enseignants', 'Ouvre le mode enseignant avec la fleur à droite du titre. Prépare des listes de mots et partage-les par lien ou code QR. Les listes sont enregistrées sur cet appareil. Le même lien permet de rouvrir la liste.'],
+  ['Lire et continuer', 'Appuie sur le titre du jeu pour ouvrir ces informations. Ferme-les avec le bouton ci-dessous ou Échap. Ta manche en cours est conservée.'],
+ ]},
+ sr: { title: 'О игри Blomkampen', back: 'Назад на игру', intro: 'Blomkampen је игра речи за вежбање речника, правописа и језика уз помоћ наговештаја.', sections: [
+  ['Како се игра', 'Изабери тему или врсту речи. Прочитај наговештај и бирај слова или знакове да откријеш реч. Тачни покушаји попуњавају одговор. Погрешни покушаји утичу на цвет. Када се круг заврши, пређи на следећу реч.'],
+  ['Језици и наговештаји', 'Језик речи и језик наговештаја бираш засебно. Притисни дугме са звучником да слушаш. Доступни гласови зависе од твог уређаја.'],
+  ['Прилагоди вежбање', 'Тежина речи и тежина наговештаја подешавају се засебно. Можеш изабрати једну или више категорија. Врсте речи и граматичке вежбе разликују се од језика до језика.'],
+  ['Посебне категорије', 'Бабларна и ручна азбука користе превлачење и испуштање. Део са знаковним језиком приказује шведске знакове и када промениш језик текста. У Дечјим песмама пронађи реч која недостаје у стиху.'],
+  ['За наставнике', 'Отвори наставнички режим преко цвета десно од наслова. Припреми спискове речи и подели их путем везе или QR кода. Спискови се чувају на овом уређају. Иста веза може поново да отвори списак.'],
+  ['Читај и настави', 'Притисни наслов игре да отвориш ове информације. Затвори их дугметом испод или тастером Escape. Твој започети круг остаје сачуван.'],
+ ]},
+ 'zh-Hans': { title: '关于 Blomkampen', back: '返回游戏', intro: 'Blomkampen 是一款通过提示练习词汇、拼写和语言的文字游戏。', sections: [
+  ['怎么玩', '选择主题或词类。阅读提示，选择字母或文字来找出答案。猜对的部分会显示出来，猜错会影响花朵。一轮结束后，可以继续练习下一个词。'],
+  ['语言和提示', '词语语言和提示语言可以分别选择。点击扬声器按钮即可收听。可用的语音取决于你的设备。'],
+  ['调整练习', '词语难度和提示难度分别设置。可以选择一个或多个类别。词类和语法练习因语言而异。'],
+  ['特别类别', 'Babblarna 和手指字母表使用拖放操作。即使更改文字语言，手语部分仍然展示瑞典手语。在儿歌类别中，找出歌词里缺少的一个词。'],
+  ['教师使用', '点击标题右侧的花朵打开教师模式。可以准备词语列表，并通过链接或二维码分享。列表保存在当前设备上。同一个链接可以再次打开列表。'],
+  ['阅读后继续', '点击游戏标题即可打开这些说明。使用下方按钮或 Escape 键关闭。当前游戏进度会保留。'],
+ ]},
+ ja: { title: 'Blomkampen について', back: 'ゲームに戻る', intro: 'Blomkampen は、ヒントを使って語彙やつづり、言語を練習する言葉のゲームです。', sections: [
+  ['遊び方', 'テーマや品詞を選びます。ヒントを読み、文字を選んで答えを見つけましょう。正しい文字は答えに表示され、間違えると花の状態が変わります。問題が終わったら、次の言葉に進めます。'],
+  ['言語とヒント', '言葉の言語とヒントの言語は別々に選べます。音声を聞くにはスピーカーのボタンを押します。使える音声は端末によって異なります。'],
+  ['練習の調整', '言葉の難しさとヒントの難しさは別々に設定します。カテゴリーは1つでも複数でも選べます。品詞や文法練習は言語によって異なります。'],
+  ['特別なカテゴリー', 'Babblarna と指文字はドラッグ＆ドロップで遊びます。表示言語を変えても、手話の部分はスウェーデンの手話を示します。子どもの歌では、歌詞の中の抜けた言葉を見つけます。'],
+  ['先生へ', 'タイトルの右にある花から先生モードを開けます。単語リストを作り、リンクやQRコードで共有できます。リストはこの端末に保存されます。同じリンクでリストをもう一度開けます。'],
+  ['読んでから続ける', 'ゲームのタイトルを押すと、この説明が開きます。下のボタンか Escape キーで閉じられます。途中の問題はそのまま続けられます。'],
+ ]},
+ ko: { title: 'Blomkampen 소개', back: '게임으로 돌아가기', intro: 'Blomkampen은 힌트로 어휘, 철자와 언어를 연습하는 단어 게임이에요.', sections: [
+  ['게임 방법', '주제나 품사를 선택해요. 힌트를 읽고 글자를 골라 단어를 찾아요. 맞힌 글자는 정답에 표시되고, 틀리면 꽃의 모습이 바뀌어요. 한 문제가 끝나면 다음 단어로 넘어갈 수 있어요.'],
+  ['언어와 힌트', '단어 언어와 힌트 언어는 따로 선택할 수 있어요. 소리를 들으려면 스피커 버튼을 누르세요. 사용할 수 있는 음성은 기기에 따라 달라요.'],
+  ['연습 조절', '단어 난이도와 힌트 난이도는 따로 설정해요. 카테고리를 하나 또는 여러 개 선택할 수 있어요. 품사와 문법 연습은 언어마다 달라요.'],
+  ['특별한 카테고리', 'Babblarna와 지문자는 끌어다 놓기로 연습해요. 표시 언어를 바꿔도 수어 부분은 스웨덴 수어를 보여 줘요. 동요에서는 노랫말에 빠진 단어를 찾아요.'],
+  ['선생님을 위한 안내', '제목 오른쪽의 꽃을 누르면 교사 모드가 열려요. 단어 목록을 준비하고 링크나 QR 코드로 공유할 수 있어요. 목록은 이 기기에 저장돼요. 같은 링크로 목록을 다시 열 수 있어요.'],
+  ['읽고 계속하기', '게임 제목을 누르면 이 안내가 열려요. 아래 버튼이나 Escape 키로 닫을 수 있어요. 진행 중인 문제는 그대로 유지돼요.'],
+ ]},
+};
