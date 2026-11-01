@@ -1,4 +1,5 @@
 import {gameText} from '@/content/gameLocale';
+import GeographyChoiceIcon from './GeographyChoiceIcon';
 import CharacterInput from './CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
@@ -25,10 +26,12 @@ interface KeyboardProps {
   showSignToggle?: boolean;
   onSignToggle?: () => void;
   blinkToggle?: boolean;
+  geographyModePicker?: boolean;
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker }: KeyboardProps) => {
+const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false }: KeyboardProps) => {
+  const geographyChoiceLabel = {sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
   const [variants, setVariants] = useState<string | null>(null);
@@ -346,16 +349,20 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
           </motion.button>
           {onBackToModePicker && (
             <motion.button
+              type="button"
               onClick={onBackToModePicker}
-              className="p-1.5 sm:p-2 rounded-full text-white shadow-md hover:shadow-lg transition-all"
-              style={{ background: '#FF6B6B' }}
-              onMouseEnter={e => e.currentTarget.style.background = '#e05555'}
-              onMouseLeave={e => e.currentTarget.style.background = '#FF6B6B'}
-              whileHover={{ scale: 1.1 }}
-              whileTap={{ scale: 0.9 }}
-              title={gameText(language, "Tillbaka", "Back", "Назад")}
+              className={geographyModePicker
+                ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0.5 rounded-full border-2 border-[#c8bfd4] text-[#503579] bg-gradient-to-b from-white to-[#fff3db] shadow-[inset_0_1px_2px_white,0_2px_4px_#50357930] hover:border-[#9671b5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"
+                : "p-1.5 sm:p-2 rounded-full text-white shadow-md hover:shadow-lg transition-all"}
+              style={geographyModePicker ? undefined : { background: '#FF6B6B' }}
+              onMouseEnter={e => { if (!geographyModePicker) e.currentTarget.style.background = '#e05555'; }}
+              onMouseLeave={e => { if (!geographyModePicker) e.currentTarget.style.background = '#FF6B6B'; }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.92 }}
+              title={geographyModePicker ? geographyChoiceLabel : gameText(language, "Tillbaka", "Back", "Назад")}
+              aria-label={geographyModePicker ? geographyChoiceLabel : gameText(language, "Tillbaka", "Back", "Назад")}
             >
-              <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />
+              {geographyModePicker ? <GeographyChoiceIcon /> : <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />}
             </motion.button>
           )}
           {showSignToggle && onSignToggle &&

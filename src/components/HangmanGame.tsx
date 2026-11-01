@@ -1496,6 +1496,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     showSignToggle={isCurrentWordSpecial && currentWord.category.includes("Teckenspråk Alfabet")}
                     onSignToggle={() => setSignAlphabetDragMode(true)}
                     blinkToggle={blinkLayoutToggle}
+                    geographyModePicker={isGeographyQuestion && !isCityQuestion}
                     onBackToModePicker={isGeographyQuestion && !isCityQuestion && countryViewMode ? () => setCountryViewMode(null) : undefined}
                   />
                 )}
