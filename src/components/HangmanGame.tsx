@@ -1,3 +1,5 @@
+import {sharedSelection} from '@/utils/categorySharing';
+import {buildCategoryMenu,menuGroupOrder} from '@/content/categoryMenu';
 import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
@@ -698,6 +700,21 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setWordClassInfo(explanationForFilter(newFilter));
   }, [language, difficulty, hintDifficulty, toddlerInputMode, toddlerMode, wordFilter]);
 
+  // Apply a shared menu selection once through the same path as a menu click.
+  const sharedSelectionApplied = useRef(false);
+  const [invalidSharedSelection, setInvalidSharedSelection] = useState(false);
+  useEffect(() => {
+    if (hasCustomWords || sharedSelectionApplied.current) return;
+    sharedSelectionApplied.current = true;
+    try {
+      const groups = buildCategoryMenu(language);
+      const filter = sharedSelection(window.location.search, menuGroupOrder.flatMap(group => groups[group]));
+      if (filter) handleWordFilterChange(filter);
+    } catch {
+      setInvalidSharedSelection(true);
+    }
+  }, [hasCustomWords, language, handleWordFilterChange]);
+
   // Word class info stays until manually closed
 
   // Keyboard support
@@ -795,6 +812,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     window.addEventListener('wheel', handleWheel, { passive: false });
     return () => window.removeEventListener('wheel', handleWheel);
   }, [activeIndicator, aboutOpen, teacherInfoOpen]);
+
+  if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
   return (
     <div className="word-game-shell min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
@@ -1599,6 +1618,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   );
 };
 export default HangmanGame;
+
 
 
 

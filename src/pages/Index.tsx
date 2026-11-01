@@ -18,8 +18,7 @@ const Index = () => {
   const location=useLocation();
   const view = resolveIndexView(inIframe, window.location.hostname, window.location.search);
 
-  const params=new URLSearchParams(location.search);
-  const game=<HangmanGame key={params.get('entry')??params.get('lang')??'default'}/>;
+  const game=<HangmanGame key={location.search}/>;
 
   // Published site / normal visit: always the plain game.
   if (view === "game") return game;
@@ -65,4 +64,5 @@ const Index = () => {
 };
 
 export default Index;
+
 

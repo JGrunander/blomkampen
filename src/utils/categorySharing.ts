@@ -1,0 +1,32 @@
+import type {WordFilter} from './wordClassHelper';
+import type {MenuOption} from '@/content/categoryMenu';
+
+export function selectionIds(filter: WordFilter, options: MenuOption[]): string[] {
+  if (filter.type === 'multi') return [...new Set(filter.selections.flatMap(f => selectionIds(f, options)))];
+  if (filter.type === 'all') return ['all'];
+  return options.filter(o => o.filter.type === filter.type && (
+    filter.type === 'category' && o.filter.type === 'category' && filter.categoryKey === o.filter.categoryKey ||
+    filter.type === 'wordclass' && o.filter.type === 'wordclass' && filter.wordClass === o.filter.wordClass
+  )).map(o => o.id).slice(0, 1);
+}
+
+export function sharedSelection(search: string, options: MenuOption[]): WordFilter | null {
+  const params = new URLSearchParams(search);
+  if (!params.has('category')) return null;
+  const ids = [...new Set(params.getAll('category'))];
+  if (!ids.length || ids.length > 100 || ids.includes('all') && ids.length !== 1) throw new Error('Invalid selection');
+  if (ids[0] === 'all') return {type: 'all'};
+  const selections = ids.map(id => options.find(o => o.id === id)?.filter);
+  if (selections.some(f => !f || f.type === 'all')) throw new Error('Unavailable category');
+  const filters = selections as Exclude<MenuOption['filter'], {type: 'all'}>[];
+  return filters.length === 1 ? filters[0] : {type: 'multi', selections: filters};
+}
+
+export function categoryShareUrl(origin: string, language: string, support: string, ids: string[]): string {
+  if (!ids.length) throw new Error('Empty selection');
+  const url = new URL('/', origin);
+  url.searchParams.set('lang', language);
+  url.searchParams.set('support', support);
+  for (const id of ids) url.searchParams.append('category', id);
+  return url.toString();
+}

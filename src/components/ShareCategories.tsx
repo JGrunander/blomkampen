@@ -1,0 +1,43 @@
+import {useState} from 'react';
+import {Share2, Copy} from 'lucide-react';
+import type {ContentLanguage} from '@/content/validation';
+import {categoryShareUrl} from '@/utils/categorySharing';
+
+const copy = {
+ sv: ['Dela valda kategorier', 'Kopiera länk', 'Länken är kopierad!', 'Kopiera länken i fältet nedan.', 'Gissa ord, träna stavning och lär dig språk med ledtrådar. Spela med de här kategorierna:'],
+ en: ['Share selected categories', 'Copy link', 'Link copied!', 'Copy the link in the field below.', 'Guess words, practise spelling and learn languages with clues. Play these categories:'],
+ sr: ['Подели изабране категорије', 'Копирај линк', 'Линк је копиран!', 'Копирај линк из поља испод.', 'Погађај речи, вежбај правопис и учи језике уз наговештаје. Играј ове категорије:'],
+ de: ['Gewählte Kategorien teilen', 'Link kopieren', 'Link kopiert!', 'Kopiere den Link im Feld unten.', 'Errate Wörter, übe Rechtschreibung und lerne Sprachen mit Hinweisen. Spiele diese Kategorien:'],
+ es: ['Compartir categorías elegidas', 'Copiar enlace', '¡Enlace copiado!', 'Copia el enlace del campo inferior.', 'Adivina palabras, practica la ortografía y aprende idiomas con pistas. Juega estas categorías:'],
+ fr: ['Partager les catégories choisies', 'Copier le lien', 'Lien copié !', 'Copie le lien dans le champ ci-dessous.', 'Devine des mots, travaille l’orthographe et apprends des langues avec des indices. Joue avec ces catégories :'],
+ 'zh-Hans': ['分享所选类别', '复制链接', '链接已复制！', '请复制下方输入框中的链接。', '根据提示猜词、练习拼写并学习语言。来玩这些类别：'],
+ ja: ['選んだカテゴリーを共有', 'リンクをコピー', 'コピーしました！', '下の欄のリンクをコピーしてください。', 'ヒントで言葉を当て、つづりや外国語を学ぼう。このカテゴリーで遊ぼう：'],
+ ko: ['선택한 카테고리 공유', '링크 복사', '링크가 복사되었어요!', '아래 칸의 링크를 복사해 주세요.', '힌트로 단어를 맞히고 철자와 언어를 배워요. 이 카테고리로 함께 해요:'],
+} satisfies Record<ContentLanguage, string[]>;
+
+export default function ShareCategories({language, support, ids, label, disabled}: {
+ language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean;
+}) {
+ const [expanded, setExpanded] = useState(false);
+ const [status, setStatus] = useState('');
+ const t = copy[language];
+ const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
+ const share = async () => {
+  setExpanded(true); setStatus('');
+  if (!navigator.share) return;
+  try { await navigator.share({title: `Blomkampen – ${label}`, text: `${t[4]} ${label}`, url}); }
+  catch (error) { if (!(error instanceof Error && error.name === 'AbortError')) setStatus(t[3]); }
+ };
+ const copyLink = async () => {
+  try { await navigator.clipboard.writeText(url); setStatus(t[2]); }
+  catch { setStatus(t[3]); }
+ };
+ return <div className="w-full min-w-0 space-y-2" key={url}>
+  <button type="button" className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={share}><Share2 size={18} aria-hidden="true"/>{t[0]}</button>
+  {expanded && !disabled && <div className="space-y-2">
+   <input aria-label={t[1]} readOnly value={url} onFocus={e => e.target.select()} className="w-full min-w-0 rounded-lg border bg-background p-2 text-sm"/>
+   <button type="button" onClick={copyLink} className="category-choice w-full justify-center gap-2"><Copy size={16} aria-hidden="true"/>{t[1]}</button>
+   <p role="status" className="text-sm">{status}</p>
+  </div>}
+ </div>;
+}

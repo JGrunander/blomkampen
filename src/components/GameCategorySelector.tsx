@@ -1,3 +1,5 @@
+import ShareCategories from './ShareCategories';
+import {selectionIds} from '@/utils/categorySharing';
 import {useMemo, useState} from 'react';
 import {ArrowRight, Check, ChevronDown, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
@@ -11,7 +13,7 @@ export default function GameCategorySelector(props:Props){
  // Remount only the picker on a language change, clearing unconfirmed choices.
  return <CategoryPicker key={props.language} {...props}/>;
 }
-function CategoryPicker({language,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [draft,setDraft]=useState<WordFilter>(wordFilter);
  const [custom,setCustom]=useState(wordFilter.type!=='all');
@@ -41,12 +43,14 @@ function CategoryPicker({language,wordFilter,onWordFilterChange}:Props){
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}{groups.early.length>0&&<section><h3 className="px-4 pt-3 font-bold">{text.early}</h3><div className="category-picker-grid">{groups.early.map(card)}</div></section>}</>:<div className="category-picker-grid">{groups[group].map(card)}</div>}
     </details>)}
    </div>
-   <div className="category-picker-footer">
+   <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{(custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}>{label(filter)}{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
     <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{onWordFilterChange(draft);setOpen(false);}}>{custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    <ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} label={label(draft)} disabled={custom&&draft.type==='all'}/>
    </div>
   </PopoverContent>
  </Popover>;
 }
+
 
 
