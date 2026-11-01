@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Högskoleprovet utökat till 299 ord – 2026-11-01
+
+Ordutbyggnad återupptagen efter geografirättningarna. 20 ord från våren 2014 tillagda med 40 egna vuxenledtrådar; inga dubbletter. Totalt 299 ord och 598 ledtrådar, endast svenska och separat Gymnasiet → Högskoleprovet. Riktat schema-, dubblett-, stavnings-, läckage-, filter-, runtime-, meny- och språkaudittest passerar. Full appbyggnad och visuell QA ej körda. Katalogrevision 100, endast GitHub main.
+
 ## Flagga eller karta väljs för varje nytt land – 2026-11-01
 
 Lägesvalet återställs i samtliga sju vägar som tilldelar ett nytt ord, även nästa omgång och ändrad svårighetsgrad. Föregående lands flagg-/kartval följer inte med. Städer visar fortfarande karta direkt. Riktad källkontroll av samtliga omgångsbyten utförd; full appbyggnad och visuell kontroll återstår. Endast GitHub main.

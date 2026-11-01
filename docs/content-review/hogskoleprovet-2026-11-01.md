@@ -1,8 +1,14 @@
 # Högskoleprovet – svenska vuxenord
 
-279 källkopplade ord och uttryck, 558 nyskrivna vuxenledtrådar, 33 lättare och 246 svårare ord. Båda ordnivåerna har direkt och indirekt ledtråd. Endast svenska ord och svenska ledtrådar. Separat kategori `hogskoleprovet-sv`, uttryckligen undantagen från Alla ord och ordklassval.
+299 källkopplade ord och uttryck, 598 nyskrivna vuxenledtrådar, 36 lättare och 263 svårare ord. Båda ordnivåerna har direkt och indirekt ledtråd. Endast svenska ord och svenska ledtrådar. Separat kategori `hogskoleprovet-sv`, uttryckligen undantagen från Alla ord och ordklassval.
+
+## Senaste block
+
+20 nya ord från våren 2014, provpass 3 och 5: https://tvakommanollan.se/hogskoleprovet-ord/2014vt. Egna ledtrådar, inga dubbletter. Katalogrevision 100. Befintligt kontrollskript uppdaterat till 299 och passerar samtliga riktade kontroller. Ingen full appbyggnad eller Lovable-publicering.
 
 ## Täckning
+
+- Våren 2014: 20/20.
 
 - Hösten 2008: 40/40 ORD-uppgifter.
 - Våren 2009: 39/40; ”moment 22” avvaktar eftersom det svenska bokstavstangentbordet saknar siffror.

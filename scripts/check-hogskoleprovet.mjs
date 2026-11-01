@@ -7,7 +7,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const meta=JSON.parse(read('src/content/catalog/meta.json'));
 const entries=JSON.parse(read('src/content/catalog/entries-13.json'));
 const id='hogskoleprovet-sv';
-assert.equal(entries.length,279);
+assert.equal(entries.length,299);
 assert.equal(new Set(entries.map(e=>e.entryId)).size,entries.length);
 assert.equal(new Set(entries.map(e=>e.acceptedAnswers[0])).size,entries.length);
 const result=validatePackage({...meta,entries},{forPublication:true,enabledLanguages:['sv']});
@@ -47,13 +47,13 @@ for(const language of languages){
  const menu=Object.values(buildCategoryMenu(language)).flat();
  const option=menu.find(o=>o.id===id);
  assert.equal(!!option,language==='sv',`Menu isolation: ${language}`);
- if(option){assert.equal(option.label,'Högskoleprovet');assert.ok(buildCategoryMenu(language).gymnasium.some(o=>o.id===id));assert.deepEqual(option.filter,{type:'category',categoryKey:'id:'+id});assert.equal(runtime.publishedWords(language).filter(w=>wordMatchesFilter(w,option.filter)).length,279);}
+ if(option){assert.equal(option.label,'Högskoleprovet');assert.ok(buildCategoryMenu(language).gymnasium.some(o=>o.id===id));assert.deepEqual(option.filter,{type:'category',categoryKey:'id:'+id});assert.equal(runtime.publishedWords(language).filter(w=>wordMatchesFilter(w,option.filter)).length,299);}
  else assert.equal(runtime.publishedWords(language).length,0);
 }
-console.log('Actual runtime adapter and menu: Swedish-only category is visible and all 279 entries are reachable.');
+console.log('Actual runtime adapter and menu: Swedish-only category is visible and all 299 entries are reachable.');
 const {auditBank}=await import('./audit-existing-content.cjs');
 const audit=auditBank({...meta,entries});
-assert.equal(audit.summary.clueLookups,279);
+assert.equal(audit.summary.clueLookups,299);
 assert.equal(audit.summary.missingClueLookups,0);
 assert.equal(audit.summary.unresolvedLevelConflicts,0);
 const ordinary={...entries[0],entryId:'test.ordinary',categoryIds:['ordinary'],exerciseKey:undefined};
