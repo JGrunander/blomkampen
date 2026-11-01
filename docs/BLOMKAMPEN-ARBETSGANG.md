@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Centrerad kategori på stående mobil – 2026-11-01
+
+Kategorin fyller och centreras i det återstående utrymmet mellan ordklass och åtgärdsknappar. Utrymmet räknas om automatiskt när uppläsningsknappen visas eller döljs. Långa kategorier flyttar fortfarande under ordklassen och centreras i textkolumnen utan överlapp. Övre radens text och knappar centreras också vertikalt. Endast stående mobil ändras.
+
 ## Ledtrådsruta på stående mobil – 2026-11-01
 
 Ledtrådsrutan använder spelområdets tillgängliga bredd. Ordklass och kategori delar en egen radbrytande textkolumn; långa kategorier flyttar under ordklassen och visas utan ellips. Ljud och Nytt ord har en separat, sammanhållen högerkolumn. Ljudknappen expanderar inte vid hover på stående mobil. Kortets höjd följer texten. Liggande layout och godkänd rubrik behålls. Visuell kontroll på fysisk mobil återstår.

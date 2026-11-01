@@ -496,7 +496,7 @@
   .word-game-shell .hint-card-header {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
+    align-items: center;
     gap: .5rem;
     margin-bottom: .5rem;
   }
@@ -506,7 +506,6 @@
     align-items: center;
     gap: .25rem .5rem;
     min-width: 0;
-    padding-top: .25rem;
   }
   .word-game-shell .hint-word-class,
   .word-game-shell .hint-category-label {
@@ -525,6 +524,13 @@
     overflow-wrap: anywhere;
     text-align: left;
   }
+  /* Grow into the space left by the word class and the current action width.
+     Auto basis keeps long category labels wrapping below the word class. */
+  .word-game-shell .hint-category-label {
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .word-game-shell .hint-category-label > span { text-align: center; }
   .word-game-shell .hint-card-actions {
     display: flex;
     flex-wrap: nowrap;
