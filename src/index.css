@@ -440,16 +440,18 @@
  .teacher-entry-choices > button, .teacher-entry-choices > a { gap: .35rem; padding: .65rem .5rem; font-size: .9rem; }
 }
 
-/* Original portrait game layout, with only the approved new title controls. */
+/* Approved portrait header: scale the entire row together, not separate icons. */
 @media (max-width: 767px) and (orientation: portrait) {
- .word-game-shell .title-size-trigger { width: 44px; height: 44px; }
- .word-game-shell .title-size-trigger > svg { width: 36px !important; height: 36px !important; }
- .word-game-shell .size-magnifier svg { width: 14px; height: 14px; }
- .word-game-shell .teacher-flower-letter { font-size: 14px; }
- .word-game-shell .game-title-row { gap: 2px; padding-top: 12px; }
- .word-game-shell .game-about-trigger { margin: 0; line-height: 1; letter-spacing: 1px; }
- .word-game-shell .game-about-trigger.parklek-title span { font-size: clamp(24px, 7vw, 36px); }
- .word-game-shell .game-info-badge { width: 12px; height: 12px; top: auto; bottom: calc(100% + 1px); right: 0; box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
+ .word-game-shell .title-block { width: 100%; }
+ .word-game-shell .game-title-row { display: grid; grid-template-columns: 16% minmax(0, 1fr) 16%; width: 100%; max-width: 100%; gap: 4px; padding-top: 18px; align-items: center; }
+ .word-game-shell .title-size-trigger { width: 100%; height: auto; min-height: 44px; aspect-ratio: 1; }
+ .word-game-shell .title-size-trigger > svg { width: 125% !important; height: auto !important; max-width: none; flex-shrink: 0; }
+ .word-game-shell .game-title-row > svg { width: 125%; height: auto; max-width: none; justify-self: center; }
+ .word-game-shell .size-magnifier svg { width: clamp(16px, 4.5vw, 24px); height: clamp(16px, 4.5vw, 24px); }
+ .word-game-shell .teacher-flower-letter { font-size: clamp(18px, 5vw, 26px); }
+ .word-game-shell .game-about-trigger { width: 100%; min-width: 0; margin: 0; line-height: 1; letter-spacing: 0; }
+ .word-game-shell .game-about-trigger.parklek-title span { font-size: var(--portrait-title-size, 8vw); margin-inline: 0; animation: none; }
+ .word-game-shell .game-info-badge { width: clamp(14px, 3.8vw, 20px); height: clamp(14px, 3.8vw, 20px); top: auto; bottom: calc(100% + 1px); right: 0; transform: translateX(50%); box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
 }
 
 /* Landscape: distribute every visible header item equally within an inset row.
