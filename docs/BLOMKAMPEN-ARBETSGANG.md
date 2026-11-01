@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Stående mobil förbättrad efter skärmbild – 2026-11-01
+
+Användaren vill behålla 16:9 men förbättra stående mobil. Mobilvyn använder nu bredden bättre, fullständiga kategorinamn, innehållsanpassad svårighetsknapp och större blomma utan det gamla tomrummet. Storleksreglaget är kvar. Se [mobilrapport](content-review/mobile-portrait-2026-11-01.md). Visuell enhetskontroll återstår; ingen separat Lovable-publicering.
+
 ## Godkända hjälpknappar införda – 2026-11-01
 
 Användaren har godkänt glödande blått i ovanför sista rubrikbokstaven, förstoringsglas i vänster blomma med oförändrad storleksfunktion, lärarblommans två val och informationsvyer som fyller skärmen. Liggande 16:9 är primär layout med responsiva anpassningar för övriga skärmar. Se [genomförande och tester](content-review/approved-help-design-2026-11-01.md). 30 riktade tester passerar; visuell enhetskontroll återstår. Ingen Lovable-publicering. Äldre formuleringar om att detta bara är ett förslag är ersatta av användarens uttryckliga genomförandebeslut.

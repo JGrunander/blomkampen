@@ -298,7 +298,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(() =>
-    window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches ? 100 : 90
+    (window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches || window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches) ? 100 : 90
   );
   
   // Fullscreen state
@@ -793,7 +793,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   }, [activeIndicator, aboutOpen, teacherInfoOpen]);
 
   return (
-    <div className="min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div className="word-game-shell min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
       <div className={`fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
@@ -1110,9 +1110,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </div>
 
         {/* Hint + Flower with selector - compact layout */}
-        <div className="mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center">
+        <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
-          <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
+          <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
               // Get hint in the selected hint language
               const translatedHint = getHintInLanguage(currentWord, language, hintLanguage);
@@ -1227,7 +1227,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 </div>
               ) : null;
             })()}
-            <div className={`${isSignCategory ? "sign-flower-wrap " : ""}relative flex-shrink-0 pointer-events-auto`}>
+            <div className={`${isSignCategory ? "sign-flower-wrap " : ""}flower-canvas-wrap relative flex-shrink-0 pointer-events-auto`}>
               <motion.div
                 className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6] game-flower-scale"
                 style={{ transformOrigin: "center" }}
@@ -1358,7 +1358,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               <>
                 {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active */}
                 {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
-                <div className="flex items-center gap-2 sm:gap-4">
+                <div className="answer-and-mistakes flex items-center gap-2 sm:gap-4">
                   <WordDisplay word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}

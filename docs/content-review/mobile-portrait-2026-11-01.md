@@ -1,0 +1,23 @@
+# Stående mobilvy efter användarens skärmbild – 2026-11-01
+
+Bas: `74578a2ce0aa274aaa3626baf5d398258bd3e246`. Användaren vill behålla den goda 16:9-vyn men förbättra stående mobil. Skärmbilden visar smal ledtrådsruta, kapad kategori, svårighetsrad som tränger ur sin knapp och liten blomma med stora visuella avstånd.
+
+## Rättningar
+
+- Stående telefoner upp till 767 CSS-pixlar börjar på 100 % i stället för 90 %. Det manuella storleksreglaget är kvar och respekteras. Liggande skärmars standard är oförändrad.
+- Mobilens ledtrådsbehållare använder tillgänglig bredd utan den extra kombinationen zoom/transform/maxbredd. Texten får radbrytas naturligt; ingen ledtråd kapas eller döljs.
+- Ordklass och kategori får egna rader till vänster om kontrollerna. Under 360 px läggs kontrollerna under för att undvika kollision. Kategorin använder radbrytning i stället för ellips.
+- Svårighetsknappens höjd följer dess innehåll och båda raderna ryms. Språk- och ledtrådsval förblir tillgängliga; ledtrådsvalet placeras till höger ovanför texten.
+- I vanliga ordomgångar ökas blomskalan från .4 till .6. Den synliga blomman får en egen 112 px hög behållare i stället för att det ursprungliga 256 px höga ritområdet styr avstånden. Ritområdets övre tomrum kompenseras separat. Tecken, Babblarna och geografi behåller sina särskilda bild-/blomrelationer.
+- Mellanrummet före svar/tangentbord minskas. Bokstavstangenterna förminskas inte. Långa svar kan fortfarande radbrytas, och felräknaren har reserverad plats.
+- All ny CSS är avgränsad till stående mobil. Ingen tvingad skärmrotation, ingen ändring av språkdata eller spelregler.
+
+## Kontroll
+
+Riktade regressioner omfattar ledtrådsvisning, geografirubriker, barnvisor, alfabet, specialkategorier samt storleksreglage/bevarad omgång. Produktionsbygge och TypeScript körs.
+
+Webbläsartest har lagts till för 320×568, 390×844 och 430×932 samt en kontroll av oförändrad liggande ledtrådsskala. Testerna mäter ledtrådsbredd, radbrytning, blombehållare, avstånd till svaret och horisontell överströmning. De är ännu inte körda eftersom webbläsarbinär saknas i miljön. Inget visuellt godkännande på mobil påstås. Den bifogade bilden är användarens före-bild, inte en efter-verifiering.
+
+Endast GitHub main; ingen separat Lovable-publicering. Tidigare lanseringsgranskningens kvarpunkter gäller fortfarande.
+
+Slutresultat: 69 riktade tester passerar. Separat omkörning av de två omgångs-/skaltesterna passerar efter tillägg av mobilvillkoret: mobilstart är 100 %, manuellt 110 % bevaras även vid resize. TypeScript och produktionsbygge passerar. Webbläsarfallen är fortfarande okörda.

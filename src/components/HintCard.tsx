@@ -83,14 +83,14 @@ const HintCard = ({
 
   return (
     <motion.div
-      className="bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 max-w-2xl mx-2 shadow-sm"
+      className="game-hint-card bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 max-w-2xl mx-2 shadow-sm"
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div className={geoKind ? "flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
+      <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         {/* Left: word class */}
-        <div className="flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
+        <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
           {showHint && classLabel && (
             <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">
               ({classLabel})
@@ -99,7 +99,7 @@ const HintCard = ({
         </div>
 
         {/* Center: category, centered between word class and right controls */}
-        <div className={geoKind ? "flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "flex items-center justify-center min-w-0"}>
+        <div className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
           {category && (
             <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
               {(() => {
@@ -111,7 +111,7 @@ const HintCard = ({
         </div>
 
         {/* Right: Audio read-aloud + Nytt ord button */}
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2">
+        <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
           {!muted && showHint && hint && (
             <motion.button
               whileHover={{ scale: 1.05 }}
@@ -161,9 +161,9 @@ const HintCard = ({
         </div>
       )}
       {showHint && hint && (
-        <div className="flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
+        <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
           {onHintLanguageChange && hintLanguage && (
-            <div className="flex-shrink-0 pt-0.5 sm:pt-0">
+            <div className="hint-language-control flex-shrink-0 pt-0.5 sm:pt-0">
               <HintLanguageSelector
                 available={availableHintLanguages}
                 hintLanguage={hintLanguage}

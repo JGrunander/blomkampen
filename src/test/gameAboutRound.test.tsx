@@ -20,9 +20,12 @@ it('keeps the current word and guesses and ignores typing while reading', () => 
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:KA');
 });
 
-it('keeps the magnifying glass connected to page size settings', () => {
+it('uses full width on portrait phones and keeps the magnifier connected to size settings', () => {
+ const originalMatchMedia=window.matchMedia;
+ const media=vi.spyOn(window,'matchMedia').mockImplementation(query => ({...originalMatchMedia(query),matches:query==='(max-width: 767px) and (orientation: portrait)'}));
  localStorage.setItem('blomkampen.audioIntroSeen', '1');
  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
+ expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(1)'});
  const sizeTrigger=document.querySelector<HTMLButtonElement>('.title-size-trigger-left')!;
  expect(sizeTrigger.querySelector('.size-magnifier svg')).toBeTruthy();
  if(sizeTrigger.getAttribute('aria-expanded')==='true') fireEvent.click(sizeTrigger);
@@ -34,4 +37,7 @@ it('keeps the magnifying glass connected to page size settings', () => {
  expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(1.1)'});
  expect(screen.getByTestId('round-state')).toHaveTextContent('KATT:');
  expect(screen.queryByRole('dialog')).toBeNull();
+ fireEvent(window,new Event('resize'));
+ expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(1.1)'});
+ media.mockRestore();
 });
