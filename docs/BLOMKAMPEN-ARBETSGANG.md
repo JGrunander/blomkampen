@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Städer visar karta direkt – 2026-11-01
+
+Städer och huvudstäder identifieras med geoEntityId (city:/capital:) och visar alltid kartan direkt med befintlig röd positionsmarkering. Länder behåller valet Flaggor/Kartor. Ett tidigare flaggval för ett land kan inte slå igenom på en stad. Stadens tangentbord erbjuder inte återgång till flaggval. Gäller alla skärmar och språk.
+
 ## Mobilrubrikens proportioner – 2026-11-01
 
 Efter användarens närbild justeras enbart rubrikraden i stående mobil: större BLOMKAMPEN-text enligt användarens förtydligande, anpassade blomillustrationer, mindre förstoringsglas/L/i samt gemensam vertikal centrering. i ligger strax ovanför sista bokstaven med kvarvarande blå glöd. Blomknapparnas tryckytor är fortsatt 44 px före sidans manuella skala. Alla funktioner, den återställda mobilgrunden och liggande layout behålls. Visuell enhetskontroll återstår.

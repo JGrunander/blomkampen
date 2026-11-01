@@ -357,6 +357,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const hideSizeTextLabel = gameText(language, "Visa inte denna text igen", "Do not show this text again", "Не приказуј овај текст поново");
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
   const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | null>(null);
+  // Cities always use their exact map point, independently of the country's choice.
+  const isCityQuestion = currentWord.geoEntityId?.startsWith('capital:') || currentWord.geoEntityId?.startsWith('city:');
+  const isGeographyQuestion = !!currentWord.geoEntityId || isCountryCategory(currentWord.category);
+  const geographyViewMode = isCityQuestion ? "map" : countryViewMode;
   const [countryVisible, setCountryVisible] = useState(true);
   const [showFlagEnlarged, setShowFlagEnlarged] = useState(false);
   const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -1145,13 +1149,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
-            {isCountryCategory(currentWord.category) && countryViewMode && (() => {
+            {isGeographyQuestion && geographyViewMode && (() => {
               const countryCode = getCountryCode(currentWord.word,currentWord.geoEntityId);
               const coords = countryCode ? getCountryCoords(countryCode) : null;
               const toggleVisible = () => setCountryVisible(prev => !prev);
               const hideLabel = countryVisible
                 ? (gameText(language, "Dölj", "Hide", "Сакриј"))
-                : (countryViewMode === "flag"
+                : (geographyViewMode === "flag"
                     ? (gameText(language, "Visa flagga", "Show flag", "Прикажи заставу"))
                     : (gameText(language, "Visa karta", "Show map", "Прикажи мапу")));
               return countryCode ? (
@@ -1167,7 +1171,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     <span className="text-xs sm:text-sm font-extrabold leading-tight">{hideLabel}</span>
                   </button>
                   <AnimatePresence mode="wait">
-                    {countryVisible && countryViewMode === "flag" && (
+                    {countryVisible && geographyViewMode === "flag" && (
                       <motion.div
                         key="flag"
                         initial={{ opacity: 0, scale: 0.5 }}
@@ -1186,7 +1190,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                         </div>
                       </motion.div>
                     )}
-                    {countryVisible && countryViewMode === "map" && coords && (
+                    {countryVisible && geographyViewMode === "map" && coords && (
                       <motion.div
                         key="map"
                         initial={{ opacity: 0, scale: 0.5 }}
@@ -1214,7 +1218,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                         >
                           <X className="w-5 h-5" />
                         </button>
-                        {countryViewMode === "flag" ? (
+                        {geographyViewMode === "flag" ? (
                           <ReactCountryFlag
                             countryCode={countryCode}
                             svg
@@ -1267,7 +1271,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           {/* Game Content */}
           <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
-            {isCountryCategory(currentWord.category) && countryViewMode === null ? (
+            {isGeographyQuestion && !isCityQuestion && geographyViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">
                 <p className="text-lg font-bold text-foreground">
                   {gameText(language, "Välj ett läge:", "Choose a mode:", "Изабери режим:")}
@@ -1473,7 +1477,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     showSignToggle={isCurrentWordSpecial && currentWord.category.includes("Teckenspråk Alfabet")}
                     onSignToggle={() => setSignAlphabetDragMode(true)}
                     blinkToggle={blinkLayoutToggle}
-                    onBackToModePicker={isCountryCategory(currentWord.category) && countryViewMode ? () => setCountryViewMode(null) : undefined}
+                    onBackToModePicker={isGeographyQuestion && !isCityQuestion && countryViewMode ? () => setCountryViewMode(null) : undefined}
                   />
                 )}
               </>

@@ -63,3 +63,20 @@ it('collapses the audio intro on selection and never overwrites that choice late
   vi.useRealTimers();
  }
 });
+
+
+it.each(['capital:PT', 'city:ZA:capetown'])('opens a map directly for %s without flag choices', async geoEntityId => {
+ localStorage.setItem('blomkampen.audioIntroSeen','1');
+ render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:geoEntityId==='capital:PT'?'LISSABON':'KAPSTADEN',hint:'En stad',vagueHint:'En plats',category:'🌍 Europa',difficulty:'easy',geoEntityId}]} /></MemoryRouter>);
+ expect(screen.queryByText('Flaggor')).toBeNull();
+ expect(screen.queryByText('Kartor')).toBeNull();
+ expect(await screen.findByRole('img',{name:'Stadens läge markerat med en röd kartnål'}, {timeout:30000})).toBeTruthy();
+ expect(screen.getByTestId('capital-marker')).toBeTruthy();
+});
+
+it('retains the flag/map choice for a country', () => {
+ localStorage.setItem('blomkampen.audioIntroSeen','1');
+ render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'PORTUGAL',hint:'Ett land',vagueHint:'En plats',category:'🌍 Europa',difficulty:'easy',geoEntityId:'country:PT'}]} /></MemoryRouter>);
+ expect(screen.getByText('Flaggor')).toBeTruthy();
+ expect(screen.getByText('Kartor')).toBeTruthy();
+});
