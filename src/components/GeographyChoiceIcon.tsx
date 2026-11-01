@@ -1,16 +1,32 @@
-/** Compact flag/map choice icon, matching the approved ivory and purple sketch. */
-export default function GeographyChoiceIcon() {
+interface GeographyChoiceIconProps {
+  mode?: "flag" | "map" | null;
+}
+
+/** Approved two-card design; the currently displayed clue is always in front. */
+export default function GeographyChoiceIcon({ mode = "flag" }: GeographyChoiceIconProps) {
+  const flag = (
+    <g fill="currentColor">
+      <path d="M6 5v13" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M7 5c3-2 5 2 8 0v7c-3 2-5-2-8 0Z" />
+    </g>
+  );
+  const pin = (
+    <path d="M10 4a5 5 0 0 0-5 5c0 3.2 5 9 5 9s5-5.8 5-9a5 5 0 0 0-5-5Zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" fill="currentColor" fillRule="evenodd" />
+  );
   return (
     <svg viewBox="0 0 48 48" className="w-full h-full" aria-hidden="true" focusable="false">
-      <g fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M7 29A18 18 0 0 1 36 10" />
-        <path d="M41 19A18 18 0 0 1 12 38" />
+      <g fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M24 6A18 18 0 0 1 41 17m-4-2 4 2 1-4" />
+        <path d="M20 42A18 18 0 0 1 6 29m-2 4 2-4 3 3" />
       </g>
-      <path d="m32 10 7 3-2-7ZM16 38l-7-3 2 7Z" fill="currentColor" />
-      <rect x="12" y="14" width="16" height="20" rx="2.5" transform="rotate(-8 20 24)" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M16 19v11m0-10c3-4 5 2 9-1v7c-4 3-6-3-9 0" fill="currentColor" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-      <rect x="24" y="23" width="13" height="17" rx="2.3" transform="rotate(7 30 31)" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8" />
-      <path d="M30.5 26a4 4 0 0 0-4 4c0 2.6 4 7 4 7s4-4.4 4-7a4 4 0 0 0-4-4Zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" fill="currentColor" fillRule="evenodd" />
+      <g transform="translate(9 10) rotate(-4 10 11)" style={{ color: "#9b80b3" }}>
+        <rect width="20" height="22" rx="3.5" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8" />
+        {mode === "map" ? flag : pin}
+      </g>
+      <g transform="translate(22 22) rotate(4 10 11)">
+        <rect width="20" height="22" rx="3.5" fill="#fffaf0" stroke="currentColor" strokeWidth="1.8" />
+        {mode === "map" ? pin : flag}
+      </g>
     </svg>
   );
 }

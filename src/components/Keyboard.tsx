@@ -27,10 +27,11 @@ interface KeyboardProps {
   onSignToggle?: () => void;
   blinkToggle?: boolean;
   geographyModePicker?: boolean;
+  geographyViewMode?: "flag" | "map" | null;
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false }: KeyboardProps) => {
+const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
@@ -352,7 +353,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
               type="button"
               onClick={onBackToModePicker}
               className={geographyModePicker
-                ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0.5 rounded-full border-2 border-[#c8bfd4] text-[#503579] bg-gradient-to-b from-white to-[#fff3db] shadow-[inset_0_1px_2px_white,0_2px_4px_#50357930] hover:border-[#9671b5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"
+                ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0.5 rounded-full border border-[#b6a0cb] text-[#593878] bg-[radial-gradient(circle_at_35%_25%,#ffffff_0%,#fffaf0_60%,#f1e7d3_100%)] shadow-[inset_0_1px_2px_white,0_2px_4px_#50357930] hover:border-[#9671b5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"
                 : "p-1.5 sm:p-2 rounded-full text-white shadow-md hover:shadow-lg transition-all"}
               style={geographyModePicker ? undefined : { background: '#FF6B6B' }}
               onMouseEnter={e => { if (!geographyModePicker) e.currentTarget.style.background = '#e05555'; }}
@@ -362,7 +363,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
               title={geographyModePicker ? geographyChoiceLabel : gameText(language, "Tillbaka", "Back", "Назад")}
               aria-label={geographyModePicker ? geographyChoiceLabel : gameText(language, "Tillbaka", "Back", "Назад")}
             >
-              {geographyModePicker ? <GeographyChoiceIcon /> : <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />}
+              {geographyModePicker ? <GeographyChoiceIcon mode={geographyViewMode} /> : <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={3} />}
             </motion.button>
           )}
           {showSignToggle && onSignToggle &&

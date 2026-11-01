@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Förfinad lägesberoende geografiknapp – 2026-11-01
+
+Godkänt bildutkast återgivet som SVG: luftigare kort, mjuk elfenbensyta och tunn lavendelkant. Aktuell geographyViewMode förs till ikonen; flagga ligger främst i flaggläge och kartnål främst i kartläge. Bakre kortet tonas ned. Samma 36/40 px och callback till lägesvalet behålls. Riktad källkontroll utförd; full appbyggnad och visuell enhetskontroll återstår. Endast GitHub main, ingen Lovable-publicering.
+
 ## Godkänd knapp för flagg-/kartval – 2026-11-01
 
 Den röda bakåtpilen vid geografins tangentbord ersätts med användarens godkända kompakta skiss: ljus upphöjd rund knapp, lila kant och två rotationspilar runt överlappande flagg-/kartnålskort. SVG återger symbolen skarpt vid 36 px på mobil och 40 px på större skärm. Samma befintliga callback öppnar valet mellan flagga och karta; inget direktbyte införs. Övriga bakåtknappar behåller sin pil. Lokaliserad knappbeskrivning och tangentbordsfokus finns. Kodens avgränsning och callback kontrollerade; full appbyggnad och visuell enhetskontroll återstår. Endast GitHub main.
