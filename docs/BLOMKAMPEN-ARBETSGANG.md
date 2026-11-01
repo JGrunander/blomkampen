@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Ljudknapp efter tryck – 2026-11-01
+
+Storleksändring via hover är borttagen från ljudknappen eftersom pekskärmar kan behålla hover efter tryck. Förstoring sker endast medan knappen trycks ned. Ett ljudval avslutar introduktionen och rensar dess timer så att valet inte skrivs över efter fem sekunder. Riktat regressionstest och produktionsbygge körs; visuell kontroll på fysisk mobil återstår.
+
 ## Finjusterad mobil efter återkoppling – 2026-11-01
 
 Mindre blomknappar/symboler på stående mobil, i:et helt ovanför sista rubrikbokstaven och kompaktare ledtrådsruta med begränsad läsbredd. Förstoringsglasets funktion, de förbättrade spelavstånden och 16:9 behålls. Detaljer finns i uppföljningen i [mobilrapporten](content-review/mobile-portrait-2026-11-01.md). Visuell mobilverifiering återstår.

@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import HangmanGame from '@/components/HangmanGame';
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
@@ -40,4 +40,26 @@ it('uses full width on portrait phones and keeps the magnifier connected to size
  fireEvent(window,new Event('resize'));
  expect(document.querySelector('.game-content')).toHaveStyle({transform:'scale(1.1)'});
  media.mockRestore();
+});
+
+
+it('collapses the audio intro on selection and never overwrites that choice later', () => {
+ vi.useFakeTimers();
+ try {
+  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[{word:'KATT',hint:'Ett djur',vagueHint:'Kan spinna',category:'Djur',difficulty:'easy'}]} /></MemoryRouter>);
+  const sound=screen.getByRole('button',{name:/^(Sätt på ljud|Stäng av ljud)$/});
+  expect(sound.className).toContain('w-14');
+  // Ensure the last explicit choice is sound ON, whatever the initial mute state.
+  fireEvent.click(sound);
+  if(sound.getAttribute('aria-label')==='Sätt på ljud') fireEvent.click(sound);
+  expect(sound).toHaveAttribute('aria-label','Stäng av ljud');
+  expect(sound.className).not.toContain('w-14');
+  expect(sound.className).not.toContain('group-hover:w-');
+  act(()=>vi.advanceTimersByTime(6000));
+  expect(sound).toHaveAttribute('aria-label','Stäng av ljud');
+  expect(sound.className).not.toContain('w-14');
+ } finally {
+  cleanup();
+  vi.useRealTimers();
+ }
 });

@@ -207,10 +207,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [audioIntroActive, setAudioIntroActive] = useState(firstAudioVisit);
   const [audioIntroMuted, setAudioIntroMuted] = useState(false);
 
-  // Keep the sound control prominent while the opening size control is visible.
-  // The intro alternates visually, then settles in the small muted state.
+  // Show the one-time intro until it expires or the player chooses sound.
+  // Cancelling the effect also prevents its timer from overriding that choice.
   useEffect(() => {
-    if (!firstAudioVisit) return;
+    if (!audioIntroActive) return;
     const blinkInterval = window.setInterval(() => {
       setAudioIntroMuted((current) => !current);
     }, 900);
@@ -226,7 +226,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       window.clearInterval(blinkInterval);
       window.clearTimeout(finishTimeout);
     };
-  }, [firstAudioVisit]);
+  }, [audioIntroActive]);
 
   // Listen for mute commands from parent preview window
   useEffect(() => {
@@ -798,22 +798,23 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       <div className={`fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
           onClick={() => {
+            setAudioIntroActive(false);
             const v = !muted;
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 group-hover:w-10 group-hover:h-10 group-active:w-10 group-active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
+          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 active:w-10 active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
             (audioIntroActive ? audioIntroMuted : muted)
-              ? "bg-[#FF9F68]/30 opacity-60 shadow-sm group-hover:opacity-100 group-hover:shadow-md"
-              : "bg-[#FF9F68] shadow-sm group-hover:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-hover:ring-4 group-hover:ring-[#FF9F68]/60 group-active:shadow-[0_0_16px_rgba(255,159,104,0.55)] group-active:ring-4 group-active:ring-[#FF9F68]/60"
+              ? "bg-[#FF9F68]/30 opacity-60 shadow-sm active:opacity-100 active:shadow-md"
+              : "bg-[#FF9F68] shadow-sm active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60"
           }`}
           title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
           aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <VolumeX className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <VolumeX className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           ) : (
-            <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-hover:w-5 group-hover:h-5 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           )}
         </button>
         {audioIntroActive && <span className={`text-sm sm:text-base font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${audioIntroMuted ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
