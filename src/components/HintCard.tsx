@@ -38,6 +38,8 @@ const HintCard = ({
   showHint = true,
 }: HintCardProps) => {
   const headerRef = useRef<HTMLDivElement>(null);
+  const [portraitLayout, setPortraitLayout] = useState(false);
+  const [categoryWrapped, setCategoryWrapped] = useState(false);
   const [muted, setMuted] = useState(isAudioMuted);
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
@@ -54,12 +56,14 @@ const HintCard = ({
     let active = true;
     const measure = () => {
       if (!active) return;
+      setPortraitLayout(portrait.matches);
       if (!portrait.matches) {
+        setCategoryWrapped(false);
         header.style.removeProperty("--hint-item-gap");
         return;
       }
       // Measure text at its natural width, independent of wrapping and game zoom.
-      const labels = Array.from(header.querySelectorAll<HTMLElement>(".hint-card-meta span"));
+      const labels = Array.from(header.parentElement!.querySelectorAll<HTMLElement>(".hint-word-class > span, .hint-category-label > span"));
       const widths = labels.map(label => {
         const copy = label.cloneNode(true) as HTMLElement;
         copy.setAttribute("aria-hidden", "true");
@@ -79,6 +83,7 @@ const HintCard = ({
       const gap = wrapped ? minimum : Math.max(minimum, (header.clientWidth - labelWidth - actionWidth) / gaps);
       header.style.setProperty("--hint-item-gap", `${gap}px`);
       header.dataset.categoryWrapped = String(wrapped);
+      setCategoryWrapped(wrapped);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(header);
@@ -128,6 +133,44 @@ const HintCard = ({
   };
 
 
+  const categoryControl = (
+        <div className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
+          {category && (
+            <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
+              {(() => {
+                const cat = thematicCategories.find(c => c.key === category);
+                return cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category;
+              })()}
+            </span>
+          )}
+        </div>
+  );
+  const audioControl = (!muted && showHint && hint && (
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={handleSpeak}
+              className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
+              title={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
+              aria-label={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
+            >
+              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">
+                {gameText(language, "Läs upp", "Listen", "Слушај")}
+              </span>
+            </motion.button>
+          ));
+  const languageControl = (onHintLanguageChange && hintLanguage && (
+            <div className="hint-language-control flex-shrink-0 pt-0.5 sm:pt-0">
+              <HintLanguageSelector
+                available={availableHintLanguages}
+                hintLanguage={hintLanguage}
+                uiLanguage={language}
+                onHintLanguageChange={onHintLanguageChange}
+              />
+            </div>
+          ));
+
   return (
     <motion.div
       className="game-hint-card bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 max-w-2xl mx-2 shadow-sm"
@@ -147,36 +190,13 @@ const HintCard = ({
         </div>
 
         {/* Center: category, centered between word class and right controls */}
-        <div className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
-          {category && (
-            <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
-              {(() => {
-                const cat = thematicCategories.find(c => c.key === category);
-                return cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category;
-              })()}
-            </span>
-          )}
-        </div>
+        {!(portraitLayout && categoryWrapped) && categoryControl}
 
         </div>
 
         {/* Right: Audio read-aloud + Nytt ord button */}
         <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
-          {!muted && showHint && hint && (
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={handleSpeak}
-              className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
-              title={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
-              aria-label={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
-            >
-              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-              <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">
-                {gameText(language, "Läs upp", "Listen", "Слушај")}
-              </span>
-            </motion.button>
-          )}
+          {!portraitLayout && audioControl}
           {onNewGame && (
             <motion.div className="hint-new-word" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
@@ -197,6 +217,13 @@ const HintCard = ({
           )}
         </div>
       </div>
+      {portraitLayout && (
+        <div className="hint-portrait-toolbar">
+          {categoryWrapped && categoryControl}
+          {showHint && hint && languageControl}
+          {audioControl}
+        </div>
+      )}
       {lyricPrompt && (
         <section data-testid="nursery-lyric-context" lang={lyricLanguage??language}
           className="mb-2 rounded-xl border border-amber-300/40 bg-amber-50/90 px-3 py-2 text-center text-foreground">
@@ -212,16 +239,7 @@ const HintCard = ({
       )}
       {showHint && hint && (
         <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
-          {onHintLanguageChange && hintLanguage && (
-            <div className="hint-language-control flex-shrink-0 pt-0.5 sm:pt-0">
-              <HintLanguageSelector
-                available={availableHintLanguages}
-                hintLanguage={hintLanguage}
-                uiLanguage={language}
-                onHintLanguageChange={onHintLanguageChange}
-              />
-            </div>
-          )}
+          {!portraitLayout && languageControl}
           <p
             className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}

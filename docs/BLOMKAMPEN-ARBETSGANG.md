@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Mobil: gemensam rad för kategori, ledtrådsspråk och ljud – 2026-11-01
+
+Senaste bildåterkopplingen ersätter föregående placering: på stående mobil delar nedflyttad kategori, Ledtråd på och uppläsningsknapp en gemensam flexrad med lika mellanrum. Kategoritexten kan radbrytas inom återstående utrymme; språkval och ljud hålls samman på samma rad. Naturlig kategoribredd mäts även efter att kategorin flyttats, så orienteringsbyte och nästa ord kan återställa översta raden. Övriga vyer behåller befintlig placering. Kodgranskad; fullständigt bygge och visuell verifiering återstår (lokal Chromium saknas). Ingen Lovable-publicering.
+
 ## Mobil: ljud under Nytt ord – 2026-11-01
 
 Stående mobil använder en gemensam gridrad för ordklass, kategori och Nytt ord. Ljudknappen ligger centrerad direkt under Nytt ord i samma kolumn och tar ingen extra bredd i översta raden. Mellanrummen beräknas från textens naturliga bredd och knappkolumnens största bredd. Bara kategorier som inte ryms flyttas till rad två, exakt vänsterställda under ordklassen. Liggande läge behålls. Syntax- och CSS-kontroll utförd; fysisk mobil/webbläsarverifiering återstår. Ingen Lovable-publicering.

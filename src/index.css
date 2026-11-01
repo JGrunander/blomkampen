@@ -558,3 +558,17 @@
   .word-game-shell .hint-card-body > p { flex-basis: 100%; }
 }
 
+
+/* Keep portrait clue controls together, sharing space with wrapped categories. */
+
+        @media (max-width: 767px) and (orientation: portrait) {
+          .word-game-shell .hint-portrait-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+          .word-game-shell .hint-portrait-toolbar:empty { display: none; }
+          .word-game-shell .hint-portrait-toolbar .hint-category-label { flex: 0 1 auto; min-width: 0; justify-content: flex-start; }
+          .word-game-shell .hint-portrait-toolbar .hint-category-label > span { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+          .word-game-shell .hint-portrait-toolbar .hint-language-control { flex: 0 0 auto; padding-top: 0; margin-inline: auto; }
+          .word-game-shell .hint-portrait-toolbar .hint-language-control > div { flex-wrap: nowrap; gap: .35rem; }
+          .word-game-shell .hint-portrait-toolbar .hint-language-control > div > span { white-space: nowrap; }
+          .word-game-shell .hint-portrait-toolbar .hint-read-aloud { flex: 0 0 2.75rem; }
+        }
+      
