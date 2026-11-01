@@ -45,7 +45,9 @@ function auditBank(bank,corrections=[],decisions={}){
    if(/(?:^|[^\p{L}])(ELLER|OR|ИЛИ|ODER|OU)(?=$|[^\p{L}])|或|または|또는/u.test(e.acceptedAnswers[0]))flags.push('possible-alternatives-written-as-one-answer');
    const length=(e.answerUnits||Array.from(e.acceptedAnswers[0])).length;
    if(length>24)flags.push('long-answer-needs-playability-check');
-   for(const language of languages){clueLookups++;const clue=translated(e,language);if(!clue?.hint?.trim()||!clue?.vagueHint?.trim()){missingClueLookups++;flags.push('missing-clue-language:'+language);}}
+   // Högskoleprovet is deliberately Swedish-only; all other vocabulary keeps nine-language checks.
+   const clueLanguages=e.language==='sv'&&e.categoryIds.length===1&&e.categoryIds[0]==='hogskoleprovet-sv'?['sv']:languages;
+   for(const language of clueLanguages){clueLookups++;const clue=translated(e,language);if(!clue?.hint?.trim()||!clue?.vagueHint?.trim()){missingClueLookups++;flags.push('missing-clue-language:'+language);}}
   }
   const c=changed.get(e.entryId);
   const correctedFields=c?Object.keys(c).filter(k=>['hint','vagueHint','difficulty','categoryIds','replacementDisplayWord','acceptedAnswers','partOfSpeech'].includes(k)):[];
@@ -74,3 +76,4 @@ if(require.main===module){
  console.log(JSON.stringify(result.summary,null,2));
 }
 module.exports={auditBank,entrySignature};
+

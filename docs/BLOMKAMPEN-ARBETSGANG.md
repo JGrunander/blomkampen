@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Högskoleprovet – svenska vuxenord, 2026-11-01
+
+279 källkopplade provord och uttryck med 558 egna vuxenledtrådar. Endast svenska, med 33 lättare och 246 svårare ord. Välj Teman → Högskoleprovet – vuxna; kategorin ingår inte i Alla ord eller ordklassval. Nio prov täcks helt eller delvis (se rapport). Det tidigare omnämnda 540-ordsblocket kunde inte återfinnas och räknas inte in. Lokala schema-, urvals-, meny- och innehållstester passerar. Hela appbygget och visuell kontroll återstår; ingen Lovable-publicering. Se docs/content-review/hogskoleprovet-2026-11-01.md.
+
 ## Liggande: full bredd och jämna mellanrum – 2026-11-01
 
 Översta raden använder nu kortets fulla innerbredd med en liten kantmarginal, i stället för tidigare 80 procent. Ordklass, kategori, ljud och Nytt ord hålls på samma flexrad med space-between och lika minimiavstånd. Text kan radbrytas inom sin egen plats vid behov; ljud och Nytt ord flyttar inte ner. Ljudets bredd är stabil även vid hover/tryck. Stående layout behålls. CSS-ändringen är granskad; visuell mobilkontroll återstår eftersom körbar webbläsare saknas. Ingen Lovable-publicering.

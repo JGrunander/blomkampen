@@ -11,7 +11,7 @@ const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','k
 const rows = {
  title: ['Vad vill du träna?','What would you like to practise?','Шта желиш да вежбаш?','Was möchtest du üben?','¿Qué quieres practicar?','你想练习什么？','何を練習する？','무엇을 연습할까요?','Que veux-tu travailler ?'],
  subtitle: ['Välj en ordklass, övning eller ett tema','Choose a word class, exercise or theme','Изабери врсту речи, вежбу или тему','Wähle eine Wortart, Übung oder ein Thema','Elige una clase de palabras, ejercicio o tema','选择词类、练习或主题','品詞・練習・テーマを選ぼう','품사, 연습 또는 주제를 골라요','Choisis une classe de mots, un exercice ou un thème'],
- allNotice: ["Babblarna, Teckenspråk och Barnvisor ingår inte i Alla ord. Välj dem separat.","Babblarna, Sign language and Nursery rhymes are not included in All words. Select them separately.","Бабларна, Знаковни језик и Дечје песме нису део Свих речи. Изабери их засебно.","Babblarna, Gebärdensprache und Kinderlieder sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Babblarna, Lengua de signos y Canciones infantiles no se incluyen en Todas las palabras. Elígelas por separado.","全部词语不包含 Babblarna、手语和儿歌，请单独选择。","すべての言葉には Babblarna、手話、子どもの歌は含まれません。別に選んでください。","모든 단어에는 Babblarna, 수어, 동요가 포함되지 않아요. 따로 선택해 주세요.","Babblarna, Langue des signes et Comptines ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
+ allNotice: ["Babblarna, Teckenspråk, Barnvisor och Högskoleprovet ingår inte i Alla ord. Välj dem separat.","Babblarna, Sign language and Nursery rhymes are not included in All words. Select them separately.","Бабларна, Знаковни језик и Дечје песме нису део Свих речи. Изабери их засебно.","Babblarna, Gebärdensprache und Kinderlieder sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Babblarna, Lengua de signos y Canciones infantiles no se incluyen en Todas las palabras. Elígelas por separado.","全部词语不包含 Babblarna、手语和儿歌，请单独选择。","すべての言葉には Babblarna、手話、子どもの歌は含まれません。別に選んでください。","모든 단어에는 Babblarna, 수어, 동요가 포함되지 않아요. 따로 선택해 주세요.","Babblarna, Langue des signes et Comptines ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
  all: ['Alla ord','All words','Све речи','Alle Wörter','Todas las palabras','全部词语','すべての言葉','모든 단어','Tous les mots'],
  classes: ['Ordklasser','Word classes','Врсте речи','Wortarten','Clases de palabras','词类','品詞','품사','Classes grammaticales'],
  grammar: ['Grammatik & stavning','Grammar & spelling','Граматика и правопис','Grammatik & Rechtschreibung','Gramática y ortografía','语法与书写','文法・表記','문법과 맞춤법','Grammaire et orthographe'],
@@ -65,7 +65,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
   const key=category.filterKey??category.id;
   const group=categoryGroup(key);
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
-  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&!['DisneyLionKing','PixarToyStory','PawPatrol'].includes(key))?category.filterKey:'id:'+category.id};
+  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
   let label=category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';
@@ -77,6 +77,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
  return groups;
 }
 export const sameMenuFilter = (a: WordFilter,b:WordFilter) => a.type===b.type && (a.type==='all'||a.type==='wordclass'&&b.type==='wordclass'&&a.wordClass===b.wordClass||a.type==='category'&&b.type==='category'&&a.categoryKey===b.categoryKey);
+
 
 
 

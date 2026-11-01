@@ -1,5 +1,6 @@
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3','Barnvisor'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
+explicitOnlyIds.add('hogskoleprovet-sv');
 import type { Difficulty, WordData } from '@/data/swedishWords';
 import { matchesFilter, type WordFilter, type WordClass } from './wordClassHelper';
 // Individually selected Swedish spellings of the sj sound. Avoid spelling-only
@@ -33,6 +34,7 @@ export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
 export function eligibleWords(words:WordData[],difficulty:Difficulty,filter:WordFilter={type:'all'}){
  return words.filter(word=>word.difficulty===difficulty&&wordMatchesFilter(word,filter));
 }
+
 
 
 
