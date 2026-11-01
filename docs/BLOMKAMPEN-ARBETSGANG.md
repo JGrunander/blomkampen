@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Ledtrådsrutans övre rad i liggande läge – 2026-11-01
+
+Ordklass, tema, uppläsning och Nytt ord fördelas som separata objekt med jämna mellanrum. Raden är centrerad och indragen 10 procent per sida jämfört med ledtrådstextens tillgängliga område (inklusive dess inre marginal). När ljudknappen saknas fördelas återstående objekt jämnt. Långa översättningar kan radbrytas för att undvika överlapp. Endast liggande CSS; stående mobilgrund och ledtrådstexten behålls. Visuell kontroll på enhet återstår.
+
 ## Återställd mobilgrund – 2026-11-01
 
 Senaste uttryckliga användarbeslut ersätter mobilombyggnaderna nedan: återställ den gamla stående mobillayouten och lägg de godkända nya hjälpknapparna på den. De tillagda porträttreglerna för meny, ledtrådsruta, blomma, svar och mellanrum är borttagna; grundskalan återgår från 100 till 90 procent. Mindre symboler, glödande i ovanför sista bokstaven, förstoringsglas till storleksinställningar, lärarens två val och helskärmsinformation med kryss behålls. Liggande regler och ljudrättningen behålls. Den senaste bildskissens nya layout/lägesflöde införs inte. Visuell enhetskontroll återstår.

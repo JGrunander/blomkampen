@@ -449,3 +449,27 @@
  .word-game-shell .game-about-trigger { margin-top: 18px; margin-right: 4px; }
  .word-game-shell .game-info-badge { width: 15px; height: 15px; top: auto; bottom: calc(100% + 3px); right: 0; box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
 }
+
+/* Landscape: distribute every visible header item equally within an inset row.
+   Match the clue body's horizontal padding, then inset by 10% on each side. */
+@media (orientation: landscape) {
+ .word-game-shell .hint-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(80% - .4rem);
+  margin-inline: auto;
+  gap: .5rem;
+ }
+ .word-game-shell .hint-card-actions { display: contents; }
+ .word-game-shell .hint-word-class { padding-left: 0; flex: 0 1 auto; }
+ .word-game-shell .hint-word-class:empty,
+ .word-game-shell .hint-category-label:empty { display: none; }
+ .word-game-shell .hint-word-class > span { white-space: normal; overflow-wrap: anywhere; }
+ .word-game-shell .hint-category-label { flex: 0 1 auto; min-width: 0; max-width: 35%; }
+ .word-game-shell .hint-category-label > span { white-space: normal; overflow-wrap: anywhere; }
+}
+@media (orientation: landscape) and (min-width: 640px) {
+ .word-game-shell .hint-card-header { width: calc(80% - .8rem); }
+}
