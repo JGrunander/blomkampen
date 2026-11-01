@@ -69,15 +69,16 @@ const HintCard = ({
         copy.remove();
         return width;
       });
+      // Portrait actions share one column: audio never consumes top-row width.
       const actions = Array.from(header.querySelectorAll<HTMLElement>(".hint-card-actions > *"));
-      const labelWidth = widths.reduce((a, b) => a + b, 0);
-      const actionWidth = actions.reduce((total, action) => total + action.offsetWidth, 0);
-      widths.push(...actions.map(action => action.offsetWidth));
+      const actionWidth = Math.max(0, ...actions.map(action => action.offsetWidth));
       const minimum = parseFloat(getComputedStyle(document.documentElement).fontSize) * .5;
-      const gap = Math.max(minimum, (header.clientWidth - widths.reduce((a, b) => a + b, 0)) / Math.max(1, widths.length - 1));
+      const labelWidth = widths.reduce((a, b) => a + b, 0);
+      const gaps = Math.max(1, widths.length + (actions.length ? 1 : 0) - 1);
+      const wrapped = labels.length > 1 && labelWidth + actionWidth + gaps * minimum > header.clientWidth;
+      const gap = wrapped ? minimum : Math.max(minimum, (header.clientWidth - labelWidth - actionWidth) / gaps);
       header.style.setProperty("--hint-item-gap", `${gap}px`);
-      const textSpace = header.clientWidth - actionWidth - actions.length * gap;
-      header.dataset.categoryWrapped = String(labels.length > 1 && labelWidth + gap > textSpace + .5);
+      header.dataset.categoryWrapped = String(wrapped);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(header);
@@ -177,7 +178,7 @@ const HintCard = ({
             </motion.button>
           )}
           {onNewGame && (
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <motion.div className="hint-new-word" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <Button
                 variant="ghost"
                 size="sm"
@@ -234,6 +235,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 

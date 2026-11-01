@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Mobil: ljud under Nytt ord – 2026-11-01
+
+Stående mobil använder en gemensam gridrad för ordklass, kategori och Nytt ord. Ljudknappen ligger centrerad direkt under Nytt ord i samma kolumn och tar ingen extra bredd i översta raden. Mellanrummen beräknas från textens naturliga bredd och knappkolumnens största bredd. Bara kategorier som inte ryms flyttas till rad två, exakt vänsterställda under ordklassen. Liggande läge behålls. Syntax- och CSS-kontroll utförd; fysisk mobil/webbläsarverifiering återstår. Ingen Lovable-publicering.
+
 ## Jämna avstånd även med ljud – 2026-11-01
 
 Stående mobil mäter ordklass, kategori och synliga knappar och fördelar återstående bredd lika mellan dem. Samma mellanrum används fram till ljudknappen och mellan ljud och Nytt ord. Om innehållet inte ryms behålls minimiavstånd och kategorins befintliga radbrytning. När kategorin flyttar ner vänsterställs den exakt under ordklassen; centreringen gäller bara när båda ryms på samma rad. Bredd, språk, teckensnitt och ljudval räknas om; liggande CSS behålls. Visuell enhetskontroll återstår.
@@ -423,5 +427,6 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
 
 
