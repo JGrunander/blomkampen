@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Centrerad lärarblomma på mobil – 2026-11-01
+
+Lärarknappen saknade den flexcentrering som vänster blomknapp redan hade. När SVG-blomman blev 125 procent bred hamnade dess mitt utanför bokstavens mitt. Båda blomknapparna centrerar nu illustrationen i samma koordinatyta som symbolen i stående mobil. Storlek, funktioner och liggande layout behålls.
+
 ## Godkänd mobilrubrik enligt modellen – 2026-11-01
 
 Rubrik och blommor bildar nu en gemensam rad som fyller spelbredden (cirka 85–90 procent av skärmen vid mobilens ordinarie 90-procentsskala). Lika stora sidokolumner för större blommor; textstorleken mäts mot det aktuella språkets bokstäver och tillgänglig bredd. Mindre symboler relativt kronbladen. Blått i ligger vid sista bokstavens övre högra kant. Porträtttextens flytanimation stängs av så mellanrummet till i förblir stabilt. Liggande layout och övrig mobilvy behålls. Visuell enhetskontroll återstår.

@@ -444,7 +444,7 @@
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-block { width: 100%; }
  .word-game-shell .game-title-row { display: grid; grid-template-columns: 16% minmax(0, 1fr) 16%; width: 100%; max-width: 100%; gap: 4px; padding-top: 18px; align-items: center; }
- .word-game-shell .title-size-trigger { width: 100%; height: auto; min-height: 44px; aspect-ratio: 1; }
+ .word-game-shell .title-size-trigger { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 44px; aspect-ratio: 1; }
  .word-game-shell .title-size-trigger > svg { width: 125% !important; height: auto !important; max-width: none; flex-shrink: 0; }
  .word-game-shell .game-title-row > svg { width: 125%; height: auto; max-width: none; justify-self: center; }
  .word-game-shell .size-magnifier svg { width: clamp(16px, 4.5vw, 24px); height: clamp(16px, 4.5vw, 24px); }
