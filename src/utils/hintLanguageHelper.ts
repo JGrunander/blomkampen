@@ -1,20 +1,24 @@
 import {publishedCatalog} from "@/content/runtime";
 import type { WordData } from "@/data/swedishWords";
 import {exerciseHint} from "@/content/exercises";
+import {formatHintText} from "@/content/hintOrthography";
 
 export type HintLanguage = import('@/content/validation').ContentLanguage;
 type Result = { hint: string; vagueHint?: string; category: string; translationAvailable: boolean };
 
 export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLanguage, targetLanguage: HintLanguage): Result {
-  if (currentWord.clueLanguage === targetLanguage) return { ...currentWord, translationAvailable: true };
-  if (!currentWord.clueLanguage && sourceLanguage === targetLanguage) return { ...currentWord, translationAvailable: true };
+  const ownHint = () => ({ ...currentWord, hint: formatHintText(currentWord.hint, targetLanguage),
+    vagueHint: currentWord.vagueHint === undefined ? undefined : formatHintText(currentWord.vagueHint, targetLanguage), translationAvailable: true });
+  // Teacher-authored clues retain priority over the built-in catalog.
+  if (currentWord.clueLanguage === targetLanguage) return ownHint();
   if(currentWord.entryId){
     const source=publishedCatalog.entries.find(e=>e.entryId===currentWord.entryId);
     if(source){
       const hint=exerciseHint(publishedCatalog,source,targetLanguage);
-      if(hint)return {...hint,category:publishedCatalog.categories.find(c=>c.id===source.categoryIds[0])?.labels[targetLanguage]??'',translationAvailable:true};
+      if(hint)return {...hint,category:sourceLanguage===targetLanguage?currentWord.category:publishedCatalog.categories.find(c=>c.id===source.categoryIds[0])?.labels[targetLanguage]??'',translationAvailable:true};
     }
   }
+  if (!currentWord.clueLanguage && sourceLanguage === targetLanguage) return ownHint();
   const text = {
     fr: "Cette activité ne dispose pas encore d’un indice traduit et vérifié. Choisis la langue du mot.",
     sv: "Översättning saknas för denna övning. Välj ordets språk för ledtråden.",
@@ -28,3 +32,4 @@ export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLan
   }[targetLanguage];
   return { hint: text, vagueHint: text, category: "", translationAvailable: false };
 }
+

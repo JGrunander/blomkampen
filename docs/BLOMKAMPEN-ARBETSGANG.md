@@ -340,3 +340,12 @@ Innehållsbygge, ordklasskapacitet, granskningens reproducerbarhet, befintliga f
 Granskningen är AI-redaktionell, inte ett externt modersmålsintyg. Fullständigt Vite-bygge, hela Vitest-sviten och visuell webbläsar-QA är inte körda i denna miljö. Den bredare tidigare innehållskön och lärarläget aktiveras inte av detta avslut. Exakta mängder, kontroller och fingeravtryck finns i `docs/content-review/wordclass-review-2026-11-01.json` och `docs/wordclass-capacity.json`.
 
 Faktakontroll för Bissau: https://uniogbis.unmissions.org/en/country-profile-0 . Japanska なるほど har separata adverbiella och interjektionsbruk: https://kotobank.jp/word/成る程-590238 .
+
+
+## Ledtrådarnas skrivregler – 2026-11-01
+
+Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och sluttecken språkvis via `src/content/hintOrthography.ts`. Råmaterial, tidigare granskningssignaturer, svar, svårighetsnivåer och betydelselänkar bevaras. Detta är en formateringsrättning i runtime, inte en ny semantisk eller extern modersmålsgranskning av varje ledtråd. Både direkta/vaga ledtrådar, explicita översättningar och delade betydelsestöd omfattas. Svenska, engelska, serbiska, tyska, spanska och franska får stor begynnelsebokstav; kinesiska/japanska får 。 och koreanska punkt utan påhittad versalisering. Befintliga frågetecken, utropstecken, citat, ordningstal, förkortningar och parentesnoter bevaras. Luckor i meningsstart får inte göra nästa ord versalt. Meningsgränser gissas inte från versaler.
+
+Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
+
+Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.

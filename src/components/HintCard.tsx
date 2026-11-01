@@ -173,7 +173,7 @@ const HintCard = ({
             </div>
           )}
           <p
-            className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance break-words hyphens-auto min-w-0"
+            className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}
           >
             {hint}
@@ -185,5 +185,6 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
