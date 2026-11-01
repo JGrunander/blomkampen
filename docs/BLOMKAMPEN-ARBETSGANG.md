@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Återställd mobilgrund – 2026-11-01
+
+Senaste uttryckliga användarbeslut ersätter mobilombyggnaderna nedan: återställ den gamla stående mobillayouten och lägg de godkända nya hjälpknapparna på den. De tillagda porträttreglerna för meny, ledtrådsruta, blomma, svar och mellanrum är borttagna; grundskalan återgår från 100 till 90 procent. Mindre symboler, glödande i ovanför sista bokstaven, förstoringsglas till storleksinställningar, lärarens två val och helskärmsinformation med kryss behålls. Liggande regler och ljudrättningen behålls. Den senaste bildskissens nya layout/lägesflöde införs inte. Visuell enhetskontroll återstår.
+
 ## Ljudknapp efter tryck – 2026-11-01
 
 Storleksändring via hover är borttagen från ljudknappen eftersom pekskärmar kan behålla hover efter tryck. Förstoring sker endast medan knappen trycks ned. Ett ljudval avslutar introduktionen och rensar dess timer så att valet inte skrivs över efter fem sekunder. Riktat regressionstest och produktionsbygge körs; visuell kontroll på fysisk mobil återstår.

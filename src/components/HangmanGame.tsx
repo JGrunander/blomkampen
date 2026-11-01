@@ -298,7 +298,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(() =>
-    (window.matchMedia('(max-width: 767px) and (orientation: portrait)').matches || window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches) ? 100 : 90
+    window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches ? 100 : 90
   );
   
   // Fullscreen state

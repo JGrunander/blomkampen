@@ -440,46 +440,7 @@
  .teacher-entry-choices > button, .teacher-entry-choices > a { gap: .35rem; padding: .65rem .5rem; font-size: .9rem; }
 }
 
-/* Portrait phones use their width, rather than a shrunken desktop canvas.
-   Landscape/tablet rules above remain unchanged. */
-@media (max-width: 767px) and (orientation: portrait) {
- .word-game-shell .game-content.game-content { width: 100%; max-width: 100%; min-height: 0; justify-content: flex-start; row-gap: 8px; padding: max(12px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
- .word-game-shell .title-menu-group { row-gap: 8px; }
- .word-game-shell .menu-row { zoom: 1 !important; gap: 6px; margin-bottom: 0; max-width: 100%; }
- .word-game-shell .difficulty-settings-trigger { height: auto; min-height: 48px; padding-block: 6px; max-width: 100%; }
- .word-game-shell .difficulty-settings-trigger > div { gap: 2px; line-height: 1.2; min-width: 0; }
- .word-game-shell .difficulty-settings-trigger span { white-space: normal; overflow-wrap: anywhere; }
- .word-game-shell .hint-flower-group { margin-bottom: 0; gap: 0; }
- .word-game-shell .hint-shell { width: 100%; max-width: 100% !important; zoom: 1 !important; transform: none; }
- .word-game-shell .game-hint-card { width: 100%; max-width: 100%; margin-inline: 0; padding: 8px 10px; }
- .word-game-shell .hint-card-header { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'wordclass actions' 'category actions'; gap: 2px 8px; margin-bottom: 6px; }
- .word-game-shell .hint-word-class { grid-area: wordclass; padding-left: 0; }
- .word-game-shell .hint-word-class > span { font-size: 11px; white-space: normal; overflow-wrap: anywhere; }
- .word-game-shell .hint-category-label { grid-area: category; min-width: 0; justify-content: flex-start; }
- .word-game-shell .hint-category-label > span { white-space: normal; overflow: visible; text-overflow: clip; text-align: left; overflow-wrap: anywhere; font-size: 13px; line-height: 1.25; }
- .word-game-shell .hint-card-actions { grid-area: actions; gap: 4px; }
- .word-game-shell .hint-card-actions button { min-height: 44px; padding-inline: 7px; }
- .word-game-shell .hint-card-body { gap: 5px; padding: 0; }
- .word-game-shell .hint-language-control { width: 100%; padding: 0; }
- .word-game-shell .hint-language-control > div { justify-content: flex-end; gap: 6px; }
- .word-game-shell .hint-language-control button { min-height: 44px; height: 44px; padding-inline: 9px; }
- .word-game-shell .hint-card-body > p { width: 100%; font-size: 16px; line-height: 1.4; }
- /* The flower's painted bounds are y=78..256 in a 192x256 canvas.
-    Reserve the visible 107px at scale .6, not the unscaled 256px box. */
- .word-game-shell .text-word-layout .flower-row.flower-row { margin: 6px 0 0; min-height: 112px; }
- .word-game-shell .text-word-layout .flower-canvas-wrap { width: 116px; height: 112px; }
- .word-game-shell .text-word-layout .game-flower-scale.game-flower-scale { position: absolute; width: 192px; height: 256px; left: 50%; margin-left: -96px; top: -44px; transform: scale(.6); transform-origin: top center !important; }
- .word-game-shell .game-area.game-area { margin-top: 4px; gap: 8px; }
- .word-game-shell .answer-and-mistakes { max-width: 100%; min-width: 0; gap: 6px; }
- .word-game-shell .answer-and-mistakes > :first-child { min-width: 0; flex: 1 1 auto; }
- .word-game-shell .answer-and-mistakes > :last-child { flex-shrink: 0; }
-}
-@media (max-width: 359px) and (orientation: portrait) {
- .word-game-shell .hint-card-header { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'wordclass' 'category' 'actions'; }
- .word-game-shell .hint-card-actions { justify-content: flex-end; }
-}
-
-/* Mobile refinement: quieter title controls and a compact clue reading block. */
+/* Original portrait game layout, with only the approved new title controls. */
 @media (max-width: 767px) and (orientation: portrait) {
  .word-game-shell .title-size-trigger { width: 44px; height: 44px; }
  .word-game-shell .title-size-trigger > svg { width: 44px !important; height: 44px !important; }
@@ -487,10 +448,4 @@
  .word-game-shell .teacher-flower-letter { font-size: 16px; }
  .word-game-shell .game-about-trigger { margin-top: 18px; margin-right: 4px; }
  .word-game-shell .game-info-badge { width: 15px; height: 15px; top: auto; bottom: calc(100% + 3px); right: 0; box-shadow: 0 0 4px 1px rgb(35 158 255 / .4), 0 0 8px 2px rgb(35 158 255 / .18); }
- .word-game-shell .hint-shell { max-width: 22rem !important; margin-inline: auto; }
- .word-game-shell .game-hint-card { padding: 6px 9px; }
- .word-game-shell .hint-card-header { gap: 1px 6px; margin-bottom: 3px; }
- .word-game-shell .hint-card-body { gap: 3px; }
- .word-game-shell .hint-language-control > div { justify-content: center; gap: 5px; }
- .word-game-shell .hint-card-body > p { max-width: 34ch; margin: 0 auto; font-size: 15px; line-height: 1.3; text-wrap: pretty; }
 }
