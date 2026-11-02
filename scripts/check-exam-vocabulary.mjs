@@ -11,11 +11,12 @@ const profiles=JSON.parse(read('src/content/examProfiles.json'));
 const bank=JSON.parse(read('src/content/published.json'));
 const meta=JSON.parse(read('src/content/catalog/meta.json'));
 const languages=Object.keys(profiles).map(id=>profiles[id].language);
-assert.equal(new Set(entries.map(e=>e.entryId)).size,160);
-assert.equal(new Set(entries.map(e=>e.language+'|'+e.acceptedAnswers[0])).size,160);
+assert.equal(entries.length,bundle.manifest.expectedEntriesPerLanguage*8);
+assert.equal(new Set(entries.map(e=>e.entryId)).size,entries.length);
+assert.equal(new Set(entries.map(e=>e.language+'|'+e.acceptedAnswers[0])).size,entries.length);
 const validation=validatePackage({...bank,packageId:meta.packageId,entries},{forPublication:true,enabledLanguages:languages,availableInputModes:['alphabet','kana','hangul','hanzi-tiles']});
 assert.deepEqual(validation.issues,[]);
-for(const language of languages.filter(l=>l!=='sv'))assert.equal(entries.filter(e=>e.language===language).length,20);
+for(const language of languages.filter(l=>l!=='sv'))assert.equal(entries.filter(e=>e.language===language).length,bundle.manifest.expectedEntriesPerLanguage);
 for(const e of entries){
  assert.equal(profiles[e.categoryIds[0]].language,e.language);
  assert.equal(e.exerciseKey,e.categoryIds[0]);
@@ -87,5 +88,6 @@ for(const flag of ['missing-direct-clue','missing-indirect-clue','identical-dire
 const ordinary={...entries[0],categoryIds:['animals'],exerciseKey:undefined};
 assert.equal(auditBank({...bank,entries:[ordinary]}).summary.missingClueLookups,8);
 const repeated=proofs.filter(p=>p.repeatedAcrossPastExamYears);
-console.log(JSON.stringify({entries:160,clues:320,languageGates:gates,provenanceRecords:proofs.length,repeatAcrossPastExamYears:repeated.length,counts:Object.fromEntries(languages.map(l=>[l,bank.entries.filter(e=>e.categoryIds.some(id=>profiles[id]?.language===l)).length])),checks:'schema, native input, source types, recurrence boundaries, runtime, actual menu, All words, broad multi-filters, native clue independence, ordinary translation requirements'},null,2));
+console.log(JSON.stringify({entries:entries.length,clues:entries.length*2,languageGates:gates,provenanceRecords:proofs.length,repeatAcrossPastExamYears:repeated.length,counts:Object.fromEntries(languages.map(l=>[l,bank.entries.filter(e=>e.categoryIds.some(id=>profiles[id]?.language===l)).length])),checks:'schema, native input, source types, recurrence boundaries, runtime, actual menu, All words, broad multi-filters, native clue independence, ordinary translation requirements'},null,2));
+
 

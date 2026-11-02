@@ -6,9 +6,9 @@
   "wordclassMeaningSets": 699,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 12610,
-  "vocabularyEntries": 8068,
-  "vocabularyClueLookups": 68940,
+  "publishedEntries": 12690,
+  "vocabularyEntries": 8148,
+  "vocabularyClueLookups": 69020,
   "missingVocabularyClueLookups": 0,
   "baselineFirstReviews": 6446,
   "baselineSecondReviews": 6043,
@@ -96,65 +96,65 @@
       "flagged": 0
     },
     "en": {
-      "entries": 1465,
-      "easy": 957,
-      "hard": 508,
+      "entries": 1475,
+      "easy": 961,
+      "hard": 514,
       "corrected": 0,
       "flagged": 2
     },
     "sr": {
-      "entries": 1336,
-      "easy": 904,
-      "hard": 432,
+      "entries": 1346,
+      "easy": 908,
+      "hard": 438,
       "corrected": 0,
       "flagged": 1
     },
     "de": {
-      "entries": 1408,
-      "easy": 905,
-      "hard": 503,
+      "entries": 1418,
+      "easy": 909,
+      "hard": 509,
       "corrected": 0,
       "flagged": 5
     },
     "es": {
-      "entries": 1400,
-      "easy": 896,
-      "hard": 504,
+      "entries": 1410,
+      "easy": 897,
+      "hard": 513,
       "corrected": 0,
       "flagged": 2
     },
     "zh-Hans": {
-      "entries": 1292,
-      "easy": 811,
-      "hard": 481,
+      "entries": 1302,
+      "easy": 817,
+      "hard": 485,
       "corrected": 0,
       "flagged": 0
     },
     "ja": {
-      "entries": 1307,
-      "easy": 847,
-      "hard": 460,
+      "entries": 1317,
+      "easy": 848,
+      "hard": 469,
       "corrected": 0,
       "flagged": 0
     },
     "ko": {
-      "entries": 1303,
-      "easy": 924,
-      "hard": 379,
+      "entries": 1313,
+      "easy": 926,
+      "hard": 387,
       "corrected": 0,
       "flagged": 0
     },
     "fr": {
-      "entries": 1470,
-      "easy": 909,
-      "hard": 561,
+      "entries": 1480,
+      "easy": 914,
+      "hard": 566,
       "corrected": 0,
       "flagged": 3
     }
   },
-  "allCatalogEntries": 12933,
+  "allCatalogEntries": 13013,
   "unpublishedEntries": 323,
-  "catalogRevision": 101,
+  "catalogRevision": 102,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -181,11 +181,11 @@
   },
   "countryExamVocabulary": {
     "release": "2026-11-02",
-    "newEntries": 160,
-    "newClues": 320,
+    "newEntries": 240,
+    "newClues": 480,
     "categories": 9,
     "existingSwedishEntries": 299,
-    "newEntriesPerOtherLanguage": 20,
+    "newEntriesPerOtherLanguage": 30,
     "verifiedRecurringAcrossPastExamYears": 11,
     "nativeCluesOnly": true,
     "explicitSelectionOnly": true,
@@ -200,9 +200,10 @@
       "entries": 80,
       "clues": 160,
       "perOtherLanguage": 10,
-      "status": "reviewed-source-only",
-      "runtimeImported": false,
-      "next": "Import and rebuild content, then continue substantial expansion across all eight non-Swedish languages."
-    }
+      "status": "imported-and-content-verified",
+      "runtimeImported": true,
+      "next": "Continue substantial source-linked expansion across all eight non-Swedish languages; 30 each is not complete exam preparation."
+    },
+    "localUnitTestsNote": "Historical first-release result. This block ran content build and actual runtime/menu/sharing checks, not Vitest."
   }
 }
