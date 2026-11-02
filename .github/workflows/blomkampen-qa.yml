@@ -38,6 +38,9 @@ jobs:
       - name: Build and validate published content
         run: npm run content:build
 
+      - name: Check country-specific exam vocabulary and source boundaries
+        run: node scripts/check-exam-vocabulary.mjs
+
       - name: Check saved word reviews and geographic coverage
         run: node scripts/check-workstream-content.cjs
 

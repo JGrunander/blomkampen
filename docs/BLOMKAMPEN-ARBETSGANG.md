@@ -2,6 +2,12 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Landsspecifika provord – första spelbara versionen 2026-11-02
+
+160 nya ord på åtta språk, 20 per språk med två egna ledtrådar, kompletterar de befintliga 299 svenska provorden. Nio provval med land i namnet ligger under respektive språks Gymnasiet, är separat valbara och uteslutna från Alla ord. Urval och källtyp är språk-/landsspecifika: riktiga prov, officiella övningsprov, uppgiftspooler och examinatorns belägg hålls isär. 11 ord/begrepp är belagda i flera genomförda provår; inga framtidsprognoser görs. Det är en första innehållsversion, inte alla historiska provord. Källor, tryckta former och sidor finns i content/source/exam-vocabulary-2026-11-02.json. Rapport: docs/content-review/exam-vocabulary-2026-11-02.md.
+
+25 riktade enhetstester, innehållsbygge, 81 språkspärrar, delning, högskoleprovskontroll, ordklasskapacitet, grammatikurval och fransk kontroll passerar. Alla 12 450 äldre publicerade poster och 323 utkast bevaras. Redigeringsvyn laddar nu även provsharderna 13/14. Fullt produktionsbygge och visuell QA återstår; endast GitHub main, ingen Lovable-publicering.
+
 ## Landsspecifika provnamn – 2026-11-02
 
 Gymnasiet visar Högskoleprovet (Sverige) för svenska. Gemensamt provregister anger respektive provs eget språk och land inom parentes, även för kommande PAU (España), SAT (United States) och övriga planerade språk. Registrering skapar inga tomma kategorier eller nya provord. Meny och runtime spärrar prov från andra ordspråk; Alla ord och ordklassurval utesluter samtliga registrerade provkategorier. Lokaliserad information om undantagen är uppdaterad. Svenska provord, källmaterial och ledtrådsspråk bevaras.
@@ -473,6 +479,3 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
-
-
-

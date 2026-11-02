@@ -70,20 +70,15 @@ export function buildCategoryMenu(language: ContentLanguage) {
   if(exam&&exam.language!==language)continue;
   const group=categoryGroup(key);
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
-  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
+  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
   let label=exam?.label??category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';
   if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
   if(language==='sv')label=({HarryPotter:'⚡ Harry Potter','Teckenspråk Vanliga':'🤟 Vanliga tecken','Teckenspråk Alfabet':'🔤 Alfabet'} as Record<string,string>)[key]??label;
   if(language==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
-  groups[group].push({id:category.id,label,section:group==='stories'?(key==='PawPatrol'?'tv':'film'):undefined,example:group==='grammar'?examples(filter):undefined,filter});
+  groups[group].push({id:category.id,label,section:group==='stories'?(key==='PawPatrol'?'tv':'film'):undefined,example:exam?.description??(group==='grammar'?examples(filter):undefined),filter});
  }
  return groups;
 }
 export const sameMenuFilter = (a: WordFilter,b:WordFilter) => a.type===b.type && (a.type==='all'||a.type==='wordclass'&&b.type==='wordclass'&&a.wordClass===b.wordClass||a.type==='category'&&b.type==='category'&&a.categoryKey===b.categoryKey);
-
-
-
-
-

@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
 const {root,readBank,assertValid}=require('./content-tools.cjs');
+const examProfiles=require('../src/content/examProfiles.json');
 const cache=new Map();
 function load(file){
  if(cache.has(file))return cache.get(file);
@@ -33,14 +34,14 @@ const {encodeWordlist,decodeWordlist,toWordData}=moduleTS('src/utils/teacherWord
 const french=bank.entries.filter(e=>e.language==='fr'&&e.reviewStatus==='published');
 assert.ok(french.length>=720);
 const vocabulary=french.filter(e=>e.exerciseType==='vocabulary');assert.ok(vocabulary.length>=673);
-assert.equal(french.filter(e=>e.exerciseType==='grammar-completion').length,47);
+assert.equal(french.filter(e=>e.exerciseType==='grammar-completion'&&e.entryId.startsWith('practice.fr.')).length,47);
 assert.equal(languageOptions.find(l=>l.code==='fr').countryCode,'FR');assert.ok(gameTitles.fr);
 const alphabet=alphabetFor('fr');
 for(const c of 'ÀÂÇÉÈÊËÎÏÔŒÙÛÜŸ')assert.ok(alphabet.includes(c),c);
 for(const e of french){
  assert.ok(answerMatches(e,e.acceptedAnswers[0].toLowerCase(),bank.languageVariants.fr));
  for(const c of e.acceptedAnswers[0])assert.ok(isWordSeparator(c)||alphabetFor(e.inputAlphabetId).includes(c),e.entryId+' '+c);
- for(const lang of (e.entryId.startsWith('extension.')?['sv','en','fr']:Object.keys(bank.languageVariants))){
+ for(const lang of (e.exerciseType==='nursery-lyric'||e.categoryIds.some(id=>examProfiles[id]?.language===e.language)?[e.language]:e.entryId.startsWith('extension.')?['sv','en','fr']:Object.keys(bank.languageVariants))){
   const hint=exerciseHint(bank,e,lang);assert.ok(hint?.hint,e.entryId+' '+lang);
   if(e.exerciseType==='vocabulary'){
    assert.ok(hint.vagueHint);assert.notEqual(hint.vagueHint,hint.hint);
@@ -69,4 +70,3 @@ for(const row of Object.values(translations))assert.ok(row.fr?.trim());
 const list={id:'test',name:'Français',lang:'fr',game:'hangman',words:[{word:'cœur',hint:'Organe'}],createdAt:0};
 const decoded=decodeWordlist(encodeWordlist(list));assert.equal(decoded.lang,'fr');assert.equal(toWordData(decoded)[0].word,'CŒUR');assert.equal(toWordData(decoded)[0].inputAlphabetId,'fr');
 console.log(`French: ${vocabulary.length} vocabulary entries, 47 native grammar exercises and shared Swedish sign support; accents, independent hints, filters and teacher QR round-trip passed.`);
-

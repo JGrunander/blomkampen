@@ -1,6 +1,7 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const crypto=require('node:crypto');
+const examProfiles=require('../src/content/examProfiles.json');
 const vocabulary=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image']);
 const normal=value=>String(value||'').normalize('NFC').toLocaleLowerCase().trim();
 function entrySignature(e){return crypto.createHash('sha256').update(JSON.stringify([e.conceptId,e.language,e.displayWord,e.acceptedAnswers,e.categoryIds,e.hint,e.vagueHint,e.difficulty,e.partOfSpeech,e.inputAlphabetId,e.reading,e.inputMode,e.answerUnits,e.exerciseType,e.exerciseKey])).digest('hex');}
@@ -45,8 +46,8 @@ function auditBank(bank,corrections=[],decisions={}){
    if(/(?:^|[^\p{L}])(ELLER|OR|ИЛИ|ODER|OU)(?=$|[^\p{L}])|或|または|또는/u.test(e.acceptedAnswers[0]))flags.push('possible-alternatives-written-as-one-answer');
    const length=(e.answerUnits||Array.from(e.acceptedAnswers[0])).length;
    if(length>24)flags.push('long-answer-needs-playability-check');
-   // Högskoleprovet is deliberately Swedish-only; all other vocabulary keeps nine-language checks.
-   const clueLanguages=e.language==='sv'&&e.categoryIds.length===1&&e.categoryIds[0]==='hogskoleprovet-sv'?['sv']:languages;
+   // Registered country exams deliberately have native clues only. Ordinary vocabulary retains all nine language checks.
+   const clueLanguages=e.categoryIds.length===1&&Object.hasOwn(examProfiles,e.categoryIds[0])&&examProfiles[e.categoryIds[0]].language===e.language?[e.language]:languages;
    for(const language of clueLanguages){clueLookups++;const clue=translated(e,language);if(!clue?.hint?.trim()||!clue?.vagueHint?.trim()){missingClueLookups++;flags.push('missing-clue-language:'+language);}}
   }
   const c=changed.get(e.entryId);
@@ -76,4 +77,3 @@ if(require.main===module){
  console.log(JSON.stringify(result.summary,null,2));
 }
 module.exports={auditBank,entrySignature};
-
