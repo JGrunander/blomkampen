@@ -40,7 +40,7 @@ import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
-import { eligibleWords } from "@/utils/wordSelection";
+import { wordMatchesFilter, eligibleWords } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
@@ -90,6 +90,7 @@ interface HangmanGameProps {
 
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
+  const isSharedCategory = !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
   // Pick a word: teacher list when present, otherwise the built-in lists
   const pickWord = useCallback(
@@ -104,9 +105,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }
         return pool[Math.floor(Math.random() * pool.length)];
       }
+      if (isSharedCategory && filter) {
+        let pool = publishedWords(lang).filter(word => wordMatchesFilter(word, filter));
+        if (pool.length > 1 && lastWord) {
+          const alternatives = pool.filter(word => word.word !== lastWord);
+          if (alternatives.length) pool = alternatives;
+        }
+        return pool.length ? pool[Math.floor(Math.random() * pool.length)] : emptyWord(lang, diff);
+      }
       return getWord(lang, diff, lastWord, filter);
     },
-    [customWords],
+    [customWords, isSharedCategory],
   );
 
   const [language, setLanguage] = useState<Language>(() => {
@@ -584,7 +593,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
-    if (hasCustomWords) return;
+    if (hasCustomWords || isSharedCategory) return;
     const newSuperHard = !isSuperHard;
     setIsSuperHard(newSuperHard);
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
@@ -618,7 +627,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: Difficulty) => {
-    if (hasCustomWords) return;
+    if (hasCustomWords || isSharedCategory) return;
     setDifficulty(newDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
@@ -639,7 +648,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setHintLanguage(newLanguage);
     // A language selection starts a fresh round. Preserve filters only when playable.
     let nextFilter=wordFilter, nextDifficulty=difficulty;
-    if(!eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextFilter={type:'all'};
+    if(!isSharedCategory && !eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextFilter={type:'all'};
     if(!eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextDifficulty='easy';
     setWordFilter(nextFilter);setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(newLanguage,nextDifficulty,undefined,nextFilter));
@@ -1069,12 +1078,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </>
           )}
 
-          {hasCustomWords && (
+          {(hasCustomWords || isSharedCategory) && (
             <Button asChild variant="outline" size="sm"
               className="min-h-[4.5rem] w-[4.75rem] shrink-0 rounded-2xl border-2 bg-background/95 px-1 py-1 shadow-sm sm:min-h-12 sm:w-auto sm:max-w-48 sm:px-3"
               title={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}>
               <Link
                 to={`/?lang=${language}`}
+                reloadDocument={isSharedCategory}
                 className="flex flex-col items-center justify-center gap-0.5 text-center sm:flex-row sm:gap-1.5"
                 aria-label={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
               >
@@ -1088,6 +1098,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <div className={`flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2 ${hasCustomWords ? "flex-1" : ""}`}>
           <DifficultySettings
             locked={hasCustomWords}
+            hintsOnly={isSharedCategory}
             hasEasyWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "easy", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
             hasHardWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "hard", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty} 
@@ -1099,7 +1110,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             showHint={showHint} 
             onShowHintChange={setShowHint} 
             hintDifficulty={hintDifficulty} 
-            onHintDifficultyChange={handleHintDifficultyChange}
+            onHintDifficultyChange={level => { if (isSharedCategory) setShowHint(true); handleHintDifficultyChange(level); }}
             language={language}
             toddlerMode={toddlerMode}
             showToddlerAge={canonicalCategory === "Babblarna"}
@@ -1548,7 +1559,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
         {/* Challenge Suggestion after 3 wins without help */}
         <AnimatePresence>
-          {!hasCustomWords && showChallengeSuggestion && (
+          {!hasCustomWords && !isSharedCategory && showChallengeSuggestion && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
