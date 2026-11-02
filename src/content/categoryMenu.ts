@@ -1,3 +1,4 @@
+import { examCategory } from './examCategories';
 import type { ContentLanguage } from './validation';
 import { isLegacyLanguage } from './gameLocale';
 import { publishedCatalog, publishedWords } from './runtime';
@@ -11,7 +12,7 @@ const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','k
 const rows = {
  title: ['Vad vill du träna?','What would you like to practise?','Шта желиш да вежбаш?','Was möchtest du üben?','¿Qué quieres practicar?','你想练习什么？','何を練習する？','무엇을 연습할까요?','Que veux-tu travailler ?'],
  subtitle: ['Välj en ordklass, övning eller ett tema','Choose a word class, exercise or theme','Изабери врсту речи, вежбу или тему','Wähle eine Wortart, Übung oder ein Thema','Elige una clase de palabras, ejercicio o tema','选择词类、练习或主题','品詞・練習・テーマを選ぼう','품사, 연습 또는 주제를 골라요','Choisis une classe de mots, un exercice ou un thème'],
- allNotice: ["Barn 0–3 år, Teckenspråk och Gymnasiet ingår inte i Alla ord. Välj dem separat.","Babblarna, Sign language and Nursery rhymes are not included in All words. Select them separately.","Бабларна, Знаковни језик и Дечје песме нису део Свих речи. Изабери их засебно.","Babblarna, Gebärdensprache und Kinderlieder sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Babblarna, Lengua de signos y Canciones infantiles no se incluyen en Todas las palabras. Elígelas por separado.","全部词语不包含 Babblarna、手语和儿歌，请单独选择。","すべての言葉には Babblarna、手話、子どもの歌は含まれません。別に選んでください。","모든 단어에는 Babblarna, 수어, 동요가 포함되지 않아요. 따로 선택해 주세요.","Babblarna, Langue des signes et Comptines ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
+ allNotice: ["Barn 0–3 år, Teckenspråk och Gymnasiet ingår inte i Alla ord. Välj dem separat.","Children aged 0–3, Sign language and Upper secondary school are not included in All words. Select them separately.","Деца од 0 до 3 године, Знаковни језик и Средња школа нису део Свих речи. Изабери их засебно.","Kinder von 0–3 Jahren, Gebärdensprache und Oberstufe sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Niños de 0–3 años, Lengua de signos y Bachillerato no se incluyen en Todas las palabras. Elígelos por separado.","全部词语不包含0至3岁儿童、手语和高中类别，请单独选择。","すべての言葉には、0〜3歳の子ども向け・手話・高校のカテゴリーは含まれません。個別に選んでください。","모든 단어에는 0~3세 어린이, 수어, 고등학교 카테고리가 포함되지 않아요. 따로 선택해 주세요.","Les catégories Enfants de 0 à 3 ans, Langue des signes et Lycée ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
  all: ['Alla ord','All words','Све речи','Alle Wörter','Todas las palabras','全部词语','すべての言葉','모든 단어','Tous les mots'],
  classes: ['Ordklasser','Word classes','Врсте речи','Wortarten','Clases de palabras','词类','品詞','품사','Classes grammaticales'],
  grammar: ['Grammatik & stavning','Grammar & spelling','Граматика и правопис','Grammatik & Rechtschreibung','Gramática y ortografía','语法与书写','文法・表記','문법과 맞춤법','Grammaire et orthographe'],
@@ -40,7 +41,7 @@ const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);
 const storyKeys = new Set(['HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
 export function categoryGroup(key: string): MenuGroup {
- if(key==='hogskoleprovet-sv') return 'gymnasium';
+ if(examCategory(key)) return 'gymnasium';
  if(key.startsWith('practice-') || grammarKeys.has(key)) return 'grammar';
  if(worldKeys.has(key)) return 'world';
  if(key==='Barnvisor') return 'music';
@@ -65,10 +66,12 @@ export function buildCategoryMenu(language: ContentLanguage) {
  for(const category of publishedCatalog.categories){
   if(!words.some(w=>w.categoryIds?.includes(category.id)))continue;
   const key=category.filterKey??category.id;
+  const exam=examCategory(category.id)??examCategory(key);
+  if(exam&&exam.language!==language)continue;
   const group=categoryGroup(key);
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
   const filter:WordFilter={type:'category',categoryKey:category.filterKey&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
-  let label=category.labels[language];
+  let label=exam?.label??category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';
   if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;

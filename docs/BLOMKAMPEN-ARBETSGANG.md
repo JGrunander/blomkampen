@@ -2,6 +2,12 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Landsspecifika provnamn – 2026-11-02
+
+Gymnasiet visar Högskoleprovet (Sverige) för svenska. Gemensamt provregister anger respektive provs eget språk och land inom parentes, även för kommande PAU (España), SAT (United States) och övriga planerade språk. Registrering skapar inga tomma kategorier eller nya provord. Meny och runtime spärrar prov från andra ordspråk; Alla ord och ordklassurval utesluter samtliga registrerade provkategorier. Lokaliserad information om undantagen är uppdaterad. Svenska provord, källmaterial och ledtrådsspråk bevaras.
+
+Isolerad körning av verklig urvalslogik passerar 81 språkspärrar, 27 provfilter, namn och vanligt Alla ord-urval (övriga importer ersatta med testdubblar). Vitest-regression tillagd; full Vitest/appbyggnad och visuell QA ej körda. Endast GitHub main, ingen Lovable-publicering.
+
 ## Högskoleprovet utökat till 299 ord – 2026-11-01
 
 Ordutbyggnad återupptagen efter geografirättningarna. 20 ord från våren 2014 tillagda med 40 egna vuxenledtrådar; inga dubbletter. Totalt 299 ord och 598 ledtrådar, endast svenska och separat Gymnasiet → Högskoleprovet. Riktat schema-, dubblett-, stavnings-, läckage-, filter-, runtime-, meny- och språkaudittest passerar. Full appbyggnad och visuell QA ej körda. Katalogrevision 100, endast GitHub main.
