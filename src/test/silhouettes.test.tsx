@@ -11,10 +11,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 98 images to 903 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 98 images to 913 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(903);
-  const expectedPerLanguage: Record<string, number> = {"sv": 102, "en": 102, "sr": 102, "de": 99, "es": 99, "fr": 102, "zh-Hans": 99, "ja": 99, "ko": 99};
+  expect(eligible).toHaveLength(913);
+  const expectedPerLanguage: Record<string, number> = {"sv": 104, "en": 103, "sr": 103, "de": 100, "es": 100, "fr": 103, "zh-Hans": 100, "ja": 100, "ko": 100};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -77,4 +77,15 @@ it('provides a safe fallback for broken assets without exposing the answer', () 
   expect(img.getAttribute('alt')).not.toMatch(/elefant/i);
   fireEvent.error(img);
   expect(unavailable).toHaveBeenCalledOnce();
+});
+
+it('shares the reviewed backpack for schoolbags without matching homographs by spelling', () => {
+  const bags = publishedCatalog.entries.filter(e => ['shared.expression.schoolbag', 'legacy.variant.legacy.sv.0599'].includes(e.conceptId));
+  expect(bags).toHaveLength(10);
+  for (const entry of bags) expect(silhouetteForEntry(entry)).toBe('s76');
+  for (const entryId of ['shared.next.0148.ja', 'subject.body.tummy.ko', 'subject.clothing.coveralls.es', 'extension.fr.sv.0182', 'math.cardinal.100.sr']) {
+    const entry = publishedCatalog.entries.find(e => e.entryId === entryId);
+    expect(entry).toBeDefined();
+    expect(silhouetteForEntry(entry!)).toBeUndefined();
+  }
 });

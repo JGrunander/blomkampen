@@ -98,6 +98,9 @@ export const silhouetteAssets = {
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  // A school backpack represents these reviewed schoolbag meanings in all nine languages.
+  'legacy.variant.legacy.sv.0599': 's76',
+  'shared.expression.schoolbag': 's76',
   'legacy.sv.0451': 's13',
   'legacy.variant.extension.fr.sv.0598': 's22',
   'legacy.variant.extension.fr.sv.0600': 's71',

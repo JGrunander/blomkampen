@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Senaste siluettsynkning – 2026-11-02
+
+98 bilder täcker nu 99 kandidatmotiv och 913 ordposter. Skolväska återanvänder den granskade ryggsäcken på nio språk (tio poster). 241 bildgranskningar och sex återbruksgranskningar återstår. Isolerade kontroller av faktisk kopplingsfunktion, språkantal, filreferenser och undantag passerar; uppdaterade Vitest-tester och fullt bygge är inte körda i detta block. Rapport: docs/content-review/silhouettes-sync-2026-11-02.md. Endast GitHub main.
+
 ## Alla siluettkandidater ska genomarbetas – 2026-11-02
 
 Senaste uttryckliga användarbeslut: färdigställ alla 420 kandidater, inklusive de 232 som behöver provbild. Fortsätt utan nya godkännanden mellan block. Godkända motiv implementeras; otydliga och förväxlingsbara dokumenteras med skäl. Endast GitHub main, ingen Lovable-publicering.
