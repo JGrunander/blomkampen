@@ -464,6 +464,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     const variants=guessLetters(letter,inputLanguage);
     if (gameOver || (dragEligible && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
     if (withoutFailure && !variants.some(candidate=>currentWord.word.includes(candidate))) return;
+    // Continuing to guess declines the visible offer for this word.
+    if (showHintOffer) {
+      setShowHintOffer(false);
+      setHintOfferShown(true);
+    }
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
     if (variants.some(candidate=>currentWord.word.includes(candidate))) {
@@ -472,7 +477,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
