@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Siluetter utökade till 20 motiv – 2026-11-02
+
+Åtta nya granskade motiv (ekorre, haj, häst, känguru, pingvin, spindel, svan och älg) är kopplade till 72 befintliga ordposter. Totalt 20 motiv/180 ordposter på nio språk. Bilderna har kontrollerats stort och i mobilstorlek samt för riktig transparens och fria marginaler. Sex siluettester passerar; fullt bygge kontrollerat. Regler och gränssnitt bevaras. Rapport: docs/content-review/silhouettes-expansion-2026-11-02.md. Endast GitHub main; ingen Lovable-publicering.
+
 ## Siluettledtråd aktiverad – 2026-11-02
 
 Användaren har uttryckligen bett om implementation och visuell kontroll. Tolv granskade transparenta siluetter täcker 108 befintliga ordposter på nio språk. Frivillig sista hjälp vid ett fel kvar, på samma plats som extrahjälpen. Gissning avböjer erbjudandet; accepterad bild gäller bara aktuell omgång. Ord med media, prov/Gymnasiet och grammatik undantas. Dator och stående/liggande mobilvyer kontrollerade i webbläsare; 15 riktade tester passerar. Fullt bygge med korrigerad offlinegräns. Se docs/content-review/silhouettes-2026-11-02.md för regler, begränsningar och kvarvarande äldre test-/typfel. Endast GitHub main, ingen Lovable-publicering.

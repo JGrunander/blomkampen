@@ -9,9 +9,26 @@ export const silhouetteAssets = {
   s07: '/silhouettes/s07.png', s08: '/silhouettes/s08.png',
   s09: '/silhouettes/s09.png', s10: '/silhouettes/s10.png',
   s11: '/silhouettes/s11.png', s12: '/silhouettes/s12.png',
+  s13: '/silhouettes/s13.png',
+  s14: '/silhouettes/s14.png',
+  s15: '/silhouettes/s15.png',
+  s16: '/silhouettes/s16.png',
+  s17: '/silhouettes/s17.png',
+  s18: '/silhouettes/s18.png',
+  s19: '/silhouettes/s19.png',
+  s20: '/silhouettes/s20.png',
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  'subject.animal.squirrel': 's13',
+  'subject.animal.shark': 's14',
+  'core.horse': 's15',
+  'subject.animal.kangaroo': 's16',
+  'subject.animal.penguin': 's17',
+  'legacy.sv.0449': 's18',
+  'subject.animal.swan': 's19',
+  'subject.animal.moose': 's20',
+
   'subject.animal.dolphin': 's10', 'subject.animal.crocodile': 's11', 'subject.animal.turtle': 's12',
   'core.elephant': 's01', 'subject.animal.giraffe': 's02',
   'subject.animal.hedgehog': 's03', 'subject.animal.rabbit': 's04',
