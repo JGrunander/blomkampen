@@ -5,6 +5,7 @@ import HangmanGame from '@/components/HangmanGame';
 import SilhouetteHelp, { silhouetteLabels } from '@/components/SilhouetteHelp';
 import { silhouetteForEntry, silhouetteAssets } from '@/content/silhouettes';
 import { publishedCatalog, publishedWords } from '@/content/runtime';
+import { examCategories } from '@/content/examCategories';
 import { existsSync } from 'node:fs';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
@@ -122,4 +123,18 @@ it('links the next 18 motifs by meaning and keeps light separate from candle', (
   const adjectives = publishedCatalog.entries.filter(e => e.conceptId === 'legacy.sv.0073');
   expect(adjectives.length).toBeGreaterThan(0);
   for (const entry of adjectives) expect(silhouetteForEntry(entry)).toBeUndefined();
+});
+
+it('covers every registered asset across nine languages and excludes every national exam', () => {
+  const entries = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
+  for (const id of Object.keys(silhouetteAssets)) {
+    expect([...new Set(entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language))].sort(), id)
+      .toEqual(Object.keys(silhouetteLabels).sort());
+  }
+  const entry = entries[0];
+  for (const category of Object.keys(examCategories)) {
+    expect(silhouetteForEntry({ ...entry, categoryIds: [...entry.categoryIds, category] }), category).toBeUndefined();
+  }
+  expect(silhouetteForEntry({ ...entry, geoEntityId: 'country:SE' })).toBeUndefined();
+  expect(silhouetteForEntry({ ...entry, exercisePrompt: 'En ___ i meningen.' })).toBeUndefined();
 });
