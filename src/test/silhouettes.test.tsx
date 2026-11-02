@@ -11,10 +11,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 116 images to 1086 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 133 images to 1263 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(1086);
-  const expectedPerLanguage: Record<string, number> = {"sv":124,"en":125,"sr":123,"de":118,"es":118,"zh-Hans":118,"ja":118,"ko":118,"fr":124};
+  expect(eligible).toHaveLength(1263);
+  const expectedPerLanguage: Record<string, number> = {"sv":145,"en":145,"sr":142,"de":137,"es":137,"fr":146,"zh-Hans":137,"ja":137,"ko":137};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -83,7 +83,7 @@ it('shares the reviewed backpack for schoolbags without matching homographs by s
   const bags = publishedCatalog.entries.filter(e => ['shared.expression.schoolbag', 'legacy.variant.legacy.sv.0599'].includes(e.conceptId));
   expect(bags).toHaveLength(10);
   for (const entry of bags) expect(silhouetteForEntry(entry)).toBe('s76');
-  for (const entryId of ['shared.next.0148.ja', 'subject.body.tummy.ko', 'subject.clothing.coveralls.es', 'extension.fr.sv.0182', 'math.cardinal.100.sr']) {
+  for (const entryId of ['shared.next.0148.ja', 'subject.body.tummy.ko', 'subject.clothing.coveralls.es', 'math.cardinal.100.sr']) {
     const entry = publishedCatalog.entries.find(e => e.entryId === entryId);
     expect(entry).toBeDefined();
     expect(silhouetteForEntry(entry!)).toBeUndefined();
@@ -95,4 +95,16 @@ it('covers each newly reviewed food, toy and animal silhouette in all nine langu
     const entries = publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id);
     expect(new Set(entries.map(e => e.language)).size, id).toBe(9);
   }
+});
+
+it('keeps reviewed body and object meanings separate even with identical native spelling', () => {
+  for (const id of ["s117","s118","s119","s120","s121","s122","s123","s124","s125","s126","s127","s128","s130","s132","s133","s134","s135"]) {
+    expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
+  }
+  for (const [concept, asset] of [['legacy.sv.0182','s124'],['legacy.sv.0318','s63'],['subject.body.leg','s121'],['subject.body.foot','s133']]) {
+    const entries = publishedCatalog.entries.filter(e => e.conceptId === concept);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const entry of entries) expect(silhouetteForEntry(entry)).toBe(asset);
+  }
+  for (const entry of publishedCatalog.entries.filter(e => e.conceptId === 'subject.body.finger')) expect(silhouetteForEntry(entry)).toBeUndefined();
 });
