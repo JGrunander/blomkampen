@@ -11,11 +11,12 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links eighty images to 720 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 98 images to 903 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(720);
+  expect(eligible).toHaveLength(903);
+  const expectedPerLanguage: Record<string, number> = {"sv": 102, "en": 102, "sr": 102, "de": 99, "es": 99, "fr": 102, "zh-Hans": 99, "ja": 99, "ko": 99};
   for (const lang of Object.keys(silhouetteLabels)) {
-    expect(eligible.filter(e => e.language === lang)).toHaveLength(80);
+    expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
   for (const src of Object.values(silhouetteAssets)) expect(existsSync('public' + src)).toBe(true);
   const entry = eligible[0];

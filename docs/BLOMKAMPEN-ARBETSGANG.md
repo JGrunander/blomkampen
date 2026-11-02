@@ -6,7 +6,7 @@ Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten f
 
 Senaste uttryckliga användarbeslut: färdigställ alla 420 kandidater, inklusive de 232 som behöver provbild. Fortsätt utan nya godkännanden mellan block. Godkända motiv implementeras; otydliga och förväxlingsbara dokumenteras med skäl. Endast GitHub main, ingen Lovable-publicering.
 
-Senaste sparade block: 80 motiv/720 ordposter på nio språk. 18 nya bilder granskade stort och vid 76 px; sex tester passerar. Byggstatus: fullt innehålls-/ordliste-/Vite-/PWA-bygge passerar. 108 av inventeringens 188 tydliga motiv återstår, samt 232 provbildskandidater. Rapport: docs/content-review/silhouettes-expansion-09-2026-11-02.md. Inventering: docs/content-review/silhouettes-inventory-2026-11-02.json.
+Senaste sparade block: 98 motiv/903 ordposter på nio språk. 18 nya bilder granskade stort och vid 76 px; sex tester passerar. Byggstatus: fullt innehålls-/ordliste-/Vite-/PWA-bygge passerar. 88 tydliga motiv återstår för bildgranskning; två sångövningsmotiv undantas. Av 232 provbildskandidater är 72 semantiskt bortvalda, 153 väntar på bildprov och sju på granskning av bildåterbruk. Full arbetslista: docs/content-review/silhouettes-completion-2026-11-02.json. Rapport: docs/content-review/silhouettes-expansion-10-2026-11-02.md. Inventering: docs/content-review/silhouettes-inventory-2026-11-02.json.
 
 ## Siluetter utökade till 62 motiv – 2026-11-02
 
