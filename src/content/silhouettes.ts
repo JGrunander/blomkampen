@@ -23,9 +23,22 @@ export const silhouetteAssets = {
   s24: '/silhouettes/s24.png',
   s25: '/silhouettes/s25.png',
   s26: '/silhouettes/s26.png',
+  s27: '/silhouettes/s27.png',
+  s28: '/silhouettes/s28.png',
+  s29: '/silhouettes/s29.png',
+  s30: '/silhouettes/s30.png',
+  s31: '/silhouettes/s31.png',
+  s32: '/silhouettes/s32.png',
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  'subject.animal.beaver': 's27',
+  'subject.animal.owl': 's28',
+  'subject.animal.parrot': 's29',
+  'subject.animal.snake': 's30',
+  'subject.animal.rooster': 's31',
+  'subject.animal.whale': 's32',
+
   'subject.animal.duck': 's21',
   'legacy.sv.0207': 's22',
   'subject.animal.frog': 's23',
