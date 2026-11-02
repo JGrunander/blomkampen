@@ -1,3 +1,7 @@
+# Senaste siluettblock 15 – 2026-11-02
+
+185 bilder / 1 774 ordkopplingar på nio språk. 17 nya granskade bilder och återbruk för solsken ger 186 nya kopplingar; 11 siluettester och lokalt innehålls-, ordliste-, Vite- och PWA-bygge passerar. Rapport: docs/content-review/silhouettes-expansion-15-2026-11-02.md. Kvar: 153 provbilder/bildgranskningar och 5 återbruk; den tydliga kön är genomarbetad. Ingen Lovable-publicering.
+
 # Senaste siluettblock 14 – 2026-11-02
 
 168 bilder / 1 588 ordkopplingar på nio språk. 17 nya granskade bilder; 11 siluettester passerar. Lokalt innehålls-, ordliste-, Vite- och PWA-bygge passerar med NODE_OPTIONS=--max-old-space-size=4096. Rapport: docs/content-review/silhouettes-expansion-14-2026-11-02.md. Kvar: 170 bildgranskningar och 6 återbruk. Ingen Lovable-publicering.
