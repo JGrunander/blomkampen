@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## 100 provord i varje övrigt språk – 2026-11-02
+
+Användarens mål om 100 ord per övrigt språk är uppnått i spelkatalogen. 560 nya källkopplade ord/1 120 egna ledtrådar har importerats: engelska, spanska, franska, tyska, serbiska, kinesiska, japanska och koreanska har 100 ord vardera. Svenska har kvar 299. Totalt 800 internationella ord/1 600 ledtrådar, 13 250 publiceringsmarkerade poster och 323 bevarade utkast, revision 103. Alla 12 690 äldre runtime-poster är exakt oförändrade. Innehållsbygge, idempotent import och provkontrollen passerar inklusive 81 språkspärrar, riktiga menyer/urval/delning och tangentbord. Rapport: docs/content-review/exam-100-2026-11-02.md. Detta är inte alla historiska ord eller en fullständig provsimulator. Full appbyggnad, Vitest och visuell QA ej körda; ingen Lovable-publicering.
+
 ## Provordsutbyggnad block 02 inkopplat – 2026-11-02
 
 80 sparade tillägg har nu importerats: 30 provord per övrigt språk, 240 internationella ord/480 ledtrådar, svenska fortsatt 299. Innehållsbygge och provkontroll passerar inklusive 81 språkspärrar, verkliga menyer/urval/delning och oförändrade 12 610 äldre runtime-poster. Totalt 12 690 published, 323 utkast, revision 102. Detta är fortsatt ett begränsat urval; omfattande utbyggnad återstår på alla åtta språk. Full Vite/Vitest och visuell QA ej körda, ingen Lovable-publicering. Rapport: docs/content-review/exam-vocabulary-expansion-02-2026-11-02.md.

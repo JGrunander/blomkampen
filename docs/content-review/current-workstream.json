@@ -6,9 +6,9 @@
   "wordclassMeaningSets": 699,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 12690,
-  "vocabularyEntries": 8148,
-  "vocabularyClueLookups": 69020,
+  "publishedEntries": 13250,
+  "vocabularyEntries": 8708,
+  "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
   "baselineFirstReviews": 6446,
   "baselineSecondReviews": 6043,
@@ -96,65 +96,65 @@
       "flagged": 0
     },
     "en": {
-      "entries": 1475,
-      "easy": 961,
-      "hard": 514,
+      "entries": 1545,
+      "easy": 976,
+      "hard": 569,
       "corrected": 0,
       "flagged": 2
     },
     "sr": {
-      "entries": 1346,
-      "easy": 908,
-      "hard": 438,
+      "entries": 1416,
+      "easy": 921,
+      "hard": 495,
       "corrected": 0,
       "flagged": 1
     },
     "de": {
-      "entries": 1418,
-      "easy": 909,
-      "hard": 509,
+      "entries": 1488,
+      "easy": 921,
+      "hard": 567,
       "corrected": 0,
       "flagged": 5
     },
     "es": {
-      "entries": 1410,
-      "easy": 897,
-      "hard": 513,
+      "entries": 1480,
+      "easy": 909,
+      "hard": 571,
       "corrected": 0,
       "flagged": 2
     },
     "zh-Hans": {
-      "entries": 1302,
-      "easy": 817,
-      "hard": 485,
+      "entries": 1372,
+      "easy": 838,
+      "hard": 534,
       "corrected": 0,
       "flagged": 0
     },
     "ja": {
-      "entries": 1317,
-      "easy": 848,
-      "hard": 469,
+      "entries": 1387,
+      "easy": 859,
+      "hard": 528,
       "corrected": 0,
       "flagged": 0
     },
     "ko": {
-      "entries": 1313,
-      "easy": 926,
-      "hard": 387,
+      "entries": 1383,
+      "easy": 938,
+      "hard": 445,
       "corrected": 0,
       "flagged": 0
     },
     "fr": {
-      "entries": 1480,
-      "easy": 914,
-      "hard": 566,
+      "entries": 1550,
+      "easy": 926,
+      "hard": 624,
       "corrected": 0,
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13013,
+  "allCatalogEntries": 13573,
   "unpublishedEntries": 323,
-  "catalogRevision": 102,
+  "catalogRevision": 103,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -181,17 +181,17 @@
   },
   "countryExamVocabulary": {
     "release": "2026-11-02",
-    "newEntries": 240,
-    "newClues": 480,
+    "newEntries": 800,
+    "newClues": 1600,
     "categories": 9,
     "existingSwedishEntries": 299,
-    "newEntriesPerOtherLanguage": 30,
+    "newEntriesPerOtherLanguage": 100,
     "verifiedRecurringAcrossPastExamYears": 11,
     "nativeCluesOnly": true,
     "explicitSelectionOnly": true,
     "exhaustive": false,
     "source": "content/source/exam-vocabulary-2026-11-02.json",
-    "report": "docs/content-review/exam-vocabulary-2026-11-02.md",
+    "report": "docs/content-review/exam-100-2026-11-02.md",
     "visualQa": "pending",
     "localUnitTests": 25,
     "pendingExpansion": {
@@ -202,8 +202,22 @@
       "perOtherLanguage": 10,
       "status": "imported-and-content-verified",
       "runtimeImported": true,
-      "next": "Continue substantial source-linked expansion across all eight non-Swedish languages; 30 each is not complete exam preparation."
+      "next": "Block 02 completed; 100-word target subsequently reached in exam-100-2026-11-02.md."
     },
-    "localUnitTestsNote": "Historical first-release result. This block ran content build and actual runtime/menu/sharing checks, not Vitest."
+    "localUnitTestsNote": "Historical first-release result. This block ran content build and actual runtime/menu/sharing checks, not Vitest.",
+    "targetPerOtherLanguage": 100,
+    "targetReached": true,
+    "hundredWordExpansion": {
+      "entries": 560,
+      "clues": 1120,
+      "perOtherLanguage": 70,
+      "evidence": "content/source/exam-100-evidence-2026-11-02.json",
+      "runtimeImported": true,
+      "contentBuild": "passed",
+      "runtimeMenuSharingLanguageChecks": "passed",
+      "externalNativeSpeakerReview": false,
+      "fullAppBuild": "not-run",
+      "visualQa": "not-run"
+    }
   }
 }
