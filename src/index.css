@@ -240,19 +240,19 @@
   background: transparent;
 }
 
-.title-size-trigger > svg {
+.title-size-trigger.title-size-trigger > svg {
   width: 3.5rem;
   height: 3.5rem;
 }
 
 @media (min-width: 640px) {
   .title-size-trigger { width: 72px; height: 72px; }
-  .title-size-trigger > svg { width: 72px; height: 72px; }
+  .title-size-trigger.title-size-trigger > svg { width: 72px; height: 72px; }
 }
 
 @media (min-width: 768px) {
   .title-size-trigger { width: 88px; height: 88px; }
-  .title-size-trigger > svg { width: 88px; height: 88px; }
+  .title-size-trigger.title-size-trigger > svg { width: 88px; height: 88px; }
 }
 
 .title-size-trigger-left { margin-right: 0; }
@@ -459,7 +459,7 @@
  .word-game-shell .title-block { width: 100%; }
  .word-game-shell .game-title-row { display: grid; grid-template-columns: 16% minmax(0, 1fr) 16%; width: 100%; max-width: 100%; gap: 4px; padding-top: 18px; align-items: center; }
  .word-game-shell .title-size-trigger { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 44px; aspect-ratio: 1; }
- .word-game-shell .title-size-trigger > svg { width: 125%; height: auto; max-width: none; flex-shrink: 0; }
+ .word-game-shell .title-size-trigger.title-size-trigger > svg { width: 125%; height: auto; max-width: none; flex-shrink: 0; }
  .word-game-shell .game-title-row > svg { width: 125%; height: auto; max-width: none; justify-self: center; }
  .word-game-shell .size-magnifier svg { width: clamp(16px, 4.5vw, 24px); height: clamp(16px, 4.5vw, 24px); }
  .word-game-shell .teacher-flower-letter { font-size: clamp(18px, 5vw, 26px); }
