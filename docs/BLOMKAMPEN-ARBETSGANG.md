@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Senaste siluettblock 13 – 2026-11-02
+
+18 nya bilder och 163 nya kopplingar: totalt 151 bilder, 152 täckta kandidatmotiv och 1 426 ordposter på nio språk. Ljus/adjektiv hålls isär från stearinljus, och japanska moln/spindel får varsin bild. Bildgranskning stort/76 px och isolerade kontroller av faktisk kopplingsfunktion passerar. Full Vitest/Vite/PWA/webbläsare inte körda. Kvar: 187 bildgranskningar och sex återbruk. Rapport: docs/content-review/silhouettes-expansion-13-2026-11-02.md. Endast GitHub main.
+
 ## Senaste siluettblock 12 – 2026-11-02
 
 17 nya bilder, 177 nya kopplingar: totalt 133 bilder/1 263 ordposter på nio språk. Finger bildprövat två gånger och bortvalt som otydligt. Bildgranskning stort/76 px samt isolerade kopplings- och undantagskontroller passerar. Full Vitest/Vite/PWA/webbläsare inte körda. Kvar: 205 motiv och sex återbruk. Rapport: docs/content-review/silhouettes-expansion-12-2026-11-02.md. Endast GitHub main.
