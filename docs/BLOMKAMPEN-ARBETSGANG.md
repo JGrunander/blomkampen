@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Siluetter utökade till 38 motiv – 2026-11-02
+
+Päron, morot, stol, bil, båt och helikopter länkas till 54 befintliga publicerade ordposter. Totalt 38 motiv/342 poster på nio språk. Sex bilder granskade stort och vid 76 px. Alla sex siluettester och fullt bygge passerar. Regler och layout bevaras. Rapport: docs/content-review/silhouettes-expansion-06-2026-11-02.md. Endast GitHub main; ingen Lovable-publicering.
+
 ## Siluetter utökade till 32 motiv – 2026-11-02
 
 Bäver, uggla, papegoja, orm, tupp och val länkas till 54 befintliga ordposter. Totalt 32 motiv/288 poster på nio språk. Sex bilder granskade stort och vid 76 px; ugglan gjordes om till tydligare profil. Alla sex siluettester och fullt bygge passerar. Spelregler och layout bevaras. Rapport: docs/content-review/silhouettes-expansion-05-2026-11-02.md. Endast GitHub main; ingen Lovable-publicering.
