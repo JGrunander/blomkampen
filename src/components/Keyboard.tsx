@@ -353,7 +353,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
               type="button"
               onClick={onBackToModePicker}
               className={geographyModePicker
-                ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0.5 rounded-full border border-[#b6a0cb] text-[#593878] bg-[radial-gradient(circle_at_35%_25%,#ffffff_0%,#fffaf0_60%,#f1e7d3_100%)] shadow-[inset_0_1px_2px_white,0_2px_4px_#50357930] hover:border-[#9671b5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"
+                ? "shrink-0 w-9 h-9 sm:w-10 sm:h-10 p-0 rounded-full border-0 text-[#593878] bg-transparent hover:brightness-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#503579] transition-all"
                 : "p-1.5 sm:p-2 rounded-full text-white shadow-md hover:shadow-lg transition-all"}
               style={geographyModePicker ? undefined : { background: '#FF6B6B' }}
               onMouseEnter={e => { if (!geographyModePicker) e.currentTarget.style.background = '#e05555'; }}
