@@ -55,12 +55,16 @@ const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
 type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFullscreen?:()=>Promise<void>;msExitFullscreen?:()=>Promise<void>};
 type VendorElement=HTMLElement & {webkitRequestFullscreen?:()=>Promise<void>;msRequestFullscreen?:()=>Promise<void>};
+const usesCategoryWordLevels = (filter?: WordFilter): boolean => filter?.type === 'category' || filter?.type === 'multi' && filter.selections.every(usesCategoryWordLevels);
+
 const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
   // Get the full word list for the language
   const allWords = publishedWords(language);
   
   // Never fall back to words outside the selected categories.
-  let filtered = eligibleWords(allWords, difficulty, filter);
+  let filtered = usesCategoryWordLevels(filter)
+    ? allWords.filter(word => wordMatchesFilter(word, filter!))
+    : eligibleWords(allWords, difficulty, filter);
   
   // Avoid same word as last
   if (filtered.length > 1) {
@@ -593,7 +597,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Toggle super hard mode
   const handleSuperHardToggle = useCallback(() => {
-    if (hasCustomWords || isSharedCategory) return;
+    if (hasCustomWords || isSharedCategory || usesCategoryWordLevels(wordFilter)) return;
     const newSuperHard = !isSuperHard;
     setIsSuperHard(newSuperHard);
     setMaxWrongGuesses(newSuperHard ? SUPER_HARD_MAX_WRONG : DEFAULT_MAX_WRONG);
@@ -648,7 +652,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setHintLanguage(newLanguage);
     // A language selection starts a fresh round. Preserve filters only when playable.
     let nextFilter=wordFilter, nextDifficulty=difficulty;
-    if(!isSharedCategory && !eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextFilter={type:'all'};
+    if(!isSharedCategory && !(usesCategoryWordLevels(nextFilter) ? publishedWords(newLanguage).some(word => wordMatchesFilter(word, nextFilter)) : eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length))nextFilter={type:'all'};
     if(!eligibleWords(publishedWords(newLanguage),nextDifficulty,nextFilter).length)nextDifficulty='easy';
     setWordFilter(nextFilter);setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(newLanguage,nextDifficulty,undefined,nextFilter));
@@ -1099,6 +1103,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <DifficultySettings
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
+            wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
             hasEasyWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "easy", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
             hasHardWords={eligibleWords(hasCustomWords ? customWords! : publishedWords(language), "hard", hasCustomWords ? { type: "all" } : wordFilter).length > 0}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty} 
@@ -1559,7 +1564,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
         {/* Challenge Suggestion after 3 wins without help */}
         <AnimatePresence>
-          {!hasCustomWords && !isSharedCategory && showChallengeSuggestion && (
+          {!hasCustomWords && !isSharedCategory && !usesCategoryWordLevels(wordFilter) && showChallengeSuggestion && (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
