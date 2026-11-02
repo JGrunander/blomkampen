@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import * as Dialog from '@radix-ui/react-dialog';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ChevronRight, LogIn } from 'lucide-react';
 import TitleFlower from './TitleFlower';
 import { GameInfoDialog, InfoSymbol } from './GameInfoDialog';
 import { teacherInfo } from '@/content/aboutTeacher';
@@ -32,8 +32,8 @@ export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
      onCloseAutoFocus={event => { if (openingInfo.current) { event.preventDefault(); openingInfo.current = false; } }}>
      <button type="button" className="teacher-entry-info" onClick={() => {
       openingInfo.current = true; setExpanded(false); changeInfo(true);
-     }}><InfoSymbol className="teacher-info-symbol" /><span>{copy.title}</span></button>
-     <Link to={`/larare?lang=${language}`} className="teacher-entry-open"><ArrowRight aria-hidden="true" /><span>{copy.open}</span></Link>
+     }}><InfoSymbol className="teacher-info-symbol" /><span>{copy.title}</span><ChevronRight aria-hidden="true" className="teacher-entry-chevron" /></button>
+     <Link to={`/larare?lang=${language}`} className="teacher-entry-open"><LogIn aria-hidden="true" /><span>{copy.open}</span><ChevronRight aria-hidden="true" className="teacher-entry-chevron" /></Link>
     </Popover.Content>
    </Popover.Portal>
   </Popover.Root>
