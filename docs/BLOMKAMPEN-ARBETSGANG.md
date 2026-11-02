@@ -2,6 +2,12 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Alla siluettkandidater ska genomarbetas – 2026-11-02
+
+Senaste uttryckliga användarbeslut: färdigställ alla 420 kandidater, inklusive de 232 som behöver provbild. Fortsätt utan nya godkännanden mellan block. Godkända motiv implementeras; otydliga och förväxlingsbara dokumenteras med skäl. Endast GitHub main, ingen Lovable-publicering.
+
+Senaste sparade block: 80 motiv/720 ordposter på nio språk. 18 nya bilder granskade stort och vid 76 px; sex tester passerar. Byggstatus: fullt innehålls-/ordliste-/Vite-/PWA-bygge passerar. 108 av inventeringens 188 tydliga motiv återstår, samt 232 provbildskandidater. Rapport: docs/content-review/silhouettes-expansion-09-2026-11-02.md. Inventering: docs/content-review/silhouettes-inventory-2026-11-02.json.
+
 ## Siluetter utökade till 62 motiv – 2026-11-02
 
 Användaren vill ha större block: riktmärke 18 motiv per granskat block. Tio klädesmotiv, mus, myra, björn, säl, träd, löv, blomma och bord länkas till 162 befintliga publicerade ordposter. Totalt 62 motiv/558 poster på nio språk. Alla 18 bilder granskade stort och vid 76 px. Sex siluettester passerar. Fullt innehålls-/ordliste-/Vite-/PWA-bygge passerar. Rapport: docs/content-review/silhouettes-expansion-08-2026-11-02.md. Endast GitHub main; ingen Lovable-publicering.
