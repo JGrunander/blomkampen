@@ -11,6 +11,11 @@ import { HintDifficulty } from "@/utils/hintTransformer";
 
 export type ToddlerInputMode = "drag" | "keyboard" | null;
 
+const gameTextForHints: Record<import('@/content/validation').ContentLanguage, string> = {
+ sv: "Ledtråd", en: "Hint", sr: "Наговештај", de: "Hinweis", es: "Pista",
+ "zh-Hans": "提示", ja: "ヒント", ko: "힌트", fr: "Indice",
+};
+
 const noHardWordsText = {
   sv: 'Byt eller utöka kategorierna för att kunna få svåra ord.',
   en: 'Change or add categories to get hard words.',
@@ -26,6 +31,7 @@ const noHardWordsText = {
 interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
+  hintsOnly?: boolean;
   difficulty: Difficulty;
   hasEasyWords?: boolean;
   hasHardWords?: boolean;
@@ -63,6 +69,7 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 
 const DifficultySettings = ({
   locked = false,
+  hintsOnly = false,
   difficulty,
   hasEasyWords = true,
   hasHardWords = true,
@@ -193,6 +200,16 @@ const DifficultySettings = ({
         <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
       </div>
     );
+  }
+
+  if (hintsOnly) {
+    const label = gameTextForHints[language];
+    return <Button variant="outline" className="difficulty-settings-trigger rounded-full border-2 border-warning/40 h-10 sm:h-12 px-3 sm:px-4 gap-2"
+      onClick={() => onHintDifficultyChange(hintDifficulty === "easy" ? "hard" : "easy")}
+      aria-label={label + ": " + (hintDifficulty === "hard" ? t.vague : t.clear)}>
+      <Lightbulb className="w-5 h-5 text-warning" />
+      <span>{label}: {hintDifficulty === "hard" ? t.vague : t.clear}</span>
+    </Button>;
   }
 
   return (
