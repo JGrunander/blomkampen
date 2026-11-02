@@ -1,3 +1,7 @@
+# Senaste siluettblock 14 – 2026-11-02
+
+168 bilder / 1 588 ordkopplingar på nio språk. 17 nya granskade bilder; 11 siluettester passerar. Lokalt innehålls-, ordliste-, Vite- och PWA-bygge passerar med NODE_OPTIONS=--max-old-space-size=4096. Rapport: docs/content-review/silhouettes-expansion-14-2026-11-02.md. Kvar: 170 bildgranskningar och 6 återbruk. Ingen Lovable-publicering.
+
 # Blomkampen – samlad arbetsgång och verifierat nuläge
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
@@ -537,4 +541,5 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
 

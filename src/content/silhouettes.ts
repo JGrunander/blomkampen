@@ -148,9 +148,45 @@ export const silhouetteAssets = {
   s96: '/silhouettes/s96.png',
   s97: '/silhouettes/s97.png',
   s98: '/silhouettes/s98.png',
+  s155: '/silhouettes/s155.png',
+  s156: '/silhouettes/s156.png',
+  s157: '/silhouettes/s157.png',
+  s158: '/silhouettes/s158.png',
+  s159: '/silhouettes/s159.png',
+  s160: '/silhouettes/s160.png',
+  s161: '/silhouettes/s161.png',
+  s162: '/silhouettes/s162.png',
+  s163: '/silhouettes/s163.png',
+  s164: '/silhouettes/s164.png',
+  s165: '/silhouettes/s165.png',
+  s166: '/silhouettes/s166.png',
+  s167: '/silhouettes/s167.png',
+  s168: '/silhouettes/s168.png',
+  s169: '/silhouettes/s169.png',
+  s170: '/silhouettes/s170.png',
+  s172: '/silhouettes/s172.png',
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  'subject.clothing.bathrobe': 's155',
+  'core.moon': 's156',
+  'legacy.sv.0458': 's156',
+  'subject.body.nose': 's157',
+  'legacy.sv.0294': 's158',
+  'legacy.sv.0202': 's159',
+  'legacy.sv.0268': 's160',
+  'legacy.sv.0224': 's161',
+  'subject.clothing.poncho': 's162',
+  'legacy.sv.0317': 's163',
+  'subject.body.rib': 's164',
+  'subject.body.spine': 's165',
+  'subject.clothing.sandals': 's166',
+  'subject.body.skeleton': 's167',
+  'core.forest': 's168',
+  'subject.school.school-desk': 's169',
+  'subject.clothing.shoes': 's170',
+  'legacy.sv.0443': 's172',
+
   'legacy.sv.0295': 's136',
   'legacy.sv.0149': 's137',
   'subject.clothing.scarf': 's138',
@@ -348,3 +384,4 @@ export function silhouetteForEntry(entry: ContentEntry): SilhouetteId | undefine
       !vocabularyTypes.has(entry.exerciseType) || entry.categoryIds.some(id => !!examCategory(id))) return;
   return Object.prototype.hasOwnProperty.call(concepts, entry.conceptId) ? concepts[entry.conceptId] : undefined;
 }
+
