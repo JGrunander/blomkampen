@@ -11,10 +11,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 98 images to 913 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 116 images to 1086 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(913);
-  const expectedPerLanguage: Record<string, number> = {"sv": 104, "en": 103, "sr": 103, "de": 100, "es": 100, "fr": 103, "zh-Hans": 100, "ja": 100, "ko": 100};
+  expect(eligible).toHaveLength(1086);
+  const expectedPerLanguage: Record<string, number> = {"sv":124,"en":125,"sr":123,"de":118,"es":118,"zh-Hans":118,"ja":118,"ko":118,"fr":124};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -87,5 +87,12 @@ it('shares the reviewed backpack for schoolbags without matching homographs by s
     const entry = publishedCatalog.entries.find(e => e.entryId === entryId);
     expect(entry).toBeDefined();
     expect(silhouetteForEntry(entry!)).toBeUndefined();
+  }
+});
+
+it('covers each newly reviewed food, toy and animal silhouette in all nine languages', () => {
+  for (const id of ["s99","s100","s101","s102","s103","s104","s105","s106","s107","s108","s109","s110","s111","s112","s113","s114","s115","s116"]) {
+    const entries = publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id);
+    expect(new Set(entries.map(e => e.language)).size, id).toBe(9);
   }
 });

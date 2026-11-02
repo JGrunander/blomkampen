@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Senaste siluettblock 11 – 2026-11-02
+
+18 nya bilder och 173 ordkopplingar. Totalt 116 bilder, 117 täckta kandidatmotiv och 1 086 ordposter på nio språk. Bilderna är granskade stort och vid 76 px; faktisk kopplingsfunktion, språkantal, bildreferenser och undantag kontrollerade. Full Vitest/Vite/PWA och webbläsartest inte körda i detta block. Kvar: 223 bildgranskningar och sex återbruksgranskningar. Rapport: docs/content-review/silhouettes-expansion-11-2026-11-02.md. Endast GitHub main.
+
 ## Senaste siluettsynkning – 2026-11-02
 
 98 bilder täcker nu 99 kandidatmotiv och 913 ordposter. Skolväska återanvänder den granskade ryggsäcken på nio språk (tio poster). 241 bildgranskningar och sex återbruksgranskningar återstår. Isolerade kontroller av faktisk kopplingsfunktion, språkantal, filreferenser och undantag passerar; uppdaterade Vitest-tester och fullt bygge är inte körda i detta block. Rapport: docs/content-review/silhouettes-sync-2026-11-02.md. Endast GitHub main.
