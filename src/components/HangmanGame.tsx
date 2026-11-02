@@ -26,6 +26,7 @@ import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
 import {portraitIdForEntry} from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
+import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
@@ -439,6 +440,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [showHintOffer, setShowHintOffer] = useState(false);
   const [hintOfferShown, setHintOfferShown] = useState(false);
   
+  // A decision belongs to this exact round, including repeated words after a reset.
+  const [silhouetteDecision, setSilhouetteDecision] = useState<{ word: WordData; status: "revealed" | "dismissed" } | null>(null);
+
   // Store original settings before help offer changes them
   const [originalShowHint, setOriginalShowHint] = useState<boolean | null>(null);
   const [originalHintDifficulty, setOriginalHintDifficulty] = useState<HintDifficulty | null>(null);
@@ -460,6 +464,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Babblarna only counts mistakes when explicitly enabled.
   const gameLost = !isEmptyWord && (!withoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
   const gameOver = isEmptyWord || gameWon || gameLost;
+  const remainingGuesses = maxWrongGuesses - wrongGuesses;
+  const silhouetteStatus = silhouetteDecision?.word === currentWord ? silhouetteDecision.status : "pending";
+  const canUseSilhouette = !!currentWord.silhouetteId && !hasCustomWords && !toddlerMode && !withoutFailure && !gameOver;
+  const showSilhouetteOffer = canUseSilhouette && remainingGuesses === 1 && silhouetteStatus === "pending";
+  const showSilhouette = canUseSilhouette && silhouetteStatus === "revealed";
+
   const handleGuess = useCallback((letter: string) => {
     const variants=guessLetters(letter,inputLanguage);
     if (gameOver || (dragEligible && !toddlerInputMode) || variants.every(candidate=>guessedLetters.has(candidate))) return;
@@ -469,6 +479,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       setShowHintOffer(false);
       setHintOfferShown(true);
     }
+    if (showSilhouetteOffer) setSilhouetteDecision({ word: currentWord, status: "dismissed" });
     const newGuessed = new Set([...guessedLetters, ...variants]);
     setGuessedLetters(newGuessed);
     if (variants.some(candidate=>currentWord.word.includes(candidate))) {
@@ -477,7 +488,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       playWrongSound();
       setWrongGuesses(prev => prev + 1);
     }
-  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer]);
+  }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer, showSilhouetteOffer, currentWord]);
   const startNewGame = useCallback(() => {
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
@@ -507,7 +518,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
-  const remainingGuesses = maxWrongGuesses - wrongGuesses;
   const shouldOfferHelp = !hasCustomWords && remainingGuesses === 2 && !hintOfferShown && !gameOver;
   
   // Determine what type of help to offer based on current settings
@@ -1303,11 +1313,27 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             {!toddlerMode && (
               <div className="pointer-events-auto flex-shrink-0 -ml-[3mm]">
                 <HintOffer
-                  show={showHintOffer && canOfferCurrentHelp && !gameOver}
+                  show={showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette}
                   type={hintOfferType}
                   language={language}
                   onAccept={handleHintOfferAccept}
                 />
+                {(showSilhouetteOffer || showSilhouette) && currentWord.silhouetteId && (
+                  <SilhouetteHelp
+                    key={currentWord.entryId ?? currentWord.word}
+                    id={currentWord.silhouetteId}
+                    language={language}
+                    revealed={showSilhouette}
+                    onAccept={() => {
+                      if (!showSilhouetteOffer) return;
+                      setSilhouetteDecision({ word: currentWord, status: "revealed" });
+                      setShowHintOffer(false);
+                      setHintOfferShown(true);
+                      setUsedExtraHelp(true);
+                    }}
+                    onUnavailable={() => setSilhouetteDecision({ word: currentWord, status: "dismissed" })}
+                  />
+                )}
               </div>
             )}
           </div>
@@ -1648,6 +1674,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   );
 };
 export default HangmanGame;
+
 
 
 

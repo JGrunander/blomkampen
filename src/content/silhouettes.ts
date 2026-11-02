@@ -1,0 +1,27 @@
+import type { ContentEntry } from './validation';
+import { examCategory } from './examCategories';
+
+// Reviewed meanings only: never infer a picture from translated answer spelling.
+export const silhouetteAssets = {
+  s01: '/silhouettes/s01.png', s02: '/silhouettes/s02.png',
+  s03: '/silhouettes/s03.png', s04: '/silhouettes/s04.png',
+  s05: '/silhouettes/s05.png', s06: '/silhouettes/s06.png',
+  s07: '/silhouettes/s07.png', s08: '/silhouettes/s08.png',
+  s09: '/silhouettes/s09.png', s10: '/silhouettes/s10.png',
+  s11: '/silhouettes/s11.png', s12: '/silhouettes/s12.png',
+} as const;
+export type SilhouetteId = keyof typeof silhouetteAssets;
+const concepts: Record<string, SilhouetteId> = {
+  'subject.animal.dolphin': 's10', 'subject.animal.crocodile': 's11', 'subject.animal.turtle': 's12',
+  'core.elephant': 's01', 'subject.animal.giraffe': 's02',
+  'subject.animal.hedgehog': 's03', 'subject.animal.rabbit': 's04',
+  'shared-game.butterfly': 's05', 'shared-game.bicycle': 's06',
+  'shared-game.umbrella': 's07', 'legacy.sv.0222': 's08', 'core.banana': 's09',
+};
+const vocabularyTypes = new Set(['vocabulary', 'character-vocabulary', 'kana-reading', 'hangul-vocabulary']);
+
+export function silhouetteForEntry(entry: ContentEntry): SilhouetteId | undefined {
+  if (entry.requiredMediaId || entry.geoEntityId || entry.exercisePrompt ||
+      !vocabularyTypes.has(entry.exerciseType) || entry.categoryIds.some(id => !!examCategory(id))) return;
+  return Object.prototype.hasOwnProperty.call(concepts, entry.conceptId) ? concepts[entry.conceptId] : undefined;
+}

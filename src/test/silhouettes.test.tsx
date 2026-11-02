@@ -1,0 +1,79 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import HangmanGame from '@/components/HangmanGame';
+import SilhouetteHelp, { silhouetteLabels } from '@/components/SilhouetteHelp';
+import { silhouetteForEntry, silhouetteAssets } from '@/content/silhouettes';
+import { publishedCatalog, publishedWords } from '@/content/runtime';
+import { existsSync } from 'node:fs';
+
+vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
+afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
+
+it('links twelve images to 108 native vocabulary entries, without image/exam/grammar conflicts', () => {
+  const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
+  expect(eligible).toHaveLength(108);
+  for (const lang of Object.keys(silhouetteLabels)) {
+    expect(eligible.filter(e => e.language === lang)).toHaveLength(12);
+  }
+  for (const src of Object.values(silhouetteAssets)) expect(existsSync('public' + src)).toBe(true);
+  const entry = eligible[0];
+  expect(silhouetteForEntry({ ...entry, requiredMediaId: 'existing-picture' })).toBeUndefined();
+  expect(silhouetteForEntry({ ...entry, categoryIds: ['hogskoleprovet-sv'] })).toBeUndefined();
+  expect(silhouetteForEntry({ ...entry, exerciseType: 'grammar' })).toBeUndefined();
+  expect(silhouetteForEntry({ ...entry, conceptId: 'unreviewed' })).toBeUndefined();
+});
+
+function startElephant() {
+  localStorage.setItem('blomkampen.audioIntroSeen', '1');
+  window.history.replaceState({}, '', '/?entry=legacy.sv.0016');
+  render(<MemoryRouter><HangmanGame forcedLanguage="sv" /></MemoryRouter>);
+}
+function guess(letters: string) { for (const key of letters) fireEvent.keyDown(window, { key }); }
+
+it('offers last help only at one mistake left, reveals on consent, and clears it on a new round', () => {
+  startElephant();
+  guess('BCDG');
+  expect(screen.queryByRole('button', { name: 'Visa en siluett?' })).toBeNull();
+  guess('H');
+  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toHaveAttribute('src', '/silhouettes/s01.png');
+  guess('E');
+  expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'Nytt ord' }));
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+});
+
+it('dismisses the offer after an ordinary correct guess and does not reopen it', () => {
+  startElephant(); guess('BCDGH');
+  expect(screen.getByRole('button', { name: 'Visa en siluett?' })).toBeTruthy();
+  guess('E');
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+  guess('L');
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+});
+
+it('still offers a silhouette with one empty field and hides it when the round ends', () => {
+  startElephant(); guess('ELEFAN'); guess('BCDGH');
+  fireEvent.click(screen.getByRole('button', { name: 'Visa en siluett?' }));
+  expect(screen.getByRole('img', { name: silhouetteLabels.sv.image })).toBeTruthy();
+  guess('T');
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+});
+
+it('never enables silhouette help in teacher lists', () => {
+  const elephant = publishedWords('sv').find(w => w.word === 'ELEFANT')!;
+  render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={[elephant]} /></MemoryRouter>);
+  guess('BCDGH');
+  expect(screen.queryByTestId('silhouette-help')).toBeNull();
+});
+
+it('provides a safe fallback for broken assets without exposing the answer', () => {
+  const unavailable = vi.fn();
+  render(<SilhouetteHelp id="s01" language="sv" revealed onAccept={vi.fn()} onUnavailable={unavailable} />);
+  const img = screen.getByRole('img');
+  expect(img.getAttribute('alt')).not.toMatch(/elefant/i);
+  fireEvent.error(img);
+  expect(unavailable).toHaveBeenCalledOnce();
+});
