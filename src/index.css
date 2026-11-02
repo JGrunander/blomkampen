@@ -396,6 +396,10 @@
 .game-about-trigger:focus-visible, .title-size-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 5px; }
 .game-about-trigger:hover { text-decoration: underline; text-decoration-color: #46734d; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .game-info-badge { position: absolute; width: clamp(20px, 2.5vw, 32px); height: clamp(20px, 2.5vw, 32px); top: -12px; right: -5px; color: #0669df; border-radius: 50%; box-shadow: 0 0 6px 2px rgb(35 158 255 / .5), 0 0 14px 4px rgb(35 158 255 / .25); pointer-events: none; }
+/* Desktop title: a smaller info badge just beyond the final letter. */
+@media (min-width: 1024px) and (orientation: landscape) {
+  .game-info-badge { width: 26px; height: 26px; right: -12px; }
+}
 .size-magnifier { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; color: white; }
 .size-magnifier svg { width: clamp(23px, 3vw, 34px); height: clamp(23px, 3vw, 34px); filter: drop-shadow(0 1px 1px #273f36) drop-shadow(0 -1px 1px #273f36); }
 .teacher-flower-letter { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.25rem; font-weight: 900; transform: scale(.85); text-shadow: 0 1px 2px #4a2d50, 0 0 3px #4a2d50; pointer-events: none; }
