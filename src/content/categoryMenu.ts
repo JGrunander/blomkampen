@@ -19,7 +19,7 @@ const rows = {
  themes: ['Teman','Themes','Теме','Themen','Temas','主题','テーマ','주제','Thèmes'],
  stories: ['Populärkultur','Popular culture','Популарна култура','Popkultur','Cultura popular','流行文化','ポップカルチャー','대중문화','Culture populaire'],
  world: ['Länder & världen','Countries & the world','Земље и свет','Länder & Welt','Países y el mundo','国家与世界','国と世界','나라와 세계','Pays et monde'],
- early: ['För de minsta','For the youngest','За најмлађе','Für die Kleinsten','Para los más pequeños','幼儿专区','小さな子ども向け','어린아이들을 위해','Pour les tout-petits'],
+ early: ['Barn under 3 år','Children under 3','Деца млађа од 3 године','Kinder unter 3 Jahren','Niños menores de 3 años','3岁以下儿童','3歳未満の子ども','3세 미만 어린이','Enfants de moins de 3 ans'],
  signs: ['Teckenspråk','Sign language','Знаковни језик','Gebärdensprache','Lengua de signos','手语','手話','수어','Langue des signes'],
  film: ['Film','Films','Филмови','Filme','Películas','电影','映画','영화','Films'],
  tv: ['TV-serier','TV series','ТВ серије','TV-Serien','Series de televisión','电视剧','テレビシリーズ','TV 시리즈','Séries TV'],
