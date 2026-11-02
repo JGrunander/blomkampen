@@ -2,6 +2,10 @@
 
 Senaste användarbeslut: 2026-10-31. Denna fil är den gemensamma startpunkten för allt fortsatt arbete. Äldre daterade rapporter är historik; aktuella maskinräknade uppgifter finns i `docs/content-review/current-workstream.json`.
 
+## Siluetter utökade till 62 motiv – 2026-11-02
+
+Användaren vill ha större block: riktmärke 18 motiv per granskat block. Tio klädesmotiv, mus, myra, björn, säl, träd, löv, blomma och bord länkas till 162 befintliga publicerade ordposter. Totalt 62 motiv/558 poster på nio språk. Alla 18 bilder granskade stort och vid 76 px. Sex siluettester passerar. Fullt innehålls-/ordliste-/Vite-/PWA-bygge passerar. Rapport: docs/content-review/silhouettes-expansion-08-2026-11-02.md. Endast GitHub main; ingen Lovable-publicering.
+
 ## Siluetter utökade till 44 motiv – 2026-11-02
 
 Äpple, ananas, körsbär, bok, säng och mössa länkas till 54 befintliga publicerade ordposter. Totalt 44 motiv/396 poster på nio språk. Sex bilder granskade stort och vid 76 px. Alla sex siluettester och fullt bygge passerar. Regler och layout bevaras. Rapport: docs/content-review/silhouettes-expansion-07-2026-11-02.md. Endast GitHub main; ingen Lovable-publicering.
