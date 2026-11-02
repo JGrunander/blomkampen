@@ -32,6 +32,7 @@ interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
   hintsOnly?: boolean;
+  wordLevelDisabled?: boolean;
   difficulty: Difficulty;
   hasEasyWords?: boolean;
   hasHardWords?: boolean;
@@ -70,6 +71,7 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 const DifficultySettings = ({
   locked = false,
   hintsOnly = false,
+  wordLevelDisabled = false,
   difficulty,
   hasEasyWords = true,
   hasHardWords = true,
@@ -159,7 +161,7 @@ const DifficultySettings = ({
   };
   const t = isLegacyLanguage(language)?text[language]:localizeFields(language,text.en);
 
-  const actualWordLevel = toddlerMode && showToddlerAge ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
+  const actualWordLevel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
   const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
@@ -236,17 +238,17 @@ const DifficultySettings = ({
           </h3>
 
           {/* Anpassa ordsvårighet - överst */}
-          {!isSuperHard && <div className="space-y-2">
+          {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
               <p className="text-sm font-semibold text-foreground">{t.wordDifficulty}</p>
               <div className="flex gap-2">
-                <Button size="sm" disabled={!hasEasyWords} variant={hasEasyWords && difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
+                <Button size="sm" disabled={wordLevelDisabled || !hasEasyWords} variant={!wordLevelDisabled && hasEasyWords && difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
                   🌟 {t.easyWords}
                 </Button>
-                <Button size="sm" disabled={!hasHardWords} variant={hasHardWords && difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
+                <Button size="sm" disabled={wordLevelDisabled || !hasHardWords} variant={!wordLevelDisabled && hasHardWords && difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
                   🔥 {t.hardWords}
                 </Button>
               </div>
-              {!hasHardWords && <p className="text-xs text-muted-foreground" role="status">{noHardWordsText[language]}</p>}
+              {!wordLevelDisabled && !hasHardWords && <p className="text-xs text-muted-foreground" role="status">{noHardWordsText[language]}</p>}
             </div>}
 
           {/* Visa ledtråd - med grön färg */}
