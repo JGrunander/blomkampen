@@ -1,3 +1,9 @@
+# Senaste ordblock 04 – 2026-11-03
+
+12 nya pronomenövningar på spanska och serbiska, sex per språk. Språkegna luckmeningar tränar obestämd person, ingen person, hela gruppen, två av två, ömsesidighet och reflexivitet. Nya övningar, inte ett påstående om att tolv unika svar aldrig tidigare förekommit. Befintliga betydelsestöd ger två ledtrådsnivåer på nio språk; inga falska grammatiköversättningspar. Serbiska reciprocitetsformer följer dativ i vald mening.
+
+Innehållsbygge/publiceringsvalidering och 108 verkliga ledtrådsuppslag passerar. Alla 13 364 äldre runtime-poster är exakt bevarade, liksom 323 utkast. 13 376 published, revision 107. Källa: content/source/pronouns-04-2026-11-03.json. Kontroll: scripts/check-pronouns-04.cjs. Genererad published.json återskapas i befintligt dev-/byggsteg; ej incheckad här. Full Vite, ordlisteexport och visuell QA inte körda. Ingen Lovable-publicering. Nästa: fortsatta språkegna pronomen/bindeord enligt arbetslistan; hundramålet återstår.
+
 # Senaste ordblock 03 – 2026-11-03
 
 18 nya språkegna pronomenövningar på engelska, tyska och franska, sex per språk: obestämd person, ingen person, hela gruppen, två av två, ömsesidighet och reflexivitet. Det är nya övningsposter, inte 18 garanterat tidigare oanvända svar. Båda ledtrådsnivåerna följer nio valbara ledtrådsspråk, medan meningen behåller ordspråket. Befintliga betydelsestöd återanvänds utan falska grammatiska översättningspar. Engelska synonymer och franska apostrofvarianter stöds.
