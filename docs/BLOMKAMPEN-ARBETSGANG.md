@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: tyska nivåer, delblock 1
+
+278 tyska poster granskade: grundord, handlingar, känslor, djur, kroppsdelar, hem, yrken, kläder, färger och fem grammatikuppgifter. 51 Lätt, 193 Medel, 34 Svår; 93 befintliga placeringar ändrade. Tyska stavningsdrag bedöms självständigt; korta artikelövningar börjar på Medel. [Beslut per post](content-review/word-level-review-de-01-2026-11-03.json). Effektiv tysk katalog: 1363 vanliga poster och 141 separata. 1085 återstår för nivågranskning, varav 18 ännu omappade grundövningar med standardnivå Medel. Svenska/engelska/serbiska fortsatt klara. 9033 katalogkontroller och sju riktade tester passerar; fullbygge och visuell QA ej körda. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: serbisk nivåindelning klar
 
 Alla 1285 vanliga serbiska ordposter/övningar är individuellt nivåbedömda: 140 Lätt, 973 Medel, 172 Svår. Fem granskningsblock täcker exakt samtliga poster utan överlapp; 147 separata poster är fortsatt undantagna. Totalt 376 befintliga nivåplaceringar ändrade och tio tidigare omappade grundövningar inkluderade. Sista blocket: 253 granskade, 95 ändrade. [Slutblockets beslut](content-review/word-level-review-sr-05-2026-11-03.json). Detta är nivågranskning, inte extern modersmålsgranskning eller fullständig faktagranskning av ledtrådar. Svenska, engelska och serbiska klara; sex språk återstår. 9033 katalogkontroller, sju riktade tester och full serbisk täckningskontroll passerar. Fullbygge och visuell QA ej körda. Ingen Lovable-publicering.
