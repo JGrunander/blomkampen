@@ -1,3 +1,7 @@
+# Senaste siluettblock 21 – 2026-11-03
+
+53 nya granskade bilder och 510 nya ordkopplingar. Totalt 338 bilder och 3234 ordkopplingar på nio språk. Tidigare 285 bilder, alla betydelselänkar, svar och ledtrådar bevaras. 13 siluettester och fullständigt innehålls-, ordexport-, Vite- och PWA-bygge passerar. Alla nya bilder har transparens, marginaler och kopplingar på nio språk. Befintliga katalogfiler är oförändrade mot main. Rapport: docs/content-review/silhouettes-expansion-21-2026-11-03.md. Kvar: 0 bildgranskningar och 0 återbruk. Ingen Lovable-publicering.
+
 # Senaste siluettblock 20 – 2026-11-03
 
 18 nya granskade bilder och 171 nya ordkopplingar. Totalt 285 bilder och 2724 ordkopplingar på nio språk. Tidigare 267 bilder, alla betydelselänkar, svar och ledtrådar bevaras. 13 siluettester och fullständigt innehålls-, ordexport-, Vite- och PWA-bygge passerar. Alla nya bilder har transparens, marginaler och kopplingar på nio språk. Befintliga katalogfiler är oförändrade mot main. Rapport: docs/content-review/silhouettes-expansion-20-2026-11-03.md. Kvar: 53 bildgranskningar och 1 återbruk. Ingen Lovable-publicering.

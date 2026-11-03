@@ -12,10 +12,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 285 images to 2724 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 338 images to 3234 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(2724);
-  const expectedPerLanguage: Record<string, number> = {"sv": 313, "en": 309, "sr": 304, "de": 297, "es": 297, "fr": 313, "zh-Hans": 297, "ja": 297, "ko": 297};
+  expect(eligible).toHaveLength(3234);
+  const expectedPerLanguage: Record<string, number> = {"sv": 371, "en": 369, "sr": 361, "de": 352, "es": 352, "fr": 373, "zh-Hans": 352, "ja": 352, "ko": 352};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -114,7 +114,7 @@ it('keeps reviewed body and object meanings separate even with identical native 
 });
 
 it('links the next 18 motifs by meaning and keeps light separate from candle', () => {
-  expect(Object.keys(silhouetteAssets)).toHaveLength(285);
+  expect(Object.keys(silhouetteAssets)).toHaveLength(338);
   for (const id of ["s136","s137","s138","s139","s140","s141","s142","s143","s144","s145","s146","s147","s148","s149","s151","s152","s153","s154"]) {
     expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
   }
@@ -158,6 +158,7 @@ it('shares reviewed action and activity artwork without merging separate meaning
     ['legacy.sv.0472', 'shared.action.dance', 's226'],
     ['shared.action.climb', 'legacy.sv.0478', 's283'],
     ['legacy.sv.0469', 'shared.action.run', 's311'],
+    ['shared.action.swim', 'legacy.sv.0465', 's352'],
   ] as const;
   for (const [firstConcept, secondConcept, asset] of pairs) {
     for (const language of Object.keys(silhouetteLabels)) {
