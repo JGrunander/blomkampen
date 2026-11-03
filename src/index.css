@@ -626,3 +626,43 @@
     font-size: min(.875rem, 12cqw);
   }
 }
+
+/* Approved portrait placement: one stable flower/help row for ordinary words. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .text-word-layout .flower-row.flower-row {
+    width: 100%;
+    margin: 0;
+    padding-block: .75rem;
+    gap: 1.25rem;
+    min-height: 8.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+  .word-game-shell .text-word-layout .flower-canvas-wrap.flower-canvas-wrap {
+    width: 96px;
+    height: 108px;
+    flex: 0 0 96px;
+  }
+  .word-game-shell .text-word-layout .game-flower-scale.game-flower-scale {
+    position: absolute;
+    left: 0;
+    top: -20px;
+    transform: scale(.5);
+    transform-origin: top left !important;
+  }
+  .word-game-shell .text-word-layout .word-help-slot.word-help-slot {
+    width: 6rem;
+    min-height: 6rem;
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .word-game-shell .text-word-layout .word-help-slot > *,
+  .word-game-shell .text-word-layout .silhouette-help {
+    width: 6rem;
+  }
+  .word-game-shell .text-word-layout .silhouette-help__offer {
+    min-height: 6rem;
+  }
+}
