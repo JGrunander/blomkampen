@@ -11,8 +11,8 @@ import type {ContentEntry} from '@/content/validation';
 
 const languageCodes=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 const entries=imageSource.entries as unknown as ContentEntry[];
-describe('Illustrated Disney, Pixar and PAW Patrol questions',()=>{
- it('contains 18 distinct portraits and precisely one image-question peer per language',()=>{
+describe('Generic picture clues for Disney, Pixar and PAW Patrol questions',()=>{
+ it('contains 18 stable picture IDs and precisely one image-question peer per language',()=>{
   expect(portraitIds).toHaveLength(18);
   expect(new Set(portraitIds).size).toBe(18);
   expect(entries).toHaveLength(162);
@@ -49,7 +49,7 @@ describe('Illustrated Disney, Pixar and PAW Patrol questions',()=>{
    }
   }
  });
- it('renders original SVG portraits without displaying or announcing the answer',()=>{
+ it('renders generic SVG clues without displaying or announcing the answer',()=>{
   for(const id of portraitIds){
    const html=renderToStaticMarkup(<CharacterPortrait characterId={id}/>);
    expect(html).toContain('<svg');
@@ -70,3 +70,4 @@ describe('Illustrated Disney, Pixar and PAW Patrol questions',()=>{
   ])expect(canUseDragDrop(category)).toBe(false);
  });
 });
+

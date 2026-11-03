@@ -1,3 +1,4 @@
+import {characterQuestionLabels} from '@/content/characterQuestionLabels';
 import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
@@ -234,7 +235,7 @@ const HintCard = ({
       )}
       {characterId && (
         <div className="flex justify-center px-2 pb-1.5" data-testid="character-picture-question"
-             role="img" aria-label={gameText(language,"Illustration av en karaktär. Vem är det?","Illustration of a character. Who is it?","Илустрација лика. Ко је то?")}>
+             role="img" aria-label={characterQuestionLabels[hintLanguage ?? language]}>
           <CharacterPortrait characterId={characterId} className="h-auto max-h-[132px] w-full max-w-[170px] rounded-xl shadow-sm sm:max-h-[158px]" />
         </div>
       )}
@@ -254,6 +255,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 

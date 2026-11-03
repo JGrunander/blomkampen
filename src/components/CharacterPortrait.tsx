@@ -1,206 +1,109 @@
 import type { SVGProps } from 'react';
 
-/** Individually drawn vector portraits for the character questions.
- * These are stylized illustrations, not official/licensed franchise artwork.
- * Keep identity in the mapping only: never reveal an answer in SVG text/labels.
+/** Compatibility IDs for existing questions. The pictures are generic clue
+ * objects/animals, NOT portraits or replicas of franchise costumes/accessories.
+ * All paths are drawn for this app; no external art, logos or answer labels.
  */
-export const portraitIds = [
-  'simba', 'mufasa', 'timon', 'pumbaa', 'nala', 'scar',
-  'woody', 'buzz', 'jessie', 'rex', 'hamm', 'bopeep',
-  'chase', 'skye', 'marshall', 'rubble', 'zuma', 'rocky',
-] as const;
+export const portraitIds = ['simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
 export type PortraitId = typeof portraitIds[number];
-export const hasCharacterPortrait = (value: string): value is PortraitId =>
-  (portraitIds as readonly string[]).includes(value);
-export function portraitIdForEntry(entryId: string | undefined): PortraitId | undefined {
-  const found = /^pop\.image\.([a-z]+)\./.exec(entryId ?? '');
-  return found && hasCharacterPortrait(found[1]) ? found[1] : undefined;
+export const hasCharacterPortrait = (value:string):value is PortraitId => (portraitIds as readonly string[]).includes(value);
+export function portraitIdForEntry(entryId:string|undefined):PortraitId|undefined {
+  const found=/^pop\.image\.([a-z]+)\./.exec(entryId??'');
+  return found&&hasCharacterPortrait(found[1])?found[1]:undefined;
 }
-const ink = '#493F48';
-function Eye({ x, y, iris = '#71462C', narrow = false }: { x: number; y: number; iris?: string; narrow?: boolean }) {
-  return <g transform={`translate(${x} ${y})`}>
-    <ellipse rx="12" ry={narrow ? 9 : 15} fill="#FFFEF7" stroke={ink} strokeWidth="2" />
-    <ellipse cx="1" cy="1" rx="6.5" ry={narrow ? 8 : 11} fill={iris} stroke="none" />
-    <ellipse cx="2" cy="2" rx="3.8" ry="7" fill="#262B36" stroke="none" />
-    <circle cx="4" cy="-4" r="3" fill="white" stroke="none" />
+const ink='#3E4B56';
+function Hat({cowboy=false}:{cowboy?:boolean}) {
+  return cowboy ? <g>
+    <path d="M53 115 69 61 Q81 46 99 62 Q116 48 132 60 L150 115" fill="#B9824B"/>
+    <path d="M62 96 Q104 111 144 96L150 114Q104 129 55 113Z" fill="#695447"/>
+    <path d="M26 111 Q47 125 72 119 Q107 112 142 119 Q167 125 183 109 Q180 144 105 149 Q34 146 26 111Z" fill="#D6A569"/>
+  </g> : <g>
+    <path d="M45 105 47 77 Q100 30 157 76 L160 105Z" fill="#427CA5"/>
+    <path d="M45 103 Q101 119 160 103L157 121Q103 137 48 120Z" fill="#293F5D"/>
+    <path d="M49 120Q107 148 158 119Q145 155 103 159Q67 154 49 120Z" fill="#52667B"/>
+    <path d="M72 74 Q105 57 132 74" fill="none" stroke="#A8C9DF" strokeWidth="5"/>
   </g>;
 }
-function Smile({ y = 143, width = 19 }: { y?: number; width?: number }) {
-  return <path d={`M${140 - width} ${y} Q140 ${y + 14} ${140 + width} ${y}`} fill="none" stroke={ink} strokeWidth="3" />;
-}
-function Badge({ color = '#F8CF59', symbol = 'star' }: { color?: string; symbol?: 'star' | 'paw' | 'water' | 'wing' | 'tool' | 'leaf' }) {
-  return <g transform="translate(140 187)">
-    <path d="M-16-15 Q0-21 16-15 L14 5 Q8 14 0 19 Q-8 14-14 5Z" fill={color} stroke="white" strokeWidth="3" />
-    {symbol === 'star' && <path d="M0-10 3-3 11-3 5 2 7 10 0 6-7 10-5 2-11-3-3-3Z" fill="#FFF9E8" stroke="none" />}
-    {symbol === 'paw' && <g fill="white" stroke="none"><ellipse cy="4" rx="7" ry="5" /><circle cx="-8" cy="-4" r="3" /><circle cx="0" cy="-8" r="3" /><circle cx="8" cy="-4" r="3" /></g>}
-    {symbol === 'water' && <path d="M0-10 Q-15 6 0 10 Q15 6 0-10Z" fill="white" stroke="none" />}
-    {symbol === 'wing' && <path d="M-12-6 0-1 12-6 8 3 0 9-8 3Z" fill="white" stroke="none" />}
-    {symbol === 'tool' && <path d="M-7 9 6-8 M2-10 10-2" stroke="white" strokeWidth="5" />}
-    {symbol === 'leaf' && <path d="M-8 9 Q-14-9 10-10 Q14 10-8 9 M-8 9 5-5" fill="white" stroke="#DCEEE1" strokeWidth="2" />}
+function Helmet({fire=false}:{fire?:boolean}) {
+  return <g>
+    <path d={fire?'M41 126 51 82Q103 34 155 82L164 126Z':'M43 124V95Q44 52 103 52Q161 52 162 95V124Z'} fill={fire?'#D86F4E':'#EBC458'}/>
+    <path d="M93 55H111V119H93Z" fill={fire?'#EAA78B':'#F8E2A0'}/>
+    <path d="M34 125 Q103 112 174 125L181 141H26Z" fill={fire?'#AE503C':'#C59C3E'}/>
+    <path d="M64 90V112M141 90V112" fill="none" stroke={fire?'#FFD8AA':'#AE8B37'} strokeWidth="5"/>
   </g>;
 }
-
-type PupId = 'chase' | 'skye' | 'marshall' | 'rubble' | 'zuma' | 'rocky';
-function Pup({ variant }: { variant: PupId }) {
-  const coats = { chase: '#B67A42', skye: '#C58C58', marshall: '#FFFDF4', rubble: '#BA8048', zuma: '#875337', rocky: '#929EA7' };
-  const outfits = { chase: '#2464AF', skye: '#DF629C', marshall: '#D94447', rubble: '#F4C640', zuma: '#EF873C', rocky: '#53A66F' };
-  const c = coats[variant], outfit = outfits[variant];
-  const upright = variant === 'chase' || variant === 'rocky';
-  return <g stroke={ink} strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round">
-    <path d="M78 208 85 170 Q103 155 140 157 Q178 155 195 170 L203 208Z" fill={outfit} />
-    <path d="M87 175 103 164 121 211 M193 175 177 164 159 211" fill="none" stroke="#FFFFFF" strokeOpacity=".6" strokeWidth="5" />
-    {upright ? <>
-      <path d={variant === 'chase' ? 'M82 91 Q64 59 69 17 Q91 23 111 64Z' : 'M80 99 Q48 68 58 31 Q89 33 111 71Z'} fill={variant === 'chase' ? '#694733' : '#596670'} />
-      <path d={variant === 'chase' ? 'M198 91 Q218 54 210 17 Q186 25 170 65Z' : 'M178 65 Q220 32 228 63 L213 100 191 91Z'} fill={variant === 'chase' ? '#694733' : '#596670'} />
-      <path d="M81 34 91 76 103 65 M199 37 186 74 177 66" fill="#DDA78A" stroke="none" />
-    </> : <>
-      <path d={variant === 'skye' ? 'M87 75 Q44 60 42 105 Q40 150 72 164 Q87 161 95 119Z' : variant === 'rubble' ? 'M90 73 59 61 Q55 92 80 110Z' : 'M87 69 Q53 56 52 94 L58 138 Q64 153 80 139 L101 91Z'} fill={variant === 'marshall' ? '#37414A' : variant === 'zuma' ? '#5E3B2E' : '#986039'} />
-      <path d={variant === 'skye' ? 'M193 75 Q235 61 238 105 Q241 150 209 164 Q194 159 185 119Z' : variant === 'rubble' ? 'M190 73 221 61 Q225 92 200 110Z' : 'M193 69 Q228 56 228 94 L222 138 Q216 153 200 139 L179 91Z'} fill={variant === 'marshall' ? '#37414A' : variant === 'zuma' ? '#5E3B2E' : '#986039'} />
-      {variant === 'skye' && <path d="M56 107 Q52 131 68 144 M224 107 Q228 131 212 144" fill="none" stroke="#E2AD7B" strokeWidth="5" />}
-    </>}
-    <path d={variant === 'rubble' ? 'M82 87 Q84 52 140 53 Q194 52 198 87 L207 129 Q206 166 140 170 Q73 166 73 131Z' : variant === 'skye' ? 'M89 72 Q140 40 191 72 L190 119 Q184 161 140 167 Q96 161 90 120Z' : 'M85 74 Q140 38 195 74 L198 121 Q191 160 140 170 Q89 160 82 121Z'} fill={c} />
-    {variant === 'chase' && <path d="M90 74 Q108 58 126 77 L119 113 94 123 84 111Z M190 74 Q172 58 154 77 L161 113 186 123 196 111Z" fill="#6C4A35" stroke="none" />}
-    {variant === 'rocky' && <path d="M90 83 Q108 66 127 86 L120 119 89 126Z" fill="#586670" stroke="none" />}
-    {variant === 'marshall' && <g fill="#37414A" stroke="none"><ellipse cx="96" cy="119" rx="10" ry="14" transform="rotate(-20 96 119)" /><ellipse cx="177" cy="81" rx="9" ry="7" /><ellipse cx="180" cy="143" rx="7" ry="5" /></g>}
-    {variant === 'rubble' && <path d="M128 59 Q140 52 151 60 L157 112 177 129 Q180 157 140 162 Q100 157 103 129 L122 111Z" fill="#FFF3D7" stroke="none" />}
-    <path d={variant === 'skye' ? 'M111 128 Q140 110 169 128 Q177 145 158 156 L140 164 122 156 Q103 146 111 128Z' : 'M102 126 Q117 115 140 124 Q164 115 178 128 Q190 154 140 164 Q91 154 102 126Z'} fill={variant === 'zuma' ? '#B68156' : '#F8E6C8'} stroke="none" />
-    <Eye x={115} y={105} iris={variant === 'skye' ? '#9C5277' : '#70462B'} /><Eye x={165} y={105} iris={variant === 'skye' ? '#9C5277' : '#70462B'} />
-    <path d="M130 129 Q140 123 150 129 Q151 138 140 141 Q129 138 130 129Z" fill="#29333E" />
-    <path d="M140 141V146 M122 145 Q140 158 158 145" fill="none" />
-    <path d="M102 86 119 83 M161 83 177 86" fill="none" strokeWidth="4" />
-    {variant === 'chase' && <><path d="M88 69 91 48 Q139 19 189 48 L192 69Z" fill={outfit} /><path d="M89 69 Q140 83 193 69 L179 81 Q140 90 100 80Z" fill="#233E64" /><path d="M127 44 140 39 153 44 150 59 140 65 130 59Z" fill="#F9D364" /></>}
-    {variant === 'marshall' && <><path d="M89 64 Q88 24 140 22 Q191 24 191 64Z" fill={outfit} /><path d="M79 65 Q140 53 201 65 L206 78 75 78Z" fill="#B83139" /><path d="M130 25V56 M150 25V56" stroke="#EE8580" /><path d="M126 44 140 38 154 44 153 65 140 71 127 65Z" fill="#F5CA60" /></>}
-    {variant === 'rubble' && <><path d="M88 68 Q86 28 140 28 Q195 28 192 68Z" fill={outfit} /><rect x="132" y="26" width="16" height="39" rx="5" fill="#FFE288" /><path d="M80 70H200" stroke="#E1A72E" strokeWidth="12" /><path d="M104 46V61 M176 46V61" stroke="#D39F2C" /></>}
-    {variant === 'skye' && <><path d="M95 66 Q96 34 140 37 Q184 34 185 66" fill={outfit} /><path d="M100 64H180" stroke="#A54277" strokeWidth="9" /><rect x="99" y="48" width="35" height="25" rx="10" fill="#D4EFF5" stroke="#A64E7E" strokeWidth="5" /><rect x="146" y="48" width="35" height="25" rx="10" fill="#D4EFF5" stroke="#A64E7E" strokeWidth="5" /><path d="M107 54 119 67 M154 54 166 67" stroke="white" strokeWidth="4" /><path d="M132 78 Q140 62 148 79" fill="#ECC297" stroke="none" /></>}
-    {variant === 'zuma' && <><path d="M86 73 Q87 28 140 28 Q194 28 194 73 L178 70 Q140 55 103 71Z" fill={outfit} /><path d="M123 31 119 59 M156 31 161 59" stroke="#FFD8A5" strokeWidth="6" /><path d="M130 43 140 37 150 43 148 57 132 57Z" fill="#F8D37D" /></>}
-    {variant === 'rocky' && <><path d="M90 65 Q89 29 137 29 Q182 31 186 62Z" fill={outfit} /><path d="M101 63 Q161 52 202 66 L215 76 Q177 83 119 76Z" fill="#307852" /><path d="M128 40 143 35 157 41 150 54 134 54Z" fill="#F0F5D9" /></>}
-    <Badge color={outfit} symbol={variant === 'chase' ? 'star' : variant === 'skye' ? 'wing' : variant === 'rubble' ? 'tool' : variant === 'zuma' ? 'water' : variant === 'rocky' ? 'leaf' : 'paw'} />
+function CowboyClue({rope=false}:{rope?:boolean}) {
+  return <><g transform="translate(-8 -12) scale(.9)"><Hat cowboy/></g>
+    {rope ? <g fill="none" stroke="#A9814B" strokeWidth="7"><ellipse cx="176" cy="124" rx="30" ry="40"/><path d="M173 162Q202 160 211 176Q214 185 190 181L160 174"/></g> : <g transform="translate(179 139)"><path d="M0-37 10-14 35-18 23 4 35 23 9 21 0 42-10 20-36 23-23 2-36-18-11-14Z" fill="#EBC866"/><circle r="12" fill="#FAE6A4"/></g>}
+  </>;
+}
+function FireClue() {
+  return <><g transform="translate(-9 -15) scale(.86)"><Helmet fire/></g><path d="M179 103Q219 113 205 150Q195 177 166 162Q142 148 163 132Q183 120 190 141" fill="none" stroke="#567B89" strokeWidth="12"/><path d="M188 140 176 104" stroke="#567B89" strokeWidth="10"/><path d="M170 99 183 96 190 114 175 119Z" fill="#D1B16D"/></>;
+}
+function FlightClue() {
+  return <>
+    <g fill="#E5EEF0"><path d="M40 73H133V91H40Z" fill="#9B7964"/><rect x="39" y="61" width="40" height="40" rx="14"/><rect x="94" y="61" width="40" height="40" rx="14"/><path d="M48 72 67 89M103 72 122 89" stroke="#85B8C6" strokeWidth="5"/></g>
+    <path d="M126 127Q139 107 164 113Q185 116 194 141L194 153H119Z" fill="#58A4A2"/><path d="M166 116 174 137H194" fill="#DCEFF0"/><path d="M123 132 86 116 87 140 120 147" fill="#58A4A2"/><path d="M158 113V99M122 98H199M130 154V166M183 154V166M119 168H199" fill="none" strokeWidth="5"/>
+  </>;
+}
+function BuildingClue() {
+  return <><g transform="translate(-12 -5) scale(.78)"><Helmet/></g><path d="M142 99 169 58 186 67 164 113 191 145" fill="none" stroke="#788D9A" strokeWidth="15"/><path d="M180 133 210 121 211 163 170 165 156 151Z" fill="#C9A66D"/><path d="M174 165V174M190 165V174M206 163V172" strokeWidth="5"/></>;
+}
+function WaterClue() {
+  return <><path d="M38 58 66 48 81 67 96 48 122 58 132 149 30 149Z" fill="#E39A53"/><path d="M68 65V145M94 65V145M32 104H127M32 127H130" stroke="#695950" strokeWidth="5"/><path d="M43 75 48 94M110 75 106 94" stroke="#FFE6AB" strokeWidth="6"/><circle cx="175" cy="126" r="42" fill="#F4EFDF"/><circle cx="175" cy="126" r="21" fill="#E8F2EF"/><path d="M166 85H184V104H166ZM166 149H184V167H166ZM134 117H154V135H134ZM196 117H216V135H196Z" fill="#C97360" stroke="none"/></>;
+}
+function RepairClue() {
+  return <><path d="M42 79H119L113 168H48Z" fill="#6C9C8B"/><path d="M35 69H126V82H35ZM65 56H96V69H65Z" fill="#A3C5AC"/><path d="M68 108 82 96 95 108M96 119 102 137 83 142M71 139 57 127 65 113" fill="none" stroke="#EFF1DB" strokeWidth="5"/><path d="M156 57Q146 71 156 86L184 141Q189 152 200 146Q209 139 201 129L172 78Q177 60 164 52L165 69 157 74Z" fill="#A7B5BC"/><path d="M147 161 190 74" stroke="#9C7B59" strokeWidth="9"/><path d="M188 75 196 57" stroke="#788C9D" strokeWidth="5"/></>;
+}
+function SpaceClue() {
+  return <><path d="M41 136V100Q42 51 91 48Q141 49 143 100V136Z" fill="#E9E4D9"/><path d="M54 112V99Q55 63 92 63Q127 63 130 99V112Q93 132 54 112Z" fill="#75A8BC"/><path d="M65 96Q66 76 87 75" fill="none" stroke="#D8EEF0" strokeWidth="5"/><path d="M35 133H149V151H35Z" fill="#96A8AF"/><path d="M174 54 180 69 197 70 184 81 188 98 174 89 160 98 164 81 151 70 168 69Z" fill="#E8C56F"/><circle cx="188" cy="143" r="21" fill="#CDA284"/><ellipse cx="188" cy="143" rx="34" ry="9" transform="rotate(-25 188 143)" fill="none" stroke="#B28F74"/></>;
+}
+function ShepherdClue() {
+  return <><path d="M182 173V62Q184 38 202 46Q220 56 205 72" fill="none" stroke="#9A7C5B" strokeWidth="9"/><path d="M58 143V170M111 143V170" strokeWidth="8"/><path d="M53 94Q38 78 57 70Q60 53 78 63Q91 46 106 64Q129 54 135 78Q155 89 137 109Q146 132 125 137Q113 158 95 144Q73 153 64 137Q43 143 42 122Q25 103 53 94Z" fill="#F8F2DE"/><path d="M120 95Q153 87 160 113Q158 139 139 143Q123 132 120 95Z" fill="#929593"/><path d="M127 98 113 88M151 98 166 89" fill="none" strokeWidth="7"/><circle cx="144" cy="116" r="3" fill={ink}/></>;
+}
+function PiggyClue() {
+  return <><path d="M65 139 60 168H81L88 143M141 143 147 168H167L161 137" fill="#BB877E"/><ellipse cx="113" cy="114" rx="64" ry="42" fill="#D8A496"/><path d="M65 88 63 62 86 78" fill="#D8A496"/><path d="M49 106H35V129H53" fill="#BE8A81"/><circle cx="71" cy="104" r="4" fill={ink}/><path d="M100 80H128" strokeWidth="5"/><path d="M177 106Q205 94 200 115Q191 131 183 117" fill="none" stroke="#BB877E" strokeWidth="6"/><circle cx="114" cy="43" r="16" fill="#E5C365"/><path d="M114 34V52" stroke="#AE8C3F" strokeWidth="3"/></>;
+}
+function DinosaurClue() {
+  return <><path d="M68 143Q49 160 25 153Q33 180 79 168L115 172Q140 163 145 132L169 104Q194 106 201 88L194 62 156 55Q131 55 124 85L111 115Z" fill="#6F9C94"/><path d="M85 159 79 178H106L112 160M124 145 126 178H153L143 151" fill="#6F9C94"/><path d="M147 111 164 122 172 116" fill="none" strokeWidth="8"/><circle cx="158" cy="72" r="4" fill={ink}/><path d="M174 92H196" fill="none"/><path d="M134 91 119 79 117 97 106 95 106 112" fill="#A5BA97"/><circle cx="101" cy="143" r="9" fill="#A5BA97" stroke="none"/></>;
+}
+function LionClue({kind}:{kind:'cub'|'adult'|'lioness'}) {
+  const adult=kind==='adult';
+  return <g>
+    <path d="M69 113Q47 89 34 106Q25 126 19 100" fill="none" stroke="#BA945C" strokeWidth="6"/><path d="M19 100 16 91 25 92 25 103Z" fill="#8E7051"/>
+    <path d="M71 112Q101 94 137 110L160 131 154 152H69Z" fill="#CDA86B"/>
+    <path d="M75 142 71 176H87L95 143M127 143 132 176H149L147 138" fill="#CDA86B"/>
+    {adult&&<path d="M140 67Q153 42 179 47Q210 50 214 82Q225 107 207 127Q190 148 165 131Q139 132 137 107Q126 86 140 67Z" fill="#92734F"/>}
+    <circle cx="153" cy={adult?72:80} r={kind==='cub'?14:11} fill="#CDA86B"/><circle cx="193" cy={adult?69:77} r={kind==='cub'?14:11} fill="#CDA86B"/>
+    <path d={kind==='cub'?'M143 92Q146 68 176 71Q203 72 205 100L200 121Q176 139 152 120Z':'M148 82Q177 63 200 84L207 106Q204 129 181 131L153 113Z'} fill="#CDA86B"/>
+    <ellipse cx="189" cy="111" rx="20" ry="13" fill="#F0DBAD" stroke="none"/><path d="M194 104 204 107 197 113Z" fill={ink}/><circle cx="174" cy="94" r="3" fill={ink}/><path d="M197 115 187 120" fill="none"/>
   </g>;
 }
-
-function Lion({ variant }: { variant: 'simba' | 'nala' | 'mufasa' | 'scar' }) {
-  const adult = variant === 'mufasa' || variant === 'scar', scar = variant === 'scar';
-  const fur = { simba: '#EAB355', nala: '#E9CAA0', mufasa: '#CF8E40', scar: '#B47B43' }[variant];
-  const mane = scar ? '#383139' : '#88442F';
-  return <g stroke={ink} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-    {adult && <path d={scar ? 'M140 17 170 29 184 21 193 47 218 65 209 89 225 111 211 143 218 170 183 184 172 213 141 199 110 213 95 187 68 177 72 147 56 119 71 91 66 68 93 48 102 23Z' : 'M140 17 Q195 13 208 59 L226 91 216 121 225 152 201 171 184 206 145 196 111 209 88 181 61 159 66 125 55 97 71 63 Q83 15 140 17Z'} fill={mane} />}
-    {!adult && <path d="M88 208 99 173 Q140 155 181 173 L193 208" fill={fur} />}
-    <circle cx={adult ? 94 : 85} cy="70" r={adult ? 22 : 26} fill={fur} /><circle cx={adult ? 186 : 195} cy="70" r={adult ? 22 : 26} fill={fur} />
-    <circle cx={adult ? 94 : 85} cy="70" r="13" fill="#B9846F" stroke="none" /><circle cx={adult ? 186 : 195} cy="70" r="13" fill="#B9846F" stroke="none" />
-    <path d={scar ? 'M101 65 Q140 42 177 67 L181 121 162 162 144 180 124 163 100 124Z' : adult ? 'M91 69 Q140 37 189 69 L190 118 Q182 164 140 178 Q98 164 90 118Z' : 'M84 84 Q89 47 140 47 Q191 47 196 84 L190 126 Q177 164 140 173 Q103 164 90 126Z'} fill={fur} />
-    {variant === 'simba' && <path d="M119 52 121 38 137 44 149 33 153 46 166 43 161 58" fill="#BA7337" stroke="none" />}
-    {adult && <path d={scar ? 'M101 64 127 40 151 51 177 67 166 43 139 31 113 40Z' : 'M91 69 Q106 29 140 38 Q174 27 189 69 L173 59 166 47 143 56 119 46 108 62Z'} fill={mane} stroke="none" />}
-    <path d={scar ? 'M110 130 Q126 119 142 130 Q158 116 174 132 L165 150 143 162 119 151Z' : 'M103 132 Q115 114 140 128 Q165 114 177 132 Q183 157 140 164 Q97 157 103 132Z'} fill="#F9E5C1" stroke="none" />
-    <Eye x={114} y={scar ? 102 : 104} iris={variant === 'nala' ? '#3D9290' : scar ? '#96AE46' : '#A86E27'} narrow={scar} /><Eye x={166} y={scar ? 100 : 104} iris={variant === 'nala' ? '#3D9290' : scar ? '#96AE46' : '#A86E27'} narrow={scar} />
-    <path d={scar ? 'M101 88 126 94 M153 91 178 82' : 'M102 84 Q112 79 122 83 M157 83 Q167 79 177 84'} fill="none" strokeWidth={adult ? 5 : 3} />
-    <path d="M128 127 Q140 121 152 127 L141 140Z" fill={scar ? '#4A3032' : '#9E5A50'} /><path d="M141 140V147 M124 147 Q140 157 157 146" fill="none" />
-    <path d="M107 136 84 132 M108 144 83 146 M173 136 196 132 M172 144 197 146" stroke="#7B6450" strokeWidth="1.6" />
-    {scar && <><path d="M167 83 160 115" stroke="#853D38" strokeWidth="4" /><path d="M136 164 144 186 153 164" fill={mane} /></>}
-    {variant === 'nala' && <path d="M102 100 96 96 M178 100 184 96" strokeWidth="3" />}
-  </g>;
+function MeerkatClue() {
+  return <><path d="M119 157Q157 173 189 164Q172 183 123 174" fill="#C0A17A"/><path d="M102 81Q85 110 90 164L82 179H135L129 163Q142 109 124 81Z" fill="#C0A17A"/><ellipse cx="111" cy="130" rx="16" ry="33" fill="#E8D7B4" stroke="none"/><circle cx="92" cy="64" r="9" fill="#C0A17A"/><circle cx="132" cy="63" r="9" fill="#C0A17A"/><path d="M88 73Q86 51 111 50Q136 50 137 73L123 94H103Z" fill="#C0A17A"/><ellipse cx="100" cy="71" rx="7" ry="9" fill="#6C6254" stroke="none"/><ellipse cx="124" cy="71" rx="7" ry="9" fill="#6C6254" stroke="none"/><circle cx="101" cy="70" r="2" fill="#F9F2DF" stroke="none"/><circle cx="124" cy="70" r="2" fill="#F9F2DF" stroke="none"/><path d="M107 83 113 88 118 82" fill={ink}/><path d="M92 111 102 137M133 111 123 137" fill="none" strokeWidth="5"/></>;
 }
-function Meerkat() {
-  return <g stroke={ink} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M115 146 Q92 170 99 209 H176 Q184 175 161 146Z" fill="#C78D50" /><path d="M120 154 Q108 184 118 209H160 Q172 181 155 154" fill="#F1D5A6" stroke="none" />
-    <circle cx="99" cy="67" r="17" fill="#C78D50" /><circle cx="181" cy="67" r="17" fill="#C78D50" /><circle cx="99" cy="67" r="9" fill="#8B5940" stroke="none" /><circle cx="181" cy="67" r="9" fill="#8B5940" stroke="none" />
-    <path d="M98 86 Q98 49 140 49 Q182 49 182 86 L170 125 Q156 154 140 161 Q124 154 110 125Z" fill="#C78D50" />
-    <path d="M129 52 129 39 140 44 151 36 152 53" fill="#9D5833" stroke="none" />
-    <ellipse cx="116" cy="96" rx="20" ry="26" fill="#EFE0BB" stroke="none" /><ellipse cx="164" cy="96" rx="20" ry="26" fill="#EFE0BB" stroke="none" />
-    <Eye x={117} y={96} /><Eye x={163} y={96} /><path d="M105 73 124 75 M156 75 175 71" fill="none" strokeWidth="4" />
-    <path d="M120 120 Q140 107 160 120 L145 133 135 133Z" fill="#8B4D33" /><path d="M121 138 Q141 152 162 133 Q152 158 136 151Z" fill="#673D36" /><path d="M127 141 151 140" stroke="white" strokeWidth="5" />
-    <path d="M103 171 Q86 195 125 190 M177 171 Q192 186 157 188" fill="none" stroke="#9A623C" strokeWidth="10" />
-  </g>;
+function WarthogClue() {
+  return <><path d="M64 131Q37 113 31 87" fill="none" stroke="#8F7B69" strokeWidth="5"/><path d="M30 86 26 77 35 79" fill="#6A5B4E"/><path d="M65 143 61 173H76L84 144M132 140 139 173H154L150 136" fill="#A58A71"/><ellipse cx="109" cy="119" rx="57" ry="37" fill="#A58A71"/><path d="M153 96 147 67 171 83 189 66 190 96" fill="#A58A71"/><path d="M146 95Q176 83 191 105L210 122 204 141 174 142 146 124Z" fill="#A58A71"/><ellipse cx="202" cy="130" rx="13" ry="12" fill="#BDA08C"/><circle cx="206" cy="129" r="3" fill={ink}/><circle cx="177" cy="106" r="3" fill={ink}/><path d="M181 135Q161 129 168 111Q165 139 193 143Z" fill="#F1E8CC"/><path d="M82 87 89 76 99 85 109 75 119 84 130 80" fill="#746252"/></>;
 }
-function Warthog() {
-  return <g stroke={ink} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M71 208 Q64 162 99 148H182 Q215 170 211 208" fill="#9D5C42" />
-    <path d="M82 93 Q41 92 38 52 Q73 49 99 73 M184 85 Q203 49 239 53 Q239 90 199 99" fill="#9D5C42" /><path d="M54 61 81 78 M222 62 202 79" stroke="#CF9877" strokeWidth="10" />
-    <path d="M84 73 Q140 43 194 76 L208 126 Q214 179 142 190 Q67 178 70 131Z" fill="#B7714F" />
-    <path d="M112 62 116 29 129 40 142 22 153 40 168 31 169 64" fill="#4C3231" />
-    <Eye x={112} y={102} /><Eye x={172} y={102} /><path d="M98 82 120 78 M162 78 184 82" strokeWidth="5" />
-    <path d="M87 151 Q38 137 64 105 Q61 136 96 127 M193 151 Q242 137 216 105 Q219 136 184 127" fill="#FFF1CC" />
-    <ellipse cx="140" cy="145" rx="52" ry="30" fill="#D08B69" /><ellipse cx="120" cy="143" rx="12" ry="9" fill="#603E36" stroke="none" /><ellipse cx="161" cy="143" rx="12" ry="9" fill="#603E36" stroke="none" />
-    <path d="M114 178 Q143 196 170 177" fill="#663D32" /><path d="M135 181H155" stroke="#FFEDD4" strokeWidth="6" />
-  </g>;
-}
-
-type HumanId = 'woody' | 'jessie' | 'bopeep';
-function HumanToy({ variant }: { variant: HumanId }) {
-  const woody = variant === 'woody', peep = variant === 'bopeep';
-  return <g stroke={ink} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-    {!woody && !peep && <path d="M175 92 Q205 119 187 157 L203 172 190 183 180 168 Q164 139 170 108" fill="#B9492B" stroke="#843C2C" strokeWidth="8" />}
-    {peep && <><path d="M200 211 211 68 Q211 42 230 48 Q249 57 230 78" fill="none" stroke="#568FA4" strokeWidth="8" /><path d="M89 149 Q54 170 67 211H115Z" fill="#BC9ACF" /></>}
-    <path d="M69 211 78 168 Q99 151 126 154H155 Q184 151 204 169 L214 211Z" fill={peep ? '#77B8DA' : woody ? '#EDBD4D' : '#FCF6E7'} />
-    {woody && <><path d="M90 168H191 M80 184H202 M76 201H207 M105 161V210 M124 159V210 M146 159V210 M166 159V210 M187 166V210" stroke="#BD8135" strokeWidth="1.4" /><path d="M94 161 113 161 105 211H77Z M168 161 187 163 203 211H177Z" fill="#FFF8E7" /><path d="M92 174 103 179 94 190 83 184 M88 202 99 199 104 211H82 M181 170 192 181 179 190 176 178 M187 199 198 196 203 209 191 211" fill="#40383A" stroke="none" /><path d="M120 151 140 169 162 151 155 176 140 171 128 184Z" fill="#C94F42" /></>}
-    {!woody && !peep && <><path d="M81 169 119 158 128 184 100 178 87 187Z M199 169 161 158 152 184 180 178 193 187Z" fill="#EDC74F" /><path d="M119 185 119 211 M161 185V211" stroke="#CE9E34" /><circle cx="140" cy="190" r="3" fill="#B48838" /></>}
-    {peep && <><path d="M103 160 140 184 177 160 167 196H113Z" fill="#D4EBF3" /><path d="M119 194H164V211H115Z" fill="#EB9CBC" /><path d="M104 169 100 211 M179 169 184 211" stroke="#4B8BAC" /></>}
-    <path d="M128 132V155 Q140 168 153 155V132" fill="#EEC3A0" />
-    <ellipse cx="88" cy="105" rx="10" ry="15" fill="#F4D1AD" /><ellipse cx="192" cy="105" rx="10" ry="15" fill="#F4D1AD" />
-    <path d={woody ? 'M93 72 Q140 42 187 72 L184 117 Q172 151 140 156 Q109 151 96 118Z' : 'M94 75 Q140 43 186 75 L185 113 Q175 149 140 153 Q105 149 95 113Z'} fill="#F5D4B5" />
-    <path d={peep ? 'M91 98 Q72 49 109 45 Q140 24 176 48 Q202 68 188 102 L179 78 Q147 89 132 60 Q118 85 95 80Z' : woody ? 'M94 96 Q82 57 112 52 L173 54 Q197 67 185 98 L177 72 Q129 83 102 69Z' : 'M93 100 Q83 62 109 52 L174 53 Q197 70 186 100 L176 70 Q149 88 116 68 L102 85Z'} fill={peep ? '#EDCB70' : woody ? '#764932' : '#B94D30'} />
-    {peep && <><path d="M89 61 Q95 37 118 44 M104 56 Q125 34 143 48" fill="none" stroke="#FFE6A2" strokeWidth="6" /><path d="M94 55 80 40 79 69 97 64 111 76 114 47Z" fill="#EAA1BC" /><circle cx="98" cy="60" r="6" fill="#CB6D96" /></>}
-    <Eye x={117} y={104} iris={woody ? '#936B39' : peep ? '#528BAB' : '#4B967A'} /><Eye x={163} y={104} iris={woody ? '#936B39' : peep ? '#528BAB' : '#4B967A'} />
-    <path d="M108 83 124 84 M156 84 173 83" stroke={peep ? '#B39045' : '#824730'} strokeWidth="3" />
-    <path d="M141 108 137 121 145 122" fill="none" stroke="#C79477" strokeWidth="2" />
-    <Smile y={134} width={woody ? 20 : 16} />
-    {!woody && <><ellipse cx="107" cy="125" rx="9" ry="4" fill="#EBA197" stroke="none" /><ellipse cx="175" cy="125" rx="9" ry="4" fill="#EBA197" stroke="none" /></>}
-    {!peep && <><path d={woody ? 'M79 63 91 26 Q112 18 140 31 Q168 18 189 26 L201 63Z' : 'M83 58 Q94 21 140 24 Q185 21 197 58Z'} fill={woody ? '#99613C' : '#C64F3B'} /><path d="M82 55 Q140 68 199 55L202 66 Q140 79 78 66Z" fill={woody ? '#684534' : '#9B382D'} /><path d="M43 61 Q76 62 94 68 Q140 78 186 68 Q207 61 237 61 Q225 89 140 86 Q57 89 43 61Z" fill={woody ? '#B77D4A' : '#DB6550'} /><path d="M60 68 Q140 94 219 68" fill="none" stroke={woody ? '#E4B273' : '#F4D49A'} strokeWidth="2" strokeDasharray="3 5" /></>}
-    {woody && <path d="M181 180 184 188 193 188 186 194 189 202 181 197 174 202 176 194 169 188 178 188Z" fill="#F9D466" stroke="#A67E32" strokeWidth="1.5" />}
-  </g>;
-}
-function SpaceToy() {
-  return <g stroke={ink} strokeWidth="2.8" strokeLinejoin="round" strokeLinecap="round">
-    <path d="M92 156 27 132 27 176 93 190 M188 156 253 132 253 176 187 190" fill="#F4F5EC" /><path d="M27 136 40 141 40 173 27 176 M253 136 240 141 240 173 253 176" fill="#CE5355" /><path d="M49 145 68 152 M212 152 231 145" stroke="#8D80B6" strokeWidth="7" />
-    <path d="M72 211 76 166 Q94 146 140 146 Q188 146 204 166 L209 211Z" fill="#F3F5ED" /><path d="M89 158 105 192 175 192 191 158 170 149 110 149Z" fill="#8BC14F" /><path d="M82 170 98 210 M198 170 183 210" stroke="#8F7DB3" strokeWidth="11" />
-    <path d="M91 128 Q76 100 82 63 Q83 21 140 20 Q197 21 198 63 Q203 100 189 128" fill="#E4F6F5" fillOpacity=".6" stroke="#91BBC9" strokeWidth="4" />
-    <path d="M94 73 Q93 36 140 36 Q187 36 186 73L182 133 160 157H120L98 133Z" fill="#7E63A5" />
-    <path d="M105 73 Q140 56 175 73L175 118 Q170 145 140 147 Q110 145 105 118Z" fill="#F1CFAF" />
-    <path d="M101 72 Q140 46 179 72 L174 84 Q140 68 106 84Z" fill="#7E63A5" />
-    <Eye x={121} y={101} iris="#5C85A2" narrow /><Eye x={161} y={101} iris="#5C85A2" narrow /><path d="M108 88 130 85 M151 85 173 88" strokeWidth="4" />
-    <path d="M139 103 134 118H144" fill="none" stroke="#C09274" /><Smile y={128} width={17} />
-    <path d="M138 139 Q144 133 146 140 Q144 146 139 142" fill="none" stroke="#9D7767" strokeWidth="2" />
-    <path d="M90 124 Q140 160 190 124L185 144 Q140 170 95 144Z" fill="#D9E6E3" />
-    <path d="M97 46 Q89 62 91 80" stroke="white" strokeWidth="5" fill="none" />
-    <rect x="110" y="174" width="28" height="13" rx="3" fill="#376F8A" /><circle cx="155" cy="178" r="5" fill="#D95652" /><path d="M170 173V184 M178 173V184" stroke="#D5B34C" strokeWidth="4" /><path d="M118 204H162" stroke="#72628D" strokeWidth="7" />
-  </g>;
-}
-function Rex() {
-  return <g stroke="#365E46" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round">
-    <path d="M170 167 Q209 192 240 180 Q234 213 182 205" fill="#69A65C" />
-    <path d="M87 211 Q78 158 103 129L168 122 Q204 151 195 211Z" fill="#7AB568" /><path d="M115 156 Q146 145 171 160 L177 211H105Z" fill="#C0D28B" stroke="none" />
-    <path d="M85 94 Q66 43 102 32 Q137 20 157 50 L179 68 Q213 73 211 105 Q204 137 152 142 L111 132Z" fill="#7AB568" />
-    <ellipse cx="111" cy="62" rx="17" ry="21" fill="#F5F2CC" /><ellipse cx="145" cy="62" rx="17" ry="21" fill="#F5F2CC" /><ellipse cx="116" cy="64" rx="6" ry="10" fill="#233F32" stroke="none" /><ellipse cx="150" cy="64" rx="6" ry="10" fill="#233F32" stroke="none" /><circle cx="118" cy="60" r="2.5" fill="white" stroke="none" /><circle cx="152" cy="60" r="2.5" fill="white" stroke="none" />
-    <path d="M91 39 110 34 M135 35 151 41" fill="none" /><path d="M91 104 Q144 132 204 102 Q180 143 133 132Z" fill="#42714C" />
-    <path d="M102 110 111 123 121 116 131 129 141 121 152 132 163 123 173 128 184 116 192 118" fill="#FFF8DA" stroke="none" />
-    <ellipse cx="183" cy="85" rx="4" ry="3" fill="#365E46" /><ellipse cx="198" cy="88" rx="3" ry="2" fill="#365E46" />
-    <path d="M99 161 76 177 68 167 M178 161 196 176 205 167" fill="none" stroke="#365E46" strokeWidth="12" /><path d="M99 161 76 177 68 167 M178 161 196 176 205 167" fill="none" stroke="#7AB568" strokeWidth="7" />
-    <path d="M73 177 67 181 M199 176 207 180" stroke="#F0E5BD" strokeWidth="3" /><path d="M98 208H117 M166 208H186" stroke="#47774D" strokeWidth="9" /><g fill="#5E9953" stroke="none"><circle cx="92" cy="90" r="4" /><circle cx="104" cy="96" r="3" /><circle cx="186" cy="191" r="4" /><circle cx="94" cy="193" r="3" /></g>
-  </g>;
-}
-function Piggy() {
-  return <g stroke="#955D6B" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M221 145 Q248 131 244 154 Q236 174 227 158 Q222 146 238 146" fill="none" strokeWidth="6" />
-    <path d="M82 185 80 211H105L111 188 M176 187 180 211H204L204 182" fill="#CE8C9C" />
-    <ellipse cx="145" cy="134" rx="82" ry="64" fill="#E9ACB9" />
-    <path d="M95 80 79 43 Q106 42 122 70 M166 69 Q185 41 211 49L196 88" fill="#E9ACB9" /><path d="M91 53 101 75 113 69 M178 72 197 58 190 80" fill="#C67F92" stroke="none" />
-    <path d="M130 77 159 77" stroke="#754956" strokeWidth="6" /><path d="M130 74H159" stroke="#F6CDD3" strokeWidth="2" />
-    <Eye x={114} y={112} iris="#4D7396" narrow /><Eye x={171} y={112} iris="#4D7396" narrow /><path d="M101 95 122 93 M161 92 181 96" stroke="#88505F" strokeWidth="3" />
-    <ellipse cx="142" cy="147" rx="39" ry="27" fill="#F3C4CC" /><ellipse cx="128" cy="146" rx="6" ry="10" fill="#9E6175" stroke="none" /><ellipse cx="156" cy="146" rx="6" ry="10" fill="#9E6175" stroke="none" /><path d="M124 181 Q145 190 169 177" fill="none" /><path d="M79 206H103 M181 206H203" stroke="#9F6375" strokeWidth="5" />
-  </g>;
-}
-
-export default function CharacterPortrait({ characterId, className, ...rest }: { characterId: PortraitId; className?: string } & Omit<SVGProps<SVGSVGElement>, 'children'>) {
-  return <svg width="232" height="188" viewBox="0 0 280 227" xmlns="http://www.w3.org/2000/svg" {...rest} className={className} role="presentation" aria-hidden="true">
-    <rect x="1" y="1" width="278" height="225" rx="28" fill="#F7F4E9" />
-    <circle cx="140" cy="107" r="92" fill="#EAEADD" />
-    <ellipse cx="140" cy="212" rx="91" ry="8" fill="#DCD9C9" />
-    {(characterId === 'simba' || characterId === 'nala' || characterId === 'mufasa' || characterId === 'scar') && <Lion variant={characterId} />}
-    {characterId === 'timon' && <Meerkat />}
-    {characterId === 'pumbaa' && <Warthog />}
-    {(characterId === 'woody' || characterId === 'jessie' || characterId === 'bopeep') && <HumanToy variant={characterId} />}
-    {characterId === 'buzz' && <SpaceToy />}
-    {characterId === 'rex' && <Rex />}
-    {characterId === 'hamm' && <Piggy />}
-    {(characterId === 'chase' || characterId === 'skye' || characterId === 'marshall' || characterId === 'rubble' || characterId === 'zuma' || characterId === 'rocky') && <Pup variant={characterId} />}
+export default function CharacterPortrait({characterId,className,...rest}:{characterId:PortraitId;className?:string}&Omit<SVGProps<SVGSVGElement>,'children'>) {
+  return <svg width="232" height="188" viewBox="0 0 232 188" xmlns="http://www.w3.org/2000/svg" {...rest} className={className} role="presentation" aria-hidden="true">
+    <rect x="1" y="1" width="230" height="186" rx="25" fill="#F7F4E9"/>
+    <ellipse cx="116" cy="173" rx="94" ry="7" fill="#DEDCCC"/>
+    <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {characterId==='chase'&&<g transform="translate(12 0)"><Hat/></g>}
+      {characterId==='marshall'&&<FireClue/>}
+      {characterId==='skye'&&<FlightClue/>}
+      {characterId==='rubble'&&<BuildingClue/>}
+      {characterId==='zuma'&&<WaterClue/>}
+      {characterId==='rocky'&&<RepairClue/>}
+      {(characterId==='woody'||characterId==='jessie')&&<CowboyClue rope={characterId==='jessie'}/>}
+      {characterId==='buzz'&&<SpaceClue/>}
+      {characterId==='bopeep'&&<ShepherdClue/>}
+      {characterId==='rex'&&<DinosaurClue/>}
+      {characterId==='hamm'&&<PiggyClue/>}
+      {(characterId==='simba'||characterId==='mufasa'||characterId==='nala'||characterId==='scar')&&<LionClue kind={characterId==='simba'?'cub':characterId==='nala'?'lioness':'adult'}/>}
+      {characterId==='timon'&&<MeerkatClue/>}
+      {characterId==='pumbaa'&&<WarthogClue/>}
+    </g>
   </svg>;
 }

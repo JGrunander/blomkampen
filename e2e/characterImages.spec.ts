@@ -8,7 +8,7 @@ test('image questions show a portrait and accept alphabet guesses, never drag co
  const portrait=page.getByTestId('character-picture-question');
  await expect(portrait).toBeVisible();
  await expect(portrait.locator('svg')).toBeVisible();
- await expect(portrait).toHaveAttribute('aria-label',/Vem är det/);
+ await expect(portrait).toHaveAttribute('aria-label',/Vilken karaktär passar ledtrådarna till/);
  await expect(page.getByRole('button',{name:/Dra & Släpp/})).toHaveCount(0);
  await expect(page.getByRole('button',{name:'S',exact:true})).toBeVisible();
  await page.getByRole('button',{name:'S',exact:true}).click();
@@ -24,3 +24,4 @@ test('each category has an image question that works on a landscape tablet',asyn
  }
  await page.screenshot({path:'test-results/character-image-ipad.png',fullPage:true});
 });
+

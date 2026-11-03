@@ -1,3 +1,7 @@
+# Generiska bildledtrådar – 2026-11-03
+
+18 karaktärsfrågor har ersatt porträtt med egna generiska föremåls- och djurillustrationer. 162 språkposter har frågan ”Vilken karaktär passar ledtrådarna till?” och 324 självskrivna direkta/indirekta ledtrådar. Svar, ID:n, ordnivåer, inmatning och övrigt innehåll bevaras. Mufasa och Scar delar avsiktligt samma neutrala lejonbild; texten skiljer dem åt. Åtta riktade tester, isolerad strikt TypeScript-kontroll, publiceringsvalidering för de 162 posterna och visuell SVG-granskning stort/76 px passerar. Fullständigt appbygge och webbläsarkontroll är inte körda. Ingen Lovable-publicering. Rapport: docs/content-review/character-clues-2026-11-03.md.
+
 # Senaste siluettblock 21 – 2026-11-03
 
 53 nya granskade bilder och 510 nya ordkopplingar. Totalt 338 bilder och 3234 ordkopplingar på nio språk. Tidigare 285 bilder, alla betydelselänkar, svar och ledtrådar bevaras. 13 siluettester och fullständigt innehålls-, ordexport-, Vite- och PWA-bygge passerar. Alla nya bilder har transparens, marginaler och kopplingar på nio språk. Befintliga katalogfiler är oförändrade mot main. Rapport: docs/content-review/silhouettes-expansion-21-2026-11-03.md. Kvar: 0 bildgranskningar och 0 återbruk. Ingen Lovable-publicering.
@@ -569,6 +573,7 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
 
 
 
