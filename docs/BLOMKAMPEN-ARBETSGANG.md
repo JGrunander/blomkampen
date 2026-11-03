@@ -1,3 +1,7 @@
+# Senaste ordblock 02 – 2026-11-03
+
+Sex nya svenska pronomenövningar (någon, ingen, alla, båda, varandra, sig), 54 ledtrådspar på nio språk. Innehållsbygge/publiceringsvalidering och verkliga ledtrådsspråksuppslag passerar; tidigare shardposter och 323 utkast bevarade. Katalogrevision 105, 13 346 published. Se docs/content-review/pronouns-02-2026-11-03.md för avgränsning och kvarvarande kontroller. Ordlistornas export, full Vite och visuell QA inte körda. Ingen Lovable-publicering. Fortsätt språkegna pronomen och bindeord enligt arbetslistan.
+
 # Prioritering och avstämning – 2026-11-03
 
 Senaste användarbeslut: slutför andragranskningen av befintliga ord innan fler nya ord läggs till; fortsätt därefter med den avtalade ordutbyggnaden. Inga nya funktioner aktiveras av detta.
