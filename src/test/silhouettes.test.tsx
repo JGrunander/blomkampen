@@ -12,10 +12,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 249 images to 2380 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 267 images to 2553 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(2380);
-  const expectedPerLanguage: Record<string, number> = {"sv": 274, "en": 271, "sr": 266, "de": 259, "es": 259, "fr": 274, "zh-Hans": 259, "ja": 259, "ko": 259};
+  expect(eligible).toHaveLength(2553);
+  const expectedPerLanguage: Record<string, number> = {"sv": 294, "en": 290, "sr": 285, "de": 278, "es": 278, "fr": 294, "zh-Hans": 278, "ja": 278, "ko": 278};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -111,7 +111,7 @@ it('keeps reviewed body and object meanings separate even with identical native 
 });
 
 it('links the next 18 motifs by meaning and keeps light separate from candle', () => {
-  expect(Object.keys(silhouetteAssets)).toHaveLength(249);
+  expect(Object.keys(silhouetteAssets)).toHaveLength(267);
   for (const id of ["s136","s137","s138","s139","s140","s141","s142","s143","s144","s145","s146","s147","s148","s149","s151","s152","s153","s154"]) {
     expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
   }
@@ -150,12 +150,18 @@ it('keeps Japanese flying and jumping distinct despite the identical answer spel
   expect(words.find(w => w.entryId === jump.entryId)?.silhouetteId).toBe('s265');
 });
 
-it('shares dance artwork while preserving separate dance and dancing meanings in every language', () => {
-  for (const language of Object.keys(silhouetteLabels)) {
-    const dance = publishedCatalog.entries.find(e => e.language === language && e.conceptId === 'legacy.sv.0472')!;
-    const action = publishedCatalog.entries.find(e => e.language === language && e.conceptId === 'shared.action.dance')!;
-    expect(dance.entryId).not.toBe(action.entryId);
-    expect(silhouetteForEntry(dance)).toBe('s226');
-    expect(silhouetteForEntry(action)).toBe('s226');
+it('shares reviewed action and activity artwork without merging separate meanings', () => {
+  const pairs = [
+    ['legacy.sv.0472', 'shared.action.dance', 's226'],
+    ['shared.action.climb', 'legacy.sv.0478', 's283'],
+  ] as const;
+  for (const [firstConcept, secondConcept, asset] of pairs) {
+    for (const language of Object.keys(silhouetteLabels)) {
+      const first = publishedCatalog.entries.find(e => e.language === language && e.conceptId === firstConcept)!;
+      const second = publishedCatalog.entries.find(e => e.language === language && e.conceptId === secondConcept)!;
+      expect(first.entryId).not.toBe(second.entryId);
+      expect(silhouetteForEntry(first)).toBe(asset);
+      expect(silhouetteForEntry(second)).toBe(asset);
+    }
   }
 });

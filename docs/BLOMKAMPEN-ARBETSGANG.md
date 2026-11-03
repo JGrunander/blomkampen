@@ -1,3 +1,7 @@
+# Senaste siluettblock 19 – 2026-11-03
+
+18 nya granskade bilder och 173 nya ordkopplingar. Totalt 267 bilder och 2553 ordkopplingar på nio språk. Tidigare 249 bilder, alla betydelselänkar, svar och ledtrådar bevaras. 13 siluettester och fullständigt innehålls-, ordexport-, Vite- och PWA-bygge passerar. Alla nya bilder har transparens, marginaler och kopplingar på nio språk. Befintliga katalogfiler är oförändrade mot main. Rapport: docs/content-review/silhouettes-expansion-19-2026-11-03.md. Kvar: 71 bildgranskningar och 2 återbruk. Ingen Lovable-publicering.
+
 # Senaste siluettblock 18 – 2026-11-03
 
 18 nya granskade bilder och 171 nya ordkopplingar. Totalt 249 bilder och 2380 ordkopplingar på nio språk. Tidigare 231 bilder, alla betydelselänkar, svar och ledtrådar bevaras. 13/13 siluettester passerar, inklusive samtliga 249 bilders täckning på nio språk, alla prov-/media-/grammatikundantag, hjälpreglerna, japanska flyga/hoppa samt separata dans-/dansa-betydelser. Innehållsbygge, ordlisteexport, Vite och PWA passerar lokalt. Alfa och oklippta bildkanter verifierade för 18 nya bilder. Katalogdelarna är identiska med main och alla tidigare betydelselänkar är bevarade. Ingen ny webbläsarkörning. Befintliga varningar om Browserslist och stora byggpaket kvarstår. Rapport: docs/content-review/silhouettes-expansion-18-2026-11-03.md. Kvar: 89 bildgranskningar och 3 återbruk. Ingen Lovable-publicering.
