@@ -1281,7 +1281,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </div>
             {/* Hint offer next to flower - hidden in toddler mode */}
             {!toddlerMode && (
-              <div className="pointer-events-auto flex-shrink-0 -ml-[3mm]">
+              <div className="word-help-slot pointer-events-auto flex-shrink-0 -ml-[3mm]">
                 <HintOffer
                   show={showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette}
                   type={hintOfferType}
