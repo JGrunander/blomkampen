@@ -381,7 +381,7 @@
     "default": "easy",
     "combinations": 7,
     "implementation": "implemented",
-    "classification": "individual-swedish-english-serbian-editorial-review",
+    "classification": "individual-swedish-english-serbian-german-editorial-review",
     "completeIndividualLanguageReview": false,
     "perLanguage": {
       "sv": {
@@ -403,9 +403,9 @@
         "excluded": 147
       },
       "de": {
-        "easy": 131,
-        "medium": 840,
-        "hard": 374,
+        "easy": 113,
+        "medium": 1012,
+        "hard": 238,
         "excluded": 141
       },
       "es": {
@@ -440,33 +440,23 @@
       }
     },
     "report": "docs/content-review/word-level-review-sv-en-2026-11-03.md",
-    "tests": 7,
+    "tests": 9,
     "catalogAssertions": 9033,
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Fortsätt tyska: 885 återstående poster, inklusive meningsövningar och 18 byggtillagda grundövningar. Verb/adjektiv med word-recall granskade.",
+    "next": "Tyska klar. Nästa spanska, därefter franska, förenklad kinesiska, japanska och koreanska.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
-      "sr"
+      "sr",
+      "de"
     ],
-    "reviewedEntries": 4488,
-    "changedExistingLevels": 1216,
-    "newlyCoveredEntries": 33,
-    "pendingUnmappedEntries": 78,
-    "partiallyReviewedLanguages": {
-      "de": {
-        "reviewed": 478,
-        "remaining": 885,
-        "total": 1363,
-        "unmappedFoundationEntries": 18,
-        "reports": [
-          "docs/content-review/word-level-review-de-01-2026-11-03.json",
-          "docs/content-review/word-level-review-de-02-2026-11-03.json"
-        ]
-      }
-    },
+    "reviewedEntries": 5373,
+    "changedExistingLevels": 1450,
+    "newlyCoveredEntries": 51,
+    "pendingUnmappedEntries": 60,
+    "partiallyReviewedLanguages": {},
     "serbianReview": {
       "reviewed": 1285,
       "remaining": 0,
@@ -479,6 +469,18 @@
         "docs/content-review/word-level-review-sr-05-2026-11-03.json"
       ],
       "auditCoverage": "1285 unique exact-answer decisions; runtime pool 1285 ordinary +147 separately selected"
+    },
+    "germanReview": {
+      "reviewed": 1363,
+      "remaining": 0,
+      "changedExistingLevels": 415,
+      "newlyCovered": 18,
+      "reports": [
+        "docs/content-review/word-level-review-de-01-2026-11-03.json",
+        "docs/content-review/word-level-review-de-02-2026-11-03.json",
+        "docs/content-review/word-level-review-de-03-2026-11-03.json"
+      ],
+      "auditCoverage": "1363 unique matching review decisions; runtime 1363 ordinary +141 separate; no unmapped ordinary German entries"
     }
   }
 }

@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: tysk nivåindelning klar
+
+Alla 1363 vanliga tyska ordposter/övningar är individuellt nivåbedömda: 113 Lätt, 1012 Medel, 238 Svår. Tre granskningsblock täcker exakt varje post utan överlapp. 141 separata poster är undantagna. Totalt 415 befintliga placeringar ändrade och 18 tidigare omappade grundövningar inkluderade. Slutblocket omfattar 885 granskade och 234 ändrade befintliga placeringar. [Slutblockets beslut](content-review/word-level-review-de-03-2026-11-03.json). Detta är AI-redaktionell nivågranskning, inte extern modersmålsgranskning eller fullständig faktagranskning av ledtrådar. Svenska, engelska, serbiska och tyska klara; fem språk återstår, spanska nästa. 9033 katalogkontroller och nio riktade tester passerar; full täckning mot effektiv runtime-lista verifierad. Fullbygge/visuell QA ej körda. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: tyska nivåer, delblock 2
 
 200 tyska ordåterkallningsövningar (100 adjektiv och 100 verb) granskade: 23 Lätt, 165 Medel, 12 Svår. 88 nivåplaceringar ändrade. Korta ord med mer krävande stavning kan vara Medel; ordklass i sig ger inget grammatikgolv. Totalt 478 av 1363 tyska poster granskade; 885 återstår. [Beslut per post](content-review/word-level-review-de-02-2026-11-03.json). Första blocket och övriga språk oförändrade. 9033 katalogkontroller och sju riktade tester passerar. Fullbygge/visuell QA ej körda; ingen Lovable-publicering.
