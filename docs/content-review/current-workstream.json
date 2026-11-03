@@ -381,8 +381,8 @@
     "default": "easy",
     "combinations": 7,
     "implementation": "implemented",
-    "classification": "individual-swedish-english-serbian-german-spanish-french-editorial-review",
-    "completeIndividualLanguageReview": false,
+    "classification": "individual-editorial-review-all-nine-languages",
+    "completeIndividualLanguageReview": true,
     "perLanguage": {
       "sv": {
         "easy": 211,
@@ -421,43 +421,46 @@
         "excluded": 141
       },
       "zh-Hans": {
-        "easy": 389,
-        "medium": 371,
-        "hard": 471,
+        "easy": 145,
+        "medium": 876,
+        "hard": 220,
         "excluded": 141
       },
       "ja": {
-        "easy": 362,
-        "medium": 441,
-        "hard": 436,
+        "easy": 236,
+        "medium": 802,
+        "hard": 218,
         "excluded": 141
       },
       "ko": {
-        "easy": 308,
-        "medium": 549,
-        "hard": 385,
+        "easy": 145,
+        "medium": 907,
+        "hard": 200,
         "excluded": 141
       }
     },
-    "report": "docs/content-review/word-level-review-sv-en-2026-11-03.md",
-    "tests": 13,
+    "report": "docs/content-review/word-level-review-complete-2026-11-03.md",
+    "tests": 17,
     "catalogAssertions": 9033,
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Franska klar. Återstår förenklad kinesiska, japanska och koreanska, med språkegna kriterier för skrivsystemen.",
+    "next": "Nivåindelningen är klar för alla nio språk. Extern modersmålsgranskning och fullbygge/visuell QA ingår inte i denna genomgång.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
       "sr",
       "de",
       "es",
-      "fr"
+      "fr",
+      "zh-Hans",
+      "ja",
+      "ko"
     ],
-    "reviewedEntries": 8153,
-    "changedExistingLevels": 2268,
-    "newlyCoveredEntries": 74,
-    "pendingUnmappedEntries": 37,
+    "reviewedEntries": 11902,
+    "changedExistingLevels": 4029,
+    "newlyCoveredEntries": 111,
+    "pendingUnmappedEntries": 0,
     "partiallyReviewedLanguages": {},
     "serbianReview": {
       "reviewed": 1285,
@@ -499,6 +502,30 @@
       "newlyCovered": 13,
       "report": "docs/content-review/word-level-review-fr-2026-11-03.json",
       "auditCoverage": "1425 unique matching review decisions; full runtime pool verified; 141 separate entries excluded"
+    },
+    "chineseReview": {
+      "reviewed": 1241,
+      "remaining": 0,
+      "changedExistingLevels": 611,
+      "newlyCovered": 10,
+      "report": "docs/content-review/word-level-review-zh-Hans-2026-11-03.json",
+      "auditCoverage": "1241 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
+    },
+    "japaneseReview": {
+      "reviewed": 1256,
+      "remaining": 0,
+      "changedExistingLevels": 602,
+      "newlyCovered": 17,
+      "report": "docs/content-review/word-level-review-ja-2026-11-03.json",
+      "auditCoverage": "1256 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
+    },
+    "koreanReview": {
+      "reviewed": 1252,
+      "remaining": 0,
+      "changedExistingLevels": 548,
+      "newlyCovered": 10,
+      "report": "docs/content-review/word-level-review-ko-2026-11-03.json",
+      "auditCoverage": "1252 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
     }
   }
 }
