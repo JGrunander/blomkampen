@@ -1,3 +1,11 @@
+# Prioritering och avstämning – 2026-11-03
+
+Senaste användarbeslut: slutför andragranskningen av befintliga ord innan fler nya ord läggs till; fortsätt därefter med den avtalade ordutbyggnaden. Inga nya funktioner aktiveras av detta.
+
+Avstämning mot main `caa1252829c6e9c761a1b9b383cba10a46f3eb67`: samtliga 6 043 poster i den äldre andragranskningskön finns i katalogsharderna och deras SHA-256-signaturer matchar exakt `secondReviewSignatures` i `content/source/existing-review-decisions.json`, med samma fältordning som `entrySignature` i `scripts/audit-existing-content.cjs`. Noll saknade och noll inaktuella signaturer. Per språk: sv 702, en 713, sr 690, de/es/zh-Hans/ja/ko 652 vardera, fr 678. Den tidigare chattuppgiften 3 942 klara / 2 101 kvar var en inaktuell ögonblicksbild och ska inte användas som aktuell kö.
+
+Detta verifierar bevarandet av den redan utförda redaktionella andragranskningen, inte att 6 043 nya språkliga granskningar utförts nu. Ingen fullständig appbyggnad, körning av hela `check-complete-second-review.cjs` eller visuell QA gjordes i denna avstämning. Den äldre kön är avslutad enligt det befintliga granskningsunderlaget. Senare innehållsblock och stödledtråds-/spelbarhetskontroller behåller sina separata granskningsstatusar. Inga ord eller ledtrådar ändrades i avstämningen. Nästa innehållsarbete är nya ord enligt arbetslistan; ingen Lovable-publicering.
+
 # Generiska bildledtrådar – 2026-11-03
 
 18 karaktärsfrågor har ersatt porträtt med egna generiska föremåls- och djurillustrationer. 162 språkposter har frågan ”Vilken karaktär passar ledtrådarna till?” och 324 självskrivna direkta/indirekta ledtrådar. Svar, ID:n, ordnivåer, inmatning och övrigt innehåll bevaras. Mufasa och Scar delar avsiktligt samma neutrala lejonbild; texten skiljer dem åt. Åtta riktade tester, isolerad strikt TypeScript-kontroll, publiceringsvalidering för de 162 posterna och visuell SVG-granskning stort/76 px passerar. Fullständigt appbygge och webbläsarkontroll är inte körda. Ingen Lovable-publicering. Rapport: docs/content-review/character-clues-2026-11-03.md.
