@@ -3,7 +3,7 @@ import type { ContentLanguage } from '@/content/validation';
 import './SilhouetteHelp.css';
 
 export const silhouetteLabels: Record<ContentLanguage, { offer: string; image: string }> = {
-  sv: { offer: 'Visa en siluett?', image: 'Siluett som ledtråd till ordet' },
+  sv: { offer: 'Visa en siluett av ordet', image: 'Siluett som ledtråd till ordet' },
   en: { offer: 'Show a silhouette?', image: 'Silhouette clue for the word' },
   sr: { offer: 'Прикажи силуету?', image: 'Силуета као наговештај за реч' },
   de: { offer: 'Silhouette zeigen?', image: 'Silhouette als Hinweis auf das Wort' },
@@ -31,12 +31,16 @@ export default function SilhouetteHelp({ id, revealed, language, onAccept, onUna
             style={id === 's47' ? { transform: 'scale(1.2)' } : undefined}
             draggable={false} onError={onUnavailable} />
         </div>
-      : <button type="button" className="silhouette-help__offer" onClick={onAccept}>
+      : <button type="button" className="silhouette-help__offer" aria-label={labels.offer} onClick={onAccept}>
+          <span className="silhouette-help__icon" aria-hidden="true">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7Z" stroke="currentColor" strokeWidth="1.8" />
             <circle cx="12" cy="12" r="3" fill="currentColor" />
           </svg>
-          <span>{labels.offer}</span>
+          </span>
+          <span className="silhouette-help__label">{language === 'sv'
+            ? <><span>Visa en</span><span>siluett</span><span className="silhouette-help__detail">av ordet</span></>
+            : labels.offer}</span>
         </button>}
   </div>;
 }
