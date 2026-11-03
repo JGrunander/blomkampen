@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: serbiska nivåer, delblock 4
+
+225 serbiska meningsövningar granskade: 203 Medel och 22 Svår. 29 befintliga placeringar ändrade; tio grundövningar har fått en egen bedömning istället för standardnivån. Meningsövningar börjar på Medel, oavsett svarslängd. Totalt 1032 av 1285 serbiska poster granskade; 253 återstår. [Beslut per post](content-review/word-level-review-sr-04-2026-11-03.json). 9033 katalogkontroller och sju riktade tester passerar; fullbygge och visuell QA ej körda. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: serbiska nivåer, delblock 3
 
 199 vanliga serbiska word-recall-övningar (99 adjektiv och 100 verb) granskade. 32 Lätt, 155 Medel, 12 Svår; 96 nivåplaceringar ändrade. Dessa övningar tränar ordåterkallning och ska inte få grammatikgolv enbart för sin ordklass. Böjnings- och meningsövningar ligger kvar separat. Totalt 807 av 1285 serbiska poster granskade; 478 återstår. [Granskningsbeslut](content-review/word-level-review-sr-03-2026-11-03.json). 9033 katalogkontroller och sju riktade tester passerar; fullbygge och visuell QA ej körda. Ingen Lovable-publicering.
