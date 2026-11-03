@@ -1,3 +1,4 @@
+import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,it,expect} from 'vitest';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
 import levels from '@/content/word-levels.json';
@@ -22,10 +23,10 @@ describe('new words keep word level independent from two clue forms',()=>{
   expect(seen.size).toBe(Object.values(levels).reduce((n,table)=>n+Object.keys(table).length,0));
  });
  it('retains each new word level for both clues in all nine clue languages',()=>{
-  const bank={clueSets:source.clueSets};
-  for(const entry of source.entries){
+  const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
+  for(const entry of [...source.entries,...connectors.entries]){
    const expected=(levels as any)[entry.language][entry.entryId].level;
-   for(const language of Object.keys(source.clueSets['expansion.pronoun05.someone'])){
+   for(const language of Object.keys(bank.languageVariants)){
     const pair=exerciseHint(bank as any,entry as any,language as any)!;
     expect(pair.hint).not.toBe(pair.vagueHint);
     for(const hint of [pair.hint,pair.vagueHint])expect(gameplayWordLevel({...entry,word:entry.acceptedAnswers[0],hint} as any,entry.language as any)).toBe(expected);

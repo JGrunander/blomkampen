@@ -1,3 +1,4 @@
+import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,expect,it} from 'vitest';
 import manifest from '@/content/word-levels.json';
 import audit from '../../docs/content-review/word-level-review-fr-2026-11-03.json';
@@ -6,7 +7,7 @@ describe('complete French level review',()=>{
   const table=manifest.fr as Record<string,{word:string;level:string}>;
   expect(audit.decisions).toHaveLength(1425);
   expect(new Set(audit.decisions.map(d=>d.entryId)).size).toBe(1425);
-  expect(audit.decisions.map(d=>d.entryId).sort()).toEqual(Object.keys(table).sort());
+  expect([...audit.decisions.map(d=>d.entryId),...connectors.entries.filter(e=>e.language==='fr').map(e=>e.entryId)].sort()).toEqual(Object.keys(table).sort());
   for(const d of audit.decisions){
    expect(table[d.entryId]).toEqual({word:d.word,level:d.level});
    if(d.level==='easy')expect([...d.word].length).toBeLessThanOrEqual(4);

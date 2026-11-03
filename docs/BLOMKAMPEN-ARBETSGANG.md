@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: bindeord, block 06
+
+36 nya språkegna meningsövningar, fyra per språk på nio språk: tillägg, val, motsättning och orsak. Nya sammanhang för befintliga svar, inte 36 nya unika ord. Individuella nivåer: 34 Medel och 2 Svår. Både Lätt ledtråd och Vag ledtråd på nio valbara ledtrådsspråk, oberoende av ordnivå. Innehållsbygge, 324 ledtrådsuppslag och bevarande av 13 388 tidigare poster passerar. Nu 13 424 publicerade poster och 323 bevarade utkast, revision 109. Se [blockrapporten](content-review/connectors-06-2026-11-03.md). Hundramålet återstår; fortsatt ordutbyggnad enligt arbetslistan. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: nya ord följer tre ordnivåer och två ledtrådsval
 
 Tolv nya språkegna övningar tillagda: fyra vardera i förenklad kinesiska, japanska och koreanska. Elva Medel och en Svår; samtliga har både Lätt ledtråd och Vag ledtråd på nio valbara ledtrådsspråk. Fast regel för alla kommande ord: Lätt/Medel/Svår bedöms separat från de två ledtrådsvalen. Ingen Medel-ledtråd införs. Se [blockrapporten](content-review/pronouns-05-2026-11-03.md). Innehållsbygge, 108 ledtrådsuppslag, bevarande av 13 376 äldre poster och 19 riktade tester passerar. Nu 13 388 publicerade poster, varav 11 914 vanliga med uttrycklig nivå; 323 utkast bevarade, revision 108. Fullbygge/visuell QA ej körda. Ingen Lovable-publicering. Fortsätt språkegna ord-/grammatikblock; ordklassernas hundramål återstår.

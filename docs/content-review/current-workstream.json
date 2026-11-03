@@ -6,7 +6,7 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13388,
+  "publishedEntries": 13424,
   "vocabularyEntries": 8708,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13711,
+  "allCatalogEntries": 13747,
   "unpublishedEntries": 323,
-  "catalogRevision": 108,
+  "catalogRevision": 109,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -386,56 +386,56 @@
     "perLanguage": {
       "sv": {
         "easy": 211,
-        "medium": 891,
+        "medium": 895,
         "hard": 203,
         "excluded": 340
       },
       "en": {
         "easy": 187,
-        "medium": 958,
+        "medium": 962,
         "hard": 275,
         "excluded": 141
       },
       "sr": {
         "easy": 140,
-        "medium": 973,
+        "medium": 977,
         "hard": 172,
         "excluded": 147
       },
       "de": {
         "easy": 113,
-        "medium": 1012,
+        "medium": 1016,
         "hard": 238,
         "excluded": 141
       },
       "es": {
         "easy": 90,
-        "medium": 1017,
+        "medium": 1021,
         "hard": 248,
         "excluded": 141
       },
       "fr": {
         "easy": 86,
-        "medium": 1068,
+        "medium": 1072,
         "hard": 271,
         "excluded": 141
       },
       "zh-Hans": {
         "easy": 145,
-        "medium": 879,
+        "medium": 883,
         "hard": 221,
         "excluded": 141
       },
       "ja": {
         "easy": 236,
-        "medium": 806,
-        "hard": 218,
+        "medium": 809,
+        "hard": 219,
         "excluded": 141
       },
       "ko": {
         "easy": 145,
-        "medium": 911,
-        "hard": 200,
+        "medium": 914,
+        "hard": 201,
         "excluded": 141
       }
     },
@@ -457,7 +457,7 @@
       "ja",
       "ko"
     ],
-    "reviewedEntries": 11914,
+    "reviewedEntries": 11950,
     "changedExistingLevels": 4029,
     "newlyCoveredEntries": 111,
     "pendingUnmappedEntries": 0,
@@ -527,7 +527,7 @@
       "report": "docs/content-review/word-level-review-ko-2026-11-03.json",
       "auditCoverage": "1252 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
     },
-    "newExpansionEntries": 12,
+    "newExpansionEntries": 48,
     "cluePolicy": {
       "levels": [
         "easy",
@@ -564,6 +564,31 @@
     "source": "content/source/pronouns-05-2026-11-03.json",
     "check": "scripts/check-pronouns-05.cjs",
     "report": "docs/content-review/pronouns-05-2026-11-03.md",
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false,
+    "complete": false
+  },
+  "connectorExpansionBlock06": {
+    "date": "2026-11-03",
+    "addedEntries": 36,
+    "uniqueNewAnswersClaimed": false,
+    "languages": 9,
+    "perLanguage": 4,
+    "levels": {
+      "easy": 0,
+      "medium": 34,
+      "hard": 2
+    },
+    "clueLanguagePairs": 324,
+    "clueTexts": 648,
+    "contentBuild": "passed",
+    "previousRuntimeEntriesPreserved": 13388,
+    "unpublishedEntriesPreserved": 323,
+    "source": "content/source/connectors-06-2026-11-03.json",
+    "check": "scripts/check-connectors-06.cjs",
+    "report": "docs/content-review/connectors-06-2026-11-03.md",
+    "tests": 19,
     "fullAppBuild": "not-run",
     "browser": "not-run",
     "lovableDeployed": false,
