@@ -1,3 +1,4 @@
+import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {sharedSelection} from '@/utils/categorySharing';
 import {buildCategoryMenu,menuGroupOrder} from '@/content/categoryMenu';
 import { TeacherModeEntry } from './TeacherModeEntry';
@@ -58,28 +59,6 @@ type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFulls
 type VendorElement=HTMLElement & {webkitRequestFullscreen?:()=>Promise<void>;msRequestFullscreen?:()=>Promise<void>};
 const usesCategoryWordLevels = (filter?: WordFilter): boolean => filter?.type === 'category' || filter?.type === 'multi' && filter.selections.every(usesCategoryWordLevels);
 
-const getWord = (language: Language, difficulty: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
-  // Get the full word list for the language
-  const allWords = publishedWords(language);
-  
-  // Never fall back to words outside the selected categories.
-  let filtered = usesCategoryWordLevels(filter)
-    ? allWords.filter(word => wordMatchesFilter(word, filter!))
-    : eligibleWords(allWords, difficulty, filter);
-  
-  // Avoid same word as last
-  if (filtered.length > 1) {
-    const alternatives = filtered.filter(w => w.word !== lastWord);
-    if (alternatives.length) filtered = alternatives;
-  }
-  
-  if (filtered.length === 0) {
-    return emptyWord(language, difficulty);
-  }
-  
-  return filtered[Math.floor(Math.random() * filtered.length)];
-};
-
 const getValidLetters = alphabetFor;
 
 interface HangmanGameProps {
@@ -97,28 +76,19 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const hasCustomWords = !!customWords && customWords.length > 0;
   const isSharedCategory = !hasCustomWords && new URLSearchParams(window.location.search).has("category");
 
-  // Pick a word: teacher list when present, otherwise the built-in lists
+  const shuffledPicker = useRef(createShuffledWordPicker<WordData>());
+
+  // Preserve the exact eligible pool; only the order of its words changes.
   const pickWord = useCallback(
     (lang: Language, diff: Difficulty, lastWord?: string, filter?: WordFilter): WordData => {
       if (customWords && customWords.length > 0) {
-        // A teacher-shared list is the complete assignment, even when it mixes
-        // easy and hard words; pupils must not need to switch difficulty to see all.
-        let pool = customWords;
-        if (pool.length > 1 && lastWord) {
-          const alternatives = pool.filter(w => w.word !== lastWord);
-          if (alternatives.length) pool = alternatives;
-        }
-        return pool[Math.floor(Math.random() * pool.length)];
+        return shuffledPicker.current(customWords, 'teacher:' + lang, lastWord) ?? emptyWord(lang, diff);
       }
-      if (isSharedCategory && filter) {
-        let pool = publishedWords(lang).filter(word => wordMatchesFilter(word, filter));
-        if (pool.length > 1 && lastWord) {
-          const alternatives = pool.filter(word => word.word !== lastWord);
-          if (alternatives.length) pool = alternatives;
-        }
-        return pool.length ? pool[Math.floor(Math.random() * pool.length)] : emptyWord(lang, diff);
-      }
-      return getWord(lang, diff, lastWord, filter);
+      const allWords = publishedWords(lang);
+      const pool = (isSharedCategory && filter) || usesCategoryWordLevels(filter)
+        ? allWords.filter(word => wordMatchesFilter(word, filter!))
+        : eligibleWords(allWords, diff, filter);
+      return shuffledPicker.current(pool, 'built-in:' + lang, lastWord) ?? emptyWord(lang, diff);
     },
     [customWords, isSharedCategory],
   );
