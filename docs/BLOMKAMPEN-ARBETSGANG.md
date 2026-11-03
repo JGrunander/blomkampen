@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: serbiska nivåer, delblock 1
+
+262 serbiska ordposter (legacy.sr.0000–0261) är individuellt nivåbedömda: 75 Lätt, 174 Medel, 13 Svår. 50 befintliga nivåer ändrade. Djur, färger, mat, natur, föremål och kroppsdelar ingår. 1023 serbiska poster återstår; markera inte hela språket som färdiggranskat. Svenska/engelska tidigare genomgångna. Se [beslut per post](content-review/word-level-review-sr-01-2026-11-03.json). 9033 katalogkontroller och 7 riktade tester; inget fullbygge eller visuell QA. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: svenska och engelska nivågranskade
 
 2725 ordposter/övningar är individuellt bedömda i svenska och engelska: 659 befintliga nivåplaceringar ändrade och 23 byggtillagda övningar inkluderade. Övriga sju språk är fortsatt preliminära, med 88 byggtillagda övningar på standardnivå Medel. Nästa block är serbiska. Se [granskningsrapporten](content-review/word-level-review-sv-en-2026-11-03.md). Ingen Lovable-publicering.
