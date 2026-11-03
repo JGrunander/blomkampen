@@ -370,5 +370,81 @@
     "source": "content/source/pronouns-04-2026-11-03.json",
     "check": "scripts/check-pronouns-04.cjs",
     "complete": false
+  },
+  "wordLevelSplit": {
+    "date": "2026-11-03",
+    "levels": [
+      "easy",
+      "medium",
+      "hard"
+    ],
+    "default": "easy",
+    "combinations": 7,
+    "implementation": "implemented",
+    "classification": "initial-language-specific-baseline-with-targeted-swedish-review",
+    "completeIndividualLanguageReview": false,
+    "perLanguage": {
+      "sv": {
+        "easy": 158,
+        "medium": 789,
+        "hard": 348,
+        "excluded": 340
+      },
+      "en": {
+        "easy": 133,
+        "medium": 737,
+        "hard": 537,
+        "excluded": 141
+      },
+      "sr": {
+        "easy": 136,
+        "medium": 676,
+        "hard": 463,
+        "excluded": 147
+      },
+      "de": {
+        "easy": 115,
+        "medium": 704,
+        "hard": 526,
+        "excluded": 141
+      },
+      "es": {
+        "easy": 87,
+        "medium": 737,
+        "hard": 521,
+        "excluded": 141
+      },
+      "fr": {
+        "easy": 85,
+        "medium": 709,
+        "hard": 618,
+        "excluded": 141
+      },
+      "zh-Hans": {
+        "easy": 389,
+        "medium": 371,
+        "hard": 471,
+        "excluded": 141
+      },
+      "ja": {
+        "easy": 362,
+        "medium": 441,
+        "hard": 436,
+        "excluded": 141
+      },
+      "ko": {
+        "easy": 308,
+        "medium": 549,
+        "hard": 385,
+        "excluded": 141
+      }
+    },
+    "report": "docs/content-review/word-levels-2026-11-03.md",
+    "tests": 5,
+    "catalogAssertions": 9033,
+    "fullBuild": "not-run",
+    "visualQA": "not-run",
+    "lovableDeployed": false,
+    "next": "Fördjupa svenska Medel/Svår postvis, sedan ett språk i taget enligt rapporten."
   }
 }

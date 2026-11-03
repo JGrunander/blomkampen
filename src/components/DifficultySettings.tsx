@@ -1,3 +1,4 @@
+import { WORD_LEVELS, selectedWordLevels, toggleWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
 import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -6,7 +7,6 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
 import { Switch } from "./ui/switch";
-import { Difficulty } from "@/data/swedishWords";
 import { HintDifficulty } from "@/utils/hintTransformer";
 
 export type ToddlerInputMode = "drag" | "keyboard" | null;
@@ -16,28 +16,18 @@ const gameTextForHints: Record<import('@/content/validation').ContentLanguage, s
  "zh-Hans": "提示", ja: "ヒント", ko: "힌트", fr: "Indice",
 };
 
-const noHardWordsText = {
-  sv: 'Byt eller utöka kategorierna för att kunna få svåra ord.',
-  en: 'Change or add categories to get hard words.',
-  sr: 'Промени или додај категорије да би добио тешке речи.',
-  de: 'Wechsle die Kategorien oder füge weitere hinzu, um schwierige Wörter zu erhalten.',
-  es: 'Cambia o añade categorías para obtener palabras difíciles.',
-  'zh-Hans': '更换或添加类别，即可获得较难的词语。',
-  ja: '難しい単語を出すには、カテゴリーを変えるか追加してください。',
-  ko: '어려운 낱말을 받으려면 카테고리를 바꾸거나 더 선택하세요.',
-  fr: 'Change de catégories ou ajoute-en pour obtenir des mots difficiles.',
-};
 
 interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
   hintsOnly?: boolean;
   wordLevelDisabled?: boolean;
-  difficulty: Difficulty;
+  difficulty: WordLevelSelection;
   hasEasyWords?: boolean;
   hasHardWords?: boolean;
+  hasMediumWords?: boolean;
   maxWrongGuesses: number;
-  onDifficultyChange: (difficulty: Difficulty) => void;
+  onDifficultyChange: (difficulty: WordLevelSelection) => void;
   onMaxWrongGuessesChange: (max: number) => void;
   onSuperHardToggle: () => void;
   isSuperHard: boolean;
@@ -75,6 +65,7 @@ const DifficultySettings = ({
   difficulty,
   hasEasyWords = true,
   hasHardWords = true,
+  hasMediumWords = true,
   maxWrongGuesses,
   onDifficultyChange,
   onMaxWrongGuessesChange,
@@ -161,7 +152,10 @@ const DifficultySettings = ({
   };
   const t = isLegacyLanguage(language)?text[language]:localizeFields(language,text.en);
 
-  const actualWordLevel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : difficulty === "hard" ? t.hardWords : t.easyWords;
+  const selected = selectedWordLevels(difficulty);
+  const levelLabels = wordLevelLabels[language];
+  const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
+  const actualWordLevel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
   const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
@@ -240,15 +234,22 @@ const DifficultySettings = ({
           {/* Anpassa ordsvårighet - överst */}
           {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
               <p className="text-sm font-semibold text-foreground">{t.wordDifficulty}</p>
-              <div className="flex gap-2">
-                <Button size="sm" disabled={wordLevelDisabled || !hasEasyWords} variant={!wordLevelDisabled && hasEasyWords && difficulty === "easy" ? "default" : "outline"} onClick={() => onDifficultyChange("easy")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
-                  🌟 {t.easyWords}
-                </Button>
-                <Button size="sm" disabled={wordLevelDisabled || !hasHardWords} variant={!wordLevelDisabled && hasHardWords && difficulty === "hard" ? "default" : "outline"} onClick={() => onDifficultyChange("hard")} className="flex-1 rounded-xl disabled:bg-muted disabled:text-muted-foreground disabled:border-border disabled:shadow-none disabled:opacity-40 disabled:grayscale">
-                  🔥 {t.hardWords}
-                </Button>
+              <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.wordDifficulty}>
+                {WORD_LEVELS.map(level => <Button key={level} size="sm"
+                  disabled={wordLevelDisabled || !available[level]}
+                  aria-pressed={!wordLevelDisabled && selected.includes(level)}
+                  variant={!wordLevelDisabled && selected.includes(level) ? 'default' : 'outline'}
+                  onClick={() => onDifficultyChange(toggleWordLevel(difficulty, level))}
+                  className="rounded-xl disabled:opacity-40">
+                  {levelLabels[level]}
+                </Button>)}
               </div>
-              {!wordLevelDisabled && !hasHardWords && <p className="text-xs text-muted-foreground" role="status">{noHardWordsText[language]}</p>}
+              <Button size="sm" disabled={wordLevelDisabled || !Object.values(available).some(Boolean)}
+                aria-pressed={!wordLevelDisabled && selected.length === 3}
+                variant={!wordLevelDisabled && selected.length === 3 ? 'default' : 'outline'}
+                onClick={() => onDifficultyChange([...WORD_LEVELS])} className="w-full rounded-xl">
+                {levelLabels.all}
+              </Button>
             </div>}
 
           {/* Visa ledtråd - med grön färg */}
@@ -306,6 +307,7 @@ const DifficultySettings = ({
 };
 
 export default DifficultySettings;
+
 
 
 

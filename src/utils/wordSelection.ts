@@ -1,3 +1,5 @@
+import { gameplayWordLevel, selectedWordLevels, type WordLevelSelection } from './wordLevels';
+import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3','Barnvisor'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
@@ -39,4 +41,22 @@ export function eligibleWords(words:WordData[],difficulty:Difficulty,filter:Word
 
 
 
+
+
+const separateLevelIds = new Set(categories.filter(c => c.filterKey === 'Babblarna' || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
+Object.keys(examCategories).forEach(id => separateLevelIds.add(id));
+export function isSeparateLevelWord(word: WordData): boolean {
+ return word.categoryIds?.some(id => separateLevelIds.has(id)) ?? false;
+}
+export function usesSeparateWordLevels(filter: WordFilter): boolean {
+ if (filter.type === 'multi') return filter.selections.length > 0 && filter.selections.every(usesSeparateWordLevels);
+ if (filter.type !== 'category') return false;
+ const id = filter.categoryKey.startsWith('id:') ? filter.categoryKey.slice(3) : categories.find(c => c.filterKey === filter.categoryKey)?.id;
+ return !!id && separateLevelIds.has(id);
+}
+export function eligibleGameplayWords(words: WordData[], selection: WordLevelSelection, language: ContentLanguage, filter: WordFilter = { type: 'all' }): WordData[] {
+ const selected = selectedWordLevels(selection);
+ if (!selected.length) return [];
+ return words.filter(word => wordMatchesFilter(word, filter) && (isSeparateLevelWord(word) || selected.includes(gameplayWordLevel(word, language))));
+}
 

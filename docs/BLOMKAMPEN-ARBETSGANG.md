@@ -1,3 +1,7 @@
+# Tre ordnivåer – 2026-11-03
+
+Användaren har aktiverat Lätt, Medel och Svår med alla sju kombinationer; normal start Lätt. Nytt gameplay-lager bevarar katalogens äldre nivåer och ledtrådsval. Vanliga kategorier följer nivåerna; prov, Babblarna och teckenspråk väljs separat. Första språkvisa sorteringen finns i src/content/word-levels.json. Riktad svensk ombedömning gjord, men individuell omgranskning av alla ord/språk är INTE klar. Fortsätt svenska Medel/Svår och sedan ett språk i taget. 9033 katalogkontroller och fem riktade tester passerar; fullbygge och visuell mobilgranskning återstår. Ingen Lovable-publicering. Rapport: docs/content-review/word-levels-2026-11-03.md.
+
 # Senaste ordblock 04 – 2026-11-03
 
 12 nya pronomenövningar på spanska och serbiska, sex per språk. Språkegna luckmeningar tränar obestämd person, ingen person, hela gruppen, två av två, ömsesidighet och reflexivitet. Nya övningar, inte ett påstående om att tolv unika svar aldrig tidigare förekommit. Befintliga betydelsestöd ger två ledtrådsnivåer på nio språk; inga falska grammatiköversättningspar. Serbiska reciprocitetsformer följer dativ i vald mening.
