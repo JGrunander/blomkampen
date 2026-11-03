@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: pronomen, block 07
+
+30 nya meningsövningar, fem vardera på svenska, engelska, tyska, franska, spanska och serbiska. 15 kanoniska svarsformer saknades i föregående runtime-katalog; övriga får nya sammanhang. 14 Medel och 16 Svår. Nya generella betydelsestöd ersätter inte äldre stöd och ger både Lätt ledtråd och Vag ledtråd på nio språk. Innehållsbygge, 270 ledtrådsuppslag, bevarande av 13 424 äldre poster och 19 riktade tester passerar. Nu 13 454 publicerade poster, 323 bevarade utkast, revision 110. [Blockrapport](content-review/pronouns-07-2026-11-03.md). Fortsätt pronomen/bindeord; hundramålet är inte färdigt. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: bindeord, block 06
 
 36 nya språkegna meningsövningar, fyra per språk på nio språk: tillägg, val, motsättning och orsak. Nya sammanhang för befintliga svar, inte 36 nya unika ord. Individuella nivåer: 34 Medel och 2 Svår. Både Lätt ledtråd och Vag ledtråd på nio valbara ledtrådsspråk, oberoende av ordnivå. Innehållsbygge, 324 ledtrådsuppslag och bevarande av 13 388 tidigare poster passerar. Nu 13 424 publicerade poster och 323 bevarade utkast, revision 109. Se [blockrapporten](content-review/connectors-06-2026-11-03.md). Hundramålet återstår; fortsatt ordutbyggnad enligt arbetslistan. Ingen Lovable-publicering.

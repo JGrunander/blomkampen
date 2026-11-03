@@ -6,7 +6,7 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13424,
+  "publishedEntries": 13454,
   "vocabularyEntries": 8708,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13747,
+  "allCatalogEntries": 13777,
   "unpublishedEntries": 323,
-  "catalogRevision": 109,
+  "catalogRevision": 110,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -386,38 +386,38 @@
     "perLanguage": {
       "sv": {
         "easy": 211,
-        "medium": 895,
+        "medium": 900,
         "hard": 203,
         "excluded": 340
       },
       "en": {
         "easy": 187,
-        "medium": 962,
+        "medium": 967,
         "hard": 275,
         "excluded": 141
       },
       "sr": {
         "easy": 140,
         "medium": 977,
-        "hard": 172,
+        "hard": 177,
         "excluded": 147
       },
       "de": {
         "easy": 113,
-        "medium": 1016,
-        "hard": 238,
+        "medium": 1017,
+        "hard": 242,
         "excluded": 141
       },
       "es": {
         "easy": 90,
-        "medium": 1021,
-        "hard": 248,
+        "medium": 1023,
+        "hard": 251,
         "excluded": 141
       },
       "fr": {
         "easy": 86,
-        "medium": 1072,
-        "hard": 271,
+        "medium": 1073,
+        "hard": 275,
         "excluded": 141
       },
       "zh-Hans": {
@@ -457,7 +457,7 @@
       "ja",
       "ko"
     ],
-    "reviewedEntries": 11950,
+    "reviewedEntries": 11980,
     "changedExistingLevels": 4029,
     "newlyCoveredEntries": 111,
     "pendingUnmappedEntries": 0,
@@ -527,7 +527,7 @@
       "report": "docs/content-review/word-level-review-ko-2026-11-03.json",
       "auditCoverage": "1252 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
     },
-    "newExpansionEntries": 48,
+    "newExpansionEntries": 78,
     "cluePolicy": {
       "levels": [
         "easy",
@@ -588,6 +588,39 @@
     "source": "content/source/connectors-06-2026-11-03.json",
     "check": "scripts/check-connectors-06.cjs",
     "report": "docs/content-review/connectors-06-2026-11-03.md",
+    "tests": 19,
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false,
+    "complete": false
+  },
+  "pronounExpansionBlock07": {
+    "date": "2026-11-03",
+    "addedEntries": 30,
+    "newCanonicalAnswerForms": 15,
+    "languages": [
+      "sv",
+      "en",
+      "de",
+      "fr",
+      "es",
+      "sr"
+    ],
+    "perLanguage": 5,
+    "levels": {
+      "easy": 0,
+      "medium": 14,
+      "hard": 16
+    },
+    "clueLanguagePairs": 270,
+    "clueTexts": 540,
+    "newSemanticClueSets": 5,
+    "contentBuild": "passed",
+    "previousRuntimeEntriesPreserved": 13424,
+    "unpublishedEntriesPreserved": 323,
+    "source": "content/source/pronouns-07-2026-11-03.json",
+    "check": "scripts/check-pronouns-07.cjs",
+    "report": "docs/content-review/pronouns-07-2026-11-03.md",
     "tests": 19,
     "fullAppBuild": "not-run",
     "browser": "not-run",

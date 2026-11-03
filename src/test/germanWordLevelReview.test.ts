@@ -1,3 +1,4 @@
+import pronouns07 from '../../content/source/pronouns-07-2026-11-03.json';
 import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,expect,it} from 'vitest';
 import manifest from '@/content/word-levels.json';
@@ -10,7 +11,7 @@ describe('complete German level review',()=>{
   const decisions=[...first.decisions,...second.decisions,...last.decisions];
   expect(decisions).toHaveLength(1363);
   expect(new Set(decisions.map(d=>d.entryId)).size).toBe(1363);
-  expect([...decisions.map(d=>d.entryId),...connectors.entries.filter(e=>e.language==='de').map(e=>e.entryId)].sort()).toEqual(Object.keys(manifest.de).sort());
+  expect([...decisions.map(d=>d.entryId),...pronouns07.entries.filter(e=>e.language==='de').map(e=>e.entryId),...connectors.entries.filter(e=>e.language==='de').map(e=>e.entryId)].sort()).toEqual(Object.keys(manifest.de).sort());
   for(const d of decisions){
    expect((manifest.de as Record<string,unknown>)[d.entryId]).toEqual({word:d.word,level:d.level});
    if(d.level==='easy')expect([...d.word].length).toBeLessThanOrEqual(4);
