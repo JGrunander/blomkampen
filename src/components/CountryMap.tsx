@@ -3,7 +3,19 @@ import CityMapPin from './CityMapPin';
 import {geography,getMapDefinition,getCapitalPoint,getGeoPoint,mapProjection,mapLongitude,ringPath,worldFeatureIds} from '@/utils/geography';
 interface Props{code:string;word?:string;className?:string;isCapital?:boolean;geoEntityId?:string;expanded?:boolean;}
 const worldProject=([x,y]:number[])=>[(x+180)*178/360,(90-y)*96/180];
-const worldPaths=geography.worldFeatures.map(f=>({id:f.id,d:f.rings.map(r=>ringPath(r,worldProject)).join('')}));
+// Measure visible country area in the world overview's own SVG units.
+const worldRingArea=(ring:number[][])=>{
+ let twiceArea=0;
+ for(let i=0;i<ring.length;i++){
+  const [x,y]=worldProject(ring[i]),[nextX,nextY]=worldProject(ring[(i+1)%ring.length]);
+  twiceArea+=x*nextY-nextX*y;
+ }
+ return Math.abs(twiceArea)/2;
+};
+const worldPaths=geography.worldFeatures.map(f=>({
+ id:f.id,d:f.rings.map(r=>ringPath(r,worldProject)).join(''),
+ area:f.rings.reduce((sum,ring)=>sum+worldRingArea(ring),0),
+}));
 export default function CountryMap({code,word='',className,isCapital=false,geoEntityId,expanded=false}:Props){
  const clip=useId().replace(/:/g,'');
  const drawing=useMemo(()=>{
@@ -29,9 +41,11 @@ export default function CountryMap({code,word='',className,isCapital=false,geoEn
  </svg>;
  if(!expanded)return <div className={className}>{mainMap}</div>;
  const feature=geography.features.find(f=>f.id===map?.featureIds[0]);
+ // Small countries still need help locating them on the world overview.
+ const showCountryRing=!cityMode&&worldPaths.filter(f=>worldSelected.has(f.id)).reduce((sum,f)=>sum+f.area,0)<4;
  const center=capital?worldProject(capital.coordinates):feature?.center?worldProject(feature.center):null;
  return <div className={`${className??''} flex flex-col gap-2 overflow-y-auto p-2`}>
-  <svg className="block w-full rounded-xl flex-none" viewBox="0 0 178 96" role="img" aria-label={cityMode?'Stadens läge på världskartan':'Landets läge på världskartan'} xmlns="http://www.w3.org/2000/svg"><rect width="178" height="96" fill="#cfe9f6"/>{worldPaths.map(f=><path key={f.id} data-feature-id={f.id} d={f.d} fill={!cityMode&&worldSelected.has(f.id)?'#f6d533':'#edf1df'} stroke="#66766d" strokeWidth=".15"/>)}{!cityMode&&center&&<circle cx={center[0]} cy={center[1]} r="5" fill="none" stroke="#3d3151" strokeWidth="1.1"/>}{capital&&center&&<CityMapPin x={center[0]} y={center[1]} scale={0.30} testId="world-city-marker"/>}</svg>
+  <svg className="block w-full rounded-xl flex-none" viewBox="0 0 178 96" role="img" aria-label={cityMode?'Stadens läge på världskartan':'Landets läge på världskartan'} xmlns="http://www.w3.org/2000/svg"><rect width="178" height="96" fill="#cfe9f6"/>{worldPaths.map(f=><path key={f.id} data-feature-id={f.id} d={f.d} fill={!cityMode&&worldSelected.has(f.id)?'#f6d533':'#edf1df'} stroke="#66766d" strokeWidth=".15"/>)}{showCountryRing&&center&&<circle cx={center[0]} cy={center[1]} r="5" fill="none" stroke="#3d3151" strokeWidth="1.1"/>}{capital&&center&&<CityMapPin x={center[0]} y={center[1]} scale={0.30} testId="world-city-marker"/>}</svg>
   {mainMap}
  </div>;
 }
