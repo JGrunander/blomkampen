@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: tyska nivåer, delblock 2
+
+200 tyska ordåterkallningsövningar (100 adjektiv och 100 verb) granskade: 23 Lätt, 165 Medel, 12 Svår. 88 nivåplaceringar ändrade. Korta ord med mer krävande stavning kan vara Medel; ordklass i sig ger inget grammatikgolv. Totalt 478 av 1363 tyska poster granskade; 885 återstår. [Beslut per post](content-review/word-level-review-de-02-2026-11-03.json). Första blocket och övriga språk oförändrade. 9033 katalogkontroller och sju riktade tester passerar. Fullbygge/visuell QA ej körda; ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: tyska nivåer, delblock 1
 
 278 tyska poster granskade: grundord, handlingar, känslor, djur, kroppsdelar, hem, yrken, kläder, färger och fem grammatikuppgifter. 51 Lätt, 193 Medel, 34 Svår; 93 befintliga placeringar ändrade. Tyska stavningsdrag bedöms självständigt; korta artikelövningar börjar på Medel. [Beslut per post](content-review/word-level-review-de-01-2026-11-03.json). Effektiv tysk katalog: 1363 vanliga poster och 141 separata. 1085 återstår för nivågranskning, varav 18 ännu omappade grundövningar med standardnivå Medel. Svenska/engelska/serbiska fortsatt klara. 9033 katalogkontroller och sju riktade tester passerar; fullbygge och visuell QA ej körda. Ingen Lovable-publicering.
