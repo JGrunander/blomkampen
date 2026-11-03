@@ -3,13 +3,14 @@ import manifest from '@/content/word-levels.json';
 import zh from '../../docs/content-review/word-level-review-zh-Hans-2026-11-03.json';
 import ja from '../../docs/content-review/word-level-review-ja-2026-11-03.json';
 import ko from '../../docs/content-review/word-level-review-ko-2026-11-03.json';
+import expansion from '../../content/source/pronouns-05-2026-11-03.json';
 describe('complete script-specific word level assessments',()=>{
  for(const [lang,audit,count,maxEasy] of [['zh-Hans',zh,1241,2],['ja',ja,1256,4],['ko',ko,1252,3]] as const){
   it(`${lang} covers every exact answer once and respects knowledge/grammar floors`,()=>{
    const table=manifest[lang] as Record<string,{word:string;level:string}>;
    expect(audit.decisions).toHaveLength(count);
    expect(new Set(audit.decisions.map(d=>d.entryId)).size).toBe(count);
-   expect(audit.decisions.map(d=>d.entryId).sort()).toEqual(Object.keys(table).sort());
+   expect([...audit.decisions.map(d=>d.entryId),...expansion.entries.filter(e=>e.language===lang).map(e=>e.entryId)].sort()).toEqual(Object.keys(table).sort());
    for(const d of audit.decisions){
     expect(table[d.entryId]).toEqual({word:d.word,level:d.level});
     const e=d.reviewInput as {exerciseType:string;practiceKind?:string};

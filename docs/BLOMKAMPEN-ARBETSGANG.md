@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: nya ord följer tre ordnivåer och två ledtrådsval
+
+Tolv nya språkegna övningar tillagda: fyra vardera i förenklad kinesiska, japanska och koreanska. Elva Medel och en Svår; samtliga har både Lätt ledtråd och Vag ledtråd på nio valbara ledtrådsspråk. Fast regel för alla kommande ord: Lätt/Medel/Svår bedöms separat från de två ledtrådsvalen. Ingen Medel-ledtråd införs. Se [blockrapporten](content-review/pronouns-05-2026-11-03.md). Innehållsbygge, 108 ledtrådsuppslag, bevarande av 13 376 äldre poster och 19 riktade tester passerar. Nu 13 388 publicerade poster, varav 11 914 vanliga med uttrycklig nivå; 323 utkast bevarade, revision 108. Fullbygge/visuell QA ej körda. Ingen Lovable-publicering. Fortsätt språkegna ord-/grammatikblock; ordklassernas hundramål återstår.
+
 # Aktuellt 2026-11-03: nivåindelning klar för alla nio språk
 
 Förenklad kinesiska, japanska och koreanska är nu klara: sammanlagt 3 749 granskade poster, 1 761 ändrade befintliga nivåer och 37 tidigare omappade övningar inkluderade. Alla 11 902 vanliga poster i nio språk har en uttrycklig Lätt/Medel/Svår-nivå. Skrivsystemen bedömda var för sig; grammatik, geografi och figurkunskap börjar på Medel. Tidigare sex språk, svar, ledtrådar och specialkategorier oförändrade. [Samlad rapport och antal](content-review/word-level-review-complete-2026-11-03.md). 17 riktade tester, 9 033 katalogkontroller och full täckningskontroll passerar. AI-redaktionell nivåbedömning, inte extern modersmålsgranskning. Fullbygge och visuell QA ej körda. Ingen Lovable-publicering.

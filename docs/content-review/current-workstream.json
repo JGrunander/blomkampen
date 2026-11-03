@@ -6,7 +6,7 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13376,
+  "publishedEntries": 13388,
   "vocabularyEntries": 8708,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13699,
+  "allCatalogEntries": 13711,
   "unpublishedEntries": 323,
-  "catalogRevision": 107,
+  "catalogRevision": 108,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -422,30 +422,30 @@
       },
       "zh-Hans": {
         "easy": 145,
-        "medium": 876,
-        "hard": 220,
+        "medium": 879,
+        "hard": 221,
         "excluded": 141
       },
       "ja": {
         "easy": 236,
-        "medium": 802,
+        "medium": 806,
         "hard": 218,
         "excluded": 141
       },
       "ko": {
         "easy": 145,
-        "medium": 907,
+        "medium": 911,
         "hard": 200,
         "excluded": 141
       }
     },
     "report": "docs/content-review/word-level-review-complete-2026-11-03.md",
-    "tests": 17,
+    "tests": 19,
     "catalogAssertions": 9033,
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Nivåindelningen är klar för alla nio språk. Extern modersmålsgranskning och fullbygge/visuell QA ingår inte i denna genomgång.",
+    "next": "Fortsätt språkegna ord-/grammatikblock. Varje ny vanlig post ska ha Lätt/Medel/Svår och två separata ledtrådar: Lätt och Vag.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
@@ -457,7 +457,7 @@
       "ja",
       "ko"
     ],
-    "reviewedEntries": 11902,
+    "reviewedEntries": 11914,
     "changedExistingLevels": 4029,
     "newlyCoveredEntries": 111,
     "pendingUnmappedEntries": 0,
@@ -526,6 +526,47 @@
       "newlyCovered": 10,
       "report": "docs/content-review/word-level-review-ko-2026-11-03.json",
       "auditCoverage": "1252 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
+    },
+    "newExpansionEntries": 12,
+    "cluePolicy": {
+      "levels": [
+        "easy",
+        "hard"
+      ],
+      "labels": [
+        "Lätt ledtråd",
+        "Vag ledtråd"
+      ],
+      "independentOfWordLevel": true,
+      "requiredForAllThreeWordLevels": true
     }
+  },
+  "pronounExpansionBlock05": {
+    "date": "2026-11-03",
+    "addedEntries": 12,
+    "languages": [
+      "zh-Hans",
+      "ja",
+      "ko"
+    ],
+    "perLanguage": 4,
+    "levels": {
+      "easy": 0,
+      "medium": 11,
+      "hard": 1
+    },
+    "clueLanguagePairs": 108,
+    "clueTexts": 216,
+    "contentBuild": "passed",
+    "previousRuntimeEntriesPreserved": 13376,
+    "unpublishedEntriesPreserved": 323,
+    "tests": 19,
+    "source": "content/source/pronouns-05-2026-11-03.json",
+    "check": "scripts/check-pronouns-05.cjs",
+    "report": "docs/content-review/pronouns-05-2026-11-03.md",
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false,
+    "complete": false
   }
 }
