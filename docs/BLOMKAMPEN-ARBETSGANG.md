@@ -1,3 +1,9 @@
+# Senaste ordblock 03 – 2026-11-03
+
+18 nya språkegna pronomenövningar på engelska, tyska och franska, sex per språk: obestämd person, ingen person, hela gruppen, två av två, ömsesidighet och reflexivitet. Det är nya övningsposter, inte 18 garanterat tidigare oanvända svar. Båda ledtrådsnivåerna följer nio valbara ledtrådsspråk, medan meningen behåller ordspråket. Befintliga betydelsestöd återanvänds utan falska grammatiska översättningspar. Engelska synonymer och franska apostrofvarianter stöds.
+
+Innehållsbygge/publiceringsvalidering och 162 verkliga ledtrådsuppslag passerar. Alla 13 346 tidigare runtime-poster är exakt oförändrade; 323 utkast bevarade. 13 364 published, katalogrevision 106. Kontroll: scripts/check-pronouns-03.cjs (kan även jämföra med en tidigare published.json som argument). Källa: content/source/pronouns-03-2026-11-03.json. Genererad published.json återskapas av befintligt dev-/byggsteg, inte incheckad här. Full Vite, ordlisteexport och visuell QA inte körda. Ingen Lovable-publicering. Fortsätt nästa språkegna pronomen-/bindeordsblock; hundramålet återstår.
+
 # Senaste ordblock 02 – 2026-11-03
 
 Sex nya svenska pronomenövningar (någon, ingen, alla, båda, varandra, sig), 54 ledtrådspar på nio språk. Innehållsbygge/publiceringsvalidering och verkliga ledtrådsspråksuppslag passerar; tidigare shardposter och 323 utkast bevarade. Katalogrevision 105, 13 346 published. Se docs/content-review/pronouns-02-2026-11-03.md för avgränsning och kvarvarande kontroller. Ordlistornas export, full Vite och visuell QA inte körda. Ingen Lovable-publicering. Fortsätt språkegna pronomen och bindeord enligt arbetslistan.
