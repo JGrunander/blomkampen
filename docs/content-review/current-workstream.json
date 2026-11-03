@@ -381,7 +381,7 @@
     "default": "easy",
     "combinations": 7,
     "implementation": "implemented",
-    "classification": "individual-swedish-english-serbian-german-spanish-editorial-review",
+    "classification": "individual-swedish-english-serbian-german-spanish-french-editorial-review",
     "completeIndividualLanguageReview": false,
     "perLanguage": {
       "sv": {
@@ -415,9 +415,9 @@
         "excluded": 141
       },
       "fr": {
-        "easy": 85,
-        "medium": 709,
-        "hard": 618,
+        "easy": 86,
+        "medium": 1068,
+        "hard": 271,
         "excluded": 141
       },
       "zh-Hans": {
@@ -440,23 +440,24 @@
       }
     },
     "report": "docs/content-review/word-level-review-sv-en-2026-11-03.md",
-    "tests": 11,
+    "tests": 13,
     "catalogAssertions": 9033,
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Spanska klar. Nästa franska, därefter förenklad kinesiska, japanska och koreanska.",
+    "next": "Franska klar. Återstår förenklad kinesiska, japanska och koreanska, med språkegna kriterier för skrivsystemen.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
       "sr",
       "de",
-      "es"
+      "es",
+      "fr"
     ],
-    "reviewedEntries": 6728,
-    "changedExistingLevels": 1822,
-    "newlyCoveredEntries": 61,
-    "pendingUnmappedEntries": 50,
+    "reviewedEntries": 8153,
+    "changedExistingLevels": 2268,
+    "newlyCoveredEntries": 74,
+    "pendingUnmappedEntries": 37,
     "partiallyReviewedLanguages": {},
     "serbianReview": {
       "reviewed": 1285,
@@ -490,6 +491,14 @@
       "newlyCovered": 10,
       "report": "docs/content-review/word-level-review-es-2026-11-03.json",
       "auditCoverage": "1355 unique matching review decisions; full runtime pool verified, 141 separate entries excluded"
+    },
+    "frenchReview": {
+      "reviewed": 1425,
+      "remaining": 0,
+      "changedExistingLevels": 446,
+      "newlyCovered": 13,
+      "report": "docs/content-review/word-level-review-fr-2026-11-03.json",
+      "auditCoverage": "1425 unique matching review decisions; full runtime pool verified; 141 separate entries excluded"
     }
   }
 }
