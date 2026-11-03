@@ -12,10 +12,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 185 images to 1774 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 213 images to 2039 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(1774);
-  const expectedPerLanguage: Record<string, number> = {"sv": 205, "en": 202, "sr": 198, "de": 193, "es": 193, "fr": 204, "zh-Hans": 193, "ja": 193, "ko": 193};
+  expect(eligible).toHaveLength(2039);
+  const expectedPerLanguage: Record<string, number> = {"sv": 234, "en": 233, "sr": 228, "de": 222, "es": 222, "fr": 234, "zh-Hans": 222, "ja": 222, "ko": 222};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -111,7 +111,7 @@ it('keeps reviewed body and object meanings separate even with identical native 
 });
 
 it('links the next 18 motifs by meaning and keeps light separate from candle', () => {
-  expect(Object.keys(silhouetteAssets)).toHaveLength(185);
+  expect(Object.keys(silhouetteAssets)).toHaveLength(213);
   for (const id of ["s136","s137","s138","s139","s140","s141","s142","s143","s144","s145","s146","s147","s148","s149","s151","s152","s153","s154"]) {
     expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
   }
@@ -138,4 +138,5 @@ it('covers every registered asset across nine languages and excludes every natio
   expect(silhouetteForEntry({ ...entry, geoEntityId: 'country:SE' })).toBeUndefined();
   expect(silhouetteForEntry({ ...entry, exercisePrompt: 'En ___ i meningen.' })).toBeUndefined();
 });
+
 

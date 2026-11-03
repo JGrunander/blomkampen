@@ -1,3 +1,7 @@
+# Senaste siluettblock 16 – 2026-11-03
+
+213 bilder / 2039 ordkopplingar. 28 nya bilder, återbruk för häfte och könsneutralisering av sju personprovbilder samt badkläder. Tidigare 185 införda bilder bevaras. 11/11 siluettester passerar, inklusive samtliga 213 bilders täckning på nio språk, alla nationella provundantag samt frivillig hjälp vid ett fel kvar. Innehållsbygge (13 250 publicerade poster och 323 utkast), ordlisteexport, Vite och PWA passerar lokalt. PNG-alfa och oklippta bildkanter verifierade för 28 nya bilder. Katalogdelarna är identiska med main; inga svar eller ledtrådar ändrade. Ingen ny webbläsargranskning. Befintliga varningar om Browserslist och stora byggpaket kvarstår.. Rapport: docs/content-review/silhouettes-expansion-16-2026-11-03.md. Kvar: 125 bildgranskningar och 4 återbruk. Ingen Lovable-publicering.
+
 # Senaste siluettblock 15 – 2026-11-02
 
 185 bilder / 1 774 ordkopplingar på nio språk. 17 nya granskade bilder och återbruk för solsken ger 186 nya kopplingar; 11 siluettester och lokalt innehålls-, ordliste-, Vite- och PWA-bygge passerar. Rapport: docs/content-review/silhouettes-expansion-15-2026-11-02.md. Kvar: 153 provbilder/bildgranskningar och 5 återbruk; den tydliga kön är genomarbetad. Ingen Lovable-publicering.
@@ -545,5 +549,6 @@ Den gemensamma spelkatalogen formaterar nu ledtrådarnas meningsstarter och slut
 Betydelseledtråd och luckmening har synlig radbrytning i HintCard. Övningsmeningen behåller sitt eget språk vid byte av ledtrådsspråk. Exemplet blir ”Före de övriga.\\nHon kom ___.”. Lärarens egna ledtrådar prioriteras och får samma grundformatering när de visas.
 
 Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs` passerar. 12 040 aktiva poster, 104 194 kontrollerade textfält (inklusive lagrade översättningar och delade stöd), 23 856 formateringsändringar och 35 928 delade ledtrådsuppslag. Testerna kontrollerar idempotens, oförändrat källmaterial/svar/nivåer, nio språk, svensk/japansk blandning, lärarledtrådar och det faktiska språkvalshjälpsteget. Rapport: `docs/content-review/hint-orthography-2026-11-01.json`. Full Vite/Vitest samt visuell webbläsar-QA är inte körda. Endast GitHub main; ingen Lovable-publicering.
+
 
 
