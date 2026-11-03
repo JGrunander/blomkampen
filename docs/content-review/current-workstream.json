@@ -381,7 +381,7 @@
     "default": "easy",
     "combinations": 7,
     "implementation": "implemented",
-    "classification": "individual-swedish-and-english-editorial-review",
+    "classification": "individual-swedish-english-serbian-editorial-review",
     "completeIndividualLanguageReview": false,
     "perLanguage": {
       "sv": {
@@ -397,9 +397,9 @@
         "excluded": 141
       },
       "sr": {
-        "easy": 151,
-        "medium": 906,
-        "hard": 228,
+        "easy": 140,
+        "medium": 973,
+        "hard": 172,
         "excluded": 147
       },
       "de": {
@@ -445,26 +445,29 @@
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Fortsätt serbiska: återstående 253 uttryck, utökad geografi, tal, bildfrågor, barnvisor och fem grammatikövningar. Ordklassernas word-recall och sentence-completion är granskade.",
+    "next": "Serbiska klar. Nästa språk tyska, därefter spanska, franska, förenklad kinesiska, japanska och koreanska.",
     "individuallyReviewedLanguages": [
       "sv",
-      "en"
+      "en",
+      "sr"
     ],
-    "reviewedEntries": 3757,
-    "changedExistingLevels": 940,
+    "reviewedEntries": 4010,
+    "changedExistingLevels": 1035,
     "newlyCoveredEntries": 33,
     "pendingUnmappedEntries": 78,
-    "partiallyReviewedLanguages": {
-      "sr": {
-        "reviewed": 1032,
-        "remaining": 253,
-        "reports": [
-          "docs/content-review/word-level-review-sr-01-2026-11-03.json",
-          "docs/content-review/word-level-review-sr-02-2026-11-03.json",
-          "docs/content-review/word-level-review-sr-03-2026-11-03.json",
-          "docs/content-review/word-level-review-sr-04-2026-11-03.json"
-        ]
-      }
+    "partiallyReviewedLanguages": {},
+    "serbianReview": {
+      "reviewed": 1285,
+      "remaining": 0,
+      "changedExistingLevels": 376,
+      "reports": [
+        "docs/content-review/word-level-review-sr-01-2026-11-03.json",
+        "docs/content-review/word-level-review-sr-02-2026-11-03.json",
+        "docs/content-review/word-level-review-sr-03-2026-11-03.json",
+        "docs/content-review/word-level-review-sr-04-2026-11-03.json",
+        "docs/content-review/word-level-review-sr-05-2026-11-03.json"
+      ],
+      "auditCoverage": "1285 unique exact-answer decisions; runtime pool 1285 ordinary +147 separately selected"
     }
   }
 }
