@@ -585,13 +585,13 @@
 }
 
 
-/* Keep portrait clue controls together, sharing space with wrapped categories. */
+/* Long categories occupy a full row above the portrait clue controls. */
 
         @media (max-width: 767px) and (orientation: portrait) {
-          .word-game-shell .hint-portrait-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
+          .word-game-shell .hint-portrait-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .5rem; }
           .word-game-shell .hint-portrait-toolbar:empty { display: none; }
-          .word-game-shell .hint-portrait-toolbar .hint-category-label { flex: 0 1 auto; min-width: 0; justify-content: flex-start; }
-          .word-game-shell .hint-portrait-toolbar .hint-category-label > span { white-space: normal; overflow-wrap: anywhere; text-align: left; }
+          .word-game-shell .hint-portrait-toolbar .hint-category-label { flex: 0 0 100%; width: 100%; min-width: 0; justify-content: flex-start; }
+          .word-game-shell .hint-portrait-toolbar .hint-category-label > span { white-space: normal; word-break: normal; overflow-wrap: break-word; overflow: visible; text-overflow: clip; text-align: left; }
           .word-game-shell .hint-portrait-toolbar .hint-language-control { flex: 0 0 auto; padding-top: 0; margin-inline: auto; }
           .word-game-shell .hint-portrait-toolbar .hint-language-control > div { flex-wrap: nowrap; gap: .35rem; }
           .word-game-shell .hint-portrait-toolbar .hint-language-control > div > span { white-space: nowrap; }
@@ -610,22 +610,6 @@
 @media (min-width: 640px) { .answer-fit-container { --answer-font-size: 1.5rem; } }
 @media (min-width: 768px) { .answer-fit-container { --answer-font-size: 1.875rem; } }
 @media (min-width: 1024px) { .answer-fit-container { --answer-font-size: 2.25rem; } }
-
-/* Fit the complete exam category name in its middle column, never split letters. */
-@media (max-width: 767px) and (orientation: portrait) {
-  .word-game-shell .hint-category-label[data-single-line] {
-    container-type: inline-size;
-    width: 100%;
-  }
-  .word-game-shell .hint-category-label[data-single-line] > span {
-    white-space: nowrap;
-    overflow-wrap: normal;
-    word-break: normal;
-    overflow: visible;
-    text-overflow: clip;
-    font-size: min(.875rem, 12cqw);
-  }
-}
 
 /* Approved portrait placement: one stable flower/help row for ordinary words. */
 @media (max-width: 767px) and (orientation: portrait) {
