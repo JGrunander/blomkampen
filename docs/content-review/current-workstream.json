@@ -381,7 +381,7 @@
     "default": "easy",
     "combinations": 7,
     "implementation": "implemented",
-    "classification": "individual-swedish-english-serbian-german-editorial-review",
+    "classification": "individual-swedish-english-serbian-german-spanish-editorial-review",
     "completeIndividualLanguageReview": false,
     "perLanguage": {
       "sv": {
@@ -409,9 +409,9 @@
         "excluded": 141
       },
       "es": {
-        "easy": 87,
-        "medium": 737,
-        "hard": 521,
+        "easy": 90,
+        "medium": 1017,
+        "hard": 248,
         "excluded": 141
       },
       "fr": {
@@ -440,22 +440,23 @@
       }
     },
     "report": "docs/content-review/word-level-review-sv-en-2026-11-03.md",
-    "tests": 9,
+    "tests": 11,
     "catalogAssertions": 9033,
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Tyska klar. Nästa spanska, därefter franska, förenklad kinesiska, japanska och koreanska.",
+    "next": "Spanska klar. Nästa franska, därefter förenklad kinesiska, japanska och koreanska.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
       "sr",
-      "de"
+      "de",
+      "es"
     ],
-    "reviewedEntries": 5373,
-    "changedExistingLevels": 1450,
-    "newlyCoveredEntries": 51,
-    "pendingUnmappedEntries": 60,
+    "reviewedEntries": 6728,
+    "changedExistingLevels": 1822,
+    "newlyCoveredEntries": 61,
+    "pendingUnmappedEntries": 50,
     "partiallyReviewedLanguages": {},
     "serbianReview": {
       "reviewed": 1285,
@@ -481,6 +482,14 @@
         "docs/content-review/word-level-review-de-03-2026-11-03.json"
       ],
       "auditCoverage": "1363 unique matching review decisions; runtime 1363 ordinary +141 separate; no unmapped ordinary German entries"
+    },
+    "spanishReview": {
+      "reviewed": 1355,
+      "remaining": 0,
+      "changedExistingLevels": 372,
+      "newlyCovered": 10,
+      "report": "docs/content-review/word-level-review-es-2026-11-03.json",
+      "auditCoverage": "1355 unique matching review decisions; full runtime pool verified, 141 separate entries excluded"
     }
   }
 }
