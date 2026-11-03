@@ -381,19 +381,19 @@
     "default": "easy",
     "combinations": 7,
     "implementation": "implemented",
-    "classification": "initial-language-specific-baseline-with-targeted-swedish-review",
+    "classification": "individual-swedish-and-english-editorial-review",
     "completeIndividualLanguageReview": false,
     "perLanguage": {
       "sv": {
-        "easy": 158,
-        "medium": 789,
-        "hard": 348,
+        "easy": 211,
+        "medium": 891,
+        "hard": 203,
         "excluded": 340
       },
       "en": {
-        "easy": 133,
-        "medium": 737,
-        "hard": 537,
+        "easy": 187,
+        "medium": 958,
+        "hard": 275,
         "excluded": 141
       },
       "sr": {
@@ -439,12 +439,20 @@
         "excluded": 141
       }
     },
-    "report": "docs/content-review/word-levels-2026-11-03.md",
-    "tests": 5,
+    "report": "docs/content-review/word-level-review-sv-en-2026-11-03.md",
+    "tests": 7,
     "catalogAssertions": 9033,
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Fördjupa svenska Medel/Svår postvis, sedan ett språk i taget enligt rapporten."
+    "next": "Serbiska postvis, därefter övriga sex språk. 88 tillagda övningar där har ännu standardnivå Medel.",
+    "individuallyReviewedLanguages": [
+      "sv",
+      "en"
+    ],
+    "reviewedEntries": 2725,
+    "changedExistingLevels": 659,
+    "newlyCoveredEntries": 23,
+    "pendingUnmappedEntries": 88
   }
 }

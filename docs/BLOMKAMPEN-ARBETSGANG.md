@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-03: svenska och engelska nivågranskade
+
+2725 ordposter/övningar är individuellt bedömda i svenska och engelska: 659 befintliga nivåplaceringar ändrade och 23 byggtillagda övningar inkluderade. Övriga sju språk är fortsatt preliminära, med 88 byggtillagda övningar på standardnivå Medel. Nästa block är serbiska. Se [granskningsrapporten](content-review/word-level-review-sv-en-2026-11-03.md). Ingen Lovable-publicering.
+
 # Tre ordnivåer – 2026-11-03
 
 Användaren har aktiverat Lätt, Medel och Svår med alla sju kombinationer; normal start Lätt. Nytt gameplay-lager bevarar katalogens äldre nivåer och ledtrådsval. Vanliga kategorier följer nivåerna; prov, Babblarna och teckenspråk väljs separat. Första språkvisa sorteringen finns i src/content/word-levels.json. Riktad svensk ombedömning gjord, men individuell omgranskning av alla ord/språk är INTE klar. Fortsätt svenska Medel/Svår och sedan ett språk i taget. 9033 katalogkontroller och fem riktade tester passerar; fullbygge och visuell mobilgranskning återstår. Ingen Lovable-publicering. Rapport: docs/content-review/word-levels-2026-11-03.md.
