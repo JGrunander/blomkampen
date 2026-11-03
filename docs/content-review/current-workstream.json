@@ -6,7 +6,7 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13364,
+  "publishedEntries": 13376,
   "vocabularyEntries": 8708,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13687,
+  "allCatalogEntries": 13699,
   "unpublishedEntries": 323,
-  "catalogRevision": 106,
+  "catalogRevision": 107,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -351,6 +351,24 @@
     "lovableDeployed": false,
     "source": "content/source/pronouns-03-2026-11-03.json",
     "check": "scripts/check-pronouns-03.cjs",
+    "complete": false
+  },
+  "pronounExpansionBlock04": {
+    "addedEntries": 12,
+    "languages": [
+      "es",
+      "sr"
+    ],
+    "clueLanguagePairs": 108,
+    "contentBuild": "passed",
+    "clueResolverChecks": "passed",
+    "existingRuntimeEntriesPreserved": 13364,
+    "unpublishedEntriesPreserved": 323,
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false,
+    "source": "content/source/pronouns-04-2026-11-03.json",
+    "check": "scripts/check-pronouns-04.cjs",
     "complete": false
   }
 }
