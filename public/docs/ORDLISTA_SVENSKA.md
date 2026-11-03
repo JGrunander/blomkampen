@@ -1,6 +1,6 @@
 # Blomkampen – Svenska
 
-832 publicerade poster. Källa: src/content/catalog/.
+1633 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -450,21 +450,21 @@
 | SNÖGUBBE | ❄️ Frost | easy | Olaf är en sådan | Efter snöfallet kan en morot få en helt ny uppgift mitt i trädgården. |
 | TROLL | ❄️ Frost | easy | En magisk stenvarelse av det slag som tog hand om Kristoff. | Stenarna i skogen kan plötsligt börja prata med besökarna. |
 | MARSHMALLOW | ❄️ Frost | hard | Elsas stora ismonster som vaktar slottet | Den som går för nära ispalatset kan få möta en mycket stor vit vakt. |
-| LAMM | 🧒 Barnvisor | easy | Fårets unge, som har mjuk päls och bräker. | En liten nykomling i fårhagen kan bli sångens huvudfigur. |
-| ULL | 🧒 Barnvisor | easy | Fårens mjuka hår som kan spinnas till garn. | Från fårhagen kan vägen gå via garnnystanet till en varm tröja. |
-| STJÄRNA | 🧒 Barnvisor | hard | En himlakropp som avger eget ljus, till exempel solen. | Den lilla punkten i nattmörkret kan bli något att önska sig vid. |
-| SPINDEL | 🧒 Barnvisor | easy | Ett åttabent djur som kan spinna trådar och nät. | En fluga kan fastna i dess hemmagjorda fälla. |
-| BUSS | 🧒 Barnvisor | easy | Ett stort motorfordon som tar många passagerare längs en linje. | En enda förare kan ta med en hel skolklass på utflykt. |
-| EKORRE | 🧒 Barnvisor | hard | En gnagare med yvig svans som klättrar i träd. | En kotte kan bli lunch högt ovanför marken. |
-| SOLSKEN | 🧒 Barnvisor | hard | Ljus från solen som lyser på marken och omgivningen. | När molnen glider undan blir picknickfilten plötsligt ljusare. |
-| TROLLMOR | 🧒 Barnvisor | easy | En mamma till trollungar, känd från en svensk vaggvisa. | Även små sagovarelser kan behöva någon som sjunger dem till sömns. |
-| RÄVEN | 🧒 Barnvisor | easy | Bestämd form av namnet på det vilda hunddjuret med yvig svans. | I en sång får ett listigt skogsdjur bråttom över en frusen sjö. |
-| TOMTEN | 🧒 Barnvisor | easy | Julfiguren som brukar ha röd luva och dela ut julklappar. | Ett knackande på dörren kan få barnen att spana efter en stor säck. |
-| BJÖRNEN | 🧒 Barnvisor | easy | Bestämd form av namnet på det stora rovdjur som bland annat finns i svenska skogar. | I en sånglek får deltagarna smyga försiktigt runt en sovande figur. |
-| SOCKERBAGARE | 🧒 Barnvisor | easy | Ett äldre yrkesnamn för någon som tillverkar söta bakverk och konfekt. | I skyltfönstret kan en yrkespersons arbete få förbipasserande att bli sötsugna. |
-| MÅNE | 🧒 Barnvisor | easy | En naturlig himlakropp som kretsar runt en planet och reflekterar solljus. | Den välbekanta skäran på kvällshimlen kan se rund ut några veckor senare. |
-| BRODER | 🧒 Barnvisor | easy | Ett äldre eller högtidligt ord för bror, också en benämning inom klosterlivet. | Jakob behöver vakna i en välkänd sång där klockorna snart ska ringa. |
-| PIPPI | 🧒 Barnvisor | easy | Astrid Lindgrens rödhåriga huvudperson som bor i Villa Villekulla. | Den som bär sin häst behöver knappast hjälp med tunga matkassar. |
+| LAMM | 🎵 Barnvisor | easy | Fårets unge, som har mjuk päls och bräker. | En liten nykomling i fårhagen kan bli sångens huvudfigur. |
+| ULL | 🎵 Barnvisor | easy | Fårens mjuka hår som kan spinnas till garn. | Från fårhagen kan vägen gå via garnnystanet till en varm tröja. |
+| STJÄRNA | 🎵 Barnvisor | hard | En himlakropp som avger eget ljus, till exempel solen. | Den lilla punkten i nattmörkret kan bli något att önska sig vid. |
+| SPINDEL | 🎵 Barnvisor | easy | Ett åttabent djur som kan spinna trådar och nät. | En fluga kan fastna i dess hemmagjorda fälla. |
+| BUSS | 🎵 Barnvisor | easy | Ett stort motorfordon som tar många passagerare längs en linje. | En enda förare kan ta med en hel skolklass på utflykt. |
+| EKORRE | 🎵 Barnvisor | hard | En gnagare med yvig svans som klättrar i träd. | En kotte kan bli lunch högt ovanför marken. |
+| SOLSKEN | 🎵 Barnvisor | hard | Ljus från solen som lyser på marken och omgivningen. | När molnen glider undan blir picknickfilten plötsligt ljusare. |
+| TROLLMOR | 🎵 Barnvisor | easy | En mamma till trollungar, känd från en svensk vaggvisa. | Även små sagovarelser kan behöva någon som sjunger dem till sömns. |
+| RÄVEN | 🎵 Barnvisor | easy | Bestämd form av namnet på det vilda hunddjuret med yvig svans. | I en sång får ett listigt skogsdjur bråttom över en frusen sjö. |
+| TOMTEN | 🎵 Barnvisor | easy | Julfiguren som brukar ha röd luva och dela ut julklappar. | Ett knackande på dörren kan få barnen att spana efter en stor säck. |
+| BJÖRNEN | 🎵 Barnvisor | easy | Bestämd form av namnet på det stora rovdjur som bland annat finns i svenska skogar. | I en sånglek får deltagarna smyga försiktigt runt en sovande figur. |
+| SOCKERBAGARE | 🎵 Barnvisor | easy | Ett äldre yrkesnamn för någon som tillverkar söta bakverk och konfekt. | I skyltfönstret kan en yrkespersons arbete få förbipasserande att bli sötsugna. |
+| MÅNE | 🎵 Barnvisor | easy | En naturlig himlakropp som kretsar runt en planet och reflekterar solljus. | Den välbekanta skäran på kvällshimlen kan se rund ut några veckor senare. |
+| BRODER | 🎵 Barnvisor | easy | Ett äldre eller högtidligt ord för bror, också en benämning inom klosterlivet. | Jakob behöver vakna i en välkänd sång där klockorna snart ska ringa. |
+| PIPPI | 🎵 Barnvisor | easy | Astrid Lindgrens rödhåriga huvudperson som bor i Villa Villekulla. | Den som bär sin häst behöver knappast hjälp med tunga matkassar. |
 | FOTBOLL | 🏅 Sport | easy | Lagsport där man främst sparkar en boll mot motståndarnas mål. | Hörnan slås in framför mål. En spelare nickar, och publiken jublar. |
 | ISHOCKEY | 🏅 Sport | easy | Sport på is med klubba och puck | Skridskor, klubbor och en svart skiva hör till utrustningen. |
 | BASKET | 🏅 Sport | easy | Lagsport där man kastar en boll genom en högt placerad ring med nät. | Spelarna studsar bollen när de förflyttar sig och siktar mot en hög ring. |
@@ -836,3 +836,804 @@
 | MADRID | 🌍 Europa | easy | Huvudstaden i Spanien. | Spansk huvudstad mitt i landet, där konstmuseet Prado ligger. |
 | LONDON | 🌍 Europa | easy | Huvudstaden i Storbritannien. | Staden med Big Ben och Tower Bridge vid floden Themsen. |
 | ANKARA | 🌍 Europa | hard | Huvudstaden i Turkiet. | Huvudstaden inne i Anatolien; landets största stad är Istanbul. |
+| PEKING | 🌍 Asien | easy | Huvudstaden i Kina. | Staden där kejsarpalatset som kallas Förbjudna staden ligger. |
+| TOKYO | 🌍 Asien | easy | Huvudstaden i Japan. | Den japanska storstaden som förr hette Edo. |
+| NYA DELHI | 🌍 Asien | hard | Huvudstaden i Indien. | Indisk huvudstad med monumentet India Gate. |
+| BANGKOK | 🌍 Asien | hard | Huvudstaden i Thailand. | Thailändsk storstad vid floden Chao Phraya med det stora kungliga palatset. |
+| CANBERRA | 🌍 Oceanien | hard | Huvudstaden i Australien. | Australisk huvudstad i inlandet, mellan Sydney och Melbourne. |
+| WELLINGTON | 🌍 Oceanien | hard | Huvudstaden i Nya Zeeland. | Nya Zeelands huvudstad vid Nordöns sydspets. |
+| BUENOS AIRES | 🌍 Sydamerika | hard | Huvudstaden i Argentina. | Argentinsk storstad vid Río de la Plata, känd för tango. |
+| BRASILIA | 🌍 Sydamerika | hard | Huvudstaden i Brasilien. | Den planerade huvudstaden inne i Brasilien, som ersatte Rio de Janeiro. |
+| OTTAWA | 🌍 Nordamerika | hard | Huvudstaden i Kanada. | Kanadensisk huvudstad där Rideaukanalen kan bli en skridskobana på vintern. |
+| SANTIAGO | 🌍 Sydamerika | hard | Huvudstaden i Chile. | Chilensk huvudstad nära de höga Anderna. |
+| HAVANNA | 🌍 Nordamerika | easy | Huvudstaden i Kuba. | Kubansk huvudstad känd för färgglada äldre bilar och sin gamla stad. |
+| KAIRO | 🌍 Afrika | easy | Huvudstaden i Egypten. | Den stora egyptiska staden vid Nilen, nära pyramiderna i Giza. |
+| NAIROBI | 🌍 Afrika | hard | Huvudstaden i Kenya. | Kenyansk huvudstad med en nationalpark alldeles intill staden. |
+| RABAT | 🌍 Afrika | hard | Huvudstaden i Marocko. | Marockansk huvudstad vid Atlanten och floden Bou Regregs mynning. |
+| MEXICO CITY | 🌍 Nordamerika | hard | Huvudstaden i Mexiko. | Storstad byggd där aztekernas Tenochtitlán låg. |
+| LIMA | 🌍 Sydamerika | easy | Huvudstaden i Peru. | Peruansk huvudstad vid Stilla havets kust. |
+| WASHINGTON DC | 🌍 Nordamerika | hard | Huvudstaden i USA. | Den amerikanska staden där Vita huset och Kapitolium ligger. |
+| PRETORIA | 🌍 Afrika | hard | Sydafrikas administrativa huvudstad. | Regeringsstaden norr om Johannesburg, med Union Buildings. |
+| KAPSTADEN | 🌍 Afrika | hard | Sydafrikas lagstiftande huvudstad, där parlamentet finns. | Sydafrikansk stad vid Taffelberget, där landets lagar stiftas i parlamentet. |
+| BLOEMFONTEIN | 🌍 Afrika | hard | Sydafrikas traditionella juridiska huvudstad, där högsta appellationsdomstolen finns. | Staden i Sydafrikas Fristatsprovins där högsta appellationsdomstolen finns. |
+| FÖRENADE KUNGARIKET | 🌍 Europa | hard | Landet som består av England, Skottland, Wales och Nordirland. | Landet med London som huvudstad och Nordirland som en av sina fyra delar. |
+| GHANA | 🌍 Afrika | easy | Landet vars huvudstad är ACCRA. | Västafrikanskt land med en svart stjärna mitt på en röd-gul-grön flagga. |
+| ACCRA | 🌍 Afrika | hard | Huvudstaden i Ghana. | Huvudstaden vid kusten i landet med den svarta stjärnan på sin röd-gul-gröna flagga. |
+| NIGERIA | 🌍 Afrika | easy | Landet vars huvudstad är ABUJA. | Västafrikanskt land med tre lodräta fält på flaggan: grönt, vitt, grönt. |
+| ABUJA | 🌍 Afrika | hard | Huvudstaden i Nigeria. | Nigeriansk huvudstad inne i landet, som tog över huvudstadsrollen från Lagos. |
+| SENEGAL | 🌍 Afrika | easy | Landet vars huvudstad är DAKAR. | Västafrikanskt land som omger Gambia på nästan alla sidor. |
+| DAKAR | 🌍 Afrika | easy | Huvudstaden i Senegal. | Huvudstaden vid Atlanten i landet som nästan helt omger Gambia. |
+| BENIN | 🌍 Afrika | easy | Landet vars huvudstad är PORTO-NOVO. | Västafrikanskt land mellan Togo och Nigeria. |
+| PORTO-NOVO | 🌍 Afrika | hard | Huvudstaden i BENIN. | Benins officiella huvudstad, medan regeringen har sitt säte i Cotonou. |
+| TOGO | 🌍 Afrika | easy | Landet vars huvudstad är LOMÉ. | Smalt västafrikanskt land mellan Ghana och Benin. |
+| LOMÉ | 🌍 Afrika | easy | Huvudstaden i TOGO. | Kusthuvudstaden i det smala landet mellan Ghana och Benin. |
+| GAMBIA | 🌍 Afrika | easy | Landet vars huvudstad är BANJUL. | Långsmalt land som följer en flod och nästan helt omges av Senegal. |
+| BANJUL | 🌍 Afrika | hard | Huvudstaden i GAMBIA. | Huvudstaden vid floden Gambias mynning i Atlanten. |
+| GUINEA | 🌍 Afrika | easy | Landet vars huvudstad är CONAKRY. | Västafrikanskt land med tre lodräta flaggfält: rött, gult, grönt från vänster. |
+| CONAKRY | 🌍 Afrika | hard | Huvudstaden i GUINEA. | Kusthuvudstaden i det västafrikanska landet med röd-gul-gröna lodräta flaggfält. |
+| LIBERIA | 🌍 Afrika | easy | Landet vars huvudstad är MONROVIA. | Västafrikanskt land vars flagga liknar USA:s men bara har en vit stjärna. |
+| MONROVIA | 🌍 Afrika | hard | Huvudstaden i LIBERIA. | Huvudstaden i landet vars USA-liknande flagga har en enda vit stjärna. |
+| SIERRA LEONE | 🌍 Afrika | hard | Landet vars huvudstad är FREETOWN. | Västafrikanskt land vars flagga har grönt överst, vitt i mitten och blått nederst. |
+| FREETOWN | 🌍 Afrika | hard | Huvudstaden i SIERRA LEONE. | Kusthuvudstaden i landet med grön-vit-blå flagga. |
+| MALI | 🌍 Afrika | easy | Landet vars huvudstad är BAMAKO. | Landet i Västafrika vars flagga har lodräta fält i grönt, gult och rött från vänster. |
+| BAMAKO | 🌍 Afrika | hard | Huvudstaden i MALI. | Huvudstaden i landet med den gamla handelsstaden Timbuktu. |
+| NIGER | 🌍 Afrika | easy | Landet vars huvudstad är NIAMEY. | Landet i Västafrika med orange, vitt och grönt i vågräta flaggfält och en orange cirkel i mitten. |
+| NIAMEY | 🌍 Afrika | hard | Huvudstaden i NIGER. | Huvudstaden i landet direkt norr om Nigeria, med en orange cirkel på flaggan. |
+| BURKINA FASO | 🌍 Afrika | hard | Landet vars huvudstad är OUAGADOUGOU. | Landet i Västafrika utan kust, med rött och grönt på flaggan och en gul stjärna. |
+| OUAGADOUGOU | 🌍 Afrika | hard | Huvudstaden i BURKINA FASO. | Huvudstaden i ett västafrikanskt land utan kust, som gränsar till både Mali och Ghana. |
+| GUINEA-BISSAU | 🌍 Afrika | hard | Landet vars huvudstad är BISSAU. | Landet vid Atlantkusten i Västafrika som ligger mellan Senegal och Guinea. |
+| BISSAU | 🌍 Afrika | easy | Huvudstaden i landet mellan Senegal och Guinea där portugisiska är officiellt språk. | Huvudstaden i ett västafrikanskt kustland som gränsar till Senegal och Guinea. |
+| KAP VERDE | 🌍 Afrika | hard | Landet vars huvudstad är PRAIA. | Öriket med tio öar i Atlanten, utanför Västafrikas kust. |
+| PRAIA | 🌍 Afrika | easy | Huvudstaden i KAP VERDE. | Huvudstaden på ön Santiago i ett örike väster om Afrika. |
+| ELFENBENSKUSTEN | 🌍 Afrika | hard | Landet vars huvudstad är YAMOUSSOUKRO. | Västafrikanskt land som gränsar till Ghana och Liberia och odlar mycket kakao. |
+| YAMOUSSOUKRO | 🌍 Afrika | hard | Den politiska huvudstaden i ELFENBENSKUSTEN. | Landets politiska huvudstad ligger inne i landet, inte i storstaden Abidjan vid kusten. |
+| SIMBA | 🦁 Disney – Lejonkungen | easy | Lejonungen som är huvudperson i Disneys Lejonkungen. | Mufasas son som växer upp och återvänder till sitt lejonrike. |
+| MUFASA | 🦁 Disney – Lejonkungen | hard | Simbas pappa och kung i Lejonkungen. | Det kloka lejonet vars råd ger mod åt hans son. |
+| WOODY | 🚀 Pixar – Toy Story | easy | Cowboydockan som leder leksakerna i Toy Story. | Andys leksak med cowboyhatt och ett snöre i ryggen. |
+| BUZZ | 🚀 Pixar – Toy Story | hard | Rymdleksaken med vingar i Toy Story. | Leksaken som först tror att hans rymduppdrag är verkligt. |
+| CHASE | 🐾 Paw Patrol | easy | Polishunden som kör polisbil i Paw Patrol. | Schäfern i blå uniform som ofta hjälper till vid räddningar. |
+| SKYE | 🐾 Paw Patrol | hard | Valpen som flyger helikopter i Paw Patrol. | Den lilla rosa hunden som hjälper sina vänner från luften. |
+| TIMON | 🦁 Disney – Lejonkungen | easy | Surikaten som blir vän med Simba i Lejonkungen. | Det lilla skämtsamma djuret som ofta håller ihop med vårtsvinet Pumbaa. |
+| JESSIE | 🚀 Pixar – Toy Story | hard | Cowgirl-dockan i Toy Story 2. | Den rödhåriga leksaken med cowboyhatt som träffar Woody. |
+| MARSHALL | 🐾 Paw Patrol | hard | Dalmatinern som kör brandbil i Paw Patrol. | Den prickiga räddningshunden i rött som gärna hjälper andra. |
+| SIMBA | 🦁 Disney – Lejonkungen | easy | Vilken karaktär passar ledtrådarna till? Lejonungen som är Mufasas son i Lejonkungen. | Vilken karaktär passar ledtrådarna till? Han lämnar sitt hem, växer upp med två nya vänner och återvänder för att bli kung. |
+| MUFASA | 🦁 Disney – Lejonkungen | hard | Vilken karaktär passar ledtrådarna till? Simbas pappa och kung i Lejonkungen. | Vilken karaktär passar ledtrådarna till? En klok far som lär sin son att allt levande hör ihop. |
+| TIMON | 🦁 Disney – Lejonkungen | easy | Vilken karaktär passar ledtrådarna till? Surikaten som är Pumbaas vän i Lejonkungen. | Vilken karaktär passar ledtrådarna till? En liten, pratglad följeslagare till ett mycket större vårtsvin. |
+| PUMBAA | 🦁 Disney – Lejonkungen | hard | Vilken karaktär passar ledtrådarna till? Vårtsvinet som är Timons vän i Lejonkungen. | Vilken karaktär passar ledtrådarna till? Han har betar och ett stort hjärta och delar gärna insektsmat med sina vänner. |
+| NALA | 🦁 Disney – Lejonkungen | easy | Vilken karaktär passar ledtrådarna till? Lejonhonan som är Simbas barndomsvän i Lejonkungen. | Vilken karaktär passar ledtrådarna till? Hon hittar sin gamla vän långt hemifrån och vill att han ska återvända till sitt rike. |
+| SCAR | 🦁 Disney – Lejonkungen | easy | Vilken karaktär passar ledtrådarna till? Mufasas bror och Simbas farbror i Lejonkungen. | Vilken karaktär passar ledtrådarna till? Han vill ta sin brors plats på tronen och tar hjälp av hyenor. |
+| WOODY | 🚀 Pixar – Toy Story | easy | Vilken karaktär passar ledtrådarna till? Cowboydockan som är Andys leksak i Toy Story. | Vilken karaktär passar ledtrådarna till? Ett snöre i ryggen får denna leksak med sheriffstjärna att prata. |
+| BUZZ | 🚀 Pixar – Toy Story | hard | Vilken karaktär passar ledtrådarna till? Rymdhjälteleksaken som blir Woodys vän i Toy Story. | Vilken karaktär passar ledtrådarna till? Han tror först att han är på ett riktigt uppdrag bland stjärnorna. |
+| JESSIE | 🚀 Pixar – Toy Story | hard | Vilken karaktär passar ledtrådarna till? Cowgirldockan med röd fläta i Toy Story. | Vilken karaktär passar ledtrådarna till? Hon hör till samma gamla cowboyprogram som Woody och hade tidigare en ägare som hette Emily. |
+| REX | 🚀 Pixar – Toy Story | easy | Vilken karaktär passar ledtrådarna till? Den gröna dinosaurieleksaken i Toy Story. | Vilken karaktär passar ledtrådarna till? Trots sina stora tänder oroar han sig för att inte kunna ryta tillräckligt skrämmande. |
+| HAMM | 🚀 Pixar – Toy Story | easy | Vilken karaktär passar ledtrådarna till? Spargrisen bland Andys leksaker i Toy Story. | Vilken karaktär passar ledtrådarna till? Denna leksak kan förvara mynt i magen och spelar ibland skurk i Andys lekar. |
+| BO PEEP | 🚀 Pixar – Toy Story | hard | Vilken karaktär passar ledtrådarna till? Dockan med herdestav och får i Toy Story. | Vilken karaktär passar ledtrådarna till? Hon är gjord av porslin och visar senare Woody hur livet kan vara utan en ägare. |
+| CHASE | 🐾 Paw Patrol | easy | Vilken karaktär passar ledtrådarna till? Polishunden i Paw Patrol. | Vilken karaktär passar ledtrådarna till? En schäfer som håller ordning och hjälper till att leda räddningar. |
+| SKYE | 🐾 Paw Patrol | hard | Vilken karaktär passar ledtrådarna till? Hunden som flyger helikopter i Paw Patrol. | Vilken karaktär passar ledtrådarna till? När vännerna behöver hjälp ovanifrån lyfter denna lilla hund mot molnen. |
+| MARSHALL | 🐾 Paw Patrol | hard | Vilken karaktär passar ledtrådarna till? Dalmatinern som är brandman i Paw Patrol. | Vilken karaktär passar ledtrådarna till? Han har prickig päls, skyndar till bränder och råkar ibland snubbla på vägen. |
+| RUBBLE | 🐾 Paw Patrol | hard | Vilken karaktär passar ledtrådarna till? Bygghunden som kör bulldozer i Paw Patrol. | Vilken karaktär passar ledtrådarna till? När något behöver grävas eller byggas kommer denna bulldogg till hjälp. |
+| ZUMA | 🐾 Paw Patrol | easy | Vilken karaktär passar ledtrådarna till? Hunden som sköter vattenräddning i Paw Patrol. | Vilken karaktär passar ledtrådarna till? Denna labrador använder en svävare när någon behöver hjälp ute på vattnet. |
+| ROCKY | 🐾 Paw Patrol | easy | Vilken karaktär passar ledtrådarna till? Hunden som återvinner och reparerar i Paw Patrol. | Vilken karaktär passar ledtrådarna till? Han hittar nya användningar för sådant som andra tänker kasta bort. |
+| ULL | 🎵 Barnvisor | easy | Det mjuka materialet från får. | Det kan spinnas till garn. |
+| FULL | 🎵 Barnvisor | easy | När det inte finns mer plats. | Så kan en välpackad säck vara. |
+| KOTTAR | 🎵 Barnvisor | easy | Det som växer på granar och tallar och innehåller frön. | En ekorre kan sitta och skala dem. |
+| BRÅTTOM | 🎵 Barnvisor | hard | När man gör något mycket snabbt eftersom man har ont om tid. | Man kan få det när man måste skynda sig. |
+| SNABBT | Ordklasser i meningar | easy | hög fart Haren springer ___. | en hare i ett lopp Haren springer ___. |
+| LÅNGSAMT | Ordklasser i meningar | easy | låg fart Snigeln kryper ___. | en snigel på vägen Snigeln kryper ___. |
+| HÄR | Ordklasser i meningar | easy | på min plats Jag är ___. | sätt dig bredvid mig Jag är ___. |
+| DÄR | Ordklasser i meningar | easy | på den platsen Bollen ligger ___. | bänken på andra sidan Bollen ligger ___. |
+| HEMMA | Ordklasser i meningar | easy | i bostaden Jag är inte borta. Jag är ___. | mina egna rum Jag är inte borta. Jag är ___. |
+| BORTA | Ordklasser i meningar | easy | inte på vanliga platsen Jag är inte hemma. Jag är ___. | familjen har rest Jag är inte hemma. Jag är ___. |
+| NU | Ordklasser i meningar | easy | i denna stund Inte senare, utan just ___! | klockan slår och vi börjar Inte senare, utan just ___! |
+| SNART | Ordklasser i meningar | easy | om en kort stund Vi ses ___. | bussen syns runt hörnet Vi ses ___. |
+| SEDAN | Ordklasser i meningar | easy | senare i ordningen Först äter vi, ___ borstar vi tänderna. | ät färdigt innan leken Först äter vi, ___ borstar vi tänderna. |
+| ALLTID | Ordklasser i meningar | easy | varje gång Jag borstar ___ tänderna på kvällen. | inte ett enda undantag Jag borstar ___ tänderna på kvällen. |
+| ALDRIG | Ordklasser i meningar | easy | inte någon gång Jag har ___ varit på månen. | det har inte hänt en enda gång Jag har ___ varit på månen. |
+| OFTA | Ordklasser i meningar | easy | många gånger Vi går ___ till biblioteket. | biblioteksbesök flera gånger i veckan Vi går ___ till biblioteket. |
+| IBLAND | Ordklasser i meningar | easy | vissa gånger Vi bakar ___. | bio några lördagar men inte alla Vi bakar ___. |
+| TILLSAMMANS | Ordklasser i meningar | easy | med varandra Vi bygger kojan ___. | du håller medan jag bygger Vi bygger kojan ___. |
+| UTE | Ordklasser i meningar | easy | utanför huset Barnen leker ___. | ta på jackan innan du lämnar huset Barnen leker ___. |
+| INNE | Ordklasser i meningar | easy | innanför väggarna Vi sitter ___. | fönstret skyddar mot regnet Vi sitter ___. |
+| ÖVERALLT | Ordklasser i meningar | hard | på alla platser Det ligger löv ___. | leksaker i varje rum Det ligger löv ___. |
+| INGENSTANS | Ordklasser i meningar | hard | inte på någon plats Nyckeln finns ___. | alla rum sökta utan resultat Nyckeln finns ___. |
+| NÄSTAN | Ordklasser i meningar | hard | lite återstår Glaset är ___ fullt. | nio sidor av tio är lästa Glaset är ___ fullt. |
+| FÖRSIKTIGT | Ordklasser i meningar | hard | med omsorg Bär glaset ___. | ägget får inte gå sönder Bär glaset ___. |
+| I | Ordklasser i meningar | easy | Inuti något. Äpplet ligger ___ väskan. | Väskan omger det som lagts där. Äpplet ligger ___ väskan. |
+| I | Ordklasser i meningar | easy | Inuti något. Jag öppnar lådan. Nallen finns ___ den. | Väskan omger det som lagts där. Jag öppnar lådan. Nallen finns ___ den. |
+| I | Ordklasser i meningar | easy | Inuti något. Nyckeln finns ___ fickan. | Väskan omger det som lagts där. Nyckeln finns ___ fickan. |
+| I | Ordklasser i meningar | easy | Inuti något. Barnen simmar ___ sjön. | Väskan omger det som lagts där. Barnen simmar ___ sjön. |
+| I | Ordklasser i meningar | easy | Inuti något. Det finns mjölk ___ glaset. | Väskan omger det som lagts där. Det finns mjölk ___ glaset. |
+| PÅ | Ordklasser i meningar | easy | kontakt med ytan Boken ligger ___ bordet. | boken vilar mot bordsskivan Boken ligger ___ bordet. |
+| PÅ | Ordklasser i meningar | easy | kontakt med ytan Boken är inte under bordet. Den vilar ___ bordsskivan. | boken vilar mot bordsskivan Boken är inte under bordet. Den vilar ___ bordsskivan. |
+| PÅ | Ordklasser i meningar | easy | kontakt med ytan Flugan sitter ___ väggen. | boken vilar mot bordsskivan Flugan sitter ___ väggen. |
+| PÅ | Ordklasser i meningar | easy | kontakt med ytan Vi åker skidor ___ snön. | boken vilar mot bordsskivan Vi åker skidor ___ snön. |
+| PÅ | Ordklasser i meningar | easy | kontakt med ytan Hon lägger hatten ___ huvudet. | boken vilar mot bordsskivan Hon lägger hatten ___ huvudet. |
+| UNDER | Ordklasser i meningar | easy | lägre än något annat Katten ligger ___ bordet. | taket skyddar katten från regnet Katten ligger ___ bordet. |
+| UNDER | Ordklasser i meningar | easy | lägre än något annat Regnet når inte katten, eftersom den sitter ___ taket. | taket skyddar katten från regnet Regnet når inte katten, eftersom den sitter ___ taket. |
+| UNDER | Ordklasser i meningar | easy | lägre än något annat Skorna står ___ sängen. | taket skyddar katten från regnet Skorna står ___ sängen. |
+| UNDER | Ordklasser i meningar | easy | lägre än något annat Vi väntar ___ ett paraply. | taket skyddar katten från regnet Vi väntar ___ ett paraply. |
+| UNDER | Ordklasser i meningar | easy | lägre än något annat Fisken simmar ___ vattenytan. | taket skyddar katten från regnet Fisken simmar ___ vattenytan. |
+| ÖVER | Ordklasser i meningar | easy | på en högre plats Fågeln flyger ___ huset. | katten i trädtoppen Fågeln flyger ___ huset. |
+| ÖVER | Ordklasser i meningar | easy | på en högre plats Vattnet är djupt. Vi tar bron ___ ån. | katten i trädtoppen Vattnet är djupt. Vi tar bron ___ ån. |
+| ÖVER | Ordklasser i meningar | easy | på en högre plats Fågeln flyger ___ sjön. | katten i trädtoppen Fågeln flyger ___ sjön. |
+| ÖVER | Ordklasser i meningar | easy | på en högre plats Jag hoppar ___ diket. | katten i trädtoppen Jag hoppar ___ diket. |
+| ÖVER | Ordklasser i meningar | easy | på en högre plats Ballongen svävar ___ hustaken. | katten i trädtoppen Ballongen svävar ___ hustaken. |
+| BREDVID | Ordklasser i meningar | easy | Alldeles intill, på sidan av något. Jag sitter ___ min vän. | Din vän sitter på stolen direkt till höger om dig. Jag sitter ___ min vän. |
+| BREDVID | Ordklasser i meningar | easy | Alldeles intill, på sidan av något. Vi sitter inte mittemot varandra, utan ___ varandra. | Din vän sitter på stolen direkt till höger om dig. Vi sitter inte mittemot varandra, utan ___ varandra. |
+| BREDVID | Ordklasser i meningar | easy | Alldeles intill, på sidan av något. Cykeln står ___ bilen. | Din vän sitter på stolen direkt till höger om dig. Cykeln står ___ bilen. |
+| BREDVID | Ordklasser i meningar | easy | Alldeles intill, på sidan av något. Lägg skeden ___ tallriken. | Din vän sitter på stolen direkt till höger om dig. Lägg skeden ___ tallriken. |
+| BREDVID | Ordklasser i meningar | easy | Alldeles intill, på sidan av något. Biblioteket ligger ___ skolan. | Din vän sitter på stolen direkt till höger om dig. Biblioteket ligger ___ skolan. |
+| MELLAN | Ordklasser i meningar | easy | med en sak på varje sida Bollen ligger ___ skorna. | mamma till vänster och pappa till höger Bollen ligger ___ skorna. |
+| MELLAN | Ordklasser i meningar | easy | med en sak på varje sida Mamma sitter till vänster och pappa till höger. Jag sitter ___ dem. | mamma till vänster och pappa till höger Mamma sitter till vänster och pappa till höger. Jag sitter ___ dem. |
+| MELLAN | Ordklasser i meningar | easy | med en sak på varje sida Det går en väg ___ husen. | mamma till vänster och pappa till höger Det går en väg ___ husen. |
+| MELLAN | Ordklasser i meningar | easy | med en sak på varje sida Jag lägger ett bokmärke ___ sidorna. | mamma till vänster och pappa till höger Jag lägger ett bokmärke ___ sidorna. |
+| MELLAN | Ordklasser i meningar | easy | med en sak på varje sida Det finns en rast ___ lektionerna. | mamma till vänster och pappa till höger Det finns en rast ___ lektionerna. |
+| BAKOM | Ordklasser i meningar | easy | på baksidan Barnet gömmer sig ___ trädet. | hunden följer efter oss Barnet gömmer sig ___ trädet. |
+| BAKOM | Ordklasser i meningar | easy | på baksidan Trädstammen skymmer barnet. Barnet står ___ stammen. | hunden följer efter oss Trädstammen skymmer barnet. Barnet står ___ stammen. |
+| BAKOM | Ordklasser i meningar | easy | på baksidan Solen gömmer sig ___ molnet. | hunden följer efter oss Solen gömmer sig ___ molnet. |
+| BAKOM | Ordklasser i meningar | easy | på baksidan Ryggsäcken ligger ___ soffan. | hunden följer efter oss Ryggsäcken ligger ___ soffan. |
+| BAKOM | Ordklasser i meningar | easy | på baksidan Bilen väntar ___ lastbilen. | hunden följer efter oss Bilen väntar ___ lastbilen. |
+| FRAMFÖR | Ordklasser i meningar | easy | på framsidan Jag står ___ dörren. | guiden går så att vi ser hans rygg Jag står ___ dörren. |
+| FRAMFÖR | Ordklasser i meningar | easy | på framsidan Jag ska knacka på. Jag ställer mig ___ dörren. | guiden går så att vi ser hans rygg Jag ska knacka på. Jag ställer mig ___ dörren. |
+| FRAMFÖR | Ordklasser i meningar | easy | på framsidan Publiken sitter ___ scenen. | guiden går så att vi ser hans rygg Publiken sitter ___ scenen. |
+| FRAMFÖR | Ordklasser i meningar | easy | på framsidan Lägg mattan ___ ytterdörren. | guiden går så att vi ser hans rygg Lägg mattan ___ ytterdörren. |
+| FRAMFÖR | Ordklasser i meningar | easy | på framsidan Hunden ställer sig ___ mig och spärrar vägen. | guiden går så att vi ser hans rygg Hunden ställer sig ___ mig och spärrar vägen. |
+| VID | Ordklasser i meningar | easy | Anger en bestämd plats eller punkt. Vi möts ___ grinden. | Grinden är platsen där ni bestämt träff. Vi möts ___ grinden. |
+| VID | Ordklasser i meningar | easy | Anger en bestämd plats eller punkt. Gå inte in än. Vänta ___ ingången. | Grinden är platsen där ni bestämt träff. Gå inte in än. Vänta ___ ingången. |
+| VID | Ordklasser i meningar | easy | Anger en bestämd plats eller punkt. Stugan ligger ___ sjön. | Grinden är platsen där ni bestämt träff. Stugan ligger ___ sjön. |
+| VID | Ordklasser i meningar | easy | Anger en bestämd plats eller punkt. Vi sitter ___ köksbordet. | Grinden är platsen där ni bestämt träff. Vi sitter ___ köksbordet. |
+| VID | Ordklasser i meningar | easy | Anger en bestämd plats eller punkt. Tåget stannar ___ perrongen. | Grinden är platsen där ni bestämt träff. Tåget stannar ___ perrongen. |
+| TILL | Ordklasser i meningar | easy | mål eller mottagare Vi går ___ skolan. | platsen eller personen vi ska nå Vi går ___ skolan. |
+| TILL | Ordklasser i meningar | easy | mål eller mottagare Skolan är platsen vi ska nå. Vi är på väg ___ skolan. | platsen eller personen vi ska nå Skolan är platsen vi ska nå. Vi är på väg ___ skolan. |
+| TILL | Ordklasser i meningar | easy | mål eller mottagare Jag ger presenten ___ dig. | platsen eller personen vi ska nå Jag ger presenten ___ dig. |
+| TILL | Ordklasser i meningar | easy | mål eller mottagare Bussen kör ___ stationen. | platsen eller personen vi ska nå Bussen kör ___ stationen. |
+| TILL | Ordklasser i meningar | easy | mål eller mottagare Brevet skickas ___ mormor. | platsen eller personen vi ska nå Brevet skickas ___ mormor. |
+| FRÅN | Ordklasser i meningar | easy | utgångspunkt Vi kommer ___ skolan. | platsen som resan börjar vid Vi kommer ___ skolan. |
+| FRÅN | Ordklasser i meningar | easy | utgångspunkt Skoldagen är slut och vi har lämnat skolan. Vi går hem ___ skolan. | platsen som resan börjar vid Skoldagen är slut och vi har lämnat skolan. Vi går hem ___ skolan. |
+| FRÅN | Ordklasser i meningar | easy | utgångspunkt Brevet kommer ___ mormor. | platsen som resan börjar vid Brevet kommer ___ mormor. |
+| FRÅN | Ordklasser i meningar | easy | utgångspunkt Vinden blåser ___ havet. | platsen som resan börjar vid Vinden blåser ___ havet. |
+| FRÅN | Ordklasser i meningar | easy | utgångspunkt Jag tar boken ___ hyllan. | platsen som resan börjar vid Jag tar boken ___ hyllan. |
+| MED | Ordklasser i meningar | easy | sällskap eller redskap Jag går ___ min vän. | vännen följer eller pennan används Jag går ___ min vän. |
+| MED | Ordklasser i meningar | easy | sällskap eller redskap Min vän följer mig. Jag är ___ honom. | vännen följer eller pennan används Min vän följer mig. Jag är ___ honom. |
+| MED | Ordklasser i meningar | easy | sällskap eller redskap Jag skriver ___ en penna. | vännen följer eller pennan används Jag skriver ___ en penna. |
+| MED | Ordklasser i meningar | easy | sällskap eller redskap Vi reser ___ tåget. | vännen följer eller pennan används Vi reser ___ tåget. |
+| MED | Ordklasser i meningar | easy | sällskap eller redskap Barnet leker ___ sin hund. | vännen följer eller pennan används Barnet leker ___ sin hund. |
+| UTAN | Ordklasser i meningar | easy | något saknas Jag dricker te ___ socker. | teet har inget socker Jag dricker te ___ socker. |
+| UTAN | Ordklasser i meningar | easy | något saknas Det finns inget socker i koppen. Teet är ___ socker. | teet har inget socker Det finns inget socker i koppen. Teet är ___ socker. |
+| UTAN | Ordklasser i meningar | easy | något saknas Jag går ___ mössa när det är varmt. | teet har inget socker Jag går ___ mössa när det är varmt. |
+| UTAN | Ordklasser i meningar | easy | något saknas Vi kan inte se ___ ljus. | teet har inget socker Vi kan inte se ___ ljus. |
+| UTAN | Ordklasser i meningar | easy | något saknas Hon spelar ___ skor på gräset. | teet har inget socker Hon spelar ___ skor på gräset. |
+| FÖR | Ordklasser i meningar | easy | avsett åt någon Den här stolen är ___ dig. | en plats sparas åt vännen Den här stolen är ___ dig. |
+| FÖR | Ordklasser i meningar | easy | avsett åt någon Jag sparar en plats åt min vän. Platsen är ___ henne. | en plats sparas åt vännen Jag sparar en plats åt min vän. Platsen är ___ henne. |
+| FÖR | Ordklasser i meningar | easy | avsett åt någon Jag öppnar dörren ___ min vän. | en plats sparas åt vännen Jag öppnar dörren ___ min vän. |
+| FÖR | Ordklasser i meningar | easy | avsett åt någon Vi gör plats ___ barnvagnen. | en plats sparas åt vännen Vi gör plats ___ barnvagnen. |
+| FÖR | Ordklasser i meningar | easy | avsett åt någon Boken är skriven ___ barn. | en plats sparas åt vännen Boken är skriven ___ barn. |
+| AV | Ordklasser i meningar | easy | det ämne som använts Bordet är gjort ___ trä. | snickaren använder trä Bordet är gjort ___ trä. |
+| AV | Ordklasser i meningar | easy | det ämne som använts Snickaren använder trä. Han bygger ett bord ___ det. | snickaren använder trä Snickaren använder trä. Han bygger ett bord ___ det. |
+| AV | Ordklasser i meningar | easy | det ämne som använts Ringen är gjord ___ silver. | snickaren använder trä Ringen är gjord ___ silver. |
+| AV | Ordklasser i meningar | easy | det ämne som använts Jag får en bok ___ pappa. | snickaren använder trä Jag får en bok ___ pappa. |
+| AV | Ordklasser i meningar | easy | det ämne som använts Kakan består ___ flera lager. | snickaren använder trä Kakan består ___ flera lager. |
+| OM | Ordklasser i meningar | easy | berättelsens ämne Vi läser en bok ___ djur. | boken förklarar djurens liv Vi läser en bok ___ djur. |
+| OM | Ordklasser i meningar | easy | berättelsens ämne Boken berättar hur djur lever. Den handlar ___ djur. | boken förklarar djurens liv Boken berättar hur djur lever. Den handlar ___ djur. |
+| OM | Ordklasser i meningar | easy | berättelsens ämne Vi pratar ___ sommarlovet. | boken förklarar djurens liv Vi pratar ___ sommarlovet. |
+| OM | Ordklasser i meningar | easy | berättelsens ämne Filmen handlar ___ en modig hund. | boken förklarar djurens liv Filmen handlar ___ en modig hund. |
+| OM | Ordklasser i meningar | easy | berättelsens ämne Berätta ___ din resa. | boken förklarar djurens liv Berätta ___ din resa. |
+| EFTER | Ordklasser i meningar | easy | senare i ordningen Vi leker ___ maten. | ät färdigt innan leken Vi leker ___ maten. |
+| EFTER | Ordklasser i meningar | easy | senare i ordningen Först äter vi klart. Vi går ut ___ måltiden. | ät färdigt innan leken Först äter vi klart. Vi går ut ___ måltiden. |
+| EFTER | Ordklasser i meningar | easy | senare i ordningen Vi borstar tänderna ___ frukosten. | ät färdigt innan leken Vi borstar tänderna ___ frukosten. |
+| EFTER | Ordklasser i meningar | easy | senare i ordningen Hösten kommer ___ sommaren. | ät färdigt innan leken Hösten kommer ___ sommaren. |
+| EFTER | Ordklasser i meningar | easy | senare i ordningen Jag står ___ dig i kön. | ät färdigt innan leken Jag står ___ dig i kön. |
+| FÖRE | Ordklasser i meningar | easy | tidigare i ordningen Tvätta händerna ___ maten. | duka innan måltiden Tvätta händerna ___ maten. |
+| FÖRE | Ordklasser i meningar | easy | tidigare i ordningen Vi har inte börjat äta. Vi tvättar oss ___ måltiden. | duka innan måltiden Vi har inte börjat äta. Vi tvättar oss ___ måltiden. |
+| FÖRE | Ordklasser i meningar | easy | tidigare i ordningen Våren kommer ___ sommaren. | duka innan måltiden Våren kommer ___ sommaren. |
+| FÖRE | Ordklasser i meningar | easy | tidigare i ordningen Jag vaknar ___ väckarklockan. | duka innan måltiden Jag vaknar ___ väckarklockan. |
+| FÖRE | Ordklasser i meningar | easy | tidigare i ordningen Kom ___ klockan åtta, inte senare. | duka innan måltiden Kom ___ klockan åtta, inte senare. |
+| GENOM | Ordklasser i meningar | hard | in på ena sidan och ut på andra Tåget åker ___ tunneln. | tåget passerar bergets tunnel Tåget åker ___ tunneln. |
+| GENOM | Ordklasser i meningar | hard | in på ena sidan och ut på andra Tåget går in i berget och kommer ut på andra sidan. Det kör ___ berget. | tåget passerar bergets tunnel Tåget går in i berget och kommer ut på andra sidan. Det kör ___ berget. |
+| GENOM | Ordklasser i meningar | hard | in på ena sidan och ut på andra Solen lyser ___ fönstret. | tåget passerar bergets tunnel Solen lyser ___ fönstret. |
+| GENOM | Ordklasser i meningar | hard | in på ena sidan och ut på andra Vi går ___ skogen till sjön. | tåget passerar bergets tunnel Vi går ___ skogen till sjön. |
+| GENOM | Ordklasser i meningar | hard | in på ena sidan och ut på andra Tråden dras ___ nålsögat. | tåget passerar bergets tunnel Tråden dras ___ nålsögat. |
+| TROTS | Ordklasser i meningar | hard | fast det finns ett hinder Vi går ut ___ regnet. | det regnar men vi går ändå Vi går ut ___ regnet. |
+| TROTS | Ordklasser i meningar | hard | fast det finns ett hinder Det regnar, men vi stannar inte inne. Vi går ut ___ vädret. | det regnar men vi går ändå Det regnar, men vi stannar inte inne. Vi går ut ___ vädret. |
+| TROTS | Ordklasser i meningar | hard | fast det finns ett hinder Hon ler ___ det onda knät. | det regnar men vi går ändå Hon ler ___ det onda knät. |
+| TROTS | Ordklasser i meningar | hard | fast det finns ett hinder Vi hittar hem ___ mörkret. | det regnar men vi går ändå Vi hittar hem ___ mörkret. |
+| TROTS | Ordklasser i meningar | hard | fast det finns ett hinder Han fortsätter ___ motgångarna. | det regnar men vi går ändå Han fortsätter ___ motgångarna. |
+| STOR | Ordklasser i meningar | easy | Motsatsen till liten: ___ | Beskriv det första jämfört med det andra: en elefant — en mus. ___ |
+| LITEN | Ordklasser i meningar | easy | Motsatsen till stor: ___ | Beskriv det första jämfört med det andra: en mus — en elefant. ___ |
+| LÅNG | Ordklasser i meningar | easy | Motsatsen till kort: ___ | Beskriv det första jämfört med det andra: en orm — en myra. ___ |
+| KORT | Ordklasser i meningar | easy | Motsatsen till lång: ___ | Beskriv det första jämfört med det andra: en myra — en orm. ___ |
+| BRED | Ordklasser i meningar | easy | Motsatsen till smal: ___ | Beskriv det första jämfört med det andra: en flod — en bäck. ___ |
+| SMAL | Ordklasser i meningar | easy | Motsatsen till bred: ___ | Beskriv det första jämfört med det andra: en bäck — en flod. ___ |
+| TJOCK | Ordklasser i meningar | easy | Motsatsen till tunn: ___ | Beskriv det första jämfört med det andra: en ordbok — ett pappersark. ___ |
+| TUNN | Ordklasser i meningar | easy | Motsatsen till tjock: ___ | Beskriv det första jämfört med det andra: ett pappersark — en ordbok. ___ |
+| TUNG | Ordklasser i meningar | easy | Motsatsen till lätt: ___ | Beskriv det första jämfört med det andra: en sten — en fjäder. ___ |
+| LÄTT | Ordklasser i meningar | easy | Motsatsen till tung: ___ | Beskriv det första jämfört med det andra: en fjäder — en sten. ___ |
+| HÖG | Ordklasser i meningar | easy | Motsatsen till låg: ___ | Beskriv det första jämfört med det andra: ett berg — en blomma. ___ |
+| LÅG | Ordklasser i meningar | easy | Motsatsen till hög: ___ | Beskriv det första jämfört med det andra: en blomma — ett berg. ___ |
+| DJUP | Ordklasser i meningar | easy | Motsatsen till grund: ___ | Beskriv det första jämfört med det andra: havet — en vattenpöl. ___ |
+| GRUND | Ordklasser i meningar | easy | Motsatsen till djup: ___ | Beskriv det första jämfört med det andra: en vattenpöl — havet. ___ |
+| SNABB | Ordklasser i meningar | easy | Motsatsen till långsam: ___ | Beskriv det första jämfört med det andra: en raket — en snigel. ___ |
+| LÅNGSAM | Ordklasser i meningar | easy | Motsatsen till snabb: ___ | Beskriv det första jämfört med det andra: en snigel — en raket. ___ |
+| HET | Ordklasser i meningar | easy | Motsatsen till kall: ___ | Beskriv det första jämfört med det andra: en ugn — is. ___ |
+| KALL | Ordklasser i meningar | easy | Motsatsen till het: ___ | Beskriv det första jämfört med det andra: is — en ugn. ___ |
+| VARM | Ordklasser i meningar | easy | Motsatsen till sval: ___ | Beskriv det första jämfört med det andra: en filt — en vindpust. ___ |
+| SVAL | Ordklasser i meningar | easy | Motsatsen till varm: ___ | Beskriv det första jämfört med det andra: en vindpust — en filt. ___ |
+| NY | Ordklasser i meningar | easy | Motsatsen till gammal: ___ | Beskriv det första jämfört med det andra: dagens tidning — ett fossil. ___ |
+| GAMMAL | Ordklasser i meningar | easy | Motsatsen till ny: ___ | Beskriv det första jämfört med det andra: ett fossil — dagens tidning. ___ |
+| UNG | Ordklasser i meningar | easy | Motsatsen till åldrig: ___ | Beskriv det första jämfört med det andra: ett barn — en hundraåring. ___ |
+| ÅLDRIG | Ordklasser i meningar | easy | Motsatsen till ung: ___ | Beskriv det första jämfört med det andra: en hundraåring — ett barn. ___ |
+| REN | Ordklasser i meningar | easy | Motsatsen till smutsig: ___ | Beskriv det första jämfört med det andra: nytvättade händer — lera på händerna. ___ |
+| SMUTSIG | Ordklasser i meningar | easy | Motsatsen till ren: ___ | Beskriv det första jämfört med det andra: lera på händerna — nytvättade händer. ___ |
+| VÅT | Ordklasser i meningar | easy | Motsatsen till torr: ___ | Beskriv det första jämfört med det andra: regn — öken. ___ |
+| TORR | Ordklasser i meningar | easy | Motsatsen till våt: ___ | Beskriv det första jämfört med det andra: öken — regn. ___ |
+| MJUK | Ordklasser i meningar | easy | Motsatsen till hård: ___ | Beskriv det första jämfört med det andra: en kudde — en sten. ___ |
+| HÅRD | Ordklasser i meningar | easy | Motsatsen till mjuk: ___ | Beskriv det första jämfört med det andra: en sten — en kudde. ___ |
+| SLÄT | Ordklasser i meningar | easy | Motsatsen till skrovlig: ___ | Beskriv det första jämfört med det andra: glas — sandpapper. ___ |
+| SKROVLIG | Ordklasser i meningar | easy | Motsatsen till slät: ___ | Beskriv det första jämfört med det andra: sandpapper — glas. ___ |
+| VASS | Ordklasser i meningar | easy | Motsatsen till slö: ___ | Beskriv det första jämfört med det andra: en nål — en smörkniv. ___ |
+| SLÖ | Ordklasser i meningar | easy | Motsatsen till vass: ___ | Beskriv det första jämfört med det andra: en smörkniv — en nål. ___ |
+| FULL | Ordklasser i meningar | easy | Motsatsen till tom: ___ | Beskriv det första jämfört med det andra: ett glas fyllt till kanten — ett glas utan innehåll. ___ |
+| TOM | Ordklasser i meningar | easy | Motsatsen till full: ___ | Beskriv det första jämfört med det andra: ett glas utan innehåll — ett glas fyllt till kanten. ___ |
+| ÖPPEN | Ordklasser i meningar | easy | Motsatsen till stängd: ___ | Beskriv det första jämfört med det andra: en dörr som släpper in folk — en dörr som hindrar passage. ___ |
+| STÄNGD | Ordklasser i meningar | easy | Motsatsen till öppen: ___ | Beskriv det första jämfört med det andra: en dörr som hindrar passage — en dörr som släpper in folk. ___ |
+| LJUS | Ordklasser i meningar | easy | Motsatsen till mörk: ___ | Beskriv det första jämfört med det andra: en solig dag — en natt utan måne. ___ |
+| MÖRK | Ordklasser i meningar | easy | Motsatsen till ljus: ___ | Beskriv det första jämfört med det andra: en natt utan måne — en solig dag. ___ |
+| TYST | Ordklasser i meningar | hard | Motsatsen till högljudd: ___ | Beskriv det första jämfört med det andra: ett bibliotek — en rockkonsert. ___ |
+| HÖGLJUDD | Ordklasser i meningar | hard | Motsatsen till tyst: ___ | Beskriv det första jämfört med det andra: en rockkonsert — ett bibliotek. ___ |
+| STARK | Ordklasser i meningar | hard | Motsatsen till svag: ___ | Beskriv det första jämfört med det andra: en tyngdlyftare — en som knappt orkar lyfta. ___ |
+| SVAG | Ordklasser i meningar | hard | Motsatsen till stark: ___ | Beskriv det första jämfört med det andra: en som knappt orkar lyfta — en tyngdlyftare. ___ |
+| FRISK | Ordklasser i meningar | hard | Motsatsen till sjuk: ___ | Beskriv det första jämfört med det andra: en som mår bra — en som har feber. ___ |
+| SJUK | Ordklasser i meningar | hard | Motsatsen till frisk: ___ | Beskriv det första jämfört med det andra: en som har feber — en som mår bra. ___ |
+| SÄKER | Ordklasser i meningar | hard | Motsatsen till farlig: ___ | Beskriv det första jämfört med det andra: en skyddad lekplats — en trafikerad väg. ___ |
+| FARLIG | Ordklasser i meningar | hard | Motsatsen till säker: ___ | Beskriv det första jämfört med det andra: en trafikerad väg — en skyddad lekplats. ___ |
+| MODIG | Ordklasser i meningar | hard | Motsatsen till rädd: ___ | Beskriv det första jämfört med det andra: en som vågar försöka — en som darrar av skräck. ___ |
+| RÄDD | Ordklasser i meningar | hard | Motsatsen till modig: ___ | Beskriv det första jämfört med det andra: en som darrar av skräck — en som vågar försöka. ___ |
+| GLAD | Ordklasser i meningar | hard | Motsatsen till ledsen: ___ | Beskriv det första jämfört med det andra: ett leende — en tår. ___ |
+| LEDSEN | Ordklasser i meningar | hard | Motsatsen till glad: ___ | Beskriv det första jämfört med det andra: en tår — ett leende. ___ |
+| SNÄLL | Ordklasser i meningar | hard | Motsatsen till elak: ___ | Beskriv det första jämfört med det andra: en som hjälper — en som sårar med flit. ___ |
+| ELAK | Ordklasser i meningar | hard | Motsatsen till snäll: ___ | Beskriv det första jämfört med det andra: en som sårar med flit — en som hjälper. ___ |
+| ARTIG | Ordklasser i meningar | hard | Motsatsen till oartig: ___ | Beskriv det första jämfört med det andra: en vänlig hälsning — en förolämpning. ___ |
+| OARTIG | Ordklasser i meningar | hard | Motsatsen till artig: ___ | Beskriv det första jämfört med det andra: en förolämpning — en vänlig hälsning. ___ |
+| TÅLMODIG | Ordklasser i meningar | hard | Motsatsen till otålig: ___ | Beskriv det första jämfört med det andra: en som väntar lugnt — en som inte står ut med väntan. ___ |
+| OTÅLIG | Ordklasser i meningar | hard | Motsatsen till tålmodig: ___ | Beskriv det första jämfört med det andra: en som inte står ut med väntan — en som väntar lugnt. ___ |
+| FÖRSIKTIG | Ordklasser i meningar | hard | Motsatsen till oförsiktig: ___ | Beskriv det första jämfört med det andra: en som skyddar ett ägg — en som slänger det vårdslöst. ___ |
+| OFÖRSIKTIG | Ordklasser i meningar | hard | Motsatsen till försiktig: ___ | Beskriv det första jämfört med det andra: en som slänger det vårdslöst — en som skyddar ett ägg. ___ |
+| PRYDLIG | Ordklasser i meningar | hard | Motsatsen till stökig: ___ | Beskriv det första jämfört med det andra: saker på sina platser — saker huller om buller. ___ |
+| STÖKIG | Ordklasser i meningar | hard | Motsatsen till prydlig: ___ | Beskriv det första jämfört med det andra: saker huller om buller — saker på sina platser. ___ |
+| RIK | Ordklasser i meningar | hard | Motsatsen till fattig: ___ | Beskriv det första jämfört med det andra: en stor förmögenhet — knappt några pengar. ___ |
+| FATTIG | Ordklasser i meningar | hard | Motsatsen till rik: ___ | Beskriv det första jämfört med det andra: knappt några pengar — en stor förmögenhet. ___ |
+| BILLIG | Ordklasser i meningar | hard | Motsatsen till dyr: ___ | Beskriv det första jämfört med det andra: ett lågt pris — ett högt pris. ___ |
+| DYR | Ordklasser i meningar | hard | Motsatsen till billig: ___ | Beskriv det första jämfört med det andra: ett högt pris — ett lågt pris. ___ |
+| ENKEL | Ordklasser i meningar | hard | Motsatsen till svår: ___ | Beskriv det första jämfört med det andra: ett tal alla klarar — ett tal som kräver mycket arbete. ___ |
+| SVÅR | Ordklasser i meningar | hard | Motsatsen till enkel: ___ | Beskriv det första jämfört med det andra: ett tal som kräver mycket arbete — ett tal alla klarar. ___ |
+| OKOMPLICERAD | Ordklasser i meningar | hard | Motsatsen till komplicerad: ___ | Beskriv det första jämfört med det andra: en enda tydlig regel — många regler som griper in i varandra. ___ |
+| KOMPLICERAD | Ordklasser i meningar | hard | Motsatsen till okomplicerad: ___ | Beskriv det första jämfört med det andra: många regler som griper in i varandra — en enda tydlig regel. ___ |
+| SANN | Ordklasser i meningar | hard | Motsatsen till falsk: ___ | Beskriv det första jämfört med det andra: ett faktum — en lögn. ___ |
+| FALSK | Ordklasser i meningar | hard | Motsatsen till sann: ___ | Beskriv det första jämfört med det andra: en lögn — ett faktum. ___ |
+| ÄKTA | Ordklasser i meningar | hard | Motsatsen till konstgjord: ___ | Beskriv det första jämfört med det andra: en blomma från marken — en blomma av plast. ___ |
+| KONSTGJORD | Ordklasser i meningar | hard | Motsatsen till äkta: ___ | Beskriv det första jämfört med det andra: en blomma av plast — en blomma från marken. ___ |
+| SYNLIG | Ordklasser i meningar | hard | Motsatsen till osynlig: ___ | Beskriv det första jämfört med det andra: något ögat kan se — luften omkring oss. ___ |
+| OSYNLIG | Ordklasser i meningar | hard | Motsatsen till synlig: ___ | Beskriv det första jämfört med det andra: luften omkring oss — något ögat kan se. ___ |
+| MÖJLIG | Ordklasser i meningar | hard | Motsatsen till omöjlig: ___ | Beskriv det första jämfört med det andra: att gå på marken — att flyga utan hjälpmedel. ___ |
+| OMÖJLIG | Ordklasser i meningar | hard | Motsatsen till möjlig: ___ | Beskriv det första jämfört med det andra: att flyga utan hjälpmedel — att gå på marken. ___ |
+| VANLIG | Ordklasser i meningar | hard | Motsatsen till ovanlig: ___ | Beskriv det första jämfört med det andra: något man ser varje dag — något man knappt någonsin ser. ___ |
+| OVANLIG | Ordklasser i meningar | hard | Motsatsen till vanlig: ___ | Beskriv det första jämfört med det andra: något man knappt någonsin ser — något man ser varje dag. ___ |
+| KÄND | Ordklasser i meningar | hard | Motsatsen till okänd: ___ | Beskriv det första jämfört med det andra: en världsstjärna — en person ingen känner till. ___ |
+| OKÄND | Ordklasser i meningar | hard | Motsatsen till känd: ___ | Beskriv det första jämfört med det andra: en person ingen känner till — en världsstjärna. ___ |
+| NÄRBELÄGEN | Ordklasser i meningar | hard | Motsatsen till avlägsen: ___ | Beskriv det första jämfört med det andra: grannhuset — månen. ___ |
+| AVLÄGSEN | Ordklasser i meningar | hard | Motsatsen till närbelägen: ___ | Beskriv det första jämfört med det andra: månen — grannhuset. ___ |
+| FÄRSK | Ordklasser i meningar | hard | Motsatsen till unken: ___ | Beskriv det första jämfört med det andra: bröd direkt ur ugnen — bröd som legat för länge. ___ |
+| UNKEN | Ordklasser i meningar | hard | Motsatsen till färsk: ___ | Beskriv det första jämfört med det andra: bröd som legat för länge — bröd direkt ur ugnen. ___ |
+| SÖT | Ordklasser i meningar | hard | Motsatsen till sur: ___ | Beskriv det första jämfört med det andra: socker — citron. ___ |
+| SUR | Ordklasser i meningar | hard | Motsatsen till söt: ___ | Beskriv det första jämfört med det andra: citron — socker. ___ |
+| SALT | Ordklasser i meningar | hard | Motsatsen till osaltad: ___ | Beskriv det första jämfört med det andra: havsvatten — dricksvatten. ___ |
+| OSALTAD | Ordklasser i meningar | hard | Motsatsen till salt: ___ | Beskriv det första jämfört med det andra: dricksvatten — havsvatten. ___ |
+| MOGEN | Ordklasser i meningar | hard | Motsatsen till omogen: ___ | Beskriv det första jämfört med det andra: en banan redo att ätas — en banan som behöver växa mer. ___ |
+| OMOGEN | Ordklasser i meningar | hard | Motsatsen till mogen: ___ | Beskriv det första jämfört med det andra: en banan som behöver växa mer — en banan redo att ätas. ___ |
+| RAK | Ordklasser i meningar | hard | Motsatsen till krokig: ___ | Beskriv det första jämfört med det andra: en linjal — en slingrande stig. ___ |
+| KROKIG | Ordklasser i meningar | hard | Motsatsen till rak: ___ | Beskriv det första jämfört med det andra: en slingrande stig — en linjal. ___ |
+| RUND | Ordklasser i meningar | hard | Motsatsen till kantig: ___ | Beskriv det första jämfört med det andra: en boll — en tärning. ___ |
+| KANTIG | Ordklasser i meningar | hard | Motsatsen till rund: ___ | Beskriv det första jämfört med det andra: en tärning — en boll. ___ |
+| VAKEN | Ordklasser i meningar | hard | Motsatsen till sovande: ___ | Beskriv det första jämfört med det andra: en som nyss öppnat ögonen — en som drömmer i sängen. ___ |
+| SOVANDE | Ordklasser i meningar | hard | Motsatsen till vaken: ___ | Beskriv det första jämfört med det andra: en som drömmer i sängen — en som nyss öppnat ögonen. ___ |
+| LEVANDE | Ordklasser i meningar | hard | Motsatsen till död: ___ | Beskriv det första jämfört med det andra: en växt som växer — en växt utan liv. ___ |
+| DÖD | Ordklasser i meningar | hard | Motsatsen till levande: ___ | Beskriv det första jämfört med det andra: en växt utan liv — en växt som växer. ___ |
+| UPP | Ordklasser i meningar | easy | mot en högre plats Gå ___. | från källaren till vinden Gå ___. |
+| NER | Ordklasser i meningar | easy | mot en lägre plats Gå ___. | från vinden till källaren Gå ___. |
+| UPPE | Ordklasser i meningar | easy | på en högre plats Katten är ___. | katten i trädtoppen Katten är ___. |
+| NERE | Ordklasser i meningar | easy | på en lägre plats Väskan är ___. | floden sedd från bron Väskan är ___. |
+| HIT | Ordklasser i meningar | easy | till min plats Kom ___. | jag vinkar dig till mig Kom ___. |
+| DIT | Ordklasser i meningar | easy | till den platsen Gå ___. | vi pekar ut målet Gå ___. |
+| HÄRIFRÅN | Ordklasser i meningar | hard | från min plats Vi går ___. | vi lämnar platsen där vi står Vi går ___. |
+| DÄRIFRÅN | Ordklasser i meningar | hard | från den platsen De kommer ___. | de lämnar det utpekade huset De kommer ___. |
+| HEM | Ordklasser i meningar | easy | till bostaden Jag går ___. | skoldagen är slut Jag går ___. |
+| BORT | Ordklasser i meningar | easy | till en annan plats Gå ___. | fläcken ska försvinna Gå ___. |
+| IN | Ordklasser i meningar | easy | mot insidan Kom ___. | dörren går mot rummet Kom ___. |
+| UT | Ordklasser i meningar | easy | mot utsidan Gå ___. | dörren går mot gården Gå ___. |
+| UPPÅT | Ordklasser i meningar | easy | mot en högre plats Pilen pekar ___. | från källaren till vinden Pilen pekar ___. |
+| NEDÅT | Ordklasser i meningar | easy | mot en lägre plats Pilen pekar ___. | från vinden till källaren Pilen pekar ___. |
+| FRAMÅT | Ordklasser i meningar | easy | mot framsidan Gå ___. | ett steg dit näsan pekar Gå ___. |
+| BAKÅT | Ordklasser i meningar | easy | mot baksidan Ta ett steg ___. | ett steg dit ryggen pekar Ta ett steg ___. |
+| INÅT | Ordklasser i meningar | hard | mot insidan Tryck ___. | dörren går mot rummet Tryck ___. |
+| UTÅT | Ordklasser i meningar | hard | mot utsidan Tryck ___. | dörren går mot gården Tryck ___. |
+| NORRUT | Ordklasser i meningar | hard | mot norr Vi reser ___. | kompassens N Vi reser ___. |
+| SÖDERUT | Ordklasser i meningar | hard | mot söder Vi reser ___. | motsatt riktning mot norr Vi reser ___. |
+| ÖSTERUT | Ordklasser i meningar | hard | mot öster Vi reser ___. | riktningen där solen går upp Vi reser ___. |
+| VÄSTERUT | Ordklasser i meningar | hard | mot väster Vi reser ___. | riktningen där solen går ner Vi reser ___. |
+| NÄRA | Ordklasser i meningar | easy | på kort avstånd Skolan ligger ___. | en minuts promenad Skolan ligger ___. |
+| LÅNGT | Ordklasser i meningar | easy | på stort avstånd Månen är ___ borta. | flera dagars resa Månen är ___ borta. |
+| TIDIGT | Ordklasser i meningar | easy | före väntad tid Jag vaknar ___. | de andra sover ännu Jag vaknar ___. |
+| SENT | Ordklasser i meningar | easy | efter väntad tid Jag kommer ___. | lektionen har börjat Jag kommer ___. |
+| GENAST | Ordklasser i meningar | easy | utan väntan Kom ___. | faran kräver handling Kom ___. |
+| STRAX | Ordklasser i meningar | easy | om en kort stund Jag kommer ___. | bussen syns runt hörnet Jag kommer ___. |
+| NYSS | Ordklasser i meningar | easy | för en liten stund sedan Han gick ___. | dörren stängs efter den som gick Han gick ___. |
+| REDAN | Ordklasser i meningar | easy | tidigare än väntat Jag är ___ klar. | du börjar men jag är färdig Jag är ___ klar. |
+| ÄNNU | Ordklasser i meningar | hard | det fortsätter Hon är ___ kvar. | regnet har inte slutat Hon är ___ kvar. |
+| FORTFARANDE | Ordklasser i meningar | hard | det fortsätter Det regnar ___. | regnet har inte slutat Det regnar ___. |
+| HITTILLS | Ordklasser i meningar | hard | fram till denna stund Allt har gått bra ___. | resultatet under tiden som gått Allt har gått bra ___. |
+| DÄREFTER | Ordklasser i meningar | hard | senare i ordningen Vi åt och gick ___ ut. | ät färdigt innan leken Vi åt och gick ___ ut. |
+| DESSFÖRINNAN | Ordklasser i meningar | hard | tidigare i ordningen Vi åt, men ___ tvättade vi händerna. | duka innan måltiden Vi åt, men ___ tvättade vi händerna. |
+| SAMTIDIGT | Ordklasser i meningar | hard | vid samma tid Vi kom ___. | ingen kommer före den andra Vi kom ___. |
+| PLÖTSLIGT | Ordklasser i meningar | easy | utan förvarning ___ hördes en smäll. | en smäll bryter tystnaden ___ hördes en smäll. |
+| ÄNTLIGEN | Ordklasser i meningar | easy | efter lång väntan ___ är bussen här! | bussen kommer efter att vi väntat länge ___ är bussen här! |
+| SÄLLAN | Ordklasser i meningar | hard | få gånger Vi går ___ på bio. | kanske ett besök per år Vi går ___ på bio. |
+| DAGLIGEN | Ordklasser i meningar | hard | varje dag Jag tränar ___. | måndag till söndag Jag tränar ___. |
+| VECKOVIS | Ordklasser i meningar | hard | varje vecka Listan uppdateras ___. | en ny lista varje måndag Listan uppdateras ___. |
+| ÅRLIGEN | Ordklasser i meningar | hard | varje år Festen hålls ___. | en fest varje sommar Festen hålls ___. |
+| FÖRST | Ordklasser i meningar | easy | före de övriga Hon kom ___. | ingen har kommit före Hon kom ___. |
+| SIST | Ordklasser i meningar | easy | efter alla övriga Han kom ___. | alla har redan gått in Han kom ___. |
+| OFTAST | Ordklasser i meningar | easy | i de flesta fall Jag går ___ till skolan. | det vanliga valet Jag går ___ till skolan. |
+| VANLIGEN | Ordklasser i meningar | hard | i de flesta fall Jag äter ___ hemma. | det vanliga valet Jag äter ___ hemma. |
+| ANNARS | Ordklasser i meningar | easy | om det inte sker Skynda dig, ___ missar du bussen. | skynda för att inte missa bussen Skynda dig, ___ missar du bussen. |
+| KANSKE | Ordklasser i meningar | easy | det är möjligt Jag kommer ___. | vi vet inte säkert Jag kommer ___. |
+| TROLIGEN | Ordklasser i meningar | hard | det verkar mest sannolikt Det blir ___ regn. | mörka moln talar för regn Det blir ___ regn. |
+| SÄKERT | Ordklasser i meningar | easy | utan tvivel Det går ___ bra. | ett löfte som inte ska brytas Det går ___ bra. |
+| NOG | Ordklasser i meningar | easy | det verkar mest sannolikt Det blir ___ bra. | mörka moln talar för regn Det blir ___ bra. |
+| VERKLIGEN | Ordklasser i meningar | hard | i verkligheten Menar du ___ det? | det var inte påhittat Menar du ___ det? |
+| FAKTISKT | Ordklasser i meningar | hard | i verkligheten Jag kan ___ simma. | det var inte påhittat Jag kan ___ simma. |
+| TYDLIGEN | Ordklasser i meningar | hard | av vad man kan se Han är ___ hemma. | skorna tyder på att någon är hemma Han är ___ hemma. |
+| FÖRMODLIGEN | Ordklasser i meningar | hard | det verkar mest sannolikt Hon kommer ___ i morgon. | mörka moln talar för regn Hon kommer ___ i morgon. |
+| MÖJLIGEN | Ordklasser i meningar | hard | det är möjligt Det går ___ att laga. | vi vet inte säkert Det går ___ att laga. |
+| ABSOLUT | Ordklasser i meningar | hard | utan tvivel Det vill jag ___ göra. | ett löfte som inte ska brytas Det vill jag ___ göra. |
+| KNAPPAST | Ordklasser i meningar | hard | nästan inte Det syns ___. | en knappt synlig liten prick Det syns ___. |
+| PRECIS | Ordklasser i meningar | easy | helt precist Det är ___ rätt. | inget för mycket eller för lite Det är ___ rätt. |
+| UNGEFÄR | Ordklasser i meningar | easy | nära men inte exakt Det tar ___ en timme. | nio eller elva, runt tio Det tar ___ en timme. |
+| BARA | Ordklasser i meningar | easy | inget utöver detta Jag vill ___ ha ett. | ett räcker, två behövs inte Jag vill ___ ha ett. |
+| OCKSÅ | Ordklasser i meningar | easy | ytterligare en Jag vill ___ följa med. | du deltar och jag vill följa med Jag vill ___ följa med. |
+| ÄVEN | Ordklasser i meningar | hard | ytterligare en ___ barn får komma. | du deltar och jag vill följa med ___ barn får komma. |
+| SÄRSKILT | Ordklasser i meningar | hard | mer än resten Jag gillar ___ jordgubbar. | jordgubbar bland alla goda bär Jag gillar ___ jordgubbar. |
+| ENBART | Ordklasser i meningar | hard | inget utöver detta Här säljs ___ böcker. | ett räcker, två behövs inte Här säljs ___ böcker. |
+| ÅTMINSTONE | Ordklasser i meningar | hard | inte mindre än Vi behöver ___ tre. | tre räcker som lägsta antal Vi behöver ___ tre. |
+| DESSVÄRRE | Ordklasser i meningar | hard | med otur Jag kan ___ inte komma. | ville följa med men blev sjuk Jag kan ___ inte komma. |
+| LAGOM | Ordklasser i meningar | easy | varken för mycket eller för lite Ta ___. | mängden passar behovet Ta ___. |
+| MYCKET | Ordklasser i meningar | easy | stor mängd eller grad Det regnar ___. | en korg full av böcker Det regnar ___. |
+| LITE | Ordklasser i meningar | easy | liten mängd Det regnar ___. | några droppar i glaset Det regnar ___. |
+| MER | Ordklasser i meningar | easy | större mängd än tidigare Jag vill ha ___. | det räcker inte, fyll på Jag vill ha ___. |
+| MINDRE | Ordklasser i meningar | easy | lägre mängd eller grad Tala ___ högt. | minska oljudet Tala ___ högt. |
+| MEST | Ordklasser i meningar | easy | mer än alla andra Hon tränar ___. | ingen tränar fler timmar Hon tränar ___. |
+| MINST | Ordklasser i meningar | easy | mindre än alla andra Han tränar ___. | alla andra tränar fler timmar Han tränar ___. |
+| VÄL | Ordklasser i meningar | hard | på ett bra sätt Hon sjunger ___. | sången låter fin och säker Hon sjunger ___. |
+| ILLA | Ordklasser i meningar | easy | på ett dåligt sätt Det luktar ___. | många misstag i spelet Det luktar ___. |
+| GÄRNA | Ordklasser i meningar | easy | med glädje och egen vilja Jag hjälper ___ till. | ingen behöver övertala mig Jag hjälper ___ till. |
+| HELLRE | Ordklasser i meningar | hard | välja ett alternativ framför ett annat Jag läser ___ än ser på tv. | boken väljs framför tv Jag läser ___ än ser på tv. |
+| HELST | Ordklasser i meningar | hard | mer än alla alternativ Jag vill ___ simma. | badet väljs bland alla aktiviteter Jag vill ___ simma. |
+| FÖRGÄVES | Ordklasser i meningar | hard | utan att lyckas Vi letade ___. | letade hela dagen utan att hitta Vi letade ___. |
+| GÅ | Ordklasser i meningar | easy | förflytta sig till fots ___ | en promenad ___ |
+| SPRINGA | Ordklasser i meningar | easy | röra sig fort på benen ___ | ett lopp ___ |
+| HOPPA | Ordklasser i meningar | easy | lämna marken med båda fötterna ___ | en studsmatta ___ |
+| SIMMA | Ordklasser i meningar | easy | ta sig fram i vatten med kroppen ___ | en bassäng ___ |
+| FLYGA | Ordklasser i meningar | easy | ta sig fram i luften ___ | vingar ___ |
+| KRYPA | Ordklasser i meningar | hard | ta sig fram på händer och knän ___ | en bebis ___ |
+| KLÄTTRA | Ordklasser i meningar | hard | ta sig upp med händer och fötter ___ | en klättervägg ___ |
+| DANSA | Ordklasser i meningar | easy | röra kroppen till musik ___ | ett dansgolv ___ |
+| SJUNGA | Ordklasser i meningar | easy | göra musik med rösten ___ | en kör ___ |
+| VISSLA | Ordklasser i meningar | hard | göra en ton med läpparna och luft ___ | en melodi utan ord ___ |
+| PRATA | Ordklasser i meningar | easy | säga ord till någon ___ | ett samtal ___ |
+| VISKA | Ordklasser i meningar | hard | tala mycket tyst ___ | en hemlighet ___ |
+| ROPA | Ordklasser i meningar | easy | tala med hög röst så det hörs långt ___ | någon på andra sidan gården ___ |
+| SKRATTA | Ordklasser i meningar | easy | ge ifrån sig glada ha-ha-ljud ___ | ett skämt ___ |
+| LE | Ordklasser i meningar | easy | visa glädje med munnen utan ljud ___ | en vänlig hälsning ___ |
+| GRÅTA | Ordklasser i meningar | easy | fälla tårar ___ | en sorglig stund ___ |
+| LYSSNA | Ordklasser i meningar | easy | rikta öronen och uppmärksamheten mot ljud ___ | en berättelse ___ |
+| TITTA | Ordklasser i meningar | easy | använda ögonen med avsikt ___ | en bild ___ |
+| LÄSA | Ordklasser i meningar | easy | förstå skrivna ord ___ | en bok ___ |
+| SKRIVA | Ordklasser i meningar | easy | forma bokstäver och ord ___ | ett brev ___ |
+| RITA | Ordklasser i meningar | easy | skapa en bild med penna ___ | en skiss ___ |
+| MÅLA | Ordklasser i meningar | easy | lägga färg med pensel ___ | en tavla ___ |
+| RÄKNA | Ordklasser i meningar | easy | ta reda på hur många ___ | en hög klossar ___ |
+| BERÄKNA | Ordklasser i meningar | easy | lösa ett tal med siffror ___ | plus och minus ___ |
+| STAVA | Ordklasser i meningar | hard | ange bokstäverna i ett ord i rätt ordning ___ | ett namn bokstav för bokstav ___ |
+| LÄRA | Ordklasser i meningar | hard | hjälpa någon att få kunskap ___ | en elev ___ |
+| STUDERA | Ordklasser i meningar | easy | arbeta för att förstå ett ämne ___ | läxor ___ |
+| MINNAS | Ordklasser i meningar | hard | ha kvar något i minnet ___ | en gammal födelsedag ___ |
+| GLÖMMA | Ordklasser i meningar | hard | inte längre komma ihåg ___ | en borttappad tanke ___ |
+| TÄNKA | Ordklasser i meningar | easy | använda tankarna för en idé ___ | ett problem ___ |
+| VÄLJA | Ordklasser i meningar | easy | bestämma vilket av flera alternativ man vill ha ___ | två olika tröjor ___ |
+| BESTÄMMA | Ordklasser i meningar | hard | fatta ett beslut ___ | ett vägval ___ |
+| FRÅGA | Ordklasser i meningar | easy | be någon om ett svar ___ | ett frågetecken ___ |
+| SVARA | Ordklasser i meningar | easy | ge besked på en fråga ___ | någon som vill veta ___ |
+| BERÄTTA | Ordklasser i meningar | easy | beskriva vad som har hänt ___ | en saga ___ |
+| FÖRKLARA | Ordklasser i meningar | hard | göra något begripligt för någon ___ | en svår regel ___ |
+| UPPREPA | Ordklasser i meningar | hard | göra eller säga samma sak igen ___ | ännu en gång ___ |
+| HJÄLPA | Ordklasser i meningar | easy | göra något lättare för någon annan ___ | en vän som behöver stöd ___ |
+| DELA | Ordklasser i meningar | easy | låta flera få en del av något ___ | en kaka till flera barn ___ |
+| GE | Ordklasser i meningar | easy | låta någon annan få något ___ | en present ___ |
+| TA | Ordklasser i meningar | easy | gripa och få något i handen ___ | en bok på hyllan ___ |
+| HÄMTA | Ordklasser i meningar | easy | gå och ta med något tillbaka ___ | en glömd jacka ___ |
+| BÄRA | Ordklasser i meningar | easy | hålla något medan man flyttar det ___ | en tung väska ___ |
+| HÅLLA | Ordklasser i meningar | easy | ha kvar något i greppet ___ | en ballongtråd ___ |
+| LYFTA | Ordklasser i meningar | easy | föra något uppåt ___ | en låda från golvet ___ |
+| TRYCKA | Ordklasser i meningar | easy | använda kraft bort från sig ___ | en knapp ___ |
+| DRA | Ordklasser i meningar | easy | använda kraft mot sig ___ | ett rep ___ |
+| KASTA | Ordklasser i meningar | easy | släppa något med fart från handen ___ | en boll ___ |
+| FÅNGA | Ordklasser i meningar | easy | ta emot något som rör sig ___ | en boll i luften ___ |
+| SPARKA | Ordklasser i meningar | easy | träffa något med foten ___ | en fotboll ___ |
+| RULLA | Ordklasser i meningar | easy | låta något runt röra sig genom att snurra ___ | en kula ___ |
+| VÄNDA | Ordklasser i meningar | easy | ändra åt vilket håll något pekar ___ | en sida i en bok ___ |
+| ÖPPNA | Ordklasser i meningar | easy | göra så att man kan komma in ___ | en dörr ___ |
+| STÄNGA | Ordklasser i meningar | easy | göra så att öppningen försvinner ___ | ett fönster ___ |
+| LÅSA | Ordklasser i meningar | easy | säkra en dörr med nyckel ___ | ett lås ___ |
+| LÅSA UPP | Ordklasser i meningar | hard | göra ett lås öppningsbart med nyckel ___ | en dörr du vill in genom ___ |
+| BYGGA | Ordklasser i meningar | easy | sätta ihop delar till något större ___ | ett hus av klossar ___ |
+| BRYTA | Ordklasser i meningar | easy | dela något genom att böja det hårt ___ | en torr kvist ___ |
+| LAGA | Ordklasser i meningar | hard | få något trasigt att fungera igen ___ | en punkterad cykel ___ |
+| TVÄTTA | Ordklasser i meningar | easy | göra rent med vatten ___ | smutsiga kläder ___ |
+| STÄDA | Ordklasser i meningar | easy | göra ett rum rent och ordnat ___ | ett stökigt rum ___ |
+| SOPA | Ordklasser i meningar | easy | samla ihop skräp med en kvast ___ | smulor på golvet ___ |
+| TORKA | Ordklasser i meningar | easy | ta bort vatten med en handduk ___ | våta händer ___ |
+| BORSTA | Ordklasser i meningar | easy | rengöra med borst ___ | tandkräm ___ |
+| KAMMA | Ordklasser i meningar | easy | reda ut håret med en kam ___ | trassligt hår ___ |
+| KLÄ PÅ SIG | Ordklasser i meningar | easy | sätta på sig kläder ___ | morgonens tröja ___ |
+| KLÄ AV SIG | Ordklasser i meningar | easy | ta av sig kläder ___ | dags att duscha ___ |
+| KNYTA | Ordklasser i meningar | easy | göra en knut ___ | skosnören ___ |
+| KNYTA UPP | Ordklasser i meningar | hard | lösa en knut ___ | en hårt knuten rosett ___ |
+| SY | Ordklasser i meningar | hard | fästa tyg med nål och tråd ___ | ett hål i byxorna ___ |
+| STICKA | Ordklasser i meningar | hard | göra tyg av garn med stickor ___ | en halsduk av ull ___ |
+| KLIPPA | Ordklasser i meningar | easy | dela något med en sax ___ | papper till pyssel ___ |
+| LIMMA | Ordklasser i meningar | easy | fästa något med lim ___ | ett collage ___ |
+| VIKA | Ordklasser i meningar | easy | böja papper så att delarna ligger mot varandra ___ | ett pappersflygplan ___ |
+| RIVA | Ordklasser i meningar | easy | dra sönder med händerna ___ | ett gammalt papper ___ |
+| GRÄVA | Ordklasser i meningar | easy | göra ett hål i marken ___ | en spade ___ |
+| PLANTERA | Ordklasser i meningar | easy | sätta en växt i jorden ___ | en liten planta ___ |
+| VATTNA | Ordklasser i meningar | easy | ge vatten till en växt ___ | en torr blomkruka ___ |
+| VÄXA | Ordklasser i meningar | easy | bli större med tiden ___ | ett frö som blir ett träd ___ |
+| LAGA MAT | Ordklasser i meningar | easy | göra råvaror till en måltid ___ | middag i köket ___ |
+| BAKA | Ordklasser i meningar | easy | göra bröd eller kakor i ugnen ___ | deg och mjöl ___ |
+| SKALA | Ordklasser i meningar | easy | ta bort det yttersta lagret från en frukt ___ | ett apelsinskal ___ |
+| BLANDA | Ordklasser i meningar | easy | föra ihop olika saker ___ | en skål med ingredienser ___ |
+| HÄLLA | Ordklasser i meningar | easy | låta vätska rinna ur ett kärl ___ | en kanna saft ___ |
+| FYLLA | Ordklasser i meningar | easy | lägga i tills inget mer får plats ___ | en tom hink ___ |
+| TÖMMA | Ordklasser i meningar | easy | ta bort allt innehåll ___ | en full papperskorg ___ |
+| SMAKA | Ordklasser i meningar | easy | undersöka mat med tungan ___ | en sked soppa ___ |
+| LUKTA | Ordklasser i meningar | easy | känna en doft med näsan ___ | en ros ___ |
+| ÄTA | Ordklasser i meningar | easy | ta mat i munnen och svälja ___ | en hungrig mage ___ |
+| DRICKA | Ordklasser i meningar | easy | ta in vätska genom munnen ___ | ett glas vatten ___ |
+| TUGGA | Ordklasser i meningar | hard | dela maten med tänderna ___ | en morotsbit ___ |
+| SVÄLJA | Ordklasser i meningar | hard | låta maten gå ner genom halsen ___ | efter att ha tuggat ___ |
+| SOVA | Ordklasser i meningar | easy | vila utan att vara vaken ___ | natten och kudden ___ |
+| VAKNA | Ordklasser i meningar | easy | sluta sova ___ | väckarklockan ringer ___ |
+| SITTA | Ordklasser i meningar | easy | vila kroppen på stjärten ___ | en stol ___ |
+| STÅ | Ordklasser i meningar | easy | hålla kroppen upprätt på fötterna ___ | en kö ___ |
+| LIGGA | Ordklasser i meningar | easy | vila kroppen vågrätt ___ | en säng ___ |
+| VÄNTA | Ordklasser i meningar | easy | stanna tills något händer ___ | bussen kommer snart ___ |
+| LETA | Ordklasser i meningar | easy | försöka hitta något ___ | en borttappad vante ___ |
+| HITTA | Ordklasser i meningar | easy | upptäcka var något finns ___ | vanten låg under sängen ___ |
+| KVALMIG | Högskoleprovet (Sverige) | easy | Varm, fuktig och tung att andas. | Så kan luften kännas i ett överfullt väntrum utan ventilation. |
+| BIFALLA | Högskoleprovet (Sverige) | easy | Ge sitt godkännande till ett förslag. | Nämnden kan göra detta med en ansökan som uppfyller kraven. |
+| SKENBAR | Högskoleprovet (Sverige) | hard | Som verkar finnas men inte motsvarar verkligheten. | En motsättning kan vara sådan när parterna egentligen menar samma sak. |
+| KULVERT | Högskoleprovet (Sverige) | hard | Underjordisk gång för ledningar eller transporter. | Sjukhusbyggnader kan förbindas genom en sådan under marken. |
+| ORTODOX | Högskoleprovet (Sverige) | hard | Strängt trogen en etablerad lära. | En tolkning som inte medger avsteg från traditionens grundsatser. |
+| ANSPELA PÅ | Högskoleprovet (Sverige) | hard | Indirekt syfta på något. | Talaren kan göra detta med en välkänd händelse utan att nämna den uttryckligen. |
+| STUVA | Högskoleprovet (Sverige) | easy | Packa och placera gods i ett utrymme. | Besättningen måste göra detta så att lasten ligger säkert under resan. |
+| KLICHÉ | Högskoleprovet (Sverige) | hard | Utslitet uttryck som har förlorat sin originalitet. | En formulering kan bli detta efter att ha upprepats i otaliga tal. |
+| FEODALISM | Högskoleprovet (Sverige) | hard | Samhällsordning byggd på län och personliga trohetsband. | Begreppet förknippas med medeltidens relationer mellan länsherrar och vasaller. |
+| VISUALISERA | Högskoleprovet (Sverige) | easy | Göra något synligt genom bilder eller föreställningar. | Ett diagram kan hjälpa forskaren att göra detta med ett komplicerat samband. |
+| MOTORISK | Högskoleprovet (Sverige) | hard | Som gäller kroppens rörelser och deras styrning. | Koordinationen som krävs för att knäppa en knapp hör till denna förmåga. |
+| SÅ SPLIT | Högskoleprovet (Sverige) | hard | Skapa motsättningar mellan människor. | Rykten kan användas för att göra detta i en tidigare enig grupp. |
+| ATTRIBUT | Högskoleprovet (Sverige) | hard | Kännetecknande tillbehör eller egenskap. | En krona kan fungera som ett sådant för kunglig makt. |
+| TILLSKANSA SIG | Högskoleprovet (Sverige) | hard | Skaffa sig något på ett hänsynslöst eller otillbörligt sätt. | En makthavare kan göra detta med fördelar som borde tillkomma andra. |
+| HEMOGLOBIN | Högskoleprovet (Sverige) | hard | Syrebindande protein som ger blodet dess röda färg. | Järn ingår i det ämne som transporterar syre i röda blodkroppar. |
+| MEÄNKIELI | Högskoleprovet (Sverige) | hard | Nationellt minoritetsspråk med stark anknytning till Tornedalen. | Språket är nära besläktat med finska och har en egen ställning i Sverige. |
+| ÖMSOM | Högskoleprovet (Sverige) | hard | Än det ena, än det andra. | Ordet kan upprepas när vädret växlar mellan regn och sol. |
+| KLEMATIS | Högskoleprovet (Sverige) | hard | Blommande klätterväxt som ofta odlas mot spaljé. | Trädgårdsväxtens rankor kan täcka en vägg med stora stjärnlika blommor. |
+| STENOGRAFI | Högskoleprovet (Sverige) | hard | Skrivsystem med förenklade tecken för snabb anteckning. | Metoden gör det möjligt att följa talets tempo med pennan. |
+| HÄDA | Högskoleprovet (Sverige) | hard | Uttrycka förakt för något som betraktas som heligt. | Att skymfa en gudom kan beskrivas med detta verb. |
+| OFÖRBLOMMERAT | Högskoleprovet (Sverige) | hard | Öppet och utan förskönande omskrivningar. | Kritikern framförde sin uppfattning utan att linda in den. |
+| PLAUSIBEL | Högskoleprovet (Sverige) | hard | Rimlig och möjlig att tro på. | Förklaringen passar omständigheterna även om den ännu inte är bevisad. |
+| ARTRIT | Högskoleprovet (Sverige) | hard | Inflammation i en eller flera leder. | Ordet betecknar ett inflammatoriskt ledtillstånd, inte enbart ledförslitning. |
+| HÄVDA SIG | Högskoleprovet (Sverige) | easy | Klara konkurrens och göra sin förmåga gällande. | Även ett mindre företag kan göra detta mot större konkurrenter. |
+| ODE | Högskoleprovet (Sverige) | hard | Högtidlig lyrisk dikt som ofta uttrycker beundran. | En poet kan tillägna ett sådant verk friheten eller våren. |
+| OTILLBÖRLIGT | Högskoleprovet (Sverige) | hard | På ett sätt som strider mot vad som är godtagbart. | Att utnyttja sin befattning för privata fördelar kan beskrivas så. |
+| COPYWRITER | Högskoleprovet (Sverige) | hard | Person som skriver texter för reklam och marknadsföring. | På reklambyrån arbetar denna yrkesperson med bland annat slogans. |
+| VANTROGEN | Högskoleprovet (Sverige) | hard | Tvivlande och ovillig att tro på något. | En blick som möter ett osannolikt påstående kan vara sådan. |
+| BRÄM | Högskoleprovet (Sverige) | hard | Kant eller bård på exempelvis ett klädesplagg. | Pälsen längs mantelns ytterkant kan kallas detta. |
+| ROJALISTISK | Högskoleprovet (Sverige) | hard | Som stöder kungahuset och monarkin. | En förening som vill bevara kungadömet kan beskrivas så. |
+| VÄRDELADDNING | Högskoleprovet (Sverige) | hard | Positiv eller negativ känsloton hos ett ord. | Orden sparsam och snål kan beskriva liknande beteenden men skiljer sig i detta. |
+| EMPIRISK | Högskoleprovet (Sverige) | hard | Grundad på observationer eller erfarenheter. | En undersökning av verkliga mätdata ger denna typ av underlag. |
+| KONTRAHENT | Högskoleprovet (Sverige) | hard | Person eller organisation som är part i ett avtal. | Båda undertecknarna av ett avtal kan beskrivas med denna benämning. |
+| INPASS | Högskoleprovet (Sverige) | hard | Kort yttrande som skjuts in i ett samtal. | Under debatten gjorde deltagaren ett snabbt sådant innan talaren fortsatte. |
+| KOMMA PÅ OBESTÅND | Högskoleprovet (Sverige) | hard | Bli varaktigt oförmögen att betala sina skulder. | Ett företag vars betalningsproblem inte är tillfälliga kan göra detta. |
+| ANTROPOLOGI | Högskoleprovet (Sverige) | hard | Vetenskap som studerar människan och mänskliga kulturer. | Fältarbete om släktskap och ritualer hör ofta till denna disciplin. |
+| POTENTAT | Högskoleprovet (Sverige) | hard | Person med stor makt eller högt inflytande. | Ordet används ofta med en ironisk ton om en lokal pamp. |
+| VARSEBLI | Högskoleprovet (Sverige) | hard | Bli medveten om något genom sina sinnen. | Efter en stund i mörkret kunde vandraren börja göra detta med konturerna. |
+| DISPUTATION | Högskoleprovet (Sverige) | hard | Offentlig granskning där en doktorand försvarar sin avhandling. | En opponent ställer frågor vid denna akademiska tillställning. |
+| SJÄLVUTPLÅNING | Högskoleprovet (Sverige) | hard | Att ständigt tränga undan sina egna behov och sin personlighet. | Hänsyn till andra kan gå så långt att det egna jaget nästan försvinner. |
+| FABEL | Högskoleprovet (Sverige) | easy | Kort berättelse, ofta med talande djur, som förmedlar en lärdom. | Räven och druvorna är ett känt exempel på denna berättelsetyp. |
+| KONCERN | Högskoleprovet (Sverige) | easy | Grupp av företag med ett gemensamt moderbolag. | Flera juridiskt skilda bolag kan ingå i denna ekonomiska enhet. |
+| HÖGMODIG | Högskoleprovet (Sverige) | hard | Överdrivet stolt över sin egen förträfflighet. | Den som anser sig stå långt över sina medmänniskor kan beskrivas så. |
+| EVENTUALITET | Högskoleprovet (Sverige) | hard | Möjlig händelse som man behöver räkna med. | En reservplan upprättas för en sådan som kanske aldrig inträffar. |
+| SAMARIT | Högskoleprovet (Sverige) | hard | Medmänniska som osjälviskt hjälper någon i nöd. | Benämningen anknyter till en biblisk berättelse om hjälp åt en främling. |
+| BEFÄNGD | Högskoleprovet (Sverige) | hard | Helt orimlig eller förnuftsstridig. | Ett förslag utan någon rimlig verklighetsförankring kan avfärdas så. |
+| JOKK | Högskoleprovet (Sverige) | hard | Bäck eller mindre vattendrag i fjälltrakterna. | Vandraren behövde vada över denna på väg genom dalen. |
+| SOVRING | Högskoleprovet (Sverige) | hard | Urval där mindre lämpligt material sorteras bort. | Redaktören gör detta innan de bästa bidragen går vidare. |
+| TEMPUS | Högskoleprovet (Sverige) | easy | Grammatisk kategori som uttrycker tid genom verbformer. | Presens och preteritum är exempel inom denna kategori. |
+| DAGSLÄNDA | Högskoleprovet (Sverige) | hard | Bildligt: något som får uppmärksamhet men snabbt försvinner. | En trend som glöms bort efter en vecka kan beskrivas med detta insektsnamn. |
+| GRILLER | Högskoleprovet (Sverige) | hard | Besynnerliga eller ogrundade föreställningar. | Någon som har fått sådana i huvudet kan vara svår att övertyga. |
+| OTVUNGET | Högskoleprovet (Sverige) | hard | På ett naturligt och avspänt sätt. | Samtalet flöt utan stelhet trots att deltagarna nyss hade träffats. |
+| SKÖVLA | Högskoleprovet (Sverige) | easy | Förstöra eller plundra ett område hänsynslöst. | Att avverka en skog utan hänsyn till återväxt kan beskrivas med detta verb. |
+| UPPDAGA | Högskoleprovet (Sverige) | hard | Avslöja något som tidigare varit dolt. | Granskningen lyckades göra detta med bokföringens oegentligheter. |
+| SURA | Högskoleprovet (Sverige) | hard | En av Koranens avgränsade huvuddelar. | Al-Fatiha är den första av dessa 114 textdelar. |
+| FÖRELIGGA | Högskoleprovet (Sverige) | hard | Finnas eller vara för handen. | I formell text kan det sägas att särskilda skäl gör detta. |
+| KORPULENT | Högskoleprovet (Sverige) | hard | Med stor och fyllig kroppshydda. | Ett äldre, formellt ord för en kraftigt byggd eller fetlagd person. |
+| FORMALISERA | Högskoleprovet (Sverige) | hard | Ge något bestämda regler eller en officiell form. | Ett informellt samarbete kan få stadgar när parterna gör detta. |
+| PÅDRAG | Högskoleprovet (Sverige) | easy | Omfattande insats av personal och utrustning. | Ett larm kan leda till ett stort sådant med flera räddningsfordon. |
+| HEMATOLOGI | Högskoleprovet (Sverige) | hard | Medicinskt kunskapsområde om blod och blodsjukdomar. | Specialiteten omfattar bland annat forskning om blodbildande organ. |
+| SPATIÖS | Högskoleprovet (Sverige) | hard | Rymlig och med gott om utrymme. | En bostad med generösa ytor kan beskrivas med detta formella ord. |
+| KAKOFONI | Högskoleprovet (Sverige) | hard | Oordnad blandning av skärande eller störande ljud. | Flera larm och högtalare samtidigt kan skapa en sådan ljudbild. |
+| TILLGODOSE | Högskoleprovet (Sverige) | easy | Se till att ett behov eller krav blir uppfyllt. | Planeringen måste göra detta med både tillgänglighet och säkerhet. |
+| YMPA | Högskoleprovet (Sverige) | hard | Förena en växtdel med en annan växt så att de växer samman. | En fruktodlare kan göra detta för att få en önskad sort på en grundstam. |
+| GLUPANDE | Högskoleprovet (Sverige) | hard | Mycket stark och svår att mätta. | Ordet beskriver ofta aptit men kan också gälla kunskapstörst. |
+| KARG | Högskoleprovet (Sverige) | hard | Torftig och med knapp växtlighet eller små resurser. | Ett stenigt landskap där få växter överlever kan beskrivas så. |
+| FÅ SINA FISKAR VARMA | Högskoleprovet (Sverige) | hard | Bli ordentligt utskälld. | Detta bildliga uttryck kan beskriva följden av att bli påkommen med ett grovt slarv. |
+| ANDEFATTIG | Högskoleprovet (Sverige) | hard | Torftig på tankar, fantasi eller innehåll. | Ett tal fyllt av tomma fraser kan få detta omdöme. |
+| PASSEPARTOUT | Högskoleprovet (Sverige) | hard | Kartongram mellan en bild och dess yttre ram. | Den breda ljusa kanten runt akvarellen hindrar också bilden från att ligga direkt mot glaset. |
+| RELEVANS | Högskoleprovet (Sverige) | hard | Betydelse för just den fråga som behandlas. | En uppgift kan vara sann men ändå sakna detta för utredningen. |
+| FÖRFAREN | Högskoleprovet (Sverige) | hard | Skicklig genom lång erfarenhet. | En hantverkare som behärskar även svåra moment kan beskrivas så. |
+| OCKRA | Högskoleprovet (Sverige) | hard | Gult till rödbrunt jordpigment. | Denna traditionella målarfärg får sin kulör från järnföreningar. |
+| SYNAS | Högskoleprovet (Sverige) | hard | Förefalla eller verka vara på ett visst sätt. | I formuleringen ”Det tycks vara rimligt” kan ett mer formellt verb ersätta tycks. |
+| INDOLENS | Högskoleprovet (Sverige) | hard | Brist på energi och benägenhet till overksamhet. | Tillståndet kännetecknas av att initiativ uteblir trots att uppgifter väntar. |
+| VARA LIVEGEN | Högskoleprovet (Sverige) | hard | Vara personligt ofri och bunden till en jordherre. | Uttrycket beskriver en bonde som inte fritt får lämna sin herres mark. |
+| ARITMETIK | Högskoleprovet (Sverige) | hard | Läran om tal och grundläggande räkneoperationer. | Addition och division hör till detta matematiska område. |
+| PÅBJUDA | Högskoleprovet (Sverige) | hard | Bestämma att något måste göras. | En myndighet kan med stöd av regler göra detta med en viss åtgärd. |
+| INDIGNERAD | Högskoleprovet (Sverige) | hard | Upprörd över något som uppfattas som orätt eller ovärdigt. | Reaktionen på ett uppenbart maktmissbruk kan beskrivas så. |
+| FÖRTA | Högskoleprovet (Sverige) | hard | Minska eller ta bort en verkan eller känsla. | Ett dåligt avslut kan göra detta med glädjen över en annars lyckad kväll. |
+| NAMNE | Högskoleprovet (Sverige) | easy | Person som har samma namn som en annan. | Två kollegor som båda heter Erik är detta i förhållande till varandra. |
+| ESKALERA | Högskoleprovet (Sverige) | easy | Öka i omfattning eller intensitet. | En konflikt kan göra detta när allt fler parter dras in. |
+| ZENIT | Högskoleprovet (Sverige) | hard | Bildligt: den allra högsta punkten i en utveckling. | En karriär kan nå denna punkt innan framgångarna börjar avta. |
+| RAPSODI | Högskoleprovet (Sverige) | hard | Musikstycke med fri uppbyggnad och växlande avsnitt. | Kompositören kan förena flera melodiska teman utan en strikt formmall. |
+| SAMPLA | Högskoleprovet (Sverige) | hard | Ta ut stickprov ur ett större material. | Forskaren kan göra detta när hela populationen inte kan undersökas. |
+| BURDUS | Högskoleprovet (Sverige) | hard | Framfusig och utan finare hänsyn. | Ett mycket rakt bemötande som nästan känns påträngande kan vara sådant. |
+| SAKRISTIA | Högskoleprovet (Sverige) | hard | Kyrkorum där prästen förbereder sig och kyrkliga föremål förvaras. | Före gudstjänsten kan mässkläder tas på i detta sidorum. |
+| DIKTERA | Högskoleprovet (Sverige) | hard | Bestämma villkoren utan att ge andra verkligt inflytande. | Den starkare parten försökte göra detta med fredsavtalets innehåll. |
+| OLÄGENHET | Högskoleprovet (Sverige) | easy | Besvär eller nackdel som något orsakar. | En avstängd entré kan medföra en sådan för besökarna. |
+| NEDRIG | Högskoleprovet (Sverige) | hard | Moraliskt usel och avsiktligt elak. | Att förödmjuka någon som inte kan försvara sig kan vara en sådan handling. |
+| PROLOG | Högskoleprovet (Sverige) | hard | Inledande avsnitt före ett verks huvudhandling. | Läsaren möter denna före romanens första egentliga kapitel. |
+| ÅSAMKA | Högskoleprovet (Sverige) | hard | Orsaka någon skada, lidande eller kostnad. | Ett ogenomtänkt beslut kan göra detta med stora förluster för verksamheten. |
+| FÅLLA | Högskoleprovet (Sverige) | easy | Vika in och sy fast kanten på ett tyg. | Sömmerskan gör detta för att gardinen inte ska fransa sig. |
+| VANMÄKTIG | Högskoleprovet (Sverige) | hard | Utan förmåga att påverka eller ingripa. | Den som tvingas bevittna en orättvisa utan att kunna stoppa den kan känna sig så. |
+| GNEJS | Högskoleprovet (Sverige) | hard | Omvandlad bergart som ofta har tydliga band. | Ljusa och mörka mineral bildar ofta strimmor i denna vanliga svenska bergart. |
+| KONTAMINERAD | Högskoleprovet (Sverige) | hard | Förorenad av oönskade ämnen eller mikroorganismer. | Ett laboratorieprov som fått främmande material i sig är detta. |
+| GENERERA | Högskoleprovet (Sverige) | hard | Frambringa eller skapa något. | En satsning kan göra detta med nya idéer eller arbetstillfällen. |
+| KONDENS | Högskoleprovet (Sverige) | easy | Vätskedroppar som bildas när ånga kyls och övergår till vätska. | Imman på ett kallt glas är ett vardagligt exempel. |
+| ENTREPRENÖR | Högskoleprovet (Sverige) | easy | Person som tar initiativ till och driver affärsverksamhet. | Den som omsätter en idé i ett nytt företag kan kallas detta. |
+| VALHÄNT | Högskoleprovet (Sverige) | hard | Oskicklig och fumlig i sina rörelser eller sitt handlande. | Ett tafatt försök att hantera ett obekant verktyg kan beskrivas så. |
+| DISPENSER | Högskoleprovet (Sverige) | hard | Behållare som lämnar ut innehåll i lagom portioner. | Tvålen på en offentlig toalett kan komma ur en sådan. |
+| STAS | Högskoleprovet (Sverige) | hard | Ansamling av blod när avflödet hindras. | Begreppet förekommer när blodet stockar sig i ett kärlområde. |
+| FARSI | Högskoleprovet (Sverige) | hard | Ett annat namn på persiska språket. | Detta språknamn används av många talare i Iran. |
+| UNDERHAND | Högskoleprovet (Sverige) | hard | Inofficiellt och utan öppen offentlig behandling. | Parterna kan föra sådana samtal innan en formell förhandling börjar. |
+| ESPADRILL | Högskoleprovet (Sverige) | hard | Lätt sommarsko med sula av flätat rep eller liknande material. | Skotypen förknippas med tygovandel och traditionellt med Medelhavsområdet. |
+| FRISKA UPP | Högskoleprovet (Sverige) | easy | Åter göra något tydligt eller aktuellt i minnet. | En kort genomgång kan hjälpa dig att göra detta med gamla kunskaper. |
+| TILLFYLLEST | Högskoleprovet (Sverige) | hard | I tillräcklig omfattning. | Ett formellt ord som kan användas när ytterligare åtgärder inte behövs. |
+| SISU | Högskoleprovet (Sverige) | hard | Uthållig beslutsamhet även när motgångarna är stora. | Det finska begreppet förknippas med att fortsätta när krafterna tycks vara slut. |
+| KARENS | Högskoleprovet (Sverige) | hard | Period av väntan innan något får börja gälla. | En försäkring kan ha en sådan tid innan ersättning kan lämnas. |
+| SKRODERA | Högskoleprovet (Sverige) | hard | Skryta högljutt och överdrivet. | Den som ständigt berättar om sina påstådda stordåd kan sägas göra detta. |
+| HALSSTARRIG | Högskoleprovet (Sverige) | hard | Envist ovillig att ändra sig. | Inte ens välgrundade invändningar får en sådan person att ge efter. |
+| LETARGI | Högskoleprovet (Sverige) | hard | Tillstånd av påtaglig slöhet och brist på initiativ. | Efter en lång period av passivitet behöver verksamheten bryta sig ur detta tillstånd. |
+| GÅ PÅ I ULLSTRUMPORNA | Högskoleprovet (Sverige) | hard | Fortsätta framåt utan att låta sig hejdas. | Uttrycket beskriver någon som fortsätter oförskräckt trots invändningar. |
+| KVANTIFIERA | Högskoleprovet (Sverige) | hard | Uttrycka något som en mätbar mängd. | Analytikern försöker göra detta med effekten genom att ange ett tal. |
+| PÅLAGA | Högskoleprovet (Sverige) | hard | Betungande avgift eller skatt som någon åläggs. | En ny sådan kan öka kostnaden för hushållen utan att de själva valt den. |
+| OFÖRSTÄLLD | Högskoleprovet (Sverige) | hard | Äkta och utan försök att dölja känslan. | En spontan glädje som inte spelas upp för andra kan beskrivas så. |
+| SCRIPTA | Högskoleprovet (Sverige) | hard | Filmmedarbetare som bevakar kontinuiteten mellan tagningar. | Denna person noterar exempelvis var ett glas stod i föregående scen. |
+| FÖREKOMMA | Högskoleprovet (Sverige) | hard | Handla i förväg för att hinna före eller hindra något. | Genom att svara innan frågan ställs kan man göra detta med en invändning. |
+| UNDFALLANDE | Högskoleprovet (Sverige) | hard | Benägen att ge efter för andra. | En förhandlare som accepterar varje krav utan motstånd är sådan. |
+| DISKREPANS | Högskoleprovet (Sverige) | hard | Bristande överensstämmelse mellan två uppgifter eller förhållanden. | En sådan finns när rapportens totalsumma inte stämmer med delposterna. |
+| INFRASTRUKTUR | Högskoleprovet (Sverige) | easy | Grundläggande anläggningar och nät som får ett samhälle att fungera. | Vägar, elnät och vattenledningar är exempel på detta. |
+| KLAVERTRAMP | Högskoleprovet (Sverige) | easy | Pinsamt misstag i ett socialt sammanhang. | Att skämta om något som nyss drabbat värden kan bli ett sådant. |
+| EKIPAGE | Högskoleprovet (Sverige) | hard | Fordon med dragdjur, särskilt häst och vagn. | På den historiska uppvisningen rullade ett elegant sådant förbi. |
+| KONSTELLATION | Högskoleprovet (Sverige) | hard | Sammansättning eller gruppering av personer eller delar. | Efter valet kan partierna bilda en helt ny sådan. |
+| FALLENHET | Högskoleprovet (Sverige) | hard | Naturlig benägenhet eller begåvning för något. | Den som tidigt har lätt för att uppfatta melodier kan ha detta för musik. |
+| MARKANT | Högskoleprovet (Sverige) | easy | Tydligt framträdande och lätt att märka. | En skillnad som syns direkt vid jämförelsen kan beskrivas så. |
+| FÖRVANSKA | Högskoleprovet (Sverige) | hard | Förändra något så att dess ursprungliga innebörd blir felaktig. | Ett missvisande citat kan göra detta med en talares budskap. |
+| STINN | Högskoleprovet (Sverige) | hard | Så full att innehållet spänner eller pressar. | En väska packad till bristningsgränsen kan beskrivas så. |
+| DUST | Högskoleprovet (Sverige) | hard | Kortare kamp eller kraftmätning. | Två debattörer kan ta en sådan om budgetens prioriteringar. |
+| LUTTRAD | Högskoleprovet (Sverige) | hard | Härdad av svårigheter och erfarenheter. | Efter många motgångar blir personen mindre lätt överraskad av nya problem. |
+| EBENHOLTS | Högskoleprovet (Sverige) | hard | Mycket mörkt och hårt träslag. | Materialet har traditionellt använts till bland annat svarta pianotangenter. |
+| DYNAMISK | Högskoleprovet (Sverige) | hard | Präglad av rörelse, kraft och förändring. | En miljö där idéer snabbt utvecklas och omsätts kan beskrivas så. |
+| PERMITTERA | Högskoleprovet (Sverige) | hard | Tillfälligt befria en anställd från arbete utan att anställningen upphör. | Vid arbetsbrist kan en arbetsgivare göra detta i stället för att säga upp personen. |
+| INGRODD | Högskoleprovet (Sverige) | hard | Djupt fastsittande och svår att få bort. | En vana kan vara lika sådan som gammal smuts i en skarv. |
+| ORIGAMI | Högskoleprovet (Sverige) | hard | Japansk konst att skapa former genom att vika papper. | En trana kan framställas ur ett enda ark med denna teknik. |
+| SKY | Högskoleprovet (Sverige) | hard | Medvetet hålla sig undan från något. | Den som inte vill uppmärksammas kan göra detta med offentligheten. |
+| ARMATUR | Högskoleprovet (Sverige) | hard | Anordning som håller och omsluter en ljuskälla. | Elektrikern monterar denna i taket innan lampan sätts på plats. |
+| ISCENSÄTTA | Högskoleprovet (Sverige) | hard | Arrangera och genomföra ett planerat förlopp. | En regissör kan göra detta med en pjäs, en bedragare med en falsk händelse. |
+| BEREDVILLIGT | Högskoleprovet (Sverige) | hard | Med tydlig vilja att hjälpa eller ställa upp. | Kollegan tog utan tvekan på sig uppgiften när någon behövde avlastning. |
+| ENFALD | Högskoleprovet (Sverige) | hard | Brist på förstånd eller omdöme. | Att okritiskt tro på varje orimligt löfte kan ses som ett uttryck för detta. |
+| GEMENER | Högskoleprovet (Sverige) | easy | Bokstäver i den lilla formen, till skillnad från versaler. | I ordet Stockholm är alla tecken efter det första av denna typ. |
+| TILLBAKAVISA | Högskoleprovet (Sverige) | hard | Avvisa ett påstående som felaktigt. | Den utpekade personen kan göra detta med en anklagelse. |
+| LE I MJUGG | Högskoleprovet (Sverige) | hard | Visa ett belåtet leende i smyg. | Uttrycket passar den som i tysthet gläds åt en ironisk vändning. |
+| SATIN | Högskoleprovet (Sverige) | hard | Tyg med slät och glänsande rätsida. | Vävsättet ger klänningen en blank yta som fångar ljuset. |
+| ODELAT | Högskoleprovet (Sverige) | hard | Helt och utan reservationer. | Ett stöd som ges utan några förbehåll kan beskrivas med detta ord. |
+| VARA UR SLAG | Högskoleprovet (Sverige) | hard | Inte vara i sin vanliga goda form. | Uttrycket passar när en annars skicklig person tillfälligt presterar sämre. |
+| KONSTFÄRDIGT | Högskoleprovet (Sverige) | hard | Med stor hantverksskicklighet och omsorg om detaljer. | Ett intrikat mönster kan vara utfört på detta sätt. |
+| HÖGDRAGEN | Högskoleprovet (Sverige) | hard | Överlägsen och nedlåtande i sitt uppträdande. | Den som knappt bevärdigar andra en blick kan ge ett sådant intryck. |
+| INDICIER | Högskoleprovet (Sverige) | hard | Omständigheter som indirekt talar för ett visst händelseförlopp. | Spår kan peka mot en förklaring utan att någon har bevittnat händelsen. |
+| DRA FÖRSORG OM | Högskoleprovet (Sverige) | hard | Se till att någon eller något får nödvändig omsorg. | Ett formellt uttryck för att ansvara för exempelvis ett barns försörjning. |
+| VIND FÖR VÅG | Högskoleprovet (Sverige) | hard | Utan styrning, tillsyn eller omsorg. | Uttrycket beskriver hur något lämnas åt sitt eget öde. |
+| INFÖRLIVA | Högskoleprovet (Sverige) | hard | Göra något till en del av en större helhet. | Ett museum kan göra detta med en ny donation i sina samlingar. |
+| KAPLAN | Högskoleprovet (Sverige) | hard | Präst med en särskild tjänst eller en biträdande prästroll. | Benämningen förekommer bland annat för präster knutna till vissa institutioner. |
+| TILLBUD | Högskoleprovet (Sverige) | hard | Händelse som kunde ha lett till en olycka. | Ett föremål faller nära en person utan att träffa; detta ska ändå rapporteras. |
+| TRAKTÖR | Högskoleprovet (Sverige) | hard | Person som driver en restaurang eller ett värdshus. | Ett äldre ord för den som yrkesmässigt står för matservering åt gäster. |
+| ACKREDITERA | Högskoleprovet (Sverige) | hard | Ge någon officiell behörighet att företräda eller bevaka. | En journalist kan behöva bli godkänd på detta sätt inför en internationell konferens. |
+| KOMMA TILL KORTA | Högskoleprovet (Sverige) | hard | Inte räcka till eller lyckas i en situation. | Uttrycket passar när ens förmåga visar sig otillräcklig inför uppgiften. |
+| DYSENTERI | Högskoleprovet (Sverige) | hard | Tarminfektion som kan ge blodig diarré. | Denna sjukdom är historiskt också känd som rödsot. |
+| BYLINE | Högskoleprovet (Sverige) | hard | Namnangivelse som visar vem som skrivit en artikel. | Läsaren hittar ofta journalistens namn i denna rad vid texten. |
+| LOGOPEDI | Högskoleprovet (Sverige) | hard | Kunskapsområde om bedömning och behandling av tal-, språk- och röstsvårigheter. | Afasi och stamning är exempel på svårigheter som kan behandlas inom området. |
+| STUTERI | Högskoleprovet (Sverige) | hard | Anläggning där hästar föds upp för avel. | Här väljs hingstar och ston med tanke på kommande generationer. |
+| ABDIKERA | Högskoleprovet (Sverige) | hard | Avstå från sin ställning som regerande monark. | En kung kan göra detta och låta tronföljaren ta över. |
+| INTENSITET | Högskoleprovet (Sverige) | easy | Grad av styrka i något. | Ljus, träning och känslor kan alla variera i detta avseende. |
+| REPLIKERA | Högskoleprovet (Sverige) | hard | Svara på ett yttrande, ofta med en invändning. | Debattören begär ordet för att göra detta efter motståndarens påstående. |
+| KOMPARATIV | Högskoleprovet (Sverige) | hard | Som bygger på jämförelser. | En studie av skillnader mellan två skolsystem kan beskrivas så. |
+| HISNANDE | Högskoleprovet (Sverige) | easy | Så svindlande att det nästan ger yrsel. | Utsikten över ett brant stup kan vara sådan. |
+| ALOE | Högskoleprovet (Sverige) | hard | Växt med tjocka, vattenlagrande blad. | Vera är ett välkänt artnamn inom detta växtsläkte. |
+| INTRAVENÖST | Högskoleprovet (Sverige) | hard | Direkt in i en ven. | Ordet beskriver tillförselvägen när ett läkemedel ges genom en infart i blodbanan. |
+| SMÄLTDEGEL | Högskoleprovet (Sverige) | hard | Bildligt: miljö där skilda kulturer eller idéer blandas. | En hamnstad med många influenser kan beskrivas med detta metallurgiska ord. |
+| DATORTOMOGRAFI | Högskoleprovet (Sverige) | hard | Undersökning som skapar skiktbilder med röntgen och datorbearbetning. | Metoden förkortas ofta DT och kan visa kroppens inre i tunna snitt. |
+| INFANTIL | Högskoleprovet (Sverige) | hard | Barnslig på ett sätt som inte passar åldern. | En vuxens omogna reaktion kan beskrivas med detta ord. |
+| KORRESPONDERA | Högskoleprovet (Sverige) | hard | Motsvara eller stämma överens med något. | Två uppgifter gör detta när de passar ihop utan motsägelse. |
+| BLOTTSTÄLLD | Högskoleprovet (Sverige) | hard | Utan ekonomiska tillgångar och nödvändiga medel. | Efter att ha förlorat allt står personen utan möjlighet att försörja sig. |
+| DISSONANS | Högskoleprovet (Sverige) | hard | Spänningsfylld eller skärande samklang. | I musik kan en sådan skapa en förväntan på upplösning. |
+| ESPERANTO | Högskoleprovet (Sverige) | hard | Konstruerat språk avsett att underlätta internationell kommunikation. | Språket lanserades av Zamenhof och har regelbunden grammatik. |
+| INBEGRIPA | Högskoleprovet (Sverige) | hard | Ha något som en del av en helhet. | Ett pris kan göra detta med både resa och logi. |
+| SOM FÖRGJORT | Högskoleprovet (Sverige) | hard | Till synes omöjligt att lyckas med trots upprepade försök. | Uttrycket används när allt verkar motarbeta det man försöker åstadkomma. |
+| POLITYR | Högskoleprovet (Sverige) | hard | Yttre förfining i uppträdande eller framtoning. | Ett elegant sätt kan dölja bristande omtanke bakom en social sådan. |
+| FRIST | Högskoleprovet (Sverige) | hard | Medgiven tid innan en skyldighet måste uppfyllas. | Den som får ytterligare tio dagar att betala har beviljats en sådan. |
+| BÄRA HUNDHUVUDET | Högskoleprovet (Sverige) | hard | Få ta skulden, ofta för något flera har ansvar för. | Uttrycket beskriver den person som ensam får stå till svars för gruppens misstag. |
+| PUBLIC SERVICE | Högskoleprovet (Sverige) | hard | Radio och television med uppdrag att verka för hela allmänheten. | Begreppet förknippas med oberoende programverksamhet och ett brett samhällsuppdrag. |
+| CIRRUS | Högskoleprovet (Sverige) | hard | Höga, tunna moln som består av iskristaller. | Molntypen ser ofta ut som vita fjädrar eller trådar. |
+| ANBELANGA | Högskoleprovet (Sverige) | hard | Angå eller röra någon eller något. | Ett ålderdomligt verb som kan inleda ett resonemang om vad saken beträffar. |
+| UPPDÄMT | Högskoleprovet (Sverige) | hard | Tillbakahållet så att ett tryck eller behov har byggts upp. | Ilska som länge hållits inne kan beskrivas med detta ord. |
+| KVOTERA | Högskoleprovet (Sverige) | hard | Fördela enligt bestämda andelar. | Platser kan fördelas på detta sätt mellan olika grupper. |
+| KANVAS | Högskoleprovet (Sverige) | hard | Kraftigt och tätt vävt tyg. | Materialet kan användas till tåliga väskor och målardukar. |
+| DET GÅR PÅ ETT UT | Högskoleprovet (Sverige) | hard | De olika alternativen ger samma resultat. | Uttrycket passar när det saknar betydelse vilken av två vägar man väljer. |
+| INTERNALISERA | Högskoleprovet (Sverige) | hard | Göra omgivningens normer eller föreställningar till sina egna. | En regel kan börja kännas självklar även när ingen längre påminner om den. |
+| MALÖR | Högskoleprovet (Sverige) | hard | Mindre olycklig händelse eller missöde. | Ett spill på den nydukade bordsduken kan kallas detta. |
+| PÄRLSPONT | Högskoleprovet (Sverige) | hard | Panelbräda med en rundad dekorativ profil vid skarven. | Den smala upphöjningen ger äldre träpanel dess karakteristiska utseende. |
+| MATERIALISERA | Högskoleprovet (Sverige) | hard | Ge konkret eller fysisk form åt något. | När en idé omsätts i ett fysiskt föremål får den på detta sätt en påtaglig gestalt. |
+| MAGENTA | Högskoleprovet (Sverige) | hard | Starkt rödviolett färg. | Tillsammans med cyan och gult används denna kulör vid färgtryck. |
+| BISTER | Högskoleprovet (Sverige) | hard | Sträng och allvarlig, ofta med ett hårt uttryck. | Ett ansikte utan spår av leende kan se sådant ut. |
+| ADEKVAT | Högskoleprovet (Sverige) | hard | Väl lämpad för situationen eller ändamålet. | En åtgärd som motsvarar problemets art och omfattning kan beskrivas så. |
+| ARKAISM | Högskoleprovet (Sverige) | hard | Ålderdomligt ord eller uttryck. | En författare kan använda en sådan för att ge texten en historisk prägel. |
+| STIGMATISERA | Högskoleprovet (Sverige) | hard | Stämpla någon som socialt avvikande och mindre värd. | Att knyta skam till en viss grupp kan beskrivas med detta verb. |
+| PATRIARKAT | Högskoleprovet (Sverige) | hard | Samhällsordning där män som grupp har den dominerande makten. | Begreppet används för att beskriva strukturell manlig överordning. |
+| OKTAV | Högskoleprovet (Sverige) | hard | Tonintervall mellan en ton och nästa med dubbla frekvensen. | Från ett C till närmast högre C är det ett sådant intervall. |
+| EMFATISKT | Högskoleprovet (Sverige) | hard | Med kraftig betoning och tydligt eftertryck. | Talaren underströk sin ståndpunkt på detta sätt så att ingen kunde missa den. |
+| MISSTROENDEVOTUM | Högskoleprovet (Sverige) | hard | Omröstning om huruvida en regering eller minister har parlamentets förtroende. | En sådan kan leda till att den politiska ledningen måste avgå. |
+| HOSPITALISERAD | Högskoleprovet (Sverige) | hard | Så van vid institutionsvård att självständigheten har minskat. | Efter mycket lång tid på sjukhus kan vardagen utanför institutionen bli svår att hantera. |
+| ALPINISM | Högskoleprovet (Sverige) | hard | Bergsbestigning i höga och ofta tekniskt krävande berg. | Isyxa, rep och glaciärer förknippas med denna verksamhet. |
+| GESTALTA | Högskoleprovet (Sverige) | easy | Ge form åt eller framställa något. | En skådespelare kan göra detta med en rollfigur. |
+| AMNESTI | Högskoleprovet (Sverige) | hard | Generellt beslut att efterskänka straff för en grupp. | Efter en politisk förändring kan fångar friges genom ett sådant beslut. |
+| BRÅDSTÖRTAT | Högskoleprovet (Sverige) | hard | Plötsligt och utan tid till ordentlig eftertanke. | Ett avsked kan ske så hastigt att ingen hinner förbereda sig. |
+| SCHABRAK | Högskoleprovet (Sverige) | hard | Stort tygstycke, bland annat som underlag under en sadel. | Mellan hästens rygg och sadeln kan detta ligga. |
+| KYMIG | Högskoleprovet (Sverige) | hard | Olustig eller obehaglig. | En situation som lämnar en vag känsla av obehag kan beskrivas så. |
+| PEANG | Högskoleprovet (Sverige) | hard | Kirurgiskt instrument som klämmer fast exempelvis ett blodkärl. | Redskapet liknar en sax men används för att hålla eller stänga till. |
+| UPPLÅTA | Högskoleprovet (Sverige) | hard | Låta någon annan använda något man förfogar över. | En förening kan göra detta med sin lokal inför ett möte. |
+| SUBTILITET | Högskoleprovet (Sverige) | hard | Fin nyans eller svårfångad finess. | En läsare kan missa denna i ett ironiskt formulerat stycke. |
+| FRIMODIG | Högskoleprovet (Sverige) | hard | Öppen och orädd att uttrycka sig. | Den som säger sin mening utan skygghet kan beskrivas så. |
+| DRIVE | Högskoleprovet (Sverige) | hard | Samlad kampanj eller kraftansträngning för ett visst mål. | En butik kan ordna en tillfällig sådan för att öka försäljningen. |
+| ORDINERA | Högskoleprovet (Sverige) | easy | Föreskriva en behandling eller åtgärd. | Läkaren kan göra detta med ett läkemedel efter en undersökning. |
+| MÅLSÄGANDE | Högskoleprovet (Sverige) | hard | Person mot vilken ett brott har begåtts eller som lidit skada av det. | I en rättegång kan denna person biträdas av ett särskilt ombud. |
+| EMINENT | Högskoleprovet (Sverige) | hard | Synnerligen framstående eller utmärkt. | En mycket skicklig forskare kan få detta lovord. |
+| APERITIF | Högskoleprovet (Sverige) | hard | Dryck som serveras före maten för att väcka aptiten. | Gästerna kan bjudas på denna medan de väntar på förrätten. |
+| OFÖRSKYLLT | Högskoleprovet (Sverige) | hard | Utan egen skuld eller förtjänst. | Den som kritiseras trots att personen inte gjort något fel drabbas så. |
+| ACKUMULATION | Högskoleprovet (Sverige) | hard | Gradvis ansamling av något. | När små mängder tillkommer under lång tid uppstår denna process. |
+| PRYGLA | Högskoleprovet (Sverige) | hard | Misshandla eller bestraffa genom upprepade slag. | Ordet förekommer i historiska beskrivningar av kroppslig bestraffning. |
+| ESTRAD | Högskoleprovet (Sverige) | hard | Upphöjt golv eller plattform för framträdanden. | Talaren stiger upp på denna för att synas över publiken. |
+| NAIV | Högskoleprovet (Sverige) | easy | Alltför godtrogen och utan tillräcklig erfarenhet. | Den som tror att varje löfte måste vara ärligt kan beskrivas så. |
+| HÖGAKTNING | Högskoleprovet (Sverige) | hard | Djup respekt och uppskattning. | Ordet förekommer i högtidliga avslutningar på äldre brev. |
+| KANDERA | Högskoleprovet (Sverige) | hard | Täcka frukt eller annat med ett lager socker. | En konditor kan behandla apelsinskal på detta sätt. |
+| FÖRBEHÅLL | Högskoleprovet (Sverige) | hard | Villkor eller reservation som begränsar ett medgivande. | Ett ja kan åtföljas av ett sådant om vissa krav först måste uppfyllas. |
+| OAVVÄNT | Högskoleprovet (Sverige) | hard | Utan avbrott eller utan att vända bort blicken. | Den som stirrar på samma punkt under lång tid kan göra det så. |
+| KAROTEN | Högskoleprovet (Sverige) | hard | Gulorange pigment som finns i bland annat morötter. | Vissa former av detta ämne kan omvandlas till vitamin A i kroppen. |
+| PROFAN | Högskoleprovet (Sverige) | hard | Som hör till det världsliga och inte det religiösa. | Musik utan kyrklig anknytning kan beskrivas så. |
+| BRUKARE | Högskoleprovet (Sverige) | easy | Person som tar del av vård, omsorg eller en annan tjänst. | Inom hemtjänsten används denna benämning om mottagaren av insatserna. |
+| GENMÄLA | Högskoleprovet (Sverige) | hard | Svara på ett yttrande, särskilt med en invändning. | Den tilltalade begär ordet för att bemöta det som nyss sagts. |
+| KANON | Högskoleprovet (Sverige) | hard | Urval av verk som anses särskilt betydelsefulla inom ett område. | I litteraturdebatten diskuteras vilka författare som ska ingå i en sådan. |
+| PICCOLO | Högskoleprovet (Sverige) | hard | Hotellanställd som hjälper gäster med bagage och ärenden. | Denna yrkesperson kan bära resväskorna från entrén till rummet. |
+| NYCKFULL | Högskoleprovet (Sverige) | hard | Som ändrar sig snabbt och är svår att förutse. | Ett humör som plötsligt växlar utan tydlig anledning kan beskrivas så. |
+| FÖREKOMST | Högskoleprovet (Sverige) | easy | Det att något finns eller påträffas. | En kartläggning kan undersöka detta för en sällsynt art i ett område. |
+| ÄNTRA | Högskoleprovet (Sverige) | hard | Ta sig upp på eller ombord på något. | Sjörövarna gjorde detta med fartyget genom att klättra över relingen. |
+| IN NATURA | Högskoleprovet (Sverige) | hard | I form av varor eller tjänster i stället för pengar. | Den som får mat och bostad som ersättning får betalt på detta sätt. |
+| MAKULATUR | Högskoleprovet (Sverige) | hard | Tryckt papper som kasserats och inte längre ska användas som trycksak. | Feltryckta ark kan hamna i denna hög för återvinning. |
+| FÖRLIKNING | Högskoleprovet (Sverige) | hard | Överenskommelse som avslutar en tvist. | Parterna kan nå en sådan innan domstolen avgör saken. |
+| DERIVERA | Högskoleprovet (Sverige) | hard | Härleda något från ett ursprung eller en utgångspunkt. | Inom språkvetenskapen kan man göra detta med ett ord ur en äldre form. |
+| ALLUSION | Högskoleprovet (Sverige) | hard | Indirekt hänvisning till något som mottagaren förväntas känna till. | En roman kan antyda en biblisk berättelse utan att nämna den vid namn. |
+| FÖRSAGD | Högskoleprovet (Sverige) | hard | Blyg och osäker på att ta plats eller tala. | Den som knappt vågar framföra sin åsikt i sällskap kan beskrivas så. |
+| MODERATOR | Högskoleprovet (Sverige) | easy | Person som leder ett samtal eller en debatt. | Under panelsamtalet fördelar denna person ordet mellan deltagarna. |
+| GRÅTMILD | Högskoleprovet (Sverige) | hard | Lätt rörd till tårar och präglad av sentimentalitet. | Ett avskedstal fullt av känslosamma minnen kan få denna ton. |
+| DRAGPLÅSTER | Högskoleprovet (Sverige) | easy | Något eller någon som lockar många besökare. | Festivalens mest kända artist kan fungera som dess främsta sådana. |
+| SUBVENTIONERA | Högskoleprovet (Sverige) | hard | Ge ekonomiskt stöd som minskar kostnaden för mottagaren. | Staten kan göra detta med en verksamhet så att priset för användaren blir lägre. |
+| SINGEL | Högskoleprovet (Sverige) | hard | Rundat grus som används exempelvis på gångar. | Små stenar knastrar under skorna på uppfarten av detta material. |
+| VETERLIGEN | Högskoleprovet (Sverige) | hard | Så långt någon känner till. | Ordet markerar att ett påstående gäller med den kunskap man har. |
+| ALADÅB | Högskoleprovet (Sverige) | hard | Kall maträtt där ingredienser ligger inbäddade i gelé. | Fisk eller kött kan serveras i denna form efter att spadet har stelnat. |
+| FÖRFARAS | Högskoleprovet (Sverige) | hard | Bli förstörd eller gå till spillo. | Mat som lämnas för länge kan göra detta i stället för att komma till nytta. |
+| NIHILIST | Högskoleprovet (Sverige) | hard | Person som förnekar allmänt erkända värden eller normer. | Den som avvisar föreställningen om giltiga moraliska grundsatser kan kallas detta. |
+| ENDOGEN | Högskoleprovet (Sverige) | hard | Som uppkommer inom ett system eller en organism. | En förklaring söker orsaken inne i själva systemet snarare än i omgivningen. |
+| SVARANDE | Högskoleprovet (Sverige) | hard | Part som ett krav riktas mot i ett tvistemål. | I rätten står denna part gentemot käranden. |
+| FÖRHÄRSKANDE | Högskoleprovet (Sverige) | hard | Som dominerar eller har störst inflytande. | En uppfattning som präglar nästan hela debatten kan beskrivas så. |
+| GLUKOS | Högskoleprovet (Sverige) | hard | En enkel sockerart som också kallas druvsocker. | Denna sockerart utgör en central energikälla för kroppens celler. |
+| URSKULDA | Högskoleprovet (Sverige) | hard | Försöka förklara bort eller mildra någons skuld. | Den som hänvisar till svåra omständigheter kan försöka göra detta med ett misstag. |
+| RESTRIKTION | Högskoleprovet (Sverige) | hard | Regel som begränsar vad som är tillåtet. | En begränsning av hur mycket vatten som får användas är en sådan. |
+| TILL GAGN | Högskoleprovet (Sverige) | hard | Till fördel eller nytta. | En åtgärd som hjälper verksamheten kan sägas vara detta för den. |
+| FLÄRD | Högskoleprovet (Sverige) | hard | Ytlig prakt och prålig elegans. | Lyxiga kläder och glittrande tillställningar kan förknippas med detta. |
+| LÄGGA SORDIN PÅ | Högskoleprovet (Sverige) | hard | Dämpa glädje, entusiasm eller stämning. | Ett tråkigt besked mitt i firandet kan göra detta med festen. |
+| ANDEMENING | Högskoleprovet (Sverige) | hard | Den bakomliggande tanke som en formulering vill uttrycka. | Att följa lagens bokstav är inte alltid detsamma som att följa dess avsikt. |
+| UPPSKÖRTAD | Högskoleprovet (Sverige) | hard | Lurad att betala mer än vad något är värt. | Turisten upptäckte efter köpet att priset varit orimligt högt. |
+| SYMPATISÖR | Högskoleprovet (Sverige) | easy | Person som stöder en rörelse eller idé utan att nödvändigtvis vara medlem. | Den som delar ett partis åsikter kan vara en sådan även utanför partiet. |
+| PORTFOLIO | Högskoleprovet (Sverige) | hard | Samling arbetsprover som visar en persons kunnande. | En formgivare visar ofta upp en sådan vid en anställningsintervju. |
+| GÄCKANDE | Högskoleprovet (Sverige) | hard | Retfull och svår att få grepp om. | Ett undflyende leende som tycks dölja något kan beskrivas så. |
+| SUPERA | Högskoleprovet (Sverige) | hard | Äta en sen kvällsmåltid. | Ett äldre ord för att inta en måltid efter exempelvis ett teaterbesök. |
+| TILLSTYMMELSE | Högskoleprovet (Sverige) | hard | Mycket svagt tecken på att något finns. | Inte ens den minsta antydan till ånger syntes hos personen. |
+| OMEDGÖRLIG | Högskoleprovet (Sverige) | hard | Ovillig att samarbeta eller ge efter. | Den som avvisar varje kompromiss kan beskrivas så. |
+| PASTÖRISERA | Högskoleprovet (Sverige) | hard | Värma ett livsmedel för att minska mängden skadliga mikroorganismer. | Mjölk behandlas ofta på detta sätt innan den säljs. |
+| STRATA | Högskoleprovet (Sverige) | hard | Flera lager eller skikt. | Geologer kan studera dessa avlagringar för att förstå områdets historia. |
+| PSEUDO- | Högskoleprovet (Sverige) | hard | Förled med betydelsen falsk eller skenbar. | Denna förled kan markera att något bara utger sig för att vara vetenskap. |
+| LAGFART | Högskoleprovet (Sverige) | hard | Officiell registrering av vem som äger en fastighet. | Efter ett husköp ansöker köparen om denna inskrivning. |
+| KORTEGE | Högskoleprovet (Sverige) | hard | Högtidligt följe av fordon eller människor. | Vid ett statsbesök kan en sådan röra sig genom staden. |
+| PLACEBO | Högskoleprovet (Sverige) | hard | Preparat utan det verksamma ämne som undersöks i en behandling. | I en studie kan kontrollgruppen få detta för att jämförelsen ska bli möjlig. |
+| BOHEMISK | Högskoleprovet (Sverige) | hard | Obunden av konventioner och vanliga ordningskrav. | En konstnärligt fri livsstil utan fasta rutiner kan beskrivas så. |
+| FRISKA I | Högskoleprovet (Sverige) | hard | Öka i styrka, särskilt om vind. | Seglarna märkte att vinden började göra detta framåt eftermiddagen. |
+| CELLOFAN | Högskoleprovet (Sverige) | hard | Tunn genomskinlig film av regenererad cellulosa. | Blommor eller konfekt kan vara inslagna i detta prasslande material. |
+| KÄNNBAR | Högskoleprovet (Sverige) | easy | Så betydande att effekten tydligt märks. | En stor extra utgift kan bli sådan för ett hushåll med små marginaler. |
+| VANMAKT | Högskoleprovet (Sverige) | hard | Känsla av att sakna möjlighet att påverka. | Den som inte kan ingripa mot en uppenbar orättvisa kan uppleva detta. |
+| ENKOM | Högskoleprovet (Sverige) | hard | Bara för ett visst ändamål eller uteslutande. | Den som reser dit enbart för mötet gör resan så. |
+| JÖKEL | Högskoleprovet (Sverige) | hard | Stor ismassa som långsamt rör sig i landskapet. | Ett nordiskt ord för den isbildning som ofta finns i höga fjäll. |
+| BEJAKA | Högskoleprovet (Sverige) | hard | Förhålla sig positivt till och acceptera något. | Den som välkomnar en förändring i stället för att avvisa den gör detta. |
+| OBLAT | Högskoleprovet (Sverige) | hard | Tunt bröd som används vid nattvarden. | En liten brödskiva som delas ut vid altaret. |
+| INFRIA | Högskoleprovet (Sverige) | easy | Uppfylla något som man har lovat eller väckt förväntningar om. | Efter stora utfästelser måste ledningen också göra vad den sagt. |
+| ALGEBRA | Högskoleprovet (Sverige) | easy | Matematik där bokstäver och andra symboler representerar tal. | Här kan ett okänt värde betecknas med x. |
+| RATIONELL | Högskoleprovet (Sverige) | hard | Grundad på förnuft och logiskt övervägande. | Ett beslut som bygger på sakliga skäl snarare än på en plötslig känsla. |
+| TROJKA | Högskoleprovet (Sverige) | hard | Grupp om tre personer som tillsammans utövar ledning eller makt. | Ledarskapet delas mellan tre personer i stället för att ligga hos en enda. |
+| SPORADISKT | Högskoleprovet (Sverige) | hard | Vid enstaka tillfällen och utan regelbundenhet. | Kontakten sker bara då och då, med långa uppehåll emellan. |
+| LAMELL | Högskoleprovet (Sverige) | hard | Tunn skiva som ingår i en större konstruktion. | Flera sådana tunna delar kan ligga tätt intill varandra i en koppling. |
+| ABONNERA | Högskoleprovet (Sverige) | hard | Boka i förväg för att få använda något under en viss tid. | Ett sällskap kan göra detta med en hel restaurang för sin fest. |
+| RUNDLIG | Högskoleprovet (Sverige) | hard | Rikligt tilltagen i mängd eller omfattning. | En ersättning som är betydligt större än vad man hade räknat med. |
+| EUTANASI | Högskoleprovet (Sverige) | hard | Avsiktligt avslutande av en människas liv för att lindra svårt lidande. | Ett omdiskuterat begrepp i etiska samtal om hjälp att dö. |
+| KAKI | Högskoleprovet (Sverige) | hard | Sandfärgat eller gulbrunt tyg, ofta använt till uniformer. | Ett tyg vars dämpade jordton förknippas med militär klädsel. |
+| ILLUSTRERA | Högskoleprovet (Sverige) | easy | Förtydliga något med bilder eller exempel. | Ett konkret fall kan göra en abstrakt princip lättare att förstå. |
+| REMINISCENS | Högskoleprovet (Sverige) | hard | Svag minnesbild eller återklang av något tidigare upplevt. | En doft kan väcka ett otydligt eko av en sedan länge glömd sommar. |
+| SOM EN LÖPELD | Högskoleprovet (Sverige) | hard | Mycket snabbt och med stor spridning. | Så kan ett uppseendeväckande rykte gå från person till person. |
+| DELIRIUM | Högskoleprovet (Sverige) | hard | Akut tillstånd av förvirring och störd uppmärksamhet. | Den drabbade kan plötsligt få svårt att förstå var hen befinner sig. |
+| INNEVARANDE | Högskoleprovet (Sverige) | hard | Som pågår eller gäller just nu. | I en årsrapport skiljer man det förra året från det som ännu inte avslutats. |
+| KONVENTIONER | Högskoleprovet (Sverige) | hard | Oskrivna sociala regler för hur man förväntas uppträda. | Sådana normer kan styra klädsel och bordsskick utan att vara lagar. |
+| AVPOLLETTERA | Högskoleprovet (Sverige) | hard | Avlägsna eller skicka bort någon från en uppgift eller plats. | En chef som inte längre anses behövas kan få lämna sitt uppdrag. |
+| FÖRORÄTTAD | Högskoleprovet (Sverige) | hard | Sårad av att ha blivit orättvist eller kränkande behandlad. | Så kan någon känna sig efter en förolämpning inför kollegorna. |
+| ANTOLOGI | Högskoleprovet (Sverige) | hard | Samling av utvalda texter, ofta av flera författare. | En bok kan föra samman dikter från många olika poeter. |
+| MIG | Ordklasser i meningar | easy | Ett pronomen för talaren som tar emot något. Jag väntar på ett paket. Det här paketet är till ___. | Paketet ska hamna hos den som säger meningen. Jag väntar på ett paket. Det här paketet är till ___. |
+| DIG | Ordklasser i meningar | easy | Ett pronomen för personen som talaren ger något till och tilltalar. Du väntar på ett paket. Det här paketet är till ___. | Talaren räcker paketet till personen framför sig. Du väntar på ett paket. Det här paketet är till ___. |
+| OSS | Ordklasser i meningar | hard | Ett pronomen för flera mottagare, där talaren ingår. Maja och jag väntar på ett paket. Paketet är till ___. | Paketet är till hela gruppen som talaren själv tillhör. Maja och jag väntar på ett paket. Paketet är till ___. |
+| DEM | Ordklasser i meningar | hard | Ett pronomen för flera andra personer som får något. Oskar och Leo väntar på ett paket. Paketet är till ___. | Paketet är till gruppen som talaren berättar om. Oskar och Leo väntar på ett paket. Paketet är till ___. |
+| VEM | Ordklasser i meningar | easy | Ett frågande pronomen som efterfrågar en person. ___ knackar på dörren? Det är Maja. | Svaret kan vara ett namn, inte en sak eller en plats. ___ knackar på dörren? Det är Maja. |
+| VAD | Ordklasser i meningar | easy | Ett frågande pronomen som efterfrågar en sak. ___ ligger i lådan? En bok. | Svaret kan vara en bok eller en leksak, inte en persons namn. ___ ligger i lådan? En bok. |
+| OCH | Ordklasser i meningar | easy | Binder ihop två saker eller händelser. I väskan finns både en bok ___ en penna. | Båda delarna får vara med. I väskan finns både en bok ___ en penna. |
+| ELLER | Ordklasser i meningar | easy | Visar ett val mellan alternativ. Du får välja en enda frukt: ett äpple ___ ett päron. | Du behöver bara välja en av möjligheterna. Du får välja en enda frukt: ett äpple ___ ett päron. |
+| MEN | Ordklasser i meningar | easy | Visar en motsättning. Jag vill gå ut, ___ jag måste städa först. | Det som kommer sedan skiljer sig från vad man väntar sig. Jag vill gå ut, ___ jag måste städa först. |
+| EFTERSOM | Ordklasser i meningar | hard | Inleder en förklaring av orsaken. Vägen är våt ___ det har regnat. | Tänk på svaret till frågan varför. Vägen är våt ___ det har regnat. |
+| JAG | Ordklasser i meningar | easy | Den som talar om sig själv. ___ heter Maja. | Tänk på ordet som inleder en presentation av dig själv. ___ heter Maja. |
+| DU | Ordklasser i meningar | easy | Personen som talaren vänder sig till. Vad heter ___? | Vänd dig till en vän och ställ en fråga. Vad heter ___? |
+| HAN | Ordklasser i meningar | hard | En manlig person som redan nämnts. Oskar läser. ___ håller i en bok. | Byt ut pojkens namn mot ett kort ord. Oskar läser. ___ håller i en bok. |
+| HON | Ordklasser i meningar | hard | En kvinnlig person som redan nämnts. Maja läser. ___ håller i en bok. | Byt ut flickans namn mot ett kort ord. Maja läser. ___ håller i en bok. |
+| VI | Ordklasser i meningar | easy | Talaren och minst en annan person. Maja och jag läser. ___ sitter tillsammans. | Du ingår själv i gruppen. Maja och jag läser. ___ sitter tillsammans. |
+| DE | Ordklasser i meningar | hard | Flera personer som talaren berättar om. Oskar och Leo läser. ___ sitter tillsammans. | Du berättar om en grupp som du inte själv ingår i. Oskar och Leo läser. ___ sitter tillsammans. |
+| OCH | Ordklasser i meningar | easy | Binder ihop två saker eller händelser. En katt ___ en hund. | Båda delarna får vara med. En katt ___ en hund. |
+| ELLER | Ordklasser i meningar | easy | Visar ett val mellan alternativ. Vill du ha te ___ vatten? | Du behöver bara välja en av möjligheterna. Vill du ha te ___ vatten? |
+| MEN | Ordklasser i meningar | easy | Visar en motsättning. Huset är litet ___ fint. | Det som kommer sedan skiljer sig från vad man väntar sig. Huset är litet ___ fint. |
+| EFTERSOM | Ordklasser i meningar | hard | Inleder en förklaring av orsaken. Vi stannar inne ___ det regnar. | Tänk på svaret till frågan varför. Vi stannar inne ___ det regnar. |

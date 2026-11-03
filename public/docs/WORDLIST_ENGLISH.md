@@ -1,6 +1,6 @@
 # Blomkampen – English
 
-844 publicerade poster. Källa: src/content/catalog/.
+1549 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -449,21 +449,21 @@
 | SNOWMAN | ❄️ Frost | easy | Olaf is one of these | After fresh snowfall, a carrot can find a new job in the garden. |
 | TROLLS | ❄️ Frost | easy | Magical rock creatures who helped Kristoff | The rocks in the woods may suddenly start talking to visitors. |
 | MARSHMALLOW | ❄️ Frost | hard | Elsa's big ice monster guarding the castle | Anyone approaching the ice palace may meet a very large white guard. |
-| LAMB | 🧒 Barnvisor | easy | A young sheep. | A small newcomer in the flock may take its first steps beside its mother. |
-| WOOL | 🧒 Barnvisor | easy | The soft hair of sheep, used to make yarn and fabric. | A warm jumper can begin its journey in a sheep field. |
-| STAR | 🧒 Barnvisor | easy | A huge ball of hot gas in space that gives off its own light. | A tiny point in the night sky may inspire a wish. |
-| SPIDER | 🧒 Barnvisor | easy | An eight-legged animal that produces silk and may build webs. | A fly can get caught in its homemade trap. |
-| BUS | 🧒 Barnvisor | easy | A large road vehicle that carries many passengers along a route. | One driver can take a whole class on a school trip. |
-| SQUIRREL | 🧒 Barnvisor | hard | A rodent with a bushy tail that often climbs trees. | A nut hidden in autumn may become a winter meal. |
-| SUNSHINE | 🧒 Barnvisor | easy | Light from the sun reaching the ground and things around us. | When the clouds move aside, the picnic blanket suddenly looks brighter. |
+| LAMB | 🎵 Nursery rhymes | easy | A young sheep. | A small newcomer in the flock may take its first steps beside its mother. |
+| WOOL | 🎵 Nursery rhymes | easy | The soft hair of sheep, used to make yarn and fabric. | A warm jumper can begin its journey in a sheep field. |
+| STAR | 🎵 Nursery rhymes | easy | A huge ball of hot gas in space that gives off its own light. | A tiny point in the night sky may inspire a wish. |
+| SPIDER | 🎵 Nursery rhymes | easy | An eight-legged animal that produces silk and may build webs. | A fly can get caught in its homemade trap. |
+| BUS | 🎵 Nursery rhymes | easy | A large road vehicle that carries many passengers along a route. | One driver can take a whole class on a school trip. |
+| SQUIRREL | 🎵 Nursery rhymes | hard | A rodent with a bushy tail that often climbs trees. | A nut hidden in autumn may become a winter meal. |
+| SUNSHINE | 🎵 Nursery rhymes | easy | Light from the sun reaching the ground and things around us. | When the clouds move aside, the picnic blanket suddenly looks brighter. |
 | TROLL | Words and expressions | easy | A mythical creature from Nordic stories, often associated with forests or mountains. | In a Nordic fairy tale, a journey through the mountains may lead to a meeting with a strange creature. |
-| FOX | 🧒 Barnvisor | easy | A wild member of the dog family, often shown with reddish fur and a bushy tail. | In a story, the clever visitor near the henhouse may be looking for dinner. |
-| SANTA | 🧒 Barnvisor | easy | The Christmas gift-giving figure usually shown with a white beard and a red suit. | A large sack by the fireplace might explain the presents that appeared overnight. |
-| BEAR | 🧒 Barnvisor | easy | A large, heavily built mammal with strong paws and claws. | In a familiar song game, the sleeping figure might suddenly wake and chase the others. |
-| BAKER | 🧒 Barnvisor | easy | A person whose job is making bread and other foods cooked from dough or batter. | Before the shop opens, dough is rising and the ovens are already warm. |
-| MOON | 🧒 Barnvisor | easy | Earth’s natural satellite, visible because it reflects sunlight. | The familiar crescent in the evening sky can look round a few weeks later. |
-| BROTHER | 🧒 Barnvisor | easy | A male sibling; also a title for a man in some religious communities. | Two boys with the same parents can each use this family word for the other. |
-| PIPPI | 🧒 Barnvisor | easy | Astrid Lindgren’s red-haired heroine who lives at Villa Villekulla. | A girl who can lift her horse probably needs no help with heavy shopping bags. |
+| FOX | 🎵 Nursery rhymes | easy | A wild member of the dog family, often shown with reddish fur and a bushy tail. | In a story, the clever visitor near the henhouse may be looking for dinner. |
+| SANTA | 🎵 Nursery rhymes | easy | The Christmas gift-giving figure usually shown with a white beard and a red suit. | A large sack by the fireplace might explain the presents that appeared overnight. |
+| BEAR | 🎵 Nursery rhymes | easy | A large, heavily built mammal with strong paws and claws. | In a familiar song game, the sleeping figure might suddenly wake and chase the others. |
+| BAKER | 🎵 Nursery rhymes | easy | A person whose job is making bread and other foods cooked from dough or batter. | Before the shop opens, dough is rising and the ovens are already warm. |
+| MOON | 🎵 Nursery rhymes | easy | Earth’s natural satellite, visible because it reflects sunlight. | The familiar crescent in the evening sky can look round a few weeks later. |
+| BROTHER | 🎵 Nursery rhymes | easy | A male sibling; also a title for a man in some religious communities. | Two boys with the same parents can each use this family word for the other. |
+| PIPPI | 🎵 Nursery rhymes | easy | Astrid Lindgren’s red-haired heroine who lives at Villa Villekulla. | A girl who can lift her horse probably needs no help with heavy shopping bags. |
 | SOCCER | 🏅 Sports | easy | A team sport in which players mainly kick a ball towards the opposing goal. | A corner is sent towards the goal. A player heads it in, and the crowd cheers. |
 | ICE HOCKEY | 🏅 Sports | hard | Sport on ice with sticks and a puck | Skates, sticks and a black disc are part of the equipment. |
 | BASKETBALL | 🏅 Sports | easy | A team sport in which players throw a ball through a raised hoop with a net. | Players bounce the ball as they move and aim for a raised hoop. |
@@ -714,8 +714,8 @@
 | SLAVA FEAST TABLE | 🎉 Holidays | hard | A table of food at a Serbian family celebration honoring its patron saint. | Bread, a candle and a shared meal accompany a Serbian family's patron-saint celebration. |
 | ROAST MEAT | 🎉 Holidays | hard | Meat cooked as a large piece in an oven or on a spit. | A large joint is carved into slices after cooking in the oven. |
 | IVANJDAN | 🎉 Holidays | hard | Serbian religious feast of the birth of John the Baptist, associated with summer customs and flower wreaths. | Flower wreaths feature in Serbian summer customs marking John the Baptist's birth. |
-| TROLL MOTHER | 🧒 Barnvisor | easy | A fairy-tale mother who sings to her eleven little children in a Swedish lullaby. | Even little fairy-tale creatures may need a mother to sing them to sleep. |
-| PASTRY CHEF | 🧒 Barnvisor | easy | A professional who makes sweet baked treats and appears in a Swedish children's song. | A window full of cakes can make passers-by hungry before they enter the shop. |
+| TROLL MOTHER | 🎵 Nursery rhymes | easy | A fairy-tale mother who sings to her eleven little children in a Swedish lullaby. | Even little fairy-tale creatures may need a mother to sing them to sleep. |
+| PASTRY CHEF | 🎵 Nursery rhymes | easy | A professional who makes sweet baked treats and appears in a Swedish children's song. | A window full of cakes can make passers-by hungry before they enter the shop. |
 | BOOK FOR CHILDREN | 🏫 School | hard | Reading written especially for young readers. | An adult might read a story from it at bedtime. |
 | SCHOOL BAG | 🏫 School | easy | A container pupils carry their textbooks and pencils in. | It feels heavier on the way home when you have several books to bring back. |
 | POTATO GRATIN | 🍎 Food | hard | An oven-baked dish of thinly sliced potatoes in a creamy sauce with a golden top. | In the cook’s recipe, the main ingredient used for fries joins cream in a hot oven. |
@@ -848,3 +848,708 @@
 | MADRID | 🌍 Europe | easy | The capital of Spain. | The Spanish capital in the centre of the country, home to the Prado art museum. |
 | LONDON | 🌍 Europe | easy | The capital of the United Kingdom. | The city with Big Ben and Tower Bridge on the River Thames. |
 | ANKARA | 🌍 Europe | hard | The capital of Türkiye. | The capital inland in Anatolia; the country’s largest city is Istanbul. |
+| BEIJING | 🌍 Asia | easy | The capital of China. | The city containing the imperial palace known as the Forbidden City. |
+| TOKYO | 🌍 Asia | easy | The capital of Japan. | The Japanese metropolis formerly called Edo. |
+| NEW DELHI | 🌍 Asia | easy | The capital of India. | The Indian capital with the India Gate monument. |
+| BANGKOK | 🌍 Asia | easy | The capital of Thailand. | The Thai metropolis on the Chao Phraya River with the Grand Palace. |
+| CANBERRA | 🌍 Oceania | hard | The capital of Australia. | The inland Australian capital between Sydney and Melbourne. |
+| WELLINGTON | 🌍 Oceania | easy | The capital of New Zealand. | New Zealand’s capital at the southern tip of the North Island. |
+| BUENOS AIRES | 🌍 SouthAmerica | hard | The capital of Argentina. | The Argentine metropolis on the Río de la Plata, famous for tango. |
+| BRASILIA | 🌍 SouthAmerica | hard | The capital of Brazil. | The planned capital in Brazil’s interior that replaced Rio de Janeiro. |
+| OTTAWA | 🌍 NorthAmerica | easy | The capital of Canada. | The Canadian capital where the Rideau Canal can become a skating rink in winter. |
+| SANTIAGO | 🌍 SouthAmerica | hard | The capital of Chile. | The Chilean capital near the high Andes. |
+| HAVANA | 🌍 NorthAmerica | easy | The capital of Cuba. | The Cuban capital known for colourful vintage cars and its old town. |
+| CAIRO | 🌍 Africa | easy | The capital of Egypt. | The great Egyptian city on the Nile, near the pyramids of Giza. |
+| NAIROBI | 🌍 Africa | easy | The capital of Kenya. | The Kenyan capital with a national park right beside the city. |
+| RABAT | 🌍 Africa | hard | The capital of Morocco. | The Moroccan capital on the Atlantic at the mouth of the Bou Regreg River. |
+| MEXICO CITY | 🌍 NorthAmerica | easy | The capital of Mexico. | The metropolis built where the Aztec city of Tenochtitlan stood. |
+| LIMA | 🌍 SouthAmerica | easy | The capital of Peru. | The Peruvian capital on the Pacific coast. |
+| WASHINGTON DC | 🌍 NorthAmerica | easy | The capital of the United States. | The US city containing the White House and the Capitol. |
+| PRETORIA | 🌍 Africa | easy | South Africa’s administrative capital. | The government city north of Johannesburg, home to the Union Buildings. |
+| CAPE TOWN | 🌍 Africa | easy | South Africa’s legislative capital, where Parliament is located. | The South African city by Table Mountain where Parliament makes the country’s laws. |
+| BLOEMFONTEIN | 🌍 Africa | hard | South Africa’s traditional judicial capital, home to the Supreme Court of Appeal. | The city in South Africa’s Free State province containing the Supreme Court of Appeal. |
+| UNITED KINGDOM | 🌍 Europe | easy | The country made up of England, Scotland, Wales and Northern Ireland. | The country with London as its capital and Northern Ireland as one of its four parts. |
+| GHANA | 🌍 Africa | easy | The country whose capital is ACCRA. | The West African country with a black star in the centre of a red, yellow and green flag. |
+| ACCRA | 🌍 Africa | easy | The capital of Ghana. | The coastal capital of the country with a black star on its red, yellow and green flag. |
+| NIGERIA | 🌍 Africa | easy | The country whose capital is ABUJA. | The West African country whose flag has three vertical bands: green, white and green. |
+| ABUJA | 🌍 Africa | easy | The capital of Nigeria. | The inland Nigerian city that took over the role of capital from Lagos. |
+| SENEGAL | 🌍 Africa | easy | The country whose capital is DAKAR. | The West African country surrounding The Gambia on almost all sides. |
+| DAKAR | 🌍 Africa | hard | The capital of Senegal. | The Atlantic capital of the country that almost completely surrounds The Gambia. |
+| BENIN | 🌍 Africa | easy | The country whose capital is PORTO-NOVO. | The West African country between Togo and Nigeria. |
+| PORTO-NOVO | 🌍 Africa | hard | The capital of BENIN. | Benin’s official capital, while the government is based in Cotonou. |
+| TOGO | 🌍 Africa | easy | The country whose capital is LOME. | The narrow West African country between Ghana and Benin. |
+| LOME | 🌍 Africa | hard | The capital of TOGO. | The coastal capital of the narrow country between Ghana and Benin. |
+| GAMBIA | 🌍 Africa | easy | The country whose capital is BANJUL. | The long, narrow country following a river and almost entirely surrounded by Senegal. |
+| BANJUL | 🌍 Africa | easy | The capital of GAMBIA. | The capital at the mouth of the River Gambia on the Atlantic. |
+| GUINEA | 🌍 Africa | hard | The country whose capital is CONAKRY. | The West African country whose flag has vertical bands of red, yellow and green from left to right. |
+| CONAKRY | 🌍 Africa | hard | The capital of GUINEA. | The coastal capital of the West African country with red, yellow and green vertical flag bands. |
+| LIBERIA | 🌍 Africa | easy | The country whose capital is MONROVIA. | The West African country whose flag resembles the US flag but has only one white star. |
+| MONROVIA | 🌍 Africa | easy | The capital of LIBERIA. | The capital of the country whose US-like flag has a single white star. |
+| SIERRA LEONE | 🌍 Africa | hard | The country whose capital is FREETOWN. | The West African country whose flag has green at the top, white in the middle and blue at the bottom. |
+| FREETOWN | 🌍 Africa | easy | The capital of SIERRA LEONE. | The coastal capital of the country with a green, white and blue flag. |
+| MALI | 🌍 Africa | easy | The country whose capital is BAMAKO. | The West African country whose flag has vertical green, yellow and red bands from left to right. |
+| BAMAKO | 🌍 Africa | hard | The capital of MALI. | The capital of the country containing the historic trading city of Timbuktu. |
+| NIGER | 🌍 Africa | easy | The country whose capital is NIAMEY. | The West African country with orange, white and green horizontal flag bands and an orange circle in the middle. |
+| NIAMEY | 🌍 Africa | hard | The capital of NIGER. | The capital of the country directly north of Nigeria, with an orange circle on its flag. |
+| BURKINA FASO | 🌍 Africa | hard | The country whose capital is OUAGADOUGOU. | A landlocked West African country whose red-and-green flag has a yellow star. |
+| OUAGADOUGOU | 🌍 Africa | hard | The capital of BURKINA FASO. | Capital of a landlocked West African country bordering Mali and Ghana. |
+| GUINEA-BISSAU | 🌍 Africa | hard | The country whose capital is BISSAU. | An Atlantic-coast country in West Africa between Senegal and Guinea. |
+| BISSAU | 🌍 Africa | easy | Capital of the country between Senegal and Guinea whose official language is Portuguese. | Capital of a West African coastal country bordering Senegal and Guinea. |
+| CABO VERDE | 🌍 Africa | hard | The country whose capital is PRAIA. | The Atlantic island country of ten islands off the coast of West Africa. |
+| PRAIA | 🌍 Africa | easy | The capital of CABO VERDE. | Capital on Santiago Island in an Atlantic country west of Africa. |
+| IVORY COAST | 🌍 Africa | hard | The country whose capital is YAMOUSSOUKRO. | A West African country bordering Ghana and Liberia, known for growing cocoa. |
+| YAMOUSSOUKRO | 🌍 Africa | hard | The political capital of IVORY COAST. | The country's political capital is inland, not at the coastal economic centre of Abidjan. |
+| SIMBA | 🦁 Disney – The Lion King | easy | The young lion who is the main character in Disney's The Lion King. | Mufasa's son who grows up and returns to the Pride Lands. |
+| MUFASA | 🦁 Disney – The Lion King | hard | Simba's father and the king in The Lion King. | The wise lion whose advice guides his son. |
+| WOODY | 🚀 Pixar – Toy Story | easy | The cowboy doll who leads the toys in Toy Story. | Andy's toy with a cowboy hat and a pull string on his back. |
+| BUZZ | 🚀 Pixar – Toy Story | hard | The space ranger toy with wings in Toy Story. | A toy who at first thinks his space mission is real. |
+| CHASE | 🐾 PAW Patrol | easy | The police dog who drives a police vehicle in PAW Patrol. | The German shepherd in blue who often helps lead rescues. |
+| SKYE | 🐾 PAW Patrol | hard | The pup who pilots a helicopter in PAW Patrol. | The small pink-clad pup who helps friends from the air. |
+| TIMON | 🦁 Disney – The Lion King | easy | The meerkat who becomes Simba's friend in The Lion King. | The small jokester who spends time with the warthog Pumbaa. |
+| JESSIE | 🚀 Pixar – Toy Story | hard | The cowgirl doll introduced in Toy Story 2. | The red-haired toy in a cowgirl hat who befriends Woody. |
+| MARSHALL | 🐾 PAW Patrol | hard | The Dalmatian who drives a fire truck in PAW Patrol. | The spotted rescue pup dressed in red who tries to help everyone. |
+| SIMBA | 🦁 Disney – The Lion King | easy | Which character matches the clues? Mufasa's lion cub son in The Lion King. | Which character matches the clues? He leaves home, grows up with two new friends and returns to become king. |
+| MUFASA | 🦁 Disney – The Lion King | hard | Which character matches the clues? Simba's father and the king in The Lion King. | Which character matches the clues? A wise father who teaches his son that all living things are connected. |
+| TIMON | 🦁 Disney – The Lion King | easy | Which character matches the clues? The meerkat who is Pumbaa's friend in The Lion King. | Which character matches the clues? A small, talkative companion to a much larger warthog. |
+| PUMBAA | 🦁 Disney – The Lion King | hard | Which character matches the clues? The warthog who is Timon's friend in The Lion King. | Which character matches the clues? He has tusks and a big heart and happily shares insect meals with his friends. |
+| NALA | 🦁 Disney – The Lion King | easy | Which character matches the clues? Simba's childhood lioness friend in The Lion King. | Which character matches the clues? She finds her old friend far from home and wants him to return to his kingdom. |
+| SCAR | 🦁 Disney – The Lion King | easy | Which character matches the clues? Mufasa's brother and Simba's uncle in The Lion King. | Which character matches the clues? He wants his brother's throne and gets help from hyenas. |
+| WOODY | 🚀 Pixar – Toy Story | easy | Which character matches the clues? Andy's cowboy doll in Toy Story. | Which character matches the clues? A pull string on his back makes this sheriff-star-wearing toy talk. |
+| BUZZ | 🚀 Pixar – Toy Story | hard | Which character matches the clues? The space ranger toy who becomes Woody's friend in Toy Story. | Which character matches the clues? At first, he believes he is on a real mission among the stars. |
+| JESSIE | 🚀 Pixar – Toy Story | hard | Which character matches the clues? The cowgirl doll with a red braid in Toy Story. | Which character matches the clues? She comes from the same old cowboy show as Woody and once belonged to Emily. |
+| REX | 🚀 Pixar – Toy Story | easy | Which character matches the clues? The green toy dinosaur in Toy Story. | Which character matches the clues? Despite his big teeth, he worries that his roar is not scary enough. |
+| HAMM | 🚀 Pixar – Toy Story | easy | Which character matches the clues? The piggy bank among Andy's toys in Toy Story. | Which character matches the clues? This toy stores coins in his belly and sometimes plays a villain in Andy's games. |
+| BO PEEP | 🚀 Pixar – Toy Story | hard | Which character matches the clues? The doll with a shepherd's crook and sheep in Toy Story. | Which character matches the clues? She is made of porcelain and later shows Woody what life without an owner can be like. |
+| CHASE | 🐾 PAW Patrol | easy | Which character matches the clues? The police pup in PAW Patrol. | Which character matches the clues? A German shepherd who keeps order and helps lead rescues. |
+| SKYE | 🐾 PAW Patrol | hard | Which character matches the clues? The pup who flies a helicopter in PAW Patrol. | Which character matches the clues? When friends need help from above, this little pup heads for the clouds. |
+| MARSHALL | 🐾 PAW Patrol | hard | Which character matches the clues? The Dalmatian firefighter in PAW Patrol. | Which character matches the clues? He has spotted fur, rushes to fires and sometimes trips on the way. |
+| RUBBLE | 🐾 PAW Patrol | hard | Which character matches the clues? The construction pup who drives a bulldozer in PAW Patrol. | Which character matches the clues? When something needs digging or building, this bulldog comes to help. |
+| ZUMA | 🐾 PAW Patrol | easy | Which character matches the clues? The water rescue pup in PAW Patrol. | Which character matches the clues? This Labrador uses a hovercraft when someone needs help out on the water. |
+| ROCKY | 🐾 PAW Patrol | easy | Which character matches the clues? The recycling and repair pup in PAW Patrol. | Which character matches the clues? He finds new uses for things that others are about to throw away. |
+| WONDER | 🎵 Nursery rhymes | easy | To think about something you do not know. | You might do this when looking at the stars. |
+| DIAMOND | 🎵 Nursery rhymes | hard | A very hard, valuable clear gemstone. | Something precious that can sparkle in the light. |
+| WOOL | 🎵 Nursery rhymes | easy | The soft fibre from a sheep. | It can be spun into knitting yarn. |
+| FULL | 🎵 Nursery rhymes | easy | Containing as much as it can hold. | A bag with no more space is this. |
+| QUICKLY | Word classes in sentences | easy | high speed The rabbit runs ___. | a rabbit in a race The rabbit runs ___. |
+| SLOWLY | Word classes in sentences | easy | low speed The snail moves ___. | a snail on a path The snail moves ___. |
+| HERE | Word classes in sentences | easy | at my location Come ___. | sit beside me Come ___. |
+| THERE | Word classes in sentences | easy | at that place Put the ball ___. | the bench across the road Put the ball ___. |
+| NOW | Word classes in sentences | easy | at this moment Do it ___. | the bell rings and we start Do it ___. |
+| SOON | Word classes in sentences | easy | in a short while We will arrive ___. | the bus appears around the corner We will arrive ___. |
+| LATER | Word classes in sentences | easy | not yet; at a future time I will call you ___. | finish eating, then play I will call you ___. |
+| ALWAYS | Word classes in sentences | easy | every time She ___ remembers. | not a single exception She ___ remembers. |
+| NEVER | Word classes in sentences | easy | not on any occasion I have ___ been to the moon. | it has not happened even once I have ___ been to the moon. |
+| OFTEN | Word classes in sentences | easy | many times We ___ visit the library. | library visits several times a week We ___ visit the library. |
+| SOMETIMES | Word classes in sentences | easy | on some occasions We ___ bake bread. | cinema on some Saturdays, not all We ___ bake bread. |
+| TOGETHER | Word classes in sentences | easy | with one another We build the den ___. | you hold while I build We build the den ___. |
+| OUTSIDE | Word classes in sentences | easy | outdoors The children are playing ___. | put on a coat before leaving the house The children are playing ___. |
+| INSIDE | Word classes in sentences | easy | within the walls We are sitting ___. | the window keeps out the rain We are sitting ___. |
+| UPSTAIRS | Word classes in sentences | easy | on the floor above My bedroom is ___. | climb the stairs My bedroom is ___. |
+| DOWNSTAIRS | Word classes in sentences | easy | on the floor below The kitchen is ___. | go down the stairs The kitchen is ___. |
+| EVERYWHERE | Word classes in sentences | hard | in all places Leaves are scattered ___. | toys in every room Leaves are scattered ___. |
+| NOWHERE | Word classes in sentences | hard | in no place The key is ___ to be found. | every room searched without success The key is ___ to be found. |
+| ALMOST | Word classes in sentences | hard | very little remains The glass is ___ full. | nine pages out of ten are read The glass is ___ full. |
+| CAREFULLY | Word classes in sentences | hard | with care Carry the glass ___. | the egg must not break Carry the glass ___. |
+| IN | Word classes in sentences | easy | Inside something. The apple is ___ the bag. | The bag surrounds what was put there. The apple is ___ the bag. |
+| ON | Word classes in sentences | easy | contact with the surface The book is ___ the table. | the book rests against the tabletop The book is ___ the table. |
+| UNDER | Word classes in sentences | easy | lower than something else The cat is ___ the table. | the roof shelters the cat from rain The cat is ___ the table. |
+| OVER | Word classes in sentences | easy | at a higher place The bird flies ___ the house. | the cat in the treetop The bird flies ___ the house. |
+| BESIDE | Word classes in sentences | easy | Immediately next to something, at its side. I sit ___ my friend. | Your friend sits on the chair directly to your right. I sit ___ my friend. |
+| BETWEEN | Word classes in sentences | easy | with something on each side The ball is ___ the shoes. | Mum on the left and Dad on the right The ball is ___ the shoes. |
+| BEHIND | Word classes in sentences | easy | at the rear The child hides ___ the tree. | the dog follows us The child hides ___ the tree. |
+| NEAR | Word classes in sentences | easy | a short distance away We live ___ the school. | a one-minute walk We live ___ the school. |
+| AT | Word classes in sentences | easy | Marks a particular place or point. We meet ___ the gate. | The gate is the agreed meeting point. We meet ___ the gate. |
+| TO | Word classes in sentences | easy | destination or recipient We walk ___ school. | the journey ends here We walk ___ school. |
+| FROM | Word classes in sentences | easy | starting point We walk home ___ school. | the place where the journey begins We walk home ___ school. |
+| WITH | Word classes in sentences | easy | company or an instrument I walk ___ my friend. | a friend accompanies you or a pen is used I walk ___ my friend. |
+| WITHOUT | Word classes in sentences | easy | something is absent I drink tea ___ sugar. | the tea has no sugar I drink tea ___ sugar. |
+| FOR | Word classes in sentences | easy | intended to benefit someone This seat is ___ you. | a friend gets the saved seat This seat is ___ you. |
+| OF | Word classes in sentences | easy | the substance used The table is made ___ wood. | the carpenter uses wood The table is made ___ wood. |
+| ABOUT | Word classes in sentences | easy | the subject being discussed We read a book ___ animals. | the book explains animal life We read a book ___ animals. |
+| AFTER | Word classes in sentences | easy | Later than another event. We play ___ lunch. | The meal ends before play begins. We play ___ lunch. |
+| BEFORE | Word classes in sentences | easy | earlier in the sequence Wash your hands ___ lunch. | set the table ahead of the meal Wash your hands ___ lunch. |
+| THROUGH | Word classes in sentences | hard | in one side and out the other The train goes ___ the tunnel. | the train passes a mountain tunnel The train goes ___ the tunnel. |
+| DESPITE | Word classes in sentences | hard | in spite of an obstacle We go out ___ the rain. | it rains but we still go We go out ___ the rain. |
+| A | Word classes in sentences | easy | indefinite article · singular · before a consonant sound I see ___ cat. | one thing without specifying which · one person or thing · listen to the first sound I see ___ cat. |
+| AN | Word classes in sentences | easy | indefinite article · singular · before a vowel sound I eat ___ apple. | one thing without specifying which · one person or thing · listen to the start, not just the letter I eat ___ apple. |
+| THE | Word classes in sentences | easy | definite article Close ___ door. | we already know which thing is meant Close ___ door. |
+| THIS | Word classes in sentences | easy | demonstrative · singular · near the speaker ___ book here is mine. | someone points out the thing · one person or thing · the item is held in the speaker's hand ___ book here is mine. |
+| THAT | Word classes in sentences | easy | demonstrative · singular · far from both people ___ house over there is red. | someone points out the thing · one person or thing · the item is visible in the distance ___ house over there is red. |
+| THESE | Word classes in sentences | easy | demonstrative · plural · near the speaker ___ books here are mine. | someone points out the thing · more than one · the item is held in the speaker's hand ___ books here are mine. |
+| THOSE | Word classes in sentences | easy | demonstrative · plural · far from both people ___ houses over there are red. | someone points out the thing · more than one · the item is visible in the distance ___ houses over there are red. |
+| MY | Word classes in sentences | easy | belongs to me This is ___ bag. | I own the item This is ___ bag. |
+| YOUR | Word classes in sentences | easy | belongs to you Is this ___ coat? | you own the item Is this ___ coat? |
+| HIS | Word classes in sentences | easy | belongs to him Tom brings ___ book. | the boy owns it Tom brings ___ book. |
+| HER | Word classes in sentences | easy | belongs to a female person Anna brings ___ book. | the girl owns it Anna brings ___ book. |
+| OUR | Word classes in sentences | easy | belongs to us This is ___ home. | we own it jointly This is ___ home. |
+| THEIR | Word classes in sentences | easy | belongs to them The children bring ___ bags. | the children own it The children bring ___ bags. |
+| SOME | Word classes in sentences | easy | an unspecified quantity I would like ___ water. | we do not give an exact amount I would like ___ water. |
+| ANY | Word classes in sentences | easy | unspecified quantity in questions or negatives Do you have ___ bread? | is there something left? Do you have ___ bread? |
+| EVERY | Word classes in sentences | easy | all individually ___ child gets a book. | nobody should be left out ___ child gets a book. |
+| EACH | Word classes in sentences | easy | all individually Give ___ child a book. | nobody should be left out Give ___ child a book. |
+| BOTH | Word classes in sentences | easy | the two together ___ children are smiling. | not just one of the pair ___ children are smiling. |
+| NEITHER | Word classes in sentences | hard | not one or the other ___ answer is correct. | the two answers are wrong ___ answer is correct. |
+| ENOUGH | Word classes in sentences | hard | as much as needed We have ___ chairs for everyone. | nobody stands when everyone has a chair We have ___ chairs for everyone. |
+| IN | Word classes in sentences | easy | Inside something. I open the box. The teddy is ___ it. | The bag surrounds what was put there. I open the box. The teddy is ___ it. |
+| IN | Word classes in sentences | easy | Inside something. The key is ___ my pocket. | The bag surrounds what was put there. The key is ___ my pocket. |
+| IN | Word classes in sentences | easy | Inside something. The children swim ___ the lake. | The bag surrounds what was put there. The children swim ___ the lake. |
+| IN | Word classes in sentences | easy | Inside something. There is milk ___ the glass. | The bag surrounds what was put there. There is milk ___ the glass. |
+| ON | Word classes in sentences | easy | contact with the surface The book is not under the table. It rests ___ the top. | the book rests against the tabletop The book is not under the table. It rests ___ the top. |
+| ON | Word classes in sentences | easy | contact with the surface The fly sits ___ the wall. | the book rests against the tabletop The fly sits ___ the wall. |
+| ON | Word classes in sentences | easy | contact with the surface We ski ___ the snow. | the book rests against the tabletop We ski ___ the snow. |
+| ON | Word classes in sentences | easy | contact with the surface She puts a hat ___ her head. | the book rests against the tabletop She puts a hat ___ her head. |
+| UNDER | Word classes in sentences | easy | lower than something else The roof keeps the rain off the cat. It sits ___ the roof. | the roof shelters the cat from rain The roof keeps the rain off the cat. It sits ___ the roof. |
+| UNDER | Word classes in sentences | easy | lower than something else The shoes are ___ the bed. | the roof shelters the cat from rain The shoes are ___ the bed. |
+| UNDER | Word classes in sentences | easy | lower than something else We wait ___ an umbrella. | the roof shelters the cat from rain We wait ___ an umbrella. |
+| UNDER | Word classes in sentences | easy | lower than something else The fish swims ___ the surface. | the roof shelters the cat from rain The fish swims ___ the surface. |
+| OVER | Word classes in sentences | easy | at a higher place The fence is in the way. The ball goes ___ it. | the cat in the treetop The fence is in the way. The ball goes ___ it. |
+| OVER | Word classes in sentences | easy | at a higher place The plane flies ___ the sea. | the cat in the treetop The plane flies ___ the sea. |
+| OVER | Word classes in sentences | easy | at a higher place I jump ___ the ditch. | the cat in the treetop I jump ___ the ditch. |
+| OVER | Word classes in sentences | easy | at a higher place The balloon floats ___ the rooftops. | the cat in the treetop The balloon floats ___ the rooftops. |
+| BESIDE | Word classes in sentences | easy | Immediately next to something, at its side. We are next to each other, not opposite. I sit ___ her. | Your friend sits on the chair directly to your right. We are next to each other, not opposite. I sit ___ her. |
+| BESIDE | Word classes in sentences | easy | Immediately next to something, at its side. The bicycle stands ___ the car. | Your friend sits on the chair directly to your right. The bicycle stands ___ the car. |
+| BESIDE | Word classes in sentences | easy | Immediately next to something, at its side. Put the spoon ___ the plate. | Your friend sits on the chair directly to your right. Put the spoon ___ the plate. |
+| BESIDE | Word classes in sentences | easy | Immediately next to something, at its side. The library is ___ the school. | Your friend sits on the chair directly to your right. The library is ___ the school. |
+| BETWEEN | Word classes in sentences | easy | with something on each side Mum is on my left and Dad on my right. I am ___ them. | Mum on the left and Dad on the right Mum is on my left and Dad on my right. I am ___ them. |
+| BETWEEN | Word classes in sentences | easy | with something on each side A road runs ___ the houses. | Mum on the left and Dad on the right A road runs ___ the houses. |
+| BETWEEN | Word classes in sentences | easy | with something on each side I put a bookmark ___ the pages. | Mum on the left and Dad on the right I put a bookmark ___ the pages. |
+| BETWEEN | Word classes in sentences | easy | with something on each side There is a break ___ the lessons. | Mum on the left and Dad on the right There is a break ___ the lessons. |
+| BEHIND | Word classes in sentences | easy | at the rear The tree blocks our view of the child. The child is ___ it. | the dog follows us The tree blocks our view of the child. The child is ___ it. |
+| BEHIND | Word classes in sentences | easy | at the rear The sun hides ___ a cloud. | the dog follows us The sun hides ___ a cloud. |
+| BEHIND | Word classes in sentences | easy | at the rear The bag is ___ the sofa. | the dog follows us The bag is ___ the sofa. |
+| BEHIND | Word classes in sentences | easy | at the rear The car waits ___ the lorry. | the dog follows us The car waits ___ the lorry. |
+| NEAR | Word classes in sentences | easy | a short distance away It takes just a minute to walk there. Our house is ___ the school. | a one-minute walk It takes just a minute to walk there. Our house is ___ the school. |
+| NEAR | Word classes in sentences | easy | a short distance away The shop is very ___ our house. | a one-minute walk The shop is very ___ our house. |
+| NEAR | Word classes in sentences | easy | a short distance away Do not stand ___ the fire. | a one-minute walk Do not stand ___ the fire. |
+| NEAR | Word classes in sentences | easy | a short distance away The campsite is ___ the lake. | a one-minute walk The campsite is ___ the lake. |
+| AT | Word classes in sentences | easy | Marks a particular place or point. Do not go inside yet. Wait ___ the entrance. | The gate is the agreed meeting point. Do not go inside yet. Wait ___ the entrance. |
+| AT | Word classes in sentences | easy | Marks a particular place or point. We sit ___ the kitchen table. | The gate is the agreed meeting point. We sit ___ the kitchen table. |
+| AT | Word classes in sentences | easy | Marks a particular place or point. The train stops ___ the station. | The gate is the agreed meeting point. The train stops ___ the station. |
+| AT | Word classes in sentences | easy | Marks a particular place or point. She waits ___ the bus stop. | The gate is the agreed meeting point. She waits ___ the bus stop. |
+| TO | Word classes in sentences | easy | destination or recipient School is our destination. We are going ___ school. | the journey ends here School is our destination. We are going ___ school. |
+| TO | Word classes in sentences | easy | destination or recipient I give the present ___ you. | the journey ends here I give the present ___ you. |
+| TO | Word classes in sentences | easy | destination or recipient The bus goes ___ the station. | the journey ends here The bus goes ___ the station. |
+| TO | Word classes in sentences | easy | destination or recipient We send a letter ___ Grandma. | the journey ends here We send a letter ___ Grandma. |
+| FROM | Word classes in sentences | easy | starting point The lesson is over. We have left school and are walking ___ it. | the place where the journey begins The lesson is over. We have left school and are walking ___ it. |
+| FROM | Word classes in sentences | easy | starting point The letter comes ___ Grandma. | the place where the journey begins The letter comes ___ Grandma. |
+| FROM | Word classes in sentences | easy | starting point The wind blows ___ the sea. | the place where the journey begins The wind blows ___ the sea. |
+| FROM | Word classes in sentences | easy | starting point I take the book ___ the shelf. | the place where the journey begins I take the book ___ the shelf. |
+| WITH | Word classes in sentences | easy | company or an instrument My friend comes along. I am ___ her. | a friend accompanies you or a pen is used My friend comes along. I am ___ her. |
+| WITH | Word classes in sentences | easy | company or an instrument I write ___ a pencil. | a friend accompanies you or a pen is used I write ___ a pencil. |
+| WITH | Word classes in sentences | easy | company or an instrument She cuts paper ___ scissors. | a friend accompanies you or a pen is used She cuts paper ___ scissors. |
+| WITH | Word classes in sentences | easy | company or an instrument The child plays ___ the dog. | a friend accompanies you or a pen is used The child plays ___ the dog. |
+| WITHOUT | Word classes in sentences | easy | something is absent There is no sugar in my cup. This is tea ___ sugar. | the tea has no sugar There is no sugar in my cup. This is tea ___ sugar. |
+| WITHOUT | Word classes in sentences | easy | something is absent In warm weather I go ___ a hat. | the tea has no sugar In warm weather I go ___ a hat. |
+| WITHOUT | Word classes in sentences | easy | something is absent We cannot see ___ light. | the tea has no sugar We cannot see ___ light. |
+| WITHOUT | Word classes in sentences | easy | something is absent She walks ___ shoes on the grass. | the tea has no sugar She walks ___ shoes on the grass. |
+| FOR | Word classes in sentences | easy | intended to benefit someone I save a place because my friend needs one. It is ___ her. | a friend gets the saved seat I save a place because my friend needs one. It is ___ her. |
+| FOR | Word classes in sentences | easy | intended to benefit someone I open the door ___ my friend. | a friend gets the saved seat I open the door ___ my friend. |
+| FOR | Word classes in sentences | easy | intended to benefit someone We make room ___ the pram. | a friend gets the saved seat We make room ___ the pram. |
+| FOR | Word classes in sentences | easy | intended to benefit someone This book is written ___ children. | a friend gets the saved seat This book is written ___ children. |
+| OF | Word classes in sentences | easy | the substance used Wood is the material we use. The chair is made ___ it. | the carpenter uses wood Wood is the material we use. The chair is made ___ it. |
+| OF | Word classes in sentences | easy | the substance used The ring is made ___ silver. | the carpenter uses wood The ring is made ___ silver. |
+| OF | Word classes in sentences | easy | the substance used The doll is made ___ cloth. | the carpenter uses wood The doll is made ___ cloth. |
+| OF | Word classes in sentences | easy | the substance used The wall is built ___ stone. | the carpenter uses wood The wall is built ___ stone. |
+| ABOUT | Word classes in sentences | easy | the subject being discussed The book explains how animals live. It is ___ animals. | the book explains animal life The book explains how animals live. It is ___ animals. |
+| ABOUT | Word classes in sentences | easy | the subject being discussed We talk ___ our holiday. | the book explains animal life We talk ___ our holiday. |
+| ABOUT | Word classes in sentences | easy | the subject being discussed The film is ___ a brave dog. | the book explains animal life The film is ___ a brave dog. |
+| ABOUT | Word classes in sentences | easy | the subject being discussed Tell me ___ your journey. | the book explains animal life Tell me ___ your journey. |
+| AFTER | Word classes in sentences | easy | Later than another event. First we finish eating. We go outside ___ the meal. | The meal ends before play begins. First we finish eating. We go outside ___ the meal. |
+| AFTER | Word classes in sentences | easy | Later than another event. We brush our teeth ___ breakfast. | The meal ends before play begins. We brush our teeth ___ breakfast. |
+| AFTER | Word classes in sentences | easy | Later than another event. Autumn comes ___ summer. | The meal ends before play begins. Autumn comes ___ summer. |
+| AFTER | Word classes in sentences | easy | Later than another event. I am next ___ you in the queue. | The meal ends before play begins. I am next ___ you in the queue. |
+| BEFORE | Word classes in sentences | easy | earlier in the sequence The meal has not begun. We wash our hands ___ it. | set the table ahead of the meal The meal has not begun. We wash our hands ___ it. |
+| BEFORE | Word classes in sentences | easy | earlier in the sequence Spring comes ___ summer. | set the table ahead of the meal Spring comes ___ summer. |
+| BEFORE | Word classes in sentences | easy | earlier in the sequence I wake up ___ breakfast. | set the table ahead of the meal I wake up ___ breakfast. |
+| BEFORE | Word classes in sentences | easy | earlier in the sequence Come ___ eight o'clock, not later. | set the table ahead of the meal Come ___ eight o'clock, not later. |
+| THROUGH | Word classes in sentences | hard | in one side and out the other The train enters the mountain and comes out the other side. It travels ___ the mountain. | the train passes a mountain tunnel The train enters the mountain and comes out the other side. It travels ___ the mountain. |
+| THROUGH | Word classes in sentences | hard | in one side and out the other The sun shines ___ the window. | the train passes a mountain tunnel The sun shines ___ the window. |
+| THROUGH | Word classes in sentences | hard | in one side and out the other We walk ___ the forest. | the train passes a mountain tunnel We walk ___ the forest. |
+| THROUGH | Word classes in sentences | hard | in one side and out the other The thread goes ___ the eye of the needle. | the train passes a mountain tunnel The thread goes ___ the eye of the needle. |
+| DESPITE | Word classes in sentences | hard | in spite of an obstacle Rain does not stop us. We go walking ___ the bad weather. | it rains but we still go Rain does not stop us. We go walking ___ the bad weather. |
+| DESPITE | Word classes in sentences | hard | in spite of an obstacle She smiles ___ her sore knee. | it rains but we still go She smiles ___ her sore knee. |
+| DESPITE | Word classes in sentences | hard | in spite of an obstacle We find the path ___ the darkness. | it rains but we still go We find the path ___ the darkness. |
+| DESPITE | Word classes in sentences | hard | in spite of an obstacle He keeps trying ___ the difficulties. | it rains but we still go He keeps trying ___ the difficulties. |
+| A | Word classes in sentences | easy | indefinite article · singular · before a consonant sound It is ___ cat. | one thing without specifying which · one person or thing · listen to the first sound It is ___ cat. |
+| A | Word classes in sentences | easy | indefinite article · singular · before a consonant sound I see ___ dog. | one thing without specifying which · one person or thing · listen to the first sound I see ___ dog. |
+| A | Word classes in sentences | easy | indefinite article · singular · before a consonant sound She wears ___ hat. | one thing without specifying which · one person or thing · listen to the first sound She wears ___ hat. |
+| A | Word classes in sentences | easy | indefinite article · singular · before a consonant sound We need ___ pencil. | one thing without specifying which · one person or thing · listen to the first sound We need ___ pencil. |
+| AN | Word classes in sentences | easy | indefinite article · singular · before a vowel sound ___ orange. | one thing without specifying which · one person or thing · listen to the start, not just the letter ___ orange. |
+| AN | Word classes in sentences | easy | indefinite article · singular · before a vowel sound He eats ___ orange. | one thing without specifying which · one person or thing · listen to the start, not just the letter He eats ___ orange. |
+| AN | Word classes in sentences | easy | indefinite article · singular · before a vowel sound I have ___ umbrella. | one thing without specifying which · one person or thing · listen to the start, not just the letter I have ___ umbrella. |
+| AN | Word classes in sentences | easy | indefinite article · singular · before a vowel sound She waits for ___ hour. | one thing without specifying which · one person or thing · listen to the start, not just the letter She waits for ___ hour. |
+| THE | Word classes in sentences | easy | definite article There is only one door here. Please shut ___ door. | we already know which thing is meant There is only one door here. Please shut ___ door. |
+| THE | Word classes in sentences | easy | definite article Please open ___ only window in this room. | we already know which thing is meant Please open ___ only window in this room. |
+| THE | Word classes in sentences | easy | definite article ___ sun is shining. | we already know which thing is meant ___ sun is shining. |
+| THE | Word classes in sentences | easy | definite article ___ moon looks bright tonight. | we already know which thing is meant ___ moon looks bright tonight. |
+| THIS | Word classes in sentences | easy | demonstrative · singular · near the speaker I am holding one book. ___ book in my hand is new. | someone points out the thing · one person or thing · the item is held in the speaker's hand I am holding one book. ___ book in my hand is new. |
+| THIS | Word classes in sentences | easy | demonstrative · singular · near the speaker ___ pen in my hand is blue. | someone points out the thing · one person or thing · the item is held in the speaker's hand ___ pen in my hand is blue. |
+| THIS | Word classes in sentences | easy | demonstrative · singular · near the speaker ___ chair right beside me is free. | someone points out the thing · one person or thing · the item is held in the speaker's hand ___ chair right beside me is free. |
+| THIS | Word classes in sentences | easy | demonstrative · singular · near the speaker Look at ___ picture I am holding. | someone points out the thing · one person or thing · the item is held in the speaker's hand Look at ___ picture I am holding. |
+| THAT | Word classes in sentences | easy | demonstrative · singular · far from both people I point across the road. ___ house belongs to my friend. | someone points out the thing · one person or thing · the item is visible in the distance I point across the road. ___ house belongs to my friend. |
+| THAT | Word classes in sentences | easy | demonstrative · singular · far from both people ___ tree over there is tall. | someone points out the thing · one person or thing · the item is visible in the distance ___ tree over there is tall. |
+| THAT | Word classes in sentences | easy | demonstrative · singular · far from both people ___ boat in the distance is red. | someone points out the thing · one person or thing · the item is visible in the distance ___ boat in the distance is red. |
+| THAT | Word classes in sentences | easy | demonstrative · singular · far from both people Look at ___ star far away. | someone points out the thing · one person or thing · the item is visible in the distance Look at ___ star far away. |
+| THESE | Word classes in sentences | easy | demonstrative · plural · near the speaker I am holding several books. ___ books in my hands are new. | someone points out the thing · more than one · the item is held in the speaker's hand I am holding several books. ___ books in my hands are new. |
+| THESE | Word classes in sentences | easy | demonstrative · plural · near the speaker ___ pens in my hand are blue. | someone points out the thing · more than one · the item is held in the speaker's hand ___ pens in my hand are blue. |
+| THESE | Word classes in sentences | easy | demonstrative · plural · near the speaker ___ chairs right beside me are free. | someone points out the thing · more than one · the item is held in the speaker's hand ___ chairs right beside me are free. |
+| THESE | Word classes in sentences | easy | demonstrative · plural · near the speaker Look at ___ pictures I am holding. | someone points out the thing · more than one · the item is held in the speaker's hand Look at ___ pictures I am holding. |
+| THOSE | Word classes in sentences | easy | demonstrative · plural · far from both people I point across the road at several houses. ___ houses are old. | someone points out the thing · more than one · the item is visible in the distance I point across the road at several houses. ___ houses are old. |
+| THOSE | Word classes in sentences | easy | demonstrative · plural · far from both people ___ trees over there are tall. | someone points out the thing · more than one · the item is visible in the distance ___ trees over there are tall. |
+| THOSE | Word classes in sentences | easy | demonstrative · plural · far from both people ___ boats in the distance are red. | someone points out the thing · more than one · the item is visible in the distance ___ boats in the distance are red. |
+| THOSE | Word classes in sentences | easy | demonstrative · plural · far from both people Look at ___ stars far away. | someone points out the thing · more than one · the item is visible in the distance Look at ___ stars far away. |
+| MY | Word classes in sentences | easy | belongs to me The bag belongs to me. It is ___ bag. | I own the item The bag belongs to me. It is ___ bag. |
+| MY | Word classes in sentences | easy | belongs to me I lost ___ pencil. | I own the item I lost ___ pencil. |
+| MY | Word classes in sentences | easy | belongs to me I washed ___ hands. | I own the item I washed ___ hands. |
+| MY | Word classes in sentences | easy | belongs to me I packed ___ lunch. | I own the item I packed ___ lunch. |
+| YOUR | Word classes in sentences | easy | belongs to you You own this coat. This is ___ coat. | you own the item You own this coat. This is ___ coat. |
+| YOUR | Word classes in sentences | easy | belongs to you You lost ___ pencil. | you own the item You lost ___ pencil. |
+| YOUR | Word classes in sentences | easy | belongs to you You washed ___ hands. | you own the item You washed ___ hands. |
+| YOUR | Word classes in sentences | easy | belongs to you You packed ___ lunch. | you own the item You packed ___ lunch. |
+| HIS | Word classes in sentences | easy | belongs to him Tom owns the book. It is ___ book. | the boy owns it Tom owns the book. It is ___ book. |
+| HIS | Word classes in sentences | easy | belongs to him Tom lost ___ pencil. | the boy owns it Tom lost ___ pencil. |
+| HIS | Word classes in sentences | easy | belongs to him The boy washed ___ hands. | the boy owns it The boy washed ___ hands. |
+| HIS | Word classes in sentences | easy | belongs to him Grandpa packed ___ lunch. | the boy owns it Grandpa packed ___ lunch. |
+| HER | Word classes in sentences | easy | belongs to a female person Anna owns the book. It is ___ book. | the girl owns it Anna owns the book. It is ___ book. |
+| HER | Word classes in sentences | easy | belongs to a female person Anna lost ___ pencil. | the girl owns it Anna lost ___ pencil. |
+| HER | Word classes in sentences | easy | belongs to a female person The girl washed ___ hands. | the girl owns it The girl washed ___ hands. |
+| HER | Word classes in sentences | easy | belongs to a female person Grandma packed ___ lunch. | the girl owns it Grandma packed ___ lunch. |
+| OUR | Word classes in sentences | easy | belongs to us We all live here. It is ___ house. | we own it jointly We all live here. It is ___ house. |
+| OUR | Word classes in sentences | easy | belongs to us We lost ___ ball. | we own it jointly We lost ___ ball. |
+| OUR | Word classes in sentences | easy | belongs to us We washed ___ hands. | we own it jointly We washed ___ hands. |
+| OUR | Word classes in sentences | easy | belongs to us We packed ___ lunch. | we own it jointly We packed ___ lunch. |
+| THEIR | Word classes in sentences | easy | belongs to them The bags belong to the children. They collect ___ bags. | the children own it The bags belong to the children. They collect ___ bags. |
+| THEIR | Word classes in sentences | easy | belongs to them They lost ___ ball. | the children own it They lost ___ ball. |
+| THEIR | Word classes in sentences | easy | belongs to them They washed ___ hands. | the children own it They washed ___ hands. |
+| THEIR | Word classes in sentences | easy | belongs to them The children packed ___ lunch. | the children own it The children packed ___ lunch. |
+| SOME | Word classes in sentences | easy | an unspecified quantity I am thirsty, but I do not need all the water. Give me ___ water. | we do not give an exact amount I am thirsty, but I do not need all the water. Give me ___ water. |
+| SOME | Word classes in sentences | easy | an unspecified quantity Please give me ___ milk. | we do not give an exact amount Please give me ___ milk. |
+| SOME | Word classes in sentences | easy | an unspecified quantity We bought ___ bread. | we do not give an exact amount We bought ___ bread. |
+| SOME | Word classes in sentences | easy | an unspecified quantity There are ___ apples in the bowl. | we do not give an exact amount There are ___ apples in the bowl. |
+| ANY | Word classes in sentences | easy | unspecified quantity in questions or negatives We need bread. Is there ___ bread left? | is there something left? We need bread. Is there ___ bread left? |
+| ANY | Word classes in sentences | easy | unspecified quantity in questions or negatives Are there ___ apples left? | is there something left? Are there ___ apples left? |
+| ANY | Word classes in sentences | easy | unspecified quantity in questions or negatives I do not have ___ money. | is there something left? I do not have ___ money. |
+| ANY | Word classes in sentences | easy | unspecified quantity in questions or negatives Is there ___ milk in the fridge? | is there something left? Is there ___ milk in the fridge? |
+| EVERY | Word classes in sentences | easy | all individually No child is left out. ___ child receives one. | nobody should be left out No child is left out. ___ child receives one. |
+| EVERY | Word classes in sentences | easy | all individually ___ pupil has a pencil; nobody is left out. | nobody should be left out ___ pupil has a pencil; nobody is left out. |
+| EVERY | Word classes in sentences | easy | all individually We practise ___ day, without missing a day. | nobody should be left out We practise ___ day, without missing a day. |
+| EVERY | Word classes in sentences | easy | all individually ___ page is numbered, from first to last. | nobody should be left out ___ page is numbered, from first to last. |
+| EACH | Word classes in sentences | easy | all individually There are two children and two books. Give one to ___ child. | nobody should be left out There are two children and two books. Give one to ___ child. |
+| EACH | Word classes in sentences | easy | all individually Give one apple to ___ of the two children. | nobody should be left out Give one apple to ___ of the two children. |
+| EACH | Word classes in sentences | easy | all individually ___ of the two twins has a hat. | nobody should be left out ___ of the two twins has a hat. |
+| EACH | Word classes in sentences | easy | all individually Put a flower in ___ of the two vases. | nobody should be left out Put a flower in ___ of the two vases. |
+| BOTH | Word classes in sentences | easy | the two together There are two children. Neither is sad. ___ children are happy. | not just one of the pair There are two children. Neither is sad. ___ children are happy. |
+| BOTH | Word classes in sentences | easy | the two together There are two lamps and ___ lamps work. | not just one of the pair There are two lamps and ___ lamps work. |
+| BOTH | Word classes in sentences | easy | the two together I have two gloves; ___ gloves are red. | not just one of the pair I have two gloves; ___ gloves are red. |
+| BOTH | Word classes in sentences | easy | the two together ___ twins came, not just one. | not just one of the pair ___ twins came, not just one. |
+| NEITHER | Word classes in sentences | hard | not one or the other There are two answers and they are both wrong. ___ answer works. | the two answers are wrong There are two answers and they are both wrong. ___ answer works. |
+| NEITHER | Word classes in sentences | hard | not one or the other There are two lamps and ___ lamp works. | the two answers are wrong There are two lamps and ___ lamp works. |
+| NEITHER | Word classes in sentences | hard | not one or the other ___ of the two doors is open. | the two answers are wrong ___ of the two doors is open. |
+| NEITHER | Word classes in sentences | hard | not one or the other Both bags are wrong; ___ bag is mine. | the two answers are wrong Both bags are wrong; ___ bag is mine. |
+| ENOUGH | Word classes in sentences | hard | as much as needed Nobody has to stand. There are ___ seats. | nobody stands when everyone has a chair Nobody has to stand. There are ___ seats. |
+| ENOUGH | Word classes in sentences | hard | as much as needed No one is hungry; we have ___ food. | nobody stands when everyone has a chair No one is hungry; we have ___ food. |
+| ENOUGH | Word classes in sentences | hard | as much as needed Everyone can sit; there are ___ chairs. | nobody stands when everyone has a chair Everyone can sit; there are ___ chairs. |
+| ENOUGH | Word classes in sentences | hard | as much as needed We can finish without rushing; there is ___ time. | nobody stands when everyone has a chair We can finish without rushing; there is ___ time. |
+| BIG | Word classes in sentences | easy | The opposite of small: ___ | Describe the first compared with the second: an elephant — a mouse. ___ |
+| SMALL | Word classes in sentences | easy | The opposite of big: ___ | Describe the first compared with the second: a mouse — an elephant. ___ |
+| LONG | Word classes in sentences | easy | The opposite of short: ___ | Describe the first compared with the second: a snake — an ant. ___ |
+| SHORT | Word classes in sentences | easy | The opposite of long: ___ | Describe the first compared with the second: an ant — a snake. ___ |
+| WIDE | Word classes in sentences | easy | The opposite of narrow: ___ | Describe the first compared with the second: a river — a stream. ___ |
+| NARROW | Word classes in sentences | easy | The opposite of wide: ___ | Describe the first compared with the second: a stream — a river. ___ |
+| THICK | Word classes in sentences | easy | The opposite of thin: ___ | Describe the first compared with the second: a dictionary — a sheet of paper. ___ |
+| THIN | Word classes in sentences | easy | The opposite of thick: ___ | Describe the first compared with the second: a sheet of paper — a dictionary. ___ |
+| HEAVY | Word classes in sentences | easy | The opposite of light: ___ | Describe the first compared with the second: a stone — a feather. ___ |
+| LIGHT | Word classes in sentences | easy | The opposite of heavy: ___ | Describe the first compared with the second: a feather — a stone. ___ |
+| HIGH | Word classes in sentences | easy | The opposite of low: ___ | Describe the first compared with the second: a mountain — a flower. ___ |
+| LOW | Word classes in sentences | easy | The opposite of high: ___ | Describe the first compared with the second: a flower — a mountain. ___ |
+| DEEP | Word classes in sentences | easy | The opposite of shallow: ___ | Describe the first compared with the second: the ocean — a puddle. ___ |
+| SHALLOW | Word classes in sentences | easy | The opposite of deep: ___ | Describe the first compared with the second: a puddle — the ocean. ___ |
+| FAST | Word classes in sentences | easy | The opposite of slow: ___ | Describe the first compared with the second: a rocket — a snail. ___ |
+| SLOW | Word classes in sentences | easy | The opposite of fast: ___ | Describe the first compared with the second: a snail — a rocket. ___ |
+| HOT | Word classes in sentences | easy | The opposite of cold: ___ | Describe the first compared with the second: an oven — ice. ___ |
+| COLD | Word classes in sentences | easy | The opposite of hot: ___ | Describe the first compared with the second: ice — an oven. ___ |
+| WARM | Word classes in sentences | easy | The opposite of cool: ___ | Describe the first compared with the second: a blanket — a breeze. ___ |
+| COOL | Word classes in sentences | easy | The opposite of warm: ___ | Describe the first compared with the second: a breeze — a blanket. ___ |
+| NEW | Word classes in sentences | easy | The opposite of old: ___ | Describe the first compared with the second: today's newspaper — a fossil. ___ |
+| OLD | Word classes in sentences | easy | The opposite of new: ___ | Describe the first compared with the second: a fossil — today's newspaper. ___ |
+| YOUNG | Word classes in sentences | easy | The opposite of elderly: ___ | Describe the first compared with the second: a child — a centenarian. ___ |
+| ELDERLY | Word classes in sentences | easy | The opposite of young: ___ | Describe the first compared with the second: a centenarian — a child. ___ |
+| CLEAN | Word classes in sentences | easy | The opposite of dirty: ___ | Describe the first compared with the second: just-washed hands — muddy hands. ___ |
+| DIRTY | Word classes in sentences | easy | The opposite of clean: ___ | Describe the first compared with the second: muddy hands — just-washed hands. ___ |
+| WET | Word classes in sentences | easy | The opposite of dry: ___ | Describe the first compared with the second: rain — a desert. ___ |
+| DRY | Word classes in sentences | easy | The opposite of wet: ___ | Describe the first compared with the second: a desert — rain. ___ |
+| SOFT | Word classes in sentences | easy | The opposite of hard: ___ | Describe the first compared with the second: a pillow — a stone. ___ |
+| HARD | Word classes in sentences | easy | The opposite of soft: ___ | Describe the first compared with the second: a stone — a pillow. ___ |
+| SMOOTH | Word classes in sentences | easy | The opposite of rough: ___ | Describe the first compared with the second: glass — sandpaper. ___ |
+| ROUGH | Word classes in sentences | easy | The opposite of smooth: ___ | Describe the first compared with the second: sandpaper — glass. ___ |
+| SHARP | Word classes in sentences | easy | The opposite of blunt: ___ | Describe the first compared with the second: a needle — a butter knife. ___ |
+| BLUNT | Word classes in sentences | easy | The opposite of sharp: ___ | Describe the first compared with the second: a butter knife — a needle. ___ |
+| FULL | Word classes in sentences | easy | The opposite of empty: ___ | Describe the first compared with the second: a glass filled to the rim — a glass with nothing in it. ___ |
+| EMPTY | Word classes in sentences | easy | The opposite of full: ___ | Describe the first compared with the second: a glass with nothing in it — a glass filled to the rim. ___ |
+| OPEN | Word classes in sentences | easy | The opposite of closed: ___ | Describe the first compared with the second: a door allowing entry — a door blocking entry. ___ |
+| CLOSED | Word classes in sentences | easy | The opposite of open: ___ | Describe the first compared with the second: a door blocking entry — a door allowing entry. ___ |
+| BRIGHT | Word classes in sentences | easy | The opposite of dark: ___ | Describe the first compared with the second: a sunny day — a moonless night. ___ |
+| DARK | Word classes in sentences | easy | The opposite of bright: ___ | Describe the first compared with the second: a moonless night — a sunny day. ___ |
+| QUIET | Word classes in sentences | hard | The opposite of noisy: ___ | Describe the first compared with the second: a library — a rock concert. ___ |
+| NOISY | Word classes in sentences | hard | The opposite of quiet: ___ | Describe the first compared with the second: a rock concert — a library. ___ |
+| STRONG | Word classes in sentences | hard | The opposite of weak: ___ | Describe the first compared with the second: a weightlifter — someone who can barely lift. ___ |
+| WEAK | Word classes in sentences | hard | The opposite of strong: ___ | Describe the first compared with the second: someone who can barely lift — a weightlifter. ___ |
+| HEALTHY | Word classes in sentences | hard | The opposite of sick: ___ | Describe the first compared with the second: someone feeling well — someone with a fever. ___ |
+| SICK | Word classes in sentences | hard | The opposite of healthy: ___ | Describe the first compared with the second: someone with a fever — someone feeling well. ___ |
+| SAFE | Word classes in sentences | hard | The opposite of dangerous: ___ | Describe the first compared with the second: a protected playground — a busy road. ___ |
+| DANGEROUS | Word classes in sentences | hard | The opposite of safe: ___ | Describe the first compared with the second: a busy road — a protected playground. ___ |
+| BRAVE | Word classes in sentences | hard | The opposite of afraid: ___ | Describe the first compared with the second: someone who dares to try — someone trembling with fear. ___ |
+| AFRAID | Word classes in sentences | hard | The opposite of brave: ___ | Describe the first compared with the second: someone trembling with fear — someone who dares to try. ___ |
+| HAPPY | Word classes in sentences | hard | The opposite of sad: ___ | Describe the first compared with the second: a smile — a tear. ___ |
+| SAD | Word classes in sentences | hard | The opposite of happy: ___ | Describe the first compared with the second: a tear — a smile. ___ |
+| KIND | Word classes in sentences | hard | The opposite of mean: ___ | Describe the first compared with the second: someone who helps — someone who hurts on purpose. ___ |
+| MEAN | Word classes in sentences | hard | The opposite of kind: ___ | Describe the first compared with the second: someone who hurts on purpose — someone who helps. ___ |
+| POLITE | Word classes in sentences | hard | The opposite of rude: ___ | Describe the first compared with the second: a respectful greeting — an insult. ___ |
+| RUDE | Word classes in sentences | hard | The opposite of polite: ___ | Describe the first compared with the second: an insult — a respectful greeting. ___ |
+| PATIENT | Word classes in sentences | hard | The opposite of impatient: ___ | Describe the first compared with the second: someone waiting calmly — someone who cannot bear waiting. ___ |
+| IMPATIENT | Word classes in sentences | hard | The opposite of patient: ___ | Describe the first compared with the second: someone who cannot bear waiting — someone waiting calmly. ___ |
+| CAREFUL | Word classes in sentences | hard | The opposite of careless: ___ | Describe the first compared with the second: someone protecting an egg — someone tossing it recklessly. ___ |
+| CARELESS | Word classes in sentences | hard | The opposite of careful: ___ | Describe the first compared with the second: someone tossing it recklessly — someone protecting an egg. ___ |
+| TIDY | Word classes in sentences | hard | The opposite of messy: ___ | Describe the first compared with the second: things in their places — things in a jumble. ___ |
+| MESSY | Word classes in sentences | hard | The opposite of tidy: ___ | Describe the first compared with the second: things in a jumble — things in their places. ___ |
+| RICH | Word classes in sentences | hard | The opposite of poor: ___ | Describe the first compared with the second: a large fortune — hardly any money. ___ |
+| POOR | Word classes in sentences | hard | The opposite of rich: ___ | Describe the first compared with the second: hardly any money — a large fortune. ___ |
+| CHEAP | Word classes in sentences | hard | The opposite of expensive: ___ | Describe the first compared with the second: a low price — a high price. ___ |
+| EXPENSIVE | Word classes in sentences | hard | The opposite of cheap: ___ | Describe the first compared with the second: a high price — a low price. ___ |
+| EASY | Word classes in sentences | hard | The opposite of difficult: ___ | Describe the first compared with the second: a sum everyone can do — a sum needing much work. ___ |
+| DIFFICULT | Word classes in sentences | hard | The opposite of easy: ___ | Describe the first compared with the second: a sum needing much work — a sum everyone can do. ___ |
+| SIMPLE | Word classes in sentences | hard | The opposite of complicated: ___ | Describe the first compared with the second: one clear rule — many interacting rules. ___ |
+| COMPLICATED | Word classes in sentences | hard | The opposite of simple: ___ | Describe the first compared with the second: many interacting rules — one clear rule. ___ |
+| TRUE | Word classes in sentences | hard | The opposite of false: ___ | Describe the first compared with the second: a fact — a lie. ___ |
+| FALSE | Word classes in sentences | hard | The opposite of true: ___ | Describe the first compared with the second: a lie — a fact. ___ |
+| REAL | Word classes in sentences | hard | The opposite of artificial: ___ | Describe the first compared with the second: a flower from the ground — a plastic flower. ___ |
+| ARTIFICIAL | Word classes in sentences | hard | The opposite of real: ___ | Describe the first compared with the second: a plastic flower — a flower from the ground. ___ |
+| VISIBLE | Word classes in sentences | hard | The opposite of invisible: ___ | Describe the first compared with the second: something the eye can see — the air around us. ___ |
+| INVISIBLE | Word classes in sentences | hard | The opposite of visible: ___ | Describe the first compared with the second: the air around us — something the eye can see. ___ |
+| POSSIBLE | Word classes in sentences | hard | The opposite of impossible: ___ | Describe the first compared with the second: walking on the ground — flying without any equipment. ___ |
+| IMPOSSIBLE | Word classes in sentences | hard | The opposite of possible: ___ | Describe the first compared with the second: flying without any equipment — walking on the ground. ___ |
+| USUAL | Word classes in sentences | hard | The opposite of unusual: ___ | Describe the first compared with the second: something seen daily — something hardly ever seen. ___ |
+| UNUSUAL | Word classes in sentences | hard | The opposite of usual: ___ | Describe the first compared with the second: something hardly ever seen — something seen daily. ___ |
+| KNOWN | Word classes in sentences | hard | The opposite of unknown: ___ | Describe the first compared with the second: a world star — a person nobody knows of. ___ |
+| UNKNOWN | Word classes in sentences | hard | The opposite of known: ___ | Describe the first compared with the second: a person nobody knows of — a world star. ___ |
+| NEARBY | Word classes in sentences | hard | The opposite of distant: ___ | Describe the first compared with the second: the neighbour's house — the moon. ___ |
+| DISTANT | Word classes in sentences | hard | The opposite of nearby: ___ | Describe the first compared with the second: the moon — the neighbour's house. ___ |
+| FRESH | Word classes in sentences | hard | The opposite of stale: ___ | Describe the first compared with the second: bread just out of the oven — bread left too long. ___ |
+| STALE | Word classes in sentences | hard | The opposite of fresh: ___ | Describe the first compared with the second: bread left too long — bread just out of the oven. ___ |
+| SWEET | Word classes in sentences | hard | The opposite of sour: ___ | Describe the first compared with the second: sugar — lemon. ___ |
+| SOUR | Word classes in sentences | hard | The opposite of sweet: ___ | Describe the first compared with the second: lemon — sugar. ___ |
+| SALTY | Word classes in sentences | hard | The opposite of unsalted: ___ | Describe the first compared with the second: seawater — drinking water. ___ |
+| UNSALTED | Word classes in sentences | hard | The opposite of salty: ___ | Describe the first compared with the second: drinking water — seawater. ___ |
+| RIPE | Word classes in sentences | hard | The opposite of unripe: ___ | Describe the first compared with the second: a banana ready to eat — a banana needing more time to grow. ___ |
+| UNRIPE | Word classes in sentences | hard | The opposite of ripe: ___ | Describe the first compared with the second: a banana needing more time to grow — a banana ready to eat. ___ |
+| STRAIGHT | Word classes in sentences | hard | The opposite of crooked: ___ | Describe the first compared with the second: a ruler — a winding path. ___ |
+| CROOKED | Word classes in sentences | hard | The opposite of straight: ___ | Describe the first compared with the second: a winding path — a ruler. ___ |
+| ROUND | Word classes in sentences | hard | The opposite of angular: ___ | Describe the first compared with the second: a ball — a die. ___ |
+| ANGULAR | Word classes in sentences | hard | The opposite of round: ___ | Describe the first compared with the second: a die — a ball. ___ |
+| AWAKE | Word classes in sentences | hard | The opposite of asleep: ___ | Describe the first compared with the second: someone who just opened their eyes — someone dreaming in bed. ___ |
+| ASLEEP | Word classes in sentences | hard | The opposite of awake: ___ | Describe the first compared with the second: someone dreaming in bed — someone who just opened their eyes. ___ |
+| ALIVE | Word classes in sentences | hard | The opposite of dead: ___ | Describe the first compared with the second: a growing plant — a plant with no life. ___ |
+| DEAD | Word classes in sentences | hard | The opposite of alive: ___ | Describe the first compared with the second: a plant with no life — a growing plant. ___ |
+| UP | Word classes in sentences | easy | towards a higher place Go ___. | from cellar to attic Go ___. |
+| DOWN | Word classes in sentences | easy | towards a lower place Go ___. | from attic to cellar Go ___. |
+| AWAY | Word classes in sentences | easy | to another place Go ___. | the stain must disappear Go ___. |
+| BACK | Word classes in sentences | easy | returning to a previous place Come ___. | you left your book where you were Come ___. |
+| FORWARD | Word classes in sentences | easy | towards the front Move ___. | a step in the direction your nose points Move ___. |
+| BACKWARD | Word classes in sentences | easy | towards the rear Move ___. | a step in the direction of your back Move ___. |
+| UPWARD | Word classes in sentences | hard | towards a higher place The arrow points ___. | from cellar to attic The arrow points ___. |
+| DOWNWARD | Word classes in sentences | hard | towards a lower place The arrow points ___. | from attic to cellar The arrow points ___. |
+| INWARD | Word classes in sentences | hard | towards the interior Push ___. | the door moves into the room Push ___. |
+| OUTWARD | Word classes in sentences | hard | towards the exterior Push ___. | the door moves towards the yard Push ___. |
+| NORTHWARD | Word classes in sentences | hard | towards north We travel ___. | N on the compass We travel ___. |
+| SOUTHWARD | Word classes in sentences | hard | towards south We travel ___. | the opposite direction to north We travel ___. |
+| EASTWARD | Word classes in sentences | hard | towards east We travel ___. | the direction of sunrise We travel ___. |
+| WESTWARD | Word classes in sentences | hard | towards west We travel ___. | the direction of sunset We travel ___. |
+| NEARBY | Word classes in sentences | easy | a short distance away A shop stands ___. | a one-minute walk A shop stands ___. |
+| FAR | Word classes in sentences | easy | at a great distance We walked ___. | several days of travel We walked ___. |
+| EARLY | Word classes in sentences | easy | before the expected time I wake ___. | the others are still asleep I wake ___. |
+| LATE | Word classes in sentences | easy | after the expected time I arrive ___. | the lesson has started I arrive ___. |
+| IMMEDIATELY | Word classes in sentences | hard | without delay Come ___. | danger requires action Come ___. |
+| SHORTLY | Word classes in sentences | hard | in a short while We will arrive ___. | the bus appears around the corner We will arrive ___. |
+| RECENTLY | Word classes in sentences | hard | not long ago I moved here ___. | only a week has passed I moved here ___. |
+| ALREADY | Word classes in sentences | easy | earlier than expected I am ___ finished. | you start but I have finished I am ___ finished. |
+| STILL | Word classes in sentences | easy | it continues She is ___ here. | the rain has not stopped She is ___ here. |
+| YET | Word classes in sentences | easy | not finished at this time I have not finished ___. | the last question remains I have not finished ___. |
+| AFTERWARDS | Word classes in sentences | hard | not yet; at a future time We ate and went out ___. | finish eating, then play We ate and went out ___. |
+| BEFOREHAND | Word classes in sentences | hard | earlier in the sequence We had dinner, but washed our hands ___. | set the table ahead of the meal We had dinner, but washed our hands ___. |
+| SIMULTANEOUSLY | Word classes in sentences | hard | at the same time They arrived ___. | neither arrives before the other They arrived ___. |
+| SUDDENLY | Word classes in sentences | easy | without warning ___ there was a bang. | a bang breaks the silence ___ there was a bang. |
+| FINALLY | Word classes in sentences | easy | after a long wait The bus is ___ here. | the bus arrives after much waiting The bus is ___ here. |
+| RARELY | Word classes in sentences | hard | few times We ___ go to the cinema. | perhaps one visit a year We ___ go to the cinema. |
+| DAILY | Word classes in sentences | easy | every day I practise ___. | Monday through Sunday I practise ___. |
+| WEEKLY | Word classes in sentences | easy | every week The list changes ___. | a new list each Monday The list changes ___. |
+| ANNUALLY | Word classes in sentences | hard | every year The festival happens ___. | a festival each summer The festival happens ___. |
+| FIRST | Word classes in sentences | easy | before the others She arrived ___. | nobody has arrived ahead She arrived ___. |
+| LAST | Word classes in sentences | easy | after all the others He arrived ___. | everyone has entered He arrived ___. |
+| USUALLY | Word classes in sentences | easy | in most cases I ___ walk to school. | the normal choice I ___ walk to school. |
+| NORMALLY | Word classes in sentences | easy | in most cases I ___ eat at home. | the normal choice I ___ eat at home. |
+| OTHERWISE | Word classes in sentences | hard | if that does not happen Hurry, ___ you will miss the bus. | hurry to avoid missing the bus Hurry, ___ you will miss the bus. |
+| PERHAPS | Word classes in sentences | easy | it is possible ___ I can come. | we do not know for certain ___ I can come. |
+| PROBABLY | Word classes in sentences | easy | it seems most likely It will ___ rain. | dark clouds suggest rain It will ___ rain. |
+| CERTAINLY | Word classes in sentences | hard | without doubt I will ___ help. | a promise that will be kept I will ___ help. |
+| SURELY | Word classes in sentences | hard | without doubt ___ that is right. | a promise that will be kept ___ that is right. |
+| REALLY | Word classes in sentences | easy | in reality Did that ___ happen? | it was not made up Did that ___ happen? |
+| ACTUALLY | Word classes in sentences | hard | in reality I can ___ swim. | it was not made up I can ___ swim. |
+| APPARENTLY | Word classes in sentences | hard | from what can be seen He is ___ home. | the shoes suggest someone is home He is ___ home. |
+| POSSIBLY | Word classes in sentences | hard | it is possible We can ___ repair it. | we do not know for certain We can ___ repair it. |
+| DEFINITELY | Word classes in sentences | hard | without doubt I ___ want to go. | a promise that will be kept I ___ want to go. |
+| HARDLY | Word classes in sentences | hard | almost not I can ___ see it. | a tiny dot that is difficult to see I can ___ see it. |
+| EXACTLY | Word classes in sentences | easy | precisely That is ___ right. | nothing too much or too little That is ___ right. |
+| APPROXIMATELY | Word classes in sentences | hard | close but not exact It takes ___ an hour. | nine or eleven, around ten It takes ___ an hour. |
+| ONLY | Word classes in sentences | easy | nothing beyond this I ___ want one. | one is sufficient, two are not needed I ___ want one. |
+| ALSO | Word classes in sentences | easy | one more in addition I ___ want to come. | you join and I want to join as well I ___ want to come. |
+| TOO | Word classes in sentences | easy | one more in addition I want to come ___. | you join and I want to join as well I want to come ___. |
+| ESPECIALLY | Word classes in sentences | hard | more than the rest I ___ like strawberries. | strawberries among all the tasty berries I ___ like strawberries. |
+| SOLELY | Word classes in sentences | hard | nothing beyond this This shop deals ___ in books. | one is sufficient, two are not needed This shop deals ___ in books. |
+| ENTIRELY | Word classes in sentences | hard | completely The box is ___ empty. | nothing remains The box is ___ empty. |
+| PARTLY | Word classes in sentences | hard | to some extent The glass is ___ full. | water in the glass but not full The glass is ___ full. |
+| FAIRLY | Word classes in sentences | hard | to a moderate degree It is ___ warm. | warm but not extremely hot It is ___ warm. |
+| VERY | Word classes in sentences | easy | a large amount or degree It is ___ cold. | a basket full of books It is ___ cold. |
+| QUITE | Word classes in sentences | easy | to a moderate degree The book is ___ interesting. | warm but not extremely hot The book is ___ interesting. |
+| RATHER | Word classes in sentences | hard | to a moderate degree It is ___ chilly. | warm but not extremely hot It is ___ chilly. |
+| ENOUGH | Word classes in sentences | easy | as much as needed The room is warm ___. | nobody stands when everyone has a chair The room is warm ___. |
+| WELL | Word classes in sentences | easy | in a good way She sings ___. | the song sounds lovely and confident She sings ___. |
+| BADLY | Word classes in sentences | easy | in a poor way He played ___. | many mistakes in the game He played ___. |
+| HAPPILY | Word classes in sentences | easy | with joy She smiles ___. | good news makes her smile She smiles ___. |
+| SADLY | Word classes in sentences | easy | with sadness He speaks ___. | a friend who is missed He speaks ___. |
+| QUIETLY | Word classes in sentences | easy | with little noise Speak ___. | the baby is asleep Speak ___. |
+| LOUDLY | Word classes in sentences | easy | with much noise Shout ___. | the call must cross the field Shout ___. |
+| GENTLY | Word classes in sentences | easy | with a light touch Hold the kitten ___. | a tiny kitten in your hands Hold the kitten ___. |
+| ROUGHLY | Word classes in sentences | hard | without gentleness He handled the toy ___. | the toy broke from the jerk He handled the toy ___. |
+| POLITELY | Word classes in sentences | easy | with good manners Ask ___. | remember please and thank you Ask ___. |
+| RUDELY | Word classes in sentences | hard | without good manners He interrupted ___. | interruptions and insults He interrupted ___. |
+| PATIENTLY | Word classes in sentences | hard | without getting upset at waiting Wait ___. | the queue is slow but she is calm Wait ___. |
+| IMPATIENTLY | Word classes in sentences | hard | unable to bear waiting He taps his foot ___. | wants the queue to move at once He taps his foot ___. |
+| SAFELY | Word classes in sentences | easy | without danger We arrived ___. | everyone got home unhurt We arrived ___. |
+| DANGEROUSLY | Word classes in sentences | hard | with risk He drives ___. | high speed near the school He drives ___. |
+| BRAVELY | Word classes in sentences | easy | with courage She tried ___. | tries despite feeling afraid She tried ___. |
+| KINDLY | Word classes in sentences | easy | with kindness She helped ___. | offers help with a smile She helped ___. |
+| EASILY | Word classes in sentences | easy | without difficulty She solved it ___. | the answer is found at once She solved it ___. |
+| TIGHTLY | Word classes in sentences | hard | without letting go Hold it ___. | the object must not slip from your hand Hold it ___. |
+| WALK | Word classes in sentences | easy | move on foot ___ | a stroll ___ |
+| RUN | Word classes in sentences | easy | move fast on foot ___ | a race ___ |
+| JUMP | Word classes in sentences | easy | leave the ground with your feet ___ | a trampoline ___ |
+| SWIM | Word classes in sentences | easy | move through water using your body ___ | a pool ___ |
+| FLY | Word classes in sentences | easy | travel through the air ___ | wings ___ |
+| CRAWL | Word classes in sentences | hard | move on hands and knees ___ | a baby ___ |
+| CLIMB | Word classes in sentences | hard | go up using hands and feet ___ | a climbing wall ___ |
+| DANCE | Word classes in sentences | easy | move your body to music ___ | a ballroom ___ |
+| SING | Word classes in sentences | easy | make music with your voice ___ | a choir ___ |
+| WHISTLE | Word classes in sentences | hard | make a tune with lips and air ___ | a wordless tune ___ |
+| TALK | Word classes in sentences | easy | say words to someone ___ | a conversation ___ |
+| WHISPER | Word classes in sentences | hard | speak very quietly ___ | a secret ___ |
+| SHOUT | Word classes in sentences | easy | use a loud voice to be heard far away ___ | someone across the playground ___ |
+| LAUGH | Word classes in sentences | easy | make happy ha-ha sounds ___ | a joke ___ |
+| SMILE | Word classes in sentences | easy | show happiness with your mouth without sound ___ | a friendly greeting ___ |
+| CRY | Word classes in sentences | easy | shed tears ___ | a sad moment ___ |
+| LISTEN | Word classes in sentences | easy | pay attention to sounds ___ | a story ___ |
+| LOOK | Word classes in sentences | easy | use your eyes deliberately ___ | a picture ___ |
+| READ | Word classes in sentences | easy | understand written words ___ | a book ___ |
+| WRITE | Word classes in sentences | easy | form letters and words ___ | a letter ___ |
+| DRAW | Word classes in sentences | easy | make a picture with a pencil ___ | a sketch ___ |
+| PAINT | Word classes in sentences | easy | apply colour with a brush ___ | a painting ___ |
+| COUNT | Word classes in sentences | easy | find out how many ___ | a pile of blocks ___ |
+| CALCULATE | Word classes in sentences | easy | work out a result using numbers ___ | addition and subtraction ___ |
+| SPELL | Word classes in sentences | hard | give a word's letters in order ___ | a name letter by letter ___ |
+| TEACH | Word classes in sentences | hard | help someone gain knowledge ___ | a pupil ___ |
+| STUDY | Word classes in sentences | easy | work to understand a subject ___ | homework ___ |
+| REMEMBER | Word classes in sentences | hard | keep something in your memory ___ | an old birthday ___ |
+| FORGET | Word classes in sentences | hard | no longer remember ___ | a lost thought ___ |
+| THINK | Word classes in sentences | easy | use your mind to form an idea ___ | A question that needs a quiet moment. ___ |
+| CHOOSE | Word classes in sentences | easy | pick one of several options ___ | two different shirts ___ |
+| DECIDE | Word classes in sentences | hard | make a decision ___ | a choice of paths ___ |
+| ASK | Word classes in sentences | easy | request an answer ___ | a question mark ___ |
+| ANSWER | Word classes in sentences | easy | respond to a question ___ | someone wanting to know ___ |
+| TELL | Word classes in sentences | easy | describe what happened ___ | a tale ___ |
+| EXPLAIN | Word classes in sentences | hard | make something understandable ___ | a difficult rule ___ |
+| REPEAT | Word classes in sentences | hard | do or say the same thing again ___ | one more time ___ |
+| HELP | Word classes in sentences | easy | make something easier for someone else ___ | a friend needing support ___ |
+| SHARE | Word classes in sentences | easy | let several people have part of something ___ | a cake for several children ___ |
+| GIVE | Word classes in sentences | easy | let someone else have something ___ | a present ___ |
+| TAKE | Word classes in sentences | easy | pick something up into your hand ___ | a book on a shelf ___ |
+| FETCH | Word classes in sentences | easy | go and bring something back ___ | a forgotten coat ___ |
+| CARRY | Word classes in sentences | easy | hold something while moving it ___ | a heavy bag ___ |
+| HOLD | Word classes in sentences | easy | keep something in your grasp ___ | a balloon string ___ |
+| LIFT | Word classes in sentences | easy | move something upward ___ | a box on the floor ___ |
+| PUSH | Word classes in sentences | easy | apply force away from yourself ___ | a button ___ |
+| PULL | Word classes in sentences | easy | apply force towards yourself ___ | a rope ___ |
+| THROW | Word classes in sentences | easy | send something from your hand with force ___ | a ball ___ |
+| CATCH | Word classes in sentences | easy | grab something that is moving ___ | a ball in the air ___ |
+| KICK | Word classes in sentences | easy | hit something with your foot ___ | a football ___ |
+| ROLL | Word classes in sentences | easy | move something round by turning it over ___ | a marble ___ |
+| TURN | Word classes in sentences | easy | change which way something faces ___ | a page in a book ___ |
+| OPEN | Word classes in sentences | easy | make an entrance accessible ___ | a door ___ |
+| CLOSE | Word classes in sentences | easy | make an opening shut ___ | a window ___ |
+| LOCK | Word classes in sentences | easy | secure a door with a key ___ | a keyhole ___ |
+| UNLOCK | Word classes in sentences | hard | release a lock with a key ___ | a door you want to enter ___ |
+| BUILD | Word classes in sentences | easy | join parts to make a larger thing ___ | a house of blocks ___ |
+| BREAK | Word classes in sentences | easy | split something by force ___ | a dry twig ___ |
+| REPAIR | Word classes in sentences | hard | make something broken work again ___ | a damaged bicycle ___ |
+| WASH | Word classes in sentences | easy | clean with water ___ | dirty clothes ___ |
+| CLEAN | Word classes in sentences | easy | make a room tidy and free of dirt ___ | a messy room ___ |
+| SWEEP | Word classes in sentences | easy | move dust with a broom ___ | crumbs on the floor ___ |
+| DRY | Word classes in sentences | easy | remove water with a towel ___ | wet hands ___ |
+| BRUSH | Word classes in sentences | easy | clean using bristles ___ | toothpaste ___ |
+| COMB | Word classes in sentences | easy | untangle hair with a toothed tool ___ | tangled hair ___ |
+| DRESS | Word classes in sentences | easy | put clothes on ___ | a shirt in the morning ___ |
+| UNDRESS | Word classes in sentences | easy | take clothes off ___ | time for a shower ___ |
+| TIE | Word classes in sentences | easy | make a knot ___ | shoelaces ___ |
+| UNTIE | Word classes in sentences | hard | undo a knot ___ | a tight bow ___ |
+| SEW | Word classes in sentences | hard | join fabric with a needle and thread ___ | a hole in trousers ___ |
+| KNIT | Word classes in sentences | hard | make fabric from yarn using needles ___ | a woolly scarf ___ |
+| CUT | Word classes in sentences | easy | divide something with scissors ___ | paper for crafts ___ |
+| GLUE | Word classes in sentences | easy | stick things together with adhesive ___ | a collage ___ |
+| FOLD | Word classes in sentences | easy | bend paper so one part lies over another ___ | a paper plane ___ |
+| TEAR | Word classes in sentences | easy | pull apart with your hands ___ | an old sheet of paper ___ |
+| DIG | Word classes in sentences | easy | make a hole in the ground ___ | a spade ___ |
+| PLANT | Word classes in sentences | easy | put a seedling into soil ___ | a garden bed ___ |
+| WATER | Word classes in sentences | easy | give a flower a drink ___ | a dry flowerpot ___ |
+| GROW | Word classes in sentences | easy | become bigger over time ___ | a seed becoming a tree ___ |
+| COOK | Word classes in sentences | easy | prepare ingredients for a meal ___ | dinner in the kitchen ___ |
+| BAKE | Word classes in sentences | easy | make bread or cakes in an oven ___ | dough and flour ___ |
+| PEEL | Word classes in sentences | easy | remove the outer covering of a fruit ___ | orange skin ___ |
+| MIX | Word classes in sentences | easy | combine different things ___ | a bowl of ingredients ___ |
+| POUR | Word classes in sentences | easy | let liquid flow from a container ___ | a jug of juice ___ |
+| FILL | Word classes in sentences | easy | put things in until there is no space left ___ | an empty bucket ___ |
+| EMPTY | Word classes in sentences | easy | remove all the contents ___ | a full wastebasket ___ |
+| TASTE | Word classes in sentences | easy | test food with your tongue ___ | a spoonful of soup ___ |
+| SMELL | Word classes in sentences | easy | sense an odour with your nose ___ | a rose ___ |
+| EAT | Word classes in sentences | easy | put food in your mouth and swallow ___ | a hungry tummy ___ |
+| DRINK | Word classes in sentences | easy | take liquid into your mouth ___ | a glass of water ___ |
+| CHEW | Word classes in sentences | hard | break food into pieces with your teeth ___ | a piece of carrot ___ |
+| SWALLOW | Word classes in sentences | hard | let food pass down your throat ___ | after chewing ___ |
+| SLEEP | Word classes in sentences | easy | rest without being awake ___ | night and a pillow ___ |
+| WAKE | Word classes in sentences | easy | stop sleeping ___ | an alarm ringing ___ |
+| SIT | Word classes in sentences | easy | rest your bottom on a seat ___ | a chair ___ |
+| STAND | Word classes in sentences | easy | keep your body upright on your feet ___ | a queue ___ |
+| LIE | Word classes in sentences | easy | rest your body horizontally ___ | a bed ___ |
+| WAIT | Word classes in sentences | easy | stay until something happens ___ | the bus is coming soon ___ |
+| SEARCH | Word classes in sentences | easy | try to find something ___ | a lost mitten ___ |
+| FIND | Word classes in sentences | easy | discover where something is ___ | the mitten was under the bed ___ |
+| TRACE | SAT (United States) | easy | A sign left behind that shows something was present. | A tracker may find this after an animal has passed. |
+| FRAGILE | SAT (United States) | easy | Easily broken or damaged. | A thin glass ornament needs careful handling because it is this. |
+| IMPENDING | SAT (United States) | hard | About to happen, often with a sense of warning. | Dark clouds can make a storm seem this. |
+| INNOCUOUS | SAT (United States) | hard | Not harmful or likely to cause injury. | A remark may sound alarming yet turn out to be this. |
+| PERPETUAL | SAT (United States) | hard | Continuing without an end or interruption. | Imagine a machine that never stops moving. |
+| SANCTION | SAT (United States) | hard | To give official approval or permission. | A committee may do this before a project can begin. |
+| AMELIORATE | SAT (United States) | hard | To make an unpleasant condition better. | Better ventilation could do this to poor working conditions. |
+| RATIONALIZE | SAT (United States) | hard | To invent a reasonable-sounding justification for a choice. | Someone may do this after an impulsive purchase. |
+| POSTULATE | SAT (United States) | hard | To propose an assumption as the starting point of an argument. | A theory may begin by asking readers to accept one unproven premise. |
+| ANTECEDENT | SAT (United States) | hard | Existing or occurring before something else. | An earlier event stands in this relation to a later one. |
+| RECOGNIZABLE | SAT (United States) | easy | Able to be identified from familiar features. | Even after many years, an old friend's voice may remain this. |
+| SOPHISTICATED | SAT (United States) | hard | Complex and showing advanced knowledge or design. | A device with many carefully coordinated functions can be described this way. |
+| HYPOTHESIZE | SAT (United States) | hard | To suggest an explanation that can be investigated. | Researchers do this before designing a test of their idea. |
+| EXPLOIT | SAT (United States) | hard | To make practical use of an available feature or resource. | An engineer can do this with a material's useful magnetic properties. |
+| DISCOUNT | SAT (United States) | hard | To treat an idea as less credible or important. | An investigator may do this to a claim unsupported by evidence. |
+| REDEFINE | SAT (United States) | hard | To give a concept a new meaning or description. | A discovery can do this to the boundaries of an established field. |
+| TENUOUS | SAT (United States) | hard | Weak, slight, or not securely supported. | A conclusion resting on one uncertain clue has this kind of basis. |
+| ENDURING | SAT (United States) | easy | Lasting for a long time despite change or difficulty. | A friendship that survives decades has this quality. |
+| CONTENTIOUS | SAT (United States) | hard | Likely to cause strong disagreement. | A proposal that divides a committee can be described this way. |
+| CONSPICUOUS | SAT (United States) | hard | Easy to notice because it stands out. | A bright red coat in a room of grey suits is this. |
+| EVIDENCE | SAT (United States) | easy | Information that supports or challenges a claim. | A laboratory result may help a court decide what happened. |
+| BLEMISH | SAT (United States) | hard | A small mark or flaw that spoils a surface or reputation. | One dark spot can spoil an otherwise perfect piece of fruit. |
+| INTEGRITY | SAT (United States) | hard | The condition of being whole, sound and undamaged. | Engineers check whether a bridge remains structurally sound. |
+| DIVERSE | SAT (United States) | easy | Including a wide variety of different kinds. | A research sample draws people from many ages and backgrounds. |
+| WIRY | SAT (United States) | hard | Thin in build but physically strong. | A lightweight climber can still have remarkable muscular strength. |
+| DODGE | SAT (United States) | easy | To move quickly aside to avoid something. | A player changes direction just before an opponent reaches them. |
+| FLOURISH | SAT (United States) | hard | To grow, develop or succeed vigorously. | A small business expands rapidly when demand rises. |
+| SURPASS | SAT (United States) | hard | To exceed another person or thing in amount or achievement. | A new runner beats the previous record by several seconds. |
+| THRIVE | SAT (United States) | hard | To grow or do very well in favourable conditions. | Plants become strong and healthy in suitable soil. |
+| HARSH | SAT (United States) | easy | Severe, unpleasant or difficult to endure. | An exposed desert offers little shelter from extreme heat. |
+| ASSESS | SAT (United States) | hard | Judge the nature, quality or importance of something. | A surveyor examines a building before stating its condition. |
+| UNEARTH | SAT (United States) | hard | Bring something hidden or buried to light. | An investigation uncovers records nobody knew existed. |
+| TENDENCY | SAT (United States) | hard | A usual inclination or pattern of behaviour. | A material repeatedly bends the same way under pressure. |
+| ALTERATION | SAT (United States) | hard | A change made to something. | A tailor shortens a coat without replacing it. |
+| RECRUIT | SAT (United States) | hard | Find and enlist people for a group or activity. | Researchers invite volunteers to join a new study. |
+| UNREPRESENTATIVE | SAT (United States) | hard | Failing to reflect the characteristics of a larger group. | Surveying only teenagers gives a distorted picture of all voters. |
+| GENERALIZATION | SAT (United States) | hard | A broad statement drawn from particular cases. | Someone judges an entire profession after meeting two of its members. |
+| INTENSE | SAT (United States) | easy | Very strong in degree or effect. | The midday heat makes even a short walk exhausting. |
+| EMANATE | SAT (United States) | hard | Come or spread out from a source. | Light appears to flow outward from a distant star. |
+| INTERFERE | SAT (United States) | hard | Disrupt or hinder an activity or process. | A nearby transmitter prevents a radio from receiving a clear signal. |
+| PRECEDE | SAT (United States) | hard | Come before something in time or order. | Dark clouds appear before the storm arrives. |
+| TEMPORARILY | SAT (United States) | easy | For a limited period rather than permanently. | The library closes for a week while its roof is repaired. |
+| EXHIBIT | SAT (United States) | hard | Show or display a quality or behaviour. | Under stress, the metal begins to show unusual magnetic properties. |
+| CONCENTRATION | SAT (United States) | hard | The amount of a substance within a given space. | A water sample contains unusually much salt per litre. |
+| DELICATE | SAT (United States) | easy | Easily damaged and requiring careful handling. | A very thin porcelain cup cannot withstand a hard knock. |
+| DENSE | SAT (United States) | easy | Closely packed together. | Branches grow so tightly that little sunlight reaches the ground. |
+| GRANITE | SAT (United States) | hard | A hard rock often used in buildings and monuments. | A mason carves a memorial from speckled, crystalline stone. |
+| REMAINS | SAT (United States) | hard | Parts left after the original thing has disappeared. | Archaeologists study what is left of an ancient settlement. |
+| EXTREME | SAT (United States) | hard | Very great or far from ordinary conditions. | Temperatures approach the limits at which life can survive. |
+| ENVIRONMENT | SAT (United States) | easy | The surrounding conditions in which something exists. | A species depends on the climate and habitat around it. |
+| MICROORGANISM | SAT (United States) | hard | A living organism too small to see without magnification. | A drop of pond water contains life invisible to the naked eye. |
+| DETERMINE | SAT (United States) | easy | Establish an answer through investigation or reasoning. | Tests reveal which of two explanations fits the measurements. |
+| LIMITATION | SAT (United States) | hard | A restriction on what can be done or known. | A small sample prevents firm conclusions about the whole population. |
+| CONTRAST | SAT (United States) | easy | Compare things to show their differences. | A researcher sets two environments side by side to show how they differ. |
+| INDICATE | SAT (United States) | easy | Point to or suggest a particular fact. | A rising temperature may be a sign that a reaction has begun. |
+| INDUCE | SAT (United States) | hard | Cause an effect or bring about a response. | A price cut encourages more people to use the service. |
+| SIGNIFICANT | SAT (United States) | hard | Large or important enough to deserve attention. | The improvement is too substantial to dismiss as trivial. |
+| SPATIAL | SAT (United States) | hard | Relating to position, distance or arrangement in space. | A map shows how workplaces are distributed across a city. |
+| DISTRIBUTION | SAT (United States) | hard | The way things are spread across an area or group. | Jobs cluster in one district while housing lies elsewhere. |
+| DEMOGRAPHIC | SAT (United States) | hard | Relating to the characteristics of human populations. | An analysis compares age groups, household sizes and incomes. |
+| CONTEXTUAL | SAT (United States) | hard | Depending on the surrounding circumstances. | The meaning of a gesture changes with the situation in which it occurs. |
+| DIMENSION | SAT (United States) | hard | An aspect or feature of a situation. | A transport study considers a social factor as well as cost. |
+| OBJECTION | SAT (United States) | hard | A reason offered against a proposal or claim. | A reviewer explains why the evidence does not support the conclusion. |
+| SUBSTANTIATE | SAT (United States) | hard | Support a claim with evidence. | Records and measurements back up what a witness has said. |
+| ASSERTION | SAT (United States) | hard | A statement presented as true. | A speaker makes a claim that still needs to be proved. |
+| VEGETATION | SAT (United States) | easy | The plants growing in a place. | Satellite images show where trees, shrubs and grasses cover the land. |
+| NITROGEN | SAT (United States) | hard | The chemical element that makes up most of Earth's atmosphere. | Plants need compounds of this element to build proteins. |
+| RESTRICTED | SAT (United States) | hard | Limited in extent, access or range. | Only authorised staff may enter the laboratory. |
+| TOPSOIL | SAT (United States) | hard | The uppermost layer of soil. | A farmer examines the dark surface layer where many roots grow. |
+| GRAZING | SAT (United States) | hard | The feeding of animals on growing grass or plants. | A herd feeds directly on an open meadow. |
+| CROPLAND | SAT (United States) | hard | Land used to grow agricultural crops. | A field of wheat belongs to this land-use type. |
+| PHENOMENON | SAT (United States) | hard | An observable event or fact. | Scientists investigate an unusual pattern they repeatedly observe. |
+| HYPOTHESIS | SAT (United States) | hard | A proposed explanation that can be tested. | A research team makes a prediction before collecting measurements. |
+| REFINE | SAT (United States) | hard | Improve something by making precise adjustments. | New evidence leads scientists to make their explanation more exact. |
+| UNRESOLVED | SAT (United States) | hard | Not yet settled or answered. | Researchers still disagree about the cause of the effect. |
+| OBSERVATION | SAT (United States) | hard | Something noticed or recorded through examination. | A field notebook records what happened during an experiment. |
+| VALIDATE | SAT (United States) | hard | Confirm that something is sound or supported. | An independent experiment checks whether a result holds up. |
+| SEISMIC | SAT (United States) | hard | Relating to earthquakes or vibrations in a planet. | Instruments record waves travelling through the ground. |
+| ORIGINATE | SAT (United States) | hard | Begin or arise in a particular place or situation. | Several tremors start beneath the same region. |
+| MAGMA | SAT (United States) | hard | Molten rock beneath a planet's surface. | Hot liquid rock moves deep below a volcano. |
+| TRIGGER | SAT (United States) | easy | Cause something to begin. | A small disturbance sets a much larger chain of events in motion. |
+| POSSESS | SAT (United States) | hard | Have or own something. | An ancient civilisation already had a symbol for zero. |
+| INHERIT | SAT (United States) | easy | Receive something from earlier people or generations. | A community adopts knowledge passed down by its predecessors. |
+| CIVILIZATION | SAT (United States) | hard | A complex society with developed institutions and culture. | Historians examine the writing and cities of an ancient people. |
+| ACQUIRE | SAT (United States) | easy | Come to have something through learning or obtaining it. | A student gains a new skill through years of practice. |
+| SECRETIVE | SAT (United States) | hard | Inclined to hide information from others. | A group refuses to explain what happens behind closed doors. |
+| INTELLECTUAL | SAT (United States) | hard | Relating to thought, understanding or reasoning. | Solving an abstract problem requires mental effort rather than strength. |
+| CAUTIOUSLY | SAT (United States) | hard | In a careful way intended to avoid danger or error. | Someone opens an unfamiliar door slowly and checks what is behind it. |
+| FRIVOLOUS | SAT (United States) | hard | Lacking seriousness or sensible purpose. | A person treats an important agreement as a mere amusement. |
+| RECKONING | SAT (United States) | hard | The act or result of calculating or estimating. | The sum is so large that it exceeds someone's ability to count it. |
+| EXTINCT | SAT (United States) | easy | Having no living members of a species left. | The last individual dies and the species can no longer reproduce. |
+| OBSTACLE | SAT (United States) | easy | Something that prevents or delays progress. | A project cannot proceed until a major difficulty is overcome. |
+| PURSUE | SAT (United States) | hard | Continue trying to achieve something. | A research team keeps working toward a difficult goal. |
+| BREEDING | SAT (United States) | hard | Producing offspring, especially by selecting parents. | Farmers choose animals with traits they want the next generation to have. |
+| CLONING | SAT (United States) | hard | Producing genetically identical copies of biological material. | A laboratory creates an organism with the same genetic makeup as another. |
+| HABITAT | SAT (United States) | easy | The natural place where an organism lives. | A species cannot return unless a suitable home still exists. |
+| CANDIDATE | SAT (United States) | hard | A person or thing considered for a role or selection. | Several species are being considered for a restoration project. |
+| REPELLANT | SAT (United States) | hard | Causing strong dislike or disgust. | The colour is so unpleasant that the observer wants to turn away. |
+| REVOLTING | SAT (United States) | hard | Extremely unpleasant or disgusting. | A smell makes a person feel almost sick. |
+| SUBSTANTIAL | SAT (United States) | hard | Large in amount, extent or importance. | A small business receives enough funding to expand several times over. |
+| ME | Word classes in sentences | easy | A pronoun for the speaker receiving something. I am waiting for a parcel. This parcel is for ___. | The parcel is meant for the person saying the sentence. I am waiting for a parcel. This parcel is for ___. |
+| YOU | Word classes in sentences | easy | A pronoun for the person being addressed and given something. I hand a parcel to the person I am speaking to. This parcel is for ___. | The speaker hands the parcel to the person in front of them. I hand a parcel to the person I am speaking to. This parcel is for ___. |
+| US | Word classes in sentences | hard | A pronoun for several recipients, including the speaker. Maya and I are waiting for a parcel. The parcel is for ___. | The parcel is for the whole group that the speaker belongs to. Maya and I are waiting for a parcel. The parcel is for ___. |
+| THEM | Word classes in sentences | hard | A pronoun for several other people receiving something. Oscar and Leo are waiting for a parcel. The parcel is for ___. | The parcel is for the group the speaker is talking about. Oscar and Leo are waiting for a parcel. The parcel is for ___. |
+| WHO | Word classes in sentences | easy | An interrogative pronoun asking about a person. ___ is knocking at the door? Maya is. | The answer could be a name, rather than a thing or a place. ___ is knocking at the door? Maya is. |
+| WHAT | Word classes in sentences | easy | An interrogative pronoun asking about a thing. ___ is in the box? A book. | The answer could be a book or a toy, rather than a person’s name. ___ is in the box? A book. |
+| AND | Word classes in sentences | easy | Links two things or events. The bag contains both a book ___ a pen. | Both parts are included. The bag contains both a book ___ a pen. |
+| OR | Word classes in sentences | easy | Presents a choice between alternatives. Choose just one fruit: an apple ___ a pear. | You only need to choose one possibility. Choose just one fruit: an apple ___ a pear. |
+| BUT | Word classes in sentences | easy | Expresses a contrast. I want to go outside, ___ I have to tidy my room first. | What follows differs from what you expect. I want to go outside, ___ I have to tidy my room first. |
+| BECAUSE | Word classes in sentences | hard | Introduces a reason. The road is wet ___ it has rained. | Think of an answer to the question why. The road is wet ___ it has rained. |
+| I | Word classes in sentences | easy | The person speaking about themself. ___ am Maya. | Think of the word that begins an introduction of yourself. ___ am Maya. |
+| YOU | Word classes in sentences | easy | The person being addressed. What are ___ reading? | Turn to a friend and ask a question. What are ___ reading? |
+| HE | Word classes in sentences | hard | A male person already mentioned. Oscar is reading. ___ has a book. | Replace the boy’s name with a short word. Oscar is reading. ___ has a book. |
+| SHE | Word classes in sentences | hard | A female person already mentioned. Maya is reading. ___ has a book. | Replace the girl’s name with a short word. Maya is reading. ___ has a book. |
+| WE | Word classes in sentences | easy | The speaker and at least one other person. Maya and I are reading. ___ have books. | You belong to the group yourself. Maya and I are reading. ___ have books. |
+| THEY | Word classes in sentences | hard | Several people the speaker is talking about. Oscar and Leo are reading. ___ have books. | You describe a group you do not belong to. Oscar and Leo are reading. ___ have books. |
+| AND | Word classes in sentences | easy | Links two things or events. A cat ___ a dog. | Both parts are included. A cat ___ a dog. |
+| OR | Word classes in sentences | easy | Presents a choice between alternatives. Would you like tea ___ water? | You only need to choose one possibility. Would you like tea ___ water? |
+| BUT | Word classes in sentences | easy | Expresses a contrast. The house is small ___ beautiful. | What follows differs from what you expect. The house is small ___ beautiful. |
+| BECAUSE | Word classes in sentences | hard | Introduces a reason. We stay inside ___ it is raining. | Think of an answer to the question why. We stay inside ___ it is raining. |
+| EACH | Word classes in sentences | easy | all individually All pupils have a card. ___ pupil must write a name on it. | nobody should be left out All pupils have a card. ___ pupil must write a name on it. |
+| EACH | Word classes in sentences | easy | all individually There are two plants. Put ___ plant in its own pot. | nobody should be left out There are two plants. Put ___ plant in its own pot. |
+| EACH | Word classes in sentences | easy | all individually The twins have separate rooms. ___ room has one bed. | nobody should be left out The twins have separate rooms. ___ room has one bed. |

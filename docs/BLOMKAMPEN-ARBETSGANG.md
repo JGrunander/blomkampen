@@ -577,3 +577,12 @@ Verifiering: `node --experimental-strip-types scripts/check-hint-orthography.mjs
 
 
 
+
+
+## Senast sparade ordpåbyggnad – 2026-11-03
+
+Pronomen och bindeord har byggts vidare enligt nästa uttryckliga punkt: 90 nya språkegna meningsövningar (54 pronomen + 36 bindeordskontexter), tio per språk, med båda ledtrådsnivåerna och totalt 810 stödledtrådspar på nio språk. Katalogrevision 104, 13 340 publicerade poster och 323 bevarade utkast. Kinesisk inmatning har kompletterats för 什, 么 och 谁.
+
+Rapport: `docs/content-review/pronoun-connectors-2026-11-03.md`; exakta före/efter-antal och kvarvarande kontexter: motsvarande JSON. Nya svar och nya sammanhang räknas separat. Hundramålet för pronomen/bindeord är inte färdigt; fortsätt med fler pronomenfunktioner och språkegna samband utan mekaniska dubbletter eller påhittade grammatiska översättningslänkar.
+
+Innehållsbygge, nya runtime-/meny-/ledtrådskontroller, befintliga kapacitetskontroller och tidigare granskningssignaturer är godkända. Ordlistornas exporter använder nu samma grammatiska granskningslager som spelets bygge; svenska, engelska och serbiska listor är uppdaterade. Fullt appbygge och webbläsartest har inte körts för detta innehållsblock. Ingen Lovable-publicering.
