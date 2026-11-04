@@ -1,6 +1,6 @@
 # Blomkampen – English
 
-1549 publicerade poster. Källa: src/content/catalog/.
+1568 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -1540,6 +1540,25 @@
 | OR | Word classes in sentences | easy | Presents a choice between alternatives. Choose just one fruit: an apple ___ a pear. | You only need to choose one possibility. Choose just one fruit: an apple ___ a pear. |
 | BUT | Word classes in sentences | easy | Expresses a contrast. I want to go outside, ___ I have to tidy my room first. | What follows differs from what you expect. I want to go outside, ___ I have to tidy my room first. |
 | BECAUSE | Word classes in sentences | hard | Introduces a reason. The road is wet ___ it has rained. | Think of an answer to the question why. The road is wet ___ it has rained. |
+| SOMEONE | Word classes in sentences | easy | A pronoun for a person whose identity is unknown. I hear a voice in the empty room. There is ___ in there. | The voice means the room is not empty. I hear a voice in the empty room. There is ___ in there. |
+| NOBODY | Word classes in sentences | easy | A pronoun meaning not a single person. Every person has gone home. There is ___ left in the classroom. | After the last person leaves, not one remains. Every person has gone home. There is ___ left in the classroom. |
+| EVERYONE | Word classes in sentences | easy | A pronoun covering the entire group. Every pupil is invited to join us. ___ is welcome. | No one is left out of the invitation. Every pupil is invited to join us. ___ is welcome. |
+| BOTH | Word classes in sentences | easy | A pronoun referring to two out of two. We have two dogs, and we are taking ___ of them with us. | More than just one of the dogs can come along. We have two dogs, and we are taking ___ of them with us. |
+| EACH OTHER | Word classes in sentences | hard | A pronoun expressing a mutual action between two people. Maya helps Leo, and Leo helps Maya. They help ___. | The help goes in both directions. Maya helps Leo, and Leo helps Maya. They help ___. |
+| HIMSELF | Word classes in sentences | hard | A reflexive pronoun referring back to the subject. Leo dries his own body after his bath. He dries ___ with a towel. | The towel is used on the person holding it. Leo dries his own body after his bath. He dries ___ with a towel. |
+| AND | Word classes in sentences | easy | Links two things or events. There is a book ___ a pencil in the bag. | Both parts are included. There is a book ___ a pencil in the bag. |
+| OR | Word classes in sentences | easy | Presents a choice between alternatives. Choose one fruit: an apple ___ a pear. | You only need to choose one possibility. Choose one fruit: an apple ___ a pear. |
+| BUT | Word classes in sentences | easy | Expresses a contrast. The sun is shining, ___ the air is cold. | What follows differs from what you expect. The sun is shining, ___ the air is cold. |
+| BECAUSE | Word classes in sentences | hard | Introduces a reason. I put on a coat ___ it is cold outside. | Think of an answer to the question why. I put on a coat ___ it is cold outside. |
+| SOMEONE | Word classes in sentences | easy | A pronoun for a person whose identity is unknown. There is a knock at the door, but I do not know who it is. ___ wants to come in. | The identity is unknown, but a human being is involved. There is a knock at the door, but I do not know who it is. ___ wants to come in. |
+| NOBODY | Word classes in sentences | easy | A pronoun meaning not a single person. The bus is completely empty. There is ___ inside. | However hard you search, you cannot find a single human being. The bus is completely empty. There is ___ inside. |
+| EVERYONE | Word classes in sentences | easy | A pronoun covering the entire group. Every player receives a medal. The coach gives a medal to ___. | The group is included without exception. Every player receives a medal. The coach gives a medal to ___. |
+| BOTH | Word classes in sentences | easy | A pronoun referring to two out of two. We have two keys and need them to open the doors. We take ___ with us. | More than just one of the pair is included. We have two keys and need them to open the doors. We take ___ with us. |
+| EACH OTHER | Word classes in sentences | easy | A pronoun expressing a mutual action between two people. Sara writes to Ali, and Ali writes to Sara. They write letters to ___. | The action goes in two directions. Sara writes to Ali, and Ali writes to Sara. They write letters to ___. |
+| AND | Word classes in sentences | easy | Links two things or events. For the trip, we pack water ___ sandwiches. | Both parts are included. For the trip, we pack water ___ sandwiches. |
+| OR | Word classes in sentences | easy | Presents a choice between alternatives. Choose one way to travel: bus ___ train. | You only need to choose one possibility. Choose one way to travel: bus ___ train. |
+| BUT | Word classes in sentences | easy | Expresses a contrast. I wanted to play outside, ___ it started raining. | What follows differs from what you expect. I wanted to play outside, ___ it started raining. |
+| BECAUSE | Word classes in sentences | hard | Introduces a reason. We turn on the lamp ___ the room is dark. | Think of an answer to the question why. We turn on the lamp ___ the room is dark. |
 | I | Word classes in sentences | easy | The person speaking about themself. ___ am Maya. | Think of the word that begins an introduction of yourself. ___ am Maya. |
 | YOU | Word classes in sentences | easy | The person being addressed. What are ___ reading? | Turn to a friend and ask a question. What are ___ reading? |
 | HE | Word classes in sentences | hard | A male person already mentioned. Oscar is reading. ___ has a book. | Replace the boy’s name with a short word. Oscar is reading. ___ has a book. |
