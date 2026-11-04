@@ -1620,7 +1620,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 </li>
                 <li className="flex items-center gap-3">
                   <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#bcebf0] text-2xl">🌍</span>
-                  <span>{gameText(language, "Prova ledtrådar på ett annat språk, till exempel engelska", "Try hints in another language, for example Swedish", "Пробај наговештаје на другом језику, на пример енглеском")}</span>
+                  <span>{gameText(language, "Prova ledtrådar på engelska", "Try hints in English", "Пробај наговештаје на енглеском")}</span>
                 </li>
               </ul>
               <p className="mb-4 text-center text-xs sm:text-sm">

@@ -1,6 +1,13 @@
 import type {ContentLanguage} from './validation';
 export const gameTitles:Record<ContentLanguage,string>={sv:'BLOMKAMPEN',en:'BLOOMBATTLE',sr:'БЛОМКАМПЕН',de:'BLUMENDUELL',es:'RETO FLORAL','zh-Hans':'花朵挑战',ja:'お花チャレンジ',ko:'꽃 도전',fr:'DUEL FLORAL'};
-const rows=`Change game size|Spielgröße ändern|Cambiar tamaño del juego|调整游戏大小|ゲームの大きさ|게임 크기 변경|Modifier la taille du jeu
+const rows=`Close|Schließen|Cerrar|关闭|閉じる|닫기|Fermer
+Move to the next word level|Wechsle zur nächsten Wortstufe|Pasa al siguiente nivel de palabras|尝试下一个词语难度|言葉の難しさを一段上げる|다음 단어 난이도로 넘어가기|Passe au niveau de mots suivant
+Medium|Mittel|Medio|中等|ふつう|보통|Moyen
+Turn hints off entirely|Schalte die Hinweise ganz aus|Desactiva todas las pistas|完全关闭提示|ヒントをすべてオフにする|힌트를 완전히 끄기|Désactive tous les indices
+Try hints in English|Probiere Hinweise auf Englisch|Prueba las pistas en inglés|试试英语提示|英語のヒントを試す|영어 힌트로 해 보기|Essaie les indices en anglais
+Change under Difficulty.|Ändere die Einstellungen unter Schwierigkeit.|Cambia los ajustes en Dificultad.|在“难度”中更改设置。|「難しさ」で設定を変えられるよ。|난이도 설정에서 바꿀 수 있어요.|Modifie les réglages dans Difficulté.
+Keep playing|Weiterspielen|Seguir jugando|继续游戏|ゲームを続ける|계속하기|Continuer à jouer
+Change game size|Spielgröße ändern|Cambiar tamaño del juego|调整游戏大小|ゲームの大きさ|게임 크기 변경|Modifier la taille du jeu
 Do not show this text again|Diesen Text nicht mehr zeigen|No volver a mostrar este texto|不再显示此提示|この説明を次回から表示しない|이 안내 다시 보지 않기|Ne plus afficher ce texte
 Unmute|Ton einschalten|Activar sonido|开启声音|音をオンにする|소리 켜기|Activer le son
 Mute|Ton ausschalten|Silenciar|关闭声音|音をオフにする|소리 끄기|Couper le son
