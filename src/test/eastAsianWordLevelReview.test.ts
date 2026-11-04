@@ -1,3 +1,4 @@
+import connectors09 from '../../content/source/connectors-09-2026-11-04.json';
 import pronouns08 from '../../content/source/pronouns-08-2026-11-04.json';
 import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,expect,it} from 'vitest';
@@ -12,7 +13,7 @@ describe('complete script-specific word level assessments',()=>{
    const table=manifest[lang] as Record<string,{word:string;level:string}>;
    expect(audit.decisions).toHaveLength(count);
    expect(new Set(audit.decisions.map(d=>d.entryId)).size).toBe(count);
-   expect([...audit.decisions.map(d=>d.entryId),...pronouns08.entries.filter(e=>e.language===lang).map(e=>e.entryId),...connectors.entries.filter(e=>e.language===lang).map(e=>e.entryId),...expansion.entries.filter(e=>e.language===lang).map(e=>e.entryId)].sort()).toEqual(Object.keys(table).sort());
+   expect([...audit.decisions.map(d=>d.entryId),...pronouns08.entries.filter(e=>e.language===lang).map(e=>e.entryId),...connectors09.entries.filter(e=>e.language===lang).map(e=>e.entryId),...connectors.entries.filter(e=>e.language===lang).map(e=>e.entryId),...expansion.entries.filter(e=>e.language===lang).map(e=>e.entryId)].sort()).toEqual(Object.keys(table).sort());
    for(const d of audit.decisions){
     expect(table[d.entryId]).toEqual({word:d.word,level:d.level});
     const e=d.reviewInput as {exerciseType:string;practiceKind?:string};

@@ -1,3 +1,4 @@
+import connectors09 from '../../content/source/connectors-09-2026-11-04.json';
 import pronouns08 from '../../content/source/pronouns-08-2026-11-04.json';
 import pronouns07 from '../../content/source/pronouns-07-2026-11-03.json';
 import connectors from '../../content/source/connectors-06-2026-11-03.json';
@@ -26,7 +27,7 @@ describe('new words keep word level independent from two clue forms',()=>{
  });
  it('retains each new word level for both clues in all nine clue languages',()=>{
   const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
-  for(const entry of [...source.entries,...connectors.entries,...pronouns07.entries,...pronouns08.entries]){
+  for(const entry of [...source.entries,...connectors.entries,...pronouns07.entries,...pronouns08.entries,...connectors09.entries]){
    const expected=(levels as any)[entry.language][entry.entryId].level;
    for(const language of Object.keys(bank.languageVariants)){
     const pair=exerciseHint(bank as any,entry as any,language as any)!;

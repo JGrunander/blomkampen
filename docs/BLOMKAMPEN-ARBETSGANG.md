@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-04: bindeord, block 09
+
+36 nya meningsövningar på nio språk: tillägg, val, motsättning och orsak i sammanhang kring utflykter, resor, regn och belysning. Befintliga svar i nya meningar, inte 36 nya unika ord. 34 Medel och två Svår med båda ledtrådsvalen på nio språk. Innehållsbygge, 324 ledtrådsuppslag, bevarande av 13 478 äldre poster och 19 riktade tester passerar. Nu 13 514 publicerade poster och 323 utkast, revision 112. [Blockrapport](content-review/connectors-09-2026-11-04.md). Hundramålet återstår. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-04: pronomen, block 08
 
 24 nya meningsövningar, åtta vardera på förenklad kinesiska, japanska och koreanska. Närpekande/fjärrpekande pronomen och frågor efter person/sak i två sammanhang vardera. Samtliga Medel med både Lätt ledtråd och Vag ledtråd på nio ledtrådsspråk. Kinesiska 这 har fått pinyin-inmatning zhe. Innehållsbygge, 216 ledtrådsuppslag, bevarande av 13 454 äldre poster och 19 tester passerar. Nu 13 478 publicerade poster, 323 utkast, revision 111. [Blockrapport](content-review/pronouns-08-2026-11-04.md). Fortsätt ordutbyggnaden; hundramålet är inte klart. Ingen Lovable-publicering.
