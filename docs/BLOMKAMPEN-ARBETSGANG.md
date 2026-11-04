@@ -1,3 +1,7 @@
+# Aktuellt 2026-11-04: pronomen, block 08
+
+24 nya meningsövningar, åtta vardera på förenklad kinesiska, japanska och koreanska. Närpekande/fjärrpekande pronomen och frågor efter person/sak i två sammanhang vardera. Samtliga Medel med både Lätt ledtråd och Vag ledtråd på nio ledtrådsspråk. Kinesiska 这 har fått pinyin-inmatning zhe. Innehållsbygge, 216 ledtrådsuppslag, bevarande av 13 454 äldre poster och 19 tester passerar. Nu 13 478 publicerade poster, 323 utkast, revision 111. [Blockrapport](content-review/pronouns-08-2026-11-04.md). Fortsätt ordutbyggnaden; hundramålet är inte klart. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-03: pronomen, block 07
 
 30 nya meningsövningar, fem vardera på svenska, engelska, tyska, franska, spanska och serbiska. 15 kanoniska svarsformer saknades i föregående runtime-katalog; övriga får nya sammanhang. 14 Medel och 16 Svår. Nya generella betydelsestöd ersätter inte äldre stöd och ger både Lätt ledtråd och Vag ledtråd på nio språk. Innehållsbygge, 270 ledtrådsuppslag, bevarande av 13 424 äldre poster och 19 riktade tester passerar. Nu 13 454 publicerade poster, 323 bevarade utkast, revision 110. [Blockrapport](content-review/pronouns-07-2026-11-03.md). Fortsätt pronomen/bindeord; hundramålet är inte färdigt. Ingen Lovable-publicering.

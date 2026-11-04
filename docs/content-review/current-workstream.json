@@ -6,7 +6,7 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13454,
+  "publishedEntries": 13478,
   "vocabularyEntries": 8708,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13777,
+  "allCatalogEntries": 13801,
   "unpublishedEntries": 323,
-  "catalogRevision": 110,
+  "catalogRevision": 111,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -422,19 +422,19 @@
       },
       "zh-Hans": {
         "easy": 145,
-        "medium": 883,
+        "medium": 891,
         "hard": 221,
         "excluded": 141
       },
       "ja": {
         "easy": 236,
-        "medium": 809,
+        "medium": 817,
         "hard": 219,
         "excluded": 141
       },
       "ko": {
         "easy": 145,
-        "medium": 914,
+        "medium": 922,
         "hard": 201,
         "excluded": 141
       }
@@ -457,7 +457,7 @@
       "ja",
       "ko"
     ],
-    "reviewedEntries": 11980,
+    "reviewedEntries": 12004,
     "changedExistingLevels": 4029,
     "newlyCoveredEntries": 111,
     "pendingUnmappedEntries": 0,
@@ -527,7 +527,7 @@
       "report": "docs/content-review/word-level-review-ko-2026-11-03.json",
       "auditCoverage": "1252 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
     },
-    "newExpansionEntries": 78,
+    "newExpansionEntries": 102,
     "cluePolicy": {
       "levels": [
         "easy",
@@ -621,6 +621,34 @@
     "source": "content/source/pronouns-07-2026-11-03.json",
     "check": "scripts/check-pronouns-07.cjs",
     "report": "docs/content-review/pronouns-07-2026-11-03.md",
+    "tests": 19,
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false,
+    "complete": false
+  },
+  "pronounExpansionBlock08": {
+    "date": "2026-11-04",
+    "addedEntries": 24,
+    "languages": [
+      "zh-Hans",
+      "ja",
+      "ko"
+    ],
+    "perLanguage": 8,
+    "levels": {
+      "easy": 0,
+      "medium": 24,
+      "hard": 0
+    },
+    "clueLanguagePairs": 216,
+    "clueTexts": 432,
+    "contentBuild": "passed",
+    "previousRuntimeEntriesPreserved": 13454,
+    "unpublishedEntriesPreserved": 323,
+    "source": "content/source/pronouns-08-2026-11-04.json",
+    "check": "scripts/check-pronouns-08.cjs",
+    "report": "docs/content-review/pronouns-08-2026-11-04.md",
     "tests": 19,
     "fullAppBuild": "not-run",
     "browser": "not-run",
