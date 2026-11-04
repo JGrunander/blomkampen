@@ -1,6 +1,6 @@
 # Blomkampen – Svenska
 
-1664 publicerade poster. Källa: src/content/catalog/.
+1775 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -1658,6 +1658,117 @@
 | HOV | 🐾 Djur | easy | Den hårda delen längst ner på en hästs ben. | Hästens sko fästs på denna del. |
 | MÅS | 🐾 Djur | easy | En fågel som ofta syns vid havet och kan skrika högt. | Den kan sväva över hamnen och leta efter mat. |
 | LÅR | 👋 Kroppen | easy | Delen av benet mellan höften och knät. | Den vilar mot stolen när du sitter. |
+| STOR | Egenskaper | easy | Motsatsen till liten. | Så kan en elefant beskrivas bredvid en mus. |
+| LÅNG | Egenskaper | easy | Som har stor längd från ena änden till den andra. | En orm kan vara så här jämfört med en myra. |
+| KORT | Egenskaper | easy | Som har liten längd från ena änden till den andra. | Ett avklippt snöre blir så här jämfört med ett helt nystan. |
+| BRED | Egenskaper | easy | Som har stort mått från sida till sida. | En soffa kan vara så här jämfört med en stol. |
+| SMAL | Egenskaper | easy | Som har litet mått från sida till sida. | En gång där bara en person får plats kan vara så här. |
+| TUNN | Egenskaper | easy | Som har litet avstånd mellan sina två sidor. | Ett pappersark är så här jämfört med en hel bok. |
+| TUNG | Egenskaper | easy | Som väger mycket och är jobbig att lyfta. | En stor sten kan vara så här att bära. |
+| LÄTT | Egenskaper | easy | Som väger lite. | En fjäder känns så här i handen. |
+| HÖG | Egenskaper | easy | Som når långt upp. | Ett berg kan vara så här jämfört med en kulle. |
+| LÅG | Egenskaper | easy | Som inte når långt upp. | En liten pall är så här jämfört med ett torn. |
+| HET | Egenskaper | easy | Så varm att man kan bränna sig. | Plåten som just kom ur ugnen kan vara så här. |
+| KALL | Egenskaper | easy | Som har låg temperatur. | Is känns så här mot handen. |
+| VARM | Egenskaper | easy | Som har högre temperatur än något svalt. | Så kan en skön filt kännas en kylig kväll. |
+| NY | Egenskaper | easy | Som just har kommit eller blivit gjord. | En bok som precis har kommit från tryckeriet är så här. |
+| UNG | Egenskaper | easy | Som inte har levt så länge. | En liten valp är så här jämfört med en gammal hund. |
+| REN | Egenskaper | easy | Som inte har smuts på sig. | Efter tvätten finns ingen fläck kvar på tröjan. |
+| VÅT | Egenskaper | easy | Som har vatten på sig eller i sig. | Tröjan kan bli så här om du går ut i regnet. |
+| TORR | Egenskaper | easy | Som inte är blöt. | Efter en stund på tvättlinan kan tröjan vara så här. |
+| MJUK | Egenskaper | easy | Som ger efter när man trycker på den. | En kudde känns så här jämfört med en sten. |
+| HÅRD | Egenskaper | easy | Som inte lätt ger efter när man trycker på den. | En sten känns så här jämfört med en kudde. |
+| SLÄT | Egenskaper | easy | Som har en jämn yta utan gropar eller ojämnheter. | Handen glider lätt över glasets yta. |
+| VASS | Egenskaper | easy | Som har en spets eller egg som kan sticka eller skära. | Man behöver vara försiktig med nålens spets. |
+| TOM | Egenskaper | easy | Som inte har något innehåll. | När sista droppen är urdrucken kan flaskan vara så här. |
+| TYST | Egenskaper | easy | Som inte låter. | I leken gäller det att inte säga ett ljud. |
+| SVAG | Egenskaper | easy | Som har lite kraft. | En person som knappt orkar lyfta en liten väska kan känna sig så här. |
+| ELAK | Egenskaper | easy | Som gör andra illa med flit. | Att medvetet såra någon med ord är att vara så här. |
+| RIK | Egenskaper | easy | Som har mycket pengar eller andra tillgångar. | Den som har en stor förmögenhet kan beskrivas så här. |
+| DYR | Egenskaper | easy | Som kostar mycket pengar. | Priset kan vara för högt för pengarna i din spargris. |
+| SVÅR | Egenskaper | easy | Som kräver mycket arbete eller övning för att klara. | En uppgift som du behöver mycket hjälp med kan vara så här. |
+| SÖT | Egenskaper | easy | Som smakar som socker. | Så kan smaken på en karamell beskrivas. |
+| SUR | Egenskaper | easy | Som smakar som citron. | Ansiktet kan dra ihop sig när du smakar en omogen frukt. |
+| SALT | Egenskaper | easy | Som smakar som havsvatten. | Så kan maten smaka om för mycket av de vita kornen har strötts över den. |
+| RAK | Egenskaper | easy | Som går åt samma håll utan att böja sig. | En linje dragen längs en linjal blir så här. |
+| RUND | Egenskaper | easy | Som har en form utan hörn, som en boll. | Ett hjul behöver den här formen för att rulla jämnt. |
+| DÖD | Egenskaper | easy | Som inte längre lever. | En växt utan liv kan inte börja växa igen. |
+| GÅ | 🏃 Handlingar | easy | Att ta sig fram med steg på fötterna. | Det gör du under en promenad. |
+| ROPA | 🏃 Handlingar | easy | Att tala med hög röst så att det hörs långt. | Du vill höras av någon på andra sidan gården. |
+| LE | 🏃 Handlingar | easy | Att visa glädje med munnen utan att skratta. | Mungiporna kan röra sig uppåt när du möter en vän. |
+| DELA | 🏃 Handlingar | easy | Att låta flera få en bit var av något. | En enda kaka ska räcka till flera barn. |
+| GE | 🏃 Handlingar | easy | Att låta någon annan få något. | Du räcker fram en present till din vän. |
+| TA | 🏃 Handlingar | easy | Att gripa något och få det i handen. | Boken står på hyllan och du vill ha den i handen. |
+| BÄRA | 🏃 Handlingar | easy | Att hålla något medan man flyttar det. | Väskan ska följa med utan att släpa i marken. |
+| DRA | 🏃 Handlingar | easy | Att föra något mot sig med kraft. | Repet kommer närmare när du använder armarna. |
+| LÅSA | 🏃 Handlingar | easy | Att stänga en dörr så att den kräver nyckel eller kod. | Efteråt räcker det inte att bara trycka ned handtaget. |
+| LAGA | 🏃 Handlingar | easy | Att få något trasigt att fungera igen. | Cykeln behöver bli hel innan du kan använda den. |
+| SOPA | 🏃 Handlingar | easy | Att samla ihop skräp med en kvast. | Smulorna på golvet ska hamna i en liten hög. |
+| SY | 🏃 Handlingar | easy | Att sätta ihop tyg med nål och tråd. | Hålet i byxorna kan bli helt med små stygn. |
+| VIKA | 🏃 Handlingar | easy | Att böja papper så att en del läggs mot en annan. | Ett platt ark får flera veck innan det blir ett pappersflygplan. |
+| RIVA | 🏃 Handlingar | easy | Att dra sönder något med händerna. | Det gamla papperet blir flera bitar utan sax. |
+| VÄXA | 🏃 Handlingar | easy | Att bli större med tiden. | Plantan blir högre för varje vecka. |
+| STÅ | 🏃 Handlingar | easy | Att hålla kroppen upprätt på fötterna utan att sitta. | I kön kanske det inte finns någon stol att vila på. |
+| LETA | 🏃 Handlingar | easy | Att försöka hitta något. | Den borttappade vanten kan finnas under sängen. |
+| HATT | 👗 Kläder | easy | En huvudbonad med brätte runt kanten. | Den kan skydda huvudet mot solen. |
+| REP | 🎯 Saker | easy | Ett tjockt snöre som man kan knyta med. | Det kan hålla fast en båt vid bryggan. |
+| TVÅL | 🏠 Hemma | easy | Något som löddrar när du tvättar händerna med vatten. | Den hjälper till att få bort smuts från huden. |
+| VAS | 🏠 Hemma | easy | En behållare där man ställer blommor i vatten. | Buketten får stå i den på bordet. |
+| DUK | 🏠 Hemma | easy | Ett stort tyg som man lägger över bordet. | Vid festen kan den skydda bordsskivan från fläckar. |
+| SKÅL | 🏠 Hemma | easy | Ett djupt kärl som man kan äta soppa ur. | De höga kanterna håller kvar maten. |
+| LOCK | 🏠 Hemma | easy | En del som stänger öppningen på en burk eller kastrull. | Lyft på det för att se vad som finns i grytan. |
+| KAM | 🏠 Hemma | easy | Ett redskap med tänder som man ordnar håret med. | Den kan reda ut håret efter natten. |
+| NÅL | 🎯 Saker | easy | Ett smalt, spetsigt redskap som man syr med. | Tråden går genom ett litet hål i ena änden. |
+| TRÅD | 🎯 Saker | easy | Ett mycket tunt snöre som används när man syr. | Den kan hålla ihop två tygbitar. |
+| SAX | 🎯 Saker | easy | Ett redskap med två blad som klipper papper eller tyg. | Du öppnar och stänger den med fingrarna i handtagen. |
+| LÅDA | 🏠 Hemma | easy | En behållare där man kan förvara saker. | Den kan fyllas med leksaker och ställas på en hylla. |
+| LÅS | 🏠 Hemma | easy | En anordning som hindrar en dörr från att öppnas. | En nyckel eller kod kan behövas för att få upp det. |
+| KOPP | 🏠 Hemma | easy | Ett litet kärl med handtag som man dricker ur. | Varm choklad kan serveras i den. |
+| FAT | 🏠 Hemma | easy | En låg tallrik att ställa en kopp eller lägga kakor på. | Det kan fånga droppar under tekoppen. |
+| KORG | 🎯 Saker | easy | En behållare av flätat material, ofta med handtag. | Du kan bära hem svamp i den. |
+| KANNA | 🏠 Hemma | easy | Ett kärl med handtag och pip som man häller dryck ur. | Den kan fylla flera glas vid bordet. |
+| KLOSS | 🎯 Saker | easy | En liten byggdel som barn kan stapla och leka med. | Flera sådana kan bli ett torn på golvet. |
+| GUNGA | 🎯 Saker | easy | En sits som hänger i rep eller kedjor och rör sig fram och tillbaka. | Du tar fart med benen på lekplatsen. |
+| KOJA | 🎯 Saker | easy | Ett litet hus som barn bygger att leka i. | Grenar eller filtar kan bli väggar och tak. |
+| SÅG | 🎯 Saker | easy | Ett verktyg med vassa tänder som skär genom trä. | Brädan kan delas när verktyget förs fram och tillbaka. |
+| YXA | 🎯 Saker | easy | Ett verktyg med skaft och tungt blad som används för att hugga ved. | Vedträet kan delas när bladet träffar det. |
+| SPIK | 🎯 Saker | easy | En smal metalldel som slås in i trä med hammare. | Ett platt huvud och en spets hjälper till att fästa brädorna. |
+| RATT | 🎯 Saker | easy | Det runda hjulet som föraren styr bilen med. | Den vrids när bilen ska svänga. |
+| NOS | 🐾 Djur | easy | Den främre delen av ansiktet på till exempel en hund. | Hunden kan sticka fram den för att lukta på din hand. |
+| SVANS | 🐾 Djur | easy | En kroppsdel som sticker ut längst bak på många djur. | En glad hund kan vifta på den. |
+| NÄBB | 🐾 Djur | easy | Fågelns hårda mun som den kan plocka mat med. | Den öppnas när fågelungen väntar på mat. |
+| KLO | 🐾 Djur | easy | En vass, böjd nagel på till exempel en katt. | Den kan hjälpa katten att klättra i ett träd. |
+| KALV | 🐾 Djur | easy | Kons unge. | På gården kan den dricka mjölk från sin mamma. |
+| FÖL | 🐾 Djur | easy | Hästens unge. | Den kan stå på långa, vingliga ben nära stoet. |
+| BO | 🐾 Djur | easy | En plats som djur bygger för att skydda sina ungar. | Små ägg kan ligga bland kvistar högt i ett träd. |
+| FRÖ | 🌿 Natur | easy | En liten del av en växt som kan gro till en ny växt. | Lägg det i jord och vattna så kan något börja växa. |
+| ROT | 🌿 Natur | easy | Den del av en växt som tar upp vatten ur jorden. | Den håller också fast växten i marken. |
+| STAM | 🌿 Natur | easy | Trädets tjocka mittdel mellan rötterna och grenarna. | Bark skyddar ofta utsidan på den. |
+| GREN | 🌿 Natur | easy | En del som växer ut åt sidan från trädets stam. | Fågeln kan sitta på den bland löven. |
+| BARR | 🌿 Natur | easy | Ett smalt, spetsigt blad på till exempel en gran. | Det kan stickas lite när du tar i julgranen. |
+| GRAN | 🌿 Natur | easy | Ett barrträd som ofta används som julträd. | Korta barr sitter runt kvistarna och kottarna hänger nedåt. |
+| PANDA | 🐾 Djur | easy | Ett svartvitt björndjur som främst äter bambu. | Den har mörka fläckar runt ögonen och lever vilt i Kina. |
+| LARV | 🐾 Djur | easy | Ett ungt djur som till exempel kan bli en fjäril. | Den kan äta blad innan den blir en puppa. |
+| MASK | 🐾 Djur | easy | Ett litet, långsmalt djur utan ben som kan leva i jorden. | Efter regn kan den ringla fram på marken. |
+| FLUGA | 🐾 Djur | easy | En liten insekt som ofta surrar runt mat. | Den kan landa på fönstret och gnida benen mot varandra. |
+| RÅTTA | 🐾 Djur | easy | Ett gnagande djur som liknar en stor mus och har lång svans. | Den kan hitta mat med nosen och ta sig genom små hål. |
+| SKATA | 🐾 Djur | easy | En svartvit fågel med lång svans som ofta syns nära hus. | Den kan hoppa omkring på gräsmattan och ropa skarpt. |
+| ROBOT | 🎯 Saker | easy | En maskin som kan utföra uppgifter efter instruktioner. | I en fabrik kan den sätta ihop delar utan att bli trött. |
+| RAKET | 🎯 Saker | easy | En farkost som kan skjutas upp mot rymden med en motor. | Eld och gas strömmar ut när den lyfter från marken. |
+| PIRAT | Människor | easy | En sjörövare som rånar fartyg. | I sagan kan personen segla under en flagga med dödskalle. |
+| KUNG | Människor | easy | En man som är monark i ett land. | Han kan bära krona vid en högtidlig ceremoni. |
+| DAM | Människor | easy | Ett annat ord för en vuxen kvinna. | På teatern kan hon vara klädd för en fin kväll. |
+| MAT | 🍎 Mat | easy | Det som människor och djur äter. | Den ger kroppen energi under dagen. |
+| RAM | 🏠 Hemma | easy | En kant runt en bild eller ett fotografi. | Den kan hålla bilden på plats på väggen. |
+| GRÖT | 🍎 Mat | easy | En mjuk maträtt som kokas av gryn eller mjöl och vätska. | Till frukost kan den serveras varm med kanel. |
+| BÖNA | 🍎 Mat | easy | Ett ätligt frö från en växt med baljor. | Flera kan ligga på rad inne i en lång grön balja. |
+| ÄRTA | 🍎 Mat | easy | Ett litet, runt frö som ofta äts grönt. | Flera sådana kan rulla omkring på tallriken bredvid potatisen. |
+| MAJS | 🍎 Mat | easy | En växt med gula korn som sitter på en kolv. | Kolven kan grillas och ätas med lite smör. |
+| PÄRLA | 🎯 Saker | easy | En liten kula med hål som man kan trä på ett snöre. | Många färgade sådana kan bli ett halsband. |
+| BAND | 🎯 Saker | easy | En lång, smal remsa av tyg. | Den kan knytas till en rosett runt ett paket. |
+| PÅSE | 🎯 Saker | easy | En mjuk behållare av papper, tyg eller plast. | Du kan bära hem frukt i den från affären. |
+| PAKET | 🎯 Saker | easy | Något som är inslaget för att skickas eller ges bort. | Pappret döljer vad mottagaren ska få. |
+| KRAM | 😊 Känslor | easy | När man håller armarna om någon för att visa omtanke. | Den kan kännas varm när två vänner möts igen. |
 | JAG | Ordklasser i meningar | easy | Den som talar om sig själv. ___ heter Maja. | Tänk på ordet som inleder en presentation av dig själv. ___ heter Maja. |
 | DU | Ordklasser i meningar | easy | Personen som talaren vänder sig till. Vad heter ___? | Vänd dig till en vän och ställ en fråga. Vad heter ___? |
 | HAN | Ordklasser i meningar | hard | En manlig person som redan nämnts. Oskar läser. ___ håller i en bok. | Byt ut pojkens namn mot ett kort ord. Oskar läser. ___ håller i en bok. |

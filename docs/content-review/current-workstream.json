@@ -445,7 +445,7 @@
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Tyska: 122 unika spelbara Lätt-svar efter block 01, 278 kvar till 400. Fortsätt separat tysk språkgranskning. Svenska, engelska och serbiska har vardera 400.",
+    "next": "400 unika spelbara Lätt-svar i alla nio språk; ordutbyggnaden till 400 är klar. Inga nya spellägen eller Lovable-publicering.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
@@ -807,5 +807,49 @@
     "clueLanguageLookups": 324,
     "fullAppBuild": "not-run",
     "lovableDeployed": false
+  },
+  "allLanguagesBeginner400": {
+    "date": "2026-11-04",
+    "targetPerLanguage": 400,
+    "complete": true,
+    "uniqueEasyAnswers": {
+      "sv": 400,
+      "en": 400,
+      "sr": 400,
+      "de": 400,
+      "es": 400,
+      "fr": 400,
+      "zh-Hans": 400,
+      "ja": 400,
+      "ko": 400
+    },
+    "playableEasyEntries": {
+      "sv": 405,
+      "en": 424,
+      "sr": 411,
+      "de": 408,
+      "es": 408,
+      "fr": 405,
+      "zh-Hans": 409,
+      "ja": 414,
+      "ko": 414
+    },
+    "newStandaloneMeaningEntries": 282,
+    "grammarMappingsAlignedToMedium": 201,
+    "nurseryEntriesWithCompletedTranslations": 16,
+    "previousPublishedEntriesPreserved": 13828,
+    "previousEntriesWithOnlyAddedHintTranslations": 16,
+    "publishedEntries": 14110,
+    "draftsPreserved": 323,
+    "firstSecondAndSupportReviews": "passed",
+    "tests": 35,
+    "contentBuild": "passed",
+    "fullAppBuild": "passed",
+    "visualQA": "not-run",
+    "lovableDeployed": false,
+    "report": "docs/content-review/all-languages-beginner-400-2026-11-04.md",
+    "review": "AI editorial language-specific assessment; not external native-speaker certification",
+    "syncBaseCommit": "e85ac42f97a5e63f1978dbc7943a11e6c7610719",
+    "githubSync": "verified-package-prepared"
   }
 }

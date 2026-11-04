@@ -1,3 +1,7 @@
+# Alla nio språk har 400 unika Lätt-svar – 2026-11-04
+
+Svenska, engelska, serbiska, tyska, spanska, franska, förenklad kinesiska, japanska och koreanska når nu vardera 400 unika spelbara Lätt-svar. Språkegen bedömning för 6–8 år/nybörjare; inga böjningsfrågor på Lätt. 282 nya självständiga betydelsefrågor, språkvis ombedömning av vardagsord och kompletterade ledtrådsöversättningar i 16 barnviseposter. Två ledtrådar på nio språk, 35 riktade tester, innehållsbygge, gamla granskningssignaturer och fullständigt produktionsbygge passerar. [Samlad rapport](content-review/all-languages-beginner-400-2026-11-04.md). Målet är klart; ingen Lovable-publicering och inga nya spellägen.
+
 # Tyska Lätt: block 01 klart, 2026-11-04
 
 36 nya ordfrågor är granskade. Tyskan har nu 122 unika spelbara Lätt-svar (126 poster); 278 återstår till 400. Båda ledtrådarna fungerar på nio språk. Innehållsbygge och 25 tester passerar. Svenska, engelska och serbiska har 400 vardera. Fortsätt med tyska, separat bedömning för 6–8 år/nybörjare, inga böjningsfrågor på Lätt. [Blockrapport](content-review/german-beginner-01-2026-11-04.md). Ingen Lovable-publicering.
@@ -707,3 +711,4 @@ Serbiska har 400 unika spelbara Lätt-svar, 411 poster. 79 nya självständiga o
 ## Tyska Lätt, block 01 – 2026-11-04
 
 36 nya ord ger 122 unika spelbara Lätt-svar; 278 återstår till 400. Båda ledtrådsnivåerna på nio språk verifierade. 25 riktade tester passerar, inklusive svenska, engelska och serbiska 400-ordsurval. Se docs/content-review/german-beginner-01-2026-11-04.md. Fortsätt tyskan. Ingen Lovable-publicering.
+
