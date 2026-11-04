@@ -6,7 +6,7 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13526,
+  "publishedEntries": 13637,
   "vocabularyEntries": 8720,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13849,
+  "allCatalogEntries": 13960,
   "unpublishedEntries": 323,
-  "catalogRevision": 113,
+  "catalogRevision": 114,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -385,8 +385,8 @@
     "completeIndividualLanguageReview": true,
     "perLanguage": {
       "sv": {
-        "easy": 223,
-        "medium": 904,
+        "easy": 405,
+        "medium": 833,
         "hard": 203,
         "excluded": 340
       },
@@ -445,7 +445,7 @@
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Prioritera fler vanliga, konkreta ord i Lätt enligt användarbeslut 2026-11-04; startat med svenska. Behåll två ledtrådsval och språkoberoende ledtrådar.",
+    "next": "Svenska har 400 unika spelbara Lätt-svar efter språkegen granskning 2026-11-04. Fortsätt ett språk i taget; överför aldrig svenska nivåbeslut automatiskt.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
@@ -700,5 +700,40 @@
     "fullAppBuild": "not-run",
     "browser": "not-run",
     "lovableDeployed": false
+  },
+  "swedishBeginner400": {
+    "date": "2026-11-04",
+    "target": 400,
+    "uniqueEasyAnswers": 400,
+    "playableEasyEntries": 405,
+    "previousPlayableUniqueEasyAnswers": 157,
+    "newAnswerForms": 59,
+    "newStandaloneBasicWordEntries": 52,
+    "reclassifiedUniqueVocabularyAnswers": 132,
+    "reclassifiedVocabularyEntries": 133,
+    "grammarEntriesExplicitlyAlignedToExistingMediumBehaviour": 62,
+    "newCategories": [
+      "properties",
+      "people"
+    ],
+    "wordLanguagesChanged": [
+      "sv"
+    ],
+    "otherEightWordLanguageLevelsUnchanged": true,
+    "allPreviousPublishedEntriesUnchanged": false,
+    "clueLanguageLookupsVerified": 3645,
+    "clueTextsVerified": 7290,
+    "contentBuild": "passed",
+    "tests": 12,
+    "runtimeEasyPool": "passed-400-unique-405-entries",
+    "editorCatalogIncludesLastShard": true,
+    "review": "AI editorial language-specific review; not external native-speaker certification",
+    "source": "content/source/swedish-beginner-400-2026-11-04.json",
+    "report": "docs/content-review/swedish-beginner-400-2026-11-04.md",
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false,
+    "previousEntriesPreserved": 13526,
+    "previousEntriesWithAddedClueTranslations": 2
   }
 }
