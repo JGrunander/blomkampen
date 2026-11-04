@@ -20,7 +20,10 @@ export function gameplayWordLevel(word: WordData, language: ContentLanguage): Wo
   const decision = word.entryId ? languageLevels[word.entryId] : undefined;
   const answer = word.word.normalize('NFC').replace(/ß/g, 'ẞ').toUpperCase();
   // New/changed words await assessment; never silently enter the beginner pool.
-  return decision?.word === answer ? decision.level : 'medium';
+  const assessedLevel: WordLevel = decision?.word === answer ? decision.level : 'medium';
+  // Sentence exercises require context and grammar, even when the answer is short.
+  if (word.categoryIds?.includes('practice-wordclasses') && assessedLevel === 'easy') return 'medium';
+  return assessedLevel;
 }
 export const wordLevelLabels: Record<ContentLanguage, Record<WordLevel | 'all', string>> = {
   sv: { easy: 'Lätt', medium: 'Medel', hard: 'Svår', all: 'Alla nivåer' },
