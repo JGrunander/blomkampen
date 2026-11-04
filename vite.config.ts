@@ -84,6 +84,9 @@ export default defineConfig(({ mode }) => ({
       },
     }),
   ].filter(Boolean),
+  // Parse large vocabulary JSON at runtime instead of expanding every property
+  // into Rollup syntax nodes; keep production builds within the default Node heap.
+  json: { stringify: true },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
