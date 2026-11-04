@@ -9,6 +9,7 @@ import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
+import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
 import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -1565,66 +1566,74 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           )}
         </AnimatePresence>
 
-        {/* Challenge Suggestion after 3 wins without help */}
-        <AnimatePresence>
-          {!hasCustomWords && !isSharedCategory && !usesCategoryWordLevels(wordFilter) && showChallengeSuggestion && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/50 backdrop-blur-sm"
-              onClick={() => { setShowChallengeSuggestion(false); setWinStreak(0); }}
+        {/* Challenge suggestions preserve independent word levels and clue settings. */}
+        <ChallengeDialog.Root
+          open={!hasCustomWords && !isSharedCategory && !usesCategoryWordLevels(wordFilter) && showChallengeSuggestion}
+          onOpenChange={(open) => {
+            if (!open) { setShowChallengeSuggestion(false); setWinStreak(0); }
+          }}
+        >
+          <ChallengeDialog.Portal>
+            <ChallengeDialog.Overlay className="fixed inset-0 z-[10000] bg-[#fff8e7]/65 backdrop-blur-[2px]" />
+            <ChallengeDialog.Content
+              className="fixed left-1/2 top-1/2 z-[10001] w-[calc(100vw-2rem)] max-w-[540px] max-h-[calc(100dvh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[28px] border-2 border-[#addfea] bg-[#fffbee] p-5 text-[#573b67] shadow-xl outline-none sm:p-7"
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8, y: 30 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.8, y: 30 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className="bg-background border-2 border-primary/30 rounded-2xl shadow-2xl px-6 sm:px-8 py-6 sm:py-8 max-w-sm w-[90vw] text-center"
-                onClick={(e) => e.stopPropagation()}
+              <ChallengeDialog.Close
+                aria-label={gameText(language, "Stäng", "Close", "Затвори")}
+                className="absolute right-3 top-3 flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#ffe19a] bg-white text-[#573b67] transition-colors hover:bg-[#fff2ca] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2bada8] focus-visible:ring-offset-2"
               >
-                <p className="text-3xl mb-2">🏆</p>
-                <p className="text-xl sm:text-2xl font-black text-foreground mb-3">
-                  {gameText(language, "3 rätt i rad!", "3 in a row!", "3 узастопне!")}
-                </p>
-                <p className="text-sm sm:text-base text-foreground/80 mb-4">
-                  {gameText(language, "Vill du ha mer utmaning? Prova att:", "Want more challenge? Try:", "Желиш већи изазов? Пробај:")}
-                </p>
-                <ul className="text-left text-sm sm:text-base text-foreground/90 space-y-2 mb-5">
-                  <li className="flex items-start gap-2">
-                    <span className="mt-0.5">📚</span>
-                    <span>{gameText(language, "Byt till svåra ord", "Switch to hard words", "Пребаци на тешке речи")}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-0.5">🔮</span>
-                    <span>{gameText(language, "Byt till vaga ledtrådar", "Switch to vague hints", "Пробај нејасне наговештаје")}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-0.5">🙈</span>
-                    <span>{gameText(language, "Ta bort ledtrådar helt", "Remove hints entirely", "Уклони наговештаје")}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-0.5">❤️‍🔥</span>
-                    <span>{gameText(language, "Minska antal tillåtna fel", "Reduce allowed wrong guesses", "Смањи дозвољене грешке")}</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="mt-0.5">🌍</span>
-                    <span>{gameText(language, "Ha ledtråd på engelska", "Read hints in Swedish", "Читај на шведском")}</span>
-                  </li>
-                </ul>
-                <p className="text-xs text-muted-foreground mb-4">
-                  {gameText(language, "Ändra i ⚙️ Svårighetsgrad", "Change in ⚙️ Difficulty", "Промени у ⚙️ Тежина")}
-                </p>
-                <button
-                  onClick={() => { setShowChallengeSuggestion(false); setWinStreak(0); }}
-                  className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-bold text-sm hover:opacity-90 transition-opacity"
-                >
-                  {gameText(language, "Okej, tack!", "Got it!", "Важи!")}
+                <X className="h-6 w-6" aria-hidden="true" />
+              </ChallengeDialog.Close>
+              <div aria-hidden="true" className="mb-2 text-center text-4xl">🏆</div>
+              <ChallengeDialog.Title className="mx-10 text-center text-2xl font-black sm:text-3xl">
+                {gameText(language, "3 rätt i rad!", "3 in a row!", "3 узастопне!")}
+              </ChallengeDialog.Title>
+              <div aria-hidden="true" className="mx-auto mb-4 mt-2 h-1 w-36 rounded-full bg-[#ffc328]" />
+              <ChallengeDialog.Description className="mb-5 text-center text-sm sm:text-base">
+                {gameText(language, "Vill du ha mer utmaning? Prova att:", "Want more challenge? Try:", "Желиш већи изазов? Пробај:")}
+              </ChallengeDialog.Description>
+              <ul className="mb-5 space-y-3 text-sm font-semibold sm:text-base">
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#c5efd0] text-2xl">📚</span>
+                  <div className="min-w-0">
+                    <p>{gameText(language, "Gå vidare till nästa ordnivå", "Move to the next word level", "Пређи на следећи ниво речи")}</p>
+                    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs sm:text-sm">
+                      <span className="rounded-full bg-[#fff1a5] px-3 py-1">{gameText(language, "Lätt", "Easy", "Лако")}</span>
+                      <span aria-hidden="true">→</span>
+                      <span className="rounded-full bg-[#ffdad2] px-3 py-1">{gameText(language, "Medel", "Medium", "Средње")}</span>
+                      <span aria-hidden="true">→</span>
+                      <span className="rounded-full bg-[#ead4fa] px-3 py-1">{gameText(language, "Svår", "Hard", "Тешко")}</span>
+                    </p>
+                  </div>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ead4fa] text-2xl">🔮</span>
+                  <span>{gameText(language, "Byt till vaga ledtrådar", "Switch to vague hints", "Пробај нејасне наговештаје")}</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ffdad2] text-2xl">🙈</span>
+                  <span>{gameText(language, "Stäng av ledtrådarna helt", "Turn hints off entirely", "Искључи наговештаје")}</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#ffcddd] text-2xl">❤️</span>
+                  <span>{gameText(language, "Minska antalet tillåtna fel", "Reduce allowed wrong guesses", "Смањи дозвољене грешке")}</span>
+                </li>
+                <li className="flex items-center gap-3">
+                  <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#bcebf0] text-2xl">🌍</span>
+                  <span>{gameText(language, "Prova ledtrådar på ett annat språk, till exempel engelska", "Try hints in another language, for example Swedish", "Пробај наговештаје на другом језику, на пример енглеском")}</span>
+                </li>
+              </ul>
+              <p className="mb-4 text-center text-xs sm:text-sm">
+                {gameText(language, "Ändra under Svårighetsgrad.", "Change under Difficulty.", "Промени у подешавањима тежине.")}
+              </p>
+              <ChallengeDialog.Close asChild>
+                <button type="button" className="min-h-12 w-full rounded-full bg-[#2bada8] px-5 py-3 text-base font-bold text-white transition-colors hover:bg-[#249791] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#573b67] focus-visible:ring-offset-2">
+                  {gameText(language, "Fortsätt spela", "Keep playing", "Настави игру")}
                 </button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+              </ChallengeDialog.Close>
+            </ChallengeDialog.Content>
+          </ChallengeDialog.Portal>
+        </ChallengeDialog.Root>
 
         <AnimatePresence>
           {showBraJobbat && (
