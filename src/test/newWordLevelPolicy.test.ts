@@ -1,3 +1,5 @@
+import easy10 from '../../content/source/easy-vocabulary-10-2026-11-04.json';
+import {eligibleGameplayWords} from '@/utils/wordSelection';
 import connectors09 from '../../content/source/connectors-09-2026-11-04.json';
 import pronouns08 from '../../content/source/pronouns-08-2026-11-04.json';
 import pronouns07 from '../../content/source/pronouns-07-2026-11-03.json';
@@ -27,7 +29,7 @@ describe('new words keep word level independent from two clue forms',()=>{
  });
  it('retains each new word level for both clues in all nine clue languages',()=>{
   const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
-  for(const entry of [...source.entries,...connectors.entries,...pronouns07.entries,...pronouns08.entries,...connectors09.entries]){
+  for(const entry of [...source.entries,...connectors.entries,...pronouns07.entries,...pronouns08.entries,...connectors09.entries,...easy10.entries]){
    const expected=(levels as any)[entry.language][entry.entryId].level;
    for(const language of Object.keys(bank.languageVariants)){
     const pair=exerciseHint(bank as any,entry as any,language as any)!;
@@ -36,4 +38,13 @@ describe('new words keep word level independent from two clue forms',()=>{
    }
   }
  });
+});
+
+it('includes the new short Swedish words in Easy and their ordinary categories',()=>{
+ const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
+ const words=easy10.entries.map(e=>({...e,word:e.acceptedAnswers[0],category:bank.categories.find((c:any)=>c.id===e.categoryIds[0]).filterKey}));
+ expect(eligibleGameplayWords(words as any,'easy','sv')).toHaveLength(12);
+ expect(eligibleGameplayWords(words as any,'medium','sv')).toHaveLength(0);
+ expect(eligibleGameplayWords(words as any,'hard','sv')).toHaveLength(0);
+ for(const w of words)expect(eligibleGameplayWords([w] as any,'easy','sv',{type:'category',categoryKey:'id:'+w.categoryIds[0]})).toHaveLength(1);
 });

@@ -1,3 +1,7 @@
+# Aktiv prioritering 2026-11-04: bygg ut Lätt med fler lätta ord
+
+Användaren prioriterar nu nya lätta ord framför ytterligare meningsövningar. Första blocket: tolv tidigare saknade svenska svar på 3–4 bokstäver: GROP, GRUS, LERA, LÖK, KÅL, RÖK, SOT, BUR, VIK, HOV, MÅS, LÅR. Alla är vanlig ordåterkallning och individuellt bedömda Lätt; inga grammatikövningar har flyttats ned. Svenska Lätt ökar från 211 till 223 poster. Både Lätt ledtråd och Vag ledtråd finns på nio valbara ledtrådsspråk. Innehållsbygge, 108 ledtrådsuppslag, Lätt-/kategorifilter och 20 tester passerar. 13 514 äldre poster bevarade. Nu 13 526 publicerade poster, 323 utkast, revision 113. [Rapport](content-review/easy-vocabulary-10-2026-11-04.md). Fortsätt med fler konkreta, vardagliga lätta ord; kort stavning ensam räcker inte för Lätt. Ingen Lovable-publicering.
+
 # Aktuellt 2026-11-04: bindeord, block 09
 
 36 nya meningsövningar på nio språk: tillägg, val, motsättning och orsak i sammanhang kring utflykter, resor, regn och belysning. Befintliga svar i nya meningar, inte 36 nya unika ord. 34 Medel och två Svår med båda ledtrådsvalen på nio språk. Innehållsbygge, 324 ledtrådsuppslag, bevarande av 13 478 äldre poster och 19 riktade tester passerar. Nu 13 514 publicerade poster och 323 utkast, revision 112. [Blockrapport](content-review/connectors-09-2026-11-04.md). Hundramålet återstår. Ingen Lovable-publicering.

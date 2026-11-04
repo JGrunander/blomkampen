@@ -6,8 +6,8 @@
   "wordclassMeaningSets": 705,
   "wordclassClueLanguagePairs": 35928,
   "wordclassReviewReport": "docs/content-review/wordclass-review-2026-11-01.json",
-  "publishedEntries": 13514,
-  "vocabularyEntries": 8708,
+  "publishedEntries": 13526,
+  "vocabularyEntries": 8720,
   "vocabularyClueLookups": 69580,
   "missingVocabularyClueLookups": 0,
   "baselineFirstReviews": 6446,
@@ -152,9 +152,9 @@
       "flagged": 3
     }
   },
-  "allCatalogEntries": 13837,
+  "allCatalogEntries": 13849,
   "unpublishedEntries": 323,
-  "catalogRevision": 112,
+  "catalogRevision": 113,
   "launchReviewReport": "docs/content-review/launch-review-2026-11-01.md",
   "aboutGameLanguages": 9,
   "launchVisualQa": "pending-browser-unavailable",
@@ -385,7 +385,7 @@
     "completeIndividualLanguageReview": true,
     "perLanguage": {
       "sv": {
-        "easy": 211,
+        "easy": 223,
         "medium": 904,
         "hard": 203,
         "excluded": 340
@@ -445,7 +445,7 @@
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Fortsätt språkegna ord-/grammatikblock. Varje ny vanlig post ska ha Lätt/Medel/Svår och två separata ledtrådar: Lätt och Vag.",
+    "next": "Prioritera fler vanliga, konkreta ord i Lätt enligt användarbeslut 2026-11-04; startat med svenska. Behåll två ledtrådsval och språkoberoende ledtrådar.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
@@ -457,7 +457,7 @@
       "ja",
       "ko"
     ],
-    "reviewedEntries": 12040,
+    "reviewedEntries": 12052,
     "changedExistingLevels": 4029,
     "newlyCoveredEntries": 111,
     "pendingUnmappedEntries": 0,
@@ -527,7 +527,7 @@
       "report": "docs/content-review/word-level-review-ko-2026-11-03.json",
       "auditCoverage": "1252 unique matching decisions; effective runtime pool verified; 141 separate entries excluded"
     },
-    "newExpansionEntries": 138,
+    "newExpansionEntries": 150,
     "cluePolicy": {
       "levels": [
         "easy",
@@ -679,5 +679,26 @@
     "browser": "not-run",
     "lovableDeployed": false,
     "complete": false
+  },
+  "easyVocabularyExpansion10": {
+    "date": "2026-11-04",
+    "addedEntries": 12,
+    "newUniqueSwedishAnswers": 12,
+    "wordLanguage": "sv",
+    "level": "easy",
+    "swedishEasyBefore": 211,
+    "swedishEasyAfter": 223,
+    "clueLanguagePairs": 108,
+    "clueTexts": 216,
+    "contentBuild": "passed",
+    "previousRuntimeEntriesPreserved": 13514,
+    "unpublishedEntriesPreserved": 323,
+    "source": "content/source/easy-vocabulary-10-2026-11-04.json",
+    "check": "scripts/check-easy-vocabulary-10.cjs",
+    "report": "docs/content-review/easy-vocabulary-10-2026-11-04.md",
+    "tests": 20,
+    "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false
   }
 }
