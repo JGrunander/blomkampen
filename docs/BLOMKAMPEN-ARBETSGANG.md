@@ -1,3 +1,7 @@
+# Tyska Lätt: block 01 klart, 2026-11-04
+
+36 nya ordfrågor är granskade. Tyskan har nu 122 unika spelbara Lätt-svar (126 poster); 278 återstår till 400. Båda ledtrådarna fungerar på nio språk. Innehållsbygge och 25 tester passerar. Svenska, engelska och serbiska har 400 vardera. Fortsätt med tyska, separat bedömning för 6–8 år/nybörjare, inga böjningsfrågor på Lätt. [Blockrapport](content-review/german-beginner-01-2026-11-04.md). Ingen Lovable-publicering.
+
 # Engelska Lätt: 400 unika spelbara ord, 2026-11-04
 
 Engelskan är klar: 400 unika spelbara Lätt-svar, fördelade på 424 poster. Språkegen granskning för 6–8 år och nybörjare. 76 nya självständiga ordfrågor för redan befintliga svarsformer, 235 befintliga ordposter ombedömda (218 unika svar), 74 grammatikposter uttryckligen satta till Medel enligt redan gällande spelregel. Inga automatiskt överförda svenska nivåbeslut. Både Lätt ledtråd och Vag ledtråd verifierade i nio språk: 3 816 uppslag och 7 632 texter. 16 riktade tester och innehållsbygget passerar. Befintliga första-/andra-/stödgranskningskontroller passerar. Övriga åtta språks nivåtabeller och alla äldre svar bevarade. Ingen Lovable-publicering. [Rapport och samtliga ord](content-review/english-beginner-400-2026-11-04.md). Fortsätt ett språk i taget enligt användarens nästa val.
@@ -699,3 +703,7 @@ Innehållsbygge, nya runtime-/meny-/ledtrådskontroller, befintliga kapacitetsko
 ## Serbiska Lätt – 2026-11-04
 
 Serbiska har 400 unika spelbara Lätt-svar, 411 poster. 79 nya självständiga ordfrågor, språkegen bedömning och båda ledtrådsnivåerna på nio språk. Se docs/content-review/serbian-beginner-400-2026-11-04.md. Nästa språk är tyska; svenska och engelska bevaras. Endast GitHub main.
+
+## Tyska Lätt, block 01 – 2026-11-04
+
+36 nya ord ger 122 unika spelbara Lätt-svar; 278 återstår till 400. Båda ledtrådsnivåerna på nio språk verifierade. 25 riktade tester passerar, inklusive svenska, engelska och serbiska 400-ordsurval. Se docs/content-review/german-beginner-01-2026-11-04.md. Fortsätt tyskan. Ingen Lovable-publicering.
