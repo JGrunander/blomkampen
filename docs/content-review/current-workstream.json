@@ -445,7 +445,7 @@
     "fullBuild": "not-run",
     "visualQA": "not-run",
     "lovableDeployed": false,
-    "next": "Svenska och engelska har vardera 400 unika spelbara Lätt-svar. Fortsätt ett språk i taget enligt användarens nästa val; överför aldrig nivåbeslut automatiskt.",
+    "next": "Svenska, engelska och serbiska har vardera 400 unika spelbara Lätt-svar. Fortsätt med tyska, separat språkgranskning.",
     "individuallyReviewedLanguages": [
       "sv",
       "en",
@@ -762,6 +762,35 @@
     "source": "content/source/english-beginner-400-2026-11-04.json",
     "report": "docs/content-review/english-beginner-400-2026-11-04.md",
     "fullAppBuild": "not-run",
+    "browser": "not-run",
+    "lovableDeployed": false
+  },
+  "serbianBeginner400": {
+    "expectedUniqueEasyAnswers": 400,
+    "newStandaloneBasicWordEntries": 40,
+    "newConcreteNounEntries": 39,
+    "newAnswerForms": 38,
+    "otherWordLanguageLevelTablesUnchanged": true,
+    "playableEasyEntries": 411,
+    "uniqueEasyAnswers": 400,
+    "reclassifiedUniqueVocabularyAnswers": 216,
+    "reclassifiedVocabularyEntries": 225,
+    "grammarEntriesExplicitlyAlignedToMedium": 32,
+    "clueLanguageLookups": 3699,
+    "clueTexts": 7398,
+    "previousEntriesPreserved": 13713,
+    "refreshedSerbianReviewSignatures": 200,
+    "date": "2026-11-04",
+    "target": 400,
+    "contentBuild": "passed",
+    "tests": 22,
+    "reviewChecks": "first-second-support-passed",
+    "wordLanguagesChanged": [
+      "sr"
+    ],
+    "source": "content/source/serbian-beginner-400-2026-11-04.json",
+    "report": "docs/content-review/serbian-beginner-400-2026-11-04.md",
+    "fullAppBuild": "passed",
     "browser": "not-run",
     "lovableDeployed": false
   }
