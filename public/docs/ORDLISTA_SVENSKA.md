@@ -1,6 +1,6 @@
 # Blomkampen – Svenska
 
-1633 publicerade poster. Källa: src/content/catalog/.
+1664 publicerade poster. Källa: src/content/catalog/.
 
 | Ord | Kategori | Nivå | Ledtråd | Vag ledtråd |
 |---|---|---|---|---|
@@ -1627,6 +1627,37 @@
 | ELLER | Ordklasser i meningar | easy | Visar ett val mellan alternativ. Du får välja en enda frukt: ett äpple ___ ett päron. | Du behöver bara välja en av möjligheterna. Du får välja en enda frukt: ett äpple ___ ett päron. |
 | MEN | Ordklasser i meningar | easy | Visar en motsättning. Jag vill gå ut, ___ jag måste städa först. | Det som kommer sedan skiljer sig från vad man väntar sig. Jag vill gå ut, ___ jag måste städa först. |
 | EFTERSOM | Ordklasser i meningar | hard | Inleder en förklaring av orsaken. Vägen är våt ___ det har regnat. | Tänk på svaret till frågan varför. Vägen är våt ___ det har regnat. |
+| NÅGON | Ordklasser i meningar | easy | Ett pronomen för en person vars identitet inte är känd. Jag hör en röst i det tomma rummet. Det finns ___ där. | Rösten visar att rummet inte är tomt. Jag hör en röst i det tomma rummet. Det finns ___ där. |
+| INGEN | Ordklasser i meningar | easy | Ett pronomen som betyder inte en enda person. Alla har gått hem. Det finns ___ kvar i klassrummet. | När den sista har gått finns det inte en människa kvar. Alla har gått hem. Det finns ___ kvar i klassrummet. |
+| ALLA | Ordklasser i meningar | easy | Ett pronomen som omfattar hela gruppen. Varenda elev får vara med. ___ är välkomna. | Ingen lämnas utanför inbjudan. Varenda elev får vara med. ___ är välkomna. |
+| BÅDA | Ordklasser i meningar | easy | Ett pronomen för två av två. Vi har två hundar och tar med oss dem ___. | Inte bara den ena hunden får följa med. Vi har två hundar och tar med oss dem ___. |
+| VARANDRA | Ordklasser i meningar | hard | Ett pronomen som visar att två personer gör samma sak för den andre. Maja hjälper Leo och Leo hjälper Maja. De hjälper ___. | Hjälpen går åt två håll. Maja hjälper Leo och Leo hjälper Maja. De hjälper ___. |
+| SIG | Ordklasser i meningar | hard | Ett reflexivt pronomen för den person meningen handlar om. Leo torkar sin egen kropp efter badet. Han torkar ___ med en handduk. | Handduken används på personen som själv håller i den. Leo torkar sin egen kropp efter badet. Han torkar ___ med en handduk. |
+| OCH | Ordklasser i meningar | easy | Binder ihop två saker eller händelser. I väskan ligger en bok ___ en penna. | Båda delarna får vara med. I väskan ligger en bok ___ en penna. |
+| ELLER | Ordklasser i meningar | easy | Visar ett val mellan alternativ. Du får välja en frukt: ett äpple ___ ett päron. | Du behöver bara välja en av möjligheterna. Du får välja en frukt: ett äpple ___ ett päron. |
+| MEN | Ordklasser i meningar | easy | Visar en motsättning. Solen skiner, ___ luften är kall. | Det som kommer sedan skiljer sig från vad man väntar sig. Solen skiner, ___ luften är kall. |
+| EFTERSOM | Ordklasser i meningar | hard | Inleder en förklaring av orsaken. Jag tar på mig en jacka ___ det är kallt ute. | Tänk på svaret till frågan varför. Jag tar på mig en jacka ___ det är kallt ute. |
+| NÅGON | Ordklasser i meningar | easy | Ett pronomen för en person vars identitet inte är känd. Det knackar på dörren, men jag vet inte vem det är. ___ vill komma in. | Identiteten är okänd, men det handlar om en människa. Det knackar på dörren, men jag vet inte vem det är. ___ vill komma in. |
+| INGEN | Ordklasser i meningar | easy | Ett pronomen som betyder inte en enda person. Bussen är helt tom. Där sitter ___. | Hur mycket du än letar hittar du inte en människa. Bussen är helt tom. Där sitter ___. |
+| ALLA | Ordklasser i meningar | easy | Ett pronomen som omfattar hela gruppen. Varenda spelare får en medalj. Tränaren delar ut medaljer till ___. | Gruppen är med utan undantag. Varenda spelare får en medalj. Tränaren delar ut medaljer till ___. |
+| BÅDA | Ordklasser i meningar | easy | Ett pronomen för två av två. Vi har två nycklar och behöver dem för att öppna dörrarna. Vi tar med oss ___. | Inte bara den ena av två räknas med. Vi har två nycklar och behöver dem för att öppna dörrarna. Vi tar med oss ___. |
+| VARANDRA | Ordklasser i meningar | easy | Ett pronomen som visar att två personer gör samma sak för den andre. Sara skriver till Ali och Ali skriver till Sara. De skriver brev till ___. | Handlingen går åt två håll. Sara skriver till Ali och Ali skriver till Sara. De skriver brev till ___. |
+| OCH | Ordklasser i meningar | easy | Binder ihop två saker eller händelser. På utflykten tar vi med vatten ___ smörgåsar. | Båda delarna får vara med. På utflykten tar vi med vatten ___ smörgåsar. |
+| ELLER | Ordklasser i meningar | easy | Visar ett val mellan alternativ. Välj ett sätt att resa: buss ___ tåg. | Du behöver bara välja en av möjligheterna. Välj ett sätt att resa: buss ___ tåg. |
+| MEN | Ordklasser i meningar | easy | Visar en motsättning. Jag ville spela ute, ___ det började regna. | Det som kommer sedan skiljer sig från vad man väntar sig. Jag ville spela ute, ___ det började regna. |
+| EFTERSOM | Ordklasser i meningar | hard | Inleder en förklaring av orsaken. Vi tänder lampan ___ rummet är mörkt. | Tänk på svaret till frågan varför. Vi tänder lampan ___ rummet är mörkt. |
+| GROP | 🌿 Natur | easy | Ett hål i marken. | Spaden kan göra plats för något under markytan. |
+| GRUS | 🌿 Natur | easy | Många små stenar tillsammans. | Det kan knastra under skorna på en gångväg. |
+| LERA | 🌿 Natur | easy | Mjuk jord som du kan forma när den är våt. | Krukmakaren kan göra en skål av den. |
+| LÖK | 🍎 Mat | easy | En grönsak med flera lager som kan få dig att gråta när du skär den. | Den ger smak åt maten, men ögonen kan börja rinna. |
+| KÅL | 🍎 Mat | easy | En grönsak vars blad kan bilda ett runt huvud. | Strimlade blad kan bli sallad eller fyllning i dolmar. |
+| RÖK | 🌿 Natur | easy | Det som kan stiga upp i luften när något brinner. | En skorsten kan släppa ut ett grått moln av detta. |
+| SOT | 🌿 Natur | easy | Svart smuts som kan bildas när något brinner. | Den som rengör skorstenen kan få svarta händer. |
+| BUR | 🎯 Saker | easy | Ett utrymme med galler eller nät där ett djur kan hållas. | En liten dörr öppnas mellan gallren. |
+| VIK | 🌿 Natur | easy | En del av en sjö eller ett hav som går in i land. | Stranden böjer sig runt vattnet från flera håll. |
+| HOV | 🐾 Djur | easy | Den hårda delen längst ner på en hästs ben. | Hästens sko fästs på denna del. |
+| MÅS | 🐾 Djur | easy | En fågel som ofta syns vid havet och kan skrika högt. | Den kan sväva över hamnen och leta efter mat. |
+| LÅR | 👋 Kroppen | easy | Delen av benet mellan höften och knät. | Den vilar mot stolen när du sitter. |
 | JAG | Ordklasser i meningar | easy | Den som talar om sig själv. ___ heter Maja. | Tänk på ordet som inleder en presentation av dig själv. ___ heter Maja. |
 | DU | Ordklasser i meningar | easy | Personen som talaren vänder sig till. Vad heter ___? | Vänd dig till en vän och ställ en fråga. Vad heter ___? |
 | HAN | Ordklasser i meningar | hard | En manlig person som redan nämnts. Oskar läser. ___ håller i en bok. | Byt ut pojkens namn mot ett kort ord. Oskar läser. ___ håller i en bok. |
