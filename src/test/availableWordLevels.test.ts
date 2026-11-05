@@ -30,6 +30,8 @@ describe('playable difficulty availability', () => {
     ...Array.from(ids, id => ({ type: 'category' as const, categoryKey: 'id:' + id })),
     { type: 'multi', selections: options.map(o => o.filter).filter(f => f.type !== 'all').slice(0, 3) }];
    for (const filter of filters) {
+    // Yield between categories so the test runner can report progress on the full catalog.
+    await new Promise(resolve => setTimeout(resolve, 0));
     const pool = words.filter(w => wordMatchesFilter(w, filter));
     const expected = WORD_LEVELS.filter(level => pool.some(w => roundWordLevel(w, code) === level));
     expect(availableGameplayLevels(words, code, filter), JSON.stringify(filter)).toEqual(expected);
