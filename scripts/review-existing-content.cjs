@@ -83,6 +83,7 @@ function applyCorrections(bank,corrections){
    if(language==='fi'&&peers.length===0)continue;
    if(peers.length!==1)throw Error('Ambiguous reviewed support peer: '+variant.entryId+' '+language);
    const translated=variant.hintTranslations?.[language];
+   if (!translated && language === 'fi') continue;
    if(!translated)throw Error('Missing reviewed support translation: '+variant.entryId+' '+language);
    assign(translated,'hint',peers[0].hint);
    assign(translated,'vagueHint',peers[0].vagueHint);
