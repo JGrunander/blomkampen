@@ -25,7 +25,31 @@ const labels: Record<string, string[]> = {
  suffix: ['Suffix','Suffix','Суфикс','Suffix','Sufijo','后缀','接尾辞','접미사', 'Suffixe'],
  letter: ['Bokstav','Letter','Слово','Buchstabe','Letra','字母','文字','글자', 'Lettre'],
 };
+const finnishLabels: Record<string, string> = {
+  "pronoun": "Pronomini",
+  "conjunction": "Konjunktio",
+  "subjunction": "Alistuskonjunktio",
+  "adnominal": "Adnominaali",
+  "na-adjective": "Na-adjektiivi (japani)",
+  "adverbial-expression": "Adverbiaalinen ilmaus",
+  "adjectival-expression": "Adjektiivinen ilmaus",
+  "verbal-expression": "Verbi-ilmaus",
+  "numeral": "Lukusana",
+  "noun": "Substantiivi",
+  "proper-noun": "Erisnimi",
+  "adjective": "Adjektiivi",
+  "verb": "Verbi",
+  "adverb": "Adverbi",
+  "preposition": "Prepositio",
+  "interjection": "Interjektio",
+  "particle": "Partikkeli",
+  "determiner": "Määrite",
+  "classifier": "Luokitin",
+  "suffix": "Suffiksi",
+  "letter": "Kirjain"
+};
 export function partOfSpeechLabel(part: string | undefined, language: ContentLanguage): string | undefined {
+ if (language === 'fi') return part ? finnishLabels[part] : undefined;
  return part ? labels[part]?.[languages.indexOf(language)] : undefined;
 }
 export const learningGoalOptions = [
