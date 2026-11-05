@@ -4,7 +4,7 @@ import type { SVGProps } from 'react';
  * objects/animals, NOT portraits or replicas of franchise costumes/accessories.
  * All paths are drawn for this app; no external art, logos or answer labels.
  */
-export const portraitIds = ['encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
+export const portraitIds = ['shrek','nemo','encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
 export type PortraitId = typeof portraitIds[number];
 export const hasCharacterPortrait = (value:string):value is PortraitId => (portraitIds as readonly string[]).includes(value);
 export function portraitIdForEntry(entryId:string|undefined):PortraitId|undefined {
@@ -90,6 +90,22 @@ export default function CharacterPortrait({characterId,className,...rest}:{chara
     <rect x="1" y="1" width="230" height="186" rx="25" fill="#F7F4E9"/>
     <ellipse cx="116" cy="173" rx="94" ry="7" fill="#DEDCCC"/>
     <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {characterId==='shrek'&&<g>
+        <path d="M10 128Q68 103 116 126T222 123V171H10Z" fill="#8DA47B"/>
+        <path d="M13 149Q54 132 90 147T175 152" fill="none" stroke="#627C65" strokeWidth="5"/>
+        <path d="M41 128V76M48 126V91M192 124V73M200 127V89" fill="none" stroke="#5F6941" strokeWidth="4"/>
+        <path d="M41 80V67M192 76V61" stroke="#7F573B" strokeWidth="10"/>
+        <path d="M96 111Q74 97 78 42Q100 47 107 107M120 107Q124 50 146 42Q153 84 131 112" fill="#AA9B8B"/>
+        <path d="M89 59Q92 83 101 97M137 60Q137 81 126 99" fill="none" stroke="#E7B8A9" strokeWidth="5"/>
+      </g>}
+      {characterId==='nemo'&&<g>
+        <path d="M16 41Q102 28 216 44V151H16Z" fill="#A9DADD" stroke="none"/>
+        <path d="M41 151V114M41 132 29 121M41 130 56 117M186 154V109M186 136 173 126M186 126 200 116" fill="none" stroke="#C46C77" strokeWidth="7"/>
+        <path d="M61 98Q94 61 143 90L173 72V123L143 108Q97 136 61 98Z" fill="#E2964F"/>
+        <path d="M96 80Q87 99 99 118M124 84Q119 96 127 113" fill="none" stroke="#FFF4DE" strokeWidth="9"/>
+        <circle cx="75" cy="97" r="3" fill="#384653"/>
+        <circle cx="63" cy="70" r="5" fill="#ECF9F7"/><circle cx="52" cy="57" r="4" fill="#ECF9F7"/>
+      </g>}
       {characterId==='encanto'&&<g>
         <path d="M8 128 58 54 95 95 160 34 224 128Z" fill="#91B99C"/>
         <path d="M40 82 72 49 105 83Z" fill="#B76550"/>
