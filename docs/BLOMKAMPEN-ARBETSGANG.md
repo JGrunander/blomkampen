@@ -726,3 +726,10 @@ Serbiska har 400 unika spelbara Lätt-svar, 411 poster. 79 nya självständiga o
 
 36 nya ord ger 122 unika spelbara Lätt-svar; 278 återstår till 400. Båda ledtrådsnivåerna på nio språk verifierade. 25 riktade tester passerar, inklusive svenska, engelska och serbiska 400-ordsurval. Se docs/content-review/german-beginner-01-2026-11-04.md. Fortsätt tyskan. Ingen Lovable-publicering.
 
+
+
+## Finska – mat och natur, 2026-11-05
+
+40 nya finska vardagsord (24 mat, 16 natur): 27 Lätt och 13 Medel, med direkt/vag ledtråd och explicita befintliga betydelsestöd. 65 tidigare finska geografiord har fått individuella exakta ordnivåer. Totalt 314 finska publiceringsmarkerade poster: 147 Lätt, 116 Medel, 51 Svår. Detta är inte en färdig synkning av hela språket.
+
+Innehållsbygget passerar; 400 verkliga ledtrådsspråksuppslag passerar för de 40 nya orden. newWordLevelPolicy: 1 av 3 tester passerar; samma två fel finns före blocket (saknad nivå building.eiffel.sr och saknat finskt stöd för äldre grammatikblock). Fullt appbygge/webbläsarprov inte körda. Ingen Lovable-publicering. Nästa: fortsätt vardagsord och finska betydelsestöd; hantera befintliga testbrister separat.
