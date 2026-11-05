@@ -4,7 +4,7 @@ import type { SVGProps } from 'react';
  * objects/animals, NOT portraits or replicas of franchise costumes/accessories.
  * All paths are drawn for this app; no external art, logos or answer labels.
  */
-export const portraitIds = ['shrek','nemo','encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
+export const portraitIds = ['vaiana','insideout','paddington','mario','totoro','spirited','shrek','nemo','encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
 export type PortraitId = typeof portraitIds[number];
 export const hasCharacterPortrait = (value:string):value is PortraitId => (portraitIds as readonly string[]).includes(value);
 export function portraitIdForEntry(entryId:string|undefined):PortraitId|undefined {
@@ -90,6 +90,12 @@ export default function CharacterPortrait({characterId,className,...rest}:{chara
     <rect x="1" y="1" width="230" height="186" rx="25" fill="#F7F4E9"/>
     <ellipse cx="116" cy="173" rx="94" ry="7" fill="#DEDCCC"/>
     <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {characterId==='vaiana'&&<g><path d="M12 145Q39 124 66 145T120 145 174 145 220 145V172H12Z" fill="#68A9B0"/><path d="M27 128H149L128 151H50Z" fill="#A87350"/><path d="M84 128V35L128 118H84Z" fill="#F9E6AB"/><ellipse cx="181" cy="98" rx="22" ry="33" fill="#65A581"/><path d="M175 77Q197 86 178 111" fill="none" stroke="#CEEDAE" strokeWidth="5"/></g>}
+      {characterId==='insideout'&&<g><path d="M25 112H208L220 159H13Z" fill="#65778E"/><path d="M53 131H178M78 144H150" stroke="#DAEAF2" strokeWidth="6"/><circle cx="45" cy="72" r="16" fill="#E9C24F"/><circle cx="82" cy="57" r="16" fill="#739ACB"/><circle cx="119" cy="71" r="16" fill="#D77C66"/><circle cx="156" cy="57" r="16" fill="#83B78A"/><circle cx="192" cy="72" r="16" fill="#AD8BB8"/></g>}
+      {characterId==='paddington'&&<g><rect x="20" y="73" width="122" height="83" rx="9" fill="#AC7E5B"/><path d="M57 72V57H104V72M41 75V154M120 75V154" fill="none" strokeWidth="6"/><rect x="154" y="83" width="54" height="75" rx="11" fill="#E59B43"/><path d="M152 83H210V98H152Z" fill="#6A857A"/><path d="M161 114H201V142H161Z" fill="#F9E6BD"/><circle cx="181" cy="128" r="8" fill="#E19542"/></g>}
+      {characterId==='mario'&&<g><path d="M28 48H76V103H120V143H60Q28 143 28 111Z" fill="#709E87"/><path d="M22 43H83V59H22ZM112 96H128V150H112Z" fill="#A2BD9E"/><path d="M154 39Q141 52 155 70L184 101 195 91 166 59Q177 47 167 36L163 49 156 49Z" fill="#A3AFB2"/><path d="M161 144L197 104M193 100L207 88" stroke="#946D58" strokeWidth="11"/></g>}
+      {characterId==='totoro'&&<g><path d="M21 151Q72 135 109 150T211 145" fill="none" stroke="#7C9F99" strokeWidth="9"/><path d="M37 136V49M24 49H61V72H24Z" fill="#C4A26D"/><path d="M78 103Q113 46 157 103Q143 97 130 103Q118 98 106 103Q94 98 78 103Z" fill="#76869F"/><path d="M119 101V132Q119 146 131 142" fill="none" strokeWidth="5"/><path d="M90 34 81 49M120 26 111 41M151 36 142 51M179 54 170 69M198 80 189 95" stroke="#719DA8" strokeWidth="4"/></g>}
+      {characterId==='spirited'&&<g><path d="M11 136H222V169H11Z" fill="#6D8495"/><path d="M52 73H180V151H52Z" fill="#AC7661"/><path d="M35 78Q65 64 72 46H161Q173 66 197 78Z" fill="#566A78"/><path d="M50 111H181M78 79V149M153 79V149" fill="none" strokeWidth="5"/><path d="M100 150V113H133V150Z" fill="#F6D58B"/><path d="M34 89V103M197 88V103" strokeWidth="4"/><ellipse cx="34" cy="114" rx="12" ry="16" fill="#F1A75D"/><ellipse cx="197" cy="114" rx="12" ry="16" fill="#F1A75D"/></g>}
       {characterId==='shrek'&&<g>
         <path d="M10 128Q68 103 116 126T222 123V171H10Z" fill="#8DA47B"/>
         <path d="M13 149Q54 132 90 147T175 152" fill="none" stroke="#627C65" strokeWidth="5"/>
