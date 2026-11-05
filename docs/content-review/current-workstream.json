@@ -2472,5 +2472,34 @@
         "note": "Standalone vocabulary meaning; not an equivalent grammar exercise."
       }
     ]
+  },
+  "finnishMeaningClues08And09": {
+    "date": "2026-11-05",
+    "addedFinnishClueSets": 445,
+    "affectedPublishedEntries": 2836,
+    "actualFinnishHintLookups": 2836,
+    "remainingSharedClueSetsWithoutFinnish": 260,
+    "remainingPrefix": "rule",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "scopedChecks": "passed",
+    "scopedReports": [
+      "docs/content-review/finnish-meaning-clues-08-2026-11-05.json",
+      "docs/content-review/finnish-meaning-clues-09-2026-11-05.json"
+    ],
+    "broaderVitest": {
+      "passed": 21,
+      "failed": 7,
+      "failedFiles": 3,
+      "note": "Existing stale fixed-count/level expectations and older multilingual grammar lookup gaps; this block only adds Finnish clue pairs and changes no entries, answers or levels."
+    },
+    "broadAudit": {
+      "missingClueLookups": 2423,
+      "finnishMissing": 2389,
+      "note": "The broad audit does not count supportClueKey resolution as covered; keep this inventory discrepancy separate from the 2,836 passing runtime lookups."
+    },
+    "review": "AI editorial Finnish meaning review; no external native-speaker certification",
+    "complete": false,
+    "next": "Review the 260 rule.* clue sets with Finnish-specific grammar, then resolve individual vocabulary/theme/geography gaps and geo.country.AD.fi before starting Norwegian Bokmal."
   }
 }

@@ -1,3 +1,15 @@
+# Finska – block 08–09: alla gemensamma betydelseledtrådar, 2026-11-05
+
+445 finska ledtrådspar har lagts till i de delade betydelsestöden: 222 vanliga riktnings-, tids-, sätts- och verbbetydelser i block 08 samt 223 återstående icke-regelbundna stöd i block 09, däribland alla 131 adjektivstöd och pronomenstöden som saknade finska. Ledtrådarna är två självständiga finska formuleringar utan svarsluckor eller mekanisk översättning.
+
+De nya stöden används av 2 836 publicerade övningar. Samtliga 2 836 verkliga finska ledtrådsuppslag har kontrollerats efter innehållsbygget. Av de 705 delade ledtrådsuppsättningar som saknade finska återstår nu exakt 260, samtliga med prefixet `rule.`. Dessa kräver separat språkegen grammatisk granskning och ska inte massöversättas. Produktionsbygget passerar.
+
+Den riktade ledtrådskontrollen är grön. I den bredare äldre Vitest-körningen passerar 21 tester, medan sju befintliga kontrollantaganden faller i tre filer: inaktuella fasta postantal/nivåförväntningar samt äldre saknade flerspråkiga grammatikuppslag. Ändringen i detta block tillför endast finska ledtrådar och ändrar inga svar, poster eller nivåer. Den breda innehållsauditen rapporterar fortfarande 2 423 saknade uppslag eftersom den inventeringen inte räknar `supportClueKey`-lösningen som täckt; använd därför de riktade rapporterna för detta block och lös auditens återstående inventeringsskillnad separat.
+
+Finskan är inte färdig. Nästa steg är de 260 språkreglerna (`rule.*`), därefter kvarvarande individuella ord-/tema-/geografiuppslag och den äldre läckageflaggan för `geo.country.AD.fi`. Norska påbörjas först när hela finska täckningen är verifierad. Ingen Lovable-publicering eller webbläsargranskning.
+
+Rapporter: `docs/content-review/finnish-meaning-clues-08-2026-11-05.json` och `docs/content-review/finnish-meaning-clues-09-2026-11-05.json`.
+
 # Finska – block 07: 400-målet passerat, 2026-11-05
 
 138 nya finska ord: 59 konkreta grundord, 43 kompletterande ord från engelska grundordsbetydelser samt 36 självständiga verbfrågor från granskade betydelsestöd. 110 Lätt, 27 Medel och 1 Svår. Totalt 919 finska poster: 437 Lätt, 345 Medel, 137 Svår. Spelets verkliga Lätt-urval innehåller 410 poster och **409 unika svar**; 400-målet är därmed passerat utan att grammatik/geografi räknas in. KUUSI för gran och sex behåller skilda betydelser, och SAKSET markeras som plural.
