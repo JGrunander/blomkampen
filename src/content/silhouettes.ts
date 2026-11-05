@@ -3,6 +3,10 @@ import { examCategory } from './examCategories';
 
 // Reviewed meanings only: never infer a picture from translated answer spelling.
 export const silhouetteAssets = {
+  s425: '/silhouettes/s425.png',
+  s426: '/silhouettes/s426.png',
+  s427: '/silhouettes/s427.png',
+  s428: '/silhouettes/s428.png',
   s421: '/silhouettes/s421.png',
   s422: '/silhouettes/s422.png',
   s423: '/silhouettes/s423.png',
@@ -342,6 +346,10 @@ export const silhouetteAssets = {
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  'beginner.sv.verb.grow': 's425',
+  'beginner.sv.verb.search': 's426',
+  'beginner.sv.verb.shout': 's427',
+  'beginner.sv.verb.stand': 's428',
   // Beginner meanings reviewed individually, 2026-11-05; see expansion-22 report.
   'beginner.sv.20261104.noun.28': 's421',
   'beginner.sr.20261104.noun.23': 's421',
