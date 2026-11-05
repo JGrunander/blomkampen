@@ -1,3 +1,15 @@
+# Finska – block 11–12: partiklar och bestämningsord, 2026-11-05
+
+60 finska ledtrådspar: 40 för japanska/koreanska partiklar och 20 för engelska bestämningsord. Samtliga befintliga meningskontexter har lästs vid granskningen. Ledtrådarna förklarar originalspråkets uppgift på finska; inga mekaniskt översatta finska grammatikövningar införs. Koreansk slutkonsonant/vokal, mottagarens artighetsnivå, japanskt tema/subjekt, sällskap kontra redskap och engelskt initialljud bevaras. EVERY och EACH får skilda stöd, men vissa äldre kontexter kan fortfarande tillåta båda svaren. AI-redaktionell granskning, ingen extern modersmålsgranskning.
+
+Basen är main f666f14d med finska krasch-/tangentbordsfixen. Basbygge och sju tester (finnishRuntime/newWordLevelPolicy) passerar; block 11 passerar också produktionsbygge, verkliga uppslag och samma sju tester. Rapporter: finnish-meaning-clues-11-2026-11-05.json och finnish-meaning-clues-12-2026-11-05.json. 180 gemensamma regelstöd återstår efter block 12. Nästa: 120 europeiska prepositionsstöd och 60 tyska/spanska/franska bestämningsord, därefter kvarvarande finska ord/teman och språkegna övningar. Finskan är inte klar; norska ska inte påbörjas ännu.
+
+Rättelse av block 08–09:s auditförklaring: audit-existing-content.cjs kontrollerar språkledtrådar enbart för vocabulary-typer. Dess 2 423 saknade uppslag (2 389 finska) är en separat kvarstående ordfrågekö, inte en förklarad mätartefakt från supportClueKey. De nya regelstöden minskar alltså inte denna kö. De tidigare sju breda testfelen har inte omtestats i sin helhet eller bevisats vara ofarliga här.
+
+Grammatiskt referensstöd: Japan Foundation, https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf ; National Institute of Korean Language, https://www.korean.go.kr/front/onlineQna/onlineQnaView.do?mn_id=216&qna_seq=310658 . Ingen Lovable-publicering; inget nytt webbläsarprov.
+
+Slutkontroll block 12: innehålls- och produktionsbygge passerar, 103 verkliga finska ledtrådsuppslag och tre nivåtester passerar. Tillsammans med block 11: 303 verifierade uppslag, 60 nya ledtrådspar.
+
 # Finska – block 10: kinesiska klassifikatorer, 2026-11-05
 
 20 finska direkta/indirekta ledtrådspar för de befintliga kinesiska klassifikatorövningarna, 100 övningsposter. Detta är finskt ledtrådsspråk för kinesiska uppgifter, inte nya finska grammatikövningar. Kvar i de gemensamma stöden: 240 regelnycklar. Finskan är fortsatt ofullständig. Fortsätt med japanska/koreanska partiklar, europeiska prepositioner och bestämningsord, sedan återstående ord-/tematäckning. Rapport: docs/content-review/finnish-meaning-clues-10-2026-11-05.json.
