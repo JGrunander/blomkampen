@@ -1,3 +1,13 @@
+# Finska – block 15–16: ordledtrådar och svarsläckage, 2026-11-05
+
+58 nya finska direkta/indirekta ledtrådspar till befintliga grundord: 33 engelska och 25 serbiska poster. Varje rad har individuellt granskat post-ID, exakt svar och två finska formuleringar. Inga nya ordposter eller nivåbeslut behövdes. 58 verkliga finska uppslag passerar, och samtliga 16 109 tidigare poster är oförändrade utom de avsedda tillagda finska översättningarna. Gemensamma ledtrådsuppsättningar är bevarade. Innehållsbygge, produktionsbygge och sju tester för nivåpolicy/finsk runtime passerar.
+
+Separat block 16 rättar geo.country.AD.fi: den direkta ledtråden nämnde Andorra la Vella och avslöjade därmed svaret. Nu ges en geografisk beskrivning och ett separat vagare stöd. Svar, kategori, kartidentitet och nivå behålls. Kontrollskriptet verifierar verkligt finskt uppslag, frånvaro av svarstext samt exakt bevarande av allt övrigt innehåll.
+
+Den breda ordfrågeauditen efter block 15: 2 365 saknade uppslag totalt, varav 2 331 finska (58 färre). Gemensamma regelstöd saknar fortfarande inga finska par. Nästa steg: fortsätt kvarvarande beginner-/shared-/legacy-ledtrådar samt full finsk ord-/tematäckning och språkegna grammatikövningar. Äldre breda testfel är inte slutbehandlade. Finskan är inte klar, norska påbörjas inte. AI-redaktionell granskning, ingen extern modersmålsgranskning; ingen Lovable-publicering eller ny visuell webbläsargranskning.
+
+Källor och kontroller: content/source/finnish-vocabulary-clues-15.tsv, scripts/finnish-vocabulary-clues-15.cjs, scripts/finnish-andorra-clue-16.cjs. Rapport: docs/content-review/finnish-vocabulary-clues-15-2026-11-05.json. Bas: b7ade5bc.
+
 # Finska – block 13–14: gemensamma regelstöd täckta, 2026-11-05
 
 180 nya finska direkta/indirekta ledtrådspar: 120 prepositionsstöd på svenska, engelska, serbiska, tyska, spanska och franska samt 60 bestämningsordsstöd på tyska, spanska och franska. Alla 900 befintliga meningskontexter har lästs. Finska stöden skiljer bland annat riktning från slutpunkt, serbisk sällskapsbetydelse från redskap, svensk AV som material/delar/givare och tysk artikelform efter genus/kasus. Det är finska ledtrådar till befintliga originalspråksuppgifter, inte mekaniskt översatta finska grammatikövningar.
