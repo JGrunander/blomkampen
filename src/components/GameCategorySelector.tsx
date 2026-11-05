@@ -47,7 +47,14 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
      {text.includeThemes}
     </label>}
     </Fragment>)}</div>
-    <p className="mx-4 my-2 text-sm text-muted-foreground">{language==='sv'?'Välj separat: Barn 0–3 år (Babblarna), Teckenspråk och Högskoleprovet under Gymnasiet.':([text.early,text.signs,text.gymnasium].join(' · '))}</p>
+    {(groups.early.length>0||groups.signs.length>0||groups.gymnasium.length>0)&&<aside className="mx-4 mb-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
+     <strong>{text.separateHeading}</strong>
+     <ul className="mt-1 list-disc space-y-1 pl-5">
+      {groups.early.length>0&&<li>{text.early} (Babblarna)</li>}
+      {groups.signs.length>0&&<li>{text.signs}</li>}
+      {groups.gymnasium.map(option=><li key={option.id}>{option.label} ({text.gymnasium})</li>)}
+     </ul>
+    </aside>}
     {custom&&menuGroupOrder.filter(group=>groups[group].length>0).map(group=><details className="category-picker-group" key={group} open={group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].map(card)}</div>}
     </details>)}

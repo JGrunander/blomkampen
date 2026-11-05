@@ -18,7 +18,7 @@ export const swedishSjSoundEntryIds = new Set([
  'legacy.sv.0525','legacy.sv.0596','legacy.sv.0608','shared.expression.self-esteem.sv'
 ]);
 export const explicitWordClass=(part?:string):WordClass|undefined=>({pronoun:'pronoun',conjunction:'conjunction',subjunction:'subjunction',numeral:'numeral',adnominal:'adnominal','na-adjective':'adjektiv',adverb:'adverb',preposition:'preposition',interjection:'interjection',particle:'particle',determiner:'determiner',classifier:'classifier',noun:'substantiv','proper-noun':'substantiv',adjective:'adjektiv',verb:'verb',tense:'tempus',compound:'särskrivning'} as Record<string,WordClass>)[part??''];
-const isThemeWord = (word: WordData) => !!isThemeWord(word);
+const isThemeWord = (word: WordData) => !!(word.geoEntityId || word.categoryIds?.some(id=>themeIds.has(id)) || isName(word));
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
  if((filter.type==='all'||filter.type==='wordclass')&&(word.categoryIds?.some(id=>explicitOnlyIds.has(id)) || !matchesFilter(word.category,{type:'all'}) && word.exerciseType!=='nursery-lyric'))return false;

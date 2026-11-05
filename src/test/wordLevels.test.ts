@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { WORD_LEVELS, gameplayWordLevel, selectedWordLevels, toggleWordLevel } from '@/utils/wordLevels';
-import { eligibleGameplayWords } from '@/utils/wordSelection';
+import { eligibleGameplayWords, wordMatchesFilter } from '@/utils/wordSelection';
 import type { WordData } from '@/data/swedishWords';
 
 const word=(entryId:string,answer:string,categoryIds=['animals']):WordData=>({entryId,word:answer,categoryIds,category:'Djur',difficulty:'easy',hint:'En ledtråd'});
@@ -41,4 +41,17 @@ describe('three independent word levels',()=>{
    expect(eligibleGameplayWords([exam],level,'sv',{type:'category',categoryKey:'id:hogskoleprovet-sv'})).toEqual([exam]);
   }
  });
+});
+
+it('separates shuffled themes, everyday words and explicit categories',()=>{
+ const building=word('building.test','EIFFELTORNET',['famous-buildings']);
+ const character=word('character.test','HARRY',['legacy-4861727279506f74746572']);
+ const exam=word('exam.test','TEST',['hogskoleprovet-sv','famous-buildings']);
+ const toddler=word('toddler.test','DADDA',['legacy-426162626c61726e61']);
+ const sign=word('sign.test','A',['legacy-5465636b656e737072c3a56b20416c6661626574']);
+ const words=[cat,building,character,exam,toddler,sign];
+ const shuffle={type:'category',categoryKey:'shuffle-themes'} as const;
+ expect(eligibleGameplayWords(words,WORD_LEVELS,'sv',shuffle)).toEqual([building,character]);
+ expect(words.filter(w=>wordMatchesFilter(w,{type:'all'}))).toEqual([cat]);
+ expect(words.filter(w=>wordMatchesFilter(w,{type:'all',includeThemes:true}))).toEqual([cat,building,character]);
 });
