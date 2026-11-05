@@ -1,3 +1,13 @@
+# Finska – block 13–14: gemensamma regelstöd täckta, 2026-11-05
+
+180 nya finska direkta/indirekta ledtrådspar: 120 prepositionsstöd på svenska, engelska, serbiska, tyska, spanska och franska samt 60 bestämningsordsstöd på tyska, spanska och franska. Alla 900 befintliga meningskontexter har lästs. Finska stöden skiljer bland annat riktning från slutpunkt, serbisk sällskapsbetydelse från redskap, svensk AV som material/delar/givare och tysk artikelform efter genus/kasus. Det är finska ledtrådar till befintliga originalspråksuppgifter, inte mekaniskt översatta finska grammatikövningar.
+
+900 verkliga finska ledtrådsuppslag passerar. Noll gemensamma ledtrådsuppsättningar saknar nu finska. Innehållsbygge, produktionsbygge och sju riktade tester (finnishRuntime/newWordLevelPolicy) passerar. Tidigare granskningsinnehåll och andra språk har verifierats oförändrade; 180 finska par tillagda. AI-redaktionell språkgranskning, ingen extern modersmålsgranskning. Kända äldre breda testfel och övningarnas eventuella alternativa giltiga svar är inte slutgranskade här.
+
+Hela finskan är fortfarande inte klar. Den tidigare separata ordfrågeauditen rapporterade 2 423 saknade uppslag, varav 2 389 finska; den kön är inte löst av regelstöden och har inte räknats om i detta block. Nästa steg är aktuell bred audit, återstående finska ord-/temaledtrådar, ordtäckning, språkegna övningar och tidigare flaggan geo.country.AD.fi. Norska påbörjas inte ännu.
+
+Rapporter: docs/content-review/finnish-meaning-clues-13-2026-11-05.json och finnish-meaning-clues-14-2026-11-05.json. Bas: e35d027a med de finska gränssnittstexterna. Ingen Lovable-publicering. Tidigare kraschfix verifierad live i föregående arbetssteg; nya ledtrådar verifierade via runtime-uppslag.
+
 # Finska – block 11–12: partiklar och bestämningsord, 2026-11-05
 
 60 finska ledtrådspar: 40 för japanska/koreanska partiklar och 20 för engelska bestämningsord. Samtliga befintliga meningskontexter har lästs vid granskningen. Ledtrådarna förklarar originalspråkets uppgift på finska; inga mekaniskt översatta finska grammatikövningar införs. Koreansk slutkonsonant/vokal, mottagarens artighetsnivå, japanskt tema/subjekt, sällskap kontra redskap och engelskt initialljud bevaras. EVERY och EACH får skilda stöd, men vissa äldre kontexter kan fortfarande tillåta båda svaren. AI-redaktionell granskning, ingen extern modersmålsgranskning.

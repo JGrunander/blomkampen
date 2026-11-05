@@ -2484,7 +2484,10 @@
     "scope": "Finnish clues for existing Japanese/Korean particles and English determiners; not new Finnish grammar exercises",
     "baseBuild": "passed",
     "finnishRuntimeAndLevelTests": 7,
-    "reports": ["docs/content-review/finnish-meaning-clues-11-2026-11-05.json", "docs/content-review/finnish-meaning-clues-12-2026-11-05.json"],
+    "reports": [
+      "docs/content-review/finnish-meaning-clues-11-2026-11-05.json",
+      "docs/content-review/finnish-meaning-clues-12-2026-11-05.json"
+    ],
     "next": "120 European preposition sets and 60 German/Spanish/French determiner sets; then full Finnish vocabulary/theme and language-specific exercise coverage",
     "auditCorrection": "The 2423 missing lookups (2389 Finnish) are a separate vocabulary queue, not an explained supportClueKey measurement artefact. Previous broader failures remain unresolved."
   },
@@ -2524,5 +2527,20 @@
     "review": "AI editorial Finnish meaning review; no external native-speaker certification",
     "complete": false,
     "next": "Review the 260 rule.* clue sets with Finnish-specific grammar, then resolve individual vocabulary/theme/geography gaps and geo.country.AD.fi before starting Norwegian Bokmal."
+  },
+  "finnishMeaningClues13And14": {
+    "date": "2026-11-05",
+    "addedFinnishCluePairs": 180,
+    "affectedPublishedEntries": 900,
+    "actualFinnishHintLookups": 900,
+    "remainingSharedClueSetsWithoutFinnish": 0,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "scopedTestsPassed": 7,
+    "priorReviewPreserved": true,
+    "review": "AI editorial Finnish review of all 900 existing sentence contexts; no external native-speaker certification",
+    "complete": false,
+    "next": "Rerun the broad audit; resolve vocabulary clue gaps, Finnish word/theme coverage and language-specific exercises before Norwegian.",
+    "scope": "Finnish support clues for existing exercises; no new Finnish grammar exercises."
   }
 }
