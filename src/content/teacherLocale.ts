@@ -617,6 +617,7 @@ export function teacherText(
   key: TeacherText,
   n?: number,
 ) {
-  return copy[key][languages.indexOf(language)].replace("{n}", String(n ?? ""));
+  const text = language === "fi" && key === "title" ? "Opettajan tila" : copy[key][languages.indexOf(language)] ?? copy[key][languages.indexOf("en")];
+  return text.replace("{n}", String(n ?? ""));
 }
 

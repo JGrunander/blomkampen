@@ -32,7 +32,7 @@ interface KeyboardProps {
 }
 
 const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
-  const geographyChoiceLabel = {sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
+  const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
   const [variants, setVariants] = useState<string | null>(null);
@@ -199,9 +199,9 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
       return serbianAlpha3;
     }
     if (layout === "qwerty") {
-      return language === "sv" ? swedishQwerty : englishQwerty;
+      return (language === "sv" || language === "fi") ? swedishQwerty : englishQwerty;
     }
-    if (language === "sv") {
+    if (language === "sv" || language === "fi") {
       if (rowCount === 6) return swedishAlpha6;
       if (rowCount === 5) return swedishAlpha5;
       if (rowCount === 4) return swedishAlpha4;

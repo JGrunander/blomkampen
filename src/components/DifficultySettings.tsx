@@ -12,7 +12,7 @@ import { HintDifficulty } from "@/utils/hintTransformer";
 export type ToddlerInputMode = "drag" | "keyboard" | null;
 
 const gameTextForHints: Record<import('@/content/validation').ContentLanguage, string> = {
- sv: "Ledtråd", en: "Hint", sr: "Наговештај", de: "Hinweis", es: "Pista",
+ fi: "Vihje", sv: "Ledtråd", en: "Hint", sr: "Наговештај", de: "Hinweis", es: "Pista",
  "zh-Hans": "提示", ja: "ヒント", ko: "힌트", fr: "Indice",
 };
 

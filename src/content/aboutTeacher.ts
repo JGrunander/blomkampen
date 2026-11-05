@@ -18,7 +18,7 @@ const rows = {
 } satisfies Record<string, string[]>;
 export function teacherInfo(language: ContentLanguage): InfoCopy & { open: string } {
  const index = languages.indexOf(language);
- const t = (key: keyof typeof rows) => rows[key][index];
+ const t = (key: keyof typeof rows) => rows[key][index] ?? rows[key][languages.indexOf('en')];
  return { title: t('title'), back: (aboutGame[language] ?? aboutGame.en).back, open: t('open'), intro: t('intro'), sections: [
   [t('createTitle'),t('create')], [t('settingsTitle'),t('settings')], [t('shareTitle'),t('share')], [t('saveTitle'),t('save')],
  ] };
