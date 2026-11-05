@@ -3,7 +3,9 @@ import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
-explicitOnlyIds.add('famous-buildings');
+const themeKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol','Barnvisor','famous-buildings']);
+const themeIds = new Set(categories.filter(c => themeKeys.has(c.filterKey)).map(c => c.id));
+const isName = (word: WordData) => !word.geoEntityId && !word.categoryIds?.some(id => themeIds.has(id) || explicitOnlyIds.has(id)) && (word.partOfSpeech === 'proper-noun' || /^(namn|egennamn|names)$/i.test(word.category.trim()));
 Object.keys(examCategories).forEach(id=>explicitOnlyIds.add(id));
 import type { Difficulty, WordData } from '@/data/swedishWords';
 import { matchesFilter, type WordFilter, type WordClass } from './wordClassHelper';
@@ -18,9 +20,12 @@ export const swedishSjSoundEntryIds = new Set([
 export const explicitWordClass=(part?:string):WordClass|undefined=>({pronoun:'pronoun',conjunction:'conjunction',subjunction:'subjunction',numeral:'numeral',adnominal:'adnominal','na-adjective':'adjektiv',adverb:'adverb',preposition:'preposition',interjection:'interjection',particle:'particle',determiner:'determiner',classifier:'classifier',noun:'substantiv','proper-noun':'substantiv',adjective:'adjektiv',verb:'verb',tense:'tempus',compound:'särskrivning'} as Record<string,WordClass>)[part??''];
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
- if((filter.type==='all'||filter.type==='wordclass')&&word.categoryIds?.some(id=>explicitOnlyIds.has(id)))return false;
- // Nursery entries participate in ordinary levels; other special categories stay explicit.
- if(filter.type==='all'&&word.categoryIds?.includes('legacy-4261726e7669736f72'))return true;
+ if((filter.type==='all'||filter.type==='wordclass')&&(word.categoryIds?.some(id=>explicitOnlyIds.has(id)) || !matchesFilter(word.category,{type:'all'}) && word.exerciseType!=='nursery-lyric'))return false;
+ if(filter.type==='all'){
+  if(word.categoryIds?.includes('legacy-4261726e7669736f72'))return word.exerciseType==='nursery-lyric';
+  return !!filter.includeThemes || !(word.geoEntityId || word.categoryIds?.some(id=>themeIds.has(id)) || isName(word));
+ }
+ if(filter.type==='category'&&filter.categoryKey==='person-names')return isName(word);
  if(filter.type==='category'&&
   (filter.categoryKey==='Barnvisor'||filter.categoryKey==='id:legacy-4261726e7669736f72'))
    return word.exerciseType==='nursery-lyric'&&word.categoryIds?.includes('legacy-4261726e7669736f72')===true;

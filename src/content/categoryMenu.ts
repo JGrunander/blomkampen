@@ -12,7 +12,10 @@ const languages: ContentLanguage[] = ['sv','en','sr','de','es','zh-Hans','ja','k
 const rows = {
  title: ['Vad vill du träna?','What would you like to practise?','Шта желиш да вежбаш?','Was möchtest du üben?','¿Qué quieres practicar?','你想练习什么？','何を練習する？','무엇을 연습할까요?','Que veux-tu travailler ?'],
  subtitle: ['Välj en ordklass, övning eller ett tema','Choose a word class, exercise or theme','Изабери врсту речи, вежбу или тему','Wähle eine Wortart, Übung oder ein Thema','Elige una clase de palabras, ejercicio o tema','选择词类、练习或主题','品詞・練習・テーマを選ぼう','품사, 연습 또는 주제를 골라요','Choisis une classe de mots, un exercice ou un thème'],
- allNotice: ["Barn 0–3 år, Teckenspråk och Gymnasiet ingår inte i Alla ord. Välj dem separat.","Children aged 0–3, Sign language and Upper secondary school are not included in All words. Select them separately.","Деца од 0 до 3 године, Знаковни језик и Средња школа нису део Свих речи. Изабери их засебно.","Kinder von 0–3 Jahren, Gebärdensprache und Oberstufe sind nicht in Alle Wörter enthalten. Wähle sie separat aus.","Niños de 0–3 años, Lengua de signos y Bachillerato no se incluyen en Todas las palabras. Elígelos por separado.","全部词语不包含0至3岁儿童、手语和高中类别，请单独选择。","すべての言葉には、0〜3歳の子ども向け・手話・高校のカテゴリーは含まれません。個別に選んでください。","모든 단어에는 0~3세 어린이, 수어, 고등학교 카테고리가 포함되지 않아요. 따로 선택해 주세요.","Les catégories Enfants de 0 à 3 ans, Langue des signes et Lycée ne figurent pas dans Tous les mots. Sélectionne-les séparément."],
+ allNotice: ['Träna på en blandning av vanliga ord.','Practise a mix of everyday words.','Вежбај уобичајене речи.','Übe eine Mischung aus Alltagswörtern.','Practica una mezcla de palabras comunes.','练习常用词。','いろいろな日常語を練習しよう。','다양한 일상 단어를 연습해요.','Travaille un mélange de mots courants.'],
+ themeMode: ['Träna på teman','Practise themes','Вежбај по темама','Nach Themen üben','Practicar por temas','按主题练习','テーマで練習','주제별 연습','Travailler par thème'],
+ includeThemes: ['Inkludera alla teman','Include all themes','Укључи све теме','Alle Themen einbeziehen','Incluir todos los temas','包含所有主题','すべてのテーマを含める','모든 주제 포함','Inclure tous les thèmes'],
+ names: ['Namn','Names','Имена','Namen','Nombres','人名','人名','이름','Prénoms'],
  all: ['Alla ord','All words','Све речи','Alle Wörter','Todas las palabras','全部词语','すべての言葉','모든 단어','Tous les mots'],
  classes: ['Ordklasser','Word classes','Врсте речи','Wortarten','Clases de palabras','词类','品詞','품사','Classes grammaticales'],
  grammar: ['Grammatik & stavning','Grammar & spelling','Граматика и правопис','Grammatik & Rechtschreibung','Gramática y ortografía','语法与书写','文法・表記','문법과 맞춤법','Grammaire et orthographe'],
@@ -54,6 +57,8 @@ export function buildCategoryMenu(language: ContentLanguage) {
  const words=publishedWords(language);
  const groups: Record<MenuGroup,MenuOption[]>={classes:[],grammar:[],themes:[],stories:[],music:[],world:[],gymnasium:[],early:[],signs:[]};
  const examples=(filter:WordFilter)=>[...new Set(words.filter(w=>wordMatchesFilter(w,filter)).map(w=>w.word.toLocaleLowerCase(publishedCatalog.languageVariants[language].locale)))].slice(0,2).join(' · ');
+ const names: WordFilter = {type:'category',categoryKey:'person-names'};
+ if(words.some(word=>wordMatchesFilter(word,names))) groups.themes.push({id:'person-names',label:categoryMenuText(language).names,filter:names});
  const classes=grammarProfiles[language].classes;
  for(const wordClass of classes){
   const filter:WordFilter={type:'wordclass',wordClass};

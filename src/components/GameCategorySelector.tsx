@@ -1,6 +1,6 @@
 import ShareCategories from './ShareCategories';
 import {selectionIds} from '@/utils/categorySharing';
-import {useMemo, useState} from 'react';
+import {Fragment, useMemo, useState} from 'react';
 import {ArrowRight, Check, ChevronDown, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
@@ -25,8 +25,8 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
  const label=(filter:WordFilter):string=>filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
  const changeOpen=(value:boolean)=>{if(value){setDraft(wordFilter);setCustom(wordFilter.type!=='all');}setOpen(value);};
  const choose=(filter:MenuOption['filter'])=>{
-  if(filter.type==='category'&&filter.categoryKey==='Babblarna'){setDraft(filter);return;}
-  if(draft.type==='category'&&draft.categoryKey==='Babblarna'){setDraft(filter);return;}
+  const separate = (value: WordFilter) => ([...groups.early,...groups.signs,...groups.gymnasium]).some(option=>sameMenuFilter(option.filter,value));
+  if(separate(filter)||separate(draft)){setDraft(filter);return;}
   if(filter.type==='all'){setCustom(false);setDraft(filter);return;}
   const current=draft.type==='multi'?draft.selections:draft.type==='all'?[]:[draft];
   const next=selected(filter)?current.filter(f=>!sameMenuFilter(f,filter)):[...current,filter];
@@ -38,7 +38,13 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
   <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
    <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
-    <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[{active:!custom,title:text.all,notice:text.allNotice,activate:()=>{setCustom(false);setDraft({type:'all'});}}, {active:custom,title:language==='sv'?'Välj kategorier själv':text.multiple,notice:text.trainingNotice,activate:()=>setCustom(true)}].map((mode,index)=><button key={index} type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} className="category-choice" style={{width:'100%',marginTop:index?10:0,padding:14,borderWidth:2,borderColor:mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:mode.active?'hsl(var(--category-accent))':'hsl(var(--card))',color:mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))'}}><span style={{display:'flex',gap:12,alignItems:'center'}}><span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:'50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active&&<span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>}</span><span className="category-choice-copy"><strong>{mode.title}</strong><small style={{color:'inherit',opacity:.9}}>{mode.notice}</small></span></span></button>)}</div>
+    <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[{active:!custom,title:text.all,notice:text.allNotice,activate:()=>{setCustom(false);setDraft({type:'all'});}}, {active:custom,title:text.themeMode,notice:language==='sv'?'Välj till exempel Länder & städer, Namn, Kända byggnader eller Musik.':text.trainingNotice,activate:()=>setCustom(true)}].map((mode,index)=><Fragment key={index}><button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} className="category-choice" style={{width:'100%',marginTop:index?10:0,padding:14,borderWidth:2,borderColor:mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:mode.active?'hsl(var(--category-accent))':'hsl(var(--card))',color:mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))'}}><span style={{display:'flex',gap:12,alignItems:'center'}}><span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:'50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active&&<span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>}</span><span className="category-choice-copy"><strong>{mode.title}</strong><small style={{color:'inherit',opacity:.9}}>{mode.notice}</small></span></span></button>
+     {index===0&&!custom&&draft.type==='all'&&<label className="my-3 px-3 flex items-center gap-2">
+     <input type="checkbox" checked={!!draft.includeThemes} onChange={event=>setDraft({type:'all',includeThemes:event.target.checked})}/>
+     {text.includeThemes}
+    </label>}
+    </Fragment>)}</div>
+    <p className="mx-4 my-2 text-sm text-muted-foreground">{language==='sv'?'Välj Barn 0–3 år (Babblarna), Teckenspråk och Högskoleprovet under Gymnasiet separat.':([text.early,text.signs,text.gymnasium].join(' · '))}</p>
     {custom&&menuGroupOrder.filter(group=>groups[group].length>0).map(group=><details className="category-picker-group" key={group} open={group==='classes'||groups[group].some(o=>selected(o.filter,wordFilter))}>
      <summary>{text[group]}<ChevronDown size={17} aria-hidden="true"/></summary>{group==='stories'?<>{(['film','tv'] as const).map(section=><section key={section}><h3 className="px-4 pt-3 font-bold">{text[section]}</h3><div className="category-picker-grid">{groups.stories.filter(o=>o.section===section).map(card)}{!groups.stories.some(o=>o.section===section)&&<small>{text.soon}</small>}</div></section>)}</>:<div className="category-picker-grid">{groups[group].map(card)}</div>}
     </details>)}

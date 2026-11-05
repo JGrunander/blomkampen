@@ -236,7 +236,7 @@ export const wordClassOptions: { key: WordClass; sv: string; en: string; sr: str
 
 /** Filter type for word selection */
 export type WordFilter = 
-  | { type: "all" }
+  | { type: "all"; includeThemes?: boolean }
   | { type: "wordclass"; wordClass: WordClass }
   | { type: "category"; categoryKey: string }
   | { type: "multi"; selections: Array<{ type: "wordclass"; wordClass: WordClass } | { type: "category"; categoryKey: string }> };

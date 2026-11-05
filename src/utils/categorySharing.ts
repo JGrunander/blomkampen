@@ -3,7 +3,7 @@ import type {MenuOption} from '@/content/categoryMenu';
 
 export function selectionIds(filter: WordFilter, options: MenuOption[]): string[] {
   if (filter.type === 'multi') return [...new Set(filter.selections.flatMap(f => selectionIds(f, options)))];
-  if (filter.type === 'all') return ['all'];
+  if (filter.type === 'all') return [filter.includeThemes ? 'all-themes' : 'all'];
   return options.filter(o => o.filter.type === filter.type && (
     filter.type === 'category' && o.filter.type === 'category' && filter.categoryKey === o.filter.categoryKey ||
     filter.type === 'wordclass' && o.filter.type === 'wordclass' && filter.wordClass === o.filter.wordClass
@@ -14,7 +14,8 @@ export function sharedSelection(search: string, options: MenuOption[]): WordFilt
   const params = new URLSearchParams(search);
   if (!params.has('category')) return null;
   const ids = [...new Set(params.getAll('category'))];
-  if (!ids.length || ids.length > 100 || ids.includes('all') && ids.length !== 1) throw new Error('Invalid selection');
+  if (!ids.length || ids.length > 100 || (ids.includes('all') || ids.includes('all-themes')) && ids.length !== 1) throw new Error('Invalid selection');
+  if (ids[0] === 'all-themes') return {type:'all',includeThemes:true};
   if (ids[0] === 'all') return {type: 'all'};
   const selections = ids.map(id => options.find(o => o.id === id)?.filter);
   if (selections.some(f => !f || f.type === 'all')) throw new Error('Unavailable category');
