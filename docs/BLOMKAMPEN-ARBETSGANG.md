@@ -1,3 +1,7 @@
+# Räkna – tiotal, 2026-11-05
+
+Tiotalen 30–90 finns i temat Tiotal på nio språk. De 63 frågorna har individuella nivåer och två ledtrådar. Innehållsbygget och 567 uppslag för ledtrådsspråken passerade. Den befintliga talordskategorin behåller 22 tal per språk. Härnäst återstår ordningstal, plus och minus samt planerade stavnings- och populärkulturord före den stora översynen.
+
 # Kända byggnader – 2026-11-05
 
 50 förenklade byggnadssiluetter visas direkt i rundan. Temat har 50 svenska och 50 engelska frågor med individuella nivåer och två ledtrådar på båda språken. Temat väljs separat från Alla ord. Innehållsbygge, nivå- och kategoritester samt motiv- och ledtrådskopplingar kontrollerade. Webbläsarprov och Lovable-publicering återstår.
