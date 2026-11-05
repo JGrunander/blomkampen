@@ -733,3 +733,10 @@ Serbiska har 400 unika spelbara Lätt-svar, 411 poster. 79 nya självständiga o
 40 nya finska vardagsord (24 mat, 16 natur): 27 Lätt och 13 Medel, med direkt/vag ledtråd och explicita befintliga betydelsestöd. 65 tidigare finska geografiord har fått individuella exakta ordnivåer. Totalt 314 finska publiceringsmarkerade poster: 147 Lätt, 116 Medel, 51 Svår. Detta är inte en färdig synkning av hela språket.
 
 Innehållsbygget passerar; 400 verkliga ledtrådsspråksuppslag passerar för de 40 nya orden. newWordLevelPolicy: 1 av 3 tester passerar; samma två fel finns före blocket (saknad nivå building.eiffel.sr och saknat finskt stöd för äldre grammatikblock). Fullt appbygge/webbläsarprov inte körda. Ingen Lovable-publicering. Nästa: fortsätt vardagsord och finska betydelsestöd; hantera befintliga testbrister separat.
+
+
+## Finska – djur, vardagssaker och instrument, 2026-11-05
+
+47 nya finska ord: 18 djur och 29 vardagssaker, fordon och instrument. Individuellt bedömda nivåer: 20 Lätt, 26 Medel, 1 Svår. Direkta/vaga finska ledtrådar och befintliga betydelsekopplingar till de andra språken. KIIKARIT är markerat som plural. Totalt 361 finska publiceringsmarkerade poster (167 Lätt, 142 Medel, 52 Svår).
+
+Innehållsbygget passerar. Alla 470 verkliga ledtrådsspråksuppslag för blocket fungerar. Alla 361 finska poster har exakt svarsmatchande ordnivå och två olika ledtrådar; de 47 nya svaren/begreppskopplingarna är unika. newWordLevelPolicy visar samma två tidigare konstaterade fel: byggnadsnivå building.eiffel.sr saknas och äldre grammatik saknar vissa finska ledtrådar. 1 av 3 tester passerar. Fullt appbygge/webbläsarprov inte körda, ingen Lovable-publicering. Hela finska synkningen återstår; fortsätt exempelvis kropp, hem och fler vardagsord.
