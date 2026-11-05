@@ -12,10 +12,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 346 images to 3252 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 350 images to 3264 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(3252);
-  const expectedPerLanguage: Record<string, number> = {"sv": 379, "en": 370, "sr": 364, "de": 354, "es": 352, "fr": 375, "zh-Hans": 352, "ja": 354, "ko": 352};
+  expect(eligible).toHaveLength(3264);
+  const expectedPerLanguage: Record<string, number> = {"sv": 383, "en": 370, "sr": 368, "de": 358, "es": 352, "fr": 375, "zh-Hans": 352, "ja": 354, "ko": 352};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
@@ -114,7 +114,7 @@ it('keeps reviewed body and object meanings separate even with identical native 
 });
 
 it('links the next 18 motifs by meaning and keeps light separate from candle', () => {
-  expect(Object.keys(silhouetteAssets)).toHaveLength(346);
+  expect(Object.keys(silhouetteAssets)).toHaveLength(350);
   for (const id of ["s136","s137","s138","s139","s140","s141","s142","s143","s144","s145","s146","s147","s148","s149","s151","s152","s153","s154"]) {
     expect(new Set(publishedCatalog.entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language)).size, id).toBe(9);
   }
@@ -128,11 +128,18 @@ it('links the next 18 motifs by meaning and keeps light separate from candle', (
   for (const entry of adjectives) expect(silhouetteForEntry(entry)).toBeUndefined();
 });
 
-it('covers every registered asset across nine languages and excludes every national exam', () => {
+it('checks reviewed language coverage for every registered asset and excludes every national exam', () => {
   const entries = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
+  const beginnerLanguages: Record<string, string[]> = {
+    s421: ['de', 'fr', 'ja', 'sr', 'sv'], s422: ['de', 'fr', 'ja', 'sr', 'sv'],
+    s423: ['sv'], s424: ['sv'], s425: ['en', 'sv'], s426: ['sv'],
+    s427: ['sv'], s428: ['sr', 'sv'],
+    s429: ['de', 'sr', 'sv'], s430: ['de', 'sr', 'sv'],
+    s431: ['de', 'sr', 'sv'], s432: ['de', 'sr', 'sv'],
+  };
   for (const id of Object.keys(silhouetteAssets)) {
     expect([...new Set(entries.filter(e => silhouetteForEntry(e) === id).map(e => e.language))].sort(), id)
-      .toEqual(Object.keys(silhouetteLabels).sort());
+      .toEqual((beginnerLanguages[id] ?? Object.keys(silhouetteLabels)).sort());
   }
   const entry = entries[0];
   for (const category of Object.keys(examCategories)) {

@@ -3,6 +3,10 @@ import { examCategory } from './examCategories';
 
 // Reviewed meanings only: never infer a picture from translated answer spelling.
 export const silhouetteAssets = {
+  s429: '/silhouettes/s429.svg',
+  s430: '/silhouettes/s430.svg',
+  s431: '/silhouettes/s431.svg',
+  s432: '/silhouettes/s432.svg',
   s425: '/silhouettes/s425.png',
   s426: '/silhouettes/s426.png',
   s427: '/silhouettes/s427.png',
@@ -346,6 +350,18 @@ export const silhouetteAssets = {
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  'beginner.sv.20261104.noun.04': 's429',
+  'beginner.de.20261104.noun.04': 's429',
+  'beginner.sr.20261104.noun.04': 's429',
+  'beginner.sv.20261104.noun.08': 's430',
+  'beginner.de.20261104.noun.06': 's430',
+  'beginner.sr.20261104.noun.06': 's430',
+  'beginner.sv.20261104.noun.11': 's431',
+  'beginner.de.20261104.noun.09': 's431',
+  'beginner.sr.20261104.noun.09': 's431',
+  'beginner.sv.20261104.noun.22': 's432',
+  'beginner.de.20261104.noun.17': 's432',
+  'beginner.sr.20261104.noun.17': 's432',
   'beginner.en.verb.grow': 's425',
   'beginner.sr.verb.stand': 's428',
   'beginner.de.20261104.noun.21': 's422',
