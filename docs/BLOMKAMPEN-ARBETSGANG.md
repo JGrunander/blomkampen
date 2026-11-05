@@ -1,3 +1,23 @@
+# Finska – block 18: grundordens finska ledtrådskö täckt, 2026-11-05
+
+Ytterligare 242 finska direkta/vaga ledtrådspar till befintliga grundord: spanska 51, franska 73, förenklad kinesiska 22, japanska 67 och koreanska 29. Tillsammans med block 17 ger denna körning 372 par. Alla beginner-poster har nu finskt uppslag; detta betyder inte att hela Lätt-poolen eller finskan är färdig. Inga ord, ordnivåer eller grammatiska motsvarigheter har lagts till.
+
+Varje källpost har lästs och länkas uttryckligen med exakt svar och betydelse i finnish-vocabulary-clues-18-links.tsv. Återanvändning gäller enbart granskade självständiga betydelser, aldrig listposition eller automatisk grammatiköversättning. Separata nyanser: TIÈDE = ljummen, RAMPER = rörelse nära marken, SENTARSE/すわる = sätta sig, 잡다 = ta tag och 쥐다 = hålla i grepp. Byggklossarna BLOC/つみき kräver inte kubform. Japanska あつい avser tjocklek här och きれい renlighet. Ursprunglig text och SHA-256-fingeravtryck per post sparas i granskningsunderlaget.
+
+Innehållsbygge, produktionsbygge, 242 verkliga finska uppslag och sju riktade tester (newWordLevelPolicy/finnishRuntime) passerar. Samlad kontroll: hela banken är identisk med basen före block 17 efter att endast de 372 nya finska översättningarna tagits bort; samtliga 372 uppslag fungerar. 16 109 tidigare poster, svar, nivåer, kategorier, övriga språk och gemensamma ledtrådsuppsättningar bevaras.
+
+Bred ordfrågeaudit: 1 993 saknade uppslag totalt, varav 1 959 finska. Finsk kö: legacy 395, extension 132, shared 629, math 18, geo 540, pop 245. Ingen svarsläckageflagga i auditens direkta originalledtrådar. Det är uppslag, inte unika ord. Finsk ord-/temasynk och språkegen grammatik är fortsatt ofärdiga.
+
+## Aktuellt hinder i bredare tester
+
+Fyra äldre testfiler har nu körts mot aktuell kod: 11 tester passerar och 15 faller. wordLevels och grammarCapacityRecovery passerar. beginnerExpansion400 har sex inaktuella exakt-400-krav (401/401/402/409/402/403 verkliga unika svar) samt sex saknade finska uppslag i shared-/extension-köerna. De sex saknade uppslagen är verifierat null både före och efter körningen; exakta post-ID:n står i rapporten. grammarFoundation har tre fel: saknad finsk ordklassförklaring ger engelsk fallback, 4 367 poster jämförs med historiska 4 103 samt ett menytest som tog 5 205 ms mot gränsen 5 000 ms. Timeoutens rotorsak är inte fastställd. Dessa fel avskrivs inte som ofarliga och ingen helt grön testsvit påstås.
+
+Nästa körning ska utreda dessa konkreta test-/språkbrister först, sedan fortsätta återstående finska köer. Ingen ytterligare innehållsexpansion eller nästa språk startas i denna körning efter den breda felrapporten. Spara de separat verifierade ledtrådsblocken som kontrollpunkt; markera inte finskan klar. Källor för språknyanser: https://www.dictionnaire-academie.fr/article/A9T1165 och https://www.dictionnaire-academie.fr/article/A9R0416 . AI-redaktionell granskning, ingen extern modersmålsgranskning, ny visuell webbläsargranskning eller Lovable-publicering.
+
+Automatiken är aktiverad timvis och instruktionen har förtydligats att användaraktivitet inte krävs. Senaste registrerade schemastart 22:16 UTC misslyckades utan felorsak i uppgifterna; uppdaterad instruktion är inte bevis på återställd schemakörning. Den manuella körningens bygge passerar. Behåll språkordningen finska → norska (bokmål) → danska → isländska → italienska. Ta bort/inaktivera automatiken först när italienskan är helt verifierad.
+
+Källor: content/source/finnish-vocabulary-clues-18.tsv, motsvarande -links.tsv och -review.json. Kontroller: scripts/prepare-finnish-vocabulary-clues-18.cjs samt scripts/finnish-vocabulary-clues-18.cjs. Rapport: docs/content-review/finnish-vocabulary-clues-18-2026-11-05.json. Bas: c73b2be0.
+
 # Finska – block 17: 130 granskade ordledtrådspar, 2026-11-05
 
 130 finska direkta/vaga ledtrådspar till befintliga grundord: 54 serbiska och 76 tyska poster. Varje rad har exakt post-ID och svar samt språkgranskad betydelse. Bland annat hålls tyska SCHLOSS i låsbetydelsen, NAGEL i spikbetydelsen och ZUHÖREN som aktivt lyssnande. Serbiska КОЦКА beskrivs som kubisk byggkloss; tyska HÜTTE behåller lek-/skyddsbetydelsen. Inga nya ordposter, konceptkopplingar eller nivåändringar.
