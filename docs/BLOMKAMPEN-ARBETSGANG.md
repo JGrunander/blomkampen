@@ -1,3 +1,15 @@
+# Finska – block 17: 130 granskade ordledtrådspar, 2026-11-05
+
+130 finska direkta/vaga ledtrådspar till befintliga grundord: 54 serbiska och 76 tyska poster. Varje rad har exakt post-ID och svar samt språkgranskad betydelse. Bland annat hålls tyska SCHLOSS i låsbetydelsen, NAGEL i spikbetydelsen och ZUHÖREN som aktivt lyssnande. Serbiska КОЦКА beskrivs som kubisk byggkloss; tyska HÜTTE behåller lek-/skyddsbetydelsen. Inga nya ordposter, konceptkopplingar eller nivåändringar.
+
+Bas: main 766fd206. Samtliga spårade källfiler och tillgångar hämtade/verifierade mot aktuell main i separat arbetskopia; genererad publicerad bank och ordlistor byggs om. Innehållsbygge, produktionsbygge, 130 verkliga finska uppslag och sju riktade tester (newWordLevelPolicy/finnishRuntime) passerar. Alla 16 109 tidigare poster är oförändrade bortsett från de 130 avsedda finska översättningarna, och gemensamma ledtrådsuppsättningar bevaras.
+
+Bred ordfrågeaudit: 2 235 saknade uppslag totalt, varav 2 201 finska (130 färre). Grundordskön beginner har 242 finska luckor kvar. Hela finska ord-/tematäckningen och språkegna grammatikövningar återstår; finskan är inte klar och norska påbörjas inte. Äldre breda testfel är inte fullständigt omtestade eller avskrivna. AI-redaktionell granskning, ingen extern modersmålsgranskning eller ny visuell webbläsargranskning. Ingen Lovable-publicering.
+
+Nästa: fortsätt återstående beginner-ledtrådar, sedan shared-/legacy-/temaköerna och hela finska täckningskontrollen. Timvis automatik fortsätter även utan användaraktivitet när bygget fungerar och ingen annan körning pågår. Språkordningen är finska, norska (bokmål), danska, isländska, italienska; stäng av automatiken först efter full verifiering av italienskan.
+
+Källa: content/source/finnish-vocabulary-clues-17.tsv. Kontroll: scripts/finnish-vocabulary-clues-17.cjs. Rapport: docs/content-review/finnish-vocabulary-clues-17-2026-11-05.json.
+
 # Finska – block 15–16: ordledtrådar och svarsläckage, 2026-11-05
 
 58 nya finska direkta/indirekta ledtrådspar till befintliga grundord: 33 engelska och 25 serbiska poster. Varje rad har individuellt granskat post-ID, exakt svar och två finska formuleringar. Inga nya ordposter eller nivåbeslut behövdes. 58 verkliga finska uppslag passerar, och samtliga 16 109 tidigare poster är oförändrade utom de avsedda tillagda finska översättningarna. Gemensamma ledtrådsuppsättningar är bevarade. Innehållsbygge, produktionsbygge och sju tester för nivåpolicy/finsk runtime passerar.
