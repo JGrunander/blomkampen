@@ -1267,7 +1267,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             })()}
             <div className={`${isSignCategory ? "sign-flower-wrap " : ""}flower-canvas-wrap relative flex-shrink-0 pointer-events-auto`}>
               <motion.div
-                className="scale-[0.4] sm:scale-[0.5] md:scale-[0.6] game-flower-scale"
+                className="relative scale-[0.4] sm:scale-[0.5] md:scale-[0.6] game-flower-scale"
                 style={{ transformOrigin: "center" }}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -1280,7 +1280,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     className="flower-side-art object-contain object-right"
                   />
                 )}
-                {characterId && <CharacterPortrait characterId={characterId} className="flower-side-art" />}
+                {characterId && (
+                  <CharacterPortrait
+                    characterId={characterId}
+                    className="flower-side-art"
+                    preserveAspectRatio="xMaxYMid meet"
+                  />
+                )}
                 <FlowerDisplay
                   wrongGuesses={withoutFailure ? 0 : (isSignCategory || canonicalCategory === "Babblarna") ? wrongGuesses : toddlerMode ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
