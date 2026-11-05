@@ -346,6 +346,10 @@ export const silhouetteAssets = {
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  'beginner.en.verb.grow': 's425',
+  'beginner.sr.verb.stand': 's428',
+  'beginner.de.20261104.noun.21': 's422',
+  'beginner.de.20261104.noun.23': 's421',
   'beginner.sv.verb.grow': 's425',
   'beginner.sv.verb.search': 's426',
   'beginner.sv.verb.shout': 's427',

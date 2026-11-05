@@ -12,10 +12,10 @@ vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect()
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playLetter: vi.fn(), playCorrectSound: vi.fn(), playWrongSound: vi.fn(), playWin: vi.fn(), playLose: vi.fn(), speakWord: vi.fn(), playLetterSound: vi.fn() }) }));
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); window.history.replaceState({}, '', '/'); });
 
-it('links 346 images to 3248 native vocabulary entries, without image/exam/grammar conflicts', () => {
+it('links 346 images to 3252 native vocabulary entries, without image/exam/grammar conflicts', () => {
   const eligible = publishedCatalog.entries.filter(e => silhouetteForEntry(e));
-  expect(eligible).toHaveLength(3248);
-  const expectedPerLanguage: Record<string, number> = {"sv": 379, "en": 369, "sr": 363, "de": 352, "es": 352, "fr": 375, "zh-Hans": 352, "ja": 354, "ko": 352};
+  expect(eligible).toHaveLength(3252);
+  const expectedPerLanguage: Record<string, number> = {"sv": 379, "en": 370, "sr": 364, "de": 354, "es": 352, "fr": 375, "zh-Hans": 352, "ja": 354, "ko": 352};
   for (const lang of Object.keys(silhouetteLabels)) {
     expect(eligible.filter(e => e.language === lang)).toHaveLength(expectedPerLanguage[lang]);
   }
