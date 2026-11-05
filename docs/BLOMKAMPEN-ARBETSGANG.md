@@ -1,3 +1,13 @@
+# Finska – block 06 och återupptagning, 2026-11-05
+
+64 ord sparas i detta block: 52 nya grundord (35 adjektiv och 17 verb) samt 12 tidigare lokalt förberedda vardagsord som saknades på main. 54 Lätt och 10 Medel; totalt 781 finska poster (327 Lätt, 318 Medel, 136 Svår). Adjektivens betydelser är självständigt granskade; verb använder finsk grundform. Kategorin Egenskaper heter Ominaisuudet. Två ledtrådar per ord, 640 uppslag över tio ledtrådsspråk och 64 omvända begreppsuppslag passerar. Alla tidigare poster i sista katalogdelen och samtliga befintliga nivåbeslut bevaras.
+
+Tidigare lokala bygg-/testfixar är inkluderade: redaktörskatalogen läser entries-17, 413 saknade individuella nivåbeslut för byggnads-/talfrågor och 17 finska gemensamma ledtrådspar för äldre pronomen/bindeord. Produktionsbygget, innehållsbygget och åtta riktade tester passerar. Den breda arbetsströmskontrollen är fortfarande inte grön: 2525 saknade ledtrådsuppslag i hela banken. Hela finska synkningen är alltså inte klar. Webbläsartest inte utfört, ingen Lovable-publicering.
+
+Fortsätt finska vardagsord (bland annat återstående beginner-substantiv), fullständigt finskt ledtrådsstöd och språkegen grammatik. Användarens fortsättningsordning: finska, norska, danska, isländska, italienska. Norska utgår från bokmål om användaren inte anger annat. Timvis automatik är godkänd, återupptar efter paus när bygget fungerar, undviker överlappande arbete och ska tas bort/inaktiveras när italienskan är helt verifierad. Språken ska slutföras ett i taget mot hela överenskomna innehållet; ett ordblock innebär inte färdigt språk.
+
+Rapport: docs/content-review/finnish-vocabulary-06-2026-11-05.json.
+
 # Kända byggnader på nio språk – 2026-11-05
 
 De 50 befintliga siluetterna har nu frågor på alla nio språk. 350 nya frågor med språkets eget byggnadsnamn och två ledtrådar, totalt 450 frågor. Den direkta ledtråden lägger till landet eller regionen. De nya frågorna använder samma nivå som det engelska motivet. Katalogvalidering och 4 050 uppslag av ledtrådsspråk kontrollerade för byggnadstemat. Fullt appbygge och webbläsartest återstår.
@@ -767,3 +777,4 @@ Detaljer: docs/content-review/finnish-vocabulary-04-2026-11-05.json. Fortsätt m
 Innehållsbygge, 690 ledtrådsspråksuppslag och 414 omvända uppslag till finska passerar. Alla tidigare katalogposter bevarade; alla 717 finska nivåer matchar sina svar. Nya svar och begreppskopplingar är unika. newWordLevelPolicy: 1 passerar, samma 2 tidigare fel (building.eiffel.sr och finska stöd för äldre grammatik). Fullt appbygge och webbläsarprov inte körda; ingen Lovable-publicering. Hela finska synkningen är inte färdig. Fortsätt återstående vardagsord och finskt språkstöd.
 
 Rapport: docs/content-review/finnish-vocabulary-05-2026-11-05.json.
+
