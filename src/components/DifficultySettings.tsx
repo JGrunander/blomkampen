@@ -157,7 +157,6 @@ const DifficultySettings = ({
   const selected = selectedWordLevels(difficulty);
   const levelLabels = wordLevelLabels[language];
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
-  const availableLevelLabels = WORD_LEVELS.filter(level => available[level]).map(level => levelLabels[level]);
   const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
   const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
@@ -223,7 +222,7 @@ const DifficultySettings = ({
           <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none gap-1">
             <span className="text-sm sm:text-base font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
-            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{wordLevelDisabled ? selectedLevelLabel : availableLevelLabels.join(' · ') || selectedLevelLabel}</span>
+            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{selectedLevelLabel}</span>
           </div>
         </Button>
       </PopoverTrigger>
