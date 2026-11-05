@@ -23,6 +23,7 @@ interface DifficultySettingsProps {
   hintsOnly?: boolean;
   wordLevelDisabled?: boolean;
   difficulty: WordLevelSelection;
+  currentWordLevel?: (typeof WORD_LEVELS)[number];
   hasEasyWords?: boolean;
   hasHardWords?: boolean;
   hasMediumWords?: boolean;
@@ -63,6 +64,7 @@ const DifficultySettings = ({
   hintsOnly = false,
   wordLevelDisabled = false,
   difficulty,
+  currentWordLevel,
   hasEasyWords = true,
   hasHardWords = true,
   hasMediumWords = true,
@@ -155,7 +157,8 @@ const DifficultySettings = ({
   const selected = selectedWordLevels(difficulty);
   const levelLabels = wordLevelLabels[language];
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
-  const actualWordLevel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
+  const availableLevelLabels = WORD_LEVELS.filter(level => available[level]).map(level => levelLabels[level]);
+  const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
   const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
@@ -190,7 +193,7 @@ const DifficultySettings = ({
         <div className="min-w-0 text-left leading-tight">
           <span className="block text-sm font-semibold">{teacherLockedLabel}</span>
           <span className="block text-xs text-muted-foreground">
-            {wordEmoji} {actualWordLevel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {maxWrongGuesses} {t.wrongAllowed}
+            {wordEmoji} {selectedLevelLabel} · {hintDifficulty === "hard" ? t.vague : t.clear} · {maxWrongGuesses} {t.wrongAllowed}
           </span>
         </div>
         <Lock className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden="true" />
@@ -220,7 +223,7 @@ const DifficultySettings = ({
           <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none gap-1">
             <span className="text-sm sm:text-base font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
-            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
+            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{wordLevelDisabled ? selectedLevelLabel : availableLevelLabels.join(' · ') || selectedLevelLabel}</span>
           </div>
         </Button>
       </PopoverTrigger>
@@ -230,6 +233,10 @@ const DifficultySettings = ({
             <Sparkles className="w-3.5 h-3.5 text-warning" />
             {t.title}
           </h3>
+
+          {currentWordLevel && <p className="text-sm font-semibold text-muted-foreground" data-testid="current-word-level">
+            {levelLabels[currentWordLevel]}
+          </p>}
 
           {/* Anpassa ordsvårighet - överst */}
           {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
