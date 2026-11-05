@@ -1,3 +1,7 @@
+# Finska – block 10: kinesiska klassifikatorer, 2026-11-05
+
+20 finska direkta/indirekta ledtrådspar för de befintliga kinesiska klassifikatorövningarna, 100 övningsposter. Detta är finskt ledtrådsspråk för kinesiska uppgifter, inte nya finska grammatikövningar. Kvar i de gemensamma stöden: 240 regelnycklar. Finskan är fortsatt ofullständig. Fortsätt med japanska/koreanska partiklar, europeiska prepositioner och bestämningsord, sedan återstående ord-/tematäckning. Rapport: docs/content-review/finnish-meaning-clues-10-2026-11-05.json.
+
 # Finska – block 08–09: alla gemensamma betydelseledtrådar, 2026-11-05
 
 445 finska ledtrådspar har lagts till i de delade betydelsestöden: 222 vanliga riktnings-, tids-, sätts- och verbbetydelser i block 08 samt 223 återstående icke-regelbundna stöd i block 09, däribland alla 131 adjektivstöd och pronomenstöden som saknade finska. Ledtrådarna är två självständiga finska formuleringar utan svarsluckor eller mekanisk översättning.

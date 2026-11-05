@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
-const sourcePath = 'content/source/finnish-meaning-clues-09.tsv';
+const sourcePath = process.argv[2] || 'content/source/finnish-meaning-clues-09.tsv';
 const reviewPath = 'src/content/reviews/grammar-foundation.json';
 const bank = JSON.parse(fs.readFileSync('src/content/published.json', 'utf8'));
 const review = JSON.parse(fs.readFileSync(reviewPath, 'utf8'));

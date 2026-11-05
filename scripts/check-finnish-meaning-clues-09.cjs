@@ -4,7 +4,9 @@ const {loadTS} = require('./content-tools.cjs');
 const {exerciseHint} = loadTS('src/content/exercises.ts');
 
 const bank = JSON.parse(fs.readFileSync('src/content/published.json', 'utf8'));
-const rows = fs.readFileSync('content/source/finnish-meaning-clues-09.tsv', 'utf8').trim().split('\n').filter(line => line.trim()).map(line => {
+const block = process.argv[2] || '09';
+assert.match(block, /^\d{2}$/);
+const rows = fs.readFileSync(`content/source/finnish-meaning-clues-${block}.tsv`, 'utf8').trim().split('\n').filter(line => line.trim()).map(line => {
   const [key, hint, vagueHint] = line.split('|').map(cell => cell.trim());
   return {key, hint, vagueHint};
 });
@@ -41,5 +43,5 @@ const result = {
   }, {})).sort((a, b) => b[1] - a[1])),
   review: 'AI editorial Finnish meaning review; no external native-speaker certification',
 };
-fs.writeFileSync('docs/content-review/finnish-meaning-clues-09-2026-11-05.json', JSON.stringify(result, null, 2) + '\n');
+fs.writeFileSync(`docs/content-review/finnish-meaning-clues-${block}-2026-11-05.json`, JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify(result));
