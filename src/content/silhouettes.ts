@@ -3,6 +3,10 @@ import { examCategory } from './examCategories';
 
 // Reviewed meanings only: never infer a picture from translated answer spelling.
 export const silhouetteAssets = {
+  s421: '/silhouettes/s421.png',
+  s422: '/silhouettes/s422.png',
+  s423: '/silhouettes/s423.png',
+  s424: '/silhouettes/s424.png',
   s136: '/silhouettes/s136.png',
   s137: '/silhouettes/s137.png',
   s138: '/silhouettes/s138.png',
@@ -338,6 +342,17 @@ export const silhouetteAssets = {
 } as const;
 export type SilhouetteId = keyof typeof silhouetteAssets;
 const concepts: Record<string, SilhouetteId> = {
+  // Beginner meanings reviewed individually, 2026-11-05; see expansion-22 report.
+  'beginner.sv.20261104.noun.28': 's421',
+  'beginner.sr.20261104.noun.23': 's421',
+  'beginner.fr.20261104.basic.noun.23': 's421',
+  'beginner.ja.20261104.basic.noun.23': 's421',
+  'beginner.sv.20261104.noun.26': 's422',
+  'beginner.sr.20261104.noun.21': 's422',
+  'beginner.fr.20261104.basic.noun.21': 's422',
+  'beginner.ja.20261104.basic.noun.21': 's422',
+  'beginner.sv.20261104.noun.36': 's423',
+  'beginner.sv.20261104.noun.55': 's424',
   'legacy.sv.0465': 's352',
   'subject.body.eyelash': 's420',
   'subject.body.eyebrow': 's419',
