@@ -1,3 +1,4 @@
+import { buildingMedia } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
 import {sharedSelection} from '@/utils/categorySharing';
@@ -432,6 +433,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const withoutFailure = babblarnaWithoutFailure || (isSignCategory && signWithoutFailure);
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
+  const buildingId = currentWord.exerciseType === 'building-image' ? currentWord.entryId?.replace(/\.[^.]+$/, '') : undefined;
+  const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
   // Babblarna only counts mistakes when explicitly enabled.
   const gameLost = !isEmptyWord && (!withoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
@@ -1146,6 +1149,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
         {/* Hint + Flower with selector - compact layout */}
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
+          {buildingImage && (
+            <img
+              src={buildingImage}
+              alt={inputLanguage === 'sv' ? 'Siluett av byggnaden du ska gissa' : 'Silhouette of the building to guess'}
+              className="relative z-20 mb-1 h-[clamp(52px,12dvh,132px)] w-auto object-contain"
+            />
+          )}
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {

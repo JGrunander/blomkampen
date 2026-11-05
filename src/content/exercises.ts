@@ -1,5 +1,5 @@
 import type {ContentEntry,ContentLanguage,ContentPackage} from './validation';
-const vocabularyTypes=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image']);
+const vocabularyTypes=new Set(['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary','country-map','character-image','building-image']);
 export function sameExercise(a:ContentEntry,b:ContentEntry){
  if(a.conceptId!==b.conceptId)return false;
  if(a.exerciseKey||b.exerciseKey)return !!a.exerciseKey&&a.exerciseKey===b.exerciseKey;

@@ -1,3 +1,9 @@
+# Kända byggnader – 2026-11-05
+
+50 förenklade byggnadssiluetter visas direkt i rundan. Temat har 50 svenska och 50 engelska frågor med individuella nivåer och två ledtrådar på båda språken. Temat väljs separat från Alla ord. Innehållsbygge, nivå- och kategoritester samt motiv- och ledtrådskopplingar kontrollerade. Webbläsarprov och Lovable-publicering återstår.
+
+Nästa etapp är återstående planerade ord. Därefter följer en samlad översyn före eventuella fler siluetter som extrahjälp.
+
 # Alla nio språk har 400 unika Lätt-svar – 2026-11-04
 
 Svenska, engelska, serbiska, tyska, spanska, franska, förenklad kinesiska, japanska och koreanska når nu vardera 400 unika spelbara Lätt-svar. Språkegen bedömning för 6–8 år/nybörjare; inga böjningsfrågor på Lätt. 282 nya självständiga betydelsefrågor, språkvis ombedömning av vardagsord och kompletterade ledtrådsöversättningar i 16 barnviseposter. Två ledtrådar på nio språk, 35 riktade tester, innehållsbygge, gamla granskningssignaturer och fullständigt produktionsbygge passerar. [Samlad rapport](content-review/all-languages-beginner-400-2026-11-04.md). Målet är klart; ingen Lovable-publicering och inga nya spellägen.

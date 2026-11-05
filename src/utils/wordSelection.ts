@@ -3,6 +3,7 @@ import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
+explicitOnlyIds.add('famous-buildings');
 Object.keys(examCategories).forEach(id=>explicitOnlyIds.add(id));
 import type { Difficulty, WordData } from '@/data/swedishWords';
 import { matchesFilter, type WordFilter, type WordClass } from './wordClassHelper';
