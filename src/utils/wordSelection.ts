@@ -4,7 +4,6 @@ import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
 const themeKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol','Barnvisor','famous-buildings']);
-const buildingCategoryIds = new Set(categories.filter(c => c.filterKey === 'famous-buildings').map(c => c.id));
 const themeIds = new Set(categories.filter(c => themeKeys.has(c.filterKey)).map(c => c.id));
 const isName = (word: WordData) => !word.geoEntityId && !word.categoryIds?.some(id => themeIds.has(id) || explicitOnlyIds.has(id)) && (word.partOfSpeech === 'proper-noun' || /^(namn|egennamn|names)$/i.test(word.category.trim()));
 Object.keys(examCategories).forEach(id=>explicitOnlyIds.add(id));
@@ -37,7 +36,6 @@ export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='category'&&filter.categoryKey==='swedish-sj-sound')return !!word.entryId&&swedishSjSoundEntryIds.has(word.entryId);
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
  if(filter.type==='wordclass'){
-  if (filter.wordClass === 'substantiv' && (word.exerciseType === 'building-image' || word.categoryIds?.some(id => buildingCategoryIds.has(id)))) return false;
   if(!matchesFilter(word.category,{type:'all'}))return false;
   const goal=({tempus:'tense','särskrivning':'compound','open compound':'open-compound','hyphenated compound':'hyphenated-compound','closed compound':'closed-compound'} as Record<string,string>)[filter.wordClass];
   if(goal&&word.learningGoals?.includes(goal))return true;
