@@ -44,7 +44,7 @@ export const categoryMenuText = (language: ContentLanguage) => Object.fromEntrie
 export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','gymnasium','early','signs'];
 const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','OpenCompounds','HyphenatedCompounds','ClosedCompounds']);
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);
-const storyKeys = new Set(['pop-tv-programs','pop-film','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
+const storyKeys = new Set(['pop-tv-series','pop-music','pop-tv-programs','pop-film','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
 export function categoryGroup(key: string): MenuGroup {
  if(examCategory(key)) return 'gymnasium';
  if(key.startsWith('practice-') || grammarKeys.has(key)) return 'grammar';
@@ -77,14 +77,14 @@ export function buildCategoryMenu(language: ContentLanguage) {
   if(exam&&exam.language!==language)continue;
   const group=categoryGroup(key);
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
-  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&key!=='math-tens'&&key!=='pop-tv-programs'&&key!=='pop-film'&&key!=='math-large'&&key!=='math-ordinals'&&key!=='famous-buildings'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
+  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&key!=='math-tens'&&key!=='pop-tv-programs'&&key!=='pop-tv-series'&&key!=='pop-music'&&key!=='pop-film'&&key!=='math-large'&&key!=='math-ordinals'&&key!=='famous-buildings'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
   let label=exam?.label??category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';
   if(language==='en')label=({HarryPotter:'⚡ Harry Potter',Frost:'❄️ Frozen',OpenCompounds:'Open compounds',HyphenatedCompounds:'Hyphenated compounds',ClosedCompounds:'Closed compounds','Teckenspråk Vanliga':'🤟 Common signs','Teckenspråk Alfabet':'🔤 Alphabet'} as Record<string,string>)[key]??label;
   if(language==='sv')label=({HarryPotter:'⚡ Harry Potter','Teckenspråk Vanliga':'🤟 Vanliga tecken','Teckenspråk Alfabet':'🔤 Alfabet'} as Record<string,string>)[key]??label;
   if(language==='sr')label=({HarryPotter:'⚡ Хари Потер',Frost:'❄️ Залеђено краљевство','Teckenspråk Vanliga':'🤟 Уобичајени знакови','Teckenspråk Alfabet':'🔤 Алфабет'} as Record<string,string>)[key]??label;
-  groups[group].push({id:category.id,label,section:group==='stories'?((key==='PawPatrol'||key==='pop-tv-programs')?'tv':'film'):undefined,example:exam?.description??(group==='grammar'?examples(filter):undefined),filter});
+  groups[group].push({id:category.id,label,section:group==='stories'?(key==='pop-music'?'music':(key==='PawPatrol'||key==='pop-tv-programs'||key==='pop-tv-series')?'tv':'film'):undefined,example:exam?.description??(group==='grammar'?examples(filter):undefined),filter});
  }
  return groups;
 }
