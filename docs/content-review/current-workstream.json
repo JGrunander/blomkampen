@@ -901,21 +901,40 @@
   },
   "finnishLatestBatch": {
     "date": "2026-11-05",
-    "newEntries": 47,
-    "animals": 18,
-    "objectsVehiclesInstruments": 29,
-    "levels": {
-      "easy": 20,
-      "medium": 26,
-      "hard": 1
+    "baseCommit": "192fa855e931af01429654e2d654edf6afce2454",
+    "newEntries": 121,
+    "categories": {
+      "body": 23,
+      "home": 19,
+      "food": 20,
+      "nature": 13,
+      "actions": 25,
+      "school": 21
     },
-    "totalFinnishEntries": 361,
-    "contentBuild": "passed",
-    "clueLookups": 470,
-    "finnishExactLevelChecks": 361,
-    "newWordLevelPolicy": "1 passed, same 2 known baseline failures",
-    "fullAppBuild": "not-run",
-    "browser": "not-run",
+    "levels": {
+      "easy": 46,
+      "medium": 68,
+      "hard": 7
+    },
+    "totalFinnishEntries": 482,
+    "totalFinnishLevels": {
+      "easy": 213,
+      "medium": 210,
+      "hard": 59
+    },
+    "validation": {
+      "contentBuild": "passed",
+      "forwardClueLanguageLookups": 1210,
+      "reversePeerFinnishClueLookups": 726,
+      "exactFinnishLevelMappings": 482,
+      "newAnswerAndConceptUniqueness": "passed",
+      "inputAlphabet": "passed",
+      "newWordLevelPolicy": "1 passed; same 2 known baseline failures",
+      "fullAppBuild": "not-run",
+      "browser": "not-run"
+    },
+    "review": "AI editorial meaning, Finnish spelling and word-class review, not external native-speaker certification",
+    "report": "docs/content-review/finnish-vocabulary-03-2026-11-05.json",
     "lovableDeployed": false,
     "complete": false
   }

@@ -740,3 +740,12 @@ Innehållsbygget passerar; 400 verkliga ledtrådsspråksuppslag passerar för de
 47 nya finska ord: 18 djur och 29 vardagssaker, fordon och instrument. Individuellt bedömda nivåer: 20 Lätt, 26 Medel, 1 Svår. Direkta/vaga finska ledtrådar och befintliga betydelsekopplingar till de andra språken. KIIKARIT är markerat som plural. Totalt 361 finska publiceringsmarkerade poster (167 Lätt, 142 Medel, 52 Svår).
 
 Innehållsbygget passerar. Alla 470 verkliga ledtrådsspråksuppslag för blocket fungerar. Alla 361 finska poster har exakt svarsmatchande ordnivå och två olika ledtrådar; de 47 nya svaren/begreppskopplingarna är unika. newWordLevelPolicy visar samma två tidigare konstaterade fel: byggnadsnivå building.eiffel.sr saknas och äldre grammatik saknar vissa finska ledtrådar. 1 av 3 tester passerar. Fullt appbygge/webbläsarprov inte körda, ingen Lovable-publicering. Hela finska synkningen återstår; fortsätt exempelvis kropp, hem och fler vardagsord.
+
+
+## Finska – större ordblock 03, 2026-11-05
+
+121 nya finska ord: 23 kropp, 19 hem, 20 mat, 13 natur, 25 handlingar och 21 skola. 46 Lätt, 68 Medel och 7 Svår. Verben har finsk grundform och ordklass verb; AIVOT, LIHAPULLAT och VÄRIKYNÄT har pluralmarkering. Sallad avser bladgrönsaken, inte en blandad maträtt. Skola och Handlingar har fått finska kategorietiketter. Alla nya ord har finska direkta/vaga ledtrådar och granskade stöd från motsvarande befintliga betydelse.
+
+Totalt 482 finska publiceringsmarkerade poster: 213 Lätt, 210 Medel, 59 Svår. Innehållsbygge, 1 210 ledtrådsspråksuppslag och 726 motsvarande uppslag från andra språk till finska passerar. De 121 nya finska svaren och begreppskopplingarna är unika. Alla 482 finska poster har exakt svarsmatchande nivå. Nivåtestet visar samma två tidigare kända fel för äldre innehåll (building.eiffel.sr och finska stöd till äldre grammatik), 1 av 3 tester passerar. Fullt appbygge och webbläsarprov inte körda. Ingen Lovable-publicering. Hela finska synkningen är inte färdig.
+
+Granskningsunderlag och kontroller: docs/content-review/finnish-vocabulary-03-2026-11-05.json. Fortsätt med återstående vardagsord, färger och familj samt resterande språkstöd; behåll språkegna grammatikregler.
