@@ -212,7 +212,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
           ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Hangul") && (/^[가-힣]$/u.test(c) || c === " ")
           : e.language === "zh-Hans" && e.inputMode === "hanzi-tiles"
           ? Array.isArray(definition.allowedScripts) && definition.allowedScripts.includes("Han") && /\p{Script=Han}/u.test(c)
-          : definition.alphabet.includes(c) || c === " " || c === "-" || (e.language === "fr" && ["'", "’"].includes(c));
+          : definition.alphabet.includes(c) || c === " " || c === "-" || (e.language === "ja" && c === "・") || (e.language === "fr" && ["'", "’"].includes(c));
         const missing = [...new Set([...answer].filter(c => !allowed(c)))];
         if (missing.length) fail("acceptedAnswers", `Unavailable input characters: ${missing.join(" ")}`, id);
       }

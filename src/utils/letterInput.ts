@@ -9,5 +9,5 @@ export function isScriptGuess(value:string,language:ContentLanguage){
 }
 
 /** Visible separators are never guesses; accents and ligatures remain letters. */
-export const isWordSeparator=(value:string):boolean=>[" ","-","'","’"].includes(value);
+export const isWordSeparator=(value:string):boolean=>[" ","-","'","’","・"].includes(value);
 export const isWordSolved=(word:string,guesses:Set<string>):boolean=>word.length>0&&Array.from(word.normalize('NFC')).every(c=>isWordSeparator(c)||guesses.has(c));
