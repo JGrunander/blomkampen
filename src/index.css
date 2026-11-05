@@ -313,9 +313,14 @@
      them; the inner gap is content-driven via the group's own row-gap. */
 }
 
-@media (min-width: 1440px) and (min-height: 800px) {
-  .game-content.game-content {
-    padding-top: clamp(12px, 3vh, 40px);
+@media (min-width: 1440px) and (min-height: 800px) and (orientation: landscape) {
+  .word-game-shell .game-content.game-content {
+    justify-content: space-between;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+  }
+
+  .word-game-shell .title-block {
+    top: 0;
   }
 }
 
