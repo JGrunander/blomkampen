@@ -80,6 +80,7 @@ function applyCorrections(bank,corrections){
   if(!source)throw Error('Missing reviewed support source: '+variant.entryId);
   for(const language of Object.keys(bank.languageVariants).filter(l=>l!==variant.language)){
    const peers=bank.entries.filter(e=>e.conceptId===source.conceptId&&e.language===language&&e.reviewStatus==='published');
+   if(language==='fi'&&peers.length===0)continue;
    if(peers.length!==1)throw Error('Ambiguous reviewed support peer: '+variant.entryId+' '+language);
    const translated=variant.hintTranslations?.[language];
    if(!translated)throw Error('Missing reviewed support translation: '+variant.entryId+' '+language);

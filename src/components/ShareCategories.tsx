@@ -20,7 +20,7 @@ export default function ShareCategories({language, support, ids, label, disabled
 }) {
  const [expanded, setExpanded] = useState(false);
  const [status, setStatus] = useState('');
- const t = copy[language];
+ const t = copy[language] ?? copy.en;
  const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
  const share = async () => {
   setExpanded(true); setStatus('');

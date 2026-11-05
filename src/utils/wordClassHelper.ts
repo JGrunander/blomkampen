@@ -273,7 +273,7 @@ export function getWordClassLabel(wordClass: WordClass, language: ContentLanguag
 }
 
 export function getWordClassDescription(wordClass: WordClass, language: ContentLanguage): string {
-  return wordClassExplanations[wordClass][language];
+  return wordClassExplanations[wordClass][language] ?? wordClassExplanations[wordClass].en;
 }
 
 export function explanationForFilter(filter: WordFilter): WordClass | null {

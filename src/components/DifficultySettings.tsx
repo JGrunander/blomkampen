@@ -202,7 +202,7 @@ const DifficultySettings = ({
   }
 
   if (hintsOnly) {
-    const label = gameTextForHints[language];
+    const label = gameTextForHints[language] ?? gameTextForHints.en;
     return <Button variant="outline" className="difficulty-settings-trigger rounded-full border-2 border-warning/40 h-10 sm:h-12 px-3 sm:px-4 gap-2"
       onClick={() => onHintDifficultyChange(hintDifficulty === "easy" ? "hard" : "easy")}
       aria-label={label + ": " + (hintDifficulty === "hard" ? t.vague : t.clear)}>

@@ -6,6 +6,7 @@ export const characterQuestionLabels:Record<ContentLanguage,string>={
   sr:'Којем лику одговарају ови наговештаји?',
   de:'Welche Figur passt zu den Hinweisen?',
   es:'¿A qué personaje corresponden las pistas?',
+  fi:'Mikä hahmo sopii vihjeisiin?',
   fr:'À quel personnage correspondent les indices ?',
   'zh-Hans':'这些线索指的是哪个角色？',
   ja:'このヒントに当てはまるキャラクターはだれ？',

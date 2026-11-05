@@ -19,7 +19,7 @@ const rows = {
 export function teacherInfo(language: ContentLanguage): InfoCopy & { open: string } {
  const index = languages.indexOf(language);
  const t = (key: keyof typeof rows) => rows[key][index];
- return { title: t('title'), back: aboutGame[language].back, open: t('open'), intro: t('intro'), sections: [
+ return { title: t('title'), back: (aboutGame[language] ?? aboutGame.en).back, open: t('open'), intro: t('intro'), sections: [
   [t('createTitle'),t('create')], [t('settingsTitle'),t('settings')], [t('shareTitle'),t('share')], [t('saveTitle'),t('save')],
  ] };
 }

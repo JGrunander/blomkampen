@@ -5,6 +5,7 @@ import type { Language } from "@/components/LanguageSelector";
 import { extractCategoryName } from "./wordClassHelper";
 
 export const alphabetFor = (language: Language): string => ({
+  fi: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ",
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   fr: "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸ",

@@ -7,7 +7,7 @@ import { GameInfoDialog, InfoSymbol } from './GameInfoDialog';
 
 type Props = { language: ContentLanguage; open: boolean; onOpenChange: (open: boolean) => void };
 export function GameAbout({ language, open, onOpenChange }: Props) {
- const copy = aboutGame[language];
+ const copy = aboutGame[language] ?? aboutGame.en;
  const titleRef = usePortraitTitleFit(gameTitles[language]);
  return <Dialog.Root open={open} onOpenChange={onOpenChange}>
   <Dialog.Trigger asChild>

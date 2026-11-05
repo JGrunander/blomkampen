@@ -1,5 +1,5 @@
 import type {ContentLanguage} from './validation';
-export const gameTitles:Record<ContentLanguage,string>={sv:'BLOMKAMPEN',en:'BLOOMBATTLE',sr:'БЛОМКАМПЕН',de:'BLUMENDUELL',es:'RETO FLORAL','zh-Hans':'花朵挑战',ja:'お花チャレンジ',ko:'꽃 도전',fr:'DUEL FLORAL'};
+export const gameTitles:Record<ContentLanguage,string>={sv:'BLOMKAMPEN',en:'BLOOMBATTLE',sr:'БЛОМКАМПЕН',de:'BLUMENDUELL',es:'RETO FLORAL','zh-Hans':'花朵挑战',ja:'お花チャレンジ',ko:'꽃 도전',fr:'DUEL FLORAL',fi:'KUKKAKISA'};
 const rows=`Close|Schließen|Cerrar|关闭|閉じる|닫기|Fermer
 Move to the next word level|Wechsle zur nächsten Wortstufe|Pasa al siguiente nivel de palabras|尝试下一个词语难度|言葉の難しさを一段上げる|다음 단어 난이도로 넘어가기|Passe au niveau de mots suivant
 Medium|Mittel|Medio|中等|ふつう|보통|Moyen
@@ -89,7 +89,8 @@ No words|Keine Wörter|Sin palabras|暂无词语|言葉なし|단어 없음|Aucu
 Hint unavailable|Hinweis nicht verfügbar|Pista no disponible|暂无此语言提示|この言語のヒントはありません|이 언어의 힌트가 없어요|Indice indisponible`;
 const extra=['de','es','zh-Hans','ja','ko','fr'] as const;
 export const translations=Object.fromEntries(rows.split('\n').map(row=>{const [key,...values]=row.split('|');return [key,Object.fromEntries(extra.map((l,i)=>[l,values[i]]))];})) as Record<string,Record<typeof extra[number],string>>;
-export function localize(language:ContentLanguage,english:string){return language==='sv'||language==='en'||language==='sr'?english:translations[english]?.[language]??english;}
+const finnish: Record<string,string> = {'Word in:':'Sanan kieli:','Hint in:':'Vihjeen kieli:','Hint unavailable':'Vihje puuttuu','New word':'Uusi sana','Show hint':'Näytä vihje','Close':'Sulje','Change difficulty:':'Vaihda vaikeustasoa:','Adjust word difficulty':'Sanan vaikeustaso','No words':'Ei sanoja'};
+export function localize(language:ContentLanguage,english:string){if(language==='fi')return finnish[english]??english;return language==='sv'||language==='en'||language==='sr'?english:translations[english]?.[language]??english;}
 export function gameText(language:ContentLanguage,sv:string,en:string,sr:string){return language==='sv'?sv:language==='en'?en:language==='sr'?sr:localize(language,en);}
 export function localizeFields<T extends Record<string,string>>(language:ContentLanguage,fields:T):T{return Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,localize(language,v)])) as T;}
 export const isLegacyLanguage=(language:ContentLanguage):language is 'sv'|'en'|'sr'=>['sv','en','sr'].includes(language);
