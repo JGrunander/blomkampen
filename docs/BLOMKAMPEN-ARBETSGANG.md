@@ -749,3 +749,12 @@ Innehållsbygget passerar. Alla 470 verkliga ledtrådsspråksuppslag för blocke
 Totalt 482 finska publiceringsmarkerade poster: 213 Lätt, 210 Medel, 59 Svår. Innehållsbygge, 1 210 ledtrådsspråksuppslag och 726 motsvarande uppslag från andra språk till finska passerar. De 121 nya finska svaren och begreppskopplingarna är unika. Alla 482 finska poster har exakt svarsmatchande nivå. Nivåtestet visar samma två tidigare kända fel för äldre innehåll (building.eiffel.sr och finska stöd till äldre grammatik), 1 av 3 tester passerar. Fullt appbygge och webbläsarprov inte körda. Ingen Lovable-publicering. Hela finska synkningen är inte färdig.
 
 Granskningsunderlag och kontroller: docs/content-review/finnish-vocabulary-03-2026-11-05.json. Fortsätt med återstående vardagsord, färger och familj samt resterande språkstöd; behåll språkegna grammatikregler.
+
+
+## Finska – större ordblock 04, 2026-11-05
+
+129 nya finska ord: 27 färger, 14 skola, 19 familj, 24 kläder, 25 yrken och 20 känslor. 35 Lätt, 57 Medel och 37 Svår. De fem nya kategoriområdena har finska etiketter. Släktrelationer behåller uttrycklig modersida där originalet kräver det; tröja motsvaras av NEULEPAITA. Finska ordklasser och pluralformer är bedömda separat. Alla ord har direkta/vaga finska ledtrådar och befintliga betydelsestöd.
+
+Totalt 611 finska publiceringsmarkerade poster: 248 Lätt, 267 Medel, 96 Svår. Innehållsbygget, 1 290 ledtrådsspråksuppslag och 774 omvända uppslag till finska passerar. Alla 611 finska nivåer matchar exakta svar. Nya svar/begreppskopplingar är unika och använder tillgängliga tangentbordstecken. newWordLevelPolicy visar samma två kända fel för äldre innehåll (building.eiffel.sr och finska stöd till äldre grammatik); 1 av 3 tester passerar. Fullt appbygge/webbläsarprov inte körda. Ingen Lovable-publicering. Hela finska synkningen är inte färdig.
+
+Detaljer: docs/content-review/finnish-vocabulary-04-2026-11-05.json. Fortsätt med resterande vardagsord och sport samt språkstödet. Grammatik byggs språkvis, inte genom mekanisk översättning av svenska former.

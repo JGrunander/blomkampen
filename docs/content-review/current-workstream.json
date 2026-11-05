@@ -901,32 +901,32 @@
   },
   "finnishLatestBatch": {
     "date": "2026-11-05",
-    "baseCommit": "192fa855e931af01429654e2d654edf6afce2454",
-    "newEntries": 121,
+    "baseCommit": "73f8a322921fb133cd27600c5ff7d2a4948a2074",
+    "newEntries": 129,
     "categories": {
-      "body": 23,
-      "home": 19,
-      "food": 20,
-      "nature": 13,
-      "actions": 25,
-      "school": 21
+      "colours": 27,
+      "school": 14,
+      "family": 19,
+      "clothing": 24,
+      "jobs": 25,
+      "feelings": 20
     },
     "levels": {
-      "easy": 46,
-      "medium": 68,
-      "hard": 7
+      "easy": 35,
+      "medium": 57,
+      "hard": 37
     },
-    "totalFinnishEntries": 482,
+    "totalFinnishEntries": 611,
     "totalFinnishLevels": {
-      "easy": 213,
-      "medium": 210,
-      "hard": 59
+      "easy": 248,
+      "medium": 267,
+      "hard": 96
     },
     "validation": {
       "contentBuild": "passed",
-      "forwardClueLanguageLookups": 1210,
-      "reversePeerFinnishClueLookups": 726,
-      "exactFinnishLevelMappings": 482,
+      "forwardClueLanguageLookups": 1290,
+      "reversePeerFinnishClueLookups": 774,
+      "exactFinnishLevelMappings": 611,
       "newAnswerAndConceptUniqueness": "passed",
       "inputAlphabet": "passed",
       "newWordLevelPolicy": "1 passed; same 2 known baseline failures",
@@ -934,7 +934,20 @@
       "browser": "not-run"
     },
     "review": "AI editorial meaning, Finnish spelling and word-class review, not external native-speaker certification",
-    "report": "docs/content-review/finnish-vocabulary-03-2026-11-05.json",
+    "notes": [
+      "Maternal family relationships remain explicit in Finnish multiword answers.",
+      "Sweater is NEULEPAITA, not the broader PAITA.",
+      "Plural nouns marked explicitly; colour nouns retain Finnish noun classification.",
+      "ODOTTAVA is used for the expectant emotional state, disambiguated by clues.",
+      "Official Kotus downloadable word list was inaccessible (HTTP 403); no complete dictionary verification is claimed."
+    ],
+    "lexicalSpotCheckSources": [
+      "https://en.wiktionary.org/wiki/indigo#Finnish",
+      "https://en.wiktionary.org/wiki/magenta#Finnish",
+      "https://en.wiktionary.org/wiki/okra#Finnish",
+      "https://en.wiktionary.org/wiki/odottava#Finnish"
+    ],
+    "report": "docs/content-review/finnish-vocabulary-04-2026-11-05.json",
     "lovableDeployed": false,
     "complete": false
   }
