@@ -1,3 +1,7 @@
+# Kända byggnader på nio språk – 2026-11-05
+
+De 50 befintliga siluetterna har nu frågor på alla nio språk. 350 nya frågor med språkets eget byggnadsnamn och två ledtrådar, totalt 450 frågor. Den direkta ledtråden lägger till landet eller regionen. De nya frågorna använder samma nivå som det engelska motivet. Katalogvalidering och 4 050 uppslag av ledtrådsspråk kontrollerade för byggnadstemat. Fullt appbygge och webbläsartest återstår.
+
 # Räkna – tiotal, 2026-11-05
 
 Tiotalen 30–90 finns i temat Tiotal på nio språk. De 63 frågorna har individuella nivåer och två ledtrådar. Innehållsbygget och 567 uppslag för ledtrådsspråken passerade. Den befintliga talordskategorin behåller 22 tal per språk. Härnäst återstår ordningstal, plus och minus samt planerade stavnings- och populärkulturord före den stora översynen.

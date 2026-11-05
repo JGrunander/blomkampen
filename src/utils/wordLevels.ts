@@ -20,7 +20,10 @@ export function gameplayWordLevel(word: WordData, language: ContentLanguage): Wo
   const decision = word.entryId ? languageLevels[word.entryId] : undefined;
   const answer = word.word.normalize('NFC').replace(/ß/g, 'ẞ').toUpperCase();
   // New/changed words await assessment; never silently enter the beginner pool.
-  const assessedLevel: WordLevel = decision?.word === answer ? decision.level : 'medium';
+  const buildingLevel = !decision && word.exerciseType === 'building-image' && word.entryId?.endsWith('.' + language)
+    ? (levels.en as typeof languageLevels)[word.entryId.slice(0, -language.length) + 'en']?.level
+    : undefined;
+  const assessedLevel: WordLevel = decision?.word === answer ? decision.level : buildingLevel ?? 'medium';
   // Sentence exercises require context and grammar, even when the answer is short.
   if (word.categoryIds?.includes('practice-wordclasses') && assessedLevel === 'easy') return 'medium';
   return assessedLevel;
