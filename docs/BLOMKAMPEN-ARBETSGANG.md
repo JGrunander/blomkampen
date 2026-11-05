@@ -1,3 +1,15 @@
+# Finska – block 07: 400-målet passerat, 2026-11-05
+
+138 nya finska ord: 59 konkreta grundord, 43 kompletterande ord från engelska grundordsbetydelser samt 36 självständiga verbfrågor från granskade betydelsestöd. 110 Lätt, 27 Medel och 1 Svår. Totalt 919 finska poster: 437 Lätt, 345 Medel, 137 Svår. Spelets verkliga Lätt-urval innehåller 410 poster och **409 unika svar**; 400-målet är därmed passerat utan att grammatik/geografi räknas in. KUUSI för gran och sex behåller skilda betydelser, och SAKSET markeras som plural.
+
+Innehållsbygge, produktionsbygge, 13 riktade tester, 1380 ledtrådsspråksuppslag och 102 omvända begreppsuppslag passerar. Alla 15971 tidigare publicerade poster och tidigare nivåbeslut bevaras. 36 verbfrågor är självständig ordåterkallning, inte falska översättningspar för grammatikkontexter. Kategorien Människor har finska Ihmiset.
+
+Viktig överföringsrättning: föregående GitHub-sparning hade klippt av word-levels.json och infogat en byte-omission-markör. Hela filen är återställd från intakt bas samt block 06:s dokumenterade beslut. Vid GitHub-sparning måste stora filer läsas i små delar och blob-SHA verifieras mot lokalt Git-objekthash; lita inte på att högt max_output_tokens hindrar byteklippning.
+
+Hela finska synkningen är inte klar: bred audit visar 2423 saknade uppslag, varav 2389 gäller finska, samt en äldre läckageflagga för geo.country.AD.fi. Nästa arbete är återstående finskt betydelse-/ledtrådsstöd, språkegen grammatik och de kvarvarande teman/geografiområdena. Ingen Lovable-publicering, inget webbläsarprov. Fortsätt därefter norska (bokmål), danska, isländska och italienska enligt användarens ordning. Gör största praktiskt möjliga granskade block och spara kontrollpunkter.
+
+Rapport: docs/content-review/finnish-vocabulary-07-2026-11-05.json.
+
 # Finska – block 06 och återupptagning, 2026-11-05
 
 64 ord sparas i detta block: 52 nya grundord (35 adjektiv och 17 verb) samt 12 tidigare lokalt förberedda vardagsord som saknades på main. 54 Lätt och 10 Medel; totalt 781 finska poster (327 Lätt, 318 Medel, 136 Svår). Adjektivens betydelser är självständigt granskade; verb använder finsk grundform. Kategorin Egenskaper heter Ominaisuudet. Två ledtrådar per ord, 640 uppslag över tio ledtrådsspråk och 64 omvända begreppsuppslag passerar. Alla tidigare poster i sista katalogdelen och samtliga befintliga nivåbeslut bevaras.
@@ -777,4 +789,5 @@ Detaljer: docs/content-review/finnish-vocabulary-04-2026-11-05.json. Fortsätt m
 Innehållsbygge, 690 ledtrådsspråksuppslag och 414 omvända uppslag till finska passerar. Alla tidigare katalogposter bevarade; alla 717 finska nivåer matchar sina svar. Nya svar och begreppskopplingar är unika. newWordLevelPolicy: 1 passerar, samma 2 tidigare fel (building.eiffel.sr och finska stöd för äldre grammatik). Fullt appbygge och webbläsarprov inte körda; ingen Lovable-publicering. Hela finska synkningen är inte färdig. Fortsätt återstående vardagsord och finskt språkstöd.
 
 Rapport: docs/content-review/finnish-vocabulary-05-2026-11-05.json.
+
 
