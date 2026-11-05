@@ -3,7 +3,7 @@ import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
-const themeKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol','Barnvisor','famous-buildings']);
+const themeKeys = new Set(['pop-film','Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol','Barnvisor','famous-buildings']);
 const themeIds = new Set(categories.filter(c => themeKeys.has(c.filterKey)).map(c => c.id));
 const isName = (word: WordData) => !word.geoEntityId && !word.categoryIds?.some(id => themeIds.has(id) || explicitOnlyIds.has(id)) && (word.partOfSpeech === 'proper-noun' || /^(namn|egennamn|names)$/i.test(word.category.trim()));
 Object.keys(examCategories).forEach(id=>explicitOnlyIds.add(id));

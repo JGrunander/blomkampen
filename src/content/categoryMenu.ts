@@ -44,7 +44,7 @@ export const categoryMenuText = (language: ContentLanguage) => Object.fromEntrie
 export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','gymnasium','early','signs'];
 const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','OpenCompounds','HyphenatedCompounds','ClosedCompounds']);
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);
-const storyKeys = new Set(['HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
+const storyKeys = new Set(['pop-film','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol']);
 export function categoryGroup(key: string): MenuGroup {
  if(examCategory(key)) return 'gymnasium';
  if(key.startsWith('practice-') || grammarKeys.has(key)) return 'grammar';
@@ -77,7 +77,7 @@ export function buildCategoryMenu(language: ContentLanguage) {
   if(exam&&exam.language!==language)continue;
   const group=categoryGroup(key);
   // Keep legacy keys for game modes that depend on them (signs, toddler and geography).
-  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&key!=='math-tens'&&key!=='math-large'&&key!=='math-ordinals'&&key!=='famous-buildings'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
+  const filter:WordFilter={type:'category',categoryKey:category.filterKey&&!exam&&(key==='Babblarna'||isLegacyLanguage(language)&&!key.startsWith('practice-')&&key!=='french-expressions'&&key!=='math-cardinals'&&key!=='math-tens'&&key!=='pop-film'&&key!=='math-large'&&key!=='math-ordinals'&&key!=='famous-buildings'&&!['DisneyLionKing','PixarToyStory','PawPatrol','hogskoleprovet-sv'].includes(key))?category.filterKey:'id:'+category.id};
   let label=exam?.label??category.labels[language];
   if(language==='fr'&&key==='practice-particles')label='Négation';
   if(key==='Särskrivningar'&&language==='sv')label='Sammansatta ord';

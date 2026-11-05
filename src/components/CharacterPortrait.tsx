@@ -4,7 +4,7 @@ import type { SVGProps } from 'react';
  * objects/animals, NOT portraits or replicas of franchise costumes/accessories.
  * All paths are drawn for this app; no external art, logos or answer labels.
  */
-export const portraitIds = ['simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
+export const portraitIds = ['encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
 export type PortraitId = typeof portraitIds[number];
 export const hasCharacterPortrait = (value:string):value is PortraitId => (portraitIds as readonly string[]).includes(value);
 export function portraitIdForEntry(entryId:string|undefined):PortraitId|undefined {
@@ -90,6 +90,30 @@ export default function CharacterPortrait({characterId,className,...rest}:{chara
     <rect x="1" y="1" width="230" height="186" rx="25" fill="#F7F4E9"/>
     <ellipse cx="116" cy="173" rx="94" ry="7" fill="#DEDCCC"/>
     <g stroke={ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+      {characterId==='encanto'&&<g>
+        <path d="M8 128 58 54 95 95 160 34 224 128Z" fill="#91B99C"/>
+        <path d="M40 82 72 49 105 83Z" fill="#B76550"/>
+        <path d="M48 83H98V145H48Z" fill="#F4C880"/>
+        <path d="M104 105 150 72 195 105Z" fill="#B76550"/>
+        <path d="M111 105H187V145H111Z" fill="#F4C880"/>
+        <path d="M68 145V115Q75 103 83 115V145ZM139 145V116Q149 102 159 116V145Z" fill="#537B83"/>
+        <path d="M35 157Q100 139 128 155T211 150" fill="none" stroke="#638C60" strokeWidth="6"/>
+        <path d="m119 44 4 10 11 1-9 7 2 11-8-7-9 7 2-11-9-7 11-1Z" fill="#F6D66F"/>
+      </g>}
+      {characterId==='coco'&&<g>
+        <path d="M28 165Q85 125 132 152T208 132" fill="none" stroke="#D88641" strokeWidth="6"/>
+        {[38,64,93,122,152,182,202].map((x,i)=><g key={x} transform={`translate(${x} ${151+8*Math.sin(i)})`}>
+          <path d="M0-9 4-5 9-4 8 2 5 8-2 9-8 5-9-2-5-7Z" fill="#EDA343" stroke="#BF682E"/>
+          <circle r="2.5" fill="#F7D268" stroke="none"/>
+        </g>)}
+        <g transform="rotate(28 112 86)">
+          <path d="M106 70V27H119V70Q136 66 136 80Q133 91 143 103Q154 126 126 137Q98 147 82 126Q73 111 87 97Q96 90 92 80Q91 69 106 70Z" fill="#CF9B62"/>
+          <path d="M104 26V13H122V28Z" fill="#976849"/>
+          <circle cx="113" cy="96" r="11" fill="#59463A"/>
+          <path d="M111 25V119M115 25V119" stroke="#F8E8C8"/>
+          <path d="M104 119H122" stroke="#59463A" strokeWidth="4"/>
+        </g>
+      </g>}
       {characterId==='chase'&&<g transform="translate(12 0)"><Hat/></g>}
       {characterId==='marshall'&&<FireClue/>}
       {characterId==='skye'&&<FlightClue/>}
