@@ -1149,13 +1149,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
         {/* Hint + Flower with selector - compact layout */}
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
-          {buildingImage && (
-            <img
-              src={buildingImage}
-              alt={inputLanguage === 'sv' ? 'Siluett av byggnaden du ska gissa' : 'Silhouette of the building to guess'}
-              className="relative z-20 mb-1 h-[clamp(52px,12dvh,132px)] w-auto object-contain"
-            />
-          )}
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
             {(() => {
@@ -1188,6 +1181,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
+            {buildingImage && (
+              <img
+                src={buildingImage}
+                alt={inputLanguage === 'sv' ? 'Bild av byggnaden du ska gissa' : 'Image of the building to guess'}
+                className="relative z-20 h-[clamp(80px,16dvh,156px)] w-[clamp(72px,16vw,156px)] shrink-0 object-contain"
+              />
+            )}
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isGeographyQuestion && geographyViewMode && (() => {
               const countryCode = getCountryCode(currentWord.word,currentWord.geoEntityId);
