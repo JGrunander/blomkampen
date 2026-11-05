@@ -45,7 +45,7 @@ import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
-import { eligibleGameplayWords, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
+import { availableGameplayLevels, playableGameSelection, playableLevelSelection, roundWordLevel, eligibleGameplayWords, usesSeparateWordLevels, wordMatchesFilter } from "@/utils/wordSelection";
 import { useLetterSounds } from "@/hooks/useLetterSounds";
 import { type WordFilter, type WordClass, matchesFilter, thematicCategories, getWordClassLabel, getWordClassDescription, explanationForFilter, extractCategoryName } from "@/utils/wordClassHelper";
 
@@ -88,8 +88,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         return shuffledPicker.current(customWords, 'teacher:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
       }
       const allWords = publishedWords(lang);
-      const pool = (isSharedCategory && filter) || usesCategoryWordLevels(filter)
-        ? allWords.filter(word => wordMatchesFilter(word, filter!))
+      const pool = filter && (isSharedCategory || usesCategoryWordLevels(filter))
+        ? allWords.filter(word => wordMatchesFilter(word, filter))
         : eligibleGameplayWords(allWords, diff, lang, filter);
       return shuffledPicker.current(pool, 'built-in:' + lang, lastWord) ?? emptyWord(lang, selectedWordLevels(diff).includes('hard') ? 'hard' : 'easy');
     },
@@ -127,7 +127,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Geo-IP detection: pick the language that matches the visitor's country on every new visit.
   // A previously saved language must not override the current computer's IP location.
   useEffect(() => {
-    if (urlLangLocked) return;
+    if (urlLangLocked || isSharedCategory || new URLSearchParams(window.location.search).has('entry')) return;
     const controller = new AbortController();
 
     const languageForCountry = (country: string): Language => {
@@ -246,7 +246,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
 
   const requestedEntry=!customWords?publishedWords(language).find(e=>e.entryId===new URLSearchParams(window.location.search).get('entry')):undefined;
-  const [difficulty, setDifficulty] = useState<WordLevelSelection>(requestedEntry?.difficulty??(customWords?.length&&!customWords.some(w=>w.difficulty==='easy')?'hard':DEFAULT_DIFFICULTY));
+  const [difficulty, setDifficulty] = useState<WordLevelSelection>(requestedEntry ? roundWordLevel(requestedEntry, language) : (customWords?.length&&!customWords.some(w=>w.difficulty==='easy')?'hard':DEFAULT_DIFFICULTY));
 
   const [currentWord, setCurrentWord] = useState<WordData>(() =>
     requestedEntry??pickWord(language, difficulty, undefined, { type: "all" })
@@ -274,6 +274,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
+  const availableLevels = availableGameplayLevels(customWords?.length ? customWords : publishedWords(language), language, wordFilter);
+  const currentRoundLevel = roundWordLevel(currentWord, language, hasCustomWords);
   
   // Word class info overlay
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
@@ -621,13 +623,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Reset game when difficulty changes
   const handleDifficultyChange = useCallback((newDifficulty: WordLevelSelection) => {
-    if (hasCustomWords || isSharedCategory) return;
-    setDifficulty(newDifficulty);
+    if (hasCustomWords || isSharedCategory || usesCategoryWordLevels(wordFilter)) return;
+    manualLanguageChoice.current = true;
+    const playableDifficulty = playableLevelSelection(newDifficulty, availableGameplayLevels(publishedWords(language), language, wordFilter));
+    setDifficulty(playableDifficulty);
     setIsSuperHard(false);
     setToddlerMode(false);
     const nextFilter=wordFilter; // Keep an explicit category; never silently broaden an empty pool.
     setWordFilter(nextFilter);
-    setCurrentWord(pickWord(language, newDifficulty, undefined, nextFilter));
+    setCurrentWord(pickWord(language, playableDifficulty, undefined, nextFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -641,9 +645,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     // Hints follow the words language ("Ord på") by default
     setHintLanguage(newLanguage);
     // A language selection starts a fresh round. Preserve filters only when playable.
-    let nextFilter=wordFilter, nextDifficulty=difficulty;
-    if(!isSharedCategory && !publishedWords(newLanguage).some(word => wordMatchesFilter(word, nextFilter)))nextFilter={type:'all'};
-    if(!eligibleGameplayWords(publishedWords(newLanguage),nextDifficulty,newLanguage,nextFilter).length)nextDifficulty=WORD_LEVELS.find(level=>eligibleGameplayWords(publishedWords(newLanguage),level,newLanguage,nextFilter).length)??'easy';
+    const nextSelection = playableGameSelection(publishedWords(newLanguage), newLanguage, difficulty, wordFilter);
+    const nextFilter = isSharedCategory ? wordFilter : nextSelection.filter;
+    const nextDifficulty = nextSelection.difficulty;
     setWordFilter(nextFilter);setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(newLanguage,nextDifficulty,undefined,nextFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -669,8 +673,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Handle word filter change
   const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
+    manualLanguageChoice.current = true;
+    const nextSelection = playableGameSelection(publishedWords(language), language, difficulty, newFilter);
+    if (!isSharedCategory) newFilter = nextSelection.filter;
     setWordFilter(newFilter);
-    const nextDifficulty: WordLevelSelection = eligibleGameplayWords(publishedWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(publishedWords(language),level,language,newFilter).length)??difficulty;
+    const nextDifficulty = nextSelection.difficulty;
     setDifficulty(nextDifficulty);
     setCurrentWord(pickWord(language, nextDifficulty, undefined, newFilter));
     setCountryViewMode(null); // Every new round starts with an explicit flag/map choice.
@@ -1094,9 +1101,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
-            hasEasyWords={eligibleGameplayWords(publishedWords(language), "easy", language, wordFilter).length > 0}
-            hasMediumWords={eligibleGameplayWords(publishedWords(language), "medium", language, wordFilter).length > 0}
-            hasHardWords={eligibleGameplayWords(publishedWords(language), "hard", language, wordFilter).length > 0}
+            hasEasyWords={availableLevels.includes('easy')}
+            hasMediumWords={availableLevels.includes('medium')}
+            hasHardWords={availableLevels.includes('hard')}
+            currentRoundLevel={currentRoundLevel}
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty} 
             maxWrongGuesses={maxWrongGuesses} 
             onDifficultyChange={handleDifficultyChange} 
