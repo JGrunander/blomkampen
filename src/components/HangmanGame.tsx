@@ -1182,13 +1182,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
-            {buildingImage && (
-              <img
-                src={buildingImage}
-                alt={inputLanguage === 'sv' ? 'Bild av byggnaden du ska gissa' : 'Image of the building to guess'}
-                className="relative z-20 h-[clamp(80px,16dvh,156px)] w-[clamp(72px,16vw,156px)] shrink-0 object-contain"
-              />
-            )}
+            {buildingImage && <div aria-hidden="true" className="w-[5.5rem] shrink-0 sm:w-28 md:w-36 lg:w-44" />}
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isGeographyQuestion && geographyViewMode && (() => {
               const countryCode = getCountryCode(currentWord.word,currentWord.geoEntityId);
@@ -1281,6 +1275,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.1 }}
               >
+                {buildingImage && (
+                  <img
+                    src={buildingImage}
+                    alt={inputLanguage === 'sv' ? 'Bild av byggnaden du ska gissa' : 'Image of the building to guess'}
+                    className="pointer-events-none absolute bottom-0 right-[calc(100%-1.5rem)] h-full w-[17rem] max-w-none object-contain object-right-bottom"
+                  />
+                )}
                 <FlowerDisplay
                   wrongGuesses={withoutFailure ? 0 : (isSignCategory || canonicalCategory === "Babblarna") ? wrongGuesses : toddlerMode ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
