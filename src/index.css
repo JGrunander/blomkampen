@@ -655,3 +655,34 @@
     min-height: 6rem;
   }
 }
+
+/* Illustration bounds track the complete flower canvas, including its pot. */
+.flower-side-art {
+  position: absolute;
+  inset-block: 0;
+  right: calc(100% - 1.5rem);
+  width: 17rem;
+  height: 100%;
+  max-width: none;
+  pointer-events: none;
+}
+.flower-geography {
+  position: relative;
+}
+.flower-geography-toggle {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: .35rem;
+  white-space: nowrap;
+}
+.flower-geography:not(:has(.group)) {
+  min-width: 7rem;
+}
+.flower-side-silhouette img {
+  object-fit: contain;
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .text-word-layout .word-help-slot.flower-side-silhouette {
+    translate: 0 -10px;
+  }
+}

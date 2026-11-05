@@ -28,7 +28,7 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
-import {portraitIdForEntry} from "./CharacterPortrait";
+import CharacterPortrait, { portraitIdForEntry } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
@@ -435,6 +435,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
   const buildingId = currentWord.exerciseType === 'building-image' ? currentWord.entryId?.replace(/\.[^.]+$/, '') : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
+  const characterId = currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined;
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
   // Babblarna only counts mistakes when explicitly enabled.
   const gameLost = !isEmptyWord && (!withoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
@@ -1164,7 +1165,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   lyricPrompt={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricPrompt:undefined}
                   lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
                   lyricLanguage={inputLanguage}
-                  characterId={currentWord.exerciseType==="character-image"?portraitIdForEntry(currentWord.entryId):undefined}
+
                   hint={isSignAlphabet ? translatedHint.hint : transformed?.hint}
                   category={transformed?.category || translatedHint.category}
                   language={language} 
@@ -1182,7 +1183,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
             <SignLanguageCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
-            {buildingImage && <div aria-hidden="true" className="w-[5.5rem] shrink-0 sm:w-28 md:w-36 lg:w-44" />}
+            {(buildingImage || characterId) && <div aria-hidden="true" className="w-[5.5rem] shrink-0 sm:w-28 md:w-36 lg:w-44" />}
             {/* Flag/Map toggle + display to the left of flower — only for country categories */}
             {isGeographyQuestion && geographyViewMode && (() => {
               const countryCode = getCountryCode(currentWord.word,currentWord.geoEntityId);
@@ -1194,14 +1195,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     ? (gameText(language, "Visa flagga", "Show flag", "Прикажи заставу"))
                     : (gameText(language, "Visa karta", "Show map", "Прикажи мапу")));
               return countryCode ? (
-                <div className="pointer-events-auto flex-shrink-0 flex flex-col items-center gap-0.5 mt-4 -mr-[3mm]">
-                  <button style={{ marginTop: '6mm' }}
-                    onClick={toggleVisible}
-                    className={`flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
-                      countryVisible
-                        ? 'border-amber-400 bg-amber-50 text-amber-700'
-                        : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
+                <div className="flower-geography pointer-events-auto flex-shrink-0 flex flex-col items-center">
+                  <button className={`flower-geography-toggle flex items-center justify-center rounded-lg border-2 px-2.5 py-1 transition-all ${
+                      countryVisible ? 'border-amber-400 bg-amber-50 text-amber-700' : 'border-primary/30 bg-background hover:border-primary/50 text-muted-foreground'
                     }`}
+                    onClick={toggleVisible}
                   >
                     <span className="text-xs sm:text-sm font-extrabold leading-tight">{hideLabel}</span>
                   </button>
@@ -1212,13 +1210,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.5 }}
-                        className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
+                        className="relative cursor-pointer group"
                         onClick={() => setShowFlagEnlarged(true)}
                       >
                         <ReactCountryFlag
                           countryCode={countryCode}
                           svg
-                          style={{ width: '7em', height: '7em', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
+                          style={{ width: '7em', height: 'auto', borderRadius: '12px', boxShadow: '0 4px 12px rgba(0,0,0,0.15)' }}
                         />
                         <div className="absolute bottom-[calc(0.5rem+2mm)] right-0.5 bg-background/70 backdrop-blur-sm rounded-full p-0.5 shadow-md border border-border/50 opacity-60 group-hover:opacity-100 transition-opacity">
                           <ZoomIn className="w-3 h-3 text-foreground/70" />
@@ -1231,7 +1229,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                         initial={{ opacity: 0, scale: 0.5 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.5 }}
-                        className="relative cursor-pointer group -mt-[1mm] ml-[2mm]"
+                        className="relative cursor-pointer group"
                         onClick={() => setShowFlagEnlarged(true)}
                       >
                         <Suspense fallback={<span>Laddar karta…</span>}><CountryMap code={countryCode} word={currentWord.word} geoEntityId={currentWord.geoEntityId} isCapital={currentWord.geoEntityId?.startsWith('capital:')} className="h-28 w-28 rounded-xl shadow-md" /></Suspense>
@@ -1279,9 +1277,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   <img
                     src={buildingImage}
                     alt={inputLanguage === 'sv' ? 'Bild av byggnaden du ska gissa' : 'Image of the building to guess'}
-                    className="pointer-events-none absolute bottom-0 right-[calc(100%-1.5rem)] h-full w-[17rem] max-w-none object-contain object-right-bottom"
+                    className="flower-side-art object-contain object-right"
                   />
                 )}
+                {characterId && <CharacterPortrait characterId={characterId} className="flower-side-art" />}
                 <FlowerDisplay
                   wrongGuesses={withoutFailure ? 0 : (isSignCategory || canonicalCategory === "Babblarna") ? wrongGuesses : toddlerMode ? 0 : wrongGuesses}
                   maxWrong={maxWrongGuesses}
@@ -1296,7 +1295,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </div>
             {/* Hint offer next to flower - hidden in toddler mode */}
             {!toddlerMode && (
-              <div className="word-help-slot pointer-events-auto flex-shrink-0 -ml-[3mm]">
+              <div className={`word-help-slot pointer-events-auto flex-shrink-0 -ml-[3mm] ${showSilhouette ? "flower-side-silhouette" : ""}`}>
                 <HintOffer
                   show={showHintOffer && canOfferCurrentHelp && remainingGuesses === 2 && !gameOver && !showSilhouette}
                   type={hintOfferType}
