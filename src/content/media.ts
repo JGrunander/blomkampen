@@ -48,7 +48,12 @@ export const buildingMedia: Readonly<Record<string, string>> = {
   "building.marina-bay": "/buildings/marina-bay.svg",
   "building.giza": "/buildings/giza.svg",
   "building.chichen": "/buildings/chichen.svg",
-  "building.sacre-coeur": "/buildings/sacre-coeur.svg"
+  "building.sacre-coeur": "/buildings/sacre-coeur.svg",
+  "building.lalibela": "/buildings/lalibela.svg",
+  "building.brasilia-cathedral": "/buildings/brasilia-cathedral.svg",
+  "building.buenos-aires-obelisk": "/buildings/buenos-aires-obelisk.svg",
+  "building.auckland-sky-tower": "/buildings/auckland-sky-tower.svg",
+  "building.great-wall": "/buildings/great-wall.svg"
 };
 export const mapCountryCodes=['SE','NO','DK','FI','IS','FR','ES','IT','DE','GB','GB-ENG','CN','JP','IN','TH','TR','EG','KE','ZA','MA','US','CA','MX','CU','BR','AR','CL','PE','AU','NZ'];
 export const availableMediaIds=[...Object.keys(buildingMedia),...['HEJ','HEJDÅ','TACK','SNÄLL','FÖRLÅT','JA'].map(word=>'sv-word-sign.'+word),...[...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'].map(letter=>'sv-handalphabet.'+letter),...mapCountryCodes.map(c=>'map.country.'+c),...['SE','NO','DK','FI','IS'].map(c=>'map.capital.'+c),...['simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'].map(id=>'pop.character.'+id)];

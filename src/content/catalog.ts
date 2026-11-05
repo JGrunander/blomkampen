@@ -17,9 +17,10 @@ import e12 from './catalog/entries-12.json';
 import e13 from './catalog/entries-13.json';
 import e14 from './catalog/entries-14.json';
 import e15 from './catalog/entries-15.json';
+import e16 from './catalog/entries-16.json';
 // Catalog is sharded to stay under the repository file limit (scripts/catalog-shards.cjs).
 const {entryShards:_s,keyOrder:_k,...metaRest}=meta as Record<string,unknown>;
-const source={...metaRest,entries:[...e0,...e1,...e2,...e3,...e4,...e5,...e6,...e7,...e8,...e9,...e10,...e11,...e12,...e13,...e14,...e15]};
+const source={...metaRest,entries:[...e0,...e1,...e2,...e3,...e4,...e5,...e6,...e7,...e8,...e9,...e10,...e11,...e12,...e13,...e14,...e15,...e16]};
 import { normalizeAnswer, validatePackage, type ContentEntry, type ContentPackage, type ContentLanguage } from './validation';
 import type { WordData } from '@/data/swedishWords';
 import {applyGrammarReview, type GrammarReview} from './grammarReview';
