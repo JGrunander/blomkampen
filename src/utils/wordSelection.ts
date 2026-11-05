@@ -1,4 +1,4 @@
-import { gameplayWordLevel, selectedWordLevels, type WordLevelSelection } from './wordLevels';
+import { WORD_LEVELS, gameplayWordLevel, selectedWordLevels, type WordLevel, type WordLevelSelection } from './wordLevels';
 import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
@@ -65,6 +65,25 @@ export function usesSeparateWordLevels(filter: WordFilter): boolean {
  if (filter.type !== 'category') return false;
  const id = filter.categoryKey.startsWith('id:') ? filter.categoryKey.slice(3) : categories.find(c => c.filterKey === filter.categoryKey)?.id;
  return !!id && separateLevelIds.has(id);
+}
+/** Special exercises retain their own existing level rather than being reclassified. */
+export function roundWordLevel(word: WordData, language: ContentLanguage, teacherOwned = false): WordLevel {
+ return teacherOwned || isSeparateLevelWord(word) ? word.difficulty : gameplayWordLevel(word, language);
+}
+/** Availability is calculated before the player's level selection, using the gameplay category rules. */
+export function availableGameplayLevels(words: WordData[], language: ContentLanguage, filter: WordFilter = { type: 'all' }): WordLevel[] {
+ const levels = new Set(words.filter(word => wordMatchesFilter(word, filter)).map(word => roundWordLevel(word, language)));
+ return WORD_LEVELS.filter(level => levels.has(level));
+}
+export function playableLevelSelection(selection: WordLevelSelection, available: readonly WordLevel[]): WordLevelSelection {
+ const selected = selectedWordLevels(selection);
+ if (selected.length === WORD_LEVELS.length) return WORD_LEVELS;
+ const retained = selected.filter(level => available.includes(level));
+ return retained.length ? (retained.length === 1 ? retained[0] : retained) : available[0] ?? 'easy';
+}
+export function playableGameSelection(words: WordData[], language: ContentLanguage, selection: WordLevelSelection, filter: WordFilter) {
+ const nextFilter: WordFilter = words.some(word => wordMatchesFilter(word, filter)) ? filter : { type: 'all' };
+ return { filter: nextFilter, difficulty: playableLevelSelection(selection, availableGameplayLevels(words, language, nextFilter)) };
 }
 export function eligibleGameplayWords(words: WordData[], selection: WordLevelSelection, language: ContentLanguage, filter: WordFilter = { type: 'all' }): WordData[] {
  const selected = selectedWordLevels(selection);

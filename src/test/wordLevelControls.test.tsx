@@ -17,6 +17,17 @@ function Controls(){
   onToddlerModeChange={noop} toddlerInputMode={null} onToddlerInputModeChange={noop}/>;
 }
 describe('word level buttons',()=>{
+ it('disables missing levels without disabling All or an available level',()=>{
+  render(<DifficultySettings difficulty="easy" currentRoundLevel="medium" hasEasyWords={false} hasMediumWords hasHardWords={false}
+   onDifficultyChange={noop} maxWrongGuesses={6} onMaxWrongGuessesChange={noop} onSuperHardToggle={noop}
+   isSuperHard={false} showHint hintDifficulty="easy" onShowHintChange={noop} onHintDifficultyChange={noop}
+   language="sv" toddlerMode={false} onToddlerModeChange={noop} toddlerInputMode={null} onToddlerInputModeChange={noop}/>);
+  fireEvent.click(screen.getByRole('button'));
+  expect(screen.getByRole('button',{name:'Lätt'}).hasAttribute('disabled')).toBe(true);
+  expect(screen.getByRole('button',{name:'Svår'}).hasAttribute('disabled')).toBe(true);
+  expect(screen.getByRole('button',{name:'Medel'}).hasAttribute('disabled')).toBe(false);
+  expect(screen.getByRole('button',{name:'Alla nivåer'}).hasAttribute('disabled')).toBe(false);
+ });
  it('starts easy, combines levels, supports all, and preserves one selection',()=>{
   render(<Controls/>);
   fireEvent.click(screen.getByRole('button'));

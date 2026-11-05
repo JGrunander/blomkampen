@@ -1,4 +1,4 @@
-import { WORD_LEVELS, selectedWordLevels, toggleWordLevel, wordLevelLabels, type WordLevelSelection } from '@/utils/wordLevels';
+import { WORD_LEVELS, selectedWordLevels, toggleWordLevel, wordLevelLabels, type WordLevel, type WordLevelSelection } from '@/utils/wordLevels';
 import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
@@ -23,6 +23,7 @@ interface DifficultySettingsProps {
   hintsOnly?: boolean;
   wordLevelDisabled?: boolean;
   difficulty: WordLevelSelection;
+  currentRoundLevel?: WordLevel;
   hasEasyWords?: boolean;
   hasHardWords?: boolean;
   hasMediumWords?: boolean;
@@ -63,6 +64,7 @@ const DifficultySettings = ({
   hintsOnly = false,
   wordLevelDisabled = false,
   difficulty,
+  currentRoundLevel,
   hasEasyWords = true,
   hasHardWords = true,
   hasMediumWords = true,
@@ -220,7 +222,9 @@ const DifficultySettings = ({
           <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning flex-shrink-0" />
           <div className="flex flex-col items-start leading-none gap-1">
             <span className="text-sm sm:text-base font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
-            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{wordEmoji} {actualWordLevel}</span>
+            <span data-testid="available-word-levels" className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-normal">
+              {WORD_LEVELS.filter(level => available[level]).map(level => levelLabels[level]).join(' / ')}
+            </span>
           </div>
         </Button>
       </PopoverTrigger>
@@ -230,9 +234,10 @@ const DifficultySettings = ({
             <Sparkles className="w-3.5 h-3.5 text-warning" />
             {t.title}
           </h3>
+          {currentRoundLevel && <p data-testid="current-round-level" role="status" className="text-center text-base font-bold text-foreground">{levelLabels[currentRoundLevel]}</p>}
 
           {/* Anpassa ordsvårighet - överst */}
-          {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
+          {<div className="space-y-2">
               <p className="text-sm font-semibold text-foreground">{t.wordDifficulty}</p>
               <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.wordDifficulty}>
                 {WORD_LEVELS.map(level => <Button key={level} size="sm"

@@ -1,3 +1,9 @@
+## Svårighetsval – förhandsgranskning 2026-11-05
+
+- [ ] Säker start med Alla ord + Lätt och bevarade delade länkar/lärarlås.
+- [ ] Visa faktisk nivåtillgång och aktuell omgångsnivå; säkra språk-/kategoribyten.
+- [ ] Testa samtliga språk/kategorier samt mobil, iPad och dator; ingen publicering.
+
 ## Franska först – leverans 2026-10-25
 
 - [x] Franska i samma spel, FR-flagga, egna tecken/AZERTY och uppläsningsprofil.
