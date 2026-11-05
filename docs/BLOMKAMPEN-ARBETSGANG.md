@@ -758,3 +758,12 @@ Granskningsunderlag och kontroller: docs/content-review/finnish-vocabulary-03-20
 Totalt 611 finska publiceringsmarkerade poster: 248 Lätt, 267 Medel, 96 Svår. Innehållsbygget, 1 290 ledtrådsspråksuppslag och 774 omvända uppslag till finska passerar. Alla 611 finska nivåer matchar exakta svar. Nya svar/begreppskopplingar är unika och använder tillgängliga tangentbordstecken. newWordLevelPolicy visar samma två kända fel för äldre innehåll (building.eiffel.sr och finska stöd till äldre grammatik); 1 av 3 tester passerar. Fullt appbygge/webbläsarprov inte körda. Ingen Lovable-publicering. Hela finska synkningen är inte färdig.
 
 Detaljer: docs/content-review/finnish-vocabulary-04-2026-11-05.json. Fortsätt med resterande vardagsord och sport samt språkstödet. Grammatik byggs språkvis, inte genom mekanisk översättning av svenska former.
+
+
+## Finska – ordblock 05, 2026-11-05
+
+69 nya finska ord inom högtider, familj, natur, mat och sammansatta vardagsord. 35 sportord i det förberedda blocket fanns redan på main och har inte lagts in igen eller ändrats. 7 Lätt, 27 Medel och 35 Svår. Totalt 717 finska poster: 273 Lätt, 308 Medel och 136 Svår. Högtider och Ord och uttryck har finska kategorietiketter.
+
+Innehållsbygge, 690 ledtrådsspråksuppslag och 414 omvända uppslag till finska passerar. Alla tidigare katalogposter bevarade; alla 717 finska nivåer matchar sina svar. Nya svar och begreppskopplingar är unika. newWordLevelPolicy: 1 passerar, samma 2 tidigare fel (building.eiffel.sr och finska stöd för äldre grammatik). Fullt appbygge och webbläsarprov inte körda; ingen Lovable-publicering. Hela finska synkningen är inte färdig. Fortsätt återstående vardagsord och finskt språkstöd.
+
+Rapport: docs/content-review/finnish-vocabulary-05-2026-11-05.json.
