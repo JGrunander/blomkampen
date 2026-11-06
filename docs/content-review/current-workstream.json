@@ -345,8 +345,8 @@
       "finnishMissing": 0,
       "note": "The ordinary-word audit now has zero missing Finnish lookups. This does not establish Finnish concept or lyric coverage."
     },
-    "complete": false,
-    "next": "Review the remaining answer-language slices outside exams, distinguishing native exercises from shared meanings. Resolve existing uncle/aunt clue mismatches and the Chinese answer leak, then verify complete Finnish coverage before Norwegian Bokmal.",
+    "complete": true,
+    "next": "Finnish coverage is complete for the agreed scope. Start Norwegian Bokmal from current main; preserve the documented unrelated menu and Swedish/English editorial-test issues.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
@@ -1932,7 +1932,7 @@
       "is",
       "it"
     ],
-    "current": "fi",
+    "current": "nb",
     "scheduled": "hourly",
     "onlyResumeWhenBuildPasses": true,
     "stopAfter": "it",
@@ -3108,6 +3108,40 @@
     "knownBroadFailure": "Two pre-existing failures in wordLevelEditorialReview concern the older Swedish/English review report, not this Finnish grammar block.",
     "complete": false,
     "report": "docs/content-review/finnish-grammar-final-03-2026-11-06.md",
-    "next": "Individually review the 252 remaining Finnish three-level decisions by category, beginning with geography, buildings and pop culture; do not derive levels mechanically from word length."
+    "next": "Completed by finnishLevelsFinal04And05."
+  },
+  "finnishLevelsFinal04And05": {
+    "date": "2026-11-06",
+    "baseCommit": "3c7816bdad2d0367dbfaa8047bf16a9ec2d9849a",
+    "reviewedExactLevelDecisions": 246,
+    "block04": {
+      "decisions": 175,
+      "geography": 93,
+      "buildings": 55,
+      "popCulture": 27,
+      "distribution": {"easy": 56, "medium": 69, "hard": 50},
+      "clueLookups": 1750
+    },
+    "block05": {
+      "decisions": 71,
+      "vocabulary": 67,
+      "nurseryLyrics": 4,
+      "distribution": {"easy": 18, "medium": 33, "hard": 20}
+    },
+    "publishedFinnishEntries": 1177,
+    "exactThreeLevelEntries": 1171,
+    "separateBabblarnaEntries": 6,
+    "finalDistribution": {"easy": 517, "medium": 447, "hard": 207},
+    "validCategoryReferences": 1177,
+    "playableFinnishKeyboardEntries": 1177,
+    "clueLanguages": 10,
+    "realClueLookups": 11770,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "87 passed",
+    "knownUnrelatedFailures": "Older menu-test expectations/fixtures and the previously documented Swedish/English wordLevelEditorialReview discrepancies remain separate.",
+    "complete": true,
+    "report": "docs/content-review/finnish-levels-final-04-05-2026-11-06.md",
+    "next": "Start Norwegian Bokmal from current main."
   }
 }

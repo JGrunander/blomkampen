@@ -1,3 +1,9 @@
+# Finska – block 45–46: slutliga nivåbeslut och helhetsverifiering, 2026-11-06
+
+De 252 poster som återstod efter grammatikblocket är nu fullt redovisade. 246 vanliga poster har fått individuella, exakta Lätt/Medel/Svår-beslut: 93 geografi, 55 kända byggnader, 27 populärkulturfrågor och 71 övriga ord eller barnviseluckor. De sex Babblarna-namnen står avsiktligt utanför nivåindelningen enligt den separata Babblarna-regeln. Totalt har alla 1 171 vanliga finska poster nivåbeslut (517 Lätt, 447 Medel, 207 Svår); samtliga 1 177 publicerade finska poster har giltiga kategorier, spelbara tecken och två olika ledtrådar på tio språk.
+
+Innehållsbygge, produktionsbygge, 11 770 verkliga ledtrådsuppslag samt 32 geografi-/byggnads-/populärkulturtester och 55 slutliga finska runtime-/tangentbords-/nivåtester passerar. En bredare menytestkörning visar separata äldre avvikelser i menytester och de två tidigare svenska/engelska nivårapportfelen kvarstår; inga av dem orsakas av detta nivåblock. Finskan är därmed färdig och verifierad för språkordningen. Nästa språk är norska bokmål. Kontroll: `node scripts/finnish-final-completion-06.cjs`. Rapport: `docs/content-review/finnish-levels-final-04-05-2026-11-06.md`.
+
 # Finska – block 44: slutgranskning av 30 grammatikfrågor, 2026-11-06
 
 Alla 30 publicerade finska grammatikfrågor har granskats individuellt: 24 kasus-, objekt-, tal- och stadieväxlingsfrågor samt sex personliga pronomen. 300 verkliga ledtrådsuppslag på tio språk passerar. MINÄ, SINÄ, HÄN, ME, TE och HE har nu uttryckliga Lätt/Medel/Svår-beslut och bedöms som Lätt utifrån frekvens, längd och grundläggande användning. De finska pronomenledtrådarna har rätt stor bokstav och punkt; HÄN förklaras utan svenska stödord.
