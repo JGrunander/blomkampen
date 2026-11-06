@@ -11,11 +11,12 @@ import source from '../../content/source/nursery-main-game-2026-10-31.json';
 import type {ContentEntry,ContentLanguage} from '@/content/validation';
 
 const entries=source.entries as unknown as ContentEntry[];
-const languages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
+const languages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr','fi'];
+const sourceLanguages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 afterEach(cleanup);
 
 describe('Barnvisor in the ordinary Blomkampen word game',()=>{
- it('uses exactly one selectable Music category across all nine languages',()=>{
+ it('uses exactly one selectable Music category across all ten languages',()=>{
   const categoryId='legacy-4261726e7669736f72';
   for(const language of languages){
    const category=buildCategoryMenu(language).music.filter(c=>c.id===categoryId);
@@ -23,17 +24,17 @@ describe('Barnvisor in the ordinary Blomkampen word game',()=>{
    const selected=publishedWords(language).filter(w=>wordMatchesFilter(w,category[0].filter));
    expect(selected,`Only new lyric-gap rounds should be in ${language} Barnvisor`).toHaveLength(4);
    expect(publishedWords(language).filter(w=>wordMatchesFilter(w,{type:'all'}))
-     .some(w=>w.exerciseType==='nursery-lyric')).toBe(false);
+     .some(w=>w.exerciseType==='nursery-lyric')).toBe(true);
    for(const songWord of entries.filter(e=>e.language===language)){
     expect(selected.some(w=>w.entryId===songWord.entryId)).toBe(true);
    }
   }
- });
+ },60000);
  it('has 36 distinct playable word prompts from 18 local songs; no missing lines or answer leaks',()=>{
   expect(entries).toHaveLength(36);
   expect(new Set(entries.map(e=>e.entryId)).size).toBe(36);
   expect(new Set(entries.map(e=>e.lyricSongTitle+'|'+e.language)).size).toBe(18);
-  for(const language of languages)expect(entries.filter(e=>e.language===language)).toHaveLength(4);
+  for(const language of sourceLanguages)expect(entries.filter(e=>e.language===language)).toHaveLength(4);
   for(const entry of entries){
    expect(entry.categoryIds).toEqual(['legacy-4261726e7669736f72']);
    expect(entry.exerciseType).toBe('nursery-lyric');

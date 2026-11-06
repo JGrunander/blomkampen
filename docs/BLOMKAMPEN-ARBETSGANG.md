@@ -1,3 +1,9 @@
+# Finska – block 42: bred ledtråds- och nivåkontroll, 2026-11-06
+
+24 kvarvarande frågor utanför provkategorierna har fått två självständiga finska ledtrådar: en engelsk tempusfråga och 23 språkegna barnviseluckor. De 34 saknade ledtrådsuppslagen för Melodifestivalen, Wild Kids/Survivor och The Voice är fyllda på rätt språk. LUKU-ledtråden avslöjar inte längre svaret. Tre äldre Lätt/Svår-konflikter är rättade samtidigt som de individuella Lätt/Medel/Svår-besluten för `СТО`, `백` och `DEUXIÈME` bevaras som Medel.
+
+Kontrollen verifierar 15 268 finska ledtrådsuppslag och 99 879 ordfrågeuppslag. Den breda ordfrågeauditen har nu noll saknade ledtrådar, noll svarsläckor och noll olösta nivåkonflikter. Barnvisetestet omfattar finska och följer beslutet att barnviseluckor får ingå i Alla ord. Finskan är ännu inte slutmarkerad: språkegna finska övningar, de 40 långa svarens spelbarhet och återstående breda tester måste granskas innan norska bokmål börjar. Kontroll: `node scripts/finnish-final-coverage.cjs`. Bas: `9ebc83c`.
+
 # Finska – block 41: spanska ordlänkar, 2026-11-06
 
 63 spanska ordposter utanför provkategorierna fick finska betydelselänkar. 62 återanvänder befintliga finska svar. Det nya verbet ISTUUTUA (Medel) beskriver rörelsen att sätta sig, medan ISTUA beskriver att sitta. Två ledtrådar finns på samtliga tio ledtrådsspråk. HERMANO i klostervisan länkar till MUNKKI. Innehålls- och produktionsbygget, 693 ledtrådsuppslag och 12 riktade tester passerade. Det spanska ordurvalet har noll saknade finska motsvarigheter.

@@ -3050,5 +3050,30 @@
     "complete": false,
     "next": "Rerun the broad audit; resolve vocabulary clue gaps, Finnish word/theme coverage and language-specific exercises before Norwegian.",
     "scope": "Finnish support clues for existing exercises; no new Finnish grammar exercises."
+  },
+  "finnishFinalCoverage01": {
+    "date": "2026-11-06",
+    "baseCommit": "9ebc83ca54bc4df7a5ae7a95955b8a9e40f8a709",
+    "reviewedFinnishCluePairs": 24,
+    "reviewedAdditionalCluePairs": 34,
+    "actualFinnishLookups": 15268,
+    "ordinaryClueLookups": 99879,
+    "missingOrdinaryClueLookups": 0,
+    "answerLeaks": 0,
+    "unresolvedLevelConflicts": 0,
+    "resolvedLegacyDifficultyConflicts": 3,
+    "preservedThreeLevelDecisions": {
+      "math.large.100.sr": "medium",
+      "math.large.100.ko": "medium",
+      "extension.fr.en.0634": "medium"
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "70 passed; 2 pre-existing failures in wordLevelEditorialReview",
+    "knownBroadFailure": "Two pre-existing failures in wordLevelEditorialReview: the older Swedish/English review report and current level table disagree.",
+    "remainingLongAnswerPlayabilityChecks": 40,
+    "complete": false,
+    "report": "docs/content-review/finnish-final-coverage-01-2026-11-06.md",
+    "next": "Audit Finnish-specific exercises, categories, keyboard playability, the 40 long answers and remaining broad tests before Norwegian Bokmal."
   }
 }
