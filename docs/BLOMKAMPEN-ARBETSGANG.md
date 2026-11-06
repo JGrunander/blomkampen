@@ -1074,3 +1074,9 @@ Totalt omfattar bokmål nu 160 ord i 13 kategorier. Kontrollskriptet verifierar 
 
 Bokmålsbanken omfattar 230 ord i 14 kategorier. LEGO behåller källpostens ordklass egennamn. Det går att välja under vardagssaker och ingår i Alla ord när teman inkluderas. Kontroll: `node scripts/norwegian-bokmal-01.cjs`. Fortsätt med fler sportbegrepp och vardagsord inom bland annat yrken, familj och natur. Teman, språkegna grammatikövningar och helhetskontroll återstår före danskan.
 
+# Norska bokmål – block 4, 2026-11-06
+
+40 ord har granskats individuellt inom yrken (15), sport (10), djur (10) och handlingar (5). Nivåerna för blocket är 18 Lätt, 18 Medel och 4 Svår. Varje post har två ledtrådar och ett granskat källbegrepp. GJØRE RENT motsvarar här svenskans städa i betydelsen att göra rent.
+
+Bokmålsbanken omfattar 270 ord i 14 kategorier. Verifieringen omfattar 2 970 ledtrådsuppslag på elva språk, 2 700 motsvarighetsuppslag, innehålls- och produktionsbygge samt 18 riktade tester. Fortsätt med återstående gemensamma ord inom familj, natur, skola och mat. Teman och språkegen grammatik återstår.
+

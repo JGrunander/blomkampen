@@ -21,15 +21,15 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes the 230 reviewed entries in fourteen categories', () => {
+it('publishes the 270 reviewed entries in fourteen categories', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(230);
+  expect(words).toHaveLength(270);
   const counts = words.reduce<Record<string, number>>((all, word) => {
     const key = word.categoryIds?.[0] ?? '';
     all[key] = (all[key] ?? 0) + 1;
     return all;
   }, {});
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([...Array(5).fill(10), ...Array(9).fill(20)]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([...Array(3).fill(10), ...Array(8).fill(20), 25, 25, 30]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'})).map(word => word.word)).toEqual(['LEGO']);
   expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);

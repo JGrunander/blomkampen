@@ -5,10 +5,11 @@ const {loadTS} = require('./content-tools.cjs');
 const firstBlock = require('../content/source/norwegian-bokmal-01.json');
 const secondBlock = require('../content/source/norwegian-bokmal-02.json');
 const thirdBlock = require('../content/source/norwegian-bokmal-03.json');
+const fourthBlock = require('../content/source/norwegian-bokmal-04.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
   categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items],
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items],
 };
 
 function applyNorwegianBokmal(bank) {
@@ -61,7 +62,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 230);
+  assert.equal(entries.length, 270);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -87,9 +88,9 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 184, medium: 40, hard: 6});
-  assert.equal(clueLookups, 2530);
-  assert.equal(equivalentLookups, 2300);
+  assert.deepEqual(distribution, {easy: 202, medium: 58, hard: 10});
+  assert.equal(clueLookups, 2970);
+  assert.equal(equivalentLookups, 2700);
   for (const [categoryId, label] of Object.entries(source.categoryLabels)) {
     assert.equal(bank.categories.find((category) => category.id === categoryId)?.labels.nb, label, categoryId);
   }
