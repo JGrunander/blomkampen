@@ -1080,3 +1080,9 @@ Bokmålsbanken omfattar 230 ord i 14 kategorier. LEGO behåller källpostens ord
 
 Bokmålsbanken omfattar 270 ord i 14 kategorier. Verifieringen omfattar 2 970 ledtrådsuppslag på elva språk, 2 700 motsvarighetsuppslag, innehålls- och produktionsbygge samt 18 riktade tester. Fortsätt med återstående gemensamma ord inom familj, natur, skola och mat. Teman och språkegen grammatik återstår.
 
+# Norska bokmål – block 5, 2026-11-06
+
+58 ord har granskats individuellt inom mat (20), natur (19), skola (10) och familj (9). Nivåerna är 29 Lätt, 24 Medel och 5 Svår. Varje svar har två bokmålsledtrådar och en koppling till en granskad svensk källpost.
+
+Bokmålsbanken omfattar 328 ord i 14 kategorier. Kontrollen omfattar 3 608 ledtrådsuppslag på elva språk och 3 280 motsvarighetsuppslag. Den svenska posten ÄLV behöver en granskad länk till befintliga ELV, som redan motsvarar FLOD, för att undvika en norsk dubblett. Fortsätt med den länken, återstående vardagsord och teman före språkegen grammatik och helhetskontroll.
+
