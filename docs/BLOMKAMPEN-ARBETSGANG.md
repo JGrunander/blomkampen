@@ -1192,3 +1192,9 @@ Bokmålsbanken omfattar 772 spelbara ord i 27 kategorier. Innehållsbygget, prod
 
 Bokmålsbanken omfattar 795 spelbara ord i 33 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 8 745 ledtrådsuppslag och 7 950 ordmotsvarigheter, plus tidigare älv- och tallänkar. Bildfrågor som delar svar med vanliga ledtrådsfrågor och Melodifestivalen, som har motsvarigheter på få ledtrådsspråk, kräver separat granskning. De två återstående huvudstäderna, räkneordet TRE, övriga teman och bokmålsspecifik grammatik återstår före helhetskontrollen och danskan.
 
+# Norska bokmål – block 23, 2026-11-07
+
+35 egenskapsord och 17 vardagsverb granskades individuellt. Nivåerna är 41 Lätt, 9 Medel och 2 Svår. Bokmålsfrågorna har egna direkta och vaga ledtrådar. Exempelvis avser LETT vikt, medan VANSKELIG beskriver svårighet. De svenska och finska spelmotsvarigheterna förblir länkade. Övriga åtta ledtrådsspråk återanvänder källposternas översättningar. Vissa äldre japanska och kinesiska formuleringar och skiljetecken återstår att språkgranska.
+
+Bokmålsbanken omfattar 847 spelbara ord i 34 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 9 317 ledtrådsuppslag och 8 054 ordmotsvarigheter, plus tidigare älv- och tallänkar. Fortsätt med saker, djur och natur från `vocabulary.easy.20261104.10.sv.01`. Återstående teman, de två huvudstäderna, räkneordet TRE, språkegen grammatik och helhetskontroll återstår före danskan.
+

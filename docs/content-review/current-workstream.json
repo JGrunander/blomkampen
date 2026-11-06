@@ -3517,6 +3517,23 @@
     "complete": false,
     "next": "Continue ordinary vocabulary, starting with the 35 unmatched Swedish properties concepts. Review unmatched themes, including Melodifestivalen with limited clue-language peers and picture variants that share answers with ordinary clue rounds. Resolve the Luxembourg and San Marino city/country homonyms and cardinal TRE. Review native Bokmal grammar and complete the full coverage audit before Danish."
   },
+  "norwegianBokmal23": {
+    "date": "2026-11-07",
+    "baseCommit": "da899cc096f4d3097fba32676a81a5ea4be6da8c",
+    "newReviewedEntries": 52,
+    "newExactLevelDistribution": {"easy": 41, "medium": 9, "hard": 2},
+    "publishedNorwegianEntries": 847,
+    "categories": 34,
+    "exactLevelDistribution": {"easy": 436, "medium": 309, "hard": 102},
+    "realClueLookups": 9317,
+    "explicitEquivalentLookups": 8054,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "knownLimitations": "The new Bokmal answers have original reviewed clue pairs. Swedish and Finnish have playable equivalents. The other eight clue languages reuse existing source translations. Some inherited Japanese and Chinese wording and punctuation need separate editorial review.",
+    "next": "Continue unmatched nouns in objects, animals and nature, starting with vocabulary.easy.20261104.10.sv.01. Review unmatched themes, geographic homonyms, cardinal TRE and native Bokmal grammar. Complete full coverage audit before Danish."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
