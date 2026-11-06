@@ -1146,3 +1146,9 @@ Bokmålsbanken omfattar 597 ord i 18 kategorier. Kontroll: 6 567 ledtrådsuppsla
 
 Bokmålsbanken omfattar 615 spelbara ord i 20 kategorier. Kontrollen omfattar 6 765 ordledtrådsuppslag och 6 150 motsvarigheter, plus älv- och tallänkar. TRE återstår som räkneord. Fortsätt med temainnehåll, bokmålsspecifik grammatik och en helhetskontroll innan danskan.
 
+# Norska bokmål – block 16, 2026-11-06
+
+Fem nordiska länder och deras fem huvudstäder granskades individuellt. Nivåerna är 7 Lätt, 2 Medel och 1 Svår. Länderna återanvänder befintliga flaggor och huvudstäderna samma kartpunkter som i övriga språk. Speltestet verifierar att kategorin kan väljas separat och att den ingår i Alla ord först när teman inkluderas. Språkrådets namnlista bekräftar HELSINGFORS, https://sprakradet.no/skriving-og-grammatikk/navn-pa-steder-og-personer/utenlandske-stedsnavn-fra-a-til-a/.
+
+Bokmålsbanken omfattar 625 spelbara ord i 21 kategorier. Innehålls- och produktionsbygget passerade liksom 41 riktade tester. Kontrollen omfattar 6 875 ledtrådsuppslag och 6 250 ordmotsvarigheter, plus tidigare älv- och tallänkar. Produktionsbygget varnar för föråldrad webbläsardata och stora paket. Fortsätt med geografin utanför Norden och återstående teman. Räkneordet TRE, språkegen grammatik och helhetskontrollen återstår före danskan.
+

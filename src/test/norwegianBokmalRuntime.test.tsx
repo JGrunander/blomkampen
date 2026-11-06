@@ -21,9 +21,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 615 reviewed entries and preserves primary and secondary categories', () => {
+it('publishes 625 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(615);
+  expect(words).toHaveLength(625);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -39,9 +39,11 @@ it('publishes 615 reviewed entries and preserves primary and secondary categorie
   expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 7, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 7, 10, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
-  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'})).map(word => word.word)).toEqual(['LEGO']);
+  const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
+  expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);
+  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'}))).toEqual(words.filter(word => word.word === 'LEGO' || nordic.includes(word)));
   expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);
   for (const categoryId of Object.keys(counts)) {
     const expected = words.filter(word => word.categoryIds?.includes(categoryId));
