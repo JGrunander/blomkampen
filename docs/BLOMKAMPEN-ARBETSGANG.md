@@ -1,3 +1,11 @@
+# Finska – block 23: språkegna kasusövningar på alla ledtrådsspråk, 2026-11-06
+
+De nio finska kasusövningarna för inre/yttre lokalkasus har fått två oberoende ledtrådsval på vart och ett av de andra nio tillgängliga ledtrådsspråken: svenska, engelska, serbiska, tyska, spanska, förenklad kinesiska, japanska, koreanska och franska. Det ger 81 granskade språkpar och 162 enskilda ledtrådar. Den finska luckmeningen och det finska grundordet bevaras i varje språkversion; den direkta ledtråden anger den grammatiska uppgiften och den indirekta beskriver plats, ursprung eller mål utan att ge svarsformen.
+
+Innehållsbygget och 81 verkliga uppslag passerar. Den breda språksynken går nu vidare till `practice.fi.ongoing-reading` på svenska, vilket bekräftar att just dessa nio övningar är täckta. 15 finska språkegna grammatikövningar återstår innan detta delområde är helt. Den breda ordfrågeauditen är oförändrad på 1 898 saknade uppslag, varav 1 864 finska, eftersom den räknar ord-/bildövningar och inte de här grammatikövningarna. Finskan är inte klar och norska har inte påbörjats. AI-redaktionell granskning, ingen extern modersmålsgranskning. Ingen Lovable-publicering eller Lovable AI.
+
+Källa: `content/source/finnish-native-case-clues-01.json`. Kontroll: `scripts/finnish-native-case-clues-01.cjs`. Rapport: `docs/content-review/finnish-native-case-clues-01-2026-11-06.json`.
+
 # Finska – blocker 19–22: nybörjarpool, pronomen, skolsynk och grammatikledtrådar, 2026-11-06
 
 Den tidigare breda testkön är genomgången. Sex först rapporterade ordluckor samt samtliga ytterligare luckor i de sex etablerade nybörjarpoolerna har fyllts: 68 finska direkta/vaga par, varav det stora blocket omfattar 62 exakt verifierade poster och 25 individuellt granskade begrepp. Den fullständiga inventeringen visar nu noll saknade finska uppslag i dessa nybörjarpooler. Inaktuella fasta testantal har ersatts av de redan beskrivna minst-400-kraven, och kontrollen kräver fortfarande två skilda ledtrådar på alla tillgängliga språk.
