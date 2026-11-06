@@ -1,3 +1,9 @@
+# Finska – block 44: slutgranskning av 30 grammatikfrågor, 2026-11-06
+
+Alla 30 publicerade finska grammatikfrågor har granskats individuellt: 24 kasus-, objekt-, tal- och stadieväxlingsfrågor samt sex personliga pronomen. 300 verkliga ledtrådsuppslag på tio språk passerar. MINÄ, SINÄ, HÄN, ME, TE och HE har nu uttryckliga Lätt/Medel/Svår-beslut och bedöms som Lätt utifrån frekvens, längd och grundläggande användning. De finska pronomenledtrådarna har rätt stor bokstav och punkt; HÄN förklaras utan svenska stödord.
+
+29 riktade tester och produktionsbygget passerade. En full nivåinventering visar dock att 252 andra finska poster ännu saknar uttryckliga individuella Lätt/Medel/Svår-beslut. Finskan är därför inte klar. Nästa stora block ska granska dessa per kategori och ord, först geografi, byggnader och populärkultur, utan mekanisk längdklassning. De två äldre svenska/engelska nivåtestfelen är fortsatt separat dokumenterade. Kontroll: `node scripts/finnish-grammar-final-03.cjs`. Bas: `c19a3ec`.
+
 # Finska – block 43: tangentbord och långa svar, 2026-11-06
 
 Alla 1 177 publicerade finska poster har giltiga kategorier, finskt inmatningsalfabet och svarsbokstäver som går att nå från tangentbordet. De fem finska svaren över 24 tecken är verifierade, inklusive YHDYSVALTAIN KONGRESSITALO som inte ingick i den tidigare ordfrågeflaggan. Vanliga långa svar använder nu samma responsiva enradslayout som Högskoleprovet. Mellanslag visas utan gissning.

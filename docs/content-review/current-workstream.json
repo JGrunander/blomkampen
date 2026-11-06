@@ -3092,5 +3092,22 @@
     "complete": false,
     "report": "docs/content-review/finnish-playability-02-2026-11-06.md",
     "next": "Perform the final semantic review of the 30 Finnish grammar-completion entries and resolve or formally separate the two stale Swedish/English word-level test failures before Norwegian Bokmal."
+  },
+  "finnishGrammarFinal03": {
+    "date": "2026-11-06",
+    "baseCommit": "c19a3ec47e5d294391eca710625a3cf79345f550",
+    "reviewedFinnishGrammarEntries": 30,
+    "reviewedCaseAndNumberEntries": 24,
+    "reviewedPronounEntries": 6,
+    "clueLookups": 300,
+    "newExactThreeLevelDecisions": 6,
+    "targetedTests": "29 passed",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "remainingFinnishEntriesWithoutExactThreeLevelDecision": 252,
+    "knownBroadFailure": "Two pre-existing failures in wordLevelEditorialReview concern the older Swedish/English review report, not this Finnish grammar block.",
+    "complete": false,
+    "report": "docs/content-review/finnish-grammar-final-03-2026-11-06.md",
+    "next": "Individually review the 252 remaining Finnish three-level decisions by category, beginning with geography, buildings and pop culture; do not derive levels mechanically from word length."
   }
 }
