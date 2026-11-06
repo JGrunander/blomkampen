@@ -1092,3 +1092,9 @@ Bokmålsbanken omfattar 328 ord i 14 kategorier. Kontrollen omfattar 3 608 ledtr
 
 Bokmålsbanken omfattar 348 ord i 14 kategorier. Kontrollen verifierar 3 828 uppslag från norska poster och tio extra ledtrådsuppslag för älv, samt 3 480 ordmotsvarigheter och sju explicita älvlänkar. Fortsätt vardagssynken och inventera återstående teman och språkegna grammatikövningar.
 
+# Norska bokmål – block 7, 2026-11-06
+
+49 ord har granskats individuellt inom djur (20), kroppen (20) och vardagssaker (9). Nivåerna är 30 Lätt, 18 Medel och 1 Svår. Varje svar har två bokmålsledtrådar och en koppling till en granskad svensk källpost. FLY som substantiv återstår separat eftersom samma norska stavning redan används för verbet.
+
+Bokmålsbanken omfattar 397 ord i 14 kategorier. Kontrollen verifierar 4 367 ledtrådsuppslag och 3 970 motsvarigheter, plus tidigare älvlänkar. Fortsätt med sport, kläder och hem samt inventering av teman och språkegna övningar.
+
