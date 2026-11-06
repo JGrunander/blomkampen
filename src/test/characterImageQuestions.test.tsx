@@ -11,13 +11,15 @@ import type {ContentEntry} from '@/content/validation';
 
 const languageCodes=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 const entries=imageSource.entries as unknown as ContentEntry[];
+const imageIds=[...new Set(entries.map(entry=>portraitIdForEntry(entry.entryId)!))];
 describe('Generic picture clues for Disney, Pixar and PAW Patrol questions',()=>{
  it('contains 18 stable picture IDs and precisely one image-question peer per language',()=>{
-  expect(portraitIds).toHaveLength(18);
-  expect(new Set(portraitIds).size).toBe(18);
+  expect(imageIds).toHaveLength(18);
+  expect(new Set(imageIds).size).toBe(18);
+  for(const id of imageIds)expect(portraitIds).toContain(id);
   expect(entries).toHaveLength(162);
   const categoryIds=new Set(categoryMeta.categories.map(c=>c.id));
-  for(const id of portraitIds){
+  for(const id of imageIds){
    expect(availableMediaIds).toContain('pop.character.'+id);
    for(const language of languageCodes){
     const entry=entries.find(e=>e.entryId===`pop.image.${id}.${language}`);
@@ -40,7 +42,7 @@ describe('Generic picture clues for Disney, Pixar and PAW Patrol questions',()=>
  });
  it('resolves the same image clue concept across all nine languages',()=>{
   const bank={entries,languageVariants:{},categories:[]} as unknown as ContentPackage;
-  for(const id of portraitIds){
+  for(const id of imageIds){
    const source=entries.find(e=>e.entryId===`pop.image.${id}.sv`)!;
    for(const lang of languageCodes){
     const result=equivalentEntry(bank,source,lang as ContentEntry['language']);
@@ -50,7 +52,7 @@ describe('Generic picture clues for Disney, Pixar and PAW Patrol questions',()=>
   }
  });
  it('renders generic SVG clues without displaying or announcing the answer',()=>{
-  for(const id of portraitIds){
+  for(const id of imageIds){
    const html=renderToStaticMarkup(<CharacterPortrait characterId={id}/>);
    expect(html).toContain('<svg');
    expect(html).toContain('aria-hidden="true"');
@@ -70,4 +72,5 @@ describe('Generic picture clues for Disney, Pixar and PAW Patrol questions',()=>
   ])expect(canUseDragDrop(category)).toBe(false);
  });
 });
+
 

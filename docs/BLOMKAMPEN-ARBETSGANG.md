@@ -1,3 +1,15 @@
+# Finska – block 28: alla 27 karaktärsfrågor, 2026-11-06
+
+Hela den aktuella karaktärskön är nu finsksynkad: nio vanliga namnfrågor och 18 bildfrågor har fått finska poster, två självständiga finska ledtrådar och individuella nivåbeslut. Nivåfördelningen är 14 Lätt, 10 Medel och 3 Svår. Samtliga 243 befintliga språkposter hittar den finska motsvarigheten och 270 verkliga ledtrådsuppslag på tio språk passerar. Bildfrågorna behåller sina 18 befintliga generiska motiv och ligger kvar i de separata temana Disney – Leijonakuningas, Pixar – Toy Story och Ryhmä Hau, som nu har finska kategorietiketter.
+
+Finska lokalnamn används i stället för mekaniskt kopierade engelska namn: Chase→VAINU, Skye→KAJA, Marshall→SAMPPA, Rubble→ROLLE, Zuma→TOMA och Rocky→REKKU. Leijonakuninkaan finska namn följer Disney+: SIMBA, MUFASA, TIMON, PUMBA, NALA och SCAR. Toy Story behåller bland annat WOODY, BUZZ, JESSIE, REX, HAMM och BO PEEP. Källor: https://www.pawpatrol.fi/tapaa-pennut , https://www.disneyplus.com/fi-fi/browse/entity-a3ae7371-39a5-4c0b-a1f2-29a70b372848 och https://www.disneyplus.com/fi-fi/browse/entity-f6174ebf-cb92-453c-a52b-62bb3576e402 .
+
+Innehållsbygget publicerar 16 214 poster och bevarar 323 utkast. Den breda ordfrågeauditen minskar från 1 342 till 1 099 saknade uppslag och den finska delen från 1 308 till 1 065. 18 riktade tester passerar för karaktärsledtrådar, bildfrågor, kategorier, nivåpolicy och finsk runtime. Det fulla kategorimenytestet tar cirka 30 sekunder och har därför en uttrycklig 45-sekundersgräns; detta redovisas som en känd långsam kontroll, inte som en snabb prestandaverifiering.
+
+Den finska strikta kön är nu förbi alla karaktärer och har 55 byggnadsbilder kvar. Två äldre svenska ledtrådsluckor återstår separat. `check-french.cjs` går förbi karaktärerna men stannar därefter vid en äldre icke-finsk semantisk länk: `beginner.fr.20261104.basic.adjective.big` saknar svensk motsvarighet. Det hindret räknas inte som finskt färdigarbete och döljs inte. Finskan är inte klar och norska har inte påbörjats. Ingen Lovable-publicering eller Lovable AI.
+
+Källa: `content/source/finnish-characters-01.json`. Kontroll: `scripts/finnish-characters-01.cjs`. Rapport: `docs/content-review/finnish-characters-01-2026-11-06.json`. Bas: `7ea0e04f`.
+
 # Finska – block 26–27: svenskt teckenstöd och 60 geografibegrepp, 2026-11-06
 
 De 35 svenska teckenstöden har nu finska direkta och indirekta ledtrådar utan att själva teckenspråket, handformerna eller bilderna översatts bort från svenskan. Det omfattar sex ordtecken (HEJ, HEJDÅ, TACK, SNÄLL, FÖRLÅT och JA) samt samtliga 29 bokstäver A–Z, Å, Ä och Ö i det svenska handalfabetet. Samma granskade finska stöd används av språkvarianterna där betydelsen är identisk: 315 poster och 315 verkliga finska uppslag passerar.

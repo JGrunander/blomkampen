@@ -3,7 +3,7 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16187,
+    "publishedEntriesAfter": 16214,
     "addedFinnishVocabularyCluePairs": 68,
     "reviewedVocabularyConceptsInLargeBlock": 25,
     "remainingBeginnerFinnishLookups": 0,
@@ -46,6 +46,18 @@
       "hard": 22
     },
     "finnishContinentCategoryLabels": 5,
+    "reviewedFinnishCharacterConcepts": 27,
+    "newFinnishCharacterEntries": 27,
+    "ordinaryFinnishCharacterEntries": 9,
+    "finnishCharacterImageEntries": 18,
+    "linkedExistingCharacterPeers": 243,
+    "characterAllLanguageLookups": 270,
+    "characterLevels": {
+      "easy": 14,
+      "medium": 10,
+      "hard": 3
+    },
+    "finnishPopCultureCategoryLabels": 3,
     "finnishWordClassDescriptions": "complete for every currently supported word-class explanation",
     "contentBuild": "passed",
     "productionBuild": "passed",
@@ -82,6 +94,18 @@
         "sharedVocabulary keyboard case exceeded its 5 s default; the same case passed separately with a 15 s limit"
       ]
     },
+    "characterScopedTests": {
+      "passed": 18,
+      "failed": 0,
+      "files": [
+        "characterClues.test.tsx",
+        "characterImageQuestions.test.tsx",
+        "popCultureCategories.test.ts",
+        "newWordLevelPolicy.test.ts",
+        "finnishRuntime.test.tsx"
+      ],
+      "knownSlowCheck": "The full ten-language pop-culture category-menu case takes about 30 seconds and uses an explicit 45-second test limit."
+    },
     "fullVitest": "attempted but process was killed with exit 137 by the local resource limit; scoped suites pass",
     "languageSync": {
       "passedBeforeCurrentGap": [
@@ -90,16 +114,16 @@
         "39 food meanings across 10 languages",
         "63 animal concepts / 6300 directed lookups"
       ],
-      "currentGap": "All 35 Swedish-sign/fingerspelling concepts and all 60 previously missing geography concepts now have Finnish support. The next strict French regression gap is pop.char.simba.fr in Finnish. The remaining regression inventory has 82 Finnish gaps: 9 ordinary character entries, 18 character-image entries and 55 building-image entries. Two older Swedish gaps are separate. Do not weaken this requirement."
+      "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts and 27 character concepts now have Finnish support. The remaining strict Finnish regression inventory is 55 building-image entries. Two older Swedish clue gaps are separate. check-french.cjs now passes the Finnish character scope but stops earlier in its all-language peer check at beginner.fr.20261104.basic.adjective.big, which lacks a Swedish semantic peer. Do not weaken either requirement."
     },
     "broadAudit": {
-      "entries": 16187,
-      "vocabularyEntries": 10856,
-      "missingClueLookups": 1342,
-      "finnishMissing": 1308
+      "entries": 16214,
+      "vocabularyEntries": 10883,
+      "missingClueLookups": 1099,
+      "finnishMissing": 1065
     },
     "complete": false,
-    "next": "Continue the 9 ordinary character entries, 18 character-image entries and 55 building-image entries, then the broader 1308-item Finnish lookup queue. Resolve or explicitly review the known broader test failures and verify full Finnish concept/theme coverage before Norwegian Bokmal.",
+    "next": "Complete the 55 Finnish building-image entries, then continue the broader 1065-item Finnish lookup queue. Resolve or explicitly review the known non-Finnish peer/test failures and verify full Finnish concept/theme coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
@@ -122,7 +146,8 @@
       "docs/content-review/finnish-native-grammar-clues-02-2026-11-06.json",
       "docs/content-review/finnish-french-semantic-links-01-2026-11-06.json",
       "docs/content-review/finnish-swedish-sign-clues-01-2026-11-06.json",
-      "docs/content-review/finnish-geography-01-2026-11-06.json"
+      "docs/content-review/finnish-geography-01-2026-11-06.json",
+      "docs/content-review/finnish-characters-01-2026-11-06.json"
     ]
   },
   "finnishVocabularyClues18": {

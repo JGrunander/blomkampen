@@ -16,9 +16,10 @@ const categories=[
  {id:'pop-paw-patrol',key:'PawPatrol',section:'tv'}
 ] as const;
 describe('Pop culture character category block 01',()=>{
- it('adds three independent playable story categories, with film/TV subgroups on all nine languages',()=>{
+ it('adds three independent playable story categories, with film/TV subgroups on every supported language',()=>{
   for(const option of languageOptions){
    const menus=buildCategoryMenu(option.code).stories;
+   const words=publishedWords(option.code);
    for(const c of categories){
     expect(categoryGroup(c.key)).toBe('stories');
     const item=menus.find(i=>i.id===c.id);
@@ -26,11 +27,11 @@ describe('Pop culture character category block 01',()=>{
     expect(item!.section).toBe(c.section);
     expect(item!.filter).toEqual({type:'category',categoryKey:'id:'+c.id});
     expect(item!.label.trim().length).toBeGreaterThan(4);
-    const matches=publishedWords(option.code).filter(w=>wordMatchesFilter(w,item!.filter));
+    const matches=words.filter(w=>wordMatchesFilter(w,item!.filter));
     expect(matches.length,`${option.code}: ${c.key} should be playable`).toBe(9);
    }
   }
- });
+ },45000);
  it('retains all nine translations for six concepts, without confusing character names or versions',()=>{
   expect(reviewedEntries).toHaveLength(81);
   const ids=new Set(reviewedEntries.map(e=>e.entryId));
@@ -71,3 +72,4 @@ describe('Pop culture character category block 01',()=>{
   }
  });
 });
+
