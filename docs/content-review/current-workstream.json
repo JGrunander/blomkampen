@@ -4,6 +4,11 @@
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
     "publishedEntriesAfter": 16351,
+    "compoundEverydayBlock": {
+      "finnishCluePairs": 112,
+      "tests": {"passed": 14, "failed": 2},
+      "verification": "node scripts/finnish-compound-everyday-clues.cjs"
+    },
     "legacyTenseBlock": {
       "finnishCluePairs": 59,
       "answerLanguages": {"sv": 20, "en": 19, "sr": 20},
@@ -218,12 +223,12 @@
     "broadAudit": {
       "entries": 16351,
       "vocabularyEntries": 10965,
-      "missingClueLookups": 146,
-      "finnishMissing": 112,
-      "note": "Frozen, legacy nursery and tense closed 287 Finnish clue gaps. Native Finnish lyric rounds remain separate."
+      "missingClueLookups": 34,
+      "finnishMissing": 0,
+      "note": "The ordinary-word audit now has zero missing Finnish lookups. This does not establish Finnish concept or lyric coverage."
     },
     "complete": false,
-    "next": "Review compounds, holiday and remaining everyday vocabulary gaps. Verify rights and content for native Finnish lyric-gap rounds and run full coverage checks before Norwegian Bokmal.",
+    "next": "Verify rights and add native Finnish lyric-gap rounds, resolve remaining Finnish concept/test failures, and run full coverage checks before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,

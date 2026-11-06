@@ -1,3 +1,9 @@
+# Finska – block 37: sammansättningar, högtider och vardagsord, 2026-11-06
+
+Alla 112 kvarvarande finska ledtrådspar i ordfrågeauditen är verifierade. Svenska sammansättningar och engelska uttryck får skrivstöd enligt originalspråkets regler. Återstående luckor i auditen gäller andra ledtrådsspråk (34). Innehålls- och produktionsbygget passerade. 14 av 16 riktade tester passerade. Den tidigare skillnaden mellan två finska släktordsledtrådar och det kinesiska svarsläckaget kvarstår.
+
+Nästa steg är spelbara finska barnvisor, kvarvarande begreppssynk och full täckningskontroll. Kontroll: `node scripts/finnish-compound-everyday-clues.cjs`. Bas: `b3380ae`.
+
 # Finska – block 36: tempusledtrådar, 2026-11-06
 
 59 äldre tempusposter fick två finska ledtrådar var. De svenska, engelska och serbiska svaren och luckmeningarna bevaras. Den direkta ledtråden anger betydelse och språkets form. Den indirekta ledtråden hjälper spelaren att tolka originalmeningen. Exempel är engelsk ing-form efter be och serbiskt particip som böjs efter genus.
