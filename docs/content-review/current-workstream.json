@@ -13,7 +13,23 @@
       "pop.tv.melodifestivalen.sv"
     ],
     "scope": "Audit excludes hp.* and exam.* as local exams. Keep 59 older source-language tense exercises separate from ordinary concept synchronization. Verify the complete scope before Norwegian Bokmål.",
-    "verification": "Production build and 12 Finnish runtime and level tests passed. The alternative-answer Vitest run was terminated with exit 137, including when run in isolation. Full regression verification remains pending."
+    "verification": "Production build and 12 Finnish runtime and level tests passed. The alternative-answer Vitest run was terminated with exit 137, including when run in isolation. Full regression verification remains pending.",
+    "followUp": {
+      "commit": "6543bb44c93ad7fb308228e9e03810cf48bf14f3",
+      "newLinks": 7,
+      "newAnswers": [
+        "KAUTTA",
+        "KUUTIO",
+        "TARTTUA",
+        "MELODIFESTIVALEN"
+      ],
+      "remainingVocabularyIds": [],
+      "ordinaryVocabularySyncComplete": true,
+      "clueLookupsVerified": 77,
+      "testsPassed": 12,
+      "productionBuild": "passed",
+      "next": "Verify remaining pre-existing broad-suite failures and language-specific exercises before expanding Norwegian Bokmål."
+    }
   },
   "finnishContinuation20261106": {
     "date": "2026-11-06",
@@ -52,51 +68,97 @@
       "rounds": 4,
       "traditionalSongs": 2,
       "clueLookups": 40,
-      "tests": {"passed": 20, "failed": 0},
-      "ordinaryLevels": {"easy": 1, "medium": 2, "hard": 1},
+      "tests": {
+        "passed": 20,
+        "failed": 0
+      },
+      "ordinaryLevels": {
+        "easy": 1,
+        "medium": 2,
+        "hard": 1
+      },
       "verification": "node scripts/finnish-nursery-lyrics.cjs"
     },
     "compoundEverydayBlock": {
       "finnishCluePairs": 112,
-      "tests": {"passed": 14, "failed": 2},
+      "tests": {
+        "passed": 14,
+        "failed": 2
+      },
       "verification": "node scripts/finnish-compound-everyday-clues.cjs"
     },
     "legacyTenseBlock": {
       "finnishCluePairs": 59,
-      "answerLanguages": {"sv": 20, "en": 19, "sr": 20},
-      "tests": {"passed": 16, "failed": 0},
+      "answerLanguages": {
+        "sv": 20,
+        "en": 19,
+        "sr": 20
+      },
+      "tests": {
+        "passed": 16,
+        "failed": 0
+      },
       "verification": "node scripts/finnish-legacy-tense-clues.cjs"
     },
     "frozenNurseryBlock": {
       "newFinnishFrozenEntries": 10,
-      "ordinaryLevels": {"easy": 5, "medium": 3, "hard": 2},
+      "ordinaryLevels": {
+        "easy": 5,
+        "medium": 3,
+        "hard": 2
+      },
       "frozenLookups": 190,
       "legacyNurseryLookups": 138,
       "playableFinnishNurseryLyricRounds": 0,
-      "tests": {"passed": 19, "failed": 0},
+      "tests": {
+        "passed": 19,
+        "failed": 0
+      },
       "verification": "node scripts/finnish-frozen-nursery.cjs"
     },
     "harryPotterBlock": {
       "newFinnishEntries": 10,
-      "ordinaryLevels": {"easy": 2, "medium": 6, "hard": 2},
+      "ordinaryLevels": {
+        "easy": 2,
+        "medium": 6,
+        "hard": 2
+      },
       "clueLookups": 190,
-      "tests": {"passed": 18, "failed": 0},
+      "tests": {
+        "passed": 18,
+        "failed": 0
+      },
       "verification": "node scripts/finnish-harry-potter.cjs"
     },
     "legacyGeographyBlock": {
       "geographyEntries": 34,
       "reusedBookshelfEntry": "subject.home.bookshelf.fi",
       "clueLookups": 655,
-      "tests": {"passed": 20, "failed": 2, "timeoutSeconds": 25},
-      "knownFailures": ["Finnish uncle clue differs from the equivalent entry's clue", "Existing Chinese adverb clue reveals 更"],
+      "tests": {
+        "passed": 20,
+        "failed": 2,
+        "timeoutSeconds": 25
+      },
+      "knownFailures": [
+        "Finnish uncle clue differs from the equivalent entry's clue",
+        "Existing Chinese adverb clue reveals 更"
+      ],
       "verification": "node scripts/finnish-legacy-geography.cjs"
     },
     "babblarnaHolidaysBlock": {
       "newFinnishEntries": 9,
       "separateBabblarnaEntries": 6,
-      "ordinaryLevels": {"easy": 1, "medium": 1, "hard": 1},
+      "ordinaryLevels": {
+        "easy": 1,
+        "medium": 1,
+        "hard": 1
+      },
       "clueLookups": 171,
-      "tests": {"passed": 21, "failed": 2, "timeoutSeconds": 20},
+      "tests": {
+        "passed": 21,
+        "failed": 2,
+        "timeoutSeconds": 20
+      },
       "nextSemanticGap": "shared.extra.bookshelf",
       "remainingCjkLeak": "wordclass.20261101.zh-Hans.adverb.003.0",
       "verification": "node scripts/finnish-babblarna-holidays.cjs"
@@ -107,7 +169,11 @@
       "reusedFinnishEntries": 2,
       "peerFinnishClueLookups": 45,
       "finnishEntryAllLanguageLookups": 50,
-      "tests": {"passed": 13, "failed": 2, "timeoutSeconds": 15},
+      "tests": {
+        "passed": 13,
+        "failed": 2,
+        "timeoutSeconds": 15
+      },
       "nextSemanticGap": "legacy.sv.0196",
       "remainingCjkLeak": "wordclass.20261101.zh-Hans.adverb.003.0",
       "verification": "node scripts/finnish-family-river.cjs"
@@ -2986,4 +3052,3 @@
     "scope": "Finnish support clues for existing exercises; no new Finnish grammar exercises."
   }
 }
-
