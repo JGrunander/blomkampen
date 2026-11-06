@@ -1,3 +1,13 @@
+# Finska – block 33: äldre geografifrågor och bokhylla, 2026-11-06
+
+34 äldre geografibegrepp har finska svar, två finska ledtrådar per svar och egna nivåbeslut. England behåller identiteten `country:GB-ENG` och de nordiska huvudstäderna sina respektive stadspunkter. Den befintliga KIRJAHYLLY återanvänds för de nio äldre bokhylleposterna. För övningstyper som inte stöder explicita ordlänkar återanvänds de finska ledtrådarna.
+
+Innehålls- och produktionsbygget passerade med 16 331 publicerade poster och 323 utkast. Kontrollen verifierade 655 verkliga ledtrådsuppslag. Den breda ordfrågeauditen gick från 801 till 489 finska luckor och från 835 till 523 totalt. Kontroll: `node scripts/finnish-legacy-geography.cjs`. Bas: `efab485`.
+
+20 av 22 riktade tester passerade. Geografins flagg- och geometrikontroll passerade med befintliga SVG-filer från GitHub. Den breda synkkontrollen kom förbi bokhyllan och stannade vid två olika finska formuleringar av samma ledtråd för förälders bror. Det tidigare kinesiska ledtrådsläckaget kvarstår.
+
+Nästa del är de två äldre populärkulturtemana Harry Potter och Frost med 90 finska ledtrådsluckor vardera. Barnvisor har 138 luckor i den breda inventeringen och behöver skiljas från de språkegna sångövningarna. Finskan är inte färdig.
+
 # Finska – block 32: Babblarna, LEGO och två högtider, 2026-11-06
 
 Nio finska poster har två skilda ledtrådar. Hela Babblarna-gruppen använder förlagets sex etablerade namn och behåller sin separata kategori. Övriga nivåer är LEGO (Lätt), LUCIAN PÄIVÄ (Medel) och RUOTSIN JUHANNUS (Svår). Den sistnämnda frågan gäller det svenska firandet med midsommarstång. Namnkälla: https://babblarna.se/om-babblarna/.

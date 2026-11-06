@@ -3,7 +3,15 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16297,
+    "publishedEntriesAfter": 16331,
+    "legacyGeographyBlock": {
+      "geographyEntries": 34,
+      "reusedBookshelfEntry": "subject.home.bookshelf.fi",
+      "clueLookups": 655,
+      "tests": {"passed": 20, "failed": 2, "timeoutSeconds": 25},
+      "knownFailures": ["Finnish uncle clue differs from the equivalent entry's clue", "Existing Chinese adverb clue reveals 更"],
+      "verification": "node scripts/finnish-legacy-geography.cjs"
+    },
     "babblarnaHolidaysBlock": {
       "newFinnishEntries": 9,
       "separateBabblarnaEntries": 6,
@@ -186,14 +194,14 @@
       "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts, 55 building-image concepts and all 40 meanings in the Sanat ja ilmaukset theme now have Finnish support. The broad Finnish queue has 897 clue lookups left. Concrete currently exposed gaps include legacy.sv.0163 and shared.extra.uncle.sv; the separate French peer check still lacks a Swedish semantic peer for beginner.fr.20261104.basic.adjective.big. Do not weaken these requirements."
     },
     "broadAudit": {
-      "entries": 16297,
-      "vocabularyEntries": 10911,
-      "missingClueLookups": 835,
-      "finnishMissing": 801,
-      "note": "The Babblarna, LEGO and holiday block closed 81 audited Finnish clue gaps."
+      "entries": 16331,
+      "vocabularyEntries": 10945,
+      "missingClueLookups": 523,
+      "finnishMissing": 489,
+      "note": "Legacy geography and bookshelf closed 312 audited Finnish clue gaps."
     },
     "complete": false,
-    "next": "Link the existing KIRJAHYLLY to shared.extra.bookshelf without duplication. Review Nordic and other legacy geography concepts, preserve map identities and reuse existing Finnish equivalents. Continue the remaining 801 Finnish clue gaps and verify full concept/theme coverage before Norwegian Bokmal.",
+    "next": "Review the older Harry Potter and Frozen themes (90 Finnish clue gaps each), then distinguish the 138 audited legacy nursery gaps from native lyric exercises. Continue the remaining 489 Finnish clue gaps and verify full concept/theme coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
