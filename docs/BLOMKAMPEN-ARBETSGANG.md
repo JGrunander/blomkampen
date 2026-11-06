@@ -1110,3 +1110,9 @@ Bokmålsbanken omfattar 423 ord i 15 kategorier. T-SKJORTE finns under både kl�
 
 Bokmålsbanken omfattar 460 ord i 15 kategorier. Kontrollen omfattar 5 060 ledtrådsuppslag och 4 600 motsvarighetsuppslag, utöver älvkontrollerna. Flygplanets norska stavningskrock med verbet FLY återstår. Fortsätt med högtider, andra teman och språkegna övningar före helhetskontrollen.
 
+# Norska bokmål – block 10, 2026-11-06
+
+25 individuellt granskade högtidsord med två egna ledtrådar. Nivåer: 12 Lätt, 9 Medel och 4 Svår. SVENSK JULEBORD, JULESKINKE och SVENSK MIDTSOMMER bevarar den svenska kulturkontexten. STEARINLYS avser ett föremål med veke, medan färgposten LYS är ett adjektiv.
+
+Bokmålsbanken omfattar 485 ord i 16 kategorier. Kontrollen omfattar 5 335 ledtrådsuppslag och 4 850 motsvarighetsuppslag, utöver älvkontrollerna. Fortsätt med kvarvarande vardagsbegrepp, teman och bokmålsspecifika övningar. Flygplanets stavningskrock med verbet FLY återstår. Danska påbörjas efter helhetskontrollen.
+
