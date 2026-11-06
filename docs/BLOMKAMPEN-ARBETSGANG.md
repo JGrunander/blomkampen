@@ -1,3 +1,11 @@
+# Finska – block 35: Frost och äldre barnviseord, 2026-11-06
+
+De tio Frost-begreppen har finska spelposter med två olika ledtrådar och egna nivåbedömningar (5 Lätt, 3 Medel, 2 Svår). KIVIPEIKKO gäller filmens stenliknande figur och skiljs från det allmänna PEIKKO. För isväktaren behålls originalnamnet MARSHMALLOW eftersom det finska dubbningsnamnet inte kunde verifieras. Frost ingår i Alla ord när teman inkluderas.
+
+138 äldre barnviseord fick finska ledtrådspar i den befintliga banken. De äldre posterna förblir utanför den spelbara Barnvisor-kategorin. Ledtrådarna skiljer mellan bagare och konditor samt mellan släktordet bror och klosterbetydelsen i de östasiatiska varianterna. Spelbara finska sångluckor återstår och behöver språkegna visor och verifierad rättighetsgrund.
+
+Innehålls- och produktionsbygget samt 19 riktade tester passerade. Kontrollen verifierade 190 uppslag för Frost och 138 för äldre barnviseord. Den breda ordfrågeauditen visar 171 finska luckor av 205 totalt. Nästa block är 59 tempusledtrådar. Varje ledtråd ska bevara svarets originalspråk och grammatiska form. Därefter återstår bland annat sammansättningar och högtider. Finskan är inte färdig. Kontroll: `node scripts/finnish-frozen-nursery.cjs`. Bas: `ee8a678`.
+
 # Finska – block 34: Harry Potter, 2026-11-06
 
 Alla tio äldre Harry Potter-begrepp har egna finska svar och två olika ledtrådar, inklusive KALKAROS, HUISPAUS och TYLYPAHKA. De tio svaren nivåbedömdes individuellt: två Lätt, sex Medel och två Svår. Kontrollen verifierade 190 uppslag, varav 90 till finska från de befintliga språken och 100 från de finska posterna på tio ledtrådsspråk.

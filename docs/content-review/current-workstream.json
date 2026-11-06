@@ -3,7 +3,16 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16341,
+    "publishedEntriesAfter": 16351,
+    "frozenNurseryBlock": {
+      "newFinnishFrozenEntries": 10,
+      "ordinaryLevels": {"easy": 5, "medium": 3, "hard": 2},
+      "frozenLookups": 190,
+      "legacyNurseryLookups": 138,
+      "playableFinnishNurseryLyricRounds": 0,
+      "tests": {"passed": 19, "failed": 0},
+      "verification": "node scripts/finnish-frozen-nursery.cjs"
+    },
     "harryPotterBlock": {
       "newFinnishEntries": 10,
       "ordinaryLevels": {"easy": 2, "medium": 6, "hard": 2},
@@ -201,14 +210,14 @@
       "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts, 55 building-image concepts and all 40 meanings in the Sanat ja ilmaukset theme now have Finnish support. The broad Finnish queue has 897 clue lookups left. Concrete currently exposed gaps include legacy.sv.0163 and shared.extra.uncle.sv; the separate French peer check still lacks a Swedish semantic peer for beginner.fr.20261104.basic.adjective.big. Do not weaken these requirements."
     },
     "broadAudit": {
-      "entries": 16341,
-      "vocabularyEntries": 10955,
-      "missingClueLookups": 433,
-      "finnishMissing": 399,
-      "note": "Legacy geography, bookshelf and Harry Potter closed 402 audited Finnish clue gaps across two checkpoints."
+      "entries": 16351,
+      "vocabularyEntries": 10965,
+      "missingClueLookups": 205,
+      "finnishMissing": 171,
+      "note": "Frozen and the legacy nursery clue bank closed 228 Finnish clue gaps. Native Finnish lyric rounds remain separate."
     },
     "complete": false,
-    "next": "Review the older Frozen theme (90 Finnish clue gaps), then distinguish the 138 audited legacy nursery gaps from native lyric exercises. Continue the remaining 399 Finnish clue gaps and verify full concept/theme coverage before Norwegian Bokmal.",
+    "next": "Review the 59 tense clues in Finnish while preserving each original answer language and form, then compound and holiday gaps. Verify rights and content for native Finnish lyric-gap rounds and run full coverage checks before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,

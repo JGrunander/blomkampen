@@ -59,3 +59,15 @@ it('keeps all ten Finnish Harry Potter rounds in the optional theme pool', () =>
  }
 });
 
+it('keeps Finnish Frozen questions in the optional theme pool', () => {
+ const words = publishedWords('fi').filter(word => wordMatchesFilter(word, {
+  type:'category', categoryKey:'id:legacy-46726f7374',
+ }));
+ expect(words).toHaveLength(10);
+ expect(words.map(word => word.word)).toEqual(expect.arrayContaining(['ELSA','LUMIUKKO','KIVIPEIKKO']));
+ for (const word of words) {
+  expect(wordMatchesFilter(word, {type:'all'})).toBe(false);
+  expect(wordMatchesFilter(word, {type:'all', includeThemes:true})).toBe(true);
+ }
+});
+
