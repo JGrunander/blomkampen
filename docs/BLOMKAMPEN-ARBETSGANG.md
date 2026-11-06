@@ -1,3 +1,9 @@
+# Finska – block 34: Harry Potter, 2026-11-06
+
+Alla tio äldre Harry Potter-begrepp har egna finska svar och två olika ledtrådar, inklusive KALKAROS, HUISPAUS och TYLYPAHKA. De tio svaren nivåbedömdes individuellt: två Lätt, sex Medel och två Svår. Kontrollen verifierade 190 uppslag, varav 90 till finska från de befintliga språken och 100 från de finska posterna på tio ledtrådsspråk.
+
+Innehålls- och produktionsbygget samt 18 riktade tester passerade. Tematestet verifierar att de tio finska posterna går att välja separat och ingår i Alla ord först när teman inkluderas. Ordfrågeauditen visar nu 399 finska luckor av 433 totalt. Nästa temablock är Frost, följt av granskning av Barnvisor där de äldre ordposterna måste skiljas från språkegna sångövningar. De bredare synkfelen från block 33 kvarstår som öppna. Kontroll: `node scripts/finnish-harry-potter.cjs`. Bas: `2f10407`.
+
 # Finska – block 33: äldre geografifrågor och bokhylla, 2026-11-06
 
 34 äldre geografibegrepp har finska svar, två finska ledtrådar per svar och egna nivåbeslut. England behåller identiteten `country:GB-ENG` och de nordiska huvudstäderna sina respektive stadspunkter. Den befintliga KIRJAHYLLY återanvänds för de nio äldre bokhylleposterna. För övningstyper som inte stöder explicita ordlänkar återanvänds de finska ledtrådarna.

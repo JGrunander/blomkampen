@@ -47,3 +47,15 @@ it('keeps the six Finnish Babblarna rounds in their separate easy category', () 
  }
 });
 
+it('keeps all ten Finnish Harry Potter rounds in the optional theme pool', () => {
+ const words = publishedWords('fi').filter(word => wordMatchesFilter(word, {
+  type:'category', categoryKey:'id:legacy-4861727279506f74746572',
+ }));
+ expect(words).toHaveLength(10);
+ expect(words.map(word => word.word)).toEqual(expect.arrayContaining(['KALKAROS','HUISPAUS','TYLYPAHKA']));
+ for (const word of words) {
+  expect(wordMatchesFilter(word, {type:'all'})).toBe(false);
+  expect(wordMatchesFilter(word, {type:'all', includeThemes:true})).toBe(true);
+ }
+});
+
