@@ -1068,3 +1068,9 @@ Innehållsbygget ger 16 487 publicerade poster. Kontrollskriptet passerar 1 320 
 
 Totalt omfattar bokmål nu 160 ord i 13 kategorier. Kontrollskriptet verifierar 1 760 ledtrådsuppslag och 1 600 motsvarighetsuppslag för hela bokmålsbanken. Nästa block fortsätter med återstående vardagsord och teman. Språkegna grammatikövningar och slutlig täckningskontroll återstår före danskan.
 
+# Norska bokmål – block 3, 2026-11-06
+
+70 ord har granskats individuellt inom skola, hem, känslor, handlingar, vardagssaker, kläder och sport. Varje ord har två egna ledtrådar på bokmål, ett exakt nivåbeslut och en koppling till den svenska källposten. Blocket innehåller 41 Lätt, 24 Medel och 5 Svår.
+
+Bokmålsbanken omfattar 230 ord i 14 kategorier. LEGO behåller källpostens ordklass egennamn. Det går att välja under vardagssaker och ingår i Alla ord när teman inkluderas. Kontroll: `node scripts/norwegian-bokmal-01.cjs`. Fortsätt med fler sportbegrepp och vardagsord inom bland annat yrken, familj och natur. Teman, språkegna grammatikövningar och helhetskontroll återstår före danskan.
+
