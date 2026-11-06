@@ -1,3 +1,9 @@
+# Finska – block 41: spanska ordlänkar, 2026-11-06
+
+63 spanska ordposter utanför provkategorierna fick finska betydelselänkar. 62 återanvänder befintliga finska svar. Det nya verbet ISTUUTUA (Medel) beskriver rörelsen att sätta sig, medan ISTUA beskriver att sitta. Två ledtrådar finns på samtliga tio ledtrådsspråk. HERMANO i klostervisan länkar till MUNKKI. Innehålls- och produktionsbygget, 693 ledtrådsuppslag och 12 riktade tester passerade. Det spanska ordurvalet har noll saknade finska motsvarigheter.
+
+Nästa steg är att granska de övriga svarsspråkens ordposter, med språkegna övningar och prov åtskilda från delade begrepp. De tidigare breda testfelen kring släktordsledtrådar och det kinesiska svarsläckaget kvarstår för uppföljning. Finskan är inte färdig. Kontroll: `node scripts/finnish-spanish-vocabulary-sync.cjs`. Bas: `60539ca`.
+
 # Finska – block 40: återstående tyska ordlänkar, 2026-11-06
 
 De 17 kvarvarande tyska ordposterna utanför provkategorierna har finska motsvarigheter. Tio befintliga finska svar återanvändes och sju nya tillkom med egna nivåbeslut. BRUDER syftar här på klosterliv och har länkats till MUNKKI med eget begrepps-ID. De fem nya motsvarigheterna till äldre barnviseord ligger kvar utanför spelbara sångluckor och Alla ord. Två nya högtidssvar gäller serbiska traditioner.
