@@ -1062,3 +1062,9 @@ Norska bokmål är nu startat med 120 individuellt granskade ord i tolv vardagsk
 
 Innehållsbygget ger 16 487 publicerade poster. Kontrollskriptet passerar 1 320 verkliga ledtrådsuppslag och 1 200 motsvarighetsuppslag. 18 riktade tester och produktionsbygget passerar. Bokmål är inte färdigt; nästa block utökar ord och teman och därefter språkegna grammatikövningar. Kontroll: `node scripts/norwegian-bokmal-01.cjs`. Rapport: `docs/content-review/norwegian-bokmal-01-2026-11-06.md`.
 
+# Norska bokmål – block 2, 2026-11-06
+
+40 bokmålsord har granskats individuellt: tio vardera inom djur, mat, natur och vardagssaker. Alla har två egna bokmålsledtrådar och en betydelselänk till den svenska källposten. 36 ord bedömdes som Lätt och fyra som Medel: MEITEMARK, SJIRAFF, SEBRA och SYLTETØY.
+
+Totalt omfattar bokmål nu 160 ord i 13 kategorier. Kontrollskriptet verifierar 1 760 ledtrådsuppslag och 1 600 motsvarighetsuppslag för hela bokmålsbanken. Nästa block fortsätter med återstående vardagsord och teman. Språkegna grammatikövningar och slutlig täckningskontroll återstår före danskan.
+

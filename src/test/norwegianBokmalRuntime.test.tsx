@@ -21,19 +21,19 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes exactly the 120 reviewed entries in twelve balanced categories', () => {
+it('publishes the 160 reviewed entries in thirteen categories', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(120);
+  expect(words).toHaveLength(160);
   const counts = words.reduce<Record<string, number>>((all, word) => {
     const key = word.categoryIds?.[0] ?? '';
     all[key] = (all[key] ?? 0) + 1;
     return all;
   }, {});
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual(Array(12).fill(10));
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([...Array(10).fill(10), 20, 20, 20]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   expect(words.every(word => wordMatchesFilter(word, {type: 'all'}))).toBe(true);
   for (const categoryId of Object.keys(counts)) {
-    expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: `id:${categoryId}`}))).toHaveLength(10);
+    expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: `id:${categoryId}`}))).toHaveLength(counts[categoryId]);
   }
 });
 

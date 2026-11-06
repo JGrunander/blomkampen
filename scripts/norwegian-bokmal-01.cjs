@@ -2,11 +2,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const {loadTS} = require('./content-tools.cjs');
 
-const sourcePath = 'content/source/norwegian-bokmal-01.json';
+const firstBlock = require('../content/source/norwegian-bokmal-01.json');
+const secondBlock = require('../content/source/norwegian-bokmal-02.json');
+const source = {
+  languageVariant: firstBlock.languageVariant,
+  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels},
+  items: [...firstBlock.items, ...secondBlock.items],
+};
 
 function applyNorwegianBokmal(bank) {
-  const source = JSON.parse(fs.readFileSync(sourcePath));
-  assert.equal(source.items.length, 120);
   assert.ok(!bank.languageVariants.nb, 'Norwegian Bokmal already exists in the input bank');
   const ids = new Set(bank.entries.map((entry) => entry.entryId));
   const entries = [...bank.entries];
@@ -51,14 +55,14 @@ function applyNorwegianBokmal(bank) {
 
 if (require.main === module) {
   const bank = JSON.parse(fs.readFileSync('src/content/published.json'));
-  const source = JSON.parse(fs.readFileSync(sourcePath));
   const levels = JSON.parse(fs.readFileSync('src/content/word-levels-norwegian-continuation.json')).nb;
   const {exerciseHint, equivalentEntry} = loadTS('src/content/exercises.ts');
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 120);
-  assert.deepEqual(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, 120);
+  assert.equal(entries.length, 160);
+  assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
+  assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
   let clueLookups = 0;
   let equivalentLookups = 0;
@@ -82,9 +86,9 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 107, medium: 12, hard: 1});
-  assert.equal(clueLookups, 1320);
-  assert.equal(equivalentLookups, 1200);
+  assert.deepEqual(distribution, {easy: 143, medium: 16, hard: 1});
+  assert.equal(clueLookups, 1760);
+  assert.equal(equivalentLookups, 1600);
   for (const [categoryId, label] of Object.entries(source.categoryLabels)) {
     assert.equal(bank.categories.find((category) => category.id === categoryId)?.labels.nb, label, categoryId);
   }
