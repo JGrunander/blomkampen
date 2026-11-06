@@ -1,3 +1,11 @@
+# Finska – block 31: släktord och älv, 2026-11-06
+
+Fem begrepp kontrollerades. SUURI JOKI (Medel), SETÄ med ENO som alternativt helordssvar (Lätt) och TÄTI (Lätt) tillkom. Befintliga SISARUKSEN POIKA och SISARUKSEN TYTÄR återanvändes där finska ledtrådar saknades. Kontrollen körde 45 finska ledtrådsuppslag från andra språk och 50 uppslag från de finska posterna på tio språk.
+
+Den breda ordfrågeauditen visar 882 kvarvarande finska luckor, ned från 897. Nästa steg är att granska återstående äldre ord och teman samt köra den fulla begreppssynken igen. Finskan är inte klar. Kontroll: `node scripts/finnish-family-river.cjs`. Bas: `eee4ff8`.
+
+Innehålls- och produktionsbygget passerade. 13 av 15 riktade tester passerade med 15 sekunders tidsgräns, inklusive alternativa svar och tangentbordet. Begreppssynken går nu förbi `legacy.sv.0163` och stannar vid `legacy.sv.0196`. Det tidigare kinesiska ledtrådsläckaget i `wordclass.20261101.zh-Hans.adverb.003.0` kvarstår.
+
 # Finska – block 30: hela temat Sanat ja ilmaukset, 2026-11-06
 
 Hela den sammanhängande kategorin `Sanat ja ilmaukset` är nu finskt täckt. Blocket omfattar 40 individuellt granskade betydelser: 16 nya finska ordposter och 24 finska direkta/vaga ledtrådspar till franska poster som saknade finskt stöd. De nya svaren omfattar bland annat KIINTEISTÖT, PÄÄMINISTERI, RÖNTGENKUVA, KEINOTEKOINEN, ANOPPI, ITSETUNTO, TOISEKSI SIJOITTUNUT, PITKÄAIKAINEN, PÄÄKONTTORI och SYDÄNSURU. Ordklass har bedömts på finska; exempelvis är KAIKKIALLA ett adverb och ärver inte mekaniskt den svenska postens prepositionsklass.
