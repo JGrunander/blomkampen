@@ -3407,6 +3407,30 @@
     "productionBuild": "passed",
     "targetedTests": "41 passed with --testTimeout=15000",
     "complete": false,
-    "next": "Continue geographic coverage beyond the Nordic countries and audit outstanding themes. Resolve cardinal TRE without mixing it with the noun. Review native Bokmal grammar and verify full coverage before Danish."
+    "next": "Continued in norwegianBokmal17. Cardinal TRE and native Bokmal grammar remain open."
+  },
+  "norwegianBokmal17": {
+    "date": "2026-11-06",
+    "baseCommit": "9ddc141c17baac95a3d2588f9cf87efaf0719e6f",
+    "newReviewedEntries": 24,
+    "newExactLevelDistribution": {"easy": 12, "medium": 11, "hard": 1},
+    "publishedNorwegianEntries": 649,
+    "categories": 27,
+    "exactLevelDistribution": {"easy": 368, "medium": 225, "hard": 56},
+    "realClueLookups": 7139,
+    "explicitEquivalentLookups": 6490,
+    "riverAliasClueLookups": 10,
+    "riverAliasEquivalentLookups": 7,
+    "largeNumberAliasLookups": 20,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "Continue with the expanded European geography entries starting at geo.country.PT.sv. Then review remaining geographic concepts and other themes, cardinal TRE, and native Bokmal grammar before full verification and Danish."
+  },
+  "activeLanguageSequence": {
+    "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
+    "englishVariants": "Separate language choices with US, Canadian and Australian flags and regional spelling, vocabulary, hints and speech. Preserve all existing English choices.",
+    "completionCondition": "End scheduled work only after all listed languages, including en-AU, have passed complete coverage and verification."
   }
 }

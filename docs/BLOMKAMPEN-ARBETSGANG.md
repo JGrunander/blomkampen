@@ -1152,3 +1152,11 @@ Fem nordiska länder och deras fem huvudstäder granskades individuellt. Nivåer
 
 Bokmålsbanken omfattar 625 spelbara ord i 21 kategorier. Innehålls- och produktionsbygget passerade liksom 41 riktade tester. Kontrollen omfattar 6 875 ledtrådsuppslag och 6 250 ordmotsvarigheter, plus tidigare älv- och tallänkar. Produktionsbygget varnar för föråldrad webbläsardata och stora paket. Fortsätt med geografin utanför Norden och återstående teman. Räkneordet TRE, språkegen grammatik och helhetskontrollen återstår före danskan.
 
+# Norska bokmål – block 17, 2026-11-06
+
+24 landsnamn granskades individuellt i sex geografiteman. Nivåerna är 12 Lätt, 11 Medel och 1 Svår. Alla har två självständiga bokmålsledtrådar och återanvänder de etablerade landsidentiteterna, med England separat från Storbritannien. För de norska namnformerna, se [Språkrådets statsnamn](https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/navn-pa-stater/).
+
+Bokmålsbanken omfattar 649 ord i 27 kategorier. Innehålls- och produktionsbygget passerade, liksom 41 riktade tester. Kontrollen omfattar 7 139 ledtrådsuppslag och 6 490 ordmotsvarigheter, plus tidigare älv- och tallänkar. Produktionsbygget varnar fortfarande för föråldrad webbläsardata och stora paket. Nästa geografiblock börjar med de utökade Europaposterna från `geo.country.PT.sv`. Återstående geografi, övriga teman, räkneordet TRE, bokmålsspecifik grammatik och helhetskontroll återstår före danskan.
+
+Aktuell arbetsordning är finska, bokmål, danska, isländska, italienska, amerikansk engelska, kanadensisk engelska och australisk engelska. Varje engelsk variant får eget språkval, flagga, regional stavning, ordval, ledtrådar och uppläsning. Befintliga engelska val bevaras. Automatiken avslutas först när hela listan är färdig och verifierad.
+
