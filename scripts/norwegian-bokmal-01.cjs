@@ -16,12 +16,17 @@ const eleventhBlock = require('../content/source/norwegian-bokmal-11.json');
 const twelfthBlock = require('../content/source/norwegian-bokmal-12.json');
 const thirteenthBlock = require('../content/source/norwegian-bokmal-13.json');
 const fourteenthBlock = require('../content/source/norwegian-bokmal-14.json');
+const fifteenthBlock = require('../content/source/norwegian-bokmal-15.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
-  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels, ...fourteenthBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items, ...thirteenthBlock.items, ...fourteenthBlock.items],
+  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels, ...fourteenthBlock.categoryLabels, ...fifteenthBlock.categoryLabels},
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items, ...thirteenthBlock.items, ...fourteenthBlock.items, ...fifteenthBlock.items],
 };
 const {sourceConceptId, targetEntryId, hint, vagueHint} = sixthBlock.riverAlias;
+const largeNumberAliases = {
+  'math.large.100': 'math.cardinal.100.sv.nb',
+  'math.large.1000': 'math.cardinal.1000.sv.nb',
+};
 
 function applyNorwegianBokmal(bank) {
   assert.ok(!bank.languageVariants.nb, 'Norwegian Bokmal already exists in the input bank');
@@ -39,7 +44,7 @@ function applyNorwegianBokmal(bank) {
       entryId,
       conceptId: original.conceptId,
       language: 'nb',
-      categoryIds: [...original.categoryIds],
+      categoryIds: [...original.categoryIds, ...(item.additionalCategoryIds ?? [])],
       displayWord: item.word,
       acceptedAnswers: [item.word],
       hint: item.hint,
@@ -63,6 +68,10 @@ function applyNorwegianBokmal(bank) {
     languageVariants: {...bank.languageVariants, nb: source.languageVariant},
     categories,
     entries: entries.map(entry => {
+      const largeNumberTarget = largeNumberAliases[entry.conceptId];
+      if (largeNumberTarget && entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey) {
+        return {...entry, translationEntryIds: {...entry.translationEntryIds, nb: largeNumberTarget}};
+      }
       if (entry.conceptId !== sourceConceptId || entry.reviewStatus !== 'published' || entry.exerciseKey) return entry;
       return {
         ...entry,
@@ -82,7 +91,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 597);
+  assert.equal(entries.length, 615);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -108,9 +117,24 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 345, medium: 203, hard: 49});
-  assert.equal(clueLookups, 6567);
-  assert.equal(equivalentLookups, 5970);
+  assert.deepEqual(distribution, {easy: 349, medium: 212, hard: 54});
+  assert.equal(clueLookups, 6765);
+  assert.equal(equivalentLookups, 6150);
+  let largeNumberAliasLookups = 0;
+  for (const [conceptId, targetId] of Object.entries(largeNumberAliases)) {
+    const target = entries.find(entry => entry.entryId === targetId);
+    assert.deepEqual(target.categoryIds, ['math-cardinals', 'math-large']);
+    const peers = bank.entries.filter(entry => entry.conceptId === conceptId && entry.exerciseType === 'vocabulary' && entry.reviewStatus === 'published');
+    assert.ok(peers.some(entry => entry.language === 'sv'));
+    for (const peer of peers) {
+      assert.equal(equivalentEntry(bank, peer, 'nb')?.entryId, targetId, peer.entryId);
+      const pair = exerciseHint(bank, peer, 'nb');
+      assert.equal(pair?.hint, target.hint, peer.entryId);
+      assert.equal(pair?.vagueHint, target.vagueHint, peer.entryId);
+      largeNumberAliasLookups++;
+    }
+  }
+  console.log({largeNumberAliasLookups});
   const riverPeers = bank.entries.filter(entry => entry.conceptId === sourceConceptId && entry.reviewStatus === 'published');
   assert.equal(riverPeers.length, 10);
   for (const entry of riverPeers) {

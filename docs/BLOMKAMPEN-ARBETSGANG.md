@@ -1140,3 +1140,9 @@ Bokmålsbanken omfattar 571 ord i 16 kategorier. Kontroll: 6 281 ledtrådsuppsla
 
 Bokmålsbanken omfattar 597 ord i 18 kategorier. Kontroll: 6 567 ledtrådsuppslag och 5 970 motsvarighetsuppslag, utöver älvkontrollerna. Nästa steg är större tal och ordningstal. Samordna de dubbla källposterna för 100 och 1 000 mellan kategorierna. Teman, språkegen grammatik och helhetskontroll återstår före danskan.
 
+# Norska bokmål – block 15, 2026-11-06
+
+15 ordningstal och tre större grundtal granskades individuellt. Nivåerna är 4 Lätt, 9 Medel och 5 Svår. HUNDRE och TUSEN har en spelpost vardera i både Tallord och Store tall. De två parallella begreppsgrupperna för större tal har 20 verifierade länkar till de befintliga bokmålsposterna och deras ledtrådar.
+
+Bokmålsbanken omfattar 615 spelbara ord i 20 kategorier. Kontrollen omfattar 6 765 ordledtrådsuppslag och 6 150 motsvarigheter, plus älv- och tallänkar. TRE återstår som räkneord. Fortsätt med temainnehåll, bokmålsspecifik grammatik och en helhetskontroll innan danskan.
+

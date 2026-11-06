@@ -21,9 +21,10 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 597 reviewed entries and preserves primary and secondary categories', () => {
+it('publishes 615 reviewed entries and preserves primary and secondary categories', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(597);
+  expect(words).toHaveLength(615);
+  expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
   const expressions = words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:french-expressions'})).map(word => word.word);
@@ -35,9 +36,10 @@ it('publishes 597 reviewed entries and preserves primary and secondary categorie
     return all;
   }, {});
   expect(counts['legacy-48c3b6677469646572']).toBe(28);
-  expect(counts['math-cardinals']).toBe(19);
+  expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([7, 13, 19, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63]);
+  expect(counts['math-ordinals']).toBe(15);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 7, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'})).map(word => word.word)).toEqual(['LEGO']);
   expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);
