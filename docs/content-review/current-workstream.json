@@ -3,7 +3,17 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16288,
+    "publishedEntriesAfter": 16297,
+    "babblarnaHolidaysBlock": {
+      "newFinnishEntries": 9,
+      "separateBabblarnaEntries": 6,
+      "ordinaryLevels": {"easy": 1, "medium": 1, "hard": 1},
+      "clueLookups": 171,
+      "tests": {"passed": 21, "failed": 2, "timeoutSeconds": 20},
+      "nextSemanticGap": "shared.extra.bookshelf",
+      "remainingCjkLeak": "wordclass.20261101.zh-Hans.adverb.003.0",
+      "verification": "node scripts/finnish-babblarna-holidays.cjs"
+    },
     "familyRiverBlock": {
       "conceptsReviewed": 5,
       "newFinnishEntries": 3,
@@ -176,14 +186,14 @@
       "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts, 55 building-image concepts and all 40 meanings in the Sanat ja ilmaukset theme now have Finnish support. The broad Finnish queue has 897 clue lookups left. Concrete currently exposed gaps include legacy.sv.0163 and shared.extra.uncle.sv; the separate French peer check still lacks a Swedish semantic peer for beginner.fr.20261104.basic.adjective.big. Do not weaken these requirements."
     },
     "broadAudit": {
-      "entries": 16288,
-      "vocabularyEntries": 10902,
-      "missingClueLookups": 916,
-      "finnishMissing": 882,
-      "note": "The family and river block closed 15 audited Finnish clue gaps."
+      "entries": 16297,
+      "vocabularyEntries": 10911,
+      "missingClueLookups": 835,
+      "finnishMissing": 801,
+      "note": "The Babblarna, LEGO and holiday block closed 81 audited Finnish clue gaps."
     },
     "complete": false,
-    "next": "Continue the 882-item Finnish word-clue queue and verify full Finnish concept/theme coverage before Norwegian Bokmal.",
+    "next": "Link the existing KIRJAHYLLY to shared.extra.bookshelf without duplication. Review Nordic and other legacy geography concepts, preserve map identities and reuse existing Finnish equivalents. Continue the remaining 801 Finnish clue gaps and verify full concept/theme coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,

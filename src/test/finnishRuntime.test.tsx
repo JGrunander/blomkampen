@@ -5,6 +5,8 @@ import HintCard from '@/components/HintCard';
 import HangmanGame from '@/components/HangmanGame';
 import { teacherText } from '@/content/teacherLocale';
 import { teacherInfo } from '@/content/aboutTeacher';
+import { publishedWords } from '@/content/runtime';
+import { wordMatchesFilter } from '@/utils/wordSelection';
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>}) => <output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
@@ -35,3 +37,13 @@ it('starts a built-in Finnish round', () => {
  render(<MemoryRouter><HangmanGame forcedLanguage="fi" /></MemoryRouter>);
  expect(screen.getByTestId("round-state").textContent).toMatch(/.+:/);
 });
+
+it('keeps the six Finnish Babblarna rounds in their separate easy category', () => {
+ const words = publishedWords('fi').filter(word => wordMatchesFilter(word, {type:'category', categoryKey:'Babblarna'}));
+ expect(words.map(word => word.word).sort()).toEqual(['BABBA','BIBBI','BOBBO','DADDA','DIDDI','DODDO']);
+ for (const word of words) {
+  expect(word.difficulty).toBe('easy');
+  expect(wordMatchesFilter(word, {type:'all', includeThemes:true})).toBe(false);
+ }
+});
+

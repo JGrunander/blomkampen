@@ -1,3 +1,13 @@
+# Finska – block 32: Babblarna, LEGO och två högtider, 2026-11-06
+
+Nio finska poster har två skilda ledtrådar. Hela Babblarna-gruppen använder förlagets sex etablerade namn och behåller sin separata kategori. Övriga nivåer är LEGO (Lätt), LUCIAN PÄIVÄ (Medel) och RUOTSIN JUHANNUS (Svår). Den sistnämnda frågan gäller det svenska firandet med midsommarstång. Namnkälla: https://babblarna.se/om-babblarna/.
+
+Innehålls- och produktionsbygget passerade med 16 297 publicerade poster och 323 utkast. 171 ledtrådsuppslag verifierades i den byggda banken, varav 81 från befintliga språkposter till finska och 90 från finska frågor på tio ledtrådsspråk. Den breda auditen har 801 finska luckor kvar av totalt 835, jämfört med 882 av totalt 916 före blocket.
+
+21 av 23 riktade tester passerade med 20 sekunders tidsgräns. Det finska kategoritestet bekräftar att de sex figurerna går att välja separat på Lätt och hålls utanför Alla ord även när teman ingår. Begreppssynken går nu förbi LEGO och stannar vid `shared.extra.bookshelf`, där KIRJAHYLLY redan finns under ett annat begrepps-ID. Det äldre kinesiska ledtrådsläckaget kvarstår.
+
+Nästa del är att länka den befintliga KIRJAHYLLY utan dubblett och granska äldre geografiposter för Norden och andra regioner med bevarade kartidentiteter. Finskan är inte färdig. Kontroll: `node scripts/finnish-babblarna-holidays.cjs`. Bas: `992be97`.
+
 # Finska – block 31: släktord och älv, 2026-11-06
 
 Fem begrepp kontrollerades. SUURI JOKI (Medel), SETÄ med ENO som alternativt helordssvar (Lätt) och TÄTI (Lätt) tillkom. Befintliga SISARUKSEN POIKA och SISARUKSEN TYTÄR återanvändes där finska ledtrådar saknades. Kontrollen körde 45 finska ledtrådsuppslag från andra språk och 50 uppslag från de finska posterna på tio språk.
