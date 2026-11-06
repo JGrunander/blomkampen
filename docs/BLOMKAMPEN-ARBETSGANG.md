@@ -1086,3 +1086,9 @@ Bokmålsbanken omfattar 270 ord i 14 kategorier. Verifieringen omfattar 2 970 le
 
 Bokmålsbanken omfattar 328 ord i 14 kategorier. Kontrollen omfattar 3 608 ledtrådsuppslag på elva språk och 3 280 motsvarighetsuppslag. Den svenska posten ÄLV behöver en granskad länk till befintliga ELV, som redan motsvarar FLOD, för att undvika en norsk dubblett. Fortsätt med den länken, återstående vardagsord och teman före språkegen grammatik och helhetskontroll.
 
+# Norska bokmål – block 6, 2026-11-06
+
+20 ord har granskats individuellt inom djur och mat, med 13 Lätt, 6 Medel och 1 Svår. Betydelsegruppen för ÄLV återanvänder ELV på sju poster som stöder explicita ordlänkar. Samtliga tio språkposter i gruppen fick två särskilda bokmålsledtrådar som bevarar betydelsen större vattendrag. Det skapades ingen extra norsk spelpost för älv.
+
+Bokmålsbanken omfattar 348 ord i 14 kategorier. Kontrollen verifierar 3 828 uppslag från norska poster och tio extra ledtrådsuppslag för älv, samt 3 480 ordmotsvarigheter och sju explicita älvlänkar. Fortsätt vardagssynken och inventera återstående teman och språkegna grammatikövningar.
+

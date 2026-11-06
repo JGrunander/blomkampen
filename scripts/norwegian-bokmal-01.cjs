@@ -7,11 +7,13 @@ const secondBlock = require('../content/source/norwegian-bokmal-02.json');
 const thirdBlock = require('../content/source/norwegian-bokmal-03.json');
 const fourthBlock = require('../content/source/norwegian-bokmal-04.json');
 const fifthBlock = require('../content/source/norwegian-bokmal-05.json');
+const sixthBlock = require('../content/source/norwegian-bokmal-06.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
   categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items],
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items],
 };
+const {sourceConceptId, targetEntryId, hint, vagueHint} = sixthBlock.riverAlias;
 
 function applyNorwegianBokmal(bank) {
   assert.ok(!bank.languageVariants.nb, 'Norwegian Bokmal already exists in the input bank');
@@ -52,7 +54,16 @@ function applyNorwegianBokmal(bank) {
     ...bank,
     languageVariants: {...bank.languageVariants, nb: source.languageVariant},
     categories,
-    entries,
+    entries: entries.map(entry => {
+      if (entry.conceptId !== sourceConceptId || entry.reviewStatus !== 'published' || entry.exerciseKey) return entry;
+      return {
+        ...entry,
+        hintTranslations: {...entry.hintTranslations, nb: {hint, vagueHint}},
+        ...(entry.exerciseType === 'vocabulary' && {
+          translationEntryIds: {...entry.translationEntryIds, nb: targetEntryId},
+        }),
+      };
+    }),
   };
 }
 
@@ -63,7 +74,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 328);
+  assert.equal(entries.length, 348);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -89,9 +100,18 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 231, medium: 82, hard: 15});
-  assert.equal(clueLookups, 3608);
-  assert.equal(equivalentLookups, 3280);
+  assert.deepEqual(distribution, {easy: 244, medium: 88, hard: 16});
+  assert.equal(clueLookups, 3828);
+  assert.equal(equivalentLookups, 3480);
+  const riverPeers = bank.entries.filter(entry => entry.conceptId === sourceConceptId && entry.reviewStatus === 'published');
+  assert.equal(riverPeers.length, 10);
+  for (const entry of riverPeers) {
+    assert.deepEqual(exerciseHint(bank, entry, 'nb'), {hint, vagueHint}, entry.entryId);
+    if (entry.exerciseType === 'vocabulary') {
+      assert.equal(equivalentEntry(bank, entry, 'nb')?.entryId, targetEntryId, entry.entryId);
+    }
+  }
+  assert.equal(riverPeers.filter(entry => entry.exerciseType === 'vocabulary').length, 7);
   for (const [categoryId, label] of Object.entries(source.categoryLabels)) {
     assert.equal(bank.categories.find((category) => category.id === categoryId)?.labels.nb, label, categoryId);
   }
@@ -101,6 +121,7 @@ if (require.main === module) {
     distribution,
     clueLanguages: languages.length,
     clueLookups,
+    riverAliasClueLookups: riverPeers.length,
     explicitEquivalentLookups: equivalentLookups,
   });
 }
