@@ -1,3 +1,15 @@
+# Finska – block 30: hela temat Sanat ja ilmaukset, 2026-11-06
+
+Hela den sammanhängande kategorin `Sanat ja ilmaukset` är nu finskt täckt. Blocket omfattar 40 individuellt granskade betydelser: 16 nya finska ordposter och 24 finska direkta/vaga ledtrådspar till franska poster som saknade finskt stöd. De nya svaren omfattar bland annat KIINTEISTÖT, PÄÄMINISTERI, RÖNTGENKUVA, KEINOTEKOINEN, ANOPPI, ITSETUNTO, TOISEKSI SIJOITTUNUT, PITKÄAIKAINEN, PÄÄKONTTORI och SYDÄNSURU. Ordklass har bedömts på finska; exempelvis är KAIKKIALLA ett adverb och ärver inte mekaniskt den svenska postens prepositionsklass.
+
+Samtliga 144 befintliga språkposter hittar den finska motsvarigheten, även när de kinesiska, japanska och koreanska posterna använder språkegna övningstyper. De får inte ogiltiga europeiska ordlänkar utan löses genom stabilt begrepps-ID och egna ledtrådar. De 16 nya posterna ger 160 verifierade ledtrådsuppslag på tio språk. Tillsammans täcker blocket 168 tidigare saknade finska uppslag. Nivåerna är individuellt satta till 8 Medel och 8 Svår; inga svar märktes Lätt enbart för att skapa en jämn fördelning.
+
+Innehållsbygget publicerar 16 285 poster och bevarar 323 utkast. Produktionsbygget passerar. Tolv riktade tester passerar för exakt nivåpolicy, nivåbanken och finsk runtime med 15 sekunders testgräns. Den breda auditen minskar från 1 099 till 931 saknade uppslag och den finska delen från 1 065 till 897. Temat har noll kvarvarande finska ledtrådsluckor.
+
+En bredare kontroll redovisar fortfarande kända fel utanför det färdiga blocket: `legacy.sv.0163` saknar finsk motsvarighet, `shared.extra.uncle.sv` saknar finsk täckning, ett äldre kinesiskt grammatikstöd visar sitt enbokstavssvar och två omfattande runtime-/tangentbordskontroller överskrider fem sekunder. Den finska runtimekontrollen passerar separat med 15 sekunder; de semantiska luckorna är inte avskrivna. Nästa stora block fortsätter den återstående breda finska kön på 897 uppslag, med dessa konkreta luckor först. Finskan är inte klar och norska har inte påbörjats. Ingen Lovable-publicering eller Lovable AI.
+
+Källa: `content/source/finnish-expression-sync-01.json`. Kontroll: `scripts/finnish-expression-sync-01.cjs`. Rapport: `docs/content-review/finnish-expression-sync-01-2026-11-06.json`. Språkkontroll: Kielitoimiston sanakirja för bland annat ITSETUNTO samt etablerade finska former för PÄÄMINISTERI, RÖNTGENKUVA, KEINOTEKOINEN och ANOPPI. Bas: `79a57488`.
+
 # Finska – block 29: alla 55 byggnadsbilder, 2026-11-06
 
 Hela den strikta byggnadskön är nu finsksynkad. Samtliga 55 befintliga bildkoncept har fått en finsk post, ett granskat finskt byggnadsnamn, två självständiga finska ledtrådar och ett individuellt nivåbeslut. Nivåfördelningen är 15 Lätt, 19 Medel och 21 Svår. Samtliga 495 befintliga språkposter hittar den finska motsvarigheten och 550 verkliga ledtrådsuppslag på tio språk passerar. Temat heter `Kuuluisat rakennukset` på finska och behåller sina befintliga 55 bildmotiv samt undantaget från Alla ord.

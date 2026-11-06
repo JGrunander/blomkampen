@@ -3,7 +3,7 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16269,
+    "publishedEntriesAfter": 16285,
     "addedFinnishVocabularyCluePairs": 68,
     "reviewedVocabularyConceptsInLargeBlock": 25,
     "remainingBeginnerFinnishLookups": 0,
@@ -68,6 +68,17 @@
       "hard": 21
     },
     "finnishBuildingCategoryLabel": "Kuuluisat rakennukset",
+    "reviewedFinnishExpressionConcepts": 40,
+    "newFinnishExpressionEntries": 16,
+    "addedFinnishCluePairsToFrenchExpressions": 24,
+    "linkedExistingExpressionPeers": 144,
+    "expressionAllLanguageLookups": 160,
+    "coveredPreviousFinnishExpressionLookups": 168,
+    "expressionLevels": {
+      "easy": 0,
+      "medium": 8,
+      "hard": 8
+    },
     "finnishWordClassDescriptions": "complete for every currently supported word-class explanation",
     "contentBuild": "passed",
     "productionBuild": "passed",
@@ -127,6 +138,22 @@
       ],
       "scriptChecks": "55 media IDs, 495 Finnish equivalence lookups and 550 direct/vague clue lookups passed"
     },
+    "expressionScopedTests": {
+      "passed": 12,
+      "failed": 0,
+      "files": [
+        "wordLevels.test.ts",
+        "newWordLevelPolicy.test.ts",
+        "finnishRuntime.test.tsx (15 s test limit)"
+      ],
+      "scriptChecks": "40 reviewed meanings, 24 direct/vague Finnish clue pairs, 144 equivalence lookups and 160 all-language clue lookups passed"
+    },
+    "latestKnownFailures": [
+      "sharedVocabulary full concept sync: Finnish counterpart for legacy.sv.0163 remains unfinished",
+      "alternativeAnswers: shared.extra.uncle.sv still lacks Finnish coverage",
+      "sharedVocabulary CJK answer-leak check: pre-existing wordclass.20261101.zh-Hans.adverb.003.0 contains its one-character answer",
+      "Finnish built-in round and full keyboard checks can exceed the default 5 s test limit; the Finnish round passes with 15 s"
+    ],
     "fullVitest": "attempted but process was killed with exit 137 by the local resource limit; scoped suites pass",
     "languageSync": {
       "passedBeforeCurrentGap": [
@@ -135,17 +162,17 @@
         "39 food meanings across 10 languages",
         "63 animal concepts / 6300 directed lookups"
       ],
-      "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts and 55 building-image concepts now have Finnish support. The strict French building inventory has zero Finnish gaps. Two older Swedish clue gaps are separate. check-french.cjs reaches the older non-Finnish peer check at beginner.fr.20261104.basic.adjective.big, which lacks a Swedish semantic peer. Do not weaken that requirement."
+      "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts, 55 building-image concepts and all 40 meanings in the Sanat ja ilmaukset theme now have Finnish support. The broad Finnish queue has 897 clue lookups left. Concrete currently exposed gaps include legacy.sv.0163 and shared.extra.uncle.sv; the separate French peer check still lacks a Swedish semantic peer for beginner.fr.20261104.basic.adjective.big. Do not weaken these requirements."
     },
     "broadAudit": {
-      "entries": 16269,
-      "vocabularyEntries": 10883,
-      "missingClueLookups": 1099,
-      "finnishMissing": 1065,
-      "note": "The audit counts ordinary word-question clue coverage; adding the 55 reviewed building-image answers does not reduce its remaining word queue."
+      "entries": 16285,
+      "vocabularyEntries": 10899,
+      "missingClueLookups": 931,
+      "finnishMissing": 897,
+      "note": "The completed expression block reduced the previous Finnish word-clue queue by 168 lookups."
     },
     "complete": false,
-    "next": "Continue the broader 1065-item Finnish word-clue queue, then resolve or explicitly review the known non-Finnish peer/test failures and verify full Finnish concept/theme coverage before Norwegian Bokmal.",
+    "next": "Continue the broader 897-item Finnish word-clue queue, beginning with the exposed legacy/shared semantic gaps, then verify full Finnish concept/theme coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
@@ -170,7 +197,8 @@
       "docs/content-review/finnish-swedish-sign-clues-01-2026-11-06.json",
       "docs/content-review/finnish-geography-01-2026-11-06.json",
       "docs/content-review/finnish-characters-01-2026-11-06.json",
-      "docs/content-review/finnish-buildings-01-2026-11-06.json"
+      "docs/content-review/finnish-buildings-01-2026-11-06.json",
+      "docs/content-review/finnish-expression-sync-01-2026-11-06.json"
     ]
   },
   "finnishVocabularyClues18": {
