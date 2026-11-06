@@ -1186,3 +1186,9 @@ Bokmålsbanken omfattar 742 spelbara ord i 27 kategorier. Innehålls- och produk
 
 Bokmålsbanken omfattar 772 spelbara ord i 27 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 8 492 ledtrådsuppslag och 7 720 ordmotsvarigheter, plus tidigare älv- och tallänkar. Svenska `geo.*` har två återstående huvudstäder, Luxemburg och San Marino. Stad och land behöver separata identiteter utan dubbla svar. Teman, räkneordet TRE och bokmålsspecifik grammatik återstår före helhetskontrollen.
 
+# Norska bokmål – block 22, 2026-11-06
+
+23 individuellt granskade ledtrådsfrågor om figurer (9), tv (6) och musikartister (8) i sex temakategorier. Nivåerna är 4 Lätt, 14 Medel och 5 Svår. Den svenska programtiteln TALANG behåller sin källbetydelse. POKÉMON återanvänder bokmålets É-tangent. Temaposterna blir valbara i Alla ord när teman inkluderas. [Blueys officiella karaktärssida](https://www.bluey.tv/characters/bingo/) · [Eurovisions finalresultat 1974](https://www.eurovision.com/eurovision-song-contest/brighton-1974/brighton-1974-final/)
+
+Bokmålsbanken omfattar 795 spelbara ord i 33 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 8 745 ledtrådsuppslag och 7 950 ordmotsvarigheter, plus tidigare älv- och tallänkar. Bildfrågor som delar svar med vanliga ledtrådsfrågor och Melodifestivalen, som har motsvarigheter på få ledtrådsspråk, kräver separat granskning. De två återstående huvudstäderna, räkneordet TRE, övriga teman och bokmålsspecifik grammatik återstår före helhetskontrollen och danskan.
+
