@@ -3485,6 +3485,22 @@
     "complete": false,
     "next": "The Swedish geo.* audit has 32 unmatched entries, including two same-name capitals. Continue at geo.country.GH.sv. Luxembourg and San Marino city names need a homonym solution with distinct geographic identities. Continue remaining themes, cardinal TRE and native Bokmal grammar, then verify full coverage before Danish."
   },
+  "norwegianBokmal21": {
+    "date": "2026-11-06",
+    "baseCommit": "b520a15e43dfbffa0d9e2b5599481a9d4f4d46dc",
+    "newReviewedEntries": 30,
+    "newExactLevelDistribution": {"easy": 3, "medium": 16, "hard": 11},
+    "publishedNorwegianEntries": 772,
+    "categories": 27,
+    "exactLevelDistribution": {"easy": 391, "medium": 286, "hard": 95},
+    "realClueLookups": 8492,
+    "explicitEquivalentLookups": 7720,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "The Swedish geo.* audit now has two unmatched capitals, Luxembourg and San Marino. Resolve same-name country/city pairs without duplicate answers, and review remaining themes, cardinal TRE and native Bokmal grammar before full verification and Danish."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

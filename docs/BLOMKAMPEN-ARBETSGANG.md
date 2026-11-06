@@ -1180,3 +1180,9 @@ Efter färdig italienska får en-US, en-CA och en-AU en gemensam engelsk basordb
 
 Bokmålsbanken omfattar 742 spelbara ord i 27 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 8 162 ledtrådsuppslag och 7 420 ordmotsvarigheter, plus tidigare älv- och tallänkar. Jämförelsen mot svenska `geo.*` lämnar 32 geografiposter. Nästa geografiblock börjar vid `geo.country.GH.sv`. Stadsposterna för Luxemburg och San Marino återstår tills land och stad kan särskiljas med samma namn. Övriga teman, räkneordet TRE, språkegen grammatik och helhetskontroll återstår före danskan.
 
+# Norska bokmål – block 21, 2026-11-06
+
+15 västafrikanska länder och 15 huvudstäder granskades individuellt. Nivåerna är 3 Lätt, 16 Medel och 11 Svår. Landsfrågorna använder flaggor och huvudstäderna använder kartpunkter. Bokmål har en egen É-tangent för LOMÉ, som också godkänns i innehållsvalideringen. [Språkrådets statsnamn](https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/navn-pa-stater/)
+
+Bokmålsbanken omfattar 772 spelbara ord i 27 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 8 492 ledtrådsuppslag och 7 720 ordmotsvarigheter, plus tidigare älv- och tallänkar. Svenska `geo.*` har två återstående huvudstäder, Luxemburg och San Marino. Stad och land behöver separata identiteter utan dubbla svar. Teman, räkneordet TRE och bokmålsspecifik grammatik återstår före helhetskontrollen.
+

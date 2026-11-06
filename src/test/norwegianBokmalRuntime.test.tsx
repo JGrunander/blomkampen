@@ -21,9 +21,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 742 reviewed entries and preserves category and geography rules', () => {
+it('publishes 772 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(742);
+  expect(words).toHaveLength(772);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -39,7 +39,7 @@ it('publishes 742 reviewed entries and preserves category and geography rules', 
   expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 4, 7, 8, 8, 9, 10, 10, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63, 78]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 4, 7, 8, 8, 9, 10, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 40, 44, 44, 60, 63, 63, 78]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
   expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);
@@ -48,7 +48,7 @@ it('publishes 742 reviewed entries and preserves category and geography rules', 
   expect(worldCountries.every(word => word.geoEntityId?.startsWith('country:'))).toBe(true);
   expect(worldCountries.find(word => word.word === 'ENGLAND')?.geoEntityId).toBe('country:GB-ENG');
   const geographyExpansion = words.filter(word => word.entryId?.startsWith('geo.'));
-  expect(geographyExpansion).toHaveLength(93);
+  expect(geographyExpansion).toHaveLength(123);
   expect(geographyExpansion.every(word => !!word.geoEntityId)).toBe(true);
   expect(new Set(geographyExpansion.filter(word => ['PRETORIA', 'KAPSTADEN', 'BLOEMFONTEIN'].includes(word.word)).map(word => word.geoEntityId)).size).toBe(3);
   expect(geographyExpansion.find(word => word.word === 'STORBRITANNIA')?.geoEntityId).toBe('country:GB');
@@ -60,15 +60,15 @@ it('publishes 742 reviewed entries and preserves category and geography rules', 
   }
 });
 
-it('renders a Bokmål round and accepts Æ, Ø and Å from the game keyboard', () => {
+it('renders a Bokmål round and accepts Æ, Ø, Å and É from the game keyboard', () => {
   localStorage.setItem('blomkampen.audioIntroSeen', '1');
   render(<MemoryRouter><HangmanGame forcedLanguage="nb" customWords={[{
-    word: 'HÅR', hint: 'Det vokser på hodet.', vagueHint: 'Det kan klippes.', category: 'Kroppen', difficulty: 'easy',
+    word: 'LOMÉ', hint: 'Hovedstaden i Togo.', vagueHint: 'En havneby ved grensa mot Ghana.', category: 'Afrika', difficulty: 'easy',
   }]} /></MemoryRouter>);
-  expect(screen.getByTestId('round-state')).toHaveTextContent('HÅR:');
-  for (const letter of ['Æ', 'Ø', 'Å']) expect(screen.getByRole('button', {name: letter, exact: true})).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', {name: 'Å', exact: true}));
-  expect(screen.getByTestId('round-state')).toHaveTextContent('HÅR:Å');
+  expect(screen.getByTestId('round-state')).toHaveTextContent('LOMÉ:');
+  for (const letter of ['Æ', 'Ø', 'Å', 'É']) expect(screen.getByRole('button', {name: letter, exact: true})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', {name: 'É', exact: true}));
+  expect(screen.getByTestId('round-state')).toHaveTextContent('LOMÉ:É');
 });
 
 it('starts a built-in Bokmål round', () => {
