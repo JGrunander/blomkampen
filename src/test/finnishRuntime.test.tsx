@@ -10,7 +10,8 @@ import { wordMatchesFilter } from '@/utils/wordSelection';
 import { buildCategoryMenu } from '@/content/categoryMenu';
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
-vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>}) => <output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
+vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>; keepTogether?: boolean}) =>
+ <output data-testid="round-state" data-fit={p.keepTogether ? 'true' : 'false'}>{p.word}:{[...p.guessedLetters].join('')}</output>}));
 afterEach(() => { cleanup(); localStorage.clear(); });
 it('renders a Finnish round and accepts Ä and Ö on screen', () => {
  localStorage.setItem('blomkampen.audioIntroSeen', '1');
@@ -26,6 +27,19 @@ it('renders Finnish country questions', () => {
  cleanup();
  render(<HintCard language="fi" geoEntityId="country:FI" hint="Pohjoinen maa." />);
  expect(screen.getByText('(Maa)')).toBeTruthy();
+});
+it('fits long Finnish answers into one responsive answer row', () => {
+ const word='ASTERIX JA OBELIX PÄÄLLIKÖIDEN TAISTELU';
+ render(<MemoryRouter><HangmanGame forcedLanguage="fi" customWords={[{
+  word,
+  hint:'Pitkä suomalainen ohjelman nimi.',
+  category:'Sarjat',
+  difficulty:'hard',
+ }]} /></MemoryRouter>);
+ expect(screen.getByTestId('round-state')).toHaveAttribute('data-fit','true');
+ for (const letter of new Set([...word].filter(character => /\p{L}/u.test(character)))) {
+  expect(screen.getByRole('button',{name:letter,exact:true})).toBeTruthy();
+ }
 });
 it('supplies readable teacher UI for Finnish', () => {
  expect(teacherText('fi','title')).toBeTruthy();

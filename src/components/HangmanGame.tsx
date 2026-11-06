@@ -423,6 +423,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const inputLanguage = exerciseInputLanguage(currentWord, language);
   const canonicalCategory = extractCategoryName(currentWord.category);
   const isEmptyWord = currentWord.word.length === 0;
+  const keepAnswerTogether = currentWord.categoryIds?.includes("hogskoleprovet-sv") ||
+    Array.from(currentWord.word.normalize("NFC")).length > 24;
   const correctLetters = new Set([...guessedLetters].filter(letter => guessLetters(letter,inputLanguage).some(candidate=>currentWord.word.includes(candidate))));
   const gameWon = isWordSolved(currentWord.word,guessedLetters);
   const isSignAlphabet = canonicalCategory === "Teckenspråk Alfabet";
@@ -1405,7 +1407,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             ) : dragEligible && toddlerInputMode === "keyboard" ? (
               /* Special category keyboard mode with a back button. */
               <>
-                <WordDisplay keepTogether={currentWord.categoryIds?.includes("hogskoleprovet-sv")} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                <WordDisplay keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
@@ -1426,8 +1428,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               <>
                 {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active */}
                 {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
-                <div className={`answer-and-mistakes flex items-center gap-2 sm:gap-4 ${currentWord.categoryIds?.includes("hogskoleprovet-sv") ? "answer-fit-row" : ""}`}>
-                  <WordDisplay keepTogether={currentWord.categoryIds?.includes("hogskoleprovet-sv")} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                <div className={`answer-and-mistakes flex items-center gap-2 sm:gap-4 ${keepAnswerTogether ? "answer-fit-row" : ""}`}>
+                  <WordDisplay keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}
                   {(isSignCategory ? !withoutFailure : !isCurrentWordSpecial) && (

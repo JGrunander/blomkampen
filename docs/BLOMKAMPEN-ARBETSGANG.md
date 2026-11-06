@@ -1,3 +1,9 @@
+# Finska – block 43: tangentbord och långa svar, 2026-11-06
+
+Alla 1 177 publicerade finska poster har giltiga kategorier, finskt inmatningsalfabet och svarsbokstäver som går att nå från tangentbordet. De fem finska svaren över 24 tecken är verifierade, inklusive YHDYSVALTAIN KONGRESSITALO som inte ingick i den tidigare ordfrågeflaggan. Vanliga långa svar använder nu samma responsiva enradslayout som Högskoleprovet. Mellanslag visas utan gissning.
+
+Kontrollen och tio finska runtime-tester passerade, inklusive ett verkligt långt svar med Ä. Produktionsbygget passerade. Finskan är ännu inte slutmarkerad: de 30 finska grammatikfrågorna behöver en slutlig semantisk helhetsgranskning och de två äldre svenska/engelska nivåtestfelen måste hanteras utan mekanisk omskrivning. Kontroll: `node scripts/finnish-playability-02.cjs`. Bas: `4476f7e`.
+
 # Finska – block 42: bred ledtråds- och nivåkontroll, 2026-11-06
 
 24 kvarvarande frågor utanför provkategorierna har fått två självständiga finska ledtrådar: en engelsk tempusfråga och 23 språkegna barnviseluckor. De 34 saknade ledtrådsuppslagen för Melodifestivalen, Wild Kids/Survivor och The Voice är fyllda på rätt språk. LUKU-ledtråden avslöjar inte längre svaret. Tre äldre Lätt/Svår-konflikter är rättade samtidigt som de individuella Lätt/Medel/Svår-besluten för `СТО`, `백` och `DEUXIÈME` bevaras som Medel.
