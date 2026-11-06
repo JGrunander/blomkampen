@@ -1,3 +1,15 @@
+# Finska – block 29: alla 55 byggnadsbilder, 2026-11-06
+
+Hela den strikta byggnadskön är nu finsksynkad. Samtliga 55 befintliga bildkoncept har fått en finsk post, ett granskat finskt byggnadsnamn, två självständiga finska ledtrådar och ett individuellt nivåbeslut. Nivåfördelningen är 15 Lätt, 19 Medel och 21 Svår. Samtliga 495 befintliga språkposter hittar den finska motsvarigheten och 550 verkliga ledtrådsuppslag på tio språk passerar. Temat heter `Kuuluisat rakennukset` på finska och behåller sina befintliga 55 bildmotiv samt undantaget från Alla ord.
+
+Namnformerna är valda per byggnad och har inte skapats genom en generell översättningsregel. Exempel är EIFFEL-TORNI, SYDNEYN OOPPERATALO, TUKHOLMAN KAUPUNGINTALO, BRANDENBURGIN PORTTI, PYHÄN VASILIN KATEDRAALI, YHDYSVALTAIN KONGRESSITALO, LOOTUSTEMPPELI och PYHÄN YRJÖN KIRKKO. Sökgranskningen bekräftade bland annat `Yhdysvaltain kongressitalo`, `Lootustemppeli`, Lalibelan `Pyhän Yrjön kirkko`, Petronas Towers och Sacré-Cœur. Den finska inmatningen använder de redan verifierade tecknen, inklusive É och Í; `SACRÉ-COEUR` undviker en ny Œ-tangent utan att ändra det visade namnets betydelse.
+
+Innehållsbygget publicerar 16 269 poster och bevarar 323 utkast. Produktionsbygget passerar. 16 riktade tester passerar för exakt nivåpolicy, finsk runtime, bildfrågor och befintlig nivåbank. Byggnadsskriptets egen kontroll verifierar de 55 medie-ID:na, 495 motsvarighetsuppslag och 550 direkta/vaga ledtrådsuppslag. Den breda ordfrågeauditen ligger kvar på 1 099 saknade uppslag, varav 1 065 finska, eftersom den kvarvarande mätaren avser ordfrågor och de nya posterna är bildfrågor; detta redovisas uttryckligen och räknas inte som en minskning.
+
+Den strikta franska kön har nu noll finska byggnadsluckor. `check-french.cjs` stannar fortfarande vid den äldre icke-finska semantiska länken där `beginner.fr.20261104.basic.adjective.big` saknar svensk motsvarighet; kravet har inte försvagats. Nästa stora block fortsätter den bredare kön med 1 065 finska ordledtrådsuppslag och därefter full tema-/begreppsverifiering. Finskan är inte klar och norska har inte påbörjats. Ingen Lovable-publicering eller Lovable AI.
+
+Källa: `content/source/finnish-buildings-01.json`. Kontroll: `scripts/finnish-buildings-01.cjs`. Rapport: `docs/content-review/finnish-buildings-01-2026-11-06.json`. Bas: `ddb46b16`.
+
 # Finska – block 28: alla 27 karaktärsfrågor, 2026-11-06
 
 Hela den aktuella karaktärskön är nu finsksynkad: nio vanliga namnfrågor och 18 bildfrågor har fått finska poster, två självständiga finska ledtrådar och individuella nivåbeslut. Nivåfördelningen är 14 Lätt, 10 Medel och 3 Svår. Samtliga 243 befintliga språkposter hittar den finska motsvarigheten och 270 verkliga ledtrådsuppslag på tio språk passerar. Bildfrågorna behåller sina 18 befintliga generiska motiv och ligger kvar i de separata temana Disney – Leijonakuningas, Pixar – Toy Story och Ryhmä Hau, som nu har finska kategorietiketter.
