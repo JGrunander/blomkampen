@@ -7,6 +7,7 @@ import { teacherText } from '@/content/teacherLocale';
 import { teacherInfo } from '@/content/aboutTeacher';
 import { publishedWords } from '@/content/runtime';
 import { wordMatchesFilter } from '@/utils/wordSelection';
+import { buildCategoryMenu } from '@/content/categoryMenu';
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
 vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>}) => <output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
@@ -68,6 +69,20 @@ it('keeps Finnish Frozen questions in the optional theme pool', () => {
  for (const word of words) {
   expect(wordMatchesFilter(word, {type:'all'})).toBe(false);
   expect(wordMatchesFilter(word, {type:'all', includeThemes:true})).toBe(true);
+ }
+});
+
+it('selects four Finnish single-word song gaps in the existing music category', () => {
+ const categories = buildCategoryMenu('fi').music.filter(category => category.id === 'legacy-4261726e7669736f72');
+ expect(categories).toHaveLength(1);
+ const songs = publishedWords('fi').filter(word => wordMatchesFilter(word, categories[0].filter));
+ expect(new Set(songs.map(word => word.word))).toEqual(new Set(['HYÖRII','HYPPELE','JÄNÖNEN','LAPSET']));
+ expect(songs).toHaveLength(4);
+ for (const word of songs) {
+  expect(word.exerciseType).toBe('nursery-lyric');
+  expect(word.lyricPrompt?.match(/＿+/gu)).toHaveLength(1);
+  expect(word.lyricPrompt?.toLocaleUpperCase('fi')).not.toContain(word.word);
+  expect(wordMatchesFilter(word, {type:'all'})).toBe(true);
  }
 });
 

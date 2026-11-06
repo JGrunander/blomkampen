@@ -3,7 +3,15 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16351,
+    "publishedEntriesAfter": 16355,
+    "nativeNurseryBlock": {
+      "rounds": 4,
+      "traditionalSongs": 2,
+      "clueLookups": 40,
+      "tests": {"passed": 20, "failed": 0},
+      "ordinaryLevels": {"easy": 1, "medium": 2, "hard": 1},
+      "verification": "node scripts/finnish-nursery-lyrics.cjs"
+    },
     "compoundEverydayBlock": {
       "finnishCluePairs": 112,
       "tests": {"passed": 14, "failed": 2},
@@ -221,14 +229,14 @@
       "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts, 55 building-image concepts and all 40 meanings in the Sanat ja ilmaukset theme now have Finnish support. The broad Finnish queue has 897 clue lookups left. Concrete currently exposed gaps include legacy.sv.0163 and shared.extra.uncle.sv; the separate French peer check still lacks a Swedish semantic peer for beginner.fr.20261104.basic.adjective.big. Do not weaken these requirements."
     },
     "broadAudit": {
-      "entries": 16351,
+      "entries": 16355,
       "vocabularyEntries": 10965,
       "missingClueLookups": 34,
       "finnishMissing": 0,
       "note": "The ordinary-word audit now has zero missing Finnish lookups. This does not establish Finnish concept or lyric coverage."
     },
     "complete": false,
-    "next": "Verify rights and add native Finnish lyric-gap rounds, resolve remaining Finnish concept/test failures, and run full coverage checks before Norwegian Bokmal.",
+    "next": "Review 18 shared and 76 beginner German vocabulary peers without Finnish equivalents as one diagnostic slice. Resolve existing uncle/aunt clue mismatches and the Chinese answer leak, then verify complete Finnish coverage across languages and themes before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,

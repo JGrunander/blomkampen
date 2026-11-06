@@ -1,3 +1,9 @@
+# Finska – block 38: spelbara barnvisor, 2026-11-06
+
+Fyra finska ordluckor från två traditionella visor ingår i den befintliga kategorin Lastenlaulut. Varje fråga maskerar ett ord och har två ledtrådar på vart och ett av de tio ledtrådsspråken. LAPSET är Lätt, JÄNÖNEN och HYPPELE är Medel och HYÖRII är Svår. Bara kort traditionell sångtext används. Källor för `Piiri pieni pyörii`: https://kansalliskirjasto.finna.fi/Record/fikka.4898680 och https://verkkoarkisto.kansalliskirjasto.fi/va/index.php/videos/video/%2A7F0A_yETcvY . Källa för `Jänis istui maassa`: https://www.isof.se/minoritetssprak/suomi/kielenedistaminen/suomea-perheen-pienimmille/lorupussi/janis-istui-maassa .
+
+Innehålls- och produktionsbygget samt 40 ledtrådsuppslag passerade. Den finska ordfrågeauditen har fortsatt noll luckor. Finskan kräver fortfarande begreppssynk. En första kontroll mot de tyska ordposterna identifierade 18 delade ordposter och 76 nybörjarposter utan finsk länk vid uppslag i den publicerade banken. Granska betydelserna före länkning och håll språkegna övningar och prov utanför mekanisk synk. Kontroll: `node scripts/finnish-nursery-lyrics.cjs`. Bas: `db0d8fd`.
+
 # Finska – block 37: sammansättningar, högtider och vardagsord, 2026-11-06
 
 Alla 112 kvarvarande finska ledtrådspar i ordfrågeauditen är verifierade. Svenska sammansättningar och engelska uttryck får skrivstöd enligt originalspråkets regler. Återstående luckor i auditen gäller andra ledtrådsspråk (34). Innehålls- och produktionsbygget passerade. 14 av 16 riktade tester passerade. Den tidigare skillnaden mellan två finska släktordsledtrådar och det kinesiska svarsläckaget kvarstår.
