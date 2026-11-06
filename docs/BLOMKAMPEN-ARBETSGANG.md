@@ -1,3 +1,9 @@
+# Finska – block 40: återstående tyska ordlänkar, 2026-11-06
+
+De 17 kvarvarande tyska ordposterna utanför provkategorierna har finska motsvarigheter. Tio befintliga finska svar återanvändes och sju nya tillkom med egna nivåbeslut. BRUDER syftar här på klosterliv och har länkats till MUNKKI med eget begrepps-ID. De fem nya motsvarigheterna till äldre barnviseord ligger kvar utanför spelbara sångluckor och Alla ord. Två nya högtidssvar gäller serbiska traditioner.
+
+Innehålls- och produktionsbygget, 187 ledtrådsuppslag och 21 riktade tester passerade. Det tyska ordurvalet har noll saknade finska motsvarigheter. Den breda ordfrågeauditen har noll finska ledtrådsluckor och 34 luckor på andra ledtrådsspråk. Nästa steg är att granska övriga språk, först de spanska ordposterna, och skilja språkegna övningar från delade betydelser. De tidigare breda testfelen kvarstår för uppföljning. Kontroll: `node scripts/finnish-german-legacy-sync.cjs`. Bas: `dec30dc`.
+
 # Finska – block 39: tyska nybörjarord och skinka, 2026-11-06
 
 76 tyska nybörjarposter och SCHINKEN fick en betydelselänk till ett befintligt finskt svar. Bland annat avser SCHLOSS ett dörrlås (LUKKO), NAGEL en spik (NAULA) och KRABBELN rörelse på händer och knän (KONTATA). De befintliga nivåerna och de tyska frågornas ledtrådar bevaras. Inga finska dubbletter tillkom. Innehålls- och produktionsbygget, 11 riktade tester och 847 ledtrådsuppslag passerade. Ordfrågeauditen har fortsatt noll finska ledtrådsluckor.

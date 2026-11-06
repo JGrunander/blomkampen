@@ -3,7 +3,17 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16355,
+    "publishedEntriesAfter": 16362,
+    "germanLegacySync": {
+      "linkedEntries": 17,
+      "reusedFinnishAnswers": 10,
+      "newFinnishEntries": 7,
+      "archivedNurseryEntries": 5,
+      "remainingGermanVocabularyLinks": 0,
+      "clueLookups": 187,
+      "testsPassed": 21,
+      "verification": "node scripts/finnish-german-legacy-sync.cjs"
+    },
     "germanBeginnerSync": {
       "linkedBeginnerEntries": 76,
       "linkedOtherEntries": 1,
@@ -238,14 +248,14 @@
       "currentGap": "All 35 Swedish-sign/fingerspelling concepts, 60 geography concepts, 27 character concepts, 55 building-image concepts and all 40 meanings in the Sanat ja ilmaukset theme now have Finnish support. The broad Finnish queue has 897 clue lookups left. Concrete currently exposed gaps include legacy.sv.0163 and shared.extra.uncle.sv; the separate French peer check still lacks a Swedish semantic peer for beginner.fr.20261104.basic.adjective.big. Do not weaken these requirements."
     },
     "broadAudit": {
-      "entries": 16355,
-      "vocabularyEntries": 10965,
+      "entries": 16362,
+      "vocabularyEntries": 10972,
       "missingClueLookups": 34,
       "finnishMissing": 0,
       "note": "The ordinary-word audit now has zero missing Finnish lookups. This does not establish Finnish concept or lyric coverage."
     },
     "complete": false,
-    "next": "Review the remaining 17 German vocabulary peers (15 legacy nursery words and two Serbian holiday concepts) and other language slices. Resolve existing uncle/aunt clue mismatches and the Chinese answer leak, then verify complete Finnish coverage before Norwegian Bokmal.",
+    "next": "Review other language slices, starting with Spanish vocabulary. Separate native exercises from shared meanings. Resolve existing uncle/aunt clue mismatches and the Chinese answer leak, then verify complete Finnish coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,

@@ -86,3 +86,14 @@ it('selects four Finnish single-word song gaps in the existing music category', 
  }
 });
 
+it('keeps archived Finnish nursery vocabulary separate from playable song gaps', () => {
+ const words = publishedWords('fi');
+ const archived = words.filter(word => word.entryId?.startsWith('sync.fi.nursery.monastic-brother') ||
+  ['legacy.sv.0447.fi','legacy.sv.0453.fi','legacy.sv.0457.fi','legacy.sv.0460.fi'].includes(word.entryId ?? ''));
+ expect(archived).toHaveLength(5);
+ for (const word of archived) {
+  expect(wordMatchesFilter(word, {type:'category',categoryKey:'Barnvisor'})).toBe(false);
+  expect(wordMatchesFilter(word, {type:'all',includeThemes:true})).toBe(false);
+ }
+});
+
