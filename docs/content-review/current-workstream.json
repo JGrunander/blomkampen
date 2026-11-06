@@ -1,4 +1,20 @@
 {
+  "finnishVocabularyCheckpoint20261106": {
+    "commit": "6b4cd35ed755c805a30fdf0e77bd2a928434480f",
+    "newLinks": 388,
+    "correctedExistingLinks": 1,
+    "remainingVocabularyIds": [
+      "legacy.en.0645",
+      "beginner.sr.20261104.noun.15",
+      "beginner.ja.20261104.basic.verb.stand",
+      "beginner.ko.20261104.basic.verb.take",
+      "beginner.ko.20261104.basic.verb.hold",
+      "beginner.ko.20261104.basic.verb.stand",
+      "pop.tv.melodifestivalen.sv"
+    ],
+    "scope": "Audit excludes hp.* and exam.* as local exams. Keep 59 older source-language tense exercises separate from ordinary concept synchronization. Verify the complete scope before Norwegian Bokmål.",
+    "verification": "Production build and 12 Finnish runtime and level tests passed. The alternative-answer Vitest run was terminated with exit 137, including when run in isolation. Full regression verification remains pending."
+  },
   "finnishContinuation20261106": {
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
