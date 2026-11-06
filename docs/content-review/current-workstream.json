@@ -3445,11 +3445,30 @@
     "productionBuild": "passed",
     "targetedTests": "41 passed with --testTimeout=15000",
     "complete": false,
-    "next": "Continue European geography from geo.country.SI.sv. Then review remaining geographic concepts, themes, cardinal TRE and native Bokmal grammar before full verification and Danish."
+    "next": "Continued in norwegianBokmal19."
+  },
+  "norwegianBokmal19": {
+    "date": "2026-11-06",
+    "baseCommit": "f6749523d3cd0ae7bc005bebd1ea92b4fa3bea7d",
+    "newReviewedEntries": 30,
+    "newExactLevelDistribution": {"easy": 5, "medium": 14, "hard": 11},
+    "publishedNorwegianEntries": 705,
+    "categories": 27,
+    "exactLevelDistribution": {"easy": 379, "medium": 255, "hard": 71},
+    "realClueLookups": 7755,
+    "explicitEquivalentLookups": 7050,
+    "riverAliasClueLookups": 10,
+    "riverAliasEquivalentLookups": 7,
+    "largeNumberAliasLookups": 20,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "Continue from geo.country.LU.sv. Keep homonymous countries and cities distinct without duplicate spellings. Review remaining geography, themes, cardinal TRE and native Bokmal grammar before full verification and Danish."
   },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
-    "englishVariants": "Separate language choices with US, Canadian and Australian flags and regional spelling, vocabulary, hints and speech. Preserve all existing English choices.",
+    "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
     "completionCondition": "End scheduled work only after all listed languages, including en-AU, have passed complete coverage and verification."
   }
 }

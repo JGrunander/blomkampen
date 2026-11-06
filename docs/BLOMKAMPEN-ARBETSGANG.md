@@ -1166,3 +1166,11 @@ Aktuell arbetsordning är finska, bokmål, danska, isländska, italienska, ameri
 
 Bokmålsbanken omfattar 675 spelbara ord i 27 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 7 425 ledtrådsuppslag och 6 750 ordmotsvarigheter, plus tidigare älv- och tallänkar. Nästa Europablock börjar vid `geo.country.SI.sv`. Återstående geografi och teman, räkneordet TRE, bokmålsspecifik grammatik och helhetskontroll återstår före danskan.
 
+# Norska bokmål – block 19, 2026-11-06
+
+15 länder och 15 huvudstäder från bland annat Balkan, Östeuropa och östra Medelhavet granskades individuellt. Nivåerna är 5 Lätt, 14 Medel och 11 Svår. Posterna har egna bokmålsledtrådar och separata lands- och huvudstadsidentiteter. KYIV och NIKOSIA följer Språkrådets namnlista. BUCURESTI och CHISINAU använder de tangentbordsspelbara former som norska UD använder. [Språkrådet](https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/utanlandske-stadnamn/) · [Norska UD](https://www.regjeringen.no/no/tema/utenrikssaker/reiseinformasjon/velg-land/reiseinfo_moldova/id2414862/)
+
+Bokmålsbanken omfattar 705 spelbara ord i 27 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 7 755 ledtrådsuppslag och 7 050 ordmotsvarigheter, plus tidigare älv- och tallänkar. Fortsätt vid `geo.country.LU.sv` och håll land och stad isär vid namnkrockar. Återstående geografi, teman, räkneordet TRE, språkegen grammatik och helhetskontroll återstår före danskan.
+
+Efter färdig italienska får en-US, en-CA och en-AU en gemensam engelsk basordbank med granskade regionala anpassningar. Varje variant får separat språkval, flagga och önskad uppläsningslokal. När exakt regional röst saknas ska uppläsningen använda en tydligt hanterad reservröst. Kontrollera att spelord, accepterade svar, ledtrådar, kategorier och uppläsning följer valt språk och att befintlig engelska behåller sitt beteende.
+
