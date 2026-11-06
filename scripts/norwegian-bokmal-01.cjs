@@ -13,10 +13,11 @@ const eighthBlock = require('../content/source/norwegian-bokmal-08.json');
 const ninthBlock = require('../content/source/norwegian-bokmal-09.json');
 const tenthBlock = require('../content/source/norwegian-bokmal-10.json');
 const eleventhBlock = require('../content/source/norwegian-bokmal-11.json');
+const twelfthBlock = require('../content/source/norwegian-bokmal-12.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
   categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items],
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items],
 };
 const {sourceConceptId, targetEntryId, hint, vagueHint} = sixthBlock.riverAlias;
 
@@ -79,7 +80,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 524);
+  assert.equal(entries.length, 550);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -105,9 +106,9 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 323, medium: 161, hard: 40});
-  assert.equal(clueLookups, 5764);
-  assert.equal(equivalentLookups, 5240);
+  assert.deepEqual(distribution, {easy: 328, medium: 177, hard: 45});
+  assert.equal(clueLookups, 6050);
+  assert.equal(equivalentLookups, 5500);
   const riverPeers = bank.entries.filter(entry => entry.conceptId === sourceConceptId && entry.reviewStatus === 'published');
   assert.equal(riverPeers.length, 10);
   for (const entry of riverPeers) {

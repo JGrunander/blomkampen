@@ -1122,3 +1122,9 @@ Bokmålsbanken omfattar 485 ord i 16 kategorier. Kontrollen omfattar 5 335 ledtr
 
 Bokmålsbanken omfattar 524 ord i 16 kategorier. Kontroll: 5 764 ledtrådsuppslag och 5 240 motsvarighetsuppslag, utöver älvkontrollerna. Fortsätt med återstående sammansättningar, familjebegrepp och teman. Flygplanets stavningskrock med verbet FLY och språkegna grammatikövningar återstår.
 
+# Norska bokmål – block 12, 2026-11-06
+
+26 individuellt granskade ord och uttryck med två egna ledtrådar. Nivåer: 5 Lätt, 16 Medel och 5 Svår. OLDEMOR och OLDEFAR avser alla grenar av släktträdet. De tidigare mer specifika MORS MORMOR och MORS MORFAR behåller sina betydelser. Kategoritestet omfattar nu både primär och sekundär kategoritillhörighet.
+
+Bokmålsbanken omfattar 550 ord i 16 kategorier. Kontrollen omfattar 6 050 ledtrådsuppslag och 5 500 ordmotsvarigheter, utöver älvkontrollerna. Ett tidigare testförsök överskred standardgränsen på fem sekunder. De riktade testerna körs med upp till 15 sekunder per test utan ändrade synkkrav. Fortsätt med återstående familjebegrepp, andra uttryck, teman och språkegen grammatik. Flygplanets stavningskrock återstår.
+

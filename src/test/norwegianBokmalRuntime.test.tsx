@@ -21,22 +21,25 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 524 reviewed entries including the holiday category', () => {
+it('publishes 550 reviewed entries and preserves primary and secondary categories', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(524);
-  expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:french-expressions'})).map(word => word.word)).toEqual(['T-SKJORTE']);
+  expect(words).toHaveLength(550);
+  const expressions = words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:french-expressions'})).map(word => word.word);
+  expect(expressions).toHaveLength(23);
+  expect(expressions).toEqual(expect.arrayContaining(['T-SKJORTE', 'BARNEBOK', 'SOLBESKYTTELSE']));
   const counts = words.reduce<Record<string, number>>((all, word) => {
     const key = word.categoryIds?.[0] ?? '';
     all[key] = (all[key] ?? 0) + 1;
     return all;
   }, {});
-  expect(counts['legacy-48c3b6677469646572']).toBe(25);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([19, 21, 25, 25, 25, 27, 27, 29, 35, 35, 39, 43, 54, 57, 63]);
+  expect(counts['legacy-48c3b6677469646572']).toBe(28);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 22, 23, 25, 26, 27, 27, 28, 29, 35, 36, 42, 44, 59, 63, 63]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'})).map(word => word.word)).toEqual(['LEGO']);
   expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);
   for (const categoryId of Object.keys(counts)) {
-    expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: `id:${categoryId}`}))).toHaveLength(counts[categoryId]);
+    const expected = words.filter(word => word.categoryIds?.includes(categoryId));
+    expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: `id:${categoryId}`}))).toEqual(expected);
   }
 });
 
