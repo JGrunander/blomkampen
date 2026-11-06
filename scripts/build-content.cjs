@@ -6,7 +6,8 @@ const rawBank=readBank();
 const {applyGrammarReview}=loadTS('src/content/grammarReview.ts');
 const foundation=JSON.parse(fs.readFileSync(path.join(root,'src/content/reviews/grammar-foundation.json'),'utf8'));
 const finnishContinuation=JSON.parse(fs.readFileSync(path.join(root,'src/content/reviews/finnish-continuation-2026-11-06.json'),'utf8'));
-const bank=applyGrammarReview(applyGrammarReview(rawBank,foundation),finnishContinuation);assertValid(bank);
+const finnishContinuation02=JSON.parse(fs.readFileSync(path.join(root,'src/content/reviews/finnish-continuation-02-2026-11-06.json'),'utf8'));
+const bank=applyGrammarReview(applyGrammarReview(applyGrammarReview(rawBank,foundation),finnishContinuation),finnishContinuation02);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');

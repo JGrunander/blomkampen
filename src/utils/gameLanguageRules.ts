@@ -5,7 +5,10 @@ import type { Language } from "@/components/LanguageSelector";
 import { extractCategoryName } from "./wordClassHelper";
 
 export const alphabetFor = (language: Language): string => ({
-  fi: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ",
+  // Š and Ž belong to the extended Finnish alphabet. The remaining letters
+  // keep reviewed foreign place names (for example Chișinău and Brasília)
+  // fully playable instead of silently stripping their spelling.
+  fi: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖŠŽĂȘÉÍ",
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ",
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   fr: "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸ",
@@ -40,4 +43,5 @@ export function emptyWord(language: Language, difficulty: "easy" | "hard") {
 export function guessLetters(letter:string,language:string):string[]{
   return language==='sv'&&(letter==='E'||letter==='É')?['E','É']:[letter];
 }
+
 

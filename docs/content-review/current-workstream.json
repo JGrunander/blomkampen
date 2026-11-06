@@ -3,7 +3,7 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16127,
+    "publishedEntriesAfter": 16187,
     "addedFinnishVocabularyCluePairs": 68,
     "reviewedVocabularyConceptsInLargeBlock": 25,
     "remainingBeginnerFinnishLookups": 0,
@@ -33,6 +33,19 @@
     "linkedExistingFinnishEntries": 71,
     "newFinnishEntriesFromSemanticSync": 6,
     "newSemanticEntryAllLanguageLookups": 60,
+    "reviewedSwedishSignConcepts": 35,
+    "swedishSignEntriesWithFinnishClues": 315,
+    "swedishSignActualFinnishLookups": 315,
+    "reviewedFinnishGeographyConcepts": 60,
+    "newFinnishGeographyEntries": 60,
+    "linkedExistingGeographyPeers": 540,
+    "geographyAllLanguageLookups": 600,
+    "geographyLevels": {
+      "easy": 14,
+      "medium": 24,
+      "hard": 22
+    },
+    "finnishContinentCategoryLabels": 5,
     "finnishWordClassDescriptions": "complete for every currently supported word-class explanation",
     "contentBuild": "passed",
     "productionBuild": "passed",
@@ -47,15 +60,28 @@
       ]
     },
     "latestScopedTests": {
-      "passed": 13,
+      "passed": 63,
       "failed": 0,
       "files": [
         "newWordLevelPolicy.test.ts",
-        "grammarFoundation.test.ts",
-        "finnishRuntime.test.tsx"
+        "finnishRuntime.test.tsx",
+        "alphabetLayout.test.tsx",
+        "geographyMapReview.test.tsx",
+        "geographyHintHeader.test.tsx",
+        "sharedVocabulary.test.ts (keyboard case with 15 s limit)"
       ]
     },
-    "keyboardAndRuntime": "passed: Finnish round, Ä/Ö on-screen input, Finnish country questions, teacher UI and built-in round",
+    "keyboardAndRuntime": "passed: Finnish round, Finnish country questions and every published answer playable; Finnish keyboard now includes extended letters needed by reviewed place names (Š Ž Ă Ș É Í)",
+    "broaderTargetedRun": {
+      "passed": 69,
+      "failed": 4,
+      "knownFailures": [
+        "geographyWordLinks: local workspace lacks public/flags/se.svg",
+        "sharedVocabulary full concept sync: Finnish counterpart for legacy.sv.0163 remains unfinished",
+        "sharedVocabulary CJK answer-leak check: pre-existing wordclass.20261101.zh-Hans.adverb.003.0 contains its one-character answer",
+        "sharedVocabulary keyboard case exceeded its 5 s default; the same case passed separately with a 15 s limit"
+      ]
+    },
     "fullVitest": "attempted but process was killed with exit 137 by the local resource limit; scoped suites pass",
     "languageSync": {
       "passedBeforeCurrentGap": [
@@ -64,16 +90,16 @@
         "39 food meanings across 10 languages",
         "63 animal concepts / 6300 directed lookups"
       ],
-      "currentGap": "All 24 Finnish-native grammar exercises now have both clue choices in every one of the ten clue languages, and all 77 previously detected French-to-Finnish vocabulary peer gaps are resolved. The next strict French regression gap is Finnish clue support for sign.support.sv-word-sign.HEJ.fr. The current French regression inventory has 177 Finnish gaps: 35 Swedish-sign/fingerspelling supports, 69 vocabulary/geography entries, 18 character-image entries and 55 building-image entries. Do not weaken this requirement."
+      "currentGap": "All 35 Swedish-sign/fingerspelling concepts and all 60 previously missing geography concepts now have Finnish support. The next strict French regression gap is pop.char.simba.fr in Finnish. The remaining regression inventory has 82 Finnish gaps: 9 ordinary character entries, 18 character-image entries and 55 building-image entries. Two older Swedish gaps are separate. Do not weaken this requirement."
     },
     "broadAudit": {
-      "entries": 16127,
-      "vocabularyEntries": 10796,
-      "missingClueLookups": 1882,
-      "finnishMissing": 1848
+      "entries": 16187,
+      "vocabularyEntries": 10856,
+      "missingClueLookups": 1342,
+      "finnishMissing": 1308
     },
     "complete": false,
-    "next": "Add reviewed Finnish clue pairs for the 35 Swedish-sign and fingerspelling support entries, then continue the remaining vocabulary/geography, character-image and building-image gaps and the broader 1848-item Finnish lookup queue. Verify full Finnish concept and theme coverage before Norwegian Bokmal.",
+    "next": "Continue the 9 ordinary character entries, 18 character-image entries and 55 building-image entries, then the broader 1308-item Finnish lookup queue. Resolve or explicitly review the known broader test failures and verify full Finnish concept/theme coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
@@ -94,7 +120,9 @@
       "docs/content-review/finnish-practice-clues-01-2026-11-06.json",
       "docs/content-review/finnish-native-case-clues-01-2026-11-06.json",
       "docs/content-review/finnish-native-grammar-clues-02-2026-11-06.json",
-      "docs/content-review/finnish-french-semantic-links-01-2026-11-06.json"
+      "docs/content-review/finnish-french-semantic-links-01-2026-11-06.json",
+      "docs/content-review/finnish-swedish-sign-clues-01-2026-11-06.json",
+      "docs/content-review/finnish-geography-01-2026-11-06.json"
     ]
   },
   "finnishVocabularyClues18": {
