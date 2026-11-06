@@ -1116,3 +1116,9 @@ Bokmålsbanken omfattar 460 ord i 15 kategorier. Kontrollen omfattar 5 060 ledtr
 
 Bokmålsbanken omfattar 485 ord i 16 kategorier. Kontrollen omfattar 5 335 ledtrådsuppslag och 4 850 motsvarighetsuppslag, utöver älvkontrollerna. Fortsätt med kvarvarande vardagsbegrepp, teman och bokmålsspecifika övningar. Flygplanets stavningskrock med verbet FLY återstår. Danska påbörjas efter helhetskontrollen.
 
+# Norska bokmål – block 11, 2026-11-06
+
+39 ord har granskats individuellt inom mat, kroppen, skolan, djur, natur, vardagssaker och känslor. Nivåer: 15 Lätt, 18 Medel och 6 Svår. De odlade amerikanska blåbären skiljs från skogens blåbär och tordenvær från ljudet torden.
+
+Bokmålsbanken omfattar 524 ord i 16 kategorier. Kontroll: 5 764 ledtrådsuppslag och 5 240 motsvarighetsuppslag, utöver älvkontrollerna. Fortsätt med återstående sammansättningar, familjebegrepp och teman. Flygplanets stavningskrock med verbet FLY och språkegna grammatikövningar återstår.
+
