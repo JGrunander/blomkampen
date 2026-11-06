@@ -1098,3 +1098,9 @@ Bokmålsbanken omfattar 348 ord i 14 kategorier. Kontrollen verifierar 3 828 upp
 
 Bokmålsbanken omfattar 397 ord i 14 kategorier. Kontrollen verifierar 4 367 ledtrådsuppslag och 3 970 motsvarigheter, plus tidigare älvlänkar. Fortsätt med sport, kläder och hem samt inventering av teman och språkegna övningar.
 
+# Norska bokmål – block 8, 2026-11-06
+
+26 individuellt granskade ord inom sport (10), kläder (7) och hem (9). Nivåerna är 8 Lätt, 13 Medel och 5 Svår. Spelposterna för träterrass och stenlagd uteplats behåller olika betydelser och egna ledtrådspar.
+
+Bokmålsbanken omfattar 423 ord i 15 kategorier. T-SKJORTE finns under både kläder och Ord og uttrykk. Innehållsbygget fångade den saknade bokmålsetiketten för den sekundära kategorin, som nu ingår i kontrollen. Kontrollen omfattar 4 653 ledtrådsuppslag och 4 230 motsvarighetsuppslag, plus tidigare älvlänkar. Fortsätt med återstående färger, vardagssaker och gemensamma sportbegrepp. Granska högtider och övriga teman separat, följt av språkegna övningar och full täckningskontroll.
+
