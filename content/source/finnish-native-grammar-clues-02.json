@@ -1,0 +1,316 @@
+{
+  "directTemplates": {
+    "partitiveObject": {
+      "sv": "Skriv objektet i partitiv ({noun}).",
+      "en": "Write the object in the partitive case ({noun}).",
+      "sr": "Напиши објекат у партитиву ({noun}).",
+      "de": "Schreibe das Objekt im Partitiv ({noun}).",
+      "es": "Escribe el objeto en caso partitivo ({noun}).",
+      "zh-Hans": "用部分格写出宾语（{noun}）。",
+      "ja": "目的語を分格にして書きましょう（{noun}）。",
+      "ko": "목적어를 부분격으로 쓰세요 ({noun}).",
+      "fr": "Écris le complément d’objet au cas partitif ({noun})."
+    },
+    "totalObject": {
+      "sv": "Skriv helobjektet i rätt form ({noun}).",
+      "en": "Write the total object in the correct form ({noun}).",
+      "sr": "Напиши потпуни објекат у одговарајућем облику ({noun}).",
+      "de": "Schreibe das Totalobjekt in der richtigen Form ({noun}).",
+      "es": "Escribe el objeto total en la forma correcta ({noun}).",
+      "zh-Hans": "用正确的形式写出全量宾语（{noun}）。",
+      "ja": "全体目的語を正しい形で書きましょう（{noun}）。",
+      "ko": "전체 목적어를 알맞은 형태로 쓰세요 ({noun}).",
+      "fr": "Écris l’objet total à la forme correcte ({noun})."
+    },
+    "afterCardinal": {
+      "sv": "Skriv substantivet efter grundtalet ({noun}).",
+      "en": "Write the noun after the cardinal number ({noun}).",
+      "sr": "Напиши именицу после основног броја ({noun}).",
+      "de": "Schreibe das Substantiv nach der Grundzahl ({noun}).",
+      "es": "Escribe el sustantivo después del número cardinal ({noun}).",
+      "zh-Hans": "写出基数词后面的名词（{noun}）。",
+      "ja": "基数詞の後の名詞を書きましょう（{noun}）。",
+      "ko": "기수 뒤에 오는 명사를 쓰세요 ({noun}).",
+      "fr": "Écris le nom après le nombre cardinal ({noun})."
+    },
+    "consonantGradation": {
+      "sv": "Böj ordet och kontrollera stadieväxlingen ({noun}).",
+      "en": "Inflect the word and check consonant gradation ({noun}).",
+      "sr": "Промени реч по падежу и провери градацију сугласника ({noun}).",
+      "de": "Flektiere das Wort und beachte den Stufenwechsel ({noun}).",
+      "es": "Flexiona la palabra y comprueba la gradación consonántica ({noun}).",
+      "zh-Hans": "变格这个词，并检查辅音交替（{noun}）。",
+      "ja": "語を格変化させ、子音階程交替を確認しましょう（{noun}）。",
+      "ko": "단어를 굴절시키고 자음 단계 교체를 확인하세요 ({noun}).",
+      "fr": "Fléchis le mot et vérifie l’alternance consonantique ({noun})."
+    },
+    "vowelHarmony": {
+      "sv": "Böj ordet och välj en ändelse som följer vokalharmonin ({noun}).",
+      "en": "Inflect the word and choose an ending that follows vowel harmony ({noun}).",
+      "sr": "Промени реч и изабери наставак у складу са вокалном хармонијом ({noun}).",
+      "de": "Flektiere das Wort und wähle eine Endung nach der Vokalharmonie ({noun}).",
+      "es": "Flexiona la palabra y elige una terminación que respete la armonía vocálica ({noun}).",
+      "zh-Hans": "变格这个词，并选择符合元音和谐的词尾（{noun}）。",
+      "ja": "語を格変化させ、母音調和に合う語尾を選びましょう（{noun}）。",
+      "ko": "단어를 굴절시키고 모음 조화에 맞는 어미를 고르세요 ({noun}).",
+      "fr": "Fléchis le mot et choisis une terminaison qui respecte l’harmonie vocalique ({noun})."
+    }
+  },
+  "entries": [
+    {
+      "entryId": "practice.fi.ongoing-reading",
+      "answer": "KIRJAA",
+      "noun": "kirja",
+      "template": "partitiveObject",
+      "vagueLead": {
+        "sv": "Läsningen är inte färdig. (kirja)",
+        "en": "The reading is still in progress. (kirja)",
+        "sr": "Читање још није завршено. (kirja)",
+        "de": "Das Lesen ist noch nicht abgeschlossen. (kirja)",
+        "es": "La lectura aún no ha terminado. (kirja)",
+        "zh-Hans": "阅读还没有完成。（kirja）",
+        "ja": "読書はまだ終わっていません。（kirja）",
+        "ko": "읽기가 아직 끝나지 않았어요. (kirja)",
+        "fr": "La lecture n’est pas encore terminée. (kirja)"
+      }
+    },
+    {
+      "entryId": "practice.fi.finished-reading",
+      "answer": "KIRJAN",
+      "noun": "kirja",
+      "template": "totalObject",
+      "vagueLead": {
+        "sv": "Jag läste klart hela verket. (kirja)",
+        "en": "I finished reading the whole work. (kirja)",
+        "sr": "Прочитао сам цело дело. (kirja)",
+        "de": "Ich habe das ganze Werk zu Ende gelesen. (kirja)",
+        "es": "Terminé de leer la obra completa. (kirja)",
+        "zh-Hans": "我读完了整部作品。（kirja）",
+        "ja": "作品を最後まで読み終えました。（kirja）",
+        "ko": "작품 전체를 끝까지 읽었어요. (kirja)",
+        "fr": "J’ai lu l’œuvre entière jusqu’au bout. (kirja)"
+      }
+    },
+    {
+      "entryId": "practice.fi.negative-milk",
+      "answer": "MAITOA",
+      "noun": "maito",
+      "template": "partitiveObject",
+      "vagueLead": {
+        "sv": "Nekningen påverkar objektets form. (maito)",
+        "en": "Negation affects the form of the object. (maito)",
+        "sr": "Одрицање утиче на облик објекта. (maito)",
+        "de": "Die Verneinung beeinflusst die Form des Objekts. (maito)",
+        "es": "La negación afecta a la forma del objeto. (maito)",
+        "zh-Hans": "否定会影响宾语的形式。（maito）",
+        "ja": "否定文では目的語の形が変わります。（maito）",
+        "ko": "부정문에서는 목적어의 형태가 달라져요. (maito)",
+        "fr": "La négation modifie la forme du complément d’objet. (maito)"
+      }
+    },
+    {
+      "entryId": "practice.fi.some-water",
+      "answer": "VETTÄ",
+      "noun": "vesi",
+      "template": "partitiveObject",
+      "vagueLead": {
+        "sv": "Det handlar om en mängd som inte räknas i stycken. (vesi)",
+        "en": "This is an amount that is not counted as individual items. (vesi)",
+        "sr": "Реч је о количини која се не броји по комадима. (vesi)",
+        "de": "Es geht um eine Menge, die nicht in einzelnen Stücken gezählt wird. (vesi)",
+        "es": "Se trata de una cantidad que no se cuenta por unidades. (vesi)",
+        "zh-Hans": "这里表示的是不按个数计算的量。（vesi）",
+        "ja": "個数で数えない量を表しています。（vesi）",
+        "ko": "낱개로 세지 않는 양을 나타내요. (vesi)",
+        "fr": "Il s’agit d’une quantité qui ne se compte pas en unités. (vesi)"
+      }
+    },
+    {
+      "entryId": "practice.fi.two-apples",
+      "answer": "OMENAA",
+      "noun": "omena",
+      "template": "afterCardinal",
+      "vagueLead": {
+        "sv": "Ordet står efter ett grundtal. (omena)",
+        "en": "The word comes after a cardinal number. (omena)",
+        "sr": "Реч стоји после основног броја. (omena)",
+        "de": "Das Wort steht nach einer Grundzahl. (omena)",
+        "es": "La palabra aparece después de un número cardinal. (omena)",
+        "zh-Hans": "这个词位于基数词之后。（omena）",
+        "ja": "この語は基数詞の後にあります。（omena）",
+        "ko": "이 단어는 기수 뒤에 와요. (omena)",
+        "fr": "Le mot se trouve après un nombre cardinal. (omena)"
+      }
+    },
+    {
+      "entryId": "practice.fi.three-cats",
+      "answer": "KISSAA",
+      "noun": "kissa",
+      "template": "afterCardinal",
+      "vagueLead": {
+        "sv": "Djuren räknas med ett grundtal. (kissa)",
+        "en": "The animals are counted with a cardinal number. (kissa)",
+        "sr": "Животиње се броје основним бројем. (kissa)",
+        "de": "Die Tiere werden mit einer Grundzahl gezählt. (kissa)",
+        "es": "Los animales se cuentan con un número cardinal. (kissa)",
+        "zh-Hans": "用基数词数这些动物。（kissa）",
+        "ja": "動物を基数詞で数えています。（kissa）",
+        "ko": "동물을 기수로 세고 있어요. (kissa)",
+        "fr": "Les animaux sont comptés avec un nombre cardinal. (kissa)"
+      }
+    },
+    {
+      "entryId": "practice.fi.flower-owner",
+      "answer": "KUKAN",
+      "noun": "kukka",
+      "template": "consonantGradation",
+      "vagueLead": {
+        "sv": "Stjälken tillhör en enda växt. (kukka)",
+        "en": "The stem belongs to a single plant. (kukka)",
+        "sr": "Стабљика припада једној биљци. (kukka)",
+        "de": "Der Stängel gehört zu einer einzelnen Pflanze. (kukka)",
+        "es": "El tallo pertenece a una sola planta. (kukka)",
+        "zh-Hans": "这根茎属于一株植物。（kukka）",
+        "ja": "茎は一つの植物のものです。（kukka）",
+        "ko": "줄기는 한 식물의 것이에요. (kukka)",
+        "fr": "La tige appartient à une seule plante. (kukka)"
+      }
+    },
+    {
+      "entryId": "practice.fi.shop-owner",
+      "answer": "KAUPAN",
+      "noun": "kauppa",
+      "template": "consonantGradation",
+      "vagueLead": {
+        "sv": "Dörren tillhör butiken. (kauppa)",
+        "en": "The door belongs to the shop. (kauppa)",
+        "sr": "Врата припадају продавници. (kauppa)",
+        "de": "Die Tür gehört zum Geschäft. (kauppa)",
+        "es": "La puerta pertenece a la tienda. (kauppa)",
+        "zh-Hans": "这扇门属于商店。（kauppa）",
+        "ja": "そのドアは店のものです。（kauppa）",
+        "ko": "그 문은 가게의 것이에요. (kauppa)",
+        "fr": "La porte appartient au magasin. (kauppa)"
+      }
+    },
+    {
+      "entryId": "practice.fi.mat-owner",
+      "answer": "MATON",
+      "noun": "matto",
+      "template": "consonantGradation",
+      "vagueLead": {
+        "sv": "Kanten tillhör textilen på golvet. (matto)",
+        "en": "The edge belongs to the textile on the floor. (matto)",
+        "sr": "Ивица припада текстилу на поду. (matto)",
+        "de": "Der Rand gehört zu dem Textil auf dem Boden. (matto)",
+        "es": "El borde pertenece al tejido que está en el suelo. (matto)",
+        "zh-Hans": "这条边属于地板上的织物。（matto）",
+        "ja": "その縁は床にある敷物のものです。（matto）",
+        "ko": "그 가장자리는 바닥에 있는 직물의 것이에요. (matto)",
+        "fr": "Le bord appartient au textile posé sur le sol. (matto)"
+      }
+    },
+    {
+      "entryId": "practice.fi.street-inside",
+      "answer": "KADULLA",
+      "noun": "katu",
+      "template": "consonantGradation",
+      "vagueLead": {
+        "sv": "Bilarna befinner sig på gatans yta. (katu)",
+        "en": "The cars are on the surface of the street. (katu)",
+        "sr": "Аутомобили су на површини улице. (katu)",
+        "de": "Die Autos befinden sich auf der Straße. (katu)",
+        "es": "Los coches están sobre la superficie de la calle. (katu)",
+        "zh-Hans": "汽车在街道表面上。（katu）",
+        "ja": "車は通りの表面にあります。（katu）",
+        "ko": "자동차들은 거리 표면 위에 있어요. (katu)",
+        "fr": "Les voitures se trouvent sur la chaussée. (katu)"
+      }
+    },
+    {
+      "entryId": "practice.fi.table-owner",
+      "answer": "PÖYDÄN",
+      "noun": "pöytä",
+      "template": "consonantGradation",
+      "vagueLead": {
+        "sv": "Benet tillhör en möbel. (pöytä)",
+        "en": "The leg belongs to a piece of furniture. (pöytä)",
+        "sr": "Нога припада комаду намештаја. (pöytä)",
+        "de": "Das Bein gehört zu einem Möbelstück. (pöytä)",
+        "es": "La pata pertenece a un mueble. (pöytä)",
+        "zh-Hans": "这条腿属于一件家具。（pöytä）",
+        "ja": "その脚は家具の一部です。（pöytä）",
+        "ko": "그 다리는 가구의 일부예요. (pöytä)",
+        "fr": "Le pied appartient à un meuble. (pöytä)"
+      }
+    },
+    {
+      "entryId": "practice.fi.forest-inside",
+      "answer": "METSÄSSÄ",
+      "noun": "metsä",
+      "template": "vowelHarmony",
+      "vagueLead": {
+        "sv": "Välj ändelsen som passar främre vokaler. (metsä)",
+        "en": "Choose the ending that matches front vowels. (metsä)",
+        "sr": "Изабери наставак који одговара предњим самогласницима. (metsä)",
+        "de": "Wähle die Endung, die zu den vorderen Vokalen passt. (metsä)",
+        "es": "Elige la terminación que corresponde a las vocales anteriores. (metsä)",
+        "zh-Hans": "选择与前元音相配的词尾。（metsä）",
+        "ja": "前舌母音に合う語尾を選びましょう。（metsä）",
+        "ko": "전설 모음에 맞는 어미를 고르세요. (metsä)",
+        "fr": "Choisis la terminaison adaptée aux voyelles antérieures. (metsä)"
+      }
+    },
+    {
+      "entryId": "practice.fi.village-inside",
+      "answer": "KYLÄSSÄ",
+      "noun": "kylä",
+      "template": "vowelHarmony",
+      "vagueLead": {
+        "sv": "Ordet innehåller y och ä. (kylä)",
+        "en": "The word contains y and ä. (kylä)",
+        "sr": "Реч садржи y и ä. (kylä)",
+        "de": "Das Wort enthält y und ä. (kylä)",
+        "es": "La palabra contiene y y ä. (kylä)",
+        "zh-Hans": "这个词含有 y 和 ä。（kylä）",
+        "ja": "この語には y と ä が含まれています。（kylä）",
+        "ko": "이 단어에는 y와 ä가 들어 있어요. (kylä)",
+        "fr": "Le mot contient y et ä. (kylä)"
+      }
+    },
+    {
+      "entryId": "practice.fi.yard-inside",
+      "answer": "PIHASSA",
+      "noun": "piha",
+      "template": "vowelHarmony",
+      "vagueLead": {
+        "sv": "Ordets bakre vokal bestämmer ändelsens vokal. (piha)",
+        "en": "The word’s back vowel determines the vowel in the ending. (piha)",
+        "sr": "Задњи самогласник у речи одређује самогласник у наставку. (piha)",
+        "de": "Der hintere Vokal des Wortes bestimmt den Vokal der Endung. (piha)",
+        "es": "La vocal posterior de la palabra determina la vocal de la terminación. (piha)",
+        "zh-Hans": "词中的后元音决定词尾使用哪个元音。（piha）",
+        "ja": "語の後舌母音によって語尾の母音が決まります。（piha）",
+        "ko": "단어의 후설 모음이 어미의 모음을 결정해요. (piha)",
+        "fr": "La voyelle postérieure du mot détermine celle de la terminaison. (piha)"
+      }
+    },
+    {
+      "entryId": "practice.fi.shop-inside",
+      "answer": "KAUPASSA",
+      "noun": "kauppa",
+      "template": "vowelHarmony",
+      "vagueLead": {
+        "sv": "Vi är inne i butiken. Kontrollera också stamkonsonanten. (kauppa)",
+        "en": "We are inside the shop. Check the stem consonant too. (kauppa)",
+        "sr": "Налазимо се у продавници. Провери и сугласник у основи. (kauppa)",
+        "de": "Wir sind im Geschäft. Prüfe auch den Konsonanten im Wortstamm. (kauppa)",
+        "es": "Estamos dentro de la tienda. Comprueba también la consonante de la raíz. (kauppa)",
+        "zh-Hans": "我们在商店里面。还要检查词干中的辅音。（kauppa）",
+        "ja": "私たちは店の中にいます。語幹の子音も確認しましょう。（kauppa）",
+        "ko": "우리는 가게 안에 있어요. 어간의 자음도 확인하세요. (kauppa)",
+        "fr": "Nous sommes dans le magasin. Vérifie aussi la consonne du radical. (kauppa)"
+      }
+    }
+  ]
+}

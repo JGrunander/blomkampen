@@ -3,7 +3,7 @@
     "date": "2026-11-06",
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
-    "publishedEntriesAfter": 16121,
+    "publishedEntriesAfter": 16127,
     "addedFinnishVocabularyCluePairs": 68,
     "reviewedVocabularyConceptsInLargeBlock": 25,
     "remainingBeginnerFinnishLookups": 0,
@@ -25,7 +25,14 @@
     "reviewedFinnishNativeCaseExercises": 9,
     "addedOtherLanguageCaseCluePairs": 81,
     "addedOtherLanguageIndependentCaseClues": 162,
-    "remainingFinnishNativeGrammarExercisesWithoutFullClueCoverage": 15,
+    "reviewedFinnishNativeGrammarExercises": 24,
+    "addedOtherLanguageNativeGrammarCluePairs": 216,
+    "addedOtherLanguageIndependentNativeGrammarClues": 432,
+    "remainingFinnishNativeGrammarExercisesWithoutFullClueCoverage": 0,
+    "reviewedFrenchFinnishSemanticLinks": 77,
+    "linkedExistingFinnishEntries": 71,
+    "newFinnishEntriesFromSemanticSync": 6,
+    "newSemanticEntryAllLanguageLookups": 60,
     "finnishWordClassDescriptions": "complete for every currently supported word-class explanation",
     "contentBuild": "passed",
     "productionBuild": "passed",
@@ -39,6 +46,15 @@
         "finnishRuntime.test.tsx"
       ]
     },
+    "latestScopedTests": {
+      "passed": 13,
+      "failed": 0,
+      "files": [
+        "newWordLevelPolicy.test.ts",
+        "grammarFoundation.test.ts",
+        "finnishRuntime.test.tsx"
+      ]
+    },
     "keyboardAndRuntime": "passed: Finnish round, Ä/Ö on-screen input, Finnish country questions, teacher UI and built-in round",
     "fullVitest": "attempted but process was killed with exit 137 by the local resource limit; scoped suites pass",
     "languageSync": {
@@ -48,16 +64,16 @@
         "39 food meanings across 10 languages",
         "63 animal concepts / 6300 directed lookups"
       ],
-      "currentGap": "Nine Finnish-native case exercises now have both clue choices in all other nine clue languages. The remaining 15 Finnish-native grammar exercises still lack that coverage; first failing lookup is practice.fi.ongoing-reading with Swedish clues. Do not weaken this requirement."
+      "currentGap": "All 24 Finnish-native grammar exercises now have both clue choices in every one of the ten clue languages, and all 77 previously detected French-to-Finnish vocabulary peer gaps are resolved. The next strict French regression gap is Finnish clue support for sign.support.sv-word-sign.HEJ.fr. The current French regression inventory has 177 Finnish gaps: 35 Swedish-sign/fingerspelling supports, 69 vocabulary/geography entries, 18 character-image entries and 55 building-image entries. Do not weaken this requirement."
     },
     "broadAudit": {
-      "entries": 16121,
-      "vocabularyEntries": 10790,
-      "missingClueLookups": 1898,
-      "finnishMissing": 1864
+      "entries": 16127,
+      "vocabularyEntries": 10796,
+      "missingClueLookups": 1882,
+      "finnishMissing": 1848
     },
     "complete": false,
-    "next": "Add reviewed clue pairs in the other nine clue languages for the remaining 15 Finnish-native grammar exercises, starting with practice.fi.ongoing-reading, then continue the 1864 Finnish vocabulary/theme/geography lookup queue and verify full Finnish concept coverage before Norwegian Bokmal.",
+    "next": "Add reviewed Finnish clue pairs for the 35 Swedish-sign and fingerspelling support entries, then continue the remaining vocabulary/geography, character-image and building-image gaps and the broader 1848-item Finnish lookup queue. Verify full Finnish concept and theme coverage before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
@@ -76,7 +92,9 @@
       "docs/content-review/finnish-grammar-foundation-01-2026-11-05.json",
       "docs/content-review/finnish-school-sync-01-2026-11-05.json",
       "docs/content-review/finnish-practice-clues-01-2026-11-06.json",
-      "docs/content-review/finnish-native-case-clues-01-2026-11-06.json"
+      "docs/content-review/finnish-native-case-clues-01-2026-11-06.json",
+      "docs/content-review/finnish-native-grammar-clues-02-2026-11-06.json",
+      "docs/content-review/finnish-french-semantic-links-01-2026-11-06.json"
     ]
   },
   "finnishVocabularyClues18": {
