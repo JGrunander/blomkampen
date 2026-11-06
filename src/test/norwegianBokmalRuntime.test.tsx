@@ -21,9 +21,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 649 reviewed entries and preserves category and geography rules', () => {
+it('publishes 675 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(649);
+  expect(words).toHaveLength(675);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -39,7 +39,7 @@ it('publishes 649 reviewed entries and preserves category and geography rules', 
   expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 2, 4, 4, 4, 5, 5, 7, 10, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 2, 4, 4, 4, 5, 7, 10, 13, 15, 21, 23, 25, 26, 27, 27, 28, 28, 29, 31, 35, 36, 44, 44, 60, 63, 63]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
   expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);
@@ -47,7 +47,11 @@ it('publishes 649 reviewed entries and preserves category and geography rules', 
   expect(worldCountries).toHaveLength(24);
   expect(worldCountries.every(word => word.geoEntityId?.startsWith('country:'))).toBe(true);
   expect(worldCountries.find(word => word.word === 'ENGLAND')?.geoEntityId).toBe('country:GB-ENG');
-  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'}))).toEqual(words.filter(word => word.word === 'LEGO' || nordic.includes(word) || worldCountries.includes(word)));
+  const europeanExpansion = words.filter(word => /^geo\.(country|capital)\.[A-Z]{2}\.sv\.nb$/.test(word.entryId ?? ''));
+  expect(europeanExpansion).toHaveLength(26);
+  expect(europeanExpansion.filter(word => word.geoEntityId?.startsWith('capital:'))).toHaveLength(13);
+  expect(europeanExpansion.filter(word => word.geoEntityId?.startsWith('country:'))).toHaveLength(13);
+  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'}))).toEqual(words.filter(word => word.word === 'LEGO' || nordic.includes(word) || worldCountries.includes(word) || europeanExpansion.includes(word)));
   expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);
   for (const categoryId of Object.keys(counts)) {
     const expected = words.filter(word => word.categoryIds?.includes(categoryId));

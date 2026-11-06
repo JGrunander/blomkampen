@@ -1160,3 +1160,9 @@ Bokmålsbanken omfattar 649 ord i 27 kategorier. Innehålls- och produktionsbygg
 
 Aktuell arbetsordning är finska, bokmål, danska, isländska, italienska, amerikansk engelska, kanadensisk engelska och australisk engelska. Varje engelsk variant får eget språkval, flagga, regional stavning, ordval, ledtrådar och uppläsning. Befintliga engelska val bevaras. Automatiken avslutas först när hela listan är färdig och verifierad.
 
+# Norska bokmål – block 18, 2026-11-06
+
+13 europeiska länder och deras huvudstäder granskades individuellt. Nivåerna är 6 Lätt, 16 Medel och 4 Svår. Landsfrågorna har egna ledtrådspar och flaggor, medan huvudstäderna har egna ledtrådspar och kartpunkter. BERN beskrivs som förbundssäte. Bland annat LISBOA, WARSZAWA och PRAHA följer [Språkrådets namnlista](https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/utanlandske-stadnamn/).
+
+Bokmålsbanken omfattar 675 spelbara ord i 27 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 7 425 ledtrådsuppslag och 6 750 ordmotsvarigheter, plus tidigare älv- och tallänkar. Nästa Europablock börjar vid `geo.country.SI.sv`. Återstående geografi och teman, räkneordet TRE, bokmålsspecifik grammatik och helhetskontroll återstår före danskan.
+
