@@ -1,3 +1,9 @@
+# Finska – block 39: tyska nybörjarord och skinka, 2026-11-06
+
+76 tyska nybörjarposter och SCHINKEN fick en betydelselänk till ett befintligt finskt svar. Bland annat avser SCHLOSS ett dörrlås (LUKKO), NAGEL en spik (NAULA) och KRABBELN rörelse på händer och knän (KONTATA). De befintliga nivåerna och de tyska frågornas ledtrådar bevaras. Inga finska dubbletter tillkom. Innehålls- och produktionsbygget, 11 riktade tester och 847 ledtrådsuppslag passerade. Ordfrågeauditen har fortsatt noll finska ledtrådsluckor.
+
+Nästa del är de 17 återstående tyska ordposterna i samma kontrollurval. Femton är äldre barnviseord, som ska hållas åtskilda från spelbara sångluckor. Övriga två gäller den serbiska Slava-traditionen och Ivanjdan. Därefter återstår synkkontroller för andra språk och kända breda testfel. Kontroll: `node scripts/finnish-german-beginner-sync.cjs`. Bas: `3d097ef`.
+
 # Finska – block 38: spelbara barnvisor, 2026-11-06
 
 Fyra finska ordluckor från två traditionella visor ingår i den befintliga kategorin Lastenlaulut. Varje fråga maskerar ett ord och har två ledtrådar på vart och ett av de tio ledtrådsspråken. LAPSET är Lätt, JÄNÖNEN och HYPPELE är Medel och HYÖRII är Svår. Bara kort traditionell sångtext används. Källor för `Piiri pieni pyörii`: https://kansalliskirjasto.finna.fi/Record/fikka.4898680 och https://verkkoarkisto.kansalliskirjasto.fi/va/index.php/videos/video/%2A7F0A_yETcvY . Källa för `Jänis istui maassa`: https://www.isof.se/minoritetssprak/suomi/kielenedistaminen/suomea-perheen-pienimmille/lorupussi/janis-istui-maassa .
