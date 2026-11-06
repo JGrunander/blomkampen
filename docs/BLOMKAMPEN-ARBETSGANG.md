@@ -1,3 +1,9 @@
+# Finska – block 36: tempusledtrådar, 2026-11-06
+
+59 äldre tempusposter fick två finska ledtrådar var. De svenska, engelska och serbiska svaren och luckmeningarna bevaras. Den direkta ledtråden anger betydelse och språkets form. Den indirekta ledtråden hjälper spelaren att tolka originalmeningen. Exempel är engelsk ing-form efter be och serbiskt particip som böjs efter genus.
+
+Innehålls- och produktionsbygget, 59 ledtrådsuppslag och 16 riktade tester passerade. Ordfrågeauditen visar 112 finska luckor av 146 totalt. Nästa block granskar sammansättningar enligt originalspråkets skrivregler och därefter högtider och återstående vardagsord. Spelbara finska barnvisor och den fulla språkverifieringen återstår. Kontroll: `node scripts/finnish-legacy-tense-clues.cjs`. Bas: `283dab3`.
+
 # Finska – block 35: Frost och äldre barnviseord, 2026-11-06
 
 De tio Frost-begreppen har finska spelposter med två olika ledtrådar och egna nivåbedömningar (5 Lätt, 3 Medel, 2 Svår). KIVIPEIKKO gäller filmens stenliknande figur och skiljs från det allmänna PEIKKO. För isväktaren behålls originalnamnet MARSHMALLOW eftersom det finska dubbningsnamnet inte kunde verifieras. Frost ingår i Alla ord när teman inkluderas.

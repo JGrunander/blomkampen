@@ -4,6 +4,12 @@
     "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
     "publishedEntriesBefore": 16109,
     "publishedEntriesAfter": 16351,
+    "legacyTenseBlock": {
+      "finnishCluePairs": 59,
+      "answerLanguages": {"sv": 20, "en": 19, "sr": 20},
+      "tests": {"passed": 16, "failed": 0},
+      "verification": "node scripts/finnish-legacy-tense-clues.cjs"
+    },
     "frozenNurseryBlock": {
       "newFinnishFrozenEntries": 10,
       "ordinaryLevels": {"easy": 5, "medium": 3, "hard": 2},
@@ -212,12 +218,12 @@
     "broadAudit": {
       "entries": 16351,
       "vocabularyEntries": 10965,
-      "missingClueLookups": 205,
-      "finnishMissing": 171,
-      "note": "Frozen and the legacy nursery clue bank closed 228 Finnish clue gaps. Native Finnish lyric rounds remain separate."
+      "missingClueLookups": 146,
+      "finnishMissing": 112,
+      "note": "Frozen, legacy nursery and tense closed 287 Finnish clue gaps. Native Finnish lyric rounds remain separate."
     },
     "complete": false,
-    "next": "Review the 59 tense clues in Finnish while preserving each original answer language and form, then compound and holiday gaps. Verify rights and content for native Finnish lyric-gap rounds and run full coverage checks before Norwegian Bokmal.",
+    "next": "Review compounds, holiday and remaining everyday vocabulary gaps. Verify rights and content for native Finnish lyric-gap rounds and run full coverage checks before Norwegian Bokmal.",
     "review": "AI editorial review; no external native-speaker certification",
     "automation": {
       "enabled": true,
