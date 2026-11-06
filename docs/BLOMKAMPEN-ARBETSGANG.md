@@ -1128,3 +1128,9 @@ Bokmålsbanken omfattar 524 ord i 16 kategorier. Kontroll: 5 764 ledtrådsuppsla
 
 Bokmålsbanken omfattar 550 ord i 16 kategorier. Kontrollen omfattar 6 050 ledtrådsuppslag och 5 500 ordmotsvarigheter, utöver älvkontrollerna. Ett tidigare testförsök överskred standardgränsen på fem sekunder. De riktade testerna körs med upp till 15 sekunder per test utan ändrade synkkrav. Fortsätt med återstående familjebegrepp, andra uttryck, teman och språkegen grammatik. Flygplanets stavningskrock återstår.
 
+# Norska bokmål – block 13, 2026-11-06
+
+21 individuellt granskade ord med två egna ledtrådar. Nivåer: 6 Lätt, 11 Medel och 4 Svår. BESTEMOR, BESTEFAR, ONKEL, TANTE, NEVØ och NIESE bevarar källbegreppens breda släktrelationer. FLYGPLAN får FLYGEMASKIN (Svår) medan verbet behåller FLY. Se Bokmålsordboka, https://ordbokene.no/bm/15542.
+
+Bokmålsbanken omfattar 571 ord i 16 kategorier. Kontroll: 6 281 ledtrådsuppslag och 5 710 motsvarigheter, utöver älvkontrollerna. Nästa del är talord, temainnehåll och därefter språkegna grammatikövningar. Begreppet andraplacerad behöver fortfarande en motsvarighet för personen eller laget.
+

@@ -21,11 +21,13 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 550 reviewed entries and preserves primary and secondary categories', () => {
+it('publishes 571 reviewed entries and preserves primary and secondary categories', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(550);
+  expect(words).toHaveLength(571);
+  expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
+  expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
   const expressions = words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:french-expressions'})).map(word => word.word);
-  expect(expressions).toHaveLength(23);
+  expect(expressions).toHaveLength(36);
   expect(expressions).toEqual(expect.arrayContaining(['T-SKJORTE', 'BARNEBOK', 'SOLBESKYTTELSE']));
   const counts = words.reduce<Record<string, number>>((all, word) => {
     const key = word.categoryIds?.[0] ?? '';
@@ -33,7 +35,7 @@ it('publishes 550 reviewed entries and preserves primary and secondary categorie
     return all;
   }, {});
   expect(counts['legacy-48c3b6677469646572']).toBe(28);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 22, 23, 25, 26, 27, 27, 28, 29, 35, 36, 42, 44, 59, 63, 63]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([13, 23, 25, 26, 27, 27, 28, 28, 29, 35, 36, 44, 44, 60, 63, 63]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'})).map(word => word.word)).toEqual(['LEGO']);
   expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);
