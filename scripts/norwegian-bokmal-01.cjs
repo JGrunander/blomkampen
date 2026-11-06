@@ -10,10 +10,11 @@ const fifthBlock = require('../content/source/norwegian-bokmal-05.json');
 const sixthBlock = require('../content/source/norwegian-bokmal-06.json');
 const seventhBlock = require('../content/source/norwegian-bokmal-07.json');
 const eighthBlock = require('../content/source/norwegian-bokmal-08.json');
+const ninthBlock = require('../content/source/norwegian-bokmal-09.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
   categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items],
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items],
 };
 const {sourceConceptId, targetEntryId, hint, vagueHint} = sixthBlock.riverAlias;
 
@@ -76,7 +77,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 423);
+  assert.equal(entries.length, 460);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -102,9 +103,9 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 282, medium: 119, hard: 22});
-  assert.equal(clueLookups, 4653);
-  assert.equal(equivalentLookups, 4230);
+  assert.deepEqual(distribution, {easy: 296, medium: 134, hard: 30});
+  assert.equal(clueLookups, 5060);
+  assert.equal(equivalentLookups, 4600);
   const riverPeers = bank.entries.filter(entry => entry.conceptId === sourceConceptId && entry.reviewStatus === 'published');
   assert.equal(riverPeers.length, 10);
   for (const entry of riverPeers) {

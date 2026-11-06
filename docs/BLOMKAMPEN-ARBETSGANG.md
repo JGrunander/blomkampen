@@ -1104,3 +1104,9 @@ Bokmålsbanken omfattar 397 ord i 14 kategorier. Kontrollen verifierar 4 367 led
 
 Bokmålsbanken omfattar 423 ord i 15 kategorier. T-SKJORTE finns under både kläder och Ord og uttrykk. Innehållsbygget fångade den saknade bokmålsetiketten för den sekundära kategorin, som nu ingår i kontrollen. Kontrollen omfattar 4 653 ledtrådsuppslag och 4 230 motsvarighetsuppslag, plus tidigare älvlänkar. Fortsätt med återstående färger, vardagssaker och gemensamma sportbegrepp. Granska högtider och övriga teman separat, följt av språkegna övningar och full täckningskontroll.
 
+# Norska bokmål – block 9, 2026-11-06
+
+37 individuellt granskade ord inom färger (17), vardagssaker (15) och sport (5). Nivåer: 14 Lätt, 15 Medel och 8 Svår. Färgposterna skiljer mellan den breda vardagsfärgen LILLA och den blåare FIOLETT. Alla nya poster har egna ledtrådspar.
+
+Bokmålsbanken omfattar 460 ord i 15 kategorier. Kontrollen omfattar 5 060 ledtrådsuppslag och 4 600 motsvarighetsuppslag, utöver älvkontrollerna. Flygplanets norska stavningskrock med verbet FLY återstår. Fortsätt med högtider, andra teman och språkegna övningar före helhetskontrollen.
+
