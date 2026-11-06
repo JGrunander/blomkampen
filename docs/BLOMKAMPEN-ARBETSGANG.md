@@ -1134,3 +1134,9 @@ Bokmålsbanken omfattar 550 ord i 16 kategorier. Kontrollen omfattar 6 050 ledtr
 
 Bokmålsbanken omfattar 571 ord i 16 kategorier. Kontroll: 6 281 ledtrådsuppslag och 5 710 motsvarigheter, utöver älvkontrollerna. Nästa del är talord, temainnehåll och därefter språkegna grammatikövningar. Begreppet andraplacerad behöver fortfarande en motsvarighet för personen eller laget.
 
+# Norska bokmål – block 14, 2026-11-06
+
+26 individuellt granskade talord, varav 19 grundtal inom 1–20 och sju hela tiotal 30–90. Nivåer: 11 Lätt och 15 Medel. Den direkta ledtråden visar siffran. Den indirekta beskriver ett antal eller en räknesituation. Räkneordet TRE återstår eftersom stavningen redan används för träd.
+
+Bokmålsbanken omfattar 597 ord i 18 kategorier. Kontroll: 6 567 ledtrådsuppslag och 5 970 motsvarighetsuppslag, utöver älvkontrollerna. Nästa steg är större tal och ordningstal. Samordna de dubbla källposterna för 100 och 1 000 mellan kategorierna. Teman, språkegen grammatik och helhetskontroll återstår före danskan.
+
