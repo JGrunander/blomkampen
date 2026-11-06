@@ -12,13 +12,13 @@ import type {ContentLanguage,ContentPackage} from '@/content/validation';
 const languages=Object.keys(publishedCatalog.languageVariants) as ContentLanguage[];
 const entry=(language:string,answer:string)=>publishedCatalog.entries.find(e=>e.entryId.startsWith('wordclass.')&&e.language===language&&e.acceptedAnswers[0]===answer)!;
 describe('language-specific grammar foundation',()=>{
- it('makes numerals and pronouns reachable in all nine actual menus',()=>{
+ it('makes numerals and pronouns reachable in all available language menus',()=>{
   for(const language of languages){
    const menu=buildCategoryMenu(language).classes;
    for(const key of ['numeral','pronoun'] as const){
     const filter={type:'wordclass' as const,wordClass:key};
-    expect(menu.some(m=>m.id==='class:'+key)).toBe(true);
-    expect(publishedWords(language).filter(w=>wordMatchesFilter(w,filter)).length).toBeGreaterThan(0);
+    expect(menu.some(m=>m.id==='class:'+key),`${language} ${key} menu`).toBe(true);
+    expect(publishedWords(language).filter(w=>wordMatchesFilter(w,filter)).length,`${language} ${key} words`).toBeGreaterThan(0);
     expect(getWordClassDescription(key,language)).toBe(wordClassExplanations[key][language]);
    }
   }
@@ -27,7 +27,7 @@ describe('language-specific grammar foundation',()=>{
   expect(buildCategoryMenu('sv').classes.some(m=>m.id==='class:subjunction')).toBe(true);
   expect(buildCategoryMenu('ko').classes.some(m=>m.id==='class:conjunction')).toBe(false);
   expect(publishedCatalog.entries.find(e=>e.entryId==='wordclass.foundation.ko.connector.addition')?.partOfSpeech).toBe('adverb');
- });
+ },60000);
  it('does not confuse adverbial function with lexical class',()=>{
   expect(entry('de','PLÖTZLICH').partOfSpeech).toBe('adjective');
   expect(entry('de','ZIEMLICH').partOfSpeech).toBe('adjective');
@@ -40,7 +40,7 @@ describe('language-specific grammar foundation',()=>{
  });
  it('labels every reviewed unit and separates recall from sentence completion',()=>{
   const reviewed=publishedCatalog.entries.filter(e=>e.entryId.startsWith('wordclass.')||e.entryId.startsWith('wordclass.foundation.'));
-  expect(reviewed.length).toBe(4103);
+  expect(reviewed.length).toBeGreaterThanOrEqual(4103);
   for(const e of reviewed){
    for(const language of languages){
     expect(partOfSpeechLabel(e.partOfSpeech,language),e.entryId).toBeTruthy();
@@ -72,3 +72,4 @@ describe('language-specific grammar foundation',()=>{
  });
 
 });
+

@@ -6,8 +6,7 @@ import pronouns07 from '../../content/source/pronouns-07-2026-11-03.json';
 import connectors from '../../content/source/connectors-06-2026-11-03.json';
 import {describe,it,expect} from 'vitest';
 import source from '../../content/source/pronouns-05-2026-11-03.json';
-import levels from '@/content/word-levels.json';
-import {gameplayWordLevel} from '@/utils/wordLevels';
+import {gameplayWordLevel,wordLevelDecisions as levels} from '@/utils/wordLevels';
 import {exerciseHint} from '@/content/exercises';
 import {readFileSync} from 'node:fs';
 import {isSeparateLevelWord} from '@/utils/wordSelection';
@@ -27,7 +26,7 @@ describe('new words keep word level independent from two clue forms',()=>{
   }
   expect(seen.size).toBe(Object.values(levels).reduce((n,table)=>n+Object.keys(table).length,0));
  });
- it('retains each new word level for both clues in all nine clue languages',()=>{
+ it('retains each new word level for both clues in all available clue languages',()=>{
   const bank=JSON.parse(readFileSync('src/content/published.json','utf8'));
   for(const entry of [...source.entries,...connectors.entries,...pronouns07.entries,...pronouns08.entries,...connectors09.entries,...easy10.entries]){
    const expected=(levels as any)[entry.language][entry.entryId].level;
@@ -48,3 +47,4 @@ it('includes the new short Swedish words in Easy and their ordinary categories',
  expect(eligibleGameplayWords(words as any,'hard','sv')).toHaveLength(0);
  for(const w of words)expect(eligibleGameplayWords([w] as any,'easy','sv',{type:'category',categoryKey:'id:'+w.categoryIds[0]})).toHaveLength(1);
 });
+

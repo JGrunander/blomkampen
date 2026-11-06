@@ -26,9 +26,11 @@ import { normalizeAnswer, validatePackage, type ContentEntry, type ContentPackag
 import type { WordData } from '@/data/swedishWords';
 import {applyGrammarReview, type GrammarReview} from './grammarReview';
 import grammarReview from './reviews/grammar-foundation.json';
-export const catalog = applyGrammarReview(source as unknown as ContentPackage, grammarReview as GrammarReview);
+import finnishContinuation from './reviews/finnish-continuation-2026-11-06.json';
+export const catalog = applyGrammarReview(applyGrammarReview(source as unknown as ContentPackage, grammarReview as GrammarReview), finnishContinuation as GrammarReview);
 export const languageIds = Object.keys(catalog.languageVariants) as ContentLanguage[];
 export { publishedWords } from './runtime';
 export const checkAnswer=(entry:ContentEntry,value:string)=>answerMatches(entry,value,catalog.languageVariants[entry.language]);
 export function inspectImport(input: unknown, base: ContentPackage = catalog) { return mergePackage(input,base); }
+
 

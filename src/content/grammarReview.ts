@@ -1,8 +1,9 @@
-import type { ContentEntry, ContentPackage } from './validation';
+import type { ContentEntry, ContentLanguage, ContentPackage } from './validation';
 export interface GrammarReview {
   patches: Record<string, {expectedAnswer:string; changes:Partial<ContentEntry>}>;
   entries: ContentEntry[];
   clueSets: NonNullable<ContentPackage['clueSets']>;
+  categoryLabels?: Record<string, Partial<Record<ContentLanguage, string>>>;
 }
 /** Reproducible editorial layer. Historical sources stay intact; editor and build use this same result. */
 export function applyGrammarReview(source:ContentPackage, review:GrammarReview):ContentPackage {
@@ -19,10 +20,14 @@ export function applyGrammarReview(source:ContentPackage, review:GrammarReview):
     ids.add(entry.entryId);entries.push(entry);
   }
   const clueSets={...source.clueSets,...review.clueSets};
-  return {...source,clueSets,entries:entries.map(e=>{
+  const categories=source.categories.map(category=>review.categoryLabels?.[category.id]
+    ? {...category,labels:{...category.labels,...review.categoryLabels[category.id]}}
+    : category);
+  return {...source,categories,clueSets,entries:entries.map(e=>{
     const pair=e.supportClueKey&&clueSets[e.supportClueKey]?.[e.language];
     if(!pair||!e.exercisePrompt)return e;
     const append=(text:string)=>e.exercisePrompt==='___'?(text.includes('___')?text:text+' ___'):text+'\n'+e.exercisePrompt;
     return {...e,hint:append(pair.hint),vagueHint:append(pair.vagueHint)};
   })};
 }
+

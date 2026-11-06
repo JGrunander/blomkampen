@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript');
-const {root,readBank,assertValid}=require('./content-tools.cjs');
+const {root,readReviewedBank,assertValid}=require('./content-tools.cjs');
 const examProfiles=require('../src/content/examProfiles.json');
 const cache=new Map();
 function load(file){
@@ -14,7 +14,7 @@ function load(file){
  }},{timeout:5000});return exports;
 }
 const moduleTS=(file)=>load(path.join(root,file));
-const bank=readBank();assertValid(bank);
+const bank=readReviewedBank();assertValid(bank);
 const {equivalentEntry,exerciseHint}=moduleTS('src/content/exercises.ts');
 const {practiceText}=moduleTS('src/content/practiceLocale.ts');
 assert.equal(practiceText('fr','Rätt!'),'Correct !');
@@ -70,3 +70,4 @@ for(const row of Object.values(translations))assert.ok(row.fr?.trim());
 const list={id:'test',name:'Français',lang:'fr',game:'hangman',words:[{word:'cœur',hint:'Organe'}],createdAt:0};
 const decoded=decodeWordlist(encodeWordlist(list));assert.equal(decoded.lang,'fr');assert.equal(toWordData(decoded)[0].word,'CŒUR');assert.equal(toWordData(decoded)[0].inputAlphabetId,'fr');
 console.log(`French: ${vocabulary.length} vocabulary entries, 47 native grammar exercises and shared Swedish sign support; accents, independent hints, filters and teacher QR round-trip passed.`);
+

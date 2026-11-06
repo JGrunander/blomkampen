@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
-const {readBank,assertValid,loadTS}=require('./content-tools.cjs');
+const {readReviewedBank,assertValid,loadTS}=require('./content-tools.cjs');
 const {equivalentEntry,exerciseHint}=loadTS('src/content/exercises.ts');
-const bank=readBank();assertValid(bank);
+const bank=readReviewedBank();assertValid(bank);
 const langs=Object.keys(bank.languageVariants);
 const linked=bank.entries.filter(e=>e.language==='sv'&&(e.conceptId.startsWith('subject.animal.')||e.conceptId.startsWith('subject.body.')));
 assert.equal(linked.length,84);
@@ -35,3 +35,4 @@ assert.equal(find('body.foot','ja').acceptedAnswers[0],find('body.leg','ja').acc
 assert.notEqual(find('body.foot','ja').conceptId,find('body.leg','ja').conceptId);
 assert.equal(bank.entries.filter(e=>e.entryId.startsWith('grammar.')&&e.reviewStatus==='published').length,0);
 console.log(`${linked.length} concepts; ${pairs} cross-language hint lookups; category, grammar, script and semantic regression checks passed.`);
+

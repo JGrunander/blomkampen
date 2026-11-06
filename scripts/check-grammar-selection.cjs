@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),ts=require('typescript'),assert=require('node:assert/strict');
-const {root,readBank,assertValid}=require('./content-tools.cjs');
+const {root,readReviewedBank,assertValid}=require('./content-tools.cjs');
 const cache=new Map();
 function load(file){
  if(cache.has(file))return cache.get(file);
@@ -13,7 +13,7 @@ function load(file){
 }
 const {wordMatchesFilter,eligibleWords}=load(path.join(root,'src/utils/wordSelection.ts'));
 const {publishedWords}=load(path.join(root,'src/content/runtime.ts'));
-const bank=readBank();assertValid(bank);
+const bank=readReviewedBank();assertValid(bank);
 const {partOfSpeechLabel}=load(path.join(root,'src/content/grammar.ts'));
 assert.equal(partOfSpeechLabel('particle','ja'),'助詞');
 assert.equal(partOfSpeechLabel('classifier','zh-Hans'),'量词');
@@ -36,3 +36,4 @@ assert.ok(!matches(unknown,'substantiv'));
 assert.equal(eligibleWords([unknown],'easy',{type:'category',categoryKey:'id:missing'}).length,0);
 assert.ok(wordMatchesFilter(adjective,{type:'multi',selections:[{type:'wordclass',wordClass:'verb'},{type:'wordclass',wordClass:'adjektiv'}]}));
 console.log('Actual runtime selector passed: lexical classes, tense/compound goals, special-category exclusion, multi-filter and no fallback.');
+

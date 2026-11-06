@@ -1,3 +1,17 @@
+# Finska – blocker 19–22: nybörjarpool, pronomen, skolsynk och grammatikledtrådar, 2026-11-06
+
+Den tidigare breda testkön är genomgången. Sex först rapporterade ordluckor samt samtliga ytterligare luckor i de sex etablerade nybörjarpoolerna har fyllts: 68 finska direkta/vaga par, varav det stora blocket omfattar 62 exakt verifierade poster och 25 individuellt granskade begrepp. Den fullständiga inventeringen visar nu noll saknade finska uppslag i dessa nybörjarpooler. Inaktuella fasta testantal har ersatts av de redan beskrivna minst-400-kraven, och kontrollen kräver fortfarande två skilda ledtrådar på alla tillgängliga språk.
+
+Finsk ordklassfunktion har fått finska barnförklaringar för samtliga ordklasser och sex språkegna personliga pronomenövningar: MINÄ, SINÄ, HÄN, ME, TE och HE. HÄN behandlas könsneutralt och TE som plural i den granskade meningen. Alla sex har egna exakta Medel-beslut eftersom meningskontexten kräver grammatik, och 60 verkliga ledtrådsuppslag på tio språk passerar. Kategorin Sanaluokat lauseissa har finsk etikett.
+
+Sex saknade finska skolmotsvarigheter har lagts till och nivåbedömts individuellt: VAHALIIDUT (Medel), MATEMATIIKKA (Svår), LUKU (Lätt), PISTOKOE (Medel), KIRJALLINEN KOE (Svår) och LUKIO (Medel). Skolsynken passerar nu 44 begrepp på alla tio språk. Dessutom har 87 äldre språkegna grammatikövningar fått finska direkta och indirekta ledtrådar, byggda från 27 språkgranskade finska regelpar medan varje originalspråks mening bevaras. 870 ledtrådsuppslag i detta övningsurval är verifierade.
+
+Slutkontroll för kontrollpunkten: 16 121 publicerade poster och 323 bevarade utkast; innehållsbygge och produktionsbygge passerar. Fyra riktade testfiler passerar 27 av 27 fall, inklusive finsk startomgång, landfrågor, lärargränssnitt och skärmtangentbordets Ä/Ö. Hela Vitest-sviten försöktes men processen dödades av den lokala resursgränsen med exit 137; den räknas därför inte som passerad. Språksynken passerar 84 ämnesbegrepp/8 400 uppslag, 44 skolbegrepp på tio språk, 39 matbegrepp på tio språk och 63 djurbegrepp/6 300 uppslag.
+
+Finskan är inte klar. Aktuellt verkligt synkhinder är de 24 finskspråkiga grammatikövningarna: deras båda ledtrådsval saknas ännu på vart och ett av de andra nio ledtrådsspråken; första upptäckta lucka är `practice.fi.inside` på svenska. Bred ordfrågeaudit återstår också med 1 898 saknade uppslag, varav 1 864 finska. Nästa körning ska fylla de 24 övningarnas övriga ledtrådsspråk och fortsätta ord-/tema-/geografikön. Norska bokmål får inte starta och finskan får inte markeras klar före full täckningsverifiering. Ingen Lovable-publicering eller Lovable AI. AI-redaktionell granskning, ingen extern modersmålsgranskning.
+
+Källor och kontroller: `content/source/finnish-vocabulary-clues-19.tsv`, `finnish-vocabulary-clues-20-*`, `finnish-practice-clues-01-*`; `scripts/finnish-vocabulary-clues-19.cjs`, `finnish-vocabulary-clues-20.cjs`, `finnish-grammar-foundation-01.cjs`, `finnish-school-sync-01.cjs` och `finnish-practice-clues-01.cjs`. Bas: `c7a53447`. Detaljer och nästa steg finns överst i `docs/content-review/current-workstream.json`.
+
 # Finska – block 18: grundordens finska ledtrådskö täckt, 2026-11-05
 
 Ytterligare 242 finska direkta/vaga ledtrådspar till befintliga grundord: spanska 51, franska 73, förenklad kinesiska 22, japanska 67 och koreanska 29. Tillsammans med block 17 ger denna körning 372 par. Alla beginner-poster har nu finskt uppslag; detta betyder inte att hela Lätt-poolen eller finskan är färdig. Inga ord, ordnivåer eller grammatiska motsvarigheter har lagts till.
@@ -869,5 +883,6 @@ Detaljer: docs/content-review/finnish-vocabulary-04-2026-11-05.json. Fortsätt m
 Innehållsbygge, 690 ledtrådsspråksuppslag och 414 omvända uppslag till finska passerar. Alla tidigare katalogposter bevarade; alla 717 finska nivåer matchar sina svar. Nya svar och begreppskopplingar är unika. newWordLevelPolicy: 1 passerar, samma 2 tidigare fel (building.eiffel.sr och finska stöd för äldre grammatik). Fullt appbygge och webbläsarprov inte körda; ingen Lovable-publicering. Hela finska synkningen är inte färdig. Fortsätt återstående vardagsord och finskt språkstöd.
 
 Rapport: docs/content-review/finnish-vocabulary-05-2026-11-05.json.
+
 
 

@@ -1,4 +1,79 @@
 {
+  "finnishContinuation20261106": {
+    "date": "2026-11-06",
+    "baseCommit": "c7a53447ffd301a2c6ed4f3f6ef28ab467ee2e21",
+    "publishedEntriesBefore": 16109,
+    "publishedEntriesAfter": 16121,
+    "addedFinnishVocabularyCluePairs": 68,
+    "reviewedVocabularyConceptsInLargeBlock": 25,
+    "remainingBeginnerFinnishLookups": 0,
+    "addedFinnishPronounExercises": 6,
+    "pronounAnswers": [
+      "MINÄ",
+      "SINÄ",
+      "HÄN",
+      "ME",
+      "TE",
+      "HE"
+    ],
+    "pronounAllLanguageLookups": 60,
+    "addedFinnishSchoolEntries": 6,
+    "schoolAllLanguageLookups": 60,
+    "addedFinnishPracticeCluePairs": 87,
+    "reviewedPracticeRules": 27,
+    "practiceAllLanguageLookups": 870,
+    "finnishWordClassDescriptions": "complete for every currently supported word-class explanation",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "scopedTests": {
+      "passed": 27,
+      "failed": 0,
+      "files": [
+        "beginnerExpansion400.test.ts",
+        "grammarFoundation.test.ts",
+        "newWordLevelPolicy.test.ts",
+        "finnishRuntime.test.tsx"
+      ]
+    },
+    "keyboardAndRuntime": "passed: Finnish round, Ä/Ö on-screen input, Finnish country questions, teacher UI and built-in round",
+    "fullVitest": "attempted but process was killed with exit 137 by the local resource limit; scoped suites pass",
+    "languageSync": {
+      "passedBeforeCurrentGap": [
+        "84 subject concepts / 8400 cross-language lookups",
+        "44 school concepts across 10 languages",
+        "39 food meanings across 10 languages",
+        "63 animal concepts / 6300 directed lookups"
+      ],
+      "currentGap": "The 24 Finnish-native grammar exercises still lack direct and indirect clue choices in the other nine clue languages; first failing lookup is practice.fi.inside with Swedish clues. Do not weaken this requirement."
+    },
+    "broadAudit": {
+      "entries": 16121,
+      "vocabularyEntries": 10790,
+      "missingClueLookups": 1898,
+      "finnishMissing": 1864
+    },
+    "complete": false,
+    "next": "Add reviewed clue pairs in the other nine clue languages for all 24 Finnish-native grammar exercises, then continue the 1864 Finnish vocabulary/theme/geography lookup queue and verify full Finnish concept coverage before Norwegian Bokmal.",
+    "review": "AI editorial review; no external native-speaker certification",
+    "automation": {
+      "enabled": true,
+      "withoutUserActivity": true,
+      "languageOrder": [
+        "fi",
+        "nb",
+        "da",
+        "is",
+        "it"
+      ]
+    },
+    "reports": [
+      "docs/content-review/finnish-vocabulary-clues-19-2026-11-05.json",
+      "docs/content-review/finnish-vocabulary-clues-20-2026-11-05.json",
+      "docs/content-review/finnish-grammar-foundation-01-2026-11-05.json",
+      "docs/content-review/finnish-school-sync-01-2026-11-05.json",
+      "docs/content-review/finnish-practice-clues-01-2026-11-06.json"
+    ]
+  },
   "finnishVocabularyClues18": {
     "addedFinnishPairs": 242,
     "actualLookups": 242,
@@ -2676,3 +2751,4 @@
     "scope": "Finnish support clues for existing exercises; no new Finnish grammar exercises."
   }
 }
+

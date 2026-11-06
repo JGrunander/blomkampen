@@ -1,6 +1,9 @@
 import type { ContentLanguage } from '@/content/validation';
 import type { WordData } from '@/data/swedishWords';
-import levels from '@/content/word-levels.json';
+import baseLevels from '@/content/word-levels.json';
+import finnishContinuation from '@/content/word-levels-finnish-continuation.json';
+
+export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi}};
 
 export type WordLevel = 'easy' | 'medium' | 'hard';
 export type WordLevelSelection = WordLevel | readonly WordLevel[];
@@ -16,12 +19,12 @@ export function toggleWordLevel(selection: WordLevelSelection, level: WordLevel)
 }
 /** Independent of legacy editorial difficulty and direct/indirect clue choice. */
 export function gameplayWordLevel(word: WordData, language: ContentLanguage): WordLevel {
-  const languageLevels = levels[language] as Record<string, { word: string; level: WordLevel }>;
+  const languageLevels = wordLevelDecisions[language] as Record<string, { word: string; level: WordLevel }>;
   const decision = word.entryId ? languageLevels[word.entryId] : undefined;
   const answer = word.word.normalize('NFC').replace(/ß/g, 'ẞ').toUpperCase();
   // New/changed words await assessment; never silently enter the beginner pool.
   const buildingLevel = !decision && word.exerciseType === 'building-image' && word.entryId?.endsWith('.' + language)
-    ? (levels.en as typeof languageLevels)[word.entryId.slice(0, -language.length) + 'en']?.level
+    ? (wordLevelDecisions.en as typeof languageLevels)[word.entryId.slice(0, -language.length) + 'en']?.level
     : undefined;
   const assessedLevel: WordLevel = decision?.word === answer ? decision.level : buildingLevel ?? 'medium';
   // Sentence exercises require context and grammar, even when the answer is short.
@@ -40,3 +43,4 @@ export const wordLevelLabels: Record<ContentLanguage, Record<WordLevel | 'all', 
   ja: { easy: 'やさしい', medium: 'ふつう', hard: 'むずかしい', all: 'すべての難易度' },
   ko: { easy: '쉬움', medium: '보통', hard: '어려움', all: '모든 난이도' },
 };
+

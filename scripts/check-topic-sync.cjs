@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
-const {readBank,assertValid,loadTS}=require('./content-tools.cjs');
+const {readReviewedBank,assertValid,loadTS}=require('./content-tools.cjs');
 const {equivalentEntry,exerciseHint}=loadTS('src/content/exercises.ts');
-const bank=readBank();assertValid(bank);
+const bank=readReviewedBank();assertValid(bank);
 const langs=Object.keys(bank.languageVariants);
 for(const [prefix,count] of [['subject.home.',29],['subject.job.',25],['subject.clothing.',26]]){
  const rows=bank.entries.filter(e=>e.reviewStatus==='published'&&e.conceptId.startsWith(prefix));
@@ -33,3 +33,4 @@ assert.equal(find('subject.job.bus-driver','en').acceptedAnswers[0],'BUS DRIVER'
 assert.equal(find('subject.job.bus-driver','sr').acceptedAnswers[0],'ВОЗАЧ АУТОБУСА');
 assert.equal(bank.entries.find(e=>e.entryId==='legacy.sr.0614').reviewStatus,'draft');
 console.log(`80 shared meanings; ${80*langs.length*langs.length} direct/indirect hint lookups; semantic separation and CJK checks passed.`);
+
