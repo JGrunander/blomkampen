@@ -3464,7 +3464,26 @@
     "productionBuild": "passed",
     "targetedTests": "41 passed with --testTimeout=15000",
     "complete": false,
-    "next": "Continue from geo.country.LU.sv. Keep homonymous countries and cities distinct without duplicate spellings. Review remaining geography, themes, cardinal TRE and native Bokmal grammar before full verification and Danish."
+    "next": "Continued in norwegianBokmal20."
+  },
+  "norwegianBokmal20": {
+    "date": "2026-11-06",
+    "baseCommit": "d9d48cc98e9373c736eb54fc865cfbe5ce576f0f",
+    "newReviewedEntries": 37,
+    "newExactLevelDistribution": {"easy": 9, "medium": 15, "hard": 13},
+    "publishedNorwegianEntries": 742,
+    "categories": 27,
+    "exactLevelDistribution": {"easy": 388, "medium": 270, "hard": 84},
+    "realClueLookups": 8162,
+    "explicitEquivalentLookups": 7420,
+    "riverAliasClueLookups": 10,
+    "riverAliasEquivalentLookups": 7,
+    "largeNumberAliasLookups": 20,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "The Swedish geo.* audit has 32 unmatched entries, including two same-name capitals. Continue at geo.country.GH.sv. Luxembourg and San Marino city names need a homonym solution with distinct geographic identities. Continue remaining themes, cardinal TRE and native Bokmal grammar, then verify full coverage before Danish."
   },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],

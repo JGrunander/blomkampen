@@ -1174,3 +1174,9 @@ Bokmålsbanken omfattar 705 spelbara ord i 27 kategorier. Innehålls- och produk
 
 Efter färdig italienska får en-US, en-CA och en-AU en gemensam engelsk basordbank med granskade regionala anpassningar. Varje variant får separat språkval, flagga och önskad uppläsningslokal. När exakt regional röst saknas ska uppläsningen använda en tydligt hanterad reservröst. Kontrollera att spelord, accepterade svar, ledtrådar, kategorier och uppläsning följer valt språk och att befintlig engelska behåller sitt beteende.
 
+# Norska bokmål – block 20, 2026-11-06
+
+37 individuellt granskade geografiposter, med 9 Lätt, 15 Medel och 13 Svår. Landsfrågorna återanvänder flaggor och huvudstads- och stadsfrågorna befintliga kartpunkter. STORBRITANNIA får en annan landsidentitet än ENGLAND. PRETORIA, KAPSTADEN och BLOEMFONTEIN har skilda ledtrådar för regering, parlament respektive högsta appellationsdomstolen och varsin kartpunkt. BEIJING, ROMA och MEXICO BY följer Språkrådets namnlista. [Språkrådet](https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/utanlandske-stadnamn/) · [Sydafrikas regering](https://www.gov.za/about-sa/south-africas-provinces)
+
+Bokmålsbanken omfattar 742 spelbara ord i 27 kategorier. Innehålls- och produktionsbygget samt 41 riktade tester passerade. Kontrollen omfattar 8 162 ledtrådsuppslag och 7 420 ordmotsvarigheter, plus tidigare älv- och tallänkar. Jämförelsen mot svenska `geo.*` lämnar 32 geografiposter. Nästa geografiblock börjar vid `geo.country.GH.sv`. Stadsposterna för Luxemburg och San Marino återstår tills land och stad kan särskiljas med samma namn. Övriga teman, räkneordet TRE, språkegen grammatik och helhetskontroll återstår före danskan.
+
