@@ -2,8 +2,9 @@ import type { ContentLanguage } from '@/content/validation';
 import type { WordData } from '@/data/swedishWords';
 import baseLevels from '@/content/word-levels.json';
 import finnishContinuation from '@/content/word-levels-finnish-continuation.json';
+import norwegianContinuation from '@/content/word-levels-norwegian-continuation.json';
 
-export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi}};
+export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi},nb:{...norwegianContinuation.nb}};
 
 export type WordLevel = 'easy' | 'medium' | 'hard';
 export type WordLevelSelection = WordLevel | readonly WordLevel[];
@@ -38,6 +39,7 @@ export const wordLevelLabels: Record<ContentLanguage, Record<WordLevel | 'all', 
   de: { easy: 'Leicht', medium: 'Mittel', hard: 'Schwer', all: 'Alle Stufen' },
   es: { easy: 'Fácil', medium: 'Medio', hard: 'Difícil', all: 'Todos los niveles' },
   fi: { easy: 'Helppo', medium: 'Keskitaso', hard: 'Vaikea', all: 'Kaikki tasot' },
+  nb: { easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer' },
   fr: { easy: 'Facile', medium: 'Moyen', hard: 'Difficile', all: 'Tous les niveaux' },
   'zh-Hans': { easy: '简单', medium: '中等', hard: '困难', all: '所有难度' },
   ja: { easy: 'やさしい', medium: 'ふつう', hard: 'むずかしい', all: 'すべての難易度' },

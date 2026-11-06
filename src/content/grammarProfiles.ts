@@ -5,6 +5,7 @@ import type {WordClass} from '@/utils/wordClassHelper';
 // A supported class is shown only when the normal game filter has playable content.
 export const grammarProfiles:Record<ContentLanguage,{classes:WordClass[];adjectiveLabel?:string;answerConvention:string}>= {
  fi:{classes:['substantiv','numeral','verb','adjektiv','adverb','pronoun','conjunction'],answerConvention:'Täydennä lauseeseen sopiva sijamuoto. Huomioi vokaalisointu ja astevaihtelu.'},
+ nb:{classes:['substantiv','pronoun','numeral','conjunction','subjunction','verb','adjektiv','adverb','preposition','interjection','particle','determiner'],answerConvention:'Grunnform i ordoppgaver; bøyd form bare når setningen krever det. Kjønn, tall, bestemthet og verbform vurderes i sammenhengen.'},
  sv:{classes:['substantiv','pronoun','numeral','conjunction','subjunction','verb','adjektiv','adverb','preposition','interjection'],answerConvention:'Grundform i ordfrågor; böjd form endast när meningen kräver den. Kongruens och verbpartiklar bedöms i sitt sammanhang.'},
  en:{classes:['substantiv','pronoun','numeral','conjunction','verb','adjektiv','adverb','preposition','interjection','particle','determiner'],answerConvention:'Base forms in vocabulary; inflected forms in explicit sentence tasks. Articles follow sound, not the first written letter.'},
  sr:{classes:['substantiv','pronoun','numeral','conjunction','verb','adjektiv','adverb','preposition','interjection','particle'],answerConvention:'Ћирилица. Падеж, род, број и глаголски вид проверавају се у контексту. Нема чланова као у енглеском.'},

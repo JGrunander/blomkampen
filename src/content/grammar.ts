@@ -48,8 +48,18 @@ const finnishLabels: Record<string, string> = {
   "suffix": "Suffiksi",
   "letter": "Kirjain"
 };
+const norwegianLabels: Record<string, string> = {
+  pronoun: 'Pronomen', conjunction: 'Konjunksjon', subjunction: 'Subjunksjon',
+  adnominal: 'Adnominal', 'na-adjective': 'Na-adjektiv (japansk)',
+  'adverbial-expression': 'Adverbialt uttrykk', 'adjectival-expression': 'Beskrivende uttrykk',
+  'verbal-expression': 'Verbaluttrykk', numeral: 'Tallord', noun: 'Substantiv',
+  'proper-noun': 'Egennavn', adjective: 'Adjektiv', verb: 'Verb', adverb: 'Adverb',
+  preposition: 'Preposisjon', interjection: 'Interjeksjon', particle: 'Partikkel',
+  determiner: 'Determinativ', classifier: 'Måleord', suffix: 'Suffiks', letter: 'Bokstav',
+};
 export function partOfSpeechLabel(part: string | undefined, language: ContentLanguage): string | undefined {
  if (language === 'fi') return part ? finnishLabels[part] : undefined;
+ if (language === 'nb') return part ? norwegianLabels[part] : undefined;
  return part ? labels[part]?.[languages.indexOf(language)] : undefined;
 }
 export const learningGoalOptions = [

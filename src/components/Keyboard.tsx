@@ -32,7 +32,7 @@ interface KeyboardProps {
 }
 
 const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
-  const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
+  const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
 
   const [variants, setVariants] = useState<string | null>(null);
@@ -167,6 +167,11 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
   ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ö", "Ä"],
   ["Z", "X", "C", "V", "B", "N", "M"]];
 
+  const norwegianQwerty = [
+  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "Å"],
+  ["A", "S", "D", "F", "G", "H", "J", "K", "L", "Ø", "Æ"],
+  ["Z", "X", "C", "V", "B", "N", "M"]];
+
 
   const englishQwerty = [
   ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
@@ -181,11 +186,12 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 
 
   const getRows = () => {
-    if(language==='de'||language==='es'||language==='ja'||language==='fr'){
+    if(language==='de'||language==='es'||language==='ja'||language==='fr'||language==='nb'){
       let letters=Array.from(alphabetFor(language));
       if(layout==='qwerty'&&language==='fr')return ['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(row=>Array.from(row));
       if(layout==='qwerty'&&language==='de')return [...['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'].map(row=>Array.from(row))];
       if(layout==='qwerty'&&language==='es')return ['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'].map(row=>Array.from(row));
+      if(layout==='qwerty'&&language==='nb')return norwegianQwerty;
       const width=language==='ja'?5:Math.ceil(letters.length/rowCount);
       return Array.from({length:Math.ceil(letters.length/width)},(_,i)=>letters.slice(i*width,(i+1)*width));
     }

@@ -44,7 +44,7 @@ const HintCard = ({
   const [muted, setMuted] = useState(isAudioMuted);
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
-    fi: ['Maa', 'Kaupunki'], sv: ['Land', 'Stad'], en: ['Country', 'City'], sr: ['Држава', 'Град'],
+    fi: ['Maa', 'Kaupunki'], nb: ['Land', 'By'], sv: ['Land', 'Stad'], en: ['Country', 'City'], sr: ['Држава', 'Град'],
     de: ['Land', 'Stadt'], es: ['País', 'Ciudad'], fr: ['Pays', 'Ville'],
     'zh-Hans': ['国家', '城市'], ja: ['国', '都市'], ko: ['나라', '도시'],
   } as const;

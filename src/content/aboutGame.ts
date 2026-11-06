@@ -70,6 +70,14 @@ export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
   ['先生へ', 'タイトルの右にある花から先生モードを開けます。単語リストを作り、リンクやQRコードで共有できます。リストはこの端末に保存されます。同じリンクでリストをもう一度開けます。'],
   ['読んでから続ける', 'ゲームのタイトルを押すと、この説明が開きます。下のボタンか Escape キーで閉じられます。途中の問題はそのまま続けられます。'],
  ]},
+ nb: { title: 'Om Blomsterkampen', back: 'Tilbake til spillet', intro: 'Blomsterkampen er et ordspill der du trener ord, staving og språk ved hjelp av hint.', sections: [
+  ['Slik spiller du', 'Velg et tema eller en ordklasse. Les hintet og velg bokstaver eller tegn for å finne ordet. Riktige gjetninger fyller inn svaret. Feil påvirker blomsten. Når runden er ferdig, kan du gå videre til neste ord.'],
+  ['Språk og hint', 'Du kan velge språk for ordet og hintet hver for seg. Bruk høyttalerknappen når du vil lytte. Hvilke stemmer som finnes, avhenger av enheten din.'],
+  ['Tilpass treningen', 'Ordenes vanskelighetsgrad og hintenes tydelighet er separate valg. Du kan velge én eller flere kategorier. Ordklasser og grammatikkoppgaver varierer mellom språkene.'],
+  ['Særlige kategorier', 'Babblarna og håndalfabetet bruker dra og slipp. Tegnspråkdelen viser svenske tegn selv om du bytter tekstspråk. I barnesanger finner du ett ord som mangler i en sanglinje.'],
+  ['For lærere', 'Åpne lærermodus med blomsten til høyre for tittelen. Der kan du lage ordlister og dele dem med lenke eller QR-kode. Ordlistene lagres på denne enheten.'],
+  ['Les og fortsett', 'Trykk på spilltittelen for å åpne denne informasjonen. Lukk med knappen nedenfor eller Escape. Runden du holder på med, blir bevart.'],
+ ]},
  ko: { title: 'Blomkampen 소개', back: '게임으로 돌아가기', intro: 'Blomkampen은 힌트로 어휘, 철자와 언어를 연습하는 단어 게임이에요.', sections: [
   ['게임 방법', '주제나 품사를 선택해요. 힌트를 읽고 글자를 골라 단어를 찾아요. 맞힌 글자는 정답에 표시되고, 틀리면 꽃의 모습이 바뀌어요. 한 문제가 끝나면 다음 단어로 넘어갈 수 있어요.'],
   ['언어와 힌트', '단어 언어와 힌트 언어는 따로 선택할 수 있어요. 소리를 들으려면 스피커 버튼을 누르세요. 사용할 수 있는 음성은 기기에 따라 달라요.'],

@@ -1,0 +1,54 @@
+import {afterEach, expect, it, vi} from 'vitest';
+import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import HangmanGame from '@/components/HangmanGame';
+import {publishedWords} from '@/content/runtime';
+import {languageOption} from '@/content/languages';
+import {gameTitles} from '@/content/gameLocale';
+import {wordLevelLabels} from '@/utils/wordLevels';
+import {wordMatchesFilter} from '@/utils/wordSelection';
+
+vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+vi.mock('@/hooks/useLetterSounds', () => ({useLetterSounds: () => ({playCorrectSound: vi.fn(), playWrongSound: vi.fn()})}));
+vi.mock('@/components/WordDisplay', () => ({default: (p: {word: string; guessedLetters: Set<string>}) =>
+  <output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
+
+afterEach(() => { cleanup(); localStorage.clear(); });
+
+it('registers Bokmål with the Norwegian flag and native level labels', () => {
+  expect(languageOption('nb')).toMatchObject({countryCode: 'NO', name: 'Norsk bokmål'});
+  expect(gameTitles.nb).toBe('BLOMSTERKAMPEN');
+  expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
+});
+
+it('publishes exactly the 120 reviewed entries in twelve balanced categories', () => {
+  const words = publishedWords('nb');
+  expect(words).toHaveLength(120);
+  const counts = words.reduce<Record<string, number>>((all, word) => {
+    const key = word.categoryIds?.[0] ?? '';
+    all[key] = (all[key] ?? 0) + 1;
+    return all;
+  }, {});
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual(Array(12).fill(10));
+  expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
+  expect(words.every(word => wordMatchesFilter(word, {type: 'all'}))).toBe(true);
+  for (const categoryId of Object.keys(counts)) {
+    expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: `id:${categoryId}`}))).toHaveLength(10);
+  }
+});
+
+it('renders a Bokmål round and accepts Æ, Ø and Å from the game keyboard', () => {
+  localStorage.setItem('blomkampen.audioIntroSeen', '1');
+  render(<MemoryRouter><HangmanGame forcedLanguage="nb" customWords={[{
+    word: 'HÅR', hint: 'Det vokser på hodet.', vagueHint: 'Det kan klippes.', category: 'Kroppen', difficulty: 'easy',
+  }]} /></MemoryRouter>);
+  expect(screen.getByTestId('round-state')).toHaveTextContent('HÅR:');
+  for (const letter of ['Æ', 'Ø', 'Å']) expect(screen.getByRole('button', {name: letter, exact: true})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', {name: 'Å', exact: true}));
+  expect(screen.getByTestId('round-state')).toHaveTextContent('HÅR:Å');
+});
+
+it('starts a built-in Bokmål round', () => {
+  render(<MemoryRouter><HangmanGame forcedLanguage="nb" /></MemoryRouter>);
+  expect(screen.getByTestId('round-state').textContent).toMatch(/.+:/);
+});

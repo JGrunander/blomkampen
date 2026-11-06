@@ -2,6 +2,7 @@ import type {ContentLanguage} from './validation';
 export const languageOptions:{code:ContentLanguage;countryCode:string;name:string;label:string}[]=[
  {code:'sv',countryCode:'SE',name:'Svenska',label:'svenska'},
  {code:'fi',countryCode:'FI',name:'Suomi',label:'finska'},
+ {code:'nb',countryCode:'NO',name:'Norsk bokmål',label:'norska'},
  {code:'en',countryCode:'GB',name:'English',label:'engelska'},
  {code:'es',countryCode:'ES',name:'Español',label:'spanska'},
  {code:'fr',countryCode:'FR',name:'Français',label:'franska'},

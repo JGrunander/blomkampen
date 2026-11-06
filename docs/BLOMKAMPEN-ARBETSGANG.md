@@ -1056,3 +1056,9 @@ Rapport: docs/content-review/finnish-vocabulary-05-2026-11-05.json.
 
 
 
+# Norska bokmål – block 1: 120 vardagsord och spelstöd, 2026-11-06
+
+Norska bokmål är nu startat med 120 individuellt granskade ord i tolv vardagskategorier. Varje kategori har tio ord. Alla poster är kopplade till uttryckliga svenska källbegrepp, har två egna norska ledtrådar och exakta Lätt/Medel/Svår-beslut (107/12/1). Norsk flagga och språkval, `nb-NO`, A–Z + Æ Ø Å, norskt QWERTY, kategorimeny, ordklassnamn, speltexter, informationsruta och talsyntes är inkopplade.
+
+Innehållsbygget ger 16 487 publicerade poster. Kontrollskriptet passerar 1 320 verkliga ledtrådsuppslag och 1 200 motsvarighetsuppslag. 18 riktade tester och produktionsbygget passerar. Bokmål är inte färdigt; nästa block utökar ord och teman och därefter språkegna grammatikövningar. Kontroll: `node scripts/norwegian-bokmal-01.cjs`. Rapport: `docs/content-review/norwegian-bokmal-01-2026-11-06.md`.
+

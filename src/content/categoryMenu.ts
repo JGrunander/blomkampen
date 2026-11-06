@@ -40,7 +40,22 @@ const rows = {
  remove: ['Ta bort','Remove','Уклони','Entfernen','Quitar','移除','削除','제거','Retirer',"Poista"],
  close: ['Stäng','Close','Затвори','Schließen','Cerrar','关闭','閉じる','닫기','Fermer',"Sulje"],
 };
-export const categoryMenuText = (language: ContentLanguage) => Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[languages.indexOf(language)]])) as Record<keyof typeof rows,string>;
+const norwegianRows: Record<keyof typeof rows, string> = {
+ title:'Hva vil du øve på?', subtitle:'Velg en ordklasse, øvelse eller et tema',
+ allNotice:'Øv på en blanding av vanlige ord.', themeMode:'Bland alle temaer',
+ themeNotice:'Fra land og byer, figurnavn, kjente bygninger og musikk.',
+ separateHeading:'Velg separat', includeThemes:'Ta med alle temaer', names:'Figurnavn',
+ all:'Alle ord', classes:'Ordklasser', grammar:'Grammatikk og rettskriving',
+ gymnasium:'Videregående skole', themes:'Temaer', stories:'Populærkultur',
+ world:'Land og verden', early:'Barn 0–3 år', signs:'Tegnspråk', film:'Film',
+ tv:'TV-serier', music:'Musikk', soon:'Ingen øvelser ennå', start:'Start Babblarna',
+ multiple:'Velg én eller flere kategorier', selected:'Du øver på',
+ apply:'Øv på valgte kategorier', trainingNotice:'Du øver på ord fra alle kategoriene du velger.',
+ train:'Øv på', remove:'Fjern', close:'Lukk',
+};
+export const categoryMenuText = (language: ContentLanguage) => language === 'nb'
+ ? norwegianRows
+ : Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[languages.indexOf(language)]])) as Record<keyof typeof rows,string>;
 export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','gymnasium','early','signs'];
 const grammarKeys = new Set(['Tempus','Presens','Preteritum','Särskrivningar','OpenCompounds','HyphenatedCompounds','ClosedCompounds']);
 const worldKeys = new Set(['Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien']);

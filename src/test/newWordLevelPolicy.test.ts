@@ -31,7 +31,10 @@ describe('new words keep word level independent from two clue forms',()=>{
   for(const entry of [...source.entries,...connectors.entries,...pronouns07.entries,...pronouns08.entries,...connectors09.entries,...easy10.entries]){
    const expected=(levels as any)[entry.language][entry.entryId].level;
    for(const language of Object.keys(bank.languageVariants)){
-    const pair=exerciseHint(bank as any,entry as any,language as any)!;
+    const pair=exerciseHint(bank as any,entry as any,language as any);
+    // A language being built in reviewed blocks is offered only for entries
+    // whose clue/equivalent has reached that language's published catalog.
+    if(!pair){expect(language).toBe('nb');continue;}
     expect(pair.hint).not.toBe(pair.vagueHint);
     for(const hint of [pair.hint,pair.vagueHint])expect(gameplayWordLevel({...entry,word:entry.acceptedAnswers[0],hint} as any,entry.language as any)).toBe(expected);
    }

@@ -11,6 +11,8 @@ type GameLanguage = ContentLanguage;
 
 const LANG_TAGS: Record<GameLanguage, string[]> = {
   sv: ["sv-SE", "sv"],
+  fi: ["fi-FI", "fi"],
+  nb: ["nb-NO", "nb", "no-NO", "no"],
   fr: ["fr-FR", "fr-CA", "fr"],
   en: ["en-US", "en-GB", "en-AU", "en"],
   sr: ["sr-RS", "sr"],
@@ -53,6 +55,8 @@ let finishActiveSpeech: ((result: SpeechResult) => void) | undefined;
 
 const MISSING_VOICE: Record<GameLanguage, string> = {
   sv: "Röst för språket saknas på enheten. Prova en annan webbläsare eller installera språkets talsyntesröst.",
+  fi: "Tälle kielelle ei ole puheääntä laitteessa. Kokeile toista selainta tai asenna kielen puheääni.",
+  nb: "En stemme for dette språket finnes ikke på enheten. Prøv en annen nettleser eller installer en talesyntesestemme.",
   en: "No voice for this language is available. Try another browser or install a text-to-speech voice for the language.",
   sr: "Глас за овај језик није доступан. Пробајте други прегледач или инсталирајте глас за овај језик.",
   fr: "Aucune voix disponible pour cette langue. Essayez un autre navigateur ou installez une voix pour cette langue.",
