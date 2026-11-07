@@ -15,7 +15,7 @@ function applyClassifierClueSets(bank){
   assert.equal(e.exercisePrompt,row.expectedPrompt);
  }
  assert.equal(Object.keys(source.clueSets).length,20);
- return {...bank,clueSets};
+ return require('./norwegian-bokmal-46.cjs').applyParticleAndPronounClueSets({...bank,clueSets});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');

@@ -1,0 +1,1532 @@
+{
+  "review": "Forty Japanese and Korean particle sets and all 200 native example sentences reviewed individually for Norwegian direct and indirect clues. Topic vs subject, action location vs destination, recipient register, Korean final-consonant allomorphs, Japanese negative restriction and sentence-final stance remain language-specific. These are explanations of the original exercises, not Norwegian grammar substitutions. Answers, prompts and exact levels preserved. AI editorial review; not external native-speaker certification.",
+  "references": [
+    "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=86111",
+    "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=69714"
+  ],
+  "clueSets": {
+    "rule.ja.particle.0": {
+      "expectedEnglish": {
+        "hint": "sentence topic",
+        "vagueHint": "what we are going to talk about"
+      },
+      "hint": "Markerer det setningen handler om: temaet som omtales.",
+      "vagueHint": "Tenk på hva du vil si noe om før du forteller mer."
+    },
+    "rule.ja.particle.1": {
+      "expectedEnglish": {
+        "hint": "sentence subject",
+        "vagueHint": "who or what acts or exists?"
+      },
+      "hint": "Markerer hvem eller hva som er subjekt i den japanske setningen.",
+      "vagueHint": "Se etter den som kommer, dyret som bjeffer eller det som finnes."
+    },
+    "rule.ja.particle.2": {
+      "expectedEnglish": {
+        "hint": "object of the action",
+        "vagueHint": "what is eaten, read or opened?"
+      },
+      "hint": "Markerer det handlingen retter seg mot, for eksempel det noen spiser eller leser.",
+      "vagueHint": "Se etter tingen som blir drukket, tegnet eller sunget om i handlingen."
+    },
+    "rule.ja.particle.3": {
+      "expectedEnglish": {
+        "hint": "destination, location or fixed time",
+        "vagueHint": "arrival, seat or clock time"
+      },
+      "hint": "Markerer her et mål man kommer til, en plass man inntar eller et bestemt klokkeslett.",
+      "vagueHint": "Tenk på hvor noen ankommer eller setter seg, eller når de står opp."
+    },
+    "rule.ja.particle.4": {
+      "expectedEnglish": {
+        "hint": "Shows the direction of movement.",
+        "vagueHint": "Think about which way someone is heading."
+      },
+      "hint": "Markerer retningen en bevegelse går i.",
+      "vagueHint": "Tenk på hvilken vei noen går, for eksempel nordover eller mot havet."
+    },
+    "rule.ja.particle.5": {
+      "expectedEnglish": {
+        "hint": "place of action or instrument",
+        "vagueHint": "where does it happen or what is used?"
+      },
+      "hint": "Markerer hvor en handling foregår, eller redskapet eller transportmiddelet som brukes.",
+      "vagueHint": "Tenk på stedet du leker, det du klipper med eller det du reiser med."
+    },
+    "rule.ja.particle.6": {
+      "expectedEnglish": {
+        "hint": "Company: someone does something with another person.",
+        "vagueHint": "Two friends go together."
+      },
+      "hint": "Markerer den man gjør noe sammen med eller snakker med.",
+      "vagueHint": "Her gjør du noe i selskap med en venn, et familiemedlem eller et dyr."
+    },
+    "rule.ja.particle.7": {
+      "expectedEnglish": {
+        "hint": "ownership or association",
+        "vagueHint": "who does it belong to?"
+      },
+      "hint": "Binder sammen to navnord og viser eierskap eller tilhørighet.",
+      "vagueHint": "Hvem eier boka, eller hva hører porten og halen til?"
+    },
+    "rule.ja.particle.8": {
+      "expectedEnglish": {
+        "hint": "one more in addition",
+        "vagueHint": "you join and I want to join as well"
+      },
+      "hint": "Viser at enda en person eller ting er med; det gjelder denne også.",
+      "vagueHint": "Den ene er allerede nevnt, og nå kommer en til med det samme."
+    },
+    "rule.ja.particle.9": {
+      "expectedEnglish": {
+        "hint": "starting point",
+        "vagueHint": "the place where the journey begins"
+      },
+      "hint": "Markerer et utgangspunkt i sted eller tid; her kan det også vise hvorfra man ser.",
+      "vagueHint": "Tenk på hvor turen begynner, når noe starter eller stedet du ser ut fra."
+    },
+    "rule.ja.particle.10": {
+      "expectedEnglish": {
+        "hint": "endpoint in time or space",
+        "vagueHint": "that is where or when it ends"
+      },
+      "hint": "Markerer hvor langt eller hvor lenge noe varer, fram til en grense.",
+      "vagueHint": "Her når turen, ventingen eller lesingen fram til sitt sluttpunkt."
+    },
+    "rule.ja.particle.11": {
+      "expectedEnglish": {
+        "hint": "comparison standard",
+        "vagueHint": "one is compared with the other"
+      },
+      "hint": "Markerer det eller den man sammenligner med.",
+      "vagueHint": "Det ene er større, høyere, varmere eller raskere enn det andre."
+    },
+    "rule.ja.particle.12": {
+      "expectedEnglish": {
+        "hint": "examples in a non-exhaustive list",
+        "vagueHint": "there are more than those mentioned"
+      },
+      "hint": "Nevner eksempler i en liste uten å si at listen er fullstendig.",
+      "vagueHint": "Noen ting er nevnt, og det kan finnes flere av samme slag."
+    },
+    "rule.ja.particle.13": {
+      "expectedEnglish": {
+        "hint": "question marker",
+        "vagueHint": "we want an answer"
+      },
+      "hint": "Gjør setningen til et spørsmål når det står til slutt.",
+      "vagueHint": "Den som snakker, ønsker å få svar fra den andre."
+    },
+    "rule.ja.particle.14": {
+      "expectedEnglish": {
+        "hint": "seeks shared agreement",
+        "vagueHint": "we see the same flower and agree"
+      },
+      "hint": "Søker enighet eller bekreftelse fra den man snakker med.",
+      "vagueHint": "Begge opplever det samme, og den ene ønsker at den andre skal nikke og være enig."
+    },
+    "rule.ja.particle.15": {
+      "expectedEnglish": {
+        "hint": "informs the listener",
+        "vagueHint": "the friend has not noticed the bus"
+      },
+      "hint": "Gir den andre en opplysning eller gjør vedkommende oppmerksom på noe.",
+      "vagueHint": "Tenk på å varsle en venn som ennå ikke har sett bussen eller hørt nyheten."
+    },
+    "rule.ja.particle.16": {
+      "expectedEnglish": {
+        "hint": "nothing beyond this",
+        "vagueHint": "one is sufficient, two are not needed"
+      },
+      "hint": "Avgrenser til bare dette, uten noe mer.",
+      "vagueHint": "Én er nok, eller det holder med den ene tingen som er nevnt."
+    },
+    "rule.ja.particle.17": {
+      "expectedEnglish": {
+        "hint": "restriction with a negative form",
+        "vagueHint": "so little remains, nothing more"
+      },
+      "hint": "Uttrykker «bare» sammen med en nektende verbform.",
+      "vagueHint": "Det er lite igjen, og setningen sier at det ikke finnes mer enn dette."
+    },
+    "rule.ja.particle.18": {
+      "expectedEnglish": {
+        "hint": "nothing but the same thing",
+        "vagueHint": "games take all the time"
+      },
+      "hint": "Viser at det stadig er den samme tingen eller aktiviteten, uten særlig variasjon.",
+      "vagueHint": "Tenk på å bruke all tiden på spill eller å spise søtsaker hele tiden."
+    },
+    "rule.ja.particle.19": {
+      "expectedEnglish": {
+        "hint": "degree or extent",
+        "vagueHint": "how big, how much or how long?"
+      },
+      "hint": "Uttrykker hvor stor en grad eller et omfang noe har.",
+      "vagueHint": "Tenk på hvor mye, hvor stort eller så intenst at noe annet skjer."
+    },
+    "rule.ko.particle.0": {
+      "expectedEnglish": {
+        "hint": "sentence topic · after a final consonant",
+        "vagueHint": "what we are going to talk about · listen to the preceding syllable's ending"
+      },
+      "hint": "Markerer temaet i setningen etter et ord som ender på konsonant.",
+      "vagueHint": "Det handler om dette ordet; den siste koreanske stavelsen har sluttkonsonant."
+    },
+    "rule.ko.particle.1": {
+      "expectedEnglish": {
+        "hint": "sentence topic · after a vowel ending",
+        "vagueHint": "what we are going to talk about · the preceding syllable has no final consonant"
+      },
+      "hint": "Markerer temaet i setningen etter et ord som ender på vokal.",
+      "vagueHint": "Det handler om dette ordet; den siste koreanske stavelsen mangler sluttkonsonant."
+    },
+    "rule.ko.particle.2": {
+      "expectedEnglish": {
+        "hint": "sentence subject · after a final consonant",
+        "vagueHint": "who or what acts or exists? · listen to the preceding syllable's ending"
+      },
+      "hint": "Markerer subjektet etter et ord som ender på konsonant.",
+      "vagueHint": "Hvem eller hva finnes eller gjør noe? Se etter sluttkonsonanten i ordet foran luka."
+    },
+    "rule.ko.particle.3": {
+      "expectedEnglish": {
+        "hint": "sentence subject · after a vowel ending",
+        "vagueHint": "who or what acts or exists? · the preceding syllable has no final consonant"
+      },
+      "hint": "Markerer subjektet etter et ord som ender på vokal.",
+      "vagueHint": "Hvem eller hva finnes eller gjør noe? Ordet foran luka har ingen sluttkonsonant."
+    },
+    "rule.ko.particle.4": {
+      "expectedEnglish": {
+        "hint": "object of the action · after a final consonant",
+        "vagueHint": "what is eaten, read or opened? · listen to the preceding syllable's ending"
+      },
+      "hint": "Markerer objektet, det handlingen retter seg mot, etter et ord som ender på konsonant.",
+      "vagueHint": "Det er tingen som blir spist, lest eller åpnet; ordet foran har sluttkonsonant."
+    },
+    "rule.ko.particle.5": {
+      "expectedEnglish": {
+        "hint": "object of the action · after a vowel ending",
+        "vagueHint": "what is eaten, read or opened? · the preceding syllable has no final consonant"
+      },
+      "hint": "Markerer objektet, det handlingen retter seg mot, etter et ord som ender på vokal.",
+      "vagueHint": "Det er tingen som blir sett, drukket eller skrevet; ordet foran mangler sluttkonsonant."
+    },
+    "rule.ko.particle.6": {
+      "expectedEnglish": {
+        "hint": "destination, location or fixed time",
+        "vagueHint": "arrival, seat or clock time"
+      },
+      "hint": "Markerer her et reisemål, en plass man inntar eller et bestemt klokkeslett.",
+      "vagueHint": "Tenk på hvor noen drar, ankommer eller setter seg, eller når de står opp."
+    },
+    "rule.ko.particle.7": {
+      "expectedEnglish": {
+        "hint": "The place where an action happens",
+        "vagueHint": "Think of the place where the child reads"
+      },
+      "hint": "Markerer stedet der en handling foregår.",
+      "vagueHint": "Tenk på hvor noen leser, leker, svømmer eller lager mat."
+    },
+    "rule.ko.particle.8": {
+      "expectedEnglish": {
+        "hint": "Marks the person receiving something or being addressed.",
+        "vagueHint": "Think of who receives the gift or hears the words."
+      },
+      "hint": "Markerer personen som mottar noe eller som en handling er rettet til.",
+      "vagueHint": "Se etter hvem gaven, boka eller brevet er ment for."
+    },
+    "rule.ko.particle.9": {
+      "expectedEnglish": {
+        "hint": "Marks the person receiving something or being addressed. · conversational form",
+        "vagueHint": "Think of who receives the gift or hears the words. · how you speak to a friend"
+      },
+      "hint": "Markerer mottakeren eller den man henvender seg til, med en vanlig muntlig form.",
+      "vagueHint": "Tenk på hvem som får vite noe, blir ringt til eller får en leke i en hverdagslig samtale."
+    },
+    "rule.ko.particle.10": {
+      "expectedEnglish": {
+        "hint": "Marks the person receiving something or being addressed. · respectful recipient form",
+        "vagueHint": "Think of who receives the gift or hears the words. · a teacher or elder is addressed politely"
+      },
+      "hint": "Markerer mottakeren eller den man henvender seg til, med en respektfull form.",
+      "vagueHint": "En lærer eller eldre person får en gave eller blir tiltalt med særlig respekt."
+    },
+    "rule.ko.particle.11": {
+      "expectedEnglish": {
+        "hint": "ownership or association",
+        "vagueHint": "who does it belong to?"
+      },
+      "hint": "Markerer eierskap eller tilhørighet mellom to navnord.",
+      "vagueHint": "Hvem hører boka, lua, ballen eller sykkelen til?"
+    },
+    "rule.ko.particle.12": {
+      "expectedEnglish": {
+        "hint": "Links people or things, for example as companions. · after a vowel ending",
+        "vagueHint": "A friend comes along, or two things are listed. · the preceding syllable has no final consonant"
+      },
+      "hint": "Binder sammen personer eller ting, ofte som selskap, etter et ord som ender på vokal.",
+      "vagueHint": "En venn blir med, eller to frukter nevnes; ordet foran mangler sluttkonsonant."
+    },
+    "rule.ko.particle.13": {
+      "expectedEnglish": {
+        "hint": "Links people or things, for example as companions. · after a final consonant",
+        "vagueHint": "A friend comes along, or two things are listed. · listen to the preceding syllable's ending"
+      },
+      "hint": "Binder sammen personer eller ting, ofte som selskap, etter et ord som ender på konsonant.",
+      "vagueHint": "Noen gjør noe sammen, eller to ting nevnes; ordet foran har sluttkonsonant."
+    },
+    "rule.ko.particle.14": {
+      "expectedEnglish": {
+        "hint": "one more in addition",
+        "vagueHint": "you join and I want to join as well"
+      },
+      "hint": "Viser at dette gjelder en person eller ting til: også denne.",
+      "vagueHint": "Den ene er allerede nevnt, og nå legges en til med samme handling eller egenskap."
+    },
+    "rule.ko.particle.15": {
+      "expectedEnglish": {
+        "hint": "nothing beyond this",
+        "vagueHint": "one is sufficient, two are not needed"
+      },
+      "hint": "Avgrenser til bare den personen, tingen eller handlingen som er nevnt.",
+      "vagueHint": "Én er nok, eller man vil ikke ha noe annet i tillegg."
+    },
+    "rule.ko.particle.16": {
+      "expectedEnglish": {
+        "hint": "starting point",
+        "vagueHint": "the place where the journey begins"
+      },
+      "hint": "Markerer begynnelsen på et tidsrom, en rekkefølge eller en strekning.",
+      "vagueHint": "Tenk på når arbeidet starter, hvilken side du begynner å lese eller hvor turen begynner."
+    },
+    "rule.ko.particle.17": {
+      "expectedEnglish": {
+        "hint": "endpoint in time or space",
+        "vagueHint": "that is where or when it ends"
+      },
+      "hint": "Markerer sluttpunktet i tid, rekkefølge eller sted.",
+      "vagueHint": "Tenk på når arbeidet slutter, den siste siden eller hvor langt du går."
+    },
+    "rule.ko.particle.18": {
+      "expectedEnglish": {
+        "hint": "comparison standard",
+        "vagueHint": "one is compared with the other"
+      },
+      "hint": "Markerer det eller den man sammenligner med.",
+      "vagueHint": "Den ene er større, høyere, varmere eller raskere enn den andre."
+    },
+    "rule.ko.particle.19": {
+      "expectedEnglish": {
+        "hint": "similarity",
+        "vagueHint": "the movement resembles a rabbit's jump"
+      },
+      "hint": "Viser at noe ligner det som står foran partikkelen.",
+      "vagueHint": "Tenk på å hoppe som en kanin eller være hvit som snø."
+    }
+  },
+  "entries": [
+    {
+      "entryId": "wordclass.20261101.ja.particle.000.0",
+      "supportClueKey": "rule.ja.particle.0",
+      "expectedAnswer": "は",
+      "expectedPrompt": "わたし___学生です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.001.0",
+      "supportClueKey": "rule.ja.particle.1",
+      "expectedAnswer": "が",
+      "expectedPrompt": "ねこ___います。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.002.0",
+      "supportClueKey": "rule.ja.particle.2",
+      "expectedAnswer": "を",
+      "expectedPrompt": "パン___食べます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.003.0",
+      "supportClueKey": "rule.ja.particle.3",
+      "expectedAnswer": "に",
+      "expectedPrompt": "学校___着きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.004.0",
+      "supportClueKey": "rule.ja.particle.4",
+      "expectedAnswer": "へ",
+      "expectedPrompt": "北___進みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.005.0",
+      "supportClueKey": "rule.ja.particle.5",
+      "expectedAnswer": "で",
+      "expectedPrompt": "公園___遊びます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.006.0",
+      "supportClueKey": "rule.ja.particle.6",
+      "expectedAnswer": "と",
+      "expectedPrompt": "友だち___遊びます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.007.0",
+      "supportClueKey": "rule.ja.particle.7",
+      "expectedAnswer": "の",
+      "expectedPrompt": "わたし___本です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.008.0",
+      "supportClueKey": "rule.ja.particle.8",
+      "expectedAnswer": "も",
+      "expectedPrompt": "兄が行きます。わたし___行きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.009.0",
+      "supportClueKey": "rule.ja.particle.9",
+      "expectedAnswer": "から",
+      "expectedPrompt": "家___出ます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.010.0",
+      "supportClueKey": "rule.ja.particle.10",
+      "expectedAnswer": "まで",
+      "expectedPrompt": "駅___歩きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.011.0",
+      "supportClueKey": "rule.ja.particle.11",
+      "expectedAnswer": "より",
+      "expectedPrompt": "ぞうはねずみ___大きいです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.012.0",
+      "supportClueKey": "rule.ja.particle.12",
+      "expectedAnswer": "や",
+      "expectedPrompt": "りんご___みかんなどがあります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.013.0",
+      "supportClueKey": "rule.ja.particle.13",
+      "expectedAnswer": "か",
+      "expectedPrompt": "元気です___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.014.0",
+      "supportClueKey": "rule.ja.particle.14",
+      "expectedAnswer": "ね",
+      "expectedPrompt": "きれいです___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.015.0",
+      "supportClueKey": "rule.ja.particle.15",
+      "expectedAnswer": "よ",
+      "expectedPrompt": "バスが来た___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.016.0",
+      "supportClueKey": "rule.ja.particle.16",
+      "expectedAnswer": "だけ",
+      "expectedPrompt": "一個___ください。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.017.0",
+      "supportClueKey": "rule.ja.particle.17",
+      "expectedAnswer": "しか",
+      "expectedPrompt": "一個___ありません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.018.0",
+      "supportClueKey": "rule.ja.particle.18",
+      "expectedAnswer": "ばかり",
+      "expectedPrompt": "おかし___食べています。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.019.0",
+      "supportClueKey": "rule.ja.particle.19",
+      "expectedAnswer": "ほど",
+      "expectedPrompt": "山___大きい雲です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.000.0",
+      "supportClueKey": "rule.ko.particle.0",
+      "expectedAnswer": "은",
+      "expectedPrompt": "책___ 재미있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.001.0",
+      "supportClueKey": "rule.ko.particle.1",
+      "expectedAnswer": "는",
+      "expectedPrompt": "나___ 학생이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.002.0",
+      "supportClueKey": "rule.ko.particle.2",
+      "expectedAnswer": "이",
+      "expectedPrompt": "책___ 있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.003.0",
+      "supportClueKey": "rule.ko.particle.3",
+      "expectedAnswer": "가",
+      "expectedPrompt": "고양이___ 있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.004.0",
+      "supportClueKey": "rule.ko.particle.4",
+      "expectedAnswer": "을",
+      "expectedPrompt": "밥___ 먹어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.005.0",
+      "supportClueKey": "rule.ko.particle.5",
+      "expectedAnswer": "를",
+      "expectedPrompt": "사과___ 먹어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.006.0",
+      "supportClueKey": "rule.ko.particle.6",
+      "expectedAnswer": "에",
+      "expectedPrompt": "학교___ 가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.007.0",
+      "supportClueKey": "rule.ko.particle.7",
+      "expectedAnswer": "에서",
+      "expectedPrompt": "학교___ 공부해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.008.0",
+      "supportClueKey": "rule.ko.particle.8",
+      "expectedAnswer": "에게",
+      "expectedPrompt": "친구___ 선물을 줘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.009.0",
+      "supportClueKey": "rule.ko.particle.9",
+      "expectedAnswer": "한테",
+      "expectedPrompt": "친구___ 말해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.010.0",
+      "supportClueKey": "rule.ko.particle.10",
+      "expectedAnswer": "께",
+      "expectedPrompt": "선생님___ 드려요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.011.0",
+      "supportClueKey": "rule.ko.particle.11",
+      "expectedAnswer": "의",
+      "expectedPrompt": "나___ 책이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.012.0",
+      "supportClueKey": "rule.ko.particle.12",
+      "expectedAnswer": "와",
+      "expectedPrompt": "친구___ 놀아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.013.0",
+      "supportClueKey": "rule.ko.particle.13",
+      "expectedAnswer": "과",
+      "expectedPrompt": "동생___ 놀아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.014.0",
+      "supportClueKey": "rule.ko.particle.14",
+      "expectedAnswer": "도",
+      "expectedPrompt": "형이 가요. 나___ 가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.015.0",
+      "supportClueKey": "rule.ko.particle.15",
+      "expectedAnswer": "만",
+      "expectedPrompt": "하나___ 주세요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.016.0",
+      "supportClueKey": "rule.ko.particle.16",
+      "expectedAnswer": "부터",
+      "expectedPrompt": "아홉 시___ 공부해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.017.0",
+      "supportClueKey": "rule.ko.particle.17",
+      "expectedAnswer": "까지",
+      "expectedPrompt": "다섯 시___ 공부해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.018.0",
+      "supportClueKey": "rule.ko.particle.18",
+      "expectedAnswer": "보다",
+      "expectedPrompt": "코끼리는 쥐___ 커요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.019.0",
+      "supportClueKey": "rule.ko.particle.19",
+      "expectedAnswer": "처럼",
+      "expectedPrompt": "토끼___ 뛰어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.000.1",
+      "supportClueKey": "rule.ja.particle.0",
+      "expectedAnswer": "は",
+      "expectedPrompt": "自分のことを話します。わたし___パンが好きです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.000.2",
+      "supportClueKey": "rule.ja.particle.0",
+      "expectedAnswer": "は",
+      "expectedPrompt": "わたし___十歳です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.000.3",
+      "supportClueKey": "rule.ja.particle.0",
+      "expectedAnswer": "は",
+      "expectedPrompt": "この本___おもしろいです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.000.4",
+      "supportClueKey": "rule.ja.particle.0",
+      "expectedAnswer": "は",
+      "expectedPrompt": "今日___月曜日です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.001.1",
+      "supportClueKey": "rule.ja.particle.1",
+      "expectedAnswer": "が",
+      "expectedPrompt": "友だち___来ました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.001.2",
+      "supportClueKey": "rule.ja.particle.1",
+      "expectedAnswer": "が",
+      "expectedPrompt": "犬___ほえています。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.001.3",
+      "supportClueKey": "rule.ja.particle.1",
+      "expectedAnswer": "が",
+      "expectedPrompt": "雨___ふっています。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.001.4",
+      "supportClueKey": "rule.ja.particle.1",
+      "expectedAnswer": "が",
+      "expectedPrompt": "だれ___来ましたか。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.002.1",
+      "supportClueKey": "rule.ja.particle.2",
+      "expectedAnswer": "を",
+      "expectedPrompt": "本___読みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.002.2",
+      "supportClueKey": "rule.ja.particle.2",
+      "expectedAnswer": "を",
+      "expectedPrompt": "水___飲みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.002.3",
+      "supportClueKey": "rule.ja.particle.2",
+      "expectedAnswer": "を",
+      "expectedPrompt": "絵___かきます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.002.4",
+      "supportClueKey": "rule.ja.particle.2",
+      "expectedAnswer": "を",
+      "expectedPrompt": "歌___歌います。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.003.1",
+      "supportClueKey": "rule.ja.particle.3",
+      "expectedAnswer": "に",
+      "expectedPrompt": "ゴールは駅です。駅___着きました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.003.2",
+      "supportClueKey": "rule.ja.particle.3",
+      "expectedAnswer": "に",
+      "expectedPrompt": "家___帰ります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.003.3",
+      "supportClueKey": "rule.ja.particle.3",
+      "expectedAnswer": "に",
+      "expectedPrompt": "いす___すわります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.003.4",
+      "supportClueKey": "rule.ja.particle.3",
+      "expectedAnswer": "に",
+      "expectedPrompt": "七時___起きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.004.1",
+      "supportClueKey": "rule.ja.particle.4",
+      "expectedAnswer": "へ",
+      "expectedPrompt": "進む方向を示します。東___向かいます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.004.2",
+      "supportClueKey": "rule.ja.particle.4",
+      "expectedAnswer": "へ",
+      "expectedPrompt": "南___向かいます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.004.3",
+      "supportClueKey": "rule.ja.particle.4",
+      "expectedAnswer": "へ",
+      "expectedPrompt": "海のほう___進みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.004.4",
+      "supportClueKey": "rule.ja.particle.4",
+      "expectedAnswer": "へ",
+      "expectedPrompt": "未来___歩みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.005.1",
+      "supportClueKey": "rule.ja.particle.5",
+      "expectedAnswer": "で",
+      "expectedPrompt": "図書館___読みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.005.2",
+      "supportClueKey": "rule.ja.particle.5",
+      "expectedAnswer": "で",
+      "expectedPrompt": "教室___勉強します。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.005.3",
+      "supportClueKey": "rule.ja.particle.5",
+      "expectedAnswer": "で",
+      "expectedPrompt": "はさみ___切ります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.005.4",
+      "supportClueKey": "rule.ja.particle.5",
+      "expectedAnswer": "で",
+      "expectedPrompt": "バス___行きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.006.1",
+      "supportClueKey": "rule.ja.particle.6",
+      "expectedAnswer": "と",
+      "expectedPrompt": "一人ではありません。妹___いっしょに行きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.006.2",
+      "supportClueKey": "rule.ja.particle.6",
+      "expectedAnswer": "と",
+      "expectedPrompt": "兄___いっしょに帰ります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.006.3",
+      "supportClueKey": "rule.ja.particle.6",
+      "expectedAnswer": "と",
+      "expectedPrompt": "先生___話します。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.006.4",
+      "supportClueKey": "rule.ja.particle.6",
+      "expectedAnswer": "と",
+      "expectedPrompt": "犬___さんぽします。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.007.1",
+      "supportClueKey": "rule.ja.particle.7",
+      "expectedAnswer": "の",
+      "expectedPrompt": "母___かばんです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.007.2",
+      "supportClueKey": "rule.ja.particle.7",
+      "expectedAnswer": "の",
+      "expectedPrompt": "妹___くつです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.007.3",
+      "supportClueKey": "rule.ja.particle.7",
+      "expectedAnswer": "の",
+      "expectedPrompt": "学校___門です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.007.4",
+      "supportClueKey": "rule.ja.particle.7",
+      "expectedAnswer": "の",
+      "expectedPrompt": "ねこ___しっぽです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.008.1",
+      "supportClueKey": "rule.ja.particle.8",
+      "expectedAnswer": "も",
+      "expectedPrompt": "りんごが好きです。みかん___好きです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.008.2",
+      "supportClueKey": "rule.ja.particle.8",
+      "expectedAnswer": "も",
+      "expectedPrompt": "兄は十歳です。わたし___十歳です。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.008.3",
+      "supportClueKey": "rule.ja.particle.8",
+      "expectedAnswer": "も",
+      "expectedPrompt": "パンを食べます。ごはん___食べます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.008.4",
+      "supportClueKey": "rule.ja.particle.8",
+      "expectedAnswer": "も",
+      "expectedPrompt": "犬がいます。ねこ___います。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.009.1",
+      "supportClueKey": "rule.ja.particle.9",
+      "expectedAnswer": "から",
+      "expectedPrompt": "出発する所は学校です。学校___歩きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.009.2",
+      "supportClueKey": "rule.ja.particle.9",
+      "expectedAnswer": "から",
+      "expectedPrompt": "駅___出発します。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.009.3",
+      "supportClueKey": "rule.ja.particle.9",
+      "expectedAnswer": "から",
+      "expectedPrompt": "九時___始めます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.009.4",
+      "supportClueKey": "rule.ja.particle.9",
+      "expectedAnswer": "から",
+      "expectedPrompt": "窓___外を見ます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.010.1",
+      "supportClueKey": "rule.ja.particle.10",
+      "expectedAnswer": "まで",
+      "expectedPrompt": "駅に着いたら止まります。駅___行きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.010.2",
+      "supportClueKey": "rule.ja.particle.10",
+      "expectedAnswer": "まで",
+      "expectedPrompt": "家___走ります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.010.3",
+      "supportClueKey": "rule.ja.particle.10",
+      "expectedAnswer": "まで",
+      "expectedPrompt": "五時___待ちます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.010.4",
+      "supportClueKey": "rule.ja.particle.10",
+      "expectedAnswer": "まで",
+      "expectedPrompt": "最後___読みます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.011.1",
+      "supportClueKey": "rule.ja.particle.11",
+      "expectedAnswer": "より",
+      "expectedPrompt": "ねずみと比べます。ねこはねずみ___大きいです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.011.2",
+      "supportClueKey": "rule.ja.particle.11",
+      "expectedAnswer": "より",
+      "expectedPrompt": "兄はわたし___背が高いです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.011.3",
+      "supportClueKey": "rule.ja.particle.11",
+      "expectedAnswer": "より",
+      "expectedPrompt": "今日は昨日___暑いです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.011.4",
+      "supportClueKey": "rule.ja.particle.11",
+      "expectedAnswer": "より",
+      "expectedPrompt": "電車は自転車___速いです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.012.1",
+      "supportClueKey": "rule.ja.particle.12",
+      "expectedAnswer": "や",
+      "expectedPrompt": "全部は言いません。本___ノートなどを持って行きます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.012.2",
+      "supportClueKey": "rule.ja.particle.12",
+      "expectedAnswer": "や",
+      "expectedPrompt": "犬___ねこなどがいます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.012.3",
+      "supportClueKey": "rule.ja.particle.12",
+      "expectedAnswer": "や",
+      "expectedPrompt": "パン___ごはんなどを食べます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.012.4",
+      "supportClueKey": "rule.ja.particle.12",
+      "expectedAnswer": "や",
+      "expectedPrompt": "赤___青などの色があります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.013.1",
+      "supportClueKey": "rule.ja.particle.13",
+      "expectedAnswer": "か",
+      "expectedPrompt": "相手にたずねます。これは本です___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.013.2",
+      "supportClueKey": "rule.ja.particle.13",
+      "expectedAnswer": "か",
+      "expectedPrompt": "これは何です___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.013.3",
+      "supportClueKey": "rule.ja.particle.13",
+      "expectedAnswer": "か",
+      "expectedPrompt": "何時です___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.013.4",
+      "supportClueKey": "rule.ja.particle.13",
+      "expectedAnswer": "か",
+      "expectedPrompt": "明日来ます___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.014.1",
+      "supportClueKey": "rule.ja.particle.14",
+      "expectedAnswer": "ね",
+      "expectedPrompt": "二人で同じ花を見ています。いい色です___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.014.2",
+      "supportClueKey": "rule.ja.particle.14",
+      "expectedAnswer": "ね",
+      "expectedPrompt": "二人で空を見ます。いい天気です___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.014.3",
+      "supportClueKey": "rule.ja.particle.14",
+      "expectedAnswer": "ね",
+      "expectedPrompt": "二人でスープを飲みます。おいしいです___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.014.4",
+      "supportClueKey": "rule.ja.particle.14",
+      "expectedAnswer": "ね",
+      "expectedPrompt": "二人で冬の道を歩きます。寒いです___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.015.1",
+      "supportClueKey": "rule.ja.particle.15",
+      "expectedAnswer": "よ",
+      "expectedPrompt": "まだ気づいていない友だちに伝えます。雨がふっている___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.015.2",
+      "supportClueKey": "rule.ja.particle.15",
+      "expectedAnswer": "よ",
+      "expectedPrompt": "知らない友だちに伝えます。今日は休みだ___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.015.3",
+      "supportClueKey": "rule.ja.particle.15",
+      "expectedAnswer": "よ",
+      "expectedPrompt": "注意を向けます。車が来る___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.015.4",
+      "supportClueKey": "rule.ja.particle.15",
+      "expectedAnswer": "よ",
+      "expectedPrompt": "まだ知らない人に教えます。入口はあちらです___。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.016.1",
+      "supportClueKey": "rule.ja.particle.16",
+      "expectedAnswer": "だけ",
+      "expectedPrompt": "二個はいりません。一個___でいいです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.016.2",
+      "supportClueKey": "rule.ja.particle.16",
+      "expectedAnswer": "だけ",
+      "expectedPrompt": "水___でいいです。ほかはいりません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.016.3",
+      "supportClueKey": "rule.ja.particle.16",
+      "expectedAnswer": "だけ",
+      "expectedPrompt": "一人___来ました。ほかは来ませんでした。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.016.4",
+      "supportClueKey": "rule.ja.particle.16",
+      "expectedAnswer": "だけ",
+      "expectedPrompt": "見る___で、買いません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.017.1",
+      "supportClueKey": "rule.ja.particle.17",
+      "expectedAnswer": "しか",
+      "expectedPrompt": "もっとほしいのに、一個___残っていません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.017.2",
+      "supportClueKey": "rule.ja.particle.17",
+      "expectedAnswer": "しか",
+      "expectedPrompt": "水___ありません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.017.3",
+      "supportClueKey": "rule.ja.particle.17",
+      "expectedAnswer": "しか",
+      "expectedPrompt": "一人___来ませんでした。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.017.4",
+      "supportClueKey": "rule.ja.particle.17",
+      "expectedAnswer": "しか",
+      "expectedPrompt": "百円___持っていません。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.018.1",
+      "supportClueKey": "rule.ja.particle.18",
+      "expectedAnswer": "ばかり",
+      "expectedPrompt": "ほかのことをせず、ゲーム___しています。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.018.2",
+      "supportClueKey": "rule.ja.particle.18",
+      "expectedAnswer": "ばかり",
+      "expectedPrompt": "雨の日___続いています。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.018.3",
+      "supportClueKey": "rule.ja.particle.18",
+      "expectedAnswer": "ばかり",
+      "expectedPrompt": "同じ本___読んでいます。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.018.4",
+      "supportClueKey": "rule.ja.particle.18",
+      "expectedAnswer": "ばかり",
+      "expectedPrompt": "甘い物___食べています。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.019.1",
+      "supportClueKey": "rule.ja.particle.19",
+      "expectedAnswer": "ほど",
+      "expectedPrompt": "数えられないくらいたくさんです。星の数___あります。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.019.2",
+      "supportClueKey": "rule.ja.particle.19",
+      "expectedAnswer": "ほど",
+      "expectedPrompt": "泣きたい___うれしいです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.019.3",
+      "supportClueKey": "rule.ja.particle.19",
+      "expectedAnswer": "ほど",
+      "expectedPrompt": "手のひら___の大きさです。"
+    },
+    {
+      "entryId": "wordclass.20261101.ja.particle.019.4",
+      "supportClueKey": "rule.ja.particle.19",
+      "expectedAnswer": "ほど",
+      "expectedPrompt": "声がかれる___歌いました。"
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.000.1",
+      "supportClueKey": "rule.ko.particle.0",
+      "expectedAnswer": "은",
+      "expectedPrompt": "이 책에 관해 말해요. 책___ 두꺼워요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.000.2",
+      "supportClueKey": "rule.ko.particle.0",
+      "expectedAnswer": "은",
+      "expectedPrompt": "이 연필___ 길어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.000.3",
+      "supportClueKey": "rule.ko.particle.0",
+      "expectedAnswer": "은",
+      "expectedPrompt": "오늘___ 일요일이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.000.4",
+      "supportClueKey": "rule.ko.particle.0",
+      "expectedAnswer": "은",
+      "expectedPrompt": "동생___ 여덟 살이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.001.1",
+      "supportClueKey": "rule.ko.particle.1",
+      "expectedAnswer": "는",
+      "expectedPrompt": "자기소개를 해요. 저___ 민수예요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.001.2",
+      "supportClueKey": "rule.ko.particle.1",
+      "expectedAnswer": "는",
+      "expectedPrompt": "그 아이___ 학생이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.001.3",
+      "supportClueKey": "rule.ko.particle.1",
+      "expectedAnswer": "는",
+      "expectedPrompt": "이 사과___ 빨개요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.001.4",
+      "supportClueKey": "rule.ko.particle.1",
+      "expectedAnswer": "는",
+      "expectedPrompt": "누나___ 집에 있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.002.1",
+      "supportClueKey": "rule.ko.particle.2",
+      "expectedAnswer": "이",
+      "expectedPrompt": "책___ 왔어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.002.2",
+      "supportClueKey": "rule.ko.particle.2",
+      "expectedAnswer": "이",
+      "expectedPrompt": "비 대신 눈___ 와요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.002.3",
+      "supportClueKey": "rule.ko.particle.2",
+      "expectedAnswer": "이",
+      "expectedPrompt": "공___ 굴러가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.002.4",
+      "supportClueKey": "rule.ko.particle.2",
+      "expectedAnswer": "이",
+      "expectedPrompt": "불___ 켜졌어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.003.1",
+      "supportClueKey": "rule.ko.particle.3",
+      "expectedAnswer": "가",
+      "expectedPrompt": "친구___ 왔어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.003.2",
+      "supportClueKey": "rule.ko.particle.3",
+      "expectedAnswer": "가",
+      "expectedPrompt": "비___ 내려요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.003.3",
+      "supportClueKey": "rule.ko.particle.3",
+      "expectedAnswer": "가",
+      "expectedPrompt": "새___ 날아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.003.4",
+      "supportClueKey": "rule.ko.particle.3",
+      "expectedAnswer": "가",
+      "expectedPrompt": "나무___ 자라요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.004.1",
+      "supportClueKey": "rule.ko.particle.4",
+      "expectedAnswer": "을",
+      "expectedPrompt": "책___ 읽어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.004.2",
+      "supportClueKey": "rule.ko.particle.4",
+      "expectedAnswer": "을",
+      "expectedPrompt": "물___ 마셔요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.004.3",
+      "supportClueKey": "rule.ko.particle.4",
+      "expectedAnswer": "을",
+      "expectedPrompt": "그림___ 그려요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.004.4",
+      "supportClueKey": "rule.ko.particle.4",
+      "expectedAnswer": "을",
+      "expectedPrompt": "문___ 열어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.005.1",
+      "supportClueKey": "rule.ko.particle.5",
+      "expectedAnswer": "를",
+      "expectedPrompt": "무엇을 보나요? 바다___ 봐요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.005.2",
+      "supportClueKey": "rule.ko.particle.5",
+      "expectedAnswer": "를",
+      "expectedPrompt": "노래___ 불러요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.005.3",
+      "supportClueKey": "rule.ko.particle.5",
+      "expectedAnswer": "를",
+      "expectedPrompt": "우유___ 마셔요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.005.4",
+      "supportClueKey": "rule.ko.particle.5",
+      "expectedAnswer": "를",
+      "expectedPrompt": "편지___ 써요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.006.1",
+      "supportClueKey": "rule.ko.particle.6",
+      "expectedAnswer": "에",
+      "expectedPrompt": "집___ 돌아갑니다."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.006.2",
+      "supportClueKey": "rule.ko.particle.6",
+      "expectedAnswer": "에",
+      "expectedPrompt": "집___ 도착해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.006.3",
+      "supportClueKey": "rule.ko.particle.6",
+      "expectedAnswer": "에",
+      "expectedPrompt": "의자___ 앉아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.006.4",
+      "supportClueKey": "rule.ko.particle.6",
+      "expectedAnswer": "에",
+      "expectedPrompt": "일곱 시___ 일어나요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.007.1",
+      "supportClueKey": "rule.ko.particle.7",
+      "expectedAnswer": "에서",
+      "expectedPrompt": "장소를 알려 주세요. 도서관___ 읽어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.007.2",
+      "supportClueKey": "rule.ko.particle.7",
+      "expectedAnswer": "에서",
+      "expectedPrompt": "공원___ 놀아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.007.3",
+      "supportClueKey": "rule.ko.particle.7",
+      "expectedAnswer": "에서",
+      "expectedPrompt": "수영장___ 수영해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.007.4",
+      "supportClueKey": "rule.ko.particle.7",
+      "expectedAnswer": "에서",
+      "expectedPrompt": "부엌___ 요리해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.008.1",
+      "supportClueKey": "rule.ko.particle.8",
+      "expectedAnswer": "에게",
+      "expectedPrompt": "선물을 받는 사람은 동생이에요. 동생___ 줘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.008.2",
+      "supportClueKey": "rule.ko.particle.8",
+      "expectedAnswer": "에게",
+      "expectedPrompt": "동생___ 책을 줘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.008.3",
+      "supportClueKey": "rule.ko.particle.8",
+      "expectedAnswer": "에게",
+      "expectedPrompt": "친구___ 편지를 써요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.008.4",
+      "supportClueKey": "rule.ko.particle.8",
+      "expectedAnswer": "에게",
+      "expectedPrompt": "아이___ 물을 줘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.009.1",
+      "supportClueKey": "rule.ko.particle.9",
+      "expectedAnswer": "한테",
+      "expectedPrompt": "동생이 듣도록 말해요. 동생___ 알려 줘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.009.2",
+      "supportClueKey": "rule.ko.particle.9",
+      "expectedAnswer": "한테",
+      "expectedPrompt": "친구___ 전화해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.009.3",
+      "supportClueKey": "rule.ko.particle.9",
+      "expectedAnswer": "한테",
+      "expectedPrompt": "동생___ 물어봐요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.009.4",
+      "supportClueKey": "rule.ko.particle.9",
+      "expectedAnswer": "한테",
+      "expectedPrompt": "아이___ 장난감을 줘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.010.1",
+      "supportClueKey": "rule.ko.particle.10",
+      "expectedAnswer": "께",
+      "expectedPrompt": "할머니를 높여 말해요. 할머니___ 편지를 써요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.010.2",
+      "supportClueKey": "rule.ko.particle.10",
+      "expectedAnswer": "께",
+      "expectedPrompt": "할아버지___ 인사드려요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.010.3",
+      "supportClueKey": "rule.ko.particle.10",
+      "expectedAnswer": "께",
+      "expectedPrompt": "선생님___ 여쭤봐요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.010.4",
+      "supportClueKey": "rule.ko.particle.10",
+      "expectedAnswer": "께",
+      "expectedPrompt": "할머니___ 선물을 드려요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.011.1",
+      "supportClueKey": "rule.ko.particle.11",
+      "expectedAnswer": "의",
+      "expectedPrompt": "언니___ 책이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.011.2",
+      "supportClueKey": "rule.ko.particle.11",
+      "expectedAnswer": "의",
+      "expectedPrompt": "언니___ 모자예요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.011.3",
+      "supportClueKey": "rule.ko.particle.11",
+      "expectedAnswer": "의",
+      "expectedPrompt": "동생___ 공이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.011.4",
+      "supportClueKey": "rule.ko.particle.11",
+      "expectedAnswer": "의",
+      "expectedPrompt": "친구___ 자전거예요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.012.1",
+      "supportClueKey": "rule.ko.particle.12",
+      "expectedAnswer": "와",
+      "expectedPrompt": "혼자가 아니에요. 누나___ 같이 가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.012.2",
+      "supportClueKey": "rule.ko.particle.12",
+      "expectedAnswer": "와",
+      "expectedPrompt": "누나___ 놀아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.012.3",
+      "supportClueKey": "rule.ko.particle.12",
+      "expectedAnswer": "와",
+      "expectedPrompt": "나___ 함께 가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.012.4",
+      "supportClueKey": "rule.ko.particle.12",
+      "expectedAnswer": "와",
+      "expectedPrompt": "사과___ 배가 있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.013.1",
+      "supportClueKey": "rule.ko.particle.13",
+      "expectedAnswer": "과",
+      "expectedPrompt": "혼자가 아니에요. 형___ 같이 가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.013.2",
+      "supportClueKey": "rule.ko.particle.13",
+      "expectedAnswer": "과",
+      "expectedPrompt": "형___ 놀아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.013.3",
+      "supportClueKey": "rule.ko.particle.13",
+      "expectedAnswer": "과",
+      "expectedPrompt": "책___ 연필이 있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.013.4",
+      "supportClueKey": "rule.ko.particle.13",
+      "expectedAnswer": "과",
+      "expectedPrompt": "선생님___ 이야기해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.014.1",
+      "supportClueKey": "rule.ko.particle.14",
+      "expectedAnswer": "도",
+      "expectedPrompt": "사과를 좋아해요. 배___ 좋아해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.014.2",
+      "supportClueKey": "rule.ko.particle.14",
+      "expectedAnswer": "도",
+      "expectedPrompt": "우유를 마셔요. 물___ 마셔요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.014.3",
+      "supportClueKey": "rule.ko.particle.14",
+      "expectedAnswer": "도",
+      "expectedPrompt": "개가 있어요. 고양이___ 있어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.014.4",
+      "supportClueKey": "rule.ko.particle.14",
+      "expectedAnswer": "도",
+      "expectedPrompt": "형이 학생이에요. 나___ 학생이에요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.015.1",
+      "supportClueKey": "rule.ko.particle.15",
+      "expectedAnswer": "만",
+      "expectedPrompt": "두 개는 필요 없어요. 하나___ 있으면 돼요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.015.2",
+      "supportClueKey": "rule.ko.particle.15",
+      "expectedAnswer": "만",
+      "expectedPrompt": "물___ 주세요. 다른 것은 필요 없어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.015.3",
+      "supportClueKey": "rule.ko.particle.15",
+      "expectedAnswer": "만",
+      "expectedPrompt": "한 명___ 왔어요. 다른 사람은 안 왔어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.015.4",
+      "supportClueKey": "rule.ko.particle.15",
+      "expectedAnswer": "만",
+      "expectedPrompt": "보기___ 하고 사지는 않아요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.016.1",
+      "supportClueKey": "rule.ko.particle.16",
+      "expectedAnswer": "부터",
+      "expectedPrompt": "공부를 시작하는 시간은 아홉 시예요. 아홉 시___ 해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.016.2",
+      "supportClueKey": "rule.ko.particle.16",
+      "expectedAnswer": "부터",
+      "expectedPrompt": "월요일___ 시작해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.016.3",
+      "supportClueKey": "rule.ko.particle.16",
+      "expectedAnswer": "부터",
+      "expectedPrompt": "첫 장___ 읽어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.016.4",
+      "supportClueKey": "rule.ko.particle.16",
+      "expectedAnswer": "부터",
+      "expectedPrompt": "집___ 걸어왔어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.017.1",
+      "supportClueKey": "rule.ko.particle.17",
+      "expectedAnswer": "까지",
+      "expectedPrompt": "공부를 끝내는 시간은 다섯 시예요. 다섯 시___ 해요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.017.2",
+      "supportClueKey": "rule.ko.particle.17",
+      "expectedAnswer": "까지",
+      "expectedPrompt": "금요일___ 기다려요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.017.3",
+      "supportClueKey": "rule.ko.particle.17",
+      "expectedAnswer": "까지",
+      "expectedPrompt": "마지막 장___ 읽어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.017.4",
+      "supportClueKey": "rule.ko.particle.17",
+      "expectedAnswer": "까지",
+      "expectedPrompt": "학교___ 걸어가요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.018.1",
+      "supportClueKey": "rule.ko.particle.18",
+      "expectedAnswer": "보다",
+      "expectedPrompt": "쥐와 비교해요. 고양이는 쥐___ 커요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.018.2",
+      "supportClueKey": "rule.ko.particle.18",
+      "expectedAnswer": "보다",
+      "expectedPrompt": "형은 나___ 키가 커요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.018.3",
+      "supportClueKey": "rule.ko.particle.18",
+      "expectedAnswer": "보다",
+      "expectedPrompt": "오늘은 어제___ 더워요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.018.4",
+      "supportClueKey": "rule.ko.particle.18",
+      "expectedAnswer": "보다",
+      "expectedPrompt": "기차는 자전거___ 빨라요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.019.1",
+      "supportClueKey": "rule.ko.particle.19",
+      "expectedAnswer": "처럼",
+      "expectedPrompt": "토끼가 뛰는 모습과 비슷해요. 토끼___ 깡충깡충 뛰어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.019.2",
+      "supportClueKey": "rule.ko.particle.19",
+      "expectedAnswer": "처럼",
+      "expectedPrompt": "새___ 날고 싶어요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.019.3",
+      "supportClueKey": "rule.ko.particle.19",
+      "expectedAnswer": "처럼",
+      "expectedPrompt": "눈___ 하얘요."
+    },
+    {
+      "entryId": "wordclass.20261101.ko.particle.019.4",
+      "supportClueKey": "rule.ko.particle.19",
+      "expectedAnswer": "처럼",
+      "expectedPrompt": "친구___ 잘하고 싶어요."
+    }
+  ]
+}

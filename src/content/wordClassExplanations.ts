@@ -3,13 +3,13 @@ import type { WordClass } from '@/utils/wordClassHelper';
 
 // Short child-facing explanations. Foreign grammar examples are explicitly identified.
 export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, string>> = {
-"pronoun": {"sv": "Pronomen används för att syfta på personer eller saker. I ”Maja läser. Hon ler.” syftar hon på Maja. Andra exempel är jag, du och vi.", "en": "Pronouns refer to people or things. In “Maya reads. She smiles.”, she refers to Maya. Other examples are I, you and we.", "sr": "Заменице упућују на лица или ствари. У „Маја чита. Она се смеје.” реч она упућује на Мају. Примери су и ја, ти и ми.", "de": "Pronomen verweisen auf Personen oder Dinge. In „Maja liest. Sie lächelt.“ verweist sie auf Maja. Weitere Beispiele: ich, du, wir.", "es": "Los pronombres se refieren a personas o cosas. En «Maya lee. Ella sonríe», ella se refiere a Maya. Otros ejemplos: yo, tú, nosotros.", "zh-Hans": "代词用来指代人或事物。例如：“小明在看书。他笑了。”中的“他”指小明。还有“我”“你”“我们”。", "ja": "代名詞は、人やものなどを指す言葉です。例えば「わたし」「あなた」「これ」です。相手の名前を使うほうが自然な場面もあります。", "ko": "대명사는 사람이나 사물을 가리키는 말이에요. 나, 저, 우리, 이것 등이 있어요. 상대와 상황에 맞는 표현을 골라요.", "fr": "Un pronom désigne une personne ou une chose. Dans « Maya lit. Elle sourit. », elle désigne Maya. Autres exemples : je, tu, nous.", "fi": "Pronomini viittaa henkilöön tai asiaan. Esimerkiksi lauseissa ”Maija lukee. Hän hymyilee.” sana hän viittaa Maijaan. Muita esimerkkejä ovat minä, sinä ja me."},
-"conjunction": {"sv": "Konjunktioner binder ihop ord eller satser av samma slag. Exempel: katt och hund, te eller vatten, liten men stark.", "en": "Conjunctions link words or clauses. Examples: cats and dogs, tea or water, small but strong. Some introduce a dependent clause, such as because.", "sr": "Везници повезују речи или реченице. Примери: мачка и пас, чај или вода, мали али снажан.", "de": "Konjunktionen verbinden Wörter oder Sätze: Katze und Hund, Tee oder Wasser, klein aber stark. Bei weil steht das Verb im Nebensatz am Ende.", "es": "Las conjunciones unen palabras u oraciones: gato y perro, té o agua, pequeño pero fuerte. Porque introduce una causa.", "zh-Hans": "连词连接词语或分句。例如：猫和狗、茶或水。因为可以引出原因。", "ja": "接続詞は、前と後の文などをつなぐ言葉です。例えば「そして」「しかし」です。「パンと水」の「と」は助詞です。", "ko": "한국어에서는 그리고, 그러나 같은 연결 표현을 보통 접속 부사로 다뤄요. 조사나 어미와 구별해요.", "fr": "Les conjonctions relient des mots ou des propositions : chat et chien, thé ou eau, petit mais fort. Parce que introduit une cause.", "fi": "Konjunktio yhdistää sanoja tai lauseita. Esimerkkejä ovat kissa ja koira, tee tai vesi sekä pieni mutta vahva."},
-"subjunction": {"sv": "Subjunktioner inleder bisatser. Exempel: Jag stannar hemma eftersom det regnar. Ordet eftersom förklarar orsaken.", "en": "A subordinating conjunction introduces a dependent clause: I stay home because it is raining.", "sr": "Подређени везник уводи зависну реченицу: Остајем код куће јер пада киша.", "de": "Eine Subjunktion leitet einen Nebensatz ein: Ich bleibe zu Hause, weil es regnet. Das Verb steht am Ende.", "es": "Una conjunción subordinante introduce una oración subordinada: Me quedo en casa porque llueve.", "zh-Hans": "从属连词引出从句或表示分句间的关系。例如：因为下雨，我留在家里。", "ja": "従属節を導く表現です。日本語では接続助詞なども使います。「雨が降るので、家にいます」が例です。", "ko": "종속절을 연결하는 표현이에요. 한국어에서는 연결 어미 등으로 나타내요. 비가 와서 집에 있어요.", "fr": "Une conjonction de subordination introduit une proposition subordonnée : Je reste à la maison parce qu’il pleut.", "fi": "Alistuskonjunktio aloittaa sivulauseen. Esimerkiksi: Jään kotiin, koska sataa. Sana koska kertoo syyn."},
-"numeral": {"sv": "Räkneord anger antal eller ordning. Två anger antal; andra anger ordning. Här skriver du talen med bokstäver.", "en": "Numerals express number or order: two and second. Here you spell numbers in words.", "sr": "Бројеви означавају количину или редослед: два и други. Овде бројеве пишеш речима.", "de": "Zahlwörter geben Anzahl oder Reihenfolge an: zwei und zweite. Hier schreibst du Zahlen als Wörter.", "es": "Los numerales expresan cantidad u orden: dos y segundo. Aquí escribes los números con palabras.", "zh-Hans": "数词表示数目或顺序，例如二、第二。注意：两本书中的“两”和二不能总是互换。", "ja": "数詞は数などを表す言葉です。例えば「いち」「に」です。数えるものによって助数詞や読み方が変わります。", "ko": "수사는 수량이나 순서를 나타내요. 일·이와 하나·둘이라는 두 수 체계가 있어요. 이 숫자 연습에서는 일·이 계열을 써요.", "fr": "Les numéraux expriment un nombre ou un ordre : deux et deuxième. Ici, tu écris les nombres en lettres.", "fi": "Lukusana ilmaisee määrää tai järjestystä. Kaksi kertoo määrän ja toinen järjestyksen. Tässä luvut kirjoitetaan sanoina."},
-"adnominal": {"sv": "I japanska och koreanska finns ord som står direkt före substantiv. Japanska この本 och koreanska 이 책 betyder den här boken.", "en": "Japanese and Korean have words that directly modify nouns: この本 and 이 책 mean this book.", "sr": "У јапанском и корејском постоје речи које стоје непосредно испред именице: この本 и 이 책 значе ова књига.", "de": "Japanisch und Koreanisch haben Wörter direkt vor Nomen: この本 und 이 책 bedeuten dieses Buch.", "es": "En japonés y coreano hay palabras que modifican directamente al sustantivo: この本 e 이 책 significan este libro.", "zh-Hans": "日语连体词和韩语冠形词直接修饰名词。例如：この本、이 책，意思是这本书。", "ja": "連体詞は名詞を修飾します。例えば「この本」の「この」、「大きな木」の「大きな」です。", "ko": "관형사는 체언 앞에서 꾸며 주는 말이에요. 이 책의 이, 새 옷의 새가 그 예예요. 형용사와 구별해요.", "fr": "En japonais et en coréen, certains mots modifient directement le nom : この本 et 이 책 signifient ce livre.", "fi": "Japanissa ja koreassa on sanoja, jotka määrittävät suoraan substantiivia. Japanin この本 ja korean 이 책 tarkoittavat tätä kirjaa."},
+"pronoun": {"nb": "Pronomen viser til personer, ting eller andre forhold. I «Maja leser. Hun smiler.» viser hun til Maja. Andre eksempler er jeg, du, vi og dette.", "sv": "Pronomen används för att syfta på personer eller saker. I ”Maja läser. Hon ler.” syftar hon på Maja. Andra exempel är jag, du och vi.", "en": "Pronouns refer to people or things. In “Maya reads. She smiles.”, she refers to Maya. Other examples are I, you and we.", "sr": "Заменице упућују на лица или ствари. У „Маја чита. Она се смеје.” реч она упућује на Мају. Примери су и ја, ти и ми.", "de": "Pronomen verweisen auf Personen oder Dinge. In „Maja liest. Sie lächelt.“ verweist sie auf Maja. Weitere Beispiele: ich, du, wir.", "es": "Los pronombres se refieren a personas o cosas. En «Maya lee. Ella sonríe», ella se refiere a Maya. Otros ejemplos: yo, tú, nosotros.", "zh-Hans": "代词用来指代人或事物。例如：“小明在看书。他笑了。”中的“他”指小明。还有“我”“你”“我们”。", "ja": "代名詞は、人やものなどを指す言葉です。例えば「わたし」「あなた」「これ」です。相手の名前を使うほうが自然な場面もあります。", "ko": "대명사는 사람이나 사물을 가리키는 말이에요. 나, 저, 우리, 이것 등이 있어요. 상대와 상황에 맞는 표현을 골라요.", "fr": "Un pronom désigne une personne ou une chose. Dans « Maya lit. Elle sourit. », elle désigne Maya. Autres exemples : je, tu, nous.", "fi": "Pronomini viittaa henkilöön tai asiaan. Esimerkiksi lauseissa ”Maija lukee. Hän hymyilee.” sana hän viittaa Maijaan. Muita esimerkkejä ovat minä, sinä ja me."},
+"conjunction": {"nb": "Konjunksjoner binder sammen likeverdige ord eller setninger. Eksempler: katt og hund, te eller vann, liten men sterk. På bokmål er og, eller, men og for slike bindeord.", "sv": "Konjunktioner binder ihop ord eller satser av samma slag. Exempel: katt och hund, te eller vatten, liten men stark.", "en": "Conjunctions link words or clauses. Examples: cats and dogs, tea or water, small but strong. Some introduce a dependent clause, such as because.", "sr": "Везници повезују речи или реченице. Примери: мачка и пас, чај или вода, мали али снажан.", "de": "Konjunktionen verbinden Wörter oder Sätze: Katze und Hund, Tee oder Wasser, klein aber stark. Bei weil steht das Verb im Nebensatz am Ende.", "es": "Las conjunciones unen palabras u oraciones: gato y perro, té o agua, pequeño pero fuerte. Porque introduce una causa.", "zh-Hans": "连词连接词语或分句。例如：猫和狗、茶或水。因为可以引出原因。", "ja": "接続詞は、前と後の文などをつなぐ言葉です。例えば「そして」「しかし」です。「パンと水」の「と」は助詞です。", "ko": "한국어에서는 그리고, 그러나 같은 연결 표현을 보통 접속 부사로 다뤄요. 조사나 어미와 구별해요.", "fr": "Les conjonctions relient des mots ou des propositions : chat et chien, thé ou eau, petit mais fort. Parce que introduit une cause.", "fi": "Konjunktio yhdistää sanoja tai lauseita. Esimerkkejä ovat kissa ja koira, tee tai vesi sekä pieni mutta vahva."},
+"subjunction": {"nb": "Subjunksjoner innleder leddsetninger. Eksempel: Jeg blir hjemme fordi det regner. Ordet fordi innleder forklaringen på hvorfor jeg blir hjemme.", "sv": "Subjunktioner inleder bisatser. Exempel: Jag stannar hemma eftersom det regnar. Ordet eftersom förklarar orsaken.", "en": "A subordinating conjunction introduces a dependent clause: I stay home because it is raining.", "sr": "Подређени везник уводи зависну реченицу: Остајем код куће јер пада киша.", "de": "Eine Subjunktion leitet einen Nebensatz ein: Ich bleibe zu Hause, weil es regnet. Das Verb steht am Ende.", "es": "Una conjunción subordinante introduce una oración subordinada: Me quedo en casa porque llueve.", "zh-Hans": "从属连词引出从句或表示分句间的关系。例如：因为下雨，我留在家里。", "ja": "従属節を導く表現です。日本語では接続助詞なども使います。「雨が降るので、家にいます」が例です。", "ko": "종속절을 연결하는 표현이에요. 한국어에서는 연결 어미 등으로 나타내요. 비가 와서 집에 있어요.", "fr": "Une conjonction de subordination introduit une proposition subordonnée : Je reste à la maison parce qu’il pleut.", "fi": "Alistuskonjunktio aloittaa sivulauseen. Esimerkiksi: Jään kotiin, koska sataa. Sana koska kertoo syyn."},
+"numeral": {"nb": "Tallord uttrykker antall eller rekkefølge. To viser antall; andre viser rekkefølge. I disse oppgavene skriver du tall med bokstaver.", "sv": "Räkneord anger antal eller ordning. Två anger antal; andra anger ordning. Här skriver du talen med bokstäver.", "en": "Numerals express number or order: two and second. Here you spell numbers in words.", "sr": "Бројеви означавају количину или редослед: два и други. Овде бројеве пишеш речима.", "de": "Zahlwörter geben Anzahl oder Reihenfolge an: zwei und zweite. Hier schreibst du Zahlen als Wörter.", "es": "Los numerales expresan cantidad u orden: dos y segundo. Aquí escribes los números con palabras.", "zh-Hans": "数词表示数目或顺序，例如二、第二。注意：两本书中的“两”和二不能总是互换。", "ja": "数詞は数などを表す言葉です。例えば「いち」「に」です。数えるものによって助数詞や読み方が変わります。", "ko": "수사는 수량이나 순서를 나타내요. 일·이와 하나·둘이라는 두 수 체계가 있어요. 이 숫자 연습에서는 일·이 계열을 써요.", "fr": "Les numéraux expriment un nombre ou un ordre : deux et deuxième. Ici, tu écris les nombres en lettres.", "fi": "Lukusana ilmaisee määrää tai järjestystä. Kaksi kertoo määrän ja toinen järjestyksen. Tässä luvut kirjoitetaan sanoina."},
+"adnominal": {"nb": "Japansk og koreansk har egne ordklasser for ord som står direkte foran navnord. Japansk この本 og koreansk 이 책 betyr denne boka. Ordene er klassifisert etter grammatikken i sitt eget språk.", "sv": "I japanska och koreanska finns ord som står direkt före substantiv. Japanska この本 och koreanska 이 책 betyder den här boken.", "en": "Japanese and Korean have words that directly modify nouns: この本 and 이 책 mean this book.", "sr": "У јапанском и корејском постоје речи које стоје непосредно испред именице: この本 и 이 책 значе ова књига.", "de": "Japanisch und Koreanisch haben Wörter direkt vor Nomen: この本 und 이 책 bedeuten dieses Buch.", "es": "En japonés y coreano hay palabras que modifican directamente al sustantivo: この本 e 이 책 significan este libro.", "zh-Hans": "日语连体词和韩语冠形词直接修饰名词。例如：この本、이 책，意思是这本书。", "ja": "連体詞は名詞を修飾します。例えば「この本」の「この」、「大きな木」の「大きな」です。", "ko": "관형사는 체언 앞에서 꾸며 주는 말이에요. 이 책의 이, 새 옷의 새가 그 예예요. 형용사와 구별해요.", "fr": "En japonais et en coréen, certains mots modifient directement le nom : この本 et 이 책 signifient ce livre.", "fi": "Japanissa ja koreassa on sanoja, jotka määrittävät suoraan substantiivia. Japanin この本 ja korean 이 책 tarkoittavat tätä kirjaa."},
 
-  "substantiv": {
+  "substantiv": {"nb": "Et substantiv er navn på en ting, et dyr, en person, et sted eller en følelse. Eksempler er ball, katt, lærer og glede.", 
     "sv": "Ett substantiv är ett ord för en sak, ett djur, en person, en plats eller en känsla. Till exempel: boll, katt, lärare och glädje.",
     "en": "A noun names a thing, animal, person, place or feeling. For example: ball, cat, teacher and joy.",
     "sr": "Именица именује ствар, животињу, особу, место или осећање. На пример: лопта, мачка, учитељ и радост.",
@@ -21,7 +21,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Un nom désigne une chose, un animal, une personne, un lieu ou un sentiment. Par exemple : ballon, chat, école et joie.",
     "fi": "Substantiivi nimeää esineen, eläimen, henkilön, paikan tai tunteen. Esimerkkejä ovat pallo, kissa, opettaja ja ilo."
   },
-  "adjektiv": {
+  "adjektiv": {"nb": "Et adjektiv beskriver hvordan noen eller noe er. Eksempler: en rød ball, et rødt hus og to røde biler. På bokmål kan formen endres etter det som beskrives.", 
     "sv": "Ett adjektiv beskriver hur någon eller något är. Till exempel: en röd boll, en stor hund och ett glatt barn.",
     "en": "An adjective describes someone or something. For example: a red ball, a big dog and a happy child.",
     "sr": "Придев описује какво је нешто или неко. На пример: црвена лопта, велики пас и срећно дете.",
@@ -33,7 +33,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Un adjectif décrit une personne, un animal ou une chose. Par exemple : une balle rouge, un grand chien et un enfant joyeux.",
     "fi": "Adjektiivi kuvailee, millainen joku tai jokin on. Esimerkkejä ovat punainen pallo, suuri koira ja iloinen lapsi."
   },
-  "verb": {
+  "verb": {"nb": "Et verb forteller hva noen gjør, hva som skjer eller hvordan noe er. Eksempler er løpe, sove og være. Verb kan bøyes i tid: leser og leste.", 
     "sv": "Ett verb berättar vad någon gör eller vad som händer. Det kan också beskriva ett tillstånd. Till exempel: springa, sova och vara.",
     "en": "A verb tells us what someone does, what happens or how something is. For example: run, sleep and be.",
     "sr": "Глагол говори шта неко ради, шта се дешава или у каквом је стању. На пример: трчати, спавати и бити.",
@@ -45,7 +45,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Un verbe indique une action ou un état. Par exemple : courir, dormir et être. Dans « Le chat dort », le verbe est « dort ».",
     "fi": "Verbi kertoo tekemisestä, tapahtumisesta tai olemisesta. Esimerkkejä ovat juosta, nukkua ja olla."
   },
-  "adverb": {
+  "adverb": {"nb": "Et adverb kan fortelle hvordan, når eller hvor noe skjer, eller endre betydningen av andre ord. Eksempler: hun løper fort, vi kommer snart og katten er her.", 
     "sv": "Ett adverb kan berätta hur, när eller var något händer. Till exempel: hon springer snabbt, vi kommer snart och katten är här.",
     "en": "An adverb can tell us how, when or where something happens. For example: she runs quickly, we arrive soon and the cat is here.",
     "sr": "Прилог може да каже како, када или где се нешто дешава. На пример: трчи брзо, долази сутра и чека овде.",
@@ -57,7 +57,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Un adverbe peut préciser comment, quand ou où quelque chose se passe. Par exemple : elle court vite, il vient demain et tu restes ici.",
     "fi": "Adverbi voi kertoa, miten, milloin tai missä jotakin tapahtuu. Esimerkiksi: hän juoksee nopeasti, tulee huomenna ja odottaa täällä."
   },
-  "preposition": {
+  "preposition": {"nb": "En preposisjon viser et forhold mellom ord, for eksempel sted eller retning. Eksempler: på bordet, under stolen og til skolen. Ulike språk bruker ikke alltid den samme typen ord i slike uttrykk.", 
     "sv": "En preposition visar hur något hör ihop med något annat, till exempel var något finns. Exempel: på bordet, under stolen och i väskan.",
     "en": "A preposition shows a relationship, such as where something is. For example: on the table, under the chair and in the bag.",
     "sr": "Предлог показује однос између речи, на пример где се нешто налази. Примери: на столу, испод столице и у торби.",
@@ -69,7 +69,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Une préposition relie des mots. Elle peut indiquer un lieu ou une direction. Par exemple : dans le sac, sous la table et vers l’école.",
     "fi": "Prepositio ilmaisee sanojen välistä suhdetta esimerkiksi englannissa. Se voi kertoa paikasta tai suunnasta, kuten in the bag ja under the table."
   },
-  "interjection": {
+  "interjection": {"nb": "En interjeksjon er et utropsord eller et ord som kan stå alene i en ytring. Eksempler er au, hei og hurra.", 
     "sv": "En interjektion är ett utrop eller en hälsning. Den kan visa en känsla. Till exempel: oj, aj, hurra och hej!",
     "en": "An interjection is a short exclamation or greeting. It can show a feeling. For example: oh, ouch, hooray and hello!",
     "sr": "Узвик је кратка реч којом изражавамо осећање или се оглашавамо. На пример: јао, ох и ура!",
@@ -81,7 +81,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Une interjection est un petit mot qui exprime une émotion ou une réaction. Par exemple : oh ! aïe ! ouf !",
     "fi": "Interjektio on huudahdus tai tervehdys, joka voi ilmaista tunnetta tai reaktiota. Esimerkkejä ovat oi, ai, hurraa ja hei."
   },
-  "particle": {
+  "particle": {"nb": "Partikler er små ord med grammatiske oppgaver som varierer mellom språk. Japansk は kan markere tema, og を kan markere objekt. Koreansk 은 og 는 markerer tema og velges etter lyden i ordet foran. Følg regelen i språket du øver på.", 
     "sv": "En partikel är ett litet ord som kan ändra betydelsen eller visa hur ord hör ihop. I ”tyck om” hör ”om” till verbet. I ”ät upp” hör ”upp” till verbet.",
     "en": "A particle is a small word that helps build meaning. For example: up in eat up and off in take off. These words work with the verb.",
     "sr": "Речца је мала реч која додаје значење реченици. На пример: „не” у „Не спавам” и „ли” у „Да ли долазиш?”.",
@@ -93,7 +93,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Une particule est un petit mot qui aide à construire le sens. Son rôle dépend de la langue. En anglais, up dans eat up indique qu’on mange tout.",
     "fi": "Partikkeli on pieni sana, joka täydentää merkitystä tai osoittaa sanojen suhteita. Sen tehtävä vaihtelee kielittäin."
   },
-  "determiner": {
+  "determiner": {"nb": "Et determinativ står gjerne sammen med et substantiv og avgrenser hva det viser til. Eksempler på bokmål er en bok, denne boka, min bok og to bøker. Andre språk kan gruppere slike ord på andre måter.", 
     "sv": "Ett bestämningsord hjälper oss att förstå vilken sak eller hur många vi menar. Till exempel: denna bok, min boll och några äpplen.",
     "en": "A determiner helps show which thing or how many we mean. For example: this book, my ball and some apples.",
     "sr": "Детерминатив помаже да разумемо на шта или на колико нечега мислимо. На пример: ова књига, моја лопта и неколико јабука.",
@@ -105,7 +105,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Un déterminant accompagne un nom et aide à savoir de quoi on parle. Par exemple : ce livre, mon ballon et quelques pommes.",
     "fi": "Määrite auttaa kertomaan, mistä tai kuinka monesta asiasta puhutaan. Esimerkkejä ovat tämä kirja, minun palloni ja muutamat omenat."
   },
-  "classifier": {
+  "classifier": {"nb": "Et telleord i kinesisk står ofte mellom et tall og substantivet. I 一本书, én bok, er 本 telleordet. Valget avhenger blant annet av hva som telles. Japansk og koreansk har også egne systemer for å telle ulike ting.", 
     "sv": "Vissa språk använder särskilda måttord när man räknar. På kinesiska betyder 三只猫 tre katter. 只 är måttordet som här används för katter.",
     "en": "Some languages use classifiers when counting things. In Chinese, 三只猫 means three cats. 只 is the classifier used here for cats.",
     "sr": "Неки језици користе класификаторе при бројању. На кинеском 三只猫 значи три мачке. 只 је класификатор који се овде користи за мачке.",
@@ -117,7 +117,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Certaines langues utilisent des classificateurs pour compter. En chinois, 三只猫 signifie trois chats. 只 est le classificateur utilisé ici pour les chats.",
     "fi": "Joissakin kielissä käytetään luokittelusanoja laskettaessa. Kiinan 三只猫 tarkoittaa kolmea kissaa, ja 只 on tässä kissojen luokittelusana."
   },
-  "tempus": {
+  "tempus": {"nb": "Tempus er tidsformene til verbet. På bokmål er leser presens og leste preteritum. Andre språk kan skille mellom tid, pågående handling og fullført handling på andre måter. Følg beskrivelsen for oppgavespråket.", 
     "sv": "Tempus hjälper oss att visa när något händer. Till exempel: jag leker nu, jag lekte i går och jag ska leka i morgon. Titta på hur verbet används.",
     "en": "Tense helps show when something happens. For example: I play now, I played yesterday and I will play tomorrow. Look at how the verb changes.",
     "sr": "Глаголско време показује када се нешто дешава. На пример: сада се играм, јуче сам се играо и сутра ћу се играти.",
@@ -129,7 +129,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Le temps du verbe aide à dire quand une action se passe. Par exemple : aujourd’hui je joue, hier j’ai joué et demain je jouerai.",
     "fi": "Aikamuoto kertoo, milloin jotakin tapahtuu. Esimerkiksi: leikin nyt, leikin eilen ja leikin huomenna. Tarkkaile verbin muotoa ja ajanilmauksia."
   },
-  "särskrivning": {
+  "särskrivning": {"nb": "Her øver du på om ord skal skrives sammen eller hver for seg. På bokmål er skolebuss og tannbørste sammensatte ord som skrives sammen. Skrivemåten må vurderes i språket du spiller på.", 
     "sv": "Ett sammansatt ord består av flera ord som satts ihop. På svenska skriver vi till exempel fot + boll som fotboll. Ett mellanrum kan ändra betydelsen!",
     "en": "In this Swedish exercise, join words that belong together. For example: fot + boll becomes fotboll, meaning football. A misplaced space can change the meaning.",
     "sr": "У овој шведској вежби спајамо речи које чине једну реч. На пример: fot + boll постаје fotboll, што значи фудбал. Размак може променити значење!",
@@ -141,7 +141,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Dans cet exercice de suédois, on assemble des mots. Par exemple : fot + boll donne fotboll, qui signifie football. Une espace peut changer le sens.",
     "fi": "Tässä ruotsin harjoituksessa yhdistetään yhteen kuuluvat sanat. Esimerkiksi fot + boll muodostaa sanan fotboll. Välilyönti voi muuttaa merkityksen."
   },
-  "open compound": {
+  "open compound": {"nb": "Et åpent sammensatt uttrykk skrives som flere ord. Engelske eksempler er ice cream og bus stop. På bokmål skrives de tilsvarende ordene iskrem og busstopp sammen. Følg skrivemåten i det valgte språket.", 
     "sv": "I engelskan kan två ord med ett mellanrum tillsammans bilda ett begrepp. Till exempel: ice cream betyder glass och post office betyder postkontor.",
     "en": "An open compound has separate words that together name one thing or idea. For example: ice cream, post office and living room.",
     "sr": "У енглеском две одвојене речи могу заједно означавати један појам. На пример: ice cream значи сладолед, а post office пошта.",
@@ -153,7 +153,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "En anglais, plusieurs mots séparés peuvent désigner une seule chose. Par exemple : ice cream signifie glace et post office signifie bureau de poste.",
     "fi": "Englannissa erilleen kirjoitetut sanat voivat muodostaa yhden käsitteen. Esimerkiksi ice cream tarkoittaa jäätelöä ja post office postitoimistoa."
   },
-  "hyphenated compound": {
+  "hyphenated compound": {"nb": "Noen sammensatte uttrykk har bindestrek. Engelske eksempler er mother-in-law og well-known. På bokmål brukes bindestrek blant annet i T-skjorte. Behold bindestreken der språket krever den.", 
     "sv": "I engelskan skrivs vissa sammansättningar med bindestreck. Till exempel: mother-in-law betyder svärmor. Bindestrecken binder ihop delarna.",
     "en": "Some English compounds use hyphens to join their parts. For example: mother-in-law and merry-go-round. The little lines keep the parts together.",
     "sr": "Неке енглеске сложенице пишу се са цртицама. На пример: mother-in-law и merry-go-round. Цртице повезују делове.",
@@ -165,7 +165,7 @@ export const wordClassExplanations: Record<WordClass, Record<ContentLanguage, st
     "fr": "Certains mots composés anglais utilisent des traits d’union. Par exemple : mother-in-law signifie belle-mère. Les traits relient les différentes parties.",
     "fi": "Joissakin englannin yhdyssanoissa osat yhdistetään yhdysmerkeillä. Esimerkkejä ovat mother-in-law ja merry-go-round."
   },
-  "closed compound": {
+  "closed compound": {"nb": "Et lukket sammensatt ord skrives i ett ord. Engelske eksempler er toothpaste og bedroom. På bokmål er tannkrem og soverom også skrevet sammen. Kontroller alltid skrivemåten i oppgavespråket.", 
     "sv": "I engelskan skrivs vissa sammansättningar som ett enda ord. Till exempel: tooth + brush blir toothbrush, som betyder tandborste.",
     "en": "A closed compound joins words without a space. For example: tooth + brush makes toothbrush, and sun + flower makes sunflower.",
     "sr": "Неке енглеске сложенице пишу се као једна реч. На пример: tooth + brush даје toothbrush, што значи четкица за зубе.",
