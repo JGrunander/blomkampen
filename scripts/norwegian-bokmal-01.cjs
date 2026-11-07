@@ -142,7 +142,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 1070);
+  assert.equal(entries.length, 1150);
   const ordinary = entries.filter(entry => !['grammar-completion','nursery-lyric'].includes(entry.exerciseType));
   assert.equal(new Set(ordinary.map((entry) => entry.acceptedAnswers[0])).size, ordinary.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);

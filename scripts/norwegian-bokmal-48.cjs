@@ -12,7 +12,7 @@ function applyNativeGrammarClues(bank){
   assert.notEqual(r.hint,r.vagueHint);
   return {...e,hintTranslations:{...e.hintTranslations,nb:{hint:r.hint,vagueHint:r.vagueHint}}};
  });assert.equal(count,111);
- return {...bank,entries};
+ return require('./norwegian-bokmal-49.cjs').applyOrdinaryVocabulary({...bank,entries});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');

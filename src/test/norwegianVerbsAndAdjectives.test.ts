@@ -8,7 +8,7 @@ import seasoning from '../../content/source/norwegian-bokmal-42.json';
 it('provides reviewed Bokmål clues for all 102 verb and 131 adjective meanings without new answers',()=>{
  expect(Object.keys(verbs.clueSets)).toHaveLength(102);expect(Object.keys(adjectives.clueSets)).toHaveLength(131);
  expect(verbs.entries).toHaveLength(900);expect(adjectives.entries).toHaveLength(894);
- expect(publishedWords('nb')).toHaveLength(1070);
+ expect(publishedWords('nb')).toHaveLength(1150);
  for(const source of [verbs,adjectives])for(const row of source.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
   expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.exercisePrompt).toBe(row.expectedPrompt);

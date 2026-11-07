@@ -3910,6 +3910,41 @@
       "knownLimitations": "Reviewed Norwegian clues and explanations are AI editorial work, not external native-speaker certification. Older Japanese/Chinese editorial issues and clues in other languages are not certified by this block. Existing large-bundle and old-browser-data build warnings remain.",
       "next": "Continue ordinary vocabulary synchronization: 787 vocabulary plus 45 East Asian reading/word clues and 870 semantic links. Assess new Norwegian answers individually; reuse reviewed equivalents without duplicate words, do not conflate tense forms with infinitives. Keep old Swedish nursery vocabulary outside the restored lyric game. No Danish before full coverage verification."
   },
+  "norwegianBokmal49_50": {
+      "date": "2026-11-07",
+      "baseCommit": "e0d4c016443bcace050c96c04deff6039e1ef130",
+      "newReviewedEntries": 80,
+      "newWordLevels": {
+          "easy": 41,
+          "medium": 38,
+          "hard": 1
+      },
+      "newWordClueLookups": 880,
+      "newWordSourceMeaningLookups": 125,
+      "additionalReviewedMeaningLinks": 261,
+      "additionalRealBokmalClueLookups": 261,
+      "publishedNorwegianEntries": 1150,
+      "explicitOrdinaryLevelDecisions": 1144,
+      "totalOrdinaryLevels": {
+          "easy": 547,
+          "medium": 416,
+          "hard": 181
+      },
+      "separateBabblarnaExceptions": 6,
+      "duplicateOrdinaryAnswers": 0,
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "targetedTests": "46 passed across eleven suites in clean separate runs: six grammar-foundation tests and forty other relevant tests. Initial combined run had a Vitest onTaskUpdate RPC timeout despite passed assertions; it was superseded by clean isolated verification.",
+      "broadNonExamClueLookups": 16418,
+      "missingBokmalClueLookups": 446,
+      "missingGrammarClueLookups": 0,
+      "missingBokmalMeaningLinks": 484,
+      "missingOwnClueLanguages": 0,
+      "complete": false,
+      "coverageAudit": "docs/content-review/norwegian-coverage-2026-11-07.json",
+      "knownLimitations": "All older source answers, contexts, classifications, categories and levels remain intact; 261 explicit Norwegian links and 80 new entries verified by structural comparison. CUT/REMEMBER remain deferred because usual Norwegian answers collide with existing nouns. AI editorial review, not external native-speaker certification. Older Japanese/Chinese editorial issues and existing bundle/browser-data warnings remain.",
+      "next": "Review 446 remaining clue lookups and 484 meaning links, including older nonplayable nursery words, native tense forms, ordinary variant IDs and 45 East Asian reading/word entries. Do not restore old nursery vocabulary into the live lyric game, conflate tense forms with infinitives, or add homograph duplicates. No Danish before full Bokmål coverage verification."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

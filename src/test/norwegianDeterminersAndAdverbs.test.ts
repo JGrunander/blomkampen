@@ -6,7 +6,7 @@ import adverbs from '../../content/source/norwegian-bokmal-44.json';
 it('retains 548 original answers and native prompts while adding two Norwegian clue forms',()=>{
  expect(Object.keys(determiners.clueSets)).toHaveLength(80);expect(determiners.entries).toHaveLength(403);
  expect(Object.keys(adverbs.clueSets)).toHaveLength(70);expect(adverbs.entries).toHaveLength(145);
- expect(publishedWords('nb')).toHaveLength(1070);
+ expect(publishedWords('nb')).toHaveLength(1150);
  for(const source of [determiners,adverbs])for(const row of source.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
   expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.exercisePrompt).toBe(row.expectedPrompt);
