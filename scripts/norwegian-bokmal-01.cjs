@@ -150,7 +150,7 @@ if (require.main === module) {
   let clueLookups = 0;
   let equivalentLookups = 0;
   for (const originalItem of source.items) {
-    const item=originalItem.sourceEntryId==='shared.expression.high-school.sv'?{...originalItem,word:'VIDEREGÅENDE SKOLE'}:originalItem;
+    const item=originalItem.sourceEntryId==='shared.expression.high-school.sv'?{...originalItem,word:'VIDEREGÅENDE SKOLE'}:originalItem.sourceEntryId==='pop.image.maskedsinger.sv'?{...originalItem,word:'MASKORAMA'}:originalItem;
     const entry = entries.find((candidate) => candidate.entryId === targetEntryIdFor(item));
     assert.ok(entry, item.sourceEntryId);
     assert.deepEqual(entry.acceptedAnswers, [item.word]);

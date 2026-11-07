@@ -4189,6 +4189,48 @@
     "copyrightScope": "User cites copyright as the reason for replacing the direct images. Recognisable silhouettes or redraws are not automatically claimed to be free of copyright; neutral colour clues without a character shape are an available alternative.",
     "automationCompletion": "Automation ends only after both all planned languages and this Babblarna visual task are fully complete and verified."
   },
+  "norwegianBokmal70": {
+    "date": "2026-11-07",
+    "baseCommit": "913074813357381871da1b075c001f1b07c6a119",
+    "continuedAfterVerifiedCheckpoint": true,
+    "reviewedProgrammeEntries": 2,
+    "changedExistingEntries": 22,
+    "correctedNorwegianAnswer": {
+      "before": "MASKED SINGER",
+      "after": "MASKORAMA",
+      "level": "hard"
+    },
+    "newWords": 0,
+    "rewrittenOwnCluePairs": 21,
+    "newNorwegianSupportPairsForForeignTitles": 20,
+    "realClueLookups": 41,
+    "publishedNorwegianEntries": 1160,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "68 passed across 18 suites with --maxWorkers=2",
+    "cumulativeRun": {
+      "checkpointCommit": "913074813357381871da1b075c001f1b07c6a119",
+      "reviewedCluePairs": 363,
+      "rewrittenCluePairs": 241,
+      "existingCluePairsReviewedAndRetained": 122,
+      "changedExistingEntries": 42,
+      "newEntries": 0
+    },
+    "broadNonExamClueLookups": 16428,
+    "rawArchivedNurseryClueGaps": 143,
+    "rawUnlinkedMeaningRows": 202,
+    "activeContextGaps": 0,
+    "complete": false,
+    "knownLimitations": "Norwegian programme-title correction and Norwegian support do not certify all other foreign clue-language pairs. Actual Norwegian voice inventory/playback remains unverified due the earlier browser environment limitation. No Babblarna image work started. AI editorial review, no external native-speaker certification.",
+    "next": "Continue the remaining 30 block-28 film/character/artist questions and block-30 programme questions with explicit Norwegian naming where needed; check block-31 article instructions and remaining foreign-language programme-version support. Finish real voice verification before Danish. Deferred Babblarna visual replacement remains next only after all languages through en-AU.",
+    "sources": [
+      "content/source/norwegian-bokmal-70.json"
+    ],
+    "references": [
+      "https://www.tv4.se/hela-sverige-bakar",
+      "https://info.nrk.no/wp-content/uploads/2026/02/NRK-Lista-2025-.pdf"
+    ]
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
