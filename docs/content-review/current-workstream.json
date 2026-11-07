@@ -4231,6 +4231,73 @@
       "https://info.nrk.no/wp-content/uploads/2026/02/NRK-Lista-2025-.pdf"
     ]
   },
+  "norwegianBokmal71_77": {
+    "date": "2026-11-07",
+    "baseCommit": "cfbd411527370dd4452bdfd7c400ba822fb61795",
+    "blocks": [
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "changedExistingEntries": 606,
+    "newEntries": 0,
+    "removedEntries": 0,
+    "reviewedCluePairs": 1102,
+    "rewrittenOrAddedCluePairs": 1093,
+    "existingTreeArticlePairsReviewedAndRetained": 9,
+    "foreignLanguagePairsForNorwegianTitlesAndNames": 320,
+    "newNorwegianSupportPairsForForeignTitles": 511,
+    "cardinalAnswerLanguagePairs": 220,
+    "correctedTreePunctuationPairs": 2,
+    "newNorwegianSupportPairsForForeignArticleCityCountryQuestions": 40,
+    "correctedExistingSourceAnswers": [
+      {
+        "entryId": "pop.image.aang.ja",
+        "before": "アバター のアン",
+        "after": "アバター でんせつのしょうねんアン",
+        "level": "hard",
+        "reason": "Restore the full independently reviewed kana reading of the official Japanese title, instead of silently dropping kanji from the answer. Native clues and Norwegian support retained; reading/answer units and exact level signature synchronized.",
+        "reference": "https://www.netflix.com/jp/title/70142405"
+      }
+    ],
+    "publishedNorwegianEntries": 1160,
+    "explicitOrdinaryNorwegianLevels": 1154,
+    "norwegianWordLevelDistribution": {
+      "easy": 548,
+      "medium": 422,
+      "hard": 184
+    },
+    "babblarnaExceptions": 6,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "99 passed across 22 suites with --maxWorkers=2; includes real game hint helper, word levels, playable keyboards, geography links/maps/headers and Norwegian runtime.",
+    "realTargetedClueLookups": 1102,
+    "originalNorwegianBlockClueLookups": 11440,
+    "broadNonExamClueLookups": 16428,
+    "rawArchivedNurseryClueGaps": 143,
+    "rawUnlinkedMeaningRows": 202,
+    "sourceLanguageFormRows": 59,
+    "activeContextGaps": 0,
+    "missingOwnNorwegianClueLanguages": 0,
+    "exactBaseComparison": "Reconstructed baseline matches GitHub published blob 57ff2e55b9fbe6fb0d3ab64bba61b6ea3fee7d02 exactly. 606 existing entries changed, no additions/removals. All changes are hintTranslations except the one explicit Japanese Avatar answer/reading/unit correction. No native Norwegian answer/clue, media, category, map identity or Norwegian level changed. Base word-level file differs only in the corrected Japanese answer signature; hard retained after individual reassessment.",
+    "complete": false,
+    "knownLimitations": "Bokmål still requires full locale acceptance and remaining inherited clue-language review. Actual Norwegian voice inventory/playback remains unverified due the previously recorded local browser socket restriction. No blanket certification of all legacy foreign source answers. Existing large-bundle, browser-data and router warnings remain. AI editorial review, no external native-speaker certification.",
+    "next": "Review remaining inherited foreign-language wording/instructions for the 55 Norwegian building questions and other geography questions, then finish full Norwegian acceptance including actual voice inventory/playback. Do not start Danish before Bokmål is fully verified. Preserve raw archived nursery/source-form rows without mechanical grammar translations. Continue larger reviewed blocks and checkpoint verified work. Babblarna visual replacement remains planned only after all languages through en-AU.",
+    "futureBabblarnaTask": "Existing planned-not-started decision retained unchanged: replace direct character pictures only after all languages are complete, preserve names/useful questions/category-level exclusions and reveal rules. Automation completion condition includes that task.",
+    "sources": [
+      "content/source/norwegian-bokmal-71.json",
+      "content/source/norwegian-bokmal-72.json",
+      "content/source/norwegian-bokmal-73.json",
+      "content/source/norwegian-bokmal-74.json",
+      "content/source/norwegian-bokmal-75.json",
+      "content/source/norwegian-bokmal-76.json",
+      "content/source/norwegian-bokmal-77.json"
+    ]
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
