@@ -13,7 +13,7 @@ function applyOrdinaryMeaningLinks(bank){
   assert.equal(t.hint,r.expectedTargetHint);assert.equal(t.vagueHint,r.expectedTargetVagueHint);
   assert.ok(!e.translationEntryIds?.nb,r.entryId+' already linked');
   return {...e,translationEntryIds:{...e.translationEntryIds,nb:t.entryId}};
- });return {...bank,entries};
+ });return require('./norwegian-bokmal-51.cjs').applyNounMeaningLinks({...bank,entries});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs'),{exerciseHint,equivalentEntry}=loadTS('src/content/exercises.ts');
