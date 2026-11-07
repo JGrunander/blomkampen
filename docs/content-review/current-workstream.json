@@ -3558,6 +3558,32 @@
     "complete": false,
     "next": "Continue with the remaining beginner nouns in home, food, people, clothing, body and feelings. Review BOKHYLLE and SKINKE concept aliases without duplicating answers."
   },
+  "norwegianBokmal25": {
+    "date": "2026-11-07",
+    "baseCommit": "ec8c92e9e8e21b2f65cdaf971c48dca3b635ebe6",
+    "newReviewedEntries": 25,
+    "newExactLevelDistribution": {
+      "easy": 24,
+      "medium": 1,
+      "hard": 0
+    },
+    "publishedNorwegianEntries": 918,
+    "categories": 35,
+    "exactLevelDistribution": {
+      "easy": 492,
+      "medium": 323,
+      "hard": 103
+    },
+    "realClueLookups": 10098,
+    "explicitEquivalentLookups": 8196,
+    "nounAliasLookups": 18,
+    "nounAliasEquivalentLookups": 12,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "The Swedish vocabulary audit leaves 98 source rows without a Bokmal concept or explicit equivalent after excluding hogskoleprovet-sv. This includes legacy grammar categories and theme exceptions, which need individual scope review. Continue themed media, geographic homonyms, cardinal TRE and native Bokmal grammar before full verification and Danish."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

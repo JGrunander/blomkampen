@@ -26,15 +26,21 @@ const twentyFirstBlock = require('../content/source/norwegian-bokmal-21.json');
 const twentySecondBlock = require('../content/source/norwegian-bokmal-22.json');
 const twentyThirdBlock = require('../content/source/norwegian-bokmal-23.json');
 const twentyFourthBlock = require('../content/source/norwegian-bokmal-24.json');
+const twentyFifthBlock = require('../content/source/norwegian-bokmal-25.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
-  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels, ...fourteenthBlock.categoryLabels, ...fifteenthBlock.categoryLabels, ...sixteenthBlock.categoryLabels, ...seventeenthBlock.categoryLabels, ...twentySecondBlock.categoryLabels, ...twentyThirdBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items, ...thirteenthBlock.items, ...fourteenthBlock.items, ...fifteenthBlock.items, ...sixteenthBlock.items, ...seventeenthBlock.items, ...eighteenthBlock.items, ...nineteenthBlock.items, ...twentiethBlock.items, ...twentyFirstBlock.items, ...twentySecondBlock.items, ...[...twentyThirdBlock.items, ...twentyFourthBlock.items].map(item => ({...item, reuseSourceClues: true}))],
+  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels, ...fourteenthBlock.categoryLabels, ...fifteenthBlock.categoryLabels, ...sixteenthBlock.categoryLabels, ...seventeenthBlock.categoryLabels, ...twentySecondBlock.categoryLabels, ...twentyThirdBlock.categoryLabels, ...twentyFifthBlock.categoryLabels},
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items, ...thirteenthBlock.items, ...fourteenthBlock.items, ...fifteenthBlock.items, ...sixteenthBlock.items, ...seventeenthBlock.items, ...eighteenthBlock.items, ...nineteenthBlock.items, ...twentiethBlock.items, ...twentyFirstBlock.items, ...twentySecondBlock.items, ...[...twentyThirdBlock.items, ...twentyFourthBlock.items, ...twentyFifthBlock.items].map(item => ({...item, reuseSourceClues: true}))],
 };
 const {sourceConceptId, targetEntryId, hint, vagueHint} = sixthBlock.riverAlias;
 const largeNumberAliases = {
   'math.large.100': 'math.cardinal.100.sv.nb',
   'math.large.1000': 'math.cardinal.1000.sv.nb',
+};
+
+const nounAliases = {
+  'shared.extra.bookshelf': {entryId: 'legacy.sv.0575.nb', categoryId: 'legacy-53616b6572'},
+  'shared.extra.ham': {entryId: 'legacy.sv.0112.nb', categoryId: 'legacy-48c3b6677469646572'},
 };
 
 function applyNorwegianBokmal(bank) {
@@ -49,11 +55,12 @@ function applyNorwegianBokmal(bank) {
     const entryId = `${item.sourceEntryId}.nb`;
     assert.ok(!ids.has(entryId), entryId);
     ids.add(entryId);
+    const nounAlias = Object.values(nounAliases).find(alias => alias.entryId === entryId);
     entries.push({
       entryId,
       conceptId: original.conceptId,
       language: 'nb',
-      categoryIds: [...original.categoryIds, ...(item.additionalCategoryIds ?? [])],
+      categoryIds: [...original.categoryIds, ...(item.additionalCategoryIds ?? []), ...(nounAlias ? [nounAlias.categoryId] : [])],
       displayWord: item.word,
       acceptedAnswers: [item.word],
       hint: item.hint,
@@ -79,9 +86,13 @@ function applyNorwegianBokmal(bank) {
     languageVariants: {...bank.languageVariants, nb: source.languageVariant},
     categories,
     entries: entries.map(entry => {
-      const largeNumberTarget = largeNumberAliases[entry.conceptId];
-      if (largeNumberTarget && entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey) {
-        return {...entry, translationEntryIds: {...entry.translationEntryIds, nb: largeNumberTarget}};
+      const aliasTarget = largeNumberAliases[entry.conceptId] ?? nounAliases[entry.conceptId]?.entryId;
+      if (aliasTarget && entry.reviewStatus === 'published' && entry.exerciseType === 'vocabulary' && !entry.exerciseKey) {
+        return {...entry, translationEntryIds: {...entry.translationEntryIds, nb: aliasTarget}};
+      }
+      if (nounAliases[entry.conceptId] && entry.reviewStatus === 'published' && !entry.exerciseKey) {
+        const target = entries.find(candidate => candidate.entryId === aliasTarget);
+        return {...entry, hintTranslations: {...entry.hintTranslations, nb: {hint: target.hint, vagueHint: target.vagueHint}}};
       }
       if (entry.conceptId !== sourceConceptId || entry.reviewStatus !== 'published' || entry.exerciseKey) return entry;
       return {
@@ -102,7 +113,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 893);
+  assert.equal(entries.length, 918);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -128,9 +139,9 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 468, medium: 322, hard: 103});
-  assert.equal(clueLookups, 9823);
-  assert.equal(equivalentLookups, 8146);
+  assert.deepEqual(distribution, {easy: 492, medium: 323, hard: 103});
+  assert.equal(clueLookups, 10098);
+  assert.equal(equivalentLookups, 8196);
   let largeNumberAliasLookups = 0;
   for (const [conceptId, targetId] of Object.entries(largeNumberAliases)) {
     const target = entries.find(entry => entry.entryId === targetId);
@@ -145,7 +156,25 @@ if (require.main === module) {
       largeNumberAliasLookups++;
     }
   }
-  console.log({largeNumberAliasLookups});
+  let nounAliasLookups = 0;
+  let nounAliasEquivalentLookups = 0;
+  for (const [conceptId, {entryId, categoryId}] of Object.entries(nounAliases)) {
+    const target = entries.find(entry => entry.entryId === entryId);
+    assert.ok(target?.categoryIds.includes(categoryId), entryId);
+    const peers = bank.entries.filter(entry => entry.conceptId === conceptId && entry.reviewStatus === 'published');
+    assert.equal(peers.length, 9, conceptId);
+    for (const peer of peers) {
+      if (peer.exerciseType === 'vocabulary') {
+        assert.equal(equivalentEntry(bank, peer, 'nb')?.entryId, entryId, peer.entryId);
+        nounAliasEquivalentLookups++;
+      }
+      const pair = exerciseHint(bank, peer, 'nb');
+      assert.equal(pair?.hint, target.hint, peer.entryId);
+      assert.equal(pair?.vagueHint, target.vagueHint, peer.entryId);
+      nounAliasLookups++;
+    }
+  }
+  console.log({largeNumberAliasLookups, nounAliasLookups, nounAliasEquivalentLookups});
   const riverPeers = bank.entries.filter(entry => entry.conceptId === sourceConceptId && entry.reviewStatus === 'published');
   assert.equal(riverPeers.length, 10);
   for (const entry of riverPeers) {

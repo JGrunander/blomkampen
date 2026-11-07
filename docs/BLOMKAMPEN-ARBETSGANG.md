@@ -1204,3 +1204,11 @@ Bokmålsbanken omfattar 847 spelbara ord i 34 kategorier. Innehållsbygget, prod
 
 Bokmålsbanken omfattar 893 spelbara ord i 34 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 9823 ledtrådsuppslag och 8146 ordmotsvarigheter, plus tidigare älv- och tallänkar.
 
+# Norska bokmål – block 25, 2026-11-07
+
+25 vardagssubstantiv granskades individuellt inom hem, mat, kroppen, kläder, personer och känslor. Nivåerna är 24 Lätt och 1 Medel. Posterna har två egna bokmålsledtrådar. BOKHYLLE och SKINKE återanvänds i varsin extra kategori och 18 källposter får bokmålsledtrådarna. Tolv vanliga ordposter får även explicita länkar till de befintliga svaren. Kvarstående teman, namnkrockar i geografin, TRE och språkegen grammatik följs upp före helhetskontrollen och danskan.
+
+Bokmålsbanken omfattar 918 spelbara ord i 35 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 10098 ledtrådsuppslag och 8196 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+
+Den svenska jämförelsen lämnar 98 ordposter utan bokmålsmotsvarighet när det svenska högskoleprovet räknas bort. Bland dem finns äldre grammatikposter och temaundantag som behöver bedömas separat.
+

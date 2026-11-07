@@ -21,9 +21,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 893 reviewed entries and preserves category and geography rules', () => {
+it('publishes 918 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(893);
+  expect(words).toHaveLength(918);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -37,13 +37,15 @@ it('publishes 893 reviewed entries and preserves category and geography rules', 
   }, {});
   expect(counts['legacy-48c3b6677469646572']).toBe(28);
   expect(words.find(word => word.word === 'SKJÆRE')?.partOfSpeech).toBe('noun');
+  expect(words.find(word => word.word === 'BOKHYLLE')?.categoryIds).toContain('legacy-53616b6572');
+  expect(words.find(word => word.word === 'SKINKE')?.categoryIds).toContain('legacy-48c3b6677469646572');
   expect(counts.properties).toBe(35);
   expect(words.find(word => word.word === 'LETT')?.partOfSpeech).toBe('adjective');
   expect(words.find(word => word.word === 'GÅ')?.partOfSpeech).toBe('verb');
   expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 3, 3, 3, 3, 4, 7, 8, 8, 8, 9, 10, 13, 15, 21, 23, 26, 27, 27, 28, 28, 29, 35, 35, 36, 40, 42, 44, 56, 63, 78, 78, 79]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 3, 3, 3, 3, 3, 4, 7, 8, 8, 8, 9, 10, 13, 15, 21, 24, 26, 27, 28, 28, 28, 35, 35, 37, 40, 41, 42, 44, 56, 70, 78, 78, 79]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
   expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);
