@@ -1258,3 +1258,17 @@ Bokmålsbanken omfattar 1040 spelbara ord i 40 kategorier. Innehållsbygget, pro
 
 [Bokmålsordboka för substantivet och räkneordet](https://ordbokene.no/bm/tre)
 
+
+# Norska bokmål – block 32–33, 2026-11-07
+
+30 nya språkgranskade spelposter: 26 egna bokmålsmeningar och fyra ordluckor ur två traditionella visor. Grammatiken omfattar bestämdhet, regelbunden och oregelbunden plural, adjektivkongruens och jämförelse, presens/preteritum/perfekt particip, imperativ, infinitiv efter modalverb, objektsformer, reflexivt ägande, og/å samt negation och V2-ordföljd. BOKA och BOKEN är godkända alternativa helordssvar i samma övning. Grammatiksvaren återkommer bara i separata meningskontexter, inte som extra lösa orddubbletter. Nivån bedöms per uppgift och dokumenteras individuellt: 17 Medel och 9 Svår. Den befintliga policyn för meningsövningar håller dem utanför Lätt.
+
+Barnesanger har två luckor från Fader Jakob och två från den dokumenterade frågeraden i Ro, ro til fiskeskjær. Enstaka ord maskeras i den synliga norska raden; befintligt spel och tangentbord används. Nivåerna är SOVER och DER Lätt, KLOKKEN och FISKER Medel. Bara korta traditionella textutdrag används; inga inspelningar eller moderna arrangemang kopieras. Sångluckorna kan ingå i Alla ord enligt gällande regel.
+
+Alla 30 poster har två olika ledtrådar på elva språk: 330 verkliga uppslag passerar. Totalt finns 1 070 bokmålsposter i 42 kategorier, varav 1 064 har exakta nivåbeslut (506 Lätt, 378 Medel, 180 Svår) och sex Babblarna följer sitt separata undantag. Innehållsbygget och produktionsbygget passerar. Det växande publicerade innehållet nådde offlinecachens tidigare 12 MiB-gräns; den har höjts till 16 MiB och PWA-bygget passerar. Befintliga varningar om stora JS-filer kvarstår. 52 riktade tester i tio filer passerar, inklusive norsk runtime, båda tangentbordslayouterna, grammatik/nivåer, geografi, bilder och barnvisor. Barnvisemenytestet tar cirka 51 sekunder och är inte en snabb prestandakontroll.
+
+**Bokmål är inte färdigt.** En ny full inventering gör 16 338 norska ledtrådsuppslag för publicerade poster utanför lokala prov. Den hittar 5 731 luckor: bland annat 4 484 äldre grammatikfrågor, 837 ordposter, 315 stöd för svenska tecken/handalfabetet, 40 andra språkegna sångluckor och nio Survivor-bildfrågor. Dessutom återstår 900 ordpostlänkar utan norsk motsvarighet (65 svenska källrader först). Dessa antal omfattar gamla lösa barnviseord och olika språkegna former; de ska granskas semantiskt, aldrig massöversättas eller räknas som 900 nya unika ord. Samtliga egna norska poster har däremot ledtrådspar på alla elva språk. Kön finns komplett i docs/content-review/norwegian-coverage-2026-11-07.json. Danskan ska inte börja förrän denna täckning är verifierad. Tidigare japanska/kinesiska redaktionella brister är kvar för separat granskning.
+
+Kontroller: node scripts/norwegian-bokmal-32.cjs; node scripts/norwegian-bokmal-33.cjs; node scripts/norwegian-bokmal-01.cjs; node scripts/norwegian-coverage-audit.cjs. AI-redaktionell granskning, ingen extern modersmålsgranskning. Bas: 45eb5d3. Ingen Lovable-publicering eller Lovable AI.
+
+Grammatikkällor: https://www.ntnu.edu/learnnow/3/grammar , https://www.ntnu.edu/learnnow/5/grammar , https://www.ntnu.edu/learnnow/6/grammar och https://www.ntnu.edu/learnnow/12/grammar . Sångunderlag: https://morsmal.no/wp-content/uploads/2011/11/FaderJakob_FlereSprak.pdf och https://sangtekst.no/sang/ro-ro-til-fiskeskjaer .

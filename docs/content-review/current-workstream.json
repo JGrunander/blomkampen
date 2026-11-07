@@ -3733,6 +3733,41 @@
     "complete": false,
     "next": "Continue with native Bokmal grammar and nursery lyric gaps. Run a full cross-language vocabulary, theme and clue audit before starting Danish."
   },
+  "norwegianBokmal32_33": {
+    "date": "2026-11-07",
+    "baseCommit": "45eb5d343c879e76278e8fbcea3080356f06879a",
+    "newReviewedEntries": 30,
+    "nativeGrammarEntries": 26,
+    "nurseryLyricEntries": 4,
+    "publishedNorwegianEntries": 1070,
+    "categories": 42,
+    "newExactLevelDistribution": {
+      "easy": 2,
+      "medium": 19,
+      "hard": 9
+    },
+    "exactLevelDistribution": {
+      "easy": 506,
+      "medium": 378,
+      "hard": 180
+    },
+    "separateLevelBabblarnaEntries": 6,
+    "newRealClueLookups": 330,
+    "coreRealClueLookups": 11440,
+    "sharedPortraitLookups": 90,
+    "aliasClueLookups": 48,
+    "contentBuild": "passed",
+    "productionBuild": "passed after increasing existing PWA per-file precache cap from 12 to 16 MiB; reviewed bank is 12,619,552 bytes before JS wrapping",
+    "targetedTests": "52 passed across ten suites; nursery menu test 50.7 seconds (existing 60-second limit)",
+    "coverageAudit": "docs/content-review/norwegian-coverage-2026-11-07.json",
+    "broadNonExamClueLookups": 16338,
+    "missingBokmalClueLookups": 5731,
+    "missingBokmalMeaningLinks": 900,
+    "missingClueLanguagesForOwnBokmalEntries": 0,
+    "knownLimitations": "The broad queue includes old nonplayable nursery vocabulary and native grammar in other languages. These are individually scoped semantic review items, not instructions for mechanical translation. Existing inherited Japanese and Chinese editorial issues remain. AI editorial review; no external native-speaker certification.",
+    "complete": false,
+    "next": "Do not start Danish. Use the full audit manifest: review the 900 unmatched word-entry links by meaning (65 Swedish source rows first, including older tense/compound/nursery entries), 315 clues for existing Swedish signs/alphabet, the Survivor picture-language gap, and native grammar clue sets. Reuse existing Bokmal answers only where meaning and exercise match. Keep traditional song contexts distinct from older loose nursery vocabulary. Verify all 5731 missing non-exam clue lookups before claiming complete coverage."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

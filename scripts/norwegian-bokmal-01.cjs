@@ -110,7 +110,7 @@ function applyNorwegianBokmal(bank) {
   const categories = bank.categories.map((category) => source.categoryLabels[category.id]
     ? {...category, labels: {...category.labels, nb: source.categoryLabels[category.id]}}
     : category);
-  return {
+  return require('./norwegian-bokmal-32.cjs').applyNativeGrammar({
     ...bank,
     languageVariants: {...bank.languageVariants, nb: source.languageVariant},
     categories,
@@ -132,7 +132,7 @@ function applyNorwegianBokmal(bank) {
         }),
       };
     }),
-  };
+  });
 }
 
 if (require.main === module) {
@@ -142,8 +142,9 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 1040);
-  assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
+  assert.equal(entries.length, 1070);
+  const ordinary = entries.filter(entry => !['grammar-completion','nursery-lyric'].includes(entry.exerciseType));
+  assert.equal(new Set(ordinary.map((entry) => entry.acceptedAnswers[0])).size, ordinary.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
   let clueLookups = 0;
@@ -248,7 +249,7 @@ if (require.main === module) {
   }
   console.log({
     norwegianBokmalEntries: entries.length,
-    categories: Object.keys(source.categoryLabels).length,
+    categories: new Set(entries.flatMap(entry => entry.categoryIds)).size,
     distribution,
     clueLanguages: languages.length,
     clueLookups,

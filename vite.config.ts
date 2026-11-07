@@ -26,8 +26,9 @@ export default defineConfig(({ mode }) => ({
       ],
       workbox: {
         cleanupOutdatedCaches: true,
-        // Keep the published word bank available offline as it grows.
-        maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
+        // The reviewed multilingual bank now exceeds 12 MiB uncompressed.
+        // Retain offline access with headroom for the remaining language blocks.
+        maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
         // The editor dev panel is allowlist-gated and never used by players;
         // keep its large chunk out of the offline precache manifest.
         globIgnores: ["**/DevPanel-*.js"],

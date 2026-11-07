@@ -11,12 +11,12 @@ import source from '../../content/source/nursery-main-game-2026-10-31.json';
 import type {ContentEntry,ContentLanguage} from '@/content/validation';
 
 const entries=source.entries as unknown as ContentEntry[];
-const languages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr','fi'];
+const languages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr','fi','nb'];
 const sourceLanguages:ContentLanguage[]=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
 afterEach(cleanup);
 
 describe('Barnvisor in the ordinary Blomkampen word game',()=>{
- it('uses exactly one selectable Music category across all ten languages',()=>{
+ it('uses exactly one selectable Music category across all eleven languages',()=>{
   const categoryId='legacy-4261726e7669736f72';
   for(const language of languages){
    const category=buildCategoryMenu(language).music.filter(c=>c.id===categoryId);
