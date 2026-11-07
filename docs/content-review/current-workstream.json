@@ -4728,6 +4728,36 @@
       "src/test/norwegianMathInstructions.test.ts"
     ]
   },
+  "norwegianAcceptance86": {
+    "date": "2026-11-07",
+    "baseCommit": "252c970c2f61d67f8c8f140306c3d107b689e701",
+    "status": "blocked-not-complete",
+    "complete": false,
+    "newOrChangedContentEntries": 0,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "unchangedPublishedBlob": "b145dfff1461c644244c2e13d7c6f9e1207bd69a",
+    "mathRealClueLookups": 255,
+    "broadNonExamClueLookups": 16428,
+    "tests": "No new test-suite pass claimed. Prior 134/27 result remains historical. Fresh content/production build and actual clue lookup scripts passed. Browser startup probe failed before page tests.",
+    "localBrowserProbe": "Chromium startup fails process_singleton_posix.cc socket() Operation not permitted. No security settings changed or bypass attempted.",
+    "publicBrowserProbe": {
+      "url": "https://blomkampen.lovable.app/?lang=nb",
+      "observedAlphabetLetters": 29,
+      "currentMainAlphabetLetters": 35,
+      "actions": "Enabled sound and activated Les kategori og hint høyt. Screenshot visibly shows the Norwegian missing-voice notice.",
+      "observedNotice": "En stemme for dette språket finnes ikke på enheten. Prøv en annen nettleser eller installer en talesyntesestemme.",
+      "scope": "Confirms missing-voice feedback on the public version in this browser. Does not establish current-main rendering, an inventory of voice names, successful Norwegian audio or correct audible category/hint sequence."
+    },
+    "automationPaused": true,
+    "pauseReason": "Fully blocked at required Norwegian actual audio/current-build visual acceptance. Stop repeated no-progress attempts rather than certify an unfinished locale or start Danish. This pause is not the final completion condition and preserves all planned work.",
+    "resumePrerequisites": [
+      "A browser able to access the current main build and provide a working nb/no Norwegian voice; record actual inventory and selected voice.",
+      "Successful real category plus direct/vague clue playback, with honest missing-voice handling.",
+      "Visual verification of both 35-key layouts and corrected diacritics on mobile/iPad/desktop."
+    ],
+    "next": "Resume from this main when test prerequisites are available, recheck head/build and complete Norwegian acceptance before Danish. Keep all later locales and Babblarna visual replacement after en-AU pending. Do not treat archived nursery/native-form queues as new active gaps."
+  },
   "activeLanguageSequence": {
     "orderedLocales": [
       "fi",
