@@ -1234,3 +1234,11 @@ Bokmålsbanken omfattar 982 spelbara ord i 39 kategorier. Innehållsbygget, prod
 
 Norska filmtitlar jämfördes med distributörernas kataloger. [Oppdrag Nemo](https://www.disneyplus.com/no-no/browse/entity-37b62808-2368-4688-9410-2dcf7461e258) · [Innsiden ut](https://www.disneyplus.com/no-no/browse/entity-d4b87168-7d0b-49bc-b138-457ab7723feb)
 
+# Norska bokmål – block 29, 2026-11-07
+
+Alla 55 byggnadsfrågor i den svenska källbanken fick bokmålsmotsvarigheter och behöll sina befintliga illustrationer. Nivåerna är 1 Lätt, 12 Medel och 42 Svår. Frågorna hör till Kjente byggverk, som ingår i Alla ord när teman väljs. Ö och Œ gör KÖLNERDOMEN och SACRÉ-CŒUR spelbara i alfabetisk layout och QWERTY. QWERTY har också fått den befintliga bokstaven É.
+
+Bokmålsbanken omfattar 1037 spelbara ord i 40 kategorier. Innehållsbygget, produktionsbygget och 45 riktade tester passerade. Kontrollen omfattar 11407 ledtrådsuppslag och 9369 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+
+Exempel på kontrollerade byggnadsdetaljer. [Paris stad](https://www.paris.fr/pages/a-la-decouverte-des-4-arcs-de-triomphe-parisiens-18800) · [UNESCO om Brasília](https://whc.unesco.org/en/list/445)
+

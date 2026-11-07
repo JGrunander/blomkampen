@@ -30,10 +30,11 @@ const twentyFifthBlock = require('../content/source/norwegian-bokmal-25.json');
 const twentySixthBlock = require('../content/source/norwegian-bokmal-26.json');
 const twentySeventhBlock = require('../content/source/norwegian-bokmal-27.json');
 const twentyEighthBlock = require('../content/source/norwegian-bokmal-28.json');
+const twentyNinthBlock = require('../content/source/norwegian-bokmal-29.json');
 const source = {
   languageVariant: firstBlock.languageVariant,
-  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels, ...fourteenthBlock.categoryLabels, ...fifteenthBlock.categoryLabels, ...sixteenthBlock.categoryLabels, ...seventeenthBlock.categoryLabels, ...twentySecondBlock.categoryLabels, ...twentyThirdBlock.categoryLabels, ...twentyFifthBlock.categoryLabels, ...twentySixthBlock.categoryLabels, ...twentySeventhBlock.categoryLabels, ...twentyEighthBlock.categoryLabels},
-  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items, ...thirteenthBlock.items, ...fourteenthBlock.items, ...fifteenthBlock.items, ...sixteenthBlock.items, ...seventeenthBlock.items, ...eighteenthBlock.items, ...nineteenthBlock.items, ...twentiethBlock.items, ...twentyFirstBlock.items, ...twentySecondBlock.items, ...[...twentyThirdBlock.items, ...twentyFourthBlock.items, ...twentyFifthBlock.items].map(item => ({...item, reuseSourceClues: true})), ...twentySixthBlock.items.map(item => ({...item, reuseSourceClues: item.sourceEntryId === 'pop.tv.melodifestivalen.sv'})), ...twentySeventhBlock.items, ...twentyEighthBlock.items.map(item => ({...item, imageQuestion: true, reuseSourceClues: item.sourceEntryId === 'pop.image.wildkids.sv'}))],
+  categoryLabels: {...firstBlock.categoryLabels, ...secondBlock.categoryLabels, ...thirdBlock.categoryLabels, ...eighthBlock.categoryLabels, ...tenthBlock.categoryLabels, ...fourteenthBlock.categoryLabels, ...fifteenthBlock.categoryLabels, ...sixteenthBlock.categoryLabels, ...seventeenthBlock.categoryLabels, ...twentySecondBlock.categoryLabels, ...twentyThirdBlock.categoryLabels, ...twentyFifthBlock.categoryLabels, ...twentySixthBlock.categoryLabels, ...twentySeventhBlock.categoryLabels, ...twentyEighthBlock.categoryLabels, ...twentyNinthBlock.categoryLabels},
+  items: [...firstBlock.items, ...secondBlock.items, ...thirdBlock.items, ...fourthBlock.items, ...fifthBlock.items, ...sixthBlock.items, ...seventhBlock.items, ...eighthBlock.items, ...ninthBlock.items, ...tenthBlock.items, ...eleventhBlock.items, ...twelfthBlock.items, ...thirteenthBlock.items, ...fourteenthBlock.items, ...fifteenthBlock.items, ...sixteenthBlock.items, ...seventeenthBlock.items, ...eighteenthBlock.items, ...nineteenthBlock.items, ...twentiethBlock.items, ...twentyFirstBlock.items, ...twentySecondBlock.items, ...[...twentyThirdBlock.items, ...twentyFourthBlock.items, ...twentyFifthBlock.items].map(item => ({...item, reuseSourceClues: true})), ...twentySixthBlock.items.map(item => ({...item, reuseSourceClues: item.sourceEntryId === 'pop.tv.melodifestivalen.sv'})), ...twentySeventhBlock.items, ...twentyEighthBlock.items.map(item => ({...item, imageQuestion: 'character-image', reuseSourceClues: item.sourceEntryId === 'pop.image.wildkids.sv'})), ...twentyNinthBlock.items.map(item => ({...item, imageQuestion: 'building-image'}))],
 };
 const {sourceConceptId, targetEntryId, hint, vagueHint} = sixthBlock.riverAlias;
 const largeNumberAliases = {
@@ -58,7 +59,7 @@ function applyNorwegianBokmal(bank) {
     const original = bank.entries.find((entry) => entry.entryId === item.sourceEntryId);
     assert.ok(original, item.sourceEntryId);
     assert.equal(original.language, 'sv', item.sourceEntryId);
-    assert.equal(original.exerciseType, item.imageQuestion ? 'character-image' : 'vocabulary', item.sourceEntryId);
+    assert.equal(original.exerciseType, item.imageQuestion ?? 'vocabulary', item.sourceEntryId);
     const entryId = targetEntryIdFor(item);
     assert.ok(!ids.has(entryId), entryId);
     ids.add(entryId);
@@ -127,7 +128,7 @@ if (require.main === module) {
   const languages = Object.keys(bank.languageVariants);
   assert.deepEqual(languages.slice(-2), ['fi', 'nb']);
   const entries = bank.entries.filter((entry) => entry.language === 'nb');
-  assert.equal(entries.length, 982);
+  assert.equal(entries.length, 1037);
   assert.equal(new Set(entries.map((entry) => entry.acceptedAnswers[0])).size, entries.length);
   assert.equal(new Set(entries.map((entry) => entry.conceptId)).size, entries.length);
   const distribution = {easy: 0, medium: 0, hard: 0};
@@ -163,9 +164,9 @@ if (require.main === module) {
       equivalentLookups++;
     }
   }
-  assert.deepEqual(distribution, {easy: 502, medium: 347, hard: 127});
-  assert.equal(clueLookups, 10802);
-  assert.equal(equivalentLookups, 8819);
+  assert.deepEqual(distribution, {easy: 503, medium: 359, hard: 169});
+  assert.equal(clueLookups, 11407);
+  assert.equal(equivalentLookups, 9369);
   let largeNumberAliasLookups = 0;
   for (const [conceptId, targetId] of Object.entries(largeNumberAliases)) {
     const target = entries.find(entry => entry.entryId === targetId);
