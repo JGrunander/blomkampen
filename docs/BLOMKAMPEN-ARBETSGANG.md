@@ -1198,3 +1198,9 @@ Bokmålsbanken omfattar 795 spelbara ord i 33 kategorier. Innehålls- och produk
 
 Bokmålsbanken omfattar 847 spelbara ord i 34 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 9 317 ledtrådsuppslag och 8 054 ordmotsvarigheter, plus tidigare älv- och tallänkar. Fortsätt med saker, djur och natur från `vocabulary.easy.20261104.10.sv.01`. Återstående teman, de två huvudstäderna, räkneordet TRE, språkegen grammatik och helhetskontroll återstår före danskan.
 
+# Norska bokmål – block 24, 2026-11-07
+
+46 substantiv granskades individuellt inom saker, djur och natur. Nivåerna är 32 Lätt, 13 Medel och 1 Svår. Alla får två egna bokmålsledtrådar. Svenska och finska spelmotsvarigheter är länkade. De övriga åtta ledtrådsspråken återanvänder källposternas översättningar och vissa formuleringar på japanska och kinesiska återstår att språkgranska. Fortsätt med återstående nybörjarsubstantiv och granska överlappande begrepp för BOKHYLLE och SKINKE utan att lägga till dubbla svar.
+
+Bokmålsbanken omfattar 893 spelbara ord i 34 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 9823 ledtrådsuppslag och 8146 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+

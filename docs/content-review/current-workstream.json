@@ -3534,6 +3534,30 @@
     "knownLimitations": "The new Bokmal answers have original reviewed clue pairs. Swedish and Finnish have playable equivalents. The other eight clue languages reuse existing source translations. Some inherited Japanese and Chinese wording and punctuation need separate editorial review.",
     "next": "Continue unmatched nouns in objects, animals and nature, starting with vocabulary.easy.20261104.10.sv.01. Review unmatched themes, geographic homonyms, cardinal TRE and native Bokmal grammar. Complete full coverage audit before Danish."
   },
+  "norwegianBokmal24": {
+    "date": "2026-11-07",
+    "baseCommit": "ee033c0276d309f8de46ef2fee15b7377dee8af7",
+    "newReviewedEntries": 46,
+    "newExactLevelDistribution": {
+      "easy": 32,
+      "medium": 13,
+      "hard": 1
+    },
+    "publishedNorwegianEntries": 893,
+    "categories": 34,
+    "exactLevelDistribution": {
+      "easy": 468,
+      "medium": 322,
+      "hard": 103
+    },
+    "realClueLookups": 9823,
+    "explicitEquivalentLookups": 8146,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "Continue with the remaining beginner nouns in home, food, people, clothing, body and feelings. Review BOKHYLLE and SKINKE concept aliases without duplicating answers."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
