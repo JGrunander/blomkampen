@@ -14,6 +14,11 @@ export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language
  }
 
  const candidates=bank.entries.filter(e=>e.language===language&&e.reviewStatus==='published'&&sameExercise(source,e));
+ // A reviewed picture can share one playable answer with a vocabulary round.
+ if(candidates.length===0 && source.exerciseType==='character-image' && source.requiredMediaId?.startsWith('pop.character.') && !source.exerciseKey){
+  const illustratedWords=bank.entries.filter(e=>e.language===language&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.exerciseKey&&e.requiredMediaId===source.requiredMediaId);
+  if(illustratedWords.length===1)return illustratedWords[0];
+ }
  const sameLevel=candidates.filter(e=>e.difficulty===source.difficulty);
  return sameLevel.length===1?sameLevel[0]:candidates.length===1?candidates[0]:null;
 }

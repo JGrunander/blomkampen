@@ -7,6 +7,10 @@ import type { SVGProps } from 'react';
 export const portraitIds = ['spongebob','peppa','moomin','masha','sonicprime','aang','asterixfight','beatles','ed','legomasters','maskedsinger','wildkids','fortet','bastitest','helasverige','vaiana','insideout','paddington','mario','totoro','spirited','shrek','nemo','encanto','coco','simba','mufasa','timon','pumbaa','nala','scar','woody','buzz','jessie','rex','hamm','bopeep','chase','skye','marshall','rubble','zuma','rocky'] as const;
 export type PortraitId = typeof portraitIds[number];
 export const hasCharacterPortrait = (value:string):value is PortraitId => (portraitIds as readonly string[]).includes(value);
+export function portraitIdForMedia(mediaId:string|undefined):PortraitId|undefined {
+  const found=/^pop\.character\.([a-z]+)$/.exec(mediaId??'');
+  return found&&hasCharacterPortrait(found[1])?found[1]:undefined;
+}
 export function portraitIdForEntry(entryId:string|undefined):PortraitId|undefined {
   const found=/^pop\.image\.([a-z]+)\./.exec(entryId??'');
   return found&&hasCharacterPortrait(found[1])?found[1]:undefined;

@@ -29,7 +29,7 @@ describe('Pop culture character category block 01',()=>{
     expect(item!.label.trim().length).toBeGreaterThan(4);
     const matches=words.filter(w=>wordMatchesFilter(w,item!.filter));
     if (option.code === 'nb') {
-     expect(matches.filter(word => word.exerciseType === 'character-image')).toHaveLength(3);
+     expect(matches.filter(word => word.requiredMediaId?.startsWith('pop.character.'))).toHaveLength(6);
      expect(matches).toHaveLength(6);
      expect(new Set(matches.map(word => word.word)).size).toBe(6);
     } else {

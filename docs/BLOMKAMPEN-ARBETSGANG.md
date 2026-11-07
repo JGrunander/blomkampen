@@ -1242,3 +1242,11 @@ Bokmålsbanken omfattar 1037 spelbara ord i 40 kategorier. Innehållsbygget, pro
 
 Exempel på kontrollerade byggnadsdetaljer. [Paris stad](https://www.paris.fr/pages/a-la-decouverte-des-4-arcs-de-triomphe-parisiens-18800) · [UNESCO om Brasília](https://whc.unesco.org/en/list/445)
 
+# Norska bokmål – block 30, 2026-11-07
+
+Två norska tv-format fick egna bildfrågor och två ledtrådsval. Nio figurer delar nu ett spelbart bokmålssvar mellan den vanliga frågan och bildfrågan. De befintliga posterna använder samma illustrationer som bildvarianterna. Direktledtråden för KONGEN BEFALER anger norsk version på alla ledtrådsspråk.
+
+Bokmålsbanken omfattar 1039 spelbara ord i 40 kategorier. Innehållsbygget, produktionsbygget och 48 riktade tester passerade. Kontrollen omfattar 11429 ledtrådsuppslag och 9389 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+
+90 uppslag från bildposter på andra språk verifierade samma bokmålssvar och båda ledtrådsvalen. [Fangene på fortet](https://viaplay.no/serier/fangene-pa-fortet) · [Kongen befaler](https://screenmedia.no/produksjoner/kongen-befaler/)
+

@@ -3,7 +3,7 @@ import {cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import HangmanGame from '@/components/HangmanGame';
 import {buildingMedia} from '@/content/media';
-import {portraitIdForEntry} from '@/components/CharacterPortrait';
+import {portraitIdForEntry, portraitIdForMedia} from '@/components/CharacterPortrait';
 import {publishedWords} from '@/content/runtime';
 import {languageOption} from '@/content/languages';
 import {gameTitles} from '@/content/gameLocale';
@@ -23,9 +23,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 1037 reviewed entries and preserves category and geography rules', () => {
+it('publishes 1039 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(1037);
+  expect(words).toHaveLength(1039);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -47,7 +47,7 @@ it('publishes 1037 reviewed entries and preserves category and geography rules',
   expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 4, 6, 6, 6, 6, 7, 8, 8, 8, 9, 10, 10, 10, 10, 10, 10, 14, 15, 21, 24, 26, 27, 28, 28, 30, 35, 35, 37, 40, 41, 42, 44, 55, 56, 70, 78, 79, 80]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 4, 6, 6, 6, 6, 7, 8, 8, 9, 10, 10, 10, 10, 10, 10, 10, 14, 15, 21, 24, 26, 27, 28, 28, 30, 35, 35, 37, 40, 41, 42, 44, 55, 56, 70, 78, 79, 80]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
   expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);
@@ -69,9 +69,12 @@ it('publishes 1037 reviewed entries and preserves category and geography rules',
   expect(buildings).toHaveLength(55);
   expect(buildings.every(word => word.exerciseType === 'building-image' && !!buildingMedia[word.entryId!.replace(/\.[^.]+$/, '')])).toBe(true);
   const popularCulture = words.filter(word => word.entryId?.startsWith('pop.') || word.categoryIds?.some(id => ['legacy-4861727279506f74746572', 'legacy-46726f7374'].includes(id)));
-  expect(popularCulture).toHaveLength(76);
+  expect(popularCulture).toHaveLength(78);
   const pictureQuestions = popularCulture.filter(word => word.exerciseType === 'character-image');
-  expect(pictureQuestions).toHaveLength(32);
+  expect(pictureQuestions).toHaveLength(34);
+  const sharedPictures = popularCulture.filter(word => word.exerciseType === 'vocabulary' && portraitIdForMedia(word.requiredMediaId));
+  expect(sharedPictures).toHaveLength(9);
+  expect(sharedPictures.find(word => word.word === 'SIMBA')?.requiredMediaId).toBe('pop.character.simba');
   expect(pictureQuestions.every(word => !!portraitIdForEntry(word.entryId))).toBe(true);
   expect(popularCulture.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:pop-music'}))).toHaveLength(10);
   expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'}))).toEqual(words.filter(word => word.word === 'LEGO' || nordic.includes(word) || worldCountries.includes(word) || geographyExpansion.includes(word) || popularCulture.includes(word) || babblarna.includes(word) || buildings.includes(word)));

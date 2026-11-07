@@ -28,7 +28,7 @@ import WordDisplay from "./WordDisplay";
 import Keyboard from "./Keyboard";
 import GameStatus from "./GameStatus";
 import HintCard from "./HintCard";
-import CharacterPortrait, { portraitIdForEntry } from "./CharacterPortrait";
+import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./CharacterPortrait";
 import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
@@ -437,7 +437,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
   const buildingId = currentWord.exerciseType === 'building-image' ? currentWord.entryId?.replace(/\.[^.]+$/, '') : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
-  const characterId = currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined;
+  const characterId = portraitIdForMedia(currentWord.requiredMediaId) ?? (currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined);
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
   // Babblarna only counts mistakes when explicitly enabled.
   const gameLost = !isEmptyWord && (!withoutFailure && (isSignCategory || canonicalCategory === "Babblarna" || !isCurrentWordSpecial)) && wrongGuesses >= maxWrongGuesses;
