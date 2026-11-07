@@ -4143,9 +4143,55 @@
       "content/source/norwegian-bokmal-67.json"
     ]
   },
+  "norwegianBokmal68_69": {
+    "date": "2026-11-07",
+    "baseCommit": "3924a5eba53320d47e7640d48dad5a036ad7ea98",
+    "changedExistingNorwegianEntries": 20,
+    "rewrittenCluePairs": 200,
+    "correctedFrenchEditionDirectives": 3,
+    "correctedSingularRockCreatureDirectClues": 5,
+    "additionalExistingPairsReviewedAndRetained": 122,
+    "additionalReviewedEntries": 61,
+    "totalReviewedCluePairs": 322,
+    "newWords": 0,
+    "publishedNorwegianEntries": 1160,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "65 passed across 17 suites with --maxWorkers=2",
+    "targetedRealClueLookups": 322,
+    "originalNorwegianBlockClueLookups": 11440,
+    "broadNonExamClueLookups": 16428,
+    "rawArchivedNurseryClueGaps": 143,
+    "rawUnlinkedMeaningRows": 202,
+    "activeContextGaps": 0,
+    "exactBaseComparison": "Reconstructed baseline matches GitHub blob 686b2e8eae819f9714c83efd9d0c61b04f5c7ef0. Only hintTranslations of 20 existing Norwegian entries changed; no answers, native clues, levels, categories, images, identities or entries changed.",
+    "complete": false,
+    "knownLimitations": "This closes the ten-foreign-clue-language review of 20 Norwegian Harry Potter/Frozen questions and the Chinese/Japanese wording review of 55 building questions, two qualified capitals and four cultural/placement/song-contest concepts. No blanket certification of other inherited clues. Actual Norwegian speech playback remains unverified due the previously recorded browser environment restriction. AI editorial review, no external native-speaker certification.",
+    "next": "Review Norwegian blocks 28 and 30 for cross-language character/film/program name instructions and remaining inherited wording; check block 31 article instructions and full locale acceptance. Obtain actual Norwegian voice verification before Danish. Deferred Babblarna visual replacement starts only after en-AU and all other planned languages are completely verified."
+  },
+  "babblarnaVisualCluesAfterLanguages": {
+    "decisionDate": "2026-11-07",
+    "status": "planned-not-started",
+    "afterLocale": "en-AU",
+    "startCondition": "All planned languages fully implemented and verified, with en-AU last. This task is next after languages.",
+    "task": "Replace existing direct Babblarna character images with reworked visual clues; do not retain exact character images as the final result.",
+    "options": [
+      "Neutral colour clues without the character shape, such as Vem har den här färgen?",
+      "Suitable silhouettes or other reworked visual clues after inventory"
+    ],
+    "preserve": [
+      "Existing character-name answers and answer mappings",
+      "Useful existing questions and direct/vague clues; adapt wording to the chosen visual type where necessary",
+      "Existing category exclusions, level exceptions and display/reveal rules"
+    ],
+    "implementation": "Inventory current assets first. Reuse the existing silhouette function and its display rules where silhouettes are selected. Do not change or generate images during language work.",
+    "verification": "Verify the new visual clues, preserved questions/answers, category/level exceptions and display rules before marking complete.",
+    "copyrightScope": "User cites copyright as the reason for replacing the direct images. Recognisable silhouettes or redraws are not automatically claimed to be free of copyright; neutral colour clues without a character shape are an available alternative.",
+    "automationCompletion": "Automation ends only after both all planned languages and this Babblarna visual task are fully complete and verified."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
-    "completionCondition": "End scheduled work only after all listed languages, including en-AU, have passed complete coverage and verification."
+    "completionCondition": "End scheduled work only after all listed languages, including en-AU, AND the subsequent Babblarna visual replacement task have passed complete coverage and verification. Babblarna visual replacement is next after en-AU, never before the languages are complete."
   }
 }
