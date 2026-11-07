@@ -8,7 +8,7 @@ export function sameExercise(a:ContentEntry,b:ContentEntry){
 export function equivalentEntry(bank:ContentPackage,source:ContentEntry,language:ContentLanguage){
  if(source.language===language&&source.reviewStatus==='published')return source;
  const targetId=source.translationEntryIds?.[language];
- if(targetId&&source.exerciseType==='vocabulary'&&!source.exerciseKey){
+ if(targetId&&['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary'].includes(source.exerciseType)&&!source.exerciseKey){
   const target=bank.entries.find(e=>e.entryId===targetId&&e.language===language&&e.reviewStatus==='published'&&e.exerciseType==='vocabulary'&&!e.exerciseKey);
   if(target)return target;
  }

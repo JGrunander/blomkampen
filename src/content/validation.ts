@@ -168,7 +168,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
       if(!e.translationEntryIds||typeof e.translationEntryIds!=='object'||Array.isArray(e.translationEntryIds))fail('translationEntryIds','Expected reviewed entry links',id);
       else for(const [language,targetId] of Object.entries(e.translationEntryIds)){
         const target=p.entries.find(item=>item?.entryId===targetId);
-        if(!languageIds.includes(language as ContentLanguage)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||e.exerciseType!=='vocabulary'||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
+        if(!languageIds.includes(language as ContentLanguage)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||!['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary'].includes(e.exerciseType)||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
       }
     }
     if(e.supportClueKey!==undefined){

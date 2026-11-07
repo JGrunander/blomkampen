@@ -23,9 +23,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 1150 reviewed entries and preserves category and geography rules', () => {
+it('publishes 1157 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(1150);
+  expect(words).toHaveLength(1157);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -51,7 +51,7 @@ it('publishes 1150 reviewed entries and preserves category and geography rules',
   expect(words.filter(word => word.word === 'TRE').map(word => word.entryId)).toEqual(['math.cardinal.3.sv.nb']);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 10, 10, 10, 10, 10, 10, 10, 14, 15, 22, 24, 26, 26, 27, 28, 28, 30, 35, 37, 40, 41, 44, 55, 56, 56, 70, 79, 80, 80, 99]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 10, 10, 10, 10, 10, 10, 10, 14, 15, 22, 24, 26, 26, 27, 28, 28, 30, 35, 37, 40, 42, 44, 55, 56, 56, 72, 80, 80, 80, 102]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
   expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);

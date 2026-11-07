@@ -5,7 +5,7 @@ import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint,equivalentEntry} from '@/content/exercises';
 import {formatEntryHint} from '@/content/hintOrthography';
 it('links all 224 individually reviewed noun and compound meanings without new answers',()=>{
- expect(publishedWords('nb')).toHaveLength(1150);
+ expect(publishedWords('nb')).toHaveLength(1157);
  for(const r of source.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;
   expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(e.conceptId).toBe(r.expectedConceptId);
