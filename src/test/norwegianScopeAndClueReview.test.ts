@@ -1,3 +1,4 @@
+import meanings from '../../content/source/norwegian-bokmal-65.json';
 import {expect,it} from 'vitest';
 import formats from '../../content/source/norwegian-bokmal-58.json';
 import scope from '../../content/source/norwegian-bokmal-59.json';
@@ -37,9 +38,9 @@ it('keeps all 143 inventoried archive words outside All and the current lyric ca
  for(const r of rows){const w=cache.get(r.language as ContentLanguage)!.get(r.entryId)!;expect(w.word).toBe(r.expectedAnswer);expect(w.exerciseType).toBe(r.expectedType);expect(wordMatchesFilter(w,{type:'all',includeThemes:true})).toBe(false);expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:legacy-4261726e7669736f72'})).toBe(false);}
 });
 
-it('retains the three live meaning distinctions as explicit unfinished review work',()=>{
+it('retains the three live meaning distinctions as recorded review history with explicit selected-context targets',()=>{
  expect(scope.remainingLiveMeaningReview).toHaveLength(3);
- for(const r of scope.remainingLiveMeaningReview){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(equivalentEntry(publishedCatalog,e,'nb')).toBeNull();expect(exerciseHint(publishedCatalog,e,'nb')?.vagueHint).toBeTruthy();}
+ for(const r of scope.remainingLiveMeaningReview){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(meanings.links.find(x=>x.entryId===e.entryId)!.targetEntryId);expect(exerciseHint(publishedCatalog,e,'nb')?.vagueHint).toBeTruthy();}
 });
 
 it('replaces all 104 Chinese/Japanese clue pairs for the 52-word Norwegian block with complete independent sentences',()=>{

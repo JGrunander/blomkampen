@@ -4,7 +4,7 @@ import {exerciseHint,equivalentEntry} from '@/content/exercises';
 import {wordLevelDecisions,gameplayWordLevel} from '@/utils/wordLevels';
 import source from '../../content/source/norwegian-bokmal-35.json';
 it('reuses 30 reviewed Bokmål answers without imposing Swedish compound spelling or adding duplicates',()=>{
- const words=publishedWords('nb');expect(words).toHaveLength(1159);
+ const words=publishedWords('nb');expect(words).toHaveLength(1160);
  for(const row of source.aliases){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.sourceEntryId)!;
   const t=equivalentEntry(publishedCatalog,e,'nb')!;

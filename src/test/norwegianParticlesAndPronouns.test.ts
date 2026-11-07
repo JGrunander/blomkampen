@@ -6,7 +6,7 @@ import {wordClassExplanations} from '@/content/wordClassExplanations';
 import particles from '../../content/source/norwegian-bokmal-46.json';
 import pronouns from '../../content/source/norwegian-bokmal-47.json';
 it('preserves all 560 answers and native contexts and supplies two independent Norwegian clues',()=>{
- expect(publishedWords('nb')).toHaveLength(1159);
+ expect(publishedWords('nb')).toHaveLength(1160);
  for(const source of [particles,pronouns])for(const row of source.entries){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;
   expect(e.acceptedAnswers[0]).toBe(row.expectedAnswer);expect(e.exercisePrompt).toBe(row.expectedPrompt);

@@ -4090,6 +4090,59 @@
     ],
     "verification": "node scripts/norwegian-bokmal-63-check.cjs; node scripts/norwegian-bokmal-59.cjs; node scripts/norwegian-bokmal-54.cjs; node scripts/norwegian-coverage-audit.cjs; src/test/norwegianContextCopies.test.ts plus 13 existing suites"
   },
+  "norwegianBokmal65_67": {
+    "date": "2026-11-07",
+    "baseCommit": "2a0f3bc392a31b5fdffc9542e655a29e323ec69a",
+    "changedExistingEntries": 22,
+    "newEntries": 1,
+    "newNorwegianAnswer": "GJENNOM HELE",
+    "correctedNorwegianAnswer": {
+      "before": "SEKUNDÆRSKOLE",
+      "after": "VIDEREGÅENDE SKOLE",
+      "level": "hard"
+    },
+    "newTemporalLevel": "medium",
+    "reviewedSelectedContextLinks": 3,
+    "remainingActiveContextCases": 0,
+    "rewrittenOrAddedCluePairs": 175,
+    "tvTitleCluePairs": 153,
+    "tvQuestions": 18,
+    "schoolAndTemporalCluePairs": 22,
+    "additionalExistingPairsReviewedAndRetained": 50,
+    "additionalReviewedNorwegianEntries": 25,
+    "totalReviewedCluePairs": 225,
+    "publishedNorwegianEntries": 1160,
+    "explicitOrdinaryLevels": 1154,
+    "totalOrdinaryLevels": {
+      "easy": 548,
+      "medium": 422,
+      "hard": 184
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "62 passed across 16 suites with --maxWorkers=2; initial 15-suite parallel run was killed with exit 137 and is not counted as successful.",
+    "realTargetedClueLookups": 225,
+    "originalNorwegianBlockClueLookups": 11440,
+    "broadNonExamClueLookups": 16428,
+    "rawMissingClueLookups": 143,
+    "rawMissingMeaningLinks": 202,
+    "scope": {
+      "archivedNursery": 143,
+      "sourceLanguageForms": 59,
+      "openLiveMeaningCases": 0,
+      "resolvedContextCases": 3
+    },
+    "semanticQualification": "Explicit targets are selected-context/localised correspondences. GJENNOM HELE covers the temporal rain/ages contexts; existing OVERALT I retains the spatial sense. Norwegian VIDEREGÅENDE SKOLE is explicitly Norwegian and does not assert identical international school ages or stages. Original English/Finnish answers and native clues preserved.",
+    "baselineComparison": "Reconstructed prior published bank matches GitHub blob 2f9113a5b1fbce8d5981f2cd87cc947493bc05e7. Exactly 22 existing entries changed and one added; no removed entries. Changes limited to school answer/clues, temporal entry, three explicit links and 18 title clue translations.",
+    "complete": false,
+    "knownLimitations": "Real Norwegian voice inventory/playback remains unverified due the previously recorded local browser socket restriction. Chinese/Japanese review here closes the specific Norwegian blocks 23–25; no blanket certification of all inherited clue copies. Existing large-bundle/browser-data warnings remain. AI editorial review, no external native-speaker certification.",
+    "next": "Review inherited clue-language wording for Norwegian blocks 26–31, then finish the full locale acceptance checks including actual Norwegian voice playback. Do not start Danish until Bokmål is completely verified. Keep source-form tasks and old nursery archive out of ordinary equivalence counts.",
+    "sources": [
+      "content/source/norwegian-bokmal-65.json",
+      "content/source/norwegian-bokmal-66.json",
+      "content/source/norwegian-bokmal-67.json"
+    ]
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

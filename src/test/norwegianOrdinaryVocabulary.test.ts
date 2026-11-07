@@ -7,7 +7,7 @@ import {gameplayWordLevel} from '@/utils/wordLevels';
 import {wordMatchesFilter} from '@/utils/wordSelection';
 import type {ContentLanguage} from '@/content/validation';
 it('publishes 80 individually assessed new answers with both clues in all 11 clue languages',()=>{
- const words=publishedWords('nb');expect(words).toHaveLength(1159);
+ const words=publishedWords('nb');expect(words).toHaveLength(1160);
  expect(source.items).toHaveLength(80);
  for(const row of source.items){
   const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!,word=words.find(w=>w.entryId===row.entryId)!;
