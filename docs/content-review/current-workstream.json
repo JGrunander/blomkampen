@@ -4358,6 +4358,61 @@
     ],
     "reference": "https://stadshuset.stockholm/utforska-stadshuset/stadshusets-historia/de-tre-kronorna-pa-stadshustornet/"
   },
+  "norwegianBokmal80_83": {
+    "date": "2026-11-07",
+    "baseCommit": "a75b4b64b777d69866430fe8874382a1acda703d",
+    "blocks": [
+      80,
+      81,
+      82,
+      83
+    ],
+    "reviewedNorwegianGeographyEntries": 158,
+    "changedExistingEntries": 374,
+    "newEntries": 0,
+    "removedEntries": 0,
+    "reviewedCluePairs": 1956,
+    "rewrittenOrAddedPairs": 1780,
+    "retainedPairs": 176,
+    "pairBreakdown": {
+      "changedForeignCluesInNorwegianRounds": 1560,
+      "retainedForeignQualifiedCityPairs": 20,
+      "nativeNorwegianPairs": 158,
+      "changedNativeNorwegianPairs": 2,
+      "correctedSourceNativePairs": 188,
+      "newNorwegianSupportPairsForForeignAnswers": 30
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "111 passed across 24 suites with --maxWorkers=2. First run found a test-fixture omission of the existing French MEXICO CITY accepted alternative; both legacy answers were preserved and the exact test expectation was corrected before the final complete pass.",
+    "realTargetedClueLookups": 1956,
+    "originalNorwegianBlockClueLookups": 11440,
+    "broadNonExamClueLookups": 16428,
+    "publishedNorwegianEntries": 1160,
+    "rawArchivedNurseryClueGaps": 143,
+    "rawUnlinkedMeaningRows": 202,
+    "activeContextGaps": 0,
+    "missingOwnNorwegianClueLanguages": 0,
+    "explicitOrdinaryNorwegianLevels": 1154,
+    "exactBaseComparison": "Baseline matches published blob 3028e01b7f798acc363838cb748983a5e74293a5 exactly. Only hintTranslations/hint/vagueHint on 374 existing entries change. No accepted answers, level decisions, category/media/geography identities, input metadata or entry counts changed.",
+    "reviewScope": "Both clue choices ask for the selected Norwegian country/city form. USA explicitly requires three Latin letters. MEXICO BY and WASHINGTON DC suffixes are explicit; foreign city/country rounds receive their own instructions without Norwegian suffix/abbreviation demands. Correct name casing, two German articles and a Korean mausoleum term in 188 source-native pairs, updating only identical inherited copies. Preserve Swiss federal city, South African separate capital functions, UK/England identity and two qualified BY capitals.",
+    "complete": false,
+    "knownLimitations": "Full Norwegian acceptance remains pending. Fresh Språkrådet comparison identifies three next orthography corrections: BRASÍLIA, BUCUREȘTI, CHIȘINĂU, requiring synchronized exact levels and visible input keys. Source inspection also finds Finnish rendered layouts still using the Swedish base while alphabetFor(fi) includes additional reviewed letters; verify and repair the rendered keyboards next. Actual Norwegian voice inventory/playback remains unverified due the previously recorded browser restriction. No blanket certification of all landmark facts or legacy spelling variants. Existing large-bundle/browser-data/router warnings remain. AI editorial review, no external native-speaker certification.",
+    "next": "Continue immediately with the three source-verified Norwegian place-name spellings and complete input-key coverage in both layouts, including the discovered Finnish rendered-key gap. Re-run exact level, real guess and geography identity tests. Then complete the remaining locale acceptance and actual Norwegian voice verification before Danish. Babblarna visual replacement remains planned only after all languages through en-AU.",
+    "sources": [
+      "content/source/norwegian-bokmal-80.json",
+      "content/source/norwegian-bokmal-81.json",
+      "content/source/norwegian-bokmal-82.json",
+      "content/source/norwegian-bokmal-83.json"
+    ],
+    "references": [
+      "https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/utanlandske-stadnamn/",
+      "https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/navn-pa-stater/",
+      "https://www.gov.za/about-sa/south-africa-glance-1",
+      "https://www.justice.gov.za/about/sa-courts.html",
+      "https://sis.gov.eg/en/egyptians-abroad-portal/our-egyptian-identity/about-egypt/"
+    ]
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
