@@ -1212,3 +1212,9 @@ Bokmålsbanken omfattar 918 spelbara ord i 35 kategorier. Innehållsbygget, prod
 
 Den svenska jämförelsen lämnar 98 ordposter utan bokmålsmotsvarighet när det svenska högskoleprovet räknas bort. Bland dem finns äldre grammatikposter och temaundantag som behöver bedömas separat.
 
+# Norska bokmål – block 26, 2026-11-07
+
+24 temaposter granskades individuellt, varav 10 Harry Potter, 10 Frost samt SLAVABORD, IVANJDAN, TOER och MELODIFESTIVALEN. Nivåerna är 6 Lätt, 7 Medel och 11 Svår. Potter använder norska namnformer som GALTVORT och RUMPELDUNK. Frost använder de norska namnformerna SVEIN, KRISTOFFER och ARENDELL. Melodifestivalen återanvänder åtta befintliga översatta ledtrådspar. Det bredare populärkulturtestet har en tidigare täckningsavvikelse: det förväntar nio bokmålsposter i Disney–Lejonkungen, där den publicerade banken har tre.
+
+Bokmålsbanken omfattar 942 spelbara ord i 37 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 10362 ledtrådsuppslag och 8428 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+

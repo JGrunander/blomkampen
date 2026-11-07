@@ -3584,6 +3584,31 @@
     "complete": false,
     "next": "The Swedish vocabulary audit leaves 98 source rows without a Bokmal concept or explicit equivalent after excluding hogskoleprovet-sv. This includes legacy grammar categories and theme exceptions, which need individual scope review. Continue themed media, geographic homonyms, cardinal TRE and native Bokmal grammar before full verification and Danish."
   },
+  "norwegianBokmal26": {
+    "date": "2026-11-07",
+    "baseCommit": "8540d5281f0693e9ebb75a6a0be2535b93fcbf8a",
+    "newReviewedEntries": 24,
+    "newExactLevelDistribution": {
+      "easy": 6,
+      "medium": 7,
+      "hard": 11
+    },
+    "publishedNorwegianEntries": 942,
+    "categories": 37,
+    "exactLevelDistribution": {
+      "easy": 498,
+      "medium": 330,
+      "hard": 114
+    },
+    "realClueLookups": 10362,
+    "explicitEquivalentLookups": 8428,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "knownLimitations": "The broader popCultureCategories suite has a pre-existing Bokmal coverage mismatch: DisneyLionKing has three published Bokmal entries while that test expects nine.",
+    "next": "Continue Babblarna as a separate category, close the two geographic homonyms, and review remaining theme media, TRE and native Bokmal grammar."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
