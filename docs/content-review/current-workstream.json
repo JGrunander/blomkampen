@@ -4654,6 +4654,80 @@
       "https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/utanlandske-stadnamn/"
     ]
   },
+  "norwegianBokmal85": {
+    "date": "2026-11-07",
+    "baseCommit": "245e171ca2dfc7687d69bab4c2e4def1be28f23e",
+    "blocks": [
+      85
+    ],
+    "reviewedNorwegianMathEntries": 23,
+    "changedExistingEntries": 25,
+    "newEntries": 0,
+    "removedEntries": 0,
+    "foreignCluePairsRewritten": 230,
+    "nativeNorwegianPairsRetained": 23,
+    "sourceNativeSerbianPairsCorrected": 2,
+    "reviewedCluePairs": 255,
+    "individuallyReviewedLevels": {
+      "easy": 3,
+      "medium": 15,
+      "hard": 5
+    },
+    "reviewScope": "Read all seven tens, 15 ordinals and EN MILLION in all ten foreign clue languages plus both native Norwegian choices. Both choices ask explicitly for Norwegian numeral/ordinal words. Remove Chinese hanzi, Japanese hiragana, Korean Sino-Korean/suffix, German cloze and foreign masculine-gender demands from Norwegian rounds. EN MILLION explicitly requires two words. Correct Serbian 3/4 групе source wording. Preserve foreign answer forms and valid source-native instructions.",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "134 passed across 27 suites, --maxWorkers=2 --testTimeout=18000. Includes both actual clue choices, source-script instructions preserved for foreign answers, Norwegian ordinals versus cardinals, two-word EN MILLION, Serbian 3/4 versus 5 agreement, all previous geography/keyboard/native-grammar/level/selection checks.",
+    "realTargetedClueLookups": 255,
+    "originalNorwegianBlockClueLookups": 11440,
+    "previousBlock71ClueLookups": 1102,
+    "geographyClueLookups": 1956,
+    "orthographyClueLookups": 66,
+    "broadNonExamClueLookups": 16428,
+    "exactBaseComparison": "Baseline published blob 9a66cc78b708d911b1acab3ef4b33bac5a7a6cec. Exactly 23 Norwegian hintTranslations and two Serbian vagueHint fields change. All other entries, answers, levels, categories, media, geography identities, input metadata and clue-set metadata remain identical. No additions/removals.",
+    "instructionPatternAudit": "Actual exerciseHint scan of all 1160 Norwegian entries finds zero remaining targeted Chinese hanzi/Japanese hiragana-katakana/Korean Sino-Korean or suffix/German ordinal cloze/foreign masculine ordinal instruction patterns. This is a finite pattern check, not proof of complete semantic review.",
+    "cumulativeThisRun": {
+      "blocks": [
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "distinctChangedExistingEntries": 400,
+      "uniqueReviewedCluePairs": 2222,
+      "targetedLookupExecutions": 2277,
+      "uniqueRewrittenOrAddedCluePairs": 2014,
+      "uniqueRetainedCluePairs": 208,
+      "correctedAnswerSpellings": 4,
+      "newEntries": 0,
+      "removedEntries": 0,
+      "priorSavedCheckpoints": [
+        "c69646c6f3ba2dd77eb76d3a13f8493133c03f6c",
+        "245e171ca2dfc7687d69bab4c2e4def1be28f23e"
+      ]
+    },
+    "publishedNorwegianEntries": 1160,
+    "ordinaryExactLevels": 1154,
+    "ordinaryLevelCounts": {
+      "easy": 548,
+      "medium": 422,
+      "hard": 184
+    },
+    "babblarnaLevelExceptions": 6,
+    "rawArchivedNurseryClueGaps": 143,
+    "rawUnlinkedMeaningRows": 202,
+    "activeContextGaps": 0,
+    "missingOwnNorwegianClueLanguages": 0,
+    "complete": false,
+    "knownLimitations": "Norwegian full acceptance is not complete. Actual voice inventory/playback and visual validation of the current main on target devices remain unverified. Public Lovable game opens but still displays the earlier 29-key Norwegian layout. Current-main Vite server starts on loopback; cloud browser navigation to that server fails ERR_CONNECTION_REFUSED. The earlier all-interface Vite attempt failed uv_interface_addresses; loopback avoided that server error but does not connect the separate browser. No publishing or security/network changes attempted. Local runtime tests are not evidence of actual audio or the latest public deployment. AI editorial review, no external native-speaker certification. Existing bundle/browser-data/router warnings remain.",
+    "next": "Resume Norwegian final acceptance from this main. Verify actual nb/no voice inventory, selected locale and a complete spoken category+direct/vague clue sequence in a browser that can access the current build; record missing voice behavior honestly. Verify 35-key layouts on mobile/iPad/desktop visually, including all corrected diacritics, and the remaining locale acceptance checklist before declaring Norwegian complete. Existing content, clue, level, map and selection checks pass; do not add translations from archive counts. Danish waits until Norwegian acceptance passes. Babblarna visual replacement stays planned after en-AU.",
+    "sources": [
+      "content/source/norwegian-bokmal-85.json",
+      "scripts/norwegian-bokmal-85-check.cjs",
+      "src/test/norwegianMathInstructions.test.ts"
+    ]
+  },
   "activeLanguageSequence": {
     "orderedLocales": [
       "fi",
