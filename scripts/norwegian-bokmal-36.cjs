@@ -8,7 +8,7 @@ function applySwedishTenseClues(bank){
   assert.ok(e.vagueHint.endsWith(row.sourcePrompt));assert.ok(e.hint.includes('— '+row.form+'.'));
   assert.ok(!e.hintTranslations?.nb);count++;
   return {...e,hintTranslations:{...e.hintTranslations,nb:{hint:row.hint,vagueHint:row.vagueHint}}};
- });assert.equal(count,20);return {...bank,entries};
+ });assert.equal(count,20);return require('./norwegian-bokmal-37.cjs').applyMeaningClueSets({...bank,entries});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');
