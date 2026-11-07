@@ -15,7 +15,7 @@ function applyAdditionalMeaningClueSets(bank){
   assert.equal(e.exercisePrompt,row.expectedPrompt);
  }
  assert.equal(Object.keys(source.clueSets).length,71);
- return {...bank,clueSets};
+ return require('./norwegian-bokmal-40.cjs').applyVerbMeaningClueSets({...bank,clueSets});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');
