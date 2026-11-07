@@ -8,7 +8,7 @@ function applyKoreanSeasoningReview(bank){
   assert.equal(e.acceptedAnswers[0],s.expectedAnswer);assert.equal(e.supportClueKey,s.expectedSupportClueKey);assert.equal(e.exercisePrompt,s.expectedPrompt);
   const append=t=>s.expectedPrompt==='___'?t+' ___':t+'\n'+s.expectedPrompt;
   return {...e,supportClueKey:s.newSupportClueKey,hint:append(s.clues.ko.hint),vagueHint:append(s.clues.ko.vagueHint)};
- });assert.equal(count,1);return {...bank,entries,clueSets:{...bank.clueSets,[s.newSupportClueKey]:s.clues}};
+ });assert.equal(count,1);return require('./norwegian-bokmal-43.cjs').applyDeterminerClueSets({...bank,entries,clueSets:{...bank.clueSets,[s.newSupportClueKey]:s.clues}});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');
