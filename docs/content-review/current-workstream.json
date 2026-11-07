@@ -4298,6 +4298,66 @@
       "content/source/norwegian-bokmal-77.json"
     ]
   },
+  "norwegianBokmal78_79": {
+    "date": "2026-11-07",
+    "baseCommit": "0fa7076ea3ff7e731b5aeee034de72ad6de9c64b",
+    "continuedAfterVerifiedCheckpoint": true,
+    "reviewedNorwegianBuildingEntries": 55,
+    "rewrittenBuildingCluePairs": 550,
+    "correctedStockholmSourceCluePairs": 7,
+    "changedExistingEntries": 62,
+    "newEntries": 0,
+    "realTargetedClueLookups": 557,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "103 passed across 23 suites with --maxWorkers=2; latest product version verified.",
+    "earlierBlockRealClueLookups": 1102,
+    "earlierRetainedReviewsCheckedAgainstLatestDecisions": 322,
+    "originalNorwegianBlockClueLookups": 11440,
+    "broadNonExamClueLookups": 16428,
+    "rawArchivedNurseryClueGaps": 143,
+    "rawUnlinkedMeaningRows": 202,
+    "activeContextGaps": 0,
+    "missingOwnNorwegianClueLanguages": 0,
+    "publishedNorwegianEntries": 1160,
+    "explicitOrdinaryNorwegianLevels": 1154,
+    "cumulativeRun": {
+      "firstCheckpointCommit": "0fa7076ea3ff7e731b5aeee034de72ad6de9c64b",
+      "blocks": [
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79
+      ],
+      "reviewedCluePairs": 1659,
+      "rewrittenOrAddedCluePairs": 1650,
+      "existingPairsReviewedAndRetained": 9,
+      "distinctChangedEntries": 668,
+      "newEntries": 0,
+      "removedEntries": 0,
+      "correctedExistingJapaneseKanaAnswers": 1
+    },
+    "exactBaseComparison": "Previous checkpoint published blob 26f428b767324932d6443acaad7a6b1eee29ac2e matches the local baseline byte for byte. Exactly 62 existing entries change: only hintTranslations on 55 Norwegian building entries and native hint/vagueHint on seven foreign Stockholm building entries. No answer, reading, exact level, category, media, map identity or entry count changes in blocks 78–79.",
+    "clarifications": [
+      "Both foreign clue choices explicitly require the building name used in Norwegian; no mechanical grammar translation or new word list.",
+      "Replace Stockholm clock-face wording with three-crown clues in seven Norwegian clue languages and seven source-language questions; propagate only matching inherited copies.",
+      "Correct Swedish Marina Bay adjective agreement, Finnish White House indirect description and Finnish Burj superlative; clarify Giza descriptions without a claim of currently smooth sides.",
+      "This is text/answer-language review, not a new visual-asset audit or external certification of every building fact."
+    ],
+    "complete": false,
+    "knownLimitations": "Full Bokmål acceptance and remaining geography/inherited wording review are still pending. Actual Norwegian voice inventory/playback remains unverified due the previously recorded local browser socket restriction. Existing large-bundle, stale browser-data and router warnings remain. AI editorial review, not external native-speaker certification. The prior Chinese/Japanese text review did not fact-check every inherited visual detail; the seven Stockholm facts are explicitly corrected here.",
+    "next": "Review remaining ordinary geography clue-language instructions and naming consistency, including country/capital distinctions and localised compound names, then finish full Norwegian acceptance and actual voice inventory/playback. Do not start Danish before Bokmål is fully verified. Keep archived nursery and source-native inflections separate. Continue large reviewed blocks with checkpoints; do not mark complete from counts or validators alone. Babblarna visual replacement remains planned only after en-AU and all earlier locales are completely verified.",
+    "sources": [
+      "content/source/norwegian-bokmal-78.json",
+      "content/source/norwegian-bokmal-79.json"
+    ],
+    "reference": "https://stadshuset.stockholm/utforska-stadshuset/stadshusets-historia/de-tre-kronorna-pa-stadshustornet/"
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
