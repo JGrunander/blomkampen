@@ -11,9 +11,17 @@ describe('photo-referenced Swedish hand alphabet',()=>{
   expect(handAlphabetCell('É')).toBeNull();
   expect(handAlphabetCell('Å')?.y).toBe(handAlphabetCell('Ö')?.y);
  });
- it('retains the same Swedish alphabet in all nine UI languages',()=>{
+ it('retains all 29 Swedish letters in each of the nine existing source-language copies',()=>{
   const entries=catalog.entries.filter(e=>e.exerciseType==='swedish-fingerspelling');
-  expect(entries).toHaveLength(29*Object.keys(catalog.languageVariants).length);
+  // Later languages add localized clue support to these Swedish exercises;
+  // registering a language does not create another sign-language copy.
+  const sourceLanguages=['sv','en','sr','de','es','zh-Hans','ja','ko','fr'];
+  expect([...new Set(entries.map(e=>e.language))].sort()).toEqual([...sourceLanguages].sort());
+  expect(entries).toHaveLength(29*sourceLanguages.length);
+  for(const language of sourceLanguages){
+   const letters=entries.filter(e=>e.language===language).map(e=>e.acceptedAnswers[0]);
+   expect([...letters].sort()).toEqual([...SWEDISH_HAND_ALPHABET].sort());
+  }
   for(const e of entries){expect(e.inputAlphabetId).toBe('sv');expect(e.requiredMediaId).toBe('sv-handalphabet.'+e.acceptedAnswers[0]);expect(e.hint).not.toContain('Bokstaven '+e.acceptedAnswers[0]);}
   for(const id of handAlphabetMediaIds)expect(availableMediaIds).toContain(id);
   expect(catalog.entries.filter(e=>e.exerciseType==='swedish-sign').every(e=>e.reviewStatus==='published')).toBe(true);

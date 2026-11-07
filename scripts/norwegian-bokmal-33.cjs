@@ -20,7 +20,7 @@ function applyNurseryLyrics(bank) {
       lyricPrompt:row.prompt,lyricSongTitle:row.title,reviewNote:source.rightsNote,
     });
   }
-  return {...bank,entries,categories:bank.categories.map(c=>c.id===categoryId?{...c,labels:{...c.labels,nb:'🎵 Barnesanger'}}:c)};
+  return require('./norwegian-bokmal-34.cjs').applySwedishSignClues({...bank,entries,categories:bank.categories.map(c=>c.id===categoryId?{...c,labels:{...c.labels,nb:'🎵 Barnesanger'}}:c)});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs');

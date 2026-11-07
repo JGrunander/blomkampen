@@ -1272,3 +1272,13 @@ Alla 30 poster har två olika ledtrådar på elva språk: 330 verkliga uppslag p
 Kontroller: node scripts/norwegian-bokmal-32.cjs; node scripts/norwegian-bokmal-33.cjs; node scripts/norwegian-bokmal-01.cjs; node scripts/norwegian-coverage-audit.cjs. AI-redaktionell granskning, ingen extern modersmålsgranskning. Bas: 45eb5d3. Ingen Lovable-publicering eller Lovable AI.
 
 Grammatikkällor: https://www.ntnu.edu/learnnow/3/grammar , https://www.ntnu.edu/learnnow/5/grammar , https://www.ntnu.edu/learnnow/6/grammar och https://www.ntnu.edu/learnnow/12/grammar . Sångunderlag: https://morsmal.no/wp-content/uploads/2011/11/FaderJakob_FlereSprak.pdf och https://sangtekst.no/sang/ro-ro-til-fiskeskjaer .
+
+# Norska bokmål – block 34, 2026-11-07
+
+Fortsättning direkt efter kontrollpunkt d9ed791: bokmålsstöd för de sex befintliga svenska ordtecknen och alla 29 bokstäver i det svenska handalfabetet. Samtliga 315 befintliga frågor har ett direkt och ett självständigt indirekt norskt ledtrådsval. Det är stöd till svenska tecken och svenska svar, inte norskt teckenspråk. Bild-ID:n, handformer, atlasmasker, rörelsepilar och svenska bokstavssvar är bevarade. Inga extra ord- eller teckendubbletter har skapats.
+
+315 verkliga norska ledtrådsuppslag, innehållsbygge, produktionsbygge och 15 tester i fem filer passerar. Ett äldre handalfabetstest antog felaktigt att varje registrerat språk skapade en ny kopia av 29 teckenfrågor och räknade därför 290 i stället för 261. Testet kontrollerar nu de nio befintliga källspråkskopiorna var för sig, med exakt hela det svenska 29-bokstavsalfabetet i varje kopia. Registrering av finska eller bokmål kräver inte en duplicerad svensk teckenbank. Ingen bild eller produktregel ändrades för att få testet att passera.
+
+Helhetsinventeringen kördes om: 16 338 uppslag, 5 416 kvarvarande norska ledtrådsluckor (315 färre), 900 ordpostlänkar att betydelsegranska och noll saknade ledtrådsspråk för de 1 070 egna bokmålsposterna. Den kompletta kön är uppdaterad i docs/content-review/norwegian-coverage-2026-11-07.json. Bokmål är fortsatt inte färdigt; börja inte danska. Nästa del bör granska de 65 svenska källraderna utan bokmålslänk, med äldre tempus-/sammansättnings- och barnviseord åtskilda från språkegna grammatikövningar. Därefter återstår den breda flerspråkiga kön, inklusive 4 484 grammatikuppslag, 40 sångluckor och nio Survivor-bildfrågor. Redan granskade svar ska återanvändas när betydelse och övningstyp verkligen stämmer.
+
+Kontroll: node scripts/norwegian-bokmal-34.cjs och node scripts/norwegian-coverage-audit.cjs. AI-redaktionell granskning, ingen extern modersmålsgranskning. Ingen Lovable-publicering eller Lovable AI.

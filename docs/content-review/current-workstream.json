@@ -3768,6 +3768,26 @@
     "complete": false,
     "next": "Do not start Danish. Use the full audit manifest: review the 900 unmatched word-entry links by meaning (65 Swedish source rows first, including older tense/compound/nursery entries), 315 clues for existing Swedish signs/alphabet, the Survivor picture-language gap, and native grammar clue sets. Reuse existing Bokmal answers only where meaning and exercise match. Keep traditional song contexts distinct from older loose nursery vocabulary. Verify all 5731 missing non-exam clue lookups before claiming complete coverage."
   },
+  "norwegianBokmal34": {
+    "date": "2026-11-07",
+    "baseCommit": "d9ed7916ad6c5bf9b3417e45f3fbd553bb9b3d5f",
+    "reviewedSwedishSignConcepts": 35,
+    "wordSignConcepts": 6,
+    "fingerspellingLetters": 29,
+    "newBokmalClueLookups": 315,
+    "publishedNorwegianEntries": 1070,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "15 passed across five suites; earlier block 32–33 run passed 52 tests across ten suites",
+    "testCorrection": "The old hand-alphabet test multiplied 29 by every registered language, including Finnish without another duplicated source-sign bank. It now verifies the exact same 29 Swedish letters separately in each of nine existing source-language copies. No sign image, answer or atlas cell changed.",
+    "broadNonExamClueLookups": 16338,
+    "missingBokmalClueLookups": 5416,
+    "missingBokmalMeaningLinks": 900,
+    "missingClueLanguagesForOwnBokmalEntries": 0,
+    "coverageAudit": "docs/content-review/norwegian-coverage-2026-11-07.json",
+    "complete": false,
+    "next": "Continue the full missing-clue and meaning-link manifest. First review the 65 Swedish unmatched ordinary source rows (older tense, compound and nursery entries), reusing existing Bokmal answers only when exercise and meaning match. Review 4484 native grammar clue lookups, 40 other-language lyric gaps and nine Survivor picture clues without mechanical grammar translation. No Danish until full coverage is verified."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
