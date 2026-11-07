@@ -9,8 +9,8 @@ export const alphabetFor = (language: Language): string => ({
   // keep reviewed foreign place names (for example Chișinău and Brasília)
   // fully playable instead of silently stripping their spelling.
   fi: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖŠŽĂȘÉÍ",
-  // É, Ö and Œ keep reviewed place and landmark spellings playable.
-  nb: "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉÖŒ",
+  // Keep reviewed foreign place and landmark spellings, including Romanian letters, playable.
+  nb: "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉÖŒĂȘÍ",
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ",
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
   fr: "ABCDEFGHIJKLMNOPQRSTUVWXYZÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸ",

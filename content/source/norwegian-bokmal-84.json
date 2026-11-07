@@ -1,0 +1,61 @@
+{
+  "review": "Four existing Norwegian place/landmark answers aligned with Språkrådet spellings, with individually retained hard decisions and exact signatures. Correct two Norwegian country clue references. Add the three required letters Ă, Ș and Í to the Norwegian input alphabet and actual keyboards; preserve Finnish word content while repairing its previously incomplete rendered alphabet coverage. No new word or language bank, map point, category or image. AI editorial review, not external native-speaker certification.",
+  "reference": "https://sprakradet.no/stedsnavn-og-navn-pa-statsorgan/navnelister-norsk-skrivemate/utanlandske-stadnamn-navn-pa-stater-og-sprak-transkripsjon/utanlandske-stadnamn/",
+  "date": "2026-11-07",
+  "expectedAlphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉÖŒ",
+  "alphabet": "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉÖŒĂȘÍ",
+  "entries": [
+    {
+      "entryId": "geo.capital.BR.sv.nb",
+      "expectedAnswer": "BRASILIA",
+      "word": "BRASÍLIA",
+      "expectedNativeHint": "Hovedstaden i Brasil.",
+      "expectedNativeVagueHint": "Denne planlagte byen har en bred hovedakse med kongressbygningen og en katedral formet som en krans.",
+      "level": "hard",
+      "levelReason": "Keep hard: specific capital name with a required acute accent on Í."
+    },
+    {
+      "entryId": "geo.capital.RO.sv.nb",
+      "expectedAnswer": "BUCURESTI",
+      "word": "BUCUREȘTI",
+      "expectedNativeHint": "Hovedstaden i Romania.",
+      "expectedNativeVagueHint": "Parlamentspalasset ligger ved enden av en bred boulevard i denne byen.",
+      "level": "hard",
+      "levelReason": "Keep hard: specific capital name requiring comma-below Ș, distinct from S and cedilla Ş."
+    },
+    {
+      "entryId": "geo.capital.MD.sv.nb",
+      "expectedAnswer": "CHISINAU",
+      "word": "CHIȘINĂU",
+      "expectedNativeHint": "Hovedstaden i Moldova.",
+      "expectedNativeVagueHint": "En triumfbue står foran katedralparken ved byens sentrale plass.",
+      "level": "hard",
+      "levelReason": "Keep hard: specific capital name requiring both comma-below Ș and breve Ă."
+    },
+    {
+      "entryId": "building.brasilia-cathedral.nb",
+      "expectedAnswer": "KATEDRALEN I BRASILIA",
+      "word": "KATEDRALEN I BRASÍLIA",
+      "expectedNativeHint": "Hva kalles katedralen med hvite, bøyde betongsøyler i Brasils hovedstad?",
+      "expectedNativeVagueHint": "Oscar Niemeyers bygg har ribber som møtes høyt over glasset og gir silhuetten form som ei krone.",
+      "level": "hard",
+      "levelReason": "Keep hard: long compound landmark answer with the same corrected city spelling and required Í."
+    }
+  ],
+  "nativeClueUpdates": [
+    {
+      "entryId": "geo.country.RO.sv.nb",
+      "expectedHint": "Landet med Bucuresti som hovedstad.",
+      "expectedVagueHint": "Karpatene danner en bue rundt Transilvania i dette landet.",
+      "hint": "Landet med București som hovedstad.",
+      "vagueHint": "Karpatene danner en bue rundt Transilvania i dette landet."
+    },
+    {
+      "entryId": "geo.country.MD.sv.nb",
+      "expectedHint": "Landet mellom Romania og Ukraina med Chisinau som hovedstad.",
+      "expectedVagueHint": "Prut danner det meste av grensa mot Romania for dette landet.",
+      "hint": "Landet mellom Romania og Ukraina med Chișinău som hovedstad.",
+      "vagueHint": "Prut danner det meste av grensa mot Romania for dette landet."
+    }
+  ]
+}

@@ -186,12 +186,17 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 
 
   const getRows = () => {
-    if(language==='de'||language==='es'||language==='ja'||language==='fr'||language==='nb'){
+    if(language==='de'||language==='es'||language==='ja'||language==='fr'||language==='nb'||language==='fi'){
       let letters=Array.from(alphabetFor(language));
       if(layout==='qwerty'&&language==='fr')return ['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(row=>Array.from(row));
       if(layout==='qwerty'&&language==='de')return [...['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'].map(row=>Array.from(row))];
       if(layout==='qwerty'&&language==='es')return ['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'].map(row=>Array.from(row));
-      if(layout==='qwerty'&&language==='nb')return norwegianQwerty;
+      if(layout==='qwerty'&&(language==='nb'||language==='fi')){
+        const rows=(language==='nb'?norwegianQwerty:swedishQwerty).map(row=>[...row]);
+        const included=new Set(rows.flat());
+        rows[2].push(...Array.from(alphabetFor(language)).filter(letter=>!included.has(letter)));
+        return rows;
+      }
       const width=language==='ja'?5:Math.ceil(letters.length/rowCount);
       return Array.from({length:Math.ceil(letters.length/width)},(_,i)=>letters.slice(i*width,(i+1)*width));
     }
