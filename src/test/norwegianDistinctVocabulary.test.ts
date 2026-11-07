@@ -8,7 +8,7 @@ import {formatEntryHint} from '@/content/hintOrthography';
 import {gameplayWordLevel} from '@/utils/wordLevels';
 import {validatePackage,type ContentLanguage} from '@/content/validation';
 it('preserves seven distinct new answers and individual levels for both clues in eleven languages',()=>{
- const bank=publishedCatalog;expect(publishedWords('nb')).toHaveLength(1157);
+ const bank=publishedCatalog;expect(publishedWords('nb')).toHaveLength(1159);
  for(const r of words.items){const e=bank.entries.find(e=>e.entryId===r.entryId)!,w=publishedWords('nb').find(w=>w.entryId===r.entryId)!;
  expect(e.acceptedAnswers).toEqual([r.word]);expect(e.categoryIds).toEqual(r.categoryIds);
  for(const l of Object.keys(bank.languageVariants) as ContentLanguage[]){const p=exerciseHint(bank,e,l)!;const expected=l==='nb'?r:(r.clues as Record<string,{hint:string;vagueHint:string}>)[l];expect(p).toEqual({hint:formatEntryHint(expected.hint,e,l),vagueHint:formatEntryHint(expected.vagueHint,e,l)});expect(p.hint).not.toBe(p.vagueHint);for(const h of [p.hint,p.vagueHint])expect(gameplayWordLevel({...w,hint:h},'nb')).toBe(r.level);}}
