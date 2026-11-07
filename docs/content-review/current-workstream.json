@@ -4057,6 +4057,39 @@
       "content/source/norwegian-bokmal-62.json"
     ]
   },
+  "norwegianBokmal63_64": {
+    "date": "2026-11-07",
+    "baseCommit": "404a72426a693f3a08ae94a40f8908291c803fc7",
+    "changedExistingEntries": 112,
+    "reviewedContextEntries": 3,
+    "rewrittenContextCluePairs": 28,
+    "agreementCorrections": 136,
+    "agreementAffectedEntries": 109,
+    "newWords": 0,
+    "publishedNorwegianEntries": 1159,
+    "wordLevelsAnswersCategoriesPreserved": true,
+    "realTargetedClueLookups": 164,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "58 passed across 14 suites",
+    "baselineComparison": "Reconstructed previous published bank matches GitHub blob f830bd97a01f377c0b62191c3791d7540d9f33ca exactly. 112 entries changed; only clue text and two obsolete supportCluesFromEntryId fields changed. No entries added or removed.",
+    "broadClueLookups": 16427,
+    "rawMissingClues": 143,
+    "rawMissingMeaningLinks": 205,
+    "scope": {
+      "archivedNursery": 143,
+      "sourceLanguageForms": 59,
+      "openLiveMeaningCases": 3
+    },
+    "complete": false,
+    "knownLimitations": "The three live meaning links remain unassigned: country-variable HIGH SCHOOL, spatial/temporal THROUGHOUT and Finnish KAUTTA. Correcting their clue languages is not full semantic equivalence. Actual Norwegian speech playback remains unverified due the previously recorded local browser socket restriction; no new device-voice availability claim is made. Other inherited clue wording is not globally certified. AI editorial review, no external native-speaker certification.",
+    "next": "Resolve selected senses/local school levels with explicit native contextual treatment; do not force spatial OVERALT I to cover time. Continue inherited clue-language review and obtain real browser/device voice verification before Danish. Keep archived nursery and original-language inflections separate.",
+    "sources": [
+      "content/source/norwegian-bokmal-63.json",
+      "content/source/norwegian-bokmal-64.json"
+    ],
+    "verification": "node scripts/norwegian-bokmal-63-check.cjs; node scripts/norwegian-bokmal-59.cjs; node scripts/norwegian-bokmal-54.cjs; node scripts/norwegian-coverage-audit.cjs; src/test/norwegianContextCopies.test.ts plus 13 existing suites"
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

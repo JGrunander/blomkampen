@@ -1,3 +1,4 @@
+import copies from '../../content/source/norwegian-bokmal-64.json';
 import {it,expect} from 'vitest';
 import words from '../../content/source/norwegian-bokmal-54.json';
 import links from '../../content/source/norwegian-bokmal-55.json';
@@ -11,7 +12,7 @@ it('preserves seven distinct new answers and individual levels for both clues in
  const bank=publishedCatalog;expect(publishedWords('nb')).toHaveLength(1159);
  for(const r of words.items){const e=bank.entries.find(e=>e.entryId===r.entryId)!,w=publishedWords('nb').find(w=>w.entryId===r.entryId)!;
  expect(e.acceptedAnswers).toEqual([r.word]);expect(e.categoryIds).toEqual(r.categoryIds);
- for(const l of Object.keys(bank.languageVariants) as ContentLanguage[]){const p=exerciseHint(bank,e,l)!;const expected=l==='nb'?r:(r.clues as Record<string,{hint:string;vagueHint:string}>)[l];expect(p).toEqual({hint:formatEntryHint(expected.hint,e,l),vagueHint:formatEntryHint(expected.vagueHint,e,l)});expect(p.hint).not.toBe(p.vagueHint);for(const h of [p.hint,p.vagueHint])expect(gameplayWordLevel({...w,hint:h},'nb')).toBe(r.level);}}
+ for(const l of Object.keys(bank.languageVariants) as ContentLanguage[]){const p=exerciseHint(bank,e,l)!;const expected=copies.entries.find(x=>x.entryId===e.entryId&&x.clueLanguage===l)?.pair??(l==='nb'?r:(r.clues as Record<string,{hint:string;vagueHint:string}>)[l]);expect(p).toEqual({hint:formatEntryHint(expected.hint,e,l),vagueHint:formatEntryHint(expected.vagueHint,e,l)});expect(p.hint).not.toBe(p.vagueHint);for(const h of [p.hint,p.vagueHint])expect(gameplayWordLevel({...w,hint:h},'nb')).toBe(r.level);}}
 });
 it('preserves native reading systems and explicit meaning clues in all 28 links',()=>{
  for(const r of links.entries){const e=publishedCatalog.entries.find(e=>e.entryId===r.entryId)!;expect(e.acceptedAnswers[0]).toBe(r.expectedAnswer);expect(equivalentEntry(publishedCatalog,e,'nb')?.entryId).toBe(r.targetEntryId);

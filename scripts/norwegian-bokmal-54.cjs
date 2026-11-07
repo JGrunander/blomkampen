@@ -29,7 +29,7 @@ if(require.main===module){
   assert.deepEqual(levels[r.entryId],{word:r.word,level:r.level});levelCounts[r.level]++;
   assert.deepEqual(e.categoryIds,r.categoryIds);assert.equal(e.partOfSpeech,r.partOfSpeech);
   for(const l of Object.keys(bank.languageVariants)){
-   const p=exerciseHint(bank,e,l),expected=l==='nb'?r:r.clues[l];assert.ok(p?.hint&&p?.vagueHint);assert.notEqual(p.hint,p.vagueHint);
+   const p=exerciseHint(bank,e,l),expected=require('../content/source/norwegian-bokmal-64.json').entries.find(x=>x.entryId===e.entryId&&x.clueLanguage===l)?.pair??(l==='nb'?r:r.clues[l]);assert.ok(p?.hint&&p?.vagueHint);assert.notEqual(p.hint,p.vagueHint);
    assert.equal(p.hint,expected.hint);assert.equal(p.vagueHint,expected.vagueHint);clues++;
   }
   for(const peer of bank.entries.filter(p=>p.language!=='nb'&&p.conceptId===e.conceptId&&p.exerciseType==='vocabulary'&&!p.exerciseKey)){
