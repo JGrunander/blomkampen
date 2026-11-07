@@ -1226,3 +1226,11 @@ Bokmålsbanken omfattar 950 spelbara ord i 38 kategorier. Innehållsbygget, prod
 
 Jämförelsen mot den svenska geografibanken lämnar inga omatchade `geo.*`-begrepp. [Babblarna](https://babblarna.se/om-babblarna/) · [Luxembourg](https://snl.no/Luxembourg_-_by) · [San Marino](https://snl.no/San_Marino)
 
+# Norska bokmål – block 28, 2026-11-07
+
+32 bokmålsfrågor om figurer, film, tv och musik granskades individuellt och kopplades till spelets befintliga bilder. Nivåerna är 4 Lätt, 16 Medel och 12 Svår. Lejonkungen, Toy Story och PAW Patrol har nu vardera tre ledtrådsfrågor och tre bildfrågor med sex unika svar. Nio bildposter överlappar redan befintliga bokmålssvar och kräver separat granskning. Wild Kids har bara en källpost som spelord och återanvänder dess ledtrådsöversättningar.
+
+Bokmålsbanken omfattar 982 spelbara ord i 39 kategorier. Innehållsbygget, produktionsbygget och 48 riktade tester passerade. Kontrollen omfattar 10802 ledtrådsuppslag och 8819 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+
+Norska filmtitlar jämfördes med distributörernas kataloger. [Oppdrag Nemo](https://www.disneyplus.com/no-no/browse/entity-37b62808-2368-4688-9410-2dcf7461e258) · [Innsiden ut](https://www.disneyplus.com/no-no/browse/entity-d4b87168-7d0b-49bc-b138-457ab7723feb)
+
