@@ -3788,6 +3788,27 @@
     "complete": false,
     "next": "Continue the full missing-clue and meaning-link manifest. First review the 65 Swedish unmatched ordinary source rows (older tense, compound and nursery entries), reusing existing Bokmal answers only when exercise and meaning match. Review 4484 native grammar clue lookups, 40 other-language lyric gaps and nine Survivor picture clues without mechanical grammar translation. No Danish until full coverage is verified."
   },
+  "norwegianBokmal35_36": {
+    "date": "2026-11-07",
+    "baseCommit": "08e66b86314fa27e4044378743ed0b38ee9afa1c",
+    "reviewedMeaningLinks": 30,
+    "otherLanguageLyricClues": 40,
+    "swedishTenseClues": 20,
+    "newRealBokmalClueLookups": 90,
+    "newReviewedEntries": 0,
+    "publishedNorwegianEntries": 1070,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "20 passed across five suites, after the earlier 19-test block-35 checkpoint",
+    "broadNonExamClueLookups": 16338,
+    "missingBokmalClueLookups": 5326,
+    "missingBokmalMeaningLinks": 870,
+    "missingOwnClueLanguages": 0,
+    "complete": false,
+    "coverageAudit": "docs/content-review/norwegian-coverage-2026-11-07.json",
+    "knownLimitations": "Original non-Bokmal lyric clues have not all been re-reviewed. The Serbian source clue for УЛИЦЕ incorrectly describes plural, while the new Bokmal pair correctly describes genitive singular in its existing sentence. Earlier inherited Japanese/Chinese editorial issues remain. AI editorial review, no external native-speaker certification.",
+    "next": "Continue the 35 remaining Swedish meaning-link rows (20 old tense and 15 old loose nursery words) by meaning and exercise, without linking native grammar tasks to vocabulary or duplicating existing answers. Then review other-language ordinary words, 4484 native grammar clue gaps, the nine Survivor picture clues and one old past-tense clue. All 40 foreign lyric rounds now have Bokmal clue support. Correct the identified Serbian native lyric clue separately with its multilingual context. Do not start Danish before full coverage verification."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

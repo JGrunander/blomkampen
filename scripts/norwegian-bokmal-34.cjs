@@ -21,7 +21,7 @@ function applySwedishSignClues(bank){
   return {...e,hintTranslations:{...e.hintTranslations,nb:pairFor(e)}};
  });
  assert.equal(count,315);
- return {...bank,entries};
+ return require('./norwegian-bokmal-35.cjs').applyMeaningAndLyricReview({...bank,entries});
 }
 if(require.main===module){
  const {loadTS}=require('./content-tools.cjs');
