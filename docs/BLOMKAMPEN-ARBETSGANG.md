@@ -1250,3 +1250,11 @@ Bokmålsbanken omfattar 1039 spelbara ord i 40 kategorier. Innehållsbygget, pro
 
 90 uppslag från bildposter på andra språk verifierade samma bokmålssvar och båda ledtrådsvalen. [Fangene på fortet](https://viaplay.no/serier/fangene-pa-fortet) · [Kongen befaler](https://screenmedia.no/produksjoner/kongen-befaler/)
 
+# Norska bokmål – block 31, 2026-11-07
+
+Räkneordet TRE har en egen lätt post för talet 3. Den befintliga trädposten behåller sin betydelse och sitt id men har det lätta svaret ET TRE. Båda ledtrådsvalen för trädposten anger artikeln på samtliga elva ledtrådsspråk. Det finns ett enda spelbart svar med stavningen TRE.
+
+Bokmålsbanken omfattar 1040 spelbara ord i 40 kategorier. Innehållsbygget, produktionsbygget och 45 riktade tester passerade. Kontrollen omfattar 11440 ledtrådsuppslag och 9399 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+
+[Bokmålsordboka för substantivet och räkneordet](https://ordbokene.no/bm/tre)
+

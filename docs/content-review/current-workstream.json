@@ -3708,6 +3708,31 @@
     "complete": false,
     "next": "Continue native Bokmal grammar, nursery lyric gaps and cardinal TRE. Audit all remaining vocabulary and theme coverage before Danish."
   },
+  "norwegianBokmal31": {
+    "date": "2026-11-07",
+    "baseCommit": "d68f9c32948c3dc09ca9815bd7b7df1fd456c503",
+    "newReviewedEntries": 1,
+    "newExactLevelDistribution": {
+      "easy": 1,
+      "medium": 0,
+      "hard": 0
+    },
+    "publishedNorwegianEntries": 1040,
+    "categories": 40,
+    "exactLevelDistribution": {
+      "easy": 504,
+      "medium": 359,
+      "hard": 171
+    },
+    "realClueLookups": 11440,
+    "explicitEquivalentLookups": 9399,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "45 passed across eight suites",
+    "sharedPortraitLookups": 90,
+    "complete": false,
+    "next": "Continue with native Bokmal grammar and nursery lyric gaps. Run a full cross-language vocabulary, theme and clue audit before starting Danish."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
