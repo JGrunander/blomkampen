@@ -1218,3 +1218,11 @@ Den svenska jämförelsen lämnar 98 ordposter utan bokmålsmotsvarighet när de
 
 Bokmålsbanken omfattar 942 spelbara ord i 37 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 10362 ledtrådsuppslag och 8428 ordmotsvarigheter, plus tidigare älv- och tallänkar.
 
+# Norska bokmål – block 27, 2026-11-07
+
+Babblarnas sex figurer har egna bokmålsledtrådar och behåller det separata, lätta spelläget utanför Alla ord. Huvudstäderna LUXEMBOURG BY och SAN MARINO BY får egna spelbara svar och kartpunkter, skilda från ländernas flaggor. Båda ledtrådsvalen förklarar tillägget BY på alla elva ledtrådsspråk. De två huvudstäderna nivåbedömdes individuellt, en Medel och en Svår.
+
+Bokmålsbanken omfattar 950 spelbara ord i 38 kategorier. Innehållsbygget, produktionsbygget och 41 riktade tester passerade. Kontrollen omfattar 10450 ledtrådsuppslag och 8508 ordmotsvarigheter, plus tidigare älv- och tallänkar.
+
+Jämförelsen mot den svenska geografibanken lämnar inga omatchade `geo.*`-begrepp. [Babblarna](https://babblarna.se/om-babblarna/) · [Luxembourg](https://snl.no/Luxembourg_-_by) · [San Marino](https://snl.no/San_Marino)
+

@@ -3609,6 +3609,32 @@
     "knownLimitations": "The broader popCultureCategories suite has a pre-existing Bokmal coverage mismatch: DisneyLionKing has three published Bokmal entries while that test expects nine.",
     "next": "Continue Babblarna as a separate category, close the two geographic homonyms, and review remaining theme media, TRE and native Bokmal grammar."
   },
+  "norwegianBokmal27": {
+    "date": "2026-11-07",
+    "baseCommit": "ca7860de3aeb6a76e43f752c0a8313a42b46911a",
+    "newReviewedEntries": 8,
+    "newSeparateLevelEntries": 6,
+    "remainingSwedishGeoConcepts": 0,
+    "newExactLevelDistribution": {
+      "easy": 0,
+      "medium": 1,
+      "hard": 1
+    },
+    "publishedNorwegianEntries": 950,
+    "categories": 38,
+    "exactLevelDistribution": {
+      "easy": 498,
+      "medium": 331,
+      "hard": 115
+    },
+    "realClueLookups": 10450,
+    "explicitEquivalentLookups": 8508,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "41 passed with --testTimeout=15000",
+    "complete": false,
+    "next": "Continue with themed media and nursery lyric gaps, then cardinal TRE and native Bokmal grammar. Confirm full language coverage before Danish."
+  },
   "activeLanguageSequence": {
     "orderedLocales": ["fi", "nb", "da", "is", "it", "en-US", "en-CA", "en-AU"],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",

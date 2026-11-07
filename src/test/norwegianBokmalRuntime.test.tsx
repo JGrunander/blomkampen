@@ -21,9 +21,9 @@ it('registers Bokmål with the Norwegian flag and native level labels', () => {
   expect(wordLevelLabels.nb).toEqual({easy: 'Lett', medium: 'Middels', hard: 'Vanskelig', all: 'Alle nivåer'});
 });
 
-it('publishes 942 reviewed entries and preserves category and geography rules', () => {
+it('publishes 950 reviewed entries and preserves category and geography rules', () => {
   const words = publishedWords('nb');
-  expect(words).toHaveLength(942);
+  expect(words).toHaveLength(950);
   expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:math-large'})).map(word => word.word).sort()).toEqual(['EN MILLION', 'HUNDRE', 'TUSEN']);
   expect(words.find(word => word.word === 'FLY')?.partOfSpeech).toBe('verb');
   expect(words.find(word => word.word === 'FLYGEMASKIN')?.partOfSpeech).toBe('noun');
@@ -45,7 +45,7 @@ it('publishes 942 reviewed entries and preserves category and geography rules', 
   expect(counts['math-cardinals']).toBe(21);
   expect(counts['math-tens']).toBe(7);
   expect(counts['math-ordinals']).toBe(15);
-  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 3, 3, 3, 3, 4, 4, 7, 8, 8, 8, 9, 10, 10, 10, 14, 15, 21, 24, 26, 27, 28, 28, 30, 35, 35, 37, 40, 41, 42, 44, 56, 70, 78, 78, 79]);
+  expect(Object.values(counts).sort((a, b) => a - b)).toEqual([1, 3, 3, 3, 3, 3, 4, 4, 6, 7, 8, 8, 8, 9, 10, 10, 10, 14, 15, 21, 24, 26, 27, 28, 28, 30, 35, 35, 37, 40, 41, 42, 44, 56, 70, 78, 79, 80]);
   expect(words.every(word => word.hint && word.vagueHint && word.hint !== word.vagueHint)).toBe(true);
   const nordic = words.filter(word => word.categoryIds?.includes('legacy-536b616e64696e617669656e'));
   expect(nordic.map(word => word.geoEntityId).sort()).toEqual(['capital:DK', 'capital:FI', 'capital:IS', 'capital:NO', 'capital:SE', 'country:DK', 'country:FI', 'country:IS', 'country:NO', 'country:SE']);
@@ -54,15 +54,20 @@ it('publishes 942 reviewed entries and preserves category and geography rules', 
   expect(worldCountries.every(word => word.geoEntityId?.startsWith('country:'))).toBe(true);
   expect(worldCountries.find(word => word.word === 'ENGLAND')?.geoEntityId).toBe('country:GB-ENG');
   const geographyExpansion = words.filter(word => word.entryId?.startsWith('geo.'));
-  expect(geographyExpansion).toHaveLength(123);
+  expect(geographyExpansion).toHaveLength(125);
   expect(geographyExpansion.every(word => !!word.geoEntityId)).toBe(true);
   expect(new Set(geographyExpansion.filter(word => ['PRETORIA', 'KAPSTADEN', 'BLOEMFONTEIN'].includes(word.word)).map(word => word.geoEntityId)).size).toBe(3);
   expect(geographyExpansion.find(word => word.word === 'STORBRITANNIA')?.geoEntityId).toBe('country:GB');
+  expect(words.find(word => word.word === 'LUXEMBOURG BY')?.geoEntityId).toBe('capital:LU');
+  expect(words.find(word => word.word === 'SAN MARINO BY')?.geoEntityId).toBe('capital:SM');
+  const babblarna = words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'Babblarna'}));
+  expect(babblarna.map(word => word.word).sort()).toEqual(['BABBA', 'BIBBI', 'BOBBO', 'DADDA', 'DIDDI', 'DODDO']);
+  expect(babblarna.every(word => word.difficulty === 'easy')).toBe(true);
   const popularCulture = words.filter(word => word.entryId?.startsWith('pop.') || word.categoryIds?.some(id => ['legacy-4861727279506f74746572', 'legacy-46726f7374'].includes(id)));
   expect(popularCulture).toHaveLength(44);
   expect(popularCulture.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: 'id:pop-music'}))).toHaveLength(8);
-  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'}))).toEqual(words.filter(word => word.word === 'LEGO' || nordic.includes(word) || worldCountries.includes(word) || geographyExpansion.includes(word) || popularCulture.includes(word)));
-  expect(words.every(word => wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toBe(true);
+  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all'}))).toEqual(words.filter(word => word.word === 'LEGO' || nordic.includes(word) || worldCountries.includes(word) || geographyExpansion.includes(word) || popularCulture.includes(word) || babblarna.includes(word)));
+  expect(words.filter(word => !wordMatchesFilter(word, {type: 'all', includeThemes: true}))).toEqual(babblarna);
   for (const categoryId of Object.keys(counts)) {
     const expected = words.filter(word => word.categoryIds?.includes(categoryId));
     expect(words.filter(word => wordMatchesFilter(word, {type: 'category', categoryKey: `id:${categoryId}`}))).toEqual(expected);
