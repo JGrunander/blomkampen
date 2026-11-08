@@ -4856,8 +4856,10 @@
     "requiredUserAction": "Build current main locally on a computer with a functioning Norwegian nb/no voice. Follow docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md and return tested commit, device/browser/voice, category-before-hint result for direct/vague clues and 35-key layout results. Agent browser environment must also allow Chromium startup and current-build access for its own visual verification.",
     "checklist": "docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md",
     "checklistScope": "Preliminary unblock/device checklist delivered; later fullReviewAfterControls remains planned, not completed.",
-    "automationPauseRequired": true,
-    "next": "Resolve Norwegian audio/current-build visual acceptance before Danish. Preserve latest sequence: languages, Babblarna revised images, controls +25% except portrait mobile, fullReviewAfterControls and final device checklist. No forecast supported while blocked."
+    "automationPauseRequired": false,
+    "next": "Keep actual Norwegian acceptance OPEN for fullReviewAfterControls; continue independent implementation in language order per latest user decision. Do not repeat unchanged blocked tests.",
+    "originalAutomationPauseRequired": true,
+    "pauseRequirementSupersededBy": "continueIndependentWorkDecision20261108"
   },
   "continueIndependentWorkDecision20261108": {
     "date": "2026-11-08",
@@ -6660,5 +6662,100 @@
     "baselineIntegrity": "All741 prior levels and prior published content reproduced exactly after removal of34.",
     "next": "Continue with properties; then remaining themes/images/names/geography, Danish ordinals/grammar/locale flows. Full Danish incomplete.",
     "openFinalReview": "Existing Chromium socket startup problem, actual Norwegian category-before-both-clues/35-key and Danish voice/device tests remain OPEN; no unchanged blocked retries. PWA142996.32KiB, menu performance, catalogue variants, old foreign meaning links and CJK direction constraints still open. AI editorial review, no external native/full-suite/device/audio certification."
+  },
+  "danish35": {
+    "date": "2026-11-08",
+    "baseCommit": "af760c2f38ae770ec4f517995fcc237d654f84cb",
+    "complete": false,
+    "newPlayableEntries": 20,
+    "changedExistingForeignQuestions": 132,
+    "publishedDanishEntries": 770,
+    "foreignPairs": 220,
+    "nativePairs": 20,
+    "existingDanishPairs": 132,
+    "newLevels": {
+      "easy": 7,
+      "medium": 13,
+      "hard": 0
+    },
+    "cumulativeLevels": {
+      "easy": 233,
+      "medium": 332,
+      "hard": 205
+    },
+    "actualClueLookups": {
+      "direct": 240,
+      "incoming": 192,
+      "total": 432
+    },
+    "sources": [
+      "content/source/danish-35.json"
+    ],
+    "review": "Twenty independently reviewed native adjective lemmas; no foreign agreement, no imported grammar templates. LET/TØR, HED/VARM and BLØD/HÅRD selected separately. Chinese BIG clue now requests Danish, not Norwegian.132 individually read old source aliases linked by reviewed selected meaning; existing original words/hints untouched. Three lukewarm aliases (French tiede/Finnish HAALEA/Norwegian LUNKEN) withheld for own native scope, not falsely linked to VARM. Only20/56 Bokmal property meanings implemented; full Danish grammar and property coverage remain incomplete.",
+    "verification": "Final content/production builds and TypeScript pass;56 tests in3 files (runtime39,policy3,menu14,2workers15000ms) and all32 Danish block checks pass. Both clue choices for770 words/12 languages and both29-key DOM layouts tested. Initial incoming220 assumption exposed separate concept groups; actually60 canonical peers; after reviewing135 additional source rows,132 aliases integrated and3 lukewarm rows withheld.432 actual lookups pass.",
+    "baselineIntegrity": "Remove35 and restore properties label to reproduce previous published content exactly, all750 prior levels unchanged.",
+    "coverage": {
+      "en": {
+        "reference": 1083,
+        "targets": 646,
+        "clueSupport": 654,
+        "properties": {
+          "label": "Properties",
+          "referenceEntries": 43,
+          "explicitOrEquivalentDanishTarget": 15,
+          "danishClueAvailable": 15
+        },
+        "holidays": {
+          "label": "🎉 Holidays",
+          "referenceEntries": 31,
+          "explicitOrEquivalentDanishTarget": 31,
+          "danishClueAvailable": 31
+        }
+      },
+      "nb": {
+        "reference": 1130,
+        "targets": 754,
+        "clueSupport": 761,
+        "properties": {
+          "label": "Egenskaper",
+          "referenceEntries": 56,
+          "explicitOrEquivalentDanishTarget": 20,
+          "danishClueAvailable": 20
+        },
+        "holidays": {
+          "label": "🎉 Høytider",
+          "referenceEntries": 30,
+          "explicitOrEquivalentDanishTarget": 29,
+          "danishClueAvailable": 30
+        }
+      }
+    },
+    "runFinal": {
+      "baseCommit": "09e1bc193175cd9d9bd97cc23a51eb102c983d0c",
+      "blocks": [
+        34,
+        35
+      ],
+      "newWords": 29,
+      "changedForeignQuestions": 231,
+      "distinctNewOrChanged": 260,
+      "foreignPairs": 319,
+      "nativePairs": 29,
+      "existingDanishPairs": 231,
+      "integratedPairs": 579,
+      "actualNewLookups": 706,
+      "newLevels": {
+        "easy": 7,
+        "medium": 13,
+        "hard": 9
+      },
+      "sizeReason": "Fewer new words than earlier run104, but231 existing questions individually reviewed and patched, including cultural and temperature distinctions.260 distinct new/changed rows across two sequential verified blocks; no fixed small word cap. Remaining meanings need their own scope and spelling review before another publication."
+    },
+    "openFinalReview": [
+      "Existing Chromium startup/socket problem; actual Norwegian category-before-both-clues/35-key and Danish voice/device checks OPEN. No unchanged blocked retries.",
+      "PWA143049.52KiB, menu performance, stale browser data/router/proxy warnings, catalogue answer variants, old foreign semantics and CJK direction constraints remain open.",
+      "Native adjective inflection/exercises still pending. AI editorial review, no external native-speaker/full-suite/device/audio certification."
+    ],
+    "next": "Remaining36 Bokmal property meanings, additional unmatched peers and LUNKEN scope; then remaining themes/images/names/geography, native ordinals/grammar and locale flows. Full Danish incomplete; later languages not started. Continue full language→Babblarna→controls→review/checklist order; automation active. No raw-queue ETA."
   }
 }
