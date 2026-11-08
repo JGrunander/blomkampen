@@ -6299,8 +6299,8 @@
     "tests": "50 passed in3 files: runtime33, policy3, menu14; two workers and15000ms. All26 Danish block scripts passed. Both clue choices for693 words across12 languages,29-key DOM layouts, native number/gender/classes and category reuse tested. New BOGREOL expectation initially used internal hard instead of its existing exact medium mapping; fixture corrected, old level unchanged and baseline hash confirms preservation. No full-suite/real-device/audio certification.",
     "baselineIntegrity": "Remove only37 rows,12 Danish peer fields and one Things category augmentation to reproduce fbe3dfac71a8eacf2203c016bf246b4414aa9600 exactly. All656 prior exact levels unchanged by stable hash.",
     "coverage": {
-      "englishThings": "63/64 targets/clue support; mixed stroller group remains",
-      "bokmalThings": "79/80 targets/clue support; mixed stroller group remains",
+      "englishThings": "62/64 exact targets;63/64 clue support (clarified separately by30_31; old combined wording overstated exact targets)",
+      "bokmalThings": "78/80 exact targets;79/80 clue support (clarified separately by30_31; old combined wording overstated exact targets)",
       "englishLexical": {
         "reference": 1083,
         "targets": 577,
@@ -6329,5 +6329,107 @@
       "AI editorial review, no external native-speaker/full-suite/device/audio certification."
     ],
     "next": "Continue same run with BARNEVOGN/KLAPVOGN scope, then24 reviewed school candidate groups; distinguish chalk/generic boards, quantity/digit, teacher grade records versus class registers and country-specific later-school levels. Then remaining categories/themes/native Danish grammar. Keep full language→Babblarna→controls→review order and automation active."
+  },
+  "danish30_31": {
+    "date": "2026-11-08",
+    "baseCommit": "208c31365722db6218a6cac50d1b12b30e1c9f6a",
+    "complete": false,
+    "newPlayableEntries": 22,
+    "changedExistingForeignQuestions": 22,
+    "publishedDanishEntries": 715,
+    "integratedForeignPairs": 242,
+    "nativePairs": 22,
+    "existingDanishPairs": 22,
+    "newLevels": {
+      "easy": 0,
+      "medium": 6,
+      "hard": 16
+    },
+    "cumulativeLevels": {
+      "easy": 222,
+      "medium": 313,
+      "hard": 180
+    },
+    "actualClueLookups": {
+      "direct": 264,
+      "incoming": 242,
+      "total": 506
+    },
+    "sources": [
+      "content/source/danish-30.json",
+      "content/source/danish-31.json"
+    ],
+    "checks": [
+      "scripts/danish-30-check.cjs",
+      "scripts/danish-31-check.cjs"
+    ],
+    "review": "BARNEVOGN lying infant versus KLAPVOGN folding seated-child;11 broad old vehicle questions get support without arbitrary exact target. Twenty native school meanings distinguish ANTAL/CIFFER, VOKSFARVER/FARVEBLYANTER, MATEMATIK/REGNESTYKKE, PASSER/GRADSKIVE, LEKTION/LEKTIER and generic/short/written PRØVE. Existing NOTESBOG reused via11 old questions. School-linked Danish SFO full name is explicit on all11 foreign direct clues. Newly copied Serbian mark clue removes non-Danish five-grade cue, Spanish snack removes afternoon-only scope, Norwegian school bag is general bag, not exclusively backpack. Native singular/plural/mass and exact levels individually assessed. All original non-Danish fields and old693 levels restored by hash.",
+    "referenceSources": [
+      "https://ordnet.dk/ddo/ordbog/barnevogn",
+      "https://ordnet.dk/ddo/ordbog/klapvogn",
+      "https://uvm.dk/grundskole/sfo-klub-og-fritidshjem/skolefritidsordning-sfo/",
+      "https://www.borger.dk/skole-og-uddannelse/folkeskolen-privatskoler-efterskoler/skolefritidsordning-og-fritidshjem"
+    ],
+    "contentBuild": "passed; source noun phrases correctly classified as noun under existing schema, no schema weakened",
+    "productionBuild": "passed exit0",
+    "typeCheck": "passed exit0",
+    "tests": "52 passed in3 files: runtime35, policy3, menu14,2workers15000ms. All28 Danish block checks passed. Both clue choices for715 words on12 languages, both29-key DOM layouts, category and canonical keyboard playability. Historical rollback initially invoked twice; fixed checker ordering. Old42-object test initially counted two new vehicle rows; explicitly scoped42 original rows and new test covers vehicles. Final reruns passed.",
+    "baselineIntegrity": "Joint removal of30/31 reproduces published blob30ec7ec24431f8b15ef0565d00c0e592cae34f7a exactly. All693 prior exact levels unchanged. Broad source support is not a falsely exact target.",
+    "coverage": {
+      "en": {
+        "lexicalReference": 1083,
+        "targets": 598,
+        "clueSupport": 605,
+        "things": {
+          "label": "🎯 Things",
+          "referenceEntries": 64,
+          "explicitOrEquivalentDanishTarget": 62,
+          "danishClueAvailable": 64
+        },
+        "school": {
+          "label": "🏫 School",
+          "referenceEntries": 44,
+          "explicitOrEquivalentDanishTarget": 41,
+          "danishClueAvailable": 41
+        }
+      },
+      "nb": {
+        "lexicalReference": 1130,
+        "targets": 703,
+        "clueSupport": 708,
+        "things": {
+          "label": "🎯 Ting",
+          "referenceEntries": 80,
+          "explicitOrEquivalentDanishTarget": 78,
+          "danishClueAvailable": 80
+        },
+        "school": {
+          "label": "🏫 Skole",
+          "referenceEntries": 44,
+          "explicitOrEquivalentDanishTarget": 41,
+          "danishClueAvailable": 41
+        }
+      }
+    },
+    "runSoFar": {
+      "newWords": 78,
+      "changedForeignQuestions": 46,
+      "changedOldNativeCategories": 1,
+      "distinctNewOrChanged": 125,
+      "integratedPairs": 982,
+      "actualNewLookups": 1562,
+      "newLevels": {
+        "easy": 11,
+        "medium": 32,
+        "hard": 35
+      }
+    },
+    "limitations": [
+      "Full Danish incomplete;three mixed school groups pending, then remaining categories/themes/native ordinals/grammar/locale flows.",
+      "Environment/actual Norwegian category-before-both-clues/35-key and Danish voice/device acceptance OPEN for fullReviewAfterControls; no unchanged blocked retries.",
+      "PWA142907.68KiB; old browser data/router/proxy warnings, menu performance and catalogue answer-variant behavior remain open.",
+      "AI editorial review; no external native-speaker/full-suite/device/audio certification."
+    ],
+    "next": "After secure checkpoint continue same run with generic/chalk boards, class/marks records and Danish later-school scope, as practical review/build time permits. Keep complete language→Babblarna→controls→fullReview/checklist order; automation active. No ETA from raw queue."
   }
 }
