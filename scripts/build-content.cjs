@@ -30,7 +30,8 @@ const danishFoodRemainder=require('./danish-17.cjs').applyDanishFood(danishFamil
 const danishSandwichScopes=require('./danish-18.cjs').applyDanishSandwichScopes(danishFoodRemainder);
 const danishJobs=require('./danish-19.cjs').applyDanishJobs(danishSandwichScopes);
 const danishWood=require('./danish-20.cjs').applyDanishWoodworkingScopes(danishJobs);
-const bank=require('./danish-21-22.cjs').applyDanishStatesSports(danishWood);assertValid(bank);
+const danishStatesSports=require('./danish-21-22.cjs').applyDanishStatesSports(danishWood);
+const bank=require('./danish-23.cjs').applyDanishGriefScopes(danishStatesSports);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');

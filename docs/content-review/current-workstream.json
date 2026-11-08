@@ -4835,7 +4835,7 @@
       {
         "id": "script-equivalence-direction-and-legacy-semantic-peers",
         "status": "open-code-and-cross-language-review",
-        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter."
+        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter. Block23 adds three incoming-only script grief links, now twelve selected-meaning links in total. Spanish loss-of-love versus grief and original foreign-to-foreign links remain scoped final-review points."
       }
     ]
   },
@@ -5825,7 +5825,7 @@
       "content/source/danish-22.json"
     ],
     "review": "All24 feeling and36 sport candidate rows and660 foreign candidate pairs individually read. 23 feeling/state words: native adjective forms, MARERIDT/KRAM neuter and SELVVÆRD mass noun. MISUNDELIG envy, not relationship jealousy; ENSOM social disconnection, not simply alone; French hungry/thirsty new clues describe states rather than French verbal grammar; Korean new nostalgic clue explicitly past time. 35 sports, FOOTBALL association-football duplicate reuses FODBOLD. RONING fixed oars versus KAJAKRONING freely held double paddle, ice/field/floor hockey distinguished. Danish TRIATLON spelling and KARATE/FLOORBALL/LACROSSE common gender verified with DDO.",
-    "pending": "HEARTBREAK group mixes romantic grief in ten peers with Spanish loss/absence of love. Resolve selected native grief and scoped links; no forced equivalent added.",
+    "pending": "Resolved in subsequent block23, saved after this checkpoint.",
     "baselineIntegrity": "Removing only58 entries, two Danish category labels, one added Danish clue pair and one exact link reconstructs c24f1eedb067d312d393183750b30529ba70a409 exactly. All previous block level checks pass; only58 new decisions.",
     "limitations": [
       "Full Danish incomplete; Icelandic not started.",
@@ -5833,5 +5833,81 @@
       "PWA precache142603.07KiB, stale browser data/router/proxy warnings, slow menu remain. No full suite/native-speaker certification."
     ],
     "next": "Resolve grief/loss-of-love scope, then Danish actions/verbs and remaining themes/native grammar/locale flows. Preserve complete backlog/order and keep automation enabled."
+  },
+  "danish23": {
+    "date": "2026-11-08",
+    "baseCommit": "a661b25f0be16546e15bb0355914f4527f31aaa8",
+    "complete": false,
+    "newPlayableEntries": 1,
+    "changedExistingEntries": 11,
+    "publishedDanishEntries": 503,
+    "newLevels": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 1
+    },
+    "cumulativeLevels": {
+      "easy": 178,
+      "medium": 204,
+      "hard": 121
+    },
+    "foreignPairs": 11,
+    "nativePairs": 1,
+    "existingDanishPairs": 11,
+    "actualLookups": 23,
+    "exactIncoming": 10,
+    "reciprocalVocabulary": 7,
+    "incomingOnlyScript": 3,
+    "broaderWithoutFalseExact": 1,
+    "review": "Own KÆRESTESORGER, native plural, romantic grief. Spanish old DESAMOR describes absence/loss of love, retains broad Danish support without exact target. New Danish round has actual Spanish grief pair; new CJK direct clues include breakup and unreturned affection. All original answers/non-Danish fields preserved. DDO confirms kærestesorg and plural kærestesorger.",
+    "source": "content/source/danish-23.json",
+    "check": "scripts/danish-23-check.cjs",
+    "reference": "https://ordnet.dk/ddo/ordbog/i/sorg?entry_id=11029099",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed, exit0; npm proxy warning only",
+    "tests": "45 passed in3 files: runtime28, level policy3, category menu14,2workers,testTimeout15000. All21 Danish block scripts pass; actual DOM/mock checks not device/audio certification.",
+    "baselineIntegrity": "Remove only the new entry and11 added Danish pairs/10 incoming exact links to reconstruct c899cf3ffa64ddf22a84fda4084ffe78d15fbc39. Earlier block reconstructs pre-run main c24f1eedb067d312d393183750b30529ba70a409. Old level decisions pass all block-specific assertions; only59 added in whole run.",
+    "cumulativeThisRun": {
+      "blocks": [
+        21,
+        22,
+        23
+      ],
+      "newPlayableEntries": 59,
+      "changedExistingEntries": 12,
+      "distinctEntries": 71,
+      "reviewedForeignPairs": 649,
+      "reviewedNativePairs": 59,
+      "addedExistingDanishPairs": 12,
+      "actualClueLookups": 1350,
+      "newLevels": {
+        "easy": 7,
+        "medium": 18,
+        "hard": 34
+      },
+      "savedCheckpoint": "a661b25f0be16546e15bb0355914f4527f31aaa8",
+      "sizing": "Continued after first saved58-word checkpoint with scoped grief block.59 new words versus55 in previous run;720 integrated clue pairs versus711. Existing-question change count differs with semantic scope, not a fixed cap."
+    },
+    "coverage": {
+      "english": {
+        "reference": 1083,
+        "exactTargets": 459,
+        "clueSupports": 464
+      },
+      "bokmal": {
+        "reference": 1130,
+        "exactTargets": 495,
+        "clueSupports": 498
+      },
+      "note": "Review queues, not complete Danish. Feelings24/24 and sport36/36 reference clues now supported; no full foreign-to-foreign certification."
+    },
+    "limitations": [
+      "Full Danish vocabulary/themes/native grammar remain incomplete; Icelandic not started.",
+      "Chromium start, actual Norwegian category-before-both-clue audio/35-key and Danish actual voice/29-key device checks remain open in fullReviewAfterControls. Unchanged blocked probes not repeated.",
+      "Twelve selected-meaning incoming-only CJK links now exist across relevant blocks; reverse schema direction and old mixed foreign-to-foreign semantics require final review.",
+      "Large precache142608.71KiB, stale browser data/router/proxy warnings and slow category menu remain. No full suite or external native-speaker certification."
+    ],
+    "next": "Danish actions/verbs, remaining themes and native grammar/locale flows. Keep language sequence, then Babblarna revised visuals, controls and full review/device checklist; automation remains enabled. No ETA from raw queues."
   }
 }
