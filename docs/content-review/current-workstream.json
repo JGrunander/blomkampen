@@ -6623,5 +6623,42 @@
       "AI editorial review, no external native-speaker/full-suite/device/audio certification."
     ],
     "next": "Start with nine explicit holiday scope groups in content/source/danish-33.json, then properties, remaining themes/images/names/geography, native Danish ordinals/grammar and locale flows. Complete independent Danish content before Icelandic. Keep later languages→reworked Babblarna visuals→controls+25% except portrait mobile→full review/fixes/user checklist order. Automation stays active. No ETA from raw queue."
+  },
+  "danish34": {
+    "date": "2026-11-08",
+    "baseCommit": "09e1bc193175cd9d9bd97cc23a51eb102c983d0c",
+    "complete": false,
+    "newPlayableEntries": 9,
+    "changedExistingForeignQuestions": 99,
+    "publishedDanishEntries": 750,
+    "foreignPairs": 99,
+    "nativePairs": 9,
+    "existingDanishPairs": 99,
+    "newLevels": {
+      "easy": 0,
+      "medium": 0,
+      "hard": 9
+    },
+    "actualClueLookups": {
+      "direct": 108,
+      "incoming": 99,
+      "reverse": 67,
+      "total": 274
+    },
+    "sources": [
+      "content/source/danish-34.json"
+    ],
+    "review": "Nine cultural scopes reviewed; LAMETTA Danish common mass noun per DDO, Swedish midsummer not replaced by sankthans, Swedish buffet/ham qualified, IVANJDAN proper name and SLAVABORD descriptive Danish compound. Five broad peers retain support without exact equivalents: Serbian tree/New-Year figure, Norwegian glitter, French garland and Finnish general Christmas ham. All99 original foreign questions preserved outside Danish fields.",
+    "referenceSources": [
+      "https://www.ordnet.dk/ddo/ordbog/lametta?def_id=21046213&entry_id=11029509",
+      "https://www.folkekirken.dk/aarets-hoejtider/jul-og-advent/lucia",
+      "https://www.nordiskamuseet.se/en/traditions-celebrations/midsummer/",
+      "https://ich.unesco.org/en/RL/slava-celebration-of-family-saint-patron-s-day-01010",
+      "https://www.spc-linz.at/srpske-slave/rodjenje-svetog-jovana-pretece-krstitelja-gospodnjeg-ivanjdan/"
+    ],
+    "verification": "Fresh baseline and final content/production builds pass; TypeScript passes;55 tests in3 files pass (runtime38/policy3/menu14,2workers15000ms);all31 Danish block checks pass.274 new actual helper lookups and all750 word clue choices across12 languages tested. Initial checker compared objects from different VM realms; changed to exact string comparisons, no validation weakened.",
+    "baselineIntegrity": "All741 prior levels and prior published content reproduced exactly after removal of34.",
+    "next": "Continue with properties; then remaining themes/images/names/geography, Danish ordinals/grammar/locale flows. Full Danish incomplete.",
+    "openFinalReview": "Existing Chromium socket startup problem, actual Norwegian category-before-both-clues/35-key and Danish voice/device tests remain OPEN; no unchanged blocked retries. PWA142996.32KiB, menu performance, catalogue variants, old foreign meaning links and CJK direction constraints still open. AI editorial review, no external native/full-suite/device/audio certification."
   }
 }
