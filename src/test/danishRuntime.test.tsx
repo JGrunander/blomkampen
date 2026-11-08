@@ -22,7 +22,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const words=publishedWords('da');expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(words.map(w=>w.word)).not.toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(57);const words=allWords.filter(w=>w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(words.map(w=>w.word)).not.toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -31,7 +31,7 @@ it('resolves both Danish clue choices independently in every word language for t
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
 it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0087')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0144')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
 });
 it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
@@ -51,4 +51,12 @@ it('does not promise Danish pronunciation when only a Norwegian voice is availab
  const descriptor=Object.getOwnPropertyDescriptor(window,'speechSynthesis');
  try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'nb-NO',name:'Norwegian',localService:true}]}});expect(getBestVoice('da')).toBeNull();}
  finally{if(descriptor)Object.defineProperty(window,'speechSynthesis',descriptor);else delete (window as any).speechSynthesis;}
+});
+
+it('keeps food meanings specific and preserves independent Danish answers',()=>{
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('food'));expect(words).toHaveLength(47);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(24);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(23);
+ const entry=(answer:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===answer)!;
+ expect(entry('RIS').grammaticalNumber).toBe('plural');expect(entry('BOLLE').hint).toContain('sødt');expect(entry('BLÅBÆR').hint).toContain('skovbær');expect(entry('KØDBOLLE').acceptedAnswers).not.toContain('FRIKADELLE');
+ expect(exerciseHint(publishedCatalog,entry('SLIK'),'ja').hint).toContain('グミ');expect(exerciseHint(publishedCatalog,entry('SLIK'),'ko').hint).toContain('젤리');
+ for(const answer of ['ÆBLE','BRØD','ÆG','SYLTETØJ','GULEROD','KARTOFFEL']){const w=words.find(w=>w.word===answer)!;expect(w).toBeTruthy();expect(getHintInLanguage(w,'da','en').translationAvailable).toBe(true);expect(w.word).toBe(answer);}
 });

@@ -12,7 +12,8 @@ const finnishContinuation04=JSON.parse(fs.readFileSync(path.join(root,'src/conte
 const reviewedBank=applyGrammarReview(applyGrammarReview(applyGrammarReview(applyGrammarReview(applyGrammarReview(rawBank,foundation),finnishContinuation),finnishContinuation02),finnishContinuation03),finnishContinuation04);
 const finnishBank=require('./finnish-final-coverage.cjs').applyCoverageReview(reviewedBank);
 const norwegianBank=require('./norwegian-bokmal-01.cjs').applyNorwegianBokmal(finnishBank);
-const bank=require('./danish-02.cjs').applyDanish(norwegianBank);assertValid(bank);
+const danishBase=require('./danish-02.cjs').applyDanish(norwegianBank);
+const bank=require('./danish-03.cjs').applyDanishFood(danishBase);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');

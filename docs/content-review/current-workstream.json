@@ -4948,5 +4948,43 @@
       "AI editorial review, no external native-speaker certification."
     ],
     "next": "Continue immediately from this checkpoint with the remaining 146 native-reviewed rows, starting food (47), then nature (37), objects (42) and school (20), reviewing foreign clues and semantic mappings individually. KUGLEPEN remains narrower than PEN. Complete full Danish vocabulary/themes/native grammar coverage before Icelandic. Keep deferred Norwegian and Danish device/audio checks open for final review; then Babblarna, controls and full review."
+  },
+  "danish03": {
+    "date": "2026-11-08",
+    "baseCommit": "655678636dca46ac515b91ef8c9d5ce140b603d6",
+    "status": "food-block-implemented-with-open-final-checks",
+    "complete": false,
+    "newPlayableEntries": 47,
+    "publishedDanishEntries": 57,
+    "foreignCluePairsReviewed": 517,
+    "nativeCluePairsReviewed": 47,
+    "individualLevels": {
+      "easy": 24,
+      "medium": 23,
+      "hard": 0
+    },
+    "category": "food / Mad",
+    "remainingNativeSourceEntriesNotPlayable": 99,
+    "reviewScope": "All 47 source-food meanings and all 517 foreign direct/vague pairs read individually. Reuse reviewed existing literal food clues, with Danish-specific corrections: Japanese/Korean SLIK accepts gummies, BOLLE native clue specifies sweet yeast bread, Serbian DRUE clue describes one berry, RIS has plural number metadata, JUICE native clue includes vegetable juice. Wild BLÅBÆR retained as bilberry; round KØDBOLLE never automatically substituted by FRIKADELLE. Native spellings and all 47 exact level decisions reviewed again.",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "realClueLookups": {
+      "danishRounds": 564,
+      "inverseDanishMeaning": 376,
+      "priorAnimalRounds": 120,
+      "priorInverseAnimal": 80,
+      "sourceAvailability": 1716
+    },
+    "exactBaseComparison": "After removing only the 47 new entries and food.labels.da, published blob is exactly c05828b01a6feb41f9a385670ec5670fb1e5444b. Existing Danish animals and every previous language/content/answer/media/map unchanged.",
+    "tests": "26 distinct scoped tests passed across Danish runtime (9), newWordLevelPolicy (3) and categoryMenu (14). Final Danish+level rerun: 12/12 passed after the food-specific test was added. Earlier full scoped run:25/25; do not add repeated runs as unique tests.",
+    "source": "content/source/danish-03.json",
+    "check": "scripts/danish-03-check.cjs",
+    "knownLimitations": [
+      "Danish remains partial: nature 37, objects 42 and school 20 native-reviewed source entries still not playable; full vocabulary/theme/native-grammar coverage and remaining UI localization also pending.",
+      "Real Danish/Norwegian voice inventory, audible category-before-both-clues, keyboard device appearance/touch and the documented Chromium restriction remain open under fullReviewAfterControls; no unchanged blocked test repeated.",
+      "No full repository suite pass claimed; existing large bundle/PWA cache, browser-data and router warnings remain. AI editorial review, no external native-speaker certification."
+    ],
+    "next": "Continue Danish nature (37), objects (42) and school (20), with individually reviewed foreign clues and semantic links. KUGLEPEN remains narrower than PEN and must be qualified before integration. Finish complete Danish coverage before Icelandic. Preserve deferred checks and later Babblarna, controls and full review order.",
+    "typeCheck": "passed with NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json (exit 0, empty error log)"
   }
 }

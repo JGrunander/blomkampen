@@ -1,0 +1,11 @@
+const fs=require('fs'),assert=require('node:assert/strict'),crypto=require('crypto'),{loadTS}=require('./content-tools.cjs'),{exerciseHint,equivalentEntry}=loadTS('src/content/exercises.ts'),b=JSON.parse(fs.readFileSync('src/content/published.json')),s=require('../content/source/danish-03.json'),native=require('../content/source/danish-01.json'),levels=require('../src/content/word-levels.json').da;
+let direct=0,inverse=0;const counts={easy:0,medium:0,hard:0},seen=new Set(),added=new Set(s.entries.map(r=>r.entryId));
+assert.equal(b.entries.filter(e=>e.language==='da').length,57);assert.equal(Object.keys(levels).length,57);
+for(const r of s.entries){const n={...native.items.find(i=>i.entryId===r.entryId),...r.nativeOverride},e=b.entries.find(e=>e.entryId===r.entryId);assert.ok(!seen.has(n.word));seen.add(n.word);assert.deepEqual(e.acceptedAnswers,[n.word]);assert.deepEqual(levels[e.entryId],{word:n.word,level:n.level});counts[n.level]++;assert.deepEqual(e.categoryIds,['food']);
+ for(const l of Object.keys(b.languageVariants)){const p=exerciseHint(b,e,l),expected=l==='da'?n:r.pairs[l];assert.equal(p.hint,expected.hint);assert.equal(p.vagueHint,expected.vagueHint);assert.notEqual(p.hint,p.vagueHint);assert.ok(p.hint&&p.vagueHint);direct++;}
+ for(const peer of b.entries.filter(p=>p.conceptId===e.conceptId&&p.exerciseType==='vocabulary'&&p.language!=='da')){assert.equal(equivalentEntry(b,peer,'da').entryId,e.entryId);const p=exerciseHint(b,peer,'da');assert.equal(p.hint,e.hint);assert.equal(p.vagueHint,e.vagueHint);inverse++;}
+}
+assert.equal(direct,564);assert.deepEqual(counts,{easy:24,medium:23,hard:0});
+const rice=b.entries.find(e=>e.language==='da'&&e.displayWord==='RIS');assert.equal(rice.grammaticalNumber,'plural');
+const prior=JSON.parse(JSON.stringify(b));delete prior.categories.find(c=>c.id==='food').labels.da;prior.entries=prior.entries.filter(e=>!added.has(e.entryId));const raw=Buffer.from(JSON.stringify(prior)+'\n');assert.equal(crypto.createHash('sha1').update('blob '+raw.length+'\0').update(raw).digest('hex'),'c05828b01a6feb41f9a385670ec5670fb1e5444b');
+console.log({newPlayable:47,publishedDanish:57,foreignPairsReviewed:517,nativePairs:47,directClueLookups:direct,inverseDanishSupportLookups:inverse,levels:counts,remainingNativeSourceEntries:99,previousContentUnchanged:true,complete:false});
