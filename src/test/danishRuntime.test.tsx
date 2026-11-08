@@ -1,3 +1,4 @@
+import {localize,translations} from '@/content/gameLocale';
 import {afterEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
@@ -59,4 +60,10 @@ it('keeps food meanings specific and preserves independent Danish answers',()=>{
  expect(entry('RIS').grammaticalNumber).toBe('plural');expect(entry('BOLLE').hint).toContain('sødt');expect(entry('BLÅBÆR').hint).toContain('skovbær');expect(entry('KØDBOLLE').acceptedAnswers).not.toContain('FRIKADELLE');
  expect(exerciseHint(publishedCatalog,entry('SLIK'),'ja').hint).toContain('グミ');expect(exerciseHint(publishedCatalog,entry('SLIK'),'ko').hint).toContain('젤리');
  for(const answer of ['ÆBLE','BRØD','ÆG','SYLTETØJ','GULEROD','KARTOFFEL']){const w=words.find(w=>w.word===answer)!;expect(w).toBeTruthy();expect(getHintInLanguage(w,'da','en').translationAvailable).toBe(true);expect(w.word).toBe(answer);}
+});
+
+it('covers every shared UI message in Danish while retaining all three word levels',()=>{
+ for(const key of Object.keys(translations)){const text=localize('da',key);expect(text.trim()).toBeTruthy();if(key!=='Normal')expect(text).not.toBe(key);}
+ expect(localize('da','Categories')).toBe('Kategorier');expect(localize('da','Show map')).toBe('Vis kort');expect(localize('da','wrong guesses allowed')).toBe('forkerte gæt tilladt');expect(Object.keys(wordLevelLabels.da)).toEqual(['easy','medium','hard','all']);
+ expect(localize('en','Show map')).toBe('Show map');expect(localize('nb','Show map')).toBe('Vis kart');
 });

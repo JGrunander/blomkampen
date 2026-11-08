@@ -4986,5 +4986,21 @@
     ],
     "next": "Continue Danish nature (37), objects (42) and school (20), with individually reviewed foreign clues and semantic links. KUGLEPEN remains narrower than PEN and must be qualified before integration. Finish complete Danish coverage before Icelandic. Preserve deferred checks and later Babblarna, controls and full review order.",
     "typeCheck": "passed with NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json (exit 0, empty error log)"
+  },
+  "danish04": {
+    "date": "2026-11-08",
+    "baseCommit": "821fee0c07a2e6d812230f0c6c121521a7a0ab83",
+    "status": "shared-ui-messages-localized-full-language-still-partial",
+    "complete": false,
+    "newDanishUiStrings": 42,
+    "sharedUiMessagesCovered": 87,
+    "reviewScope": "Complete every message in the shared gameLocale translations table in native Danish. Covers page/rows/letters, maps/flags, category and word-class controls, challenge suggestions, error-count settings and help feedback. Normal is intentionally identical to English. Preserve independent three word levels and two clue choices; no new modes or content activated.",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "tests": "13/13 passed in final Danish runtime (10) and newWordLevelPolicy (3) rerun. CategoryMenu 14 passed earlier in this run; 27 distinct scoped tests overall, not 38 or the sum of repeated runs.",
+    "typeCheck": "passed with NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json, exit 0 and empty error log",
+    "publishedContent": "Unchanged from Danish food checkpoint; 57 playable Danish words, no new words in this UI subblock.",
+    "limitations": "Coverage is complete for the 87 shared gameLocale keys only, not certification of all text in every teacher/share/help flow. Full Danish content remains partial and all deferred real-device/audio checks remain open. Existing build warnings persist.",
+    "next": "Continue Danish nature (37), objects (42) and school (20), with individually reviewed foreign clues and semantic links. KUGLEPEN remains narrower than PEN and must be qualified before integration. Finish complete Danish coverage before Icelandic. Preserve deferred checks and later Babblarna, controls and full review order."
   }
 }
