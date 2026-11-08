@@ -27,7 +27,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(503);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(601);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -36,7 +36,7 @@ it('resolves both Danish clue choices independently in every word language for t
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
 it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0341')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0163')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
 });
 it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
@@ -232,4 +232,12 @@ it('keeps Danish state adjectives, activity nouns and duplicate football meaning
 it('keeps romantic grief apart from broader loss-of-love prompts',()=>{
  const grief=publishedCatalog.entries.find(e=>e.entryId==='danish.selected.romantic-grief')!,spanish=publishedCatalog.entries.find(e=>e.language==='es'&&e.conceptId==='shared.expression.heartbreak')!;
  expect(grief.acceptedAnswers).toEqual(['KÆRESTESORGER']);expect(grief.grammaticalNumber).toBe('plural');expect(equivalentEntry(publishedCatalog,spanish,'da')).toBeNull();expect(exerciseHint(publishedCatalog,spanish,'da')?.hint).toContain('Fravær eller tab');expect(exerciseHint(publishedCatalog,grief,'es')?.hint).toContain('tristeza profunda');expect(isWordSolved(grief.displayWord,new Set(alphabetFor('da')))).toBe(true);
+});
+
+it('uses native Danish infinitives and verbal expressions without duplicating nouns or foreign tense exercises',()=>{
+ const entry=(w:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===w)!;
+ expect(entry('LØBE').partOfSpeech).toBe('verb');expect(entry('LØB').partOfSpeech).toBe('noun');expect(entry('LAVE MAD').partOfSpeech).toBe('verbal-expression');expect(partOfSpeechLabel(entry('LÆRE FRA SIG').partOfSpeech,'da')).toBe('Udsagnsordsforbindelse');expect(entry('FLØJTE').partOfSpeech).toBe('noun');expect(entry('FLØJTE MED MUNDEN').partOfSpeech).toBe('verbal-expression');expect(entry('REDE').partOfSpeech).toBe('noun');expect(entry('REDE HÅR').partOfSpeech).toBe('verbal-expression');expect(entry('SIDDE').hint).toContain('hvile');expect(entry('SÆTTE SIG').hint).toContain('fra stående');expect(entry('LEDE').hint).toContain('prøve at finde');expect(entry('FINDE').hint).toContain('opdage');
+ for(const w of publishedWords('da').filter(w=>w.entryId?.startsWith('danish.action.'))){expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);expect(w.category).toBe('🏃 Handlinger');expect(entry(w.word).grammaticalGender).toBeUndefined();expect(entry(w.word).learningGoals).not.toContain('tense');expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:legacy-48616e646c696e676172'})).toBe(true);}
+ for(const w of ['GÅ','SMILE','DELE','GIVE','TAGE','BÆRE','TRÆKKE','LÅSE','FOLDE','VOKSE'])expect(publishedWords('da').filter(p=>p.word===w)).toHaveLength(1);
+ const ran=publishedCatalog.entries.find(e=>e.entryId==='legacy.en.0366')!;expect(ran.displayWord).toBe('RAN');expect(ran.learningGoals).toContain('tense');expect(entry('LØBE').learningGoals).not.toContain('tense');
 });
