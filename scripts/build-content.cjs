@@ -35,7 +35,8 @@ const danishGrief=require('./danish-23.cjs').applyDanishGriefScopes(danishStates
 const danishActions=require('./danish-24.cjs').applyDanishActions(danishGrief);
 const danishActionRemainder=require('./danish-25.cjs').applyDanishActionRemainder(danishActions);
 const danishActionScopes=require('./danish-26.cjs').applyDanishActionScopes(danishActionRemainder);
-const bank=require('./danish-27.cjs').applyDanishNumbers(danishActionScopes);assertValid(bank);
+const danishNumbers=require('./danish-27.cjs').applyDanishNumbers(danishActionScopes);
+const bank=require('./danish-28.cjs').applyDanishNature(danishNumbers);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');

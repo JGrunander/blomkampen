@@ -4835,7 +4835,7 @@
       {
         "id": "script-equivalence-direction-and-legacy-semantic-peers",
         "status": "open-code-and-cross-language-review",
-        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter. Block23 adds three incoming-only script grief links, now twelve selected-meaning links in total. Spanish loss-of-love versus grief and original foreign-to-foreign links remain scoped final-review points. Block27 confirms that some older foreign number clues request their own scripts rather than the selected answer language. New Danish directions are explicit; older non-Danish fields remain unchanged for scope review."
+        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter. Block23 adds three incoming-only script grief links, now twelve selected-meaning links in total. Spanish loss-of-love versus grief and original foreign-to-foreign links remain scoped final-review points. Block27 confirms that some older foreign number clues request their own scripts rather than the selected answer language. New Danish directions are explicit; older non-Danish fields remain unchanged for scope review. Block28 adds three incoming-only large-river CJK alias links to existing FLOD (15 selected/alias links in this track); original foreign river/forest and broader botanical clue scopes are preserved for later review."
       },
       {
         "id": "catalogue-number-variants-canonical-letter-round",
@@ -6190,5 +6190,73 @@
       "Older foreign-to-foreign number clues with script-specific instructions remain unchanged; new Danish-specific directions do not certify older rounds."
     ],
     "next": "Continue Danish nature queue (22 unresolved concept candidates across English/Bokmål reference; includes overlapping stream/large-river/waterfall groups needing explicit reuse/scope), then things/school/holidays/properties, remaining themes, native ordinals/grammar and locale flows. Keep all later languages/Babblarna/controls/full-review work and automation active. No new ETA without verified remaining scope/throughput."
+  },
+  "danish28": {
+    "date": "2026-11-08",
+    "baseCommit": "d33a5712b56f26df74ac791422cde6f962b99341",
+    "complete": false,
+    "newPlayableEntries": 19,
+    "changedExistingEntries": 12,
+    "publishedDanishEntries": 656,
+    "candidateMeaningsReviewed": 22,
+    "foreignCandidatePairsRead": 242,
+    "integratedForeignPairs": 209,
+    "nativePairs": 19,
+    "existingDanishPairs": 12,
+    "newLevels": {
+      "easy": 4,
+      "medium": 8,
+      "hard": 7
+    },
+    "cumulativeLevels": {
+      "easy": 215,
+      "medium": 289,
+      "hard": 152
+    },
+    "actualClueLookups": {
+      "direct": 228,
+      "incoming": 125,
+      "total": 353
+    },
+    "sources": [
+      "content/source/danish-28.json"
+    ],
+    "check": "scripts/danish-28-check.cjs",
+    "review": "Reuse BÆK/FLOD/VANDFALD via12 explicit old peer fields, no duplicate answers. PLANTEFRØ neuter seed versus existing common-gender frog FRØ. NÅL selects conifer leaf; future sewing needle must be separately qualified. Mass usage reviewed for SOLSKIN/TORDENVEJR/GRUS/LER/RØG/SOD. Danish GRAN can include Picea and Abies; choose species-specific RØDGRAN for source Swedish/Norwegian GRAN and Finnish KUUSI, with11 independently authored species-specific pairs and verified botanical naming. Remaining198 foreign pairs read and retained with punctuation corrections only in new copies. No imported foreign grammar.",
+    "botanicalSources": [
+      "https://www.ordnet.dk/ddo/ordbog/tr%C3%A6kke%20over/gran1?def_id=21028342&entry_id=11018481",
+      "https://ordnet.dk/ddo/ordbog/n%C3%A5l",
+      "https://naturstyrelsen.dk/find-et-naturomraade/naturguider/hovedstaden-og-nordsjaelland/geelskov-og-ravnholm/dyr-og-planter",
+      "https://www.nrm.se/fakta-om-naturen/vaxter/trad/gran",
+      "https://artsdatabanken.no/arter/takson/144820",
+      "https://luontoportti.com/t/920/kuusi"
+    ],
+    "contentBuild": "passed",
+    "productionBuild": "passed exit0",
+    "typeCheck": "passed exit0",
+    "tests": "49 passed in3 files: runtime32, level policy3, category menu14; two workers and15000ms. All25 Danish block checks passed. Both clues for all656 Danish words on12 languages, both29-key DOM layouts, native noun gender/count-mass and category reuse covered. Initial older nature test counted37 for the whole expanding category; keep its original37-word source regression and separately test19 new meanings. Final rerun passed. No full-suite/real-device/audio certification.",
+    "baselineIntegrity": "Remove only19 new entries and12 new Danish old-peer fields to reproduce published blob478dc297bf525f487523cdfd9f1dbfe9b88f27ee exactly. All637 prior level decisions unchanged by stable hash.",
+    "coverage": {
+      "englishNature": "47/47 targets and clue support",
+      "bokmalNature": "56/56 targets and clue support",
+      "englishLexical": {
+        "reference": 1083,
+        "targets": 556,
+        "clueSupports": 562
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "targets": 645,
+        "clueSupports": 649
+      },
+      "interpretation": "Category/reference coverage is not full Danish certification."
+    },
+    "limitations": [
+      "Full Danish coverage/native grammar/ordinals/themes still incomplete; Icelandic not started.",
+      "Actual Chromium, Norwegian category-before-both-clues/35-key and Danish voice/29-key device checks remain OPEN for fullReviewAfterControls; unchanged blocked probes not repeated.",
+      "Existing catalogue variants/canonical round behavior and older foreign-to-foreign semantic links remain open. Three additional incoming-only CJK alias links to existing FLOD; total15 selected/alias links tracked for direction review.",
+      "PWA precache142830.63KiB, browser data/router/proxy warnings and menu performance remain open. AI editorial review, no external native-speaker certification."
+    ],
+    "next": "Continue same run after safe checkpoint with things and school.42 things candidates include four reusable answer groups and mixed baby-carriage/stroller scope;24 school candidates require native pedagogical/school-system review. Do not start later languages or Babblarna/controls early; automation remains active, no raw-queue ETA."
   }
 }
