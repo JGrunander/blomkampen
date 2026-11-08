@@ -27,7 +27,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(316);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(355);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -142,4 +142,15 @@ it('uses native Danish clothing forms and preserves unresolved broad meanings ho
  expect(entry('HUE').conceptId).not.toBe(entry('HAT').conceptId);expect(entry('KASKET').conceptId).not.toBe(entry('HAT').conceptId);expect(entry('HELDRAGT').hint).toContain('ét stykke');
  expect(entry('T-SHIRT').categoryIds).toEqual(['legacy-4b6cc3a4646572','french-expressions']);for(const word of words)expect(isWordSolved(word.word,new Set(alphabetFor('da')))).toBe(true);expect(alphabetFor('da')).not.toContain('-');
  const gloves=publishedWords('en').find(w=>w.entryId==='legacy.en.0495')!;expect(equivalentEntry(publishedCatalog,publishedCatalog.entries.find(e=>e.entryId===gloves.entryId)!,'da')).toBeNull();expect(getHintInLanguage(gloves,'en','da').translationAvailable).toBe(false);expect(gloves.word).toBe('GLOVES');
+});
+
+
+it('keeps home meanings and native genders independent from source language forms',()=>{
+ const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.home.'));expect(words).toHaveLength(39);
+ for(const[level,count]of [['easy',11],['medium',16],['hard',12]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
+ expect(entry('SKÅL').grammaticalGender).toBe('common');expect(entry('LÅG').grammaticalGender).toBeUndefined();expect(entry('GANG').partOfSpeech).toBe('noun');expect(entry('LOFT').hint).toContain('Rummet øverst');
+ expect(entry('STENTERRASSE').conceptId).not.toBe(entry('TRÆTERRASSE').conceptId);expect(entry('STENTERRASSE').hint).toContain('sten eller fliser');expect(entry('TRÆTERRASSE').hint).toContain('brædder');expect(entry('GULVTÆPPE').hint).toContain('indenfor');
+ for(const word of words){expect(wordMatchesFilter(word,{type:'category',categoryKey:'id:legacy-48656d6d61'})).toBe(true);expect(isWordSolved(word.word,new Set(alphabetFor('da')))).toBe(true);}
+
 });

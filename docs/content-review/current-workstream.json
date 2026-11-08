@@ -5366,5 +5366,80 @@
       "AI editorial review, no external native-speaker certification. No new forecast justified."
     ],
     "next": "Resolve two clothing semantic findings first, then family/home and remaining vocabulary/themes/native grammar/locale flows. Preserve current language sequence and deferred environment checks, then Babblarna revised visual clues, +25% controls outside portrait mobile, fullReviewAfterControls and final user device checklist. Continue automation."
+  },
+  "danish13": {
+    "date": "2026-11-08",
+    "baseCommit": "14c197f0ced2ceb5ca44ec9d5ea5776cff843a42",
+    "status": "home-block-implemented-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 39,
+    "publishedDanishEntries": 355,
+    "reviewedForeignCluePairs": 429,
+    "reviewedNativeCluePairs": 39,
+    "newIndividualLevelDecisions": {
+      "easy": 11,
+      "medium": 16,
+      "hard": 12
+    },
+    "cumulativeDanishLevels": {
+      "easy": 156,
+      "medium": 148,
+      "hard": 51
+    },
+    "sources": [
+      "content/source/danish-13.json"
+    ],
+    "checks": [
+      "scripts/danish-13-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "reviewScope": "Read all 42 English/Bokmål candidate home meanings and 462 foreign pairs, integrate 39 individually reviewed answers with 429 foreign pairs and native gender, clues and levels. Keep three container/dish meanings pending instead of duplicating boxes or confusing saucer/platter. Preserve floor-rug GULVTÆPPE, upper storage-space LOFT rather than ceiling, passage GANG rather than walking, receiving POSTKASSE, STENTERRASSE versus TRÆTERRASSE. KOMFUR native meaning has optional oven, not a universal requirement; new English clue clarified. Norwegian veranda pair narrowed to selected roofed area. SKÅL is Danish common gender despite Norwegian neuter. No mechanical grammar templates.",
+    "actualClueLookups": {
+      "danishRounds": 468,
+      "inverseDanish": 349,
+      "total": 817
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json; empty log, exit 0",
+    "tests": "36 passed in 3 files; Danish runtime 19, newWordLevelPolicy 3, categoryMenu 14; maxWorkers=2, testTimeout=15000. Actual both clue choices for all 355 Danish words in all 12 clue languages, new semantic/gender/category/keyboard-solvability cases and old input/voice-mock regressions. No full repository suite or actual audio pass claimed.",
+    "exactBaseComparison": "Removing only the 39 new home entries and Hjemme label reconstructs previous published blob ca6321d888275b7df9a195e586daba73308bb9c8. Removing only the 39 new level mappings reconstructs 3f6780f902b6238fd9004de92cda2afe770b30e2 byte for byte. Previous entries, accepted answers, clues, levels, media and maps unchanged.",
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "englishHome": "29/29",
+      "bokmalHome": "39/42",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 327,
+        "danishClueSupports": 328
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 354,
+        "danishClueSupports": 355
+      },
+      "interpretation": "Reference queues only; not complete Danish. PEN intentionally has support without false exact KUGLEPEN equivalence."
+    },
+    "openImplementationFindings": [
+      "Existing GLOVES/mitten and NECKTIE/kravat mappings still require scoped native answers, all clue pairs and explicit peer links.",
+      "Home ESKE/KASSE use indistinguishable generic box clues in several languages despite different selected materials/types elsewhere. Review jointly, reuse exact meaning or qualify before adding two Danish answers.",
+      "FAT mixes shallow cup saucer in Finnish/some foreign descriptions and broader serving platter in Norwegian; review selected UNDERKOP/FAD meanings and peer links separately."
+    ],
+    "semanticResearch": {
+      "sources": [
+        "https://ordnet.dk/ddo/ordbog/vante",
+        "https://ordnet.dk/ddo/ordbog/kravat"
+      ],
+      "result": "Danish dictionary confirms mitten shape for vante and mainly historical neckcloth/tie usage for kravat. This supports keeping explicit scope distinctions; no peer is silently declared identical from a word label.",
+      "status": "research completed; content/link implementation still open"
+    },
+    "limitations": [
+      "Full Danish vocabulary/themes/native grammar incomplete; no Icelandic started.",
+      "Chromium startup and actual Norwegian category-before-both-clue audio/35-key layouts plus Danish actual voice/29-key device acceptance remain open for fullReviewAfterControls. No identical blocked environment probe repeated.",
+      "PWA precache 142437.17 KiB, stale browser-data/router warnings and slow category-menu cases remain; no default-timeout/full-suite certification.",
+      "AI editorial review, not external native-speaker certification."
+    ],
+    "blockSizing": "Smaller than prior 90-word continuation because this block requires room/structure/material distinctions and a joint review of three ambiguous home rows in addition to two existing clothing conflicts. All 42 home candidates were read; only 39 with reviewed selected meanings integrated. No fixed word cap or unchecked bulk translation.",
+    "next": "Resolve the five scoped clothing/container/dish findings with reviewed native meanings and peer links, then family and remaining categories/themes/native grammar/locale flows. Keep independent work moving and all deferred environment/device checks open. Preserve subsequent languages, Babblarna, controls and fullReviewAfterControls order. Automation remains enabled; no new forecast supported."
   }
 }
