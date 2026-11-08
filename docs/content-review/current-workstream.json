@@ -4375,7 +4375,7 @@
     "implementation": "Inventory current assets first. Reuse the existing silhouette function and its display rules where silhouettes are selected. Do not change or generate images during language work.",
     "verification": "Verify the new visual clues, preserved questions/answers, category/level exceptions and display rules before marking complete.",
     "copyrightScope": "User cites copyright as the reason for replacing the direct images. Recognisable silhouettes or redraws are not automatically claimed to be free of copyright; neutral colour clues without a character shape are an available alternative.",
-    "automationCompletion": "Automation ends only after both all planned languages and this Babblarna visual task are fully complete and verified."
+    "automationCompletion": "Continue after Babblarna with controlsSizeAfterBabblarna and fullReviewAfterControls."
   },
   "controlsSizeAfterBabblarna": {
     "decisionDate": "2026-11-08",
@@ -4780,6 +4780,24 @@
       "en-AU"
     ],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
-    "completionCondition": "End scheduled work only after all listed languages, including en-AU, AND the subsequent Babblarna visual replacement task have passed complete coverage and verification. Babblarna visual replacement is next after en-AU, never before the languages are complete."
+    "completionCondition": "Complete languages in the existing order, then Babblarna visuals, then 25% larger sound/fullscreen controls except portrait mobile, then fullReviewAfterControls. Finish automation after agent-executable review/fixes and delivery of the remaining user test checklist; distinguish unverified device/audio acceptance from complete work."
+  },
+  "fullReviewAfterControls": {
+    "decisionDate": "2026-11-08",
+    "status": "planned-not-started",
+    "afterTask": "controlsSizeAfterBabblarna",
+    "scope": [
+      "All languages: spelling, translations, accepted answers, duplicates and coverage",
+      "Direct/vague clues, categories and difficulty levels",
+      "Themes and All words exclusions",
+      "Images, silhouettes, flags and answer mappings",
+      "Game rules, hints and keyboards",
+      "Speech language selection, category-before-clue order and missing-voice handling",
+      "Teacher mode, custom words, sharing links and QR destinations",
+      "Responsive layout and 25% control sizing except portrait mobile",
+      "Builds, performance, saved settings and common security issues",
+      "Fix findings and retest; report verified and unverified results"
+    ],
+    "userChecklist": "Provide precise remaining tests for real-device audio, touch, rotation, fullscreen, QR camera and classroom usability. Do not claim unavailable device/audio tests passed."
   }
 }
