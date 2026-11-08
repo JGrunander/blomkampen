@@ -4798,6 +4798,22 @@
       "Builds, performance, saved settings and common security issues",
       "Fix findings and retest; report verified and unverified results"
     ],
-    "userChecklist": "Provide precise remaining tests for real-device audio, touch, rotation, fullscreen, QR camera and classroom usability. Do not claim unavailable device/audio tests passed."
+    "userChecklist": "Provide precise remaining tests for real-device audio, touch, rotation, fullscreen, QR camera and classroom usability. Do not claim unavailable device/audio tests passed.",
+    "preliminaryUserChecklist": "docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md"
+  },
+  "norwegianAcceptanceRecheck20261108": {
+    "date": "2026-11-08",
+    "baseCommit": "39f89b54bf619472a5f50a6b711cad81b4639853",
+    "status": "blocked-not-complete",
+    "complete": false,
+    "newOrChangedContentEntries": 0,
+    "changedSincePreviousVerifiedCode": "Only docs tree differs from ff3cebc; application/source/build trees unchanged.",
+    "freshProbe": "AF_UNIX socket prerequisite fails errno=1 Operation not permitted. Do not repeat identical Chromium startup, public voice or build tests while prerequisites are unchanged.",
+    "buildAndTests": "No fresh pass claimed. Last content/production builds and 255/16428 lookups remain historical. Code is unchanged; latest documentation does not resolve acceptance.",
+    "requiredUserAction": "Build current main locally on a computer with a functioning Norwegian nb/no voice. Follow docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md and return tested commit, device/browser/voice, category-before-hint result for direct/vague clues and 35-key layout results. Agent browser environment must also allow Chromium startup and current-build access for its own visual verification.",
+    "checklist": "docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md",
+    "checklistScope": "Preliminary unblock/device checklist delivered; later fullReviewAfterControls remains planned, not completed.",
+    "automationPauseRequired": true,
+    "next": "Resolve Norwegian audio/current-build visual acceptance before Danish. Preserve latest sequence: languages, Babblarna revised images, controls +25% except portrait mobile, fullReviewAfterControls and final device checklist. No forecast supported while blocked."
   }
 }
