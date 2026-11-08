@@ -4822,6 +4822,11 @@
         "id": "danish-audio-and-keyboard-device",
         "status": "open-unverified",
         "detail": "Actual da-DK/da voice inventory and audible category followed by direct/vague clues, plus visual/touch verification of both 29-key layouts on current main. Runtime DOM and mocked voice tests pass; they do not certify real-device audio/rendering."
+      },
+      {
+        "id": "category-menu-test-runtime",
+        "status": "open-performance-review",
+        "detail": "Danish08/09: categoryMenu es/fr/de exceeded default 5000 ms; separate 15000 ms run passed all 14 tests (5196/5454/5407 ms for those cases). Review menu/runtime construction performance and CI timing during full review; do not claim default-timeout run passed."
       }
     ]
   },
@@ -5117,5 +5122,79 @@
       "No full repository test suite pass claimed. Large bundle/PWA cache (~142 MB), old browser-data/router warnings remain.",
       "AI editorial review, not external native-speaker certification. No timeline supported until remaining semantic scope is reviewed."
     ]
+  },
+  "danish08_09": {
+    "date": "2026-11-08",
+    "baseCommit": "e636a373a954552a070369db3b0a16e4d57b4417",
+    "status": "animal-reference-blocks-implemented-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 70,
+    "publishedDanishEntries": 226,
+    "reviewedForeignCluePairs": 770,
+    "reviewedNativeCluePairs": 70,
+    "newIndividualLevelDecisions": {
+      "easy": 36,
+      "medium": 28,
+      "hard": 6
+    },
+    "cumulativeDanishLevels": {
+      "easy": 116,
+      "medium": 97,
+      "hard": 13
+    },
+    "sources": [
+      "content/source/danish-08.json",
+      "content/source/danish-09.json"
+    ],
+    "checks": [
+      "scripts/danish-08-check.cjs",
+      "scripts/danish-09-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "reviewScope": "Read every new Danish answer, native direct/vague pair, individual level reason and all 770 foreign pairs (eleven existing languages). Complete 55 remaining English-reference animal meanings and 15 additional Bokmål-reference animal/body-part meanings. Preserve HØNE/KYLLING, REGNORM/ORM/SLANGE, SORT PANTER (explicit black panther), Danish GIRAF/PAPEGØJE/KÆNGURU and NÆB/FØL/REDE/SKADE. ORM is a broader soft legless-animal meaning than earthworm REGNORM, not a duplicate or snake. Preserve selected generic ABE/BI meanings and existing animal category. No mechanical grammar translations.",
+    "foreignClueCorrections": "Improve direct rooster/seal/dolphin/crocodile/hippo/hedgehog/squirrel/beaver/kangaroo descriptions in new Danish rounds. Qualify turtle head withdrawal to many species, whale breathing without a universal one-blowhole claim, shark cartilage/gills. Correct French NEBB/KLO pronouns/context and non-circular Chinese rat clue. Existing language-native fields are unchanged; legacy turtle/whale generalizations elsewhere remain a final-review finding.",
+    "actualClueLookups": {
+      "block08": {
+        "danishRounds": 660,
+        "inverseDanish": 589,
+        "total": 1249
+      },
+      "block09": {
+        "danishRounds": 180,
+        "inverseDanish": 45,
+        "total": 225
+      },
+      "newTotal": 1474,
+      "interpretation": "Inverse totals count actual same-concept lexical peers, not assumed eleven-way copies. All twelve direct clue languages tested per new Danish word."
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json, exit 0 and empty log",
+    "tests": "32 distinct scoped tests passed across final runs: Danish runtime 15 and newWordLevelPolicy 3 passed with default timeout; categoryMenu 14 passed separately with --testTimeout=15000. Default 5000 ms category run timed out for es/fr/de both alongside other work and alone (no failed content assertion). Measured successful durations 5196/5454/5407 ms. Earlier new REGNORM test expected jorden instead of authored mulden; corrected test assertion, not the content. First 55-word intermediate check passed 31 tests. Repeated runs are not summed as unique tests.",
+    "exactBaseComparison": "Removing only the 70 new Danish entries reconstructs previous published blob 4f9dc50bdbc73acf29179fa3587b1f6221d742eb exactly. Removing the 70 additive exact-level mappings reconstructs f314bd880d0a4600dc94e10a8091c0090515822d. Earlier entries, answers, clues, IDs, media/maps and levels unchanged. Intermediate 55-word published blob 878a5d9c63466a66228671790dca722fc31164de also reconstructs after removing only block09.",
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "englishAnimals": "65/65 Danish exact/equivalent targets",
+      "bokmalAnimals": "80/80 Danish exact/equivalent targets",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 210,
+        "danishClueSupports": 211
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 225,
+        "danishClueSupports": 226
+      },
+      "interpretation": "Complete for these two reference-animal queues, not every animal in every language or the whole Danish language. Counts are semantic review queues, not proof of missing identical translations. PEN deliberately has clue support without false exact KUGLEPEN equivalence."
+    },
+    "limitations": [
+      "Full Danish vocabulary/theme/native grammar implementation remains incomplete; no Icelandic started.",
+      "Chromium startup, actual Norwegian category-before-both-clues audio and both 35-key device layouts, plus Danish actual voices/29-key device layouts remain explicitly open under fullReviewAfterControls; no unchanged blocked probes repeated.",
+      "Legacy factual generalizations in previous-language turtle/whale clues were not globally corrected by this block and require cross-language final review.",
+      "Large bundles/PWA precache 142325.97 KiB, old browser data and router warnings remain. No full repository suite pass or real-device audio certification claimed.",
+      "AI editorial review, not external native-speaker certification."
+    ],
+    "next": "Continue Danish colors and body, then remaining categories/themes/native grammar and locale flows. Keep deferred environment/audio/device checks open while independent implementation proceeds in the agreed order. Save further verified subblocks when capacity permits; do not call Danish complete from this checkpoint."
   }
 }

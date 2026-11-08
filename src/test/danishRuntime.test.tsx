@@ -1,3 +1,5 @@
+import animal08 from '../../content/source/danish-08.json';
+import animal09 from '../../content/source/danish-09.json';
 import {localize,translations} from '@/content/gameLocale';
 import {afterEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
@@ -23,7 +25,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(156);const words=allWords.filter(w=>w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(226);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -32,7 +34,7 @@ it('resolves both Danish clue choices independently in every word language for t
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
 it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0004')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0060')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
 });
 it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
@@ -90,4 +92,20 @@ it('separates ballpoint from broad pen meanings and keeps objects playable',()=>
  expect(pen.conceptId).not.toBe(english.conceptId);expect(pen.translationEntryIds?.en).toBeUndefined();expect(equivalentEntry(publishedCatalog,english,'da')).toBeNull();expect(equivalentEntry(publishedCatalog,pen,'en')).toBeNull();expect(equivalentEntry(publishedCatalog,spanish,'da')?.entryId).toBe(pen.entryId);expect(equivalentEntry(publishedCatalog,pen,'es')?.entryId).toBe(spanish.entryId);
  expect(exerciseHint(publishedCatalog,pen,'en').hint).toContain('tiny ball');expect(exerciseHint(publishedCatalog,english,'da').hint).toBe('Et skriveredskab, som bruger blæk.');expect(exerciseHint(publishedCatalog,spanish,'da').hint).toContain('lille kugle');
  expect(english.acceptedAnswers).toEqual(['PEN']);expect(spanish.acceptedAnswers).toEqual(['BOLÍGRAFO']);expect(words.find(w=>w.word==='SPEJL')?.hint).not.toContain('spejlbillede');expect(words.find(w=>w.word==='BAMSE')?.hint).toContain('bjørn');expect(words.find(w=>w.word==='KIKKERT')?.hint).toContain('to rør');
+});
+
+it('adds individually assessed animal forms without changing prior meanings',()=>{
+ const words=publishedWords('da').filter(w=>animal08.entries.some(e=>e.entryId===w.entryId));expect(words).toHaveLength(55);for(const[level,count]of [['easy',23],['medium',26],['hard',6]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ expect(publishedWords('da').filter(w=>w.categoryIds?.includes('animals'))).toHaveLength(80);const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
+ expect(entry('SORT PANTER').acceptedAnswers).toEqual(['SORT PANTER']);expect(entry('PAPEGØJE')).toBeTruthy();expect(entry('GIRAF').acceptedAnswers).toEqual(['GIRAF']);expect(entry('KÆNGURU').acceptedAnswers).toEqual(['KÆNGURU']);expect(entry('SKILDPADDE').hint).toContain('skjold');expect(exerciseHint(publishedCatalog,entry('SKILDPADDE'),'en').vagueHint).toContain('many species');expect(exerciseHint(publishedCatalog,entry('HVAL'),'nb').hint).not.toContain('et hull');
+ expect(entry('HØNE').conceptId).not.toBe(entry('KYLLING').conceptId);expect(entry('REGNORM').conceptId).not.toBe(entry('SLANGE').conceptId);expect(entry('LAM').grammaticalGender).toBeUndefined();expect(entry('LAMB')).toBeUndefined();
+ const duck=publishedWords('en').find(w=>w.entryId==='legacy.en.0004')!;expect(getHintInLanguage(duck,'en','da').translationAvailable).toBe(true);expect(duck.word).toBe('DUCK');expect(getHintInLanguage(duck,'en','da').hint).toContain('fladt næb');
+});
+
+it('keeps the remaining Bokmål-reference animal meanings distinct and playable in Danish',()=>{
+ const words=publishedWords('da').filter(w=>animal09.entries.some(e=>e.entryId===w.entryId));expect(words).toHaveLength(15);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(2);
+ const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
+ for(const word of ['HOV','MÅGE','SNUDE','NÆB','FØL','REDE','SKADE'])expect(entry(word).acceptedAnswers).toEqual([word]);
+ expect(entry('ORM').conceptId).not.toBe(entry('REGNORM').conceptId);expect(entry('ORM').conceptId).not.toBe(entry('SLANGE').conceptId);expect(entry('ORM').hint).toContain('uden ben');expect(entry('REGNORM').hint).toContain('mulden');expect(entry('FØL').grammaticalGender).toBeUndefined();expect(entry('SKADE').hint).toContain('fugl');
+ const peer=publishedCatalog.entries.find(e=>e.entryId===entry('NÆB').translationEntryIds?.nb)!;expect(peer.acceptedAnswers).toEqual(['NEBB']);expect(exerciseHint(publishedCatalog,peer,'da').hint).toBe(entry('NÆB').hint);expect(peer.acceptedAnswers).toEqual(['NEBB']);
 });
