@@ -43,7 +43,8 @@ const danishSchoolRemainder=require('./danish-31.cjs').applyDanishSchoolRemainde
 const danishSchoolScopes=require('./danish-32.cjs').applyDanishSchoolScopes(danishSchoolRemainder);
 const danishHolidays=require('./danish-33.cjs').applyDanishHolidays(danishSchoolScopes);
 const danishHolidayScopes=require('./danish-34.cjs').applyDanishHolidayScopes(danishHolidays);
-const bank=require('./danish-35.cjs').applyDanishProperties(danishHolidayScopes);assertValid(bank);
+const danishProperties=require('./danish-35.cjs').applyDanishProperties(danishHolidayScopes);
+const bank=require('./danish-36.cjs').applyDanishPropertyRemainder(danishProperties);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
