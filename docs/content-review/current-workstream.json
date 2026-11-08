@@ -1930,14 +1930,18 @@
       "nb",
       "da",
       "is",
-      "it"
+      "it",
+      "en-US",
+      "en-CA",
+      "en-AU"
     ],
-    "current": "nb",
+    "current": "da",
     "scheduled": "hourly",
     "onlyResumeWhenBuildPasses": true,
-    "stopAfter": "it",
+    "stopAfter": "fullReviewAfterControls-and-delivered-user-device-checklist",
     "complete": false,
-    "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints."
+    "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
+    "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -4831,7 +4835,7 @@
       {
         "id": "script-equivalence-direction-and-legacy-semantic-peers",
         "status": "open-code-and-cross-language-review",
-        "detail": "Danish14/15: twenty reciprocal vocabulary peers and three incoming-only script peers verified; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Explicit clues work in all languages. Review schema direction and old foreign-to-foreign mixed glove/tie/dish links; do not treat unsupported directions or legacy equivalences as fully verified."
+        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified."
       }
     ]
   },
@@ -5560,5 +5564,106 @@
     ],
     "blockSizing": "Continued with family after the verified eight-word semantic block, rather than stopping there. 64 distinct new/changed entries, 374 integrated foreign pairs plus 34 native and 30 existing Danish pairs reviewed. Exact semantic links, script-type constraints and language-specific kinship distinctions constrained throughput; no fixed small word cap.",
     "next": "Resolve remaining cousin gender choices and explicit male three-generation branch split, then all remaining vocabulary/categories/themes/native Danish grammar and locale flows. Keep deferred reviews open and preserve later language sequence, Babblarna revised visuals, +25% controls outside portrait mobile and fullReviewAfterControls/device checklist. Automation continues; no new forecast."
+  },
+  "danish16_18": {
+    "date": "2026-11-08",
+    "baseCommit": "d68cd4c11f59c87c331f35e5084bc46ea43e69a1",
+    "status": "family-scopes-and-food-implemented-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 28,
+    "changedExistingEntries": 40,
+    "distinctNewOrChangedEntries": 68,
+    "publishedDanishEntries": 417,
+    "reviewedIntegratedForeignPairs": 308,
+    "reviewedNewNativePairs": 28,
+    "addedExistingDanishPairs": 40,
+    "newIndividualLevels": {
+      "easy": 6,
+      "medium": 9,
+      "hard": 13
+    },
+    "cumulativeDanishLevels": {
+      "easy": 167,
+      "medium": 175,
+      "hard": 75
+    },
+    "sources": [
+      "content/source/danish-16.json",
+      "content/source/danish-17.json",
+      "content/source/danish-18.json"
+    ],
+    "checks": [
+      "scripts/danish-16-check.cjs",
+      "scripts/danish-17-check.cjs",
+      "scripts/danish-18-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "family": {
+      "newEntries": 4,
+      "changedExisting": 22,
+      "foreignPairs": 44,
+      "actualLookups": 70,
+      "review": "FÆTTER/KUSINE receive gender-specific selected meanings; all eleven generic cousin prompts keep broad Danish support without arbitrary gender mapping. MORFARS FAR is mother→father→father, MORMORS FAR mother→mother→father. Ten non-Norwegian old peers link to the first, Norwegian MORS MORFAR to the second. All old answers and non-Danish fields preserved.",
+      "exactIncoming": 11,
+      "reciprocalVocabulary": 8,
+      "incomingOnlyScript": 3
+    },
+    "food": {
+      "newEntries": 22,
+      "reusedDuplicateMeanings": 4,
+      "changedExistingPeers": 5,
+      "foreignPairs": 242,
+      "actualLookups": 455,
+      "review": "SPISEIS dessert versus IS frozen water, AMERIKANSK BLÅBÆR pale-fleshed cultivated species versus woodland BLÅBÆR, SALAT leafy vegetable versus FRUGTSALAT mixed fruit, CHAMPIGNON cultivated mushroom and mild PEBERFRUGT; complete dish names, Danish mass nouns and native genders individually reviewed. Ten new bean indirect clues specify the kidney-shaped type in chili instead of equally describing peas. Reuse PANDEKAGE/KØDBOLLE/VANDMELON and the one new JORDBÆR for duplicate reference rows.",
+      "levels": {
+        "easy": 6,
+        "medium": 7,
+        "hard": 9
+      }
+    },
+    "sandwich": {
+      "newEntries": 2,
+      "changedExisting": 13,
+      "foreignPairs": 22,
+      "actualLookups": 37,
+      "exactIncoming": 7,
+      "reciprocalVocabulary": 4,
+      "incomingOnlyScript": 3,
+      "broadSupportWithoutFalseExactTarget": 6,
+      "review": "Own open SMØRREBRØD and closed SANDWICH meanings with newly authored native/eleven-language clue pairs. Three open peers and four closed peers link inward. Six broader original prompts retain honest bread/pålegg/filling descriptions without exact equivalence. Original answers unchanged."
+    },
+    "actualNewClueLookups": 562,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; 6144 MB heap tsc --noEmit -p tsconfig.app.json, exit 0, no TypeScript errors (npm proxy warning only)",
+    "tests": "41 passed in 3 files: Danish runtime 24, newWordLevelPolicy 3, categoryMenu 14; two workers, 15000 ms limit. Both clue choices for all 417 Danish words across twelve languages, both 29-key DOM layouts, physical/on-screen guesses, native genders/mass usage, semantic scope, duplicate reuse and original category/theme filters. All seventeen available Danish block check scripts pass. No full-suite/actual audio/device certification.",
+    "exactBaseComparison": "Removing block18 restores 7c618401f656efa90a565a613f2433bad48693ad; then block17 restores fc69153314a9ffdadc67ac6e3a8cf5c15270dc73; then block16 restores baseline published blob d2164bf4b0a383d61ccf76dceed23d9e3ba5c96a. Preserve prior empty metadata objects exactly. All 389 old exact levels remain unchanged; only 28 additive mappings.",
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "englishFood": "68/68 Danish clues, 66 exact targets; two broader SANDWICH prompts intentionally without exact target",
+      "bokmalFood": "72/72 clues and targets",
+      "family": "28/28 clues in English/Bokmål; 27 exact targets each because generic cousin does not choose a gender",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 375,
+        "danishClueSupports": 379
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 411,
+        "danishClueSupports": 413
+      },
+      "interpretation": "Reference queues only, not complete Danish or cross-language certification."
+    },
+    "checkDevelopment": "Corrected local check harness sequencing, source count registration and preservation of pre-existing empty translation maps. First sandwich build found a duplicate local variable name; renamed to danishFoodRemainder. Final content/production builds and all checks pass; no validator weakened.",
+    "limitations": [
+      "Full Danish themes/vocabulary/native grammar remain incomplete. Icelandic not started.",
+      "Nine selected-meaning incoming-only script links now exist across blocks14/16/18. Reverse schema direction, old foreign-to-foreign family/sandwich/glove/tie/dish semantics remain open in fullReviewAfterControls; explicit clue support works.",
+      "Chromium start, actual Norwegian category-before-both-clues/35-key device layouts and Danish actual voice/29-key device checks remain open, unchanged blocked probes not repeated.",
+      "PWA precache 142528.05 KiB, stale browser-data/router/proxy warnings and slow category-menu tests persist; es/fr/de 6609/5866/5610 ms with 15000 ms limit.",
+      "AI editorial review, no external native-speaker certification."
+    ],
+    "blockSizing": "Three consecutive reviewed subblocks in the same run, including two scoped family meanings and all 28 candidate food reference meanings. 68 distinct new/changed entries, versus 64 in preceding run. Continue independent next category after saving this verified checkpoint; no fixed word cap.",
+    "next": "Continue Danish professions, then remaining verbs/emotions/sports/themes/native grammar and locale flows. Preserve later language order, Babblarna revised visual clues, +25% controls outside portrait mobile and full review/device checklist. Automation remains enabled; no new forecast."
   }
 }
