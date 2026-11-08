@@ -6431,5 +6431,94 @@
       "AI editorial review; no external native-speaker/full-suite/device/audio certification."
     ],
     "next": "After secure checkpoint continue same run with generic/chalk boards, class/marks records and Danish later-school scope, as practical review/build time permits. Keep complete language→Babblarna→controls→fullReview/checklist order; automation active. No ETA from raw queue."
+  },
+  "danish32": {
+    "date": "2026-11-08",
+    "baseCommit": "39bc4a2a6a99f83cca533176c0d2642f5725df0f",
+    "complete": false,
+    "newPlayableEntries": 5,
+    "changedExistingForeignQuestions": 33,
+    "publishedDanishEntries": 720,
+    "integratedForeignPairs": 55,
+    "nativePairs": 5,
+    "existingDanishPairs": 33,
+    "newLevels": {
+      "easy": 0,
+      "medium": 1,
+      "hard": 4
+    },
+    "cumulativeLevels": {
+      "easy": 222,
+      "medium": 314,
+      "hard": 184
+    },
+    "actualClueLookups": {
+      "direct": 60,
+      "incoming": 33,
+      "reverse": 16,
+      "total": 109
+    },
+    "sources": [
+      "content/source/danish-32.json"
+    ],
+    "check": "scripts/danish-32-check.cjs",
+    "review": "TAVLE generic writing surface versus KRIDTTAVLE chalk-specific; old8 generic and3 CJK chalk peers mapped by selected clue. KLASSEPROTOKOL class/attendance versus KARAKTERPROTOKOL marks register; old3 Nordic class-record and8 marks-record peers individually scoped. GYMNASIUM Danish academic institution with11 newly authored native-scope foreign pairs; old11 country-school labels keep broad/country-qualified Danish support without arbitrary exact mapping. Norwegian old question retains whole two-word Norwegian name and vocational/academic options. Finnish LUKIO clue selects Finnish general academic school; French lycée after collège. No literal HØJSKOLE. DDO accepts GYMNASIUM/GYMNASIE; catalogued, letter-round canonical first form remains explicit open product issue.",
+    "dictionaryAndNamingSources": [
+      "https://ordnet.dk/ddo/ordbog/protokol",
+      "https://ordnet.dk/ddo/ordbog/gymnasium",
+      "https://uvm.dk/uddannelse-til-unge/gymnasiale-uddannelser/uddannelser/",
+      "https://daisy.rigsarkivet.dk/arkivskabers_arkivserier?a=&b=&c=navigation&d=1&dir=a&e=2015&ed=&epid=&es=&f=&faid=&g=&gsc=&h=&heid=&henid=&int=&m2rid=&meid=&ngid=798472&ngnid=&side=1&sort=2",
+      "https://www.aarhusarkivet.dk/collections/194"
+    ],
+    "contentBuild": "passed exit0",
+    "productionBuild": "passed exit0",
+    "typeCheck": "passed exit0",
+    "tests": "53 passed in3 files: runtime36,policy3,menu14;2workers15000ms. All29 Danish block checks pass. New school-scope and whole720-word/12-language clue checks, both29-key DOM layouts. One historical level snapshot initially counted five new rows; source exclusions fixed, previous levels unchanged.",
+    "baselineIntegrity": "Remove only block32 to reproduce published blob758d9567f553a5a4afc3e3c5a2639acd22cd5b22 exactly. All715 prior exact levels unchanged.",
+    "coverage": {
+      "en": {
+        "reference": 1083,
+        "targets": 600,
+        "clueSupport": 608,
+        "school": {
+          "label": "🏫 School",
+          "referenceEntries": 44,
+          "explicitOrEquivalentDanishTarget": 43,
+          "danishClueAvailable": 44
+        }
+      },
+      "nb": {
+        "reference": 1130,
+        "targets": 705,
+        "clueSupport": 711,
+        "school": {
+          "label": "🏫 Skole",
+          "referenceEntries": 44,
+          "explicitOrEquivalentDanishTarget": 43,
+          "danishClueAvailable": 44
+        }
+      }
+    },
+    "runSoFar": {
+      "newWords": 83,
+      "changedForeignQuestions": 79,
+      "changedOldNativeCategories": 1,
+      "distinctNewOrChanged": 163,
+      "integratedPairs": 1075,
+      "actualNewLookups": 1671,
+      "newLevels": {
+        "easy": 11,
+        "medium": 33,
+        "hard": 39
+      }
+    },
+    "limitations": [
+      "Full Danish incomplete. Country-school and broad vehicle/pen references deliberately lack false exact equivalents.",
+      "Older foreign-to-foreign school/semantic links and incoming-only CJK direction constraints stay open for full review. New3 chalk aliases plus earlier shelf/notebook aliases recorded, not silently claimed reciprocal.",
+      "Chromium, actual Norwegian category-before-both-clues/35-key and Danish voice/device checks OPEN for fullReviewAfterControls.",
+      "PWA142930.43KiB, stale browser data/router/proxy warnings, menu performance and catalogue answer variants remain open.",
+      "AI editorial review, no external native-speaker/full-suite/device/audio certification."
+    ],
+    "next": "Continue same run with holidays when reviewed scope and build reserve allow; then properties, remaining themes/images/names/geography, native Danish ordinals/grammar and locale flows. All languages→Babblarna→controls→full review/checklist order and automation continue. No ETA from raw queue."
   }
 }
