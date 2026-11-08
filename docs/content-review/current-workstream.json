@@ -5790,5 +5790,48 @@
       "AI editorial review, no external native-speaker certification. No new ETA justified from a raw reference queue."
     ],
     "next": "Continue Danish actions/verbs, emotions, sports, other vocabulary/themes, native Danish grammar and locale flows. Preserve later language order, Babblarna revised visual clues, +25% controls outside portrait mobile, fullReviewAfterControls and final device checklist. Automation remains enabled."
+  },
+  "danish21_22": {
+    "date": "2026-11-08",
+    "baseCommit": "6a6bea790c86628b134c7b8a583211b89ce4b6c4",
+    "complete": false,
+    "status": "states-and-sports-blocks-implemented-full-danish-incomplete",
+    "newPlayableEntries": 58,
+    "changedExistingEntries": 1,
+    "publishedDanishEntries": 502,
+    "newIndividualLevels": {
+      "easy": 7,
+      "medium": 18,
+      "hard": 33
+    },
+    "cumulativeDanishLevels": {
+      "easy": 178,
+      "medium": 204,
+      "hard": 120
+    },
+    "reviewedForeignPairs": 638,
+    "reviewedNativePairs": 58,
+    "actualClueLookups": {
+      "direct": 696,
+      "inverse": 631,
+      "total": 1327
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed, exit0; proxy warning only",
+    "tests": "44 passed in three files: Danish runtime27, level policy3, category menu14; 2 workers, explicit15000ms. All20 available Danish block checks passed. DOM/mock voice tests are not real device/audio acceptance.",
+    "sources": [
+      "content/source/danish-21.json",
+      "content/source/danish-22.json"
+    ],
+    "review": "All24 feeling and36 sport candidate rows and660 foreign candidate pairs individually read. 23 feeling/state words: native adjective forms, MARERIDT/KRAM neuter and SELVVÆRD mass noun. MISUNDELIG envy, not relationship jealousy; ENSOM social disconnection, not simply alone; French hungry/thirsty new clues describe states rather than French verbal grammar; Korean new nostalgic clue explicitly past time. 35 sports, FOOTBALL association-football duplicate reuses FODBOLD. RONING fixed oars versus KAJAKRONING freely held double paddle, ice/field/floor hockey distinguished. Danish TRIATLON spelling and KARATE/FLOORBALL/LACROSSE common gender verified with DDO.",
+    "pending": "HEARTBREAK group mixes romantic grief in ten peers with Spanish loss/absence of love. Resolve selected native grief and scoped links; no forced equivalent added.",
+    "baselineIntegrity": "Removing only58 entries, two Danish category labels, one added Danish clue pair and one exact link reconstructs c24f1eedb067d312d393183750b30529ba70a409 exactly. All previous block level checks pass; only58 new decisions.",
+    "limitations": [
+      "Full Danish incomplete; Icelandic not started.",
+      "Existing Chromium startup, Norwegian actual category-before-both-clues/35-key layouts and Danish real audio/29-key device checks remain open for fullReviewAfterControls. No repeated unchanged blocked probes.",
+      "PWA precache142603.07KiB, stale browser data/router/proxy warnings, slow menu remain. No full suite/native-speaker certification."
+    ],
+    "next": "Resolve grief/loss-of-love scope, then Danish actions/verbs and remaining themes/native grammar/locale flows. Preserve complete backlog/order and keep automation enabled."
   }
 }
