@@ -4835,7 +4835,12 @@
       {
         "id": "script-equivalence-direction-and-legacy-semantic-peers",
         "status": "open-code-and-cross-language-review",
-        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter. Block23 adds three incoming-only script grief links, now twelve selected-meaning links in total. Spanish loss-of-love versus grief and original foreign-to-foreign links remain scoped final-review points."
+        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter. Block23 adds three incoming-only script grief links, now twelve selected-meaning links in total. Spanish loss-of-love versus grief and original foreign-to-foreign links remain scoped final-review points. Block27 confirms that some older foreign number clues request their own scripts rather than the selected answer language. New Danish directions are explicit; older non-Danish fields remain unchanged for scope review."
+      },
+      {
+        "id": "catalogue-number-variants-canonical-letter-round",
+        "status": "open-product-behavior-review",
+        "detail": "Runtime maps acceptedAnswers[0] to the canonical letter-round word. Danish EN/ET, HUNDRED/HUNDREDE and TUSIND/TUSINDE metadata are dictionary-valid; current tests certify canonical playability only, not dynamic alternate full-word acceptance. Review alongside remaining Danish grammar/playability and full review, with no duplicate word rows."
       }
     ]
   },
@@ -6056,5 +6061,134 @@
       "Older foreign-to-foreign scope remains open; explicit Danish patches do not silently repair other language fields."
     ],
     "next": "Continue independent Danish content with numbers/cardinal/tens/large-number category review, then remaining categories/themes and native grammar/locale flows. Maintain entire language→Babblarna→controls→full-review order and enabled automation; no ETA from raw queues."
+  },
+  "danish27": {
+    "date": "2026-11-08",
+    "baseCommit": "ab7f88d1dedecbfd7598b75d1d67319278b4d126",
+    "complete": false,
+    "newPlayableEntries": 30,
+    "changedExistingEntriesAtCheckpoint": 21,
+    "changedForeignQuestions": 20,
+    "additionalNativeClassCorrection": "GØRE RENT verb→verbal-expression; this answer was already among this run’s98 new actions and is not double-counted in run totals. Eight full native multiword expressions in blocks24–25 after correction.",
+    "publishedDanishEntries": 637,
+    "reviewedQuantities": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      1000,
+      1000000
+    ],
+    "integratedForeignPairs": 330,
+    "nativePairs": 30,
+    "existingDanishPairs": 20,
+    "newLevels": {
+      "easy": 9,
+      "medium": 15,
+      "hard": 6
+    },
+    "cumulativeLevels": {
+      "easy": 211,
+      "medium": 281,
+      "hard": 145
+    },
+    "actualClueLookups": {
+      "direct": 360,
+      "incoming": 350,
+      "total": 710
+    },
+    "sources": [
+      "content/source/danish-27.json"
+    ],
+    "check": "scripts/danish-27-check.cjs",
+    "review": "Individual Danish spellings and level reasons for all30 quantities. HALVTREDS/HALVFJERDS/HALVFEMS retain native spelling; EN MILLION is two words. HUNDREDE and TUSIND each one answer reused in both quantity categories and20 old large-number questions. EN/ET, HUNDRED/HUNDREDE and TUSIND/TUSINDE variants have dictionary-backed catalogue metadata. Direct clues explicitly request Danish spelling in all11 foreign languages, including Chinese/Japanese/Korean, rather than retaining instructions for hanzi/hiragana/Sino-Korean forms. All330 foreign context/arithmetic pairs read individually and checked for intended numeric value; own native context clues individually authored. No foreign grammar converted.",
+    "dictionarySources": [
+      "https://ro.dsn.dk/?paragraf=19&stykke=3&type=rulesearch",
+      "https://ordnet.dk/ddo/ordbog/tusind",
+      "https://ordnet.dk/ddo/ordbog/hundrede",
+      "https://ordnet.dk/ddo/ordbog/en",
+      "https://sproget.dk/sprogviden/spoergsmaal-og-svar/dansk-sprognaevn/sv00000047/"
+    ],
+    "contentBuild": "passed final",
+    "productionBuild": "passed final exit0",
+    "typeCheck": "passed final exit0; npm proxy warning only",
+    "tests": "48 passed in3 files: runtime31, level policy3, category menu14, two workers and15000ms. All24 Danish block scripts pass. Both independent clues across12 languages for637 words, both29-key DOM layouts, native word classes, numbers/category reuse and canonical letter playability covered. The class correction triggered a fresh content/production/type/test/check run; final results passed. No full suite or real-device/audio certification.",
+    "baselineIntegrity": "Remove only block27 additions,20 new Danish foreign-question fields,three math category labels and explicitly restore prior GØRE RENT class to reproduce d9b7f9673200359351ff705157b986b5aa675822 exactly. All607 prior exact level rows preserved by stable hash. Historical block checks remain reproducible without scratch fixtures.",
+    "coverage": {
+      "englishQuantities": "22/22 cardinal,7/7 tens,3/3 large references have Danish clues and targets",
+      "bokmalQuantities": "22/22 cardinal,7/7 tens,1/1 primary large references; hundred/thousand retain both category memberships",
+      "ordinals": "15 reference entries per English/Bokmål still pending native Danish review",
+      "englishLexical": {
+        "reference": 1083,
+        "targets": 546,
+        "clueSupports": 552
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "targets": 626,
+        "clueSupports": 630
+      },
+      "interpretation": "Reference queues only, not whole-language certification."
+    },
+    "runCumulative": {
+      "subblocks": [
+        24,
+        25,
+        26,
+        27
+      ],
+      "priorCheckpoints": [
+        "b9de2c6154eb6830c0ff797255feaef420bedbce",
+        "ab7f88d1dedecbfd7598b75d1d67319278b4d126"
+      ],
+      "newWords": 134,
+      "changedForeignQuestions": 61,
+      "distinctNewOrChangedEntries": 195,
+      "foreignPairs": 1474,
+      "nativePairs": 134,
+      "existingDanishPairs": 61,
+      "integratedPairs": 1669,
+      "actualNewLookups": 2445,
+      "newLevels": {
+        "easy": 33,
+        "medium": 77,
+        "hard": 24
+      },
+      "comparison": "Prior run59 new words/720 integrated pairs; current134/1669 with individual native levels and meaning review, four coherent subblocks and successive verified checkpoints."
+    },
+    "runtimeVariantLimitation": "Runtime currently uses acceptedAnswers[0] for canonical letter rounds. Other dictionary-valid catalogue variants are metadata, not verified dynamic whole-word alternatives. Canonical EN/HUNDREDE/TUSIND playability verified; review variant behavior during remaining Danish grammar/playability and fullReviewAfterControls. Do not report alternate full-word acceptance passed.",
+    "limitations": [
+      "Danish still lacks remaining categories/themes, native ordinals and grammar/locale flow completion; Icelandic not started.",
+      "Ordinal HUNDREDE and TUSINDE overlap cardinal/variant spellings; review qualified contexts before adding rows and avoid duplicates.",
+      "Chromium-start, real Norwegian category-before-both-clues/35-key and Danish actual voice/29-key device checks remain OPEN for fullReviewAfterControls; identical blocked probes not repeated.",
+      "PWA precache142802.05KiB, stale browser data/router/proxy warnings and menu performance remain open. Final category menu fr6251/de5798ms passed with explicit15s; not a default-timeout/performance pass.",
+      "AI editorial review, no external native-speaker/real-device/audio certification or full reposuite pass.",
+      "Older foreign-to-foreign number clues with script-specific instructions remain unchanged; new Danish-specific directions do not certify older rounds."
+    ],
+    "next": "Continue Danish nature queue (22 unresolved concept candidates across English/Bokmål reference; includes overlapping stream/large-river/waterfall groups needing explicit reuse/scope), then things/school/holidays/properties, remaining themes, native ordinals/grammar and locale flows. Keep all later languages/Babblarna/controls/full-review work and automation active. No new ETA without verified remaining scope/throughput."
   }
 }
