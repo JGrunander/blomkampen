@@ -6,7 +6,7 @@ import HangmanGame from '@/components/HangmanGame';
 import Keyboard from '@/components/Keyboard';
 import LanguageFlagSelector from '@/components/LanguageFlagSelector';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
-import {exerciseHint} from '@/content/exercises';
+import {exerciseHint,equivalentEntry} from '@/content/exercises';
 import {languageOption} from '@/content/languages';
 import {alphabetFor,guessLetters} from '@/utils/gameLanguageRules';
 import {wordLevelLabels,gameplayWordLevel} from '@/utils/wordLevels';
@@ -23,7 +23,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(114);const words=allWords.filter(w=>w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(words.map(w=>w.word)).not.toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(156);const words=allWords.filter(w=>w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -32,7 +32,7 @@ it('resolves both Danish clue choices independently in every word language for t
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
 it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0202')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0004')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
 });
 it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
@@ -81,5 +81,13 @@ it('keeps Danish nature meanings separate in both clue directions',()=>{
 it('uses the existing school category with explicit levels, native gender and plural',()=>{
  const words=publishedWords('da').filter(w=>w.categoryIds?.includes('legacy-536b6f6c61'));expect(words).toHaveLength(20);expect(words.every(w=>w.category==='Skole')).toBe(true);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(5);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(2);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;expect(entry('NOTESBOG').grammaticalGender).toBe('common');expect(entry('LEKTIER').grammaticalNumber).toBe('plural');expect(entry('PRØVE').categoryIds).toEqual(['legacy-536b6f6c61']);expect(entry('FRIKVARTER').exerciseType).toBe('vocabulary');
- expect(exerciseHint(publishedCatalog,entry('VEN'),'nb').hint).not.toMatch(/venn/i);expect(exerciseHint(publishedCatalog,entry('TEGNING'),'fr').vagueHint).toContain('cette image');expect(publishedWords('da').map(w=>w.word)).not.toContain('KUGLEPEN');
+ expect(exerciseHint(publishedCatalog,entry('VEN'),'nb').hint).not.toMatch(/venn/i);expect(exerciseHint(publishedCatalog,entry('TEGNING'),'fr').vagueHint).toContain('cette image');expect(publishedWords('da').map(w=>w.word)).toContain('KUGLEPEN');
+});
+
+it('separates ballpoint from broad pen meanings and keeps objects playable',()=>{
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('legacy-53616b6572'));expect(words).toHaveLength(42);expect(words.every(w=>w.category==='Ting')).toBe(true);for(const[level,count]of [['easy',19],['medium',19],['hard',4]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ const pen=publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord==='KUGLEPEN')!,english=publishedCatalog.entries.find(e=>e.entryId==='legacy.en.0202')!,spanish=publishedCatalog.entries.find(e=>e.entryId==='shared.next.0202.es')!;
+ expect(pen.conceptId).not.toBe(english.conceptId);expect(pen.translationEntryIds?.en).toBeUndefined();expect(equivalentEntry(publishedCatalog,english,'da')).toBeNull();expect(equivalentEntry(publishedCatalog,pen,'en')).toBeNull();expect(equivalentEntry(publishedCatalog,spanish,'da')?.entryId).toBe(pen.entryId);expect(equivalentEntry(publishedCatalog,pen,'es')?.entryId).toBe(spanish.entryId);
+ expect(exerciseHint(publishedCatalog,pen,'en').hint).toContain('tiny ball');expect(exerciseHint(publishedCatalog,english,'da').hint).toBe('Et skriveredskab, som bruger blæk.');expect(exerciseHint(publishedCatalog,spanish,'da').hint).toContain('lille kugle');
+ expect(english.acceptedAnswers).toEqual(['PEN']);expect(spanish.acceptedAnswers).toEqual(['BOLÍGRAFO']);expect(words.find(w=>w.word==='SPEJL')?.hint).not.toContain('spejlbillede');expect(words.find(w=>w.word==='BAMSE')?.hint).toContain('bjørn');expect(words.find(w=>w.word==='KIKKERT')?.hint).toContain('to rør');
 });

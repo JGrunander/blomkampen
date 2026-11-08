@@ -5068,5 +5068,54 @@
       "No full repository test suite pass claimed. Known large bundle/PWA precache (~142 MB), old browser-data and router warnings remain.",
       "AI editorial review, not external native-speaker certification. No new timeline justified by unmeasured remaining full coverage."
     ]
+  },
+  "danish07": {
+    "date": "2026-11-08",
+    "baseCommit": "28096d10eb6d546ebfb2581d898b6687bb1769f2",
+    "status": "initial-156-source-integrated-full-danish-not-complete",
+    "complete": false,
+    "newPlayableEntries": 42,
+    "publishedDanishEntries": 156,
+    "reviewedForeignCluePairs": 462,
+    "reviewedNativeCluePairs": 42,
+    "additionalExplicitDanishPeerPairs": 11,
+    "exactLevelDecisions": {
+      "easy": 19,
+      "medium": 19,
+      "hard": 4
+    },
+    "cumulativeDanishLevels": {
+      "easy": 80,
+      "medium": 69,
+      "hard": 7
+    },
+    "firstNativeSourceRemaining": 0,
+    "sources": [
+      "content/source/danish-07.json"
+    ],
+    "checks": [
+      "scripts/danish-07-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "reviewScope": "Read all 42 objects, native spelling/pairs/levels and 462 foreign pairs. Tighten mirror without answer-derived spejlbillede, toy bear, two-eye binoculars and flute descriptions; correct Danish pronouns. KUGLEPEN is independently concepted as vocabulary.ballpoint-pen; only Spanish BOLÍGRAFO is an exact bidirectional link among the broad source peers. English PEN, Swedish PENNA, German STIFT etc retain their own broad meanings and get explicit Danish clues instead of false exact equivalents. All original accepted answers are preserved.",
+    "actualClueLookups": {
+      "danishRounds": 504,
+      "inverseAcrossAllElevenExistingLanguages": 462,
+      "total": 966
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed with NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json, exit 0 and empty error log",
+    "tests": "30 passed in 3 files: Danish runtime 13, newWordLevelPolicy 3, categoryMenu 14. Includes no false broad PEN equivalent, correct Spanish exact link, all twelve clue languages, unavailable DUCK honesty, native keyboards and game guessing. Mocked voice tests are not actual audio verification.",
+    "exactBaseComparison": "Removing only 42 added entries, Ting label, 11 new Danish clue pairs and one new Spanish-to-Danish exact link reconstructs previous published blob bef1c124da25dba525a0efcccdb638d5f4e83516. Existing answers, all other clue fields, IDs, media/maps and exact levels are preserved. New level mappings are additive only.",
+    "coverageInventory": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+    "coverageInterpretation": "Counts are candidate review queues, not validated missing translations. Registered local exams excluded. English reference has 1083 lexical/image entries and 155 exact/equivalent Danish targets, 156 Danish clue supports; Bokmål has 1130 lexical/image entries with the same target/support counts. Broad PEN intentionally has Danish clue support without false exact KUGLEPEN equivalence. Language-specific grammar, signs and nursery lyrics require separate native/scope review; never fill raw counts mechanically.",
+    "next": "Continue Danish animal meanings across English/Bokmål references (English 65 entries/10 linked; Bokmål 80/10 linked), deduplicating by reviewed meaning; then remaining colors, body, food/nature/objects/school, family/home/actions/properties, all agreed themes, native grammar and locale flows. First 156 is not full coverage. Do not start Icelandic yet. Keep Norwegian/Danish environment/audio/device checks open for fullReviewAfterControls; preserve subsequent languages, Babblarna visuals, controls and full review order.",
+    "limitations": [
+      "Full Danish vocabulary/theme/native-grammar coverage is incomplete.",
+      "No real Danish/Norwegian voice/device acceptance or current-build browser visual pass claimed; unchanged blocked probes not repeated.",
+      "No full repository test suite pass claimed. Large bundle/PWA cache (~142 MB), old browser-data/router warnings remain.",
+      "AI editorial review, not external native-speaker certification. No timeline supported until remaining semantic scope is reviewed."
+    ]
   }
 }
