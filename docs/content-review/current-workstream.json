@@ -1941,7 +1941,24 @@
     "stopAfter": "fullReviewAfterControls-and-delivered-user-device-checklist",
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
-    "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work."
+    "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
+    "latestCheckpoint": "danish40",
+    "latestVerifiedRun": {
+      "date": "2026-11-09",
+      "blocks": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "newDanishEntries": 91,
+      "changedExistingQuestions": 55,
+      "publishedDanishEntries": 861,
+      "complete": false,
+      "verification": "content/production/TypeScript passed;61 selected tests;37 Danish block checks;1926 new actual clue lookups",
+      "next": "TV-programmes/TV-series and remaining Danish content; deferred browser/audio/device checks stay open for fullReviewAfterControls"
+    }
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -7082,5 +7099,109 @@
     },
     "next": "Continue all ten film-title reference meanings with Danish regional titles, then further themes/geography/images and native Danish ordinals/grammar/locale flows. Full Danish incomplete.",
     "openFinalReview": "Chromium/actual Norwegian category-before-both-clues/35-key and Danish voice/device checks OPEN without unchanged retries. PWA143247.64KiB, menu performance, neuter field, catalogue variants and older foreign semantics/CJK directions remain open. No full-suite/device/audio or external native-speaker certification; full language→Babblarna→controls→review/checklist order and automation active."
+  },
+  "danish40": {
+    "date": "2026-11-09",
+    "baseCommit": "02725c21b78435d505b802b6577535ef9a00559e",
+    "complete": false,
+    "newPlayableEntries": 10,
+    "publishedDanishEntries": 861,
+    "foreignPairs": 110,
+    "nativePairs": 10,
+    "newLevels": {
+      "easy": 0,
+      "medium": 3,
+      "hard": 7
+    },
+    "cumulativeLevels": {
+      "easy": 243,
+      "medium": 375,
+      "hard": 243
+    },
+    "actualClueLookups": {
+      "direct": 120,
+      "incoming": 110,
+      "total": 230
+    },
+    "sources": [
+      "content/source/danish-40.json"
+    ],
+    "referenceSources": [
+      "https://www.disney.dk/film/encanto",
+      "https://www.disney.dk/film/coco",
+      "https://www.disney.dk/film/vaiana-2",
+      "https://viaplay.dk/store/find-nemo-2003",
+      "https://viaplay.dk/store/inderst-inde-2015",
+      "https://www.nfbio.dk/film/shrek?city=odense",
+      "https://www.nfbio.dk/film/paddington",
+      "https://www.nfbio.dk/film/super-mario-bros",
+      "https://gloria.dk/film/min-nabo-totoro/",
+      "https://video.dfi.dk/Kosmorama/magasiner/236/kosmorama236_135_artikel14.pdf"
+    ],
+    "review": "All ten film reference meanings and110 foreign pairs individually read. Native Danish FIND NEMO and INDERST INDE instead of Norwegian OPPDRAG NEMO/INNSIDEN UT. All eleven foreign clue languages request Danish title. Danish film title spelling corroborated Disney Denmark, Viaplay Denmark, Nordisk Film, Gloria and DFI catalogue search/PDF title references. DFI guessed film-database URL returned403, not treated as successful page inspection. No release dates, streaming claims or secondary-source marketing text imported. Mario title punctuation excluded from letter-game answer only; old Norwegian preserved. Own direct/vague Danish scenarios, independent levels, existing media IDs/types preserved; no new images.",
+    "verification": "Final content/production/TypeScript pass;61 tests in3 files (runtime44,policy3,menu14,2workers15000ms),all37 Danish block checks pass. Both clue choices for861 words/12 languages,29-key DOM layouts, canonical spelling, theme exclusions and selected Danish titles verified.230 actual new helper lookups. Remove40 to restore all851 prior levels/content/category labels exactly.",
+    "coverage": {
+      "en": {
+        "reference": 1083,
+        "targets": 735,
+        "clueSupport": 743,
+        "film": {
+          "label": "Film",
+          "referenceEntries": 10,
+          "explicitOrEquivalentDanishTarget": 10,
+          "danishClueAvailable": 10
+        },
+        "unlinkedReferenceRows": 348
+      },
+      "nb": {
+        "reference": 1130,
+        "targets": 845,
+        "clueSupport": 852,
+        "film": {
+          "label": "Film",
+          "referenceEntries": 10,
+          "explicitOrEquivalentDanishTarget": 10,
+          "danishClueAvailable": 10
+        },
+        "unlinkedReferenceRows": 285
+      }
+    },
+    "runFinal": {
+      "baseCommit": "efd32001dc961490703e286180507b6453414092",
+      "verifiedCheckpointCommits": [
+        "075e370258a2b2712443454cfc066de6976585be",
+        "80a8ef34ba7d83ca22c3d7e3ea7c6bc3dc975456",
+        "384a300863c6e7d148f761d4f0108dd61b062345",
+        "02725c21b78435d505b802b6577535ef9a00559e"
+      ],
+      "blocks": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ],
+      "newWords": 91,
+      "changedForeignQuestions": 55,
+      "distinctNewOrChanged": 146,
+      "additionalReviewedReusedMediaQuestions": 90,
+      "foreignPairs": 1001,
+      "nativePairs": 91,
+      "existingDanishPairs": 55,
+      "integratedPairs": 1147,
+      "actualNewLookups": 1926,
+      "newLevels": {
+        "easy": 10,
+        "medium": 43,
+        "hard": 38
+      },
+      "sizeReason": "Five consecutive individually reviewed and verified blocks, across property words, expressions/people and four themes plus film titles; no fixed small word cap. Includes1147 integrated clue pairs and90 independently read picture-question mappings. Regional names/titles and native grammar scopes required separate review; time/capacity reserved for final build,37 block checks,GitHub upload/hash verification and handoff.",
+      "status": "verified-checkpoints-ready-for-next-scheduled-continuation"
+    },
+    "openFinalReview": [
+      "Chromium startup/socket constraint unchanged; actual Norwegian category-before-both-clue choices/35-key layouts and Danish voice/device29-key acceptance OPEN. No repeated unchanged blocked tests. At final device review, functioning browser and real speech-capable Norwegian/Danish device required.",
+      "PWA143279.94KiB, menu performance, neuter gender schema, catalogue secondary accepted answers, old foreign semantic links and CJK link directions remain OPEN. No full repository suite, real audio/device or external native-speaker certification."
+    ],
+    "next": "TV-programmes12 and TV-series10 reference queues, Harry Potter/Frozen, remaining names/geography/buildings, nursery songs and independently authored Danish ordinals/grammar/locale flows. The Norwegian-specific duration prompt from37 remains pending. English348 and Bokmal285 unlinked lexical/image reference rows are review queues, not deduplicated missing-word counts. Full Danish incomplete, later languages not started. Keep full language→Babblarna revised visuals→controls→full review/checklist order and automation active. No raw-queue ETA."
   }
 }
