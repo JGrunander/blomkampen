@@ -4835,7 +4835,7 @@
       {
         "id": "script-equivalence-direction-and-legacy-semantic-peers",
         "status": "open-code-and-cross-language-review",
-        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified."
+        "detail": "Blocks14/16/18 verify nine incoming-only CJK selected-meaning peers in total, with explicit clues; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Review schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich semantics. Do not claim unsupported direction or broader legacy equivalences verified. Blocks19/20 add four reciprocal joinery links and broad woodworking support; preserve original foreign-to-foreign scope as open review, with no exact link inferred for Japanese broad carpenter."
       }
     ]
   },
@@ -5664,6 +5664,131 @@
       "AI editorial review, no external native-speaker certification."
     ],
     "blockSizing": "Three consecutive reviewed subblocks in the same run, including two scoped family meanings and all 28 candidate food reference meanings. 68 distinct new/changed entries, versus 64 in preceding run. Continue independent next category after saving this verified checkpoint; no fixed word cap.",
-    "next": "Continue Danish professions, then remaining verbs/emotions/sports/themes/native grammar and locale flows. Preserve later language order, Babblarna revised visual clues, +25% controls outside portrait mobile and full review/device checklist. Automation remains enabled; no new forecast."
+    "next": "Saved checkpoint 55aa0ffb93cd721dc0b17097fd0bbecc17ed233c; same run continued with occupation/woodwork blocks19–20. See danish19_20 for latest status."
+  },
+  "danish19_20": {
+    "date": "2026-11-08",
+    "baseCommit": "55aa0ffb93cd721dc0b17097fd0bbecc17ed233c",
+    "status": "occupations-and-woodwork-scopes-implemented-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 27,
+    "changedExistingEntries": 11,
+    "distinctNewOrChangedEntries": 38,
+    "publishedDanishEntries": 444,
+    "reviewedForeignPairs": 297,
+    "reviewedNativePairs": 27,
+    "addedExistingDanishPairs": 11,
+    "newIndividualLevels": {
+      "easy": 4,
+      "medium": 11,
+      "hard": 12
+    },
+    "cumulativeDanishLevels": {
+      "easy": 171,
+      "medium": 186,
+      "hard": 87
+    },
+    "sources": [
+      "content/source/danish-19.json",
+      "content/source/danish-20.json"
+    ],
+    "checks": [
+      "scripts/danish-19-check.cjs",
+      "scripts/danish-20-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "occupations": {
+      "newEntries": 25,
+      "foreignPairs": 275,
+      "nativePairs": 25,
+      "levels": {
+        "easy": 4,
+        "medium": 9,
+        "hard": 12
+      },
+      "actualClueLookups": 575,
+      "review": "Read all 26 candidate occupations and 286 foreign candidate pairs; integrate 25 ordinary meanings, then resolve woodwork separately in block20. Native POSTBUD neuter; occupation common/neuter gender does not impose worker sex. FARMACEUT is medicinal-science profession, not APOTEKER pharmacy proprietor; MALER selected building surface trade, LÆGE human versus DYRLÆGE animal care. General LANDMAND includes crop growing or livestock; ten new foreign pairs reflect this scope, original source questions unchanged."
+    },
+    "woodwork": {
+      "newEntries": 2,
+      "foreignPairs": 22,
+      "nativePairs": 2,
+      "changedExisting": 11,
+      "levels": {
+        "easy": 0,
+        "medium": 2,
+        "hard": 0
+      },
+      "actualClueLookups": 35,
+      "exactIncomingPeers": 4,
+      "reciprocalVocabularyPeers": 4,
+      "broadSupportWithoutFalseExact": 7,
+      "review": "Selected SNEDKER furniture/doors/fittings versus TØMRER larger structural building woodwork. Explicit joinery links for German/French/Finnish/Serbian. Seven broader source prompts preserve broad Danish woodworking clues and original answers. Do not infer exact Japanese だいく to TØMRER merely from common modern building use when its original question also includes furniture. Both native entries have own eleven-language clues; no reverse unsupported script links introduced."
+    },
+    "actualNewClueLookups": 610,
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; 6144 MB heap tsc --noEmit -p tsconfig.app.json, exit 0, no TypeScript errors (npm proxy warning only)",
+    "tests": "43 passed in 3 files: Danish runtime 26, newWordLevelPolicy 3, categoryMenu 14; two workers and 15000 ms timeout. Includes independent clue choices for all 444 Danish words across twelve languages, both DOM keyboard layouts, physical/on-screen guesses, job levels/gender/filter preservation and scoped woodwork links. All nineteen available Danish block check scripts pass. No full repository suite/actual audio/device pass claimed.",
+    "checkDevelopment": "Intermediate occupation test expected an unadorned category, but the authored category intentionally retains the existing briefcase emoji. Corrected expectation to 💼 Erhverv; production content unchanged by this test fix. Woodwork test uses actual Serbian legacy peer ID, not a fabricated uniform ID. Final run all 43 pass.",
+    "exactBaseComparison": "Remove block20 to reconstruct intermediate published blob bb9c6e3a61e97f4e2c6d59ea10d0eff0649ab78b; then block19 plus only its Erhverv label to reconstruct checkpoint published blob 573ffb03d09119262f7eb1406c3b0bed74c363f6. All old answers/non-Danish fields preserved. All 417 prior exact level mappings preserved byte for byte; only 27 additions.",
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "occupations": "26/26 clues in English and Bokmål, 25 exact targets each; generic woodwork intentionally not mapped to either narrower selected profession",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 400,
+        "danishClueSupports": 405
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 436,
+        "danishClueSupports": 439
+      },
+      "interpretation": "Reference queues, not full Danish completion or native-speaker certification."
+    },
+    "cumulativeThisRun": {
+      "blocks": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "newPlayableEntries": 55,
+      "changedExistingEntries": 51,
+      "distinctNewOrChangedEntries": 106,
+      "reviewedIntegratedForeignPairs": 605,
+      "reviewedNativePairs": 55,
+      "addedExistingDanishPairs": 51,
+      "actualNewClueLookups": 1172,
+      "newIndividualLevels": {
+        "easy": 10,
+        "medium": 20,
+        "hard": 25
+      },
+      "previousSavedCheckpoint": "55aa0ffb93cd721dc0b17097fd0bbecc17ed233c",
+      "priorRunDistinctNewOrChanged": 64,
+      "priorRunNewPlayableEntries": 34,
+      "note": "Continued from verified/saved block16–18 checkpoint into two further reviewed occupation blocks. Larger actual volume than preceding run, no fixed cap or unreviewed batch."
+    },
+    "references": [
+      "https://www.ordnet.dk/ddo/ordbog/postbud",
+      "https://ordnet.dk/ddo/ordbog/farmaceuterne",
+      "https://ordnet.dk/ddo/ordbog/apoteker",
+      "https://ordnet.dk/ddo/ordbog/11048247",
+      "https://www.ordnet.dk/ddo/ordbog/t%C3%B8mrer",
+      "https://www.duden.de/rechtschreibung/Tischler",
+      "https://www.larousse.fr/dictionnaires/college/menuisier/25794",
+      "https://kotobank.jp/word/%E5%A4%A7%E5%B7%A5-91016"
+    ],
+    "limitations": [
+      "Full Danish vocabulary/themes/native grammar still incomplete; Icelandic and later languages not started.",
+      "Chromium startup, real Norwegian category-before-both-clue audio/35-key device layouts and Danish real voices/29-key device acceptance remain open for fullReviewAfterControls; no unchanged blocked probes repeated.",
+      "Nine incoming-only CJK selected-meaning links from earlier blocks, reverse schema direction and legacy foreign-to-foreign glove/tie/dish/family/sandwich/woodwork scope still require final review; broader support is intentionally not exact equivalence.",
+      "PWA precache 142560.07 KiB, stale browser-data/router/proxy warnings and slow category-menu tests remain; es/fr/de/zh-Hans 5990/5946/5768/5305 ms under explicit 15000 ms timeout.",
+      "AI editorial review, no external native-speaker certification. No new ETA justified from a raw reference queue."
+    ],
+    "next": "Continue Danish actions/verbs, emotions, sports, other vocabulary/themes, native Danish grammar and locale flows. Preserve later language order, Babblarna revised visual clues, +25% controls outside portrait mobile, fullReviewAfterControls and final device checklist. Automation remains enabled."
   }
 }
