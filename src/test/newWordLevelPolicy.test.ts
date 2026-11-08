@@ -34,7 +34,7 @@ describe('new words keep word level independent from two clue forms',()=>{
     const pair=exerciseHint(bank as any,entry as any,language as any);
     // A language being built in reviewed blocks is offered only for entries
     // whose clue/equivalent has reached that language's published catalog.
-    if(!pair){expect(language).toBe('nb');continue;}
+    if(!pair){expect(['nb','da']).toContain(language);if(language==='da')expect(bank.entries.some(candidate=>candidate.language==='da'&&candidate.conceptId===entry.conceptId)).toBe(false);continue;}
     expect(pair.hint).not.toBe(pair.vagueHint);
     for(const hint of [pair.hint,pair.vagueHint])expect(gameplayWordLevel({...entry,word:entry.acceptedAnswers[0],hint} as any,entry.language as any)).toBe(expected);
    }

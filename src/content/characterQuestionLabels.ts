@@ -7,6 +7,7 @@ export const characterQuestionLabels:Record<ContentLanguage,string>={
   de:'Welche Figur passt zu den Hinweisen?',
   es:'¿A qué personaje corresponden las pistas?',
   fi:'Mikä hahmo sopii vihjeisiin?',
+  da:'Hvilken figur passer til ledetrådene?',
   nb:'Hvilken figur passer til hintene?',
   fr:'À quel personnage correspondent les indices ?',
   'zh-Hans':'这些线索指的是哪个角色？',

@@ -5,7 +5,7 @@ import type {ContentLanguage} from '../validation';
 export type SongToken = {text:string;concept?:string;name?:boolean};
 export type BirthdaySong = {id:string;language:ContentLanguage;title:string;variant:string;lines:SongToken[][];source:string;rights:string;audio:null|{url:string;license:string;credit:string}};
 export const birthdaySongs = rawSongs as BirthdaySong[];
-export const birthdayClues = rawClues as Record<string,{direct:Record<ContentLanguage,string>;picture:string}>;
+export const birthdayClues = rawClues as Record<string,{direct:Partial<Record<ContentLanguage,string>>;picture:string}>;
 export const normalise = (s:string) => s.normalize('NFC').toUpperCase();
 export const lettersOf = (s:string) => Array.from(normalise(s)).filter(c=>/\p{L}/u.test(c));
 export const puzzleTokens = (song:BirthdaySong) => song.lines.flat().filter(t=>!t.name);

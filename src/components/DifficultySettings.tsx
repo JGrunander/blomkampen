@@ -12,7 +12,7 @@ import { HintDifficulty } from "@/utils/hintTransformer";
 export type ToddlerInputMode = "drag" | "keyboard" | null;
 
 const gameTextForHints: Record<import('@/content/validation').ContentLanguage, string> = {
- fi: "Vihje", nb: "Hint", sv: "Ledtråd", en: "Hint", sr: "Наговештај", de: "Hinweis", es: "Pista",
+ da: "Ledetråd", fi: "Vihje", nb: "Hint", sv: "Ledtråd", en: "Hint", sr: "Наговештај", de: "Hinweis", es: "Pista",
  "zh-Hans": "提示", ja: "ヒント", ko: "힌트", fr: "Indice",
 };
 
@@ -174,7 +174,7 @@ const DifficultySettings = ({
   };
 
   const teacherLockedText:Record<import('@/content/validation').ContentLanguage,string>={
-    sv:"Låst av läraren",en:"Locked by teacher",sr:"Закључано од наставника",
+    da:"Låst af læreren",fi:"Opettajan lukitsema",nb:"Låst av læreren",sv:"Låst av läraren",en:"Locked by teacher",sr:"Закључано од наставника",
     de:"Von der Lehrkraft gesperrt",es:"Bloqueado por el docente",
     "zh-Hans":"由教师锁定",ja:"先生が設定を固定",ko:"선생님이 설정을 잠갔어요",fr:"Verrouillé par l'enseignant",
   };

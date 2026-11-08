@@ -19,16 +19,18 @@ describe('shared category menu',()=>{
   const categoryIds=publishedCatalog.categories.filter(c=>words.some(w=>w.categoryIds?.includes(c.id))).map(c=>c.id);
   // The Swedish sj-sound exercise is a curated filter, not a catalog category.
   if(code==='sv')categoryIds.push('swedish-sj-sound');
+  if(words.some(w=>wordMatchesFilter(w,{type:'category',categoryKey:'person-names'})))categoryIds.push('person-names');
   expect(options.filter(o=>o.filter.type==='category').map(o=>o.id).sort()).toEqual(categoryIds.sort());
   expect(groups.classes.every(o=>o.filter.type==='wordclass'&&!['tempus','särskrivning'].includes(o.filter.wordClass))).toBe(true);
   expect(Object.values(categoryMenuText(code)).every(Boolean)).toBe(true);
  });
  it('selects exactly the 22 cardinal words in every language',()=>{
   for(const {code} of languageOptions){
-   const option=menuFor(code).themes.find(o=>o.id==='math-cardinals')!;
+   const option=menuFor(code).themes.find(o=>o.id==='math-cardinals');
+   if(!option){expect(code).toBe('da');expect(publishedWords(code).some(w=>w.categoryIds?.includes('math-cardinals'))).toBe(false);continue;}
    const selected=publishedWords(code).filter(w=>wordMatchesFilter(w,option.filter));
    expect(selected).toHaveLength(22);
-   expect(selected.every(w=>w.entryId?.startsWith('math.cardinal.'))).toBe(true);
+   expect(selected.every(w=>publishedCatalog.entries.find(e=>e.entryId===w.entryId)?.conceptId.startsWith('math.cardinal.'))).toBe(true);
   }
  });
  it('keeps language-specific grammar and special game mode keys',()=>{

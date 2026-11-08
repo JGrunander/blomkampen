@@ -9,6 +9,7 @@ export const silhouetteLabels: Record<ContentLanguage, { offer: string; image: s
   de: { offer: 'Silhouette zeigen?', image: 'Silhouette als Hinweis auf das Wort' },
   es: { offer: '¿Ver una silueta?', image: 'Silueta como pista de la palabra' },
   fi: { offer: 'Näytä siluetti?', image: 'Siluetti sanan vihjeenä' },
+  da: { offer: 'Vis en silhuet?', image: 'Silhuet som ledetråd til ordet' },
   nb: { offer: 'Vis en silhuett?', image: 'Silhuett som hint til ordet' },
   fr: { offer: 'Voir une silhouette ?', image: 'Silhouette pour deviner le mot' },
   'zh-Hans': { offer: '显示剪影？', image: '帮助猜词的剪影' },

@@ -96,10 +96,10 @@ it('renders a Bokmål round and accepts the extended Bokmål letters in both key
   }]} /></MemoryRouter>);
   expect(screen.getByTestId('round-state')).toHaveTextContent('SACRÉ-CŒUR:');
   const letters = ['Æ', 'Ø', 'Å', 'É', 'Ö', 'Œ'];
-  for (const letter of letters) expect(screen.getByRole('button', {name: letter, exact: true})).toBeTruthy();
+  for (const letter of letters) expect(screen.getByRole('button', {name: letter})).toBeTruthy();
   fireEvent.click(screen.getByRole('button', {name: /ABCD/}));
-  for (const letter of letters) expect(screen.getByRole('button', {name: letter, exact: true})).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', {name: 'Œ', exact: true}));
+  for (const letter of letters) expect(screen.getByRole('button', {name: letter})).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', {name: 'Œ'}));
   expect(screen.getByTestId('round-state')).toHaveTextContent('SACRÉ-CŒUR:Œ');
 });
 

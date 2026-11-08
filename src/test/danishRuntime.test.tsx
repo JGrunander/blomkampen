@@ -1,0 +1,54 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import HangmanGame from '@/components/HangmanGame';
+import Keyboard from '@/components/Keyboard';
+import LanguageFlagSelector from '@/components/LanguageFlagSelector';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {languageOption} from '@/content/languages';
+import {alphabetFor,guessLetters} from '@/utils/gameLanguageRules';
+import {wordLevelLabels,gameplayWordLevel} from '@/utils/wordLevels';
+import {getHintInLanguage} from '@/utils/hintLanguageHelper';
+import {getLangTag,getBestVoice} from '@/utils/speechHelper';
+import {categoryMenuText} from '@/content/categoryMenu';
+import {partOfSpeechLabel} from '@/content/grammar';
+vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
+vi.mock('@/hooks/useLetterSounds',()=>({useLetterSounds:()=>({playCorrectSound:vi.fn(),playWrongSound:vi.fn()})}));
+vi.mock('@/components/WordDisplay',()=>({default:(p:{word:string;guessedLetters:Set<string>})=><output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
+afterEach(()=>{cleanup();localStorage.clear();});
+it('registers the Danish locale and local Denmark flag without changing Bokmål',()=>{
+ expect(languageOption('da')).toMatchObject({countryCode:'DK',name:'Dansk'});expect(languageOption('nb').countryCode).toBe('NO');expect(getLangTag('da')).toBe('da-DK');expect(getLangTag('nb')).toBe('nb-NO');
+ render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
+});
+it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
+ const words=publishedWords('da');expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(words.map(w=>w.word)).not.toContain('KUGLEPEN');
+ expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
+});
+it('resolves both Danish clue choices independently in every word language for this subset',()=>{
+ for(const w of publishedWords('da'))for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=getHintInLanguage(w,'da',l);expect(p.translationAvailable).toBe(true);expect(p.hint).toBeTruthy();expect(p.vagueHint).toBeTruthy();expect(p.hint).not.toBe(p.vagueHint);}
+ const cat=publishedWords('da').find(w=>w.word==='KAT')!;expect(getHintInLanguage(cat,'da','en').hint).toContain('meows');expect(getHintInLanguage(cat,'da','nb').hint).toContain('mjauer');expect(cat.word).toBe('KAT');
+ const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
+});
+it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0087')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+});
+it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
+ render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
+ for(let i=0;i<2;i++){expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(29);for(const c of alphabetFor('da'))expect(screen.getByRole('button',{name:c})).toBeTruthy();if(i===0)fireEvent.click(screen.getByRole('button',{name:/ABCD/}));}expect(guessLetters('Æ','da')).toEqual(['Æ']);expect(guessLetters('E','sv')).toEqual(['E','É']);
+});
+it('starts a real built-in Danish round and accepts physical and on-screen guesses',()=>{
+ localStorage.setItem('blomkampen.audioIntroSeen','1');render(<MemoryRouter><HangmanGame forcedLanguage="da"/></MemoryRouter>);const before=screen.getByTestId('round-state').textContent!.split(':')[0];expect(publishedWords('da').map(w=>w.word)).toContain(before);fireEvent.keyDown(window,{key:'k'});fireEvent.click(screen.getByRole('button',{name:'Æ'}));expect(screen.getByTestId('round-state').textContent!.split(':')[1]).toBe('KÆ');
+});
+
+it('selects an actual available Danish voice instead of a higher-quality foreign voice',()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(window,'speechSynthesis');
+ const danish={lang:'da-DK',name:'Danish local',localService:true},norwegian={lang:'nb-NO',name:'Norwegian premium natural',localService:true};
+ try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[norwegian,danish]}});expect(getBestVoice('da')).toBe(danish);expect(getBestVoice('nb')).toBe(norwegian);}
+ finally{if(descriptor)Object.defineProperty(window,'speechSynthesis',descriptor);else delete (window as any).speechSynthesis;}
+});
+it('does not promise Danish pronunciation when only a Norwegian voice is available',()=>{
+ const descriptor=Object.getOwnPropertyDescriptor(window,'speechSynthesis');
+ try{Object.defineProperty(window,'speechSynthesis',{configurable:true,value:{getVoices:()=>[{lang:'nb-NO',name:'Norwegian',localService:true}]}});expect(getBestVoice('da')).toBeNull();}
+ finally{if(descriptor)Object.defineProperty(window,'speechSynthesis',descriptor);else delete (window as any).speechSynthesis;}
+});

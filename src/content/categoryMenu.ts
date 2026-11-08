@@ -53,7 +53,7 @@ const norwegianRows: Record<keyof typeof rows, string> = {
  apply:'Øv på valgte kategorier', trainingNotice:'Du øver på ord fra alle kategoriene du velger.',
  train:'Øv på', remove:'Fjern', close:'Lukk',
 };
-export const categoryMenuText = (language: ContentLanguage) => language === 'nb'
+export const categoryMenuText = (language: ContentLanguage) => language === 'da' ? {"all": "Alle ord", "classes": "Ordklasser", "grammar": "Grammatik og stavning", "gymnasium": "Gymnasium", "themes": "Temaer", "stories": "Populærkultur", "world": "Lande og verden", "early": "Børn 0–3 år", "signs": "Tegnsprog", "film": "Film", "tv": "Tv-serier", "music": "Musik", "soon": "Ingen øvelser endnu", "start": "Start Babblarna", "multiple": "Vælg én eller flere kategorier", "selected": "Du øver", "apply": "Øv de valgte kategorier", "trainingNotice": "Du øver ord fra alle de kategorier, du vælger.", "train": "Øv", "remove": "Fjern", "close": "Luk", "title": "Hvad vil du øve?", "subtitle": "Vælg en ordklasse, øvelse eller et tema", "allNotice": "Øv en blanding af almindelige ord.", "themeMode": "Bland alle temaer", "themeNotice": "På tværs af lande, byer, figurnavne, kendte bygninger og musik.", "separateHeading": "Vælg særskilt", "includeThemes": "Medtag alle temaer", "names": "Figurnavne"} : language === 'nb'
  ? norwegianRows
  : Object.fromEntries(Object.entries(rows).map(([key, values]) => [key, values[languages.indexOf(language)]])) as Record<keyof typeof rows,string>;
 export const menuGroupOrder: MenuGroup[] = ['classes','grammar','themes','stories','music','world','gymnasium','early','signs'];

@@ -10,6 +10,7 @@ export const alphabetFor = (language: Language): string => ({
   // fully playable instead of silently stripping their spelling.
   fi: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖŠŽĂȘÉÍ",
   // Keep reviewed foreign place and landmark spellings, including Romanian letters, playable.
+  da: "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ",
   nb: "ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅÉÖŒĂȘÍ",
   sv: "ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖÉ",
   en: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",

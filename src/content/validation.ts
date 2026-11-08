@@ -1,4 +1,4 @@
-export type ContentLanguage = "sv" | "en" | "sr" | "de" | "es" | "zh-Hans" | "ja" | "ko" | "fr" | "fi" | "nb";
+export type ContentLanguage = "sv" | "en" | "sr" | "de" | "es" | "zh-Hans" | "ja" | "ko" | "fr" | "fi" | "nb" | "da";
 export type ReviewStatus = "draft" | "reviewed" | "published";
 export interface LanguageDefinition { locale: string; name: string; alphabet: string; script: string; allowedScripts?: string[]; }
 export interface ContentEntry {
@@ -46,7 +46,7 @@ export interface ContentEntry {
   composition?: { initial: string; medial: string; final: string };
 }
 export interface ContentPackage {
-  clueSets?: Record<string,Record<ContentLanguage,{hint:string;vagueHint:string}>>;
+  clueSets?: Record<string,Partial<Record<ContentLanguage,{hint:string;vagueHint:string}>>>;
   revision?: number;
   schemaVersion: 1;
   packageId: string;
@@ -106,13 +106,14 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     ...establishedLanguages,
     ...(p.languageVariants.fi ? ["fi" as const] : []),
     ...(p.languageVariants.nb ? ["nb" as const] : []),
+    ...(p.languageVariants.da ? ["da" as const] : []),
   ];
   for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key as ContentLanguage)) fail("languageVariants",`Unsupported language: ${key}`);
   if(p.clueSets!==undefined){
     if(!p.clueSets||typeof p.clueSets!=='object'||Array.isArray(p.clueSets))fail('clueSets','Expected shared meaning clues');
     else for(const [key,set]of Object.entries(p.clueSets))for(const l of languageIds){
       const h=set?.[l];
-      if ((l === "fi" || l === "nb") && h === undefined) continue;
+      if ((l === "fi" || l === "nb" || l === "da") && h === undefined) continue;
       if(!h||typeof h.hint!=='string'||!h.hint.trim()||typeof h.vagueHint!=='string'||!h.vagueHint.trim()||h.hint===h.vagueHint)fail('clueSets',`Missing or identical direct/indirect clue: ${key}.${l}`);
     }
   }
@@ -123,7 +124,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (!c || typeof c.id !== "string" || !c.id || categories.has(c.id)) { fail("categories", "Missing or duplicate category ID"); continue; }
     categories.add(c.id);
     for (const l of languageIds) if (
-      ((l !== "fi" && l !== "nb") || c.labels?.[l] !== undefined || p.entries.some(e => e?.language === l && e.categoryIds?.includes(c.id))) &&
+      ((l !== "fi" && l !== "nb" && l !== "da") || c.labels?.[l] !== undefined || p.entries.some(e => e?.language === l && e.categoryIds?.includes(c.id))) &&
       (!c.labels || typeof c.labels[l] !== "string" || !c.labels[l].trim())
     ) fail("categories", `Missing ${l} label for ${c.id}`);
   }

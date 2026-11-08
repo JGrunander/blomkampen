@@ -17,8 +17,8 @@ it('renders a Finnish round and accepts Ä and Ö on screen', () => {
  localStorage.setItem('blomkampen.audioIntroSeen', '1');
  render(<MemoryRouter><HangmanGame forcedLanguage="fi" customWords={[{word:'YÖ',hint:'Pimeä vuorokaudenaika.',category:'Aika',difficulty:'easy'}]} /></MemoryRouter>);
  expect(screen.getByTestId('round-state')).toHaveTextContent('YÖ:');
- expect(screen.getByRole('button', {name:'Ä', exact:true})).toBeTruthy();
- fireEvent.click(screen.getByRole('button', {name:'Ö', exact:true}));
+ expect(screen.getByRole('button', {name:'Ä'})).toBeTruthy();
+ fireEvent.click(screen.getByRole('button', {name:'Ö'}));
  expect(screen.getByTestId('round-state')).toHaveTextContent('YÖ:Ö');
 });
 it('renders Finnish country questions', () => {
@@ -38,7 +38,7 @@ it('fits long Finnish answers into one responsive answer row', () => {
  }]} /></MemoryRouter>);
  expect(screen.getByTestId('round-state')).toHaveAttribute('data-fit','true');
  for (const letter of new Set([...word].filter(character => /\p{L}/u.test(character)))) {
-  expect(screen.getByRole('button',{name:letter,exact:true})).toBeTruthy();
+  expect(screen.getByRole('button',{name:letter})).toBeTruthy();
  }
 });
 it('supplies readable teacher UI for Finnish', () => {

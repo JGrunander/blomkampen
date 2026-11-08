@@ -21,6 +21,7 @@ export function getHintInLanguage(currentWord: WordData, sourceLanguage: HintLan
   if (!currentWord.clueLanguage && sourceLanguage === targetLanguage) return ownHint();
   const text = {
     fi: "Tälle tehtävälle ei vielä ole suomenkielistä vihjettä. Valitse sanan kieli.",
+    da: "Denne opgave har endnu ikke en gennemgået dansk ledetråd. Vælg ordets sprog.",
     nb: "Denne oppgaven har ennå ikke et kvalitetssikret hint på bokmål. Velg språket til ordet.",
     fr: "Cette activité ne dispose pas encore d’un indice traduit et vérifié. Choisis la langue du mot.",
     sv: "Översättning saknas för denna övning. Välj ordets språk för ledtråden.",

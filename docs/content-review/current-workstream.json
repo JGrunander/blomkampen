@@ -4817,6 +4817,11 @@
         "id": "norwegian-keyboard-visual",
         "status": "open-unverified",
         "detail": "Both 35-key layouts on current build, including diacritics and mobile/iPad/desktop visual access; previous DOM key tests passed, actual device acceptance remains open."
+      },
+      {
+        "id": "danish-audio-and-keyboard-device",
+        "status": "open-unverified",
+        "detail": "Actual da-DK/da voice inventory and audible category followed by direct/vague clues, plus visual/touch verification of both 29-key layouts on current main. Runtime DOM and mocked voice tests pass; they do not certify real-device audio/rendering."
       }
     ]
   },
@@ -4891,5 +4896,57 @@
     "unchangedPublishedBlob": "b145dfff1461c644244c2e13d7c6f9e1207bd69a",
     "next": "Integrate Danish validation, registry/Denmark flag, independent word/clue selection, native keyboard, speech locale and category labels, with reviewed foreign clue pairs and exact level mappings, before publishing this source block as playable content. Continue full Danish word/theme/native-grammar coverage; do not advance to Icelandic after only this block.",
     "limitations": "This first large source checkpoint is reviewed Danish content, not a playable Danish release. Flag/keyboard/speech/runtime and foreign Danish clue pairs have not been implemented by this block. Native AI editorial review, no external native-speaker certification."
+  },
+  "danish02": {
+    "date": "2026-11-08",
+    "baseCommit": "1b15bde35b10ea78c54f23a8dacdf87860cda8cd",
+    "status": "partial-runtime-implemented-with-open-final-checks",
+    "complete": false,
+    "newPlayableEntries": 10,
+    "publishedDanishEntries": 10,
+    "reviewedForeignCluePairs": 110,
+    "retainedReviewedNativeCluePairs": 10,
+    "levelDecisions": {
+      "easy": 9,
+      "medium": 1,
+      "hard": 0
+    },
+    "categories": {
+      "animals": 10
+    },
+    "remainingNativeSourceEntriesNotPlayable": 146,
+    "source": "content/source/danish-02.json",
+    "check": "scripts/danish-02-check.cjs",
+    "runtime": "Danish language and independent clue selection, Denmark flag, native category/menu/level labels, 29-key alphabetical and QWERTY keyboards, da-DK/da voice preference and honest missing-voice handling. Partial vocabulary only; no Danish grammar exercises or themes claimed complete.",
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed: NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json; default 2 GB process exhausted its heap.",
+    "targetedTests": {
+      "passed": 51,
+      "failed": 0,
+      "files": 7,
+      "scope": "Danish runtime, Finnish and Norwegian runtime/geography keyboards, exact levels, geography links and category menu. Eight Danish cases include independent clues, missing clue, actual game guesses, both 29-key layouts and mocked voice selection; mocks are not real audio."
+    },
+    "actualClueLookups": {
+      "danishRounds": 120,
+      "inverseDanishMeaning": 80,
+      "existingSourceAvailability": 1716,
+      "norwegianOriginal": 11440,
+      "norwegianEquivalentMeanings": 9409,
+      "norwegianGeography": 1956,
+      "norwegianOrthography": 66,
+      "norwegianMath": 255
+    },
+    "exactPreviousContentComparison": "Removing only the added Danish entries, Danish language metadata and category labels reconstructs prior published blob b145dfff1461c644244c2e13d7c6f9e1207bd69a. All existing entries, answers, clues, media and geography identities preserved.",
+    "fixes": "Danish QWERTY initially inherited three extra Norwegian keys; both layouts now filter by the selected alphabet, preserving Finnish/Norwegian 35 keys and Swedish E/É behavior. Complete missing locale/type contracts with explicit optional fallback; add previously absent Finnish about-game text. Existing category-menu fixtures now follow curated-name and semantic cardinal selection.",
+    "blockSizeReason": "This checkpoint implements the new locale across 38 content/code/test files plus two status documents, with meaningful integration and regression fixes. Only the ten fully reviewed animal rows are activated; the other 146 native-reviewed rows still require foreign clue and semantic integration. No fixed small word limit.",
+    "limitations": [
+      "Danish coverage is partial; no full-language completion or next-language advancement.",
+      "Actual Danish voice inventory, audible category-before-both-clues and visual/touch device acceptance remain unverified and deferred to fullReviewAfterControls.",
+      "Some Danish UI text still uses the existing English fallback; complete localization remains part of the continuation.",
+      "No full Vitest suite pass claimed. Existing large bundle/PWA precache (~142 MB), browser-data and router warnings remain.",
+      "AI editorial review, no external native-speaker certification."
+    ],
+    "next": "Continue immediately from this checkpoint with the remaining 146 native-reviewed rows, starting food (47), then nature (37), objects (42) and school (20), reviewing foreign clues and semantic mappings individually. KUGLEPEN remains narrower than PEN. Complete full Danish vocabulary/themes/native grammar coverage before Icelandic. Keep deferred Norwegian and Danish device/audio checks open for final review; then Babblarna, controls and full review."
   }
 }

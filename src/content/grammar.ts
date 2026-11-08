@@ -57,7 +57,9 @@ const norwegianLabels: Record<string, string> = {
   preposition: 'Preposisjon', interjection: 'Interjeksjon', particle: 'Partikkel',
   determiner: 'Determinativ', classifier: 'Måleord', suffix: 'Suffiks', letter: 'Bokstav',
 };
+const danishLabels:Record<string,string>={"noun": "Navneord", "proper-noun": "Egennavn", "pronoun": "Stedord", "numeral": "Talord", "adjective": "Tillægsord", "verb": "Udsagnsord", "adverb": "Biord", "preposition": "Forholdsord", "conjunction": "Bindeord", "subjunction": "Underordnende bindeord", "interjection": "Udråbsord", "determiner": "Bestemmerord", "particle": "Partikel", "classifier": "Måleord", "suffix": "Endelse", "letter": "Bogstav", "adnominal": "Adnominal", "na-adjective": "Na-tillægsord (japansk)", "adverbial-expression": "Biordsforbindelse", "adjectival-expression": "Beskrivende udtryk", "verbal-expression": "Udsagnsordsforbindelse"};
 export function partOfSpeechLabel(part: string | undefined, language: ContentLanguage): string | undefined {
+ if (language === 'da') return part ? danishLabels[part] : undefined;
  if (language === 'fi') return part ? finnishLabels[part] : undefined;
  if (language === 'nb') return part ? norwegianLabels[part] : undefined;
  return part ? labels[part]?.[languages.indexOf(language)] : undefined;

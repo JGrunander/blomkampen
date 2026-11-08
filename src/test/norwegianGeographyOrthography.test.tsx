@@ -24,21 +24,21 @@ it('keeps published alphabet metadata and the valid input alphabets synchronized
 });
 it.each(['nb','fi']as const)('renders every %s input key in both the alphabetical and QWERTY layouts',language=>{
  renderKeyboard(language);const expected=Array.from(alphabetFor(language));
- for(const letter of expected)expect(screen.getByRole('button',{name:letter,exact:true})).toBeTruthy();
+ for(const letter of expected)expect(screen.getByRole('button',{name:letter})).toBeTruthy();
  expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(35);
  fireEvent.click(screen.getByRole('button',{name:/ABCD/}));
- for(const letter of expected)expect(screen.getByRole('button',{name:letter,exact:true})).toBeTruthy();
+ for(const letter of expected)expect(screen.getByRole('button',{name:letter})).toBeTruthy();
  expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(35);
 });
 it.each(['nb','fi']as const)('accepts actual Unicode key events and on-screen place-name letters in a %s round',language=>{
  localStorage.setItem('blomkampen.audioIntroSeen','1');
  render(<MemoryRouter><HangmanGame forcedLanguage={language} customWords={[{word:'CHIȘINĂU',hint:'En hovedstad.',vagueHint:'En by.',category:'Ord',difficulty:'easy'}]}/></MemoryRouter>);
  fireEvent.keyDown(window,{key:'s'});expect(screen.getByTestId('round-state').textContent?.split(':')[1]).toBe('S');
- fireEvent.keyDown(window,{key:'ș'});fireEvent.click(screen.getByRole('button',{name:'Ă',exact:true}));fireEvent.click(screen.getByRole('button',{name:/ABCD/}));fireEvent.click(screen.getByRole('button',{name:'Í',exact:true}));
+ fireEvent.keyDown(window,{key:'ș'});fireEvent.click(screen.getByRole('button',{name:'Ă'}));fireEvent.click(screen.getByRole('button',{name:/ABCD/}));fireEvent.click(screen.getByRole('button',{name:'Í'}));
  expect(screen.getByTestId('round-state').textContent?.split(':')[1]).toBe('SȘĂÍ');
 });
 it('preserves the Swedish 29 visible keys and its existing E/É guessing rule in both layouts',()=>{
- renderKeyboard('sv');for(let i=0;i<2;i++){expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(29);expect(screen.queryByRole('button',{name:'É',exact:true})).toBeNull();expect(screen.queryByRole('button',{name:'Ș',exact:true})).toBeNull();if(i===0)fireEvent.click(screen.getByRole('button',{name:/ABCD/}));}
+ renderKeyboard('sv');for(let i=0;i<2;i++){expect(screen.getAllByTestId('letter-row').flatMap(row=>Array.from(row.querySelectorAll('button')))).toHaveLength(29);expect(screen.queryByRole('button',{name:'É'})).toBeNull();expect(screen.queryByRole('button',{name:'Ș'})).toBeNull();if(i===0)fireEvent.click(screen.getByRole('button',{name:/ABCD/}));}
  expect(guessLetters('E','sv')).toEqual(['E','É']);
 });
 it('corrects country-clue references without changing Brazilian adjectives and resolves real foreign clues for the corrected words',()=>{
