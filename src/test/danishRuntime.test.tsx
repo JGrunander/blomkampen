@@ -25,7 +25,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(226);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(253);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -34,7 +34,7 @@ it('resolves both Danish clue choices independently in every word language for t
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
 it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0060')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0227')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
 });
 it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
@@ -108,4 +108,12 @@ it('keeps the remaining Bokmål-reference animal meanings distinct and playable 
  for(const word of ['HOV','MÅGE','SNUDE','NÆB','FØL','REDE','SKADE'])expect(entry(word).acceptedAnswers).toEqual([word]);
  expect(entry('ORM').conceptId).not.toBe(entry('REGNORM').conceptId);expect(entry('ORM').conceptId).not.toBe(entry('SLANGE').conceptId);expect(entry('ORM').hint).toContain('uden ben');expect(entry('REGNORM').hint).toContain('mulden');expect(entry('FØL').grammaticalGender).toBeUndefined();expect(entry('SKADE').hint).toContain('fugl');
  const peer=publishedCatalog.entries.find(e=>e.entryId===entry('NÆB').translationEntryIds?.nb)!;expect(peer.acceptedAnswers).toEqual(['NEBB']);expect(exerciseHint(publishedCatalog,peer,'da').hint).toBe(entry('NÆB').hint);expect(peer.acceptedAnswers).toEqual(['NEBB']);
+});
+
+it('uses Danish color forms and native word classes with independently assessed levels',()=>{
+ const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.color.'));expect(words).toHaveLength(27);for(const[level,count]of [['easy',11],['medium',6],['hard',10]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ expect(words.every(w=>w.category==='Farver')).toBe(true);const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
+ expect(entry('GYLDEN').partOfSpeech).toBe('adjective');expect(entry('SØLVFARVET').partOfSpeech).toBe('adjective');expect(entry('OKKER')).toMatchObject({partOfSpeech:'noun',grammaticalGender:'common'});expect(entry('LYS').partOfSpeech).toBe('adjective');expect(entry('RUSTBRUN').partOfSpeech).toBe('adjective');
+ expect(entry('LILLA').conceptId).not.toBe(entry('VIOLET').conceptId);expect(entry('LILLA').hint).toContain('farvefamilie');expect(entry('VIOLET').hint).toContain('blålilla');expect(exerciseHint(publishedCatalog,entry('VIOLET'),'en').hint).toContain('blue-leaning');expect(entry('BORDEAUX').categoryIds).toEqual(['legacy-46c3a472676572']);expect(entry('HIMMELBLÅ').acceptedAnswers).toEqual(['HIMMELBLÅ']);
+ const english=publishedWords('en').find(w=>w.entryId==='legacy.en.0060')!;expect(english.word).toBe('RED');expect(getHintInLanguage(english,'en','da').hint).toBe(entry('RØD').hint);
 });

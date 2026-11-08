@@ -5196,5 +5196,63 @@
       "AI editorial review, not external native-speaker certification."
     ],
     "next": "Continue Danish colors and body, then remaining categories/themes/native grammar and locale flows. Keep deferred environment/audio/device checks open while independent implementation proceeds in the agreed order. Save further verified subblocks when capacity permits; do not call Danish complete from this checkpoint."
+  },
+  "danish10": {
+    "date": "2026-11-08",
+    "baseCommit": "55d4bb6e920dde2a521c26ea479daf3dded2e1dd",
+    "status": "color-block-implemented-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 27,
+    "publishedDanishEntries": 253,
+    "reviewedForeignCluePairs": 297,
+    "reviewedNativeCluePairs": 27,
+    "newIndividualLevelDecisions": {
+      "easy": 11,
+      "medium": 6,
+      "hard": 10
+    },
+    "cumulativeDanishLevels": {
+      "easy": 127,
+      "medium": 103,
+      "hard": 23
+    },
+    "sources": [
+      "content/source/danish-10.json"
+    ],
+    "checks": [
+      "scripts/danish-10-check.cjs"
+    ],
+    "reviewScope": "All 27 Danish colors/shades, native pairs, word classes and exact levels reviewed individually with 297 foreign pairs. Native adjectives GYLDEN/SØLVFARVET, common-gender noun OKKER; LYS/MØRK are brightness adjectives. LILLA broad purple family versus VIOLET blue-leaning spectral-edge shade with clarified foreign direct clues. BORDEAUX/RUSTBRUN/KORALRØD/OLIVENGRØN selected as color meanings. No mechanical grammar translation.",
+    "actualClueLookups": {
+      "danishRounds": 324,
+      "inverseDanish": 297,
+      "total": 621
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; 6144 MB heap tsc --noEmit -p tsconfig.app.json, empty error log",
+    "tests": "33 distinct scoped tests passed across final runs: final Danish runtime 16 and newWordLevelPolicy 3; categoryMenu 14 in preceding 15000 ms run. First color runtime assertion failed on category label Färger; after final content rebuild Farver and all 19 runtime/level tests pass. No full-suite/default-timeout category pass claimed.",
+    "exactBaseComparison": "Removing only 27 new entries and Farver label reconstructs published blob c99a1929067ec461d552ed4b4ee7aa29fec444e2. Previous content unchanged. Only 27 additive exact-level mappings.",
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 237,
+        "danishClueSupports": 238
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 252,
+        "danishClueSupports": 253
+      },
+      "interpretation": "Reference queues, not full missing-translation proof. PEN intentionally lacks exact KUGLEPEN equivalent."
+    },
+    "limitations": [
+      "Full Danish vocabulary/themes/native grammar remain incomplete. Icelandic not started.",
+      "Chromium/current-build visual, actual Norwegian category-before-both-clues audio and both 35-key device layouts, actual Danish voices/29-key layouts remain open for fullReviewAfterControls; unchanged blocked probes not repeated.",
+      "Large bundle/PWA precache 142348.38 KiB, stale browser data, router warnings and slow category-menu tests remain. No full repository suite or real-device pass claimed.",
+      "AI editorial review, no external native-speaker certification."
+    ],
+    "next": "Continue Danish body meanings, then remaining categories/themes/native grammar and locale flows. Preserve independent implementation policy and languages, Babblarna, controls, full review order."
   }
 }
