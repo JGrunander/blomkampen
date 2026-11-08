@@ -5943,7 +5943,7 @@
     ],
     "check": "scripts/danish-24-25-check.cjs",
     "review": "Native infinitives and seven native verbal expressions, not converted foreign grammar/tense exercises. Own Danish class labels already supported. Distinguish LØBE verb/LØB noun, SIDDE posture/SÆTTE SIG transition, LEDE search/FINDE discovery, FLØJTE MED MUNDEN action versus existing instrument FLØJTE and REDE HÅR action versus nest REDE. Ten duplicate source groups reuse one answer each through30 reviewed old peers; preserve old words and all non-Danish fields. Toy/pretend LEGE selected, MALE covers applying color including art/walls. No mechanical grammar templates.",
-    "pending": "Four mixed groups withheld for explicit scope: scissors/knife CUT, snapping/destruction, belly/hand-knee crawling, grasping/taking. Do not infer native grammar from foreign concept IDs.",
+    "pending": "Resolved by subsequent danish26 selected native scopes; broad CUT/force-break prompts deliberately retain support without exact target. Remaining Danish coverage/native grammar open.",
     "contentBuild": "passed",
     "productionBuild": "passed",
     "typeCheck": "passed, exit0; npm proxy warning only",
@@ -5973,5 +5973,88 @@
       "AI editorial review, no external native-speaker certification."
     ],
     "next": "Review four selected action-scope groups, then remaining themes, native Danish grammar and locale flows; preserve full language/Babblarna/controls/full-review order and enabled automation. No new ETA from raw queues."
+  },
+  "danish26": {
+    "date": "2026-11-08",
+    "baseCommit": "b9de2c6154eb6830c0ff797255feaef420bedbce",
+    "complete": false,
+    "newPlayableEntries": 6,
+    "changedExistingEntries": 11,
+    "publishedDanishEntries": 607,
+    "integratedForeignPairs": 66,
+    "nativePairs": 6,
+    "existingDanishPairs": 11,
+    "newLevels": {
+      "easy": 0,
+      "medium": 4,
+      "hard": 2
+    },
+    "cumulativeLevels": {
+      "easy": 202,
+      "medium": 266,
+      "hard": 139
+    },
+    "actualClueLookups": {
+      "direct": 72,
+      "incoming": 11,
+      "reverse": 7,
+      "total": 90
+    },
+    "sources": [
+      "content/source/danish-26.json"
+    ],
+    "check": "scripts/danish-26-check.cjs",
+    "review": "Four mixed groups resolved as selected native action scopes. KLIPPE MED SAKS avoids duplicating existing cliff noun KLIPPE; SKÆRE selects knife action; KNÆKKE selected snap and ØDELÆGGE damage rendering unusable; KRYBE ground-level motion overlaps ordinary KRAVLE usage and is not falsely declared mutually exclusive, while KRAVLE direct clue selects hands/knees. GRIBE FAT grasping versus existing GRIBE catching and TAGE taking. Four broad CUT/force-break prompts retain Danish support without a false exact target. Seven reciprocal vocabulary peers are individually selected; original non-Danish fields unchanged. Six native and66 foreign explicit pairs individually authored/reviewed, not foreign grammar templates.",
+    "dictionarySources": [
+      "https://ordnet.dk/ddo/ordbog/klippet",
+      "https://ordnet.dk/ddo/ordbog/skære",
+      "https://ordnet.dk/ddo/ordbog/knække",
+      "https://ordnet.dk/ddo/ordbog/ødelægge",
+      "https://ordnet.dk/ddo/ordbog/krybe",
+      "https://ordnet.dk/ddo/ordbog/kravle",
+      "https://ordnet.dk/ddo/ordbog/gribe"
+    ],
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed exit0",
+    "tests": "47 passed in3 files: runtime30, level policy3, category menu14; two workers, explicit15000ms. All23 Danish block scripts pass. Both clue choices across12 languages for607 Danish words and both29-key DOM layouts covered. Initial incorrect new GRIBE expected substring fixed without product content change; final rerun exit0. No full-suite/real-device/audio certification.",
+    "baselineIntegrity": "Remove block26 to restore exact prior published blob1258c9c6bd9ab465fc586142755290666cbdfce2. Stable hash checks all601 old level rows unchanged. Block24–25 checker scratch-file dependency replaced by stable503-level hash; runnable without /tmp fixtures.",
+    "coverage": {
+      "englishActions": "56/56 support,55 exact targets",
+      "bokmalActions": "102/102 support,101 exact targets",
+      "englishLexical": {
+        "reference": 1083,
+        "targets": 514,
+        "clueSupports": 520
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "targets": 596,
+        "clueSupports": 600
+      },
+      "interpretation": "Review queues, not whole-language certification."
+    },
+    "runCumulative": {
+      "newWords": 104,
+      "changedExisting": 41,
+      "distinctNewOrChanged": 145,
+      "foreignPairs": 1144,
+      "nativePairs": 104,
+      "existingDanishPairs": 41,
+      "integratedPairs": 1289,
+      "actualNewLookups": 1735,
+      "newLevels": {
+        "easy": 24,
+        "medium": 62,
+        "hard": 18
+      }
+    },
+    "limitations": [
+      "Danish themes/native grammar/coverage incomplete; Icelandic not started.",
+      "Chromium-start, real Norwegian category-before-both-clues/35-key and Danish actual voice/29-key device checks remain open for fullReviewAfterControls; unchanged blocked tests not repeated.",
+      "PWA precache142749.33KiB, stale browser data/router/proxy warnings and menu performance remain open. No full-suite/real voice/device or external native-speaker certification.",
+      "Older foreign-to-foreign scope remains open; explicit Danish patches do not silently repair other language fields."
+    ],
+    "next": "Continue independent Danish content with numbers/cardinal/tens/large-number category review, then remaining categories/themes and native grammar/locale flows. Maintain entire language→Babblarna→controls→full-review order and enabled automation; no ETA from raw queues."
   }
 }
