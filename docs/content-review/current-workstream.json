@@ -4780,7 +4780,9 @@
       "en-AU"
     ],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
-    "completionCondition": "Complete languages in the existing order, then Babblarna visuals, then 25% larger sound/fullscreen controls except portrait mobile, then fullReviewAfterControls. Finish automation after agent-executable review/fixes and delivery of the remaining user test checklist; distinguish unverified device/audio acceptance from complete work."
+    "completionCondition": "Complete languages in the existing order, then Babblarna visuals, then 25% larger sound/fullscreen controls except portrait mobile, then fullReviewAfterControls. Finish automation after agent-executable review/fixes and delivery of the remaining user test checklist; distinguish unverified device/audio acceptance from complete work.",
+    "activeLocale": "da",
+    "verificationPolicy": "Latest 2026-11-08 decision: finish independent language implementation in order while environment/device/audio checks are explicitly deferred to fullReviewAfterControls; none are marked passed."
   },
   "fullReviewAfterControls": {
     "decisionDate": "2026-11-08",
@@ -4799,7 +4801,24 @@
       "Fix findings and retest; report verified and unverified results"
     ],
     "userChecklist": "Provide precise remaining tests for real-device audio, touch, rotation, fullscreen, QR camera and classroom usability. Do not claim unavailable device/audio tests passed.",
-    "preliminaryUserChecklist": "docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md"
+    "preliminaryUserChecklist": "docs/content-review/DEVICE-ACCEPTANCE-CHECKLIST-2026-11-08.md",
+    "deferredChecks": [
+      {
+        "id": "norwegian-browser-start",
+        "status": "open-blocked-environment",
+        "detail": "Chromium startup fails socket() Operation not permitted; do not repeat unchanged failure each run."
+      },
+      {
+        "id": "norwegian-audio-category-clue",
+        "status": "open-unverified",
+        "detail": "Actual nb/no voice inventory and audible category followed by both direct/vague clue choices; public browser previously reported missing Norwegian voice."
+      },
+      {
+        "id": "norwegian-keyboard-visual",
+        "status": "open-unverified",
+        "detail": "Both 35-key layouts on current build, including diacritics and mobile/iPad/desktop visual access; previous DOM key tests passed, actual device acceptance remains open."
+      }
+    ]
   },
   "norwegianAcceptanceRecheck20261108": {
     "date": "2026-11-08",
@@ -4815,5 +4834,62 @@
     "checklistScope": "Preliminary unblock/device checklist delivered; later fullReviewAfterControls remains planned, not completed.",
     "automationPauseRequired": true,
     "next": "Resolve Norwegian audio/current-build visual acceptance before Danish. Preserve latest sequence: languages, Babblarna revised images, controls +25% except portrait mobile, fullReviewAfterControls and final device checklist. No forecast supported while blocked."
+  },
+  "continueIndependentWorkDecision20261108": {
+    "date": "2026-11-08",
+    "supersedes": "Earlier requirements to block subsequent languages or pause the entire automation solely for environment, voice or browser acceptance.",
+    "policy": "Continue the already agreed independent implementation in language order, then Babblarna, then controls. Keep deferred checks open for fullReviewAfterControls. Only pause an unsafe dependent change on an actual build/code failure; do not label deferred or failed tests passed.",
+    "implementationVsVerification": "Norwegian content implementation may precede its deferred final device/audio verification. Danish work is now authorized. Other languages remain in their existing order.",
+    "doNotRepeatUnchangedBlockedTests": true
+  },
+  "norwegianImplementation": {
+    "status": "implemented-with-open-final-checks",
+    "complete": false,
+    "implementationBasis": "Existing 1160 published entries, 1154 explicit ordinary levels and six Babblarna exceptions; last scope review reports zero active contextual gaps and no missing own Norwegian clue languages. Archive/native-form queues remain scoped separately.",
+    "finalAcceptance": "deferred-to-fullReviewAfterControls",
+    "notCertified": [
+      "Actual voice inventory and audible Norwegian category before both direct/vague clues",
+      "Current-build visual validation of both Norwegian 35-key keyboard layouts",
+      "Chromium startup and current-build browser access"
+    ],
+    "supersedesPreviousGlobalPause": true
+  },
+  "danish01": {
+    "date": "2026-11-08",
+    "baseCommit": "de7da66e78e860ad91c10264fb9afd766e696622",
+    "status": "native-source-reviewed-not-yet-playable",
+    "complete": false,
+    "reviewedNativeSourceEntries": 156,
+    "reviewedDanishNativeCluePairs": 156,
+    "levelDecisions": {
+      "easy": 80,
+      "medium": 69,
+      "hard": 7
+    },
+    "categories": {
+      "animals": 10,
+      "food": 47,
+      "nature": 37,
+      "objects": 42,
+      "school": 20
+    },
+    "genderAndNumber": "Explicit en/et/plural per item; native nouns, no mechanical conversion of Norwegian grammar.",
+    "source": "content/source/danish-01.json",
+    "check": "scripts/danish-01-check.cjs",
+    "existingSourceClueLookups": 1716,
+    "foreignDanishCluePairsReviewed": 0,
+    "sourceMappingException": {
+      "entryId": "danish.vocabulary.0202",
+      "answer": "KUGLEPEN",
+      "reason": "Ballpoint is narrower than the source PEN; qualify foreign clues/semantic links explicitly before publication."
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "targetedTests": "newWordLevelPolicy: 3 passed. Native-source check passes for 156 entries, exact source IDs/categories, nonduplicate answers/concepts, native clue separation and explicit individual levels. Existing-source clue lookup availability is not a review of Danish cross-language clues.",
+    "publishedDanishEntries": 0,
+    "publicGameChanged": false,
+    "unchangedPublishedBlob": "b145dfff1461c644244c2e13d7c6f9e1207bd69a",
+    "next": "Integrate Danish validation, registry/Denmark flag, independent word/clue selection, native keyboard, speech locale and category labels, with reviewed foreign clue pairs and exact level mappings, before publishing this source block as playable content. Continue full Danish word/theme/native-grammar coverage; do not advance to Icelandic after only this block.",
+    "limitations": "This first large source checkpoint is reviewed Danish content, not a playable Danish release. Flag/keyboard/speech/runtime and foreign Danish clue pairs have not been implemented by this block. Native AI editorial review, no external native-speaker certification."
   }
 }
