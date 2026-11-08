@@ -23,7 +23,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(57);const words=allWords.filter(w=>w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(words.map(w=>w.word)).not.toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(114);const words=allWords.filter(w=>w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(words.map(w=>w.word)).not.toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -32,7 +32,7 @@ it('resolves both Danish clue choices independently in every word language for t
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
 it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0144')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
+ const apple=publishedWords('en').find(w=>w.entryId==='legacy.en.0202')!;expect(getHintInLanguage(apple,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(apple,'en','da').hint).toContain('endnu ikke');
 });
 it('renders all 29 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
@@ -66,4 +66,20 @@ it('covers every shared UI message in Danish while retaining all three word leve
  for(const key of Object.keys(translations)){const text=localize('da',key);expect(text.trim()).toBeTruthy();if(key!=='Normal')expect(text).not.toBe(key);}
  expect(localize('da','Categories')).toBe('Kategorier');expect(localize('da','Show map')).toBe('Vis kort');expect(localize('da','wrong guesses allowed')).toBe('forkerte gæt tilladt');expect(Object.keys(wordLevelLabels.da)).toEqual(['easy','medium','hard','all']);
  expect(localize('en','Show map')).toBe('Show map');expect(localize('nb','Show map')).toBe('Vis kart');
+});
+
+it('keeps Danish nature meanings separate in both clue directions',()=>{
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('nature'));expect(words).toHaveLength(37);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(23);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(1);
+ const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
+ expect(entry('SKY').conceptId).not.toBe(entry('HIMMEL').conceptId);expect(entry('FLOD').conceptId).not.toBe(entry('BÆK').conceptId);expect(entry('IS').hint).toContain('frosset');expect(entry('Ø').acceptedAnswers).toEqual(['Ø']);expect(entry('JORD').hint).not.toContain('jorden');
+ expect(exerciseHint(publishedCatalog,entry('TRÆ'),'nb').hint).not.toContain('engelsk');expect(exerciseHint(publishedCatalog,entry('BLAD'),'nb').hint).toContain('del av en plante');expect(exerciseHint(publishedCatalog,entry('TORDEN'),'fi').hint).toContain('ääni');expect(exerciseHint(publishedCatalog,entry('KLIPPE'),'fi').hint).toContain('kallioseinämä');
+ const peer=(id:string)=>publishedCatalog.entries.find(e=>e.entryId===id)!;
+ expect(exerciseHint(publishedCatalog,peer('legacy.sv.0152.nb'),'da').hint).toContain('samlet');expect(exerciseHint(publishedCatalog,peer('legacy.sv.0166.fi'),'da').hint).toContain('uvejr');expect(exerciseHint(publishedCatalog,peer('legacy.sv.0176.fi'),'da').hint).toContain('overfladen');
+ expect(peer('legacy.sv.0152.nb').acceptedAnswers).toEqual(['LØV']);expect(peer('legacy.sv.0166.fi').acceptedAnswers).toEqual(['UKKONEN']);expect(peer('legacy.sv.0176.fi').acceptedAnswers).toEqual(['KALLIO']);
+});
+
+it('uses the existing school category with explicit levels, native gender and plural',()=>{
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('legacy-536b6f6c61'));expect(words).toHaveLength(20);expect(words.every(w=>w.category==='Skole')).toBe(true);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(5);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(2);
+ const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;expect(entry('NOTESBOG').grammaticalGender).toBe('common');expect(entry('LEKTIER').grammaticalNumber).toBe('plural');expect(entry('PRØVE').categoryIds).toEqual(['legacy-536b6f6c61']);expect(entry('FRIKVARTER').exerciseType).toBe('vocabulary');
+ expect(exerciseHint(publishedCatalog,entry('VEN'),'nb').hint).not.toMatch(/venn/i);expect(exerciseHint(publishedCatalog,entry('TEGNING'),'fr').vagueHint).toContain('cette image');expect(publishedWords('da').map(w=>w.word)).not.toContain('KUGLEPEN');
 });

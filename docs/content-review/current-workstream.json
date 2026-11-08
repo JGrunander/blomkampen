@@ -5002,5 +5002,71 @@
     "publishedContent": "Unchanged from Danish food checkpoint; 57 playable Danish words, no new words in this UI subblock.",
     "limitations": "Coverage is complete for the 87 shared gameLocale keys only, not certification of all text in every teacher/share/help flow. Full Danish content remains partial and all deferred real-device/audio checks remain open. Existing build warnings persist.",
     "next": "Continue Danish nature (37), objects (42) and school (20), with individually reviewed foreign clues and semantic links. KUGLEPEN remains narrower than PEN and must be qualified before integration. Finish complete Danish coverage before Icelandic. Preserve deferred checks and later Babblarna, controls and full review order."
+  },
+  "danish05_06": {
+    "date": "2026-11-08",
+    "baseCommit": "7af2f347264f4777c84af5f2f07dfc0269ace720",
+    "status": "nature-and-school-implemented-full-danish-still-partial",
+    "complete": false,
+    "blocks": [
+      5,
+      6
+    ],
+    "newPlayableEntries": 57,
+    "publishedDanishEntries": 114,
+    "existingEntriesWithNewExplicitDanishClues": 3,
+    "reviewedForeignCluePairs": 627,
+    "reviewedNativeCluePairs": 57,
+    "additionalExplicitDanishPeerPairs": 3,
+    "newExactLevelDecisions": {
+      "easy": 28,
+      "medium": 26,
+      "hard": 3
+    },
+    "nature": {
+      "newEntries": 37,
+      "levels": {
+        "easy": 23,
+        "medium": 13,
+        "hard": 1
+      },
+      "foreignPairsReviewed": 407,
+      "actualRoundClueLookups": 444,
+      "inverseDanishClueLookups": 296
+    },
+    "school": {
+      "newEntries": 20,
+      "levels": {
+        "easy": 5,
+        "medium": 13,
+        "hard": 2
+      },
+      "foreignPairsReviewed": 220,
+      "actualRoundClueLookups": 240,
+      "inverseDanishClueLookups": 160
+    },
+    "totalNewActualLookupExecutions": 1140,
+    "reviewScope": "All 37 nature and 20 school rows reread for Danish spelling, native pairs and individual levels; all 627 foreign pairs read by selected meaning. Preserve SKY/cloud vs HIMMEL/sky, IS/frozen water, JORD/soil, FLOD/large river vs BÆK/brook. Remove Norwegian TREE English-answer instruction; singularize Norwegian clue for Danish BLAD; separate thunder sound from Finnish UKKONEN storm and steep cliff from Finnish KALLIO exposed rock. Add three explicit Danish peer clues for LØV/UKKONEN/KALLIO to keep their own wider/collective meanings. Correct NOTESBOG to common gender, retain plural LEKTIER and existing school category. Review drawing pronouns and non-circular friend clue.",
+    "sources": [
+      "content/source/danish-05.json",
+      "content/source/danish-06.json"
+    ],
+    "checks": [
+      "scripts/danish-05-check.cjs",
+      "scripts/danish-06-check.cjs"
+    ],
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed with NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json; exit 0 and empty error log",
+    "targetedTests": "29 passed in 3 files: Danish runtime (12), newWordLevelPolicy (3), categoryMenu (14). Includes both clue choices on all available languages, native alphabet layouts/game guesses, partial coverage honesty, semantic scope and three inverse override cases. Earlier nature-only run passed 28 tests; not added to unique count.",
+    "exactBaseComparison": "Remove the 57 new Danish entries, two category labels and only the three new explicit Danish hintTranslations fields: previous published blob 77935a3407f2831560eaf2d1bd3c6b8a6ee1448f is reconstructed. All previous answers, native/foreign existing clues, maps, images and IDs remain identical. Three existing entries intentionally gain Danish clue pairs. Removing the 57 new level mappings reconstructs previous level blob 64672802d27063e71e435afebab910cd8e8d35e5. Intermediate nature blob a554e4bab25b881bab870b4e0032cca7eb7dd28f is preserved by the school block.",
+    "remainingNativeSourceEntriesNotPlayable": 42,
+    "next": "Continue Danish objects (42) from the first native-reviewed source; KUGLEPEN is narrower than source PEN and requires qualified foreign clues and explicit semantic links. Then complete remaining full Danish vocabulary/themes/native grammar and locale flow review before Icelandic. Continue later languages, revised Babblarna visuals, controls and full review in the agreed order.",
+    "limitations": [
+      "Danish remains partial; 114 is a playable checkpoint, not full vocabulary/theme/grammar coverage. Do not infer completion from the first 156 source entries.",
+      "All Norwegian and Danish Chromium/current-build visual/voice/device acceptance checks remain open for fullReviewAfterControls; no identical blocked probe repeated, no actual audio or device acceptance claimed passed.",
+      "No full repository test suite pass claimed. Known large bundle/PWA precache (~142 MB), old browser-data and router warnings remain.",
+      "AI editorial review, not external native-speaker certification. No new timeline justified by unmeasured remaining full coverage."
+    ]
   }
 }
