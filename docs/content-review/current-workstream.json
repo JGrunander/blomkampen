@@ -4827,6 +4827,11 @@
         "id": "category-menu-test-runtime",
         "status": "open-performance-review",
         "detail": "Danish08/09: categoryMenu es/fr/de exceeded default 5000 ms; separate 15000 ms run passed all 14 tests (5196/5454/5407 ms for those cases). Review menu/runtime construction performance and CI timing during full review; do not claim default-timeout run passed."
+      },
+      {
+        "id": "script-equivalence-direction-and-legacy-semantic-peers",
+        "status": "open-code-and-cross-language-review",
+        "detail": "Danish14/15: twenty reciprocal vocabulary peers and three incoming-only script peers verified; existing schema prohibits reverse exact target links into character/kana/hangul exercises. Explicit clues work in all languages. Review schema direction and old foreign-to-foreign mixed glove/tie/dish links; do not treat unsupported directions or legacy equivalences as fully verified."
       }
     ]
   },
@@ -5441,5 +5446,119 @@
     ],
     "blockSizing": "Smaller than prior 90-word continuation because this block requires room/structure/material distinctions and a joint review of three ambiguous home rows in addition to two existing clothing conflicts. All 42 home candidates were read; only 39 with reviewed selected meanings integrated. No fixed word cap or unchecked bulk translation.",
     "next": "Resolve the five scoped clothing/container/dish findings with reviewed native meanings and peer links, then family and remaining categories/themes/native grammar/locale flows. Keep independent work moving and all deferred environment/device checks open. Preserve subsequent languages, Babblarna, controls and fullReviewAfterControls order. Automation remains enabled; no new forecast supported."
+  },
+  "danish14_15": {
+    "date": "2026-11-08",
+    "baseCommit": "d739955b5cc3e43027c3936d4d7d19ee94505d32",
+    "status": "five-mixed-groups-resolved-for-danish-plus-family-block-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 34,
+    "changedExistingEntries": 30,
+    "distinctNewOrChangedEntries": 64,
+    "publishedDanishEntries": 389,
+    "reviewedIntegratedForeignPairs": 374,
+    "reviewedNewNativePairs": 34,
+    "addedExistingDanishPairs": 30,
+    "newIndividualLevels": {
+      "easy": 5,
+      "medium": 18,
+      "hard": 11
+    },
+    "cumulativeDanishLevels": {
+      "easy": 161,
+      "medium": 166,
+      "hard": 62
+    },
+    "scopeResolution": {
+      "newAnswers": [
+        "HANDSKER",
+        "VANTER",
+        "SLIPS",
+        "KRAVAT",
+        "KASSE",
+        "ÆSKE",
+        "UNDERKOP",
+        "FAD"
+      ],
+      "newForeignPairs": 88,
+      "nativePairs": 8,
+      "existingQuestionsWithNewDanishSupport": 30,
+      "exactIncomingPeers": 23,
+      "reciprocalVocabularyPeers": 20,
+      "incomingOnlyScriptPeers": 3,
+      "broadSupportWithoutFalseExactTarget": 7,
+      "review": "Eight selected meanings with own concept IDs. KASSE reused across four exact peers, ÆSKE for the smaller often-lidded container. Five-finger hand coverings versus mittens, ordinary necktie versus historical neckcloth, cup saucer versus serving dish distinguished in both clue choices. UNDERKOP is common gender, verified in Den Danske Ordbog. All old native/foreign answers and non-Danish clue fields preserved.",
+      "schemaLimitation": "Three incoming Chinese/Japanese/Korean SLIPS peers have script exercise types. Existing validator permits translation targets only of vocabulary type. Keep valid source-to-Danish links, explicit clues in all languages and no false reverse link. Do not loosen schema just to satisfy a test. Review direction support later; no full equivalence claim.",
+      "references": [
+        "https://ordnet.dk/ddo/ordbog/handske",
+        "https://ordnet.dk/ddo/ordbog/vante",
+        "https://ordnet.dk/ddo/ordbog/slips",
+        "https://ordnet.dk/ddo/ordbog/kravat",
+        "https://ordnet.dk/ddo/ordbog/underkop"
+      ]
+    },
+    "family": {
+      "reviewedCandidateMeanings": 28,
+      "reviewedForeignCandidatePairs": 308,
+      "integratedEntries": 26,
+      "integratedForeignPairs": 286,
+      "levels": {
+        "easy": 4,
+        "medium": 12,
+        "hard": 10
+      },
+      "review": "General versus maternal grandparents/uncle/aunt, general nephew/niece versus brother-specific son/daughter, three-generation maternal female line and step relations reviewed separately. Finnish inverse nephew/niece/son-of-brother descriptions in new Danish rounds avoid naming only setä and omitting eno. Keep ordinary singular parent and plural twins. Preserve both categories for SVIGERMOR.",
+      "pending": [
+        "Generic COUSIN needs gender-specific FÆTTER/KUSINE choices and broad source support; do not insert an ambiguous archaic calque.",
+        "English father of maternal grandfather and most peers follow mother→father→father. Norwegian MORS MORFAR and its clues instead follow mother→mother→father. Keep row pending explicit branch split rather than a false equivalent. Existing foreign answers unchanged."
+      ],
+      "references": [
+        "https://ordnet.dk/ddo/ordbog/brorsøn",
+        "https://ordnet.dk/ddo/ordbog/brordatter"
+      ]
+    },
+    "actualClueLookups": {
+      "scopeBlock": 126,
+      "familyBlock": 598,
+      "totalNew": 724
+    },
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json; exit 0, empty log",
+    "tests": "38 passed in 3 files, Danish runtime 21 + newWordLevelPolicy 3 + categoryMenu 14; two workers, explicit 15000 ms limit. Earlier scope-only run passed 37, not added to unique count. Includes both clue choices for all 389 Danish words across twelve languages, both 29-key layouts, actual DOM/physical guesses, gender/number, selected peer links, honest unavailable cousin support and script-link direction behavior. No full suite/real audio acceptance claimed.",
+    "checkDevelopment": "Initial build rejected three invalid reverse CJK targets; corrected by retaining only schema-valid directions. New checker initially compared objects across loadTS VM realms and used an older baseline hash; field-by-field checks and the actual saved intermediate baseline corrected. No content/validator was weakened to satisfy checks.",
+    "exactBaseComparison": "Remove 26 family additions and Familie label to reconstruct scope intermediate published blob 58737d5425f8574325cbcddb99b314fe8f82da06. Remove eight selected entries plus only 30 added Danish hint pairs and 23 new incoming exact links to reconstruct previous main published blob 2a86c333a70babcd5bc025acdff28883f3e9e284. Removing all 34 additive level mappings restores old 355 exact levels byte for byte. All old accepted answers, native/foreign existing non-Danish clues, media/maps and level decisions preserved.",
+    "sources": [
+      "content/source/danish-14.json",
+      "content/source/danish-15.json"
+    ],
+    "checks": [
+      "scripts/danish-14-check.cjs",
+      "scripts/danish-15-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "familyReference": "26/28 in English and Bokmål",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 355,
+        "danishClueSupports": 356
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 385,
+        "danishClueSupports": 386
+      },
+      "interpretation": "Counts are semantic review queues. Broader rows with explicit clues but no exact equivalent are intentional; not a claim that all Danish or foreign-language coverage is complete."
+    },
+    "limitations": [
+      "Full Danish content/themes/native grammar remain incomplete; Icelandic not started.",
+      "Legacy foreign-to-foreign links inside mixed glove/tie/dish groups and the male three-generation family branch still need cross-language review. Danish scoped links/support are explicitly assessed; no blanket legacy equivalence certification.",
+      "Chromium startup, real Norwegian category-before-both-clues audio/35-key layouts and Danish actual voices/29-key device tests remain open under fullReviewAfterControls; unchanged blocked probes not repeated.",
+      "PWA precache 142482.48 KiB, stale browser-data/router warnings and slow category menu persist. AI editorial review, not external native-speaker certification."
+    ],
+    "blockSizing": "Continued with family after the verified eight-word semantic block, rather than stopping there. 64 distinct new/changed entries, 374 integrated foreign pairs plus 34 native and 30 existing Danish pairs reviewed. Exact semantic links, script-type constraints and language-specific kinship distinctions constrained throughput; no fixed small word cap.",
+    "next": "Resolve remaining cousin gender choices and explicit male three-generation branch split, then all remaining vocabulary/categories/themes/native Danish grammar and locale flows. Keep deferred reviews open and preserve later language sequence, Babblarna revised visuals, +25% controls outside portrait mobile and fullReviewAfterControls/device checklist. Automation continues; no new forecast."
   }
 }
