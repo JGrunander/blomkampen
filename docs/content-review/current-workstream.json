@@ -5254,5 +5254,117 @@
       "AI editorial review, no external native-speaker certification."
     ],
     "next": "Continue Danish body meanings, then remaining categories/themes/native grammar and locale flows. Preserve independent implementation policy and languages, Babblarna, controls, full review order."
+  },
+  "danish11_12": {
+    "date": "2026-11-08",
+    "baseCommit": "5105527129b11d3124136aa9c04ba02177db7b7b",
+    "status": "body-and-clothing-blocks-implemented-full-danish-incomplete",
+    "complete": false,
+    "newPlayableEntries": 63,
+    "publishedDanishEntries": 316,
+    "reviewedForeignCluePairs": 693,
+    "reviewedNativeCluePairs": 63,
+    "newIndividualLevelDecisions": {
+      "easy": 18,
+      "medium": 29,
+      "hard": 16
+    },
+    "cumulativeDanishLevels": {
+      "easy": 145,
+      "medium": 132,
+      "hard": 39
+    },
+    "body": {
+      "newEntries": 37,
+      "foreignPairs": 407,
+      "nativePairs": 37,
+      "levels": {
+        "easy": 13,
+        "medium": 18,
+        "hard": 6
+      },
+      "danishRoundLookups": 444,
+      "inverseDanishLookups": 399
+    },
+    "clothing": {
+      "newEntries": 26,
+      "foreignPairs": 286,
+      "nativePairs": 26,
+      "levels": {
+        "easy": 5,
+        "medium": 11,
+        "hard": 10
+      },
+      "danishRoundLookups": 312,
+      "inverseDanishLookups": 278,
+      "notImplementedReferenceMeanings": [
+        "GLOVES / mittens",
+        "NECKTIE / kravat"
+      ]
+    },
+    "actualNewClueLookups": 1433,
+    "sources": [
+      "content/source/danish-11.json",
+      "content/source/danish-12.json"
+    ],
+    "checks": [
+      "scripts/danish-11-check.cjs",
+      "scripts/danish-12-check.cjs",
+      "scripts/danish-coverage-audit.cjs"
+    ],
+    "reviewScope": "Read all 693 foreign and 63 native pairs with individually authored Danish spelling/levels. Preserve outer belly MAVE versus stomach organ, whole-leg BEN versus a single bone, HÅR collective usage, single eyebrow ØJENBRYN versus ØJENVIPPE, LÅR versus whole leg and RØNTGENBILLEDE image versus radiation. Correct new German hair pair to collective strands and Finnish eyebrow pair to the whole hair strip; singularize Serbian lung clue without changing source answers. Preserve clothing HUE/HAT/KASKET, knit TRØJE, broad HELDRAGT rather than only winter snowsuit, BLAZER versus JAKKE, singular PYJAMAS and appropriate plural forms. Keep T-SHIRT hyphen and both original X-RAY/T-SHIRT body-or-clothing/expression categories. Existing foreign entries and accepted answers unchanged. No mechanical grammar templates.",
+    "openImplementationFindings": [
+      {
+        "meaning": "GLOVES",
+        "detail": "Original shared concept mixes generic gloves in English/other languages with explicit mittens in Finnish/Bokmål. Review Danish HANDSKER versus VANTER and exact peer links separately; do not silently assert generic glove = mitten."
+      },
+      {
+        "meaning": "NECKTIE",
+        "detail": "Original English/most foreign clues describe ordinary tie, but Swedish/Bokmål inherited descriptions specify an older cravat. Review SLIPS/KRAVAT and scoped semantic links before integrating; original answers preserved."
+      }
+    ],
+    "contentBuild": "passed",
+    "productionBuild": "passed",
+    "typeCheck": "passed; NODE_OPTIONS=--max-old-space-size=6144 tsc --noEmit -p tsconfig.app.json, exit 0 and empty log",
+    "tests": "35 passed in 3 files in final run: Danish runtime 18, newWordLevelPolicy 3, categoryMenu 14; maxWorkers=2, testTimeout=15000. Includes independent clues across twelve languages for all 316 Danish words, both rendered 29-key layouts, physical/screen guesses, new exact levels, noun number/gender, semantic distinctions, unchanged source filters and T-SHIRT solvable without a hyphen guess. Mocked voice checks are not actual audio acceptance. Intermediate body/color tests not added as unique tests.",
+    "exactBaseComparison": "Removing only 63 added Danish entries and three native category labels reconstructs preceding published blob 83a734447e3114e9ebe7d1cb4b162105a0ab0b3f (color checkpoint). Removing only these 63 exact-level mappings reconstructs 19a91aecb1e2d44a0c76209e4ed6b860283f2129. Body intermediate published blob 78cbcfa9cbdef952581f9a62489a9a76d493e21b reconstructs when only clothing is removed. All prior entries, words, clues, maps/media and exact levels unchanged.",
+    "coverage": {
+      "report": "docs/content-review/danish-coverage-inventory-2026-11-08.json",
+      "englishBody": "36/36",
+      "bokmalBody": "37/37",
+      "englishClothing": "25/27",
+      "bokmalClothing": "26/28",
+      "englishLexical": {
+        "reference": 1083,
+        "danishTargets": 298,
+        "danishClueSupports": 299
+      },
+      "bokmalLexical": {
+        "reference": 1130,
+        "danishTargets": 315,
+        "danishClueSupports": 316
+      },
+      "interpretation": "Reference queues only, not complete Danish or cross-language meaning certification. Broad PEN intentionally has clue support without exact KUGLEPEN equivalence. Other-language additional meanings and native Danish grammar require individual review."
+    },
+    "cumulativeThisContinuation": {
+      "blocks": [
+        10,
+        11,
+        12
+      ],
+      "newPlayableEntries": 90,
+      "reviewedForeignPairs": 990,
+      "reviewedNativePairs": 90,
+      "actualNewClueLookups": 2054,
+      "previousSavedCheckpoint": "5105527129b11d3124136aa9c04ba02177db7b7b",
+      "note": "Three consecutive reviewed subblocks; 27 colors saved before continuing 37 body and 26 clothing. Earlier 70 animal entries were already saved in prior checkpoint 55d4bb6 and are not counted again."
+    },
+    "limitations": [
+      "Full Danish vocabulary/themes/native grammar implementation remains incomplete; no Icelandic started.",
+      "Norwegian Chromium/current-build visual, actual category-before-both-clues audio and both 35-key device layouts, Danish actual voices and 29-key device acceptance remain open in fullReviewAfterControls. No unchanged blocked probes repeated.",
+      "No full repository suite pass claimed. Existing PWA precache 142397.81 KiB, stale browser-data/router warnings and slow category menu remain; final es/fr/de cases 5336/5467/5008 ms with 15000 ms limit.",
+      "AI editorial review, no external native-speaker certification. No new forecast justified."
+    ],
+    "next": "Resolve two clothing semantic findings first, then family/home and remaining vocabulary/themes/native grammar/locale flows. Preserve current language sequence and deferred environment checks, then Babblarna revised visual clues, +25% controls outside portrait mobile, fullReviewAfterControls and final user device checklist. Continue automation."
   }
 }
