@@ -6520,5 +6520,108 @@
       "AI editorial review, no external native-speaker/full-suite/device/audio certification."
     ],
     "next": "Continue same run with holidays when reviewed scope and build reserve allow; then properties, remaining themes/images/names/geography, native Danish ordinals/grammar and locale flows. All languages→Babblarna→controls→full review/checklist order and automation continue. No ETA from raw queue."
+  },
+  "danish33": {
+    "date": "2026-11-08",
+    "baseCommit": "6a34a6ad75ac9ae4c050a28743693171cfde686f",
+    "complete": false,
+    "newPlayableEntries": 21,
+    "changedExistingForeignQuestions": 9,
+    "changedExistingNativeCategories": 1,
+    "publishedDanishEntries": 741,
+    "candidateMeaningsReviewed": 31,
+    "foreignCandidatePairsRead": 341,
+    "integratedForeignPairs": 231,
+    "nativePairs": 21,
+    "existingDanishPairs": 9,
+    "newLevels": {
+      "easy": 4,
+      "medium": 5,
+      "hard": 12
+    },
+    "cumulativeLevels": {
+      "easy": 226,
+      "medium": 319,
+      "hard": 196
+    },
+    "actualClueLookups": {
+      "direct": 252,
+      "incoming": 240,
+      "total": 492
+    },
+    "sources": [
+      "content/source/danish-33.json"
+    ],
+    "check": "scripts/danish-33-check.cjs",
+    "review": "21 native holiday nouns and own direct/vague pairs. STEARINLYS avoids existing adjective LYS; FESTKAGE qualifies celebration bake while generic KAGE and chocolate-specific CHOKOLADEKAGE remain. Do not force all old generic celebration cakes into layered LAGKAGE. Danish FYRVÆRKERI/NYTÅR spelling; count/mass/period use individually reviewed, no foreign plurals or period number forced. Existing SKINKE reused via9 alias questions, retaining Food first, native wording and exact level, gaining Holidays. Native category label Højtider.231 foreign pairs read and retained in new copies with terminal punctuation only. Nine mixed/tradition-specific groups remain in explicit source queue.",
+    "referenceSources": [
+      "https://ordnet.dk/ddo/ordbog/karneval",
+      "https://ordnet.dk/ddo/ordbog/nyt%C3%A5r",
+      "https://www.folkekirken.dk/aarets-hoejtider/jul-og-advent/om-advent",
+      "https://www.folkekirken.dk/aarets-hoejtider/paaske/paaskens-dage/paaskedag"
+    ],
+    "contentBuild": "passed exit0",
+    "productionBuild": "passed exit0",
+    "typeCheck": "passed exit0",
+    "tests": "54 passed in3 files: runtime37,policy3,menu14;2workers15000ms. All30 Danish block checks pass; both clue choices for741 words on12 languages, both29-key DOM layouts, canonical input, noun/period/mass and category reuse. Historical47-food category assertion adapted only for declared ham augmentation. New test initially referred to nonexistent STEGE entry; erroneous assertion removed, no product content invented, final rerun passed. No full-suite/device/audio certification.",
+    "baselineIntegrity": "Remove only block33, nine alias fields, ham extra category and holiday label to reproduce published blob732b3ae020a9c61a7aefbe0450415d51bf098bda exactly. All720 prior exact levels unchanged by stable hash.",
+    "coverage": {
+      "en": {
+        "lexicalReference": 1083,
+        "targets": 622,
+        "clueSupport": 630,
+        "holidays": {
+          "label": "🎉 Holidays",
+          "referenceEntries": 31,
+          "explicitOrEquivalentDanishTarget": 22,
+          "danishClueAvailable": 22
+        }
+      },
+      "nb": {
+        "lexicalReference": 1130,
+        "targets": 726,
+        "clueSupport": 732,
+        "holidays": {
+          "label": "🎉 Høytider",
+          "referenceEntries": 30,
+          "explicitOrEquivalentDanishTarget": 21,
+          "danishClueAvailable": 21
+        }
+      }
+    },
+    "runFinal": {
+      "startBaseCommit": "d33a5712b56f26df74ac791422cde6f962b99341",
+      "blocks": [
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "newWords": 104,
+      "changedForeignQuestions": 88,
+      "changedOldNativeCategories": 2,
+      "distinctNewOrChanged": 194,
+      "foreignPairs": 1144,
+      "nativePairs": 104,
+      "existingDanishPairs": 88,
+      "integratedPairs": 1336,
+      "actualNewLookups": 2163,
+      "newLevels": {
+        "easy": 15,
+        "medium": 38,
+        "hard": 51
+      },
+      "scopeDecision": "Six substantial reviewed subblocks with successive main checkpoints. Older run134 words versus104 here reflects explicit botanical species, two vehicle scopes, five mixed school scopes and reviewed cultural queue with nine groups withheld; no fixed small word cap. Reserve final build/tests/GitHub verification rather than begin another mixed cultural block without time to finish review and validation."
+    },
+    "limitations": [
+      "Full Danish incomplete; no later language started.",
+      "Nine pending holiday groups: Christmas/New-Year tree, tinsel, Lucia, Swedish midsummer, Santa/New-Year gift-bringer, Swedish buffet and holiday ham, slava table and Ivanjdan. Do not translate Swedish midsummer mechanically to Danish SANKTHANS or Serbian New-Year figure into Christmas-only JULEMAND.",
+      "Chromium startup, actual Norwegian category-before-both-clues/35-key and Danish voice/29-key device tests remain OPEN for fullReviewAfterControls, no unchanged blocked retries.",
+      "PWA142945.96KiB; stale browser data/router/proxy warnings, menu performance, catalogue answer variants and older foreign-to-foreign meanings/incoming-only CJK direction constraints remain open.",
+      "AI editorial review, no external native-speaker/full-suite/device/audio certification."
+    ],
+    "next": "Start with nine explicit holiday scope groups in content/source/danish-33.json, then properties, remaining themes/images/names/geography, native Danish ordinals/grammar and locale flows. Complete independent Danish content before Icelandic. Keep later languages→reworked Babblarna visuals→controls+25% except portrait mobile→full review/fixes/user checklist order. Automation stays active. No ETA from raw queue."
   }
 }
