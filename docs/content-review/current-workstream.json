@@ -1942,7 +1942,7 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish42",
+    "latestCheckpoint": "danish43",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
@@ -7269,7 +7269,39 @@
         "existing CI content build"
       ],
       "standaloneChecks": "Run npm run content:build first.",
-      "rebuildCheck": "SHA-256 comparison after deleting the generated file; exact bank must be reproduced."
-    }
+      "rebuildCheck": "SHA-256 comparison after deleting the generated file; exact bank must be reproduced.",
+      "exactRebuildVerified": true
+    },
+    "savedCommit": "8d03e1f8b6f0bae32c2191c608b666359ed4f1ca"
+  },
+  "danish43": {
+    "date": "2026-11-09",
+    "baseCommit": "8d03e1f8b6f0bae32c2191c608b666359ed4f1ca",
+    "complete": false,
+    "newPlayableEntries": 10,
+    "publishedDanishEntries": 893,
+    "levels": {
+      "easy": 3,
+      "medium": 3,
+      "hard": 4
+    },
+    "totalDanishLevels": {
+      "easy": 246,
+      "medium": 381,
+      "hard": 266
+    },
+    "foreignPairs": 110,
+    "nativePairs": 10,
+    "actualNewClueLookups": 230,
+    "review": "All110 foreign clue pairs individually read and scoped to Danish names. New native Danish direct/vague clues. Danish Sven, Kristoffer and Arendal corroborated by licensed Danish LEGO/Disney sources; Marshmallow explicitly requests original English name without claiming a Danish dub name. Snemand/stentrold singular common-gender nouns; names have no forced grammatical number/gender. Arendal fictional, not mapped to real city. Prior883 bank/levels restored exactly by removing43.",
+    "sources": [
+      "https://www.lego.com/da-dk/themes/disney-frozen-2/characters",
+      "https://www.disney.dk/film/frost-2",
+      "https://www.youtube.com/watch?v=qRcNCkiswK0",
+      "https://www.disneystore.eu/frozen-mega-figurine-play-set-417131428090.html"
+    ],
+    "verification": "Content/production builds pass.40 Danish block scripts pass,230 new actual helper lookups.50 runtime/policy tests plus14 category-menu tests pass across3 files. TypeScript passes with6 GiB Node heap after default2 GiB exhausted; no code error suppressed. New tests cover all10 playable spellings, theme exceptions, singular nouns/proper names, original-English-name scope and old Norwegian spelling.",
+    "openFinalReview": "Previous environment/real Norwegian35-key/audio/category-before-both-clues and Danish30-key device/voice checks remain OPEN. No identical blocked browser retest. No external native-speaker or full-suite certification.",
+    "next": "Harry Potter theme10; then remaining themes/geography/buildings/nursery/native Danish grammar. Danish incomplete; later languages not started."
   }
 }

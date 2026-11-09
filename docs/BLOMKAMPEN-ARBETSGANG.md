@@ -2008,3 +2008,11 @@ Efter säker kontrollpunkt fortsätter Frost inom samma körning. Verklig dansk3
 ### Genererad runtime-bank, sparning efter danska 42
 
 GitHub-anslutningens 16 MiB-gräns nåddes när den minifierade runtime-banken med JSON-escapning skickades. `src/content/published.json` versionssparas därför inte längre; alla granskade källor och hela byggkedjan bevaras. Befintliga dev-, pretest- och produktionsbyggsteg samt CI genererar redan filen. Kör `npm run content:build` före fristående typ-/innehålls-/ledtrådskontroller. Ren omgenerering utan den lokala filen jämförs med SHA-256 mot den verifierade banken. Ingen ordpost eller ledtråd tas bort.
+
+## Danska 43 – Frost, 2026-11-09
+
+Bas: main `8d03e1f8` (TV-serieblock42 säkert sparat efter exakt omgenereringskontroll). Tio nya individuellt granskade svar: ELSA, ANNA, OLAF, SVEN, KRISTOFFER, HANS, ARENDAL, SNEMAND, STENTROLD och MARSHMALLOW. Tre Lätt, tre Medel, fyra Svår; totalt893 danska poster (246/381/266). Dansk stavning Sven/Arendal bevaras separat från norska Svein/Arendell; Arendal är det fiktiva riket och får ingen geografikoppling. Snemand/stentrold är singulara substantiv med en; egennamn får ingen påtvingad böjning. Marshmallow efterfrågas uttryckligen med originalets engelska namn, inte som en påstått verifierad dansk dubbningsform.
+
+Alla110 främmande språkpar genomlästa; tio egna danska par.230 verkliga direkta/inverserade ledtrådsuppslag och40 blockkontroller passerar. Borttagning av43 återställer alla883 äldre poster/nivåer exakt. Innehålls-/produktionsbygge, TypeScript med6 GiB Node-minne samt64 riktade tester (runtime47, nivåpolicy3, kategorimeny14) passerar. Första typkontrollen nådde standardminnets2 GiB-gräns; omkörningen med större heap rapporteras separat, inte som ett språk-/kodfel. PWA143430,07 KiB är fortsatt en känd prestandapunkt.
+
+Ingen upprepning av oförändrat Chromium-hinder. Verklig norsk kategori före båda ledtrådsvalen/35 tangenter och dansk30-tangenters enhets-/röstkontroll är fortsatt ÖPPNA i slutöversynen. Ingen extern modersmålsgranskning eller full testsvit påstås. Fortsätt direkt med Harry Potter inom samma körning efter säker kontrollpunkt, därefter återstående teman/geografi/byggnader/barnvisor och språkegen dansk grammatik. Danskan är inte klar.

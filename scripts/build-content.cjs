@@ -50,7 +50,8 @@ const danishPopNames=require('./danish-38.cjs').applyDanishPopNames(danishExpres
 const danishDisneyNames=require('./danish-39.cjs').applyDanishDisneyNames(danishPopNames);
 const danishFilmTitles=require('./danish-40.cjs').applyDanishFilmTitles(danishDisneyNames);
 const danishTv=require('./danish-41.cjs').applyDanishTv(danishFilmTitles);
-const bank=require('./danish-42.cjs').applyDanishSeries(danishTv);assertValid(bank);
+const danishSeries=require('./danish-42.cjs').applyDanishSeries(danishTv);
+const bank=require('./danish-43.cjs').applyDanishFrost(danishSeries);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
