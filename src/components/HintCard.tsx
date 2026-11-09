@@ -82,7 +82,7 @@ const HintCard = ({
       const labelWidth = widths.reduce((a, b) => a + b, 0);
       const gaps = Math.max(1, widths.length + (actions.length ? 1 : 0) - 1);
       const wrapped = labels.length > 0 && labelWidth + actionWidth + gaps * minimum > header.clientWidth;
-      const gap = wrapped ? minimum : Math.max(minimum, (header.clientWidth - labelWidth - actionWidth) / gaps);
+      const gap = minimum;
       header.style.setProperty("--hint-item-gap", `${gap}px`);
       header.dataset.categoryWrapped = String(wrapped);
       setCategoryWrapped(wrapped);

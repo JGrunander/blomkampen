@@ -686,3 +686,38 @@
     translate: 0 -10px;
   }
 }
+
+/* Content-sized clue card: keep controls readable without distributing blank space. */
+.word-game-shell .hint-shell.hint-shell {
+  width: fit-content;
+  min-width: 0;
+  justify-content: center;
+  margin-inline: auto;
+}
+.word-game-shell .game-hint-card.game-hint-card {
+  width: fit-content;
+  max-width: min(42rem, 100%);
+  min-width: 0;
+  margin-inline: auto;
+}
+.word-game-shell .hint-card-header.hint-card-header {
+  justify-content: center;
+  column-gap: .75rem;
+  grid-template-columns: auto minmax(0, max-content) auto;
+}
+.word-game-shell .hint-category-label.hint-category-label { flex: 0 1 auto; }
+.word-game-shell .hint-card-body.hint-card-body > p { flex-basis: 100%; }
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .hint-card-header.hint-card-header { column-gap: .5rem; }
+  .word-game-shell .hint-card-header.hint-card-header[data-category-wrapped="true"] {
+    grid-template-columns: minmax(0, max-content) 0 max-content;
+  }
+  .word-game-shell .hint-portrait-toolbar.hint-portrait-toolbar {
+    justify-content: center;
+    gap: .5rem;
+  }
+  .word-game-shell .hint-portrait-toolbar .hint-language-control.hint-language-control {
+    margin-inline: 0;
+    max-width: 100%;
+  }
+}
