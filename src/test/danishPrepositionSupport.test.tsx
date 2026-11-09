@@ -1,0 +1,15 @@
+import {afterEach,expect,it,vi} from 'vitest';
+import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {MemoryRouter} from 'react-router-dom';
+import HangmanGame from '@/components/HangmanGame';
+import {publishedCatalog} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {formatHintText} from '@/content/hintOrthography';
+vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
+vi.mock('@/hooks/useLetterSounds',()=>({useLetterSounds:()=>({playCorrectSound:vi.fn(),playWrongSound:vi.fn()})}));
+vi.mock('@/components/WordDisplay',()=>({default:(p:{word:string;guessedLetters:Set<string>})=><output data-testid="meaning-round">{p.word}:{[...p.guessedLetters].join('')}</output>}));
+afterEach(()=>{cleanup();localStorage.clear();window.history.replaceState({},'','/');});
+import prep from '../../content/source/danish-63.json';
+it('resolves both Danish clues for all400 native preposition contexts without changing their text or classes',()=>{let n=0;for(const g of prep.clueSets)for(const old of g.reviewedEntries){const e=publishedCatalog.entries.find(e=>e.entryId===old.entryId)!;expect(e.displayWord).toBe(old.displayWord);expect(e.partOfSpeech).toBe(old.partOfSpeech);expect(e.exercisePrompt).toBe(formatHintText(old.exercisePrompt!,e.language));const p=exerciseHint(publishedCatalog,e,'da')!;expect(p.hint).toBe(g.pair.hint+'\n'+e.exercisePrompt);expect(p.vagueHint).toBe(g.pair.vagueHint+'\n'+e.exercisePrompt);expect(p.hint).not.toBe(p.vagueHint);n++;}expect(n).toBe(400);});
+it('keeps native meanings separate at equal array indices and limits case explanations to actual contexts',()=>{const g=(k:string)=>prep.clueSets.find(g=>g.clueSetId===k)!;expect(g('rule.sr.preposition.14').reviewedEntries[0].displayWord).toBe('О');expect(g('rule.de.preposition.14').reviewedEntries[0].displayWord).toBe('AUS');expect(g('rule.fr.preposition.12').reviewedEntries[0].displayWord).toBe('EN');expect(g('rule.es.preposition.12').reviewedEntries[0].displayWord).toBe('PARA');expect(g('rule.de.preposition.1').pair.hint).toContain('akkusativ');expect(g('rule.de.preposition.19').pair.hint).toContain('disse skrevne eksempler');expect(g('rule.es.preposition.10').pair.hint).toContain('uden at');expect(g('rule.es.preposition.11').pair.hint).toContain('slutpunkt');});
+it.each(['easy','hard']as const)('plays native German ÜBER with Danish %s support and physical umlaut input',(mode)=>{localStorage.setItem('blomkampen.audioIntroSeen','1');window.history.replaceState({},'','/?entry=wordclass.20261101.de.preposition.003.0');render(<MemoryRouter><HangmanGame forcedLanguage="de" forcedHintLanguage="da" initialHintDifficulty={mode}/></MemoryRouter>);expect(screen.getByTestId('meaning-round').textContent).toBe('ÜBER:');expect(screen.getByText(mode==='easy'?/Højere placering eller passage/:/Lampens højde og springet/)).toBeTruthy();for(const key of ['ü','b','e','r'])fireEvent.keyDown(window,{key});expect(screen.getByTestId('meaning-round').textContent).toBe('ÜBER:ÜBER');});
