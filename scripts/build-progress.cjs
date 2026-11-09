@@ -1,0 +1,47 @@
+// Project the authoritative workstream at every content build; never infer
+// language completion from entry counts, missing clues or passing validators.
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+function progressFor(work) {
+ const sequence = work.activeLanguageSequence?.orderedLocales ?? work.languageContinuation?.order ?? [];
+ const active = work.activeLanguageSequence?.activeLocale ?? work.languageContinuation?.current;
+ const checkpoint = work.languageContinuation?.latestVerifiedRun ?? {};
+ const languages = {};
+ for (const code of sequence) {
+  let status = 'Planerat', remaining = 'Väntar på tidigare språk i arbetsordningen.', date = null;
+  if (code === 'fi' && work.finnishLevelsFinal04And05?.complete) {
+   status = 'Klart för överenskommen omfattning'; remaining = 'Gemensam slutöversyn återstår.'; date = work.finnishLevelsFinal04And05.date;
+  } else if (code === 'nb' && work.norwegianImplementation) {
+   status = work.norwegianImplementation.complete ? 'Klart' : 'Infört – slutkontroller återstår';
+   remaining = work.norwegianImplementation.complete ? 'Gemensam slutöversyn återstår.' : 'Verklig norsk uppläsning och visuell kontroll av tangentbord på aktuella enheter.';
+   date = work.norwegianAcceptanceRecheck20261108?.date ?? work.norwegianAcceptance86?.date;
+  } else if (code === active) {
+   status = checkpoint.complete ? 'Klart' : 'Pågår'; date = checkpoint.date;
+   remaining = code === 'da' ? 'Betydelser, nybörjartäckning, artiklar/numerus, ordningstal och alternativa svar. Därefter röst- och enhetskontroll.' : 'Återstående innehållsgranskning och slutkontroller enligt senaste arbetskontroll.';
+  }
+  if (status === 'Planerat' && sequence.indexOf(code) < sequence.indexOf(active)) {
+   status = 'Status behöver bekräftas'; remaining = 'Tidigare språk i ordningen; aktuell slutmarkering saknas i arbetslistan.';
+  }
+  languages[code] = {status, remaining, date};
+ }
+ const stages = [
+  ['babblarnaVisualCluesAfterLanguages', 'Babblarna: nya bildledtrådar', 'Efter samtliga planerade språk.'],
+  ['controlsSizeAfterBabblarna', 'Ljud-, fullskärms- och storleksknappar', 'Efter Babblarna.'],
+  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter knappändringarna; omfattar även öppna röst- och enhetskontroller.'],
+ ].map(([key, title, remaining]) => ({title, remaining, status: work[key]?.complete ? 'Klart' : work[key]?.status === 'planned-not-started' ? 'Planerat' : 'Se arbetslista'}));
+ const counters = [];
+ if (active === 'da') {
+  if (Number.isFinite(checkpoint.remainingOriginalEnglish400DistinctTargetsToReview)) counters.push(`${checkpoint.remainingOriginalEnglish400DistinctTargetsToReview} olika danska svar återstår att granska i referenslistan med 400 engelska nybörjarord.`);
+  if (Number.isFinite(checkpoint.remainingOriginalEnglish400ContextGaps)) counters.push(`${checkpoint.remainingOriginalEnglish400ContextGaps} källsammanhang i samma urval saknar ännu dansk koppling.`);
+ }
+ return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters};
+}
+function writeProgress(root, published) {
+ const source = fs.readFileSync(path.join(root, 'docs/content-review/current-workstream.json'), 'utf8');
+ const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(source).digest('hex').slice(0, 12);
+ const progress = {...progressFor(JSON.parse(source)), fingerprint, builtAt: new Date().toISOString(), commit: process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || null};
+ fs.writeFileSync(path.join(root, 'src/content/progress.generated.json'), JSON.stringify(progress, null, 2)+'\n');
+ fs.writeFileSync(path.join(root, 'public/build-info.json'), JSON.stringify({fingerprint, builtAt: progress.builtAt, commit: progress.commit})+'\n');
+}
+module.exports = {progressFor, writeProgress};

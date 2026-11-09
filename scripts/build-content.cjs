@@ -129,3 +129,5 @@ console.log(`Content: ${entries.length} published, ${bank.entries.length-entries
 
 
 
+
+require('./build-progress.cjs').writeProgress(root, published);

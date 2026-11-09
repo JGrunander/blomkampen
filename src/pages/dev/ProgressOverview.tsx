@@ -1,0 +1,52 @@
+import {useEffect, useState} from 'react';
+import {publishedCatalog, publishedWords} from '@/content/runtime';
+import {eligibleGameplayWords} from '@/utils/wordSelection';
+import {WORD_LEVELS} from '@/utils/wordLevels';
+import type {ContentLanguage} from '@/content/validation';
+import progress from '@/content/progress.generated.json';
+import {Button} from '@/components/ui/button';
+
+// Source this overview entirely from the built game, never localStorage/catalog.
+const languageCodes = Object.keys(publishedCatalog.languageVariants) as ContentLanguage[];
+const plannedNames: Record<string,string> = {'is':'Íslenska',it:'Italiano','en-US':'English (USA)','en-CA':'English (Kanada)','en-AU':'English (Australien)'};
+const rows = [...languageCodes, ...Object.keys(progress.languages).filter(l=>!languageCodes.includes(l as ContentLanguage))].map(code=>{
+ const language = code as ContentLanguage;
+ const entries = publishedCatalog.entries.filter(e=>e.language===language);
+ const words = languageCodes.includes(language) ? publishedWords(language) : [];
+ const levels = Object.fromEntries(WORD_LEVELS.map(level=>[level,new Set(eligibleGameplayWords(words,level,language).map(w=>w.word)).size]));
+ const recorded = (progress.languages as Record<string,{status:string;remaining:string;date:string|null}>)[code];
+ return {code, name:publishedCatalog.languageVariants[language]?.name ?? plannedNames[code] ?? code, entries:entries.length, categories:new Set(entries.flatMap(e=>e.categoryIds)).size, levels, status:recorded?.status ?? 'Infört – gemensam slutöversyn återstår', remaining:recorded?.remaining ?? 'Språk, ledtrådar, nivåer, uppläsning och enhetskontroller ingår i slutöversynen.', date:recorded?.date};
+});
+const date = (value:string)=>new Date(value.length===10 ? value+'T12:00:00Z' : value).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',...(value.length===10 ? {dateStyle:'medium' as const} : {dateStyle:'medium' as const,timeStyle:'short' as const})});
+
+export default function ProgressOverview(){
+ const [versionCheck,setVersionCheck] = useState('');
+ const [newer,setNewer] = useState(false);
+ async function checkVersion(){
+  setVersionCheck('Kontrollerar sidversion…');
+  try {
+   const response=await fetch('/build-info.json?check='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw new Error('Version unavailable');
+   const latest=await response.json();
+   if(typeof latest.fingerprint!=='string')throw new Error('Invalid version');
+   const changed=latest.fingerprint!==progress.fingerprint;
+   setNewer(changed);
+   setVersionCheck(changed?'En annan version finns på servern. Ladda om för att läsa den. Spara eller exportera först eventuella lokala ändringar.':'Den inlästa versionen matchar serverns version.');
+  } catch {setVersionCheck('Kunde inte kontrollera serverns version. Tabellen visar den inlästa versionen.');}
+ }
+ useEffect(()=>{void checkVersion();},[]);
+ return <section aria-label="Arbetsstatus" className="space-y-4">
+  <div className="rounded-xl border bg-muted/40 p-4 space-y-2">
+   <h2 className="text-lg font-bold">Aktuellt arbetsläge</h2>
+   <p className="text-sm">{publishedCatalog.entries.length} godkända övningsposter · {languageCodes.length} inlagda språk. Planerade språk visas också nedan.</p>
+   <p className="text-sm">Senaste registrerade arbetskontroll: {progress.reviewedAt ? date(progress.reviewedAt) : 'saknas'}{progress.checkpoint ? ` · ${progress.checkpoint}` : ''}. Byggd {date(progress.builtAt)}.</p>
+   <p className="text-xs text-muted-foreground">Inläst version: {progress.fingerprint}{progress.commit ? ` · GitHub ${progress.commit.slice(0,8)}` : ' · GitHub-version saknas i byggmiljön'}. Lokala utkast påverkar inte denna översikt.</p>
+   <div className="flex flex-wrap items-center gap-2"><Button variant="outline" size="sm" onClick={()=>void checkVersion()}>Kontrollera sidversion</Button>{newer&&<Button size="sm" onClick={()=>window.location.reload()}>Ladda om sidan</Button>}<p role="status" className="text-sm">{versionCheck}</p></div>
+   <p className="text-sm text-muted-foreground">Versionskontrollen jämför med denna webbplats. Den bevisar inte att senaste GitHub-ändringen är publicerad. Arbetsstatus uppdateras från arbetslistan vid varje nytt bygge.</p>
+  </div>
+  <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="p-3 text-left font-semibold">Språk: innehåll och återstående arbete</caption><thead className="bg-muted"><tr>{['Språk','Arbetsstatus','Godkända poster','Lätt','Medel','Svår','Kategorier','Återstår / senast kontrollerat'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.code} className="border-t align-top"><th className="p-3">{row.name}</th><td className="p-3 font-semibold">{row.status}</td><td className="p-3 tabular-nums">{row.entries || '—'}</td>{WORD_LEVELS.map(level=><td key={level} className="p-3 tabular-nums">{row.entries ? row.levels[level] : '—'}</td>)}<td className="p-3">{row.entries ? row.categories : '—'}</td><td className="min-w-64 p-3">{row.remaining}{row.date&&<span className="mt-1 block text-xs text-muted-foreground">Kontrollerat {date(row.date)}</span>}</td></tr>)}</tbody></table></div>
+  <p className="text-sm text-muted-foreground">Lätt, Medel och Svår räknar unika spelbara svar per nivå, inklusive Barnvisor. Prov, Babblarna och teckenspråk ingår inte. Antal poster eller kategorier innebär inte att ett språk är färdiggranskat. ”Klart för överenskommen omfattning” gäller språkarbetet; den gemensamma slutöversynen redovisas separat.</p>
+  {progress.counters.length>0&&<div className="rounded-xl border p-4"><h3 className="font-bold">Pågående språk: avgränsad återstående granskning</h3><ul className="list-disc pl-5 text-sm">{progress.counters.map(text=><li key={text}>{text}</li>)}</ul><p className="mt-2 text-sm text-muted-foreground">Detta är ett kontrollurval, inte ett totalmått eller en procent för hela språkets färdigställande.</p></div>}
+  <div className="rounded-xl border p-4"><h3 className="font-bold">Efter språken</h3><ul className="space-y-2 mt-2">{progress.stages.map(stage=><li key={stage.title} className="text-sm"><strong>{stage.title}: {stage.status}.</strong> {stage.remaining}</li>)}</ul></div>
+ </section>;
+}

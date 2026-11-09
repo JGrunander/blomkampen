@@ -9,14 +9,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import LanguageExercise from './LanguageExercise';
 import {draftDifferences,reconcileDraft} from '@/content/draftReconciliation';
-import {publishedCatalog, publishedWords} from '@/content/runtime';
-import {eligibleGameplayWords} from '@/utils/wordSelection';
-import {WORD_LEVELS} from '@/utils/wordLevels';
-// Count each answer once within each playable level, using the game's own filters.
-const playableLevelCounts=Object.fromEntries(languageIds.map(language=>{
- const words=publishedWords(language);
- return [language,Object.fromEntries(WORD_LEVELS.map(level=>[level,new Set(eligibleGameplayWords(words,level,language).map(word=>word.word)).size]))];
-}));
+import ProgressOverview from './ProgressOverview';
 const KEY='blomkampen.content.draft.v1';
 export function downloadJson(name:string,value:unknown){const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 const selectClass='min-h-10 max-w-full rounded-md border border-input bg-background px-3 text-sm';
@@ -44,11 +37,11 @@ export default function ContentPanel(){
  function newEntry(){const l=(lang==='all'?'sv':lang) as ContentLanguage;const mode=l==='ja'?'kana':l==='ko'?'hangul':l==='zh-Hans'?'hanzi-tiles':'alphabet';openEntry({entryId:'custom.'+crypto.randomUUID(),conceptId:'concept.'+crypto.randomUUID(),language:l,categoryIds:[category==='all'?bank.categories[0].id:category],displayWord:'',acceptedAnswers:[''],hint:'',difficulty:'easy',exerciseType:'vocabulary',reviewStatus:'draft',inputAlphabetId:l,inputMode:mode,...(['ja','ko','zh-Hans'].includes(l)?{reading:'',answerUnits:[],pronunciationSystem:l==='ja'?'kana' as const:l==='ko'?'hangul' as const:'pinyin' as const}:{})});}
  const errorBox=issues.length>0&&<div role="alert" className="rounded-lg border border-destructive p-3 text-sm"><strong>Kontrollera innehållet</strong><ul className="list-disc pl-5">{issues.map((s,i)=><li key={i}>{s}</li>)}</ul></div>;
  return <section className="space-y-5">
-  <header><h1 className="text-2xl font-bold">Ord, kategorier och språk</h1><p className="mt-1 text-sm text-muted-foreground">{bank.entries.length} poster · {bank.categories.length} kategorier · {languageIds.length} registrerade språk. Antalen gäller övningsposter, inte unika ord. Lokala ändringar behöver exporteras och föras in innan eleverna får dem.</p></header>
+  <header><h1 className="text-2xl font-bold">Ord, kategorier och språk</h1></header>
+  <ProgressOverview />
+  <h2 className="text-lg font-bold">Lokalt redigeringsutkast</h2>
+  <p className="text-sm text-muted-foreground">{bank.entries.length} poster · {bank.categories.length} kategorier · {Object.keys(bank.languageVariants).length} språk i utkastet. Detta är din arbetskopia på denna enhet. Den ändrar inte statusöversikten eller elevernas spel.</p>
   {stale&&<p role="alert" className="rounded-lg border border-amber-500 p-3 text-sm">Ditt lokala utkast bygger på en äldre ordbank. Spara en återställningskopia och välj Jämför med senaste innan vanlig export. Att spara ett ord uppdaterar inte utkastets basversion.</p>}
-  <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="sr-only">Antal ord och kategorier per språk</caption><thead className="bg-muted"><tr><th className="p-3">Språk</th><th>Godkända i utkastet</th><th>Utkast / granskning</th><th className="px-3">Lätt</th><th className="px-3">Medel</th><th className="px-3">Svår</th><th>Kategorier godkända / alla</th></tr></thead><tbody>{languageIds.map(l=>{const entries=bank.entries.filter(e=>e.language===l);return <tr key={l} className="border-t"><th className="p-3"><button className="underline" onClick={()=>filter(setLang,l)}>{bank.languageVariants[l].name}</button></th><td>{entries.filter(e=>e.reviewStatus==='published').length}</td><td>{entries.filter(e=>e.reviewStatus!=='published').length}</td><td className="px-3 tabular-nums">{playableLevelCounts[l].easy}</td><td className="px-3 tabular-nums">{playableLevelCounts[l].medium}</td><td className="px-3 tabular-nums">{playableLevelCounts[l].hard}</td><td>{new Set(entries.filter(e=>e.reviewStatus==='published').flatMap(e=>e.categoryIds)).size} / {new Set(entries.flatMap(e=>e.categoryIds)).size}</td></tr>;})}</tbody></table></div>
-  <p className="text-sm text-muted-foreground">Lätt, Medel och Svår visar unika spelbara svar per nivå i den inlästa spelbanken, inklusive Barnvisor. Prov, Babblarna och teckenspråk ingår inte. Samma svar räknas en gång per nivå. Lokala utkast påverkar inte dessa antal.</p>
-  <p className="text-sm">Den inlästa spelbanken innehåller {publishedCatalog.entries.length} godkända poster i {new Set(publishedCatalog.entries.map(e=>e.language)).size} språk. Publicering och kontroll av elevsidan görs separat.</p>
   <div className="flex flex-wrap gap-2">
    <Button disabled={stale} onClick={()=>downloadJson('catalog.json',{...bank,baseRevision:draftBaseRevision})}>Exportera ordbank</Button>
    {stale&&<><Button variant="outline" onClick={()=>downloadJson('ordbank-aterstallningskopia.json',{baseRevision:draftBaseRevision,bank})}>Spara återställningskopia</Button><Button onClick={()=>{setSelectedChanges(new Set());setReconciling(true);}}>Jämför med senaste</Button></>}
