@@ -1942,25 +1942,25 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish74",
+    "latestCheckpoint": "danish75",
     "latestVerifiedRun": {
       "date": "2026-11-09",
-      "baseCommit": "d325c006b7563855d8dba7594dd18b67fc44edb0",
+      "baseCommit": "cc29b954651c63f451c4aab45742c35fa35a2ac0",
       "complete": false,
       "status": "implemented-code-verified-full-language-acceptance-open",
-      "newPlayableEntries": 2,
-      "newWords": [
-        "ULD",
-        "KONDITOR"
-      ],
-      "newLevelDecisions": 2,
-      "reviewedMultilingualCluePairs": 24,
-      "newlyAuthoredCluePairs": 13,
-      "reusedReviewedCluePairs": 11,
-      "newExplicitDanishTargetLinks": 56,
-      "newWordClueLookups": 24,
-      "targetClueLookups": 672,
-      "actualTargetResolutions": 56,
+      "reviewedNativeDanishCluePairs": 160,
+      "reviewedEnglishSourcePairs": 160,
+      "reviewedExactDanishLevelRetentions": 160,
+      "reviewedLevelCounts": {
+        "easy": 72,
+        "medium": 68,
+        "hard": 20
+      },
+      "filledMissingNeuterTags": 14,
+      "newPlayableEntries": 0,
+      "newCluePairs": 0,
+      "newLevelDecisions": 0,
+      "actualClueLookups": 1920,
       "publishedDanishEntries": 1170,
       "ordinaryAssessedEntries": 1164,
       "ordinaryTotalLevels": {
@@ -1969,102 +1969,62 @@
         "hard": 442
       },
       "separateExceptionEntries": 6,
-      "source": "content/source/danish-74.json",
+      "source": "content/source/danish-75.json",
       "dictionarySources": [
-        "https://ordnet.dk/ddo/ordbog/uld?entry_id=12004583",
-        "https://ordnet.dk/ddo/ordbog/konditor?entry_id=11027235"
+        "https://ordnet.dk/ddo/ordbog/fly",
+        "https://ordnet.dk/ddo/ordbog/12007914",
+        "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe_1",
+        "https://ordnet.dk/ddo/ordbog/br%C3%B8d?entry_id=11006523",
+        "https://ordnet.dk/ddo/ordbog/sm%C3%B8r",
+        "https://ordnet.dk/ddo/ordbog/kamera",
+        "https://ordnet.dk/ddo/ordbog/slik",
+        "https://ordnet.dk/ddo/ordbog/kridt",
+        "https://ordnet.dk/ddo/ordbog/11026041",
+        "https://ordnet.dk/ddo/ordbog/ur",
+        "https://ordnet.dk/ddo/ordbog/12007947",
+        "https://ordnet.dk/ddo/ordbog?query=viskel%C3%A6der",
+        "https://ordnet.dk/ddo/ordbog/glas?entry_id=11018095",
+        "https://ordnet.dk/ddo/ordbog/gr%C3%A6s"
       ],
-      "verification": "Content/production builds,TypeScript6GiB,all71 Danish block checks and19 distinct targeted tests across5 files pass. The5 new lexical tests also reran after correcting a test-only extra argument;3 affected runtime regressions verified.56 actual equivalentEntry resolutions,24 new-word and672 target exerciseHint lookups across12 languages. New ordinary exact levels checked by newWordLevelPolicy. Removing74 restores the complete previous bank and all-language level table exactly. No full suite or real browser/voice/device certification;existing component timing/RPC and device checks remain OPEN without unchanged retries.",
-      "pwaPrecacheKiB": 144603.22,
-      "broadMissingDanishSupport": 0,
+      "verification": "Content/production builds,TypeScript6GiB,all72 Danish block checks and15 targeted tests in4 files pass after the second checkpoint runtime changes. Additionally1 updated existing fallback regression passes in isolation.160 actual equivalentEntry target resolutions and1920 exerciseHint lookups across12 clue languages;native direct/vague pairs and their English source pairs individually read in two80-row subblocks. Actual32-key alphabet and isWordSolved tested for all160 answers,including two-word expressions.14 dictionary-checked missing neuter tags filled,including KIRSEBÆR fruit sense1 rather than common-gender tree sense2. Removing75 restores the full74 runtime bank;all-language levels exactly unchanged.19 distinct targeted tests passed at checkpoint74;3 new tests plus1 corrected existing fallback regression add up to23 distinct targeted tests this run,with selected tests repeated after14 metadata changes. No full-suite,external native-speaker,real browser/voice/device certification;old blocked checks remain OPEN.",
+      "pwaPrecacheKiB": 144603.61,
+      "remainingOriginalEnglish400DistinctTargetsToReview": 236,
+      "remainingOriginalEnglish400ContextGaps": 6,
+      "remainingLinkedSourceContexts": 258,
+      "additionalLinkedSourceContextsBeyondOnePerTarget": 22,
       "remainingReferenceTargetGaps": 315,
-      "originalEnglish400Inventory": {
-        "reference": "docs/content-review/english-beginner-400-2026-11-04.md",
-        "distinctReferenceAnswers": 400,
-        "currentSourceContexts": 424,
-        "sourceContextsWithDanishTarget": 418,
-        "sourceContextsWithoutDanishTarget": 6,
-        "answerSpellingsWithEveryCurrentContextLinked": 394,
-        "distinctPlayableDanishTargets": 396,
-        "distinctTargetLevels": {
-          "easy": 170,
-          "medium": 181,
-          "hard": 45
-        },
-        "supportUnavailable": 0,
-        "remainingSourceIds": [
-          "legacy.en.0306",
-          "beginner.en.20261104.verb.cut",
-          "nursery.lyric.en-sheep.3.en",
-          "legacy.en.0640",
-          "legacy.en.0202",
-          "nursery.lyric.en-sheep.1.en"
-        ]
-      },
-      "beginnerInventoryScope": "Historic list of400 distinct English beginner answer spellings,compared with current explicitly Easy English vocabulary contexts for those spellings. Includes distinct current contexts for homographs and repeated thematic uses. This is not reconstruction of the exact historical424 IDs,nor a complete cross-language or Danish beginner acceptance certificate. Danish native levels are read from exact existing decisions,never copied from English Easy.",
-      "beginnerInventoryReport": "docs/content-review/danish-original-english400-current.json",
-      "referenceCoverage": {
-        "sv": {
-          "lexical": 1119,
-          "linked": 1072,
-          "danishClues": 1119
-        },
-        "en": {
-          "lexical": 1083,
-          "linked": 1039,
-          "danishClues": 1083
-        },
-        "sr": {
-          "lexical": 1063,
-          "linked": 1011,
-          "danishClues": 1063
-        },
-        "de": {
-          "lexical": 1022,
-          "linked": 1001,
-          "danishClues": 1022
-        },
-        "es": {
-          "lexical": 997,
-          "linked": 977,
-          "danishClues": 997
-        },
-        "zh-Hans": {
-          "lexical": 968,
-          "linked": 948,
-          "danishClues": 968
-        },
-        "ja": {
-          "lexical": 1013,
-          "linked": 992,
-          "danishClues": 1013
-        },
-        "ko": {
-          "lexical": 975,
-          "linked": 953,
-          "danishClues": 975
-        },
-        "fr": {
-          "lexical": 1045,
-          "linked": 1021,
-          "danishClues": 1045
-        },
-        "fi": {
-          "lexical": 1143,
-          "linked": 1120,
-          "danishClues": 1143
-        },
-        "nb": {
-          "lexical": 1130,
-          "linked": 1109,
-          "danishClues": 1130
-        }
-      },
-      "sizeReason": "Lexical meaning work,not a comparable bulk Danish clue-authoring batch:56 incoming target decisions and2 new words with24 reviewed multilingual pairs(13 newly authored,11 reused). Remaining references include native tense/form exercises,gender-neutral family terms,cutting/pen/mailbox scopes and culturally specific song/TV contexts,which require separate decisions rather than forced Danish lemmas. Also established reproducible400-answer reference inventory and verified historical,level,regression,type and production quality. No arbitrary small word cap.",
-      "next": "Continue native Danish beginner/meaning review using the400-reference inventory,including FULL container meaning and other original languages. Distinguish gender-neutral cousin from FÆTTER/KUSINE,scissors/knife from cliff KLIPPE,generic pens from KUGLEPEN,incoming/outgoing mail and English lyric gaps from ordinary Danish vocabulary. Remaining native articles/numbers,ordinal100 reuse and correct whole-word alternatives still open. Danish incomplete;no later language started.",
+      "openNumberReviewWords": [
+        "BRØD",
+        "SMØR",
+        "SLIK",
+        "KRIDT",
+        "JORD",
+        "GRÆS"
+      ],
+      "scopeLimit": "Approval covers the160 displayed native/source meaning pairs and retained word levels,plus14 dictionary-reviewed article tags. It does not certify every synonym/alternative,all metadata,all original beginner languages or Danish completion. No word-count or authored-clue count inflation.",
+      "sizeReason": "Continued after verified main checkpoint74 with160 existing distinct native clue pairs and160 individually justified native level retentions in two80-row subblocks,then repaired14 newly identified article gaps. No extra words invented to meet a quota. Newly authored multilingual pairs13 at74 are separate from160 already-existing Danish pairs reviewed here.",
+      "next": "Continue remaining236 distinct Danish targets and22 additional linked English source contexts beyond one-per-native target(258 linked contexts still unreviewed),all6 unlinked reference contexts,and the original Swedish/Serbian/other beginner coverage. Continue other unassessed native articles and the six flagged count/mass metadata cases separately;do not treat approved clue/level scopes as full entry or language acceptance. Ordinal100 and correct whole-word alternatives remain open.",
       "blocks": [
-        74
-      ]
+        74,
+        75
+      ],
+      "runNewWords": 2,
+      "runNewExplicitLinks": 56,
+      "runReviewedNewWordMultilingualPairs": 24,
+      "runAuthoredMultilingualPairs": 13,
+      "runReusedNewWordPairs": 11,
+      "cloudflareEvidence": {
+        "checkedGitHubCommit": "cc29b954651c63f451c4aab45742c35fa35a2ac0",
+        "githubCombinedState": "pending",
+        "individualStatuses": 0,
+        "interpretation": "Empty GitHub status set;not a Cloudflare result or proof of an in-progress deployment. Preview and actual production commit remain unverified. Documented Cloudflare login issue remains open;no unchanged login retry."
+      },
+      "regressionCorrection": {
+        "status": "fixed-test-expectation-verified",
+        "test": "src/test/danishRuntime.test.tsx",
+        "case": "Danish support for math.ordinal.100.en is already available,while no exact Danish ordinal target is implemented. Honest missing-clue fallback now checked with uncovered Swedish local-exam entry hp.sv.2010-b.01. No production code change.",
+        "passed": 1
+      }
     }
   },
   "finnishVocabulary07": {
@@ -8664,5 +8624,79 @@
     },
     "sizeReason": "Lexical meaning work,not a comparable bulk Danish clue-authoring batch:56 incoming target decisions and2 new words with24 reviewed multilingual pairs(13 newly authored,11 reused). Remaining references include native tense/form exercises,gender-neutral family terms,cutting/pen/mailbox scopes and culturally specific song/TV contexts,which require separate decisions rather than forced Danish lemmas. Also established reproducible400-answer reference inventory and verified historical,level,regression,type and production quality. No arbitrary small word cap.",
     "next": "Continue native Danish beginner/meaning review using the400-reference inventory,including FULL container meaning and other original languages. Distinguish gender-neutral cousin from FÆTTER/KUSINE,scissors/knife from cliff KLIPPE,generic pens from KUGLEPEN,incoming/outgoing mail and English lyric gaps from ordinary Danish vocabulary. Remaining native articles/numbers,ordinal100 reuse and correct whole-word alternatives still open. Danish incomplete;no later language started."
+  },
+  "danish75": {
+    "date": "2026-11-09",
+    "baseCommit": "cc29b954651c63f451c4aab45742c35fa35a2ac0",
+    "complete": false,
+    "status": "implemented-code-verified-full-language-acceptance-open",
+    "reviewedNativeDanishCluePairs": 160,
+    "reviewedEnglishSourcePairs": 160,
+    "reviewedExactDanishLevelRetentions": 160,
+    "reviewedLevelCounts": {
+      "easy": 72,
+      "medium": 68,
+      "hard": 20
+    },
+    "filledMissingNeuterTags": 14,
+    "newPlayableEntries": 0,
+    "newCluePairs": 0,
+    "newLevelDecisions": 0,
+    "actualClueLookups": 1920,
+    "publishedDanishEntries": 1170,
+    "ordinaryAssessedEntries": 1164,
+    "ordinaryTotalLevels": {
+      "easy": 257,
+      "medium": 465,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "source": "content/source/danish-75.json",
+    "dictionarySources": [
+      "https://ordnet.dk/ddo/ordbog/fly",
+      "https://ordnet.dk/ddo/ordbog/12007914",
+      "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe_1",
+      "https://ordnet.dk/ddo/ordbog/br%C3%B8d?entry_id=11006523",
+      "https://ordnet.dk/ddo/ordbog/sm%C3%B8r",
+      "https://ordnet.dk/ddo/ordbog/kamera",
+      "https://ordnet.dk/ddo/ordbog/slik",
+      "https://ordnet.dk/ddo/ordbog/kridt",
+      "https://ordnet.dk/ddo/ordbog/11026041",
+      "https://ordnet.dk/ddo/ordbog/ur",
+      "https://ordnet.dk/ddo/ordbog/12007947",
+      "https://ordnet.dk/ddo/ordbog?query=viskel%C3%A6der",
+      "https://ordnet.dk/ddo/ordbog/glas?entry_id=11018095",
+      "https://ordnet.dk/ddo/ordbog/gr%C3%A6s"
+    ],
+    "verification": "Content/production builds,TypeScript6GiB,all72 Danish block checks and15 targeted tests in4 files pass after the second checkpoint runtime changes. Additionally1 updated existing fallback regression passes in isolation.160 actual equivalentEntry target resolutions and1920 exerciseHint lookups across12 clue languages;native direct/vague pairs and their English source pairs individually read in two80-row subblocks. Actual32-key alphabet and isWordSolved tested for all160 answers,including two-word expressions.14 dictionary-checked missing neuter tags filled,including KIRSEBÆR fruit sense1 rather than common-gender tree sense2. Removing75 restores the full74 runtime bank;all-language levels exactly unchanged.19 distinct targeted tests passed at checkpoint74;3 new tests plus1 corrected existing fallback regression add up to23 distinct targeted tests this run,with selected tests repeated after14 metadata changes. No full-suite,external native-speaker,real browser/voice/device certification;old blocked checks remain OPEN.",
+    "pwaPrecacheKiB": 144603.61,
+    "remainingOriginalEnglish400DistinctTargetsToReview": 236,
+    "remainingOriginalEnglish400ContextGaps": 6,
+    "remainingLinkedSourceContexts": 258,
+    "additionalLinkedSourceContextsBeyondOnePerTarget": 22,
+    "remainingReferenceTargetGaps": 315,
+    "openNumberReviewWords": [
+      "BRØD",
+      "SMØR",
+      "SLIK",
+      "KRIDT",
+      "JORD",
+      "GRÆS"
+    ],
+    "scopeLimit": "Approval covers the160 displayed native/source meaning pairs and retained word levels,plus14 dictionary-reviewed article tags. It does not certify every synonym/alternative,all metadata,all original beginner languages or Danish completion. No word-count or authored-clue count inflation.",
+    "sizeReason": "Continued after verified main checkpoint74 with160 existing distinct native clue pairs and160 individually justified native level retentions in two80-row subblocks,then repaired14 newly identified article gaps. No extra words invented to meet a quota. Newly authored multilingual pairs13 at74 are separate from160 already-existing Danish pairs reviewed here.",
+    "next": "Continue remaining236 distinct Danish targets and22 additional linked English source contexts beyond one-per-native target(258 linked contexts still unreviewed),all6 unlinked reference contexts,and the original Swedish/Serbian/other beginner coverage. Continue other unassessed native articles and the six flagged count/mass metadata cases separately;do not treat approved clue/level scopes as full entry or language acceptance. Ordinal100 and correct whole-word alternatives remain open.",
+    "cloudflareEvidence": {
+      "checkedGitHubCommit": "cc29b954651c63f451c4aab45742c35fa35a2ac0",
+      "githubCombinedState": "pending",
+      "individualStatuses": 0,
+      "interpretation": "Empty GitHub status set;not a Cloudflare result or proof of an in-progress deployment. Preview and actual production commit remain unverified. Documented Cloudflare login issue remains open;no unchanged login retry."
+    },
+    "regressionCorrection": {
+      "status": "fixed-test-expectation-verified",
+      "test": "src/test/danishRuntime.test.tsx",
+      "case": "Danish support for math.ordinal.100.en is already available,while no exact Danish ordinal target is implemented. Honest missing-clue fallback now checked with uncovered Swedish local-exam entry hp.sv.2010-b.01. No production code change.",
+      "passed": 1
+    }
   }
 }

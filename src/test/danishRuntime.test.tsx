@@ -39,8 +39,9 @@ it('resolves both Danish clue choices independently in every word language for t
  const cat=publishedWords('da').find(w=>w.word==='KAT')!;expect(getHintInLanguage(cat,'da','en').hint).toContain('meows');expect(getHintInLanguage(cat,'da','nb').hint).toContain('mjauer');expect(cat.word).toBe('KAT');
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
-it('reports unavailable Danish clues honestly for uncovered meanings',()=>{
- const uncovered=publishedWords('en').find(w=>w.entryId==='math.ordinal.100.en')!;expect(getHintInLanguage(uncovered,'en','da').translationAvailable).toBe(false);expect(getHintInLanguage(uncovered,'en','da').hint).toContain('endnu ikke');
+it('distinguishes available ordinal support from honestly unavailable local-exam clues',()=>{
+ const ordinal=publishedWords('en').find(w=>w.entryId==='math.ordinal.100.en')!;const pair=getHintInLanguage(ordinal,'en','da');expect(pair.translationAvailable).toBe(true);expect(pair.hint).toContain('Skriv ordningstallet');expect(pair.vagueHint).toContain('99');expect(equivalentEntry(publishedCatalog,publishedCatalog.entries.find(e=>e.entryId===ordinal.entryId)!,'da')).toBeNull();
+ const uncovered=publishedWords('sv').find(w=>w.entryId==='hp.sv.2010-b.01')!;expect(uncovered).toBeTruthy();expect(getHintInLanguage(uncovered,'sv','da').translationAvailable).toBe(false);expect(getHintInLanguage(uncovered,'sv','da').hint).toContain('endnu ikke');
 });
 it('renders all 32 Danish keys in both layouts and preserves accent distinctions',()=>{
  render(<Keyboard language="da" guessedLetters={new Set()} correctLetters={new Set()} onGuess={vi.fn()} disabled={false} letterSize={1} rowCount={3} onRowCountChange={vi.fn()} userSetRowCount/>);
