@@ -2077,3 +2077,12 @@ Nästa: Europas80 referensrader,55 byggnadsreferenser, fyra barnviseövningar, s
 Innehålls-/produktionsbygge,109 tester i8 filer,46 blockkontroller och TypeScript med6GiB godkända. Ett ogiltigt testfält på WordData togs bort före slutlig typkontroll; ingen produktionskod berörd. Borttagning49 återställer föregående innehåll och996 nivåbeslut exakt. Verklig enhetsuppläsning/pek- och layoutacceptans samt oförändrat Chromium-hinder ligger fortsatt ÖPPNA till slutöversynen enligt beslut8 november. Inga blockerade browserprober upprepade. PWA143895.48KiB kvarstår som prestandapunkt.
 
 Kontrollpunkt sparas innan nästa delblock med39 huvudstäder i samma körning. Danskan är INTE klar; därefter återstår byggnader55 referenser,barnvisor4,dansk grammatik26,ordinal100 och tidigare avgränsningsfrågor. Babblarna-bilder,knappar och stor översyn ligger kvar i beslutad ordning.
+
+
+### Danska50 – Europas huvudstäder, 9 november 2026
+
+Fortsättning efter kontrollpunkt49:39 individuellt granskade huvudstads-/förbundsstadsfrågor,429 främmande och39 danska ledtrådspar samt897 faktiska helperuppslag. Totalt80 nya Europaposter och1840 uppslag i körningen49–50. Danskan1082 spelposter,1076 nivåbeslut(256 Lätt,443 Medel,377 Svår),6 Babblarna-undantag. Bruxelles,Prag,Lissabon,Bukarest,Athen,Rom,Nicosia och Chisinau granskade separat. Bern förbundsby,Amsterdam huvudstad; Luxembourg by och San Marino by skiljer stadsfrågorna från landsfrågorna med uttrycklig suffixinstruktion.
+
+Innehålls-/produktionsbygge,TypeScript6GiB,110 tester i8 filer och47 blockkontroller godkända. Borttagning50 återställer föregående1043 poster och1037 nivåbeslut exakt. Lokala flaggor,verklig kartgeometri och huvudstadskoordinater/projektioner testade via befintliga genomgångar på alla språk. Ingen verklig röst/enhetsacceptans påstås; Chromium-/norska ljud- och35-tangentkontroller,danska enhetskontroller och tidigare öppna granskningspunkter ligger kvar till slutöversynen. PWA144014.66KiB fortsatt öppen prestandapunkt.
+
+Nästa del:55 byggnader. Inventering visar äldre generiska skyskrapeledtrådar som behöver särskiljas i de nya danska ledtrådsparen. Därefter barnvisor4,egen dansk grammatik26,ordinal100 och tidigare avgränsningar. Inga senare språk eller Babblarna-bilder startade; danskan INTE klar.

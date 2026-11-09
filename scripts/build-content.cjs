@@ -57,7 +57,8 @@ const danishGeography=require('./danish-45.cjs').applyDanishGeography(danishPott
 const danishOrdinals=require('./danish-46.cjs').applyDanishOrdinals(danishGeography);
 const danishBabblarna=require('./danish-47.cjs').applyDanishBabblarna(danishOrdinals);
 const danishAfrica=require('./danish-48.cjs').applyDanishAfrica(danishBabblarna);
-const bank=require('./danish-49.cjs').applyDanishEuropeCountries(danishAfrica);assertValid(bank);
+const danishEuropeCountries=require('./danish-49.cjs').applyDanishEuropeCountries(danishAfrica);
+const bank=require('./danish-50.cjs').applyDanishEuropeCapitals(danishEuropeCountries);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
