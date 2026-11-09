@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),s=require('../content/source/danish-73.json');
+function applyDanishGender73(bank){const changes=new Map(s.changes.map(p=>[p.entryId,p]));let n=0;const entries=bank.entries.map(e=>{const p=changes.get(e.entryId);if(!p)return e;assert.equal(e.language,'da');assert.equal(e.partOfSpeech,'noun');assert.equal(e.displayWord,p.word);assert.equal(e.grammaticalGender,p.hadGender?p.priorGender:undefined);assert.equal(e.grammaticalNumber,p.priorNumber??undefined);n++;return{...e,grammaticalGender:p.reviewedGender};});assert.equal(n,86);return{...bank,entries};}
+function removeDanishGender73ForComparison(bank){for(const p of s.changes){const e=bank.entries.find(e=>e.entryId===p.entryId);if(p.hadGender)e.grammaticalGender=p.priorGender;else delete e.grammaticalGender;}return bank;}
+module.exports={applyDanishGender73,removeDanishGender73ForComparison};

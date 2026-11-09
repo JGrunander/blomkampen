@@ -1942,29 +1942,24 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish72",
+    "latestCheckpoint": "danish73",
     "latestVerifiedRun": {
       "date": "2026-11-09",
-      "baseCommit": "0d7735ae0c25cdaff8525c6b1c04b0ba0da8b6c3",
+      "baseCommit": "36a50c9771538b1be27ac6ed8cbcfab95e0cd30c",
       "complete": false,
-      "status": "implemented-content-code-verified-final-acceptance-open",
+      "status": "implemented-code-verified-full-language-acceptance-open",
+      "reviewedDanishArticleDecisions": 407,
+      "metadataCorrections": 86,
+      "formerlyMissingNeuter": 85,
+      "correctedCommonToNeuter": [
+        "SLIPS"
+      ],
+      "reviewedNeuter": 86,
+      "reviewedCommon": 321,
       "newPlayableEntries": 0,
       "newCluePairs": 0,
-      "reviewedMeaningGroups": 130,
-      "newExplicitDanishLinks": 359,
-      "sourceLanguages": {
-        "sr": 69,
-        "de": 56,
-        "es": 34,
-        "fr": 76,
-        "ja": 43,
-        "ko": 11,
-        "zh-Hans": 1,
-        "sv": 33,
-        "en": 36
-      },
-      "actualTargetResolutions": 359,
-      "targetClueLookups": 4308,
+      "newLevelDecisions": 0,
+      "actualClueLookups": 4884,
       "publishedDanishEntries": 1168,
       "ordinaryAssessedEntries": 1162,
       "ordinaryTotalLevels": {
@@ -1973,72 +1968,19 @@
         "hard": 442
       },
       "separateExceptionEntries": 6,
-      "verification": "Content/production builds,TypeScript6GiB,all69 Danish block checks and9 targeted non-component tests in3 files pass.359 actual equivalentEntry target resolutions and4308 target exerciseHint lookups across12 clue languages;all prior source clue directions compared unchanged. Removing72 restores entire previous runtime bank and all-language levels exactly. Existing component timing/RPC,Chromium,real voice/browser/device checks remain OPEN;no unchanged blocked tests rerun or reported passed.",
-      "reviewSource": "content/source/danish-72.json",
-      "broadMissingDanishSupport": 0,
-      "referenceCoverage": {
-        "sv": {
-          "lexical": 1119,
-          "linked": 1069,
-          "danishClues": 1119
-        },
-        "en": {
-          "lexical": 1083,
-          "linked": 1035,
-          "danishClues": 1083
-        },
-        "sr": {
-          "lexical": 1063,
-          "linked": 1009,
-          "danishClues": 1063
-        },
-        "de": {
-          "lexical": 1022,
-          "linked": 998,
-          "danishClues": 1022
-        },
-        "es": {
-          "lexical": 997,
-          "linked": 974,
-          "danishClues": 997
-        },
-        "zh-Hans": {
-          "lexical": 968,
-          "linked": 936,
-          "danishClues": 968
-        },
-        "ja": {
-          "lexical": 1013,
-          "linked": 980,
-          "danishClues": 1013
-        },
-        "ko": {
-          "lexical": 975,
-          "linked": 941,
-          "danishClues": 975
-        },
-        "fr": {
-          "lexical": 1045,
-          "linked": 1018,
-          "danishClues": 1045
-        },
-        "fi": {
-          "lexical": 1143,
-          "linked": 1118,
-          "danishClues": 1143
-        },
-        "nb": {
-          "lexical": 1130,
-          "linked": 1109,
-          "danishClues": 1130
-        }
-      },
-      "pwaPrecacheKiB": 144593.97,
-      "next": "Continue remaining native lexical coverage,original400 beginner-meaning/native-level audit and whole-word alternative answers. Distinguish foreign native-form/tense exercises from shared lexical meanings;do not mechanically link them to Danish infinitives. Complete ordinal100 reuse without cardinal/ordinal conflation or duplicate answers. Danish incomplete;no later language started.",
-      "blocks": [
-        72
+      "verification": "Content/production builds,TypeScript6GiB,all70 Danish block checks,7 focused schema/gender/level tests and14 selected existing Danish runtime regressions pass.4884 actual helper lookups for407 reviewed nouns across12 clue languages;both clue forms unchanged. Removing73 restores entire previous runtime bank and all-language exact levels. One selected older food regression initially hit the default5s timeout;only that test was retried once with20s budget and unchanged assertions before saving. No full suite,real browser/voice/device or external native-speaker certification. Existing component timing/RPC and device checks remain OPEN;no unchanged blocked probes repeated.",
+      "source": "content/source/danish-73.json",
+      "dictionarySources": [
+        "https://ordnet.dk/ddo/ordbog/11047751",
+        "https://www.ordnet.dk/ddo/ordbog/lametta?def_id=21046213&entry_id=11029509",
+        "https://ordnet.dk/ddo/ordbog/11024041"
       ],
-      "sizeReason": "Two coherent reviewed subblocks:56 beginner meaning groups221 links,then74 legacy/compound groups138 links.359 links are not359 new words or new authored clue pairs.131 candidate groups were read;outgoing-mailbox group excluded,130 groups retained. French poussette uses existing KLAPVOGN while Swedish BARNVAGN uses existing BARNEVOGN. Necessary signature/regression/build checks reserved;no superficial mass translation."
+      "pwaPrecacheKiB": 144596.39,
+      "next": "Continue remaining Danish lexical coverage,original400 beginner-meaning/native-level audit,ordinal100 reuse and whole-word alternative answers. CJK legacy animal/nursery meanings still need explicit playable target review;foreign tense/native-form exercises must remain distinct from Danish infinitives. The neuter schema gap is fixed for85 explicit et decisions andSLIPS;unassessed nouns are not certified by this checkpoint. Danish incomplete;no later language started.",
+      "sizeReason": "Different work type from new clue authoring:all407 previously explicit native article decisions reviewed together,85 missing neuter tags filled and1 erroneous article classification corrected. No artificial160-word cap or new duplicate words. Time also used to restore818 locked dependencies after workspace pruning and run necessary schema,signature,regression and production checks.",
+      "blocks": [
+        73
+      ]
     }
   },
   "finnishVocabulary07": {
@@ -8474,5 +8416,49 @@
     },
     "pwaPrecacheKiB": 144593.97,
     "next": "Continue remaining native lexical coverage,original400 beginner-meaning/native-level audit and whole-word alternative answers. Distinguish foreign native-form/tense exercises from shared lexical meanings;do not mechanically link them to Danish infinitives. Complete ordinal100 reuse without cardinal/ordinal conflation or duplicate answers. Danish incomplete;no later language started."
+  },
+  "danish73": {
+    "date": "2026-11-09",
+    "baseCommit": "36a50c9771538b1be27ac6ed8cbcfab95e0cd30c",
+    "complete": false,
+    "status": "implemented-code-verified-full-language-acceptance-open",
+    "reviewedDanishArticleDecisions": 407,
+    "metadataCorrections": 86,
+    "formerlyMissingNeuter": 85,
+    "correctedCommonToNeuter": [
+      "SLIPS"
+    ],
+    "reviewedNeuter": 86,
+    "reviewedCommon": 321,
+    "newPlayableEntries": 0,
+    "newCluePairs": 0,
+    "newLevelDecisions": 0,
+    "actualClueLookups": 4884,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "verification": "Content/production builds,TypeScript6GiB,all70 Danish block checks,7 focused schema/gender/level tests and14 selected existing Danish runtime regressions pass.4884 actual helper lookups for407 reviewed nouns across12 clue languages;both clue forms unchanged. Removing73 restores entire previous runtime bank and all-language exact levels. One selected older food regression initially hit the default5s timeout;only that test was retried once with20s budget and unchanged assertions before saving. No full suite,real browser/voice/device or external native-speaker certification. Existing component timing/RPC and device checks remain OPEN;no unchanged blocked probes repeated.",
+    "source": "content/source/danish-73.json",
+    "dictionarySources": [
+      "https://ordnet.dk/ddo/ordbog/11047751",
+      "https://www.ordnet.dk/ddo/ordbog/lametta?def_id=21046213&entry_id=11029509",
+      "https://ordnet.dk/ddo/ordbog/11024041"
+    ],
+    "pwaPrecacheKiB": 144596.39,
+    "next": "Continue remaining Danish lexical coverage,original400 beginner-meaning/native-level audit,ordinal100 reuse and whole-word alternative answers. CJK legacy animal/nursery meanings still need explicit playable target review;foreign tense/native-form exercises must remain distinct from Danish infinitives. The neuter schema gap is fixed for85 explicit et decisions andSLIPS;unassessed nouns are not certified by this checkpoint. Danish incomplete;no later language started.",
+    "sizeReason": "Different work type from new clue authoring:all407 previously explicit native article decisions reviewed together,85 missing neuter tags filled and1 erroneous article classification corrected. No artificial160-word cap or new duplicate words. Time also used to restore818 locked dependencies after workspace pruning and run necessary schema,signature,regression and production checks."
+  },
+  "danishNeuterMetadataResolution20261109": {
+    "status": "schema-and-reviewed-source-decisions-fixed",
+    "schemaValue": "neuter",
+    "reviewedArticles": 407,
+    "changedEntries": 86,
+    "scope": "407 explicit native Danish en/et source decisions only. Historical source14 en SLIPS superseded by73 dictionary-reviewed neuter correction. LAMETTA remains common. No automatic singular added to mass nouns and no gender inferred for unassessed entries.",
+    "remaining": "Full Danish word/beginner/alternative-answer coverage and external/device acceptance remain open."
   }
 }

@@ -32,7 +32,7 @@ export interface ContentEntry {
   inputAlphabetId: ContentLanguage;
   partOfSpeech?: string;
   learningGoals?: string[];
-  grammaticalGender?: "masculine" | "feminine" | "common";
+  grammaticalGender?: "masculine" | "feminine" | "common" | "neuter";
   grammaticalNumber?: "singular" | "plural";
   geoEntityId?: string;
   requiredMediaId?: string;
@@ -147,7 +147,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if(e.partOfSpeech!==undefined&&!["noun","proper-noun","adjective","verb","tense","compound","other","adverb","preposition","interjection","particle","letter","determiner","classifier","suffix","numeral","pronoun","conjunction","subjunction","na-adjective","adnominal","adverbial-expression","adjectival-expression","verbal-expression"].includes(e.partOfSpeech))fail("partOfSpeech","Unknown word class",id);
     if(e.practiceKind!==undefined&&!['word-recall','sentence-completion'].includes(e.practiceKind))fail('practiceKind','Unknown learning aim',id);
     if(e.practiceKind==='sentence-completion'&&(!e.exercisePrompt||e.exercisePrompt==='___'))fail('practiceKind','Sentence practice needs a real sentence',id);
-    if(e.grammaticalGender!==undefined&&!["masculine","feminine","common"].includes(e.grammaticalGender))fail("grammaticalGender","Invalid grammatical gender",id);
+    if(e.grammaticalGender!==undefined&&!["masculine","feminine","common","neuter"].includes(e.grammaticalGender))fail("grammaticalGender","Invalid grammatical gender",id);
     if(e.grammaticalNumber!==undefined&&!["singular","plural"].includes(e.grammaticalNumber))fail("grammaticalNumber","Invalid grammatical number",id);
     if(e.learningGoals!==undefined&&(!Array.isArray(e.learningGoals)||e.learningGoals.some(g=>!["tense","compound","open-compound","hyphenated-compound","closed-compound"].includes(g))||new Set(e.learningGoals).size!==e.learningGoals.length))fail("learningGoals","Invalid or duplicate learning goal",id);
     if (e.exerciseType === 'nursery-lyric') {
