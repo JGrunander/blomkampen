@@ -1940,27 +1940,28 @@
     "onlyResumeWhenBuildPasses": true,
     "stopAfter": "fullReviewAfterControls-and-delivered-user-device-checklist",
     "complete": false,
-    "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
+    "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish63",
+    "latestCheckpoint": "danish65",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        63
+        64,
+        65
       ],
-      "baseCommit": "3be0b194654918e830065711c4cddc621c875188",
+      "baseCommit": "b86734343b93a1762d5c657d4ff450663aa407dc",
       "newDanishEntries": 0,
-      "newIncomingDanishBindings": 400,
-      "authoredCluePairs": 80,
-      "actualNewClueLookups": 400,
+      "newIncomingDanishBindings": 1120,
+      "authoredCluePairs": 160,
+      "actualNewClueLookups": 1120,
       "publishedDanishEntries": 1168,
       "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "Content and production builds,TypeScript6GiB,60 Danish block checks and17 targeted tests in4 files pass.400 new actual exerciseHint lookups with both Danish clue forms;native German ÜBER round in both Danish clue modes with physical umlaut guesses;previous QUICKLY and BØRN regressions. Initial concurrent run had6 game-test timeouts at5000ms;sequential rerun with15000ms per-test budget passes. No production logic changed to mask timeouts. Removing63 restores entire prior bank and all-language level file exactly. No full-suite,external native-speaker,browser,real voice/touch/device certification.",
+      "tests": "Content and production builds,TypeScript6GiB,62 Danish block checks and16 targeted tests in3 files pass with15000ms game-test budget and one worker,sequentially before the other expensive checks.1120 actual new exerciseHint lookups:403 native determiner contexts plus717 native verb contexts. Actual English EACH and French ÉCRIRE rounds with both Danish clue choices,simulated key events in jsdom and distinct French É/E;Danish BØRN regression. Removing65 then64 restores whole previous bank and all-language level file exactly. Exact single-word answer disclosure checked across all160 new pairs;Danish fly accidentally exposed English FLY and was changed before final passing checks. No full-suite,external native-speaker,current-build browser,real voice/touch/device certification.",
       "complete": false,
-      "sizeReason": "Continued from Serbian/German into Spanish/French within this run:80 source-specific groups and400 native contexts individually read. Native cases,goal/location/time/recipient/material distinctions and regressions require review and sequential checks;not400 newly authored words. No fixed small word cap.",
-      "open": "3788 missing lookup directions in897 review groups outside1099 local exams. Remaining content is work,not deferred tests or a missing-word count. Device/audio/browser and PWA performance remain OPEN.",
-      "next": "Continue remaining native word-class/sentence support sets after completed preposition groups;then lexical semantic links,ordinal100 reuse and original400 beginner meanings against native Danish levels. Danish incomplete;no Icelandic or later language,Babblarna visuals or controls started."
+      "sizeReason": "Latest user ambition met:160 individually authored pairs vs80 last comparable run. First80 native determiner groups403 contexts,then continued directly with80 semantic verb groups717 contexts.1120 reviewed bindings are not1120 newly authored pairs or new words. Shared sequential expensive checks preserve memory/test reliability;no fixed small cap.",
+      "open": "2668 missing lookup directions in737 review groups outside1099 local exams. Remaining content is work,not deferred tests or a missing-word count. Device/audio/browser and PWA performance remain OPEN.",
+      "next": "Continue native Chinese classifier and Japanese/Korean particle support with their own context-specific rules;then remaining semantic word-class/verb/adjective and vocabulary links,ordinal100 reuse and original400 beginner meanings against native Danish levels. Danish incomplete;no later language,Babblarna or controls started."
     }
   },
   "finnishVocabulary07": {
@@ -8028,5 +8029,63 @@
     },
     "pwaPrecacheKiB": 144442.61,
     "next": "Continue remaining native word-class/sentence support sets after completed preposition groups;then lexical semantic links,ordinal100 reuse and original400 beginner meanings against native Danish levels. Danish incomplete;no Icelandic or later language,Babblarna visuals or controls started."
+  },
+  "danish64": {
+    "date": "2026-11-09",
+    "baseCommit": "b86734343b93a1762d5c657d4ff450663aa407dc",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "authoredDanishCluePairs": 80,
+    "newDanishSupportBindings": 403,
+    "actualNewClueLookups": 403,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "review": "80 explicit English/German/Spanish/French determiner groups;all attached native contexts individually read. English A/AN follows sound including HOUR;EACH is individual-focused and can cover groups larger than two;EVERY whole coverage;possession includes body/kinship relations,not literal ownership. German EIN includes neuter accusative as well as nominative;EINEM masculine/neuter dative,EINER feminine dative in these examples;EUER plural addressee;IHR feminine referent in this context. Spanish three demonstrative distances;TU unaccented attributive form. French gender/number follow the noun,not possessor;CET vowel sound and MA/TA consonant-initial examples. Native alternatives/ambiguous older prompts not certified resolved. No new exercises,answers,levels,equivalence links or mechanical Danish grammar copies.",
+    "verification": "Content and production builds,TypeScript6GiB,62 Danish block checks and16 targeted tests in3 files pass with15000ms game-test budget and one worker,sequentially before the other expensive checks.1120 actual new exerciseHint lookups:403 native determiner contexts plus717 native verb contexts. Actual English EACH and French ÉCRIRE rounds with both Danish clue choices,simulated key events in jsdom and distinct French É/E;Danish BØRN regression. Removing65 then64 restores whole previous bank and all-language level file exactly. Exact single-word answer disclosure checked across all160 new pairs;Danish fly accidentally exposed English FLY and was changed before final passing checks. No full-suite,external native-speaker,current-build browser,real voice/touch/device certification.",
+    "openFinalReview": "Unchanged Chromium socket startup issue;real Norwegian category-before-both-clues and both35-key layouts;real Danish32-key device/audio acceptance OPEN for fullReviewAfterControls per8November policy. No unchanged blocked probe repeated. Earlier neuter metadata,alternative whole-word answers,semantic/beginner coverage,map-marker requirements,old lyric context quality and PWA performance remain OPEN. Shared-set availability does not resolve every old native ambiguity or close full-language coverage.",
+    "sources": [
+      "https://dictionary.cambridge.org/grammar/british-grammar/determiners-and-types-of-determiners",
+      "https://grammis.ids-mannheim.de/systematische-grammatik/373",
+      "https://www.ucm.es/plataformaele/determinativos",
+      "https://www.dictionnaire-academie.fr/article/A9C1214",
+      "https://dictionnaire-academie.fr/article/A9M2580"
+    ]
+  },
+  "danish65": {
+    "date": "2026-11-09",
+    "baseCommit": "b86734343b93a1762d5c657d4ff450663aa407dc",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "authoredDanishCluePairs": 80,
+    "newDanishSupportBindings": 717,
+    "actualNewClueLookups": 717,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "review": "80 semantic verb groups,717 existing native answer/form contexts read individually in9 source languages. All prompts are original word recall ___,not translated Danish grammar rules. Preserve Serbian reflexive/aspect forms,German reflexive and sharp-S,Spanish/French phrases and accents,Japanese kana phrases,Chinese characters,Korean spaces and script-unit behavior. Japanese とぶ jump vs そらをとぶ fly;あるく walking;きる clothing vs cutting and おる break vs fold distinguished by semantic group. Korean 잡다 take/grasp vs 쥐다 hold,받다 receive/catch in ball sense;닦다 wiping without universal drying-only claim. Count versus calculate,teach versus study,draw versus apply color,lock versus close,fold versus tear/break reviewed independently. Existing polysemy and source word-recall ambiguity not certified eliminated;no new equivalence links,answers or levels.",
+    "verification": "Content and production builds,TypeScript6GiB,62 Danish block checks and16 targeted tests in3 files pass with15000ms game-test budget and one worker,sequentially before the other expensive checks.1120 actual new exerciseHint lookups:403 native determiner contexts plus717 native verb contexts. Actual English EACH and French ÉCRIRE rounds with both Danish clue choices,simulated key events in jsdom and distinct French É/E;Danish BØRN regression. Removing65 then64 restores whole previous bank and all-language level file exactly. Exact single-word answer disclosure checked across all160 new pairs;Danish fly accidentally exposed English FLY and was changed before final passing checks. No full-suite,external native-speaker,current-build browser,real voice/touch/device certification.",
+    "openFinalReview": "Unchanged Chromium socket startup issue;real Norwegian category-before-both-clues and both35-key layouts;real Danish32-key device/audio acceptance OPEN for fullReviewAfterControls per8November policy. No unchanged blocked probe repeated. Earlier neuter metadata,alternative whole-word answers,semantic/beginner coverage,map-marker requirements,old lyric context quality and PWA performance remain OPEN. Shared-set availability does not resolve every old native ambiguity or close full-language coverage.",
+    "broadCoverageAudit": {
+      "missingLookups": 2668,
+      "reviewGroups": 737,
+      "excludedLocalExamEntries": 1099,
+      "byExerciseType": {
+        "vocabulary": 438,
+        "grammar-completion": 2230
+      }
+    },
+    "pwaPrecacheKiB": 144464.65,
+    "next": "Continue native Chinese classifier and Japanese/Korean particle support with their own context-specific rules;then remaining semantic word-class/verb/adjective and vocabulary links,ordinal100 reuse and original400 beginner meanings against native Danish levels. Danish incomplete;no later language,Babblarna or controls started."
   }
 }
