@@ -1942,44 +1942,128 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish73",
+    "latestCheckpoint": "danish74",
     "latestVerifiedRun": {
       "date": "2026-11-09",
-      "baseCommit": "36a50c9771538b1be27ac6ed8cbcfab95e0cd30c",
+      "baseCommit": "d325c006b7563855d8dba7594dd18b67fc44edb0",
       "complete": false,
       "status": "implemented-code-verified-full-language-acceptance-open",
-      "reviewedDanishArticleDecisions": 407,
-      "metadataCorrections": 86,
-      "formerlyMissingNeuter": 85,
-      "correctedCommonToNeuter": [
-        "SLIPS"
+      "newPlayableEntries": 2,
+      "newWords": [
+        "ULD",
+        "KONDITOR"
       ],
-      "reviewedNeuter": 86,
-      "reviewedCommon": 321,
-      "newPlayableEntries": 0,
-      "newCluePairs": 0,
-      "newLevelDecisions": 0,
-      "actualClueLookups": 4884,
-      "publishedDanishEntries": 1168,
-      "ordinaryAssessedEntries": 1162,
+      "newLevelDecisions": 2,
+      "reviewedMultilingualCluePairs": 24,
+      "newlyAuthoredCluePairs": 13,
+      "reusedReviewedCluePairs": 11,
+      "newExplicitDanishTargetLinks": 56,
+      "newWordClueLookups": 24,
+      "targetClueLookups": 672,
+      "actualTargetResolutions": 56,
+      "publishedDanishEntries": 1170,
+      "ordinaryAssessedEntries": 1164,
       "ordinaryTotalLevels": {
-        "easy": 256,
-        "medium": 464,
+        "easy": 257,
+        "medium": 465,
         "hard": 442
       },
       "separateExceptionEntries": 6,
-      "verification": "Content/production builds,TypeScript6GiB,all70 Danish block checks,7 focused schema/gender/level tests and14 selected existing Danish runtime regressions pass.4884 actual helper lookups for407 reviewed nouns across12 clue languages;both clue forms unchanged. Removing73 restores entire previous runtime bank and all-language exact levels. One selected older food regression initially hit the default5s timeout;only that test was retried once with20s budget and unchanged assertions before saving. No full suite,real browser/voice/device or external native-speaker certification. Existing component timing/RPC and device checks remain OPEN;no unchanged blocked probes repeated.",
-      "source": "content/source/danish-73.json",
+      "source": "content/source/danish-74.json",
       "dictionarySources": [
-        "https://ordnet.dk/ddo/ordbog/11047751",
-        "https://www.ordnet.dk/ddo/ordbog/lametta?def_id=21046213&entry_id=11029509",
-        "https://ordnet.dk/ddo/ordbog/11024041"
+        "https://ordnet.dk/ddo/ordbog/uld?entry_id=12004583",
+        "https://ordnet.dk/ddo/ordbog/konditor?entry_id=11027235"
       ],
-      "pwaPrecacheKiB": 144596.39,
-      "next": "Continue remaining Danish lexical coverage,original400 beginner-meaning/native-level audit,ordinal100 reuse and whole-word alternative answers. CJK legacy animal/nursery meanings still need explicit playable target review;foreign tense/native-form exercises must remain distinct from Danish infinitives. The neuter schema gap is fixed for85 explicit et decisions andSLIPS;unassessed nouns are not certified by this checkpoint. Danish incomplete;no later language started.",
-      "sizeReason": "Different work type from new clue authoring:all407 previously explicit native article decisions reviewed together,85 missing neuter tags filled and1 erroneous article classification corrected. No artificial160-word cap or new duplicate words. Time also used to restore818 locked dependencies after workspace pruning and run necessary schema,signature,regression and production checks.",
+      "verification": "Content/production builds,TypeScript6GiB,all71 Danish block checks and19 distinct targeted tests across5 files pass. The5 new lexical tests also reran after correcting a test-only extra argument;3 affected runtime regressions verified.56 actual equivalentEntry resolutions,24 new-word and672 target exerciseHint lookups across12 languages. New ordinary exact levels checked by newWordLevelPolicy. Removing74 restores the complete previous bank and all-language level table exactly. No full suite or real browser/voice/device certification;existing component timing/RPC and device checks remain OPEN without unchanged retries.",
+      "pwaPrecacheKiB": 144603.22,
+      "broadMissingDanishSupport": 0,
+      "remainingReferenceTargetGaps": 315,
+      "originalEnglish400Inventory": {
+        "reference": "docs/content-review/english-beginner-400-2026-11-04.md",
+        "distinctReferenceAnswers": 400,
+        "currentSourceContexts": 424,
+        "sourceContextsWithDanishTarget": 418,
+        "sourceContextsWithoutDanishTarget": 6,
+        "answerSpellingsWithEveryCurrentContextLinked": 394,
+        "distinctPlayableDanishTargets": 396,
+        "distinctTargetLevels": {
+          "easy": 170,
+          "medium": 181,
+          "hard": 45
+        },
+        "supportUnavailable": 0,
+        "remainingSourceIds": [
+          "legacy.en.0306",
+          "beginner.en.20261104.verb.cut",
+          "nursery.lyric.en-sheep.3.en",
+          "legacy.en.0640",
+          "legacy.en.0202",
+          "nursery.lyric.en-sheep.1.en"
+        ]
+      },
+      "beginnerInventoryScope": "Historic list of400 distinct English beginner answer spellings,compared with current explicitly Easy English vocabulary contexts for those spellings. Includes distinct current contexts for homographs and repeated thematic uses. This is not reconstruction of the exact historical424 IDs,nor a complete cross-language or Danish beginner acceptance certificate. Danish native levels are read from exact existing decisions,never copied from English Easy.",
+      "beginnerInventoryReport": "docs/content-review/danish-original-english400-current.json",
+      "referenceCoverage": {
+        "sv": {
+          "lexical": 1119,
+          "linked": 1072,
+          "danishClues": 1119
+        },
+        "en": {
+          "lexical": 1083,
+          "linked": 1039,
+          "danishClues": 1083
+        },
+        "sr": {
+          "lexical": 1063,
+          "linked": 1011,
+          "danishClues": 1063
+        },
+        "de": {
+          "lexical": 1022,
+          "linked": 1001,
+          "danishClues": 1022
+        },
+        "es": {
+          "lexical": 997,
+          "linked": 977,
+          "danishClues": 997
+        },
+        "zh-Hans": {
+          "lexical": 968,
+          "linked": 948,
+          "danishClues": 968
+        },
+        "ja": {
+          "lexical": 1013,
+          "linked": 992,
+          "danishClues": 1013
+        },
+        "ko": {
+          "lexical": 975,
+          "linked": 953,
+          "danishClues": 975
+        },
+        "fr": {
+          "lexical": 1045,
+          "linked": 1021,
+          "danishClues": 1045
+        },
+        "fi": {
+          "lexical": 1143,
+          "linked": 1120,
+          "danishClues": 1143
+        },
+        "nb": {
+          "lexical": 1130,
+          "linked": 1109,
+          "danishClues": 1130
+        }
+      },
+      "sizeReason": "Lexical meaning work,not a comparable bulk Danish clue-authoring batch:56 incoming target decisions and2 new words with24 reviewed multilingual pairs(13 newly authored,11 reused). Remaining references include native tense/form exercises,gender-neutral family terms,cutting/pen/mailbox scopes and culturally specific song/TV contexts,which require separate decisions rather than forced Danish lemmas. Also established reproducible400-answer reference inventory and verified historical,level,regression,type and production quality. No arbitrary small word cap.",
+      "next": "Continue native Danish beginner/meaning review using the400-reference inventory,including FULL container meaning and other original languages. Distinguish gender-neutral cousin from FÆTTER/KUSINE,scissors/knife from cliff KLIPPE,generic pens from KUGLEPEN,incoming/outgoing mail and English lyric gaps from ordinary Danish vocabulary. Remaining native articles/numbers,ordinal100 reuse and correct whole-word alternatives still open. Danish incomplete;no later language started.",
       "blocks": [
-        73
+        74
       ]
     }
   },
@@ -8460,5 +8544,125 @@
     "changedEntries": 86,
     "scope": "407 explicit native Danish en/et source decisions only. Historical source14 en SLIPS superseded by73 dictionary-reviewed neuter correction. LAMETTA remains common. No automatic singular added to mass nouns and no gender inferred for unassessed entries.",
     "remaining": "Full Danish word/beginner/alternative-answer coverage and external/device acceptance remain open."
+  },
+  "danish74": {
+    "date": "2026-11-09",
+    "baseCommit": "d325c006b7563855d8dba7594dd18b67fc44edb0",
+    "complete": false,
+    "status": "implemented-code-verified-full-language-acceptance-open",
+    "newPlayableEntries": 2,
+    "newWords": [
+      "ULD",
+      "KONDITOR"
+    ],
+    "newLevelDecisions": 2,
+    "reviewedMultilingualCluePairs": 24,
+    "newlyAuthoredCluePairs": 13,
+    "reusedReviewedCluePairs": 11,
+    "newExplicitDanishTargetLinks": 56,
+    "newWordClueLookups": 24,
+    "targetClueLookups": 672,
+    "actualTargetResolutions": 56,
+    "publishedDanishEntries": 1170,
+    "ordinaryAssessedEntries": 1164,
+    "ordinaryTotalLevels": {
+      "easy": 257,
+      "medium": 465,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "source": "content/source/danish-74.json",
+    "dictionarySources": [
+      "https://ordnet.dk/ddo/ordbog/uld?entry_id=12004583",
+      "https://ordnet.dk/ddo/ordbog/konditor?entry_id=11027235"
+    ],
+    "verification": "Content/production builds,TypeScript6GiB,all71 Danish block checks and19 distinct targeted tests across5 files pass. The5 new lexical tests also reran after correcting a test-only extra argument;3 affected runtime regressions verified.56 actual equivalentEntry resolutions,24 new-word and672 target exerciseHint lookups across12 languages. New ordinary exact levels checked by newWordLevelPolicy. Removing74 restores the complete previous bank and all-language level table exactly. No full suite or real browser/voice/device certification;existing component timing/RPC and device checks remain OPEN without unchanged retries.",
+    "pwaPrecacheKiB": 144603.22,
+    "broadMissingDanishSupport": 0,
+    "remainingReferenceTargetGaps": 315,
+    "originalEnglish400Inventory": {
+      "reference": "docs/content-review/english-beginner-400-2026-11-04.md",
+      "distinctReferenceAnswers": 400,
+      "currentSourceContexts": 424,
+      "sourceContextsWithDanishTarget": 418,
+      "sourceContextsWithoutDanishTarget": 6,
+      "answerSpellingsWithEveryCurrentContextLinked": 394,
+      "distinctPlayableDanishTargets": 396,
+      "distinctTargetLevels": {
+        "easy": 170,
+        "medium": 181,
+        "hard": 45
+      },
+      "supportUnavailable": 0,
+      "remainingSourceIds": [
+        "legacy.en.0306",
+        "beginner.en.20261104.verb.cut",
+        "nursery.lyric.en-sheep.3.en",
+        "legacy.en.0640",
+        "legacy.en.0202",
+        "nursery.lyric.en-sheep.1.en"
+      ]
+    },
+    "beginnerInventoryScope": "Historic list of400 distinct English beginner answer spellings,compared with current explicitly Easy English vocabulary contexts for those spellings. Includes distinct current contexts for homographs and repeated thematic uses. This is not reconstruction of the exact historical424 IDs,nor a complete cross-language or Danish beginner acceptance certificate. Danish native levels are read from exact existing decisions,never copied from English Easy.",
+    "beginnerInventoryReport": "docs/content-review/danish-original-english400-current.json",
+    "referenceCoverage": {
+      "sv": {
+        "lexical": 1119,
+        "linked": 1072,
+        "danishClues": 1119
+      },
+      "en": {
+        "lexical": 1083,
+        "linked": 1039,
+        "danishClues": 1083
+      },
+      "sr": {
+        "lexical": 1063,
+        "linked": 1011,
+        "danishClues": 1063
+      },
+      "de": {
+        "lexical": 1022,
+        "linked": 1001,
+        "danishClues": 1022
+      },
+      "es": {
+        "lexical": 997,
+        "linked": 977,
+        "danishClues": 997
+      },
+      "zh-Hans": {
+        "lexical": 968,
+        "linked": 948,
+        "danishClues": 968
+      },
+      "ja": {
+        "lexical": 1013,
+        "linked": 992,
+        "danishClues": 1013
+      },
+      "ko": {
+        "lexical": 975,
+        "linked": 953,
+        "danishClues": 975
+      },
+      "fr": {
+        "lexical": 1045,
+        "linked": 1021,
+        "danishClues": 1045
+      },
+      "fi": {
+        "lexical": 1143,
+        "linked": 1120,
+        "danishClues": 1143
+      },
+      "nb": {
+        "lexical": 1130,
+        "linked": 1109,
+        "danishClues": 1130
+      }
+    },
+    "sizeReason": "Lexical meaning work,not a comparable bulk Danish clue-authoring batch:56 incoming target decisions and2 new words with24 reviewed multilingual pairs(13 newly authored,11 reused). Remaining references include native tense/form exercises,gender-neutral family terms,cutting/pen/mailbox scopes and culturally specific song/TV contexts,which require separate decisions rather than forced Danish lemmas. Also established reproducible400-answer reference inventory and verified historical,level,regression,type and production quality. No arbitrary small word cap.",
+    "next": "Continue native Danish beginner/meaning review using the400-reference inventory,including FULL container meaning and other original languages. Distinguish gender-neutral cousin from FÆTTER/KUSINE,scissors/knife from cliff KLIPPE,generic pens from KUGLEPEN,incoming/outgoing mail and English lyric gaps from ordinary Danish vocabulary. Remaining native articles/numbers,ordinal100 reuse and correct whole-word alternatives still open. Danish incomplete;no later language started."
   }
 }

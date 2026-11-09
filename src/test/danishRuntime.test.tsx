@@ -1,3 +1,4 @@
+import jobs19 from '../../content/source/danish-19.json';
 import {buildingMedia} from '@/content/media';
 import {existsSync,readFileSync} from 'node:fs';
 import expression37 from '../../content/source/danish-37.json';
@@ -30,7 +31,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(1168);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(1170);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -76,7 +77,7 @@ it('covers every shared UI message in Danish while retaining all three word leve
 });
 
 it('keeps Danish nature meanings separate in both clue directions',()=>{
- const words=publishedWords('da').filter(w=>w.categoryIds?.includes('nature')&&!w.entryId?.startsWith('danish.nature.'));expect(words).toHaveLength(37);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(23);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(1);
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('nature')&&!w.entryId?.startsWith('danish.nature.'));expect(words).toHaveLength(38);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(24);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(1);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('SKY').conceptId).not.toBe(entry('HIMMEL').conceptId);expect(entry('FLOD').conceptId).not.toBe(entry('BÆK').conceptId);expect(entry('IS').hint).toContain('frosset');expect(entry('Ø').acceptedAnswers).toEqual(['Ø']);expect(entry('JORD').hint).not.toContain('jorden');
  expect(exerciseHint(publishedCatalog,entry('TRÆ'),'nb').hint).not.toContain('engelsk');expect(exerciseHint(publishedCatalog,entry('BLAD'),'nb').hint).toContain('del av en plante');expect(exerciseHint(publishedCatalog,entry('TORDEN'),'fi').hint).toContain('ääni');expect(exerciseHint(publishedCatalog,entry('KLIPPE'),'fi').hint).toContain('kallioseinämä');
@@ -208,8 +209,8 @@ it('keeps open Danish bread and closed sandwiches separate from broader legacy p
  for(const word of ['SMØRREBRØD','SANDWICH']){expect(isWordSolved(word,new Set(alphabetFor('da')))).toBe(true);expect(gameplayWordLevel(publishedWords('da').find(w=>w.word===word)!,'da')).toBe('hard');}
 });
 
-it('uses individually reviewed Danish occupations, native gender and complete category filters',()=>{
- const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.job.'));expect(words).toHaveLength(25);expect(words.every(w=>w.category==='💼 Erhverv')).toBe(true);for(const[level,count]of [['easy',4],['medium',9],['hard',12]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+it('uses the original25 occupation-block words with reviewed gender and category filters',()=>{
+ const originalIds=new Set(jobs19.entries.map(e=>e.entryId));const words=publishedWords('da').filter(w=>originalIds.has(w.entryId??''));expect(words).toHaveLength(25);expect(words.every(w=>w.category==='💼 Erhverv')).toBe(true);for(const[level,count]of [['easy',4],['medium',9],['hard',12]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('POSTBUD').grammaticalGender).toBe('neuter');expect(entry('SYGEPLEJERSKE').grammaticalGender).toBe('common');expect(entry('BRANDMAND').grammaticalGender).toBe('common');expect(entry('FARMACEUT').hint).toContain('uddannelse i lægemidler');expect(entry('APOTEKER')).toBeUndefined();expect(entry('MALER').hint).toContain('bygningsflader');expect(entry('LANDMAND').hint).toContain('eller holder husdyr');expect(exerciseHint(publishedCatalog,entry('LANDMAND'),'en')?.hint).toContain('or keeping farm animals');
  expect(entry('GARTNER').categoryIds).toEqual(['legacy-59726b656e','french-expressions']);
