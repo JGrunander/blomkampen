@@ -1942,26 +1942,26 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish69",
+    "latestCheckpoint": "danish71",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        68,
-        69
+        70,
+        71
       ],
-      "baseCommit": "bab3821a69d2ae007e7dc8b5f26540e0e6ef08f2",
+      "baseCommit": "78762defbd2b6665519b649e627210022d9697aa",
       "newDanishEntries": 0,
-      "newIncomingDanishBindings": 1231,
-      "authoredCluePairs": 228,
-      "actualNewClueLookups": 1231,
+      "newIncomingDanishBindings": 438,
+      "authoredCluePairs": 176,
+      "actualNewClueLookups": 438,
       "publishedDanishEntries": 1168,
       "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "Content/production builds,TypeScript6GiB,66 Danish block checks and18 targeted tests in4 files pass;one worker,20000ms game-test budget,sequential expensive checks.1231 actual new exerciseHint lookups:688 adjective/adverb contexts and543 verb/pronoun/connector contexts. French ET andFinnish HÄN actual component rounds in both Danish clue modes with simulated key events in jsdom;Danish BØRN and prior CJK grammar regressions. Exact single-word disclosures scanned across228 new pairs;ET/ELLER/INGEN/SIG overlaps corrected before final verification. Removing69 then68 restores previous complete runtime bank and all-language level file exactly. No full-suite,external native-speaker,current-build browser,real voice/touch/device certification.",
+      "tests": "Content and production builds, TypeScript with 6 GiB, all 68 Danish block checkers, and9 non-component targeted tests in3 files pass. Component test group is NOT green:retry had12/13 assertions pass,Japanese vague-action30s timeout and1 onTaskUpdate RPC error. These timing/environment checks remain OPEN for fullReviewAfterControls;no further unchanged retry. Both Danish clue choices resolve for all438 reviewed vocabulary directions; original native hints also checked. English MOTHER-IN-LAW both Danish modes and Japanese direct-mode component assertions pass with simulated keys;Japanese vague-mode not verified in this run. Initial run had two20s component-test timeouts; same assertions retried with30s budget,still not fully passing,not a production-code change. Removing71 then70 restores the previous entire runtime bank and all-language level file exactly. No full-suite, external native-speaker, current-build browser, real voice/touch/device certification.",
       "complete": false,
-      "sizeReason": "Exceeded around160 benchmark by reviewing all228 remaining shared word-class clue groups in this run.171 adjective/adverb groups688 contexts,then57 verb/pronoun/connector groups543 contexts.1231 original bindings are not1231 newly authored pairs or words. Native semantic/pragmatic cases individually read;shared sequential expensive verification and safe GitHub checkpoint reserved.",
-      "open": "438 missing Danish support directions in349 review groups outside1099 local exams. Remaining lexical/content/alternative-answer and beginner coverage is concrete work,not deferred environment tests. No full language completion claimed.",
-      "next": "Continue remaining lexical vocabulary meanings and explicit semantic links;review ordinal100 reuse,original400 beginner meanings/native Danish levels and native alternative-answer acceptance before Danish completion. Zero missing shared grammar-support lookups is availability,not complete editorial or whole-language acceptance. Environment/voice/device checks remain OPEN for full review;no later language,Babblarna or controls started."
+      "sizeReason": "Finished both recovered draft blocks:176 reviewed authored pairs for438 original directions. Prior attempt aborted on competing Cloudflare main change; this run read the new main, preserved exact wrangler config and reran verification. Exceeds the around160 reference; direction counts are not new words or unique authored pairs.",
+      "open": "Full Danish lexical target/beginner/alternative-answer coverage remains open despite zero missing Danish helper directions.",
+      "next": "Complete explicit playable Danish vocabulary/meaning links and original400 beginner-meaning coverage with native Danish levels; review alternative whole-word answers and neuter metadata. Ordinal100: existing danish.number.100 is HUNDREDE for cardinal100, not an ordinal question; design reuse without falsely merging cardinal/ordinal meaning or duplicating the answer. Zero missing Danish support directions is availability only, not Danish completion. No later language started."
     }
   },
   "finnishVocabulary07": {
@@ -4410,7 +4410,23 @@
     "task": "Increase both the sound on/off button and the fullscreen button on the opposite side by 25% on larger screens.",
     "sizeIncreasePercent": 25,
     "exception": "Keep the current button sizes on mobile screens in portrait orientation.",
-    "verification": "Check both buttons on larger screens and confirm that portrait mobile sizes remain unchanged."
+    "verification": "Check both buttons on larger screens and confirm that portrait mobile sizes remain unchanged.",
+    "additionalUiDecision20261109": {
+      "status": "planned-not-started",
+      "after": "all languages then Babblarna; same controls block before fullReviewAfterControls",
+      "dismissButton": "Make the existing translated device-local reminder-dismissal text slightly bolder on every language. Preserve translations and local preference behavior.",
+      "gameSizeButton": "Replace the left plus with a magnifying glass to the RIGHT of the translated text; preferably reuse the flower magnifier icon/style. The whole existing button including icon opens the existing size mode.",
+      "independence": "Hiding reminder text must never hide or disable access to size settings.",
+      "acceptance": [
+        "All languages including long labels",
+        "Whole button and icon activation",
+        "Keyboard focus and Enter/Space",
+        "Mobile portrait,tablet and desktop layouts",
+        "Existing dismissal,device-local persistence and size controls remain independent"
+      ],
+      "implemented": false,
+      "verified": false
+    }
   },
   "norwegianBokmal70": {
     "date": "2026-11-07",
@@ -4870,6 +4886,16 @@
       "pwa": "OPEN performance review:573 precache entries,144209.20KiB at51.",
       "scope": "Babblarna47 adds only Danish questions/answers; visual redesign remains planned after last language.",
       "buildingPictures": "51 fixes registered requiredMediaId selection for independent entry IDs,with legacy ID fallback.55 existing assets and three real DOM rounds pass. Actual browser/device visual placement remains OPEN."
+    },
+    "deferredDanishVocabularyComponentTiming20261109": {
+      "status": "open-not-passed",
+      "blocks": [
+        70,
+        71
+      ],
+      "command": "npx vitest run src/test/danishVocabularySupport.test.ts src/test/danishCompoundVocabularyRound.test.tsx src/test/danishKanaVocabularyRound.test.tsx src/test/newWordLevelPolicy.test.ts src/test/danishCjkGrammarSupport.test.ts --maxWorkers=1 --testTimeout=30000",
+      "observed": "Initial20s budget:2 component timeouts. One30s retry:12/13 assertions pass;Japanese vague sitting-down action times out and Vitest onTaskUpdate RPC error. No further unchanged retry. All68 content block checks and9 non-component targeted tests pass.",
+      "next": "Recheck component timing in a stable test environment at full review;investigate a reproducible code/performance failure rather than increasing limits repeatedly. Real voice/browser/device checks remain separately open."
     }
   },
   "norwegianAcceptanceRecheck20261108": {
@@ -8206,5 +8232,61 @@
     },
     "pwaPrecacheKiB": 144517.54,
     "next": "Continue remaining lexical vocabulary meanings and explicit semantic links;review ordinal100 reuse,original400 beginner meanings/native Danish levels and native alternative-answer acceptance before Danish completion. Zero missing shared grammar-support lookups is availability,not complete editorial or whole-language acceptance. Environment/voice/device checks remain OPEN for full review;no later language,Babblarna or controls started."
+  },
+  "danish70": {
+    "date": "2026-11-09",
+    "baseCommit": "78762defbd2b6665519b649e627210022d9697aa",
+    "status": "implemented-code-verified-final-language-review-open",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "authoredDanishCluePairs": 105,
+    "newDanishSupportBindings": 198,
+    "actualNewClueLookups": 198,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "reviewSource": "content/source/danish-70.json",
+    "verification": "Content and production builds, TypeScript with 6 GiB, all 68 Danish block checkers, and9 non-component targeted tests in3 files pass. Component test group is NOT green:retry had12/13 assertions pass,Japanese vague-action30s timeout and1 onTaskUpdate RPC error. These timing/environment checks remain OPEN for fullReviewAfterControls;no further unchanged retry. Both Danish clue choices resolve for all438 reviewed vocabulary directions; original native hints also checked. English MOTHER-IN-LAW both Danish modes and Japanese direct-mode component assertions pass with simulated keys;Japanese vague-mode not verified in this run. Initial run had two20s component-test timeouts; same assertions retried with30s budget,still not fully passing,not a production-code change. Removing71 then70 restores the previous entire runtime bank and all-language level file exactly. No full-suite, external native-speaker, current-build browser, real voice/touch/device certification.",
+    "broadCoverageAudit": {
+      "missingLookups": 0,
+      "reviewGroups": 0,
+      "excludedLocalExamEntries": 1099
+    },
+    "openFinalReview": "Unchanged Chromium startup restriction; real Norwegian category before both clues and both35-key layouts; Danish32-key actual device/audio acceptance remain OPEN for fullReviewAfterControls. Existing content, alternative-answer and beginner-coverage issues remain concrete work before language completion. PWA size/performance OPEN.",
+    "pwaPrecacheKiB": 144582.36,
+    "next": "Complete explicit playable Danish vocabulary/meaning links and original400 beginner-meaning coverage with native Danish levels; review alternative whole-word answers and neuter metadata. Ordinal100: existing danish.number.100 is HUNDREDE for cardinal100, not an ordinal question; design reuse without falsely merging cardinal/ordinal meaning or duplicating the answer. Zero missing Danish support directions is availability only, not Danish completion. No later language started."
+  },
+  "danish71": {
+    "date": "2026-11-09",
+    "baseCommit": "78762defbd2b6665519b649e627210022d9697aa",
+    "status": "implemented-code-verified-final-language-review-open",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "authoredDanishCluePairs": 71,
+    "newDanishSupportBindings": 240,
+    "actualNewClueLookups": 240,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "reviewSource": "content/source/danish-71.json",
+    "verification": "Content and production builds, TypeScript with 6 GiB, all 68 Danish block checkers, and9 non-component targeted tests in3 files pass. Component test group is NOT green:retry had12/13 assertions pass,Japanese vague-action30s timeout and1 onTaskUpdate RPC error. These timing/environment checks remain OPEN for fullReviewAfterControls;no further unchanged retry. Both Danish clue choices resolve for all438 reviewed vocabulary directions; original native hints also checked. English MOTHER-IN-LAW both Danish modes and Japanese direct-mode component assertions pass with simulated keys;Japanese vague-mode not verified in this run. Initial run had two20s component-test timeouts; same assertions retried with30s budget,still not fully passing,not a production-code change. Removing71 then70 restores the previous entire runtime bank and all-language level file exactly. No full-suite, external native-speaker, current-build browser, real voice/touch/device certification.",
+    "broadCoverageAudit": {
+      "missingLookups": 0,
+      "reviewGroups": 0,
+      "excludedLocalExamEntries": 1099
+    },
+    "openFinalReview": "Unchanged Chromium startup restriction; real Norwegian category before both clues and both35-key layouts; Danish32-key actual device/audio acceptance remain OPEN for fullReviewAfterControls. Existing content, alternative-answer and beginner-coverage issues remain concrete work before language completion. PWA size/performance OPEN.",
+    "pwaPrecacheKiB": 144582.36,
+    "next": "Complete explicit playable Danish vocabulary/meaning links and original400 beginner-meaning coverage with native Danish levels; review alternative whole-word answers and neuter metadata. Ordinal100: existing danish.number.100 is HUNDREDE for cardinal100, not an ordinal question; design reuse without falsely merging cardinal/ordinal meaning or duplicating the answer. Zero missing Danish support directions is availability only, not Danish completion. No later language started."
   }
 }
