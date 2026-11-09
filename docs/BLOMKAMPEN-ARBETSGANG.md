@@ -2068,3 +2068,12 @@ Innehålls-/produktionsbygge, TypeScript6GiB,108 riktade tester i8 filer och45 d
 Oförändrade blockerade webbläsar-/röstprov upprepas inte; verklig norsk kategori före båda ledtrådarna/35 tangenter, dansk30-tangenters enhets-/ljudkontroll samt kartnålens regelkonflikt är fortsatt ÖPPNA till slutöversynen. De är inte godkända. Tidigare neutrumschema, accepterade varianter och semantiska återanvändningsfrågor kvarstår.
 
 Nästa: Europas80 referensrader,55 byggnadsreferenser, fyra barnviseövningar, språkegen dansk grammatik26 och återanvändningen av ordning100 utan dubblett samt tidigare avgränsade köer. Antalen är referensköer, inte lika många bevisat saknade ord. Danskan är inte klar; inget senare språk eller Babblarna-bild-/knapparbete påbörjat. Automatiken fortsätter enligt hela slutvillkoret. Ingen tidsprognos från råa köantal.
+
+
+### Danska49 – Europas länder, 9 november 2026
+
+41 individuellt granskade land-/områdesposter,451 främmande ledtrådspar och41 danska par.943 verkliga helperuppslag. Danskan har1043 spelposter,1037 nivåbedömningar(254 Lätt,433 Medel,350 Svår) och6 separata Babblarna-undantag. England behåller egen identitet; Storbritannien avser uttryckligen hela staten inklusive Nordirland. Nederlandene,Tjekkiet,Nordmakedonien och Bosnien-Hercegovina följer granskade danska namnformer. Schweizfrågan säger förbundsby Bern.
+
+Innehålls-/produktionsbygge,109 tester i8 filer,46 blockkontroller och TypeScript med6GiB godkända. Ett ogiltigt testfält på WordData togs bort före slutlig typkontroll; ingen produktionskod berörd. Borttagning49 återställer föregående innehåll och996 nivåbeslut exakt. Verklig enhetsuppläsning/pek- och layoutacceptans samt oförändrat Chromium-hinder ligger fortsatt ÖPPNA till slutöversynen enligt beslut8 november. Inga blockerade browserprober upprepade. PWA143895.48KiB kvarstår som prestandapunkt.
+
+Kontrollpunkt sparas innan nästa delblock med39 huvudstäder i samma körning. Danskan är INTE klar; därefter återstår byggnader55 referenser,barnvisor4,dansk grammatik26,ordinal100 och tidigare avgränsningsfrågor. Babblarna-bilder,knappar och stor översyn ligger kvar i beslutad ordning.
