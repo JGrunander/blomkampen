@@ -5,7 +5,7 @@ import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
 import { RotateCcw, Volume2 } from "lucide-react";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
@@ -39,9 +39,13 @@ const HintCard = ({
   onNewGame, 
   showHint = true,
 }: HintCardProps) => {
-  const headerRef = useRef<HTMLDivElement>(null);
-  const [portraitLayout, setPortraitLayout] = useState(false);
-  const [categoryWrapped, setCategoryWrapped] = useState(false);
+  const [portraitLayout, setPortraitLayout] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches
+      : false
+  );
+  // A stable category row avoids width-measurement feedback in the fit-content card.
+  const categoryWrapped = portraitLayout;
   const [muted, setMuted] = useState(isAudioMuted);
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
@@ -52,53 +56,13 @@ const HintCard = ({
   const classLabel = geoKind ? geoLabels[language][geoKind === 'country' ? 0 : 1] : partOfSpeech === 'proper-noun' && language === 'sv' ? 'Namn' : partOfSpeechLabel(partOfSpeech, language);
 
   useEffect(() => {
-    const header = headerRef.current;
-    if (!header || typeof ResizeObserver === "undefined") return;
+    if (typeof window.matchMedia !== 'function') return;
     const portrait = window.matchMedia("(max-width: 767px) and (orientation: portrait)");
-    let active = true;
-    const measure = () => {
-      if (!active) return;
-      setPortraitLayout(portrait.matches);
-      if (!portrait.matches) {
-        setCategoryWrapped(false);
-        header.style.removeProperty("--hint-item-gap");
-        return;
-      }
-      // Measure text at its natural width, independent of wrapping and game zoom.
-      const labels = Array.from(header.parentElement!.querySelectorAll<HTMLElement>(".hint-word-class > span, .hint-category-label > span"));
-      const widths = labels.map(label => {
-        const copy = label.cloneNode(true) as HTMLElement;
-        copy.setAttribute("aria-hidden", "true");
-        copy.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;width:max-content;max-width:none;";
-        label.parentElement!.appendChild(copy);
-        const width = copy.offsetWidth;
-        copy.remove();
-        return width;
-      });
-      // Portrait actions share one column: audio never consumes top-row width.
-      const actions = Array.from(header.querySelectorAll<HTMLElement>(".hint-card-actions > *"));
-      const actionWidth = Math.max(0, ...actions.map(action => action.offsetWidth));
-      const minimum = parseFloat(getComputedStyle(document.documentElement).fontSize) * .5;
-      const labelWidth = widths.reduce((a, b) => a + b, 0);
-      const gaps = Math.max(1, widths.length + (actions.length ? 1 : 0) - 1);
-      const wrapped = labels.length > 0 && labelWidth + actionWidth + gaps * minimum > header.clientWidth;
-      const gap = minimum;
-      header.style.setProperty("--hint-item-gap", `${gap}px`);
-      header.dataset.categoryWrapped = String(wrapped);
-      setCategoryWrapped(wrapped);
-    };
-    const observer = new ResizeObserver(measure);
-    observer.observe(header);
-    header.querySelectorAll(".hint-card-actions > *").forEach(el => observer.observe(el));
-    portrait.addEventListener("change", measure);
-    document.fonts?.ready.then(measure);
-    measure();
-    return () => {
-      active = false;
-      observer.disconnect();
-      portrait.removeEventListener("change", measure);
-    };
-  }, [category, classLabel, language, muted, showHint, hint, onNewGame]);
+    const update = () => setPortraitLayout(portrait.matches);
+    update();
+    portrait.addEventListener("change", update);
+    return () => portrait.removeEventListener("change", update);
+  }, []);
 
   useEffect(() => {
     const update = () => setMuted(isAudioMuted());
@@ -180,7 +144,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div ref={headerRef} className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
+      <div data-category-wrapped={categoryWrapped} className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
         <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
