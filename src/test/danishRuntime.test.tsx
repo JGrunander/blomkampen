@@ -12,11 +12,11 @@ import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint,equivalentEntry} from '@/content/exercises';
 import {languageOption} from '@/content/languages';
 import {alphabetFor,guessLetters} from '@/utils/gameLanguageRules';
-import {wordLevelLabels,gameplayWordLevel} from '@/utils/wordLevels';
+import {wordLevelLabels,gameplayWordLevel,wordLevelDecisions} from '@/utils/wordLevels';
 import {getHintInLanguage} from '@/utils/hintLanguageHelper';
 import {getLangTag,getBestVoice} from '@/utils/speechHelper';
 import {isWordSolved} from '@/utils/letterInput';
-import {wordMatchesFilter} from '@/utils/wordSelection';
+import {wordMatchesFilter,isSeparateLevelWord,eligibleGameplayWords} from '@/utils/wordSelection';
 import {categoryMenuText} from '@/content/categoryMenu';
 import {partOfSpeechLabel} from '@/content/grammar';
 vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
@@ -28,7 +28,7 @@ it('registers the Danish locale and local Denmark flag without changing Bokmål'
  render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(956);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords).toHaveLength(962);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
@@ -399,4 +399,10 @@ it('uses native Danish ordinal forms with common-gender second and no duplicated
  const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.ordinal.'));expect(words).toHaveLength(14);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(5);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(9);
  for(const w of words){expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);expect(w.partOfSpeech).toBe('numeral');expect(w.category).toBe('Ordenstal');expect(wordMatchesFilter(w,{type:'category',categoryKey:'id:math-ordinals'})).toBe(true);const e=publishedCatalog.entries.find(e=>e.entryId===w.entryId)!,nb=publishedCatalog.entries.find(e=>e.language==='nb'&&e.conceptId===publishedCatalog.entries.find(x=>x.entryId===w.entryId)!.conceptId)!;expect(wordMatchesFilter(w,{type:'all'})).toBe(wordMatchesFilter(publishedWords('nb').find(x=>x.entryId===nb.entryId)!,{type:'all'}));expect(e.grammaticalGender).toBeUndefined();expect(e.grammaticalNumber).toBeUndefined();for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=getHintInLanguage(w,'da',l);expect(p.translationAvailable).toBe(true);expect(p.hint).not.toBe(p.vagueHint);if(w.word==='ANDEN'){expect(p.hint).toContain('den ___ plads');expect(p.vagueHint).toContain('den ___ plads');}}}
  const word=(s:string)=>words.find(w=>w.word===s)!;for(const s of ['ANDEN','SYVENDE','OTTENDE','TYVENDE','TUSINDE'])expect(word(s)).toBeTruthy();for(const s of ['ANDRE','SJUENDE','ÅTTENDE','TJUENDE','TUSENDE'])expect(words.some(w=>w.word===s)).toBe(false);expect(word('ANDEN').hint).toContain('placeringen er 2');expect(getHintInLanguage(word('ANDEN'),'da','en').vagueHint).toContain('Danish form');expect(word('TUSINDE').hint).toContain('ordenstallet');expect(publishedWords('da').find(w=>w.entryId==='danish.number.1000')?.word).toBe('TUSIND');expect(publishedWords('da').filter(w=>w.word==='HUNDREDE')).toHaveLength(1);expect(publishedCatalog.entries.some(e=>e.language==='da'&&e.conceptId==='math.ordinal.100')).toBe(false);
+});
+
+it('adds Danish clues for existing Babblarna names while retaining separate category and level exceptions',()=>{
+ const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.babblarna.'));expect(words.map(w=>w.word)).toEqual(['BABBA','BIBBI','BOBBO','DADDA','DIDDI','DODDO']);const filter={type:'category',categoryKey:'id:legacy-426162626c61726e61'}as const;
+ for(const w of words){expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);expect(isSeparateLevelWord(w)).toBe(true);expect(wordLevelDecisions.da[w.entryId!]).toBeUndefined();expect(wordMatchesFilter(w,{type:'all'})).toBe(false);expect(wordMatchesFilter(w,{type:'all',includeThemes:true})).toBe(false);expect(wordMatchesFilter(w,filter)).toBe(true);expect(w.category).toBe('Babblarna');for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=getHintInLanguage(w,'da',l);expect(p.translationAvailable).toBe(true);expect(p.hint).not.toBe(p.vagueHint);}const e=publishedCatalog.entries.find(e=>e.entryId===w.entryId)!,nb=publishedCatalog.entries.find(e=>e.language==='nb'&&e.conceptId===publishedCatalog.entries.find(x=>x.entryId===w.entryId)!.conceptId)!;expect(e.acceptedAnswers).toEqual(nb.acceptedAnswers);expect(e.exerciseType).toBe(nb.exerciseType);expect(e.requiredMediaId).toBe(nb.requiredMediaId);}
+ for(const level of ['easy','medium','hard']as const)expect(eligibleGameplayWords(words,[level],'da',filter)).toHaveLength(6);expect(words.find(w=>w.word==='DIDDI')?.hint).toContain('lyserøde');expect(words.find(w=>w.word==='BIBBI')?.vagueHint).toContain('rektangler');
 });

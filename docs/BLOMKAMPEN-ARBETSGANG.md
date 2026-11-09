@@ -2040,3 +2040,19 @@ Bas: main `e024fecb` (geografi45).14 nya kanoniska ordenstal:1–12,20 och1 000.
 DDO bekräftar att HUNDREDE har både mängdtals- och ordenstalsbetydelse. Befintligt kanoniskt HUNDREDE dubbleras inte och länkas inte falskt som samma betydelse: ordning100 kräver fortsatt semantisk återanvändning med kategorispecifik fråga före full dansk färdigstatus. TUSINDE som nytt kanoniskt ordenstal skiljs från det befintliga kanoniska mängdtalet TUSIND; mängdtalets giltiga alternativa katalogstavningar bevaras, deras dynamiska helordshantering är fortsatt öppen.
 
 Innehålls-/produktionsbygge, TypeScript6GiB,67 tester i3 filer och43 danska blockkontroller passerar.322 nya verkliga ledtrådsuppslag. Alla942 äldre poster/nivåer återställs exakt när46 tas bort. PWA143634,00KiB kvarstår till prestandaöversynen. Hittills83 nya färdiggranskade poster i fem kontrollpunkter. Fortsätt dansk språktäckning av sex befintliga Babblarna-frågor med bevarade kategori-/nivåundantag. Bildomarbetningen är fortfarande planerad först efter alla språk. Verkliga röst-/enhetskontroller och tidigare punkter är öppna.
+
+## Danska 47 – sex befintliga Babblarna-frågor på danska, 2026-11-09
+
+Bas: main `79b8e5e3` (ordenstal46). Sex språksynkade svar: BABBA, BIBBI, BOBBO, DADDA, DIDDI, DODDO. Alla66 främmande språkpar genomlästa och sex egna danska par. Lyserød används i dansk Diddi-ledtråd; utgivarens Lotto-kopplingar stöder rektangel/cirkel/trekant/stjärna/hjärta. Svarskopplingarna bevaras. Detta gäller danskt språkinnehåll: inga bild-/siluettfiler ändras och den senare bildomarbetningen står fortfarande som planerad efter sista språket.
+
+Totalt962 danska poster:956 ord med individuella nivåbeslut (251 Lätt/404 Medel/301 Svår) och sex Babblarna-poster med bevarat nivåundantag. Ingen påhittad normalnivå läggs till undantagen. Alla sex är separat valbara vid vart och ett av de tre nivåvalen och uteslutna ur Alla ord även med teman inkluderade.
+
+Innehålls-/produktionsbygge, TypeScript6GiB,68 riktade tester i3 filer och44 blockkontroller passerar.138 nya verkliga ledtrådsuppslag; borttagning av47 återställer alla956 äldre poster och samtliga tidigare nivåbeslut exakt. Slutbanken har18 489 publicerade poster och323 bevarade utkast. Radering och omgenerering av den ignorerade runtime-banken ger exakt samma SHA256: `23e13d4ee881f7051bc602e4845e6105f26138ed56eea7282cbc63fb6272d254`. Alla auktoritativa källor och byggsteg versionssparas. PWA143636,83KiB.
+
+### Överlämning efter körningens sex kontrollpunkter42–47
+
+89 nya granskade danska poster, varav83 med individuella normalnivåer och sex med avtalat undantag;979 främmande språkpar,89 danska par och2 047 nya faktiska ledtrådsuppslag. Geografiblock45 passerade dessutom105 tester i8 filer med lokala flaggor, gränsgeometri och koordinater. Körningen löste GitHub-överföringens16MiB-hinder genom exakt verifierad omgenerering från källor. Typkontrollens standardheap i43 utökades till6GiB och passerade utan att kodfel doldes.
+
+Fortsätt med dansk semantisk återanvändning av ordning100 utan dubblett, återstående Europa/Afrika-geografi,55 byggnadsreferenser, fyra barnviseövningar och26 grammatikreferenser samt tidigare avgränsade innehållsköer. Referensantal är granskningsköer, inte bevis på lika många saknade ord. Danskan är INTE klar; inga senare språk eller bild-/knapparbete påbörjas här. Inget slutdatum räknas från råa köantal.
+
+Oförändrat Chromium-/röst-/enhetshinder upprepas inte. Verklig norsk kategori före båda ledtrådsvalen/35 tangenter, dansk30-tangenters enhets-/röstkontroll, kartnålens regelkonflikt, prestanda och tidigare öppna punkter finns kvar till slutöversynen. Inga sådana test markeras godkända. Full testsvit och extern modersmålsgranskning påstås inte. Automatiken behålls aktiv; slutvillkoret med samtliga språk, Babblarnas bildledtrådar, knappar och genomförbar storöversyn/checklista är inte uppfyllt.
