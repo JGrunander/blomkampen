@@ -2032,3 +2032,11 @@ Bas: main `b8cf0f3b` (Harry Potter44). Ett större block med39 individuellt bed�
 Observerad äldre regelkonflikt till slutöversynen: aktuell kartkod och tester använder röd kartnål, medan AGENTS geografiparagraf anger blå punkt med vit kant. Identitets-/geometrikontroller är godkända mot aktuell kod; blå markeringsstil är inte verifierad/godkänd. Ingen kartstil ändras i detta innehållsblock. Verklig webbläsare/uppläsning/tangentbord på enhet fortsatt ÖPPNA.
 
 Körningen har hittills levererat69 nya poster och1587 nya ledtrådsuppslag i fyra säkra kontrollpunkter. Fortsätt med språkegna danska ordenstal utan dubblering av hundrede; därefter återstående Europa/Afrika,55 byggnader, barnvisor och grammatik. Ingen tidsprognos utifrån råa köantal. Danskan är ofullständig.
+
+## Danska 46 – språkegna ordenstal, 2026-11-09
+
+Bas: main `e024fecb` (geografi45).14 nya kanoniska ordenstal:1–12,20 och1 000. Fem Medel, nio Svår; totalt956 danska ordposter (251/404/301). Alla165 främmande kandidatpar lästa;154 införda och11 för hundradeomfattningen hålls tillbaka. ANDEN efterfrågas uttryckligen i «den ___ plads» på alla12 ledtrådsspråk: dansk fælleskøn, inte norska ANDRE eller neutrala ANDET. SYVENDE/OTTENDE/TYVENDE/TUSINDE får egna nivåer och två egna danska ledtrådar. Svenska, norska och övriga äldre poster bevaras.
+
+DDO bekräftar att HUNDREDE har både mängdtals- och ordenstalsbetydelse. Befintligt kanoniskt HUNDREDE dubbleras inte och länkas inte falskt som samma betydelse: ordning100 kräver fortsatt semantisk återanvändning med kategorispecifik fråga före full dansk färdigstatus. TUSINDE som nytt kanoniskt ordenstal skiljs från det befintliga kanoniska mängdtalet TUSIND; mängdtalets giltiga alternativa katalogstavningar bevaras, deras dynamiska helordshantering är fortsatt öppen.
+
+Innehålls-/produktionsbygge, TypeScript6GiB,67 tester i3 filer och43 danska blockkontroller passerar.322 nya verkliga ledtrådsuppslag. Alla942 äldre poster/nivåer återställs exakt när46 tas bort. PWA143634,00KiB kvarstår till prestandaöversynen. Hittills83 nya färdiggranskade poster i fem kontrollpunkter. Fortsätt dansk språktäckning av sex befintliga Babblarna-frågor med bevarade kategori-/nivåundantag. Bildomarbetningen är fortfarande planerad först efter alla språk. Verkliga röst-/enhetskontroller och tidigare punkter är öppna.
