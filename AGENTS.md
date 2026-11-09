@@ -51,3 +51,5 @@ Only individual missing WORDS are masked inside otherwise fully displayed lyric 
 ## Latest nursery requirement 2026-10-31
 
 Override earlier standalone nursery instructions: Music shows ONE Barnvisor word category in the ordinary HangmanGame, never a separate nursery page. Each word has an actual song line with its selected answer masked, native direct/vague clues and normal keyboard/game difficulty. The old /barnvisor route redirects to /. The new source is content/source/nursery-main-game-2026-10-31.json. Do not restore src/pages/NurseryRhymes.tsx, the separate menu link, or the old uncontextualized Barnvisor exercises. Keep birthday songs separate and preserve all catalog history. Do not deploy to Lovable without a separate request.
+
+- src/content/published.json is a git-ignored generated runtime bank. Run npm run content:build before standalone type, content or lookup checks. npm run dev, npm test and npm run build already regenerate it. Preserve the complete reviewed sources and build pipeline; do not hand-edit or upload the generated bank.

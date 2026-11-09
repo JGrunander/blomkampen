@@ -1942,7 +1942,7 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish41",
+    "latestCheckpoint": "danish42",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
@@ -7230,5 +7230,46 @@
       "Exact identity links for national TV versions, older source conceptual collisions, neuter schema, catalogue variants, CJK link directions, menu performance/PWA143355.46KiB. AI editorial review only, no external native-speaker or full-suite/device/audio certification."
     ],
     "next": "TV-series10 with Danish title/keyboard review, Harry Potter/Frozen, geography/buildings/nursery/native Danish grammar. Full Danish incomplete; later languages not started. Continue language→Babblarna→controls→full review/checklist; automation active."
+  },
+  "danish42": {
+    "date": "2026-11-09",
+    "baseCommit": "ea206d11bb88b2ed514a3a3ae95bafb30cb91522",
+    "complete": false,
+    "newPlayableEntries": 10,
+    "publishedDanishEntries": 883,
+    "levels": {
+      "easy": 0,
+      "medium": 1,
+      "hard": 9
+    },
+    "foreignPairs": 110,
+    "nativePairs": 10,
+    "actualNewClueLookups": 230,
+    "review": "All110 foreign pairs read. Native Danish series titles independently assessed, including Gurli Gris, SvampeBob Firkant, Mumitroldene and Avatar Den sidste luftbetvinger; Miraculous explicitly short one-word title. Existing media reused, no new images. All foreign clues request Danish titles. Asterix title expands ampersand to OG and omits colon for letter-game spelling.",
+    "sources": [
+      "https://www.netflix.com/dk/browse/genre/83080371",
+      "https://www.netflix.com/dk/browse/genre/11177",
+      "https://www.mumitroldene.dk/",
+      "https://viaplay.dk/store/mumitroldene-2012",
+      "https://qr.netflix.com/dk/title/80237957"
+    ],
+    "keyboard": "Danish alphabet gains a separate É key in both30-key layouts. E and É remain distinct; Swedish guessing rule and29-key visible Swedish keyboard untouched. Catalog validation alphabet and runtime alphabet aligned. Initial content validation rejected missing É and unsupported punctuation; corrected before passing builds.",
+    "verification": "Fresh baseline and final content/production/TypeScript pass;63 tests in3 files(runtime46,policy3,menu14),all39 block checks pass;230 real clue lookups. Both clues for883 words/12 languages; separate É click in both layouts,accent-sensitive solving,theme exclusions and canonical playability tested. Remove42 restores prior873 bank/levels and catalog alphabet exactly.",
+    "next": "Continue Frost theme within run after verified checkpoint. Full Danish incomplete; later languages not started.",
+    "openFinalReview": "Actual Danish30-key responsive/device/audio checks newly OPEN; previous Chromium startup, Norwegian category-before-both-clues/35-key and Danish voices OPEN without repeated blocked tests. Previous TV identity links,neuter schema,catalog variants,CJK and performance remain open. No full-suite/external native-speaker/real audio certification.",
+    "generatedRuntimeStorage": {
+      "path": "src/content/published.json",
+      "tracked": false,
+      "reason": "Generated bank exceeds connector 16 MiB JSON request limit; authoritative reviewed sources retained.",
+      "regeneratedBy": [
+        "npm run dev",
+        "npm test (pretest)",
+        "npm run build",
+        "npm run content:build",
+        "existing CI content build"
+      ],
+      "standaloneChecks": "Run npm run content:build first.",
+      "rebuildCheck": "SHA-256 comparison after deleting the generated file; exact bank must be reproduced."
+    }
   }
 }
