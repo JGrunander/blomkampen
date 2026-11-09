@@ -1942,28 +1942,36 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish54",
+    "latestCheckpoint": "danish55",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
         52,
         53,
-        54
+        54,
+        55
       ],
       "savedCheckpoint52": "6b900f1fda7f2a370809d728b696e2954884b8f7",
       "newDanishEntries": 31,
       "reviewedForeignCluePairs": 341,
       "nativeCluePairs": 31,
-      "newIncomingDanishPairs": 92,
-      "actualNewClueLookups": 464,
+      "newIncomingDanishPairs": 137,
+      "actualNewClueLookups": 509,
       "publishedDanishEntries": 1168,
       "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "60 actual exerciseHint Danish lookups;23 targeted tests in6 files across sequential batches;51 Danish block checks;content/production builds and TypeScript6GiB pass. Actual original English RAN played with both independent Danish clue modes. Entire old bank and all language level files restore exactly after removing54;no original context,answer,category or level changed. Existing global runtime/category checks from53 remain historical;no full suite/device or native-speaker certification.",
+      "tests": "45 actual Danish exerciseHint lookups;10 targeted tests in3 files pass,including both actual English RAN Danish clue modes from54 and all45 CJK runtime bindings.52 Danish block checks pass;content/production build and TypeScript6GiB pass. Removal55 restores entire original bank and all-language level file exactly. Accepted Japanese readings,Chinese characters and Korean spaces preserved. No full-suite,current-build browser,real voice/touch/device or external native-speaker certification.",
       "complete": false,
-      "sizeReason": "Continued beyond native grammar and lyric checkpoint with60 individually reviewed Danish support contexts;45 CJK support directions follow after safe checkpoint.",
-      "open": "Broad audit5322 missing lookup directions in1305 groups;implementation remains incomplete. Device/audio acceptance OPEN.",
-      "savedCheckpoint53": "f0e33e7caa0ae5110a52db257851f4b9d097d6f9"
+      "sizeReason": "Four coherent reviewed blocks within this run:26 native grammar exercises,4 sourced song gaps,1 native duration exercise,26 Bokmål grammar support pairs,6 Bokmål song/ordinal/duration support pairs,60 original tense support pairs and45 CJK support bindings. Continued beyond three saved checkpoints. Substantial language-specific review,lyric gameplay fix,sequential memory-safe verification and safe GitHub saves consumed the run;no fixed word cap.",
+      "open": "Broad audit5277 missing lookup directions in1260 groups outside1099 local exams;Danish content incomplete.836 grammar,349 vocabulary,40 lyric and35 Swedish sign review groups remain. Device/audio checks OPEN. PWA144316.09KiB.",
+      "savedCheckpoint53": "f0e33e7caa0ae5110a52db257851f4b9d097d6f9",
+      "savedCheckpoint54": "e1c0e96c3558b726b67d2d81dbecf1dd31922c89",
+      "verificationByCheckpoint": {
+        "52": "83 unique targeted tests in5 files;49 block checks;content/production/TS pass.",
+        "53": "91 unique targeted tests in7 files;50 block checks;content/production/TS pass;clean76-test rerun after RPC timeout.",
+        "54": "23 targeted tests in6 files;51 block checks;content/production/TS pass.",
+        "55": "10 targeted tests in3 files;52 block checks;content/production/TS pass."
+      }
     }
   },
   "finnishVocabulary07": {
@@ -7765,5 +7773,43 @@
     },
     "openFinalReview": "Unchanged Chromium socket restriction,real Norwegian category-before-both/35-key layouts,Danish32-key device/audio acceptance remain OPEN;no identical blocked probe repeated. Neuter metadata,alternate whole-word answers,legacy semantic/level coverage,map-marker rule conflict and PWA performance remain OPEN. Old French/Spanish lyric repeated slots supported but older lyric context quality still belongs to full review. Current PWA precache144308.15KiB.",
     "next": "45 Danish support bindings for15 already inspected CJK song/story meanings next within this run if capacity;then broad native-grammar/support coverage,ordinal100 reuse and original semantic/level scopes. Danish incomplete."
+  },
+  "danish55": {
+    "date": "2026-11-09",
+    "baseCommit": "e1c0e96c3558b726b67d2d81dbecf1dd31922c89",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishPairs": 45,
+    "authoredMeaningPairs": 15,
+    "actualNewClueLookups": 45,
+    "sourceLanguages": {
+      "zh-Hans": 15,
+      "ja": 15,
+      "ko": 15
+    },
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "review": "45 original CJK contexts individually read:15 concepts in simplified Chinese,Japanese and Korean. Danish support authored once per reviewed meaning and reused through explicit entry bindings;not new Danish answers or mechanically translated grammar. Preserve Chinese characters,Japanese reading/accepted script and Korean spaces. Squirrel clue fits Korean tree-squirrel wording;pastry professional remains narrower than a generic baker;monk is a word for male religious practitioner,not Jakob;Troll mother and Pippi remain character-name/role contexts. No lyrics,recordings or character images copied. No original answers,levels,contexts or category exceptions changed.",
+    "verification": "45 actual Danish exerciseHint lookups;10 targeted tests in3 files pass,including both actual English RAN Danish clue modes from54 and all45 CJK runtime bindings.52 Danish block checks pass;content/production build and TypeScript6GiB pass. Removal55 restores entire original bank and all-language level file exactly. Accepted Japanese readings,Chinese characters and Korean spaces preserved. No full-suite,current-build browser,real voice/touch/device or external native-speaker certification.",
+    "broadCoverageAudit": {
+      "missingLookups": 5277,
+      "reviewGroups": 1260,
+      "excludedLocalExamEntries": 1099,
+      "byExerciseType": {
+        "vocabulary": 438,
+        "swedish-sign": 54,
+        "swedish-fingerspelling": 261,
+        "grammar-completion": 4484,
+        "nursery-lyric": 40
+      }
+    },
+    "openFinalReview": "Unchanged Chromium socket restriction,real Norwegian category-before-both/35-key layouts,Danish32-key device/audio acceptance remain OPEN;no identical blocked probe repeated. Neuter metadata,alternate whole-word answers,legacy semantic/level coverage,map-marker rule conflict and PWA performance remain OPEN. Old French/Spanish lyric repeated slots supported but older lyric context quality still belongs to full review. Current PWA precache144316.09KiB.",
+    "next": "Continue independent Danish support in original Swedish native grammar completion contexts,then remaining836 grammar groups,349 vocabulary groups,40 original lyric gaps and Swedish sign support35 groups,with individual morphology/meaning checks. Counts are review groups,not missing Danish word counts. Danish ordinal100 category reuse and original400 beginner meanings/native level coverage remain open. Only environment/device/audio acceptance is deferred;remaining content work is not marked done. No Icelandic or later language yet."
   }
 }
