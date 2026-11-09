@@ -1942,26 +1942,103 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish71",
+    "latestCheckpoint": "danish72",
     "latestVerifiedRun": {
       "date": "2026-11-09",
-      "blocks": [
-        70,
-        71
-      ],
-      "baseCommit": "78762defbd2b6665519b649e627210022d9697aa",
-      "newDanishEntries": 0,
-      "newIncomingDanishBindings": 438,
-      "authoredCluePairs": 176,
-      "actualNewClueLookups": 438,
-      "publishedDanishEntries": 1168,
-      "ordinaryDanishLevelDecisions": 1162,
-      "separateExceptionEntries": 6,
-      "tests": "Content and production builds, TypeScript with 6 GiB, all 68 Danish block checkers, and9 non-component targeted tests in3 files pass. Component test group is NOT green:retry had12/13 assertions pass,Japanese vague-action30s timeout and1 onTaskUpdate RPC error. These timing/environment checks remain OPEN for fullReviewAfterControls;no further unchanged retry. Both Danish clue choices resolve for all438 reviewed vocabulary directions; original native hints also checked. English MOTHER-IN-LAW both Danish modes and Japanese direct-mode component assertions pass with simulated keys;Japanese vague-mode not verified in this run. Initial run had two20s component-test timeouts; same assertions retried with30s budget,still not fully passing,not a production-code change. Removing71 then70 restores the previous entire runtime bank and all-language level file exactly. No full-suite, external native-speaker, current-build browser, real voice/touch/device certification.",
+      "baseCommit": "0d7735ae0c25cdaff8525c6b1c04b0ba0da8b6c3",
       "complete": false,
-      "sizeReason": "Finished both recovered draft blocks:176 reviewed authored pairs for438 original directions. Prior attempt aborted on competing Cloudflare main change; this run read the new main, preserved exact wrangler config and reran verification. Exceeds the around160 reference; direction counts are not new words or unique authored pairs.",
-      "open": "Full Danish lexical target/beginner/alternative-answer coverage remains open despite zero missing Danish helper directions.",
-      "next": "Complete explicit playable Danish vocabulary/meaning links and original400 beginner-meaning coverage with native Danish levels; review alternative whole-word answers and neuter metadata. Ordinal100: existing danish.number.100 is HUNDREDE for cardinal100, not an ordinal question; design reuse without falsely merging cardinal/ordinal meaning or duplicating the answer. Zero missing Danish support directions is availability only, not Danish completion. No later language started."
+      "status": "implemented-content-code-verified-final-acceptance-open",
+      "newPlayableEntries": 0,
+      "newCluePairs": 0,
+      "reviewedMeaningGroups": 130,
+      "newExplicitDanishLinks": 359,
+      "sourceLanguages": {
+        "sr": 69,
+        "de": 56,
+        "es": 34,
+        "fr": 76,
+        "ja": 43,
+        "ko": 11,
+        "zh-Hans": 1,
+        "sv": 33,
+        "en": 36
+      },
+      "actualTargetResolutions": 359,
+      "targetClueLookups": 4308,
+      "publishedDanishEntries": 1168,
+      "ordinaryAssessedEntries": 1162,
+      "ordinaryTotalLevels": {
+        "easy": 256,
+        "medium": 464,
+        "hard": 442
+      },
+      "separateExceptionEntries": 6,
+      "verification": "Content/production builds,TypeScript6GiB,all69 Danish block checks and9 targeted non-component tests in3 files pass.359 actual equivalentEntry target resolutions and4308 target exerciseHint lookups across12 clue languages;all prior source clue directions compared unchanged. Removing72 restores entire previous runtime bank and all-language levels exactly. Existing component timing/RPC,Chromium,real voice/browser/device checks remain OPEN;no unchanged blocked tests rerun or reported passed.",
+      "reviewSource": "content/source/danish-72.json",
+      "broadMissingDanishSupport": 0,
+      "referenceCoverage": {
+        "sv": {
+          "lexical": 1119,
+          "linked": 1069,
+          "danishClues": 1119
+        },
+        "en": {
+          "lexical": 1083,
+          "linked": 1035,
+          "danishClues": 1083
+        },
+        "sr": {
+          "lexical": 1063,
+          "linked": 1009,
+          "danishClues": 1063
+        },
+        "de": {
+          "lexical": 1022,
+          "linked": 998,
+          "danishClues": 1022
+        },
+        "es": {
+          "lexical": 997,
+          "linked": 974,
+          "danishClues": 997
+        },
+        "zh-Hans": {
+          "lexical": 968,
+          "linked": 936,
+          "danishClues": 968
+        },
+        "ja": {
+          "lexical": 1013,
+          "linked": 980,
+          "danishClues": 1013
+        },
+        "ko": {
+          "lexical": 975,
+          "linked": 941,
+          "danishClues": 975
+        },
+        "fr": {
+          "lexical": 1045,
+          "linked": 1018,
+          "danishClues": 1045
+        },
+        "fi": {
+          "lexical": 1143,
+          "linked": 1118,
+          "danishClues": 1143
+        },
+        "nb": {
+          "lexical": 1130,
+          "linked": 1109,
+          "danishClues": 1130
+        }
+      },
+      "pwaPrecacheKiB": 144593.97,
+      "next": "Continue remaining native lexical coverage,original400 beginner-meaning/native-level audit and whole-word alternative answers. Distinguish foreign native-form/tense exercises from shared lexical meanings;do not mechanically link them to Danish infinitives. Complete ordinal100 reuse without cardinal/ordinal conflation or duplicate answers. Danish incomplete;no later language started.",
+      "blocks": [
+        72
+      ],
+      "sizeReason": "Two coherent reviewed subblocks:56 beginner meaning groups221 links,then74 legacy/compound groups138 links.359 links are not359 new words or new authored clue pairs.131 candidate groups were read;outgoing-mailbox group excluded,130 groups retained. French poussette uses existing KLAPVOGN while Swedish BARNVAGN uses existing BARNEVOGN. Necessary signature/regression/build checks reserved;no superficial mass translation."
     }
   },
   "finnishVocabulary07": {
@@ -8288,5 +8365,114 @@
     "openFinalReview": "Unchanged Chromium startup restriction; real Norwegian category before both clues and both35-key layouts; Danish32-key actual device/audio acceptance remain OPEN for fullReviewAfterControls. Existing content, alternative-answer and beginner-coverage issues remain concrete work before language completion. PWA size/performance OPEN.",
     "pwaPrecacheKiB": 144582.36,
     "next": "Complete explicit playable Danish vocabulary/meaning links and original400 beginner-meaning coverage with native Danish levels; review alternative whole-word answers and neuter metadata. Ordinal100: existing danish.number.100 is HUNDREDE for cardinal100, not an ordinal question; design reuse without falsely merging cardinal/ordinal meaning or duplicating the answer. Zero missing Danish support directions is availability only, not Danish completion. No later language started."
+  },
+  "cloudflareTargetDecision20261109": {
+    "date": "2026-11-09",
+    "target": "Cloudflare via JGrunander/blomkampen; no Lovable AI or Lovable publishing",
+    "status": "GitHub source comparison verified;Cloudflare preview/deployment verification blocked",
+    "observedMain": "0d7735ae0c25cdaff8525c6b1c04b0ba0da8b6c3",
+    "observedLovableCommit": "0d7735ae0c25cdaff8525c6b1c04b0ba0da8b6c3",
+    "lovableAgentFinished": true,
+    "comparison": "Identical commit at start;no import required or performed. Preserve subsequent GitHub work;repeat immutable comparison before any later import.",
+    "cloudflareEvidence": "Current Cloudflare dashboard tab is https://dash.cloudflare.com/login and displays Unable to sign in. Try again or use your email and password. GitHub combined commit status has0 statuses,pending;no deployed commit proven. GitHub deployment-list endpoint not exposed by connector.",
+    "previewVerified": false,
+    "productionVerified": false,
+    "publishedCommit": null,
+    "action": "No Cloudflare production publish invoked. Continue independent content work. Need authenticated Cloudflare deployment access to verify preview before production and inspect actual deployed GitHub SHA;GitHub save alone is not publication.",
+    "workflow": "Language order,worklist and hourly schedule unchanged.",
+    "nonCodeMigrationAcceptance": "Same source commit does not certify runtime services,environment configuration,authentication,database,storage,custom domains or Cloudflare deployment. Inventory/verify those dependencies before declaring the whole Lovable-to-Cloudflare migration complete;no service migration or production acceptance claimed in this language block."
+  },
+  "danish72": {
+    "date": "2026-11-09",
+    "baseCommit": "0d7735ae0c25cdaff8525c6b1c04b0ba0da8b6c3",
+    "complete": false,
+    "status": "implemented-content-code-verified-final-acceptance-open",
+    "newPlayableEntries": 0,
+    "newCluePairs": 0,
+    "reviewedMeaningGroups": 130,
+    "newExplicitDanishLinks": 359,
+    "sourceLanguages": {
+      "sr": 69,
+      "de": 56,
+      "es": 34,
+      "fr": 76,
+      "ja": 43,
+      "ko": 11,
+      "zh-Hans": 1,
+      "sv": 33,
+      "en": 36
+    },
+    "actualTargetResolutions": 359,
+    "targetClueLookups": 4308,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "verification": "Content/production builds,TypeScript6GiB,all69 Danish block checks and9 targeted non-component tests in3 files pass.359 actual equivalentEntry target resolutions and4308 target exerciseHint lookups across12 clue languages;all prior source clue directions compared unchanged. Removing72 restores entire previous runtime bank and all-language levels exactly. Existing component timing/RPC,Chromium,real voice/browser/device checks remain OPEN;no unchanged blocked tests rerun or reported passed.",
+    "reviewSource": "content/source/danish-72.json",
+    "broadMissingDanishSupport": 0,
+    "referenceCoverage": {
+      "sv": {
+        "lexical": 1119,
+        "linked": 1069,
+        "danishClues": 1119
+      },
+      "en": {
+        "lexical": 1083,
+        "linked": 1035,
+        "danishClues": 1083
+      },
+      "sr": {
+        "lexical": 1063,
+        "linked": 1009,
+        "danishClues": 1063
+      },
+      "de": {
+        "lexical": 1022,
+        "linked": 998,
+        "danishClues": 1022
+      },
+      "es": {
+        "lexical": 997,
+        "linked": 974,
+        "danishClues": 997
+      },
+      "zh-Hans": {
+        "lexical": 968,
+        "linked": 936,
+        "danishClues": 968
+      },
+      "ja": {
+        "lexical": 1013,
+        "linked": 980,
+        "danishClues": 1013
+      },
+      "ko": {
+        "lexical": 975,
+        "linked": 941,
+        "danishClues": 975
+      },
+      "fr": {
+        "lexical": 1045,
+        "linked": 1018,
+        "danishClues": 1045
+      },
+      "fi": {
+        "lexical": 1143,
+        "linked": 1118,
+        "danishClues": 1143
+      },
+      "nb": {
+        "lexical": 1130,
+        "linked": 1109,
+        "danishClues": 1130
+      }
+    },
+    "pwaPrecacheKiB": 144593.97,
+    "next": "Continue remaining native lexical coverage,original400 beginner-meaning/native-level audit and whole-word alternative answers. Distinguish foreign native-form/tense exercises from shared lexical meanings;do not mechanically link them to Danish infinitives. Complete ordinal100 reuse without cardinal/ordinal conflation or duplicate answers. Danish incomplete;no later language started."
   }
 }
