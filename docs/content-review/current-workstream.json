@@ -1942,26 +1942,27 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish57",
+    "latestCheckpoint": "danish60",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        56,
-        57
+        58,
+        59,
+        60
       ],
-      "baseCommit": "8e5ee2189a5c4adb1db9aabf879ca417607951da",
+      "baseCommit": "2e39fbf61699992926121dc519ba9879b4c441fa",
       "newDanishEntries": 0,
-      "newIncomingDanishPairs": 96,
-      "repairedClueLanguagePairs": 12,
-      "actualNewClueLookups": 96,
+      "newIncomingDanishBindings": 370,
+      "authoredCluePairs": 62,
+      "actualNewClueLookups": 370,
       "publishedDanishEntries": 1168,
       "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "Content/production build,TypeScript6GiB and54 Danish block checks pass.14 targeted tests in4 files pass,including actual Finnish TALOSSA with both independent Danish clue modes and Danish BØRN regression. All original word-level files unchanged;removing57 then56 restores the entire old bank exactly. Initial French fixture expected lower-case accepted answers although stored answers are upper-case;fixture corrected before passing rerun. No full-suite/browser/device/native-speaker certification.",
+      "tests": "Content/production build,TypeScript6GiB,57 Danish block checks and22 targeted tests in8 files pass.370 actual new Danish exerciseHint lookups. Entire previous bank and all-language level file restored exactly by removing60,59,58. Actual Swedish HEJ played with both Danish clue modes;normal Danish SOVER lyric reveal,old Bokmal sign support and29-cell atlas regressions pass. Initial fixtures assumed no Swedish E-to-É registration and no presentation punctuation;corrected to established rules before passing rerun. CJK input modes are existing hanzi-tiles/kana/hangul,not newly invented tile modes. No full-suite/browser/device/voice/native-speaker certification.",
       "complete": false,
-      "sizeReason": "Two coherent subblocks:49 original native contexts across6 languages,then47 French contexts. Rule-specific support for Finnish case/object/gradation/harmony,French invariant colours/person/tense,Serbian accusative and German/Spanish gender. Expanded beyond first passing block;no fixed word cap. AVONS leak repaired on12 languages;reserved verification/saving capacity.",
-      "open": "5181 missing lookup directions in1164 review groups outside1099 local exams. These are content work,not deferred acceptance tests or missing word counts. PWA144340.05KiB and device/audio acceptance OPEN.",
-      "next": "Continue Danish support for15 original Chinese/Japanese/Korean foundation grammar contexts with native classifiers/particles and their explicit exclusions;then remaining broad grammar,vocabulary,lyric and Swedish sign support. Danish ordinal100 reuse and original400 beginner meanings/native levels remain open. Danish incomplete;no later language or Babblarna/controls started."
+      "sizeReason": "Three coherent reviewed subblocks:15 native CJK grammar contexts;35 original Swedish sign identities bound to315 existing source-language copies through7 authored pairs;40 original lyric gaps across10 languages. No fixed word cap and no inflated claim of315 separately authored sign pairs. Native morphology,explicit exclusions,Swedish sign identity and copied-source lyric contexts checked individually;verification and safe GitHub saving reserved.",
+      "open": "4811 missing lookup directions in1074 review groups outside1099 local exams. These remain content work,not deferred tests or missing-word counts. Environment/audio/device checks OPEN;PWA144415.43KiB.",
+      "next": "Continue actual Danish support gaps in shared word-class/sentence clue sets,starting original fast/slow/here/there groups after individually reading each source-language context. Then remaining vocabulary/meaning links,ordinal100 reuse and400 original beginner meanings against native Danish levels. Current zero missing Swedish sign/lyric/CJK-foundation support is availability,not full editorial or device certification. Danish incomplete;no Icelandic/later language,Babblarna images or controls started."
     }
   },
   "finnishVocabulary07": {
@@ -7855,5 +7856,83 @@
     },
     "pwaPrecacheKiB": 144340.05,
     "next": "Continue Danish support for15 original Chinese/Japanese/Korean foundation grammar contexts with native classifiers/particles and their explicit exclusions;then remaining broad grammar,vocabulary,lyric and Swedish sign support. Danish ordinal100 reuse and original400 beginner meanings/native levels remain open. Danish incomplete;no later language or Babblarna/controls started."
+  },
+  "danish58": {
+    "date": "2026-11-09",
+    "baseCommit": "2e39fbf61699992926121dc519ba9879b4c441fa",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishBindings": 15,
+    "actualNewClueLookups": 15,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "review": "15 original native CJK contexts individually read. Danish support preserves numeral-classifier-noun order,person exclusion of 位/名,pronoun suffix only;Japanese object/destination/action-place/owner/topic distinctions and explicit へ/が exclusions;Korean consonant/vowel conditioned object/subject forms and action-location marker. Native examples,answers,input modes,reading units,levels and categories unchanged. No mechanically translated Danish exercises or equivalence links.",
+    "verification": "Content/production build,TypeScript6GiB,57 Danish block checks and22 targeted tests in8 files pass.370 actual new Danish exerciseHint lookups. Entire previous bank and all-language level file restored exactly by removing60,59,58. Actual Swedish HEJ played with both Danish clue modes;normal Danish SOVER lyric reveal,old Bokmal sign support and29-cell atlas regressions pass. Initial fixtures assumed no Swedish E-to-É registration and no presentation punctuation;corrected to established rules before passing rerun. CJK input modes are existing hanzi-tiles/kana/hangul,not newly invented tile modes. No full-suite/browser/device/voice/native-speaker certification.",
+    "openFinalReview": "Unchanged Chromium socket startup restriction;actual Norwegian category before both clue choices and both35-key layouts;actual Danish32-key device/audio controls remain OPEN for fullReviewAfterControls under8November decision. No unchanged blocked probe repeated. Prior neuter metadata,alternative whole-word answers,semantic/beginner coverage,map-marker rules conflict,old repeated-slot lyric context quality and PWA performance remain OPEN.",
+    "sources": [
+      "https://www.chinesetest.cn/userfiles/file/dagang/YCT3.pdf",
+      "https://www.sinolingua.com.cn/uploadfile/2019/0415/20190415035533849.pdf",
+      "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=68853&nation=eng",
+      "https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=75306&nation=eng"
+    ]
+  },
+  "danish59": {
+    "date": "2026-11-09",
+    "baseCommit": "2e39fbf61699992926121dc519ba9879b4c441fa",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishBindings": 315,
+    "actualNewClueLookups": 315,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "review": "35 explicit original Swedish sign exercise identities read:6 word signs and29 fingerspelling letters in9 source-language copies. Seven authored Danish instructional pairs,one reusable visual-recognition instruction for the alphabet and six distinct meaning clues.315 explicit entry bindings preserve Swedish answers,29-letter alphabet,exercise/media/category IDs,atlas and arrows. Does not translate signs into Danish Sign Language or create315 new questions;no guessed finger-shape descriptions or positional matching. Existing sign exceptions and exclusion from All retained;no level assignments changed. No images modified.",
+    "verification": "Content/production build,TypeScript6GiB,57 Danish block checks and22 targeted tests in8 files pass.370 actual new Danish exerciseHint lookups. Entire previous bank and all-language level file restored exactly by removing60,59,58. Actual Swedish HEJ played with both Danish clue modes;normal Danish SOVER lyric reveal,old Bokmal sign support and29-cell atlas regressions pass. Initial fixtures assumed no Swedish E-to-É registration and no presentation punctuation;corrected to established rules before passing rerun. CJK input modes are existing hanzi-tiles/kana/hangul,not newly invented tile modes. No full-suite/browser/device/voice/native-speaker certification.",
+    "openFinalReview": "Unchanged Chromium socket startup restriction;actual Norwegian category before both clue choices and both35-key layouts;actual Danish32-key device/audio controls remain OPEN for fullReviewAfterControls under8November decision. No unchanged blocked probe repeated. Prior neuter metadata,alternative whole-word answers,semantic/beginner coverage,map-marker rules conflict,old repeated-slot lyric context quality and PWA performance remain OPEN.",
+    "authoredCluePairs": 7,
+    "reviewedExerciseGroups": 35,
+    "sourceLanguageCopies": 9
+  },
+  "danish60": {
+    "date": "2026-11-09",
+    "baseCommit": "2e39fbf61699992926121dc519ba9879b4c441fa",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishBindings": 40,
+    "actualNewClueLookups": 40,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "separateExceptionEntries": 6,
+    "review": "40 original native lyric-gap contexts and answers individually read across10 original languages. Danish direct/vague support only;no new lyrics,song excerpts,recordings or images taken from external editions. Preserve original source lyrics,title,gap positions,answers and level policy. Explicit morphology for German GERUFEN/plural SACHEN,French vous addressed form,Serbian instrumental/genitive,Finnish plural/3sg/negative connegative and Korean noun before written verb ending. Spanish accented answers remain distinct. Chinese existing3-character expression retained,not reclassified as a new single Danish word. Existing repeated-slot lyric-context quality remains an OPEN full-review item;no certification that every old source line has full surrounding context. Finnish HYÖRII is the existing colloquial lyric form after lapset,not presented as standard plural agreement.",
+    "verification": "Content/production build,TypeScript6GiB,57 Danish block checks and22 targeted tests in8 files pass.370 actual new Danish exerciseHint lookups. Entire previous bank and all-language level file restored exactly by removing60,59,58. Actual Swedish HEJ played with both Danish clue modes;normal Danish SOVER lyric reveal,old Bokmal sign support and29-cell atlas regressions pass. Initial fixtures assumed no Swedish E-to-É registration and no presentation punctuation;corrected to established rules before passing rerun. CJK input modes are existing hanzi-tiles/kana/hangul,not newly invented tile modes. No full-suite/browser/device/voice/native-speaker certification.",
+    "openFinalReview": "Unchanged Chromium socket startup restriction;actual Norwegian category before both clue choices and both35-key layouts;actual Danish32-key device/audio controls remain OPEN for fullReviewAfterControls under8November decision. No unchanged blocked probe repeated. Prior neuter metadata,alternative whole-word answers,semantic/beginner coverage,map-marker rules conflict,old repeated-slot lyric context quality and PWA performance remain OPEN.",
+    "broadCoverageAudit": {
+      "missingLookups": 4811,
+      "reviewGroups": 1074,
+      "excludedLocalExamEntries": 1099,
+      "byExerciseType": {
+        "vocabulary": 438,
+        "grammar-completion": 4373
+      }
+    },
+    "pwaPrecacheKiB": 144415.43,
+    "next": "Continue actual Danish support gaps in shared word-class/sentence clue sets,starting original fast/slow/here/there groups after individually reading each source-language context. Then remaining vocabulary/meaning links,ordinal100 reuse and400 original beginner meanings against native Danish levels. Current zero missing Swedish sign/lyric/CJK-foundation support is availability,not full editorial or device certification. Danish incomplete;no Icelandic/later language,Babblarna images or controls started."
   }
 }

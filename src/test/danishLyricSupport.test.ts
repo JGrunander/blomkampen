@@ -1,0 +1,9 @@
+import {expect,it} from 'vitest';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import type {ContentLanguage} from '@/content/validation';
+import {formatEntryHint} from '@/content/hintOrthography';
+import {renderLyricGap} from '@/utils/lyricGap';
+import source from '../../content/source/danish-60.json';
+it('offers two Danish support choices for all40 original song gaps without altering native lyrics or answers',()=>{expect(source.incomingClues).toHaveLength(40);expect(new Set(source.incomingClues.map(n=>n.originalLanguage)).size).toBe(10);for(const n of source.incomingClues){const e=publishedCatalog.entries.find(e=>e.entryId===n.entryId)!;expect(e.displayWord).toBe(n.expectedAnswer);expect(e.acceptedAnswers).toEqual(n.acceptedAnswers);expect(e.lyricPrompt).toBe(n.lyricPrompt);expect(e.lyricSongTitle).toBe(n.lyricSongTitle);const p=exerciseHint(publishedCatalog,e,'da')!;expect(p.hint).toBe(formatEntryHint(n.pair.hint,e,'da'));expect(p.vagueHint).toBe(formatEntryHint(n.pair.vagueHint,e,'da'));expect(p.hint).not.toBe(p.vagueHint);expect(publishedWords(n.originalLanguage as ContentLanguage).find(w=>w.entryId===n.entryId)?.lyricPrompt).toBe(n.lyricPrompt);}});
+it('keeps native inflection,accents and repeated gaps without hiding the surrounding words',()=>{const e=(id:string)=>publishedCatalog.entries.find(e=>e.entryId===id)!;expect(e('nursery.lyric.fi-janis.2.fi').acceptedAnswers).toEqual(['HYPPELE']);expect(e('nursery.lyric.sr-balon.1.sr').acceptedAnswers).toEqual(['УЛИЦЕ']);expect(e('nursery.lyric.es-pollitos.1.es').acceptedAnswers).toEqual(['PÍO']);const fr=e('nursery.lyric.fr-jacques.1.fr');expect(renderLyricGap(fr.lyricPrompt,'DORMEZ',new Set(['D']))).toBe('D＿＿＿＿＿-vous ? D＿＿＿＿＿-vous ?');expect(source.incomingClues.find(n=>n.entryId==='nursery.lyric.fr-jacques.1.fr')!.pair.hint).toContain('til vous');expect(source.review).toContain('colloquial lyric form');});
