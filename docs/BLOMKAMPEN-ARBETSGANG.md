@@ -2127,3 +2127,14 @@ Verifiering:66 faktiska nya uppslag,50 danska blockkontroller,91 unika riktade t
 Bred dansk stödinventering5382 saknade faktiska uppslagsriktningar i1365 granskningsgrupper utanför1099 lokala provposter. Detta är innehåll som fortfarande ska göras,inte uppskjutna miljötester eller lika många saknade danska ord. Nästa sammanhängande del60 ursprungliga svensk/engelsk/serbiska tempusfrågor med danska stödledtrådar. Därefter fortsatt bred täckning,ordinal100 semantisk återanvändning och nivå-/betydelsegranskning. Danskan INTE klar;senare språk/Babblarna-bilder/knappar inte startade. Oförändrade Chromium-/norsk kategori före båda/35-tangenter/dansk32-tangenters enhets- och röstkontroll ligger ÖPPNA till slutöversynen enligt senaste beslut. Ingen blockerad browserprob upprepas.
 
 Aktuell PWA-precache144292.08KiB ligger fortsatt öppen som prestandapunkt.
+
+
+### Danska54 – stöd till60 ursprungliga tempusfrågor,9 november2026
+
+Fortsättning efter53(f0e33e7c):60 individuellt genomlästa originalfrågor,20 svenska/20 engelska/20 serbiska. Danska stödpar bevarar svenska presens/preteritum,engelska be+ing kontra simple past,SLEPT som separat past-typ,READ med /red/ och serbiskt radni glagolski pridev med hankön/honkön singular respektive presens3:e person singular/plural. Originalets hjälpverb och reflexiva partiklar står kvar i meningen,inte i nya svar. Inga nya danska svar eller mekaniskt översatta danska grammatikscenarier. Alla tidigare nivåfiler och hela banken återställs exakt vid borttagning54.
+
+Verifierat60 faktiska stödledtrådsuppslag,23 riktade tester i6 filer,51 blockkontroller,innehålls-/produktionsbygge och TypeScript6GiB. Originalengelska RAN spelad med båda danska ledtrådslägena. Tidigare53:s91 tester är historisk verifiering av det föregående innehållet,inte påstådd fullsvit på54. Danskan oförändrat1168 poster,1162 individuella nivåbeslut(256/464/442),6 separata undantag.
+
+Bred inventering nu5322 saknade uppslagsriktningar i1305 grupper utanför1099 lokala provposter. Nästa konkreta del45 CJK-bindningar för15 sång-/sagobetydelser,redan genomlästa på kinesiska,japanska och koreanska. Dessa saknar danskt stöd trots tidigare danska/norska/engelska köers snävare omfattning. Därefter fortsatt bred grammatisk och semantisk täckning,ordinal100 återanvändning och äldre nivå-/betydelseavgränsningar. Danskan INTE klar. Miljö-/röst-/enhetskontroller kvar ÖPPNA till slutöversynen;ingen oförändrad blockerad browserprob upprepad. Ingen senare språk-/Babblarna-/knappdel startad.
+
+PWA-precache144308.15KiB kvarstår som öppen prestandapunkt.

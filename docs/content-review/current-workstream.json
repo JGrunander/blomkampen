@@ -1942,26 +1942,28 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish53",
+    "latestCheckpoint": "danish54",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
         52,
-        53
+        53,
+        54
       ],
       "savedCheckpoint52": "6b900f1fda7f2a370809d728b696e2954884b8f7",
       "newDanishEntries": 31,
       "reviewedForeignCluePairs": 341,
       "nativeCluePairs": 31,
-      "newIncomingDanishPairs": 32,
-      "actualNewClueLookups": 404,
+      "newIncomingDanishPairs": 92,
+      "actualNewClueLookups": 464,
       "publishedDanishEntries": 1168,
       "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "Content/production builds and TypeScript6GiB pass.91 unique targeted tests in7 files across sequential batches;50 Danish block checks and66 new actual helper lookups. Removal53 restores entire old1163-entry Danish bank and1157 exact level decisions. One earlier test batch reported worker RPC timeout despite76 passing test cases;clean sequential rerun of76 tests passes without unhandled errors. No full suite or device/native-speaker certification.",
+      "tests": "60 actual exerciseHint Danish lookups;23 targeted tests in6 files across sequential batches;51 Danish block checks;content/production builds and TypeScript6GiB pass. Actual original English RAN played with both independent Danish clue modes. Entire old bank and all language level files restore exactly after removing54;no original context,answer,category or level changed. Existing global runtime/category checks from53 remain historical;no full suite/device or native-speaker certification.",
       "complete": false,
-      "sizeReason": "26 native grammar contexts plus4 source-checked song gaps and1 native duration task,32 incoming Danish pairs;continues next coherent60-context tense support block if capacity. Grammar distinctions and real lyric-reveal fix require separate testing.",
-      "open": "Broad audit5382 missing lookup directions in1365 review groups,not missing Danish word count. Device/audio checks OPEN."
+      "sizeReason": "Continued beyond native grammar and lyric checkpoint with60 individually reviewed Danish support contexts;45 CJK support directions follow after safe checkpoint.",
+      "open": "Broad audit5322 missing lookup directions in1305 groups;implementation remains incomplete. Device/audio acceptance OPEN.",
+      "savedCheckpoint53": "f0e33e7caa0ae5110a52db257851f4b9d097d6f9"
     }
   },
   "finnishVocabulary07": {
@@ -7722,5 +7724,46 @@
     },
     "openFinalReview": "Unchanged Chromium socket restriction,real Norwegian category-before-both/35-key layouts,Danish32-key device/audio acceptance remain OPEN;no identical blocked probe repeated. Neuter metadata,alternate whole-word answers,legacy semantic/level coverage,map-marker rule conflict and PWA performance remain OPEN. Old French/Spanish lyric repeated slots supported but older lyric context quality still belongs to full review. Current PWA precache144292.08KiB.",
     "next": "Continue60 Danish support pairs for original Swedish/English/Serbian tense contexts;then remaining broad support and all-language semantic/level coverage,including Danish ordinal100 reuse without duplicate. Danish incomplete;Icelandic and later work not started."
+  },
+  "danish54": {
+    "date": "2026-11-09",
+    "baseCommit": "f0e33e7caa0ae5110a52db257851f4b9d097d6f9",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishPairs": 60,
+    "actualNewClueLookups": 60,
+    "sourceLanguages": {
+      "sv": 20,
+      "en": 20,
+      "sr": 20
+    },
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "separateExceptionEntries": 6,
+    "review": "60 individually inspected original contexts:20 Swedish,20 English including separate past-type SLEPT,20 Serbian. Danish support instructions preserve original native sentences,answers,levels and morphology; no new Danish word or false equivalence. Swedish present/past,English be+ing versus simple past and read/red,Serbian present3sg/3pl and active l-participles masculine/feminine singular checked separately. Serbian auxiliary/reflexive particles already in sentence are not inserted into answers. No mechanical Danish grammar scenarios. No level decisions changed. Native Serbian terminology radni glagolski pridev used explicitly;no imported Danish participle agreement rule.",
+    "sources": [
+      "https://grammatik25.lu.se/niva2/mer-om-verbfraser",
+      "https://dictionary.cambridge.org/grammar/british-grammar/past-simple",
+      "https://dictionary.cambridge.org/grammar/british-grammar/verbs-irregular-verbs",
+      "https://doi.fil.bg.ac.rs/pdf/journals/sj/2021-1/sj-2021-26-1-3.pdf"
+    ],
+    "verification": "60 actual exerciseHint Danish lookups;23 targeted tests in6 files across sequential batches;51 Danish block checks;content/production builds and TypeScript6GiB pass. Actual original English RAN played with both independent Danish clue modes. Entire old bank and all language level files restore exactly after removing54;no original context,answer,category or level changed. Existing global runtime/category checks from53 remain historical;no full suite/device or native-speaker certification.",
+    "broadCoverageAudit": {
+      "missingLookups": 5322,
+      "reviewGroups": 1305,
+      "excludedLocalExamEntries": 1099,
+      "byExerciseType": {
+        "vocabulary": 438,
+        "swedish-sign": 54,
+        "swedish-fingerspelling": 261,
+        "grammar-completion": 4484,
+        "character-vocabulary": 15,
+        "kana-reading": 15,
+        "hangul-vocabulary": 15,
+        "nursery-lyric": 40
+      }
+    },
+    "openFinalReview": "Unchanged Chromium socket restriction,real Norwegian category-before-both/35-key layouts,Danish32-key device/audio acceptance remain OPEN;no identical blocked probe repeated. Neuter metadata,alternate whole-word answers,legacy semantic/level coverage,map-marker rule conflict and PWA performance remain OPEN. Old French/Spanish lyric repeated slots supported but older lyric context quality still belongs to full review. Current PWA precache144308.15KiB.",
+    "next": "45 Danish support bindings for15 already inspected CJK song/story meanings next within this run if capacity;then broad native-grammar/support coverage,ordinal100 reuse and original semantic/level scopes. Danish incomplete."
   }
 }
