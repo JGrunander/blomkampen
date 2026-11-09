@@ -3,7 +3,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-function progressFor(work) {
+function progressFor(work, history = []) {
+ const runs = [...history];
+ const ids = new Set();
+ for (const run of runs) {
+  if (!run.id || ids.has(run.id) || !run.language || !run.outcome || !run.summary || !run.remaining || !Number.isFinite(Date.parse(run.date))) throw new Error("Invalid or duplicate overview run: " + run.id);
+  ids.add(run.id);
+  for (const key of ["newEntries", "reviewedPairs", "publishedEntries"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
+ }
+ runs.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
  const sequence = work.activeLanguageSequence?.orderedLocales ?? work.languageContinuation?.order ?? [];
  const active = work.activeLanguageSequence?.activeLocale ?? work.languageContinuation?.current;
  const checkpoint = work.languageContinuation?.latestVerifiedRun ?? {};
@@ -35,13 +43,25 @@ function progressFor(work) {
   if (Number.isFinite(checkpoint.remainingOriginalEnglish400DistinctTargetsToReview)) counters.push(`${checkpoint.remainingOriginalEnglish400DistinctTargetsToReview} olika danska svar återstår att granska i referenslistan med 400 engelska nybörjarord.`);
   if (Number.isFinite(checkpoint.remainingOriginalEnglish400ContextGaps)) counters.push(`${checkpoint.remainingOriginalEnglish400ContextGaps} källsammanhang i samma urval saknar ännu dansk koppling.`);
  }
- return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters};
+ return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters, runs};
 }
 function writeProgress(root, published) {
  const source = fs.readFileSync(path.join(root, 'docs/content-review/current-workstream.json'), 'utf8');
- const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(source).digest('hex').slice(0, 12);
- const progress = {...progressFor(JSON.parse(source)), fingerprint, builtAt: new Date().toISOString(), commit: process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || null};
+ const history = JSON.parse(fs.readFileSync(path.join(root, 'docs/content-review/overview-runs.json'), 'utf8'));
+ const work = JSON.parse(source);
+ assertRunMatches(work, history, published);
+ const fingerprint = createHash('sha256').update(JSON.stringify(published)).update(source).update(JSON.stringify(history)).digest('hex').slice(0, 12);
+ const progress = {...progressFor(JSON.parse(source), history), fingerprint, builtAt: new Date().toISOString(), commit: process.env.CF_PAGES_COMMIT_SHA || process.env.GITHUB_SHA || null};
  fs.writeFileSync(path.join(root, 'src/content/progress.generated.json'), JSON.stringify(progress, null, 2)+'\n');
  fs.writeFileSync(path.join(root, 'public/build-info.json'), JSON.stringify({fingerprint, builtAt: progress.builtAt, commit: progress.commit})+'\n');
 }
-module.exports = {progressFor, writeProgress};
+function assertRunMatches(work, history, published) {
+ const checkpoint = work.languageContinuation?.latestCheckpoint;
+ const run = history.find(row=>row.id===checkpoint);
+ if (!run) throw new Error('Statusöversikten saknar senaste kontrollpunkten '+checkpoint+'. Uppdatera overview-runs.json i samma innehållsblock.');
+ const active = work.activeLanguageSequence?.activeLocale ?? work.languageContinuation?.current;
+ if (run.language !== active) throw new Error('Senaste ordkörningens språk matchar inte aktuellt arbetsspråk.');
+ const total = published.entries.filter(e=>e.language===run.language).length;
+ if (run.publishedEntries !== total) throw new Error('Statushistorikens antal stämmer inte med den byggda spelbanken. Uppdatera senaste körningens publishedEntries.');
+}
+module.exports = {progressFor, writeProgress, assertRunMatches};
