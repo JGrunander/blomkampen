@@ -1942,36 +1942,26 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish55",
+    "latestCheckpoint": "danish57",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        52,
-        53,
-        54,
-        55
+        56,
+        57
       ],
-      "savedCheckpoint52": "6b900f1fda7f2a370809d728b696e2954884b8f7",
-      "newDanishEntries": 31,
-      "reviewedForeignCluePairs": 341,
-      "nativeCluePairs": 31,
-      "newIncomingDanishPairs": 137,
-      "actualNewClueLookups": 509,
+      "baseCommit": "8e5ee2189a5c4adb1db9aabf879ca417607951da",
+      "newDanishEntries": 0,
+      "newIncomingDanishPairs": 96,
+      "repairedClueLanguagePairs": 12,
+      "actualNewClueLookups": 96,
       "publishedDanishEntries": 1168,
       "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "45 actual Danish exerciseHint lookups;10 targeted tests in3 files pass,including both actual English RAN Danish clue modes from54 and all45 CJK runtime bindings.52 Danish block checks pass;content/production build and TypeScript6GiB pass. Removal55 restores entire original bank and all-language level file exactly. Accepted Japanese readings,Chinese characters and Korean spaces preserved. No full-suite,current-build browser,real voice/touch/device or external native-speaker certification.",
+      "tests": "Content/production build,TypeScript6GiB and54 Danish block checks pass.14 targeted tests in4 files pass,including actual Finnish TALOSSA with both independent Danish clue modes and Danish BØRN regression. All original word-level files unchanged;removing57 then56 restores the entire old bank exactly. Initial French fixture expected lower-case accepted answers although stored answers are upper-case;fixture corrected before passing rerun. No full-suite/browser/device/native-speaker certification.",
       "complete": false,
-      "sizeReason": "Four coherent reviewed blocks within this run:26 native grammar exercises,4 sourced song gaps,1 native duration exercise,26 Bokmål grammar support pairs,6 Bokmål song/ordinal/duration support pairs,60 original tense support pairs and45 CJK support bindings. Continued beyond three saved checkpoints. Substantial language-specific review,lyric gameplay fix,sequential memory-safe verification and safe GitHub saves consumed the run;no fixed word cap.",
-      "open": "Broad audit5277 missing lookup directions in1260 groups outside1099 local exams;Danish content incomplete.836 grammar,349 vocabulary,40 lyric and35 Swedish sign review groups remain. Device/audio checks OPEN. PWA144316.09KiB.",
-      "savedCheckpoint53": "f0e33e7caa0ae5110a52db257851f4b9d097d6f9",
-      "savedCheckpoint54": "e1c0e96c3558b726b67d2d81dbecf1dd31922c89",
-      "verificationByCheckpoint": {
-        "52": "83 unique targeted tests in5 files;49 block checks;content/production/TS pass.",
-        "53": "91 unique targeted tests in7 files;50 block checks;content/production/TS pass;clean76-test rerun after RPC timeout.",
-        "54": "23 targeted tests in6 files;51 block checks;content/production/TS pass.",
-        "55": "10 targeted tests in3 files;52 block checks;content/production/TS pass."
-      }
+      "sizeReason": "Two coherent subblocks:49 original native contexts across6 languages,then47 French contexts. Rule-specific support for Finnish case/object/gradation/harmony,French invariant colours/person/tense,Serbian accusative and German/Spanish gender. Expanded beyond first passing block;no fixed word cap. AVONS leak repaired on12 languages;reserved verification/saving capacity.",
+      "open": "5181 missing lookup directions in1164 review groups outside1099 local exams. These are content work,not deferred acceptance tests or missing word counts. PWA144340.05KiB and device/audio acceptance OPEN.",
+      "next": "Continue Danish support for15 original Chinese/Japanese/Korean foundation grammar contexts with native classifiers/particles and their explicit exclusions;then remaining broad grammar,vocabulary,lyric and Swedish sign support. Danish ordinal100 reuse and original400 beginner meanings/native levels remain open. Danish incomplete;no later language or Babblarna/controls started."
     }
   },
   "finnishVocabulary07": {
@@ -7811,5 +7801,59 @@
     },
     "openFinalReview": "Unchanged Chromium socket restriction,real Norwegian category-before-both/35-key layouts,Danish32-key device/audio acceptance remain OPEN;no identical blocked probe repeated. Neuter metadata,alternate whole-word answers,legacy semantic/level coverage,map-marker rule conflict and PWA performance remain OPEN. Old French/Spanish lyric repeated slots supported but older lyric context quality still belongs to full review. Current PWA precache144316.09KiB.",
     "next": "Continue independent Danish support in original Swedish native grammar completion contexts,then remaining836 grammar groups,349 vocabulary groups,40 original lyric gaps and Swedish sign support35 groups,with individual morphology/meaning checks. Counts are review groups,not missing Danish word counts. Danish ordinal100 category reuse and original400 beginner meanings/native level coverage remain open. Only environment/device/audio acceptance is deferred;remaining content work is not marked done. No Icelandic or later language yet."
+  },
+  "danish56": {
+    "date": "2026-11-09",
+    "baseCommit": "8e5ee2189a5c4adb1db9aabf879ca417607951da",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishPairs": 49,
+    "actualNewClueLookups": 49,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "separateExceptionEntries": 6,
+    "review": "49 original native grammar contexts read individually;Danish support only. Swedish suffixed definiteness/neuter agreement;English vowel-sound article,3sg and doubled running;Serbian animate accusative/mobile vowel,gender and radni form;German nominative gender;Spanish gender/person;24 Finnish local-case,object,gradation and harmony contexts preserved. No new Danish answers or translated grammar scenarios. No equivalence links added. All original levels,answers,examples and category exceptions remain untouched. Total-object genitive rule restricted to this active sentence,not universal. Finnish partitive after two/three remains singular.",
+    "sources": [
+      "https://kielitoimistonohjepankki.fi/ohje/objekti-muotovaihtelun-periaatteet/",
+      "https://kielitoimistonohjepankki.fi/ohje/objekti-han-luki-kirjaa-kirjan-milloin-partitiivi-milloin-ei/",
+      "https://kielitoimistonohjepankki.fi/ohje/vierassanojen-taivutuspaatteen-vokaali/",
+      "https://opi.tampere.fi/uploads/sites/9/2024/07/062410cf-yksikon-partitiivi.pdf"
+    ],
+    "verification": "Content/production build,TypeScript6GiB and54 Danish block checks pass.14 targeted tests in4 files pass,including actual Finnish TALOSSA with both independent Danish clue modes and Danish BØRN regression. All original word-level files unchanged;removing57 then56 restores the entire old bank exactly. Initial French fixture expected lower-case accepted answers although stored answers are upper-case;fixture corrected before passing rerun. No full-suite/browser/device/native-speaker certification.",
+    "openFinalReview": "Unchanged Chromium socket problem;actual Norwegian category spoken before both clues and both35-key layouts;actual Danish32-key device/audio checks remain OPEN per8November decision. No identical blocked probe repeated. Prior neuter metadata,alternate whole-word answers,semantic/beginner coverage,map-marker rule conflict and PWA performance remain OPEN."
+  },
+  "danish57": {
+    "date": "2026-11-09",
+    "baseCommit": "8e5ee2189a5c4adb1db9aabf879ca417607951da",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "incomingDanishPairs": 47,
+    "actualNewClueLookups": 47,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "separateExceptionEntries": 6,
+    "review": "47 original French native contexts individually read. Danish instructional support preserves all original French examples,answers,levels,accents,apostrophe and compound spacing. Distinguish partitive du from de+le contraction;un/une and le/la/les;rose agrees while orange and bleu clair remain invariable. Person/tense,past participles after written avoir,imparfait versus futur simple,irregular chevaux and arcs-en-ciel reviewed separately. No new French or Danish exercise and no false cross-language equivalence.",
+    "sources": [
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/22766/la-grammaire/ladjectif/accord-de-ladjectif/adjectifs-de-couleur/listes-dadjectifs-de-couleur",
+      "https://vitrinelinguistique.oqlf.gouv.qc.ca/21724/la-grammaire/ladjectif/accord-de-ladjectif/adjectifs-de-couleur/accord-des-adjectifs-de-couleur-de-forme-composee"
+    ],
+    "verification": "Content/production build,TypeScript6GiB and54 Danish block checks pass.14 targeted tests in4 files pass,including actual Finnish TALOSSA with both independent Danish clue modes and Danish BØRN regression. All original word-level files unchanged;removing57 then56 restores the entire old bank exactly. Initial French fixture expected lower-case accepted answers although stored answers are upper-case;fixture corrected before passing rerun. No full-suite/browser/device/native-speaker certification.",
+    "openFinalReview": "Unchanged Chromium socket problem;actual Norwegian category spoken before both clues and both35-key layouts;actual Danish32-key device/audio checks remain OPEN per8November decision. No identical blocked probe repeated. Prior neuter metadata,alternate whole-word answers,semantic/beginner coverage,map-marker rule conflict and PWA performance remain OPEN.",
+    "repair": "Existing AVONS answer leak repaired in native French and all11 support languages by replacing only the native example line. All instructions,answer and level retained;old pairs stored for exact rollback.",
+    "repairedClueLanguagePairs": 12,
+    "broadCoverageAudit": {
+      "missingLookups": 5181,
+      "reviewGroups": 1164,
+      "excludedLocalExamEntries": 1099,
+      "byExerciseType": {
+        "vocabulary": 438,
+        "swedish-sign": 54,
+        "swedish-fingerspelling": 261,
+        "grammar-completion": 4388,
+        "nursery-lyric": 40
+      }
+    },
+    "pwaPrecacheKiB": 144340.05,
+    "next": "Continue Danish support for15 original Chinese/Japanese/Korean foundation grammar contexts with native classifiers/particles and their explicit exclusions;then remaining broad grammar,vocabulary,lyric and Swedish sign support. Danish ordinal100 reuse and original400 beginner meanings/native levels remain open. Danish incomplete;no later language or Babblarna/controls started."
   }
 }

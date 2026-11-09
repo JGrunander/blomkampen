@@ -63,7 +63,9 @@ const danishBuildings=require('./danish-51.cjs').applyDanishBuildings(danishEuro
 const danishGrammar=require('./danish-52.cjs').applyDanishGrammar(danishBuildings);
 const danishNursery=require('./danish-53.cjs').applyDanishNurseryAndDuration(danishGrammar);
 const danishTenses=require('./danish-54.cjs').applyDanishTenseSupport(danishNursery);
-const bank=require('./danish-55.cjs').applyDanishCjkSongSupport(danishTenses);assertValid(bank);
+const danishCjk=require('./danish-55.cjs').applyDanishCjkSongSupport(danishTenses);
+const danishFoundation=require('./danish-56.cjs').applyDanishFoundationSupport(danishCjk);
+const bank=require('./danish-57.cjs').applyDanishFrenchSupport(danishFoundation);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
