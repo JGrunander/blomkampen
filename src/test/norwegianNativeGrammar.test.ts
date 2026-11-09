@@ -1,3 +1,4 @@
+import danishSupport from '../../content/source/danish-52.json';
 import {describe,it,expect} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint,equivalentEntry} from '@/content/exercises';
@@ -15,8 +16,8 @@ describe('native Bokmål sentence grammar',()=>{
    expect(e.acceptedAnswers).toEqual([row.answer,...('alternatives' in row?row.alternatives:[])]);
    for(const language of Object.keys(publishedCatalog.languageVariants) as ContentLanguage[]){
     const pair=exerciseHint(publishedCatalog,e,language)!;
-    expect(pair.hint).toBe(row.clues[language].hint+'\n'+row.prompt);
-    expect(pair.vagueHint).toBe(row.clues[language].vagueHint+'\n'+row.prompt);
+    const expected=language==='da'?danishSupport.incomingClues.find(p=>p.clueSetId===`practice.nb.${row.key}`)!.pair:row.clues[language];expect(pair.hint).toBe(expected.hint+'\n'+row.prompt);
+    expect(pair.vagueHint).toBe(expected.vagueHint+'\n'+row.prompt);
     expect(pair.hint).not.toBe(pair.vagueHint);
     if(language!=='nb')expect(equivalentEntry(publishedCatalog,e,language)).toBeNull();
    }
