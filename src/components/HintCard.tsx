@@ -1,3 +1,4 @@
+import CategoryLabel from './CategoryLabel';
 import {characterQuestionLabels} from '@/content/characterQuestionLabels';
 import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
@@ -140,7 +141,7 @@ const HintCard = ({
             <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
               {(() => {
                 const cat = thematicCategories.find(c => c.key === category);
-                return cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category;
+                return <CategoryLabel categoryKey={cat?.key} label={cat ? `${cat.emoji} ${cat[language as 'sv'|'en'|'sr']??category}` : category} />;
               })()}
             </span>
           )}

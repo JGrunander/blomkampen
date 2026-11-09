@@ -1,3 +1,4 @@
+import CategoryLabel from './CategoryLabel';
 import { useState, useEffect, useRef } from "react";
 import { ChevronDown, Check } from "lucide-react";
 import { Button } from "./ui/button";
@@ -177,7 +178,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
           title={wordFilter.type === "multi" ? getMultiFilterDetails(wordFilter, language).join("\n") : undefined}
         >
           <span className="text-muted-foreground font-bold">{getClassCategoryTitle(language)}:</span>
-          <span className="font-bold text-foreground">{getFilterLabel(wordFilter, language)}</span>
+          <span className="font-bold text-foreground"><CategoryLabel label={getFilterLabel(wordFilter, language)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined} /></span>
           <ChevronDown className="w-3.5 h-3.5 text-muted-foreground/70" />
         </button>
       </PopoverTrigger>
@@ -264,7 +265,7 @@ const WordFilterDropdown = ({ language, wordFilter, onWordFilterChange, toddlerI
                 const filter: WordFilter = { type: "category", categoryKey: cat.key };
                 const item: SelectionItem = { kind: "category", key: cat.key };
                 return renderItem(
-                  <><span>{cat.emoji}</span><span>{cat[language]}</span></>,
+                  <CategoryLabel categoryKey={cat.key} label={`${cat.emoji} ${cat[language]}`} />,
                   item,
                   filter,
                   { className: "w-full" }

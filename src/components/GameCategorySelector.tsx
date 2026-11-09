@@ -1,3 +1,4 @@
+import CategoryLabel from './CategoryLabel';
 import ShareCategories from './ShareCategories';
 import {selectionIds} from '@/utils/categorySharing';
 import {Fragment, useMemo, useState} from 'react';
@@ -35,9 +36,9 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
   const next=selected(filter)?current.filter(f=>!sameMenuFilter(f,filter)):[...current,filter];
   setDraft(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});
  };
- const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span>{option.label}</span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
+ const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
  return <Popover modal open={open} onOpenChange={changeOpen}>
-  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span>{label(wordFilter)}</span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
+  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span><CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
   <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
    <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
@@ -60,7 +61,7 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
     </details>)}
    </div>
    <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
-    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{(custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}>{label(filter)}{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
+    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{(custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
     <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{onWordFilterChange(draft);setOpen(false);}}>{custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     <ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} label={label(draft)} disabled={custom&&draft.type==='all'}/>
    </div>
