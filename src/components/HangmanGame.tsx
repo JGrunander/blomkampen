@@ -1,3 +1,4 @@
+import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, type WordLevelSelection } from '@/utils/wordLevels';
 import { createShuffledWordPicker } from '@/utils/shuffledWordPicker';
@@ -1164,7 +1165,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 : null;
               return (
                 <HintCard partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
-                  lyricPrompt={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricPrompt:undefined}
+                  lyricPrompt={currentWord.exerciseType==='nursery-lyric'?renderLyricGap(currentWord.lyricPrompt,currentWord.word,guessedLetters,gameOver):undefined}
                   lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
                   lyricLanguage={inputLanguage}
 

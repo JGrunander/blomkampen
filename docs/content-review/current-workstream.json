@@ -1942,24 +1942,26 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish52",
+    "latestCheckpoint": "danish53",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        52
+        52,
+        53
       ],
-      "newDanishEntries": 26,
-      "reviewedForeignCluePairs": 286,
-      "nativeCluePairs": 26,
-      "newIncomingDanishPairs": 26,
-      "actualNewClueLookups": 338,
-      "publishedDanishEntries": 1163,
-      "ordinaryDanishLevelDecisions": 1157,
+      "savedCheckpoint52": "6b900f1fda7f2a370809d728b696e2954884b8f7",
+      "newDanishEntries": 31,
+      "reviewedForeignCluePairs": 341,
+      "nativeCluePairs": 31,
+      "newIncomingDanishPairs": 32,
+      "actualNewClueLookups": 404,
+      "publishedDanishEntries": 1168,
+      "ordinaryDanishLevelDecisions": 1162,
       "separateExceptionEntries": 6,
-      "tests": "83 unique targeted tests in5 files pass across sequential batches;49 Danish block checks;content/production/TypeScript6GiB pass. One old Norwegian nursery test deliberately pending its4 Danish support pairs in next block.",
+      "tests": "Content/production builds and TypeScript6GiB pass.91 unique targeted tests in7 files across sequential batches;50 Danish block checks and66 new actual helper lookups. Removal53 restores entire old1163-entry Danish bank and1157 exact level decisions. One earlier test batch reported worker RPC timeout despite76 passing test cases;clean sequential rerun of76 tests passes without unhandled errors. No full suite or device/native-speaker certification.",
       "complete": false,
-      "sizeReason": "Language-specific grammar requires rule-by-rule authoring and286 foreign pairs.26 new unique answers plus26 Danish support pairs for existing Bokmål grammar;no duplicate LILLE/LÆSE entries. Continue native songs/duration next in same run.",
-      "open": "Broad Danish clue audit identifies5388 missing helper lookups in1370 review groups outside1099 local-exam entries;these are not5388 missing Danish words. Device/audio checks remain OPEN. Memory limits require sequential heavy verification."
+      "sizeReason": "26 native grammar contexts plus4 source-checked song gaps and1 native duration task,32 incoming Danish pairs;continues next coherent60-context tense support block if capacity. Grammar distinctions and real lyric-reveal fix require separate testing.",
+      "open": "Broad audit5382 missing lookup directions in1365 review groups,not missing Danish word count. Device/audio checks OPEN."
     }
   },
   "finnishVocabulary07": {
@@ -7669,5 +7671,56 @@
     },
     "openFinalReview": "Existing Chromium socket restriction and actual Norwegian category-before-both/35-key acceptance,Danish32-key real-device/audio checks remain OPEN;no unchanged blocked probe repeated. Neuter metadata,legacy semantics,alternate whole-word acceptance,map-marker requirement conflict and PWA144277.78KiB performance remain OPEN. No full suite/native-speaker certification.",
     "next": "Continue four independently sourced Danish lyric gaps and native Danish duration scenario,fill4 existing Bokmål nursery/Danish support pairs and2 lexical Danish clue gaps. Then broader support-clue review1370 groups and all-language meaning/level coverage,including ordinal100 reuse without duplicated canonical answer. Danish not complete;later languages not started."
+  },
+  "danish53": {
+    "date": "2026-11-09",
+    "baseCommit": "6b900f1fda7f2a370809d728b696e2954884b8f7",
+    "complete": false,
+    "newPlayableEntries": 5,
+    "newNativeSongGaps": 4,
+    "nativeDurationExercises": 1,
+    "publishedDanishEntries": 1168,
+    "ordinaryAssessedEntries": 1162,
+    "separateExceptionEntries": 6,
+    "levels": {
+      "easy": 0,
+      "medium": 2,
+      "hard": 3
+    },
+    "ordinaryTotalLevels": {
+      "easy": 256,
+      "medium": 464,
+      "hard": 442
+    },
+    "foreignPairs": 55,
+    "nativePairs": 5,
+    "incomingDanishPairs": 6,
+    "actualNewClueLookups": 66,
+    "review": "Four local Danish song gaps replace no existing questions and add no duplicate canonical answers. One native Danish duration adjective scenario answers HELE instead of copying Norwegian GJENNOM HELE. Six incoming Danish pairs preserve actual original Bokmal answers:four native song questions plus ordinal100 and duration. No false equivalence from ordinal to cardinal HUNDREDE;Danish ordinal category reuse remains open.",
+    "sources": [
+      "https://sangbogen.dk/mester-jacob/",
+      "https://www.aarhusmusikskole.dk/media/elelwxlv/sangskattekisten-arbejdshaefte.pdf",
+      "https://lex.dk/Bro_Bro_Brille"
+    ],
+    "gameplayFix": "Ordinary HangmanGame lyric gaps now reveal correct guesses inside every occurrence of the missing word. Surrounding lyric line,answers,normal selection and clue modes preserved. Repeated French/Spanish occurrences handled;no separate song mode. Real DOM SOVER round plus separator,wrong guess,end state and repeated-slot checks.",
+    "verification": "Content/production builds and TypeScript6GiB pass.91 unique targeted tests in7 files across sequential batches;50 Danish block checks and66 new actual helper lookups. Removal53 restores entire old1163-entry Danish bank and1157 exact level decisions. One earlier test batch reported worker RPC timeout despite76 passing test cases;clean sequential rerun of76 tests passes without unhandled errors. No full suite or device/native-speaker certification.",
+    "broadCoverageAudit": {
+      "missingLookups": 5382,
+      "reviewGroups": 1365,
+      "excludedLocalExamEntries": 1099,
+      "byExerciseType": {
+        "vocabulary": 497,
+        "swedish-sign": 54,
+        "swedish-fingerspelling": 261,
+        "past": 1,
+        "grammar-completion": 4484,
+        "character-vocabulary": 15,
+        "kana-reading": 15,
+        "hangul-vocabulary": 15,
+        "nursery-lyric": 40
+      }
+    },
+    "openFinalReview": "Unchanged Chromium socket restriction,real Norwegian category-before-both/35-key layouts,Danish32-key device/audio acceptance remain OPEN;no identical blocked probe repeated. Neuter metadata,alternate whole-word answers,legacy semantic/level coverage,map-marker rule conflict and PWA performance remain OPEN. Old French/Spanish lyric repeated slots supported but older lyric context quality still belongs to full review. Current PWA precache144292.08KiB.",
+    "next": "Continue60 Danish support pairs for original Swedish/English/Serbian tense contexts;then remaining broad support and all-language semantic/level coverage,including Danish ordinal100 reuse without duplicate. Danish incomplete;Icelandic and later work not started."
   }
 }

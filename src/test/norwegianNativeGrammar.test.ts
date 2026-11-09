@@ -1,3 +1,4 @@
+import nurseryDanishSupport from '../../content/source/danish-53.json';
 import danishSupport from '../../content/source/danish-52.json';
 import {describe,it,expect} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -63,7 +64,7 @@ it('keeps the four Norwegian lyric gaps playable with a single masked word and a
   expect(wordMatchesFilter(word,{type:'all'})).toBe(true);
   for(const language of Object.keys(publishedCatalog.languageVariants) as ContentLanguage[]){
    const pair=exerciseHint(publishedCatalog,e,language)!;
-   expect(pair).toEqual(row.clues[language]);
+   expect(pair).toEqual(language==='da'?nurseryDanishSupport.incomingClues.find(p=>p.entryId===e.entryId)!.pair:row.clues[language]);
   }
  }
 });
