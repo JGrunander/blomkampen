@@ -435,7 +435,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const withoutFailure = babblarnaWithoutFailure || (isSignCategory && signWithoutFailure);
   // Per-word detection: is this specific word from a special (toddler) category?
   const specialCategoryNames = ["Babblarna", "Teckenspråk Vanliga", "Teckenspråk Alfabet", "TemaSkola", "PassarAlder1-3"];
-  const buildingId = currentWord.exerciseType === 'building-image' ? currentWord.entryId?.replace(/\.[^.]+$/, '') : undefined;
+  const buildingId = currentWord.exerciseType === 'building-image' ? (currentWord.requiredMediaId ?? currentWord.entryId?.replace(/\.[^.]+$/, '')) : undefined;
   const buildingImage = buildingId ? buildingMedia[buildingId] : undefined;
   const characterId = portraitIdForMedia(currentWord.requiredMediaId) ?? (currentWord.exerciseType === "character-image" ? portraitIdForEntry(currentWord.entryId) : undefined);
   const isCurrentWordSpecial = specialCategoryNames.includes(canonicalCategory);
@@ -1278,7 +1278,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 {buildingImage && (
                   <img
                     src={buildingImage}
-                    alt={inputLanguage === 'sv' ? 'Bild av byggnaden du ska gissa' : 'Image of the building to guess'}
+                    alt={inputLanguage === 'sv' ? 'Bild av byggnaden du ska gissa' : inputLanguage === 'da' ? 'Billede af bygningen, du skal gætte' : 'Image of the building to guess'}
                     className="flower-side-art object-contain object-right"
                   />
                 )}
