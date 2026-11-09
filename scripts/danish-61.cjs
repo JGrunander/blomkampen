@@ -1,0 +1,4 @@
+const assert=require('node:assert/strict'),s=require('../content/source/danish-61.json');
+function applyDanishSemanticSupport(bank){const clueSets={...bank.clueSets};for(const n of s.clueSets){assert.ok(clueSets[n.clueSetId]);assert.equal(clueSets[n.clueSetId].da,undefined);const rows=bank.entries.filter(e=>e.supportClueKey===n.clueSetId);assert.equal(rows.length,n.reviewedEntries.length);for(const p of n.reviewedEntries){const e=rows.find(e=>e.entryId===p.entryId);assert.ok(e);assert.equal(e.displayWord,p.displayWord);assert.equal(e.exercisePrompt,p.exercisePrompt);assert.equal(e.partOfSpeech,p.partOfSpeech);}clueSets[n.clueSetId]={...clueSets[n.clueSetId],da:n.pair};}return{...bank,clueSets};}
+function removeDanishSemanticSupportForComparison(bank){for(const n of s.clueSets)delete bank.clueSets[n.clueSetId].da;return bank;}
+module.exports={applyDanishSemanticSupport,removeDanishSemanticSupportForComparison};
