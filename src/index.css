@@ -721,3 +721,38 @@
     max-width: 100%;
   }
 }
+
+/* Let the browser wrap metadata without measuring or moving DOM nodes. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .hint-card-header.hint-card-header {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    align-items: start;
+  }
+  .word-game-shell .hint-card-meta.hint-card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: .35rem .5rem;
+    min-width: 0;
+    min-height: 2.75rem;
+  }
+  .word-game-shell .hint-card-meta .hint-word-class,
+  .word-game-shell .hint-card-meta .hint-category-label {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0;
+    justify-content: flex-start;
+  }
+  .word-game-shell .hint-card-meta .hint-category-label > span {
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .word-game-shell .hint-card-actions.hint-card-actions {
+    display: flex;
+    grid-column: 2;
+    grid-row: 1;
+  }
+}

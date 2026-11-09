@@ -44,8 +44,6 @@ const HintCard = ({
       ? window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches
       : false
   );
-  // A stable category row avoids width-measurement feedback in the fit-content card.
-  const categoryWrapped = portraitLayout;
   const [muted, setMuted] = useState(isAudioMuted);
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
@@ -144,7 +142,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 0.3 }}
     >
-      <div data-category-wrapped={categoryWrapped} className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
+      <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
         <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
@@ -156,7 +154,7 @@ const HintCard = ({
         </div>
 
         {/* Center: category, centered between word class and right controls */}
-        {!(portraitLayout && categoryWrapped) && categoryControl}
+        {categoryControl}
 
         </div>
 
@@ -185,7 +183,6 @@ const HintCard = ({
       </div>
       {portraitLayout && (
         <div className="hint-portrait-toolbar">
-          {categoryWrapped && categoryControl}
           {showHint && hint && languageControl}
           {audioControl}
         </div>
