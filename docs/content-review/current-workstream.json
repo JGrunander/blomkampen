@@ -1942,22 +1942,18 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish40",
+    "latestCheckpoint": "danish41",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        36,
-        37,
-        38,
-        39,
-        40
+        41
       ],
-      "newDanishEntries": 91,
-      "changedExistingQuestions": 55,
-      "publishedDanishEntries": 861,
+      "newDanishEntries": 12,
+      "changedExistingQuestions": 113,
+      "publishedDanishEntries": 873,
       "complete": false,
-      "verification": "content/production/TypeScript passed;61 selected tests;37 Danish block checks;1926 new actual clue lookups",
-      "next": "TV-programmes/TV-series and remaining Danish content; deferred browser/audio/device checks stay open for fullReviewAfterControls"
+      "verification": "62 selected tests,38 content checks,257 new actual clue lookups; content/production/TypeScript passed",
+      "next": "TV-series10 with Danish title/keyboard review, Harry Potter/Frozen, geography/buildings/nursery/native Danish grammar. Full Danish incomplete; later languages not started. Continue language→Babblarna→controls→full review/checklist; automation active."
     }
   },
   "finnishVocabulary07": {
@@ -7203,5 +7199,36 @@
       "PWA143279.94KiB, menu performance, neuter gender schema, catalogue secondary accepted answers, old foreign semantic links and CJK link directions remain OPEN. No full repository suite, real audio/device or external native-speaker certification."
     ],
     "next": "TV-programmes12 and TV-series10 reference queues, Harry Potter/Frozen, remaining names/geography/buildings, nursery songs and independently authored Danish ordinals/grammar/locale flows. The Norwegian-specific duration prompt from37 remains pending. English348 and Bokmal285 unlinked lexical/image reference rows are review queues, not deduplicated missing-word counts. Full Danish incomplete, later languages not started. Keep full language→Babblarna revised visuals→controls→full review/checklist order and automation active. No raw-queue ETA."
+  },
+  "danish41": {
+    "date": "2026-11-09",
+    "baseCommit": "44e33bccc6952513b98968619d284376f7116aec",
+    "complete": false,
+    "newPlayableEntries": 12,
+    "changedExistingClueQuestions": 113,
+    "publishedDanishEntries": 873,
+    "newLevels": {
+      "easy": 0,
+      "medium": 2,
+      "hard": 10
+    },
+    "cumulativeLevels": {
+      "easy": 243,
+      "medium": 377,
+      "hard": 253
+    },
+    "foreignPairs": 132,
+    "nativePairs": 12,
+    "olderDanishPairs": 113,
+    "actualNewClueLookups": 257,
+    "verification": "Fresh main baseline and final content/production/TypeScript pass.62 selected tests in3 files (runtime45,policy3,menu14;2workers15000ms) and all38 Danish block checks pass. Both clues for873 entries/12 languages;29-key DOM layouts,canonical playability,theme exclusions. Remove41 restores all861 prior levels and content exactly.",
+    "review": "All132 foreign clue pairs and113 original answer rows individually read. Preserve explicitly Swedish/Norwegian broadcasts rather than substitute Danish productions. New Swedish Idol short-name clues remove American/German/Finnish winner trivia; French Talang clue correctly requests Swedish show. Wild Kids and Survivor, Swedish Hela Sverige bakar and British Bake Off share older concept groups but differ in scope. Separate new Danish scope concepts prevent fabricated exact equivalence.113 incoming Danish clue pairs refer to each existing answer own programme/format, not wrong national title.",
+    "coverageCaveat": "Twelve new playable answers and113 clue support patches; no exact cross-national links fabricated. Current lexical target counts remain735 English/845 Bokmal, clue support increases to753/864. Exact programme identity links require reviewed schema/semantic follow-up; do not count passing hints as complete sync.",
+    "sizeReason": "12 new answers plus113 older questions=125 distinct changed/new rows. Smaller new-word count than previous91 because national broadcast/format collisions required individual semantic review and clue repair. No fixed word cap; entire12-row reference queue implemented in a coherent block, with exact-identity follow-up explicit.",
+    "openFinalReview": [
+      "Chromium AF_UNIX/socket environment constraint unchanged; actual Norwegian category before both clue choices/35-key layouts and Danish speech/device29-key tests remain OPEN. No identical blocked retest, no claim these passed.",
+      "Exact identity links for national TV versions, older source conceptual collisions, neuter schema, catalogue variants, CJK link directions, menu performance/PWA143355.46KiB. AI editorial review only, no external native-speaker or full-suite/device/audio certification."
+    ],
+    "next": "TV-series10 with Danish title/keyboard review, Harry Potter/Frozen, geography/buildings/nursery/native Danish grammar. Full Danish incomplete; later languages not started. Continue language→Babblarna→controls→full review/checklist; automation active."
   }
 }
