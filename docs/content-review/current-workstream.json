@@ -1942,18 +1942,21 @@
     "complete": false,
     "blockSize": "Largest practical reviewed and verified blocks; continue subblocks within the same run and save checkpoints.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish43",
+    "latestCheckpoint": "danish44",
     "latestVerifiedRun": {
       "date": "2026-11-09",
       "blocks": [
-        41
+        42,
+        43,
+        44
       ],
-      "newDanishEntries": 12,
-      "changedExistingQuestions": 113,
-      "publishedDanishEntries": 873,
+      "newDanishEntries": 30,
+      "newNativeCluePairs": 30,
+      "reviewedForeignCluePairs": 330,
+      "actualNewClueLookups": 690,
+      "publishedDanishEntries": 903,
       "complete": false,
-      "verification": "62 selected tests,38 content checks,257 new actual clue lookups; content/production/TypeScript passed",
-      "next": "TV-series10 with Danish title/keyboard review, Harry Potter/Frozen, geography/buildings/nursery/native Danish grammar. Full Danish incomplete; later languages not started. Continue language→Babblarna→controls→full review/checklist; automation active."
+      "open": "Previously deferred environment/device/voice checks remain OPEN. Generated bank now ignored and exactly rebuilt from tracked sources; upload transport size limit resolved."
     }
   },
   "finnishVocabulary07": {
@@ -7302,6 +7305,37 @@
     ],
     "verification": "Content/production builds pass.40 Danish block scripts pass,230 new actual helper lookups.50 runtime/policy tests plus14 category-menu tests pass across3 files. TypeScript passes with6 GiB Node heap after default2 GiB exhausted; no code error suppressed. New tests cover all10 playable spellings, theme exceptions, singular nouns/proper names, original-English-name scope and old Norwegian spelling.",
     "openFinalReview": "Previous environment/real Norwegian35-key/audio/category-before-both-clues and Danish30-key device/voice checks remain OPEN. No identical blocked browser retest. No external native-speaker or full-suite certification.",
-    "next": "Harry Potter theme10; then remaining themes/geography/buildings/nursery/native Danish grammar. Danish incomplete; later languages not started."
+    "next": "Harry Potter theme10; then remaining themes/geography/buildings/nursery/native Danish grammar. Danish incomplete; later languages not started.",
+    "savedCommit": "04791487b5834b29a50edbec0cc9d6e6dcdc1e2b"
+  },
+  "danish44": {
+    "date": "2026-11-09",
+    "baseCommit": "04791487b5834b29a50edbec0cc9d6e6dcdc1e2b",
+    "complete": false,
+    "newPlayableEntries": 10,
+    "publishedDanishEntries": 903,
+    "levels": {
+      "easy": 1,
+      "medium": 4,
+      "hard": 5
+    },
+    "totalDanishLevels": {
+      "easy": 247,
+      "medium": 385,
+      "hard": 271
+    },
+    "foreignPairs": 110,
+    "nativePairs": 10,
+    "actualNewClueLookups": 230,
+    "review": "All110 foreign pairs individually read. Danish Hagrid,Dobby,Dumbledore,Hermione,Ron,Snape,Quidditch,Hogwarts retained independently from Norwegian forms; Hedvig uses Danish V. First-name/surname scope explicitly reviewed in every clue language. NB clues supporting Danish answers use Hogwarts/Granger/Weasley/Dursley and request Danish forms. Quidditch is fictional sport noun without forced count/gender; other9 answers proper names. Hogwarts has no real-city geography link.",
+    "sources": [
+      "https://www.lego.com/da-dk/article/lego-harry-potter-characters",
+      "https://www.lego.com/da-dk/themes/harry-potter/bring-harry-potter-creatures-to-life-with-lego-sets",
+      "https://www.lego.com/da-dk/themes/harry-potter/characters/hermione-granger",
+      "https://www.lego.com/da-dk/themes/harry-potter/characters/harry-potter"
+    ],
+    "verification": "Content/production builds and TypeScript6 GiB pass.65 tests in3 files(runtime48,policy3,menu14) and all41 Danish block checks pass.230 new real helper lookups; removing44 exactly restores all893 older bank entries/levels. All10 canonical spellings solve; themes excluded from ordinary All and selectable separately; Norwegian spellings preserved.",
+    "openFinalReview": "Real browser/device/audio checks remain OPEN, including Norwegian category-before-both/35-key and Danish30-key layouts/voice inventory. No repeated unchanged Chromium probe; no full-suite or external native-speaker certification. PWA143473.59KiB remains a performance review item.",
+    "next": "Continue reviewed geography with stable country/capital identities, inherited flag/geometry/coordinates, and native Danish names. Other themes/buildings/nursery/native grammar remain. Danish incomplete."
   }
 }
