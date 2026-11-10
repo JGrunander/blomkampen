@@ -54,7 +54,7 @@ export default function SwedishSoundPlay() {
   return <main lang="sv" className="min-h-screen bg-background text-foreground p-4">
     <div className="mx-auto max-w-md flex flex-col items-center gap-4 text-center">
       <Link className="self-start underline" to="/?lang=sv">Tillbaka till ordspelet</Link>
-      <h1 className="text-3xl font-extrabold">Språklekar</h1>
+      <h1 className="text-3xl font-extrabold">Bornholmalek</h1>
       <FlowerDisplay wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.65} />
       {round ? <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
@@ -68,7 +68,7 @@ export default function SwedishSoundPlay() {
         {solved && <Button onClick={next}>{index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</Button>}
       </> : <>
         <p>Lyssna på frågan och tryck på bilden som passar.</p>
-        <Button onClick={next}>Starta språkleken</Button>
+        <Button onClick={next}>Starta Bornholmalek</Button>
       </>}
     </div>
   </main>;
