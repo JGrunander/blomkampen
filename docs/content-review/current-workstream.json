@@ -1942,44 +1942,179 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish84",
+    "latestCheckpoint": "danish85",
     "latestVerifiedRun": {
-      "date": "2026-11-10T18:33:12.492Z",
-      "baseCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
+      "date": "2026-11-10T18:43:42.098Z",
+      "baseCommit": "dce5930cdff620dabc4560106d4688e9ab15dbec",
       "complete": false,
-      "newPlayableEntries": 24,
-      "newUniqueAnswerForms": 24,
+      "newPlayableEntries": 0,
       "newGrammarEntries": 0,
-      "reviewedNativeCluePairs": 24,
-      "authoredForeignSupportPairs": 264,
+      "newPrimaryAnswerForms": 0,
+      "addedAcceptedAlternativeForms": 1,
+      "reviewedNativeCluePairs": 55,
+      "filledGenderFields": 55,
+      "levelChanges": 0,
       "publishedDanishEntries": 1390,
       "ordinaryExactLevelDecisions": 1384,
-      "ordinaryTotalLevels": {
-        "easy": 376,
-        "medium": 547,
-        "hard": 461
-      },
       "activeEasyEntries": 359,
       "activeEasyUniqueAnswers": 359,
       "remainingEasyUniqueAnswersTo400": 41,
-      "realClueLookups": 288,
-      "source": "content/source/danish-84.json",
-      "verification": "29 riktade tester i12 filer,288 verkliga uppslag,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och8 tidigare ordblock passerar.24 nya runtime-ID:n och24 nya svarsformer,9 Lätt/15 Medel.24 inhemska och264 främmande direkt/vag-par;alla32 tangenttecken och gemena helordssvar kontrollerade. Hela tidigare banken och alla språkens nivåtabeller återställs exakt.6 separata undantag bevarade. Ingen fullsvit,extern modersmåls- eller enhets-/röstacceptans.",
+      "realClueLookups": 660,
+      "source": "content/source/danish-85.json",
+      "verification": "55 native lemma-genuskompletteringar verifierade.28 grundord och27 befintliga böjnings-/sångkontexter;inga nya övningar. PENNALHUS godkänt helordssvar utan ändring av PENALHUS som primärt svar. HINDBÆR har dokumenterat dubbelt genus. Alla nivåtabeller är exakt oförändrade;hela tidigare banken återställs efter deklarerade fält.14 riktade tester i5 filer,660 uppslag,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och9 tidigare ordblock passerar. Första kontrollen stoppade vid en för kort granskningsnot för BØRN;noteringen kompletterad och kontrollen omkörd godkänd. Ingen fullsvit eller extern modersmåls-/enhetsacceptans.",
       "verificationResults": {
         "contentBuild": "passed",
         "productionBuild": "passed",
         "typescript": "passed",
-        "targetedTests": 29,
+        "targetedTests": 14,
         "historicalGrammarChecks": 9,
-        "previousWordBlockChecks": 8,
-        "bytes": 17308655,
+        "previousWordBlockChecks": 9,
+        "bytes": 17310262,
         "limit": 20971520,
         "wordbankPrecached": true,
         "editorExcluded": true
       },
-      "next": "Fortsätt med28 faktiskt saknade genusuppgifter i valda substantivbetydelser,inklusive ATLAS/KOMPAS/PENALHUS. HINDBÆR har både intetkøn och fælleskøn;intetkøn är föredraget i befintlig fråga,inte enda tillåtna språkanvändning. Kontrollera också den giltiga PENNALHUS-varianten. Inventeringens72 tomma genusfält är inte72 bevisade fel;pluralord och grammatik-/sångkontexter kräver separat bedömning. Standard-Lätt359 unika svar,41 till400. Hela dansk ord-/tematäckning och återstående betydelsekopplingar återstår;danskan är inte klar. Röst-/enhets-/fullsvitkontroller öppna. Ingen Cloudflare-prob."
+      "remainingUnassessedGenderContexts": [
+        {
+          "entryId": "danish.vocabulary.0099",
+          "word": "RIS",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.vocabulary.0282",
+          "word": "LEKTIER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.trousers",
+          "word": "BUKSER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.socks",
+          "word": "STRØMPER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.shoes",
+          "word": "SKO",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.shorts",
+          "word": "SHORTS",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.boots",
+          "word": "STØVLER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.sandals",
+          "word": "SANDALER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.suspenders",
+          "word": "SELER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.clothing.subject.clothing.cuffs",
+          "word": "MANCHETTER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.family.legacy.sv.0313",
+          "word": "TVILLINGER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.selected.romantic-grief",
+          "word": "KÆRESTESORGER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.things.009",
+          "word": "BRILLER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.school.002",
+          "word": "VOKSFARVER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.school.015",
+          "word": "FARVEBLYANTER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.school.018",
+          "word": "GLOSER",
+          "exerciseType": "vocabulary",
+          "number": "plural",
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        },
+        {
+          "entryId": "danish.potter.8",
+          "word": "QUIDDITCH",
+          "exerciseType": "vocabulary",
+          "number": null,
+          "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+        }
+      ],
+      "continuedRunTotals": {
+        "checkpoints": [
+          "danish84",
+          "danish85"
+        ],
+        "newPlayableEntries": 24,
+        "newPrimaryAnswerForms": 24,
+        "newGrammarEntries": 0,
+        "authoredNativePairs": 24,
+        "authoredForeignSupportPairs": 264,
+        "reviewedExistingNativePairs": 55,
+        "filledGenderFields": 55,
+        "addedAcceptedAlternativeForms": 1,
+        "realClueLookups": 948,
+        "activeEasyBefore": 350,
+        "activeEasyAfter": 359
+      },
+      "next": "Fortsätt författat nytt basordsblock86 efter denna kontrollpunkt,med egen nivå och12 tvåvalsledtrådar per ord. Standard-Lätt359 unika svar,41 till400.55 genusfält har kompletterats;17 inventerade tomma fält återstår för separat bedömning,inte17 bevisade fel. HINDBÆR kan ha båda genus;nuvarande intetkøn är föredraget,inte exklusiv regel. Full ord-/tematäckning och kontextkopplingar återstår. Danskan är inte klar;isländska väntar. Fullsvit/röst/enhetsprov öppna;Cloudflare separat."
     },
-    "next": "Fortsätt med28 faktiskt saknade genusuppgifter i valda substantivbetydelser,inklusive ATLAS/KOMPAS/PENALHUS. HINDBÆR har både intetkøn och fælleskøn;intetkøn är föredraget i befintlig fråga,inte enda tillåtna språkanvändning. Kontrollera också den giltiga PENNALHUS-varianten. Inventeringens72 tomma genusfält är inte72 bevisade fel;pluralord och grammatik-/sångkontexter kräver separat bedömning. Standard-Lätt359 unika svar,41 till400. Hela dansk ord-/tematäckning och återstående betydelsekopplingar återstår;danskan är inte klar. Röst-/enhets-/fullsvitkontroller öppna. Ingen Cloudflare-prob."
+    "next": "Fortsätt författat nytt basordsblock86 efter denna kontrollpunkt,med egen nivå och12 tvåvalsledtrådar per ord. Standard-Lätt359 unika svar,41 till400.55 genusfält har kompletterats;17 inventerade tomma fält återstår för separat bedömning,inte17 bevisade fel. HINDBÆR kan ha båda genus;nuvarande intetkøn är föredraget,inte exklusiv regel. Full ord-/tematäckning och kontextkopplingar återstår. Danskan är inte klar;isländska väntar. Fullsvit/röst/enhetsprov öppna;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8749,8 +8884,8 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
-    "currentBaseCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
+    "previousSavedContentCommit": "dce5930cdff620dabc4560106d4688e9ab15dbec",
+    "currentBaseCommit": "dce5930cdff620dabc4560106d4688e9ab15dbec",
     "draftRecovery": "Färsk mainf5661c8 och obligatoriska dokument lästa. Basbygge passerar;eget livstidsbundet OS-flock,ingen främmande spärr borttagen. Finska originalutkastet bevarat. GitHub-först,förväntad SHA vid sparning,ingen Cloudflare-prob."
   },
   "finnishGrammarExpansion02": {
@@ -9591,5 +9726,176 @@
       "editorExcluded": true
     },
     "next": "Fortsätt med28 faktiskt saknade genusuppgifter i valda substantivbetydelser,inklusive ATLAS/KOMPAS/PENALHUS. HINDBÆR har både intetkøn och fælleskøn;intetkøn är föredraget i befintlig fråga,inte enda tillåtna språkanvändning. Kontrollera också den giltiga PENNALHUS-varianten. Inventeringens72 tomma genusfält är inte72 bevisade fel;pluralord och grammatik-/sångkontexter kräver separat bedömning. Standard-Lätt359 unika svar,41 till400. Hela dansk ord-/tematäckning och återstående betydelsekopplingar återstår;danskan är inte klar. Röst-/enhets-/fullsvitkontroller öppna. Ingen Cloudflare-prob."
+  },
+  "danish85": {
+    "date": "2026-11-10T18:43:42.098Z",
+    "baseCommit": "dce5930cdff620dabc4560106d4688e9ab15dbec",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newGrammarEntries": 0,
+    "newPrimaryAnswerForms": 0,
+    "addedAcceptedAlternativeForms": 1,
+    "reviewedNativeCluePairs": 55,
+    "filledGenderFields": 55,
+    "levelChanges": 0,
+    "publishedDanishEntries": 1390,
+    "ordinaryExactLevelDecisions": 1384,
+    "activeEasyEntries": 359,
+    "activeEasyUniqueAnswers": 359,
+    "remainingEasyUniqueAnswersTo400": 41,
+    "realClueLookups": 660,
+    "source": "content/source/danish-85.json",
+    "verification": "55 native lemma-genuskompletteringar verifierade.28 grundord och27 befintliga böjnings-/sångkontexter;inga nya övningar. PENNALHUS godkänt helordssvar utan ändring av PENALHUS som primärt svar. HINDBÆR har dokumenterat dubbelt genus. Alla nivåtabeller är exakt oförändrade;hela tidigare banken återställs efter deklarerade fält.14 riktade tester i5 filer,660 uppslag,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och9 tidigare ordblock passerar. Första kontrollen stoppade vid en för kort granskningsnot för BØRN;noteringen kompletterad och kontrollen omkörd godkänd. Ingen fullsvit eller extern modersmåls-/enhetsacceptans.",
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "targetedTests": 14,
+      "historicalGrammarChecks": 9,
+      "previousWordBlockChecks": 9,
+      "bytes": 17310262,
+      "limit": 20971520,
+      "wordbankPrecached": true,
+      "editorExcluded": true
+    },
+    "remainingUnassessedGenderContexts": [
+      {
+        "entryId": "danish.vocabulary.0099",
+        "word": "RIS",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.vocabulary.0282",
+        "word": "LEKTIER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.trousers",
+        "word": "BUKSER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.socks",
+        "word": "STRØMPER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.shoes",
+        "word": "SKO",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.shorts",
+        "word": "SHORTS",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.boots",
+        "word": "STØVLER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.sandals",
+        "word": "SANDALER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.suspenders",
+        "word": "SELER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.clothing.subject.clothing.cuffs",
+        "word": "MANCHETTER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.family.legacy.sv.0313",
+        "word": "TVILLINGER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.selected.romantic-grief",
+        "word": "KÆRESTESORGER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.things.009",
+        "word": "BRILLER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.school.002",
+        "word": "VOKSFARVER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.school.015",
+        "word": "FARVEBLYANTER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.school.018",
+        "word": "GLOSER",
+        "exerciseType": "vocabulary",
+        "number": "plural",
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      },
+      {
+        "entryId": "danish.potter.8",
+        "word": "QUIDDITCH",
+        "exerciseType": "vocabulary",
+        "number": null,
+        "reason": "Unresolved or deliberately not inferred from plural-only/proper-fiction usage. Missing optional metadata is not itself proof of incorrect content."
+      }
+    ],
+    "continuedRunTotals": {
+      "checkpoints": [
+        "danish84",
+        "danish85"
+      ],
+      "newPlayableEntries": 24,
+      "newPrimaryAnswerForms": 24,
+      "newGrammarEntries": 0,
+      "authoredNativePairs": 24,
+      "authoredForeignSupportPairs": 264,
+      "reviewedExistingNativePairs": 55,
+      "filledGenderFields": 55,
+      "addedAcceptedAlternativeForms": 1,
+      "realClueLookups": 948,
+      "activeEasyBefore": 350,
+      "activeEasyAfter": 359
+    },
+    "next": "Fortsätt författat nytt basordsblock86 efter denna kontrollpunkt,med egen nivå och12 tvåvalsledtrådar per ord. Standard-Lätt359 unika svar,41 till400.55 genusfält har kompletterats;17 inventerade tomma fält återstår för separat bedömning,inte17 bevisade fel. HINDBÆR kan ha båda genus;nuvarande intetkøn är föredraget,inte exklusiv regel. Full ord-/tematäckning och kontextkopplingar återstår. Danskan är inte klar;isländska väntar. Fullsvit/röst/enhetsprov öppna;Cloudflare separat."
   }
 }
