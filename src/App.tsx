@@ -5,7 +5,6 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-const SwedishSoundPlay = lazyWithReload(() => import('./pages/SwedishSoundPlay'));
 const LanguagePractice=lazyWithReload(()=>import("./pages/LanguagePractice"));
 import Index from "./pages/Index";
 const DevPanel=lazyWithReload(()=>import("./pages/dev/DevPanel"));
@@ -34,7 +33,7 @@ const App = () => (
           <Route path="/lander" element={<Lander />} />
           <Route path="/titel-preview" element={<Index />} />
           <Route path="/larare" element={<Larare />} />
-          <Route path="/spraklekar" element={<SwedishSoundPlay />} />
+          <Route path="/spraklekar" element={<Navigate to="/?lang=sv&amp;mode=bornholmalek" replace />} />
           <Route path="/ovningar" element={<LanguagePractice />} />
           <Route path="/spela" element={<Spela />} />
           <Route path="/fodelsedag" element={<Navigate to="/" replace />} />
