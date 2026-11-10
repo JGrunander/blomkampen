@@ -2412,3 +2412,16 @@ Norsk bank1222→1258,grammatik88→124. Samtliga98 nya planerade grammatikövni
 Nästa språkdel är kvarvarande danska och dess nya grammatikutökning. Aktuellt körningsspråk för03 behålls nb så /oversikt matchar dess faktiska1258-total;nästa danska innehållskontrollpunkt byter aktuellt språk till da. Röst-/enhets-/miljökrav kvar öppna till slutöversynen,ingen norsk fullständig enhetsfärdigmarkering. Timskydd,exklusiv flock och förväntad GitHub-SHA bevaras;Cloudflare görs separat.
 
 Slutverifiering03:produktionsbygge,TypeScript och6 översiktstester efter statusändringen passerar utöver22 samlade tester i7 filer. Faktisk ordbank16901481byte finns i SW-precache under20MiB,DevPanel fortsatt undantagen. Stora offlinevolymen kvar till prestandaöversynen.
+
+
+## Dansk grammatikutökning01,10 november2026
+
+Färsk main93669ac och obligatoriska arbetsdokument lästa före skrivning;basens produktionsbygge fungerar. Exklusivt livstidsbundet OS-flock används,ingen gammal fil tas bort som bevis på avslutad ägare. Finska/norska tillägg är innehålls-/kodaccepterade med kvarstående verkliga enhetskontroller;danskan återupptas nu enligt ordningen. Ingen Cloudflare-prob eller Lovable-användning.
+
+Inventering:27 befintliga danska grammatikövningar med begränsad formbredd. Ny preliminär områdesplan87:substantiv18,adjektiv12,personliga/reflexiva pronomen18,possessiva/demonstrativa former7,verb18 ochsyntax14. Svenska444/engelska547 inkluderar200 ordåterkallningar vardera och är ingen dansk antalskvot. Se separat dansk inventering med samtliga gamla uppgifter och luckor. Ursprunglig ord-/tematäckning enligt danish75 kvarstår separat:236 distinkta engelska mål,22 extra länkade kontexter,6 olänkade kontexter,andra nybörjarspråk,artiklar/massord,ordinal100 och giltiga alternativ.
+
+Första block30 nya,individuellt bedömda övningar:18 substantiv och12 adjektiv. Dansk fælleskøn/intetkøn,enkel bestämd nominalfras(den store bil),nyt med en t,grøn/grønt/grønne,stamväxling i fødder/hænder/gæs samt nollplural mus. Djursammanhang avgränsas uttryckligen;MUSEN ger stamledtråd utan att skriva ut svaret MUS. Ingen norsk eller svensk böjningsmotor.14 Medel/16 Svår,29 nya svarsformer i30 nya övnings-ID:n.24 gemensamma instruktionspar är stöd,inte24 nya ord. Dansk bank1170→1200,grammatik27→57.57 planerade nya grammatikövningar kvar;ingen dansk färdigmarkering.
+
+Kontroller:innehållsbygge,360 faktiska tvåvalsuppslag på12 språk,15 riktade tester i5 filer,samt alla sex historiska finska/norska blocksignaturer passerar. Gamla banker och nivåer återställs exakt vid borttagning av tillägget. Aktuell norsk och finsk acceptans ingår i regressionen. Produktionsbygge,TypeScript och faktisk offlineprecache kontrolleras före sparning. Verklig uppläsning/enhetsvisning och tidigare Chromium-/meny/RPC-hinder är öppna till slutöversynen och räknas inte som godkända.
+
+Nästa:fortsätt57 nya danska grammatikövningar och ursprunglig dansk ordtäckning med individuella granskningar. Bas93669ac är senast sparade föregående kontrollpunkt;utkastet finns i den befintliga arbetskopian tills förväntad-SHA-sparningen verifierats. Bevara originalutkastet i e884c95e89d4. Släpp eget flock vid avslut;vid konkurrerande main avbryt utan överlagring och bevara utkastet.

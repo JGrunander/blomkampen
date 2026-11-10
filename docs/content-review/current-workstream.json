@@ -1935,54 +1935,34 @@
       "en-CA",
       "en-AU"
     ],
-    "current": "nb",
+    "current": "da",
     "scheduled": "hourly",
     "onlyResumeWhenBuildPasses": true,
     "stopAfter": "fullReviewAfterControls-and-delivered-user-device-checklist",
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "norwegianGrammarExpansion03",
+    "latestCheckpoint": "danishGrammarExpansion01",
     "latestVerifiedRun": {
-      "date": "2026-11-10T12:16:16.617207Z",
-      "baseCommit": "b66e8b1e28eba7527c85251a79ff7554d34037fa",
+      "date": "2026-11-10T13:19:08.733736Z",
+      "baseCommit": "93669ac066a0c67f9e16f3c8784b7a3acdaf7921",
       "complete": false,
-      "newPlayableEntries": 36,
-      "reviewedNativeCluePairs": 36,
-      "legacyReviewedPairs": 6,
-      "correctedExistingEntries": 7,
-      "newUniqueAnswerForms": 33,
-      "publishedNorwegianEntries": 1258,
-      "grammarBefore": 88,
-      "grammarAfter": 124,
+      "newPlayableEntries": 30,
+      "reviewedNativeCluePairs": 30,
+      "newUniqueAnswerForms": 29,
+      "publishedDanishEntries": 1200,
+      "grammarBefore": 27,
+      "grammarAfter": 57,
       "individualLevels": {
-        "medium": 28,
-        "hard": 8
+        "medium": 14,
+        "hard": 16
       },
-      "realClueLookups": 432,
-      "legacyClueLookups": 84,
-      "sharedInstructionPairs": 36,
-      "remainingPlannedNewEntries": 0,
-      "source": "content/source/norwegian-grammar-expansion-03.json",
-      "verification": "22 samlade tester i7 filer passerar efter rättning av avslöjat BOKEN i svensk vag ledtråd. Helhetsacceptans:1258 poster,1252 exakta kanoniska nivåbeslut,490 unika standard-Lätt-svar,124 grammatikövningar utan fullständiga svarsutskrifter i1488 språkpar och15096 faktiska helbanksuppslag. 36 nya ID:n,33 nya svarsformer,28 Medel/8 Svår samt7 äldre rättningar hålls åtskilda. Historiska före/efter-signaturer återställs exakt vid borttagning av deklarerade tillägg och rättningar. Slutligt produktionsbygge,TypeScript,6 översiktstester efter statusändringen och faktisk SW-precache passerar.",
-      "next": "Fortsätt återstående danskt innehåll från danish75 och inventera dansk språkegen grammatikutökning innan nya danska övningar. Norsk innehålls-/kodacceptans är klar för den överenskomna utökningen;verklig kategoriuppläsning före båda ledtrådar,båda35-teckenslayouterna och tidigare miljö-/röst-/webbläsarkontroller kvar till slutöversynen. Enordsluckorna modellerar men prövar inte fri ordföljdsomläggning.",
-      "changedForeignSupportPairs": 23,
-      "reviewedPairsTotal": 42,
-      "wholeBankClueLookups": 15096,
-      "verificationResults": {
-        "contentBuild": "passed",
-        "productionBuild": "passed",
-        "typescript": "passed",
-        "fullSuite": "22 tests in7 files passed",
-        "overviewAfterStatusChange": "6 tests passed",
-        "historicalBankAndLevelSignatures": "passed"
-      },
-      "offline": {
-        "bankBytes": 16901481,
-        "limitBytes": 20971520,
-        "precacheVerified": true,
-        "editorExcluded": true
-      }
+      "realClueLookups": 360,
+      "sharedInstructionPairs": 24,
+      "source": "content/source/danish-grammar-expansion-01.json",
+      "verification": "Innehållsbygge,360 faktiska ledtrådsuppslag och15 tester i5 filer passerar:30 nya runtime-ID:n,14 Medel/16 Svår,29 nya svarsformer och spelbart danskt alfabet. Alla tidigare banker och exakta nivåtabeller återställs identiskt vid borttagning av tillägget;sex historiska finska/norska kontrollskript passerar. Norsk helhetsacceptans1258/1252 och15096 uppslag samt finsk acceptans1297/1291 och412 unika standard-Lätt-svar bibehålls. Produktionsbygge och TypeScript är obligatoriska före GitHub-sparning;verkliga enhets-/röstkontroller är fortsatt öppna.",
+      "remainingOriginalEnglish400DistinctTargetsToReview": 236,
+      "next": "Fortsätt57 planerade danska grammatikövningar:pronomen18,determinativer7,verb18 ochsyntax14. Fortsätt dessutom dansk ursprunglig ordtäckning och nivåer enligt danish75;inget språk färdigmarkeras efter detta block."
     },
     "next": "da"
   },
@@ -4844,7 +4824,7 @@
     ],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
     "completionCondition": "Complete languages in the existing order, then Babblarna visuals, then 25% larger sound/fullscreen controls except portrait mobile, then fullReviewAfterControls. Finish automation after agent-executable review/fixes and delivery of the remaining user test checklist; distinguish unverified device/audio acceptance from complete work.",
-    "activeLocale": "nb",
+    "activeLocale": "da",
     "verificationPolicy": "Latest 2026-11-08 decision: finish independent language implementation in order while environment/device/audio checks are explicitly deferred to fullReviewAfterControls; none are marked passed."
   },
   "fullReviewAfterControls": {
@@ -8665,7 +8645,7 @@
   },
   "newLanguageGrammarExpansion": {
     "decisionDate": "2026-11-09",
-    "status": "norwegian-content-accepted-next-danish",
+    "status": "danish-expansion-in-progress",
     "languages": [
       "fi",
       "nb",
@@ -8712,6 +8692,16 @@
       "acceptanceStatus": "content-code-verified-device-checks-open",
       "deviceAcceptanceComplete": false,
       "acceptanceDate": "2026-11-10T12:16:16.617207Z"
+    },
+    "danish": {
+      "complete": false,
+      "contentComplete": false,
+      "newEntriesTarget": 87,
+      "newEntriesImplemented": 30,
+      "remainingNewEntries": 57,
+      "originalGrammarEntries": 27,
+      "builtGrammarEntries": 57,
+      "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json"
     }
   },
   "finnishGrammarExpansion01": {
@@ -8968,5 +8958,26 @@
       "overviewAfterStatusChange": "6 tests passed",
       "historicalBankAndLevelSignatures": "passed"
     }
+  },
+  "danishGrammarExpansion01": {
+    "date": "2026-11-10T13:19:08.733736Z",
+    "baseCommit": "93669ac066a0c67f9e16f3c8784b7a3acdaf7921",
+    "complete": false,
+    "newPlayableEntries": 30,
+    "reviewedNativeCluePairs": 30,
+    "newUniqueAnswerForms": 29,
+    "publishedDanishEntries": 1200,
+    "grammarBefore": 27,
+    "grammarAfter": 57,
+    "individualLevels": {
+      "medium": 14,
+      "hard": 16
+    },
+    "realClueLookups": 360,
+    "sharedInstructionPairs": 24,
+    "source": "content/source/danish-grammar-expansion-01.json",
+    "verification": "Innehållsbygge,360 faktiska ledtrådsuppslag och15 tester i5 filer passerar:30 nya runtime-ID:n,14 Medel/16 Svår,29 nya svarsformer och spelbart danskt alfabet. Alla tidigare banker och exakta nivåtabeller återställs identiskt vid borttagning av tillägget;sex historiska finska/norska kontrollskript passerar. Norsk helhetsacceptans1258/1252 och15096 uppslag samt finsk acceptans1297/1291 och412 unika standard-Lätt-svar bibehålls. Produktionsbygge och TypeScript är obligatoriska före GitHub-sparning;verkliga enhets-/röstkontroller är fortsatt öppna.",
+    "remainingOriginalEnglish400DistinctTargetsToReview": 236,
+    "next": "Fortsätt57 planerade danska grammatikövningar:pronomen18,determinativer7,verb18 ochsyntax14. Fortsätt dessutom dansk ursprunglig ordtäckning och nivåer enligt danish75;inget språk färdigmarkeras efter detta block."
   }
 }

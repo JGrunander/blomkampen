@@ -10,7 +10,7 @@ describe('authoritative progress projection',()=>{
   expect(p.languages.fi.status).toBe('Utökning införd – slutkontroller återstår');
   expect(p.languages.fi.remaining).toContain('0');
   expect(p.languages.nb.status).toBe('Utökning införd – slutkontroller återstår');expect(p.languages.nb.remaining).toContain('0');
-  expect(p.languages.da.status).toBe('Pågår – nästa innehållsspråk');
+  expect(p.languages.da.status).toBe('Pågår');
   expect(p.languages.is.status).toBe('Planerat');
  });
  it('takes current counters from the latest run, not a fixed previous checkpoint',()=>{
