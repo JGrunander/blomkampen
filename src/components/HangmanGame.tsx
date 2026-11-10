@@ -925,7 +925,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="flex items-center justify-center gap-1.5 max-w-full relative z-50 pointer-events-auto"
+                  className="flex items-center justify-center gap-0.5 max-w-full relative z-50 pointer-events-auto"
                 >
                   <Button
                     onClick={toggleSizeSettings}
