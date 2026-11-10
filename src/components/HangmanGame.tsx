@@ -832,7 +832,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   return (
     <div className="word-game-shell min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
-      <div className={`fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
+      <div className={`game-audio-corner fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
           onClick={() => {
             setAudioIntroActive(false);
@@ -863,7 +863,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
-        className="fixed top-1 right-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
+        className="game-fullscreen-corner fixed top-1 right-1 z-[9999] p-1 rounded-full bg-white/90 dark:bg-card/90 backdrop-blur-sm shadow-sm border border-border hover:bg-white dark:hover:bg-card transition-all"
         title={isFullscreen ? (gameText(language, "Avsluta helskärm", "Exit fullscreen", "Изађи из целог екрана")) : (gameText(language, "Helskärm", "Fullscreen", "Цео екран"))}
       >
         {isFullscreen ? (

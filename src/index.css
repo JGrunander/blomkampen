@@ -756,3 +756,16 @@
     grid-row: 1;
   }
 }
+
+/* Enlarge corner controls only on tablet/computer landscape viewports.
+   The height floor keeps landscape phones at their existing size. */
+@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
+  .game-audio-corner.game-audio-corner {
+    scale: 1.2;
+    transform-origin: top left;
+  }
+  .game-fullscreen-corner.game-fullscreen-corner {
+    scale: 1.2;
+    transform-origin: top right;
+  }
+}
