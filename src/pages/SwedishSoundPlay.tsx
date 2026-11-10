@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Volume2 } from "lucide-react";
+import WordDisplay from "@/components/WordDisplay";
+import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
@@ -22,16 +25,10 @@ export default function SwedishSoundPlay() {
   const [index, setIndex] = useState(-1);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
-  const speech = window.speechSynthesis;
-  useEffect(() => () => speech?.cancel(), [speech]);
+  useEffect(() => () => cancelSpeech(), []);
 
   function say(text: string) {
-    if (!speech) return;
-    speech.cancel();
-    const message = new SpeechSynthesisUtterance(text);
-    message.lang = "sv-SE";
-    message.rate = 0.88;
-    speech.speak(message);
+    void speakText(text, "sv");
   }
 
   function next() {
@@ -58,7 +55,11 @@ export default function SwedishSoundPlay() {
       <FlowerDisplay wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.65} />
       {round ? <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
-        {speech && <Button variant="outline" onClick={() => say(round[0])}>🔊 Lyssna igen</Button>}
+        <button type="button" aria-label="Lyssna igen" title="Lyssna igen" onClick={() => say(round[0])}
+          className="hint-read-aloud flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg">
+          <Volume2 aria-hidden="true" className="h-5 w-5" />
+        </button>
+        <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />
         <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
           <button key={word} disabled={solved} onClick={() => choose(word)} className="rounded-2xl border bg-card p-2 shadow-sm">
             <span aria-hidden="true" className="block text-4xl">{pictures[word]}</span>
