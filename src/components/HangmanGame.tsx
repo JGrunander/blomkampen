@@ -111,7 +111,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     return DEFAULT_LANGUAGE;
   });
 
-  const [soundPlaySelected, setSoundPlaySelected] = useState(() => new URLSearchParams(window.location.search).get("mode") === "bornholmalek");
+  const [soundPlaySelected, setSoundPlaySelected] = useState(false);
 
   const urlLangLocked = (() => {
     if (forcedLanguage) return true;
@@ -279,9 +279,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
   
-  const [mixedSoundRound, setMixedSoundRound] = useState(() => Math.random() < 0.1);
   const soundPlayEligible = language === "sv" && !hasCustomWords && !isSharedCategory;
-  const soundPlay = soundPlayEligible && (soundPlaySelected || (wordFilter.type === "all" && mixedSoundRound));
+  const soundPlay = soundPlayEligible && soundPlaySelected;
 
   // Word class info overlay
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
@@ -476,7 +475,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     }
   }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer, showSilhouetteOffer, currentWord]);
   const startNewGame = useCallback(() => {
-    setMixedSoundRound(!mixedSoundRound && Math.random() < 0.1);
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
     // Restore original settings if they were changed by help offer
@@ -502,7 +500,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setUsedExtraHelp(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
-  }, [mixedSoundRound, language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord]);
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord]);
   
   // Check if we should show hint offer (when 2 guesses remaining)
   const shouldOfferHelp = !hasCustomWords && remainingGuesses === 2 && !hintOfferShown && !gameOver;
@@ -681,7 +679,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Handle word filter change
   const handleWordFilterChange = useCallback((newFilter: WordFilter) => {
-    setMixedSoundRound(newFilter.type === "all" && Math.random() < 0.1);
     setWordFilter(newFilter);
     const nextDifficulty: WordLevelSelection = eligibleGameplayWords(publishedWords(language),difficulty,language,newFilter).length ? difficulty : WORD_LEVELS.find(level=>eligibleGameplayWords(publishedWords(language),level,language,newFilter).length)??difficulty;
     setDifficulty(nextDifficulty);
@@ -1163,7 +1160,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
         </div>
 
-        {soundPlay ? <SwedishSoundPlay key={soundPlaySelected ? "practice" : "mixed"} onMixedNext={soundPlaySelected ? undefined : startNewGame} muted={muted} flowerType={flowerType} potType={potType} /> : <>
+        {soundPlay ? <SwedishSoundPlay muted={muted} flowerType={flowerType} potType={potType} /> : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
