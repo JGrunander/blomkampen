@@ -1935,53 +1935,39 @@
       "en-CA",
       "en-AU"
     ],
-    "current": "fi",
+    "current": "nb",
     "scheduled": "hourly",
     "onlyResumeWhenBuildPasses": true,
     "stopAfter": "fullReviewAfterControls-and-delivered-user-device-checklist",
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "finnishGrammarExpansion03",
+    "latestCheckpoint": "norwegianGrammarExpansion01",
     "latestVerifiedRun": {
-      "date": "2026-11-10T11:19:27.044713Z",
-      "baseCommit": "e9ecc75285635dd756559eb98009ab6de56ff454",
+      "date": "2026-11-10T11:38:24.909159Z",
+      "baseCommit": "0706ffa0241622ca3f7fa6c0b1f8d165d6ba512f",
       "complete": false,
-      "status": "quantity-plan-implemented-full-scope-acceptance-open",
-      "newPlayableEntries": 48,
-      "reviewedNativeCluePairs": 48,
-      "newUniqueAnswerForms": 41,
-      "publishedFinnishEntries": 1297,
-      "grammarBefore": 102,
-      "grammarAfter": 150,
+      "newPlayableEntries": 18,
+      "reviewedNativeCluePairs": 18,
+      "newUniqueAnswerForms": 12,
+      "publishedNorwegianEntries": 1178,
+      "grammarBefore": 26,
+      "grammarAfter": 44,
       "individualLevels": {
-        "medium": 31,
-        "hard": 17
+        "medium": 18
       },
-      "areas": {
-        "pronoun-cases": 12,
-        "wordclasses-connectors-adverbs": 12,
-        "possessive-suffixes": 6,
-        "postpositions": 6,
-        "question-clitics": 6,
-        "object-case-contrasts": 6
-      },
-      "sharedInstructionPairs": 72,
-      "realClueLookups": 576,
-      "remainingPlannedNewEntries": 0,
-      "source": "content/source/finnish-grammar-expansion-03.json",
-      "next": "Sammanställ finsk helhetsacceptans för samtliga120 nya övningar och bevarad ursprunglig täckning;därefter norsk grammatikinventering och komplettering. Verkliga enhetskontroller förblir öppna.",
-      "verification": "Ny verifiering mot aktuell main före säker kontrollpunkt:innehålls-/produktionsbygge,TypeScript,18 riktade tester,15564 faktiska finska ledtrådsuppslag och1297 tangentbords-/lösningskontroller.03 tar bort48 nya ID:n och återställer5 avsiktliga norska stödpatchar för exakt jämförelse med tidigare bank;inga historiska signaturer ändras. Verkliga enhets-/röstkontroller och äldre menytest-timeout/RPC kvar öppna.",
-      "reviewedSupportPairs": 5,
-      "buildRepair": {
-        "status": "verified-current-main",
-        "cause": "Vocabulary UTF-8 chunk16805872 bytes exceeded16MiB Workbox threshold.",
-        "change": "20MiB finite threshold,preserve offline vocabulary;DevPanel remains excluded. Verify actual emitted chunk in service-worker manifest. Large offline payload remains open for full review.",
-        "actualBytes": 16806724,
+      "realClueLookups": 216,
+      "sharedInstructionPairs": 36,
+      "remainingPlannedNewEntries": 78,
+      "source": "content/source/norwegian-grammar-expansion-01.json",
+      "verification": "Innehålls-/produktionsbygge,TypeScript och17 riktade tester i5 filer passerar.18 nya runtime-ID:n,12 nya svarsformer,18 individuella Medel-beslut,216 verkliga ledtrådsuppslag ochHAM/HAN-alternativ verifieras. Alla äldre banker ochexakta nivåtabeller återställs identiskt när deklarerade tillägg tas bort. Finsk acceptans behåller1297 poster,1291 kanoniska beslut,415 aktiva Lätt-poster med412 unika svar och15564 uppslag. Den förstärkta unika-svarskontrollen passerade även separat efter17-testskörningen. Faktisk serviceworker innehåller ordbanken16827264byte under20MiB;DevPanel fortsatt undantagen. Inga verkliga röst-/enhets-/webbläsarprov påstås godkända.",
+      "next": "Fortsätt78 norska övningar enligt inventering:possessiva/demonstrativa determinativer8,substantiv/genus/bestämdhet/plural18,adjektiv16,verb18 ochordföljd/bindeord/prepositioner18. Norskan är inte klar;verklig röst och båda35-teckenslayouterna kvar öppna.",
+      "offline": {
+        "bankBytes": 16827264,
         "limitBytes": 20971520,
-        "checkScript": "scripts/check-offline-wordbank.cjs"
-      },
-      "fullBankClueRepair": "Five Norwegian support pairs filled for existing archived Finnish nursery entries;no new playable IDs,answers,levels or category reactivation."
+        "precacheVerified": true,
+        "editorExcluded": true
+      }
     }
   },
   "finnishVocabulary07": {
@@ -4842,7 +4828,7 @@
     ],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
     "completionCondition": "Complete languages in the existing order, then Babblarna visuals, then 25% larger sound/fullscreen controls except portrait mobile, then fullReviewAfterControls. Finish automation after agent-executable review/fixes and delivery of the remaining user test checklist; distinguish unverified device/audio acceptance from complete work.",
-    "activeLocale": "fi",
+    "activeLocale": "nb",
     "verificationPolicy": "Latest 2026-11-08 decision: finish independent language implementation in order while environment/device/audio checks are explicitly deferred to fullReviewAfterControls; none are marked passed."
   },
   "fullReviewAfterControls": {
@@ -8663,7 +8649,7 @@
   },
   "newLanguageGrammarExpansion": {
     "decisionDate": "2026-11-09",
-    "status": "finnish-expansion-in-progress",
+    "status": "norwegian-expansion-in-progress",
     "languages": [
       "fi",
       "nb",
@@ -8683,16 +8669,30 @@
     "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Ursprunglig finsk omfattning var klar;nya grammatikutökningen är separat och ofullständig.",
+    "completionScope": "Finsk nygrammatik är innehålls-/kodverifierad;verklig finsk enhets-/röstacceptans är fortsatt öppen. Norsk nygrammatik pågår;hela språk-/arbetslistan är ofullständig.",
     "finnish": {
-      "complete": false,
+      "complete": true,
       "newEntriesImplemented": 120,
       "newEntriesTarget": 120,
       "remainingNewEntries": 0,
       "originalGrammarEntries": 30,
       "builtGrammarEntries": 150,
       "inventory": "docs/content-review/finnish-grammar-expansion-inventory-2026-11-09.json",
-      "acceptanceStatus": "full-scope-checks-pending"
+      "acceptanceStatus": "content-code-verified-device-checks-open",
+      "contentComplete": true,
+      "deviceAcceptanceComplete": false,
+      "acceptanceDate": "2026-11-10T11:29:06.264901Z",
+      "completionScope": "Enbart den nya grammatikutökningens införande och kodkontroller. Hela finska språkets enhets-/röstacceptans och slutöversyn är fortfarande öppna."
+    },
+    "norwegian": {
+      "complete": false,
+      "contentComplete": false,
+      "newEntriesTarget": 96,
+      "newEntriesImplemented": 18,
+      "remainingNewEntries": 78,
+      "originalGrammarEntries": 26,
+      "builtGrammarEntries": 44,
+      "inventory": "docs/content-review/norwegian-grammar-expansion-inventory-2026-11-10.json"
     }
   },
   "finnishGrammarExpansion01": {
@@ -8722,7 +8722,7 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "810624551a49f4853f882599675abec9819a568f",
+    "previousSavedContentCommit": "0706ffa0241622ca3f7fa6c0b1f8d165d6ba512f",
     "currentBaseCommit": "e9ecc75285635dd756559eb98009ab6de56ff454",
     "draftRecovery": "Block03 återhämtat från föregående isolerade utkast;avbruten skrivning e34074d→e9ecc75 dokumenteras med0 införda poster. Nya ljud-/fullskärmskontroller och CSS i e9ecc75 bevaras."
   },
@@ -8784,5 +8784,59 @@
       "checkScript": "scripts/check-offline-wordbank.cjs"
     },
     "fullBankClueRepair": "Five Norwegian support pairs filled for existing archived Finnish nursery entries;no new playable IDs,answers,levels or category reactivation."
+  },
+  "finnishGrammarAcceptance20261110": {
+    "date": "2026-11-10T11:29:06.264901Z",
+    "complete": false,
+    "contentComplete": true,
+    "publishedFinnishEntries": 1297,
+    "ordinaryAssessedEntries": 1291,
+    "canonicalLevels": {
+      "easy": 511,
+      "medium": 533,
+      "hard": 247
+    },
+    "activeEasyEntries": 415,
+    "newGrammarEntries": 120,
+    "totalGrammarEntries": 150,
+    "grammarCanonicalLevels": {
+      "medium": 108,
+      "hard": 42
+    },
+    "realClueLookups": 15564,
+    "separateExceptions": 6,
+    "evidence": "Original scope preserved by exact before/after bank and level signatures. All120 new IDs have unique native contexts,individually reviewed levels andtwo clues on12 languages. Full1297 input checks,15564 actual clue lookups,whole-language exact-level test and415 active Easy entries pass. Archived nursery words remain excluded;five Norwegian support gaps repaired. Active Easy415 entries contain412 distinct playable answer spellings;the400-word goal is verified without counting duplicate exercise contexts as new answers.",
+    "open": [
+      "Real Finnish voices/devices andshared final review",
+      "Existing menu/RPC issue"
+    ],
+    "next": "Norwegian grammar extension;no Icelandic/Italian/regional English yet.",
+    "uniqueActiveEasyAnswers": 412
+  },
+  "norwegianGrammarExpansion01": {
+    "date": "2026-11-10T11:38:24.909159Z",
+    "baseCommit": "0706ffa0241622ca3f7fa6c0b1f8d165d6ba512f",
+    "complete": false,
+    "newPlayableEntries": 18,
+    "reviewedNativeCluePairs": 18,
+    "newUniqueAnswerForms": 12,
+    "publishedNorwegianEntries": 1178,
+    "grammarBefore": 26,
+    "grammarAfter": 44,
+    "individualLevels": {
+      "medium": 18
+    },
+    "realClueLookups": 216,
+    "sharedInstructionPairs": 36,
+    "remainingPlannedNewEntries": 78,
+    "source": "content/source/norwegian-grammar-expansion-01.json",
+    "verification": "Innehålls-/produktionsbygge,TypeScript och17 riktade tester i5 filer passerar.18 nya runtime-ID:n,12 nya svarsformer,18 individuella Medel-beslut,216 verkliga ledtrådsuppslag ochHAM/HAN-alternativ verifieras. Alla äldre banker ochexakta nivåtabeller återställs identiskt när deklarerade tillägg tas bort. Finsk acceptans behåller1297 poster,1291 kanoniska beslut,415 aktiva Lätt-poster med412 unika svar och15564 uppslag. Den förstärkta unika-svarskontrollen passerade även separat efter17-testskörningen. Faktisk serviceworker innehåller ordbanken16827264byte under20MiB;DevPanel fortsatt undantagen. Inga verkliga röst-/enhets-/webbläsarprov påstås godkända.",
+    "next": "Fortsätt78 norska övningar enligt inventering:possessiva/demonstrativa determinativer8,substantiv/genus/bestämdhet/plural18,adjektiv16,verb18 ochordföljd/bindeord/prepositioner18. Norskan är inte klar;verklig röst och båda35-teckenslayouterna kvar öppna.",
+    "offline": {
+      "bankBytes": 16827264,
+      "limitBytes": 20971520,
+      "precacheVerified": true,
+      "editorExcluded": true
+    }
   }
 }

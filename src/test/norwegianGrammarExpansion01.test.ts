@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {publishedWords,publishedCatalog} from '@/content/runtime';
+import {gameplayWordLevel,wordLevelDecisions} from '@/utils/wordLevels';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {isWordSolved} from '@/utils/letterInput';
+import {exerciseHint} from '@/content/exercises';
+import {answerMatches} from '@/content/answers';
+import source from '../../content/source/norwegian-grammar-expansion-01.json';
+it('plays18 native Bokmål pronoun tasks with explicit canonical levels and input',()=>{const words=publishedWords('nb');expect(source.rows).toHaveLength(18);expect(source.rows.map(r=>r.area).filter(a=>a==='subject')).toHaveLength(7);expect(source.rows.filter(r=>r.area==='object')).toHaveLength(5);expect(source.rows.filter(r=>r.area==='reflexive')).toHaveLength(6);for(const r of source.rows){const w=words.find(w=>w.entryId===r.entry.entryId)!;expect(w.inputAlphabetId).toBe('nb');expect(gameplayWordLevel(w,'nb')).toBe(r.level);expect(wordLevelDecisions.nb[w.entryId!]).toEqual({word:r.entry.acceptedAnswers[0],level:r.level});expect(isWordSolved(w.word,new Set(alphabetFor('nb')))).toBe(true);}});
+it('accepts both current Bokmål masculine object forms without changing the subject answer',()=>{const e=publishedCatalog.entries.find(e=>e.entryId==='nb.grammar.expansion.01.object.02')!;expect(e.acceptedAnswers).toEqual(['HAM','HAN']);expect(answerMatches(e,'ham',publishedCatalog.languageVariants.nb)).toBe(true);expect(answerMatches(e,'han',publishedCatalog.languageVariants.nb)).toBe(true);const subject=publishedCatalog.entries.find(e=>e.entryId==='nb.grammar.expansion.01.subject.03')!;expect(answerMatches(subject,'ham',publishedCatalog.languageVariants.nb)).toBe(false);});
+it('keeps216 independent translated instruction lookups with native Norwegian contexts',()=>{let n=0;for(const r of source.rows){const e=publishedCatalog.entries.find(e=>e.entryId===r.entry.entryId)!;for(const l of Object.keys(publishedCatalog.languageVariants) as (keyof typeof publishedCatalog.languageVariants)[]){const p=exerciseHint(publishedCatalog,e,l)!;expect(p.hint).not.toBe(p.vagueHint);expect(p.hint.endsWith(e.exercisePrompt!)).toBe(true);expect(p.vagueHint.endsWith(e.exercisePrompt!)).toBe(true);n++;}}expect(n).toBe(216);});

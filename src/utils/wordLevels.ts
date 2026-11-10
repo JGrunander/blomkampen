@@ -4,7 +4,7 @@ import baseLevels from '@/content/word-levels.json';
 import finnishContinuation from '@/content/word-levels-finnish-continuation.json';
 import norwegianContinuation from '@/content/word-levels-norwegian-continuation.json';
 
-export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi},nb:{...norwegianContinuation.nb}};
+export const wordLevelDecisions = {...baseLevels,fi:{...baseLevels.fi,...finnishContinuation.fi},nb:{...baseLevels.nb,...norwegianContinuation.nb}};
 
 export type WordLevel = 'easy' | 'medium' | 'hard';
 export type WordLevelSelection = WordLevel | readonly WordLevel[];

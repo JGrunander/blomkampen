@@ -66,3 +66,8 @@ Override earlier standalone nursery instructions: Music shows ONE Barnvisor word
 ## Latest GitHub-first continuation decision 2026-11-10
 
 Verified GitHub checkpoints are the content-work deliverable. Cloudflare is a separate deferred nightly task:do not probe it or wait for deployment in content runs. Finnish grammar extension precedes Norwegian supplementation and remaining Danish work; original Finnish completion does not complete the new scope. Preserve current UI changes. Use lifetime-bound OS flock on a verified shared host,never infer a dead owner from timestamps alone;fresh main and expected-SHA writes remain required. Preserve drafts on conflict,release own lock at exit. Do not repeat unchanged blocked device/browser/voice checks;carry them explicitly open to the final review.
+
+
+## Canonical level composition for continuation work
+
+The runtime merges Finnish base decisions with word-levels-finnish-continuation.json. Norwegian new decisions belong in word-levels.json.nb and are merged with the unchanged word-levels-norwegian-continuation.json;do not infer missing decisions by reading the base alone or silently ignore new base Norwegian IDs. Verify actual gameplayWordLevel and exact accepted-primary-answer mappings. Report eligible exercise entries separately from unique answer spellings.

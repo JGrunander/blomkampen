@@ -7,9 +7,9 @@ const work=JSON.parse(readFileSync('docs/content-review/current-workstream.json'
 describe('authoritative progress projection',()=>{
  it('keeps completion separate from implementation and deferred device acceptance',()=>{
   const p=progressFor(work);
-  expect(p.languages.fi.status).toBe('Pågår – grammatikutökning');
+  expect(p.languages.fi.status).toBe('Utökning införd – slutkontroller återstår');
   expect(p.languages.fi.remaining).toContain('0');
-  expect(p.languages.nb.status).toBe('Infört – slutkontroller återstår');
+  expect(p.languages.nb.status).toBe('Pågår – grammatikutökning');expect(p.languages.nb.remaining).toContain('78');
   expect(p.languages.da.status).toBe('Pågår – fortsätter efter finska/norska');
   expect(p.languages.is.status).toBe('Planerat');
  });
