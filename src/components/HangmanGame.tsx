@@ -368,9 +368,33 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     blinkTimeoutRef.current = setTimeout(() => setBlinkLayoutToggle(false), 30000);
   };
 
+  const reminderButtonRef = useRef<HTMLButtonElement>(null);
+  function animateReminderIntoFlower() {
+    const source = reminderButtonRef.current;
+    const target = leftTriggerRef.current?.querySelector(".size-magnifier svg");
+    if (!source || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const from = source.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    if (!from.width || !to.width) return;
+    const copy = source.cloneNode(true) as HTMLButtonElement;
+    copy.removeAttribute("id");
+    copy.setAttribute("aria-hidden", "true");
+    copy.tabIndex = -1;
+    Object.assign(copy.style, { position: "fixed", left: from.x + "px", top: from.y + "px",
+      width: from.width + "px", height: from.height + "px", margin: "0", zIndex: "9999",
+      pointerEvents: "none", transformOrigin: "top left" });
+    document.body.append(copy);
+    const flight = copy.animate([
+      { transform: "none", opacity: 1 },
+      { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${to.width / from.width}, ${to.height / from.height})`, opacity: 0 }
+    ], { duration: 420, easing: "ease-in-out" });
+    flight.onfinish = flight.oncancel = () => copy.remove();
+  }
+
   // Auto-hide the size button after 30 seconds on initial load
   useEffect(() => {
     const t = setTimeout(() => {
+      animateReminderIntoFlower();
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
       startBlinkToggle();
@@ -671,6 +695,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setSizeMenuOpen(false);
     if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
     sizeMenuTimeoutRef.current = setTimeout(() => {
+      animateReminderIntoFlower();
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
       startBlinkToggle();
@@ -928,6 +953,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   className="flex items-center justify-center gap-0.5 max-w-full relative z-50 pointer-events-auto"
                 >
                   <Button
+                    ref={reminderButtonRef}
                     onClick={toggleSizeSettings}
                     variant="ghost"
                     className="relative h-auto min-h-11 min-w-0 rounded-full bg-transparent shadow-none p-0 pr-3.5 text-xs font-extrabold whitespace-normal hover:bg-transparent"
