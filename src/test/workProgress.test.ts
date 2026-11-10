@@ -9,8 +9,8 @@ describe('authoritative progress projection',()=>{
   const p=progressFor(work);
   expect(p.languages.fi.status).toBe('Utökning införd – slutkontroller återstår');
   expect(p.languages.fi.remaining).toContain('0');
-  expect(p.languages.nb.status).toBe('Pågår – grammatikutökning');expect(p.languages.nb.remaining).toContain('36');
-  expect(p.languages.da.status).toBe('Pågår – fortsätter efter finska/norska');
+  expect(p.languages.nb.status).toBe('Utökning införd – slutkontroller återstår');expect(p.languages.nb.remaining).toContain('0');
+  expect(p.languages.da.status).toBe('Pågår – nästa innehållsspråk');
   expect(p.languages.is.status).toBe('Planerat');
  });
  it('takes current counters from the latest run, not a fixed previous checkpoint',()=>{
@@ -39,3 +39,5 @@ it('keeps run history newest first and rejects duplicate IDs without inflating c
  expect(progressFor(work,[old,latest]).runs[1].newEntries).toBe(0);
  expect(()=>progressFor(work,[old,old])).toThrow('duplicate');
 });
+
+it('does not infer Norwegian acceptance merely from zero remaining planned tasks',()=>{const pending=structuredClone(work);pending.newLanguageGrammarExpansion.norwegian.contentComplete=false;pending.newLanguageGrammarExpansion.norwegian.complete=false;expect(progressFor(pending).languages.nb.status).toBe('Pågår – grammatikutökning');});

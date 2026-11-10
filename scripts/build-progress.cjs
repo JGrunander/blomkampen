@@ -23,11 +23,11 @@ function progressFor(work, history = []) {
    status=grammar.complete ? 'Utökning införd – slutkontroller återstår' : 'Pågår – grammatikutökning';
    remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Ursprunglig finsk omfattning är separat klar; enhetskontroller återstår.`; date=grammar.acceptanceDate ?? work.finnishGrammarExpansion03?.date ?? work.finnishGrammarExpansion01?.date ?? null;
   } else if (code === 'da' && work.danish75 && active !== 'da') {
-   status='Pågår – fortsätter efter finska/norska';remaining=work.danish75.next;date=work.danish75.date;
+   status=work.newLanguageGrammarExpansion?.norwegian?.contentComplete ? 'Pågår – nästa innehållsspråk' : 'Pågår – fortsätter efter finska/norska';remaining=work.danish75.next;date=work.danish75.date;
   } else if (code === 'fi' && work.finnishLevelsFinal04And05?.complete) {
    status = 'Klart för överenskommen omfattning'; remaining = 'Gemensam slutöversyn återstår.'; date = work.finnishLevelsFinal04And05.date;
   } else if (code === 'nb' && work.newLanguageGrammarExpansion?.norwegian) {
-   const grammar=work.newLanguageGrammarExpansion.norwegian;status='Pågår – grammatikutökning';remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Verklig norsk uppläsning och båda tangentbordslayouterna är fortsatt öppna.`;date=work.norwegianGrammarExpansion01?.date ?? null;
+   const grammar=work.newLanguageGrammarExpansion.norwegian;status=grammar.contentComplete ? 'Utökning införd – slutkontroller återstår' : 'Pågår – grammatikutökning';remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Verklig norsk uppläsning och båda tangentbordslayouterna är fortsatt öppna.`;date=grammar.acceptanceDate ?? work.norwegianGrammarExpansion01?.date ?? null;
   } else if (code === 'nb' && work.norwegianImplementation) {
    status = work.norwegianImplementation.complete ? 'Klart' : 'Infört – slutkontroller återstår';
    remaining = work.norwegianImplementation.complete ? 'Gemensam slutöversyn återstår.' : 'Verklig norsk uppläsning och visuell kontroll av tangentbord på aktuella enheter.';

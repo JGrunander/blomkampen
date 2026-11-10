@@ -1942,35 +1942,49 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "norwegianGrammarExpansion02",
+    "latestCheckpoint": "norwegianGrammarExpansion03",
     "latestVerifiedRun": {
-      "date": "2026-11-10T11:57:51.800533Z",
-      "baseCommit": "ba2590a98047b762071420aa85c9c1a20867197e",
+      "date": "2026-11-10T12:16:16.617207Z",
+      "baseCommit": "b66e8b1e28eba7527c85251a79ff7554d34037fa",
       "complete": false,
-      "newPlayableEntries": 44,
-      "reviewedNativeCluePairs": 44,
-      "newUniqueAnswerForms": 51,
-      "publishedNorwegianEntries": 1222,
-      "grammarBefore": 44,
-      "grammarAfter": 88,
+      "newPlayableEntries": 36,
+      "reviewedNativeCluePairs": 36,
+      "legacyReviewedPairs": 6,
+      "correctedExistingEntries": 7,
+      "newUniqueAnswerForms": 33,
+      "publishedNorwegianEntries": 1258,
+      "grammarBefore": 88,
+      "grammarAfter": 124,
       "individualLevels": {
-        "medium": 20,
-        "hard": 24
+        "medium": 28,
+        "hard": 8
       },
-      "realClueLookups": 528,
+      "realClueLookups": 432,
+      "legacyClueLookups": 84,
       "sharedInstructionPairs": 36,
-      "remainingPlannedNewEntries": 36,
-      "source": "content/source/norwegian-grammar-expansion-02.json",
-      "verification": "Innehålls- och produktionsbygge,TypeScript samt15 riktade tester i5 filer passerar.44 nya runtime-ID:n med20 Medel/24 Svår,51 nya svarsformer inklusive normerade alternativ och528 faktiska12-språksuppslag. Samtliga tidigare banker och exakta nivåtabeller återställs identiskt vid deklarerad borttagning. Historiska finska01/02/03 och norska01 kontrolleras utan försvagade signaturer. Finsk acceptans1297/1291,415 Lätt-poster med412 unika svar består. Verkliga röst-/enhets-/webbläsarkontroller är öppna.",
-      "next": "Fortsätt norska verb/tempus/imperativ18 och ordföljd/bindeord/prepositioner18. Granska även noterade alternativa svar i äldre HUSENE/LITE-uppgifter innan norsk innehållsacceptans. Verklig norsk röst och båda35-teckenslayouterna kvar öppna.",
+      "remainingPlannedNewEntries": 0,
+      "source": "content/source/norwegian-grammar-expansion-03.json",
+      "verification": "22 samlade tester i7 filer passerar efter rättning av avslöjat BOKEN i svensk vag ledtråd. Helhetsacceptans:1258 poster,1252 exakta kanoniska nivåbeslut,490 unika standard-Lätt-svar,124 grammatikövningar utan fullständiga svarsutskrifter i1488 språkpar och15096 faktiska helbanksuppslag. 36 nya ID:n,33 nya svarsformer,28 Medel/8 Svår samt7 äldre rättningar hålls åtskilda. Historiska före/efter-signaturer återställs exakt vid borttagning av deklarerade tillägg och rättningar. Slutligt produktionsbygge,TypeScript,6 översiktstester efter statusändringen och faktisk SW-precache passerar.",
+      "next": "Fortsätt återstående danskt innehåll från danish75 och inventera dansk språkegen grammatikutökning innan nya danska övningar. Norsk innehålls-/kodacceptans är klar för den överenskomna utökningen;verklig kategoriuppläsning före båda ledtrådar,båda35-teckenslayouterna och tidigare miljö-/röst-/webbläsarkontroller kvar till slutöversynen. Enordsluckorna modellerar men prövar inte fri ordföljdsomläggning.",
+      "changedForeignSupportPairs": 23,
+      "reviewedPairsTotal": 42,
+      "wholeBankClueLookups": 15096,
+      "verificationResults": {
+        "contentBuild": "passed",
+        "productionBuild": "passed",
+        "typescript": "passed",
+        "fullSuite": "22 tests in7 files passed",
+        "overviewAfterStatusChange": "6 tests passed",
+        "historicalBankAndLevelSignatures": "passed"
+      },
       "offline": {
-        "bankBytes": 16868726,
+        "bankBytes": 16901481,
         "limitBytes": 20971520,
         "precacheVerified": true,
         "editorExcluded": true
-      },
-      "reviewNotes": "Ordbokskontroll accepterar MØDRER men inte FEDRER;den senare formen togs bort ur utkastet före godkända kontroller. TREA/TRÆRNE,EPLA/EPLENE och LILLE/VESLE får separata acceptansprov. Målet justerades96→98 för att inte hoppa över två självständiga determinativformer."
-    }
+      }
+    },
+    "next": "da"
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -4938,7 +4952,7 @@
   "norwegianImplementation": {
     "status": "implemented-with-open-final-checks",
     "complete": false,
-    "implementationBasis": "Existing 1160 published entries, 1154 explicit ordinary levels and six Babblarna exceptions; last scope review reports zero active contextual gaps and no missing own Norwegian clue languages. Archive/native-form queues remain scoped separately.",
+    "implementationBasis": "1258 publicerade poster,1252 exakta ordinarie nivåbeslut,6 separat valda Babblarna-poster.98 nya språkegna grammatikövningar enligt reviderad områdesinventering;124 grammatikövningar totalt. Ursprunglig bank/täckning bevaras genom exakta signaturkontroller och7 deklarerade kvalitetsrättningar.",
     "finalAcceptance": "deferred-to-fullReviewAfterControls",
     "notCertified": [
       "Actual voice inventory and audible Norwegian category before both direct/vague clues",
@@ -8651,7 +8665,7 @@
   },
   "newLanguageGrammarExpansion": {
     "decisionDate": "2026-11-09",
-    "status": "norwegian-expansion-in-progress",
+    "status": "norwegian-content-accepted-next-danish",
     "languages": [
       "fi",
       "nb",
@@ -8687,14 +8701,17 @@
       "completionScope": "Enbart den nya grammatikutökningens införande och kodkontroller. Hela finska språkets enhets-/röstacceptans och slutöversyn är fortfarande öppna."
     },
     "norwegian": {
-      "complete": false,
-      "contentComplete": false,
+      "complete": true,
+      "contentComplete": true,
       "newEntriesTarget": 98,
-      "newEntriesImplemented": 62,
-      "remainingNewEntries": 36,
+      "newEntriesImplemented": 98,
+      "remainingNewEntries": 0,
       "originalGrammarEntries": 26,
-      "builtGrammarEntries": 88,
-      "inventory": "docs/content-review/norwegian-grammar-expansion-inventory-2026-11-10.json"
+      "builtGrammarEntries": 124,
+      "inventory": "docs/content-review/norwegian-grammar-expansion-inventory-2026-11-10.json",
+      "acceptanceStatus": "content-code-verified-device-checks-open",
+      "deviceAcceptanceComplete": false,
+      "acceptanceDate": "2026-11-10T12:16:16.617207Z"
     }
   },
   "finnishGrammarExpansion01": {
@@ -8868,5 +8885,88 @@
       "editorExcluded": true
     },
     "reviewNotes": "Ordbokskontroll accepterar MØDRER men inte FEDRER;den senare formen togs bort ur utkastet före godkända kontroller. TREA/TRÆRNE,EPLA/EPLENE och LILLE/VESLE får separata acceptansprov. Målet justerades96→98 för att inte hoppa över två självständiga determinativformer."
+  },
+  "norwegianGrammarExpansion03": {
+    "date": "2026-11-10T12:16:16.617207Z",
+    "baseCommit": "b66e8b1e28eba7527c85251a79ff7554d34037fa",
+    "complete": false,
+    "newPlayableEntries": 36,
+    "reviewedNativeCluePairs": 36,
+    "legacyReviewedPairs": 6,
+    "correctedExistingEntries": 7,
+    "newUniqueAnswerForms": 33,
+    "publishedNorwegianEntries": 1258,
+    "grammarBefore": 88,
+    "grammarAfter": 124,
+    "individualLevels": {
+      "medium": 28,
+      "hard": 8
+    },
+    "realClueLookups": 432,
+    "legacyClueLookups": 84,
+    "sharedInstructionPairs": 36,
+    "remainingPlannedNewEntries": 0,
+    "source": "content/source/norwegian-grammar-expansion-03.json",
+    "verification": "22 samlade tester i7 filer passerar efter rättning av avslöjat BOKEN i svensk vag ledtråd. Helhetsacceptans:1258 poster,1252 exakta kanoniska nivåbeslut,490 unika standard-Lätt-svar,124 grammatikövningar utan fullständiga svarsutskrifter i1488 språkpar och15096 faktiska helbanksuppslag. 36 nya ID:n,33 nya svarsformer,28 Medel/8 Svår samt7 äldre rättningar hålls åtskilda. Historiska före/efter-signaturer återställs exakt vid borttagning av deklarerade tillägg och rättningar. Slutligt produktionsbygge,TypeScript,6 översiktstester efter statusändringen och faktisk SW-precache passerar.",
+    "next": "Fortsätt återstående danskt innehåll från danish75 och inventera dansk språkegen grammatikutökning innan nya danska övningar. Norsk innehålls-/kodacceptans är klar för den överenskomna utökningen;verklig kategoriuppläsning före båda ledtrådar,båda35-teckenslayouterna och tidigare miljö-/röst-/webbläsarkontroller kvar till slutöversynen. Enordsluckorna modellerar men prövar inte fri ordföljdsomläggning.",
+    "changedForeignSupportPairs": 23,
+    "reviewedPairsTotal": 42,
+    "wholeBankClueLookups": 15096,
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "fullSuite": "22 tests in7 files passed",
+      "overviewAfterStatusChange": "6 tests passed",
+      "historicalBankAndLevelSignatures": "passed"
+    },
+    "offline": {
+      "bankBytes": 16901481,
+      "limitBytes": 20971520,
+      "precacheVerified": true,
+      "editorExcluded": true
+    }
+  },
+  "norwegianExpansionAcceptance": {
+    "date": "2026-11-10T12:16:16.617207Z",
+    "baseCommit": "b66e8b1e28eba7527c85251a79ff7554d34037fa",
+    "contentComplete": true,
+    "deviceAcceptanceComplete": false,
+    "complete": false,
+    "sourceCheckpoint": "norwegianGrammarExpansion03",
+    "publishedEntries": 1258,
+    "ordinaryExactDecisions": 1252,
+    "ordinaryLevelCounts": {
+      "easy": 548,
+      "medium": 488,
+      "hard": 216
+    },
+    "activeEasyEntries": 490,
+    "uniqueActiveEasyAnswers": 490,
+    "newGrammarTasks": 98,
+    "grammarEntries": 124,
+    "grammarLevelCounts": {
+      "medium": 83,
+      "hard": 41
+    },
+    "wholeBankClueLookups": 15096,
+    "grammarLanguagePairsWithoutFullAnswerDisclosures": 1488,
+    "separateBabblarnaEntries": 6,
+    "report": "docs/content-review/norwegian-grammar-expansion-acceptance-2026-11-10.md",
+    "limitations": [
+      "Ingen extern modersmålscertifiering påstås.",
+      "Enordsluckor modellerar syntax men prövar inte fri omsortering.",
+      "Verklig norsk röst,ljudsekvens och båda35-teckenslayouterna är inte enhetsverifierade.",
+      "Kända miljö-/meny/RPC-kontroller är kvar öppna till slutöversynen."
+    ],
+    "next": "Fortsätt återstående danskt innehåll från danish75 och inventera dansk språkegen grammatikutökning innan nya danska övningar. Norsk innehålls-/kodacceptans är klar för den överenskomna utökningen;verklig kategoriuppläsning före båda ledtrådar,båda35-teckenslayouterna och tidigare miljö-/röst-/webbläsarkontroller kvar till slutöversynen. Enordsluckorna modellerar men prövar inte fri ordföljdsomläggning.",
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "fullSuite": "22 tests in7 files passed",
+      "overviewAfterStatusChange": "6 tests passed",
+      "historicalBankAndLevelSignatures": "passed"
+    }
   }
 }
