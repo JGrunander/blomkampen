@@ -9,14 +9,14 @@ import type {WordFilter} from '@/utils/wordClassHelper';
 import {Popover, PopoverContent, PopoverTrigger} from './ui/popover';
 import './GameCategorySelector.css';
 
-type Props={language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
+type Props={soundPlay?:boolean;onSoundPlay?:()=>void;language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
 export default function GameCategorySelector(props:Props){
  // Remount only the picker on a language change, clearing unconfirmed choices.
  return <CategoryPicker key={props.language} {...props}/>;
 }
 const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
-function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Props){
+function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const [draft,setDraft]=useState<WordFilter>(wordFilter);
  const [custom,setCustom]=useState(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));
@@ -38,7 +38,7 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
  };
  const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
  return <Popover modal open={open} onOpenChange={changeOpen}>
-  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span><CategoryLabel label={label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
+  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span><CategoryLabel label={soundPlay ? "Bornholmalek" : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
   <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
    <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
@@ -51,7 +51,7 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
     {(groups.early.length>0||groups.signs.length>0||groups.gymnasium.length>0)&&<aside className="mx-4 mb-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
      <strong>{text.separateHeading}</strong>
      <ul className="mt-1 list-disc space-y-1 pl-5">
-      {language==='sv' && <li><a className="font-bold underline" href="/spraklekar">Bornholmalek</a></li>}
+      {language==='sv' && onSoundPlay && <li><button type="button" className="font-bold underline" onClick={()=>{setOpen(false);onSoundPlay?.();}}>Bornholmalek</button></li>}
       {groups.early.length>0&&<li>{text.early} (Babblarna)</li>}
       {groups.signs.length>0&&<li>{text.signs}</li>}
       {groups.gymnasium.map(option=><li key={option.id}>{option.label} ({text.gymnasium})</li>)}
