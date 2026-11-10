@@ -51,6 +51,7 @@ function CategoryPicker({language,hintLanguage,wordFilter,onWordFilterChange}:Pr
     {(groups.early.length>0||groups.signs.length>0||groups.gymnasium.length>0)&&<aside className="mx-4 mb-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
      <strong>{text.separateHeading}</strong>
      <ul className="mt-1 list-disc space-y-1 pl-5">
+      {language==='sv' && <li><a className="font-bold underline" href="/spraklekar">Språklekar – lyssna och välj bild</a></li>}
       {groups.early.length>0&&<li>{text.early} (Babblarna)</li>}
       {groups.signs.length>0&&<li>{text.signs}</li>}
       {groups.gymnasium.map(option=><li key={option.id}>{option.label} ({text.gymnasium})</li>)}
