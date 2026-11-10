@@ -7,7 +7,7 @@ const rows=answers.map(answer=>{const sources=bank.entries.filter(e=>e.language=
 const openReasons={
  'legacy.en.0306':'Gender-neutral COUSIN cannot be forced to only male FÆTTER or only female KUSINE;review native alternative-answer/meaning modelling.',
  'beginner.en.20261104.verb.cut':'The source explicitly includes scissors and knife cutting. Danish SKÆRE is knife-specific;existing KLIPPE is a cliff noun,not the cutting verb. Preserve part-of-speech and homograph distinctions.',
- 'nursery.lyric.en-sheep.3.en':'FULL is an actual English lyric gap. A native Danish ordinary full-container adjective still needs lexical review;do not translate the English song line into a fabricated Danish lyric.',
+ 'nursery.lyric.en-sheep.3.en':'FULL is an actual English lyric gap. Ordinary Danish FULD is now present with a native container context;the English lyric-gap exercise still has no exact native song-context counterpart. Do not fabricate a translated Danish lyric.',
  'legacy.en.0640':'The old English compound includes incoming and outgoing mail,with an American raised-flag clue. Existing Danish home POSTKASSE is explicitly incoming mail;review whole-word/variant scope separately.',
  'legacy.en.0202':'The English writing-pen clue is generic. Existing KUGLEPEN is specifically a ballpoint pen;review scope and accepted native alternatives rather than narrowing the old clue silently.',
  'nursery.lyric.en-sheep.1.en':'The ordinary wool meaning now has Danish ULD. This source is an English lyric-gap exercise,so its exact song-context target remains separate from an ordinary Danish vocabulary question.'
