@@ -2,7 +2,7 @@ import { WORD_LEVELS, selectedWordLevels, toggleWordLevel, wordLevelLabels, type
 import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby, Lock } from "lucide-react";
+import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby, Lock, ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
@@ -158,6 +158,11 @@ const DifficultySettings = ({
   const levelLabels = wordLevelLabels[language];
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
   const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
+  const levelBadgeClasses = {
+    easy: "bg-green-100 text-green-900",
+    medium: "bg-amber-100 text-amber-900",
+    hard: "bg-rose-100 text-rose-900",
+  };
   const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
   const handleSliderChange = (value: number[]) => {
@@ -216,13 +221,24 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
-          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-10 sm:h-12 px-3 sm:px-4 gap-2 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
+          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-auto min-h-10 sm:min-h-12 max-w-full py-1.5 px-3 sm:px-4 gap-2 ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
           title={t.changeDifficulty}
         >
           <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-warning flex-shrink-0" />
-          <div className="flex flex-col items-start leading-none gap-1">
+          <div className="flex min-w-0 flex-col items-start leading-none gap-1">
             <span className="text-sm sm:text-base font-semibold whitespace-nowrap">{t.changeDifficulty}</span>
-            <span className="text-sm sm:text-base font-semibold text-muted-foreground whitespace-nowrap">{selectedLevelLabel}</span>
+            <span className="flex max-w-full items-center gap-1.5">
+              <span className="flex min-w-0 flex-wrap gap-1">
+                {wordLevelDisabled || (toddlerMode && showToddlerAge) ? (
+                  <span className="rounded-full bg-muted px-2 py-0.5 text-sm font-bold text-foreground">{selectedLevelLabel}</span>
+                ) : selected.map(level => (
+                  <span key={level} className={`rounded-full px-2 py-0.5 text-base sm:text-lg font-bold leading-tight ${levelBadgeClasses[level]}`}>
+                    {levelLabels[level]}
+                  </span>
+                ))}
+              </span>
+              <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </span>
           </div>
         </Button>
       </PopoverTrigger>
@@ -246,7 +262,7 @@ const DifficultySettings = ({
                   aria-pressed={!wordLevelDisabled && selected.includes(level)}
                   variant={!wordLevelDisabled && selected.includes(level) ? 'default' : 'outline'}
                   onClick={() => onDifficultyChange(toggleWordLevel(difficulty, level))}
-                  className="rounded-xl disabled:opacity-40">
+                  className={`rounded-xl disabled:opacity-40 ${!wordLevelDisabled && selected.includes(level) ? `${levelBadgeClasses[level]} hover:brightness-95` : ""}`}>
                   {levelLabels[level]}
                 </Button>)}
               </div>
