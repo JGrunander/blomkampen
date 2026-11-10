@@ -1942,28 +1942,55 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish88",
+    "latestCheckpoint": "danish89",
     "latestVerifiedRun": {
-      "date": "2026-11-10T19:39:34.774074Z",
-      "baseCommit": "6eb341b5f827dc3d2d14a1aae449c0b68d06a841",
+      "date": "2026-11-10T20:00:51.688813Z",
+      "baseCommit": "3b52f16421b3325c0dab2365321c3e91a7bc73ba",
       "complete": false,
-      "newPlayableEntries": 30,
-      "newPrimaryAnswerForms": 30,
+      "newPlayableEntries": 40,
+      "newPrimaryAnswerForms": 40,
       "newGrammarEntries": 0,
-      "reviewedNativeCluePairs": 30,
-      "authoredForeignSupportPairs": 330,
-      "actualClueLookups": 360,
-      "publishedDanishEntries": 1446,
-      "activeEasyUniqueAnswers": 380,
+      "reviewedNativeCluePairs": 40,
+      "authoredForeignSupportPairs": 440,
+      "actualClueLookups": 480,
+      "publishedDanishEntries": 1486,
+      "activeEasyUniqueAnswers": 400,
       "canonicalOrdinaryLevels": {
-        "easy": 397,
-        "medium": 577,
-        "hard": 466
+        "easy": 417,
+        "medium": 596,
+        "hard": 467
       },
-      "verification": "30 nya ID:n/svar,360 verkliga uppslag.37 tester i16 hela riktade filer,21 historiska bevarandekontroller,innehålls-/produktionsbygge,TypeScript och offlinebank passerar. Ny BØF-definition preciserad till köttskiva/flad nötfärsportion;5 relevanta tester och360 uppslag omkörda godkända efter preciseringen. Slutlig rapportstatus och produktionsbank byggs före sparning. Fullsvit/röst/enheter fortsatt öppna.",
-      "next": "Fortsätt med saknade danska vardagsverb och lägesord,utan dubblett av nya substantivet HAVE. Standard-Lätt380 unika svar,20 till400. Hela danska ord-/tematäckningen och17 tomma genusfält återstår för individuell bedömning. Danskan är inte klar;isländska väntar. Fullsvit/röst/enheter öppna;Cloudflare separat."
+      "verification": "40 nya ID:n/primära svar och480 verkliga uppslag;40 tester i17 hela riktade filer godkända. Hela1486-postersbanken kontrollerad för spelbart alfabet och17832 faktiska tvåvalsledtrådsriktningar.400 distinkta standard-Lätt-svar.22 historiska bevarandekontroller,innehålls-/produktionsbygge,TypeScript och offlinekontroll passerar. Detta verifierar täckning av tekniska uppslag,inte ny språkgranskning av alla gamla par. Full produkt-/röst-/enhetsöversyn fortfarande öppen.",
+      "next": "Fortsätt full dansk ord-/tematäckning,17 ännu ej avgjorda genusfält och de precisa kvarvarande kontextkopplingarna mot äldre språk.400 unika standard-Lätt-svar är nu verifierade;det är inte helhetsacceptans av danskan.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Danskan är inte klar;isländska väntar. Fullsvit/röst/enheter fortsatt öppna;Cloudflare separat.",
+      "wholeBankClueLookups": 17832,
+      "wholeBankKeyboardPlayableEntries": 1486,
+      "runAggregate": {
+        "checkpoints": [
+          "danish88",
+          "danish89"
+        ],
+        "newPlayableEntries": 70,
+        "newPrimaryAnswerForms": 70,
+        "newGrammarEntries": 0,
+        "authoredNativePairs": 70,
+        "authoredForeignSupportPairs": 770,
+        "newEntryClueLookups": 840,
+        "newLevels": {
+          "easy": 29,
+          "medium": 37,
+          "hard": 4
+        },
+        "oldEntriesChanged": 0,
+        "oldEntriesDeleted": 0,
+        "existingLevelChanges": 0,
+        "publishedDanishBefore": 1416,
+        "publishedDanishAfter": 1486,
+        "defaultEasyUniqueBefore": 371,
+        "defaultEasyUniqueAfter": 400
+      },
+      "capacityNote": "Större sammanhängande block med70 nya ord/840 författade språkpar. Individuell nivå-/betydelsebedömning,hela nya stödspråkspar och helbanksverifiering har prioriterats inom tillgänglig kapacitet. Inga äldre ord har flyttats till Lätt för att fylla400;TIE,GÆR,SÅR och OVN har Medel trots kort stavning. Ingen fast ordgräns eller automatiskt nivåbeslut."
     },
-    "next": "Fortsätt med saknade danska vardagsverb och lägesord,utan dubblett av nya substantivet HAVE. Standard-Lätt380 unika svar,20 till400. Hela danska ord-/tematäckningen och17 tomma genusfält återstår för individuell bedömning. Danskan är inte klar;isländska väntar. Fullsvit/röst/enheter öppna;Cloudflare separat."
+    "next": "Fortsätt full dansk ord-/tematäckning,17 ännu ej avgjorda genusfält och de precisa kvarvarande kontextkopplingarna mot äldre språk.400 unika standard-Lätt-svar är nu verifierade;det är inte helhetsacceptans av danskan.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Danskan är inte klar;isländska väntar. Fullsvit/röst/enheter fortsatt öppna;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8733,9 +8760,9 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "6eb341b5f827dc3d2d14a1aae449c0b68d06a841",
-    "currentBaseCommit": "6eb341b5f827dc3d2d14a1aae449c0b68d06a841",
-    "draftRecovery": "Färsk main6eb341b och obligatoriska dokument lästa;43 föregående sparade filers blob-SHA matchar lokalt. Nytt basbygge passerar. Föregående ägarshell har avslut och oberoende flock-frigivning dokumenterad;ny egen exklusiv spärr förvärvad. Oberoende samtidig flock-prob nekas. Ingen främmande spärr raderad. Finska originalutkastet bevarat. Förväntad SHA vid GitHub-sparning,ingen force-push,ingen Cloudflare-prob.",
+    "previousSavedContentCommit": "3b52f16421b3325c0dab2365321c3e91a7bc73ba",
+    "currentBaseCommit": "3b52f16421b3325c0dab2365321c3e91a7bc73ba",
+    "draftRecovery": "30-postersblocket88 sparat och återläst som3b52f16421b3325c0dab2365321c3e91a7bc73ba. Därefter upphörde den egna PTY-processen. Oberoende icke-blockerande OS-flock-prob gav exit0 innan nytt eget exklusivt lås förvärvades atomiskt;ingen tidsstämpelbaserad övertagning eller radering av låsfil. Fresh main var fortsatt3b52f16. Ny ägarprocess/heartbeat och tidigare metadata bevarade lokalt i run15-handoff.json/run15-owner-ended.json. Finska originalutkastet bevarat. Eget livstidsflock släpps vid exit,förväntad SHA krävs vid sparning,ingen force-push eller Cloudflare-prob.",
     "lockDuringPreparation": {
       "path": "/workspace/scratch/.blomkampen-content.flock",
       "host": "dd457beb208d",
@@ -9850,5 +9877,77 @@
     },
     "verification": "30 nya ID:n/svar,360 verkliga uppslag.37 tester i16 hela riktade filer,21 historiska bevarandekontroller,innehålls-/produktionsbygge,TypeScript och offlinebank passerar. Ny BØF-definition preciserad till köttskiva/flad nötfärsportion;5 relevanta tester och360 uppslag omkörda godkända efter preciseringen. Slutlig rapportstatus och produktionsbank byggs före sparning. Fullsvit/röst/enheter fortsatt öppna.",
     "next": "Fortsätt med saknade danska vardagsverb och lägesord,utan dubblett av nya substantivet HAVE. Standard-Lätt380 unika svar,20 till400. Hela danska ord-/tematäckningen och17 tomma genusfält återstår för individuell bedömning. Danskan är inte klar;isländska väntar. Fullsvit/röst/enheter öppna;Cloudflare separat."
+  },
+  "danish89": {
+    "date": "2026-11-10T20:00:51.688813Z",
+    "baseCommit": "3b52f16421b3325c0dab2365321c3e91a7bc73ba",
+    "complete": false,
+    "newPlayableEntries": 40,
+    "newPrimaryAnswerForms": 40,
+    "newGrammarEntries": 0,
+    "reviewedNativeCluePairs": 40,
+    "authoredForeignSupportPairs": 440,
+    "actualClueLookups": 480,
+    "publishedDanishEntries": 1486,
+    "activeEasyUniqueAnswers": 400,
+    "canonicalOrdinaryLevels": {
+      "easy": 417,
+      "medium": 596,
+      "hard": 467
+    },
+    "verification": "40 nya ID:n/primära svar och480 verkliga uppslag;40 tester i17 hela riktade filer godkända. Hela1486-postersbanken kontrollerad för spelbart alfabet och17832 faktiska tvåvalsledtrådsriktningar.400 distinkta standard-Lätt-svar.22 historiska bevarandekontroller,innehålls-/produktionsbygge,TypeScript och offlinekontroll passerar. Detta verifierar täckning av tekniska uppslag,inte ny språkgranskning av alla gamla par. Full produkt-/röst-/enhetsöversyn fortfarande öppen.",
+    "next": "Fortsätt full dansk ord-/tematäckning,17 ännu ej avgjorda genusfält och de precisa kvarvarande kontextkopplingarna mot äldre språk.400 unika standard-Lätt-svar är nu verifierade;det är inte helhetsacceptans av danskan.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Danskan är inte klar;isländska väntar. Fullsvit/röst/enheter fortsatt öppna;Cloudflare separat.",
+    "wholeBankClueLookups": 17832,
+    "wholeBankKeyboardPlayableEntries": 1486,
+    "runAggregate": {
+      "checkpoints": [
+        "danish88",
+        "danish89"
+      ],
+      "newPlayableEntries": 70,
+      "newPrimaryAnswerForms": 70,
+      "newGrammarEntries": 0,
+      "authoredNativePairs": 70,
+      "authoredForeignSupportPairs": 770,
+      "newEntryClueLookups": 840,
+      "newLevels": {
+        "easy": 29,
+        "medium": 37,
+        "hard": 4
+      },
+      "oldEntriesChanged": 0,
+      "oldEntriesDeleted": 0,
+      "existingLevelChanges": 0,
+      "publishedDanishBefore": 1416,
+      "publishedDanishAfter": 1486,
+      "defaultEasyUniqueBefore": 371,
+      "defaultEasyUniqueAfter": 400
+    },
+    "capacityNote": "Större sammanhängande block med70 nya ord/840 författade språkpar. Individuell nivå-/betydelsebedömning,hela nya stödspråkspar och helbanksverifiering har prioriterats inom tillgänglig kapacitet. Inga äldre ord har flyttats till Lätt för att fylla400;TIE,GÆR,SÅR och OVN har Medel trots kort stavning. Ingen fast ordgräns eller automatiskt nivåbeslut."
+  },
+  "danishBeginner400Acceptance": {
+    "date": "2026-11-10T20:00:51.688813Z",
+    "contentGoalVerified": true,
+    "wholeLanguageComplete": false,
+    "eligibleEasyEntries": 400,
+    "uniqueEligibleEasyAnswers": 400,
+    "publishedEntries": 1486,
+    "ordinaryExactLevelDecisions": 1480,
+    "canonicalOrdinaryLevels": {
+      "easy": 417,
+      "medium": 596,
+      "hard": 467
+    },
+    "wholeBankClueLookups": 17832,
+    "newEntriesThisRun": 70,
+    "existingEntriesPromotedToEasyThisRun": 0,
+    "report": "docs/content-review/danish-beginner400-2026-11-10.md",
+    "limitations": [
+      "Ingen extern modersmålscertifiering påstås.",
+      "Teknisk uppslagstäckning innebär inte ny individuell språkgranskning av alla gamla par.",
+      "Hela dansk ord-/tematäckning och precisa kontextkopplingar kvarstår.",
+      "17 tomma genusfält kräver avgränsad bedömning;de är inte17 bevisade fel.",
+      "Full produktsvit och verkliga röster/enheter/webbläsare kvarstår till slutöversynen."
+    ]
   }
 }
