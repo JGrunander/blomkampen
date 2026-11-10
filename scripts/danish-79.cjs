@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),s=require('../content/source/danish-79.json'),ids=new Set(s.rows.map(r=>r.entry.entryId));
+function applyDanishVocabulary79(bank){const patches=new Map(s.patches.map(p=>[p.entryId,p]));let found=0;const entries=bank.entries.map(e=>{const p=patches.get(e.entryId);if(!p)return e;assert.deepEqual(JSON.parse(JSON.stringify(e)),p.beforeBuildEntry);found++;return{...e,...p.afterEntry};});assert.equal(found,s.patches.length);for(const r of s.rows){assert.ok(!entries.some(e=>e.entryId===r.entry.entryId));assert.ok(!entries.some(e=>e.language==='da'&&e.acceptedAnswers.includes(r.entry.displayWord)));entries.push(r.entry);}return{...bank,entries};}
+function removeDanishVocabulary79(bank){const patches=new Map(s.patches.map(p=>[p.entryId,p]));bank.entries=bank.entries.filter(e=>!ids.has(e.entryId)).map(e=>patches.get(e.entryId)?.beforeEntry||e);return bank;}
+function removeDanishVocabularyLevels79(levels){for(const id of ids)delete levels.da[id];return levels;}
+module.exports={applyDanishVocabulary79,removeDanishVocabulary79,removeDanishVocabularyLevels79};
