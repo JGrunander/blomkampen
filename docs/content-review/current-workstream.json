@@ -1942,30 +1942,50 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish92Recovered",
+    "latestCheckpoint": "danish94Recovered",
     "latestVerifiedRun": {
-      "date": "2026-11-10T21:22:13Z",
-      "baseCommit": "dbdde2f9df6c60edc7c5902cbb8e275545307acd",
+      "date": "2026-11-10T23:18:41.773503Z",
       "complete": false,
-      "newPlayableEntries": 31,
-      "newPrimaryAnswerForms": 27,
-      "newGrammarEntries": 25,
-      "reviewedNativeCluePairs": 48,
-      "authoredForeignSupportPairs": 66,
-      "publishedDanishEntries": 1517,
-      "activeEasyUniqueAnswers": 400,
+      "baseCommit": "297d72abcca41defeef617f5237624bdd54069d0",
+      "recoveredFrom": "run18-unsaved-language-draft.tar.gz",
+      "newPlayableEntries": 12,
+      "newPrimaryAnswerForms": 12,
+      "newGrammarEntries": 0,
+      "reviewedPairs": 29,
+      "reusedPreviouslyAuthoredPairs": 144,
+      "explicitLinksAdded": 3,
+      "publishedDanishEntries": 1529,
       "canonicalOrdinaryLevels": {
         "easy": 417,
-        "medium": 616,
-        "hard": 478
+        "medium": 622,
+        "hard": 484
       },
-      "verification": "Färsk dbdde2f med Bornholmalek och båda CSS-ändringarna:basbygge och nytt innehålls-/produktionsbygge godkända.23 riktade tester i9 filer godkända efter helbanksomkörning med30s gräns(första5s-försöket timeout).18204 faktiska tvåvalsuppslag,1517 spelbara alfabetkontroller,31 nya runtime-ID:n,27 nya primära stavningar,25 grammatik och6 ord med exakta individuella nivåer.17 genusfall/13 fältändringar,inga äldre svar/nivåer ändrade.4 innehålls-/kontextskript och TypeScript6GB passerar. Offlinebank17569797/20971520 byte,cachad utan DevPanel. Tidigare25 bevarandekontroller finns i utkastets verifiering;nya blockens bas återställs exakt. Äldre stödtest,fullsvit,röst och enheter fortsatt öppna;inga oförändrade blockerade prov upprepade.",
-      "next": "Fortsätt återstående dansk ord-/tematäckning och precisa källkontextkopplingar.31 nya poster levereras i denna kontrollpunkt,men danskan är inte klar. Bevara Bornholmalek och UI-ändringar. Äldre danishVocabularySupport-test,samt fullsvit/röst/enheter,är öppna till slutöversynen. Cloudflare separat.",
-      "recoveredDraftReviewProvenance": "Native31 new+17 old contexts reviewed earlier,retained and revalidated now.66 lexical support pairs and12 shared grammar instruction pairs reused.59 functional-form and18 lexical-context source-pair reviews remain separate;no automatic runtime links added.",
-      "wholeBankClueLookups": 18204,
-      "wholeBankKeyboardPlayableEntries": 1517
+      "activeEasyUniqueAnswers": 400,
+      "verification": "Återgranskat12 danska titlar/12 native par,12 äldre native TV-par och5 käll-/målpar för3 exakta länkar. Tidigare författade144 stödpar återanvänds;teknisk verifiering mäts i denna körning. Inga nya grammatikposter. Nya12 ID:n,12 primära svar,6 Medel/6 Svår. Ingen gammal nivå eller svarstext ändras. Färsk main297d72a och dess senaste UI bevaras. Färskt basbygge och nytt innehålls-/produktionsbygge,TypeScript6GiB,22 riktade tester i8 filer,3 käll-/scopekontroller och18348 verkliga tvåvalsuppslag passerar.1529 alfabetkontroller;normalt Alla/Lätt400 unika svar oförändrat. Offlinebank17599304 av20971520 byte,cachad utan DevPanel. Full produktsvit och röst/enheter är öppna.",
+      "next": "Fortsätt återstående dansk ord-/tematäckning och precisa blandbetydelse-/sångkontexter.400 Lätt är uppnått,men danskan är inte klar. Isländska väntar. Äldre stödtest,full produktsvit,röst/enheter öppna;Cloudflare separat.",
+      "priorDraftFlags": "isolatedDraftOnly/githubSaved=false i källor och run18-rapport är historisk authoringproveniens. Denna kontrollpunkt avser återtaget innehåll;leverans bekräftas med sparad commit.",
+      "openChecks": [
+        "Pre-existing danishVocabularySupport fixture failure;not passed",
+        "Full product,real voice/browser/device checks open"
+      ],
+      "verificationResults": {
+        "freshMainProductionBuild": 0,
+        "contentBuild": 0,
+        "productionBuild": 0,
+        "typescript": 0,
+        "targetedTests": 22,
+        "wholeBankClueLookups": 18348,
+        "keyboardPlayableEntries": 1529,
+        "source93ActualLookups": 36,
+        "source94ActualLookups": 144,
+        "oldTVScopeLookups": 144,
+        "ordinaryEasyUniqueAnswers": 400,
+        "wordbankBytes": 17599304,
+        "wordbankPrecached": true,
+        "editorPrecached": false
+      }
     },
-    "next": "Fortsätt återstående dansk ord-/tematäckning och precisa källkontextkopplingar.31 nya poster levereras i denna kontrollpunkt,men danskan är inte klar. Bevara Bornholmalek och UI-ändringar. Äldre danishVocabularySupport-test,samt fullsvit/röst/enheter,är öppna till slutöversynen. Cloudflare separat."
+    "next": "Fortsätt återstående dansk ord-/tematäckning och precisa blandbetydelse-/sångkontexter.400 Lätt är uppnått,men danskan är inte klar. Isländska väntar. Äldre stödtest,full produktsvit,röst/enheter öppna;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -4415,10 +4435,10 @@
     "exception": "Keep the current button sizes on mobile screens in portrait orientation.",
     "verification": "Check both buttons on larger screens and confirm that portrait mobile sizes remain unchanged.",
     "additionalUiDecision20261109": {
-      "status": "planned-not-started",
+      "status": "implemented-in-later-user-directed-ui-work-acceptance-open",
       "after": "all languages then Babblarna; same controls block before fullReviewAfterControls",
       "dismissButton": "Make the existing translated device-local reminder-dismissal text slightly bolder on every language. Preserve translations and local preference behavior.",
-      "gameSizeButton": "Replace the left plus with a magnifying glass to the RIGHT of the translated text; preferably reuse the flower magnifier icon/style. The whole existing button including icon opens the existing size mode.",
+      "gameSizeButton": "Senare uttryckligt beslut ersätter gammal plus-/högerikonplan:utdraget ramförstoringsglas runt storlekstexten,närmare döljtext och tidsstyrd rörelse till vänstra blommans förstoringsglas. Bevara befintliga översättningar och oberoende döljfunktion.",
       "independence": "Hiding reminder text must never hide or disable access to size settings.",
       "acceptance": [
         "All languages including long labels",
@@ -4427,8 +4447,10 @@
         "Mobile portrait,tablet and desktop layouts",
         "Existing dismissal,device-local persistence and size controls remain independent"
       ],
-      "implemented": false,
-      "verified": false
+      "implemented": true,
+      "verified": false,
+      "latestImplementationCommit": "297d72abcca41defeef617f5237624bdd54069d0",
+      "verificationScope": "Källkod och produktionsbygge kontrollerade;alla språk,långa texter,tangentbord,pekdon,rörelse och verkliga enheter kräver slutacceptans. Separat ljud/fullskärm25%-uppgift kvarstår planerad."
     }
   },
   "norwegianBokmal70": {
@@ -8666,7 +8688,7 @@
     "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Finska,norska och den överenskomna danska grammatikutökningen är innehålls-/kodverifierade. Dansk ursprunglig ord-/tematäckning och Lätt-målet kvarstår;alla verkliga enhets-/röstkontroller är fortfarande öppna.",
+    "completionScope": "Finska120 och norska98 nya grammatikposter har innehålls-/kodacceptans. Danska:88 ursprungliga tillägg plus25 i danish92Recovered,totalt140 grammar-completion-poster. Standardurvalets400 unika Lätt-svar är verifierade;full dansk ord-/tematäckning återstår. Röst-/enhetskontroller är öppna.",
     "finnish": {
       "complete": true,
       "newEntriesImplemented": 120,
@@ -8697,15 +8719,24 @@
     "danish": {
       "complete": true,
       "contentComplete": true,
-      "newEntriesTarget": 88,
-      "newEntriesImplemented": 88,
+      "newEntriesTarget": 113,
+      "newEntriesImplemented": 113,
       "remainingNewEntries": 0,
       "originalGrammarEntries": 27,
-      "builtGrammarEntries": 115,
+      "builtGrammarEntries": 140,
       "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json",
       "acceptanceStatus": "agreed-grammar-extension-content-code-verified-vocabulary-and-device-checks-open",
       "deviceAcceptanceComplete": false,
-      "acceptanceDate": "2026-11-10T14:24:35.959385Z"
+      "acceptanceDate": "2026-11-10T14:24:35.959385Z",
+      "originalAcceptance": {
+        "date": "2026-11-10T14:24:35.959385Z",
+        "newEntriesImplemented": 88,
+        "builtGrammarEntries": 115,
+        "scope": "Historisk ursprunglig acceptans,inte aktuell total."
+      },
+      "additionalEntriesAfterOriginalAcceptance": 25,
+      "additionalCheckpoint": "danish92Recovered",
+      "countBasis": "27 ursprungliga+88 accepterade+25 senare=140 grammar-completion i byggd bank. Hela danskan är inte klar."
     }
   },
   "finnishGrammarExpansion01": {
@@ -9936,5 +9967,85 @@
     "history": "Previous run stopped before any GitHub mutation after competing main e460578,later111f14a. Draft preserved;old lock exited and independent flock test passed. This new run acquired own exclusive lifetime OS flock on dd457beb208d. Fresh dbdde2f including Bornholmalek and both CSS updates preserved. Original Finnish draft also preserved.",
     "openTest": "danishVocabularySupport.test.ts:12/legacy.sr.0590 has pre-existing old70/71 sandwich fixture mismatch,proven against331d10a before drafts. Failed,not passed;deferred final review.",
     "sourceMetadata": "isolatedDraftOnly/githubSaved/newSharedEntries in original draft source/review files are historical authoring provenance;this current checkpoint and overview describe delivery."
+  },
+  "recoveryRun18": {
+    "baseCommit": "24fc0d33a7104e7857fe4a1de91f59bbfbbd4aa5",
+    "previousSavedLanguageCommit": "bdeb9b478670f5dcc11c0f07f2d873a7bf4577de",
+    "draftRecoveredFrom": "run17-links-unsaved.tar.gz and preserved source93",
+    "originalFinnishScratchDirectory": "Removed by workspace maintenance;published accepted Finnish sources remain in GitHub. No duplicate Finnish entries reintroduced.",
+    "dependencyRecovery": "Prior node_modules target was pruned;offline npm ci failed ENOTCACHED for zod3.25.76. Regular lockfile installation restored818 packages;fresh main production build passed.",
+    "lock": "Lifetime OS-flock on verified host dd457beb208d;no foreign lock removed. Keep fresh main and expected-SHA write protection.",
+    "cloudflare": "Separate deferred task;not probed."
+  },
+  "run18UnsavedNotice": {
+    "newSharedEntries": 0,
+    "newLocalVocabularyEntries": 12,
+    "authoredPairs": 144,
+    "pendingLinks": 3,
+    "ownOSLockReleased": true,
+    "competingMain": "297d72abcca41defeef617f5237624bdd54069d0",
+    "rule": "No retry or automatic merge in this aborted write run.",
+    "verification": "Isolerad kodbas24fc0d3 med osparade3 source93-kopplingar och source94:12 nya lokala programtitelövningar,12 nya primära stavningar,0 nya grammatikposter.12 inhemska+132 främmande författade direkt/vag-par,144 nya faktiska uppslag.12 äldre inhemska TV-par granskade för lands-/formatidentitet utan ändringar;deras144 språk-riktningar tekniskt kontrollerade,inte en ny redaktionell attest för alla äldre stödöversättningar.22 riktade tester i8 hela filer,innehålls-/produktionsbygge,TypeScript6GB,6 käll-/bevarandekontroller och landsscopekontrollen passerar. Helbanken1529 ord har18348 verkliga tvåvalsuppslag och spelbara tecken.12 nya nivåbeslut:6 Medel/6 Svår;ordinarie417 Lätt/622 Medel/484 Svår och6 separata Babblarna. Standard-All/Lätt400 distinkta svar oförändrat;nya TV-teman är exkluderade ur normalt Alla ord. Offlinebank17599304/20971520 byte cachad utan DevPanel. Inga nya poster eller kopplingar GitHub-sparade i denna körning. Senare main297d72a och efterföljande UI är inte införda eller verifierade i detta utkast.",
+    "githubMutationsThisRun": 0,
+    "reviewedPairsAcrossRun": 161,
+    "pairAccounting": "144 authored pairs+12 older native TV pairs+3 source pairs+2 native meaning targets;source93 and source94 are unsaved",
+    "offlineDependencyFailure": "ENOTCACHED zod3.25.76;recovered with lockfile npm ci,818 packages,then fresh baseline build passed."
+  },
+  "bornholmslekDecision20261110": {
+    "implementationCommit": "24fc0d33a7104e7857fe4a1de91f59bbfbbd4aa5",
+    "scope": "Separat vald svensk kategori ovan Alla ord;exkluderad ur Alla ord;startläge Alla ord+Lätt. Ersätter äldre tillfällig inkludering.",
+    "laterUiPreserved": "297d72abcca41defeef617f5237624bdd54069d0",
+    "deviceAcceptance": "open"
+  },
+  "danish94Recovered": {
+    "date": "2026-11-10T23:18:41.773503Z",
+    "complete": false,
+    "baseCommit": "297d72abcca41defeef617f5237624bdd54069d0",
+    "recoveredFrom": "run18-unsaved-language-draft.tar.gz",
+    "newPlayableEntries": 12,
+    "newPrimaryAnswerForms": 12,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 29,
+    "reusedPreviouslyAuthoredPairs": 144,
+    "explicitLinksAdded": 3,
+    "publishedDanishEntries": 1529,
+    "canonicalOrdinaryLevels": {
+      "easy": 417,
+      "medium": 622,
+      "hard": 484
+    },
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Återgranskat12 danska titlar/12 native par,12 äldre native TV-par och5 käll-/målpar för3 exakta länkar. Tidigare författade144 stödpar återanvänds;teknisk verifiering mäts i denna körning. Inga nya grammatikposter. Nya12 ID:n,12 primära svar,6 Medel/6 Svår. Ingen gammal nivå eller svarstext ändras. Färsk main297d72a och dess senaste UI bevaras. Färskt basbygge och nytt innehålls-/produktionsbygge,TypeScript6GiB,22 riktade tester i8 filer,3 käll-/scopekontroller och18348 verkliga tvåvalsuppslag passerar.1529 alfabetkontroller;normalt Alla/Lätt400 unika svar oförändrat. Offlinebank17599304 av20971520 byte,cachad utan DevPanel. Full produktsvit och röst/enheter är öppna.",
+    "next": "Fortsätt återstående dansk ord-/tematäckning och precisa blandbetydelse-/sångkontexter.400 Lätt är uppnått,men danskan är inte klar. Isländska väntar. Äldre stödtest,full produktsvit,röst/enheter öppna;Cloudflare separat.",
+    "priorDraftFlags": "isolatedDraftOnly/githubSaved=false i källor och run18-rapport är historisk authoringproveniens. Denna kontrollpunkt avser återtaget innehåll;leverans bekräftas med sparad commit.",
+    "openChecks": [
+      "Pre-existing danishVocabularySupport fixture failure;not passed",
+      "Full product,real voice/browser/device checks open"
+    ],
+    "verificationResults": {
+      "freshMainProductionBuild": 0,
+      "contentBuild": 0,
+      "productionBuild": 0,
+      "typescript": 0,
+      "targetedTests": 22,
+      "wholeBankClueLookups": 18348,
+      "keyboardPlayableEntries": 1529,
+      "source93ActualLookups": 36,
+      "source94ActualLookups": 144,
+      "oldTVScopeLookups": 144,
+      "ordinaryEasyUniqueAnswers": 400,
+      "wordbankBytes": 17599304,
+      "wordbankPrecached": true,
+      "editorPrecached": false
+    }
+  },
+  "recoveryRun19": {
+    "baseCommit": "297d72abcca41defeef617f5237624bdd54069d0",
+    "previousSavedLanguageCommit": "bdeb9b478670f5dcc11c0f07f2d873a7bf4577de",
+    "draft": "run18 package;62 language files;no UI patch copied over main",
+    "lock": "Own exclusive lifetime OS flock on dd457beb208d;previous shell exited;no foreign lock removed. Expected SHA mandatory.",
+    "dependencyRecovery": "Real node_modules from run18 retained;original Finnish scratch directory pruned;accepted sources in GitHub.",
+    "priorAbort": "Run18 stopped before any GitHub mutation on297d72a;12 local entries and3 links recovered,not counted twice.",
+    "cloudflare": "Separate;not probed."
   }
 }

@@ -1,34 +1,30 @@
 {
-  "date": "2026-11-10T16:01:41.410Z",
+  "date": "2026-11-10T21:36:14.070Z",
   "reference": "docs/content-review/english-beginner-400-2026-11-04.md",
   "scope": "Historic list of400 distinct English beginner answer spellings,compared with current explicitly Easy English vocabulary contexts for those spellings. Includes distinct current contexts for homographs and repeated thematic uses. This is not reconstruction of the exact historical424 IDs,nor a complete cross-language or Danish beginner acceptance certificate. Danish native levels are read from exact existing decisions,never copied from English Easy.",
   "complete": false,
   "distinctReferenceAnswers": 400,
   "currentSourceContexts": 424,
-  "sourceContextsWithDanishTarget": 418,
-  "sourceContextsWithoutDanishTarget": 6,
-  "answerSpellingsWithEveryCurrentContextLinked": 394,
-  "distinctPlayableDanishTargets": 396,
+  "sourceContextsWithDanishTarget": 420,
+  "sourceContextsWithoutDanishTarget": 4,
+  "answerSpellingsWithEveryCurrentContextLinked": 396,
+  "distinctPlayableDanishTargets": 398,
   "distinctTargetLevels": {
-    "easy": 207,
+    "easy": 208,
     "medium": 154,
-    "hard": 35
+    "hard": 36
   },
   "supportUnavailable": 0,
   "remainingSourceIds": [
-    "legacy.en.0306",
     "beginner.en.20261104.verb.cut",
     "nursery.lyric.en-sheep.3.en",
     "legacy.en.0640",
-    "legacy.en.0202",
     "nursery.lyric.en-sheep.1.en"
   ],
   "reviewedOpenScopes": {
-    "legacy.en.0306": "Gender-neutral COUSIN cannot be forced to only male FÆTTER or only female KUSINE;review native alternative-answer/meaning modelling.",
-    "beginner.en.20261104.verb.cut": "The source explicitly includes scissors and knife cutting. Danish SKÆRE is knife-specific;existing KLIPPE is a cliff noun,not the cutting verb. Preserve part-of-speech and homograph distinctions.",
+    "beginner.en.20261104.verb.cut": "Source mixes scissors/knife meanings;new Danish verb KLIPPE and existing SKÆRE are distinct. Existing cliff noun KLIPPE retained. No single exclusive equivalent forced.",
     "nursery.lyric.en-sheep.3.en": "FULL is an actual English lyric gap. Ordinary Danish FULD is now present with a native container context;the English lyric-gap exercise still has no exact native song-context counterpart. Do not fabricate a translated Danish lyric.",
     "legacy.en.0640": "The old English compound includes incoming and outgoing mail,with an American raised-flag clue. Existing Danish home POSTKASSE is explicitly incoming mail;review whole-word/variant scope separately.",
-    "legacy.en.0202": "The English writing-pen clue is generic. Existing KUGLEPEN is specifically a ballpoint pen;review scope and accepted native alternatives rather than narrowing the old clue silently.",
     "nursery.lyric.en-sheep.1.en": "The ordinary wool meaning now has Danish ULD. This source is an English lyric-gap exercise,so its exact song-context target remains separate from an ordinary Danish vocabulary question."
   },
   "rows": [
@@ -1882,12 +1878,15 @@
           "sourceCategories": [
             "legacy-46616d696c6a"
           ],
-          "targetEntryId": null,
-          "targetWord": null,
-          "targetCategories": null,
-          "explicitDanishLevel": null,
+          "targetEntryId": "danish.semantic.91.02",
+          "targetWord": "SØSKENDEBARN",
+          "targetCategories": [
+            "legacy-46616d696c6a"
+          ],
+          "explicitDanishLevel": "hard",
           "danishSupportAvailable": true,
-          "meaningReview": "Gender-neutral COUSIN cannot be forced to only male FÆTTER or only female KUSINE;review native alternative-answer/meaning modelling."
+          "meaningReview": "Displayed source/native context individually reviewed;whole-word alternatives and other metadata are separate.",
+          "reviewCheckpoint": "danish93"
         }
       ]
     },
@@ -2673,7 +2672,7 @@
           "targetCategories": [
             "math-cardinals"
           ],
-          "explicitDanishLevel": "medium",
+          "explicitDanishLevel": "easy",
           "danishSupportAvailable": true,
           "meaningReview": "Displayed source/native context individually reviewed;whole-word alternatives and other metadata are separate.",
           "reviewCheckpoint": "danish75"
@@ -5891,12 +5890,15 @@
           "sourceCategories": [
             "legacy-53616b6572"
           ],
-          "targetEntryId": null,
-          "targetWord": null,
-          "targetCategories": null,
-          "explicitDanishLevel": null,
+          "targetEntryId": "danish.semantic.91.01",
+          "targetWord": "PEN",
+          "targetCategories": [
+            "legacy-53616b6572"
+          ],
+          "explicitDanishLevel": "medium",
           "danishSupportAvailable": true,
-          "meaningReview": "The English writing-pen clue is generic. Existing KUGLEPEN is specifically a ballpoint pen;review scope and accepted native alternatives rather than narrowing the old clue silently."
+          "meaningReview": "Displayed source/native context individually reviewed;whole-word alternatives and other metadata are separate.",
+          "reviewCheckpoint": "danish93"
         }
       ]
     },
@@ -9242,8 +9244,8 @@
       ]
     }
   ],
-  "next": "Individually review remaining target gaps and ambiguous meanings,all native Danish level decisions,and Swedish/Serbian/other original beginner references. Linked does not prove equivalent forms or correct whole-word alternatives. Keep ordinal100 and full native Danish Easy coverage open.",
-  "individuallyReviewedLinkedSourceContexts": 418,
+  "next": "Continue4 unlinked English source contexts,6 Swedish and5 Serbian context questions plus all remaining themes;these are reference-context counts,not all missing Danish words.400 distinct default-Easy answers remain verified. Native songs,cultural traditions and mixed meanings require their own acceptance.",
+  "individuallyReviewedLinkedSourceContexts": 420,
   "remainingLinkedSourceContexts": 0,
   "remainingDistinctTargetsWithoutNativePairReview": 0,
   "additionalContextsBeyondOnePerUnreviewedTarget": 0

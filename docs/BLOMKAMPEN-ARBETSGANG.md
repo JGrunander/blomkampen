@@ -2606,3 +2606,30 @@ Fortsätt återstående dansk ord-/tematäckning och precisa källkontextkopplin
 
 
 Slutverifiering danish92Recovered:Färsk dbdde2f med Bornholmalek och båda CSS-ändringarna:basbygge och nytt innehålls-/produktionsbygge godkända.23 riktade tester i9 filer godkända efter helbanksomkörning med30s gräns(första5s-försöket timeout).18204 faktiska tvåvalsuppslag,1517 spelbara alfabetkontroller,31 nya runtime-ID:n,27 nya primära stavningar,25 grammatik och6 ord med exakta individuella nivåer.17 genusfall/13 fältändringar,inga äldre svar/nivåer ändrade.4 innehålls-/kontextskript och TypeScript6GB passerar. Offlinebank17569797/20971520 byte,cachad utan DevPanel. Tidigare25 bevarandekontroller finns i utkastets verifiering;nya blockens bas återställs exakt. Äldre stödtest,fullsvit,röst och enheter fortsatt öppna;inga oförändrade blockerade prov upprepade.
+
+
+### danish93 – återtagning 2026-11-10T22:22:02Z
+
+Tre tidigare granskade kopplingar återtas från färsk24fc0d3 efter godkänt basbygge. Ord,ledtrådar och nivåer bevaras. Ursprunglig finsk scratchkatalog togs bort av arbetsyteunderhåll;godkända finska källor finns i GitHub. Beroendekatalog återställd från låsfil efter saknad offlinecache för zod. Senare svenska Bornholmslek och start-All/Lätt-inställningar bevaras. Alla kvarstående kontext-/tema- och testundantag följer med. Ingen Cloudflare-prob.
+
+Slutverifiering93:Färsk24fc0d3 bygger.3 explicita betydelsekopplingar,5 granskade par och36 riktiga ledtrådsuppslag. Alla övriga bankfält återställs exakt:0 nya svar,0 nya ord/grammatikposter,0 nivåändringar och0 ledtrådstextändringar.12 relevanta tester i3 filer,innehålls-/produktionsbygge och TypeScript6GB passerar. Äldre stödtest och röst-/enhets-/fullsvitprov är fortsatt öppna.
+Nästa:Fortsätt danskt temablock med12 individuellt granskade programtitlar och144 stödpar;bevara äldre svenska/norska programidentiteter. Därefter återstående ord-/tematäckning och precisa kultur-/sångkontexter. Danskan är inte klar;isländska väntar. Äldre stödtest samt röst/enheter/fullsvit öppna;Cloudflare separat.
+
+
+### Isolerad source94 efter main-konflikt – 2026-11-10T22:42:06Z
+
+Isolerad kodbas24fc0d3 med osparade3 source93-kopplingar och source94:12 nya lokala programtitelövningar,12 nya primära stavningar,0 nya grammatikposter.12 inhemska+132 främmande författade direkt/vag-par,144 nya faktiska uppslag.12 äldre inhemska TV-par granskade för lands-/formatidentitet utan ändringar;deras144 språk-riktningar tekniskt kontrollerade,inte en ny redaktionell attest för alla äldre stödöversättningar.22 riktade tester i8 hela filer,innehålls-/produktionsbygge,TypeScript6GB,6 käll-/bevarandekontroller och landsscopekontrollen passerar. Helbanken1529 ord har18348 verkliga tvåvalsuppslag och spelbara tecken.12 nya nivåbeslut:6 Medel/6 Svår;ordinarie417 Lätt/622 Medel/484 Svår och6 separata Babblarna. Standard-All/Lätt400 distinkta svar oförändrat;nya TV-teman är exkluderade ur normalt Alla ord. Offlinebank17599304/20971520 byte cachad utan DevPanel. Inga nya poster eller kopplingar GitHub-sparade i denna körning. Senare main297d72a och efterföljande UI är inte införda eller verifierade i detta utkast.
+Detaljer och nästa säkra återtagning:docs/content-review/run18-unsaved-handoff.md. Ingen GitHub-sparning i denna körning;Cloudflare separat.
+
+
+### danish94Recovered – 2026-11-10T23:18:41.773503Z
+
+Återgranskat12 danska titlar/12 native par,12 äldre native TV-par och5 käll-/målpar för3 exakta länkar. Tidigare författade144 stödpar återanvänds;teknisk verifiering mäts i denna körning. Inga nya grammatikposter. Nya12 ID:n,12 primära svar,6 Medel/6 Svår. Ingen gammal nivå eller svarstext ändras. Färsk main297d72a och dess senaste UI bevaras.
+
+Finska120 och norska98 nya grammatikposter har innehålls-/kodacceptans. Danska:88 ursprungliga tillägg plus25 i danish92Recovered,totalt140 grammar-completion-poster. Standardurvalets400 unika Lätt-svar är verifierade;full dansk ord-/tematäckning återstår. Röst-/enhetskontroller är öppna.
+
+Bornholmslek:separat svensk kategori ovan Alla ord,utanför All/start All+Lätt. Senare utdraget ramförstoringsglas,närmare döljtext och rörelse till vänster blomma är implementerade i297d72a;enhetsacceptans öppen. Ljud/fullskärm25% kvarstår separat. Run18 avbröts före GitHub-mutation;utkast återtaget i ny körning mot färsk main med eget OS-lås och förväntad SHA. Cloudflare separat.
+
+Fortsätt återstående dansk ord-/tematäckning och precisa blandbetydelse-/sångkontexter.400 Lätt är uppnått,men danskan är inte klar. Isländska väntar. Äldre stödtest,full produktsvit,röst/enheter öppna;Cloudflare separat.
+
+Slutverifiering danish94Recovered: Återgranskat12 danska titlar/12 native par,12 äldre native TV-par och5 käll-/målpar för3 exakta länkar. Tidigare författade144 stödpar återanvänds;teknisk verifiering mäts i denna körning. Inga nya grammatikposter. Nya12 ID:n,12 primära svar,6 Medel/6 Svår. Ingen gammal nivå eller svarstext ändras. Färsk main297d72a och dess senaste UI bevaras. Färskt basbygge och nytt innehålls-/produktionsbygge,TypeScript6GiB,22 riktade tester i8 filer,3 käll-/scopekontroller och18348 verkliga tvåvalsuppslag passerar.1529 alfabetkontroller;normalt Alla/Lätt400 unika svar oförändrat. Offlinebank17599304 av20971520 byte,cachad utan DevPanel. Full produktsvit och röst/enheter är öppna.
