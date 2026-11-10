@@ -13,7 +13,7 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, Plus, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -929,10 +929,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 >
                   <Button
                     onClick={toggleSizeSettings}
-                    className="size-reminder-button h-auto min-h-8 px-2 py-1.5 rounded-full text-xs font-extrabold whitespace-normal"
+                    variant="ghost"
+                    className="size-reminder-button group relative h-auto min-h-11 min-w-0 rounded-full bg-transparent p-0 pr-3.5 text-xs font-extrabold whitespace-normal hover:bg-transparent"
                   >
-                    <Plus className="shrink-0" />
-                    {sizeSettingsLabel}
+                    <span aria-hidden="true" className="absolute right-0 top-[66%] h-2 w-5 rotate-[38deg] rounded-full bg-amber-800" />
+                    <span className="relative rounded-full border-[3px] border-amber-800 bg-gradient-to-b from-amber-50 to-amber-200 px-3 py-1.5 text-amber-950 shadow-inner group-hover:from-white">
+                      {sizeSettingsLabel}
+                    </span>
                   </Button>
                   <Button
                     variant="outline"
