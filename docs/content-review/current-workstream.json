@@ -1935,96 +1935,35 @@
       "en-CA",
       "en-AU"
     ],
-    "current": "da",
+    "current": "fi",
     "scheduled": "hourly",
     "onlyResumeWhenBuildPasses": true,
     "stopAfter": "fullReviewAfterControls-and-delivered-user-device-checklist",
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish75",
+    "latestCheckpoint": "finnishGrammarExpansion01",
     "latestVerifiedRun": {
-      "date": "2026-11-09",
-      "baseCommit": "cc29b954651c63f451c4aab45742c35fa35a2ac0",
+      "date": "2026-11-10T09:20:22.856502Z",
+      "baseCommit": "9f70e5a9dd6e59e9d519b0cc46d75cfe83d9daf4",
       "complete": false,
-      "status": "implemented-code-verified-full-language-acceptance-open",
-      "reviewedNativeDanishCluePairs": 160,
-      "reviewedEnglishSourcePairs": 160,
-      "reviewedExactDanishLevelRetentions": 160,
-      "reviewedLevelCounts": {
-        "easy": 72,
-        "medium": 68,
-        "hard": 20
+      "status": "implemented-content-code-verified-scope-incomplete",
+      "newPlayableEntries": 48,
+      "reviewedNativeCluePairs": 48,
+      "newUniqueAnswerForms": 47,
+      "publishedFinnishEntries": 1225,
+      "grammarBefore": 30,
+      "grammarAfter": 78,
+      "individualLevels": {
+        "medium": 32,
+        "hard": 16
       },
-      "filledMissingNeuterTags": 14,
-      "newPlayableEntries": 0,
-      "newCluePairs": 0,
-      "newLevelDecisions": 0,
-      "actualClueLookups": 1920,
-      "publishedDanishEntries": 1170,
-      "ordinaryAssessedEntries": 1164,
-      "ordinaryTotalLevels": {
-        "easy": 257,
-        "medium": 465,
-        "hard": 442
-      },
-      "separateExceptionEntries": 6,
-      "source": "content/source/danish-75.json",
-      "dictionarySources": [
-        "https://ordnet.dk/ddo/ordbog/fly",
-        "https://ordnet.dk/ddo/ordbog/12007914",
-        "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe_1",
-        "https://ordnet.dk/ddo/ordbog/br%C3%B8d?entry_id=11006523",
-        "https://ordnet.dk/ddo/ordbog/sm%C3%B8r",
-        "https://ordnet.dk/ddo/ordbog/kamera",
-        "https://ordnet.dk/ddo/ordbog/slik",
-        "https://ordnet.dk/ddo/ordbog/kridt",
-        "https://ordnet.dk/ddo/ordbog/11026041",
-        "https://ordnet.dk/ddo/ordbog/ur",
-        "https://ordnet.dk/ddo/ordbog/12007947",
-        "https://ordnet.dk/ddo/ordbog?query=viskel%C3%A6der",
-        "https://ordnet.dk/ddo/ordbog/glas?entry_id=11018095",
-        "https://ordnet.dk/ddo/ordbog/gr%C3%A6s"
-      ],
-      "verification": "Content/production builds,TypeScript6GiB,all72 Danish block checks and15 targeted tests in4 files pass after the second checkpoint runtime changes. Additionally1 updated existing fallback regression passes in isolation.160 actual equivalentEntry target resolutions and1920 exerciseHint lookups across12 clue languages;native direct/vague pairs and their English source pairs individually read in two80-row subblocks. Actual32-key alphabet and isWordSolved tested for all160 answers,including two-word expressions.14 dictionary-checked missing neuter tags filled,including KIRSEBÆR fruit sense1 rather than common-gender tree sense2. Removing75 restores the full74 runtime bank;all-language levels exactly unchanged.19 distinct targeted tests passed at checkpoint74;3 new tests plus1 corrected existing fallback regression add up to23 distinct targeted tests this run,with selected tests repeated after14 metadata changes. No full-suite,external native-speaker,real browser/voice/device certification;old blocked checks remain OPEN.",
-      "pwaPrecacheKiB": 144603.61,
-      "remainingOriginalEnglish400DistinctTargetsToReview": 236,
-      "remainingOriginalEnglish400ContextGaps": 6,
-      "remainingLinkedSourceContexts": 258,
-      "additionalLinkedSourceContextsBeyondOnePerTarget": 22,
-      "remainingReferenceTargetGaps": 315,
-      "openNumberReviewWords": [
-        "BRØD",
-        "SMØR",
-        "SLIK",
-        "KRIDT",
-        "JORD",
-        "GRÆS"
-      ],
-      "scopeLimit": "Approval covers the160 displayed native/source meaning pairs and retained word levels,plus14 dictionary-reviewed article tags. It does not certify every synonym/alternative,all metadata,all original beginner languages or Danish completion. No word-count or authored-clue count inflation.",
-      "sizeReason": "Continued after verified main checkpoint74 with160 existing distinct native clue pairs and160 individually justified native level retentions in two80-row subblocks,then repaired14 newly identified article gaps. No extra words invented to meet a quota. Newly authored multilingual pairs13 at74 are separate from160 already-existing Danish pairs reviewed here.",
-      "next": "Continue remaining236 distinct Danish targets and22 additional linked English source contexts beyond one-per-native target(258 linked contexts still unreviewed),all6 unlinked reference contexts,and the original Swedish/Serbian/other beginner coverage. Continue other unassessed native articles and the six flagged count/mass metadata cases separately;do not treat approved clue/level scopes as full entry or language acceptance. Ordinal100 and correct whole-word alternatives remain open.",
-      "blocks": [
-        74,
-        75
-      ],
-      "runNewWords": 2,
-      "runNewExplicitLinks": 56,
-      "runReviewedNewWordMultilingualPairs": 24,
-      "runAuthoredMultilingualPairs": 13,
-      "runReusedNewWordPairs": 11,
-      "cloudflareEvidence": {
-        "checkedGitHubCommit": "cc29b954651c63f451c4aab45742c35fa35a2ac0",
-        "githubCombinedState": "pending",
-        "individualStatuses": 0,
-        "interpretation": "Empty GitHub status set;not a Cloudflare result or proof of an in-progress deployment. Preview and actual production commit remain unverified. Documented Cloudflare login issue remains open;no unchanged login retry."
-      },
-      "regressionCorrection": {
-        "status": "fixed-test-expectation-verified",
-        "test": "src/test/danishRuntime.test.tsx",
-        "case": "Danish support for math.ordinal.100.en is already available,while no exact Danish ordinal target is implemented. Honest missing-clue fallback now checked with uncovered Swedish local-exam entry hp.sv.2010-b.01. No production code change.",
-        "passed": 1
-      }
+      "sharedInstructionPairs": 96,
+      "realClueLookups": 576,
+      "remainingPlannedNewEntries": 72,
+      "source": "content/source/finnish-grammar-expansion-01.json",
+      "verification": "Innehållsbygge,produktionsbygge,TypeScript och11 riktade tester i3 filer passerar.576 verkliga ledtrådsuppslag,48 runtime-ID:n,32 Medel/16 Svår och47 nya svarsformer verifierade. Borttagning av blocket återställer hela föregående banken och samtliga språkens nivåer exakt. Föregående breda menytest-timeout/RPC och verkliga enhets-/röstkontroller är fortsatt öppna;inga oförändrade blockerade tester upprepades.",
+      "next": "Fortsätt72 planerade finska grammatikövningar enligt inventering;finska utökningen är inte klar. Därefter norska kompletteringen,bevara danskt arbete."
     }
   },
   "finnishVocabulary07": {
@@ -4885,7 +4824,7 @@
     ],
     "englishVariants": "Use one shared English word bank with reviewed en-US, en-CA and en-AU overrides for regional spelling, accepted answers, vocabulary and hints. Preserve existing English behavior. Provide separate choices with local flags and preferred speech locales. Verify exact voice availability and fall back transparently when an exact regional voice is missing. Verify answers, hints, category behavior, speech and shared-word reuse for each variant.",
     "completionCondition": "Complete languages in the existing order, then Babblarna visuals, then 25% larger sound/fullscreen controls except portrait mobile, then fullReviewAfterControls. Finish automation after agent-executable review/fixes and delivery of the remaining user test checklist; distinguish unverified device/audio acceptance from complete work.",
-    "activeLocale": "da",
+    "activeLocale": "fi",
     "verificationPolicy": "Latest 2026-11-08 decision: finish independent language implementation in order while environment/device/audio checks are explicitly deferred to fullReviewAfterControls; none are marked passed."
   },
   "fullReviewAfterControls": {
@@ -4941,6 +4880,11 @@
         "id": "catalogue-number-variants-canonical-letter-round",
         "status": "open-product-behavior-review",
         "detail": "Runtime maps acceptedAnswers[0] to the canonical letter-round word. Danish EN/ET, HUNDRED/HUNDREDE and TUSIND/TUSINDE metadata are dictionary-valid; current tests certify canonical playability only, not dynamic alternate full-word acceptance. Review alongside remaining Danish grammar/playability and full review, with no duplicate word rows."
+      },
+      {
+        "id": "grammar-menu-timeout-20261110",
+        "status": "open-not-passed",
+        "detail": "grammarFoundation makes numerals and pronouns reachable exceeded60000ms;Vitest onTaskUpdate RPC timeout. Prior independent6 targeted tests passed. Do not repeat unchanged broad probe each run."
       }
     ],
     "languageRunObservations20261109": {
@@ -8701,7 +8645,7 @@
   },
   "newLanguageGrammarExpansion": {
     "decisionDate": "2026-11-09",
-    "status": "planned-not-started",
+    "status": "finnish-expansion-in-progress",
     "languages": [
       "fi",
       "nb",
@@ -8718,9 +8662,49 @@
       "Pronomen och verb/tempus",
       "Kasus, prepositioner och ordföljd där befintlig övningsform stödjer korrekt träning"
     ],
-    "sequence": "Integrera i aktuella/kommande språk utan ändrad språkordning. Komplettera redan införda finska/norska före Babblarna.",
+    "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Tidigare finsk färdigmarkering avser ursprunglig omfattning. Denna utökning är ännu inte genomförd."
+    "completionScope": "Ursprunglig finsk omfattning var klar;nya grammatikutökningen är separat och ofullständig.",
+    "finnish": {
+      "complete": false,
+      "newEntriesImplemented": 48,
+      "newEntriesTarget": 120,
+      "remainingNewEntries": 72,
+      "originalGrammarEntries": 30,
+      "builtGrammarEntries": 78,
+      "inventory": "docs/content-review/finnish-grammar-expansion-inventory-2026-11-09.json"
+    }
+  },
+  "finnishGrammarExpansion01": {
+    "date": "2026-11-10T09:20:22.856502Z",
+    "baseCommit": "9f70e5a9dd6e59e9d519b0cc46d75cfe83d9daf4",
+    "complete": false,
+    "status": "implemented-content-code-verified-scope-incomplete",
+    "newPlayableEntries": 48,
+    "reviewedNativeCluePairs": 48,
+    "newUniqueAnswerForms": 47,
+    "publishedFinnishEntries": 1225,
+    "grammarBefore": 30,
+    "grammarAfter": 78,
+    "individualLevels": {
+      "medium": 32,
+      "hard": 16
+    },
+    "sharedInstructionPairs": 96,
+    "realClueLookups": 576,
+    "remainingPlannedNewEntries": 72,
+    "source": "content/source/finnish-grammar-expansion-01.json",
+    "verification": "Innehållsbygge,produktionsbygge,TypeScript och11 riktade tester i3 filer passerar.576 verkliga ledtrådsuppslag,48 runtime-ID:n,32 Medel/16 Svår och47 nya svarsformer verifierade. Borttagning av blocket återställer hela föregående banken och samtliga språkens nivåer exakt. Föregående breda menytest-timeout/RPC och verkliga enhets-/röstkontroller är fortsatt öppna;inga oförändrade blockerade tester upprepades.",
+    "next": "Fortsätt72 planerade finska grammatikövningar enligt inventering;finska utökningen är inte klar. Därefter norska kompletteringen,bevara danskt arbete."
+  },
+  "githubFirstDecision20261110": {
+    "date": "2026-11-10",
+    "status": "active",
+    "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
+    "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
+    "previousSavedContentCommit": "d6bffae454f2a0689b2275ca96acdd445af8e593",
+    "currentBaseCommit": "9f70e5a9dd6e59e9d519b0cc46d75cfe83d9daf4",
+    "draftRecovery": "48 poster återhämtade från bevarat utkast;originalet e884c95e89d4 orört,granskat underlag1d034de52893. Föregående skrivning avbröts vid3bfc212→ca70831;nuvarande bas innehåller senare UI-ändringar."
   }
 }

@@ -18,7 +18,13 @@ function progressFor(work, history = []) {
  const languages = {};
  for (const code of sequence) {
   let status = 'Planerat', remaining = 'Väntar på tidigare språk i arbetsordningen.', date = null;
-  if (code === 'fi' && work.finnishLevelsFinal04And05?.complete) {
+  if (code === 'fi' && work.newLanguageGrammarExpansion?.finnish) {
+   const grammar=work.newLanguageGrammarExpansion.finnish;
+   status=grammar.complete ? 'Utökning införd – slutkontroller återstår' : 'Pågår – grammatikutökning';
+   remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Ursprunglig finsk omfattning är separat klar; enhetskontroller återstår.`; date=work.finnishGrammarExpansion01?.date ?? null;
+  } else if (code === 'da' && work.danish75 && active !== 'da') {
+   status='Pågår – fortsätter efter finska/norska';remaining=work.danish75.next;date=work.danish75.date;
+  } else if (code === 'fi' && work.finnishLevelsFinal04And05?.complete) {
    status = 'Klart för överenskommen omfattning'; remaining = 'Gemensam slutöversyn återstår.'; date = work.finnishLevelsFinal04And05.date;
   } else if (code === 'nb' && work.norwegianImplementation) {
    status = work.norwegianImplementation.complete ? 'Klart' : 'Infört – slutkontroller återstår';

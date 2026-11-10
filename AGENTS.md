@@ -61,3 +61,8 @@ Override earlier standalone nursery instructions: Music shows ONE Barnvisor word
 - Record failures/no-content runs honestly with zero new published entries only when no content was saved, explain the blocker and next step. On competing main changes, do not write around the single-workstream guard: report the aborted run and carry its historical note into the next safe checkpoint. Never claim an unsaved draft entered the shared game.
 - `content:build` checks that the latest workstream checkpoint has a run row and its published language total matches the actual built bank. The overview is generated from those sources. Keep `scripts/build-progress.cjs` aligned with any new language-completion structures. Verify the new runtime IDs, per-language counts, level and clue checks before saving.
 - After saving, verify the intended Cloudflare commit/build-info when access permits. If deployment is blocked or unverified, report it explicitly; GitHub saving is not publication. Preserve the hourly schedule and language order.
+
+
+## Latest GitHub-first continuation decision 2026-11-10
+
+Verified GitHub checkpoints are the content-work deliverable. Cloudflare is a separate deferred nightly task:do not probe it or wait for deployment in content runs. Finnish grammar extension precedes Norwegian supplementation and remaining Danish work; original Finnish completion does not complete the new scope. Preserve current UI changes. Use lifetime-bound OS flock on a verified shared host,never infer a dead owner from timestamps alone;fresh main and expected-SHA writes remain required. Preserve drafts on conflict,release own lock at exit. Do not repeat unchanged blocked device/browser/voice checks;carry them explicitly open to the final review.

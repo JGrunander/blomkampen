@@ -2349,3 +2349,14 @@ Nästa:återstående236 olika danska mål och22 ytterligare kopplade engelska k�
 Ny GitHub-statusläsning för cc29b954 gav0 individuella commit-statusar(combined pending vid tom mängd). Det styrker varken Cloudflare-publicering eller att en deployment faktiskt pågår;preview och produktions-SHA kvarstår overifierade. Ingen ny inloggningsprob.
 
 Ett äldre test räknade fortfarande math.ordinal.100.en→danska som saknad ledtråd trots tidigare infört stöd. Testförväntan rättad och verifierad separat:stödet finns,ett exakt danskt ordningsmål saknas fortfarande,och den verkligt otäckta svenska lokala provposten hp.sv.2010-b.01 visar ärlig saknad-översättningsfallback. Ingen produktionskod ändrad av denna testkorrigering.
+
+
+## Finsk grammatikutökning01 – återhämtning och48 nya övningar,10 november2026
+
+Finska prioriteras först,därefter norsk komplettering och redan påbörjad danska.48 individuellt granskade nya övningar inom8 finska träningsområden:presens,nekande verb,olla-imperfekt,plural,genitiv,adjektivkongruens,partitiv efter räkneord och lokalkasus.32 Medel/16 Svår med egna motiveringar;47 nya svarsformer. Finska1177→1225,grammatik30→78. Inventeringen har målet120 nya övningar;72 återstår. Finska är inte klar för den nya omfattningen.
+
+Kontrollpunktens verkliga före/efter-bank,nivåer,576 ledtrådsuppslag och riktade tester verifieras före main-sparning. Tidigare bred menytest-timeout/RPC och verkliga webbläsar-/röst-/enhetskontroller är öppna;oförändrade blockerade tester upprepas inte. Gamla banken och alla nivåer återställs exakt när blocket tas bort. Se källan,inventeringen och kontrollskriptet finnish-grammar-expansion-01.
+
+Föregående körning avbröts säkert när main ändrades3bfc212→ca70831;utkastet räknades då inte som infört. Historiken förs nu in separat med0 nya GitHub-poster. Ny bas9f70e5a innehåller både nivåmarkering och15% större språklabeltext;dessa UI-ändringar bevaras. Ingen gammal arbetskopia överlagras på main.
+
+GitHub-först enligt10 november:Cloudflare-synkning är separat uppskjuten kvällsuppgift,inga prober eller deploymentvillkor i innehållsarbetet. Ta exklusivt OS-flock på gemensam värd knutet till skrivprocessen;ingen tidsgräns ensam tillåter övertagning. Bevara okända/aktiva ägare och utkast. Kontrollera färsk main och använd förväntad SHA vid varje sparning;avbryt vid konkurrens,ingen force-push. Släpp eget lås vid avslut. Nästa block:72 kvarvarande finska övningar enligt inventering,sedan helhetsacceptans och norsk komplettering.
