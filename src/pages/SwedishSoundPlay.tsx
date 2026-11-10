@@ -20,11 +20,17 @@ const rounds: Round[] = [
   ["Vilket ord hör du? A … pa.", "apa", ["raket", "sol", "apa"]],
 ];
 
-export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
-  const [index, setIndex] = useState(-1);
+export default function SwedishSoundPlay({ muted, flowerType, potType, onMixedNext }: { onMixedNext?: () => void; muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
+  const [index, setIndex] = useState(() => onMixedNext ? Math.floor(Math.random() * rounds.length) : -1);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
   useEffect(() => () => cancelSpeech(), []);
+
+  const mixed = !!onMixedNext;
+  useEffect(() => {
+    if (mixed && !muted) void speakText(rounds[index][0], "sv");
+    return () => cancelSpeech();
+  }, [mixed, index, muted]);
 
   function say(text: string) {
     if (!muted) void speakText(text, "sv");
@@ -62,7 +68,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
             <span>{word}</span>
           </button>)}</div>
         <p role="status">{feedback}</p>
-        {solved && <Button onClick={next}>{index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</Button>}
+        {(solved || mixed) && <Button onClick={onMixedNext ?? next}>{mixed ? "Nytt ord" : index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</Button>}
       </> : <>
         <p>Lyssna på frågan och tryck på bilden som passar.</p>
         <Button onClick={next}>Starta Bornholmalek</Button>
