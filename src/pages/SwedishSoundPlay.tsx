@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { Volume2 } from "lucide-react";
 import WordDisplay from "@/components/WordDisplay";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
-import FlowerDisplay from "@/components/FlowerDisplay";
+import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
 const pictures = { stol: "🪑", bil: "🚗", katt: "🐈", hatt: "🎩", hus: "🏠", mus: "🐭", sol: "☀️", sko: "👟", fisk: "🐟", får: "🐑", banan: "🍌", raket: "🚀", apa: "🐒" };
@@ -21,14 +20,14 @@ const rounds: Round[] = [
   ["Vilket ord hör du? A … pa.", "apa", ["raket", "sol", "apa"]],
 ];
 
-export default function SwedishSoundPlay() {
+export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
   const [index, setIndex] = useState(-1);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
   useEffect(() => () => cancelSpeech(), []);
 
   function say(text: string) {
-    void speakText(text, "sv");
+    if (!muted) void speakText(text, "sv");
   }
 
   function next() {
@@ -48,11 +47,8 @@ export default function SwedishSoundPlay() {
     say(reply);
   }
 
-  return <main lang="sv" className="min-h-screen bg-background text-foreground p-4">
-    <div className="mx-auto max-w-md flex flex-col items-center gap-4 text-center">
-      <Link className="self-start underline" to="/?lang=sv">Tillbaka till ordspelet</Link>
-      <h1 className="text-3xl font-extrabold">Bornholmalek</h1>
-      <FlowerDisplay wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.65} />
+  return <section lang="sv" aria-label="Bornholmalek" className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
+      <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.65} />
       {round ? <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
         <button type="button" aria-label="Lyssna igen" title="Lyssna igen" onClick={() => say(round[0])}
@@ -71,6 +67,5 @@ export default function SwedishSoundPlay() {
         <p>Lyssna på frågan och tryck på bilden som passar.</p>
         <Button onClick={next}>Starta Bornholmalek</Button>
       </>}
-    </div>
-  </main>;
+  </section>;
 }
