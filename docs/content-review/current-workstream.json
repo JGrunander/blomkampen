@@ -1942,25 +1942,46 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "finnishGrammarExpansion02",
+    "latestCheckpoint": "finnishGrammarExpansion03",
     "latestVerifiedRun": {
-      "date": "2026-11-10T09:32:42.351945Z",
-      "baseCommit": "18099931332a3f0cb618974d5e2113f51e046d59",
+      "date": "2026-11-10T11:19:27.044713Z",
+      "baseCommit": "e9ecc75285635dd756559eb98009ab6de56ff454",
       "complete": false,
-      "newPlayableEntries": 24,
-      "reviewedNativeCluePairs": 24,
-      "newUniqueAnswerForms": 21,
-      "publishedFinnishEntries": 1249,
-      "grammarBefore": 78,
-      "grammarAfter": 102,
+      "status": "quantity-plan-implemented-full-scope-acceptance-open",
+      "newPlayableEntries": 48,
+      "reviewedNativeCluePairs": 48,
+      "newUniqueAnswerForms": 41,
+      "publishedFinnishEntries": 1297,
+      "grammarBefore": 102,
+      "grammarAfter": 150,
       "individualLevels": {
-        "medium": 24
+        "medium": 31,
+        "hard": 17
       },
-      "realClueLookups": 288,
-      "remainingPlannedNewEntries": 48,
-      "source": "content/source/finnish-grammar-expansion-02.json",
-      "next": "Fortsätt48 återstående finska övningar:pronomenkasus,ordklasser/bindeord/adverb,possessivsuffix,postpositioner,frågepartiklar och objektkontraster. Därefter full finsk acceptans före norsk komplettering.",
-      "verification": "Innehållsbygge,produktionsbygge,TypeScript och13 riktade tester i4 filer passerar.288 verkliga nya ledtrådsuppslag samt576 tidigare uppslag återkontrollerade.24 nya runtime-ID:n,21 nya svarsformer och24 individuella Medel-bedömningar. Tidigare bank och samtliga språkens nivåer återställs exakt när02 tas bort. Kontrollen upptäckte och stoppade en finsk KIRJOITA-svarsläcka;instruktionen rättades före godkänd omkörning. Radbrytningar kontrolleras också. Ingen gammal blockerad meny-/RPC-/röst-/enhetskontroll upprepades."
+      "areas": {
+        "pronoun-cases": 12,
+        "wordclasses-connectors-adverbs": 12,
+        "possessive-suffixes": 6,
+        "postpositions": 6,
+        "question-clitics": 6,
+        "object-case-contrasts": 6
+      },
+      "sharedInstructionPairs": 72,
+      "realClueLookups": 576,
+      "remainingPlannedNewEntries": 0,
+      "source": "content/source/finnish-grammar-expansion-03.json",
+      "next": "Sammanställ finsk helhetsacceptans för samtliga120 nya övningar och bevarad ursprunglig täckning;därefter norsk grammatikinventering och komplettering. Verkliga enhetskontroller förblir öppna.",
+      "verification": "Ny verifiering mot aktuell main före säker kontrollpunkt:innehålls-/produktionsbygge,TypeScript,18 riktade tester,15564 faktiska finska ledtrådsuppslag och1297 tangentbords-/lösningskontroller.03 tar bort48 nya ID:n och återställer5 avsiktliga norska stödpatchar för exakt jämförelse med tidigare bank;inga historiska signaturer ändras. Verkliga enhets-/röstkontroller och äldre menytest-timeout/RPC kvar öppna.",
+      "reviewedSupportPairs": 5,
+      "buildRepair": {
+        "status": "verified-current-main",
+        "cause": "Vocabulary UTF-8 chunk16805872 bytes exceeded16MiB Workbox threshold.",
+        "change": "20MiB finite threshold,preserve offline vocabulary;DevPanel remains excluded. Verify actual emitted chunk in service-worker manifest. Large offline payload remains open for full review.",
+        "actualBytes": 16806724,
+        "limitBytes": 20971520,
+        "checkScript": "scripts/check-offline-wordbank.cjs"
+      },
+      "fullBankClueRepair": "Five Norwegian support pairs filled for existing archived Finnish nursery entries;no new playable IDs,answers,levels or category reactivation."
     }
   },
   "finnishVocabulary07": {
@@ -8665,12 +8686,13 @@
     "completionScope": "Ursprunglig finsk omfattning var klar;nya grammatikutökningen är separat och ofullständig.",
     "finnish": {
       "complete": false,
-      "newEntriesImplemented": 72,
+      "newEntriesImplemented": 120,
       "newEntriesTarget": 120,
-      "remainingNewEntries": 48,
+      "remainingNewEntries": 0,
       "originalGrammarEntries": 30,
-      "builtGrammarEntries": 102,
-      "inventory": "docs/content-review/finnish-grammar-expansion-inventory-2026-11-09.json"
+      "builtGrammarEntries": 150,
+      "inventory": "docs/content-review/finnish-grammar-expansion-inventory-2026-11-09.json",
+      "acceptanceStatus": "full-scope-checks-pending"
     }
   },
   "finnishGrammarExpansion01": {
@@ -8700,9 +8722,9 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "18099931332a3f0cb618974d5e2113f51e046d59",
-    "currentBaseCommit": "9f70e5a9dd6e59e9d519b0cc46d75cfe83d9daf4",
-    "draftRecovery": "48 poster återhämtade från bevarat utkast;originalet e884c95e89d4 orört,granskat underlag1d034de52893. Föregående skrivning avbröts vid3bfc212→ca70831;nuvarande bas innehåller senare UI-ändringar."
+    "previousSavedContentCommit": "810624551a49f4853f882599675abec9819a568f",
+    "currentBaseCommit": "e9ecc75285635dd756559eb98009ab6de56ff454",
+    "draftRecovery": "Block03 återhämtat från föregående isolerade utkast;avbruten skrivning e34074d→e9ecc75 dokumenteras med0 införda poster. Nya ljud-/fullskärmskontroller och CSS i e9ecc75 bevaras."
   },
   "finnishGrammarExpansion02": {
     "date": "2026-11-10T09:32:42.351945Z",
@@ -8722,5 +8744,45 @@
     "source": "content/source/finnish-grammar-expansion-02.json",
     "next": "Fortsätt48 återstående finska övningar:pronomenkasus,ordklasser/bindeord/adverb,possessivsuffix,postpositioner,frågepartiklar och objektkontraster. Därefter full finsk acceptans före norsk komplettering.",
     "verification": "Innehållsbygge,produktionsbygge,TypeScript och13 riktade tester i4 filer passerar.288 verkliga nya ledtrådsuppslag samt576 tidigare uppslag återkontrollerade.24 nya runtime-ID:n,21 nya svarsformer och24 individuella Medel-bedömningar. Tidigare bank och samtliga språkens nivåer återställs exakt när02 tas bort. Kontrollen upptäckte och stoppade en finsk KIRJOITA-svarsläcka;instruktionen rättades före godkänd omkörning. Radbrytningar kontrolleras också. Ingen gammal blockerad meny-/RPC-/röst-/enhetskontroll upprepades."
+  },
+  "finnishGrammarExpansion03": {
+    "date": "2026-11-10T11:19:27.044713Z",
+    "baseCommit": "e9ecc75285635dd756559eb98009ab6de56ff454",
+    "complete": false,
+    "status": "quantity-plan-implemented-full-scope-acceptance-open",
+    "newPlayableEntries": 48,
+    "reviewedNativeCluePairs": 48,
+    "newUniqueAnswerForms": 41,
+    "publishedFinnishEntries": 1297,
+    "grammarBefore": 102,
+    "grammarAfter": 150,
+    "individualLevels": {
+      "medium": 31,
+      "hard": 17
+    },
+    "areas": {
+      "pronoun-cases": 12,
+      "wordclasses-connectors-adverbs": 12,
+      "possessive-suffixes": 6,
+      "postpositions": 6,
+      "question-clitics": 6,
+      "object-case-contrasts": 6
+    },
+    "sharedInstructionPairs": 72,
+    "realClueLookups": 576,
+    "remainingPlannedNewEntries": 0,
+    "source": "content/source/finnish-grammar-expansion-03.json",
+    "next": "Sammanställ finsk helhetsacceptans för samtliga120 nya övningar och bevarad ursprunglig täckning;därefter norsk grammatikinventering och komplettering. Verkliga enhetskontroller förblir öppna.",
+    "verification": "Ny verifiering mot aktuell main före säker kontrollpunkt:innehålls-/produktionsbygge,TypeScript,18 riktade tester,15564 faktiska finska ledtrådsuppslag och1297 tangentbords-/lösningskontroller.03 tar bort48 nya ID:n och återställer5 avsiktliga norska stödpatchar för exakt jämförelse med tidigare bank;inga historiska signaturer ändras. Verkliga enhets-/röstkontroller och äldre menytest-timeout/RPC kvar öppna.",
+    "reviewedSupportPairs": 5,
+    "buildRepair": {
+      "status": "verified-current-main",
+      "cause": "Vocabulary UTF-8 chunk16805872 bytes exceeded16MiB Workbox threshold.",
+      "change": "20MiB finite threshold,preserve offline vocabulary;DevPanel remains excluded. Verify actual emitted chunk in service-worker manifest. Large offline payload remains open for full review.",
+      "actualBytes": 16806724,
+      "limitBytes": 20971520,
+      "checkScript": "scripts/check-offline-wordbank.cjs"
+    },
+    "fullBankClueRepair": "Five Norwegian support pairs filled for existing archived Finnish nursery entries;no new playable IDs,answers,levels or category reactivation."
   }
 }

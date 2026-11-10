@@ -26,9 +26,9 @@ export default defineConfig(({ mode }) => ({
       ],
       workbox: {
         cleanupOutdatedCaches: true,
-        // The reviewed multilingual bank now exceeds 12 MiB uncompressed.
+        // The reviewed bank measures about16.8 MB UTF-8 after Finnish03.
         // Retain offline access with headroom for the remaining language blocks.
-        maximumFileSizeToCacheInBytes: 16 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 20 * 1024 * 1024,
         // The editor dev panel is allowlist-gated and never used by players;
         // keep its large chunk out of the offline precache manifest.
         globIgnores: ["**/DevPanel-*.js"],
