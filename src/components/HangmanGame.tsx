@@ -930,12 +930,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   <Button
                     onClick={toggleSizeSettings}
                     variant="ghost"
-                    className="size-reminder-button group relative h-auto min-h-11 min-w-0 rounded-full bg-transparent p-0 pr-3.5 text-xs font-extrabold whitespace-normal hover:bg-transparent"
+                    className="relative h-auto min-h-11 min-w-0 rounded-full bg-transparent shadow-none p-0 pr-3.5 text-xs font-extrabold whitespace-normal hover:bg-transparent"
                   >
-                    <span aria-hidden="true" className="absolute right-0 top-[66%] h-2 w-5 rotate-[38deg] rounded-full bg-amber-800" />
-                    <span className="relative rounded-full border-[3px] border-amber-800 bg-gradient-to-b from-amber-50 to-amber-200 px-3 py-1.5 text-amber-950 shadow-inner group-hover:from-white">
-                      {sizeSettingsLabel}
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 text-white" style={{ filter: "drop-shadow(0 1px 1px #273f36) drop-shadow(0 -1px 1px #273f36)" }}>
+                      <span className="absolute inset-y-1 left-0 right-3.5 rounded-full border-[3px] border-current" />
+                      <span className="absolute right-0 top-[68%] h-[3px] w-4 rotate-45 rounded-full bg-current" />
                     </span>
+                    <span className="relative px-3 py-2 text-foreground">{sizeSettingsLabel}</span>
                   </Button>
                   <Button
                     variant="outline"
