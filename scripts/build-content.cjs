@@ -84,7 +84,8 @@ const danishLinks72=require('./danish-72.cjs').applyDanishLexicalLinks72(danishV
 const danishGender73=require('./danish-73.cjs').applyDanishGender73(danishLinks72);
 const danishLexical74=require('./danish-74.cjs').applyDanishLexicalRemainder74(danishGender73);
 const danishBeginner75=require('./danish-75.cjs').applyDanishBeginnerReview75(danishLexical74);
-const bank=require('./finnish-grammar-expansion-01.cjs').applyFinnishGrammarExpansion01(danishBeginner75);assertValid(bank);
+const finnishGrammar01=require('./finnish-grammar-expansion-01.cjs').applyFinnishGrammarExpansion01(danishBeginner75);
+const bank=require('./finnish-grammar-expansion-02.cjs').applyFinnishGrammarExpansion02(finnishGrammar01);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
