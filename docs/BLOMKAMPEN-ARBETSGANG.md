@@ -2633,3 +2633,10 @@ Bornholmslek:separat svensk kategori ovan Alla ord,utanför All/start All+Lätt.
 Fortsätt återstående dansk ord-/tematäckning och precisa blandbetydelse-/sångkontexter.400 Lätt är uppnått,men danskan är inte klar. Isländska väntar. Äldre stödtest,full produktsvit,röst/enheter öppna;Cloudflare separat.
 
 Slutverifiering danish94Recovered: Återgranskat12 danska titlar/12 native par,12 äldre native TV-par och5 käll-/målpar för3 exakta länkar. Tidigare författade144 stödpar återanvänds;teknisk verifiering mäts i denna körning. Inga nya grammatikposter. Nya12 ID:n,12 primära svar,6 Medel/6 Svår. Ingen gammal nivå eller svarstext ändras. Färsk main297d72a och dess senaste UI bevaras. Färskt basbygge och nytt innehålls-/produktionsbygge,TypeScript6GiB,22 riktade tester i8 filer,3 käll-/scopekontroller och18348 verkliga tvåvalsuppslag passerar.1529 alfabetkontroller;normalt Alla/Lätt400 unika svar oförändrat. Offlinebank17599304 av20971520 byte,cachad utan DevPanel. Full produktsvit och röst/enheter är öppna.
+
+
+### danish95 – 2026-11-10T23:27:17.649348Z
+
+Fyra438-stödtestavvikelser individuellt utredda. Två danska stödpar rättade:УЧИТИ i bokstavsinlärning kopplas till befintligt LÆRE i stället för STUDERE;КОЛИБА behåller HYTTE men stödfrågan gäller enkel stuga/skydd utan lägerbegränsning. Nyare SANDWICH-/BÆK-par bevaras. Testet har4 explicita granskade undantag från äldre70/71-fixtur;övriga434 riktningar har oförändrade förväntningar.7 par granskade,0 nya poster,0 nya svar,0 nivåändringar.438 faktiska danska stöduppslag och24 tvåspråksriktningar för berörda2 poster passerar.19 tester i5 filer,innehålls-/produktionsbygge,TypeScript och bevarandekontroller passerar;hela gamla banken restaureras exakt efter deklarerade2 stödpar/1 omriktad länk. Helbanken1529/18348 uppslag och400 unika Lätt-svar oförändrad. Ingen fullspråks-/enhetscertifiering.
+
+Fortsätt full dansk ord-/tematäckning och kvarvarande blandbetydelse-/sångkontexter. Standard-Lätt400 är uppnått;danskan är inte klar och isländska väntar. Full produkt-,röst-/enhetsöversyn återstår. Cloudflare separat.
