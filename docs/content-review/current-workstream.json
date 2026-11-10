@@ -1942,94 +1942,44 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish83",
+    "latestCheckpoint": "danish84",
     "latestVerifiedRun": {
-      "date": "2026-11-10T18:02:15.840Z",
-      "baseCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
+      "date": "2026-11-10T18:33:12.492Z",
+      "baseCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
       "complete": false,
-      "newPlayableEntries": 0,
-      "newUniqueAnswerForms": 0,
+      "newPlayableEntries": 24,
+      "newUniqueAnswerForms": 24,
       "newGrammarEntries": 0,
-      "reviewedNativeCluePairs": 50,
-      "correctedNativePairs": 1,
-      "correctedForeignSupportPairs": 1,
-      "editedVagueClues": 2,
-      "individualLevelChanges": 1,
-      "publishedDanishEntries": 1366,
-      "ordinaryExactLevelDecisions": 1360,
+      "reviewedNativeCluePairs": 24,
+      "authoredForeignSupportPairs": 264,
+      "publishedDanishEntries": 1390,
+      "ordinaryExactLevelDecisions": 1384,
       "ordinaryTotalLevels": {
-        "easy": 367,
-        "medium": 532,
+        "easy": 376,
+        "medium": 547,
         "hard": 461
       },
-      "activeEasyEntries": 350,
-      "activeEasyUniqueAnswers": 350,
-      "remainingEasyUniqueAnswersTo400": 50,
-      "source": "content/source/danish-83.json",
-      "realClueLookups": 600,
-      "retainedAcceptedAnswerBindings": 57,
-      "massReview": {
-        "reviewed": [
-          "BRØD",
-          "SMØR",
-          "SLIK",
-          "KRIDT",
-          "JORD",
-          "GRÆS"
-        ],
-        "genderRetentions": 6,
-        "numberRetentions": 6,
-        "countability": "Grammatical singular is not a claim of a counted unit. No plural aliases,units or mechanically generated exercises added.",
-        "completeForTheseSixSelectedSenses": true,
-        "allNounMetadataAccepted": false
-      },
-      "verification": "27 riktade tester i11 filer,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och7 tidigare ordblock passerar.50 äldre inhemska par:6 mass-/kollektivbetydelser,30 kardinaler och14 tidigare ordinaler.600 faktiska tvåvalsuppslag utan fulla accepterade svarstoken;57 befintliga svarsbindningar fungerar i verklig answerMatches och tangentbordskontroll. ET som artikel i dansk ledtråd och EN i svensk stödledtråd för tal1 är rättade. OTTE flyttat individuellt Medel→Lätt;49 nivåbeslut behållna. Alla övriga bankfält,övriga språk och nivåtabeller återställs exakt. Inga nya poster,stavningar eller svarsalternativ i83. Ingen full testsvit eller verklig enhets-/röstacceptans.",
+      "activeEasyEntries": 359,
+      "activeEasyUniqueAnswers": 359,
+      "remainingEasyUniqueAnswersTo400": 41,
+      "realClueLookups": 288,
+      "source": "content/source/danish-84.json",
+      "verification": "29 riktade tester i12 filer,288 verkliga uppslag,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och8 tidigare ordblock passerar.24 nya runtime-ID:n och24 nya svarsformer,9 Lätt/15 Medel.24 inhemska och264 främmande direkt/vag-par;alla32 tangenttecken och gemena helordssvar kontrollerade. Hela tidigare banken och alla språkens nivåtabeller återställs exakt.6 separata undantag bevarade. Ingen fullsvit,extern modersmåls- eller enhets-/röstacceptans.",
       "verificationResults": {
         "contentBuild": "passed",
         "productionBuild": "passed",
         "typescript": "passed",
-        "targetedTests": "27 passed in11 full selected files",
+        "targetedTests": 29,
         "historicalGrammarChecks": 9,
-        "previousWordBlockChecks": 7,
-        "bytes": 17251794,
+        "previousWordBlockChecks": 8,
+        "bytes": 17308655,
         "limit": 20971520,
         "wordbankPrecached": true,
         "editorExcluded": true
       },
-      "continuedRunTotals": {
-        "checkpoints": [
-          "danish81",
-          "danish82",
-          "danish83"
-        ],
-        "newPlayableEntries": 67,
-        "newUniqueAnswerForms": 66,
-        "newGrammarEntries": 0,
-        "authoredNativePairs": 67,
-        "authoredForeignSupportPairs": 737,
-        "reviewedExistingNativePairs": 50,
-        "correctedExistingNativePairs": 1,
-        "correctedExistingForeignSupportPairs": 1,
-        "editedExistingVagueClues": 2,
-        "individualExistingLevelChanges": 1,
-        "newEntryLevelCounts": {
-          "easy": 45,
-          "medium": 21,
-          "hard": 1
-        },
-        "realClueLookups": 1404,
-        "activeEasyBefore": 304,
-        "activeEasyAfter": 350
-      },
-      "sizeReason": "Tre sammanhängande verifierade block med67 nya poster/804 individuellt författade språkpar,sedan50 avgränsade äldre betydelse-/svarsgranskningar. Arbetet fortsatte efter två GitHub-kontrollpunkter. Slutdelen reserverades för nödvändiga historiska kontroller,byggen,TypeScript,SHA-skyddad sparning och överlämning. Ingen liten fast ordgräns eller ogranskad massöversättning.",
-      "knownVerificationLimits": [
-        "Ingen full testsvit körd. Två äldre blandade testfiler kördes bara för3 berörda regressionsfall vid81;övriga historiska totals-/nivåförväntningar i äldre breda testfiler behöver avstämning i slutöversynen.",
-        "Oförändrade Chromium-/meny-/RPC-hinder samt verklig finsk/norsk/dansk uppläsning och enhetsprov är fortsatt öppna;inga upprepade miljöprober.",
-        "Cloudflare är separat uppskjuten kvällssynkning;inga prober och ingen publicering påstås."
-      ],
-      "next": "Fortsätt dansk basordspåfyllning:standard-Lätt350 unika svar,50 kvar till400 utan automatisk omklassning. Fortsätt hela ursprungliga ord-/tematäckningen och återstående artiklar/betydelsebundna svarsalternativ. De6 särskilt flaggade massorden och30 kardinal-/14 äldre ordinalfrågorna har nu avgränsad granskning;det är inte godkännande av alla andra metadata eller synonymer.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 precisa kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Röst-/enhets-/miljöprov och full test-/produktöversyn kvarstår öppna."
+      "next": "Fortsätt med28 faktiskt saknade genusuppgifter i valda substantivbetydelser,inklusive ATLAS/KOMPAS/PENALHUS. HINDBÆR har både intetkøn och fælleskøn;intetkøn är föredraget i befintlig fråga,inte enda tillåtna språkanvändning. Kontrollera också den giltiga PENNALHUS-varianten. Inventeringens72 tomma genusfält är inte72 bevisade fel;pluralord och grammatik-/sångkontexter kräver separat bedömning. Standard-Lätt359 unika svar,41 till400. Hela dansk ord-/tematäckning och återstående betydelsekopplingar återstår;danskan är inte klar. Röst-/enhets-/fullsvitkontroller öppna. Ingen Cloudflare-prob."
     },
-    "next": "Fortsätt dansk basordspåfyllning:standard-Lätt350 unika svar,50 kvar till400 utan automatisk omklassning. Fortsätt hela ursprungliga ord-/tematäckningen och återstående artiklar/betydelsebundna svarsalternativ. De6 särskilt flaggade massorden och30 kardinal-/14 äldre ordinalfrågorna har nu avgränsad granskning;det är inte godkännande av alla andra metadata eller synonymer.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 precisa kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Röst-/enhets-/miljöprov och full test-/produktöversyn kvarstår öppna."
+    "next": "Fortsätt med28 faktiskt saknade genusuppgifter i valda substantivbetydelser,inklusive ATLAS/KOMPAS/PENALHUS. HINDBÆR har både intetkøn och fælleskøn;intetkøn är föredraget i befintlig fråga,inte enda tillåtna språkanvändning. Kontrollera också den giltiga PENNALHUS-varianten. Inventeringens72 tomma genusfält är inte72 bevisade fel;pluralord och grammatik-/sångkontexter kräver separat bedömning. Standard-Lätt359 unika svar,41 till400. Hela dansk ord-/tematäckning och återstående betydelsekopplingar återstår;danskan är inte klar. Röst-/enhets-/fullsvitkontroller öppna. Ingen Cloudflare-prob."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8799,9 +8749,9 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
-    "currentBaseCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
-    "draftRecovery": "Fortsatt från verifierad main84955fa under samma egna livstidsflock;67 nya poster redan GitHub-sparade i81/82. Granskningsblock83 verifierat. Ingen främmande spärr borttagen;finska originalutkastet bevaras. SHA-skydd och GitHub-först gäller;ingen Cloudflare-prob. Eget flock släpps efter sparningskontroll."
+    "previousSavedContentCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
+    "currentBaseCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
+    "draftRecovery": "Färsk mainf5661c8 och obligatoriska dokument lästa. Basbygge passerar;eget livstidsbundet OS-flock,ingen främmande spärr borttagen. Finska originalutkastet bevarat. GitHub-först,förväntad SHA vid sparning,ingen Cloudflare-prob."
   },
   "finnishGrammarExpansion02": {
     "date": "2026-11-10T09:32:42.351945Z",
@@ -9605,5 +9555,41 @@
       "Cloudflare är separat uppskjuten kvällssynkning;inga prober och ingen publicering påstås."
     ],
     "next": "Fortsätt dansk basordspåfyllning:standard-Lätt350 unika svar,50 kvar till400 utan automatisk omklassning. Fortsätt hela ursprungliga ord-/tematäckningen och återstående artiklar/betydelsebundna svarsalternativ. De6 särskilt flaggade massorden och30 kardinal-/14 äldre ordinalfrågorna har nu avgränsad granskning;det är inte godkännande av alla andra metadata eller synonymer.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 precisa kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Röst-/enhets-/miljöprov och full test-/produktöversyn kvarstår öppna."
+  },
+  "danish84": {
+    "date": "2026-11-10T18:33:12.492Z",
+    "baseCommit": "f5661c89a4aaf876409929b66161fcbb9c0314e3",
+    "complete": false,
+    "newPlayableEntries": 24,
+    "newUniqueAnswerForms": 24,
+    "newGrammarEntries": 0,
+    "reviewedNativeCluePairs": 24,
+    "authoredForeignSupportPairs": 264,
+    "publishedDanishEntries": 1390,
+    "ordinaryExactLevelDecisions": 1384,
+    "ordinaryTotalLevels": {
+      "easy": 376,
+      "medium": 547,
+      "hard": 461
+    },
+    "activeEasyEntries": 359,
+    "activeEasyUniqueAnswers": 359,
+    "remainingEasyUniqueAnswersTo400": 41,
+    "realClueLookups": 288,
+    "source": "content/source/danish-84.json",
+    "verification": "29 riktade tester i12 filer,288 verkliga uppslag,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och8 tidigare ordblock passerar.24 nya runtime-ID:n och24 nya svarsformer,9 Lätt/15 Medel.24 inhemska och264 främmande direkt/vag-par;alla32 tangenttecken och gemena helordssvar kontrollerade. Hela tidigare banken och alla språkens nivåtabeller återställs exakt.6 separata undantag bevarade. Ingen fullsvit,extern modersmåls- eller enhets-/röstacceptans.",
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "targetedTests": 29,
+      "historicalGrammarChecks": 9,
+      "previousWordBlockChecks": 8,
+      "bytes": 17308655,
+      "limit": 20971520,
+      "wordbankPrecached": true,
+      "editorExcluded": true
+    },
+    "next": "Fortsätt med28 faktiskt saknade genusuppgifter i valda substantivbetydelser,inklusive ATLAS/KOMPAS/PENALHUS. HINDBÆR har både intetkøn och fælleskøn;intetkøn är föredraget i befintlig fråga,inte enda tillåtna språkanvändning. Kontrollera också den giltiga PENNALHUS-varianten. Inventeringens72 tomma genusfält är inte72 bevisade fel;pluralord och grammatik-/sångkontexter kräver separat bedömning. Standard-Lätt359 unika svar,41 till400. Hela dansk ord-/tematäckning och återstående betydelsekopplingar återstår;danskan är inte klar. Röst-/enhets-/fullsvitkontroller öppna. Ingen Cloudflare-prob."
   }
 }
