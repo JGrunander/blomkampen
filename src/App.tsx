@@ -33,7 +33,7 @@ const App = () => (
           <Route path="/lander" element={<Lander />} />
           <Route path="/titel-preview" element={<Index />} />
           <Route path="/larare" element={<Larare />} />
-          <Route path="/spraklekar" element={<Navigate to="/?lang=sv&amp;mode=bornholmalek" replace />} />
+          <Route path="/spraklekar" element={<Navigate to="/?lang=sv" replace />} />
           <Route path="/ovningar" element={<LanguagePractice />} />
           <Route path="/spela" element={<Spela />} />
           <Route path="/fodelsedag" element={<Navigate to="/" replace />} />
