@@ -38,10 +38,16 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
  };
  const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
  return <Popover modal open={open} onOpenChange={changeOpen}>
-  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span><CategoryLabel label={soundPlay ? "Bornholmalek" : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
+  <PopoverTrigger asChild><button type="button" className="category-picker-trigger"><span><CategoryLabel label={soundPlay ? "Bornholmslek" : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
   <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
    <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
+    {language === 'sv' && onSoundPlay && (
+      <button type="button" className="category-choice mb-2 w-full rounded-xl border-2 p-3 text-left font-bold" aria-pressed={!!soundPlay}
+        onClick={() => { setOpen(false); onSoundPlay(); }}>
+        Bornholmslek
+      </button>
+    )}
     <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[{active:!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setCustom(false);setDraft({type:'all'});}}, {active:shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setCustom(false);setDraft(shuffleThemes);}}, {active:custom,title:text.multiple,notice:text.trainingNotice,activate:()=>{if(!custom)setDraft({type:'all'});setCustom(true);}}].map((mode,index)=><Fragment key={index}><button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} className="category-choice" style={{width:'100%',marginTop:index?10:0,padding:14,borderWidth:2,borderColor:mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:mode.active?'hsl(var(--category-accent))':'hsl(var(--card))',color:mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))'}}><span style={{display:'flex',gap:12,alignItems:'center'}}><span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:'50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active&&<span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>}</span><span className="category-choice-copy"><strong>{mode.title}</strong><small style={{color:'inherit',opacity:.9}}>{mode.notice}</small></span></span></button>
      {index===0&&!custom&&draft.type==='all'&&<label className="my-3 px-3 flex items-center gap-2">
      <input type="checkbox" checked={!!draft.includeThemes} onChange={event=>setDraft({type:'all',includeThemes:event.target.checked})}/>
@@ -51,7 +57,6 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
     {(groups.early.length>0||groups.signs.length>0||groups.gymnasium.length>0)&&<aside className="mx-4 mb-3 rounded-xl border border-border bg-card px-3 py-2 text-sm">
      <strong>{text.separateHeading}</strong>
      <ul className="mt-1 list-disc space-y-1 pl-5">
-      {language==='sv' && onSoundPlay && <li><button type="button" className="font-bold underline" onClick={()=>{setOpen(false);onSoundPlay?.();}}>Bornholmalek</button></li>}
       {groups.early.length>0&&<li>{text.early} (Babblarna)</li>}
       {groups.signs.length>0&&<li>{text.signs}</li>}
       {groups.gymnasium.map(option=><li key={option.id}>{option.label} ({text.gymnasium})</li>)}
