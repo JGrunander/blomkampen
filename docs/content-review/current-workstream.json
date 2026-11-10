@@ -1942,32 +1942,34 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "norwegianGrammarExpansion01",
+    "latestCheckpoint": "norwegianGrammarExpansion02",
     "latestVerifiedRun": {
-      "date": "2026-11-10T11:38:24.909159Z",
-      "baseCommit": "0706ffa0241622ca3f7fa6c0b1f8d165d6ba512f",
+      "date": "2026-11-10T11:57:51.800533Z",
+      "baseCommit": "ba2590a98047b762071420aa85c9c1a20867197e",
       "complete": false,
-      "newPlayableEntries": 18,
-      "reviewedNativeCluePairs": 18,
-      "newUniqueAnswerForms": 12,
-      "publishedNorwegianEntries": 1178,
-      "grammarBefore": 26,
-      "grammarAfter": 44,
+      "newPlayableEntries": 44,
+      "reviewedNativeCluePairs": 44,
+      "newUniqueAnswerForms": 51,
+      "publishedNorwegianEntries": 1222,
+      "grammarBefore": 44,
+      "grammarAfter": 88,
       "individualLevels": {
-        "medium": 18
+        "medium": 20,
+        "hard": 24
       },
-      "realClueLookups": 216,
+      "realClueLookups": 528,
       "sharedInstructionPairs": 36,
-      "remainingPlannedNewEntries": 78,
-      "source": "content/source/norwegian-grammar-expansion-01.json",
-      "verification": "Innehålls-/produktionsbygge,TypeScript och17 riktade tester i5 filer passerar.18 nya runtime-ID:n,12 nya svarsformer,18 individuella Medel-beslut,216 verkliga ledtrådsuppslag ochHAM/HAN-alternativ verifieras. Alla äldre banker ochexakta nivåtabeller återställs identiskt när deklarerade tillägg tas bort. Finsk acceptans behåller1297 poster,1291 kanoniska beslut,415 aktiva Lätt-poster med412 unika svar och15564 uppslag. Den förstärkta unika-svarskontrollen passerade även separat efter17-testskörningen. Faktisk serviceworker innehåller ordbanken16827264byte under20MiB;DevPanel fortsatt undantagen. Inga verkliga röst-/enhets-/webbläsarprov påstås godkända.",
-      "next": "Fortsätt78 norska övningar enligt inventering:possessiva/demonstrativa determinativer8,substantiv/genus/bestämdhet/plural18,adjektiv16,verb18 ochordföljd/bindeord/prepositioner18. Norskan är inte klar;verklig röst och båda35-teckenslayouterna kvar öppna.",
+      "remainingPlannedNewEntries": 36,
+      "source": "content/source/norwegian-grammar-expansion-02.json",
+      "verification": "Innehålls- och produktionsbygge,TypeScript samt15 riktade tester i5 filer passerar.44 nya runtime-ID:n med20 Medel/24 Svår,51 nya svarsformer inklusive normerade alternativ och528 faktiska12-språksuppslag. Samtliga tidigare banker och exakta nivåtabeller återställs identiskt vid deklarerad borttagning. Historiska finska01/02/03 och norska01 kontrolleras utan försvagade signaturer. Finsk acceptans1297/1291,415 Lätt-poster med412 unika svar består. Verkliga röst-/enhets-/webbläsarkontroller är öppna.",
+      "next": "Fortsätt norska verb/tempus/imperativ18 och ordföljd/bindeord/prepositioner18. Granska även noterade alternativa svar i äldre HUSENE/LITE-uppgifter innan norsk innehållsacceptans. Verklig norsk röst och båda35-teckenslayouterna kvar öppna.",
       "offline": {
-        "bankBytes": 16827264,
+        "bankBytes": 16868726,
         "limitBytes": 20971520,
         "precacheVerified": true,
         "editorExcluded": true
-      }
+      },
+      "reviewNotes": "Ordbokskontroll accepterar MØDRER men inte FEDRER;den senare formen togs bort ur utkastet före godkända kontroller. TREA/TRÆRNE,EPLA/EPLENE och LILLE/VESLE får separata acceptansprov. Målet justerades96→98 för att inte hoppa över två självständiga determinativformer."
     }
   },
   "finnishVocabulary07": {
@@ -8687,11 +8689,11 @@
     "norwegian": {
       "complete": false,
       "contentComplete": false,
-      "newEntriesTarget": 96,
-      "newEntriesImplemented": 18,
-      "remainingNewEntries": 78,
+      "newEntriesTarget": 98,
+      "newEntriesImplemented": 62,
+      "remainingNewEntries": 36,
       "originalGrammarEntries": 26,
-      "builtGrammarEntries": 44,
+      "builtGrammarEntries": 88,
       "inventory": "docs/content-review/norwegian-grammar-expansion-inventory-2026-11-10.json"
     }
   },
@@ -8838,5 +8840,33 @@
       "precacheVerified": true,
       "editorExcluded": true
     }
+  },
+  "norwegianGrammarExpansion02": {
+    "date": "2026-11-10T11:57:51.800533Z",
+    "baseCommit": "ba2590a98047b762071420aa85c9c1a20867197e",
+    "complete": false,
+    "newPlayableEntries": 44,
+    "reviewedNativeCluePairs": 44,
+    "newUniqueAnswerForms": 51,
+    "publishedNorwegianEntries": 1222,
+    "grammarBefore": 44,
+    "grammarAfter": 88,
+    "individualLevels": {
+      "medium": 20,
+      "hard": 24
+    },
+    "realClueLookups": 528,
+    "sharedInstructionPairs": 36,
+    "remainingPlannedNewEntries": 36,
+    "source": "content/source/norwegian-grammar-expansion-02.json",
+    "verification": "Innehålls- och produktionsbygge,TypeScript samt15 riktade tester i5 filer passerar.44 nya runtime-ID:n med20 Medel/24 Svår,51 nya svarsformer inklusive normerade alternativ och528 faktiska12-språksuppslag. Samtliga tidigare banker och exakta nivåtabeller återställs identiskt vid deklarerad borttagning. Historiska finska01/02/03 och norska01 kontrolleras utan försvagade signaturer. Finsk acceptans1297/1291,415 Lätt-poster med412 unika svar består. Verkliga röst-/enhets-/webbläsarkontroller är öppna.",
+    "next": "Fortsätt norska verb/tempus/imperativ18 och ordföljd/bindeord/prepositioner18. Granska även noterade alternativa svar i äldre HUSENE/LITE-uppgifter innan norsk innehållsacceptans. Verklig norsk röst och båda35-teckenslayouterna kvar öppna.",
+    "offline": {
+      "bankBytes": 16868726,
+      "limitBytes": 20971520,
+      "precacheVerified": true,
+      "editorExcluded": true
+    },
+    "reviewNotes": "Ordbokskontroll accepterar MØDRER men inte FEDRER;den senare formen togs bort ur utkastet före godkända kontroller. TREA/TRÆRNE,EPLA/EPLENE och LILLE/VESLE får separata acceptansprov. Målet justerades96→98 för att inte hoppa över två självständiga determinativformer."
   }
 }

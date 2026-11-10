@@ -337,10 +337,10 @@
     },
     "note": "Older totals include extensive word recall and are not the Norwegian quantity target. Finnish has separate native cases and possessive suffixes;do not translate that paradigm mechanically."
   },
-  "newTarget": 96,
+  "newTarget": 98,
   "areas": {
     "personal-pronouns-subject-object-reflexive": 18,
-    "possessive-and-demonstrative-determiners": 8,
+    "possessive-and-demonstrative-determiners": 10,
     "noun-gender-definiteness-plural": 18,
     "adjective-agreement-and-comparison": 16,
     "native-verbs-tense-imperative": 18,
@@ -356,19 +356,40 @@
   "levelStorage": "New exact Norwegian decisions are stored in base word-levels.json.nb and merged with unchanged Norwegian continuation decisions by wordLevels.ts;existing continuation remains authoritative for its old IDs.",
   "sources": [
     "https://sprakradet.no/spraksporsmal-og-svar/reglene-for-bruk-av-hun-og-henne/",
-    "https://ordbokene.no/bm/glede%20seg"
+    "https://ordbokene.no/bm/glede%20seg",
+    "https://ordbokene.no/bm/12946",
+    "https://ordbokene.no/bm/61959",
+    "https://ordbokene.no/bm/39034",
+    "https://www.ntnu.edu/learnnow2-hs/1/grammatikk",
+    "https://www.ntnu.edu/learnnow/6/grammar",
+    "https://www.ntnu.edu/learnnow/7/grammar",
+    "https://www.ntnu.edu/learnnow/9/grammar",
+    "https://www.ntnu.edu/learnnow/10/grammar",
+    "https://ordbokene.no/bm/13845",
+    "https://ordbokene.no/bm/35408"
   ],
   "openAcceptance": [
     "Original real Norwegian category-before-both-hints speech",
     "Both existing35-character Norwegian keyboard layouts on real devices",
     "Chromium/menu timing/RPC final-review issues"
   ],
-  "implementedNewEntries": 18,
-  "currentPublishedEntries": 1178,
-  "currentGrammarEntries": 44,
+  "implementedNewEntries": 62,
+  "currentPublishedEntries": 1222,
+  "currentGrammarEntries": 88,
   "currentGrammarLevels": {
-    "medium": 35,
-    "hard": 9
+    "medium": 55,
+    "hard": 33
   },
-  "verification": "First18 individually reviewed native tasks and216 actual clue lookups pass. Existing26 tasks unchanged by complete-bank and level signatures. Full Norwegian extension and device acceptance remain open."
+  "verification": "Block01+02 omfattar62 nya individuellt granskade uppgifter;original26 bevaras. Block02:44 nya ID:n,51 nya svarsformer,528 faktiska uppslag,20 Medel/24 Svår. Norska bank1222,grammatik88(55 Medel/33 Svår).36 nya verb-/syntaxövningar och äldre variantgranskning kvar;verklig enhetsacceptans öppen.",
+  "targetRevision": "2026-11-10: determinativer8→10 för fyra första-personsformer,tre återstående reflexiva possessivformer ochtre närhetsformer;ingen utfyllnadsdubblering.",
+  "remainingNewEntries": 36,
+  "secondBlock": {
+    "noun": 18,
+    "adjective": 16,
+    "determiner": 10
+  },
+  "openLegacyReview": [
+    "Äldre HUSENE-uppgift saknar HUSA som normerat alternativ.",
+    "Äldre LITE-uppgift behöver granskning mot SMÅTT och kontext före acceptans."
+  ]
 }

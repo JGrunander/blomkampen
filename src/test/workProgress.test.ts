@@ -9,7 +9,7 @@ describe('authoritative progress projection',()=>{
   const p=progressFor(work);
   expect(p.languages.fi.status).toBe('Utökning införd – slutkontroller återstår');
   expect(p.languages.fi.remaining).toContain('0');
-  expect(p.languages.nb.status).toBe('Pågår – grammatikutökning');expect(p.languages.nb.remaining).toContain('78');
+  expect(p.languages.nb.status).toBe('Pågår – grammatikutökning');expect(p.languages.nb.remaining).toContain('36');
   expect(p.languages.da.status).toBe('Pågår – fortsätter efter finska/norska');
   expect(p.languages.is.status).toBe('Planerat');
  });
