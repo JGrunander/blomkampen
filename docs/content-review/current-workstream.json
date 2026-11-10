@@ -1942,66 +1942,94 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish82",
+    "latestCheckpoint": "danish83",
     "latestVerifiedRun": {
-      "date": "2026-11-10T17:50:36.977Z",
-      "baseCommit": "2d6283c49767d07a044702ae07554e5c85a928ca",
+      "date": "2026-11-10T18:02:15.840Z",
+      "baseCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
       "complete": false,
-      "newPlayableEntries": 32,
-      "newUniqueAnswerForms": 32,
+      "newPlayableEntries": 0,
+      "newUniqueAnswerForms": 0,
       "newGrammarEntries": 0,
-      "reviewedNativeCluePairs": 32,
-      "authoredForeignSupportPairs": 352,
+      "reviewedNativeCluePairs": 50,
+      "correctedNativePairs": 1,
+      "correctedForeignSupportPairs": 1,
+      "editedVagueClues": 2,
+      "individualLevelChanges": 1,
       "publishedDanishEntries": 1366,
-      "source": "content/source/danish-82.json",
       "ordinaryExactLevelDecisions": 1360,
       "ordinaryTotalLevels": {
-        "easy": 366,
-        "medium": 533,
+        "easy": 367,
+        "medium": 532,
         "hard": 461
       },
-      "activeEasyEntries": 349,
-      "activeEasyUniqueAnswers": 349,
-      "remainingEasyUniqueAnswersTo400": 51,
-      "realClueLookups": 384,
-      "verification": "Innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och6 tidigare ordblock passerar.25 riktade tester i10 fullständiga valda testfiler passerar.32 nya runtime-ID:n/32 nya stavningar,24 Lätt/8 Medel,32 inhemska och352 främmande direkt/vag-par samt384 faktiska uppslag. Alla tidigare banker och samtliga språkens nivåtabeller återställs exakt.32-teckentangentbord,godkända gemena helordssvar och bevarade6 separata undantag testade. RAR har dansk vänlig-betydelse;SÅ/RO är uttryckliga verbkontexter. En osparad finsk JA-läcka rättad före verifiering. Ingen full testsvit,extern modersmåls- eller verklig enhets-/röstacceptans.",
+      "activeEasyEntries": 350,
+      "activeEasyUniqueAnswers": 350,
+      "remainingEasyUniqueAnswersTo400": 50,
+      "source": "content/source/danish-83.json",
+      "realClueLookups": 600,
+      "retainedAcceptedAnswerBindings": 57,
+      "massReview": {
+        "reviewed": [
+          "BRØD",
+          "SMØR",
+          "SLIK",
+          "KRIDT",
+          "JORD",
+          "GRÆS"
+        ],
+        "genderRetentions": 6,
+        "numberRetentions": 6,
+        "countability": "Grammatical singular is not a claim of a counted unit. No plural aliases,units or mechanically generated exercises added.",
+        "completeForTheseSixSelectedSenses": true,
+        "allNounMetadataAccepted": false
+      },
+      "verification": "27 riktade tester i11 filer,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och7 tidigare ordblock passerar.50 äldre inhemska par:6 mass-/kollektivbetydelser,30 kardinaler och14 tidigare ordinaler.600 faktiska tvåvalsuppslag utan fulla accepterade svarstoken;57 befintliga svarsbindningar fungerar i verklig answerMatches och tangentbordskontroll. ET som artikel i dansk ledtråd och EN i svensk stödledtråd för tal1 är rättade. OTTE flyttat individuellt Medel→Lätt;49 nivåbeslut behållna. Alla övriga bankfält,övriga språk och nivåtabeller återställs exakt. Inga nya poster,stavningar eller svarsalternativ i83. Ingen full testsvit eller verklig enhets-/röstacceptans.",
       "verificationResults": {
         "contentBuild": "passed",
         "productionBuild": "passed",
         "typescript": "passed",
-        "targetedTests": "25 passed in10 files",
+        "targetedTests": "27 passed in11 full selected files",
         "historicalGrammarChecks": 9,
-        "previousWordBlockChecks": 6,
-        "bytes": 17251793,
+        "previousWordBlockChecks": 7,
+        "bytes": 17251794,
         "limit": 20971520,
         "wordbankPrecached": true,
         "editorExcluded": true
       },
-      "globalCoverage": {
-        "report": "docs/content-review/danish-coverage-current.json",
-        "openLexicalSourceContexts": 298,
-        "conceptTypeReviewGroups": 145,
-        "scope": "Review queues,not proven missing native words;native forms require separate pedagogical review.",
-        "complete": false
-      },
       "continuedRunTotals": {
         "checkpoints": [
           "danish81",
-          "danish82"
+          "danish82",
+          "danish83"
         ],
         "newPlayableEntries": 67,
         "newUniqueAnswerForms": 66,
         "newGrammarEntries": 0,
         "authoredNativePairs": 67,
         "authoredForeignSupportPairs": 737,
-        "realClueLookups": 804,
+        "reviewedExistingNativePairs": 50,
+        "correctedExistingNativePairs": 1,
+        "correctedExistingForeignSupportPairs": 1,
+        "editedExistingVagueClues": 2,
+        "individualExistingLevelChanges": 1,
+        "newEntryLevelCounts": {
+          "easy": 45,
+          "medium": 21,
+          "hard": 1
+        },
+        "realClueLookups": 1404,
         "activeEasyBefore": 304,
-        "activeEasyAfter": 349
+        "activeEasyAfter": 350
       },
-      "sizeReason": "Fortsatt direkt efter verifierad kontrollpunkt81.67 nya övningsposter med804 individuellt författade språkpar totalt i denna körning,inte en liten återgranskning eller ett tak. Viss kapacitet går till oberoende språk-/nivåbedömning,byggkedja,exakta historiska signaturer och GitHub-sparning.",
-      "next": "Fortsätt med6 flaggade mass-/räknebetydelser BRØD,SMØR,SLIK,KRIDT,JORD,GRÆS och granska tal-/ordningstalens accepterade helordssvar samt individuella nivåer. Standard-Lätt349 unika svar,51 till400. Fortsätt övrig dansk basordspåfyllning och hela ursprungliga ord-/tematäckningen;145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 avgränsade kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Verkliga röst-/enhets-/miljöprov öppna till slutöversynen."
+      "sizeReason": "Tre sammanhängande verifierade block med67 nya poster/804 individuellt författade språkpar,sedan50 avgränsade äldre betydelse-/svarsgranskningar. Arbetet fortsatte efter två GitHub-kontrollpunkter. Slutdelen reserverades för nödvändiga historiska kontroller,byggen,TypeScript,SHA-skyddad sparning och överlämning. Ingen liten fast ordgräns eller ogranskad massöversättning.",
+      "knownVerificationLimits": [
+        "Ingen full testsvit körd. Två äldre blandade testfiler kördes bara för3 berörda regressionsfall vid81;övriga historiska totals-/nivåförväntningar i äldre breda testfiler behöver avstämning i slutöversynen.",
+        "Oförändrade Chromium-/meny-/RPC-hinder samt verklig finsk/norsk/dansk uppläsning och enhetsprov är fortsatt öppna;inga upprepade miljöprober.",
+        "Cloudflare är separat uppskjuten kvällssynkning;inga prober och ingen publicering påstås."
+      ],
+      "next": "Fortsätt dansk basordspåfyllning:standard-Lätt350 unika svar,50 kvar till400 utan automatisk omklassning. Fortsätt hela ursprungliga ord-/tematäckningen och återstående artiklar/betydelsebundna svarsalternativ. De6 särskilt flaggade massorden och30 kardinal-/14 äldre ordinalfrågorna har nu avgränsad granskning;det är inte godkännande av alla andra metadata eller synonymer.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 precisa kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Röst-/enhets-/miljöprov och full test-/produktöversyn kvarstår öppna."
     },
-    "next": "Fortsätt med6 flaggade mass-/räknebetydelser BRØD,SMØR,SLIK,KRIDT,JORD,GRÆS och granska tal-/ordningstalens accepterade helordssvar samt individuella nivåer. Standard-Lätt349 unika svar,51 till400. Fortsätt övrig dansk basordspåfyllning och hela ursprungliga ord-/tematäckningen;145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 avgränsade kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Verkliga röst-/enhets-/miljöprov öppna till slutöversynen."
+    "next": "Fortsätt dansk basordspåfyllning:standard-Lätt350 unika svar,50 kvar till400 utan automatisk omklassning. Fortsätt hela ursprungliga ord-/tematäckningen och återstående artiklar/betydelsebundna svarsalternativ. De6 särskilt flaggade massorden och30 kardinal-/14 äldre ordinalfrågorna har nu avgränsad granskning;det är inte godkännande av alla andra metadata eller synonymer.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 precisa kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Röst-/enhets-/miljöprov och full test-/produktöversyn kvarstår öppna."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8771,9 +8799,9 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "2d6283c49767d07a044702ae07554e5c85a928ca",
-    "currentBaseCommit": "2d6283c49767d07a044702ae07554e5c85a928ca",
-    "draftRecovery": "Fortsatt från verifierad main2d6283c under samma egna livstidsflock. Ingen främmande spärr borttagen. Finska originalutkastet bevaras.32 nya ord individuellt granskade och verifierade;inga oförändrade miljö-/Cloudflare-prober. SHA-skydd behålls."
+    "previousSavedContentCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
+    "currentBaseCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
+    "draftRecovery": "Fortsatt från verifierad main84955fa under samma egna livstidsflock;67 nya poster redan GitHub-sparade i81/82. Granskningsblock83 verifierat. Ingen främmande spärr borttagen;finska originalutkastet bevaras. SHA-skydd och GitHub-först gäller;ingen Cloudflare-prob. Eget flock släpps efter sparningskontroll."
   },
   "finnishGrammarExpansion02": {
     "date": "2026-11-10T09:32:42.351945Z",
@@ -9491,5 +9519,91 @@
     },
     "sizeReason": "Fortsatt direkt efter verifierad kontrollpunkt81.67 nya övningsposter med804 individuellt författade språkpar totalt i denna körning,inte en liten återgranskning eller ett tak. Viss kapacitet går till oberoende språk-/nivåbedömning,byggkedja,exakta historiska signaturer och GitHub-sparning.",
     "next": "Fortsätt med6 flaggade mass-/räknebetydelser BRØD,SMØR,SLIK,KRIDT,JORD,GRÆS och granska tal-/ordningstalens accepterade helordssvar samt individuella nivåer. Standard-Lätt349 unika svar,51 till400. Fortsätt övrig dansk basordspåfyllning och hela ursprungliga ord-/tematäckningen;145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 avgränsade kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Verkliga röst-/enhets-/miljöprov öppna till slutöversynen."
+  },
+  "danish83": {
+    "date": "2026-11-10T18:02:15.840Z",
+    "baseCommit": "84955fa61e1770ebbe0200e5b93e7864b491be43",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newUniqueAnswerForms": 0,
+    "newGrammarEntries": 0,
+    "reviewedNativeCluePairs": 50,
+    "correctedNativePairs": 1,
+    "correctedForeignSupportPairs": 1,
+    "editedVagueClues": 2,
+    "individualLevelChanges": 1,
+    "publishedDanishEntries": 1366,
+    "ordinaryExactLevelDecisions": 1360,
+    "ordinaryTotalLevels": {
+      "easy": 367,
+      "medium": 532,
+      "hard": 461
+    },
+    "activeEasyEntries": 350,
+    "activeEasyUniqueAnswers": 350,
+    "remainingEasyUniqueAnswersTo400": 50,
+    "source": "content/source/danish-83.json",
+    "realClueLookups": 600,
+    "retainedAcceptedAnswerBindings": 57,
+    "massReview": {
+      "reviewed": [
+        "BRØD",
+        "SMØR",
+        "SLIK",
+        "KRIDT",
+        "JORD",
+        "GRÆS"
+      ],
+      "genderRetentions": 6,
+      "numberRetentions": 6,
+      "countability": "Grammatical singular is not a claim of a counted unit. No plural aliases,units or mechanically generated exercises added.",
+      "completeForTheseSixSelectedSenses": true,
+      "allNounMetadataAccepted": false
+    },
+    "verification": "27 riktade tester i11 filer,innehålls-/produktionsbygge,TypeScript6GiB,9 historiska grammatikskript och7 tidigare ordblock passerar.50 äldre inhemska par:6 mass-/kollektivbetydelser,30 kardinaler och14 tidigare ordinaler.600 faktiska tvåvalsuppslag utan fulla accepterade svarstoken;57 befintliga svarsbindningar fungerar i verklig answerMatches och tangentbordskontroll. ET som artikel i dansk ledtråd och EN i svensk stödledtråd för tal1 är rättade. OTTE flyttat individuellt Medel→Lätt;49 nivåbeslut behållna. Alla övriga bankfält,övriga språk och nivåtabeller återställs exakt. Inga nya poster,stavningar eller svarsalternativ i83. Ingen full testsvit eller verklig enhets-/röstacceptans.",
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "targetedTests": "27 passed in11 full selected files",
+      "historicalGrammarChecks": 9,
+      "previousWordBlockChecks": 7,
+      "bytes": 17251794,
+      "limit": 20971520,
+      "wordbankPrecached": true,
+      "editorExcluded": true
+    },
+    "continuedRunTotals": {
+      "checkpoints": [
+        "danish81",
+        "danish82",
+        "danish83"
+      ],
+      "newPlayableEntries": 67,
+      "newUniqueAnswerForms": 66,
+      "newGrammarEntries": 0,
+      "authoredNativePairs": 67,
+      "authoredForeignSupportPairs": 737,
+      "reviewedExistingNativePairs": 50,
+      "correctedExistingNativePairs": 1,
+      "correctedExistingForeignSupportPairs": 1,
+      "editedExistingVagueClues": 2,
+      "individualExistingLevelChanges": 1,
+      "newEntryLevelCounts": {
+        "easy": 45,
+        "medium": 21,
+        "hard": 1
+      },
+      "realClueLookups": 1404,
+      "activeEasyBefore": 304,
+      "activeEasyAfter": 350
+    },
+    "sizeReason": "Tre sammanhängande verifierade block med67 nya poster/804 individuellt författade språkpar,sedan50 avgränsade äldre betydelse-/svarsgranskningar. Arbetet fortsatte efter två GitHub-kontrollpunkter. Slutdelen reserverades för nödvändiga historiska kontroller,byggen,TypeScript,SHA-skyddad sparning och överlämning. Ingen liten fast ordgräns eller ogranskad massöversättning.",
+    "knownVerificationLimits": [
+      "Ingen full testsvit körd. Två äldre blandade testfiler kördes bara för3 berörda regressionsfall vid81;övriga historiska totals-/nivåförväntningar i äldre breda testfiler behöver avstämning i slutöversynen.",
+      "Oförändrade Chromium-/meny-/RPC-hinder samt verklig finsk/norsk/dansk uppläsning och enhetsprov är fortsatt öppna;inga upprepade miljöprober.",
+      "Cloudflare är separat uppskjuten kvällssynkning;inga prober och ingen publicering påstås."
+    ],
+    "next": "Fortsätt dansk basordspåfyllning:standard-Lätt350 unika svar,50 kvar till400 utan automatisk omklassning. Fortsätt hela ursprungliga ord-/tematäckningen och återstående artiklar/betydelsebundna svarsalternativ. De6 särskilt flaggade massorden och30 kardinal-/14 äldre ordinalfrågorna har nu avgränsad granskning;det är inte godkännande av alla andra metadata eller synonymer.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord. Engelska6,svenska7 och serbiska5 precisa kontextluckor kvarstår. Danskan är inte klar;isländska väntar. Röst-/enhets-/miljöprov och full test-/produktöversyn kvarstår öppna."
   }
 }
