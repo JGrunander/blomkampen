@@ -1942,28 +1942,64 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish86",
+    "latestCheckpoint": "danish87",
     "latestVerifiedRun": {
-      "date": "2026-11-10T18:52:05.745404Z",
-      "baseCommit": "9d0b76dea8679fba1924b332e8a1017c3fb11ca1",
+      "date": "2026-11-10T19:05:01.344585Z",
+      "baseCommit": "a4f1fbe7313507f8995a06be5b4186d710319991",
       "complete": false,
-      "newPlayableEntries": 16,
+      "newPlayableEntries": 10,
+      "newPrimaryAnswerForms": 10,
       "newGrammarEntries": 0,
-      "reviewedNativeCluePairs": 16,
-      "publishedDanishEntries": 1406,
-      "verification": "16 nya runtime-ID:n/16 nya primära svar;192 verkliga tvåvalsledtrådsuppslag utan svarsläckor.33 tester i14 hela riktade filer godkända.9 historiska grammatik- och10 tidigare ordblockskontroller godkända. Innehållsbygge,produktionsbygge,TypeScript och offlinebank godkända. Full produktsvit/röst/enhetskontroller fortsatt öppna.",
-      "next": "Fortsätt danskt basordsinnehåll och helhetstäckning. Standard-Lätt368 unika svar,32 kvar till400. Full ord-/tematäckning,precisa kontextkopplingar och slutöversyn återstår. Inga ytterligare språk startas innan det oberoende danska innehållet är färdigt. Uppskjutna enhets-/röst-/fullsvitkontroller är inte godkända;Cloudflare separat.",
-      "activeEasyUniqueAnswers": 368,
+      "reviewedNativeCluePairs": 10,
+      "authoredForeignSupportPairs": 110,
+      "actualClueLookups": 120,
+      "publishedDanishEntries": 1416,
+      "activeEasyUniqueAnswers": 371,
       "canonicalOrdinaryLevels": {
-        "easy": 385,
-        "medium": 554,
-        "hard": 461
+        "easy": 388,
+        "medium": 559,
+        "hard": 463
       },
-      "newPrimaryAnswerForms": 16,
-      "authoredForeignSupportPairs": 176,
-      "actualClueLookups": 192
+      "verification": "10 nya runtime-ID:n/10 nya primära svar;120 verkliga ledtrådsuppslag på12 språk utan exakta svarstoken.35 tester i15 hela riktade filer godkända.9 historiska grammatikblock+11 tidigare ordblock har exit0. Innehållsbygge,produktionsbygge,TypeScript och offlinekontroll godkända. Hela produktsviten,röst- och enhetsprov är fortsatt öppna.",
+      "next": "Fortsätt dansk basords- och temakontroll.371 unika standard-Lätt-svar,29 kvar till400. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsprov kvarstår öppna;Cloudflare separat.",
+      "runAggregate": {
+        "checkpoints": [
+          "danish84",
+          "danish85",
+          "danish86",
+          "danish87"
+        ],
+        "newPlayableEntries": 50,
+        "newPrimaryAnswerForms": 50,
+        "newGrammarEntries": 0,
+        "newLevels": {
+          "easy": 21,
+          "medium": 27,
+          "hard": 2
+        },
+        "authoredNativePairs": 50,
+        "authoredForeignSupportPairs": 550,
+        "reviewedPriorNativePairs": 55,
+        "genderMetadataCompletions": 55,
+        "acceptedAlternativeAdditions": 1,
+        "deletedEntries": 0,
+        "actualClueLookups": 1260,
+        "publishedDanishBefore": 1366,
+        "publishedDanishAfter": 1416,
+        "defaultEasyUniqueBefore": 350,
+        "defaultEasyUniqueAfter": 371,
+        "existingLevelChanges": 0
+      },
+      "scopeLimit": "Fyra verifierbara delblock prioriterades inom tillgänglig kapacitet. Nytt innehåll har600 författade språkpar,plus55 återgranskade inhemska par. Sista10-ordsblocket avgränsades för individuella flerspråks-/nivåbedömningar och nödvändiga tester,byggen,säker GitHub-sparning och låsöverlämning;ingen fast ordgräns.",
+      "openChecks": [
+        "Hela produktsviten inklusive historiska banktotaler i danishRuntime.test.tsx är inte helhetsgodkänd.",
+        "Verklig kategoriuppläsning före båda ledtrådarna,norska35-teckenslayouter,övriga röst-/enhets-/Chromiumkontroller kvarstår till fullReviewAfterControls.",
+        "Full dansk ord-/tematäckning och precisa kontextkopplingar återstår.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord.",
+        "17 inventerade tomma genusfält är ännu inte individuellt avgjorda;de är inte17 bevisade fel.",
+        "Cloudflare sköts separat;ingen publiceringsverifiering utförd i innehållsarbetet."
+      ]
     },
-    "next": "Fortsätt danskt basordsinnehåll och helhetstäckning. Standard-Lätt368 unika svar,32 kvar till400. Full ord-/tematäckning,precisa kontextkopplingar och slutöversyn återstår. Inga ytterligare språk startas innan det oberoende danska innehållet är färdigt. Uppskjutna enhets-/röst-/fullsvitkontroller är inte godkända;Cloudflare separat."
+    "next": "Fortsätt dansk basords- och temakontroll.371 unika standard-Lätt-svar,29 kvar till400. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsprov kvarstår öppna;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8733,9 +8769,17 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "dce5930cdff620dabc4560106d4688e9ab15dbec",
-    "currentBaseCommit": "dce5930cdff620dabc4560106d4688e9ab15dbec",
-    "draftRecovery": "Färsk mainf5661c8 och obligatoriska dokument lästa. Basbygge passerar;eget livstidsbundet OS-flock,ingen främmande spärr borttagen. Finska originalutkastet bevarat. GitHub-först,förväntad SHA vid sparning,ingen Cloudflare-prob."
+    "previousSavedContentCommit": "a4f1fbe7313507f8995a06be5b4186d710319991",
+    "currentBaseCommit": "a4f1fbe7313507f8995a06be5b4186d710319991",
+    "draftRecovery": "Start från färsk main f5661c8,obligatoriska dokument och basbygge kontrollerade. Kontrollpunkter dce5930 (24 nya),9d0b76d (55 genusfält/1 alternativ) och a4f1fbe (16 nya) sparade och återlästa. Detta10-ordsblock utgår från a4f1fbe. Originalkatalogen /workspace/scratch/e884c95e89d4/blomkampen med finska skript bevarad;ingen automatisk återimport. Aktuella finska/norska grammatikkällor verifieras från main. Eget livstidsbundet OS-flock /workspace/scratch/.blomkampen-content.flock;ingen främmande spärr borttagen. Färsk main+förväntad SHA före sparning,ingen force-push. Eget lås släpps vid exit,efterkontroll dokumenteras lokalt.",
+    "lockDuringPreparation": {
+      "path": "/workspace/scratch/.blomkampen-content.flock",
+      "host": "dd457beb208d",
+      "ownerShellPid": 5,
+      "heartbeat": "2026-11-10T19:05:01.344585Z",
+      "activeAtPreparation": true,
+      "releasePolicy": "Kernel lock follows owner process lifetime;no lockfile deletion. Release own process and verify independent nonblocking acquisition."
+    }
   },
   "finnishGrammarExpansion02": {
     "date": "2026-11-10T09:32:42.351945Z",
@@ -9766,5 +9810,61 @@
     "newPrimaryAnswerForms": 16,
     "authoredForeignSupportPairs": 176,
     "actualClueLookups": 192
+  },
+  "danish87": {
+    "date": "2026-11-10T19:05:01.344585Z",
+    "baseCommit": "a4f1fbe7313507f8995a06be5b4186d710319991",
+    "complete": false,
+    "newPlayableEntries": 10,
+    "newPrimaryAnswerForms": 10,
+    "newGrammarEntries": 0,
+    "reviewedNativeCluePairs": 10,
+    "authoredForeignSupportPairs": 110,
+    "actualClueLookups": 120,
+    "publishedDanishEntries": 1416,
+    "activeEasyUniqueAnswers": 371,
+    "canonicalOrdinaryLevels": {
+      "easy": 388,
+      "medium": 559,
+      "hard": 463
+    },
+    "verification": "10 nya runtime-ID:n/10 nya primära svar;120 verkliga ledtrådsuppslag på12 språk utan exakta svarstoken.35 tester i15 hela riktade filer godkända.9 historiska grammatikblock+11 tidigare ordblock har exit0. Innehållsbygge,produktionsbygge,TypeScript och offlinekontroll godkända. Hela produktsviten,röst- och enhetsprov är fortsatt öppna.",
+    "next": "Fortsätt dansk basords- och temakontroll.371 unika standard-Lätt-svar,29 kvar till400. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsprov kvarstår öppna;Cloudflare separat.",
+    "runAggregate": {
+      "checkpoints": [
+        "danish84",
+        "danish85",
+        "danish86",
+        "danish87"
+      ],
+      "newPlayableEntries": 50,
+      "newPrimaryAnswerForms": 50,
+      "newGrammarEntries": 0,
+      "newLevels": {
+        "easy": 21,
+        "medium": 27,
+        "hard": 2
+      },
+      "authoredNativePairs": 50,
+      "authoredForeignSupportPairs": 550,
+      "reviewedPriorNativePairs": 55,
+      "genderMetadataCompletions": 55,
+      "acceptedAlternativeAdditions": 1,
+      "deletedEntries": 0,
+      "actualClueLookups": 1260,
+      "publishedDanishBefore": 1366,
+      "publishedDanishAfter": 1416,
+      "defaultEasyUniqueBefore": 350,
+      "defaultEasyUniqueAfter": 371,
+      "existingLevelChanges": 0
+    },
+    "scopeLimit": "Fyra verifierbara delblock prioriterades inom tillgänglig kapacitet. Nytt innehåll har600 författade språkpar,plus55 återgranskade inhemska par. Sista10-ordsblocket avgränsades för individuella flerspråks-/nivåbedömningar och nödvändiga tester,byggen,säker GitHub-sparning och låsöverlämning;ingen fast ordgräns.",
+    "openChecks": [
+      "Hela produktsviten inklusive historiska banktotaler i danishRuntime.test.tsx är inte helhetsgodkänd.",
+      "Verklig kategoriuppläsning före båda ledtrådarna,norska35-teckenslayouter,övriga röst-/enhets-/Chromiumkontroller kvarstår till fullReviewAfterControls.",
+      "Full dansk ord-/tematäckning och precisa kontextkopplingar återstår.145 koncept-/typgrupper med298 olänkade källsammanhang är granskningsköer,inte298 saknade danska ord.",
+      "17 inventerade tomma genusfält är ännu inte individuellt avgjorda;de är inte17 bevisade fel.",
+      "Cloudflare sköts separat;ingen publiceringsverifiering utförd i innehållsarbetet."
+    ]
   }
 }
