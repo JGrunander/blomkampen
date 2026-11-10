@@ -33,6 +33,7 @@ import CharacterPortrait, { portraitIdForEntry, portraitIdForMedia } from "./Cha
 import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
+import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
@@ -109,6 +110,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     }
     return DEFAULT_LANGUAGE;
   });
+
+  const [soundPlaySelected, setSoundPlaySelected] = useState(() => new URLSearchParams(window.location.search).get("mode") === "bornholmalek");
+  const soundPlay = soundPlaySelected && language === "sv" && !hasCustomWords && !isSharedCategory;
 
   const urlLangLocked = (() => {
     if (forcedLanguage) return true;
@@ -734,7 +738,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (aboutOpen || teacherInfoOpen) return;
+      if (soundPlay || aboutOpen || teacherInfoOpen) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
       const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
       const validLetters = getValidLetters(inputLanguage);
@@ -744,7 +748,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, inputLanguage, aboutOpen, teacherInfoOpen]);
+  }, [handleGuess, inputLanguage, aboutOpen, teacherInfoOpen, soundPlay]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -1064,12 +1068,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
-              <LanguageSelector language={language} onLanguageChange={handleLanguageChange} entryId={currentWord.entryId} supportLanguage={hintLanguage} />
+              <LanguageSelector language={language} onLanguageChange={value => { setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />
               <GameCategorySelector
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
-                onWordFilterChange={handleWordFilterChange}
+                soundPlay={soundPlay}
+                onSoundPlay={!isSharedCategory ? () => setSoundPlaySelected(true) : undefined}
+                onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
               />
@@ -1094,7 +1100,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </Button>
           )}
           <div className={`flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2 ${hasCustomWords ? "flex-1" : ""}`}>
-          <DifficultySettings
+          {!soundPlay && <DifficultySettings
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
@@ -1118,8 +1124,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             onToddlerModeChange={handleToddlerModeChange}
             toddlerInputMode={toddlerInputMode}
             onToddlerInputModeChange={setToddlerInputMode}
-          />
-            {(isSignCategory || canonicalCategory === "Babblarna") && (
+          />}
+            {!soundPlay && (isSignCategory || canonicalCategory === "Babblarna") && (
               <label
                 data-testid="mistake-mode-toggle"
                 className="flex min-h-11 max-w-[8rem] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-primary/30 bg-background/95 px-2 py-1 shadow-sm sm:min-h-12 sm:max-w-[12rem] sm:gap-2 sm:px-3"
@@ -1152,7 +1158,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
         </div>
 
-        {/* Hint + Flower with selector - compact layout */}
+        {soundPlay ? <SwedishSoundPlay muted={muted} flowerType={flowerType} potType={potType} /> : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
@@ -1557,6 +1563,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         {/* Game Status Modal */}
         <GameStatus gameWon={gameWon} gameLost={gameLost} word={currentWord.word} onNewGame={startNewGame} language={language} speechLanguage={inputLanguage} />
 
+        </>}
         {/* Word Class Info Overlay */}
         <AnimatePresence>
           {wordClassInfo && (
@@ -1588,7 +1595,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
         {/* Challenge suggestions preserve independent word levels and clue settings. */}
         <ChallengeDialog.Root
-          open={!hasCustomWords && !isSharedCategory && !usesCategoryWordLevels(wordFilter) && showChallengeSuggestion}
+          open={!soundPlay && !hasCustomWords && !isSharedCategory && !usesCategoryWordLevels(wordFilter) && showChallengeSuggestion}
           onOpenChange={(open) => {
             if (!open) { setShowChallengeSuggestion(false); setWinStreak(0); }
           }}
