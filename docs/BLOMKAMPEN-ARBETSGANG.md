@@ -2434,3 +2434,16 @@ Nästa:fortsätt57 nya danska grammatikövningar och ursprunglig dansk ordtäckn
 15 tester i4 filer passerar för02,inklusive01,alla nya kanoniska nivåbeslut,alfabet och statusrapportering.01:s tidigare produktion/TypeScript/offlinekontroll passerade med ordbank16927677byte;15 tester i5 filer omfattade finsk/norsk helhetsacceptans. Den avslutande produktionen,TypeScript,SW-precache och sex historiska finska/norska signaturer kontrolleras före andra sparningen. Inga överlappande skribenter eller konkurrerande main har kringgåtts. Inga nya röst-/webbläsarprober och ingen Cloudflare-prob. Eget flock släpps vid avslut.
 
 Nästa:39 danska grammatikövningar(pronomen18,possessiva/demonstrativa former7,syntax14),samt återstående ordtäckning,individuella nivåer,artiklar/massord,ordinal100 och giltiga alternativa svar enligtdanish75. Danskan är inte klar.
+
+
+## Dansk grammatikutökning03 och avgränsad acceptans,10 november2026
+
+Färsk mainf6509c7,AGENTS och aktuell arbetsstatus lästa före skrivning;basbygget fungerar och egen exklusiv flock håller skrivdelen.40 nya språkegna övningar:18 personliga/reflexiva pronomen,8 possessiva/demonstrativa former och14 bindeords-/prepositionskontexter.32 Medel/8 Svår,33 nya svarsformer,480 faktiska uppslag.72 stödinstruktionspar hålls separat. Plan87→88 för DERES efter vanligt plural-subjekt,till skillnad från norsk/svensk SINE-regel. Danskt HAM skiljs från HAN,andra person plural är I/JER och påpekande nominalfraser är danska utan dubbelbestämdhet. Alla kvarvarande grammatikområden i den överenskomna utökningen är nu införda.
+
+Helhetskontroll:88 nya distinkta kontexter,115 grammatikövningar med1380 språkpar utan fullständiga svarstoken. Hela danska banken1258 har1252 exakta ordinarie nivåbeslut och6 separata Babblarna-poster. Standard-Lätt har240 unika svar och är INTE färdigt till400.21 tester i7 filer,1 ytterligare dansk acceptanstest,innehållsbygge och alla8 historiska signaturkontroller passerar. Produktionsbygge/TypeScript/offlineprecache krävs före sparning. Se dansk acceptansrapport för avgränsning.
+
+Nästa är ursprunglig dansk ord-/tematäckning och individuell nivågranskning enligt75:236 mål,22 extra kontexter,6 olänkade kontexter och andra nybörjarspråk. Minst160 fler lämpliga unika standardsvar behövs tillLätt400,utan automatisk omklassning. Artiklar/massord,ordinal100 och giltiga svarsalternativ kvarstår. Danskan är inte klar och isländska startas inte ännu. Verkliga finska/norska/danska röst-/enhets-/miljökontroller är uttryckligen öppna till slutöversynen;inga oförändrade prober eller Cloudflare-kontroller görs. Föregående sparade kontrollpunktf6509c7;03 finns i arbetskopian tills SHA-skyddad GitHub-sparning verifierats. Originalutkastet bevaras,eget flock släpps vid avslut.
+
+Slutverifiering03:produktionsbygge,TypeScript och faktisk SW-precache passerar. Ordbanken ryms under20MiB och verifieras i serviceworkern;DevPanel är fortsatt undantagen. Ingen verklig enhetsacceptans ingår.
+
+De8 nya possessiva/demonstrativa formerna harmoniseras till dansk ordklass pronoun i linje med befintliga SIT/DETTE och Dansk Sprognævnet;ingen norsk determinativklass kopieras. Särskild regression krävs efter harmoniseringen.

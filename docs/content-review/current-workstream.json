@@ -1942,27 +1942,43 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danishGrammarExpansion02",
+    "latestCheckpoint": "danishGrammarExpansion03",
     "latestVerifiedRun": {
-      "date": "2026-11-10T13:25:11.034530Z",
-      "baseCommit": "e59d2b5f1d13922dd4252fb2966c248bac1a0648",
+      "date": "2026-11-10T14:24:35.959385Z",
+      "baseCommit": "f6509c73de76662aacdc34c92df1fb8dbef8a403",
       "complete": false,
-      "newPlayableEntries": 18,
-      "reviewedNativeCluePairs": 18,
-      "newUniqueAnswerForms": 18,
-      "publishedDanishEntries": 1218,
-      "grammarBefore": 57,
-      "grammarAfter": 75,
+      "newPlayableEntries": 40,
+      "reviewedNativeCluePairs": 40,
+      "newUniqueAnswerForms": 33,
+      "publishedDanishEntries": 1258,
+      "grammarBefore": 75,
+      "grammarAfter": 115,
       "individualLevels": {
-        "medium": 14,
-        "hard": 4
+        "medium": 32,
+        "hard": 8
       },
-      "realClueLookups": 216,
-      "sharedInstructionPairs": 12,
-      "source": "content/source/danish-grammar-expansion-02.json",
-      "verification": "18 nya runtime-ID:n och18 nya svarsformer,14 Medel/4 Svår,216 faktiska12-språksuppslag och15 riktade tester i4 filer passerar. Föregående block verifieras fortsatt mot sin historiska fullbankssignatur. Nu48 nya danska uppgifter i denna körning;47 nya svarsformer. Slutligt produktionsbygge,TypeScript och sex finska/norska historiska signaturer körs före GitHub-sparning. Ingen verklig röst-/enhetsacceptans påstås.",
+      "realClueLookups": 480,
+      "sharedInstructionPairs": 72,
+      "source": "content/source/danish-grammar-expansion-03.json",
+      "verification": "21 riktade tester i7 filer samt1 separat dansk grammatikacceptans passerar.40 nya ID:n,33 nya svarsformer,32 Medel/8 Svår,480 nya uppslag. Hela115-övningsgrammatiken har1380 tvåvalsuppslag utan utskrivna svar;88 nya kontexter är distinkta,individuellt nivåbedömda och spelbara. Alla1252 ordinarie danska nivåbeslut är exakta. Standard-Lätt är240 unika svar,inte400. Ursprunglig bank/nivåer återställs exakt när deklarerade tillägg tas bort;alla8 historiska blockkontroller passerar. Slutligt produktionsbygge,TypeScript och faktisk SW-precache passerar.",
       "remainingOriginalEnglish400DistinctTargetsToReview": 236,
-      "next": "Fortsätt39 planerade danska grammatikövningar:pronomen18,determinativer7,syntax14. Ursprunglig ordtäckning,nivåer och övriga öppna danska frågor enligt danish75 kvarstår."
+      "next": "Återuppta dansk ordtäckning och individuell nivågranskning enligt danish75:236 engelska nybörjarmål och22 extra kontexter,6 olänkade kontexter samt andra språk. Standard-Lätt240 unika svar;minst160 ytterligare lämpliga unika svar behövs för400-målet,utan mekanisk nivåöverföring. Artiklar/massord,ordinal100 och accepterade alternativ kvar. Isländska påbörjas först efter dansk innehållsacceptans;verkliga enhets-/röstkontroller är öppna till slutöversynen.",
+      "grammarAcceptanceClueLookups": 1380,
+      "activeEasyUniqueAnswers": 240,
+      "remainingEasyUniqueAnswersTo400": 160,
+      "verificationResults": {
+        "contentBuild": "passed",
+        "productionBuild": "passed",
+        "typescript": "passed",
+        "targetedSuite": "21 tests in7 files passed",
+        "danishGrammarAcceptance": "1 additional test passed",
+        "historicalBankAndLevelSignatures": "8 passed",
+        "precacheLimitBytes": 20971520,
+        "wordbankPrecached": true,
+        "editorExcluded": true,
+        "wordbankBytesBeforeWordClassAlignment": 16986659
+      },
+      "wordClassDecision": "Danish possessive and demonstrative forms use pronoun,matching existing Danish SIT/DETTE and Dansk Sprognævns pronomener classification. The internal determiner area names the training function only;Norwegian determinative classification is not copied."
     },
     "next": "da"
   },
@@ -8645,7 +8661,7 @@
   },
   "newLanguageGrammarExpansion": {
     "decisionDate": "2026-11-09",
-    "status": "danish-expansion-in-progress",
+    "status": "danish-grammar-content-accepted-vocabulary-open",
     "languages": [
       "fi",
       "nb",
@@ -8665,7 +8681,7 @@
     "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Finsk nygrammatik är innehålls-/kodverifierad;verklig finsk enhets-/röstacceptans är fortsatt öppen. Norsk nygrammatik pågår;hela språk-/arbetslistan är ofullständig.",
+    "completionScope": "Finska,norska och den överenskomna danska grammatikutökningen är innehålls-/kodverifierade. Dansk ursprunglig ord-/tematäckning och Lätt-målet kvarstår;alla verkliga enhets-/röstkontroller är fortfarande öppna.",
     "finnish": {
       "complete": true,
       "newEntriesImplemented": 120,
@@ -8694,14 +8710,17 @@
       "acceptanceDate": "2026-11-10T12:16:16.617207Z"
     },
     "danish": {
-      "complete": false,
-      "contentComplete": false,
-      "newEntriesTarget": 87,
-      "newEntriesImplemented": 48,
-      "remainingNewEntries": 39,
+      "complete": true,
+      "contentComplete": true,
+      "newEntriesTarget": 88,
+      "newEntriesImplemented": 88,
+      "remainingNewEntries": 0,
       "originalGrammarEntries": 27,
-      "builtGrammarEntries": 75,
-      "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json"
+      "builtGrammarEntries": 115,
+      "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json",
+      "acceptanceStatus": "agreed-grammar-extension-content-code-verified-vocabulary-and-device-checks-open",
+      "deviceAcceptanceComplete": false,
+      "acceptanceDate": "2026-11-10T14:24:35.959385Z"
     }
   },
   "finnishGrammarExpansion01": {
@@ -9007,5 +9026,69 @@
     "verification": "18 nya runtime-ID:n och18 nya svarsformer,14 Medel/4 Svår,216 faktiska12-språksuppslag och15 riktade tester i4 filer passerar. Föregående block verifieras fortsatt mot sin historiska fullbankssignatur. Nu48 nya danska uppgifter i denna körning;47 nya svarsformer. Slutligt produktionsbygge,TypeScript och sex finska/norska historiska signaturer körs före GitHub-sparning. Ingen verklig röst-/enhetsacceptans påstås.",
     "remainingOriginalEnglish400DistinctTargetsToReview": 236,
     "next": "Fortsätt39 planerade danska grammatikövningar:pronomen18,determinativer7,syntax14. Ursprunglig ordtäckning,nivåer och övriga öppna danska frågor enligt danish75 kvarstår."
+  },
+  "danishGrammarExpansion03": {
+    "date": "2026-11-10T14:24:35.959385Z",
+    "baseCommit": "f6509c73de76662aacdc34c92df1fb8dbef8a403",
+    "complete": false,
+    "newPlayableEntries": 40,
+    "reviewedNativeCluePairs": 40,
+    "newUniqueAnswerForms": 33,
+    "publishedDanishEntries": 1258,
+    "grammarBefore": 75,
+    "grammarAfter": 115,
+    "individualLevels": {
+      "medium": 32,
+      "hard": 8
+    },
+    "realClueLookups": 480,
+    "sharedInstructionPairs": 72,
+    "source": "content/source/danish-grammar-expansion-03.json",
+    "verification": "21 riktade tester i7 filer samt1 separat dansk grammatikacceptans passerar.40 nya ID:n,33 nya svarsformer,32 Medel/8 Svår,480 nya uppslag. Hela115-övningsgrammatiken har1380 tvåvalsuppslag utan utskrivna svar;88 nya kontexter är distinkta,individuellt nivåbedömda och spelbara. Alla1252 ordinarie danska nivåbeslut är exakta. Standard-Lätt är240 unika svar,inte400. Ursprunglig bank/nivåer återställs exakt när deklarerade tillägg tas bort;alla8 historiska blockkontroller passerar. Slutligt produktionsbygge,TypeScript och faktisk SW-precache passerar.",
+    "remainingOriginalEnglish400DistinctTargetsToReview": 236,
+    "next": "Återuppta dansk ordtäckning och individuell nivågranskning enligt danish75:236 engelska nybörjarmål och22 extra kontexter,6 olänkade kontexter samt andra språk. Standard-Lätt240 unika svar;minst160 ytterligare lämpliga unika svar behövs för400-målet,utan mekanisk nivåöverföring. Artiklar/massord,ordinal100 och accepterade alternativ kvar. Isländska påbörjas först efter dansk innehållsacceptans;verkliga enhets-/röstkontroller är öppna till slutöversynen.",
+    "grammarAcceptanceClueLookups": 1380,
+    "activeEasyUniqueAnswers": 240,
+    "remainingEasyUniqueAnswersTo400": 160,
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "targetedSuite": "21 tests in7 files passed",
+      "danishGrammarAcceptance": "1 additional test passed",
+      "historicalBankAndLevelSignatures": "8 passed",
+      "precacheLimitBytes": 20971520,
+      "wordbankPrecached": true,
+      "editorExcluded": true,
+      "wordbankBytesBeforeWordClassAlignment": 16986659
+    },
+    "wordClassDecision": "Danish possessive and demonstrative forms use pronoun,matching existing Danish SIT/DETTE and Dansk Sprognævns pronomener classification. The internal determiner area names the training function only;Norwegian determinative classification is not copied."
+  },
+  "danishGrammarExpansionAcceptance": {
+    "date": "2026-11-10T14:24:35.959385Z",
+    "contentComplete": true,
+    "wholeLanguageComplete": false,
+    "deviceAcceptanceComplete": false,
+    "newGrammarTasks": 88,
+    "grammarEntries": 115,
+    "publishedEntries": 1258,
+    "ordinaryExactLevelDecisions": 1252,
+    "activeEasyUniqueAnswers": 240,
+    "beginnerTarget": 400,
+    "remainingEasyUniqueAnswers": 160,
+    "grammarClueLookups": 1380,
+    "report": "docs/content-review/danish-grammar-expansion-acceptance-2026-11-10.md",
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "targetedSuite": "21 tests in7 files passed",
+      "danishGrammarAcceptance": "1 additional test passed",
+      "historicalBankAndLevelSignatures": "8 passed",
+      "precacheLimitBytes": 20971520,
+      "wordbankPrecached": true,
+      "editorExcluded": true,
+      "wordbankBytesBeforeWordClassAlignment": 16986659
+    }
   }
 }
