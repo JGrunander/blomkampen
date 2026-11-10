@@ -1942,27 +1942,27 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danishGrammarExpansion01",
+    "latestCheckpoint": "danishGrammarExpansion02",
     "latestVerifiedRun": {
-      "date": "2026-11-10T13:19:08.733736Z",
-      "baseCommit": "93669ac066a0c67f9e16f3c8784b7a3acdaf7921",
+      "date": "2026-11-10T13:25:11.034530Z",
+      "baseCommit": "e59d2b5f1d13922dd4252fb2966c248bac1a0648",
       "complete": false,
-      "newPlayableEntries": 30,
-      "reviewedNativeCluePairs": 30,
-      "newUniqueAnswerForms": 29,
-      "publishedDanishEntries": 1200,
-      "grammarBefore": 27,
-      "grammarAfter": 57,
+      "newPlayableEntries": 18,
+      "reviewedNativeCluePairs": 18,
+      "newUniqueAnswerForms": 18,
+      "publishedDanishEntries": 1218,
+      "grammarBefore": 57,
+      "grammarAfter": 75,
       "individualLevels": {
         "medium": 14,
-        "hard": 16
+        "hard": 4
       },
-      "realClueLookups": 360,
-      "sharedInstructionPairs": 24,
-      "source": "content/source/danish-grammar-expansion-01.json",
-      "verification": "Innehållsbygge,360 faktiska ledtrådsuppslag och15 tester i5 filer passerar:30 nya runtime-ID:n,14 Medel/16 Svår,29 nya svarsformer och spelbart danskt alfabet. Alla tidigare banker och exakta nivåtabeller återställs identiskt vid borttagning av tillägget;sex historiska finska/norska kontrollskript passerar. Norsk helhetsacceptans1258/1252 och15096 uppslag samt finsk acceptans1297/1291 och412 unika standard-Lätt-svar bibehålls. Produktionsbygge och TypeScript är obligatoriska före GitHub-sparning;verkliga enhets-/röstkontroller är fortsatt öppna.",
+      "realClueLookups": 216,
+      "sharedInstructionPairs": 12,
+      "source": "content/source/danish-grammar-expansion-02.json",
+      "verification": "18 nya runtime-ID:n och18 nya svarsformer,14 Medel/4 Svår,216 faktiska12-språksuppslag och15 riktade tester i4 filer passerar. Föregående block verifieras fortsatt mot sin historiska fullbankssignatur. Nu48 nya danska uppgifter i denna körning;47 nya svarsformer. Slutligt produktionsbygge,TypeScript och sex finska/norska historiska signaturer körs före GitHub-sparning. Ingen verklig röst-/enhetsacceptans påstås.",
       "remainingOriginalEnglish400DistinctTargetsToReview": 236,
-      "next": "Fortsätt57 planerade danska grammatikövningar:pronomen18,determinativer7,verb18 ochsyntax14. Fortsätt dessutom dansk ursprunglig ordtäckning och nivåer enligt danish75;inget språk färdigmarkeras efter detta block."
+      "next": "Fortsätt39 planerade danska grammatikövningar:pronomen18,determinativer7,syntax14. Ursprunglig ordtäckning,nivåer och övriga öppna danska frågor enligt danish75 kvarstår."
     },
     "next": "da"
   },
@@ -8697,10 +8697,10 @@
       "complete": false,
       "contentComplete": false,
       "newEntriesTarget": 87,
-      "newEntriesImplemented": 30,
-      "remainingNewEntries": 57,
+      "newEntriesImplemented": 48,
+      "remainingNewEntries": 39,
       "originalGrammarEntries": 27,
-      "builtGrammarEntries": 57,
+      "builtGrammarEntries": 75,
       "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json"
     }
   },
@@ -8978,6 +8978,34 @@
     "source": "content/source/danish-grammar-expansion-01.json",
     "verification": "Innehållsbygge,360 faktiska ledtrådsuppslag och15 tester i5 filer passerar:30 nya runtime-ID:n,14 Medel/16 Svår,29 nya svarsformer och spelbart danskt alfabet. Alla tidigare banker och exakta nivåtabeller återställs identiskt vid borttagning av tillägget;sex historiska finska/norska kontrollskript passerar. Norsk helhetsacceptans1258/1252 och15096 uppslag samt finsk acceptans1297/1291 och412 unika standard-Lätt-svar bibehålls. Produktionsbygge och TypeScript är obligatoriska före GitHub-sparning;verkliga enhets-/röstkontroller är fortsatt öppna.",
     "remainingOriginalEnglish400DistinctTargetsToReview": 236,
-    "next": "Fortsätt57 planerade danska grammatikövningar:pronomen18,determinativer7,verb18 ochsyntax14. Fortsätt dessutom dansk ursprunglig ordtäckning och nivåer enligt danish75;inget språk färdigmarkeras efter detta block."
+    "next": "Fortsätt57 planerade danska grammatikövningar:pronomen18,determinativer7,verb18 ochsyntax14. Fortsätt dessutom dansk ursprunglig ordtäckning och nivåer enligt danish75;inget språk färdigmarkeras efter detta block.",
+    "verificationResults": {
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "offlinePrecache": "passed",
+      "bankBytes": 16927677,
+      "tests": "15 passed in5 files"
+    }
+  },
+  "danishGrammarExpansion02": {
+    "date": "2026-11-10T13:25:11.034530Z",
+    "baseCommit": "e59d2b5f1d13922dd4252fb2966c248bac1a0648",
+    "complete": false,
+    "newPlayableEntries": 18,
+    "reviewedNativeCluePairs": 18,
+    "newUniqueAnswerForms": 18,
+    "publishedDanishEntries": 1218,
+    "grammarBefore": 57,
+    "grammarAfter": 75,
+    "individualLevels": {
+      "medium": 14,
+      "hard": 4
+    },
+    "realClueLookups": 216,
+    "sharedInstructionPairs": 12,
+    "source": "content/source/danish-grammar-expansion-02.json",
+    "verification": "18 nya runtime-ID:n och18 nya svarsformer,14 Medel/4 Svår,216 faktiska12-språksuppslag och15 riktade tester i4 filer passerar. Föregående block verifieras fortsatt mot sin historiska fullbankssignatur. Nu48 nya danska uppgifter i denna körning;47 nya svarsformer. Slutligt produktionsbygge,TypeScript och sex finska/norska historiska signaturer körs före GitHub-sparning. Ingen verklig röst-/enhetsacceptans påstås.",
+    "remainingOriginalEnglish400DistinctTargetsToReview": 236,
+    "next": "Fortsätt39 planerade danska grammatikövningar:pronomen18,determinativer7,syntax14. Ursprunglig ordtäckning,nivåer och övriga öppna danska frågor enligt danish75 kvarstår."
   }
 }

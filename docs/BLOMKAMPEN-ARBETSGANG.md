@@ -2425,3 +2425,12 @@ Första block30 nya,individuellt bedömda övningar:18 substantiv och12 adjektiv
 Kontroller:innehållsbygge,360 faktiska tvåvalsuppslag på12 språk,15 riktade tester i5 filer,samt alla sex historiska finska/norska blocksignaturer passerar. Gamla banker och nivåer återställs exakt vid borttagning av tillägget. Aktuell norsk och finsk acceptans ingår i regressionen. Produktionsbygge,TypeScript och faktisk offlineprecache kontrolleras före sparning. Verklig uppläsning/enhetsvisning och tidigare Chromium-/meny/RPC-hinder är öppna till slutöversynen och räknas inte som godkända.
 
 Nästa:fortsätt57 nya danska grammatikövningar och ursprunglig dansk ordtäckning med individuella granskningar. Bas93669ac är senast sparade föregående kontrollpunkt;utkastet finns i den befintliga arbetskopian tills förväntad-SHA-sparningen verifierats. Bevara originalutkastet i e884c95e89d4. Släpp eget flock vid avslut;vid konkurrerande main avbryt utan överlagring och bevara utkastet.
+
+
+## Dansk grammatikutökning02 –fortsatt direkt efter e59d2b5,10 november2026
+
+18 individuellt granskade danska verbövningar:6 nutid,6 datid,3 korta tilläggsformer och3 bydemåde. Danskt nutids-r,svag datid på -ede/-te,boede med bibehållen vokalföljd,gik/drak med enkel k samt luk/sid med enkel konsonant är uttryckliga träningsmål. Ingen automatisk norsk grammatiköverföring.14 Medel/4 Svår,18 nya svarsformer,216 faktiska uppslag och12 gemensamma instruktionspar. Bank1200→1218,grammatik57→75. Totalt48 nya uppgifter med47 nya svarsformer i denna körning;39 av87 preliminärt planerade danska grammatikövningar kvar. Ursprunglig dansk täckning/nivågranskning enligt75 kvarstår separat.
+
+15 tester i4 filer passerar för02,inklusive01,alla nya kanoniska nivåbeslut,alfabet och statusrapportering.01:s tidigare produktion/TypeScript/offlinekontroll passerade med ordbank16927677byte;15 tester i5 filer omfattade finsk/norsk helhetsacceptans. Den avslutande produktionen,TypeScript,SW-precache och sex historiska finska/norska signaturer kontrolleras före andra sparningen. Inga överlappande skribenter eller konkurrerande main har kringgåtts. Inga nya röst-/webbläsarprober och ingen Cloudflare-prob. Eget flock släpps vid avslut.
+
+Nästa:39 danska grammatikövningar(pronomen18,possessiva/demonstrativa former7,syntax14),samt återstående ordtäckning,individuella nivåer,artiklar/massord,ordinal100 och giltiga alternativa svar enligtdanish75. Danskan är inte klar.
