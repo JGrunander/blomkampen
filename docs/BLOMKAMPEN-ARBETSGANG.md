@@ -2447,3 +2447,14 @@ Nästa är ursprunglig dansk ord-/tematäckning och individuell nivågranskning 
 Slutverifiering03:produktionsbygge,TypeScript och faktisk SW-precache passerar. Ordbanken ryms under20MiB och verifieras i serviceworkern;DevPanel är fortsatt undantagen. Ingen verklig enhetsacceptans ingår.
 
 De8 nya possessiva/demonstrativa formerna harmoniseras till dansk ordklass pronoun i linje med befintliga SIT/DETTE och Dansk Sprognævnet;ingen norsk determinativklass kopieras. Särskild regression krävs efter harmoniseringen.
+
+
+### Dansk ordgranskning76 – 2026-11-10T15:44:38.227Z
+
+Färsk main e9aa9e51aa01e7c8d6b9ab7fef34ee1f30799f6c;eget livstidsbundet OS-flock,ingen främmande spärr övertagen. GitHub-först gäller;Cloudflare är separat kvällsuppgift och har inte kontrollerats. Föregående finska utkast är bevarat.
+
+160 befintliga danska direkt/vag-par och160 valda engelska referenspar har fått individuella betydelse-/nivåbeslut i content/source/danish-76.json.29 ändrade nivåer:22 Medel→Lätt,7 Svår→Medel. Övriga131 nivåer behålls. TAL och SIKKER är2 verkligt nya övningsposter och2 nya svarsformer;ANTAL(kvantitet) och TRYG(känsla) bevaras. 12 ytterligare främmande källpar är lästa;14 inkommande betydelsekopplingar och deras danska ledtrådar är synkade.44 nyförfattade främmande stödpar och12 återanvända danska stödtilldelningar är skilda från nya ord. Inga nya grammatikövningar.
+
+Verifierat:1260 danska poster,1254 exakta ordinarie nivåbeslut,6 bevarade separata undantag.263 unika standard-Lätt-svar(240 före),137 kvar till400.1944 faktiska ledtrådsuppslag,160 referensupplösningar och14 inkommande kopplingar;32 tangenttecken gör alla162 granskade svar spelbara.12 riktade tester i4 filer,9 historiska signaturkontroller,innehålls-/produktionsbygge,TypeScript6GiB och faktisk SW-precache passerar. Före/efter-signaturer verifierar återställning av hela banken och alla nivåtabeller. Förväntanskontrollen skiljer okomprimerad källkedja från kompilerad bank,utan att försvaga någon historisk signatur. Ingen full testsvit eller extern modersmålscertifiering. Verklig uppläsning,pek-/rotations-/fullskärmsprov och tidigare oförändrade Chromium/RPC-hinder förblir öppna till slutöversynen.
+
+Nästa:76 distinkta mål och22 extra länkade kontexter(98 sammanhang),6 olänkade kontexter samt andra ursprungliga nybörjarspråk. Artiklar/massord,ordinal100 och accepterade alternativ återstår. Länkning är inte full synonym-/metadatacertifiering. Danskan är inte klar;isländska väntar. Kontrollpunkt danish76 med korrekt overview-historik sparas endast med oförändrad main och förväntad SHA.

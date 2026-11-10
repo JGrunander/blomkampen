@@ -1942,43 +1942,57 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danishGrammarExpansion03",
+    "latestCheckpoint": "danish76",
     "latestVerifiedRun": {
-      "date": "2026-11-10T14:24:35.959385Z",
-      "baseCommit": "f6509c73de76662aacdc34c92df1fb8dbef8a403",
+      "date": "2026-11-10T15:44:38.227Z",
+      "baseCommit": "e9aa9e51aa01e7c8d6b9ab7fef34ee1f30799f6c",
       "complete": false,
-      "newPlayableEntries": 40,
-      "reviewedNativeCluePairs": 40,
-      "newUniqueAnswerForms": 33,
-      "publishedDanishEntries": 1258,
-      "grammarBefore": 75,
-      "grammarAfter": 115,
-      "individualLevels": {
-        "medium": 32,
-        "hard": 8
+      "newPlayableEntries": 2,
+      "newUniqueAnswerForms": 2,
+      "newGrammarEntries": 0,
+      "reviewedNativeCluePairs": 162,
+      "reviewedExistingNativePairs": 160,
+      "reviewedEnglishSourcePairs": 160,
+      "authoredForeignSupportPairs": 44,
+      "changedExistingLevels": 29,
+      "publishedDanishEntries": 1260,
+      "source": "content/source/danish-76.json",
+      "remainingOriginalEnglish400DistinctTargetsToReview": 76,
+      "remainingLinkedSourceContexts": 98,
+      "additionalLinkedSourceContextsBeyondOnePerTarget": 22,
+      "remainingUnlinkedSourceContexts": 6,
+      "verification": "12 riktade tester i4 filer passerar.160 äldre danska par och160 engelska referenspar individuellt granskade;29 nivåändringar,2 nya runtime-ID:n och2 nya svarsformer.1944 faktiska12-språksuppslag,160 källkopplingar och14 berörda inkommande kopplingar kontrollerade.12 ytterligare främmande källpar granskade;44 nyförfattade stödpar och12 återanvända danska stödtilldelningar hålls separat. Hela115-övningsgrammatiken har1380 uppslag. Standard-Lätt263 unika svar,inte400. Föregående hela bank och alla språkens nivåtabeller återställs exakt;9 historiska grammatikkontroller passerar. Produktionsbygge,TypeScript6GiB och faktisk SW-precache passerar. Ingen full testsvit,extern modersmålsgranskning eller verklig enhets-/röstacceptans påstås.",
+      "next": "Fortsätt76 distinkta danska nybörjarmål och22 extra länkade källkontexter,6 olänkade kontexter samt andra ursprungliga språk. Artiklar/massord,ordinal100 och accepterade alternativ kvar. Minst137 ytterligare lämpliga unika standard-Lätt-svar behövs till400;uppmätt i runtime. Danskan och verkliga enhets-/röstkontroller är inte klara.",
+      "ordinaryExactLevelDecisions": 1254,
+      "ordinaryTotalLevels": {
+        "easy": 280,
+        "medium": 511,
+        "hard": 463
       },
-      "realClueLookups": 480,
-      "sharedInstructionPairs": 72,
-      "source": "content/source/danish-grammar-expansion-03.json",
-      "verification": "21 riktade tester i7 filer samt1 separat dansk grammatikacceptans passerar.40 nya ID:n,33 nya svarsformer,32 Medel/8 Svår,480 nya uppslag. Hela115-övningsgrammatiken har1380 tvåvalsuppslag utan utskrivna svar;88 nya kontexter är distinkta,individuellt nivåbedömda och spelbara. Alla1252 ordinarie danska nivåbeslut är exakta. Standard-Lätt är240 unika svar,inte400. Ursprunglig bank/nivåer återställs exakt när deklarerade tillägg tas bort;alla8 historiska blockkontroller passerar. Slutligt produktionsbygge,TypeScript och faktisk SW-precache passerar.",
-      "remainingOriginalEnglish400DistinctTargetsToReview": 236,
-      "next": "Återuppta dansk ordtäckning och individuell nivågranskning enligt danish75:236 engelska nybörjarmål och22 extra kontexter,6 olänkade kontexter samt andra språk. Standard-Lätt240 unika svar;minst160 ytterligare lämpliga unika svar behövs för400-målet,utan mekanisk nivåöverföring. Artiklar/massord,ordinal100 och accepterade alternativ kvar. Isländska påbörjas först efter dansk innehållsacceptans;verkliga enhets-/röstkontroller är öppna till slutöversynen.",
-      "grammarAcceptanceClueLookups": 1380,
-      "activeEasyUniqueAnswers": 240,
-      "remainingEasyUniqueAnswersTo400": 160,
+      "reviewedExistingLevels": {
+        "easy": 87,
+        "medium": 62,
+        "hard": 11
+      },
+      "activeEasyEntries": 263,
+      "activeEasyUniqueAnswers": 263,
+      "remainingEasyUniqueAnswersTo400": 137,
+      "realClueLookups": 1944,
+      "sourceEquivalentResolutions": 160,
+      "additionalIncomingSourceChecks": 14,
+      "reviewedAdditionalForeignSourcePairs": 12,
+      "reusedDanishSupportAssignments": 12,
       "verificationResults": {
         "contentBuild": "passed",
         "productionBuild": "passed",
         "typescript": "passed",
-        "targetedSuite": "21 tests in7 files passed",
-        "danishGrammarAcceptance": "1 additional test passed",
-        "historicalBankAndLevelSignatures": "8 passed",
-        "precacheLimitBytes": 20971520,
+        "targetedTests": "12 passed in4 files",
+        "historicalGrammarChecks": "9 passed",
         "wordbankPrecached": true,
-        "editorExcluded": true,
-        "wordbankBytesBeforeWordClassAlignment": 16986659
-      },
-      "wordClassDecision": "Danish possessive and demonstrative forms use pronoun,matching existing Danish SIT/DETTE and Dansk Sprognævns pronomener classification. The internal determiner area names the training function only;Norwegian determinative classification is not copied."
+        "wordbankBytes": 16995996,
+        "precacheLimitBytes": 20971520,
+        "editorExcluded": true
+      }
     },
     "next": "da"
   },
@@ -8750,9 +8764,9 @@
     "status": "active",
     "delivery": "Verifierade GitHub-kontrollpunkter med korrekt overview-historik. Cloudflare är separat uppskjuten kvällssynkning;inga prober eller väntan i innehållsarbetet.",
     "recovery": "Kontrollera aktiv skribent;använd OS-flock knutet till skrivprocess på gemensam värd. Ingen tidsstämpelbaserad övertagning. Släpp bara eget lås. Färsk main och förväntad SHA vid sparning;ingen force-push.",
-    "previousSavedContentCommit": "0706ffa0241622ca3f7fa6c0b1f8d165d6ba512f",
-    "currentBaseCommit": "e9ecc75285635dd756559eb98009ab6de56ff454",
-    "draftRecovery": "Block03 återhämtat från föregående isolerade utkast;avbruten skrivning e34074d→e9ecc75 dokumenteras med0 införda poster. Nya ljud-/fullskärmskontroller och CSS i e9ecc75 bevaras."
+    "previousSavedContentCommit": "e9aa9e51aa01e7c8d6b9ab7fef34ee1f30799f6c",
+    "currentBaseCommit": "e9aa9e51aa01e7c8d6b9ab7fef34ee1f30799f6c",
+    "draftRecovery": "Föregående finska utkast bevarat. Denna körning använder egen livstidsbunden OS-flock;ingen spärr togs över. Utgångsbygge på färsk main passerar. Källa danish-76.json innehåller160 individuella nivå-/betydelsegranskningar,två nya lexikala poster och deklarerade återställbara rättningar."
   },
   "finnishGrammarExpansion02": {
     "date": "2026-11-10T09:32:42.351945Z",
@@ -9089,6 +9103,57 @@
       "wordbankPrecached": true,
       "editorExcluded": true,
       "wordbankBytesBeforeWordClassAlignment": 16986659
+    }
+  },
+  "danish76": {
+    "date": "2026-11-10T15:44:38.227Z",
+    "baseCommit": "e9aa9e51aa01e7c8d6b9ab7fef34ee1f30799f6c",
+    "complete": false,
+    "newPlayableEntries": 2,
+    "newUniqueAnswerForms": 2,
+    "newGrammarEntries": 0,
+    "reviewedNativeCluePairs": 162,
+    "reviewedExistingNativePairs": 160,
+    "reviewedEnglishSourcePairs": 160,
+    "authoredForeignSupportPairs": 44,
+    "changedExistingLevels": 29,
+    "publishedDanishEntries": 1260,
+    "source": "content/source/danish-76.json",
+    "remainingOriginalEnglish400DistinctTargetsToReview": 76,
+    "remainingLinkedSourceContexts": 98,
+    "additionalLinkedSourceContextsBeyondOnePerTarget": 22,
+    "remainingUnlinkedSourceContexts": 6,
+    "verification": "12 riktade tester i4 filer passerar.160 äldre danska par och160 engelska referenspar individuellt granskade;29 nivåändringar,2 nya runtime-ID:n och2 nya svarsformer.1944 faktiska12-språksuppslag,160 källkopplingar och14 berörda inkommande kopplingar kontrollerade.12 ytterligare främmande källpar granskade;44 nyförfattade stödpar och12 återanvända danska stödtilldelningar hålls separat. Hela115-övningsgrammatiken har1380 uppslag. Standard-Lätt263 unika svar,inte400. Föregående hela bank och alla språkens nivåtabeller återställs exakt;9 historiska grammatikkontroller passerar. Produktionsbygge,TypeScript6GiB och faktisk SW-precache passerar. Ingen full testsvit,extern modersmålsgranskning eller verklig enhets-/röstacceptans påstås.",
+    "next": "Fortsätt76 distinkta danska nybörjarmål och22 extra länkade källkontexter,6 olänkade kontexter samt andra ursprungliga språk. Artiklar/massord,ordinal100 och accepterade alternativ kvar. Minst137 ytterligare lämpliga unika standard-Lätt-svar behövs till400;uppmätt i runtime. Danskan och verkliga enhets-/röstkontroller är inte klara.",
+    "ordinaryExactLevelDecisions": 1254,
+    "ordinaryTotalLevels": {
+      "easy": 280,
+      "medium": 511,
+      "hard": 463
+    },
+    "reviewedExistingLevels": {
+      "easy": 87,
+      "medium": 62,
+      "hard": 11
+    },
+    "activeEasyEntries": 263,
+    "activeEasyUniqueAnswers": 263,
+    "remainingEasyUniqueAnswersTo400": 137,
+    "realClueLookups": 1944,
+    "sourceEquivalentResolutions": 160,
+    "additionalIncomingSourceChecks": 14,
+    "reviewedAdditionalForeignSourcePairs": 12,
+    "reusedDanishSupportAssignments": 12,
+    "verificationResults": {
+      "contentBuild": "passed",
+      "productionBuild": "passed",
+      "typescript": "passed",
+      "targetedTests": "12 passed in4 files",
+      "historicalGrammarChecks": "9 passed",
+      "wordbankPrecached": true,
+      "wordbankBytes": 16995996,
+      "precacheLimitBytes": 20971520,
+      "editorExcluded": true
     }
   }
 }
