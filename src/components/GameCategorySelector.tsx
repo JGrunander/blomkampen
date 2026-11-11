@@ -18,6 +18,7 @@ const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 
 function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
+ const [draftSoundPlay,setDraftSoundPlay]=useState(false);
  const [draft,setDraft]=useState<WordFilter>(wordFilter);
  const [custom,setCustom]=useState(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));
  const groups=useMemo(()=>buildCategoryMenu(language),[language]);
@@ -27,7 +28,7 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
  const options=[all,...menuGroupOrder.flatMap(group=>groups[group])];
  const selected=(filter:WordFilter,value:WordFilter=draft)=>value.type==='multi'?value.selections.some(f=>sameMenuFilter(f,filter)):sameMenuFilter(value,filter);
  const label=(filter:WordFilter):string=>sameMenuFilter(filter,shuffleThemes)?text.themeMode:filter.type==='multi'?filter.selections.map(f=>label(f)).join(', '):options.find(o=>sameMenuFilter(o.filter,filter))?.label??text.all;
- const changeOpen=(value:boolean)=>{if(value){setDraft(wordFilter);setCustom(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
+ const changeOpen=(value:boolean)=>{if(value){setDraftSoundPlay(!!soundPlay);setDraft(wordFilter);setCustom(wordFilter.type!=='all'&&!sameMenuFilter(wordFilter,shuffleThemes));}setOpen(value);};
  const choose=(filter:MenuOption['filter'])=>{
   const separate = (value: WordFilter) => ([...groups.early,...groups.signs,...groups.gymnasium]).some(option=>sameMenuFilter(option.filter,value));
   if(separate(filter)||separate(draft)){setDraft(filter);return;}
@@ -42,14 +43,8 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
   <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
    <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
-    {language === 'sv' && onSoundPlay && (
-      <button type="button" className="category-choice mb-2 w-full rounded-xl border-2 p-3 text-left font-bold" aria-pressed={!!soundPlay}
-        onClick={() => { setOpen(false); onSoundPlay(); }}>
-        Bornholmslek
-      </button>
-    )}
-    <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[{active:!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setCustom(false);setDraft({type:'all'});}}, {active:shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setCustom(false);setDraft(shuffleThemes);}}, {active:custom,title:text.multiple,notice:text.trainingNotice,activate:()=>{if(!custom)setDraft({type:'all'});setCustom(true);}}].map((mode,index)=><Fragment key={index}><button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} className="category-choice" style={{width:'100%',marginTop:index?10:0,padding:14,borderWidth:2,borderColor:mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:mode.active?'hsl(var(--category-accent))':'hsl(var(--card))',color:mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))'}}><span style={{display:'flex',gap:12,alignItems:'center'}}><span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:'50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active&&<span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>}</span><span className="category-choice-copy"><strong>{mode.title}</strong><small style={{color:'inherit',opacity:.9}}>{mode.notice}</small></span></span></button>
-     {index===0&&!custom&&draft.type==='all'&&<label className="my-3 px-3 flex items-center gap-2">
+    <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[{active:!draftSoundPlay&&!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft({type:'all'});}}, ...(language==='sv'&&onSoundPlay?[{active:draftSoundPlay,title:'Bornholmslek',notice:'Lyssna och välj bilden som passar.',activate:()=>{setDraftSoundPlay(true);setCustom(false);}}]:[]), {active:!draftSoundPlay&&shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft(shuffleThemes);}}, {active:!draftSoundPlay&&custom,title:text.multiple,notice:text.trainingNotice,activate:()=>{setDraftSoundPlay(false);if(!custom)setDraft({type:'all'});setCustom(true);}}].map((mode,index)=><Fragment key={index}><button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} className="category-choice" style={{width:'100%',marginTop:index?10:0,padding:14,borderWidth:2,borderColor:mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:mode.active?'hsl(var(--category-accent))':'hsl(var(--card))',color:mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))'}}><span style={{display:'flex',gap:12,alignItems:'center'}}><span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:'50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active&&<span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>}</span><span className="category-choice-copy"><strong>{mode.title}</strong><small style={{color:'inherit',opacity:.9}}>{mode.notice}</small></span></span></button>
+     {index===0&&!draftSoundPlay&&!custom&&draft.type==='all'&&<label className="my-3 px-3 flex items-center gap-2">
      <input type="checkbox" checked={!!draft.includeThemes} onChange={event=>setDraft({type:'all',includeThemes:event.target.checked})}/>
      {text.includeThemes}
     </label>}
@@ -67,9 +62,9 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
     </details>)}
    </div>
    <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
-    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{(custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
-    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{onWordFilterChange(draft);setOpen(false);}}>{custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
-    <ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} label={label(draft)} disabled={custom&&draft.type==='all'}/>
+    <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&<span className="category-picker-chip">Bornholmslek</span>}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
+    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?'Träna Bornholmslek':custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    {!draftSoundPlay&&<ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}
    </div>
   </PopoverContent>
  </Popover>;
