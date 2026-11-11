@@ -10,7 +10,7 @@ import source02 from '../../content/source/danish-grammar-expansion-02.json';
 import source03 from '../../content/source/danish-grammar-expansion-03.json';
 it('accepts the88 native extension tasks against exact canonical levels,distinct contexts and preserved exceptions',()=>{
  const sources=[...source01.rows,...source02.rows,...source03.rows];expect(sources).toHaveLength(88);expect(new Set(sources.map(r=>r.entry.entryId)).size).toBe(88);expect(new Set(sources.map(r=>r.entry.exercisePrompt)).size).toBe(88);
- const words=publishedWords('da'),ordinary=words.filter(w=>!isSeparateLevelWord(w));expect(words).toHaveLength(1529);expect(ordinary).toHaveLength(1523);
+ const words=publishedWords('da'),ordinary=words.filter(w=>!isSeparateLevelWord(w));expect(words).toHaveLength(1530);expect(ordinary).toHaveLength(1523);
  for(const w of ordinary){const d=wordLevelDecisions.da[w.entryId!]!;expect(d.word,w.entryId).toBe(w.word.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase());expect(gameplayWordLevel(w,'da'),w.entryId).toBe(d.level);}
  for(const r of sources){const w=words.find(w=>w.entryId===r.entry.entryId)!;expect(gameplayWordLevel(w,'da')).toBe(r.level);expect(w.exerciseType).toBe('grammar-completion');}
  const easy=eligibleGameplayWords(words,'easy','da');const uniqueEasyAnswers=new Set(easy.map(w=>w.word)).size;

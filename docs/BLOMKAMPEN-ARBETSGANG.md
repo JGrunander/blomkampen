@@ -2640,3 +2640,14 @@ Slutverifiering danish94Recovered: Återgranskat12 danska titlar/12 native par,1
 Fyra438-stödtestavvikelser individuellt utredda. Två danska stödpar rättade:УЧИТИ i bokstavsinlärning kopplas till befintligt LÆRE i stället för STUDERE;КОЛИБА behåller HYTTE men stödfrågan gäller enkel stuga/skydd utan lägerbegränsning. Nyare SANDWICH-/BÆK-par bevaras. Testet har4 explicita granskade undantag från äldre70/71-fixtur;övriga434 riktningar har oförändrade förväntningar.7 par granskade,0 nya poster,0 nya svar,0 nivåändringar.438 faktiska danska stöduppslag och24 tvåspråksriktningar för berörda2 poster passerar.19 tester i5 filer,innehålls-/produktionsbygge,TypeScript och bevarandekontroller passerar;hela gamla banken restaureras exakt efter deklarerade2 stödpar/1 omriktad länk. Helbanken1529/18348 uppslag och400 unika Lätt-svar oförändrad. Ingen fullspråks-/enhetscertifiering.
 
 Fortsätt full dansk ord-/tematäckning och kvarvarande blandbetydelse-/sångkontexter. Standard-Lätt400 är uppnått;danskan är inte klar och isländska väntar. Full produkt-,röst-/enhetsöversyn återstår. Cloudflare separat.
+
+
+### danish96 – 2026-11-11T00:21:23.084834Z
+
+Färsk main3520e53 bygger.1 nytt runtime-ID/primärt Latin-namnsvar,0 nya grammatikposter;193 äldre+12 nya par individuellt granskade.31 äldre par preciserade,1 exakt betydelselänk.22 tester i6 hela riktade filer,innehålls-/produktionsbygge,TypeScript6GiB och3 bevarandekontroller passerar.1530 danska poster och18360 faktiska tvåvalsuppslag;alla tecken spelbara,400 unika standard-Lätt-svar oförändrat. Inget äldre svar eller nivåbeslut ändrat. Initialt källcheckfel var VM-prototypjämförelse av identiskt native par;normalisering över VM-gränsen rättad och kontrollen omkörd exit0,inte dolt. Full produkt-,röst-/enhetsacceptans är fortfarande öppen.
+
+Ett nytt kulturellt namn fyller en faktisk avgränsad lucka. Tyngdpunkten är205 individuella språkpar och31 meningsrättningar,inte artificiellt många nya ord eller en fast liten ordgräns.16 befintliga referenter har var sitt granskat nivåbeslut och12 stödpar. Handskarnas separata fingerfack,vanternas gemensamma rum och jul/serbiskt nyår skiljs åt i båda valen. Latin-namnetDEDA MRAZ fårSvår;serbiskt facit är fortfarandeДЕДА МРАЗ och dess danska stödtext kräver inte latinsk skrift. BARNEVOGN finns och dubbleras inte somBARNVOGN.
+
+144 grupper/294 källsammanhang återstår som typ-/betydelsekö,inte294 saknade ord. Danskan är inte klar;barnviseluckor kräver belagd lokaltext och rättigheter. Inga påhittade verser eller nya spellägen.
+
+Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat.

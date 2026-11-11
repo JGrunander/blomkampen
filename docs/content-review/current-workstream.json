@@ -1942,25 +1942,36 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish95",
+    "latestCheckpoint": "danish96",
     "latestVerifiedRun": {
-      "date": "2026-11-10T23:27:17.649348Z",
+      "date": "2026-11-11T00:21:23.084834Z",
+      "baseCommit": "3520e53a49fac00cc5e92620db84c631e1d46667",
       "complete": false,
-      "baseCommit": "4cdb9ebecd3a6a0fb3f59901fdd242ebb89b2018",
-      "newPlayableEntries": 0,
-      "newPrimaryAnswerForms": 0,
+      "newPlayableEntries": 1,
+      "newPrimaryAnswerForms": 1,
       "newGrammarEntries": 0,
-      "changedDanishSupportPairs": 2,
-      "retargetedMeaningLinks": 1,
-      "reviewedPairs": 7,
-      "publishedDanishEntries": 1529,
+      "reviewedOldPairs": 193,
+      "authoredNewPairs": 12,
+      "changedOldPairs": 31,
+      "newMeaningLinks": 1,
+      "publishedDanishEntries": 1530,
       "activeEasyUniqueAnswers": 400,
-      "verification": "Fyra438-stödtestavvikelser individuellt utredda. Två danska stödpar rättade:УЧИТИ i bokstavsinlärning kopplas till befintligt LÆRE i stället för STUDERE;КОЛИБА behåller HYTTE men stödfrågan gäller enkel stuga/skydd utan lägerbegränsning. Nyare SANDWICH-/BÆK-par bevaras. Testet har4 explicita granskade undantag från äldre70/71-fixtur;övriga434 riktningar har oförändrade förväntningar.7 par granskade,0 nya poster,0 nya svar,0 nivåändringar.438 faktiska danska stöduppslag och24 tvåspråksriktningar för berörda2 poster passerar.19 tester i5 filer,innehålls-/produktionsbygge,TypeScript och bevarandekontroller passerar;hela gamla banken restaureras exakt efter deklarerade2 stödpar/1 omriktad länk. Helbanken1529/18348 uppslag och400 unika Lätt-svar oförändrad. Ingen fullspråks-/enhetscertifiering.",
-      "next": "Fortsätt full dansk ord-/tematäckning och kvarvarande blandbetydelse-/sångkontexter. Standard-Lätt400 är uppnått;danskan är inte klar och isländska väntar. Full produkt-,röst-/enhetsöversyn återstår. Cloudflare separat.",
-      "resolvedPriorTest": "danishVocabularySupport.test.ts:all4 tests pass after explicit review of4 current overrides;not a whole-product-suite pass",
-      "checksOutsideScope": "Other historical foreign support languages remain unchanged and not newly certified. Full product/audio/device checks open."
+      "verification": "Färsk main3520e53 bygger.1 nytt runtime-ID/primärt Latin-namnsvar,0 nya grammatikposter;193 äldre+12 nya par individuellt granskade.31 äldre par preciserade,1 exakt betydelselänk.22 tester i6 hela riktade filer,innehålls-/produktionsbygge,TypeScript6GiB och3 bevarandekontroller passerar.1530 danska poster och18360 faktiska tvåvalsuppslag;alla tecken spelbara,400 unika standard-Lätt-svar oförändrat. Inget äldre svar eller nivåbeslut ändrat. Initialt källcheckfel var VM-prototypjämförelse av identiskt native par;normalisering över VM-gränsen rättad och kontrollen omkörd exit0,inte dolt. Full produkt-,röst-/enhetsacceptans är fortfarande öppen.",
+      "next": "Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat.",
+      "scope": "16 befintliga danska referenter ochalla12 stödval granskas individuellt;serbiskt källpar granskat separat. DEDA MRAZ latiniserat namn i danska spelet;befintlig serbisk kyrillisk svarsidentitet och dess självständiga danska stödtext bevaras. BARNEVOGN finns redan;ingen svenskstavad dubblett införs.",
+      "coverageQueue": {
+        "groups": 144,
+        "sourceContexts": 294,
+        "interpretation": "Granskningsköer för olika typer,språkegna former och skilda betydelser;inte294 bevisat saknade danska ord."
+      },
+      "semanticResolution": {
+        "legacy.sr.0339": "resolved-by-new-danish-native-name-and-explicit-link;source-Danish-clue-preserved",
+        "broadHandwearSources": "native-HANDSKER/VANTER-coverage-present;no-false-single-exact-link",
+        "strollerSources": "BARNEVOGN/KLAPVOGN-already-present;not-duplicated"
+      },
+      "scopeLimit": "Ett nytt kulturellt namn fyller en faktisk avgränsad lucka. Tyngdpunkten är205 individuella språkpar och31 meningsrättningar,inte artificiellt många nya ord eller en fast liten ordgräns."
     },
-    "next": "Fortsätt full dansk ord-/tematäckning och kvarvarande blandbetydelse-/sångkontexter. Standard-Lätt400 är uppnått;danskan är inte klar och isländska väntar. Full produkt-,röst-/enhetsöversyn återstår. Cloudflare separat."
+    "next": "Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10057,5 +10068,39 @@
       "danish95"
     ],
     "limits": "Source93/94 authored and reviewed in earlier isolated work,revalidated here;not a fresh144-pair authorship claim. All12 new exercises become shared only with this run19 GitHub checkpoint. Full Danish coverage still open."
+  },
+  "danish96": {
+    "date": "2026-11-11T00:21:23.084834Z",
+    "baseCommit": "3520e53a49fac00cc5e92620db84c631e1d46667",
+    "complete": false,
+    "newPlayableEntries": 1,
+    "newPrimaryAnswerForms": 1,
+    "newGrammarEntries": 0,
+    "reviewedOldPairs": 193,
+    "authoredNewPairs": 12,
+    "changedOldPairs": 31,
+    "newMeaningLinks": 1,
+    "publishedDanishEntries": 1530,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Färsk main3520e53 bygger.1 nytt runtime-ID/primärt Latin-namnsvar,0 nya grammatikposter;193 äldre+12 nya par individuellt granskade.31 äldre par preciserade,1 exakt betydelselänk.22 tester i6 hela riktade filer,innehålls-/produktionsbygge,TypeScript6GiB och3 bevarandekontroller passerar.1530 danska poster och18360 faktiska tvåvalsuppslag;alla tecken spelbara,400 unika standard-Lätt-svar oförändrat. Inget äldre svar eller nivåbeslut ändrat. Initialt källcheckfel var VM-prototypjämförelse av identiskt native par;normalisering över VM-gränsen rättad och kontrollen omkörd exit0,inte dolt. Full produkt-,röst-/enhetsacceptans är fortfarande öppen.",
+    "next": "Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat.",
+    "scope": "16 befintliga danska referenter ochalla12 stödval granskas individuellt;serbiskt källpar granskat separat. DEDA MRAZ latiniserat namn i danska spelet;befintlig serbisk kyrillisk svarsidentitet och dess självständiga danska stödtext bevaras. BARNEVOGN finns redan;ingen svenskstavad dubblett införs.",
+    "coverageQueue": {
+      "groups": 144,
+      "sourceContexts": 294,
+      "interpretation": "Granskningsköer för olika typer,språkegna former och skilda betydelser;inte294 bevisat saknade danska ord."
+    },
+    "semanticResolution": {
+      "legacy.sr.0339": "resolved-by-new-danish-native-name-and-explicit-link;source-Danish-clue-preserved",
+      "broadHandwearSources": "native-HANDSKER/VANTER-coverage-present;no-false-single-exact-link",
+      "strollerSources": "BARNEVOGN/KLAPVOGN-already-present;not-duplicated"
+    },
+    "scopeLimit": "Ett nytt kulturellt namn fyller en faktisk avgränsad lucka. Tyngdpunkten är205 individuella språkpar och31 meningsrättningar,inte artificiellt många nya ord eller en fast liten ordgräns."
+  },
+  "recoveryRun20": {
+    "lastSavedLanguageCommit": "3520e53a49fac00cc5e92620db84c631e1d46667",
+    "draft": "run20-work;main unchanged at start",
+    "lock": "Own lifetime OS flock on verified shared host dd457beb208d;no foreign lock removed. Recheck main and expected SHA before every write.",
+    "cloudflare": "Separate;not probed."
   }
 }
