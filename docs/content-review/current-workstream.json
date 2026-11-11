@@ -1942,21 +1942,21 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish126",
+    "latestCheckpoint": "danish127",
     "latestVerifiedRun": {
-      "date": "2026-11-11T20:25:42.482Z",
-      "baseCommit": "f255e1d755641bc90048342d74e30b79c2279332",
+      "date": "2026-11-11T21:23:16.614Z",
+      "baseCommit": "eacd836d2d909396e2a0bd8aefde4e0a02d8e895",
       "complete": false,
       "newPlayableEntries": 0,
       "newGrammarEntries": 0,
-      "reviewedPairs": 126,
+      "reviewedPairs": 168,
       "publishedDanishEntries": 1676,
-      "scope": "126 unika språkpar granskade i 33 utländska TV-kontexter samt fem befintliga danska kontrastmål; 19 danska stödpar preciserade. Inga nya poster eller grammatikövningar.",
-      "report": "content/source/danish-126.json",
-      "next": "Nästa: jämför sex kvarvarande TV-grupper med 36 aktuella utländska källkontexter mot danskt stöd och åtta befintliga danska kontrastmål. Förberett urval: 72 ursprungs-/danskpar och 96 par för danska mål; inventeringen räknas inte som granskade par eller saknade ord. Rapport: docs/content-review/danish-tv-remaining-source-contexts-2026-11-11.json. Därefter stäm av den historiska betydelsekön mot tidigare funktionell acceptans. Trollmor-sångkontexten och full dansk täckning återstår. Röst-, enhets-, breda sluttester och prestanda är öppna; isländska väntar.",
-      "verification": "Gemensam slutkontroll för125+126: innehålls- och produktionsbygge, app-TypeScript med 4 GiB, 54 riktade tester i 17 filer samt 62 käll-/bevarandekontroller godkända.126 omfattar 126 granskade par och 19 ändrade danska stödpar;125 omfattar 148 granskade par och 14 ändrade danska stödpar. Hela körning40:1066 unika granskade par och332 faktiskt ändrade runtime-par, uppmätta mot oförändrat utgångsurval; inga nya poster eller svarsstavningar.1676 danska poster,196 grammatikposter,82 sångluckor och20112 verkliga danska uppslag. Svar,nivåer,egna källtexter,kategorier ochbilder bevaras. Ingen fullsvits-,röst-,enhets- eller prestandaacceptans."
+      "scope": "168 unika språkpar granskade i 36 utländska TV-kontexter samt åtta befintliga danska kontrastmål; 25 danska stödpar preciserade. Inga nya poster eller grammatikövningar.",
+      "report": "content/source/danish-127.json",
+      "next": "TV-urvalets36 källkontexter är nu jämförda;det är inte en hel dansk språkacceptans. Nästa: stäm av den historiska betydelsekön mot granskningarna107,114,117–127 och fastställ kvarvarande funktionella luckor. Trollmor-sångkontexten och full ord-/tematäckning återstår. Röst-,enhets-,bredtest- och prestandakontroller förblir öppna;isländska väntar.",
+      "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB), 26 riktade tester i 8 filer och 63 käll-/bevarandekontroller godkända. 20112 verkliga danska ledtrådsuppslag; svar, nivåer, egna källtexter, kategorier och bilder oförändrade. Röst-, enhets-, prestanda- och breda slutkontroller är öppna."
     },
-    "next": "Nästa: jämför sex kvarvarande TV-grupper med 36 aktuella utländska källkontexter mot danskt stöd och åtta befintliga danska kontrastmål. Förberett urval: 72 ursprungs-/danskpar och 96 par för danska mål; inventeringen räknas inte som granskade par eller saknade ord. Rapport: docs/content-review/danish-tv-remaining-source-contexts-2026-11-11.json. Därefter stäm av den historiska betydelsekön mot tidigare funktionell acceptans. Trollmor-sångkontexten och full dansk täckning återstår. Röst-, enhets-, breda sluttester och prestanda är öppna; isländska väntar."
+    "next": "TV-urvalets36 källkontexter är nu jämförda;det är inte en hel dansk språkacceptans. Nästa: stäm av den historiska betydelsekön mot granskningarna107,114,117–127 och fastställ kvarvarande funktionella luckor. Trollmor-sångkontexten och full ord-/tematäckning återstår. Röst-,enhets-,bredtest- och prestandakontroller förblir öppna;isländska väntar."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -11128,6 +11128,41 @@
     },
     "reviewedPairsInThisInventory": 0,
     "notMissingWordCounts": true,
-    "complete": false
+    "complete": false,
+    "subsequentResolution": {
+      "checkpoint": "danish127",
+      "reviewedForeignContexts": 36,
+      "reviewedPairs": 168,
+      "changedDanishSupportPairs": 25,
+      "newEntries": 0,
+      "scope": "Alla36 inventerade kontexter samt8 befintliga danska mål granskade; detta är inte full dansk acceptans."
+    }
+  },
+  "danish127": {
+    "date": "2026-11-11T21:23:16.614Z",
+    "baseCommit": "eacd836d2d909396e2a0bd8aefde4e0a02d8e895",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 168,
+    "changedPairs": 25,
+    "report": "content/source/danish-127.json",
+    "summary": "168 unika språkpar granskade i 36 utländska TV-kontexter samt åtta befintliga danska kontrastmål; 25 danska stödpar preciserade. Inga nya poster eller grammatikövningar.",
+    "remaining": "TV-urvalets36 källkontexter är nu jämförda;det är inte en hel dansk språkacceptans. Nästa: stäm av den historiska betydelsekön mot granskningarna107,114,117–127 och fastställ kvarvarande funktionella luckor. Trollmor-sångkontexten och full ord-/tematäckning återstår. Röst-,enhets-,bredtest- och prestandakontroller förblir öppna;isländska väntar.",
+    "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB), 26 riktade tester i 8 filer och 63 käll-/bevarandekontroller godkända. 20112 verkliga danska ledtrådsuppslag; svar, nivåer, egna källtexter, kategorier och bilder oförändrade. Röst-, enhets-, prestanda- och breda slutkontroller är öppna."
+  },
+  "recoveryRun41": {
+    "baseCommit": "eacd836d2d909396e2a0bd8aefde4e0a02d8e895",
+    "previousSavedCommit": "eacd836d2d909396e2a0bd8aefde4e0a02d8e895",
+    "host": "6f19727513c0",
+    "lockPath": "/workspace/scratch/.blomkampen-content.flock",
+    "lockSession": 95772,
+    "lockProcessAsReportedByOwnerNamespace": 2,
+    "lockMethod": "Eget livstidsbundet OS-flock; ingen främmande spärr borttagen. Källblobbar matchade färsk main. Fyra kända genererade skillnader undantas från uppladdning. Ingen tidsbaserad övertagning. Eget lås släpps vid avslut.",
+    "draftPath": "/workspace/scratch/1d034de52893/run38-work",
+    "githubFirst": true,
+    "cloudflare": "Separat kvällsuppgift, inga prober. GitHub-sparning är inte verifierad publicering.",
+    "oneOffSoundCheck": "Redan löst i run38; inte upprepad.",
+    "currentCheckpoint": "danish127",
+    "next": "TV-urvalets36 källkontexter är nu jämförda;det är inte en hel dansk språkacceptans. Nästa: stäm av den historiska betydelsekön mot granskningarna107,114,117–127 och fastställ kvarvarande funktionella luckor. Trollmor-sångkontexten och full ord-/tematäckning återstår. Röst-,enhets-,bredtest- och prestandakontroller förblir öppna;isländska väntar."
   }
 }

@@ -3107,3 +3107,23 @@ Den första126-källkontrollen projicerade felaktigt bort det nya126-lagret. Ban
 
 Nästa säkra block: Nästa: jämför sex kvarvarande TV-grupper med 36 aktuella utländska källkontexter mot danskt stöd och åtta befintliga danska kontrastmål. Förberett urval: 72 ursprungs-/danskpar och 96 par för danska mål; inventeringen räknas inte som granskade par eller saknade ord. Rapport: docs/content-review/danish-tv-remaining-source-contexts-2026-11-11.json. Därefter stäm av den historiska betydelsekön mot tidigare funktionell acceptans. Trollmor-sångkontexten och full dansk täckning återstår. Röst-, enhets-, breda sluttester och prestanda är öppna; isländska väntar.
 Inventeringens36 sammanhang är inte36 saknade danska ord och inventeringen räknas inte som ny språkgranskning. Övriga historiska länkgrupper får inte användas som saknat-ord-tal utan betydelseavstämning. Cloudflare förblir separat; ingen prob eller publiceringsverifiering görs här.
+
+
+### danish127 – 2026-11-11T21:23:16.614Z
+
+168 unika språkpar granskade i 36 utländska TV-kontexter samt åtta befintliga danska kontrastmål; 25 danska stödpar preciserade. Inga nya poster eller grammatikövningar.
+
+36 ursprungspar och36 danska stödpar jämförs individuellt;åtta befintliga danska kontrastmål granskas på12 språk. Totalt168 olika par.
+
+Survivor-varianterna får inte låna norsk Robinson-identitet eller en ledtråd om romanfigurens namn. Franska och finska lokala kontexter hålls isär;generiska formatfrågor ges inget påhittat land.
+
+The Voice-frågor på engelska och franska görs inte norska enbart på grund av en äldre fallback. Tyska,finska och kinesiska titelkontexter preciseras. Svenska Melodifestivalen, internationella tävlingen, DR:s barntävling och dansk nationell uttagning bevaras som olika mål.
+
+Alla egna källtexter,facit,nivåer,bilder,kategorier och alfabet bevaras. Inga nya ord,grammatikposter eller exakta länkar införs.
+
+Källor: https://www.cbs.com/shows/survivor/, https://www.tf1.fr/tf1/koh-lanta, https://www.nelonen.fi/ohjelmat/selviytyjat-suomi. 127 sparas som egen verifierad GitHub-kontrollpunkt efter eacd836d, som innehåller125 och126.127:s frysta före-bank är den verifierade126-banken på denna main-bas; ingen osparad ändring räknas som levererad före GitHub-sparningen.
+
+TV-urvalets36 källkontexter är nu jämförda;det är inte en hel dansk språkacceptans. Nästa: stäm av den historiska betydelsekön mot granskningarna107,114,117–127 och fastställ kvarvarande funktionella luckor. Trollmor-sångkontexten och full ord-/tematäckning återstår. Röst-,enhets-,bredtest- och prestandakontroller förblir öppna;isländska väntar.
+
+Slutkontroll127: Innehålls- och produktionsbygge, app-TypeScript (4 GiB), 26 riktade tester i 8 filer och 63 käll-/bevarandekontroller godkända. 20112 verkliga danska ledtrådsuppslag; svar, nivåer, egna källtexter, kategorier och bilder oförändrade. Röst-, enhets-, prestanda- och breda slutkontroller är öppna.
+Eacd836d är föregående sparade main. Ingen främmande spärr har tagits bort; eget OS-flock är bundet till skrivprocessens livstid. GitHub först, Cloudflare separat.
