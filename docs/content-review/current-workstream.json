@@ -1942,29 +1942,29 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish99",
+    "latestCheckpoint": "danish100",
     "latestVerifiedRun": {
-      "date": "2026-11-11T01:21:18.285015Z",
-      "baseCommit": "0ba2a3482c6a4a7d9085316b651c5ed6c95b9fff",
+      "date": "2026-11-11T01:29:44.020446Z",
+      "baseCommit": "dae0b485c7ca0898e7e50455bc606d916d7834b6",
       "complete": false,
-      "newPlayableEntries": 24,
-      "newGrammarEntries": 24,
-      "newPrimaryAnswerForms": 20,
-      "reusedPrimarySpellings": [
-        "CYKLER",
-        "FISK",
-        "SKO",
-        "ÆG"
-      ],
-      "reviewedPairs": 288,
+      "newPlayableEntries": 0,
+      "newPrimaryAnswerForms": 0,
+      "newGrammarEntries": 0,
+      "reviewedPairs": 55,
+      "changedPairs": 24,
+      "newMeaningLinks": 3,
       "publishedDanishEntries": 1555,
       "activeEasyUniqueAnswers": 400,
       "builtGrammarEntries": 164,
-      "verification": "Färsk main0ba2a34 bygger.24 nya grammar-completion-ID:n med16 obestämda och8 bestämda pluraler;288 verkliga tvåvalsuppslag på12 språk.22 Medel/2 Svår individuellt bedömda.20 nya primära stavningar;CYKLER,FISK,SKO,ÆG återanvänds med andra morfologiska mål.18 riktade tester i5 hela filer,innehålls-/produktionsbygge,TypeScript6GiB och2 bevarandekontroller passerar. Helbanken1555 poster/18660 ledtrådsuppslag ochspelbara tecken;400 unika standard-Lätt-svar oförändrat. All äldre bank ochalla äldre nivåer restaureras exakt. Inga fullprodukt-/röst-/enhetstester påstås godkända.",
-      "next": "Fortsätt återstående danska betydelsefall förRIKKOA,krypning,handhållning ochbarnvisor. KØDBOLLER har nu egen inflektionsövning,inte en falsk vocabulary→grammar-länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhetsöversyn öppen;Cloudflare separat.",
-      "targetedTests": 18
+      "verification": "24 befintliga KRAVLE/HOLDE-par preciserade på12 språk;3 granskade japanska/koreanska källkopplingar.55 unika äldre par granskade,96 faktiska riktade ledtrådsuppslag. RIKKOA har funktionellt stöd i KNÆKKE/ØDELÆGGE;ingen falsk universell en-till-en-länk. Inga nya poster eller nivåändringar i detta delblock. Slutligt innehålls-/produktionsbygge,22 tester i6 hela riktade filer och36 riktade innehålls-/bevarandekontroller passerar efter sista koreanska språkjusteringen;TypeScript6GiB passerade för oförändrad kod. Helbanken1555 poster/18660 verkliga ledtrådsuppslag ochspelbara tecken,400 unika standard-Lätt-svar. Alla äldre bankfält restaureras exakt efter deklarerad patch,hela ordnivåfilen oförändrad. Full produkt-/röst-/enhetsacceptans fortsatt öppen.",
+      "next": "Fortsätt dansk full ord-/tematäckning från aktuell kö:136 grupper/286 källsammanhang är granskningskö,inte saknade ord. Bedöm blandbetydelser ochbelagda lokala barnviseluckor utan påhittade verser. KRAVLE/HOLDE har avgränsade källkopplingar;RIKKOA har funktionellt stöd ochKØDBOLLER språkegen pluralträning. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsöversyn öppen;Cloudflare separat. Nästa konkreta jämförelse:svensk/finsk allmän PENNA/KYNÄ mot befintliga BLYANT,KUGLEPEN ochPEN;franskt/japanskt/koreanskt bläckredskap måste få rätt avgränsning. Granska återstående GLIMMER/trådpynt ochfranskt sandwich utan dubbletter.",
+      "targetedTests": 22,
+      "actualLookupDirections": 96,
+      "wholeBankLookups": 18660,
+      "remainingReviewGroups": 136,
+      "remainingSourceContexts": 286
     },
-    "next": "Fortsätt återstående danska betydelsefall förRIKKOA,krypning,handhållning ochbarnvisor. KØDBOLLER har nu egen inflektionsövning,inte en falsk vocabulary→grammar-länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhetsöversyn öppen;Cloudflare separat."
+    "next": "Fortsätt dansk full ord-/tematäckning från aktuell kö:136 grupper/286 källsammanhang är granskningskö,inte saknade ord. Bedöm blandbetydelser ochbelagda lokala barnviseluckor utan påhittade verser. KRAVLE/HOLDE har avgränsade källkopplingar;RIKKOA har funktionellt stöd ochKØDBOLLER språkegen pluralträning. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsöversyn öppen;Cloudflare separat. Nästa konkreta jämförelse:svensk/finsk allmän PENNA/KYNÄ mot befintliga BLYANT,KUGLEPEN ochPEN;franskt/japanskt/koreanskt bläckredskap måste få rätt avgränsning. Granska återstående GLIMMER/trådpynt ochfranskt sandwich utan dubbletter."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10208,9 +10208,72 @@
     "targetedTests": 18
   },
   "recoveryRun21": {
-    "previousSavedLanguageCommit": "0ba2a3482c6a4a7d9085316b651c5ed6c95b9fff",
+    "previousSavedLanguageCommit": "dae0b485c7ca0898e7e50455bc606d916d7834b6",
     "draft": "run21-work",
     "lock": "Own lifetime OS flock on verified shared host dd457beb208d;fresh main and expected SHA required. No foreign lock removed.",
     "cloudflare": "Separate;not probed."
+  },
+  "danish100": {
+    "date": "2026-11-11T01:29:44.020446Z",
+    "baseCommit": "dae0b485c7ca0898e7e50455bc606d916d7834b6",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newPrimaryAnswerForms": 0,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 55,
+    "changedPairs": 24,
+    "newMeaningLinks": 3,
+    "publishedDanishEntries": 1555,
+    "activeEasyUniqueAnswers": 400,
+    "builtGrammarEntries": 164,
+    "verification": "24 befintliga KRAVLE/HOLDE-par preciserade på12 språk;3 granskade japanska/koreanska källkopplingar.55 unika äldre par granskade,96 faktiska riktade ledtrådsuppslag. RIKKOA har funktionellt stöd i KNÆKKE/ØDELÆGGE;ingen falsk universell en-till-en-länk. Inga nya poster eller nivåändringar i detta delblock. Slutligt innehålls-/produktionsbygge,22 tester i6 hela riktade filer och36 riktade innehålls-/bevarandekontroller passerar efter sista koreanska språkjusteringen;TypeScript6GiB passerade för oförändrad kod. Helbanken1555 poster/18660 verkliga ledtrådsuppslag ochspelbara tecken,400 unika standard-Lätt-svar. Alla äldre bankfält restaureras exakt efter deklarerad patch,hela ordnivåfilen oförändrad. Full produkt-/röst-/enhetsacceptans fortsatt öppen.",
+    "next": "Fortsätt dansk full ord-/tematäckning från aktuell kö:136 grupper/286 källsammanhang är granskningskö,inte saknade ord. Bedöm blandbetydelser ochbelagda lokala barnviseluckor utan påhittade verser. KRAVLE/HOLDE har avgränsade källkopplingar;RIKKOA har funktionellt stöd ochKØDBOLLER språkegen pluralträning. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsöversyn öppen;Cloudflare separat. Nästa konkreta jämförelse:svensk/finsk allmän PENNA/KYNÄ mot befintliga BLYANT,KUGLEPEN ochPEN;franskt/japanskt/koreanskt bläckredskap måste få rätt avgränsning. Granska återstående GLIMMER/trådpynt ochfranskt sandwich utan dubbletter.",
+    "targetedTests": 22,
+    "actualLookupDirections": 96,
+    "wholeBankLookups": 18660,
+    "remainingReviewGroups": 136,
+    "remainingSourceContexts": 286,
+    "sourceAndPreservationChecks": 36
+  },
+  "run21Aggregate": {
+    "date": "2026-11-11T01:35:08.460668Z",
+    "checkpoints": [
+      "danish99",
+      "danish100"
+    ],
+    "previousSavedCommit": "dae0b485c7ca0898e7e50455bc606d916d7834b6",
+    "newPlayableEntries": 24,
+    "newGrammarEntries": 24,
+    "newPrimaryAnswerForms": 20,
+    "reusedPrimarySpellings": [
+      "CYKLER",
+      "FISK",
+      "SKO",
+      "ÆG"
+    ],
+    "newGrammarReviewedPairs": 288,
+    "oldReviewedPairs": 55,
+    "totalUniqueReviewedPairs": 343,
+    "changedOldPairs": 24,
+    "newMeaningLinks": 3,
+    "sourceEvidence": [
+      "content/source/danish-grammar-expansion-05.json",
+      "content/source/danish-100.json"
+    ],
+    "accounting": "24 reviderade native/support-par+3 japanska/koreanska native källpar+3 bevarade danska källstödpar+24 bevarade KNÆKKE/ØDELÆGGE-par+1 finskt källpar=55 unika granskade par. Ingen ny granskning av andra äldre källstödspråk påstås.",
+    "publishedDanishEntries": 1555,
+    "builtGrammarEntries": 164,
+    "ordinaryLevels": {
+      "easy": 417,
+      "medium": 645,
+      "hard": 487
+    },
+    "separateBabblarnaEntries": 6,
+    "activeEasyUniqueAnswers": 400,
+    "wholeBankLookupDirections": 18660,
+    "verification": "24 befintliga KRAVLE/HOLDE-par preciserade på12 språk;3 granskade japanska/koreanska källkopplingar.55 unika äldre par granskade,96 faktiska riktade ledtrådsuppslag. RIKKOA har funktionellt stöd i KNÆKKE/ØDELÆGGE;ingen falsk universell en-till-en-länk. Inga nya poster eller nivåändringar i detta delblock. Slutligt innehålls-/produktionsbygge,22 tester i6 hela riktade filer och36 riktade innehålls-/bevarandekontroller passerar efter sista koreanska språkjusteringen;TypeScript6GiB passerade för oförändrad kod. Helbanken1555 poster/18660 verkliga ledtrådsuppslag ochspelbara tecken,400 unika standard-Lätt-svar. Alla äldre bankfält restaureras exakt efter deklarerad patch,hela ordnivåfilen oförändrad. Full produkt-/röst-/enhetsacceptans fortsatt öppen.",
+    "remaining": "Fortsätt dansk full ord-/tematäckning från aktuell kö:136 grupper/286 källsammanhang är granskningskö,inte saknade ord. Bedöm blandbetydelser ochbelagda lokala barnviseluckor utan påhittade verser. KRAVLE/HOLDE har avgränsade källkopplingar;RIKKOA har funktionellt stöd ochKØDBOLLER språkegen pluralträning. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsöversyn öppen;Cloudflare separat. Nästa konkreta jämförelse:svensk/finsk allmän PENNA/KYNÄ mot befintliga BLYANT,KUGLEPEN ochPEN;franskt/japanskt/koreanskt bläckredskap måste få rätt avgränsning. Granska återstående GLIMMER/trådpynt ochfranskt sandwich utan dubbletter.",
+    "complete": false,
+    "buildNotes": "Produktionsbygge passerar med befintliga varningar om stora JS-chunkar ochåldrad Browserslist-data. Största publicerade bankchunk17 636 275 byte ligger under20MiB;editor-DevPanel24 838 646 byte är exkluderad från SW-precache. Ingen full prestanda-/offlineacceptans påstås."
   }
 }
