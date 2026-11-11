@@ -70,7 +70,7 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord får du av svamp och korg?", "svampkorg", "boll", "apa"],
     ["Vilket ord får du av bad och kar?", "badkar", "gris", "piano"],
     ["Vilket ord får du av tand och borste?", "tandborste", "stol", "banan"],
-    ["Vilket ord får du av skol och väska?", "skolväska", "räv", "trumma"],
+    ["Vilket ord får du av skola och väska?", "skolväska", "räv", "trumma"],
     ["Vilket ord får du av tennis och boll?", "tennisboll", "katt", "flöjt"],
     ["Vilket ord får du av basket och boll?", "basketboll", "katt", "flöjt"],
     ["Vilket ord får du av flyg och drake?", "flygdrake", "stol", "banan"],
@@ -318,6 +318,8 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
       for (const [j, [question, answer]] of rows.entries()) {
         const left = (i + j * 7) % pool.length;
         const choices = [pool[left], pool[(left + gap) % pool.length]];
+        // The spoken name "drake" is ambiguous between a dragon and a kite.
+        if (mode === "compounds" && answer === "flygdrake" && choices.includes("drake")) continue;
         if (mode === "ending" && choices.some(word => swedishFinalSound(word) === swedishFinalSound(answer))) continue;
         choices.splice(rounds.length % 3, 0, answer);
         const icons = choices.map(word => soundPlayPictures[word]);

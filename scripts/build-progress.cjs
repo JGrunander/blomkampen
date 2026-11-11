@@ -9,7 +9,7 @@ function progressFor(work, history = []) {
  for (const run of runs) {
   if (!run.id || ids.has(run.id) || !run.language || !run.outcome || !run.summary || !run.remaining || !Number.isFinite(Date.parse(run.date))) throw new Error("Invalid or duplicate overview run: " + run.id);
   ids.add(run.id);
-  for (const key of ["newEntries", "reviewedPairs", "publishedEntries", "baseTasks", "newBaseTasks", "replacedBaseTasks", "newAudioFiles", "reviewedCountTasks", "reviewedFinalSoundTasks", "variants"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
+  for (const key of ["newEntries", "reviewedPairs", "publishedEntries", "baseTasks", "newBaseTasks", "replacedBaseTasks", "correctedBaseTasks", "newAudioFiles", "reviewedCountTasks", "reviewedFinalSoundTasks", "reviewedCompoundTasks", "variants"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
  }
  runs.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
  const sequence = work.activeLanguageSequence?.orderedLocales ?? work.languageContinuation?.order ?? [];

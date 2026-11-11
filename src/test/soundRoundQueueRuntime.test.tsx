@@ -2,6 +2,7 @@ import {afterEach, expect, it, vi} from 'vitest';
 import {cleanup, fireEvent, render, screen} from '@testing-library/react';
 import SwedishSoundPlay from '@/pages/SwedishSoundPlay';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
+import * as roundSource from '@/content/playableSoundRounds';
 import {soundPlayText} from '@/content/swedishSoundPlayWords';
 import {createSoundPlayDeck} from '@/content/soundRoundQueue';
 import {speakText, cancelSpeech} from '@/utils/speechHelper';
@@ -9,6 +10,14 @@ import {speakText, cancelSpeech} from '@/utils/speechHelper';
 vi.mock('@/components/FlowerDisplay', () => ({default: () => <div/>}));
 vi.mock('@/utils/speechHelper', () => ({speakText: vi.fn(), cancelSpeech: vi.fn()}));
 afterEach(() => {cleanup(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllGlobals();});
+
+it('explains the actual compound after the child solves the skola task', () => {
+  const task = playableSoundRounds('sv', 'compounds').find(round => round[1] === 'skolväska')!;
+  vi.spyOn(roundSource, 'playableSoundRounds').mockReturnValue([task]);
+  render(<SwedishSoundPlay trainingMode="compounds"/>);
+  fireEvent.click(screen.getByRole('button', {name: 'Skolväska'}));
+  expect(speakText).toHaveBeenLastCalledWith('Rätt! Skola och väska blir skolväska.', 'sv');
+});
 
 it('keeps the real shuffled task and picture positions on wrong answer and replay', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);

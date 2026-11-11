@@ -140,7 +140,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   function choose(word: Word) {
     const correct = word === round[1];
     const comparison = swedish && correct ? round[0].match(/^(Vad rimmar på|Vilket ord börjar med samma ljud som|Vilket ord slutar med samma ljud som) (.+)\?$/u) : null;
-    const explanation = comparison ? (comparison[1] === "Vad rimmar på"
+    const compound = swedish && correct ? round[0].match(/^Vilket ord får du av (.+) och (.+)\?$/u) : null;
+    const explanation = compound ? `${compound[1]} och ${compound[2]} blir ${word}.` : comparison ? (comparison[1] === "Vad rimmar på"
       ? `${word} rimmar på ${comparison[2]}.`
       : `${word} och ${comparison[2]} ${comparison[1].includes("börjar") ? "börjar" : "slutar"} med samma ljud.`) : word + ".";
     const reply = soundPlayText(correct ? correctLabel + " " + explanation : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");

@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "sv",
-    "latestCheckpoint": "soundPlaySv01",
+    "latestCheckpoint": "soundPlaySv02",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,12 +11308,12 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sv-01.json",
+    "report": "docs/content-review/sound-play-sv-02.json",
     "languages": {
       "sv": {
         "status": "Pågår – svensk referens",
         "baseTasks": 344,
-        "remaining": "Återstående svensk språk-/bild- och klippgranskning; verklig provspelning/provlyssning och iPad öppna. Därefter engelska enligt kön, utan att oförändrade miljöhinder pausar oberoende arbete.",
+        "remaining": "120 av344 huvuduppgifter återstår för första individuella språkbedömningen:39 rim,55 initialljud,12 miljöljud,14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,bilder och faktisk röst/enhet återstår. Därefter engelsk plan/implementation;oförändrat miljöhinder pausar inte oberoende innehåll.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11385,7 +11385,9 @@
         },
         "pictureAnswerTargets": 154,
         "clipReferences": 26,
-        "variants": 6348
+        "variants": 6348,
+        "linguisticallyReviewedMainPathTasks": 224,
+        "remainingMainPathTextAssessments": 120
       },
       "en": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11490,151 +11492,173 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Återstående svensk språk-/bild- och klippgranskning; verklig provspelning/provlyssning och iPad öppna. Därefter engelska enligt kön, utan att oförändrade miljöhinder pausar oberoende arbete.",
+    "next": "120 av344 huvuduppgifter återstår för första individuella språkbedömningen:39 rim,55 initialljud,12 miljöljud,14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,bilder och faktisk röst/enhet återstår. Därefter engelsk plan/implementation;oförändrat miljöhinder pausar inte oberoende innehåll.",
     "latestVerifiedRun": {
-      "id": "soundPlaySv01",
-      "date": "2026-11-11T23:28:57.612509Z",
-      "baseCommit": "ca11b1e8268f7cb33894ac413bc0ebc5c757f53a",
-      "status": "implementation-and-targeted-code-checks;actual-browser-audio-device-open",
-      "newBaseTasks": 1,
-      "replacedBaseTasks": 1,
-      "reviewedCountTasks": 152,
-      "reviewedFinalSoundTasks": 24,
+      "id": "soundPlaySv02",
+      "date": "2026-11-11T23:48:41.863308Z",
+      "baseCommit": "f35a28f3f82347d71dd1dbbe4f42f6ec8c85e2b9",
+      "report": "docs/content-review/sound-play-sv-02.json",
+      "complete": false,
+      "reviewedCompoundTasks": 48,
+      "correctedBaseTasks": 1,
+      "newBaseTasks": 0,
+      "newTargetWords": 0,
       "newAudioFiles": 0,
       "variants": 6348,
-      "variantDelta": {
-        "beforeVariants": 6348,
-        "afterVariants": 6348,
-        "newVariantIdentities": 594,
-        "removedVariantIdentities": 594
-      },
-      "complete": false,
-      "evidence": {
-        "date": "2026-11-11T23:38:22.744506Z",
-        "uniqueTargetedTests": 40,
-        "testFiles": 8,
-        "testEvidence": "38 tests in8 files passed;additional16 in3 files add the MP3 assertion;final6 queue tests add course count progression.40 unique tests,not repeated sums.",
-        "typecheck": "Final app-TypeScript4GiB tsc --project tsconfig.app.json --noEmit passed.",
-        "contentBuild": "19424 published,323 drafts/review;latest word checkpoint danish129 remains consistent,DA1679/SV1901.",
-        "productionBuild": "npm run build passed;599 precache entries147091.13KiB. Final Vite build after overview wording also passed;no deployment claimed.",
-        "hintLookups": "newWordLevelPolicy:1800 real exerciseHint lookups for150 existing source entries across12 available hint languages;both hint fields checked independently of word level. These are ordinary-catalogue regressions,not oral tasks or full clue-pair language review.",
-        "media": {
-          "actualDecodableMP3Files": 26,
-          "files": [
-            {
-              "clip": "clock",
-              "seconds": 2.136
-            },
-            {
-              "clip": "drum",
-              "seconds": 1.608
-            },
-            {
-              "clip": "engine",
-              "seconds": 2.16
-            },
-            {
-              "clip": "flute",
-              "seconds": 2.64
-            },
-            {
-              "clip": "guitar",
-              "seconds": 3.264
-            },
-            {
-              "clip": "knock",
-              "seconds": 1.344
-            },
-            {
-              "clip": "lamm",
-              "seconds": 2.136
-            },
-            {
-              "clip": "lov",
-              "seconds": 2.136
-            },
-            {
-              "clip": "mus",
-              "seconds": 2.136
-            },
-            {
-              "clip": "ord-lama",
-              "seconds": 2.736
-            },
-            {
-              "clip": "ord-mane",
-              "seconds": 2.736
-            },
-            {
-              "clip": "ord-mun",
-              "seconds": 2.064
-            },
-            {
-              "clip": "ord-ren",
-              "seconds": 1.728
-            },
-            {
-              "clip": "ord-ris",
-              "seconds": 1.728
-            },
-            {
-              "clip": "ord-ros",
-              "seconds": 1.728
-            },
-            {
-              "clip": "ord-sno",
-              "seconds": 2.064
-            },
-            {
-              "clip": "ord-val",
-              "seconds": 2.064
-            },
-            {
-              "clip": "phone",
-              "seconds": 1.584
-            },
-            {
-              "clip": "piano",
-              "seconds": 3.144
-            },
-            {
-              "clip": "rain",
-              "seconds": 2.448
-            },
-            {
-              "clip": "sal-animal",
-              "seconds": 2.136
-            },
-            {
-              "clip": "shutter",
-              "seconds": 1.488
-            },
-            {
-              "clip": "siren",
-              "seconds": 2.16
-            },
-            {
-              "clip": "sol",
-              "seconds": 2.136
-            },
-            {
-              "clip": "svan",
-              "seconds": 2.808
-            },
-            {
-              "clip": "ticking",
-              "seconds": 2.928
-            }
-          ],
-          "listened": false
+      "codeTests": 44,
+      "actualAudioVerified": false,
+      "physicalIPadVerified": false,
+      "productionBuildPassed": true,
+      "typecheckPassed": true,
+      "verifiedAt": "2026-11-11T23:52:39.753568Z",
+      "verification": "44 unika tester i8 filer,innehålls-/produktionsbygge och app-TypeScript4GiB godkända.357 ordkatalogkällor/nivåfiler och byggd katalog bevaras;1800 befintliga ledtrådsuppslag i nivåpolicytest åter godkända. Verklig TTS,browserstart och iPad öppna."
+    },
+    "checkpoints": {
+      "soundPlaySv01": {
+        "id": "soundPlaySv01",
+        "date": "2026-11-11T23:28:57.612509Z",
+        "baseCommit": "ca11b1e8268f7cb33894ac413bc0ebc5c757f53a",
+        "status": "implementation-and-targeted-code-checks;actual-browser-audio-device-open",
+        "newBaseTasks": 1,
+        "replacedBaseTasks": 1,
+        "reviewedCountTasks": 152,
+        "reviewedFinalSoundTasks": 24,
+        "newAudioFiles": 0,
+        "variants": 6348,
+        "variantDelta": {
+          "beforeVariants": 6348,
+          "afterVariants": 6348,
+          "newVariantIdentities": 594,
+          "removedVariantIdentities": 594
         },
-        "browser": "Chromium launch blocked by socket Operation not permitted,normal-start playthrough not completed.",
-        "physicalIPad": "Not tested",
-        "automation": "Existing Automation_9fac65b768fc8191b80ee11714eaf55e enabled,hourly schedule unchanged;verified via peek.",
-        "cloudflare": "Separate nightly automation;not probed or claimed published.",
-        "verifiedAt": "2026-11-11T23:41:57.667182Z"
-      },
-      "courseProgression": "Stegvis kurs sorterar uttryckligt bedömda menings-/stavelsefacit kort→långt,slumpar inom samma antal;blandat läge blandar längderna."
+        "complete": false,
+        "evidence": {
+          "date": "2026-11-11T23:38:22.744506Z",
+          "uniqueTargetedTests": 40,
+          "testFiles": 8,
+          "testEvidence": "38 tests in8 files passed;additional16 in3 files add the MP3 assertion;final6 queue tests add course count progression.40 unique tests,not repeated sums.",
+          "typecheck": "Final app-TypeScript4GiB tsc --project tsconfig.app.json --noEmit passed.",
+          "contentBuild": "19424 published,323 drafts/review;latest word checkpoint danish129 remains consistent,DA1679/SV1901.",
+          "productionBuild": "npm run build passed;599 precache entries147091.13KiB. Final Vite build after overview wording also passed;no deployment claimed.",
+          "hintLookups": "newWordLevelPolicy:1800 real exerciseHint lookups for150 existing source entries across12 available hint languages;both hint fields checked independently of word level. These are ordinary-catalogue regressions,not oral tasks or full clue-pair language review.",
+          "media": {
+            "actualDecodableMP3Files": 26,
+            "files": [
+              {
+                "clip": "clock",
+                "seconds": 2.136
+              },
+              {
+                "clip": "drum",
+                "seconds": 1.608
+              },
+              {
+                "clip": "engine",
+                "seconds": 2.16
+              },
+              {
+                "clip": "flute",
+                "seconds": 2.64
+              },
+              {
+                "clip": "guitar",
+                "seconds": 3.264
+              },
+              {
+                "clip": "knock",
+                "seconds": 1.344
+              },
+              {
+                "clip": "lamm",
+                "seconds": 2.136
+              },
+              {
+                "clip": "lov",
+                "seconds": 2.136
+              },
+              {
+                "clip": "mus",
+                "seconds": 2.136
+              },
+              {
+                "clip": "ord-lama",
+                "seconds": 2.736
+              },
+              {
+                "clip": "ord-mane",
+                "seconds": 2.736
+              },
+              {
+                "clip": "ord-mun",
+                "seconds": 2.064
+              },
+              {
+                "clip": "ord-ren",
+                "seconds": 1.728
+              },
+              {
+                "clip": "ord-ris",
+                "seconds": 1.728
+              },
+              {
+                "clip": "ord-ros",
+                "seconds": 1.728
+              },
+              {
+                "clip": "ord-sno",
+                "seconds": 2.064
+              },
+              {
+                "clip": "ord-val",
+                "seconds": 2.064
+              },
+              {
+                "clip": "phone",
+                "seconds": 1.584
+              },
+              {
+                "clip": "piano",
+                "seconds": 3.144
+              },
+              {
+                "clip": "rain",
+                "seconds": 2.448
+              },
+              {
+                "clip": "sal-animal",
+                "seconds": 2.136
+              },
+              {
+                "clip": "shutter",
+                "seconds": 1.488
+              },
+              {
+                "clip": "siren",
+                "seconds": 2.16
+              },
+              {
+                "clip": "sol",
+                "seconds": 2.136
+              },
+              {
+                "clip": "svan",
+                "seconds": 2.808
+              },
+              {
+                "clip": "ticking",
+                "seconds": 2.928
+              }
+            ],
+            "listened": false
+          },
+          "browser": "Chromium launch blocked by socket Operation not permitted,normal-start playthrough not completed.",
+          "physicalIPad": "Not tested",
+          "automation": "Existing Automation_9fac65b768fc8191b80ee11714eaf55e enabled,hourly schedule unchanged;verified via peek.",
+          "cloudflare": "Separate nightly automation;not probed or claimed published.",
+          "verifiedAt": "2026-11-11T23:41:57.667182Z"
+        },
+        "courseProgression": "Stegvis kurs sorterar uttryckligt bedömda menings-/stavelsefacit kort→långt,slumpar inom samma antal;blandat läge blandar längderna."
+      }
     }
   },
   "recoveryRun43": {
