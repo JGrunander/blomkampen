@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {publishedCatalog as b,publishedWords} from '@/content/runtime';
+import {exerciseHint,equivalentEntry} from '@/content/exercises';
+import {gameplayWordLevel} from '@/utils/wordLevels';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {isWordSolved} from '@/utils/letterInput';
+import {answerMatches} from '@/content/answers';
+import source from '../../content/source/danish-104.json';
+it('plays a native Danish two-word duration phrase with independent Medium level',()=>{const e=b.entries.find(e=>e.entryId===source.rows[0].entry.entryId)!,w=publishedWords('da').find(w=>w.entryId===e.entryId)!;expect(e.displayWord).toBe('GENNEM HELE');expect(e.exerciseType).toBe('vocabulary');expect(gameplayWordLevel(w,'da')).toBe('medium');expect(answerMatches(e,'gennem hele',b.languageVariants.da)).toBe(true);expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);for(const l of Object.keys(b.languageVariants) as (keyof typeof b.languageVariants)[]){const p=exerciseHint(b,e,l)!;expect(p.hint).not.toBe(p.vagueHint);expect(p.vagueHint).toContain('Det regnede ___ dagen.');expect(p.hint.toUpperCase()).not.toContain('GENNEM HELE');expect(p.vagueHint.toUpperCase()).not.toContain('GENNEM HELE');}});
+it('links the Norwegian time context while preserving its original word and all source clues',()=>{const e=b.entries.find(e=>e.entryId===source.sourceBefore.entryId)!;expect(e.displayWord).toBe('GJENNOM HELE');expect({hint:e.hint,vagueHint:e.vagueHint}).toEqual({hint:source.sourceBefore.hint,vagueHint:source.sourceBefore.vagueHint});expect(equivalentEntry(b,e,'da')?.displayWord).toBe('GENNEM HELE');expect(exerciseHint(b,e,'da')?.hint).toContain('norsk');expect(exerciseHint(b,b.entries.find(e=>e.entryId===source.rows[0].entry.entryId)!,'nb')?.hint).toContain('dansk');});
+it('does not turn broader English or Finnish spatial meanings into the time-only phrase',()=>{for(const id of ['legacy.en.0645','legacy.variant.legacy.en.0645.fi'])expect(equivalentEntry(b,b.entries.find(e=>e.entryId===id)!,'da')).toBeNull();});
