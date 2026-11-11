@@ -330,9 +330,9 @@ export default function Larare() {
             <h1 className="text-3xl font-extrabold">{t("title")}</h1>
             <p className="mt-2 text-sm text-muted-foreground">{t("intro")}</p>
           </div>
-          <Button asChild variant="outline">
-            <Link to={`/?lang=${ui}`}>
-              <ArrowLeft className="mr-2 h-4 w-4" />
+          <Button asChild variant="outline" className="h-auto min-h-12 rounded-2xl border-2 px-5 py-3 text-base font-extrabold shadow-sm">
+            <Link to={`/?lang=${ui}`} className="gap-2.5">
+              <ArrowLeft className="h-6 w-6 shrink-0" strokeWidth={3} aria-hidden="true" />
               {t("back")}
             </Link>
           </Button>
