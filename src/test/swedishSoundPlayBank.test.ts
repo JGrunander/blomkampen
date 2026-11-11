@@ -7,7 +7,15 @@ describe("Bornholmslek listening bank", () => {
     expect(new Set(soundPlayWords.map(([word]) => word)).size).toBe(300);
     expect(new Set(soundPlayRounds.map(([, answer]) => answer))).toEqual(new Set(Object.keys(soundPlayPictures)));
     expect(Object.keys(soundPlayPictures)).toHaveLength(1300);
-    expect(soundPlayRounds).toHaveLength(1309);
+    expect(soundPlayRounds).toHaveLength(2618);
+  });
+
+  it("names the correct picture second in every distinct middle question", () => {
+    const middle = soundPlayRounds.filter(([question]) => question.startsWith("Vilken bild nämns i mitten?"));
+    expect(new Set(middle.map(([question]) => question)).size).toBe(1309);
+    for (const [question, answer] of middle) {
+      expect(question.split("? ")[1].split(". ")[1].toLocaleLowerCase("sv")).toBe(answer.toLocaleLowerCase("sv"));
+    }
   });
 
   it("has one answer among three distinct, illustrated options in every round", () => {

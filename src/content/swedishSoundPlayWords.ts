@@ -6,6 +6,7 @@ export const soundPlayModes = [
   { value: "onset", label: "Första ljudet" },
   { value: "blend", label: "Sätt ihop ord" },
   { value: "first", label: "Lyssna – först" },
+  { value: "middle", label: "Lyssna – i mitten" },
   { value: "last", label: "Lyssna – sist" },
 ] as const;
 export type SoundPlayMode = typeof soundPlayModes[number]["value"];
@@ -20,6 +21,7 @@ export function soundPlayRoundMode(question: string): SoundPlayMode {
   if (question.startsWith("Vilket ord börjar")) return "onset";
   if (question.startsWith("Vilket ord hör")) return "blend";
   if (question.startsWith("Vilken bild nämns först")) return "first";
+  if (question.startsWith("Vilken bild nämns i mitten")) return "middle";
   if (question.startsWith("Vilken bild nämns sist")) return "last";
   throw new Error("Okänt träningssätt i Bornholmslek: " + question);
 }
@@ -257,10 +259,31 @@ const listeningRounds = listeningPictures.map(([answer], index): SoundPlayRound 
 });
 
 // Introduce the first new picture after the three introductory sound games.
-export const soundPlayRounds: SoundPlayRound[] = originalSoundPlayRounds.flatMap((round, index) => {
+const existingRounds: SoundPlayRound[] = originalSoundPlayRounds.flatMap((round, index) => {
   if (index < 2) return [round];
   const count = originalSoundPlayRounds.length - 2;
   const from = Math.floor((index - 2) * listeningRounds.length / count);
   const to = Math.floor((index - 1) * listeningRounds.length / count);
   return [round, ...listeningRounds.slice(from, to)];
 }).map(([question, answer, options]): SoundPlayRound => [soundPlayText(question), answer, options]);
+
+const pictureNames = Object.keys(soundPlayPictures);
+const middleRounds = existingRounds.map(([, answer], index): SoundPlayRound => {
+  // Step through the picture bank from a different starting point each round.
+  const others: string[] = [];
+  for (let offset = 0; others.length < 2; offset++) {
+    const name = pictureNames[(index * 17 + offset) % pictureNames.length];
+    if (name !== answer && soundPlayPictures[name] !== soundPlayPictures[answer]
+      && others.every(other => soundPlayPictures[other] !== soundPlayPictures[name])) {
+      others.push(name);
+    }
+  }
+  const sequence = [others[0], answer, others[1]];
+  const options = [others[1], others[0]];
+  options.splice(index % 3, 0, answer);
+  return [soundPlayText(`Vilken bild nämns i mitten? ${sequence.join(". ")}.`), answer, options];
+});
+
+export const soundPlayRounds = existingRounds.flatMap((round, index) =>
+  index < 3 ? [round] : [round, middleRounds[index - 3]],
+).concat(middleRounds.slice(-3));
