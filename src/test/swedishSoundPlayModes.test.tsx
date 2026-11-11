@@ -1,0 +1,33 @@
+import React from 'react';
+import {test,expect,vi} from 'vitest';
+import {render,screen,fireEvent} from '@testing-library/react';
+import {soundPlayRounds,soundPlayModes,soundPlayText,soundPlayRoundMode} from '../content/swedishSoundPlayWords';
+vi.mock('@/utils/speechHelper',()=>({cancelSpeech:vi.fn(),speakText:vi.fn()}));
+vi.mock('@/components/FlowerDisplay',()=>({default:()=> <div/>}));
+vi.mock('@/components/WordDisplay',()=>({default:()=> <div/>}));
+import SwedishSoundPlay from '../pages/SwedishSoundPlay';
+test('all questions and labels use initial capitals; every mode has valid rounds',()=>{
+ expect(soundPlayText('Vilken bild nämns först? apa hör inget. hjul. man med vit käpp.')).toBe('Vilken bild nämns först? Apa hör inget. Hjul. Man med vit käpp.');
+ expect(soundPlayText('dvd-skiva')).toBe('DVD-skiva');
+ for(const [question,answer,options] of soundPlayRounds){
+  expect(/(^|[.!?]\s+)\p{Ll}/u.test(question)).toBe(false);
+  expect(options.filter(option=>option===answer)).toHaveLength(1);
+  for(const option of options) expect(/^\p{Lu}/u.test(soundPlayText(option))).toBe(true);
+ }
+ const counts=Object.fromEntries(soundPlayModes.map(mode=>[mode.value,mode.value==='all'?soundPlayRounds.length:soundPlayRounds.filter(round=>soundPlayRoundMode(round[0])===mode.value).length]));
+ for(const count of Object.values(counts))expect(count).toBeGreaterThan(0);
+});
+test('mode can be selected before starting and switched during a solved round',()=>{
+ const view=render(<SwedishSoundPlay muted trainingMode="all"/>);
+ view.rerender(<SwedishSoundPlay muted trainingMode="first"/>);
+ expect(screen.getByRole('button',{name:'Starta Bornholmslek'})).toBeTruthy();
+ fireEvent.click(screen.getByRole('button',{name:'Starta Bornholmslek'}));
+ const first=soundPlayRounds.find(round=>soundPlayRoundMode(round[0])==='first')!;
+ expect(screen.getByRole('heading').textContent).toBe(first[0]);
+ fireEvent.click(screen.getByRole('button',{name:soundPlayText(first[1]),exact:true}));
+ expect(screen.getByText('Rätt!',{exact:true})).toBeTruthy();
+ view.rerender(<SwedishSoundPlay muted trainingMode="rhyme"/>);
+ expect(screen.queryByText('Rätt!',{exact:true})).toBeNull();
+ expect(screen.getByRole('heading').textContent).toMatch(/^Vad rimmar/);
+ expect(screen.getByRole('button',{name:'Spela upp frågan'})).toBeTruthy();
+});

@@ -1,5 +1,30 @@
 import listeningPictures from "./swedishListeningPictures.json";
 
+export const soundPlayModes = [
+  { value: "all", label: "Alla lägen" },
+  { value: "rhyme", label: "Rim" },
+  { value: "onset", label: "Första ljudet" },
+  { value: "blend", label: "Sätt ihop ord" },
+  { value: "first", label: "Lyssna – först" },
+  { value: "last", label: "Lyssna – sist" },
+] as const;
+export type SoundPlayMode = typeof soundPlayModes[number]["value"];
+
+// Format visible/spoken text without changing stable picture names or answer keys.
+export function soundPlayText(text: string): string {
+  return text.replace(/\bdvd\b/giu, "DVD")
+    .replace(/(^|[.!?]\s+)(\p{Ll})/gu, (_, prefix: string, letter: string) => prefix + letter.toLocaleUpperCase("sv"));
+}
+export function soundPlayRoundMode(question: string): SoundPlayMode {
+  if (question.startsWith("Vad rimmar")) return "rhyme";
+  if (question.startsWith("Vilket ord börjar")) return "onset";
+  if (question.startsWith("Vilket ord hör")) return "blend";
+  if (question.startsWith("Vilken bild nämns först")) return "first";
+  if (question.startsWith("Vilken bild nämns sist")) return "last";
+  throw new Error("Okänt träningssätt i Bornholmslek: " + question);
+}
+
+
 // A separate listening bank: these words never enter the ordinary All words pool.
 // The optional parts are spoken syllables or the two constituents of a compound.
 // Single-syllable words use an explicitly reviewed consonant-onset comparison.
@@ -238,4 +263,4 @@ export const soundPlayRounds: SoundPlayRound[] = originalSoundPlayRounds.flatMap
   const from = Math.floor((index - 2) * listeningRounds.length / count);
   const to = Math.floor((index - 1) * listeningRounds.length / count);
   return [round, ...listeningRounds.slice(from, to)];
-});
+}).map(([question, answer, options]): SoundPlayRound => [soundPlayText(question), answer, options]);

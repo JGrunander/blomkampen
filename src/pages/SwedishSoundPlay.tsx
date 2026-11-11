@@ -1,11 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Volume2 } from "lucide-react";
 import WordDisplay from "@/components/WordDisplay";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
-import { soundPlayPictures as pictures, soundPlayRounds as rounds } from "@/content/swedishSoundPlayWords";
+import { soundPlayPictures as pictures, soundPlayRounds as allRounds, soundPlayRoundMode, soundPlayText, type SoundPlayMode } from "@/content/swedishSoundPlayWords";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
@@ -26,11 +26,22 @@ function Picture({ word }: { word: string }) {
 }
 type Word = string;
 
-export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
+export default function SwedishSoundPlay({ muted, flowerType, potType, trainingMode = "all" }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode }) {
+  const rounds = useMemo(() => trainingMode === "all" ? allRounds : allRounds.filter(round => soundPlayRoundMode(round[0]) === trainingMode), [trainingMode]);
+  const previousMode = useRef(trainingMode);
   const [index, setIndex] = useState(-1);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
   useEffect(() => () => cancelSpeech(), []);
+  useEffect(() => {
+    if (previousMode.current === trainingMode) return;
+    previousMode.current = trainingMode;
+    cancelSpeech();
+    setIndex(index < 0 ? -1 : 0);
+    setFeedback("");
+    setSolved(false);
+    if (index >= 0 && !muted) void speakText(rounds[0][0], "sv");
+  }, [trainingMode, rounds, muted, index]);
 
 
   function say(text: string) {
@@ -45,10 +56,10 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
     say(rounds[nextIndex][0]);
   }
 
-  const round = rounds[index];
+  const round = index < 0 ? undefined : previousMode.current !== trainingMode ? rounds[0] : rounds[index];
   function choose(word: Word) {
     const correct = word === round[1];
-    const reply = correct ? "Rätt! " + word + "." : "Det är " + word + ". Försök igen.";
+    const reply = soundPlayText(correct ? "Rätt! " + word + "." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
     setFeedback(reply);
     say(reply);
@@ -58,7 +69,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
         <div className="sound-play-sign-slot justify-self-end">
           {solved && <p role="status" className="sound-play-correct">
-            <Check size={28} strokeWidth={4} aria-hidden="true" /><span>Rätt!</span><span className="sr-only"> {round[1]}.</span>
+            <Check size={28} strokeWidth={4} aria-hidden="true" /><span>Rätt!</span><span className="sr-only"> {soundPlayText(round[1])}.</span>
           </p>}
         </div>
       <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.82} /></div></div>
@@ -78,7 +89,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
         {!pictureIndices.has(round[1]) && <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />}
         <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
           <button key={word} disabled={solved} onClick={() => choose(word)} className="rounded-2xl border bg-card p-2 shadow-sm"
-            aria-label={solved && word === round[1] ? word + ", rätt svar" : word}
+            aria-label={solved && word === round[1] ? soundPlayText(word) + ", rätt svar" : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
               background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
@@ -86,7 +97,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             <Picture word={word} />
-            <span className="block [overflow-wrap:anywhere]">{word}</span>
+            <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
           </button>)}</div>
         {!solved && <p role="status">{feedback}</p>}
       </> : <>
