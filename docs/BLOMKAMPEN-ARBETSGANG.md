@@ -3007,3 +3007,17 @@ Nästa:stäm av kvarvarande historiska betydelseköer,först SMÖRGÅS/KÖTTBULL
 
 Slutkontroll121: Innehålls-/produktionsbygge,TypeScript app4GiB,43 riktade tester i13 filer och57 käll-/bevarandekontroller passerar.12 nya runtime-ID:n,9 nya primära stavningar,5 Lätt/6 Medel/1 Svår.180 granskade par:144 nya runtime-par och36 äldre par.1 äldre engelskt SKY-par rättat.1668 danska poster,196 grammatik,74 sångluckor,415 vanliga Lätt-poster med403 unika svar;20016 verkliga danska uppslag. Hela föregående banken ochalla äldre nivåbeslut restaureras exakt. Ingen fullsvit/röst/enhet/prestandaacceptans.
 LYS valdes från en annan belagd rad eftersom LYST i den första raden innehöll samma bokstavsföljd och stoppades av befintlig svarsläckekontroll. Ingen validator eller historisk signatur försvagades.
+
+
+### danish122 – 2026-11-11T19:37:41.978Z
+
+Åtta nya danska sångmål, fem nya primära svarsstavningar och 132 granskade ledtrådspar. Två Lätt och sex Medel; inga nya grammar-completion-poster. Verbformerna KOMMER/HILSER, adverbet SMUKT samt SMÅ och STJERNEN/STJERNER granskas separat. Alla äldre nivåer bevaras.
+
+B.S. Ingemann,1837. Wikisource-bidragsgivare,version37871. Äldre text markerad public domain i källan;fördigital återgivning följs CC BY-SA4.0 https://creativecommons.org/licenses/by-sa/4.0/. Endast en ordlucka perbelagd rad. Ingen melodi,inspelning,notbild eller modernt arrangemang importeras.
+
+Efter sparad025b711 fortsatte samma körning med96 nya runtime-par och36 äldre kontrastpar. TAK:s12 betydelsepar återanvänds eftergranskning;84 nya egna par. SMÅ:s gamla Svår-övning tränar produktion frånoregelbunden lille;den nya Medel-posten tränar läsning avformen i faktisk sångrad. KOMMER:s tidigare Medel bevaras. SMUKT äradverb tillhilser;STJERNEN ärbestämd singular,STJERNER obestämd plural. Sångens personifikation/religiösa motiv behålls somtextkontext,inte naturvetenskaplig uppgift. Inga nya spellägen ellerändrade äldre svar.
+
+Nästa: stäm av SMÖRGÅS/KÖTTBULLAR/HAMBURGARE, RIKKOA och GLITTER mot befintliga danska betydelser. Lägg inte till synonymdubbletter för att fylla länkköer. Hel dansk ord-/tematäckning och Trollmor-sångkontexten återstår. Röst-, enhets- och prestandakontroller samt äldre testfixturer är öppna; isländska väntar.
+Slutkontroll122: Innehålls- och produktionsbygge godkända. TypeScript app med 4 GiB godkänd separat efter att den första parallella typkontrollen avbröts med kod 137; orsaken är inte fastställd. 46 riktade tester i 14 filer och 58 käll-/bevarandekontroller godkända. 8 nya runtime-ID:n, 5 nya primära stavningar, 2 Lätt/6 Medel; 132 granskade par (96 nya runtime-par och 36 äldre kontrastpar). 1676 danska poster, 196 grammatikposter, 82 sångluckor, 417 vanliga Lätt-poster med 404 unika svar samt 20112 verkliga danska ledtrådsuppslag. Exakt rollback av hela föregående bank och alla äldre nivåer. Ingen fullsvits-, röst-, enhets- eller prestandaacceptans.
+
+Körning39 omfattar kontrollpunkterna121 och122: 20 nya poster, 14 nya primära stavningar, 312 unika granskade par och en rättning av ett äldre engelskt par. Första kontrollpunkten sparades som025b7118934b6382b0ae0c68d1374d932ebb3d83 innan nästa delblock genomfördes. Antalet nya sångmål är inte ett antal nya grammar-completion-poster. Cloudflare hanteras separat; ingen publicering kontrolleras här. Nästa steg är den dokumenterade betydelsekön och fortsatt fullständig dansk täckningsgranskning.
