@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-11T03:58:29.622Z",
+  "date": "2026-11-11T04:37:58.098Z",
   "scope": "Current runtime reference inventory. Counts are review queues, not proof that a translation is missing or a meaning is reviewed. Exclude registered local exams. Language-specific grammar and archived/native-form queues require their own Danish pedagogical review; never mechanically translate by ID.",
-  "danishPlayableEntries": 1557,
+  "danishPlayableEntries": 1589,
   "complete": false,
   "references": {
     "sv": {
@@ -6647,17 +6647,24 @@
   "unlinkedLexicalContextCount": 273,
   "unlinkedReviewGroupCount": 129,
   "functionalFormReview": {
-    "isolatedDraftOnly": true,
+    "isolatedDraftOnly": false,
+    "checkpoint": "danish107",
     "reviewedSourcePairs": 59,
+    "reviewedCluePairs": 370,
     "exactTranslationLinksAdded": 0,
     "groupsWithNativeFunctionalEvidence": 59,
     "warning": "Functional native training evidence does not prove identical word-form translation or whole-language completion."
+  },
+  "pendingAfterVerifiedFunctionalFormReview": {
+    "reviewGroupCount": 70,
+    "sourceContextCount": 214,
+    "note": "Original exact-link queue retained above. These pending counts exclude the specifically reviewed functional forms only;other earlier functional/semantic decisions must be reconciled separately. Not a missing-word or language-completion count."
   },
   "danishExerciseTypeCounts": {
     "vocabulary": 1300,
     "character-image": 34,
     "building-image": 55,
-    "grammar-completion": 164,
+    "grammar-completion": 196,
     "nursery-lyric": 4
   },
   "next": "The400 unique Easy goal is verified;continue outstanding semantic/cultural/theme coverage. Native functional-form review is separate from exact translation links. English400 linked-context review and Swedish/Serbian inventory are separately documented. Preserve exact remaining source-context ambiguities;these link counters and language-specific form types are review queues,not missing-word totals or completion certificates. Native articles,count/mass,ordinal100,whole-word alternatives and all remaining original languages/themes require review;device/voice checks stay OPEN for final review."

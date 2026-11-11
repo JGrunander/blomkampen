@@ -2788,3 +2788,20 @@ Första svarsläckekontrollen underkände korrekt GÅR: tre vaga instruktioner i
 Granska de59 historiska verbformskontexterna mot publicerade danska träningsmål och publicera funktionell täckning utan falska formöversättningar. Fortsätt därefter dansk ord-/tematäckning och belagda lokala barnvisor;danskan inte klar,isländska väntar.
 
 Återhämtning: senast sparat e3a785915b0a9022f05162b12c0f65c745067f67, utkast /workspace/scratch/1d034de52893/run24-work. Exklusivt livstidsbundet OS-flock på verifierad gemensam värd dd457beb208d; ingen främmande spärr borttagen. Färsk main och förväntad SHA krävs före varje sparning. Vid konkurrerande main bevara utkast och avsluta skrivdelen; ingen force/överlagring. Eget lås släpps vid exit. Timmeschema oförändrat. Cloudflare separat, ingen prob.
+
+
+### danish107 – 2026-11-11T04:42:27.698308Z
+
+Innehålls- och produktionsbygge, 12 riktade tester i 3 filer, TypeScript med 6 GiB och den nya funktionella täckningskontrollen passerar. 370 befintliga par är individuellt granskade: 59 källspråkspar, 59 danska stödpar för utländska svar och 252 par för 21 befintliga danska träningsmål på 12 språk. Hela bankfilen och ordnivåfilen är SHA256-identiska med verifierad 106-bank. Inga nya poster, facit, nivåer, ledtrådar eller exakta betydelselänkar i detta delblock. Danska: 1589 poster, 196 grammatik, 400 unika standard-Lätt-svar. Tidigare 33 tester och 42 käll-/bevarandekontroller på 106 är fortsatt giltiga för oförändrad bank. Ingen godkänd fullsvit eller röst-/enhetsacceptans påstås.
+
+370 olika entryId/ledtrådsspråk-par, inte 370 nyförfattade texter eller ord. Gemensamma instruktioner återanvänds men varje källsats och varje danskt mål jämförs. De 384 nya paren i106 har andra ID:n; körningens unika total är754, utan överlapp. Den ursprungliga draft-rapporten bevaras historiskt. Ny verifierad rapport skiljer svensk presens SOVER från serbisk förfluten sömn SOV, rita/tegne från måla/male och fri lek/lege från andra spelaktiviteter. Engelskt be+ing och serbiskt genus-/personsystem blir inga mekaniska danska böjningsregler. Sångluckan SOVER är ett befintligt sångmål, inte en ny grammatisk runtime-post.
+
+Sammanlagt denna körning:32 nya grammatikposter,30 nya primära stavningar,754 unika ledtrådspar i754 granskningsmoment. Första sparade kontrollpunkt202d04d661423ddec12f9570efba507f7750b322 verifierad påmain före fortsatt arbete. Ledger:docs/content-review/danish-run24-review-accounting.json.
+
+Kön över exakta länkar behålls på129 grupper/273 sammanhang. Efter de59 specifikt granskade funktionella verbformskontexterna återstår70 grupper/214 sammanhang att stämma av mot tidigare semantiska beslut. Dessa siffror är granskningsköer,inte antal saknade ord eller ett godkännande av hela danskan.
+
+Fortsätt dansk full ord- och tematäckning. Stäm av kvarvarande 70 grupper/214 sammanhang efter denna specifika funktionella verbformsgranskning mot tidigare semantiska beslut; det är ingen lista över 214 saknade ord. Särskilj lokala TV-format och källspråkens barnvisor. Belagd lokal sångtext och rättigheter krävs. Danskan är inte klar; isländska väntar. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel förblir öppna.
+
+Kända begränsningar:oförändrade matvariant-/Runtime-probfel ochverklig röst-/enhetsacceptans förblir öppna i slutöversynen. Stora JS-chunkar ochåldrad Browserslist är byggvarningar;DevPanel ej SW-precachad. Ingen full offline-/prestandacertifiering. Cloudflare separat,ingen prob.
+
+Återhämtning:senast sparat202d04d661423ddec12f9570efba507f7750b322,utkast /workspace/scratch/1d034de52893/run24-work. Eget livstidsbundet OS-flock pågemensam verifierad värd dd457beb208d släpps vid exit. Färsk main ochförväntad SHA före varje skrivning;ingen force/överlagring. Timmeschema ochspråkordning oförändrade.
