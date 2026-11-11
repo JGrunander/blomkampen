@@ -1942,27 +1942,29 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish105",
+    "latestCheckpoint": "danish106",
     "latestVerifiedRun": {
-      "date": "2026-11-11T04:02:12.568Z",
-      "baseCommit": "ed12090603f605f1f3a2f0505629b0ae9bc8dd14",
+      "date": "2026-11-11T04:34:59.369166Z",
+      "baseCommit": "e3a785915b0a9022f05162b12c0f65c745067f67",
       "complete": false,
-      "newPlayableEntries": 0,
-      "newPrimaryAnswerForms": 0,
-      "newGrammarEntries": 0,
-      "reviewedPairs": 24,
-      "changedPairs": 22,
-      "newMeaningLinks": 0,
-      "publishedDanishEntries": 1557,
-      "builtGrammarEntries": 164,
+      "newPlayableEntries": 32,
+      "newGrammarEntries": 32,
+      "newPrimaryAnswerForms": 30,
+      "reusedPrimarySpellings": [
+        "DANS",
+        "LØB"
+      ],
+      "reviewedPairs": 384,
+      "publishedDanishEntries": 1589,
+      "builtGrammarEntries": 196,
       "activeEasyUniqueAnswers": 400,
-      "verification": "Slutligt innehålls-/produktionsbygge,30 riktade tester i9 filer meden testarbetare,TypeScript6GiB och41 käll-/bevarandekontroller medhögst två samtidiga processer passerar.24 äldre språkpar återgranskade;22 främmande stödpar för VOILEIPÄ/BRØDSKIVE MED PÅLEGG rättade till öppen skiva. Båda nativeparen,alla svar,nivåer,kategorier ochövriga bankfält bevaras. Ingen ny post eller betydelselänk i delblocket.1557 danska poster,164 grammatik,400 unika standard-Lätt-svar och18684 verkliga tvåvalsuppslag;alla danska tecken spelbara. Exakt ursprunglig bank ochoförändrad ordnivåfil restaureras efter deklarerad rollback. Äldre matvariant-/Runtime-prob ochfull produkt/röst/enhet/prestanda fortfarande öppna.",
-      "next": "Fortsätt dansk full ord-/tematäckning från129 grupper/273 källsammanhang i granskningskön,inte saknade ord. Öppet/slutet-bröd-följdfallet är korrigerat;bred SMÖRGÅS ochrum/tid-orden THROUGHOUT/KAUTTA får inte påtvingade smala länkar. Nästa inventering gäller återstående språkegna böjnings-/kulturkontexter ochbarnviseluckor medbelagd lokaltext/rättigheter. Danskan inte klar;isländska väntar. Äldre testfel,full produkt/röst/enhet/prestanda till slutöversyn;Cloudflare separat.",
-      "remainingReviewGroups": 129,
-      "remainingSourceContexts": 273,
-      "initialPreservationFinding": "Första förslaget preciserade även norsk native vag ledtråd,vilket behöll äldre delade kopior somextra explicita fält efter normalisering. Förslaget avgränsades till de22 faktiskt behövliga främmande stödparen;korrekt inhemskt matsäckssammanhang bevaras. Ursprunglig bank-SHA256 ändras inte ochrollback måste återställa den exakt."
+      "verification": "Innehålls- och produktionsbygge, 33 riktade tester i 10 filer med en testarbetare, TypeScript med 6 GiB och 42 käll- och bevarandekontroller passerar. 32 nya grammar-completion-poster: 18 kort tillægsform, 6 nutid, 8 bydemåde. 27 Medel och 5 Svår bedöms individuellt; 30 nya primära stavningar, DANS och LØB återanvänds för nya imperativmål. 384 nya direkta/vaga språkpar. Hela danska banken: 1589 poster, 196 grammatik, 400 unika standard-Lätt-svar, 19068 verkliga ledtrådsuppslag och spelbara danska tecken. Deklarerad rollback återställer hela tidigare banken och samtliga äldre nivåbeslut exakt. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel är öppna.",
+      "source": "content/source/danish-grammar-expansion-06.json",
+      "next": "Granska de59 historiska verbformskontexterna mot publicerade danska träningsmål och publicera funktionell täckning utan falska formöversättningar. Fortsätt därefter dansk ord-/tematäckning och belagda lokala barnvisor;danskan inte klar,isländska väntar.",
+      "initialFinding": "Första svarsläckekontrollen underkände korrekt GÅR: tre vaga instruktioner innehöll orden i går. De svenska, norska och danska formuleringarna ändrades utan facitord. Slutbygge, 384 riktade uppslag, 33 tester och 42 bevarandekontroller passerar efter rättningen. Inget felaktigt förslag sparades på main.",
+      "accounting": "32 verkligt nya runtime-ID:n och 30 nya primära svarsstavningar; inte 384 nya ord. 384 avser 32 poster på 12 ledtrådsspråk. Gemensamma instruktioner återanvänds; varje dansk sats, verbform och nivå har bedömts separat."
     },
-    "next": "Fortsätt dansk full ord-/tematäckning från129 grupper/273 källsammanhang i granskningskön,inte saknade ord. Öppet/slutet-bröd-följdfallet är korrigerat;bred SMÖRGÅS ochrum/tid-orden THROUGHOUT/KAUTTA får inte påtvingade smala länkar. Nästa inventering gäller återstående språkegna böjnings-/kulturkontexter ochbarnviseluckor medbelagd lokaltext/rättigheter. Danskan inte klar;isländska väntar. Äldre testfel,full produkt/röst/enhet/prestanda till slutöversyn;Cloudflare separat."
+    "next": "Granska de59 historiska verbformskontexterna mot publicerade danska träningsmål och publicera funktionell täckning utan falska formöversättningar. Fortsätt därefter dansk ord-/tematäckning och belagda lokala barnvisor;danskan inte klar,isländska väntar."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8670,7 +8672,7 @@
     "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Finska120 ochnorska98 tillägg innehålls-/kodaccepterade. Danska137 grammatiktillägg utöver ursprungliga27,totalt164.400 unika standard-Lätt-svar verifierade;full dansk ord-/tematäckning ochröst/enhetsöversyn kvarstår.",
+    "completionScope": "Finska 120 och norska 98 tillägg har innehålls- och kodacceptans. Danska 169 grammatiktillägg utöver ursprungliga 27, totalt 196. Senaste 32 tränar kort tillægsform, nutid och bydemåde. 400 unika standard-Lätt-svar verifierade; full dansk ord- och tematäckning samt röst- och enhetsöversyn återstår.",
     "finnish": {
       "complete": true,
       "newEntriesImplemented": 120,
@@ -8701,11 +8703,11 @@
     "danish": {
       "complete": true,
       "contentComplete": true,
-      "newEntriesTarget": 137,
-      "newEntriesImplemented": 137,
+      "newEntriesTarget": 169,
+      "newEntriesImplemented": 169,
       "remainingNewEntries": 0,
       "originalGrammarEntries": 27,
-      "builtGrammarEntries": 164,
+      "builtGrammarEntries": 196,
       "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json",
       "acceptanceStatus": "agreed-grammar-extension-content-code-verified-vocabulary-and-device-checks-open",
       "deviceAcceptanceComplete": false,
@@ -8716,15 +8718,18 @@
         "builtGrammarEntries": 115,
         "scope": "Historisk ursprunglig acceptans,inte aktuell total."
       },
-      "additionalEntriesAfterOriginalAcceptance": 49,
+      "additionalEntriesAfterOriginalAcceptance": 81,
       "additionalCheckpoint": "danish92Recovered",
-      "countBasis": "27 ursprungliga+88 accepterade första tillägg+25 verbformer+24 nya pluralövningar=164 grammar-completion.20 av pluralernas24 primära stavningar är nya;4 återanvänds för nya träningsmål.",
+      "countBasis": "27 ursprungliga+88 första tillägg+25 verbformer+24 plural+32 nya verbövningar=196 grammar-completion. Senaste32 är18 kort tillægsform,6 nutid,8 bydemåde;30 nya primära stavningar,2 återanvända för nya träningsmål.",
       "additionalCheckpoints": [
         "danish92Recovered",
-        "danish99"
+        "danish99",
+        "danish106"
       ],
       "pluralExpansionEntries": 24,
-      "pluralAcceptanceDate": "2026-11-11T01:21:18.285015Z"
+      "pluralAcceptanceDate": "2026-11-11T01:21:18.285015Z",
+      "verbProgressionEntries": 32,
+      "verbProgressionAcceptanceDate": "2026-11-11T04:27:23.716895Z"
     }
   },
   "finnishGrammarExpansion01": {
@@ -10432,5 +10437,34 @@
     "remainingReviewGroups": 129,
     "remainingSourceContexts": 273,
     "initialPreservationFinding": "Första förslaget preciserade även norsk native vag ledtråd,vilket behöll äldre delade kopior somextra explicita fält efter normalisering. Förslaget avgränsades till de22 faktiskt behövliga främmande stödparen;korrekt inhemskt matsäckssammanhang bevaras. Ursprunglig bank-SHA256 ändras inte ochrollback måste återställa den exakt."
+  },
+  "danish106": {
+    "date": "2026-11-11T04:34:59.369166Z",
+    "baseCommit": "e3a785915b0a9022f05162b12c0f65c745067f67",
+    "complete": false,
+    "newPlayableEntries": 32,
+    "newGrammarEntries": 32,
+    "newPrimaryAnswerForms": 30,
+    "reusedPrimarySpellings": [
+      "DANS",
+      "LØB"
+    ],
+    "reviewedPairs": 384,
+    "publishedDanishEntries": 1589,
+    "builtGrammarEntries": 196,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Innehålls- och produktionsbygge, 33 riktade tester i 10 filer med en testarbetare, TypeScript med 6 GiB och 42 käll- och bevarandekontroller passerar. 32 nya grammar-completion-poster: 18 kort tillægsform, 6 nutid, 8 bydemåde. 27 Medel och 5 Svår bedöms individuellt; 30 nya primära stavningar, DANS och LØB återanvänds för nya imperativmål. 384 nya direkta/vaga språkpar. Hela danska banken: 1589 poster, 196 grammatik, 400 unika standard-Lätt-svar, 19068 verkliga ledtrådsuppslag och spelbara danska tecken. Deklarerad rollback återställer hela tidigare banken och samtliga äldre nivåbeslut exakt. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel är öppna.",
+    "source": "content/source/danish-grammar-expansion-06.json",
+    "next": "Granska de59 historiska verbformskontexterna mot publicerade danska träningsmål och publicera funktionell täckning utan falska formöversättningar. Fortsätt därefter dansk ord-/tematäckning och belagda lokala barnvisor;danskan inte klar,isländska väntar.",
+    "initialFinding": "Första svarsläckekontrollen underkände korrekt GÅR: tre vaga instruktioner innehöll orden i går. De svenska, norska och danska formuleringarna ändrades utan facitord. Slutbygge, 384 riktade uppslag, 33 tester och 42 bevarandekontroller passerar efter rättningen. Inget felaktigt förslag sparades på main.",
+    "accounting": "32 verkligt nya runtime-ID:n och 30 nya primära svarsstavningar; inte 384 nya ord. 384 avser 32 poster på 12 ledtrådsspråk. Gemensamma instruktioner återanvänds; varje dansk sats, verbform och nivå har bedömts separat."
+  },
+  "recoveryRun24": {
+    "date": "2026-11-11T04:34:59.369166Z",
+    "host": "dd457beb208d",
+    "workspace": "/workspace/scratch/1d034de52893/run24-work",
+    "baseCommit": "e3a785915b0a9022f05162b12c0f65c745067f67",
+    "lock": "/workspace/scratch/.blomkampen-content.flock",
+    "policy": "Exklusivt livstidsbundet OS-flock knutet till verklig skrivprocess;ingen främmande spärr borttagen. Färsk main ochförväntad SHA före sparning;ingen force/överlagring. Vid konkurrens bevara utkast ochavsluta skrivdelen. Eget lås släpps vid exit. Timmeschema oförändrat;Cloudflare separat,ingen prob."
   }
 }

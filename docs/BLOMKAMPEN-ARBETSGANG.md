@@ -2775,3 +2775,16 @@ Fortsätt dansk full ord-/tematäckning från129 grupper/273 källsammanhang i g
 Kända begränsningar:matvarianttestets båda fall gav fel ioförändrad basprobe,Runtime-proben avslutades137,ingen godkänd fullsvit påstås. Dessa öppna punkter finns i fullReviewAfterControls. Byggvarningar omstora JS-chunkar ochåldrad Browserslist kvarstår. DevPanel är ej SW-precachad,största bankchunk ligger under20MiB;det är ingen full offline-/prestandacertifiering.
 
 Återhämtning:senast sparat ed12090603f605f1f3a2f0505629b0ae9bc8dd14,utkast /workspace/scratch/1d034de52893/run23-work. Eget livstidsbundet OS-flock /workspace/scratch/.blomkampen-content.flock påverifierad värd dd457beb208d släpps vid exit. Färsk main ochförväntad SHA krävs förevarje skrivning;ingen force eller automatisk överlagring. Cloudflare separat;ingen prob.
+
+
+### danish106 – 2026-11-11T04:34:59.369166Z
+
+Innehålls- och produktionsbygge, 33 riktade tester i 10 filer med en testarbetare, TypeScript med 6 GiB och 42 käll- och bevarandekontroller passerar. 32 nya grammar-completion-poster: 18 kort tillægsform, 6 nutid, 8 bydemåde. 27 Medel och 5 Svår bedöms individuellt; 30 nya primära stavningar, DANS och LØB återanvänds för nya imperativmål. 384 nya direkta/vaga språkpar. Hela danska banken: 1589 poster, 196 grammatik, 400 unika standard-Lätt-svar, 19068 verkliga ledtrådsuppslag och spelbara danska tecken. Deklarerad rollback återställer hela tidigare banken och samtliga äldre nivåbeslut exakt. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel är öppna.
+
+32 verkligt nya runtime-ID:n och 30 nya primära svarsstavningar; inte 384 nya ord. 384 avser 32 poster på 12 ledtrådsspråk. Gemensamma instruktioner återanvänds; varje dansk sats, verbform och nivå har bedömts separat. Inventering: tidigare 164 språkegna grammatikposter hade bara GÅET/SPIST/DRUKKET/FUNDET som kort tillægsform och LÆS/SPIS/LUK/SID som uppmaningar. Nya satsluckor ger progression och ställer inte krav på att danskan ska kopiera engelsk pågående form eller serbisk genus-/personböjning. Inget nytt spelläge.
+
+Första svarsläckekontrollen underkände korrekt GÅR: tre vaga instruktioner innehöll orden i går. De svenska, norska och danska formuleringarna ändrades utan facitord. Slutbygge, 384 riktade uppslag, 33 tester och 42 bevarandekontroller passerar efter rättningen. Inget felaktigt förslag sparades på main.
+
+Granska de59 historiska verbformskontexterna mot publicerade danska träningsmål och publicera funktionell täckning utan falska formöversättningar. Fortsätt därefter dansk ord-/tematäckning och belagda lokala barnvisor;danskan inte klar,isländska väntar.
+
+Återhämtning: senast sparat e3a785915b0a9022f05162b12c0f65c745067f67, utkast /workspace/scratch/1d034de52893/run24-work. Exklusivt livstidsbundet OS-flock på verifierad gemensam värd dd457beb208d; ingen främmande spärr borttagen. Färsk main och förväntad SHA krävs före varje sparning. Vid konkurrerande main bevara utkast och avsluta skrivdelen; ingen force/överlagring. Eget lås släpps vid exit. Timmeschema oförändrat. Cloudflare separat, ingen prob.
