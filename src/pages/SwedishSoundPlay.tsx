@@ -76,7 +76,14 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
         </button>
         {!pictureIndices.has(round[1]) && <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />}
         <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
-          <button key={word} disabled={solved} onClick={() => choose(word)} className="rounded-2xl border bg-card p-2 shadow-sm">
+          <button key={word} disabled={solved} onClick={() => choose(word)} className="rounded-2xl border bg-card p-2 shadow-sm"
+            aria-label={solved && word === round[1] ? word + ", rätt svar" : word}
+            style={solved && word === round[1] ? {
+              color: "#14532d",
+              background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
+              borderColor: "#68b876",
+              boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
+            } : undefined}>
             <Picture word={word} />
             <span className="block [overflow-wrap:anywhere]">{word}</span>
           </button>)}</div>
