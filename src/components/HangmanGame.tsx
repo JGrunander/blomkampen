@@ -34,7 +34,8 @@ import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
-import { soundPlayModes, type SoundPlayMode } from "@/content/swedishSoundPlayWords";
+import SoundPlayModePicker from "./SoundPlayModePicker";
+import { type SoundPlayMode } from "@/content/swedishSoundPlayWords";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
@@ -1117,13 +1118,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
               />
-              {soundPlay && <label className="flex items-center gap-2 text-sm font-semibold">
-                <span className="sr-only">Träningssätt</span>
-                <select aria-label="Träningssätt" value={soundPlayMode} onChange={event => setSoundPlayMode(event.target.value as SoundPlayMode)}
-                  className="min-h-11 max-w-full rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-foreground shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-500">
-                  {soundPlayModes.map(mode => <option key={mode.value} value={mode.value}>{mode.label}</option>)}
-                </select>
-              </label>}
+              {soundPlay && <SoundPlayModePicker value={soundPlayMode} onChange={setSoundPlayMode} />}
             </>
           )}
 

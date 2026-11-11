@@ -922,3 +922,46 @@
   font-size: clamp(2rem, 4.5vw, 3rem);
   line-height: 1;
 }
+
+/* Matching Bornholmslek controls and an accessible, touch-friendly mode menu. */
+.bornholm-picker-pill.bornholm-picker-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .6rem; width: auto; max-width: 100%; min-height: 52px;
+  padding: .5rem .85rem; border: 3px solid #fffdf5; border-radius: 999px;
+  color: #42205f; font-size: 1rem; font-weight: 800; line-height: 1.2;
+  box-shadow: 0 3px 0 #c6b49b55, 0 5px 10px #73491d18;
+}
+.bornholm-category-trigger.bornholm-category-trigger { background: linear-gradient(145deg, #ecf9df, #d8eecb); }
+.bornholm-category-trigger > span { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; }
+.bornholm-category-icon { font-size: 1.8rem; line-height: 1; }
+.bornholm-mode-trigger.bornholm-mode-trigger { background: linear-gradient(145deg, #f4e5ff, #e6cef6); }
+.bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 22px; height: 22px; flex-shrink: 0; stroke-width: 3; }
+.bornholm-mode-trigger[data-state="open"] .bornholm-picker-chevron,
+.bornholm-category-trigger[data-state="open"] > svg { transform: rotate(180deg); }
+.bornholm-picker-pill:focus-visible { outline: 3px solid #7e22ce; outline-offset: 3px; }
+.bornholm-mode-menu {
+  z-index: 10000; min-width: var(--radix-select-trigger-width); width: max-content;
+  max-width: calc(100vw - 24px); max-height: min(460px, var(--radix-select-content-available-height));
+  overflow: hidden; padding: 5px; border: 3px solid #fffdf5; border-radius: 24px;
+  background: #fffcf6; color: #42205f; box-shadow: 0 0 0 1px #dfbdef, 0 8px 24px #5333702b;
+}
+.bornholm-mode-menu [data-radix-select-viewport] { max-height: min(420px, calc(var(--radix-select-content-available-height) - 44px)); }
+.bornholm-mode-item {
+  position: relative; display: flex; align-items: center; min-height: 58px;
+  padding: .65rem 2.8rem .65rem .8rem; border-radius: 16px;
+  font-size: 1rem; font-weight: 750; outline: none; cursor: pointer;
+}
+.bornholm-mode-item + .bornholm-mode-item { border-top: 1px solid #ecdaf4; }
+.bornholm-mode-item[data-state="checked"] { background: #efddfa; }
+.bornholm-mode-item[data-highlighted] { background: #f4eafa; box-shadow: inset 0 0 0 2px #bc8ad5; }
+.bornholm-mode-copy { display: inline-flex; align-items: center; gap: .75rem; }
+.bornholm-mode-icon { position: relative; display: inline-flex; justify-content: center; min-width: 2rem; font-size: 1.65rem; line-height: 1; }
+.bornholm-mode-icon small { position: absolute; bottom: -.25rem; right: -.25rem; border-radius: 50%; padding: .12rem .25rem; background: #8551af; color: white; font-size: .7rem; }
+.bornholm-mode-check { position: absolute; right: .7rem; display: flex; }
+.bornholm-mode-check svg { width: 23px; height: 23px; }
+.bornholm-mode-scroll { display: flex; justify-content: center; height: 20px; }
+@media (max-width: 420px) {
+  .bornholm-picker-pill.bornholm-picker-pill { font-size: .875rem; gap: .35rem; padding-inline: .6rem; }
+  .bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 18px; height: 18px; }
+  .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
+}
