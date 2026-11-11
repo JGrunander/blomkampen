@@ -1942,26 +1942,36 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish113",
+    "latestCheckpoint": "danish114",
     "latestVerifiedRun": {
-      "date": "2026-11-11T12:19:50.944626Z",
-      "baseCommit": "8578afa585446cf3e2e3880fa736d429dd56f491",
+      "date": "2026-11-11T12:35:44.368Z",
+      "baseCommit": "3b5bba05667aea73f76a587a9e0522b3f42acf10",
       "complete": false,
-      "newPlayableEntries": 8,
-      "newPrimaryAnswerForms": 3,
+      "newPlayableEntries": 0,
       "newGrammarEntries": 0,
-      "reviewedPairs": 156,
+      "reviewedPairs": 206,
+      "reviewedSourceContexts": 25,
+      "nativeTargets": 13,
       "publishedDanishEntries": 1637,
       "builtGrammarEntries": 196,
       "activeEasyExerciseEntries": 407,
       "activeEasyUniqueAnswers": 400,
-      "scope": "24 nya danska sångluckor i två granskade delblock: 16 i 112 och 8 i 113. De ger 15 nya primära svarsstavningar. 192 nyskrivna runtime-par, 96 återanvända egna betydelsepar och 108 äldre källpar ger 396 olika entryId/ledtrådsspråk-par. Nivåer: 4 Lätt, 13 Medel och 7 Svår. Inga nya grammar-completion-poster. Ingen melodi, inspelning, bild eller modernt arrangemang importeras.",
-      "report": "content/source/danish-113.json",
-      "next": "Fortsätt återstående dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av den historiska kön med 70 grupper mot redan dokumenterade betydelsebeslut; detta är inte 70 bevisat saknade ord. Danskan är inte klar och isländska väntar. Verklig röst-, enhets- och prestandaacceptans samt äldre testfixturer är öppna.",
-      "verification": "Slutligt innehålls- och produktionsbygge, 23 riktade tester i 7 filer, TypeScript app-konfiguration med 6 GiB och 49 käll- och bevarandekontroller passerar. 24 nya runtime-ID:n, 15 nya primära stavningar och 396 granskade par. Banken har 1637 danska poster, 196 grammatikövningar och 52 sångluckor. 407 spelbara Lätt-poster med 400 unika svar; 19644 verkliga ledtrådsuppslag. Deklarerad rollback återställer hela tidigare banken och äldre nivåbeslut exakt. Ingen full produkt-, röst-, enhets- eller prestandaacceptans påstås.",
-      "builtNurseryEntries": 52
+      "report": "docs/content-review/danish-semantic-coverage-114.json",
+      "scope": "Sex historiska betydelsegrupper med25 källkontexter mot13 befintliga danska målord.206 olika entryId/ledtrådsspråk-par;0 nya poster,0 ändrade texter/facit/nivåer/länkar. Funktionell täckning och exakt översättningslänk är olika saker.",
+      "openEditorialItems": [
+        {
+          "entryId": "danish.selected.handsker",
+          "language": "da",
+          "field": "vagueHint",
+          "current": "Du kan holde en lille genstand med én finger ad gangen, mens hænderne er dækket mod kulden.",
+          "issue": "Att hålla en liten sak med ett finger åt gången är ett otydligt barnexempel. Byt i ett reversibelt källblock till att kunna röra/peka med enskilda täckta fingrar;kontrollera att vanter-kontrasten kvarstår.",
+          "accepted": false
+        }
+      ],
+      "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna.",
+      "verification": "Innehålls- och produktionsbygge samt6 workProgress-tester ochdennya114-kontrollen passerar.206 verkliga ledtrådsuppslag jämförda medfrysta granskade par;13 exakta nivåmappningar,svar,genus/numerus,kategorier ochalfabet kontrollerade. Hela spelbanken ochordnivåfilen SHA256-identiska med sparad3b5bba0. Tidigare23 riktade tester,TypeScript app och49 käll-/bevarandekontroller från112/113 gäller fortsatt för oförändrad innehållsbank. En dansk vag HANDSKER-formulering förblir uttryckligen öppen;granskad ärinte samma somslutaccepterad. Ingen fullsvit/röst/enhet/prestandaacceptans."
     },
-    "next": "Fortsätt återstående dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av den historiska kön med 70 grupper mot redan dokumenterade betydelsebeslut; detta är inte 70 bevisat saknade ord. Danskan är inte klar och isländska väntar. Verklig röst-, enhets- och prestandaacceptans samt äldre testfixturer är öppna."
+    "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10695,7 +10705,13 @@
     "newEntries": 24,
     "newPrimaryForms": 15,
     "reviewedPairs": 396,
-    "scope": "24 nya danska sångluckor i två granskade delblock: 16 i 112 och 8 i 113. De ger 15 nya primära svarsstavningar. 192 nyskrivna runtime-par, 96 återanvända egna betydelsepar och 108 äldre källpar ger 396 olika entryId/ledtrådsspråk-par. Nivåer: 4 Lätt, 13 Medel och 7 Svår. Inga nya grammar-completion-poster. Ingen melodi, inspelning, bild eller modernt arrangemang importeras."
+    "scope": "24 nya danska sångluckor i två granskade delblock: 16 i 112 och 8 i 113. De ger 15 nya primära svarsstavningar. 192 nyskrivna runtime-par, 96 återanvända egna betydelsepar och 108 äldre källpar ger 396 olika entryId/ledtrådsspråk-par. Nivåer: 4 Lätt, 13 Medel och 7 Svår. Inga nya grammar-completion-poster. Ingen melodi, inspelning, bild eller modernt arrangemang importeras.",
+    "secondReviewBlock": {
+      "newEntries": 0,
+      "reviewedPairs": 206,
+      "overlapWith112113": 0,
+      "openEditorialItems": 1
+    }
   },
   "recoveryRun32": {
     "host": "6f19727513c0",
@@ -10712,6 +10728,36 @@
       "namespacePid": 5,
       "inode": 1835613,
       "lifetimeBound": true
-    }
+    },
+    "latestSavedCommit": "3b5bba05667aea73f76a587a9e0522b3f42acf10",
+    "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna."
+  },
+  "danish114": {
+    "date": "2026-11-11T12:35:44.368Z",
+    "baseCommit": "3b5bba05667aea73f76a587a9e0522b3f42acf10",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 206,
+    "reviewedSourceContexts": 25,
+    "nativeTargets": 13,
+    "publishedDanishEntries": 1637,
+    "builtGrammarEntries": 196,
+    "activeEasyExerciseEntries": 407,
+    "activeEasyUniqueAnswers": 400,
+    "report": "docs/content-review/danish-semantic-coverage-114.json",
+    "scope": "Sex historiska betydelsegrupper med25 källkontexter mot13 befintliga danska målord.206 olika entryId/ledtrådsspråk-par;0 nya poster,0 ändrade texter/facit/nivåer/länkar. Funktionell täckning och exakt översättningslänk är olika saker.",
+    "openEditorialItems": [
+      {
+        "entryId": "danish.selected.handsker",
+        "language": "da",
+        "field": "vagueHint",
+        "current": "Du kan holde en lille genstand med én finger ad gangen, mens hænderne er dækket mod kulden.",
+        "issue": "Att hålla en liten sak med ett finger åt gången är ett otydligt barnexempel. Byt i ett reversibelt källblock till att kunna röra/peka med enskilda täckta fingrar;kontrollera att vanter-kontrasten kvarstår.",
+        "accepted": false
+      }
+    ],
+    "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna.",
+    "verification": "Innehålls- och produktionsbygge samt6 workProgress-tester ochdennya114-kontrollen passerar.206 verkliga ledtrådsuppslag jämförda medfrysta granskade par;13 exakta nivåmappningar,svar,genus/numerus,kategorier ochalfabet kontrollerade. Hela spelbanken ochordnivåfilen SHA256-identiska med sparad3b5bba0. Tidigare23 riktade tester,TypeScript app och49 käll-/bevarandekontroller från112/113 gäller fortsatt för oförändrad innehållsbank. En dansk vag HANDSKER-formulering förblir uttryckligen öppen;granskad ärinte samma somslutaccepterad. Ingen fullsvit/röst/enhet/prestandaacceptans."
   }
 }
