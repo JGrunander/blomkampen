@@ -28,6 +28,12 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vad hör du?", "trumma", "flöjt", "telefon"],
     ["Vad hör du?", "väckarklocka", "piano", "dörr"],
     ["Vad hör du?", "flöjt", "telefon", "trumma"],
+    ["Vad hör du?", "ambulans", "piano", "dörr"],
+    ["Vad hör du?", "motorcykel", "flöjt", "trumma"],
+    ["Vad hör du?", "regn", "telefon", "piano"],
+    ["Vad hör du?", "gitarr", "piano", "dörr"],
+    ["Vad hör du?", "klocka", "flöjt", "trumma"],
+    ["Vad hör du?", "kamera", "telefon", "piano"],
   ],
   phonemes: [
     ["Vilket ord bildar ljuden?", "sol", "mus", "säl"],
@@ -36,6 +42,14 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord bildar ljuden?", "svan", "lamm", "säl"],
     ["Vilket ord bildar ljuden?", "lamm", "mus", "svan"],
     ["Vilket ord bildar ljuden?", "löv", "sol", "säl"],
+    ["Vilket ord bildar ljuden?", "val", "sol", "mus"],
+    ["Vilket ord bildar ljuden?", "snö", "säl", "svan"],
+    ["Vilket ord bildar ljuden?", "ren", "lamm", "löv"],
+    ["Vilket ord bildar ljuden?", "ris", "sol", "mus"],
+    ["Vilket ord bildar ljuden?", "ros", "säl", "svan"],
+    ["Vilket ord bildar ljuden?", "mun", "lamm", "löv"],
+    ["Vilket ord bildar ljuden?", "lama", "sol", "mus"],
+    ["Vilket ord bildar ljuden?", "måne", "säl", "svan"],
   ],
   compounds: [
     ["Vilket ord får du av vatten och melon?", "vattenmelon", "banan", "päron"],
@@ -56,10 +70,28 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord slutar med samma ljud som hatt?", "fot", "lamm", "sol"],
     ["Vilket ord slutar med samma ljud som tak?", "bok", "tåg", "ko"],
     ["Vilket ord slutar med samma ljud som ram?", "lamm", "hund", "mus"],
+    ["Vilket ord slutar med samma ljud som natt?", "ost", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som slut?", "häst", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som buss?", "ris", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som ljus?", "buss", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som smal?", "stol", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som hjul?", "cykel", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som skal?", "skål", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som lek?", "fisk", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som sak?", "mask", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som fin?", "ren", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som ben?", "svan", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som vän?", "banan", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som kniv?", "räv", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som brev?", "löv", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som jacka?", "apa", "bi", "ö"],
+    ["Vilket ord slutar med samma ljud som mössa?", "groda", "bi", "ö"],
   ],
 };
 
 const clips: Record<string, string> = {
+  val: "ord-val", snö: "ord-sno", ren: "ord-ren", ris: "ord-ris", ros: "ord-ros", mun: "ord-mun", lama: "ord-lama", måne: "ord-mane",
+  ambulans: "siren", motorcykel: "engine", regn: "rain", gitarr: "guitar", klocka: "ticking", kamera: "shutter",
   dörr: "knock", telefon: "phone", piano: "piano", trumma: "drum", väckarklocka: "clock", flöjt: "flute",
   sol: "sol", mus: "mus", säl: "sal-animal", svan: "svan", lamm: "lamm", löv: "lov",
 };
@@ -94,8 +126,8 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
     choices.splice(index % 3, 0, answer);
     return [question, answer, choices, activity(answer)];
   });
-  // These picture names end in sounds other than /l/, /s/, /t/, /k/ and /m/,
-  // so they can also be used with every reviewed final-sound question.
+  // For this reviewed pool the last written character distinguishes the target endings.
+  // Exclude matching distractors before placing the correct picture.
   const pool = ["ko", "apa", "bi", "banan", "päron", "räv", "hund", "groda",
     "duva", "myra", "fluga", "panda", "lama", "papegoja", "krabba", "räka",
     "kiwi", "mango", "gurka", "citron", "melon", "lejon", "svan", "ren",
@@ -106,6 +138,7 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
       for (const [j, [question, answer]] of rows.entries()) {
         const left = (i + j * 7) % pool.length;
         const choices = [pool[left], pool[(left + gap) % pool.length]];
+        if (mode === "ending" && choices.some(word => word.slice(-1) === answer.slice(-1))) continue;
         choices.splice(rounds.length % 3, 0, answer);
         const icons = choices.map(word => soundPlayPictures[word]);
         const key = question + choices.slice().sort().join("|");
