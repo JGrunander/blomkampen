@@ -114,7 +114,8 @@ const danishTV94=require('./danish-94.cjs').applyDanishTV94(danishLinks93);
 const danishContext95=require('./danish-95.cjs').applyDanishContext95(danishTV94);
 const danishContext96=require('./danish-96.cjs').applyDanishContext96(danishContext95);
 const danishScope97=require('./danish-97.cjs').applyDanishScope97(danishContext96);
-const bank=require('./danish-98.cjs').applyDanishCoverage98(danishScope97);assertValid(bank);
+const danishCoverage98=require('./danish-98.cjs').applyDanishCoverage98(danishScope97);
+const bank=require('./danish-99.cjs').applyDanishPlural99(danishCoverage98);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');

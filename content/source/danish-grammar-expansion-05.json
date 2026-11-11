@@ -1,0 +1,948 @@
+{
+  "date": "2026-11-11T01:20:09.086913Z",
+  "baseCommit": "0ba2a3482c6a4a7d9085316b651c5ed6c95b9fff",
+  "complete": false,
+  "scope": "Inventory140 native grammar entries:indefinite/definite noun plural covered selected irregular body/animal forms,but no coherent common regular/zero/compound progression. Add16 indefinite plural exercises(including3 zero-ending forms)and8 definite plurals. Danish contexts individually authored;not translated Swedish grammar. Existing sentence-completion flow only.",
+  "instructions": {
+    "indefinite": {
+      "da": {
+        "hint": "Skriv den ubestemte flertalsform af navneordet.",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags."
+      },
+      "sv": {
+        "hint": "Skriv det danska substantivet i obestämd plural.",
+        "vagueHint": "Se på antalet: det finns fler än en av samma sort."
+      },
+      "en": {
+        "hint": "Write the Danish noun in the indefinite plural.",
+        "vagueHint": "Notice the number: there is more than one of the same kind."
+      },
+      "sr": {
+        "hint": "Напиши данску именицу у неодређеном облику множине.",
+        "vagueHint": "Погледај број: има више од једног предмета или бића исте врсте."
+      },
+      "de": {
+        "hint": "Schreibe das dänische Substantiv im unbestimmten Plural.",
+        "vagueHint": "Achte auf die Anzahl: Es gibt mehr als ein Exemplar derselben Art."
+      },
+      "es": {
+        "hint": "Escribe el sustantivo danés en plural indefinido.",
+        "vagueHint": "Fíjate en la cantidad: hay más de un elemento de la misma clase."
+      },
+      "zh-Hans": {
+        "hint": "请填写丹麦语名词的不定复数形式。",
+        "vagueHint": "注意数量：同类的事物或生物不止一个。"
+      },
+      "ja": {
+        "hint": "デンマーク語の名詞を不定形の複数にしましょう。",
+        "vagueHint": "数に注目しましょう。同じ種類のものや生き物が一つより多くあります。"
+      },
+      "ko": {
+        "hint": "덴마크어 명사를 비한정 복수형으로 쓰세요.",
+        "vagueHint": "수를 살펴보세요. 같은 종류의 물건이나 생물이 하나보다 많아요."
+      },
+      "fr": {
+        "hint": "Écris le nom danois au pluriel indéfini.",
+        "vagueHint": "Observe la quantité : il y a plusieurs éléments de la même sorte."
+      },
+      "fi": {
+        "hint": "Kirjoita tanskan substantiivi epämääräisessä monikossa.",
+        "vagueHint": "Huomaa lukumäärä: samanlaisia esineitä tai olentoja on enemmän kuin yksi."
+      },
+      "nb": {
+        "hint": "Skriv det danske substantivet i ubestemt flertall.",
+        "vagueHint": "Legg merke til antallet: Det er flere enn én av samme slag."
+      }
+    },
+    "definite": {
+      "da": {
+        "hint": "Skriv den bestemte flertalsform af navneordet.",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt."
+      },
+      "sv": {
+        "hint": "Skriv det danska substantivet i bestämd plural.",
+        "vagueHint": "Meningen syftar på hela gruppen som redan har nämnts."
+      },
+      "en": {
+        "hint": "Write the Danish noun in the definite plural.",
+        "vagueHint": "The sentence refers to the whole group already mentioned."
+      },
+      "sr": {
+        "hint": "Напиши данску именицу у одређеном облику множине.",
+        "vagueHint": "Реченица се односи на целу групу која је већ поменута."
+      },
+      "de": {
+        "hint": "Schreibe das dänische Substantiv im bestimmten Plural.",
+        "vagueHint": "Der Satz bezieht sich auf die gesamte bereits genannte Gruppe."
+      },
+      "es": {
+        "hint": "Escribe el sustantivo danés en plural definido.",
+        "vagueHint": "La oración se refiere a todo el grupo que ya se ha mencionado."
+      },
+      "zh-Hans": {
+        "hint": "请填写丹麦语名词的定复数形式。",
+        "vagueHint": "这里指的是前文已经提到的整个群体。"
+      },
+      "ja": {
+        "hint": "デンマーク語の名詞を定形の複数にしましょう。",
+        "vagueHint": "文は、すでに出てきたグループ全体を指しています。"
+      },
+      "ko": {
+        "hint": "덴마크어 명사를 한정 복수형으로 쓰세요.",
+        "vagueHint": "문장은 앞에서 이미 언급한 집단 전체를 가리켜요."
+      },
+      "fr": {
+        "hint": "Écris le nom danois au pluriel défini.",
+        "vagueHint": "La phrase désigne tout le groupe déjà mentionné."
+      },
+      "fi": {
+        "hint": "Kirjoita tanskan substantiivi määräisessä monikossa.",
+        "vagueHint": "Lause viittaa koko ryhmään, joka on jo mainittu."
+      },
+      "nb": {
+        "hint": "Skriv det danske substantivet i bestemt flertall.",
+        "vagueHint": "Setningen viser til hele gruppen som allerede er nevnt."
+      }
+    },
+    "zero": {
+      "da": {
+        "hint": "Skriv den ubestemte flertalsform af navneordet.",
+        "vagueHint": "Antallet er større end én, men denne flertalsform får ingen ekstra endelse."
+      },
+      "sv": {
+        "hint": "Skriv det danska substantivet i obestämd plural.",
+        "vagueHint": "Antalet är större än ett, men denna danska pluralform får ingen extra ändelse."
+      },
+      "en": {
+        "hint": "Write the Danish noun in the indefinite plural.",
+        "vagueHint": "There is more than one, but this Danish plural form adds no ending."
+      },
+      "sr": {
+        "hint": "Напиши данску именицу у неодређеном облику множине.",
+        "vagueHint": "Има више од једног, али ова данска множина не добија додатни наставак."
+      },
+      "de": {
+        "hint": "Schreibe das dänische Substantiv im unbestimmten Plural.",
+        "vagueHint": "Es gibt mehr als ein Exemplar, aber diese dänische Pluralform erhält keine zusätzliche Endung."
+      },
+      "es": {
+        "hint": "Escribe el sustantivo danés en plural indefinido.",
+        "vagueHint": "Hay más de uno, pero esta forma plural danesa no añade ninguna terminación."
+      },
+      "zh-Hans": {
+        "hint": "请填写丹麦语名词的不定复数形式。",
+        "vagueHint": "数量超过一个，但这个丹麦语复数形式不添加词尾。"
+      },
+      "ja": {
+        "hint": "デンマーク語の名詞を不定形の複数にしましょう。",
+        "vagueHint": "数は一つより多いですが、このデンマーク語の複数形には語尾を付け足しません。"
+      },
+      "ko": {
+        "hint": "덴마크어 명사를 비한정 복수형으로 쓰세요.",
+        "vagueHint": "하나보다 많지만 이 덴마크어 복수형에는 어미를 더하지 않아요."
+      },
+      "fr": {
+        "hint": "Écris le nom danois au pluriel indéfini.",
+        "vagueHint": "Il y en a plusieurs, mais ce pluriel danois ne prend pas de terminaison supplémentaire."
+      },
+      "fi": {
+        "hint": "Kirjoita tanskan substantiivi epämääräisessä monikossa.",
+        "vagueHint": "Niitä on enemmän kuin yksi, mutta tämä tanskan monikkomuoto ei saa lisäpäätettä."
+      },
+      "nb": {
+        "hint": "Skriv det danske substantivet i ubestemt flertall.",
+        "vagueHint": "Antallet er større enn én, men denne danske flertallsformen får ingen ekstra endelse."
+      }
+    }
+  },
+  "rows": [
+    {
+      "area": "noun-plural",
+      "lemma": "kødbolle",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.01",
+        "conceptId": "da.grammar.expansion.05.01",
+        "exerciseKey": "da.grammar.expansion.05.01",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "KØDBOLLER",
+        "acceptedAnswers": [
+          "KØDBOLLER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nI suppen ligger tre ___. (kødbolle, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nI suppen ligger tre ___. (kødbolle, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "I suppen ligger tre ___. (kødbolle, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Sammansatt matord medø ochdubbeltl;plural-r efter slut-e. Medel utifrån helformen,inte en ny synonym till singularfrågan."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "kat",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.02",
+        "conceptId": "da.grammar.expansion.05.02",
+        "exerciseKey": "da.grammar.expansion.05.02",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "KATTE",
+        "acceptedAnswers": [
+          "KATTE"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nPå gården leger to ___. (kat, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nPå gården leger to ___. (kat, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "På gården leger to ___. (kat, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Plural-e kräver dubblerat t från kort betonad stam. Ny pluralträning,inte bara djuridentifiering."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "hund",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.03",
+        "conceptId": "da.grammar.expansion.05.03",
+        "exerciseKey": "da.grammar.expansion.05.03",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "HUNDE",
+        "acceptedAnswers": [
+          "HUNDE"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nI haven løber tre ___. (hund, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nI haven løber tre ___. (hund, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "I haven løber tre ___. (hund, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Vanlig plural på-e men nd-kluster ochböjningsval gerMedel."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "bil",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.04",
+        "conceptId": "da.grammar.expansion.05.04",
+        "exerciseKey": "da.grammar.expansion.05.04",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "BILER",
+        "acceptedAnswers": [
+          "BILER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nVed skolen holder fire ___. (bil, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nVed skolen holder fire ___. (bil, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Ved skolen holder fire ___. (bil, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Vanlig plural på-er;grammatiskt flertalsval ochstammens långa vokal motiverarMedel."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "æble",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.05",
+        "conceptId": "da.grammar.expansion.05.05",
+        "exerciseKey": "da.grammar.expansion.05.05",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "ÆBLER",
+        "acceptedAnswers": [
+          "ÆBLER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nI kurven ligger fem ___. (æble, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nI kurven ligger fem ___. (æble, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "I kurven ligger fem ___. (æble, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "neuter",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Slut-e följs avr,inte ännu ett e.Æ ochbl-kluster granskat."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "cykel",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.06",
+        "conceptId": "da.grammar.expansion.05.06",
+        "exerciseKey": "da.grammar.expansion.05.06",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "CYKLER",
+        "acceptedAnswers": [
+          "CYKLER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nVed stativet står to ___. (cykel, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nVed stativet står to ___. (cykel, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Ved stativet står to ___. (cykel, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Stam-e försvinner i cykel→cykler;substantivets plural skiljs från befintligt verbcykler."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "sko",
+      "definiteness": "zero",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.07",
+        "conceptId": "da.grammar.expansion.05.07",
+        "exerciseKey": "da.grammar.expansion.05.07",
+        "supportClueKey": "da.grammar.expansion.05.zero",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "SKO",
+        "acceptedAnswers": [
+          "SKO"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nPå hylden står tre ___. (skoen, ubestemt flertal)",
+        "vagueHint": "Antallet er større end én, men denne flertalsform får ingen ekstra endelse.\nPå hylden står tre ___. (skoen, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "På hylden står tre ___. (skoen, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Nolländelse efter omvandling från bestämd singular;facit döljs genom att inte ge sko som synlig hel token. Annat mål än äldre ordidentifiering."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "fisk",
+      "definiteness": "zero",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.08",
+        "conceptId": "da.grammar.expansion.05.08",
+        "exerciseKey": "da.grammar.expansion.05.08",
+        "supportClueKey": "da.grammar.expansion.05.zero",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "FISK",
+        "acceptedAnswers": [
+          "FISK"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nI søen svømmer mange ___. (fisken, dyr, ubestemt flertal)",
+        "vagueHint": "Antallet er større end én, men denne flertalsform får ingen ekstra endelse.\nI søen svømmer mange ___. (fisken, dyr, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "I søen svømmer mange ___. (fisken, dyr, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Nolländelse i modernt danskt djurplural;ingen svensk -ar-form eller yrkesordet fisker. Synligt grundordfisken avslöjar inte heltokenfacit."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "hus",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.09",
+        "conceptId": "da.grammar.expansion.05.09",
+        "exerciseKey": "da.grammar.expansion.05.09",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "HUSE",
+        "acceptedAnswers": [
+          "HUSE"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nLangs vejen står flere ___. (hus, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nLangs vejen står flere ___. (hus, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Langs vejen står flere ___. (hus, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "neuter",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Danskt plural-e trots svensk nollplural;native regel bedömd självständigt."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "dag",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.10",
+        "conceptId": "da.grammar.expansion.05.10",
+        "exerciseKey": "da.grammar.expansion.05.10",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "DAGE",
+        "acceptedAnswers": [
+          "DAGE"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nVi bliver her i to ___. (dag, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nVi bliver her i to ___. (dag, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Vi bliver her i to ___. (dag, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Vanligt tidsord med plural-e ochstumt/lenatg;nytt morfologiskt mål."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "ballon",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.11",
+        "conceptId": "da.grammar.expansion.05.11",
+        "exerciseKey": "da.grammar.expansion.05.11",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "BALLONER",
+        "acceptedAnswers": [
+          "BALLONER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nTil festen hænger fem ___. (ballon, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nTil festen hænger fem ___. (ballon, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Til festen hænger fem ___. (ballon, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Dubbeltl bevaras och-er tillkommer;vanlig barnnära partykontext utan svarsdubblett."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "blyant",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.12",
+        "conceptId": "da.grammar.expansion.05.12",
+        "exerciseKey": "da.grammar.expansion.05.12",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "BLYANTER",
+        "acceptedAnswers": [
+          "BLYANTER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nPå bordet ligger fire ___. (blyant, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nPå bordet ligger fire ___. (blyant, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "På bordet ligger fire ___. (blyant, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Y ochnt-kluster plus-er;ordets pluralstavning kräver separat Medel-bedömning."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "æg",
+      "definiteness": "zero",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.13",
+        "conceptId": "da.grammar.expansion.05.13",
+        "exerciseKey": "da.grammar.expansion.05.13",
+        "supportClueKey": "da.grammar.expansion.05.zero",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "ÆG",
+        "acceptedAnswers": [
+          "ÆG"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nI reden ligger tre ___. (ægget, ubestemt flertal)",
+        "vagueHint": "Antallet er større end én, men denne flertalsform får ingen ekstra endelse.\nI reden ligger tre ___. (ægget, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "I reden ligger tre ___. (ægget, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "neuter",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Nolländelse menkontexten kräver antal;bestämd singularægget omvandlas utan att facit ges som heltoken."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "vindue",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.14",
+        "conceptId": "da.grammar.expansion.05.14",
+        "exerciseKey": "da.grammar.expansion.05.14",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "VINDUER",
+        "acceptedAnswers": [
+          "VINDUER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nI stuen er der to ___. (vindue, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nI stuen er der to ___. (vindue, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "I stuen er der to ___. (vindue, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "neuter",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Vokalgruppen -ue ochplural-r;ingen påhittad svensk -n-form."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "lærer",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.15",
+        "conceptId": "da.grammar.expansion.05.15",
+        "exerciseKey": "da.grammar.expansion.05.15",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "LÆRERE",
+        "acceptedAnswers": [
+          "LÆRERE"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nSkolens tre ___ mødes. (lærer, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nSkolens tre ___ mødes. (lærer, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Skolens tre ___ mødes. (lærer, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Plural-e efter-er-stam;skiljs från ordets eget stam-r ochfrånverb lära."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "billede",
+      "definiteness": "indefinite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.16",
+        "conceptId": "da.grammar.expansion.05.16",
+        "exerciseKey": "da.grammar.expansion.05.16",
+        "supportClueKey": "da.grammar.expansion.05.indefinite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "BILLEDER",
+        "acceptedAnswers": [
+          "BILLEDER"
+        ],
+        "hint": "Skriv den ubestemte flertalsform af navneordet.\nPå væggen hænger fire ___. (billede, ubestemt flertal)",
+        "vagueHint": "Læg mærke til tallet og til, at der er flere af samme slags.\nPå væggen hænger fire ___. (billede, ubestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "På væggen hænger fire ___. (billede, ubestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "neuter",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Dubbeltl ochslut-e+r;trestavigt plural bedömt somMedel."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "kødbolle",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.17",
+        "conceptId": "da.grammar.expansion.05.17",
+        "exerciseKey": "da.grammar.expansion.05.17",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "KØDBOLLERNE",
+        "acceptedAnswers": [
+          "KØDBOLLERNE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nSuppen har seks kødboller. Alle ___ er varme. (kødbolle, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nSuppen har seks kødboller. Alle ___ er varme. (kødbolle, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Suppen har seks kødboller. Alle ___ er varme. (kødbolle, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "hard",
+      "levelReason": "Sammansättning,dubbeltl,ø ochtvå böjningssteg till-rne;Svårutifrån kombinationen,inte enbartlängd."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "kat",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.18",
+        "conceptId": "da.grammar.expansion.05.18",
+        "exerciseKey": "da.grammar.expansion.05.18",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "KATTENE",
+        "acceptedAnswers": [
+          "KATTENE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nVi kender to katte. ___ sover i solen. (kat, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nVi kender to katte. ___ sover i solen. (kat, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Vi kender to katte. ___ sover i solen. (kat, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Dubbleratt i pluralstam och-ne;kort vardagsordmenkräver två böjningssteg."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "hund",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.19",
+        "conceptId": "da.grammar.expansion.05.19",
+        "exerciseKey": "da.grammar.expansion.05.19",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "HUNDENE",
+        "acceptedAnswers": [
+          "HUNDENE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nVi ser tre hunde. Alle ___ gør. (hund, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nVi ser tre hunde. Alle ___ gør. (hund, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Vi ser tre hunde. Alle ___ gør. (hund, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Plural-e ochbestämd-ne;kontexten hänvisar till samma hundgrupp."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "bil",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.20",
+        "conceptId": "da.grammar.expansion.05.20",
+        "exerciseKey": "da.grammar.expansion.05.20",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "BILERNE",
+        "acceptedAnswers": [
+          "BILERNE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nFire biler holder ude. ___ er blå. (bil, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nFire biler holder ude. ___ er blå. (bil, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Fire biler holder ude. ___ er blå. (bil, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Plural-er följt av-ne;tydligt återpekande grupp gerMedel."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "æble",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.21",
+        "conceptId": "da.grammar.expansion.05.21",
+        "exerciseKey": "da.grammar.expansion.05.21",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "ÆBLERNE",
+        "acceptedAnswers": [
+          "ÆBLERNE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nHer er tre æbler. Jeg vasker ___. (æble, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nHer er tre æbler. Jeg vasker ___. (æble, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Her er tre æbler. Jeg vasker ___. (æble, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "neuter",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Plural-r efter slut-e följs av-ne;æ ochreferens till nämnda grupp."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "cykel",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.22",
+        "conceptId": "da.grammar.expansion.05.22",
+        "exerciseKey": "da.grammar.expansion.05.22",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "CYKLERNE",
+        "acceptedAnswers": [
+          "CYKLERNE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nDer står to cykler. Vi låser ___. (cykel, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nDer står to cykler. Vi låser ___. (cykel, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Der står to cykler. Vi låser ___. (cykel, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "hard",
+      "levelReason": "Stamsynkope cykel→cykl- förenas med-er-ne och y/kl-kluster;två ortografiska/morfologiska krav gerSvår."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "sko",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.23",
+        "conceptId": "da.grammar.expansion.05.23",
+        "exerciseKey": "da.grammar.expansion.05.23",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "SKOENE",
+        "acceptedAnswers": [
+          "SKOENE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nDer ligger to par sko. Vi finder ___. (sko, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nDer ligger to par sko. Vi finder ___. (sko, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Der ligger to par sko. Vi finder ___. (sko, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Nollplural övergår tillbestämt-ene;oe-vokalmöte måste bevaras."
+    },
+    {
+      "area": "noun-plural",
+      "lemma": "fisk",
+      "definiteness": "definite",
+      "entry": {
+        "entryId": "da.grammar.expansion.05.24",
+        "conceptId": "da.grammar.expansion.05.24",
+        "exerciseKey": "da.grammar.expansion.05.24",
+        "supportClueKey": "da.grammar.expansion.05.definite",
+        "language": "da",
+        "categoryIds": [
+          "practice-wordclasses"
+        ],
+        "displayWord": "FISKENE",
+        "acceptedAnswers": [
+          "FISKENE"
+        ],
+        "hint": "Skriv den bestemte flertalsform af navneordet.\nVi ser fem fisk. Vi fodrer ___. (fisk, dyr, bestemt flertal)",
+        "vagueHint": "Der henvises til hele den gruppe, som allerede er nævnt.\nVi ser fem fisk. Vi fodrer ___. (fisk, dyr, bestemt flertal)",
+        "exerciseType": "grammar-completion",
+        "exercisePrompt": "Vi ser fem fisk. Vi fodrer ___. (fisk, dyr, bestemt flertal)",
+        "practiceKind": "sentence-completion",
+        "inputAlphabetId": "da",
+        "partOfSpeech": "noun",
+        "grammaticalGender": "common",
+        "grammaticalNumber": "plural",
+        "reviewStatus": "published",
+        "difficulty": "hard"
+      },
+      "level": "medium",
+      "levelReason": "Nollplural får-ene;inte svenskt -arna eller ny yrkesbetydelse."
+    }
+  ],
+  "newEntries": 24,
+  "newGrammarEntries": 24,
+  "newDistinctAnswerForms": 20,
+  "reusedPrimarySpellings": [
+    "CYKLER",
+    "FISK",
+    "SKO",
+    "ÆG"
+  ],
+  "reviewedPairs": 288,
+  "baselineBankHash": "1815fb1cb1b53325bb28e2c2f5970f426acae93b51d2fa1e5687a378d6009251",
+  "baselineLevelHash": "7fe8f3ab9df3d251a777c26f341b4e1fc3322ca4b9f35b30d84ab7142941bda4",
+  "sources": [
+    "https://ordnet.dk/ddo/ordbog/k%C3%B8dbolle",
+    "https://ordnet.dk/ddo/ordbog/cykel",
+    "https://ordnet.dk/ddo/ordbog/fisk",
+    "https://ordnet.dk/ddo/ordbog/sko",
+    "https://ordnet.dk/ddo/ordbog/%C3%A6g"
+  ],
+  "coverageNote": "Franska boulettes de viande får belagd dansk pluralträning KØDBOLLER;ingen falsk vocabulary→grammar translationEntryId. Singularvokabulären KØDBOLLE bevaras.4 äldre stavningar återanvänds i nya tydliga morfologiska uppgifter;inte4 nya unika ord."
+}

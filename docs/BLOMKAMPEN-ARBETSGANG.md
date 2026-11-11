@@ -2678,3 +2678,12 @@ Nästa konkreta fall:
 Inga senare språk eller Babblarna-bilder påbörjade. Cloudflare separat,ingen prob. Eget OS-lås släpps vid exit;main kontrolleras före varje skrivning ochGitHub-sparning kräver förväntad SHA.
 
 Slutverifiering danish98:slutbygget och19 tester i5 hela filer passerar efter sista3 stödspråkspreciseringarna.3 bevarandekontroller exit0,ursprungliga SHA256-signaturer oförändrade. Helbanken1531/18372 ledtrådsuppslag,140 grammatik och400 unika standard-Lätt-svar. Ledger med225 unika granskade par:docs/content-review/danish-run20-review-accounting.json. Full produkt-/röst-/enhetsacceptans fortsatt öppen.
+
+
+### danish99 – 2026-11-11T01:21:18.285015Z
+
+Färsk main0ba2a34 bygger.24 nya grammar-completion-ID:n med16 obestämda och8 bestämda pluraler;288 verkliga tvåvalsuppslag på12 språk.22 Medel/2 Svår individuellt bedömda.20 nya primära stavningar;CYKLER,FISK,SKO,ÆG återanvänds med andra morfologiska mål.18 riktade tester i5 hela filer,innehålls-/produktionsbygge,TypeScript6GiB och2 bevarandekontroller passerar. Helbanken1555 poster/18660 ledtrådsuppslag ochspelbara tecken;400 unika standard-Lätt-svar oförändrat. All äldre bank ochalla äldre nivåer restaureras exakt. Inga fullprodukt-/röst-/enhetstester påstås godkända.
+
+Inventering av140 befintliga grammatikposter visade oregelbundna pluraler menluckor i vanliga ändelser,nollplural,sammansättningar ochbestämd plural.24 nya övningar är språkegna,barnnära danska meningar,inte översatta svenska böjningsregler eller dubbletter av tidigare promptar. CYKLER finns som verb;nya substantivuppgiften har annat mål. Zeroformer får bestämd singular i parentesen för att inte avslöja heltokenssvaret. Befintligt KØDBOLLE-vokabulär behålls,fransk plural har nu dansk funktionell träning meningen falsk typkoppling.
+
+Fortsätt återstående danska betydelsefall förRIKKOA,krypning,handhållning ochbarnvisor. KØDBOLLER har nu egen inflektionsövning,inte en falsk vocabulary→grammar-länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhetsöversyn öppen;Cloudflare separat.
