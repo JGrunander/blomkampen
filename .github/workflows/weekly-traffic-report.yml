@@ -1,0 +1,92 @@
+name: Blomkampens veckorapport
+on:
+  schedule:
+    - cron: '0 21 * * 0'
+      timezone: Europe/Stockholm
+  workflow_dispatch:
+
+permissions: {}
+concurrency: blomkampen-weekly-report
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CF_TOKEN: ${{ secrets.CF_REPORT_TOKEN }}
+      ACCOUNT: ${{ vars.CF_ACCOUNT_ID }}
+      SITE: ${{ vars.CF_WEB_ANALYTICS_SITE_TAG }}
+      HOST: ${{ vars.CF_REPORT_HOST }}
+      SENDER: ${{ vars.CF_REPORT_FROM }}
+      RECIPIENT: ${{ secrets.CF_REPORT_TO }}
+    steps:
+      - name: Hämta och sammanställ statistik
+        shell: python
+        run: |
+          import datetime as dt
+          import json
+          import os
+          import urllib.request
+          from zoneinfo import ZoneInfo
+
+          env = os.environ
+          for key in ("CF_TOKEN", "ACCOUNT", "SITE", "HOST", "SENDER", "RECIPIENT"):
+              if not env.get(key):
+                  raise SystemExit(f"Konfiguration saknas: {key}")
+
+          def post(path, payload):
+              request = urllib.request.Request(
+                  "https://api.cloudflare.com/client/v4/" + path,
+                  data=json.dumps(payload).encode(),
+                  headers={"Authorization": "Bearer " + env["CF_TOKEN"], "Content-Type": "application/json"})
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          query = """query($account: String!, $filter: AccountRumPageloadEventsAdaptiveGroupsFilter_InputObject!) {
+            viewer { accounts(filter: {accountTag: $account}) {
+              rows: rumPageloadEventsAdaptiveGroups(limit: 1, filter: $filter) { count sum { visits } }
+            } }
+          }"""
+          def totals(start, end):
+              def utc(value):
+                  return value.astimezone(dt.timezone.utc).isoformat()
+              filters = {"siteTag": env["SITE"], "requestHost": env["HOST"],
+                         "datetime_geq": utc(start), "datetime_lt": utc(end)}
+              result = post("graphql", {"query": query, "variables": {"account": env["ACCOUNT"], "filter": filters}})
+              if result.get("errors"):
+                  raise ValueError(result["errors"])
+              rows = result["data"]["viewer"]["accounts"][0]["rows"]
+              return (rows[0]["sum"]["visits"], rows[0]["count"]) if rows else None
+
+          now = dt.datetime.now(ZoneInfo("Europe/Stockholm"))
+          week = dt.timedelta(weeks=1)
+          end = (now - dt.timedelta(days=(now.weekday()+1)%7)).replace(hour=21, minute=0, second=0, microsecond=0)
+          if end > now:
+              end -= week
+          current = totals(end-week, end)
+          if current is None:
+              raise SystemExit("Cloudflare saknar mätvärden för rapportperioden.")
+          previous = totals(end-2*week, end-week)
+          def metric(label, index):
+              value = current[index]
+              if previous is None:
+                  return f"{label}: {value}. Uppgift för förra veckan saknas."
+              old = previous[index]
+              diff = value-old
+              change = "lika många" if not diff else f"{abs(diff)} {'fler' if diff > 0 else 'färre'}"
+              return f"{label}: {value}. Förra veckan: {old} ({change})."
+
+          subject = f"Blomkampen – veckan som slutade {end:%Y-%m-%d}"
+          body = "\n\n".join([subject, f"{end-week:%Y-%m-%d kl. %H.%M} till {end:%Y-%m-%d kl. %H.%M}, svensk tid.",
+              metric("Besök", 0), "Samma person kan besöka spelet flera gånger.",
+              metric("Sidvisningar", 1), "Varje gång en sida visas räknas det som en sidvisning."])
+          if env["GITHUB_EVENT_NAME"] == "workflow_dispatch":
+              with open(env["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(body, file=summary)
+          elif env["GITHUB_RUN_ATTEMPT"] == "1":
+              response = post(f"accounts/{env['ACCOUNT']}/email/sending/send", {
+                  "from": env["SENDER"], "to": env["RECIPIENT"], "subject": subject, "text": body})
+              result = response.get("result") or {}
+              if not response.get("success") or env["RECIPIENT"] not in (result.get("delivered", []) + result.get("queued", [])):
+                  raise SystemExit("Cloudflare kunde inte bekräfta utskicket.")
+          else:
+              raise SystemExit("Kontrollera föregående leverans i Cloudflare före nytt utskick.")
