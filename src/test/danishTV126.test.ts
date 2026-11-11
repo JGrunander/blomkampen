@@ -1,3 +1,4 @@
+// Historical127-and-earlier totals exclude only the verified128 noun; current bank is checked in danishHome128.
 import {it,expect} from 'vitest';
 import s from '../../content/source/danish-126.json';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -12,7 +13,7 @@ it('keeps British originals distinct from Finnish, Swedish and Norwegian local t
 });
 it('preserves Danish and imported Nordic alternatives with their existing answer mappings',()=>{
  expect(entry('danish.tv.94.01').acceptedAnswers).toEqual(['STORMESTER']);expect(entry('danish.tv.94.02').acceptedAnswers).toEqual(['DEN STORE BAGEDYST']);expect(entry('danish.tv.9').acceptedAnswers).toEqual(['KONGEN BEFALER']);
- expect(publishedWords('da')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
+ expect(publishedWords('da').filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
 });
 it('preserves source answers and source clues while every specifically reviewed pair resolves',()=>{
  for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.requiredMediaId).toBe((o as any).requiredMediaId);expect(e.hint).toBe(formatHintText(o.hint,o.language as any));expect(e.vagueHint).toBe(formatHintText(o.vagueHint,o.language as any));}

@@ -3127,3 +3127,26 @@ TV-urvalets36 källkontexter är nu jämförda;det är inte en hel dansk språka
 
 Slutkontroll127: Innehålls- och produktionsbygge, app-TypeScript (4 GiB), 26 riktade tester i 8 filer och 63 käll-/bevarandekontroller godkända. 20112 verkliga danska ledtrådsuppslag; svar, nivåer, egna källtexter, kategorier och bilder oförändrade. Röst-, enhets-, prestanda- och breda slutkontroller är öppna.
 Eacd836d är föregående sparade main. Ingen främmande spärr har tagits bort; eget OS-flock är bundet till skrivprocessens livstid. GitHub först, Cloudflare separat.
+
+### danish128 – 2026-11-11T21:35:00.000Z
+
+1 ny dansk substantivövning HJEM (Medel), ingen ny svarsstavning eller grammatikpost. 70 ledtrådspar granskade:58 befintliga och12 nya.18 historiska källkontexter avstämda;13 lexikala täckta och5 sångkontexter öppna.
+
+1 ny substantivövning, 0 nya primära svarsstavningar, 0 nya grammar-completion-poster. Samma stavning med annan ordklass är en verklig betydelseskillnad, inte en utfyllnadsdubblett.
+
+18 historiska källkontexter jämförs med22 befintliga danska kontrastmål. 58 befintliga direkt/vag-par och12 nya par är individuellt granskade.
+
+13 lexikala källkontexter är funktionellt representerade. Fem sångkontexter förblir öppna som lokal sångacceptans, trots täckta ord. Den historiska rapporten bevaras oförändrad.
+
+Ingen automatisk exakt länk från sångövning till vanlig ordpost. Ingen ny sångtext eller bild kopieras. Inga äldre svar, nivåer, kategorier, länkar eller ledtrådar ändras.
+
+Nivåbedömning: Fyra vanliga bokstäver men hj-stavning med stumt h och skillnad mellan substantiv och riktningsadverb motiverar Medel; ingen automatisk Lätt-klassning på grund av ordlängden.
+
+Ordklass och genus kontrollerade mot Den Danske Ordbog, https://ordnet.dk/ddo/ordbog/hjem. Ledtrådarna är egna formuleringar. Nytt facit-ID räknas separat från nya stavningar. Historiska tester och källkontroller projicerar bort just128:s nya ID och nivåbeslut; deras frysta totalsiffror och bankhashar bevaras.
+
+Nästa: inventera faktisk kvarvarande dansk ord-/tematäckning per kategori efter107–128, med befintliga betydelsedistinktioner och källspecifika sånger separerade. Fem historiska sångkontexter och Trollmor-sångkontexten behöver lokalt giltigt material eller dokumenterad motsvarighet; befintliga ord räcker inte som sångacceptans. Danskan är inte klar. Röst-, enhets-, breda sluttester och prestanda förblir öppna; isländska väntar.
+
+Slutkontroll128: Innehålls- och produktionsbygge, app-TypeScript (4 GiB i separat körning), 33 unika riktade tester i10 filer och64 käll-/bevarandekontroller godkända.20124 verkliga danska uppslag.1 nytt runtime-ID,0 nya primära svarsstavningar,0 nya grammatikposter;äldre bank och nivåer återställs exakt. Första teststarten läste den gamla banken före färdigt innehållsbygge;den räknas inte godkänd. TV111:s historiska total rättades till att projicera bort exakt128:s ID. Första TypeScript-processen avslutades med137 under samtidiga tunga kontroller;separat omkörning passerade. Röst-,enhets-,prestanda- och breda slutkontroller är öppna.
+Automatisk kategori-/länkinventering uppdaterad till1677 danska poster;133 länkkögrupper/277 kontexter är inte saknat-ord-tal.265 ID:n har historiska granskningsbelägg i den avgränsade sökningen;12 kontexter bildar nästa urval. Inventeringen räknas inte som nya granskade par. Rapport: docs/content-review/danish-review-queue-evidence-128.json.
+/oversikt hämtar nu språkets aktuella nästa steg från arbetsstatus,i stället för en gammal fast standardtext.
+Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar.

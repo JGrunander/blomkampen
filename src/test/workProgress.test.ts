@@ -41,3 +41,5 @@ it('keeps run history newest first and rejects duplicate IDs without inflating c
 });
 
 it('does not infer Norwegian acceptance merely from zero remaining planned tasks',()=>{const pending=structuredClone(work);pending.newLanguageGrammarExpansion.norwegian.contentComplete=false;pending.newLanguageGrammarExpansion.norwegian.complete=false;expect(progressFor(pending).languages.nb.status).toBe('Pågår – grammatikutökning');});
+
+it('shows the current language next step without reviving obsolete blanket work',()=>{const changed=structuredClone(work);changed.languageContinuation.latestVerifiedRun.next='Verifiera lokala sångkontexter; nivåmålet är redan uppnått.';expect(progressFor(changed).languages.da.remaining).toBe(changed.languageContinuation.latestVerifiedRun.next);});

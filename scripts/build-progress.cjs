@@ -34,7 +34,7 @@ function progressFor(work, history = []) {
    date = work.norwegianAcceptanceRecheck20261108?.date ?? work.norwegianAcceptance86?.date;
   } else if (code === active) {
    status = checkpoint.complete ? 'Klart' : 'Pågår'; date = checkpoint.date;
-   remaining = code === 'da' ? 'Betydelser, nybörjartäckning, artiklar/numerus, ordningstal och alternativa svar. Därefter röst- och enhetskontroll.' : 'Återstående innehållsgranskning och slutkontroller enligt senaste arbetskontroll.';
+   remaining = checkpoint.next ?? work.languageContinuation?.next ?? 'Återstående innehållsgranskning och slutkontroller enligt senaste arbetskontroll.';
   }
   if (status === 'Planerat' && sequence.indexOf(code) < sequence.indexOf(active)) {
    status = 'Status behöver bekräftas'; remaining = 'Tidigare språk i ordningen; aktuell slutmarkering saknas i arbetslistan.';
