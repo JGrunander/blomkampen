@@ -3150,3 +3150,30 @@ Slutkontroll128: Innehålls- och produktionsbygge, app-TypeScript (4 GiB i separ
 Automatisk kategori-/länkinventering uppdaterad till1677 danska poster;133 länkkögrupper/277 kontexter är inte saknat-ord-tal.265 ID:n har historiska granskningsbelägg i den avgränsade sökningen;12 kontexter bildar nästa urval. Inventeringen räknas inte som nya granskade par. Rapport: docs/content-review/danish-review-queue-evidence-128.json.
 /oversikt hämtar nu språkets aktuella nästa steg från arbetsstatus,i stället för en gammal fast standardtext.
 Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar.
+
+### danish129 – 2026-11-11T21:50:06.075Z
+
+2 nya danska grammatikövningar:RÆVEN ochBJØRNEN i bestämd singular,båda Medel.57 individuellt granskade par:24 nya och33 befintliga;12 källkontexter avstämda,inga äldre par ändrade.
+
+RÆV ochBJØRN fanns bara som grundformer. Två nya danska satsluckor tränar bestämd singular:RÆVEN ochBJØRNEN. Egna danska kontexter och individuella Medel-beslut;ingen svensk sångrad översätts.
+
+12 källkontexter granskas med24 ursprungs-/danskpar.9 danska kontrastmåls egna par granskas.24 nya grammatikpar ger57 olika par. KLIPPE/SKÆRE från128 återanvänds som belägg och räknas inte igen.
+
+HEARTBREAK/KÆRESTESORGER beskriver sorg eller smärta,medan spanska DESAMOR kan betyda frånvaro/förlust av kärlek. Korrekt spanskspecifikt stöd bevaras;ingen falsk exakt universallänk.
+
+LEIKATA ochKUTTE har bredare redskapskontext än enbart KLIPPE med sax. Befintliga KLIPPE/SKÆRE hålls isär;inga dubblettverb läggs in.
+
+Sex serbiska Babblarna-svar granskas mot danskt stöd ochbefintliga danska namn. Latinbokstäver i svaren bevaras. Kategori-,nivå- ochAlla ord-undantag samtalla befintliga frågor ochbilder bevaras. Detta startar inte det senare bildledtrådsblocket.
+
+Lottoformernas motsvarigheter kontrollerade mot Babblarnas egen spelinstruktion. Inga illustrationer eller moderna sångtexter kopieras.
+
+RÆVEN: Medel: en barnnära konkret betydelse med Æ och bestämd ändelse -en i en tvåsatsig dansk kontext. Grundform RÆV och böjt facit hålls isär.
+BJØRNEN: Medel: välbekant konkret djur men bokstavsföljden BJ/Ø och ändelsen -en behöver läsas och böjas i dansk kontext. Egen bedömning,inte automatisk ordlängdsnivå.
+
+Källor: https://ordnet.dk/ddo/ordbog/r%C3%A6v, https://ordnet.dk/ddo/ordbog/bj%C3%B8rn, https://babblarna.se/bibbi-lotto-se/. Källorna styr form-/faktakontroll;frågorna är egna. Totalt295 olika par i körningen;KLIPPE/SKÆRE räknas bara i128.
+
+Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.
+
+Slutkontroll129: Innehålls- och produktionsbygge, app-TypeScript (4 GiB),36 unika riktade tester i11 filer och65 käll-/bevarandekontroller godkända.35 tester passerade i gemensam körning;därefter3 i129-filen inklusive ett ytterligare tangentbordstest,36 unika totalt.63 källkontroller passerade direkt;107/114 passerade efter att deras historiska köfakta flyttats till ett fryst underlag från verifierad tidigare GitHub-blob,utan ändrade bank-/nivåhashar eller förväntade tal.20148 verkliga danska uppslag.2 nya grammar-completion-ID:n och2 nya primära svar;alla äldre poster/nivåer/bilder bevaras exakt. Ingen full produkt-,röst-,enhets- eller prestandaacceptans.
+Korrigering av128:s kontrollrapportering:de64 kontrollerna passerade innan aktuell länkinventering uppdaterades. Det blottade senare två gamla kontrollskripts beroende av historiska kötal i current-filen.129 använder ett fryst utdrag ur blob b589524a87a9861baeedabc7c6456d72798bd98f för107/114;oförändrade70/214 och64/189 samtalla gamla bank-/nivåhashar verifieras. Originalfelen ochomkörningarnas loggar bevaras lokalt.
+Hela körningen:3 nya övningar (1 substantivövning HJEM och2 grammatikövningar),2 nya primära svarsstavningar,295 olika granskade par,25 rättade befintliga par.1679 danska poster,varav198 grammar-completion och82 sångluckor.19424 publicerade poster på12 språk. Tre verifierbara delblock;inga dubbletter för att tömma länkkön.

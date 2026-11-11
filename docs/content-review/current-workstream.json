@@ -1942,22 +1942,22 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish128",
+    "latestCheckpoint": "danish129",
     "latestVerifiedRun": {
-      "date": "2026-11-11T21:35:00.000Z",
-      "baseCommit": "6de56ad35b780c39e463b4acfc7c79ffd349020b",
+      "date": "2026-11-11T21:50:06.075Z",
+      "baseCommit": "b4689770db044378a2ee0cfd5597413544cc7cb3",
       "complete": false,
-      "newPlayableEntries": 1,
-      "newGrammarEntries": 0,
-      "newPrimaryAnswerForms": 0,
-      "reviewedPairs": 70,
-      "publishedDanishEntries": 1677,
-      "scope": "1 ny dansk substantivövning HJEM (Medel), ingen ny svarsstavning eller grammatikpost. 70 ledtrådspar granskade:58 befintliga och12 nya.18 historiska källkontexter avstämda;13 lexikala täckta och5 sångkontexter öppna.",
-      "report": "content/source/danish-128.json",
-      "next": "Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar.",
-      "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB i separat körning), 33 unika riktade tester i10 filer och64 käll-/bevarandekontroller godkända.20124 verkliga danska uppslag.1 nytt runtime-ID,0 nya primära svarsstavningar,0 nya grammatikposter;äldre bank och nivåer återställs exakt. Första teststarten läste den gamla banken före färdigt innehållsbygge;den räknas inte godkänd. TV111:s historiska total rättades till att projicera bort exakt128:s ID. Första TypeScript-processen avslutades med137 under samtidiga tunga kontroller;separat omkörning passerade. Röst-,enhets-,prestanda- och breda slutkontroller är öppna."
+      "newPlayableEntries": 2,
+      "newGrammarEntries": 2,
+      "newPrimaryAnswerForms": 2,
+      "reviewedPairs": 57,
+      "publishedDanishEntries": 1679,
+      "scope": "2 nya danska grammatikövningar:RÆVEN ochBJØRNEN i bestämd singular,båda Medel.57 individuellt granskade par:24 nya och33 befintliga;12 källkontexter avstämda,inga äldre par ändrade.",
+      "report": "content/source/danish-129.json",
+      "next": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
+      "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB),36 unika riktade tester i11 filer och65 käll-/bevarandekontroller godkända.35 tester passerade i gemensam körning;därefter3 i129-filen inklusive ett ytterligare tangentbordstest,36 unika totalt.63 källkontroller passerade direkt;107/114 passerade efter att deras historiska köfakta flyttats till ett fryst underlag från verifierad tidigare GitHub-blob,utan ändrade bank-/nivåhashar eller förväntade tal.20148 verkliga danska uppslag.2 nya grammar-completion-ID:n och2 nya primära svar;alla äldre poster/nivåer/bilder bevaras exakt. Ingen full produkt-,röst-,enhets- eller prestandaacceptans."
     },
-    "next": "Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar."
+    "next": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -8701,11 +8701,11 @@
     "danish": {
       "complete": true,
       "contentComplete": true,
-      "newEntriesTarget": 169,
-      "newEntriesImplemented": 169,
+      "newEntriesTarget": 171,
+      "newEntriesImplemented": 171,
       "remainingNewEntries": 0,
       "originalGrammarEntries": 27,
-      "builtGrammarEntries": 196,
+      "builtGrammarEntries": 198,
       "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json",
       "acceptanceStatus": "agreed-grammar-extension-content-code-verified-vocabulary-and-device-checks-open",
       "deviceAcceptanceComplete": false,
@@ -8716,18 +8716,22 @@
         "builtGrammarEntries": 115,
         "scope": "Historisk ursprunglig acceptans,inte aktuell total."
       },
-      "additionalEntriesAfterOriginalAcceptance": 81,
+      "additionalEntriesAfterOriginalAcceptance": 83,
       "additionalCheckpoint": "danish92Recovered",
-      "countBasis": "27 ursprungliga+88 första tillägg+25 verbformer+24 plural+32 nya verbövningar=196 grammar-completion. Senaste32 är18 kort tillægsform,6 nutid,8 bydemåde;30 nya primära stavningar,2 återanvända för nya träningsmål.",
+      "countBasis": "27 ursprungliga+88 första tillägg+25 verbformer+24 plural+32 nya verbövningar=196 grammar-completion. Senaste32 är18 kort tillægsform,6 nutid,8 bydemåde;30 nya primära stavningar,2 återanvända för nya träningsmål. +2 bestämd singular i129=198;två nya primära former.",
       "additionalCheckpoints": [
         "danish92Recovered",
         "danish99",
-        "danish106"
+        "danish106",
+        "danish129"
       ],
       "pluralExpansionEntries": 24,
       "pluralAcceptanceDate": "2026-11-11T01:21:18.285015Z",
       "verbProgressionEntries": 32,
-      "verbProgressionAcceptanceDate": "2026-11-11T04:27:23.716895Z"
+      "verbProgressionAcceptanceDate": "2026-11-11T04:27:23.716895Z",
+      "agreedTargetAtAcceptance": 169,
+      "additionalDefiniteAnimalForms": 2,
+      "latestSupplementCheckpoint": "danish129"
     }
   },
   "finnishGrammarExpansion01": {
@@ -11153,7 +11157,7 @@
   },
   "recoveryRun41": {
     "baseCommit": "eacd836d2d909396e2a0bd8aefde4e0a02d8e895",
-    "previousSavedCommit": "6de56ad35b780c39e463b4acfc7c79ffd349020b",
+    "previousSavedCommit": "b4689770db044378a2ee0cfd5597413544cc7cb3",
     "host": "6f19727513c0",
     "lockPath": "/workspace/scratch/.blomkampen-content.flock",
     "lockSession": 95772,
@@ -11163,8 +11167,8 @@
     "githubFirst": true,
     "cloudflare": "Separat kvällsuppgift, inga prober. GitHub-sparning är inte verifierad publicering.",
     "oneOffSoundCheck": "Redan löst i run38; inte upprepad.",
-    "currentCheckpoint": "danish128",
-    "next": "Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar.",
+    "currentCheckpoint": "danish129",
+    "next": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
     "scheduleEnabledVerified": true,
     "recordedRunId": "f8198ea7-9bd4-8330-9994-17b342f241ad"
   },
@@ -11181,26 +11185,51 @@
     "report": "content/source/danish-128.json",
     "summary": "1 ny dansk substantivövning HJEM (Medel), ingen ny svarsstavning eller grammatikpost. 70 ledtrådspar granskade:58 befintliga och12 nya.18 historiska källkontexter avstämda;13 lexikala täckta och5 sångkontexter öppna.",
     "remaining": "Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar.",
-    "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB i separat körning), 33 unika riktade tester i10 filer och64 käll-/bevarandekontroller godkända.20124 verkliga danska uppslag.1 nytt runtime-ID,0 nya primära svarsstavningar,0 nya grammatikposter;äldre bank och nivåer återställs exakt. Första teststarten läste den gamla banken före färdigt innehållsbygge;den räknas inte godkänd. TV111:s historiska total rättades till att projicera bort exakt128:s ID. Första TypeScript-processen avslutades med137 under samtidiga tunga kontroller;separat omkörning passerade. Röst-,enhets-,prestanda- och breda slutkontroller är öppna."
+    "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB i separat körning), 33 unika riktade tester i10 filer och64 käll-/bevarandekontroller godkända.20124 verkliga danska uppslag.1 nytt runtime-ID,0 nya primära svarsstavningar,0 nya grammatikposter;äldre bank och nivåer återställs exakt. Första teststarten läste den gamla banken före färdigt innehållsbygge;den räknas inte godkänd. TV111:s historiska total rättades till att projicera bort exakt128:s ID. Första TypeScript-processen avslutades med137 under samtidiga tunga kontroller;separat omkörning passerade. Röst-,enhets-,prestanda- och breda slutkontroller är öppna.",
+    "historicalQueueCheckCorrection": {
+      "fixedIn": "danish129",
+      "detail": "128:s64 kontroller passerade före inventeringsfilen uppdaterades. Senare omkörning upptäckte att107/114 läste historiska kötal ur current-rapporten.129 fryser relevanta fakta från verifierad GitHub-blob b589524a87a9861baeedabc7c6456d72798bd98f i ett eget underlag;ursprungliga förväntade70/214 och64/189 samtbank-/nivåhashar ändras inte. Båda omkörningarna passerade.",
+      "report": "docs/content-review/danish-link-queue-historical-107-114.json"
+    }
   },
   "run41Aggregate": {
-    "newPlayableEntries": 1,
-    "newPrimaryAnswerForms": 0,
-    "newGrammarEntries": 0,
-    "reviewedPairs": 238,
+    "newPlayableEntries": 3,
+    "newPrimaryAnswerForms": 2,
+    "newGrammarEntries": 2,
+    "reviewedPairs": 295,
     "changedExistingPairs": 25,
-    "newAuthoredPairs": 12,
+    "newAuthoredPairs": 36,
     "checkpoints": [
       "danish127",
-      "danish128"
+      "danish128",
+      "danish129"
     ],
-    "publishedDanishEntries": 1677,
-    "grammarEntries": 196,
+    "publishedDanishEntries": 1679,
+    "grammarEntries": 198,
     "nurseryEntries": 82,
-    "actualDanishLookups": 20124,
-    "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB i separat körning), 33 unika riktade tester i10 filer och64 käll-/bevarandekontroller godkända.20124 verkliga danska uppslag.1 nytt runtime-ID,0 nya primära svarsstavningar,0 nya grammatikposter;äldre bank och nivåer återställs exakt. Första teststarten läste den gamla banken före färdigt innehållsbygge;den räknas inte godkänd. TV111:s historiska total rättades till att projicera bort exakt128:s ID. Första TypeScript-processen avslutades med137 under samtidiga tunga kontroller;separat omkörning passerade. Röst-,enhets-,prestanda- och breda slutkontroller är öppna.",
-    "savedEarlierThisRun": "6de56ad35b780c39e463b4acfc7c79ffd349020b",
+    "actualDanishLookups": 20148,
+    "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB),36 unika riktade tester i11 filer och65 käll-/bevarandekontroller godkända.35 tester passerade i gemensam körning;därefter3 i129-filen inklusive ett ytterligare tangentbordstest,36 unika totalt.63 källkontroller passerade direkt;107/114 passerade efter att deras historiska köfakta flyttats till ett fryst underlag från verifierad tidigare GitHub-blob,utan ändrade bank-/nivåhashar eller förväntade tal.20148 verkliga danska uppslag.2 nya grammar-completion-ID:n och2 nya primära svar;alla äldre poster/nivåer/bilder bevaras exakt. Ingen full produkt-,röst-,enhets- eller prestandaacceptans.",
+    "savedEarlierThisRun": [
+      "6de56ad35b780c39e463b4acfc7c79ffd349020b",
+      "b4689770db044378a2ee0cfd5597413544cc7cb3"
+    ],
     "inventoryReport": "docs/content-review/danish-review-queue-evidence-128.json",
-    "next": "Nästa: granska det ändliga urvalet12 källkontexter i docs/content-review/danish-review-queue-evidence-128.json:bestämda RÄVEN/BJÖRNEN,HEARTBREAK/DESAMOR,finska LEIKATA,norska KUTTE ochsex serbiska Babblarna-svar. Detta är inte12 saknade ord. Jämför befintliga danska måls betydelser och artikel-/böjningsövningar före eventuell utökning. Fem källspecifika sångluckor ochTrollmor samt full dansk kategoriacceptans återstår. Röst-,enhets-,prestanda- och breda slutkontroller är öppna;isländska väntar."
+    "next": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
+    "totalPublishedEntries": 19424,
+    "publishedLanguageCount": 12,
+    "currentCheckpoint": "danish129"
+  },
+  "danish129": {
+    "date": "2026-11-11T21:50:06.075Z",
+    "baseCommit": "b4689770db044378a2ee0cfd5597413544cc7cb3",
+    "complete": false,
+    "newEntries": 2,
+    "newGrammarEntries": 2,
+    "newPrimaryAnswerForms": 2,
+    "reviewedPairs": 57,
+    "report": "content/source/danish-129.json",
+    "summary": "2 nya danska grammatikövningar:RÆVEN ochBJØRNEN i bestämd singular,båda Medel.57 individuellt granskade par:24 nya och33 befintliga;12 källkontexter avstämda,inga äldre par ändrade.",
+    "remaining": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
+    "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB),36 unika riktade tester i11 filer och65 käll-/bevarandekontroller godkända.35 tester passerade i gemensam körning;därefter3 i129-filen inklusive ett ytterligare tangentbordstest,36 unika totalt.63 källkontroller passerade direkt;107/114 passerade efter att deras historiska köfakta flyttats till ett fryst underlag från verifierad tidigare GitHub-blob,utan ändrade bank-/nivåhashar eller förväntade tal.20148 verkliga danska uppslag.2 nya grammar-completion-ID:n och2 nya primära svar;alla äldre poster/nivåer/bilder bevaras exakt. Ingen full produkt-,röst-,enhets- eller prestandaacceptans."
   }
 }

@@ -1,4 +1,4 @@
-// Historical127-and-earlier totals exclude only the verified128 noun; current bank is checked in danishHome128.
+// Frozen historical totals exclude the128 noun and129 definite-form IDs; current totals are checked by the latest block.
 import {it,expect} from 'vitest';
 import s from '../../content/source/danish-123.json';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -21,7 +21,7 @@ it('distinguishes open toppings from a filling enclosed by bread without adding 
  expect(pair('legacy.sv.0613','en').hint).toContain('patty');
  expect(pair('danish.food.14','en').hint).toContain('bread roll');
  expect(pair('danish.beginner.88.05','en').hint).toContain('slice of meat');
- expect(publishedWords('da').filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);
+ expect(publishedWords('da').filter(w=>!w.entryId?.startsWith('da.grammar.129.')).filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);
 });
 it('preserves source answers, categories and native clues while every reviewed language pair resolves',()=>{
  for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.hint).toBe(o.hint);expect(e.vagueHint).toBe(o.vagueHint);}
