@@ -2968,3 +2968,27 @@ Engångskontroll separat från ordkatalogen:12 tester i playableSoundRounds.test
 
 Slutkontroll119: Innehålls-/produktionsbygge,TypeScript app4GiB,38 riktade tester i11 filer och55 käll-/bevarandekontroller passerar.180 granskade par,23 ändrade par,12 borttagna exakta länkar,1 ny dansk TROLDEMOR-post.1656 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar.19872 verkliga danska ledtrådsuppslag. Exakt rollback avhela föregående banken ochalla äldre nivåer. Ingen fullsvit/röst/enhet/prestandaacceptans.
 Första parallella typkontrollen avbröts med137 under minnesbelastning;separat4GiB-körning passerade. Inga misslyckade försök räknas godkända.
+
+
+### danish120 – 2026-11-11T18:23:50.288Z
+
+408 språkpar granskade i34 befintliga kontexter;66 par rättade och31 falska exakta länkar borttagna. Serbiska nyårsfigurer ochjul-/nyårsträd avgränsas frånövriga språkens julmål.0 nya poster ellergrammatikövningar.
+
+Serbiska källornas egna nyårsgåvor ochnyår/jul-träd bevaras. Tre gamla konceptfallbacks avgränsas;alla stödspråk besvarar samma betydelse somkällans egna ledtrådar.
+
+Övriga språk behåller sina julfigurer ochjulträd;egna serbiska stödpar läggs före frikopplingen. Ingen specifik nationell tradition eller ett universellt decemberdatum tvingas påalla språk.
+
+Befintligt danskt DEDA MRAZ medlatinsk skrift återanvänds somkontrast tillJULEMAND ochJULETRÆ. Inga nya dubbletter,facit,nivåer,kategorier ellerbilder. Den äldre serbiska Barnvisor-klassen behålls historiskt;ingen ny påhittad sångtext införs.
+
+Efter sparad85fce117 fortsatte samma körning. Ingen extra återgranskning av119 räknas in i120:s par. Svenska/finska/engelska/asiaspråkens ursprungliga facit ochnivåer bevaras;nya serbiska stödpar följer deras julbetydelse. RTS egna barnprogrambeskrivningar belägger denserbiska nyårskontexten;egna korta ledtrådar,ingen programtext kopierad.
+
+Fortsätt dansk ord-/tematäckning ochbelagda lokala barnvisor. Den historiska länkkön måste stämmas av motverkliga betydelsebeslut,inte räknas som saknade ord. Trollmor-sångkontexten,full röst/enhet/prestanda ochäldre testfixturer äröppna;isländska väntar.
+
+Granskningen fångade även8 saknade norska stödpar föräldre utländska julfigurer. Tillsammans mednorska stödet förserbisk nyårskontext fylls9 tidigare saknade par. De räknas somledtrådsrättningar,inte nya ord.
+
+
+Slutkontroll120: Innehålls-/produktionsbygge,TypeScript app4GiB,40 riktade tester i12 filer och56 käll-/bevarandekontroller passerar.408 granskade språkpar i34 befintliga kontexter;66 ändrade/fyllda par,varav9 tidigare saknade norska par,och31 borttagna exakta länkar.0 nya ord ellergrammatikposter.1656 danska poster och19872 verkliga danska uppslag. Exakt rollback avhela föregående bank ochoförändrad nivåfil. Ingen fullsvit/röst/enhet/prestandaacceptans.
+
+119+120:1 ny dansk post,588 unika granskade par,89 ändrade/fyllda par varav9 saknade,43 borttagna falska exakta länkar. Inga nya grammatikposter. Två sammanhängande granskade block;nyordsantal ochstödledtrådsrättningar hålls isär. Engångskontrollen förspråklekar rapporteras separat.
+
+Första120-kontrollen fångade8 äldre norska ledtrådsluckor;de fylldes före slutkontroll. Runtime-testet jämförde först rå svensk text medadapter-normaliserad slutpunkt. Exakt råtextbevarande kontrolleras i120:s käll-/rollbackkontroll;runtime-testet kontrollerar facit/kategorier ochde faktiska ändrade ledtrådsuppslagen. Ingen produkttext ellerfryst signatur ändrades föratt dölja felet.
