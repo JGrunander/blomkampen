@@ -70,9 +70,10 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
       </header>
       {round ? <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
-        <button type="button" aria-label="Lyssna igen" title="Lyssna igen" onClick={() => say(round[0])}
-          className="hint-read-aloud flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg">
-          <Volume2 aria-hidden="true" className="h-5 w-5" />
+        <button type="button" aria-label="Spela upp frågan" title="Spela upp frågan" onClick={() => say(round[0])}
+          className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 px-4 py-2 text-white font-bold shadow-md hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
+          <span>Spela upp</span>
         </button>
         {!pictureIndices.has(round[1]) && <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />}
         <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
