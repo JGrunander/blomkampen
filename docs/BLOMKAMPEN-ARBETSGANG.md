@@ -2758,3 +2758,20 @@ Sammanlagt:1 ny ordövning/primär stavning,0 nya grammatikposter,252 unika gran
 Nästa konkreta innehållsrättning:äldre främmande stöd för finsk VOILEIPÄ ochnorsk BRØDSKIVE MED PÅLEGG beskriver ibland slutet bröd,medan dessa val avser öppen skiva. Korrigera medallmän barnnära öppen-skiva-kontext;bevara facit,nivåer ochkategorier. Fortsätt därefter återstående dansk ord-/tematäckning ochlokala barnviseluckor medbelagd text/rättigheter. Danskan är inte klar;isländska väntar. Äldre testfel ochfull produkt/röst/enhet/prestanda till slutöversyn;Cloudflare separat.
 
 Återhämtning:senast sparat334e8257421563e7f744347c4bbd7e534ae9d751,utkast /workspace/scratch/1d034de52893/run23-work. Eget livstidsbundet flock släpps vid exit. Färsk main ochförväntad SHA krävs vid sparning;ingen force eller överlagring. Cloudflare separat;ingen prob.
+
+
+### danish105 – 2026-11-11T04:02:12.568Z
+
+Slutligt innehålls-/produktionsbygge,30 riktade tester i9 filer meden testarbetare,TypeScript6GiB och41 käll-/bevarandekontroller medhögst två samtidiga processer passerar.24 äldre språkpar återgranskade;22 främmande stödpar för VOILEIPÄ/BRØDSKIVE MED PÅLEGG rättade till öppen skiva. Båda nativeparen,alla svar,nivåer,kategorier ochövriga bankfält bevaras. Ingen ny post eller betydelselänk i delblocket.1557 danska poster,164 grammatik,400 unika standard-Lätt-svar och18684 verkliga tvåvalsuppslag;alla danska tecken spelbara. Exakt ursprunglig bank ochoförändrad ordnivåfil restaureras efter deklarerad rollback. Äldre matvariant-/Runtime-prob ochfull produkt/röst/enhet/prestanda fortfarande öppna.
+
+Två redan befintliga öppet-bröd-svar på12 ledtrådsspråk återgranskade efter103.22 främmande språkpar preciseras till en öppen skiva med synligt pålägg. Båda inhemska paren bevaras:den norska matsäckssituationen är en korrekt komponentbeskrivning avbrödskivan medpålägg. Inga ord,facit,nivåer,kategorier eller språkval ändras.24 återgranskningsmoment överlappar103 ochär inte24 ytterligare unika par i körningstotalen.
+
+Första förslaget preciserade även norsk native vag ledtråd,vilket behöll äldre delade kopior somextra explicita fält efter normalisering. Förslaget avgränsades till de22 faktiskt behövliga främmande stödparen;korrekt inhemskt matsäckssammanhang bevaras. Ursprunglig bank-SHA256 ändras inte ochrollback måste återställa den exakt.
+
+Sammanlagt tre delblock:1 ny ordövning/primär stavning,0 nya grammatikposter,252 unika granskade språkpar i276 granskningsmoment,95 ändrade äldre par och6 exakta betydelselänkar.24 par i sista delblocket är omgranskning av103 ochska inte dubbelräknas somunika. Tidigare kontrollpunkter334e8257421563e7f744347c4bbd7e534ae9d751 och ed12090603f605f1f3a2f0505629b0ae9bc8dd14 verifierade påmain före fortsatt arbete. Ledger:docs/content-review/danish-run23-review-accounting.json.
+
+Fortsätt dansk full ord-/tematäckning från129 grupper/273 källsammanhang i granskningskön,inte saknade ord. Öppet/slutet-bröd-följdfallet är korrigerat;bred SMÖRGÅS ochrum/tid-orden THROUGHOUT/KAUTTA får inte påtvingade smala länkar. Nästa inventering gäller återstående språkegna böjnings-/kulturkontexter ochbarnviseluckor medbelagd lokaltext/rättigheter. Danskan inte klar;isländska väntar. Äldre testfel,full produkt/röst/enhet/prestanda till slutöversyn;Cloudflare separat.
+
+Kända begränsningar:matvarianttestets båda fall gav fel ioförändrad basprobe,Runtime-proben avslutades137,ingen godkänd fullsvit påstås. Dessa öppna punkter finns i fullReviewAfterControls. Byggvarningar omstora JS-chunkar ochåldrad Browserslist kvarstår. DevPanel är ej SW-precachad,största bankchunk ligger under20MiB;det är ingen full offline-/prestandacertifiering.
+
+Återhämtning:senast sparat ed12090603f605f1f3a2f0505629b0ae9bc8dd14,utkast /workspace/scratch/1d034de52893/run23-work. Eget livstidsbundet OS-flock /workspace/scratch/.blomkampen-content.flock påverifierad värd dd457beb208d släpps vid exit. Färsk main ochförväntad SHA krävs förevarje skrivning;ingen force eller automatisk överlagring. Cloudflare separat;ingen prob.
