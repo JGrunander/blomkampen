@@ -2896,3 +2896,18 @@ Tidigare lokalt utkast integreras mot färsk main1815d679. Ingen främmande spä
 Innehålls- och produktionsbygge,TypeScript app med6GiB,19 riktade innehålls-/nivå-/översiktstester och2 Bornholmslek-lägestester passerar. 51 käll-/bevarandekontroller inklusive115 passerar medursprungliga signaturer.42 par granskade,1 rättat par,0 nya poster;19644 faktiska danska uppslag. Byteexakt rollback avhela banken ochoförändrad nivåfil verifierade. Full produkt/röst/enhet/prestanda ochäldre testfixturer öppna.
 
 Denförsta integrationskontrollen fångade extra intern granskningsmetadata före runtime-filtrering;assertionen jämför nu exakt runtime-projektion ochslutligt bankhash återställs. Ett tidigt parallellt test läste föregående byggbank ochett helt-banktest nådde5s-gränsen under belastning. Slutliga tester körs efter färdigt innehållsbygge meden arbetare och30s-gräns för19644 uppslag;bara de slutliga godkända resultaten anges ovan.
+
+
+### danish116 – 2026-11-11T14:34:41.207971Z
+
+Tio belagda natur-/ljudordluckor:åtta nya primära stavningar ochtvå befintliga betydelser.96 nya egna runtime-par,24 återanvända runtime-par och24 äldre originalpar=144 olika entryId/ledtrådsspråk-par.3 Lätt/5 Medel/2 Svår,0 nya grammar-completion-poster. Poetiskt end betyder här ännu ochlyder ned bevaras;ingen neutral vardagsordföljd påstås.
+
+I skovens dybe,stille ro,1864;Wikisource-bidragsgivare,version38124. Källan tillskriver texten Fritz Andersen;tidig utgivning var anonym ochäldre upphovsdiskussion finns. Denåtergivna gamla texten markeras public domain avWikisource;för denna digitala källåtergivning följs CC BY-SA4.0 https://creativecommons.org/licenses/by-sa/4.0/. Ändring:ett ord perbelagd rad ersätts med synlig lucka. Ingen melodi,inspelning,bild,notutgåva eller modernt arrangemang kopieras.
+
+Fortsätt återstående dansk ord-/tematäckning ochbelagda lokala barnvisor. Stäm av historiska kön mot granskade betydelsebeslut. Danskan inte klar;isländska väntar. Full röst/enhet/prestanda ochäldre testfixturer öppna.
+
+Efter sparad d9d4b576 fortsatte samma körning mednästa sammanhängande block. Äldre nivåbeslut bevaras. MARK ärkonkret Lätt;HØR kortmen bydemåde ochdärför Medel;KVÆKKER/KVIDRER Svår utifrån dansk stavning ochbetydelse. FRØ/SØ återanvänds medbefintlig Lätt-nivå ochtvå egna betydelsepar påalla12 språk. Inga direkta låtar/inspelningar eller nya spellägen.
+
+Slutligt innehålls- och produktionsbygge,27 riktade tester i8 filer,TypeScript app med6GiB och52 käll-/bevarandekontroller passerar.10 nya runtime-ID:n och8 nya primära stavningar.3 Lätt/5 Medel/2 Svår individuellt bedömda;96 egna nya runtime-par,24 återanvända runtime-par och24 äldre par=144 granskade par.1647 danska poster,196 grammatik,62 sångluckor,410 Lätt-poster med401 unika svar och19764 verkliga ledtrådsuppslag. Hela föregående bank ochalla äldre nivåmappningar restaureras exakt efter rollback. Ingen full produkt/röst/enhet/prestandaacceptans.
+
+116-kontrollen fångade först medium iäldre tvåvärdesfältet difficulty;det rättades tilleasy/hard medan alla tre exakta ordnivåer bevaras iordnivåfilen. Inga underkända byggförsök eller pågående kontroller räknas somacceptans. 115+116 ger186 granskade par och10 nya poster i denna körning;inte186 nya ord.

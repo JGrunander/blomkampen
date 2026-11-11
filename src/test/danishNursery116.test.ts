@@ -1,0 +1,12 @@
+import {it,expect} from 'vitest';
+import source from '../../content/source/danish-116.json';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {answerMatches} from '@/content/answers';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {isWordSolved} from '@/utils/letterInput';
+import {gameplayWordLevel} from '@/utils/wordLevels';
+import {eligibleGameplayWords} from '@/utils/wordSelection';
+it('plays ten individually assessed nature and sound goals with120 actual clue choices',()=>{const words=publishedWords('da'),alphabet=new Set(alphabetFor('da'));for(const r of source.rows){const e=publishedCatalog.entries.find(e=>e.entryId===r.entry.entryId)!;expect(e).toEqual(r.entry);expect(gameplayWordLevel(words.find(w=>w.entryId===e.entryId)!,'da')).toBe(r.level);expect(isWordSolved(e.displayWord,alphabet)).toBe(true);expect(answerMatches(e,e.displayWord.toLowerCase(),publishedCatalog.languageVariants.da)).toBe(true);for(const l of Object.keys(publishedCatalog.languageVariants)){const p=exerciseHint(publishedCatalog,e,l as any)!;expect(p.hint).not.toBe(p.vagueHint);}}expect(words).toHaveLength(1647);});
+it('uses the frozen genuine lines with only the selected word masked',()=>{const originals=['der er idyllisk stille fred','hvor fred og hvile er.','stærkt damper mark og sø,','Hør landsbyklokken lyder ned,','I mosen kvækker højt en frø,','end kvidrer lidt en stund.'];for(const r of source.rows){expect(r.entry.lyricPrompt.match(/＿＿＿/g)).toHaveLength(1);expect(originals.map(x=>x.toLocaleUpperCase('da'))).toContain(r.entry.lyricPrompt.replace('＿＿＿',r.entry.displayWord).toLocaleUpperCase('da'));expect(r.entry.lyricSongTitle.toUpperCase().split(/\W+/)).not.toContain(r.entry.displayWord);}expect(source.attribution).toContain('38124');});
+it('reuses two precise meanings while adding eight spellings and preserving old pairs',()=>{for(const r of source.reviewedOld)expect(exerciseHint(publishedCatalog,publishedCatalog.entries.find(e=>e.entryId===r.entryId)!,r.language as any)).toEqual(r.pair);expect(source.reviewedOld).toHaveLength(24);const easy=eligibleGameplayWords(publishedWords('da'),'easy','da');expect(easy).toHaveLength(410);expect(new Set(easy.map(w=>w.word)).size).toBe(401);expect(source.newPrimaryAnswerForms).toBe(8);expect(source.newGrammarEntries).toBe(0);expect(source.complete).toBe(false);});
