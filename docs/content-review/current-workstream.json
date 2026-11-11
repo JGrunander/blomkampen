@@ -1942,26 +1942,47 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish97",
+    "latestCheckpoint": "danish98",
     "latestVerifiedRun": {
-      "date": "2026-11-11T00:27:13.333183Z",
-      "baseCommit": "50170b54ce1bd2ae91479830996db63d83405fe3",
+      "date": "2026-11-11T00:39:01.307117Z",
+      "baseCommit": "55ffce08bded2272267571e3d4b89281b56e8ffb",
       "complete": false,
-      "newPlayableEntries": 0,
-      "newPrimaryAnswerForms": 0,
+      "newPlayableEntries": 1,
+      "newPrimaryAnswerForms": 1,
       "newGrammarEntries": 0,
-      "reviewedPairs": 13,
-      "changedPairs": 12,
-      "newMeaningLinks": 1,
-      "publishedDanishEntries": 1530,
+      "reviewedPairs": 20,
+      "newMeaningLinks": 4,
+      "changedOldPairs": 1,
+      "publishedDanishEntries": 1531,
       "activeEasyUniqueAnswers": 400,
-      "verification": "12 direkta ledtrådspar språkgranskade så MÅNE korrekt omfattar naturliga planetföljare,med jorden som exempel. Befintliga vaga fasbilder,alla svar,nivåer,kategorier ochtyper bevaras.1 svensk källa kopplas exakt;13 granskade par/13 faktiska riktningar i blocket.19 tester i5 hela filer,innehålls-/produktionsbygge,TypeScript6GiB och3 bevarandekontroller passerar. Helbanken1530/18360 uppslag och400 unika Lätt-svar oförändrad;inga nya övningar eller grammatikposter. DDO ochNASA verifierar betydelsebredden. Full produkt-,röst-/enhetsprov öppna.",
+      "verification": "1 nytt MUNK-svar i befintlig roll-/yrkeskategori,Medel trots fyra bokstäver;12 författade stödpar.4 exakta länkar förFI klostermedlem,FR liten bäck,FR inkommande brevlåda ochDE lärande.1 danskt FR-stödpar rättat från amerikansk utgående flagga till levererad post hemma.8 äldre+12 nya par granskade.22 tester i6 filer,innehålls-/produktionsbygge ochTypeScript6GiB passerade före sista3 stödspråkspreciseringarna;slutbygget och19 tester i5 hela filer samt3 bevarandekontroller passerar efter samtliga preciseringar. Hela1531-postersbanken har18372 verkliga tvåvalsuppslag ochspelbara tecken. Första schemafel i legacydifficulty medium rättades tillhard,kanonisk ordnivå är oförändratMedel. Bevarandekontroll upptäckte saknat fält mot tomt objekt i rollback;exakt differens isolerad ochrättad,ursprungliga SHA256-signaturer bevarade. Inga andra äldre svar eller nivåer ändras.1531 danska poster/140 grammatik,400 unika standard-Lätt-svar. Full produkt-/röst-/enhetsacceptans är öppen.",
       "next": "Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat.",
       "coverageQueue": {
-        "groups": 143,
-        "sourceContexts": 293,
-        "scope": "Granskningskö,inte antal saknade ord."
-      }
+        "groups": 139,
+        "sourceContexts": 289,
+        "interpretation": "Typer,språkegna former ochbetydelseköer;inte289 bevisat saknade danska ord."
+      },
+      "remainingSpecificCases": [
+        "FinskRIKKOA omfattar bred skada medan vagkvist avser knäckning;KNÆKKE ochØDELÆGGE finns redan,ingen dubblett eller falsk en-till-en-länk.",
+        "Franska boulettes de viande är plural,nuvarande KØDBOLLE singular. Bedöm språkegen pluralövning ochaccepterade former innan exakt koppling.",
+        "Japansk/koreansk kryprörelse ochkoreansk handhållning måste bedömas motKRAVLE/KRYBE respektiveHOLDE/GRIBE,inte efterlistposition.",
+        "Lokala barnviseluckor kräver verklig text ochverifierade rättigheter;ingen uppfunnen översatt vers.",
+        "Övrig helhetstäckning ochfull produkt-/röst-/enhetsöversyn kvarstår."
+      ],
+      "verificationResults": {
+        "contentBuild": 0,
+        "productionBuild": 0,
+        "typescript": 0,
+        "finalTargetedTests": 19,
+        "initialTargetedTests": 22,
+        "checker98": 0,
+        "checker97": 0,
+        "checker96": 0,
+        "wholeBankClueLookups": 18372,
+        "wholeBankKeyboardPlayableEntries": 1531,
+        "easyUniqueAnswers": 400
+      },
+      "reviewAccounting": "docs/content-review/danish-run20-review-accounting.json"
     },
     "next": "Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat."
   },
@@ -10090,7 +10111,7 @@
     "scopeLimit": "Ett nytt kulturellt namn fyller en faktisk avgränsad lucka. Tyngdpunkten är205 individuella språkpar och31 meningsrättningar,inte artificiellt många nya ord eller en fast liten ordgräns."
   },
   "recoveryRun20": {
-    "lastSavedLanguageCommit": "50170b54ce1bd2ae91479830996db63d83405fe3",
+    "lastSavedLanguageCommit": "55ffce08bded2272267571e3d4b89281b56e8ffb",
     "draft": "run20-work;main unchanged at start",
     "lock": "Own lifetime OS flock on verified shared host dd457beb208d;no foreign lock removed. Recheck main and expected SHA before every write.",
     "cloudflare": "Separate;not probed."
@@ -10116,15 +10137,67 @@
     }
   },
   "run20Aggregate": {
+    "newPlayableEntries": 2,
+    "newPrimaryAnswerForms": 2,
+    "newGrammarEntries": 0,
+    "uniqueReviewedPairs": 225,
+    "reviewEvents": 238,
+    "accounting": "205 granskningsmoment i96,13 i97,20 i98=238.12 månbegreppspar och1 native POSTKASSE-par återgranskades;225 unika granskade par.24 nya författade språkpar motsvarar2 nya övningar,inte24 nya ord.",
+    "changedExistingPairs": 44,
+    "newMeaningLinks": 6,
+    "publishedDanishEntries": 1531,
+    "next": "Fortsätt konkret medremainingSpecificCases i danish98;danskan är inte klar ochisländska väntar.",
+    "checkpoints": [
+      "danish96",
+      "danish97",
+      "danish98"
+    ],
+    "canonicalOrdinaryLevels": {
+      "easy": 417,
+      "medium": 623,
+      "hard": 485
+    },
+    "scopeLimit": "Tre sammanhängande verifierbara delblock.205-pars meningsgranskning följdes av månbegrepp ochverklig MUNK-lucka. Nyaövningar begränsades till faktiska luckor;BARNEVOGN ochKNÆKKE återanvänds. Tid reserverad för bevarandekontroller,byggen,riktade tester,GitHub-checkpoint ochöverlämning."
+  },
+  "danish98": {
+    "date": "2026-11-11T00:39:01.307117Z",
+    "baseCommit": "55ffce08bded2272267571e3d4b89281b56e8ffb",
+    "complete": false,
     "newPlayableEntries": 1,
     "newPrimaryAnswerForms": 1,
     "newGrammarEntries": 0,
-    "uniqueReviewedPairs": 206,
-    "reviewEvents": 218,
-    "accounting": "205 par i96 och13 i97;12 månbegreppspar återgranskades efter ändringen.206 unika par,inte218 unika.",
-    "changedExistingPairs": 43,
-    "newMeaningLinks": 2,
-    "publishedDanishEntries": 1530,
-    "next": "Kontrollera återstående precis länkbara franska/finska/tyska ochjapanska/koreanska sammanhang. MUNKKI saknar faktiskt danskt MUNK-svar;ingen påhittad sångrad. Full dansk acceptans fortfarande öppen."
+    "reviewedPairs": 20,
+    "newMeaningLinks": 4,
+    "changedOldPairs": 1,
+    "publishedDanishEntries": 1531,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "1 nytt MUNK-svar i befintlig roll-/yrkeskategori,Medel trots fyra bokstäver;12 författade stödpar.4 exakta länkar förFI klostermedlem,FR liten bäck,FR inkommande brevlåda ochDE lärande.1 danskt FR-stödpar rättat från amerikansk utgående flagga till levererad post hemma.8 äldre+12 nya par granskade.22 tester i6 filer,innehålls-/produktionsbygge ochTypeScript6GiB passerade före sista3 stödspråkspreciseringarna;slutbygget och19 tester i5 hela filer samt3 bevarandekontroller passerar efter samtliga preciseringar. Hela1531-postersbanken har18372 verkliga tvåvalsuppslag ochspelbara tecken. Första schemafel i legacydifficulty medium rättades tillhard,kanonisk ordnivå är oförändratMedel. Bevarandekontroll upptäckte saknat fält mot tomt objekt i rollback;exakt differens isolerad ochrättad,ursprungliga SHA256-signaturer bevarade. Inga andra äldre svar eller nivåer ändras.1531 danska poster/140 grammatik,400 unika standard-Lätt-svar. Full produkt-/röst-/enhetsacceptans är öppen.",
+    "next": "Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat.",
+    "coverageQueue": {
+      "groups": 139,
+      "sourceContexts": 289,
+      "interpretation": "Typer,språkegna former ochbetydelseköer;inte289 bevisat saknade danska ord."
+    },
+    "remainingSpecificCases": [
+      "FinskRIKKOA omfattar bred skada medan vagkvist avser knäckning;KNÆKKE ochØDELÆGGE finns redan,ingen dubblett eller falsk en-till-en-länk.",
+      "Franska boulettes de viande är plural,nuvarande KØDBOLLE singular. Bedöm språkegen pluralövning ochaccepterade former innan exakt koppling.",
+      "Japansk/koreansk kryprörelse ochkoreansk handhållning måste bedömas motKRAVLE/KRYBE respektiveHOLDE/GRIBE,inte efterlistposition.",
+      "Lokala barnviseluckor kräver verklig text ochverifierade rättigheter;ingen uppfunnen översatt vers.",
+      "Övrig helhetstäckning ochfull produkt-/röst-/enhetsöversyn kvarstår."
+    ],
+    "verificationResults": {
+      "contentBuild": 0,
+      "productionBuild": 0,
+      "typescript": 0,
+      "finalTargetedTests": 19,
+      "initialTargetedTests": 22,
+      "checker98": 0,
+      "checker97": 0,
+      "checker96": 0,
+      "wholeBankClueLookups": 18372,
+      "wholeBankKeyboardPlayableEntries": 1531,
+      "easyUniqueAnswers": 400
+    },
+    "reviewAccounting": "docs/content-review/danish-run20-review-accounting.json"
   }
 }
