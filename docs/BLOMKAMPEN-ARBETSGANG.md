@@ -2947,3 +2947,24 @@ Fortsätt återstående dansk ord-/tematäckning ochsäkert belagda lokala barnv
 Slutligt innehålls- och produktionsbygge,32 riktade tester i9 filer,TypeScript app med6GiB och54 käll-/bevarandekontroller passerar.4 nya runtime-ID:n och4 primära stavningar,2 Medel/2 Svår,48 egna nya par och24 äldre kontrastpar=72 granskade par.1655 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar och19860 faktiska danska uppslag. Hela föregående bank ochalla äldre nivåbeslut återställs exakt efter rollback.117:s tidigare21 par/42 fält rättningar ochavgränsade finska skolkoncept bevaras. Ingen fullsvit,röst/enhet/prestandaacceptans.
 
 Aktuell kontrollpunkt innehåller inga påståenden omattett landsspecifikt skolord universellt översätter alla high-school-former. FRISKOLE sägsinte automatiskt varaavgiftsfri;EFTERSKOLE ärinternat,inte eftermiddagsfritids;BØRNEHAVEKLASSE ärdel avskolgången före1.klasse. Dessa kontraster ärgranskade påalla12 tillgängliga ledtrådsspråk.
+
+
+### danish119 återupptaget – 2026-11-11T18:14:21.364924+00:00
+
+En ny dansk TROLDEMOR-övning,180 granskade språkpar och23 rättade äldre par. DESAMOR-avsaknad och HEARTBREAK-sorg hålls isär;falska exakta ES-länkar tas bort.0 nya grammatikposter.
+
+DESAMOR tränar den befintliga uttryckliga betydelsen avsaknad av kärlek. HEARTBREAK-gruppens övriga mål tränar sorg efter förlust/obesvarad kärlek;egna spanska stödpar ersätter felaktig konceptfallback. Andra användningar av ordet förbjuds inte.
+
+TROLDEMOR är ett generiskt danskt sagoord i befintlig Ord och uttryck-kategori,inte ett namn på en specifik skyddad karaktär ochinte en påhittad sånglucka. Inga boktexter,bilder,inspelningar eller sångtexter kopieras. Sångmålet förblir öppet.
+
+Fransk köttbullskontext behåller facit,nivå ochkategori;dansk vag stödledtråd anknyter nu till formningen i den franska källan.
+
+Fortsätt dansk ord-/tematäckning och belagda lokala barnvisor. TROLDEMOR täcker nu modersrollen lexikalt,men Trollmor-sångkontexten är öppen. Ingen hel dansk acceptans;isländska väntar. Röst/enhet/prestanda och äldre testfixturer öppna.
+
+Run37 avbröts före GitHub-sparning när main ändrades. Inga osparade ord räknas dubbelt. Nu exakt oförändrade berörda basfiler,bank ochnivåsignaturer på9e84f259;färska statusdokument ochalla senareUI-/språkleks-/statistikändringar bevaras. Eget livstidsbundet flock21795;färsk main/förväntad SHA,ingen force ellerautomatisk överlagring.
+
+Engångskontroll separat från ordkatalogen:12 tester i playableSoundRounds.test.ts ochordinarie produktionsbygge passerar på9e84f259. 1000 tillkommande distinkta varianter i sex kategorier påtolv språk=72000 kombinationer. Inte72000 nya ord ellerindividuellt språkgranskade texter. Ursprungliga rundor bevarade,tre svarsalternativ medfacit ochbildkopplingar verifierade. Enhetsröst/touch/rotation ochprestandaöversyn äröppna. Kontrollen ärlöst ochbehöver inte upprepas rutinmässigt. Rapport:sound-play-expansion-check-2026-11-11.json.
+
+
+Slutkontroll119: Innehålls-/produktionsbygge,TypeScript app4GiB,38 riktade tester i11 filer och55 käll-/bevarandekontroller passerar.180 granskade par,23 ändrade par,12 borttagna exakta länkar,1 ny dansk TROLDEMOR-post.1656 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar.19872 verkliga danska ledtrådsuppslag. Exakt rollback avhela föregående banken ochalla äldre nivåer. Ingen fullsvit/röst/enhet/prestandaacceptans.
+Första parallella typkontrollen avbröts med137 under minnesbelastning;separat4GiB-körning passerade. Inga misslyckade försök räknas godkända.
