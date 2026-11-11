@@ -2651,3 +2651,12 @@ Ett nytt kulturellt namn fyller en faktisk avgränsad lucka. Tyngdpunkten är205
 144 grupper/294 källsammanhang återstår som typ-/betydelsekö,inte294 saknade ord. Danskan är inte klar;barnviseluckor kräver belagd lokaltext och rättigheter. Inga påhittade verser eller nya spellägen.
 
 Fortsätt dansk full ord-/tematäckning,återstående blandbetydelser,precisa källkopplingar och språkegna barnviseluckor med belagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt-,röst-/enhetsöversyn öppen;Cloudflare separat.
+
+
+### danish97 – 2026-11-11T00:27:13.333183Z
+
+12 direkta ledtrådspar språkgranskade så MÅNE korrekt omfattar naturliga planetföljare,med jorden som exempel. Befintliga vaga fasbilder,alla svar,nivåer,kategorier ochtyper bevaras.1 svensk källa kopplas exakt;13 granskade par/13 faktiska riktningar i blocket.19 tester i5 hela filer,innehålls-/produktionsbygge,TypeScript6GiB och3 bevarandekontroller passerar. Helbanken1530/18360 uppslag och400 unika Lätt-svar oförändrad;inga nya övningar eller grammatikposter. DDO ochNASA verifierar betydelsebredden. Full produkt-,röst-/enhetsprov öppna.
+
+Sammanlagt under körningen:1 ny övning/1 primärt svar,43 ändrade äldre par och2 betydelselänkar;206 unika granskade par i218 granskningsmoment. Månbegreppets12 par återgranskades efter ändring och ska inte dubbelräknas som nya unika par.143 grupper/293 källsammanhang i aktuell kö;inte antal saknade danska ord.
+
+Kontrollera återstående precis länkbara franska/finska/tyska ochjapanska/koreanska sammanhang. MUNKKI saknar faktiskt danskt MUNK-svar;ingen påhittad sångrad. Full dansk acceptans fortfarande öppen.
