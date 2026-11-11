@@ -1942,36 +1942,28 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish114",
+    "latestCheckpoint": "danish115",
     "latestVerifiedRun": {
-      "date": "2026-11-11T12:35:44.368Z",
-      "baseCommit": "3b5bba05667aea73f76a587a9e0522b3f42acf10",
+      "date": "2026-11-11T14:25:26.724757Z",
+      "baseCommit": "1815d6794df31978339e3013c92170d4f055f6f2",
       "complete": false,
       "newPlayableEntries": 0,
       "newGrammarEntries": 0,
-      "reviewedPairs": 206,
-      "reviewedSourceContexts": 25,
-      "nativeTargets": 13,
+      "reviewedPairs": 42,
+      "changedPairs": 1,
+      "reviewedSourceContexts": 15,
       "publishedDanishEntries": 1637,
       "builtGrammarEntries": 196,
       "activeEasyExerciseEntries": 407,
       "activeEasyUniqueAnswers": 400,
-      "report": "docs/content-review/danish-semantic-coverage-114.json",
-      "scope": "Sex historiska betydelsegrupper med25 källkontexter mot13 befintliga danska målord.206 olika entryId/ledtrådsspråk-par;0 nya poster,0 ändrade texter/facit/nivåer/länkar. Funktionell täckning och exakt översättningslänk är olika saker.",
-      "openEditorialItems": [
-        {
-          "entryId": "danish.selected.handsker",
-          "language": "da",
-          "field": "vagueHint",
-          "current": "Du kan holde en lille genstand med én finger ad gangen, mens hænderne er dækket mod kulden.",
-          "issue": "Att hålla en liten sak med ett finger åt gången är ett otydligt barnexempel. Byt i ett reversibelt källblock till att kunna röra/peka med enskilda täckta fingrar;kontrollera att vanter-kontrasten kvarstår.",
-          "accepted": false
-        }
-      ],
-      "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna.",
-      "verification": "Innehålls- och produktionsbygge samt6 workProgress-tester ochdennya114-kontrollen passerar.206 verkliga ledtrådsuppslag jämförda medfrysta granskade par;13 exakta nivåmappningar,svar,genus/numerus,kategorier ochalfabet kontrollerade. Hela spelbanken ochordnivåfilen SHA256-identiska med sparad3b5bba0. Tidigare23 riktade tester,TypeScript app och49 käll-/bevarandekontroller från112/113 gäller fortsatt för oförändrad innehållsbank. En dansk vag HANDSKER-formulering förblir uttryckligen öppen;granskad ärinte samma somslutaccepterad. Ingen fullsvit/röst/enhet/prestandaacceptans."
+      "scope": "En konkret dansk HANDSKER-rättning samt15 kinesiska/japanska/koreanska källkontexter i fem betydelseområden.42 olika entryId/ledtrådsspråk-par,inte42 nya texter. HANDSKER:s12 par återgranskas från114,ochräknas inte somunika nya i en summa över båda körningarna.",
+      "resolvedEditorialItem": "danish114:danish.selected.handsker/da/vagueHint",
+      "report": "content/source/danish-115.json",
+      "next": "Fortsätt dansk ord-/tematäckning ochbelagda lokala barnvisor. Stäm av äldre exakta länkköer mot dokumenterade funktionella beslut. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna.",
+      "verification": "Innehålls- och produktionsbygge,TypeScript app med6GiB,19 riktade innehålls-/nivå-/översiktstester och2 Bornholmslek-lägestester passerar. 51 käll-/bevarandekontroller inklusive115 passerar medursprungliga signaturer.42 par granskade,1 rättat par,0 nya poster;19644 faktiska danska uppslag. Byteexakt rollback avhela banken ochoförändrad nivåfil verifierade. Full produkt/röst/enhet/prestanda ochäldre testfixturer öppna.",
+      "relatedTypeRepair": "Befintlig main hade TypeScript-fel TS2769 i swedishSoundPlayModes.test.tsx: getByRole accepterar inte exact. Tar bara bort detogiltiga alternativet;namnsträngen behåller exakt rollnamnsmatchning ochspelets UI ärorört."
     },
-    "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna."
+    "next": "Fortsätt dansk ord-/tematäckning ochbelagda lokala barnvisor. Stäm av äldre exakta länkköer mot dokumenterade funktionella beslut. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10759,5 +10751,34 @@
     ],
     "next": "Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna.",
     "verification": "Innehålls- och produktionsbygge samt6 workProgress-tester ochdennya114-kontrollen passerar.206 verkliga ledtrådsuppslag jämförda medfrysta granskade par;13 exakta nivåmappningar,svar,genus/numerus,kategorier ochalfabet kontrollerade. Hela spelbanken ochordnivåfilen SHA256-identiska med sparad3b5bba0. Tidigare23 riktade tester,TypeScript app och49 käll-/bevarandekontroller från112/113 gäller fortsatt för oförändrad innehållsbank. En dansk vag HANDSKER-formulering förblir uttryckligen öppen;granskad ärinte samma somslutaccepterad. Ingen fullsvit/röst/enhet/prestandaacceptans."
+  },
+  "danish115": {
+    "date": "2026-11-11T14:25:26.724757Z",
+    "baseCommit": "1815d6794df31978339e3013c92170d4f055f6f2",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 42,
+    "changedPairs": 1,
+    "reviewedSourceContexts": 15,
+    "publishedDanishEntries": 1637,
+    "builtGrammarEntries": 196,
+    "activeEasyExerciseEntries": 407,
+    "activeEasyUniqueAnswers": 400,
+    "scope": "En konkret dansk HANDSKER-rättning samt15 kinesiska/japanska/koreanska källkontexter i fem betydelseområden.42 olika entryId/ledtrådsspråk-par,inte42 nya texter. HANDSKER:s12 par återgranskas från114,ochräknas inte somunika nya i en summa över båda körningarna.",
+    "resolvedEditorialItem": "danish114:danish.selected.handsker/da/vagueHint",
+    "report": "content/source/danish-115.json",
+    "next": "Fortsätt dansk ord-/tematäckning ochbelagda lokala barnvisor. Stäm av äldre exakta länkköer mot dokumenterade funktionella beslut. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna.",
+    "verification": "Innehålls- och produktionsbygge,TypeScript app med6GiB,19 riktade innehålls-/nivå-/översiktstester och2 Bornholmslek-lägestester passerar. 51 käll-/bevarandekontroller inklusive115 passerar medursprungliga signaturer.42 par granskade,1 rättat par,0 nya poster;19644 faktiska danska uppslag. Byteexakt rollback avhela banken ochoförändrad nivåfil verifierade. Full produkt/röst/enhet/prestanda ochäldre testfixturer öppna.",
+    "relatedTypeRepair": "Befintlig main hade TypeScript-fel TS2769 i swedishSoundPlayModes.test.tsx: getByRole accepterar inte exact. Tar bara bort detogiltiga alternativet;namnsträngen behåller exakt rollnamnsmatchning ochspelets UI ärorört."
+  },
+  "recoveryRun34": {
+    "baseCommit": "1815d6794df31978339e3013c92170d4f055f6f2",
+    "host": "6f19727513c0",
+    "workspace": "/workspace/scratch/1d034de52893/run34-work",
+    "priorDraft": "run33-isolated/isolated-draft/danish-115.json;libfile_567a1c2b5c248191805d1eb669249b4b",
+    "policy": "OS-låset var nu ledigt;exklusivt livstidsbundet flock erhölls atomiskt i session45241 utan att ta bort någon spärr. Detta visar tillgänglighet nu,inte vilken tidigare ägare somavslutats. Färsk main ochförväntad SHA vid sparning;vid konkurrens bevaras utkast ochskrivdelen avbryts. Eget lås släpps videxit. Cloudflare separat,ingen prob.",
+    "latestSavedLanguageCommit": "c80df5e4c36b810464becd2bfa35e40353aa7e74",
+    "next": "Fortsätt dansk ord-/tematäckning ochbelagda lokala barnvisor. Stäm av äldre exakta länkköer mot dokumenterade funktionella beslut. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna."
   }
 }

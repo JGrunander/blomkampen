@@ -2883,3 +2883,16 @@ Sex historiska betydelsegrupper med25 källkontexter mot13 befintliga danska må
 Rätta HANDSKER-formuleringen i återspelbar källa;fortsätt historiska betydelsegrupper och återstående dansk ord-/tematäckning/lokala barnvisor. Danskan inte klar;isländska väntar. Röst/enhet/prestanda och äldre testfel öppna.
 
 Granskningens13 mål och25 källkontexter är frysta med verkliga ledtrådsresultat i danish-semantic-coverage-114.json. De206 paren räknas som återgranskade,inte somnya ord eller full språkacceptans. Danskt HANDSKER-exempel är explicit öppet. UNDERKOP finns redan och får runtime Medel enligt explicit mappning. Tysk/fransk COUSIN accepterar COUSINE. Äldre70/214-kö bevaras historiskt;64/189 är bara denresterande delen efter107 och detta block,inte bevisat saknat innehåll. Bank/nivåer ochalla UI-/bildfiler oförändrade från sparad3b5bba05667aea73f76a587a9e0522b3f42acf10.
+
+
+### danish115 – 2026-11-11T14:25:26.724757Z
+
+En konkret dansk HANDSKER-rättning samt15 kinesiska/japanska/koreanska källkontexter i fem betydelseområden.42 olika entryId/ledtrådsspråk-par,inte42 nya texter. HANDSKER:s12 par återgranskas från114,ochräknas inte somunika nya i en summa över båda körningarna.
+
+Fortsätt dansk ord-/tematäckning ochbelagda lokala barnvisor. Stäm av äldre exakta länkköer mot dokumenterade funktionella beslut. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna.
+
+Tidigare lokalt utkast integreras mot färsk main1815d679. Ingen främmande spärr togs bort;OS-låset var ledigt vid atomiskt förvärv. Äldre114-rapport behålls historiskt medsin då öppna punkt;dennuvarande HANDSKER-rättningen dokumenteras separat i115. 12 par är omgranskade från114,30 gäller15 asiatiska kontexter. Ingen ny dansk post eller exakt länk påstås. PEN-länkar för japanska/koreanska bläckredskap bevaras,bredare kinesiskt笔 kopplas inte mekaniskt till KUGLEPEN. Publicerad bank kontrolleras efter byggfiltrering avintern granskningsmetadata;115-rollback återställer ursprungliga bankbytes/nivåsignaturer.
+
+Innehålls- och produktionsbygge,TypeScript app med6GiB,19 riktade innehålls-/nivå-/översiktstester och2 Bornholmslek-lägestester passerar. 51 käll-/bevarandekontroller inklusive115 passerar medursprungliga signaturer.42 par granskade,1 rättat par,0 nya poster;19644 faktiska danska uppslag. Byteexakt rollback avhela banken ochoförändrad nivåfil verifierade. Full produkt/röst/enhet/prestanda ochäldre testfixturer öppna.
+
+Denförsta integrationskontrollen fångade extra intern granskningsmetadata före runtime-filtrering;assertionen jämför nu exakt runtime-projektion ochslutligt bankhash återställs. Ett tidigt parallellt test läste föregående byggbank ochett helt-banktest nådde5s-gränsen under belastning. Slutliga tester körs efter färdigt innehållsbygge meden arbetare och30s-gräns för19644 uppslag;bara de slutliga godkända resultaten anges ovan.

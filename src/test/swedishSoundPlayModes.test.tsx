@@ -24,7 +24,7 @@ test('starts immediately and switches mode during a solved round',()=>{
  view.rerender(<SwedishSoundPlay muted trainingMode="first"/>);
  const first=soundPlayRounds.find(round=>soundPlayRoundMode(round[0])==='first')!;
  expect(screen.getByRole('heading').textContent).toBe(first[0]);
- fireEvent.click(screen.getByRole('button',{name:soundPlayText(first[1]),exact:true}));
+ fireEvent.click(screen.getByRole('button',{name:soundPlayText(first[1])}));
  expect(screen.getByText('Rätt!',{exact:true})).toBeTruthy();
  view.rerender(<SwedishSoundPlay muted trainingMode="rhyme"/>);
  expect(screen.queryByText('Rätt!',{exact:true})).toBeNull();
