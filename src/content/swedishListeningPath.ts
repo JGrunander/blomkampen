@@ -60,6 +60,46 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord får du av blå och bär?", "blåbär", "äpple", "citron"],
     ["Vilket ord får du av te och kopp?", "tekopp", "skål", "glass"],
     ["Vilket ord får du av jord och nöt?", "jordnöt", "bröd", "ost"],
+    ["Vilket ord får du av sol och ros?", "solros", "stol", "banan"],
+    ["Vilket ord får du av jord och gubbe?", "jordgubbe", "räv", "trumma"],
+    ["Vilket ord får du av vin och druva?", "vindruva", "boll", "apa"],
+    ["Vilket ord får du av vit och lök?", "vitlök", "gris", "piano"],
+    ["Vilket ord får du av bläck och fisk?", "bläckfisk", "stol", "banan"],
+    ["Vilket ord får du av sköld och padda?", "sköldpadda", "räv", "trumma"],
+    ["Vilket ord får du av svamp och korg?", "svampkorg", "boll", "apa"],
+    ["Vilket ord får du av bad och kar?", "badkar", "gris", "piano"],
+    ["Vilket ord får du av tand och borste?", "tandborste", "stol", "banan"],
+    ["Vilket ord får du av skol och väska?", "skolväska", "räv", "trumma"],
+    ["Vilket ord får du av tennis och boll?", "tennisboll", "katt", "flöjt"],
+    ["Vilket ord får du av basket och boll?", "basketboll", "katt", "flöjt"],
+    ["Vilket ord får du av flyg och drake?", "flygdrake", "stol", "banan"],
+    ["Vilket ord får du av flyg och plan?", "flygplan", "räv", "trumma"],
+    ["Vilket ord får du av last och bil?", "lastbil", "boll", "apa"],
+    ["Vilket ord får du av brand och bil?", "brandbil", "gris", "piano"],
+    ["Vilket ord får du av polis och bil?", "polisbil", "stol", "banan"],
+    ["Vilket ord får du av motor och cykel?", "motorcykel", "räv", "trumma"],
+    ["Vilket ord får du av spark och cykel?", "sparkcykel", "boll", "apa"],
+    ["Vilket ord får du av trafik och ljus?", "trafikljus", "gris", "piano"],
+    ["Vilket ord får du av sjuk och hus?", "sjukhus", "stol", "banan"],
+    ["Vilket ord får du av regn och båge?", "regnbåge", "räv", "trumma"],
+    ["Vilket ord får du av snö och gubbe?", "snögubbe", "boll", "apa"],
+    ["Vilket ord får du av jord och glob?", "jordglob", "gris", "piano"],
+    ["Vilket ord får du av hals och duk?", "halsduk", "stol", "banan"],
+    ["Vilket ord får du av glas och ögon?", "glasögon", "räv", "trumma"],
+    ["Vilket ord får du av fot och boll?", "fotboll", "katt", "flöjt"],
+    ["Vilket ord får du av bad och boll?", "badboll", "katt", "flöjt"],
+    ["Vilket ord får du av sim och byxor?", "simbyxor", "stol", "banan"],
+    ["Vilket ord får du av bad och dräkt?", "baddräkt", "räv", "trumma"],
+    ["Vilket ord får du av guld och medalj?", "guldmedalj", "boll", "apa"],
+    ["Vilket ord får du av pil och båge?", "pilbåge", "gris", "piano"],
+    ["Vilket ord får du av fall och skärm?", "fallskärm", "stol", "banan"],
+    ["Vilket ord får du av dyk och mask?", "dykmask", "räv", "trumma"],
+    ["Vilket ord får du av jul och gran?", "julgran", "boll", "apa"],
+    ["Vilket ord får du av sol och glasögon?", "solglasögon", "gris", "piano"],
+    ["Vilket ord får du av snö och flinga?", "snöflinga", "stol", "banan"],
+    ["Vilket ord får du av dator och mus?", "datormus", "räv", "trumma"],
+    ["Vilket ord får du av post och låda?", "postlåda", "boll", "apa"],
+    ["Vilket ord får du av film och kamera?", "filmkamera", "gris", "piano"],
   ],
   ending: [
     ["Vilket ord slutar med samma ljud som pil?", "sol", "ko", "gris"],
@@ -100,10 +140,52 @@ const sentences = [
   "Hunden sover", "Jag ser dig", "Vi går till skolan", "Solen skiner",
   "Katten dricker vatten", "Min mössa är blå", "Fågeln flyger", "En häst springer",
   "Vi bakar en kaka", "Snön faller", "Jag hittar nyckeln", "Min hund vill leka",
+  "Bollen studsar", "Isen smälter", "Ekorren klättrar",
+  "Löven prasslar", "Pappa läser", "Lampan lyser",
+  "Glassen smälter", "Barnen dansar", "Fisken simmar",
+  "Klockan ringer", "Vinden viner", "Ankan dyker",
+  "Bussen stannar", "Soppan kokar", "Bebisen ler",
+  "Nyckeln glittrar", "Vi målar moln", "Du håller paraplyet",
+  "De plockar blåbär", "Nu kommer tåget", "Fjärilen vilar här",
+  "Min strumpa saknas", "Där ligger boken", "Sam vill rita",
+  "Någon knackar försiktigt", "Alva skalar moroten", "En groda kväker",
+  "Två båtar gungar", "Jag knyter skorna", "Kim matar katten",
+  "Vi delar äpplet", "Vattnet känns kallt", "En spindel spinner tråd",
+  "Jag kan hoppa högt", "Tre myror bär mat", "Vi gömmer oss här",
+  "Din tomma hink flyter", "Din boll ligger ute", "Katten smyger bakom stolen",
+  "Hästen äter sitt hö", "Min cykel har ringklocka", "Solen värmer min kind",
+  "På taket sitter skatan", "Jag hör ett tåg", "Morfar sopar bort löven",
+  "Små droppar blir is", "Fåret står vid grinden", "Mitt torn föll omkull",
+  "En liten krabba går sidledes", "Vi delar päronet i mitten", "Jag rullar bollen till dig",
+  "Två små fåglar bygger bo", "Min röda vante är blöt", "En vit fjäder svävar ner",
+  "Vi går över den bron", "Min syster planterar ett frö", "En skalbagge kryper under stenen",
+  "Jag lägger skeden bredvid tallriken", "Vi tar med egen matsäck", "Vi hittar spår i leran",
 ];
 const syllableGroups = [
-  ["sol", "mus", "bil", "sko"], ["banan", "kanin", "raket", "apa"],
-  ["elefant", "apelsin", "potatis", "tomater"], ["krokodiler", "elefanter", "papegoja", "motorcykel"],
+  [
+    "sol", "mus", "bil", "sko", "katt",
+    "hus", "stol", "fisk", "räv", "glas",
+    "träd", "snö", "bro", "moln", "sked",
+    "skål", "hand", "fot", "gren", "tå",
+  ],
+  [
+    "banan", "kanin", "raket", "apa", "lampa",
+    "penna", "trumma", "spade", "klocka", "kudde",
+    "jacka", "mössa", "gurka", "morot", "snigel",
+    "anka", "fluga", "myra", "soffa", "cykel",
+  ],
+  [
+    "elefant", "apelsin", "potatis", "tomater", "ekorre",
+    "krokodil", "tulpaner", "ballonger", "nyckelring", "kamera",
+    "paraply", "telefon", "paprika", "pelikan", "ananas",
+    "badbyxor", "jordgubbe", "skolväska", "sköldpadda", "kastanjer",
+  ],
+  [
+    "krokodiler", "elefanter", "papegoja", "motorcykel", "nyckelpiga",
+    "helikopter", "vattenmelon", "avokado", "lokomotiv", "salamander",
+    "termometer", "bibliotek", "apelsiner", "astronauter", "apoteket",
+    "tulpanerna", "kaninerna", "melodier", "ballongerna", "tomaterna",
+  ],
 ];
 
 export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
@@ -111,11 +193,16 @@ export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
     const count = sentence.split(" ").length;
     return [sentence + ".", String(count), [], { taps: count, unit: "ord" }];
   });
-  return Array.from({ length: 16 }, (_, i) => {
-    const count = i % syllableGroups.length + 1;
-    const word = syllableGroups[count - 1][Math.floor(i / syllableGroups.length)];
-    return [word + ".", String(count), [], { taps: count, unit: "stavelser" }];
-  });
+  const rounds: SoundPlayRound[] = [];
+  const longestGroup = Math.max(...syllableGroups.map(words => words.length));
+  for (let position = 0; position < longestGroup; position++) {
+    for (const [index, words] of syllableGroups.entries()) {
+      const word = words[position];
+      const count = index + 1;
+      if (word) rounds.push([word + ".", String(count), [], { taps: count, unit: "stavelser" }]);
+    }
+  }
+  return rounds;
 }
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
