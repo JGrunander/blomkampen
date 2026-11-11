@@ -2831,3 +2831,20 @@ Första innehållskontrollen fångade två tomma vaga stödtexter för ANDEN eft
 Fortsätt återstående dansk ord- och tematäckning samt belagda lokala barnvisor. Granska kvarvarande TV-/semantikbeslut mot aktuell kö. Danskan inte klar; isländska väntar. Äldre testfel och röst/enhetsprov öppna.
 
 Återhämtning:ny värd dbc2025dd8f6,arbetskopia /workspace/scratch/1d034de52893/run26-work. Miljöunderhåll rensade senaste kopior/beroenden;äldre lokala utkast bevarade.137 källfiler återställda från main42bb205be29ee05204437f0c3f66ff5ca8df0cd6 ochalla1980 Git-blobbar matchade före arbete. Offlineinstallation saknade zod-cache;vanlig npm ci lyckades. Lokal flock knyts till skrivprocessen ochsamordnar inte olika miljöer;färsk main ochförväntad SHA krävs vid sparning. Ingen främmande spärr togs bort;ingen force/överlagring. Eget lås släpps vid exit. Cloudflare separat,ingen prob.
+
+
+### danish110 – 2026-11-11T07:37:38.236088Z
+
+Färsk bas ochslutligt innehålls-/produktionsbygge,30 riktade tester i9 filer,TypeScript6GiB och46 käll-/bevarandekontroller passerar.11 nya runtime-ID:n,8 nya primära stavningar,0 nya grammar-completion-poster.3 Lätt/5 Medel/3 Svår bedömda individuellt;MAND har gemensamt genus ochsingular.132 nya runtime-språkpar(varav36 återanvända egna betydelsepar)+36 äldre källpar=168 olika par. Danska1613 poster,196 grammatik,28 sångluckor,403 spelbara Lätt-poster men400 unika Lätt-svar och19356 verkliga ledtrådsuppslag. Tidigare svar,nivåer ochbankfält restaureras exakt efter deklarerad rollback utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda ochäldre testfel öppna.
+
+Ny belagd sång:Jeg gik mig over sø og land. Ett substantiv,tre datidsverb ochsju rörelse-/gestinfinitiver.96 par nyskrivna,36 befintliga egna betydelsepar återanvända efter individuell granskning och36 äldre källpar omgranskade.11 nya övningar,inte168 nya ord/texter. Källversion431348 ochCC BY-SA4.0-villkor dokumenterade i content/source/danish-110.json. Endast ordluckor i befintligt spel;inga noter,ljudinspelningar,bilder eller moderna arrangemang kopieras. Poetisk ordföljd i sång bevaras utan att påstå att den är neutral dansk vardagsordföljd.
+
+LAND uteslöts som facit eftersom sångtiteln skulle avslöja ordet. Källtext ochtitel behålls korrekt;ingen falsk övning införs.
+Nivågranskningen behåller HOPPE/NIKKE/KYSSE somLätt även i nya sångsammanhang;sångkategori höjer inte automatiskt ordnivån. 5 tester gav initialt fel när de antog400 poster=400 unika svar. Efter tydlig åtskillnad av403 poster och400 unika svar passerar slutliga30 tester. Runtime-urval ochäldre nivåer ändras inte.
+MAND kompletterades med genus common ochnumerus singular före slutbygge. Inledande kontrollförsök avbröts för att slutföra språk-/nivåbedömningen;de räknas inte som slutacceptans.
+
+403 Lätt-poster och400 unika svar är olika mått. Tre nya Lätt-sångluckor återanvänder HOPPE/NIKKE/KYSSE;ingen tidigare nivå omklassas ochinga nya unika Lätt-svar påstås. Aktuella tester skiljer måtten. Äldre testfixturer med1555-total eller likställande avpostantal/unika svar är öppna till slutöversynen,inte godkända tester.
+
+Nästa konkreta danska granskning:12 äldre TV-posters144 native/stödspråkpar ochderas nationella identitet mot de12 redan införda danska TV-formaten. Håll svensk/norsk/internationell programidentitet åtskild;skapa inga dubbletter eller falska exakta formatlänkar. Fortsätt återstående ord-/tematäckning ochbelagda lokala barnvisor. Danskan inte klar;isländska väntar. Full röst/enhet/prestanda ochäldre testfixturer öppna.
+
+Återhämtning:senast sparat8431feee8de1828fb9264e232e90857a8475d82c,arbetskopia /workspace/scratch/1d034de52893/run27-work påvärd dbc2025dd8f6. Alla spårade källfiler matchade färsk main före ändring. Eget livstidsbundet OS-flock;ingen främmande spärr borttagen. Förväntad SHA ochfärsk main före varje sparning;ingen force/överlagring. Vid konkurrens bevara utkast ochavsluta skrivdelen. Eget lås släpps vid exit. Cloudflare separat,ingen prob.

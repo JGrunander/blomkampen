@@ -1942,26 +1942,31 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish109",
+    "latestCheckpoint": "danish110",
     "latestVerifiedRun": {
-      "date": "2026-11-11T06:32:26.679295Z",
-      "baseCommit": "42bb205be29ee05204437f0c3f66ff5ca8df0cd6",
+      "date": "2026-11-11T07:37:38.236088Z",
+      "baseCommit": "8431feee8de1828fb9264e232e90857a8475d82c",
       "complete": false,
-      "newPlayableEntries": 5,
-      "newPrimaryAnswerForms": 2,
+      "newPlayableEntries": 11,
+      "newPrimaryAnswerForms": 8,
       "newGrammarEntries": 0,
-      "reviewedPairs": 240,
-      "publishedDanishEntries": 1602,
+      "reviewedPairs": 168,
+      "publishedDanishEntries": 1613,
       "builtGrammarEntries": 196,
       "activeEasyUniqueAnswers": 400,
-      "verification": "Färsk bas ochslutligt innehålls-/produktionsbygge,21 riktade tester i6 filer,TypeScript6GiB och45 käll-/bevarandekontroller passerar.5 nya runtime-ID:n och2 nya primära stavningar.60 nya språkpar samt180 äldre granskade par.1602 danska poster,196 grammar-completion,17 danska sångluckor,400 unika standard-Lätt-svar och19224 verkliga ledtrådsuppslag. Samtliga tidigare poster,nivåer och12 äldre sångluckor bevaras exakt efter deklarerad rollback. Full produkt/röst/enhet/prestanda ochäldre testfel öppna.",
-      "next": "Fortsätt återstående dansk ord- och tematäckning samt belagda lokala barnvisor. Granska kvarvarande TV-/semantikbeslut mot aktuell kö. Danskan inte klar; isländska väntar. Äldre testfel och röst/enhetsprov öppna.",
-      "scope": "5 nya sångluckor:3 ordningstal och2 nutidsverb.4 Medel/1 Svår.60 nya runtime-språkpar och180 äldre granskade par.2 nya primära stavningar;3 återanvänds i verkliga sångsammanhang.",
-      "initialFinding": "Första innehållskontrollen fångade två tomma vaga stödtexter för ANDEN efter att en extra platslucka rensats bort. Egna kinesiska ochjapanska texter införda;slutbygge ochalla kontroller passerar efter rättningen. Ordningstal anges somnumeral,inte adjective. Inga underkända förslag sparas.",
-      "blockScopeReason": "Återställning efter miljörensning krävde137 källfiler,full Git-hashkontroll ochberoendeinstallation innan basbygget kunde verifieras. Därefter genomfördes ett sammanhängande block med5 skilda sångmål och240 granskade par. Gemensamma dyra kontroller kördes för hela blocket;inga påhittade verser eller nya ord för att fylla en kvot.",
-      "report": "content/source/danish-109.json"
+      "verification": "Färsk bas ochslutligt innehålls-/produktionsbygge,30 riktade tester i9 filer,TypeScript6GiB och46 käll-/bevarandekontroller passerar.11 nya runtime-ID:n,8 nya primära stavningar,0 nya grammar-completion-poster.3 Lätt/5 Medel/3 Svår bedömda individuellt;MAND har gemensamt genus ochsingular.132 nya runtime-språkpar(varav36 återanvända egna betydelsepar)+36 äldre källpar=168 olika par. Danska1613 poster,196 grammatik,28 sångluckor,403 spelbara Lätt-poster men400 unika Lätt-svar och19356 verkliga ledtrådsuppslag. Tidigare svar,nivåer ochbankfält restaureras exakt efter deklarerad rollback utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda ochäldre testfel öppna.",
+      "next": "Nästa konkreta danska granskning:12 äldre TV-posters144 native/stödspråkpar ochderas nationella identitet mot de12 redan införda danska TV-formaten. Håll svensk/norsk/internationell programidentitet åtskild;skapa inga dubbletter eller falska exakta formatlänkar. Fortsätt återstående ord-/tematäckning ochbelagda lokala barnvisor. Danskan inte klar;isländska väntar. Full röst/enhet/prestanda ochäldre testfixturer öppna.",
+      "scope": "En ny belagd dansk sång med11 ordluckor:ett substantiv,tre dåtidsverb,sju infinitiva rörelse-/gestord.3 Lätt/5 Medel/3 Svår.132 nya runtime-språkpar(varav36 återanvända granskade betydelsepar)+36 äldre källpar=168 unika par.8 nya primära stavningar,3 äldre verb återanvänds. Ingen inspelning,bild,melodi eller nytt spelläge.",
+      "activeEasyExerciseEntries": 403,
+      "newNounGenderDecisions": 1,
+      "initialFindings": [
+        "LAND uteslöts som facit eftersom sångtiteln skulle avslöja ordet. Källtext ochtitel behålls korrekt;ingen falsk övning införs.",
+        "Nivågranskningen behåller HOPPE/NIKKE/KYSSE somLätt även i nya sångsammanhang;sångkategori höjer inte automatiskt ordnivån. 5 tester gav initialt fel när de antog400 poster=400 unika svar. Efter tydlig åtskillnad av403 poster och400 unika svar passerar slutliga30 tester. Runtime-urval ochäldre nivåer ändras inte.",
+        "MAND kompletterades med genus common ochnumerus singular före slutbygge. Inledande kontrollförsök avbröts för att slutföra språk-/nivåbedömningen;de räknas inte som slutacceptans."
+      ],
+      "report": "content/source/danish-110.json"
     },
-    "next": "Fortsätt återstående dansk ord- och tematäckning samt belagda lokala barnvisor. Granska kvarvarande TV-/semantikbeslut mot aktuell kö. Danskan inte klar; isländska väntar. Äldre testfel och röst/enhetsprov öppna."
+    "next": "Nästa konkreta danska granskning:12 äldre TV-posters144 native/stödspråkpar ochderas nationella identitet mot de12 redan införda danska TV-formaten. Håll svensk/norsk/internationell programidentitet åtskild;skapa inga dubbletter eller falska exakta formatlänkar. Fortsätt återstående ord-/tematäckning ochbelagda lokala barnvisor. Danskan inte klar;isländska väntar. Full röst/enhet/prestanda ochäldre testfixturer öppna."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -4889,6 +4894,11 @@
         "id": "legacy-food-fixture-and-runtime-probe-20261111",
         "status": "open-not-passed",
         "detail": "Oförändrad bas2a74345,read-only probe foodVariants.test.ts ochdanishRuntime.test.tsx:matvarianttestets båda fall visade fel(undefined numeric clue length;null equivalence),därefter avslutades processen137 utan färdig Runtime-acceptans. Catalog-import används i äldre testet;fixtur-/produktorsak måste utredas i slutöversyn. Ingen godkänd fullsvit påstås ochoförändrad bred prob ska inte upprepas varje timme. Aktuellt publicerat innehåll verifieras separat med27 riktade tester,39 kontroller ochhela danska ledtrådsbanken."
+      },
+      {
+        "id": "danish-historical-count-fixtures-20261111",
+        "status": "open-static-fixture-review",
+        "detail": "Statisk kontroll hittade äldre danska Vitest-filer som fortfarande förväntar1555 poster mot1602 i oförändrad bas. Dessutom är400 Lätt-poster inte alltid samma som400 unika svar;nysparat innehåll ger403 poster/400 unika genom3 nya sångmål med befintliga stavningar. Relevanta aktuella tester verifierar båda måtten. Äldre snapshot-fixturer ska inventeras i fullReview;ingen godkänd fullsvit påstås. Detta är inte en ny bred testkörning ochoförändrade äldre fixturefel ska inte upprepas varje timme."
       }
     ],
     "languageRunObservations20261109": {
@@ -10559,5 +10569,34 @@
     "baseCommit": "42bb205be29ee05204437f0c3f66ff5ca8df0cd6",
     "restoredFiles": 137,
     "details": "Miljöunderhåll rensade senaste arbetskopior ochberoenden. Äldre lokala utkast bevarade.137 ändrade/saknade källfiler återhämtade från GitHub,alla1980 spårade filer matchade Git-hash före arbetet. Offline npm ci saknade zod-tarball;vanlig npm ci lyckades. Färsk basbyggning passerade. Eget livstidsbundet flock iaktuell miljö;koordinerar inte andra värdar. Färsk main ochförväntad SHA vid sparning;ingen force/överlagring. Eget lås släpps vid exit. Cloudflare separat,ingen prob."
+  },
+  "danish110": {
+    "date": "2026-11-11T07:37:38.236088Z",
+    "baseCommit": "8431feee8de1828fb9264e232e90857a8475d82c",
+    "complete": false,
+    "newPlayableEntries": 11,
+    "newPrimaryAnswerForms": 8,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 168,
+    "publishedDanishEntries": 1613,
+    "builtGrammarEntries": 196,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Färsk bas ochslutligt innehålls-/produktionsbygge,30 riktade tester i9 filer,TypeScript6GiB och46 käll-/bevarandekontroller passerar.11 nya runtime-ID:n,8 nya primära stavningar,0 nya grammar-completion-poster.3 Lätt/5 Medel/3 Svår bedömda individuellt;MAND har gemensamt genus ochsingular.132 nya runtime-språkpar(varav36 återanvända egna betydelsepar)+36 äldre källpar=168 olika par. Danska1613 poster,196 grammatik,28 sångluckor,403 spelbara Lätt-poster men400 unika Lätt-svar och19356 verkliga ledtrådsuppslag. Tidigare svar,nivåer ochbankfält restaureras exakt efter deklarerad rollback utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda ochäldre testfel öppna.",
+    "next": "Nästa konkreta danska granskning:12 äldre TV-posters144 native/stödspråkpar ochderas nationella identitet mot de12 redan införda danska TV-formaten. Håll svensk/norsk/internationell programidentitet åtskild;skapa inga dubbletter eller falska exakta formatlänkar. Fortsätt återstående ord-/tematäckning ochbelagda lokala barnvisor. Danskan inte klar;isländska väntar. Full röst/enhet/prestanda ochäldre testfixturer öppna.",
+    "scope": "En ny belagd dansk sång med11 ordluckor:ett substantiv,tre dåtidsverb,sju infinitiva rörelse-/gestord.3 Lätt/5 Medel/3 Svår.132 nya runtime-språkpar(varav36 återanvända granskade betydelsepar)+36 äldre källpar=168 unika par.8 nya primära stavningar,3 äldre verb återanvänds. Ingen inspelning,bild,melodi eller nytt spelläge.",
+    "activeEasyExerciseEntries": 403,
+    "newNounGenderDecisions": 1,
+    "initialFindings": [
+      "LAND uteslöts som facit eftersom sångtiteln skulle avslöja ordet. Källtext ochtitel behålls korrekt;ingen falsk övning införs.",
+      "Nivågranskningen behåller HOPPE/NIKKE/KYSSE somLätt även i nya sångsammanhang;sångkategori höjer inte automatiskt ordnivån. 5 tester gav initialt fel när de antog400 poster=400 unika svar. Efter tydlig åtskillnad av403 poster och400 unika svar passerar slutliga30 tester. Runtime-urval ochäldre nivåer ändras inte.",
+      "MAND kompletterades med genus common ochnumerus singular före slutbygge. Inledande kontrollförsök avbröts för att slutföra språk-/nivåbedömningen;de räknas inte som slutacceptans."
+    ],
+    "report": "content/source/danish-110.json"
+  },
+  "recoveryRun27": {
+    "host": "dbc2025dd8f6",
+    "workspace": "/workspace/scratch/1d034de52893/run27-work",
+    "baseCommit": "8431feee8de1828fb9264e232e90857a8475d82c",
+    "policy": "Alla spårade källfiler jämförda medfärsk main;inga skillnader före arbete. Eget livstidsbundet flock;ingen främmande spärr borttagen. Färsk main+förväntad SHA före sparning;ingen force/överlagring. Eget lås släpps vid exit. Cloudflare separat,ingen prob."
   }
 }
