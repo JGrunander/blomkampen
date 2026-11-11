@@ -3043,3 +3043,25 @@ Första123-bygget stoppades av tre inaktuella påståenden om exakt återanvänd
 
 Slutkontroll123: Innehållsbygge, app-TypeScript med 4 GiB, 37 riktade tester i 11 filer och 59 käll-/bevarandekontroller godkända. 576 granskade par i 48 kontexter, 183 ändrade par, 19 borttagna exakta länkar. Alla egna ledtrådar, svar, nivåer, kategorier och grammatikfrågor bevaras; exakt rollback av hela banken och oförändrad nivåfil. 1676 danska poster och 20112 faktiska danska ledtrådsuppslag. Produktionsbygge godkänt; röst-, enhets-, fullsvits- och prestandaacceptans är fortsatt öppen.
 Ett äldre119-runtime-test omfattade även ett matpar som nu avsiktligt rättas. Det kontrollerar det senare granskade paret där just det entry-/språkparet har en123-rättning; de separata DESAMOR/HEARTBREAK-kontrollerna kvarstår.119:s exakta historiska bank/signatur verifieras fortsatt genom rollbackkedjan. Inga validatorer eller frysta källsignaturer skrivs om.
+
+
+### danish124 – 2026-11-11T20:05:20.466Z
+
+216 ledtrådspar granskade i 18 befintliga verb- och dekorationssammanhang; 116 par rättade och 23 missvisande exakta länkar borttagna. Inga nya ord eller grammatikposter.
+
+RIKKOA:s konkreta föremålsbetydelse återges med fullständiga stödmeningar; en bruten kvist är ett exempel, inte en begränsning till att böja i två delar. Norska ØDELEGGE behåller den bredare betydelsen gå sönder/sluta fungera, åtskild från danskans mer avgränsade förstörda leksak. KNÆKKE och ØDELÆGGE återanvänds utan nya dubbletter.
+
+Belagda långa blanka dekorationer skiljs från lösa metalliknande remsor, pysselpartiklar och den breda pappersgirlangen. Alla tolv språkval granskas för varje sammanhang. Ingen ny dansk synonym skapas enbart för att fylla exakta länkköer.
+
+De befintliga egna ledtrådarna, svaren, nivåerna och kategorierna bevaras. Barnens frågor gäller konkreta ord, inte dictionary-termer eller ny spelmekanik.
+
+Den finska ordbokssidan kunde inte läsas i fulltext; inga nya finska betydelser införs med hänvisning till den. Bedömningen utgår från den befintliga konkreta föremålsfrågan. Danska och spanska betydelseskillnader kontrolleras mot läsbara primärkällor.
+
+Källor: https://www.kielitoimistonsanakirja.fi/rikkoa, https://ordnet.dk/ddo/ordbog/i/lametta?def_id=21046213&entry_id=11029509, https://ordnet.dk/ddo/ordbog/guirlande, https://dle.rae.es/espumill%C3%B3n. Fortsatt efter den sparade123-kontrollpunkten inom samma körning.
+
+Nästa: inventera återstående historiska danska betydelse-/temaköer mot de genomförda blocken 107, 111, 114, 115, 117, 119–124 och fastställ en ändlig aktuell restlista. Lägg till verkligt saknat innehåll först efter betydelsegranskning. Trollmor-sångkontexten och full dansk täckningsacceptans återstår; röst-, enhets- och prestandakontroller samt äldre testfixturer är öppna. Isländska väntar.
+
+Slutkontroll124: Innehålls- och produktionsbygge samt app-TypeScript med 4 GiB godkända. 46 riktade tester i 14 filer godkända på slutlig bank. 60 käll-/bevarandekontroller passerade; efter metadatajusteringen verifierades124:s exakta rollback igen och101:s fullständiga GUIRLANDE-post i runtime-testet. 216 granskade par, 116 ändrade par och 23 borttagna exakta länkar. 1676 danska poster, 196 grammatikposter och 20112 verkliga danska ledtrådsuppslag. Alla egna källtexter, svar, nivåer och kategorier bevaras. Ingen fullsvits-, röst-, enhets- eller prestandaacceptans.
+Den första runtime-jämförelsen för egna ledtrådar tog inte hänsyn till den befintliga presentationsregelns slutpunkt. Råtexten bevaras exakt enligt källkontrollen; runtime-testet jämför med den befintliga formatfunktionen. Ett onödigt tomt länkfält på GUIRLANDE tas också bort; den äldre fullständiga postkontrollen passerar nu. Inga källsignaturer eller validatorer försvagas.
+
+123+124: 792 unika granskade par, 299 ändrade par och 42 borttagna missvisande länkar, inga nya ord/grammatikposter. Nästa sammanhängande block är TV-formatens utländska originalkontexter jämförda med danskt stöd och befintliga danska kontrastmål.
