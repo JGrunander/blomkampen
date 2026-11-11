@@ -2,6 +2,10 @@ import {expect,it} from 'vitest';
 import {publishedCatalog} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
 import {formatEntryHint} from '@/content/hintOrthography';
+import review101 from '../../content/source/danish-101.json';
+import review102 from '../../content/source/danish-102.json';
+import review103 from '../../content/source/danish-103.json';
+const subsequentChanges=[...review101.changes,...review102.changes,...review103.changes].reverse();
 import first from '../../content/source/danish-70.json';
 import second from '../../content/source/danish-71.json';
 import coverageReview from '../../content/source/danish-98.json';
@@ -11,7 +15,7 @@ const rows=[...first.incomingClues,...second.incomingClues];
 const pairFor=(id:string)=>groups.find(g=>g.clueKey===rows.find(r=>r.entryId===id)!.clueKey)!.pair;
 it('resolves all438 explicit Danish vocabulary directions in both modes while retaining native answers and clues',()=>{
  expect(groups).toHaveLength(176);expect(rows).toHaveLength(438);expect(new Set(rows.map(r=>r.entryId)).size).toBe(438);
- for(const row of rows){const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;expect(e).toBeTruthy();expect(e.displayWord).toBe(row.expected.displayWord);expect(e.acceptedAnswers).toEqual(row.expected.acceptedAnswers);expect(e.categoryIds).toEqual(row.expected.categoryIds);expect(e.difficulty).toBe(row.expected.difficulty);expect(e.exerciseType).toBe(row.expected.exerciseType);const p=coverageReview.changes.find(r=>r.entryId===row.entryId)?.after??currentReview.reviewedCurrentOverrides.find(r=>r.entryId===row.entryId)?.pair??pairFor(row.entryId);expect(exerciseHint(publishedCatalog,e,'da')).toEqual({hint:formatEntryHint(p.hint,e,'da'),vagueHint:formatEntryHint(p.vagueHint,e,'da')});expect(exerciseHint(publishedCatalog,e,e.language)).toEqual({hint:formatEntryHint(row.expected.hint,e,e.language),vagueHint:formatEntryHint(row.expected.vagueHint,e,e.language)});expect(p.hint).not.toBe(p.vagueHint);}
+ for(const row of rows){const e=publishedCatalog.entries.find(e=>e.entryId===row.entryId)!;expect(e).toBeTruthy();expect(e.displayWord).toBe(row.expected.displayWord);expect(e.acceptedAnswers).toEqual(row.expected.acceptedAnswers);expect(e.categoryIds).toEqual(row.expected.categoryIds);expect(e.difficulty).toBe(row.expected.difficulty);expect(e.exerciseType).toBe(row.expected.exerciseType);const p=subsequentChanges.find(r=>r.entryId===row.entryId&&r.language==='da')?.after??coverageReview.changes.find(r=>r.entryId===row.entryId)?.after??currentReview.reviewedCurrentOverrides.find(r=>r.entryId===row.entryId)?.pair??pairFor(row.entryId);expect(exerciseHint(publishedCatalog,e,'da')).toEqual({hint:formatEntryHint(p.hint,e,'da'),vagueHint:formatEntryHint(p.vagueHint,e,'da')});const native=subsequentChanges.find(r=>r.entryId===row.entryId&&r.language===e.language)?.after??{hint:row.expected.hint,vagueHint:row.expected.vagueHint};expect(exerciseHint(publishedCatalog,e,e.language)).toEqual({hint:formatEntryHint(native.hint,e,e.language),vagueHint:formatEntryHint(native.vagueHint,e,e.language)});expect(p.hint).not.toBe(p.vagueHint);}
 });
 it('retains meaning distinctions across nursery references, inflections, cultural figures and Finnish context',()=>{
  expect(pairFor('legacy.sv.0454').hint).toContain('Bestemt form');expect(pairFor('legacy.en.0454').hint).not.toContain('Bestemt form');expect(pairFor('legacy.sr.0455').hint).toContain('nytår');expect(pairFor('legacy.en.0455').hint).toContain('jul');expect(pairFor('legacy.en.0457').hint).toContain('brød');expect(pairFor('shared.next.0457.en').hint).toContain('søde kager');expect(pairFor('sync.fi.nursery.monastic-brother.fi').hint).toContain('kloster');expect(pairFor('legacy.variant.legacy.en.0645.fi').vagueHint).toContain('___ aikojen');

@@ -1942,27 +1942,26 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish102",
+    "latestCheckpoint": "danish103",
     "latestVerifiedRun": {
-      "date": "2026-11-11T02:28:31.661Z",
-      "baseCommit": "ac863e8d36fea7e1ce36c304df4809fd6b8b7f4e",
+      "date": "2026-11-11T03:26:05.004Z",
+      "baseCommit": "2a743452f8a9ab0cec32833ce29c64aece4cce98",
       "complete": false,
       "newPlayableEntries": 0,
-      "newGrammarEntries": 0,
       "newPrimaryAnswerForms": 0,
-      "reviewedPairs": 14,
-      "changedPairs": 7,
-      "newMeaningLinks": 1,
+      "newGrammarEntries": 0,
+      "reviewedPairs": 228,
+      "changedPairs": 73,
+      "newMeaningLinks": 5,
       "publishedDanishEntries": 1556,
       "builtGrammarEntries": 164,
       "activeEasyUniqueAnswers": 400,
-      "verification": "Innehålls-/produktionsbygge,21 riktade tester i6 filer,38 käll-/bevarandekontroller och14 riktade tvåvalsuppslag passerar efter sista interpunktionsrättningen. Helbanken1556 poster/18672 verkliga ledtrådsuppslag ochspelbara danska tecken,400 unika standard-Lätt-svar. En betydelselänk JOULUKINKKU→befintlig JULESKINKE,7 datum-/interpunktionspar rättade,14 äldre par individuellt granskade. Inga nya poster eller nivåändringar i detta delblock;hela äldre banken restaureras exakt ochordnivåfilen oförändrad. TypeScript6GiB passerade för föregående delblock;senare ändringar är endast validerade innehålls-/byggdata. Full produkt/röst/enhet/prestanda fortfarande öppen.",
-      "next": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
-      "remainingReviewGroups": 132,
-      "remainingSourceContexts": 279,
-      "initialFailure": "Första tillämpningskontrollen jämförde pre-publiceringsmetadata medpublicerat snapshot. Kontroll avgränsad till deklarerade stabila fält ochlänken;hela publicerade bankens ursprungliga SHA256 bevaras ochverifieras efter rollback,ingen baslinje omskriven."
+      "verification": "Slutligt innehålls-/produktionsbygge,27 riktade tester i8 filer meden testarbetare,TypeScript6GiB och39 sekventiella käll-/bevarandekontroller passerar.228 äldre entry/språk-par granskade,73 ändrade par och5 exakta danska betydelselänkar. Inga nya poster,svar eller nivåändringar i blocket. Helbanken1556 danska poster/164 grammatik,400 unika standard-Lätt-svar och18672 verkliga tvåvalsuppslag medspelbara tecken. Alla tidigare svar ochicke-ledtrådsfält verifieras separat;hela gamla banken ochordnivåfilen restaureras exakt utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda öppen.",
+      "next": "Fortsätt dansk full ord-/tematäckning. Nästa konkreta tillägg är språkegen tidsfras GENNEM HELE med danskt sammanhang;engelskt THROUGHOUT ochfinskt KAUTTA är bredare rum/tid ochfår ingen falsk universell länk. Bred SMÖRGÅS ochVOILEIPÄ har funktionell täckning i öppet/slutet bröd. Barnviseluckor kräver belagd lokaltext och rättigheter. Danskan inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
+      "initialFailures": "Första innehållsbygget fångade även en serbisk ärvd variant;dess12 par lades till granskningen,nu228. Rollbackens första SHA-fel isolerades till nyckelordning i den serbiska variantens JSON;exakt ordning restaurerad,ursprunglig signatur oförändrad. Nästa kontroll fångade oavsiktlig delad ledtrådspropagering;hela granskade matrisen fryses medavsiktliga egna stödval såbredare oförändrade poster inte byter betydelse. Parallella test-/kontrollförsök avslutades med137/-9;sekventiell slutkörning passerar ochde avbrutna försöken räknas inte godkända.",
+      "distinctReviewedPairTexts": 71
     },
-    "next": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat."
+    "next": "Fortsätt dansk full ord-/tematäckning. Nästa konkreta tillägg är språkegen tidsfras GENNEM HELE med danskt sammanhang;engelskt THROUGHOUT ochfinskt KAUTTA är bredare rum/tid ochfår ingen falsk universell länk. Bred SMÖRGÅS ochVOILEIPÄ har funktionell täckning i öppet/slutet bröd. Barnviseluckor kräver belagd lokaltext och rättigheter. Danskan inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -4885,6 +4884,11 @@
         "id": "grammar-menu-timeout-20261110",
         "status": "open-not-passed",
         "detail": "grammarFoundation makes numerals and pronouns reachable exceeded60000ms;Vitest onTaskUpdate RPC timeout. Prior independent6 targeted tests passed. Do not repeat unchanged broad probe each run."
+      },
+      {
+        "id": "legacy-food-fixture-and-runtime-probe-20261111",
+        "status": "open-not-passed",
+        "detail": "Oförändrad bas2a74345,read-only probe foodVariants.test.ts ochdanishRuntime.test.tsx:matvarianttestets båda fall visade fel(undefined numeric clue length;null equivalence),därefter avslutades processen137 utan färdig Runtime-acceptans. Catalog-import används i äldre testet;fixtur-/produktorsak måste utredas i slutöversyn. Ingen godkänd fullsvit påstås ochoförändrad bred prob ska inte upprepas varje timme. Aktuellt publicerat innehåll verifieras separat med27 riktade tester,39 kontroller ochhela danska ledtrådsbanken."
       }
     ],
     "languageRunObservations20261109": {
@@ -10342,5 +10346,30 @@
     "buildNotes": "Stora JS-chunkar ochåldrad Browserslist är kvarstående byggvarningar. Största bankchunk17 639 374 byte under20MiB;DevPanel ej SW-precachad. Full prestanda/offline/enhetsacceptans inte utförd.",
     "remaining": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
     "complete": false
+  },
+  "danish103": {
+    "date": "2026-11-11T03:26:05.004Z",
+    "baseCommit": "2a743452f8a9ab0cec32833ce29c64aece4cce98",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newPrimaryAnswerForms": 0,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 228,
+    "changedPairs": 73,
+    "newMeaningLinks": 5,
+    "publishedDanishEntries": 1556,
+    "builtGrammarEntries": 164,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Slutligt innehålls-/produktionsbygge,27 riktade tester i8 filer meden testarbetare,TypeScript6GiB och39 sekventiella käll-/bevarandekontroller passerar.228 äldre entry/språk-par granskade,73 ändrade par och5 exakta danska betydelselänkar. Inga nya poster,svar eller nivåändringar i blocket. Helbanken1556 danska poster/164 grammatik,400 unika standard-Lätt-svar och18672 verkliga tvåvalsuppslag medspelbara tecken. Alla tidigare svar ochicke-ledtrådsfält verifieras separat;hela gamla banken ochordnivåfilen restaureras exakt utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda öppen.",
+    "next": "Fortsätt dansk full ord-/tematäckning. Nästa konkreta tillägg är språkegen tidsfras GENNEM HELE med danskt sammanhang;engelskt THROUGHOUT ochfinskt KAUTTA är bredare rum/tid ochfår ingen falsk universell länk. Bred SMÖRGÅS ochVOILEIPÄ har funktionell täckning i öppet/slutet bröd. Barnviseluckor kräver belagd lokaltext och rättigheter. Danskan inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
+    "initialFailures": "Första innehållsbygget fångade även en serbisk ärvd variant;dess12 par lades till granskningen,nu228. Rollbackens första SHA-fel isolerades till nyckelordning i den serbiska variantens JSON;exakt ordning restaurerad,ursprunglig signatur oförändrad. Nästa kontroll fångade oavsiktlig delad ledtrådspropagering;hela granskade matrisen fryses medavsiktliga egna stödval såbredare oförändrade poster inte byter betydelse. Parallella test-/kontrollförsök avslutades med137/-9;sekventiell slutkörning passerar ochde avbrutna försöken räknas inte godkända.",
+    "distinctReviewedPairTexts": 71
+  },
+  "recoveryRun23": {
+    "previousSavedLanguageCommit": "2a743452f8a9ab0cec32833ce29c64aece4cce98",
+    "draft": "/workspace/scratch/1d034de52893/run23-work",
+    "lock": "Own lifetime OS flock /workspace/scratch/.blomkampen-content.flock;verified host dd457beb208d. No foreign lock removed. Fresh main and expected SHA required.",
+    "baseline": "1952 tracked sources match fresh main;4 generated outputs excluded from content writes.",
+    "cloudflare": "Separate;not probed."
   }
 }
