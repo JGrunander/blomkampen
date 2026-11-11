@@ -1942,32 +1942,25 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish107",
+    "latestCheckpoint": "danish108",
     "latestVerifiedRun": {
-      "date": "2026-11-11T04:42:27.698308Z",
-      "baseCommit": "202d04d661423ddec12f9570efba507f7750b322",
+      "date": "2026-11-11T05:24:30.512214Z",
+      "baseCommit": "33e255314a56e79c4bc440636852faee311fc892",
       "complete": false,
-      "newPlayableEntries": 0,
+      "newPlayableEntries": 8,
       "newGrammarEntries": 0,
-      "newPrimaryAnswerForms": 0,
-      "reviewedPairs": 370,
-      "changedPairs": 0,
-      "newMeaningLinks": 0,
-      "publishedDanishEntries": 1589,
+      "newPrimaryAnswerForms": 6,
+      "reviewedPairs": 144,
+      "publishedDanishEntries": 1597,
       "builtGrammarEntries": 196,
       "activeEasyUniqueAnswers": 400,
-      "verification": "Innehålls- och produktionsbygge, 12 riktade tester i 3 filer, TypeScript med 6 GiB och den nya funktionella täckningskontrollen passerar. 370 befintliga par är individuellt granskade: 59 källspråkspar, 59 danska stödpar för utländska svar och 252 par för 21 befintliga danska träningsmål på 12 språk. Hela bankfilen och ordnivåfilen är SHA256-identiska med verifierad 106-bank. Inga nya poster, facit, nivåer, ledtrådar eller exakta betydelselänkar i detta delblock. Danska: 1589 poster, 196 grammatik, 400 unika standard-Lätt-svar. Tidigare 33 tester och 42 käll-/bevarandekontroller på 106 är fortsatt giltiga för oförändrad bank. Ingen godkänd fullsvit eller röst-/enhetsacceptans påstås.",
-      "sourceContexts": 59,
-      "nativeTargets": 21,
-      "report": "docs/content-review/danish-functional-forms-review-verified.json",
-      "remainingExactLinkReviewGroups": 129,
-      "remainingExactLinkSourceContexts": 273,
-      "pendingAfterFunctionalFormReviewGroups": 70,
-      "pendingAfterFunctionalFormReviewContexts": 214,
-      "next": "Fortsätt dansk full ord- och tematäckning. Stäm av kvarvarande 70 grupper/214 sammanhang efter denna specifika funktionella verbformsgranskning mot tidigare semantiska beslut; det är ingen lista över 214 saknade ord. Särskilj lokala TV-format och källspråkens barnvisor. Belagd lokal sångtext och rättigheter krävs. Danskan är inte klar; isländska väntar. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel förblir öppna.",
-      "accounting": "370 olika entryId/ledtrådsspråk-par, inte 370 nyförfattade texter eller ord. Gemensamma instruktioner återanvänds men varje källsats och varje danskt mål jämförs. De 384 nya paren i106 har andra ID:n; körningens unika total är754, utan överlapp."
+      "verification": "Färsk bas samt innehålls- och produktionsbygge passerar. 18 riktade tester i5 filer, TypeScript med6GiB och44 käll-/bevarandekontroller passerar. 8 nya sångluckor,6 nya primära stavningar,7 Medel/1 Svår,0 nya grammar-completion-poster. 96 nya och48 befintliga språkpar granskade. Danska1597 poster,196 grammatik,400 unika standard-Lätt-svar och19164 verkliga ledtrådsuppslag;nya svar ochbokstäver spelbara. Alla tidigare poster,nivåer ochsångluckor återställs exakt efter deklarerad rollback utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda ochäldre testfel förblir öppna.",
+      "next": "Fortsätt dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av TV-format och tidigare semantiska beslut mot granskningskön; inga mekaniska form- eller sångöversättningar. Danskan inte klar; isländska väntar. Uppskjutna röst/enhetsprov och äldre testfel öppna.",
+      "scope": "8 nya ordluckor i tre belagda rader från traditionell dansk sånglek. 96 nya ledtrådspar och48 återgranskade äldre par. 6 nya primära svarsstavningar;KRIDT ochSORT återanvänds i nya sångsammanhang.7 Medel/1 Svår,inga Lätt-ändringar.",
+      "rightsReport": "docs/content-review/danish-nursery108-rights.json",
+      "blockScopeReason": "Avgränsat till8 skilda ordmål i3 belagda rader;färre än riktmärket160 par eftersom lokala textversioner ochåteranvändningsvillkor måste beläggas,8×12 nya plus4×12 äldre par ger144. Inga påhittade verser eller dubblettluckor för att fylla en kvot. Gemensamma dyra kontroller samlade för hela blocket."
     },
-    "next": "Fortsätt dansk full ord- och tematäckning. Stäm av kvarvarande 70 grupper/214 sammanhang efter denna specifika funktionella verbformsgranskning mot tidigare semantiska beslut; det är ingen lista över 214 saknade ord. Särskilj lokala TV-format och källspråkens barnvisor. Belagd lokal sångtext och rättigheter krävs. Danskan är inte klar; isländska väntar. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel förblir öppna."
+    "next": "Fortsätt dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av TV-format och tidigare semantiska beslut mot granskningskön; inga mekaniska form- eller sångöversättningar. Danskan inte klar; isländska väntar. Uppskjutna röst/enhetsprov och äldre testfel öppna."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10514,5 +10507,30 @@
     "ledger": "docs/content-review/danish-run24-review-accounting.json",
     "complete": false,
     "next": "Fortsätt dansk full ord- och tematäckning. Stäm av kvarvarande 70 grupper/214 sammanhang efter denna specifika funktionella verbformsgranskning mot tidigare semantiska beslut; det är ingen lista över 214 saknade ord. Särskilj lokala TV-format och källspråkens barnvisor. Belagd lokal sångtext och rättigheter krävs. Danskan är inte klar; isländska väntar. Full produkt-, röst-, enhets- och prestandaacceptans samt äldre testfel förblir öppna."
+  },
+  "danish108": {
+    "date": "2026-11-11T05:24:30.512214Z",
+    "baseCommit": "33e255314a56e79c4bc440636852faee311fc892",
+    "complete": false,
+    "newPlayableEntries": 8,
+    "newGrammarEntries": 0,
+    "newPrimaryAnswerForms": 6,
+    "reviewedPairs": 144,
+    "publishedDanishEntries": 1597,
+    "builtGrammarEntries": 196,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Färsk bas samt innehålls- och produktionsbygge passerar. 18 riktade tester i5 filer, TypeScript med6GiB och44 käll-/bevarandekontroller passerar. 8 nya sångluckor,6 nya primära stavningar,7 Medel/1 Svår,0 nya grammar-completion-poster. 96 nya och48 befintliga språkpar granskade. Danska1597 poster,196 grammatik,400 unika standard-Lätt-svar och19164 verkliga ledtrådsuppslag;nya svar ochbokstäver spelbara. Alla tidigare poster,nivåer ochsångluckor återställs exakt efter deklarerad rollback utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda ochäldre testfel förblir öppna.",
+    "next": "Fortsätt dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av TV-format och tidigare semantiska beslut mot granskningskön; inga mekaniska form- eller sångöversättningar. Danskan inte klar; isländska väntar. Uppskjutna röst/enhetsprov och äldre testfel öppna.",
+    "scope": "8 nya ordluckor i tre belagda rader från traditionell dansk sånglek. 96 nya ledtrådspar och48 återgranskade äldre par. 6 nya primära svarsstavningar;KRIDT ochSORT återanvänds i nya sångsammanhang.7 Medel/1 Svår,inga Lätt-ändringar.",
+    "rightsReport": "docs/content-review/danish-nursery108-rights.json",
+    "blockScopeReason": "Avgränsat till8 skilda ordmål i3 belagda rader;färre än riktmärket160 par eftersom lokala textversioner ochåteranvändningsvillkor måste beläggas,8×12 nya plus4×12 äldre par ger144. Inga påhittade verser eller dubblettluckor för att fylla en kvot. Gemensamma dyra kontroller samlade för hela blocket."
+  },
+  "recoveryRun25": {
+    "host": "dd457beb208d",
+    "workspace": "/workspace/scratch/1d034de52893/run25-work",
+    "lock": "/workspace/scratch/.blomkampen-content.flock",
+    "baseCommit": "33e255314a56e79c4bc440636852faee311fc892",
+    "policy": "Livstidsbundet exklusivt flock;ingen främmande spärr borttagen. Alla tidigare källor matchar färsk main. Förväntad SHA före sparning;ingen force/överlagring;egen spärr släpps vid exit. Cloudflare separat,ingen prob.",
+    "latestSavedCommit": "33e255314a56e79c4bc440636852faee311fc892"
   }
 }

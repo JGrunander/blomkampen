@@ -2805,3 +2805,14 @@ Fortsätt dansk full ord- och tematäckning. Stäm av kvarvarande 70 grupper/214
 Kända begränsningar:oförändrade matvariant-/Runtime-probfel ochverklig röst-/enhetsacceptans förblir öppna i slutöversynen. Stora JS-chunkar ochåldrad Browserslist är byggvarningar;DevPanel ej SW-precachad. Ingen full offline-/prestandacertifiering. Cloudflare separat,ingen prob.
 
 Återhämtning:senast sparat202d04d661423ddec12f9570efba507f7750b322,utkast /workspace/scratch/1d034de52893/run24-work. Eget livstidsbundet OS-flock pågemensam verifierad värd dd457beb208d släpps vid exit. Färsk main ochförväntad SHA före varje skrivning;ingen force/överlagring. Timmeschema ochspråkordning oförändrade.
+
+
+### danish108 – 2026-11-11T05:24:30.512214Z
+
+Färsk bas samt innehålls- och produktionsbygge passerar. 18 riktade tester i5 filer, TypeScript med6GiB och44 käll-/bevarandekontroller passerar. 8 nya sångluckor,6 nya primära stavningar,7 Medel/1 Svår,0 nya grammar-completion-poster. 96 nya och48 befintliga språkpar granskade. Danska1597 poster,196 grammatik,400 unika standard-Lätt-svar och19164 verkliga ledtrådsuppslag;nya svar ochbokstäver spelbara. Alla tidigare poster,nivåer ochsångluckor återställs exakt efter deklarerad rollback utan ändrade bassignaturer. Full produkt/röst/enhet/prestanda ochäldre testfel förblir öppna.
+
+8 nya ordluckor i tre belagda rader från traditionell dansk sånglek. 96 nya ledtrådspar och48 återgranskade äldre par. 6 nya primära svarsstavningar;KRIDT ochSORT återanvänds i nya sångsammanhang.7 Medel/1 Svår,inga Lätt-ändringar. Avgränsat till8 skilda ordmål i3 belagda rader;färre än riktmärket160 par eftersom lokala textversioner ochåteranvändningsvillkor måste beläggas,8×12 nya plus4×12 äldre par ger144. Inga påhittade verser eller dubblettluckor för att fylla en kvot. Gemensamma dyra kontroller samlade för hela blocket. Källversion ochlicens finns i docs/content-review/danish-nursery108-rights.json och content/source/danish-108.json. Endast textluckor;ingen melodi,inspelning,bild eller modernt arrangemang importeras. Befintliga4 luckor och48 språkpar bevaras exakt.
+
+Fortsätt dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av TV-format och tidigare semantiska beslut mot granskningskön; inga mekaniska form- eller sångöversättningar. Danskan inte klar; isländska väntar. Uppskjutna röst/enhetsprov och äldre testfel öppna.
+
+Återhämtning:alla källfiler matchade färsk main33e255314a56e79c4bc440636852faee311fc892. Arbetskopia /workspace/scratch/1d034de52893/run25-work. Eget livstidsbundet flock /workspace/scratch/.blomkampen-content.flock på verifierad gemensam värd dd457beb208d;ingen främmande spärr borttagen. Färsk main ochförväntad SHA krävs före sparning;vid konkurrens bevara utkast ochavsluta skrivdelen. Ingen force/överlagring. Eget lås släpps vid exit. Cloudflare separat;ingen prob.
