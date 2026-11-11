@@ -1,0 +1,23 @@
+import {it,expect} from 'vitest';
+import s from '../../content/source/danish-125.json';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {formatHintText} from '@/content/hintOrthography';
+const entry=(id:string)=>publishedCatalog.entries.find(e=>e.entryId===id)!;
+const pair=(id:string,l:any)=>exerciseHint(publishedCatalog,entry(id),l)!;
+it('keeps US, German and Finnish singing contests distinct in Danish clues',()=>{
+ for(const l of ['en','sr','es','fr','zh-Hans','ja','ko']){expect(pair('pop.tv.idol.'+l,'da').hint).toContain('amerikansk');expect(pair('pop.tv.idol.'+l,'da').hint).toContain('Kelly Clarkson');}
+ expect(pair('pop.tv.idol.de','da').hint).toContain('Alexander Klaws');expect(pair('pop.tv.idol.de','da').hint).toContain('tysk');
+ expect(pair('pop.tv.idol.fi','da').vagueHint).toContain('Hanna Pakarinen');
+ expect(pair('pop.tv.talang.sv.nb','da').hint).toContain('svenske');
+});
+it('clarifies local titles without inferring every programme country from its answer language',()=>{
+ expect(pair('pop.image.legomasters.fi','da').hint).toContain('finske');expect(pair('pop.image.maskedsinger.fi','da').hint).toContain('finske');expect(pair('pop.tv.talang.fr','da').hint).toContain('franske');expect(pair('pop.tv.talang.zh-Hans','da').hint).toContain('kinesiske');
+ expect(entry('danish.tv.94.10').acceptedAnswers).toEqual(['DANMARK HAR TALENT']);expect(entry('danish.tv.5').acceptedAnswers).toEqual(['MASKORAMA']);
+ expect(publishedWords('da')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
+});
+it('preserves source answers and source clues while every specifically reviewed pair resolves',()=>{
+ for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.requiredMediaId).toBe((o as any).requiredMediaId);expect(e.hint).toBe(formatHintText(o.hint,o.language as any));expect(e.vagueHint).toBe(formatHintText(o.vagueHint,o.language as any));}
+ for(const r of s.reviewed){const p=pair(r.entryId,r.language);expect(p.hint).toBe(formatHintText(r.pair.hint,r.language as any));expect(p.vagueHint).toBe(formatHintText(r.pair.vagueHint,r.language as any));}
+ expect(new Set(s.reviewed.map(r=>r.entryId+'/'+r.language)).size).toBe(148);
+});

@@ -3065,3 +3065,45 @@ Slutkontroll124: Innehålls- och produktionsbygge samt app-TypeScript med 4 GiB 
 Den första runtime-jämförelsen för egna ledtrådar tog inte hänsyn till den befintliga presentationsregelns slutpunkt. Råtexten bevaras exakt enligt källkontrollen; runtime-testet jämför med den befintliga formatfunktionen. Ett onödigt tomt länkfält på GUIRLANDE tas också bort; den äldre fullständiga postkontrollen passerar nu. Inga källsignaturer eller validatorer försvagas.
 
 123+124: 792 unika granskade par, 299 ändrade par och 42 borttagna missvisande länkar, inga nya ord/grammatikposter. Nästa sammanhängande block är TV-formatens utländska originalkontexter jämförda med danskt stöd och befintliga danska kontrastmål.
+
+
+### danish125 – 2026-11-11T20:18:37.462Z
+
+148 unika språkpar granskade i 44 utländska TV-kontexter samt fem befintliga danska kontrastmål; 14 danska stödpar preciserade. Inga nya poster eller grammatikövningar.
+
+Fyra TV-format granskas på samtliga elva äldre utländska svarsspråk: varje ursprungspar jämförs med det verkliga danska stödparet. Fem befintliga danska kontrastmål granskas med tolv ledtrådsspråk. Detta är 148 unika par, inte 148 nyförfattade texter.
+
+US-programmets första vinnare, den tyska tävlingen och den finska tävlingen behåller sina egna identiteter. De finska respektive franska och kinesiska lokala titlarna får tydligare danskt landsstöd. Språkval ensamt antas inte avgöra programmets land.
+
+De generiska formatfrågorna behålls där ursprungstexten inte pekar ut ett land. Svenska/norska TALANG och IDOL görs inte om till dansk lokal TV. DANMARK HAR TALENT, MASKORAMA och övriga befintliga danska mål bevaras.
+
+Inga nya ord, facit, nivåer, bilder, kategorier eller exakta översättningslänkar införs. Korta danska formuleringar är egna; inget programmaterial kopieras.
+
+Källor: https://www.history.com/this-day-in-history/september-4/kelly-clarkson-wins-first-american-idol, https://www.rtl.de/themen/personen/alexander-klaws-t7498.html, https://www.mtvuutiset.fi/artikkeli/hanna-pakarisesta-idols-voittaja/1997700. Fortsatt efter sparad124-kontrollpunkt inom samma körning.
+
+Nästa: motsvarande källspråks-/danskstödgranskning för återstående TV-format, börja med FORT BOYARD/FANGENE PÅ FORTET, TASKMASTER/BÄST I TEST och bake-off-varianterna. Stäm därefter av den ändliga historiska kön mot tidigare funktionella granskningar. Trollmor-sångkontexten, full dansk täckningsacceptans och öppna röst-/enhets-/prestandakontroller återstår; isländska väntar.
+
+
+### danish126 – 2026-11-11T20:25:42.482Z
+
+126 unika språkpar granskade i 33 utländska TV-kontexter samt fem befintliga danska kontrastmål; 19 danska stödpar preciserade. Inga nya poster eller grammatikövningar.
+
+Tre TV-format granskas på alla elva äldre utländska svarsspråk: varje eget ursprungspar jämförs med det faktiska danska stödparet. Fem befintliga danska kontrastmål granskas med tolv ledtrådsspråk. Totalt126 unika par; inga nya ord räknas.
+
+De brittiska originalen behåller brittisk identitet även när svaret visas på tyska, spanska, franska eller asiatiska språk. De finska lokala programmen skiljs från dessa och från svenska/norska titlar. Språkval ensamt bestämmer inte programmets land.
+
+Svenska och norska Fort Boyard-, test- och baktitlar samt danska STORMESTER och DEN STORE BAGEDYST bevaras. Inga nya facit, nivåer, bilder, kategorier eller exakta översättningslänkar införs.
+
+Korta danska stödfrågor är egna formuleringar. Ingen modern programtext eller bild kopieras. Landsavgränsningen följer ursprungskontext och etablerat programnamn, inte en mekanisk språk-till-land-regel.
+
+Källor: https://www.channel4.com/press/news/channel-4-extends-its-reign-uk-home-taskmaster, https://thegreatbritishbakeoff.co.uk/, https://www.mtv.fi/ohjelma/e7f959c4b762e341d082/suurmestari, https://mtvpressi.fi/post/rakastettu-koko-suomi-leipoo-palaa-mtv-lle-ti-6-10-makeampana-su. 125 och126 samlas i samma verifierade GitHub-kontrollpunkt efter redan sparade123 och124.126:s frysta före-bank är det lokalt granskade125-blocket på den gemensamma main-basen; ingen osparad post räknas som levererad före GitHub-sparningen.
+
+Nästa: återstående TV-kontexter för Eurovision/Melodifestivalen, Wild Kids/Survivor/Robinson och The Voice. Därefter stäm av historiska betydelsekön mot tidigare verifierade funktionella granskningar och dokumentera faktisk restlista. Trollmor-sångkontexten, full dansk täckningsacceptans och öppna röst-/enhets-/prestandakontroller återstår; isländska väntar.
+
+Slutkontroll125+126: Gemensam slutkontroll för125+126: innehålls- och produktionsbygge, app-TypeScript med 4 GiB, 54 riktade tester i 17 filer samt 62 käll-/bevarandekontroller godkända.126 omfattar 126 granskade par och 19 ändrade danska stödpar;125 omfattar 148 granskade par och 14 ändrade danska stödpar. Hela körning40:1066 unika granskade par och332 faktiskt ändrade runtime-par, uppmätta mot oförändrat utgångsurval; inga nya poster eller svarsstavningar.1676 danska poster,196 grammatikposter,82 sångluckor och20112 verkliga danska uppslag. Svar,nivåer,egna källtexter,kategorier ochbilder bevaras. Ingen fullsvits-,röst-,enhets- eller prestandaacceptans.
+125 och126 sparas tillsammans efter de två tidigare verifierade GitHub-kontrollpunkterna284543b ochf255e1d. Kontrollernas frysta före-banker bildar en reversibel kedja;126 bygger på det lokalt granskade125-blocket på samma main-bas.
+TV111-testets ursprungliga1613-total bevaras. De39 nytillkomna övningarna efter113 avgränsas med sina verkliga käll-ID:n; den aktuella1676-totalen kontrolleras separat. Inga frysta totalsiffror höjs för att dölja fel.
+Den första126-källkontrollen projicerade felaktigt bort det nya126-lagret. Bankvalet i kontrollen rättades; slutkontrollen använder hela aktuella banken och verifierar exakt332 runtime-ändringar och1066 unika granskade par i körningen. Inga misslyckade försök räknas godkända.
+
+Nästa säkra block: Nästa: jämför sex kvarvarande TV-grupper med 36 aktuella utländska källkontexter mot danskt stöd och åtta befintliga danska kontrastmål. Förberett urval: 72 ursprungs-/danskpar och 96 par för danska mål; inventeringen räknas inte som granskade par eller saknade ord. Rapport: docs/content-review/danish-tv-remaining-source-contexts-2026-11-11.json. Därefter stäm av den historiska betydelsekön mot tidigare funktionell acceptans. Trollmor-sångkontexten och full dansk täckning återstår. Röst-, enhets-, breda sluttester och prestanda är öppna; isländska väntar.
+Inventeringens36 sammanhang är inte36 saknade danska ord och inventeringen räknas inte som ny språkgranskning. Övriga historiska länkgrupper får inte användas som saknat-ord-tal utan betydelseavstämning. Cloudflare förblir separat; ingen prob eller publiceringsverifiering görs här.

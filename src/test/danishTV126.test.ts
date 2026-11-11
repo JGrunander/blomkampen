@@ -1,0 +1,21 @@
+import {it,expect} from 'vitest';
+import s from '../../content/source/danish-126.json';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {formatHintText} from '@/content/hintOrthography';
+const entry=(id:string)=>publishedCatalog.entries.find(e=>e.entryId===id)!;
+const pair=(id:string,l:any)=>exerciseHint(publishedCatalog,entry(id),l)!;
+it('keeps British originals distinct from Finnish, Swedish and Norwegian local titles',()=>{
+ for(const l of ['en','sr','de','es','fr','zh-Hans','ja','ko']){expect(pair('pop.image.bastitest.'+l,'da').hint).toContain('britiske');expect(pair('pop.image.helasverige.'+l,'da').hint).toContain('britiske');}
+ for(const name of ['fortet','bastitest','helasverige'])expect(pair('pop.image.'+name+'.fi','da').hint).toContain('finske');
+ expect(pair('pop.image.fortet.nb','da').hint).toContain('norske');expect(pair('pop.image.bastitest.nb','da').hint).toContain('norske');expect(pair('pop.image.helasverige.nb','da').hint).toContain('svenske');
+});
+it('preserves Danish and imported Nordic alternatives with their existing answer mappings',()=>{
+ expect(entry('danish.tv.94.01').acceptedAnswers).toEqual(['STORMESTER']);expect(entry('danish.tv.94.02').acceptedAnswers).toEqual(['DEN STORE BAGEDYST']);expect(entry('danish.tv.9').acceptedAnswers).toEqual(['KONGEN BEFALER']);
+ expect(publishedWords('da')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
+});
+it('preserves source answers and source clues while every specifically reviewed pair resolves',()=>{
+ for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.requiredMediaId).toBe((o as any).requiredMediaId);expect(e.hint).toBe(formatHintText(o.hint,o.language as any));expect(e.vagueHint).toBe(formatHintText(o.vagueHint,o.language as any));}
+ for(const r of s.reviewed){const p=pair(r.entryId,r.language);expect(p.hint).toBe(formatHintText(r.pair.hint,r.language as any));expect(p.vagueHint).toBe(formatHintText(r.pair.vagueHint,r.language as any));}
+ expect(new Set(s.reviewed.map(r=>r.entryId+'/'+r.language)).size).toBe(126);
+});
