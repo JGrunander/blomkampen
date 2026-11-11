@@ -4908,6 +4908,41 @@
       "command": "npx vitest run src/test/danishVocabularySupport.test.ts src/test/danishCompoundVocabularyRound.test.tsx src/test/danishKanaVocabularyRound.test.tsx src/test/newWordLevelPolicy.test.ts src/test/danishCjkGrammarSupport.test.ts --maxWorkers=1 --testTimeout=30000",
       "observed": "Initial20s budget:2 component timeouts. One30s retry:12/13 assertions pass;Japanese vague sitting-down action times out and Vitest onTaskUpdate RPC error. No further unchanged retry. All68 content block checks and9 non-component targeted tests pass.",
       "next": "Recheck component timing in a stable test environment at full review;investigate a reproducible code/performance failure rather than increasing limits repeatedly. Real voice/browser/device checks remain separately open."
+    },
+    "wholeGameDecision20261111": {
+      "position": "Sist efter allt övrigt arbete; avsluta automatiken först efter genomförbar granskning, rättningar och levererad svensk slutrapport/checklista.",
+      "locales": [
+        "sv",
+        "en",
+        "fi",
+        "nb",
+        "da",
+        "es",
+        "fr",
+        "de",
+        "sr",
+        "zh-Hans",
+        "ja",
+        "ko",
+        "is",
+        "it",
+        "en-US",
+        "en-CA",
+        "en-AU"
+      ],
+      "inventoryPolicy": "Stäm av då aktuell språklista och hela godkända kön; varje regionalt språkval separat även vid delad engelsk bas.",
+      "scope": "Hela då aktuella spelet: samtliga kategorier/teman/nivåer/lägen och ljudlekar; svar,bilder,ljud,ledtrådar,slumpning,progression,undantag; normala ingångar och lärarläge/QR/delning/inställningar/tillgänglighet/mobil/iPad stående/liggande/dator.",
+      "flowCases": [
+        "Start→språk/lägesbyte→svar→återkoppling→omspel→återgång",
+        "Skilda ord-/ledtrådsspråk och byte mitt i runda",
+        "Fel rimligt svar,omförsök,slut på rundor/upprepning",
+        "Saknad röst,ljud av/på,återbesök,rotation,lärardelning",
+        "Muntlig användning utan läskunnighet"
+      ],
+      "cluePairs": "Gå igenom varje direkt/lätt-vagt par för samma svar på samtliga tillgängliga ledtrådsspråk och regionala varianter. Inventera faktisk total, språkgranskade/rättade/kvar per språk. Bedöm före facit: andra rimliga svar, avslöjande bild/text/uppläsning/översättning, självständig vag ledtråd, fakta,naturlighet,ålder,dubbletter,bredd,missvisning,omvänd ordning. Ledtrådstyp är oberoende av ordnivå. Verifiera rätt svar och valt ledtrådsspråk även vid byte.",
+      "evidence": "Fullständiga datakontroller där möjligt; skilj stickprov/full kontroll och maskinell/språklig/ljud/fysisk acceptans. Fynd med post-ID/repro,omfattning,elevkonsekvens,prioritet; bekräftat fel,misstanke,förslag separat. Rätta grundorsak,omtesta ursprungsfall/närliggande språk/lägen och riktat regressionstest vid behov.",
+      "matrix": "docs/content-review/full-game-review-matrix.json",
+      "finalReport": "Svenska med testad commit,omfattning,resultat,rättningar,öppna manuella kontroller. Beskriv inte spelet som färdiggranskat utan belägg."
     }
   },
   "norwegianAcceptanceRecheck20261108": {
@@ -8670,7 +8705,7 @@
     "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Finska 120 och norska 98 tillägg har innehålls- och kodacceptans. Danska 169 grammatiktillägg utöver ursprungliga 27, totalt 196. Senaste 32 tränar kort tillægsform, nutid och bydemåde. 400 unika standard-Lätt-svar verifierade; full dansk ord- och tematäckning samt röst- och enhetsöversyn återstår.",
+    "completionScope": "Finska120 och norska98 tillägg har innehålls-/kodacceptans,öppna röst-/enhetskontroller. Danska171 nya grammatikövningar utöver ursprungliga27,totalt198 enligt danish129. Ursprunglig88/115-acceptans är historisk.404 unika danska standard-Lätt-svar;full ord-/tematäckning kvar. Danska130:s12 utkastposter är inte införda. Ljudlekar prioriteras först enligt11november.",
     "finnish": {
       "complete": true,
       "newEntriesImplemented": 120,
@@ -11231,5 +11266,384 @@
     "summary": "2 nya danska grammatikövningar:RÆVEN ochBJØRNEN i bestämd singular,båda Medel.57 individuellt granskade par:24 nya och33 befintliga;12 källkontexter avstämda,inga äldre par ändrade.",
     "remaining": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
     "verification": "Innehålls- och produktionsbygge, app-TypeScript (4 GiB),36 unika riktade tester i11 filer och65 käll-/bevarandekontroller godkända.35 tester passerade i gemensam körning;därefter3 i129-filen inklusive ett ytterligare tangentbordstest,36 unika totalt.63 källkontroller passerade direkt;107/114 passerade efter att deras historiska köfakta flyttats till ett fryst underlag från verifierad tidigare GitHub-blob,utan ändrade bank-/nivåhashar eller förväntade tal.20148 verkliga danska uppslag.2 nya grammar-completion-ID:n och2 nya primära svar;alla äldre poster/nivåer/bilder bevaras exakt. Ingen full produkt-,röst-,enhets- eller prestandaacceptans."
+  },
+  "soundPlayContinuation": {
+    "decisionDate": "2026-11-11",
+    "priority": "Överordnad: muntliga ljudlekar före fortsatt ord-/grammatikarbete. Ersätter äldre motstridig startordning, bevarar ordkatalogens kontrollpunkt danish129 och utkast danish130.",
+    "order": [
+      "sv",
+      "en",
+      "fi",
+      "nb",
+      "da",
+      "es",
+      "fr",
+      "de",
+      "sr",
+      "zh-Hans",
+      "ja",
+      "ko",
+      "is",
+      "it",
+      "en-US",
+      "en-CA",
+      "en-AU"
+    ],
+    "activeLocale": "sv",
+    "latestCheckpoint": "soundPlaySv01",
+    "complete": false,
+    "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
+    "planBeforeEachLanguage": [
+      "Inventera grunduppgifter per moment och distincta målord/ljud/varianter separat.",
+      "Ange vad barnet hör/gör, facit och varför varje felbild är fel.",
+      "Välj granskad uttalsform/segmentering och konkret test; legitima uttal får inte ge falskt fel.",
+      "Normal spelstart, kort provföljd; stabilt klipp och bildplacering vid omförsök; fortsätt större individuellt granskade block."
+    ],
+    "verificationLevels": [
+      "Maskinell bank/kod",
+      "Språk/pedagogik",
+      "Syntetiskt ljud faktiskt provlyssnat",
+      "Verklig webbläsarspelstart",
+      "Fysisk iPad stående/liggande"
+    ],
+    "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
+    "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
+    "report": "docs/content-review/sound-play-sv-01.json",
+    "languages": {
+      "sv": {
+        "status": "Pågår – svensk referens",
+        "baseTasks": 344,
+        "remaining": "Återstående svensk språk-/bild- och klippgranskning; verklig provspelning/provlyssning och iPad öppna. Därefter engelska enligt kön, utan att oförändrade miljöhinder pausar oberoende arbete.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 12,
+            "variants": 1012,
+            "distinctPictureAnswers": 12,
+            "distinctClips": 12
+          },
+          "rhyme": {
+            "baseTasks": 39,
+            "variants": 1042,
+            "distinctPictureAnswers": 39,
+            "distinctClips": 0
+          },
+          "sentence": {
+            "baseTasks": 72,
+            "variants": 72,
+            "distinctPictureAnswers": 0,
+            "distinctClips": 0
+          },
+          "syllables": {
+            "baseTasks": 80,
+            "variants": 80,
+            "distinctPictureAnswers": 0,
+            "distinctClips": 0
+          },
+          "compounds": {
+            "baseTasks": 48,
+            "variants": 1048,
+            "distinctPictureAnswers": 48,
+            "distinctClips": 0
+          },
+          "onset": {
+            "baseTasks": 55,
+            "variants": 1056,
+            "distinctPictureAnswers": 55,
+            "distinctClips": 0
+          },
+          "ending": {
+            "baseTasks": 24,
+            "variants": 1024,
+            "distinctPictureAnswers": 24,
+            "distinctClips": 0
+          },
+          "phonemes": {
+            "baseTasks": 14,
+            "variants": 1014,
+            "distinctPictureAnswers": 14,
+            "distinctClips": 14
+          },
+          "all": {
+            "baseTasks": 344,
+            "variants": 6348,
+            "distinctPictureAnswers": 154,
+            "distinctClips": 26
+          },
+          "course": {
+            "baseTasks": 344,
+            "variants": 6348,
+            "distinctPictureAnswers": 154,
+            "distinctClips": 26
+          },
+          "memory": {
+            "baseTasks": 5309,
+            "variants": 5309,
+            "distinctPictureAnswers": 1300,
+            "distinctClips": 0
+          }
+        },
+        "pictureAnswerTargets": 154,
+        "clipReferences": 26,
+        "variants": 6348
+      },
+      "en": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Rim, ordgränser, stavelser, sammansättningar, första/sista ljud och fonemsyntes med fler skilda målord. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "fi": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Stavelser samt kort/lång vokal och enkel/dubbel konsonant i tydliga ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "nb": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Vardagsord och sammansättningar; konsekvent vald norsk röst. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "da": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Hörbara ordgränser, stavelser och slutljud i faktiskt upplästa exempel. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "es": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Kombinera/dela talade stavelser och enkla ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "fr": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Tydliga muntliga stavelser, hörbara slutljud och kontextkänsliga uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "de": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Sammansättningar och slutljud utifrån uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "sr": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Segmentering och syntes med lokalt uttal och kyrilliska etiketter. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "zh-Hans": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Tonkontraster i kontrollerad kontext, förenklade tecken, entydiga bilder och explicit segmentering. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "ja": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Mora med uttryckliga facit inklusive ん, っ och långa vokaler. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "ko": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Talade stavelser och hörbara slutljud; uttalsform både isolerat och i instruktionen. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "is": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Lokala rim, stavelser och tydliga initialljud; skapa spelbart språkpaket först. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "it": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Stavelser, betoning och kort/lång konsonant med provlyssnade klipp; skapa spelbart språkpaket. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "en-US": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Delad granskad bas; separat USA-röst, bildord, rim och ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "en-CA": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Delad granskad bas; separat Kanada-röst, bildord, rim och ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      },
+      "en-AU": {
+        "status": "Väntar på föregående ljudleksspråk",
+        "baseTasks": null,
+        "remaining": "Delad granskad bas; separat Australien-röst, bildord, rim och ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
+        "complete": false
+      }
+    },
+    "preservedDraft": {
+      "id": "danish130",
+      "newGrammarEntriesUnsaved": 12,
+      "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
+      "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
+    },
+    "next": "Återstående svensk språk-/bild- och klippgranskning; verklig provspelning/provlyssning och iPad öppna. Därefter engelska enligt kön, utan att oförändrade miljöhinder pausar oberoende arbete.",
+    "latestVerifiedRun": {
+      "id": "soundPlaySv01",
+      "date": "2026-11-11T23:28:57.612509Z",
+      "baseCommit": "ca11b1e8268f7cb33894ac413bc0ebc5c757f53a",
+      "status": "implementation-and-targeted-code-checks;actual-browser-audio-device-open",
+      "newBaseTasks": 1,
+      "replacedBaseTasks": 1,
+      "reviewedCountTasks": 152,
+      "reviewedFinalSoundTasks": 24,
+      "newAudioFiles": 0,
+      "variants": 6348,
+      "variantDelta": {
+        "beforeVariants": 6348,
+        "afterVariants": 6348,
+        "newVariantIdentities": 594,
+        "removedVariantIdentities": 594
+      },
+      "complete": false,
+      "evidence": {
+        "date": "2026-11-11T23:38:22.744506Z",
+        "uniqueTargetedTests": 40,
+        "testFiles": 8,
+        "testEvidence": "38 tests in8 files passed;additional16 in3 files add the MP3 assertion;final6 queue tests add course count progression.40 unique tests,not repeated sums.",
+        "typecheck": "Final app-TypeScript4GiB tsc --project tsconfig.app.json --noEmit passed.",
+        "contentBuild": "19424 published,323 drafts/review;latest word checkpoint danish129 remains consistent,DA1679/SV1901.",
+        "productionBuild": "npm run build passed;599 precache entries147091.13KiB. Final Vite build after overview wording also passed;no deployment claimed.",
+        "hintLookups": "newWordLevelPolicy:1800 real exerciseHint lookups for150 existing source entries across12 available hint languages;both hint fields checked independently of word level. These are ordinary-catalogue regressions,not oral tasks or full clue-pair language review.",
+        "media": {
+          "actualDecodableMP3Files": 26,
+          "files": [
+            {
+              "clip": "clock",
+              "seconds": 2.136
+            },
+            {
+              "clip": "drum",
+              "seconds": 1.608
+            },
+            {
+              "clip": "engine",
+              "seconds": 2.16
+            },
+            {
+              "clip": "flute",
+              "seconds": 2.64
+            },
+            {
+              "clip": "guitar",
+              "seconds": 3.264
+            },
+            {
+              "clip": "knock",
+              "seconds": 1.344
+            },
+            {
+              "clip": "lamm",
+              "seconds": 2.136
+            },
+            {
+              "clip": "lov",
+              "seconds": 2.136
+            },
+            {
+              "clip": "mus",
+              "seconds": 2.136
+            },
+            {
+              "clip": "ord-lama",
+              "seconds": 2.736
+            },
+            {
+              "clip": "ord-mane",
+              "seconds": 2.736
+            },
+            {
+              "clip": "ord-mun",
+              "seconds": 2.064
+            },
+            {
+              "clip": "ord-ren",
+              "seconds": 1.728
+            },
+            {
+              "clip": "ord-ris",
+              "seconds": 1.728
+            },
+            {
+              "clip": "ord-ros",
+              "seconds": 1.728
+            },
+            {
+              "clip": "ord-sno",
+              "seconds": 2.064
+            },
+            {
+              "clip": "ord-val",
+              "seconds": 2.064
+            },
+            {
+              "clip": "phone",
+              "seconds": 1.584
+            },
+            {
+              "clip": "piano",
+              "seconds": 3.144
+            },
+            {
+              "clip": "rain",
+              "seconds": 2.448
+            },
+            {
+              "clip": "sal-animal",
+              "seconds": 2.136
+            },
+            {
+              "clip": "shutter",
+              "seconds": 1.488
+            },
+            {
+              "clip": "siren",
+              "seconds": 2.16
+            },
+            {
+              "clip": "sol",
+              "seconds": 2.136
+            },
+            {
+              "clip": "svan",
+              "seconds": 2.808
+            },
+            {
+              "clip": "ticking",
+              "seconds": 2.928
+            }
+          ],
+          "listened": false
+        },
+        "browser": "Chromium launch blocked by socket Operation not permitted,normal-start playthrough not completed.",
+        "physicalIPad": "Not tested",
+        "automation": "Existing Automation_9fac65b768fc8191b80ee11714eaf55e enabled,hourly schedule unchanged;verified via peek.",
+        "cloudflare": "Separate nightly automation;not probed or claimed published.",
+        "verifiedAt": "2026-11-11T23:41:57.667182Z"
+      },
+      "courseProgression": "Stegvis kurs sorterar uttryckligt bedömda menings-/stavelsefacit kort→långt,slumpar inom samma antal;blandat läge blandar längderna."
+    }
+  },
+  "recoveryRun43": {
+    "date": "2026-11-11T23:28:57.612509Z",
+    "baseCommit": "ca11b1e8268f7cb33894ac413bc0ebc5c757f53a",
+    "lock": "Eget livstidsbundet flock /workspace/scratch/.blomkampen-content.flock,host6f19727513c0,session79695. Ingen annan spärr borttagen. Släpps vid exit. Main+förväntad SHA skyddar mot andra miljöer.",
+    "githubFirst": true,
+    "cloudflare": "Separat kvällsautomation;ingen prob eller publiceringsacceptans här.",
+    "danishDraft": "Bevarat run38-work/Library danish130;ej räknat som infört.",
+    "next": "Återstående svensk språk-/bild- och klippgranskning; verklig provspelning/provlyssning och iPad öppna. Därefter engelska enligt kön, utan att oförändrade miljöhinder pausar oberoende arbete."
   }
 }

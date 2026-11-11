@@ -71,3 +71,11 @@ Verified GitHub checkpoints are the content-work deliverable. Cloudflare is a se
 ## Canonical level composition for continuation work
 
 The runtime merges Finnish base decisions with word-levels-finnish-continuation.json. Norwegian new decisions belong in word-levels.json.nb and are merged with the unchanged word-levels-norwegian-continuation.json;do not infer missing decisions by reading the base alone or silently ignore new base Norwegian IDs. Verify actual gameplayWordLevel and exact accepted-primary-answer mappings. Report eligible exercise entries separately from unique answer spellings.
+
+## Oral sound games priority (user decision 2026-11-11)
+
+- Oral games precede further vocabulary/grammar work: sv reference, en, fi, nb, da, es, fr, de, sr, zh-Hans, ja, ko, then is, it, en-US, en-CA, en-AU and any additional approved queue. Preserve the Danish130 unsaved draft. Keep the existing hourly schedule.
+- Plan each language's listening tasks, explicit spoken-count answers, pronunciations and distractor reasons before implementation in the same run. Verify language-specific phonology; never infer oral counts universally from spelling or whitespace. Reuse reviewed English base tasks with regional checks separately.
+- Report sound runs in overview-runs.json with workstream sound-play and matching soundPlayContinuation.latestCheckpoint. Keep languageContinuation.latestCheckpoint as the preserved vocabulary checkpoint; never add audio tasks to vocabulary newEntries/reviewedPairs. Record base tasks, targets, sounds and variants separately, null when unmeasured. The overview renders the two streams separately.
+- Separate code/data, linguistic assessment, actual synthesized audio listening, normal browser flows and physical iPad evidence. Defer unchanged environment failures without claiming they passed; continue independent work.
+- After the remaining list, review the whole current game, all locales/variants and every direct/vague clue pair in every supported clue language. Maintain the review matrix, fix root causes, retest and deliver a Swedish final report with manual device checklist before disabling automation.

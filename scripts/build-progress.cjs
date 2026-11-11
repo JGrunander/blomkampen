@@ -9,7 +9,7 @@ function progressFor(work, history = []) {
  for (const run of runs) {
   if (!run.id || ids.has(run.id) || !run.language || !run.outcome || !run.summary || !run.remaining || !Number.isFinite(Date.parse(run.date))) throw new Error("Invalid or duplicate overview run: " + run.id);
   ids.add(run.id);
-  for (const key of ["newEntries", "reviewedPairs", "publishedEntries"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
+  for (const key of ["newEntries", "reviewedPairs", "publishedEntries", "baseTasks", "newBaseTasks", "replacedBaseTasks", "newAudioFiles", "reviewedCountTasks", "reviewedFinalSoundTasks", "variants"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
  }
  runs.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
  const sequence = work.activeLanguageSequence?.orderedLocales ?? work.languageContinuation?.order ?? [];
@@ -51,7 +51,14 @@ function progressFor(work, history = []) {
   if (Number.isFinite(checkpoint.remainingOriginalEnglish400DistinctTargetsToReview)) counters.push(`${checkpoint.remainingOriginalEnglish400DistinctTargetsToReview} olika danska svar återstår att granska i referenslistan med 400 engelska nybörjarord.`);
   if (Number.isFinite(checkpoint.remainingOriginalEnglish400ContextGaps)) counters.push(`${checkpoint.remainingOriginalEnglish400ContextGaps} källsammanhang i samma urval saknar ännu dansk koppling.`);
  }
- return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters, runs};
+ const soundWork = work.soundPlayContinuation;
+ const soundPlay = soundWork ? {
+  active: soundWork.activeLocale,
+  checkpoint: soundWork.latestCheckpoint,
+  languages: soundWork.order.map(code => ({code, ...soundWork.languages[code], moments: soundWork.languages[code].moments ?? {}})),
+  runs: runs.filter(run => run.workstream === 'sound-play'),
+ } : {active: null, checkpoint: null, languages: [], runs: []};
+ return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters, runs: runs.filter(run => run.workstream !== 'sound-play'), soundPlay};
 }
 function writeProgress(root, published) {
  const source = fs.readFileSync(path.join(root, 'docs/content-review/current-workstream.json'), 'utf8');
@@ -71,5 +78,13 @@ function assertRunMatches(work, history, published) {
  if (run.language !== active) throw new Error('Senaste ordkörningens språk matchar inte aktuellt arbetsspråk.');
  const total = published.entries.filter(e=>e.language===run.language).length;
  if (run.publishedEntries !== total) throw new Error('Statushistorikens antal stämmer inte med den byggda spelbanken. Uppdatera senaste körningens publishedEntries.');
+ if (work.soundPlayContinuation) {
+  const sound = work.soundPlayContinuation;
+  const row = history.find(run => run.id === sound.latestCheckpoint && run.workstream === 'sound-play');
+  if (!row || row.language !== sound.activeLocale) throw new Error('Ljudleksöversikten saknar aktuell språk-kontrollpunkt.');
+  if (row.baseTasks !== sound.languages[row.language]?.baseTasks) throw new Error('Ljudlekens antal grunduppgifter stämmer inte med arbetsstatus.');
+  if (row.newEntries !== 0 || row.reviewedPairs !== 0) throw new Error('Ljudlekar får inte räknas som katalogposter eller ledtrådspar.');
+  if (row.publishedEntries !== published.entries.filter(e => e.language === row.language).length) throw new Error('Ljudkörningens separata katalogtotal stämmer inte med banken.');
+ }
 }
 module.exports = {progressFor, writeProgress, assertRunMatches};

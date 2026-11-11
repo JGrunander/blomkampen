@@ -1,6 +1,6 @@
 import {render,screen} from '@testing-library/react';
 import {vi,afterEach,it,expect} from 'vitest';
-vi.mock('@/content/runtime',()=>({publishedCatalog:{entries:[{language:'da',categoryIds:['animals']}],languageVariants:{sv:{name:'Svenska'},fi:{name:'Suomi'},nb:{name:'Norsk bokmål'},da:{name:'Dansk'}}},publishedWords:()=>[]}));
+vi.mock('@/content/runtime',()=>({publishedCatalog:{entries:[{language:'da',displayWord:'HUND',categoryIds:['animals']}],languageVariants:{sv:{name:'Svenska'},fi:{name:'Suomi'},nb:{name:'Norsk bokmål'},da:{name:'Dansk'}}},publishedWords:()=>[]}));
 vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
 vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[],stages:[],counters:[],fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';

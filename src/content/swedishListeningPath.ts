@@ -1,3 +1,4 @@
+import {swedishFinalSound} from "./swedishFinalSounds";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
 
 export const swedishPracticeModes = [
@@ -136,73 +137,166 @@ const clips: Record<string, string> = {
   sol: "sol", mus: "mus", säl: "sal-animal", svan: "svan", lamm: "lamm", löv: "lov",
 };
 
-const sentences = [
-  "Hunden sover", "Jag ser dig", "Vi går till skolan", "Solen skiner",
-  "Katten dricker vatten", "Min mössa är blå", "Fågeln flyger", "En häst springer",
-  "Vi bakar en kaka", "Snön faller", "Jag hittar nyckeln", "Min hund vill leka",
-  "Bollen studsar", "Isen smälter", "Ekorren klättrar",
-  "Löven prasslar", "Pappa läser", "Lampan lyser",
-  "Glassen smälter", "Barnen dansar", "Fisken simmar",
-  "Klockan ringer", "Vinden viner", "Ankan dyker",
-  "Bussen stannar", "Soppan kokar", "Bebisen ler",
-  "Nyckeln glittrar", "Vi målar moln", "Du håller paraplyet",
-  "De plockar blåbär", "Nu kommer tåget", "Fjärilen vilar här",
-  "Min strumpa saknas", "Där ligger boken", "Sam vill rita",
-  "Någon knackar försiktigt", "Alva skalar moroten", "En groda kväker",
-  "Två båtar gungar", "Jag knyter skorna", "Kim matar katten",
-  "Vi delar äpplet", "Vattnet känns kallt", "En spindel spinner tråd",
-  "Jag kan hoppa högt", "Tre myror bär mat", "Vi gömmer oss här",
-  "Din tomma hink flyter", "Din boll ligger ute", "Katten smyger bakom stolen",
-  "Hästen äter sitt hö", "Min cykel har ringklocka", "Solen värmer min kind",
-  "På taket sitter skatan", "Jag hör ett tåg", "Morfar sopar bort löven",
-  "Små droppar blir is", "Fåret står vid grinden", "Mitt torn föll omkull",
-  "En liten krabba går sidledes", "Vi delar päronet i mitten", "Jag rullar bollen till dig",
-  "Två små fåglar bygger bo", "Min röda vante är blöt", "En vit fjäder svävar ner",
-  "Vi går över den bron", "Min syster planterar ett frö", "En skalbagge kryper under stenen",
-  "Jag lägger skeden bredvid tallriken", "Vi tar med egen matsäck", "Vi hittar spår i leran",
+export const swedishSentenceCounts: readonly [string, number][] = [
+  ["Hunden sover", 2],
+  ["Jag ser dig", 3],
+  ["Vi går till skolan", 4],
+  ["Solen skiner", 2],
+  ["Katten dricker vatten", 3],
+  ["Min mössa är blå", 4],
+  ["Fågeln flyger", 2],
+  ["En häst springer", 3],
+  ["Vi bakar en kaka", 4],
+  ["Snön faller", 2],
+  ["Jag hittar nyckeln", 3],
+  ["Min hund vill leka", 4],
+  ["Bollen studsar", 2],
+  ["Isen smälter", 2],
+  ["Ekorren klättrar", 2],
+  ["Löven prasslar", 2],
+  ["Pappa läser", 2],
+  ["Lampan lyser", 2],
+  ["Glassen smälter", 2],
+  ["Barnen dansar", 2],
+  ["Fisken simmar", 2],
+  ["Klockan ringer", 2],
+  ["Vinden viner", 2],
+  ["Ankan dyker", 2],
+  ["Bussen stannar", 2],
+  ["Soppan kokar", 2],
+  ["Bebisen ler", 2],
+  ["Nyckeln glittrar", 2],
+  ["Vi målar moln", 3],
+  ["Du håller paraplyet", 3],
+  ["De plockar blåbär", 3],
+  ["Nu kommer tåget", 3],
+  ["Fjärilen vilar här", 3],
+  ["Min strumpa saknas", 3],
+  ["Där ligger boken", 3],
+  ["Sam vill rita", 3],
+  ["Någon knackar försiktigt", 3],
+  ["Alva skalar moroten", 3],
+  ["En groda kväker", 3],
+  ["Två båtar gungar", 3],
+  ["Jag knyter skorna", 3],
+  ["Kim matar katten", 3],
+  ["Vi delar äpplet", 3],
+  ["Vattnet känns kallt", 3],
+  ["En spindel spinner tråd", 4],
+  ["Jag kan hoppa högt", 4],
+  ["Tre myror bär mat", 4],
+  ["Vi gömmer oss här", 4],
+  ["Din tomma hink flyter", 4],
+  ["Din boll ligger ute", 4],
+  ["Katten smyger bakom stolen", 4],
+  ["Hästen äter sitt hö", 4],
+  ["Min cykel har ringklocka", 4],
+  ["Solen värmer min kind", 4],
+  ["På taket sitter skatan", 4],
+  ["Jag hör ett tåg", 4],
+  ["Morfar sopar bort löven", 4],
+  ["Små droppar blir is", 4],
+  ["Fåret står vid grinden", 4],
+  ["Mitt torn föll omkull", 4],
+  ["En liten krabba går sidledes", 5],
+  ["Vi delar päronet i mitten", 5],
+  ["Jag rullar bollen till dig", 5],
+  ["Två små fåglar bygger bo", 5],
+  ["Min röda vante är blöt", 5],
+  ["En vit fjäder svävar ner", 5],
+  ["Vi går över den bron", 5],
+  ["Min syster planterar ett frö", 5],
+  ["En skalbagge kryper under stenen", 5],
+  ["Jag lägger skeden bredvid tallriken", 5],
+  ["Vi tar med egen matsäck", 5],
+  ["Vi hittar spår i leran", 5],
 ];
-const syllableGroups = [
-  [
-    "sol", "mus", "bil", "sko", "katt",
-    "hus", "stol", "fisk", "räv", "glas",
-    "träd", "snö", "bro", "moln", "sked",
-    "skål", "hand", "fot", "gren", "tå",
-  ],
-  [
-    "banan", "kanin", "raket", "apa", "lampa",
-    "penna", "trumma", "spade", "klocka", "kudde",
-    "jacka", "mössa", "gurka", "morot", "snigel",
-    "anka", "fluga", "myra", "soffa", "cykel",
-  ],
-  [
-    "elefant", "apelsin", "potatis", "tomater", "ekorre",
-    "krokodil", "tulpaner", "ballonger", "nyckelring", "kamera",
-    "paraply", "telefon", "paprika", "pelikan", "ananas",
-    "badbyxor", "jordgubbe", "skolväska", "sköldpadda", "kastanjer",
-  ],
-  [
-    "krokodiler", "elefanter", "papegoja", "motorcykel", "nyckelpiga",
-    "helikopter", "vattenmelon", "avokado", "lokomotiv", "salamander",
-    "termometer", "bibliotek", "apelsiner", "astronauter", "apoteket",
-    "tulpanerna", "kaninerna", "melodier", "ballongerna", "tomaterna",
-  ],
+export const swedishSyllableCounts: readonly [string, number][] = [
+  ["sol", 1],
+  ["banan", 2],
+  ["elefant", 3],
+  ["krokodiler", 4],
+  ["mus", 1],
+  ["kanin", 2],
+  ["apelsin", 3],
+  ["elefanter", 4],
+  ["bil", 1],
+  ["raket", 2],
+  ["potatis", 3],
+  ["papegoja", 4],
+  ["sko", 1],
+  ["apa", 2],
+  ["tomater", 3],
+  ["motorcykel", 4],
+  ["katt", 1],
+  ["lampa", 2],
+  ["ekorre", 3],
+  ["nyckelpiga", 4],
+  ["hus", 1],
+  ["penna", 2],
+  ["krokodil", 3],
+  ["helikopter", 4],
+  ["stol", 1],
+  ["trumma", 2],
+  ["tulpaner", 3],
+  ["vattenmelon", 4],
+  ["fisk", 1],
+  ["spade", 2],
+  ["ballonger", 3],
+  ["avokado", 4],
+  ["räv", 1],
+  ["klocka", 2],
+  ["nyckelring", 3],
+  ["lokomotiv", 4],
+  ["glas", 1],
+  ["kudde", 2],
+  ["kamera", 3],
+  ["salamander", 4],
+  ["träd", 1],
+  ["jacka", 2],
+  ["paraply", 3],
+  ["termometer", 4],
+  ["snö", 1],
+  ["mössa", 2],
+  ["telefon", 3],
+  ["potatisen", 4],
+  ["bro", 1],
+  ["gurka", 2],
+  ["paprika", 3],
+  ["apelsiner", 4],
+  ["moln", 1],
+  ["morot", 2],
+  ["pelikan", 3],
+  ["astronauter", 4],
+  ["sked", 1],
+  ["snigel", 2],
+  ["ananas", 3],
+  ["apoteket", 4],
+  ["skål", 1],
+  ["anka", 2],
+  ["badbyxor", 3],
+  ["tulpanerna", 4],
+  ["hand", 1],
+  ["fluga", 2],
+  ["jordgubbe", 3],
+  ["kaninerna", 4],
+  ["fot", 1],
+  ["myra", 2],
+  ["skolväska", 3],
+  ["melodier", 4],
+  ["gren", 1],
+  ["soffa", 2],
+  ["sköldpadda", 3],
+  ["ballongerna", 4],
+  ["tå", 1],
+  ["cykel", 2],
+  ["kastanjer", 3],
+  ["tomaterna", 4],
 ];
 
 export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
-  if (mode === "sentence") return sentences.map(sentence => {
-    const count = sentence.split(" ").length;
-    return [sentence + ".", String(count), [], { taps: count, unit: "ord" }];
-  });
-  const rounds: SoundPlayRound[] = [];
-  const longestGroup = Math.max(...syllableGroups.map(words => words.length));
-  for (let position = 0; position < longestGroup; position++) {
-    for (const [index, words] of syllableGroups.entries()) {
-      const word = words[position];
-      const count = index + 1;
-      if (word) rounds.push([word + ".", String(count), [], { taps: count, unit: "stavelser" }]);
-    }
-  }
-  return rounds;
+  const reviewed = mode === "sentence" ? swedishSentenceCounts : swedishSyllableCounts;
+  return reviewed.map(([text,count]) => [text + ".",String(count),[],{taps:count,unit:mode === "sentence" ? "ord" : "stavelser"}]);
 }
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
@@ -213,11 +307,10 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
     choices.splice(index % 3, 0, answer);
     return [question, answer, choices, activity(answer)];
   });
-  // For this reviewed pool the last written character distinguishes the target endings.
-  // Exclude matching distractors before placing the correct picture.
+  // Use explicit reviewed final-sound classes; spelling is not a universal phonetic rule.
   const pool = ["ko", "apa", "bi", "banan", "päron", "räv", "hund", "groda",
     "duva", "myra", "fluga", "panda", "lama", "papegoja", "krabba", "räka",
-    "kiwi", "mango", "gurka", "citron", "melon", "lejon", "svan", "ren",
+    "kiwi", "gurka", "citron", "melon", "lejon", "svan", "ren",
     "drake", "uggla", "ö", "snö", "sko", "bro"];
   const seen = new Set(rounds.map(([q, , choices]) => q + choices.slice().sort().join("|")));
   for (let gap = 1; gap < pool.length; gap++) {
@@ -225,7 +318,7 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
       for (const [j, [question, answer]] of rows.entries()) {
         const left = (i + j * 7) % pool.length;
         const choices = [pool[left], pool[(left + gap) % pool.length]];
-        if (mode === "ending" && choices.some(word => word.slice(-1) === answer.slice(-1))) continue;
+        if (mode === "ending" && choices.some(word => swedishFinalSound(word) === swedishFinalSound(answer))) continue;
         choices.splice(rounds.length % 3, 0, answer);
         const icons = choices.map(word => soundPlayPictures[word]);
         const key = question + choices.slice().sort().join("|");

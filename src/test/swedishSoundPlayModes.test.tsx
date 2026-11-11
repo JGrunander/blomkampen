@@ -31,3 +31,5 @@ test('starts immediately and switches mode during a solved round',()=>{
  expect(screen.getByRole('heading').textContent).toBe("Lyssna och välj en bild");
  expect(screen.getByRole('button',{name:'Spela upp frågan'})).toBeTruthy();
 });
+
+vi.mock("@/content/soundRoundQueue",()=>({createSoundPlayDeck:(rounds:unknown[])=>rounds}));

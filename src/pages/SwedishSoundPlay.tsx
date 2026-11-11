@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
+import { createSoundPlayDeck } from "@/content/soundRoundQueue";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
@@ -41,8 +42,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const playLabel = local?.ui[2] ?? (english ? "Play the question" : "Spela upp frågan");
-  const rounds = useMemo(() => playableSoundRounds(language, trainingMode), [language, trainingMode]);
-  const previousMode = useRef<SoundPlayMode | null>(null);
+  const [cycle, setCycle] = useState(0);
+  const sessionKey = language + ":" + trainingMode;
+  const rounds = useMemo(() => {
+    const bank = playableSoundRounds(language, trainingMode);
+    return language === 'sv' ? createSoundPlayDeck(bank, trainingMode) : bank;
+  }, [language, trainingMode, cycle]);
+  const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
@@ -84,21 +90,20 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       void clip.play().catch(onError);
     } else {
       const instruction = activity?.taps
-        ? (activity.unit === "ord" ? "Tryck en gång för varje ord du hör. " : "Tryck en gång för varje stavelse i ordet. ")
+        ? (activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
         : "";
       void speakText(instruction + item[0], language);
     }
   }
   useEffect(() => {
-    if (previousMode.current === trainingMode) return;
-    previousMode.current = trainingMode;
+    if (previousMode.current === sessionKey) return;
+    previousMode.current = sessionKey;
     cancelSpeech();
     setIndex(0);
     setFeedback("");
     setSolved(false);
     setTaps(0);
-    playRound(rounds[0]);
-  }, [trainingMode, rounds, muted, index, language]);
+  }, [sessionKey]);
 
 
   function say(text: string) {
@@ -112,10 +117,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setFeedback("");
     setSolved(false);
     setTaps(0);
-    playRound(rounds[nextIndex]);
+    if (nextIndex === 0) setCycle(n => n + 1);
   }
 
-  const round = previousMode.current !== trainingMode ? rounds[0] : rounds[index];
+  const round = previousMode.current !== sessionKey ? rounds[0] : rounds[index];
+  useEffect(() => { playRound(round); }, [round, language]);
+  useEffect(() => { if (muted) stopPlayback(); }, [muted]);
   const activity = round[3];
   const taskLabel = activity?.taps
     ? (activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")

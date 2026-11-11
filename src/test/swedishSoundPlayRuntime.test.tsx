@@ -52,3 +52,5 @@ it("keeps a muted listening round silent and shows how to enable playback", () =
   expect(speakText).not.toHaveBeenCalled();
   expect(screen.getByText(/Slå på ljudet/)).toBeTruthy();
 });
+
+vi.mock("@/content/soundRoundQueue",()=>({createSoundPlayDeck:(rounds:unknown[])=>rounds}));

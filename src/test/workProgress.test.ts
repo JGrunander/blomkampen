@@ -32,6 +32,18 @@ it('rejects unreported checkpoints and totals that differ from the actual built 
  expect(()=>assertRunMatches(w,[{id:'run-2',language:'da',publishedEntries:1}],bank)).toThrow('antal stämmer inte');
  expect(()=>assertRunMatches(w,[{id:'run-2',language:'da',publishedEntries:2}],bank)).not.toThrow();
 });
+it('reports oral runs separately and rejects missing oral checkpoints or inflated catalogue counts',()=>{
+ const word={id:'word',date:'2026-11-11',language:'sv',outcome:'Sparat',summary:'Ord',remaining:'Nästa',newEntries:0,reviewedPairs:0,publishedEntries:1};
+ const sound={...word,id:'oral',workstream:'sound-play',baseTasks:344};
+ const w={languageContinuation:{current:'sv',latestCheckpoint:'word'},soundPlayContinuation:{activeLocale:'sv',latestCheckpoint:'oral',order:['sv'],languages:{sv:{baseTasks:344}}}};
+ const bank={entries:[{language:'sv'}]};
+ expect(progressFor(w,[word,sound]).runs.map(r=>r.id)).toEqual(['word']);
+ expect(progressFor(w,[word,sound]).soundPlay.runs.map(r=>r.id)).toEqual(['oral']);
+ expect(()=>assertRunMatches(w,[word],bank)).toThrow('Ljudleksöversikten');
+ expect(()=>assertRunMatches(w,[word,sound],bank)).not.toThrow();
+ expect(()=>assertRunMatches(w,[word,{...sound,newEntries:344}],bank)).toThrow('katalogposter');
+ expect(()=>assertRunMatches(w,[word,{...sound,baseTasks:1000}],bank)).toThrow('grunduppgifter');
+});
 it('keeps run history newest first and rejects duplicate IDs without inflating counts',()=>{
  const old={id:'one',date:'2026-11-08',language:'da',outcome:'Sparat',summary:'Granskat',remaining:'Nästa',newEntries:0,reviewedPairs:160,publishedEntries:10};
  const latest={...old,id:'two',date:'2026-11-09',newEntries:2,reviewedPairs:0,publishedEntries:12};
