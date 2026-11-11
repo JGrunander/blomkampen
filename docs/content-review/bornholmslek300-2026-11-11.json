@@ -1,0 +1,18 @@
+{
+  "id": "bornholmslek300-20261111",
+  "date": "2026-11-11T10:57:00.110871Z",
+  "baseCommit": "de0c0dc4f09ee5041f9f64fc049586ddf886f094",
+  "wordsBefore": 13,
+  "wordsAfter": 300,
+  "newUniquePictureWords": 287,
+  "roundsBefore": 9,
+  "roundsAfter": 309,
+  "ordinaryCatalogEntriesAdded": 0,
+  "reviewedCluePairs": 0,
+  "publishedSwedishCatalogEntries": 1901,
+  "summary": "Bornholmslek utökad från 13 till 300 unika bildord (+287). 300 nya ordanknutna omgångar och 9 bevarade originalomgångar ger 309 spelbara omgångar; vissa originalfrågor återkommer med nya alternativ. Rim, begynnelseljud och stavelse-/sammansättningslyssning. Separat bank utanför Alla ord. Inga nya vanliga katalogposter eller direkt/vag-ledtrådspar; dessa räknare är 0, inte 300. Bildord och omgångar redovisas separat. Frågorna och de deterministiska svarsalternativen har textgranskats; ingen mänsklig tal- eller enhetsgranskning påstås.",
+  "verification": "Innehålls- och produktionsbygge, TypeScript app-konfiguration, 6 Bornholmslek-tester och 3 befintliga nivåpolicytester godkända. Komponenttestet spelar alla 309 omgångar med verkliga WordDisplay, provar fel svar, lyssna igen, mute, spärr efter rätt svar och omstart. Tal-API mockas; röstuttal och emojiutseende på iPad/mobil/dator är fortsatt öppna.",
+  "remaining": "Verklig svensk uppläsning av stavelsedelarna och visuell emoji-/enhetskontroll återstår. Cloudflare hanteras separat enligt kvällssynkningen. Dansk språkfortsättning och dess kontrollpunkt behålls.",
+  "source": "src/content/swedishSoundPlayWords.ts",
+  "scope": "Explicit användaruppdrag att utöka den befintliga Bornholmsleken till 300 ord. Separat lyssningsbank; vanliga ordnivåer och oberoende direkt/vag-ledtrådar gäller ordspelet och ändras inte här."
+}

@@ -5,20 +5,8 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
-const pictures = { stol: "🪑", bil: "🚗", katt: "🐈", hatt: "🎩", hus: "🏠", mus: "🐭", sol: "☀️", sko: "👟", fisk: "🐟", får: "🐑", banan: "🍌", raket: "🚀", apa: "🐒" };
-type Word = keyof typeof pictures;
-type Round = [question: string, answer: Word, options: Word[]];
-const rounds: Round[] = [
-  ["Vad rimmar på sol?", "stol", ["bil", "stol", "katt"]],
-  ["Vilket ord börjar med samma ljud som fot?", "fisk", ["hus", "sol", "fisk"]],
-  ["Vilket ord hör du? Ba … nan.", "banan", ["banan", "mus", "sko"]],
-  ["Vad rimmar på katt?", "hatt", ["hatt", "får", "bil"]],
-  ["Vilket ord börjar med samma ljud som saft?", "sol", ["mus", "sol", "bil"]],
-  ["Vilket ord hör du? Ra … ket.", "raket", ["katt", "hus", "raket"]],
-  ["Vad rimmar på hus?", "mus", ["sol", "mus", "sko"]],
-  ["Vilket ord börjar med samma ljud som boll?", "bil", ["bil", "får", "katt"]],
-  ["Vilket ord hör du? A … pa.", "apa", ["raket", "sol", "apa"]],
-];
+import { soundPlayPictures as pictures, soundPlayRounds as rounds } from "@/content/swedishSoundPlayWords";
+type Word = string;
 
 export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
   const [index, setIndex] = useState(-1);
