@@ -757,17 +757,29 @@
   }
 }
 
-/* Enlarge corner controls only on tablet/computer landscape viewports.
-   The height floor keeps landscape phones at their existing size. */
-@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
-  .game-audio-corner.game-audio-corner {
-    scale: 1.2;
-    transform-origin: top left;
-  }
+/* Matching corner controls on tablets in either orientation and computers.
+   Both dimensions grow 10% from the previous size in each orientation. */
+@media (min-width: 768px) and (min-height: 600px) {
+  .game-audio-corner.game-audio-corner { scale: 1.1; transform-origin: top left; }
+  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.1; transform-origin: top right; }
+  .game-audio-corner.game-audio-corner > button,
   .game-fullscreen-corner.game-fullscreen-corner {
-    scale: 1.2;
-    transform-origin: top right;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+    min-height: 24px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
+  .game-audio-corner.game-audio-corner > button > svg,
+  .game-fullscreen-corner.game-fullscreen-corner > svg { width: 12px; height: 12px; }
+}
+@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
+  .game-audio-corner.game-audio-corner,
+  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
 }
 
 /* Keep the pot on the centerline when hints appear in portrait rounds. */
