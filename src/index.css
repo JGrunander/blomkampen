@@ -850,3 +850,55 @@
     padding-block: 8px;
   }
 }
+
+/* Child-friendly feedback and forward action, with a stable centered flower. */
+.sound-play-signs.sound-play-signs { column-gap: clamp(4px, 1.5vw, 18px); }
+.sound-play-sign-slot { min-width: 0; max-width: 100%; }
+.sound-play-correct.sound-play-correct,
+.sound-play-forward.sound-play-forward {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vw, 10px);
+  min-height: clamp(52px, 8vw, 76px);
+  max-width: 100%;
+  padding: clamp(8px, 1.5vw, 14px) clamp(6px, 2vw, 22px);
+  border: 3px solid #fffdf5;
+  border-radius: clamp(18px, 3vw, 26px);
+  font-size: clamp(.875rem, 2.8vw, 1.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+}
+.sound-play-correct.sound-play-correct {
+  color: #14532d;
+  background: linear-gradient(155deg, #ecfccb, #bbf7d0);
+  box-shadow: 0 5px 0 #68b876, 0 8px 12px #16653422;
+}
+.sound-play-forward.sound-play-forward {
+  color: #422454;
+  background: linear-gradient(155deg, #ffe873, #ffc21b);
+  box-shadow: 0 5px 0 #db9700, 0 8px 12px #b7791926;
+}
+.sound-play-correct svg, .sound-play-forward svg {
+  flex-shrink: 0;
+  width: clamp(20px, 4vw, 36px);
+  height: clamp(20px, 4vw, 36px);
+  padding: 3px;
+  border-radius: 50%;
+  background: #ffffff99;
+}
+.sound-play-forward.sound-play-forward:hover { background: linear-gradient(155deg, #fff1a0, #ffd147); }
+.sound-play-forward.sound-play-forward:active { transform: translateY(3px); box-shadow: 0 2px 0 #db9700; }
+.sound-play-forward.sound-play-forward:focus-visible { outline: 3px solid #6b21a8; outline-offset: 5px; }
+@media (max-width: 359px) {
+  .sound-play-correct.sound-play-correct, .sound-play-forward.sound-play-forward { flex-direction: column; gap: 3px; padding-inline: 4px; }
+}
+
+/* Enlarge the entire flower on roomy landscape screens; reserve its true height. */
+.sound-play-flower { width: 124.8px; height: 166.4px; }
+.sound-play-flower > div { width: 157.44px; height: 209.92px; transform: scale(.79268293); transform-origin: top left; }
+@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
+  .sound-play-flower { width: 157.44px; height: 209.92px; }
+  .sound-play-flower > div { transform: none; }
+}

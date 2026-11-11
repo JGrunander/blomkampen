@@ -55,16 +55,16 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
   }
 
   return <section lang="sv" aria-label="Bornholmslek" className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
-      <header className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
-        <div className="justify-self-end">
-          {solved && <p role="status" className="flex flex-wrap items-center justify-center gap-1 rounded-2xl bg-green-100 px-2 py-1 font-bold text-green-900">
-            <Check size={18} aria-hidden="true" />Rätt!<span className="sr-only"> {round[1]}.</span>
+      <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
+        <div className="sound-play-sign-slot justify-self-end">
+          {solved && <p role="status" className="sound-play-correct">
+            <Check size={28} strokeWidth={4} aria-hidden="true" /><span>Rätt!</span><span className="sr-only"> {round[1]}.</span>
           </p>}
         </div>
-      <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.65} />
-        <div className="justify-self-start">
-          {solved && <Button onClick={next} className="h-auto min-h-11 max-w-full flex-wrap gap-1 whitespace-normal rounded-2xl px-2 py-2 font-bold">
-            {index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}<ArrowRight size={18} aria-hidden="true" />
+      <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.82} /></div></div>
+        <div className="sound-play-sign-slot justify-self-start">
+          {solved && <Button onClick={next} className="sound-play-forward h-auto min-h-11 max-w-full whitespace-normal">
+            <span>{index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</span><ArrowRight size={28} strokeWidth={3} aria-hidden="true" />
           </Button>}
         </div>
       </header>

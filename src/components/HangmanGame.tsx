@@ -1104,7 +1104,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
-              <LanguageSelector language={language} onLanguageChange={value => { setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />
+              {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               <GameCategorySelector
                 language={language}
                 hintLanguage={hintLanguage}
