@@ -3021,3 +3021,25 @@ Nästa: stäm av SMÖRGÅS/KÖTTBULLAR/HAMBURGARE, RIKKOA och GLITTER mot befint
 Slutkontroll122: Innehålls- och produktionsbygge godkända. TypeScript app med 4 GiB godkänd separat efter att den första parallella typkontrollen avbröts med kod 137; orsaken är inte fastställd. 46 riktade tester i 14 filer och 58 käll-/bevarandekontroller godkända. 8 nya runtime-ID:n, 5 nya primära stavningar, 2 Lätt/6 Medel; 132 granskade par (96 nya runtime-par och 36 äldre kontrastpar). 1676 danska poster, 196 grammatikposter, 82 sångluckor, 417 vanliga Lätt-poster med 404 unika svar samt 20112 verkliga danska ledtrådsuppslag. Exakt rollback av hela föregående bank och alla äldre nivåer. Ingen fullsvits-, röst-, enhets- eller prestandaacceptans.
 
 Körning39 omfattar kontrollpunkterna121 och122: 20 nya poster, 14 nya primära stavningar, 312 unika granskade par och en rättning av ett äldre engelskt par. Första kontrollpunkten sparades som025b7118934b6382b0ae0c68d1374d932ebb3d83 innan nästa delblock genomfördes. Antalet nya sångmål är inte ett antal nya grammar-completion-poster. Cloudflare hanteras separat; ingen publicering kontrolleras här. Nästa steg är den dokumenterade betydelsekön och fortsatt fullständig dansk täckningsgranskning.
+
+
+### danish123 – 2026-11-11T19:53:10.892Z
+
+576 ledtrådspar granskade i 48 befintliga matkontexter. 183 par rättade och 19 missvisande exakta länkar borttagna. Singular/plural, öppen/sluten smörgås samt biff/hel hamburgare skiljs åt. Inga nya poster eller grammatikövningar.
+
+Befintliga danska KØDBOLLE och KØDBOLLER/KØDBOLLERNE återanvänds; inga nya pluraldubbletter läggs till. Singularformer får stöd för en enda bit, pluralformer får engelskt och danskt stöd i plural. Asiatiska mängdneutrala matord behåller sin betydelse.
+
+Öppen brödskiva skiljs från fyllning mellan brödskivor i samtliga stödledtrådar. Felaktiga exakta länkar mellan dessa sammanhang tas bort; den äldre breda svenska SMÖRGÅS-definitionen bevaras som ett eget sammanhang.
+
+HAMBURGER med komplett bröd skiljs från den äldre svenska beskrivningen av själva biffen och från BØF. Befintliga svar, nivåer, egna ledtrådar, grammatikfrågor och kategorier bevaras.
+
+Inga nya ord eller grammatikövningar räknas för denna betydelsegranskning. Ordbokskällorna belägger betydelseskillnaderna; korta stödledtrådar är egna formuleringar.
+
+Källor: https://ordnet.dk/ddo/ordbog/11048128, https://ordnet.dk/ddo/ordbog/sandwicher, https://ordnet.dk/ddo/ordbog/burger. Eget livstidsbundet flock29240 på6f19727513c0, färsk main och förväntad SHA vid sparning. Inga Cloudflare-prober. Engångskontrollen är redan löst och upprepas inte.
+
+Nästa: stäm av RIKKOA/KNÆKKE/ØDELÆGGE och GLITTER/GLIMMER/LAMETTA/GUIRLANDE med samma betydelsekrav. Fortsatt full dansk ord-/tematäckning och Trollmor-sångkontexten återstår. Röst-, enhets- och prestandakontroller samt äldre testfixturer är öppna; isländska väntar.
+
+Första123-bygget stoppades av tre inaktuella påståenden om exakt återanvända stödledtrådar. Dessa källpekare tas bort eftersom paren nu har egen granskning och avsiktliga antal-/betydelseskillnader. Validatorn behålls oförändrad.
+
+Slutkontroll123: Innehållsbygge, app-TypeScript med 4 GiB, 37 riktade tester i 11 filer och 59 käll-/bevarandekontroller godkända. 576 granskade par i 48 kontexter, 183 ändrade par, 19 borttagna exakta länkar. Alla egna ledtrådar, svar, nivåer, kategorier och grammatikfrågor bevaras; exakt rollback av hela banken och oförändrad nivåfil. 1676 danska poster och 20112 faktiska danska ledtrådsuppslag. Produktionsbygge godkänt; röst-, enhets-, fullsvits- och prestandaacceptans är fortsatt öppen.
+Ett äldre119-runtime-test omfattade även ett matpar som nu avsiktligt rättas. Det kontrollerar det senare granskade paret där just det entry-/språkparet har en123-rättning; de separata DESAMOR/HEARTBREAK-kontrollerna kvarstår.119:s exakta historiska bank/signatur verifieras fortsatt genom rollbackkedjan. Inga validatorer eller frysta källsignaturer skrivs om.
