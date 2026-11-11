@@ -914,3 +914,11 @@
   .sound-play-flower { width: 157.44px; height: 209.92px; }
   .sound-play-flower > div { transform: none; }
 }
+
+/* A large pointing hand makes the next-round action clear to younger pupils. */
+.sound-play-forward.sound-play-forward .sound-play-next-hand {
+  display: inline-block;
+  flex-shrink: 0;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1;
+}

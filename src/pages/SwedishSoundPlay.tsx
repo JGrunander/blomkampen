@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, Check, Volume2 } from "lucide-react";
+import { Check, Volume2 } from "lucide-react";
 import WordDisplay from "@/components/WordDisplay";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
@@ -64,7 +64,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
       <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.82} /></div></div>
         <div className="sound-play-sign-slot justify-self-start">
           {solved && <Button onClick={next} className="sound-play-forward h-auto min-h-11 max-w-full whitespace-normal">
-            <span>{index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</span><ArrowRight size={28} strokeWidth={3} aria-hidden="true" />
+            <span>{index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
           </Button>}
         </div>
       </header>
