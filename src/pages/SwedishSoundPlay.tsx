@@ -2,7 +2,6 @@ import { localSoundPlay } from "@/content/localSoundPlay";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Volume2 } from "lucide-react";
-import WordDisplay from "@/components/WordDisplay";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
@@ -32,6 +31,7 @@ function Picture({ word }: { word: string }) {
 type Word = string;
 
 export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all" }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode }) {
+  const swedish = language === "sv";
   const english = language === "en";
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
@@ -89,15 +89,15 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </header>
       <>
-        <h2 className="text-xl font-bold">{round[0]}</h2>
-        <button type="button" aria-label={playLabel} title={playLabel} onClick={() => say(round[0])}
+        <h2 className="text-xl font-bold">{swedish && !solved ? "Lyssna och välj en bild" : round[0]}</h2>
+        <button type="button" aria-label={playLabel} title={playLabel} onClick={() => swedish ? void speakText(round[0], language) : say(round[0])}
           className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 px-4 py-2 text-white font-bold shadow-md hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
-          <span>{local?.ui[2] ?? (english ? "Listen again" : "Spela upp")}</span>
+          <span>{local?.ui[2] ?? (english ? "Listen again" : "Spela igen")}</span>
         </button>
-        {language === "sv" && !pictureIndices.has(round[1]) && <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />}
-        <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
-          <button key={word} disabled={solved} onClick={() => choose(word)} className="rounded-2xl border bg-card p-2 shadow-sm"
+        <div className="grid grid-cols-3 gap-2 w-full">{round[2].map((word, position) =>
+          <div key={word} className="flex flex-col gap-1">
+          <button disabled={solved} onClick={() => choose(word)} className="flex-1 rounded-2xl border bg-card p-2 shadow-sm"
             aria-label={solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
@@ -106,9 +106,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
-            <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
-          </button>)}</div>
-        {!solved && <p role="status">{feedback}</p>}
+            {(!swedish || solved) && <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>}
+          </button>
+          {swedish && !solved && <button type="button" aria-label={`Lyssna på bild ${position + 1}`} onClick={() => void speakText(soundPlayText(word), language)} className="mx-auto grid min-h-11 min-w-11 place-items-center rounded-full border bg-card">
+            <Volume2 aria-hidden="true" size={20} />
+          </button>}
+          </div>)}</div>
+        {!solved && <p role="status">{swedish && feedback ? "Försök igen" : feedback}</p>}
       </>
   </section>;
 }
