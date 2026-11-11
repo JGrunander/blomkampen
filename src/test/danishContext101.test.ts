@@ -1,0 +1,11 @@
+import {expect,it} from 'vitest';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint,equivalentEntry} from '@/content/exercises';
+import {gameplayWordLevel} from '@/utils/wordLevels';
+import {isWordSolved} from '@/utils/letterInput';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {answerMatches} from '@/content/answers';
+import source from '../../content/source/danish-101.json';
+it('plays the new garland as a hard native word with12 independent clue pairs',()=>{const b=publishedCatalog,r=source.rows[0],e=b.entries.find(x=>x.entryId===r.entry.entryId)!,w=publishedWords('da').find(x=>x.entryId===e.entryId)!;expect(e).toEqual(r.entry);expect(gameplayWordLevel(w,'da')).toBe('hard');expect(isWordSolved(w.word,new Set(alphabetFor('da')))).toBe(true);expect(answerMatches(e,'guirlande',b.languageVariants.da)).toBe(true);for(const l of Object.keys(b.languageVariants) as (keyof typeof b.languageVariants)[]){const p=exerciseHint(b,e,l)!;expect(p.hint).not.toBe(p.vagueHint);expect(p.hint.toUpperCase()).not.toContain('GUIRLANDE');expect(p.vagueHint.toUpperCase()).not.toContain('GUIRLANDE');}});
+it('preserves all reviewed source answers and maps only the documented meanings',()=>{const b=publishedCatalog;for(const r of source.meaningLinks){const e=b.entries.find(x=>x.entryId===r.entryId)!;expect({hint:e.hint,vagueHint:e.vagueHint}).toEqual(r.sourcePair);expect(equivalentEntry(b,e,'da')?.entryId).toBe(r.afterTargets.da);}for(const id of ['legacy.sv.0202','legacy.sv.0202.fi','shared.next.0202.de','legacy.sv.0324.nb'])expect(equivalentEntry(b,b.entries.find(x=>x.entryId===id)!,'da')).toBeNull();});
+it('corrects open-bread clues and keeps particles,separate strips and connected decorations distinct',()=>{const b=publishedCatalog,e=b.entries.find(x=>x.entryId==='extension.fr.sv.0594')!;expect(exerciseHint(b,e,'sv')?.hint).toContain('mellan');expect(exerciseHint(b,e,'es')?.hint).not.toContain('encima');expect(exerciseHint(b,e,'ko')?.hint).not.toContain('얹');expect(b.entries.find(x=>x.entryId==='danish.semantic.91.05')?.hint).toContain('partikler');expect(b.entries.find(x=>x.entryId==='danish.holiday.scope.1')?.hint).toContain('strimler');expect(b.entries.find(x=>x.entryId===source.rows[0].entry.entryId)?.hint).toContain('sammenhængende');});

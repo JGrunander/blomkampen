@@ -2702,3 +2702,16 @@ Fortsätt dansk full ord-/tematäckning från aktuell kö:136 grupper/286 källs
 Slutligt genomförda kontroller:36 ändrade käll-/bevarandeskript exit0,22 tester i6 filer exit0. Byggvarningar omstora chunkar ochåldrad Browserslist kvarstår till prestandaöversyn;största bankchunk17 636 275 byte under20MiB,DevPanel24 838 646 byte exkluderad ur SW-precache. Full offline-/enhetsacceptans inte genomförd.
 
 Fortsätt dansk full ord-/tematäckning från aktuell kö:136 grupper/286 källsammanhang är granskningskö,inte saknade ord. Bedöm blandbetydelser ochbelagda lokala barnviseluckor utan påhittade verser. KRAVLE/HOLDE har avgränsade källkopplingar;RIKKOA har funktionellt stöd ochKØDBOLLER språkegen pluralträning. Danskan är inte klar;isländska väntar. Full produkt-/röst-/enhetsöversyn öppen;Cloudflare separat. Nästa konkreta jämförelse:svensk/finsk allmän PENNA/KYNÄ mot befintliga BLYANT,KUGLEPEN ochPEN;franskt/japanskt/koreanskt bläckredskap måste få rätt avgränsning. Granska återstående GLIMMER/trådpynt ochfranskt sandwich utan dubbletter.
+
+
+### danish101 – 2026-11-11T02:19:01.361871Z
+
+Innehålls-/produktionsbygge,TypeScript6GiB,21 riktade tester i6 filer och37 innehålls-/bevarandekontroller passerar.1556 danska poster,164 grammatik,400 unika standard-Lätt-svar och18672 verkliga tvåvalsuppslag;alla danska tecken spelbara.1 ny GUIRLANDE med individuellt Svår-beslut och12 språkpar.116 äldre+12 nya=128 unika granskade par,7 rättade par och6 kontextavgränsade betydelselänkar. Alla äldre svar ochordnivåer bevaras exakt efter deklarerad rollback. Full produkt/röst/enhet/prestanda inte godkänd.
+
+Första bygget underkändes korrekt eftersom3 ändrade sandwichstödpar fortfarande deklarerades identiska med äldre källa. Efter individuell granskning avsamtliga12 variantpar ersattes ärvd stöddeklaration medegna explicita par;valideraren oförändrad. Första riktade testkörningen läste gammal bank efter det misslyckade bygget:7 underkända/14 godkända,inte slutacceptans. Nya exakta ordnivån ändrades från felaktig sträng tillschemaobjekt medword+level. Parallellt TypeScript-försök dödades;sekventiell omkörning med6GiB passerar. Slutbygge ochsamtliga21 tester samt37 kontroller exit0.
+
+128 par är en sammanhängande granskning av7 danska betydelser på12 språk och11 äldre källkontexter. Omfattningen styrs avverkliga betydelsegränser ochärvda variantregler,inte automatisk utfyllnad till160. GUIRLANDE fyller en faktisk lucka;befintliga PEN/BLYANT/KUGLEPEN,GLIMMER/LAMETTA,SANDWICH/SMØRREBRØD dubbleras inte.
+
+Fortsätt dansk full ord-/tematäckning,inklusive återstående lokala barnvisor med belagda rättigheter. Breda PENNA/KYNÄ/Stift ochnorsk GLITTER har funktionell täckning,ingen påtvingad exakt länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.
+
+Återhämtning:senast sparat f55b7e3cb17b6f3b322bc5a82b0159636400da9e,utkast /workspace/scratch/1d034de52893/run22-work. Eget livstidsbundet OS-flock påverifierad värd dd457beb208d,ingen främmande spärr borttagen. Färsk main-kontroll ochförväntad SHA förevarje skrivning;bevara utkast ochavsluta skrivdelen vid konkurrens. Eget lås släpps vid exit. Cloudflare separat;ingen prob.
