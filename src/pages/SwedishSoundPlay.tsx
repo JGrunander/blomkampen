@@ -1,4 +1,4 @@
-import { localSoundPlay, localRounds } from "@/content/localSoundPlay";
+import { localSoundPlay } from "@/content/localSoundPlay";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Volume2 } from "lucide-react";
@@ -7,10 +7,11 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
-import { soundPlayPictures as pictures, soundPlayRounds as allRounds, soundPlayRoundMode, soundPlayText, type SoundPlayMode } from "@/content/swedishSoundPlayWords";
+import { soundPlayPictures as pictures, soundPlayText, type SoundPlayMode } from "@/content/swedishSoundPlayWords";
+import { playableSoundRounds } from "@/content/playableSoundRounds";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
-import { englishPictures, englishRounds } from "@/content/englishSoundPlay";
+import { englishPictures } from "@/content/englishSoundPlay";
 
 const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
 const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp", {
@@ -35,7 +36,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const playLabel = local?.ui[2] ?? (english ? "Play the question" : "Spela upp frågan");
-  const rounds = useMemo(() => language !== "en" && language !== "sv" ? localRounds(language, trainingMode) : english ? englishRounds(trainingMode) : trainingMode === "all" ? allRounds : allRounds.filter(round => soundPlayRoundMode(round[0]) === trainingMode), [language, english, trainingMode]);
+  const rounds = useMemo(() => playableSoundRounds(language, trainingMode), [language, trainingMode]);
   const previousMode = useRef<SoundPlayMode | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
