@@ -1,0 +1,12 @@
+import {expect,it} from 'vitest';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {gameplayWordLevel} from '@/utils/wordLevels';
+import {eligibleGameplayWords} from '@/utils/wordSelection';
+import {answerMatches} from '@/content/answers';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {isWordSolved} from '@/utils/letterInput';
+import source from '../../content/source/danish-109.json';
+it('plays5 sourced song goals with60 independently selected clue pairs,individual levels and playable answers',()=>{const words=publishedWords('da'),a=new Set(alphabetFor('da'));for(const r of source.rows){const e=publishedCatalog.entries.find(e=>e.entryId===r.entry.entryId)!;expect(e).toEqual(r.entry);expect(gameplayWordLevel(words.find(w=>w.entryId===e.entryId)!,'da')).toBe(r.level);expect(answerMatches(e,e.displayWord.toLowerCase(),publishedCatalog.languageVariants.da)).toBe(true);expect(isWordSolved(e.displayWord,a)).toBe(true);for(const l of Object.keys(publishedCatalog.languageVariants) as (keyof typeof publishedCatalog.languageVariants)[]){const p=exerciseHint(publishedCatalog,e,l)!;expect(p.hint).not.toBe(p.vagueHint);expect(p.hint).not.toContain('___');}}expect(words).toHaveLength(1602);expect(eligibleGameplayWords(words,'easy','da')).toHaveLength(400);});
+it('keeps ANDEN for common-gender gang without adding a second place exercise',()=>{const r=source.rows.find(r=>r.entry.displayWord==='ANDEN')!;expect(r.entry.lyricPrompt).toContain('gang');expect(r.entry.hint).not.toContain('plads');expect(r.entry.acceptedAnswers).not.toContain('ANDET');expect(source.rows.find(r=>r.entry.displayWord==='TREDJE')?.level).toBe('hard');expect(source.newPrimaryAnswerForms).toBe(2);});
+it('preserves12 existing nursery entries and180 reviewed source language pairs',()=>{expect(source.originalNursery).toHaveLength(12);expect(source.reviewedOld).toHaveLength(180);for(const e of source.originalNursery)expect(publishedCatalog.entries.find(x=>x.entryId===e.entryId)).toEqual(e);for(const r of source.reviewedOld)expect(exerciseHint(publishedCatalog,publishedCatalog.entries.find(e=>e.entryId===r.entryId)!,r.language as keyof typeof publishedCatalog.languageVariants)).toEqual(r.pair);expect(source.complete).toBe(false);});

@@ -2816,3 +2816,18 @@ Färsk bas samt innehålls- och produktionsbygge passerar. 18 riktade tester i5 
 Fortsätt dansk ord- och tematäckning samt belagda lokala barnvisor. Stäm av TV-format och tidigare semantiska beslut mot granskningskön; inga mekaniska form- eller sångöversättningar. Danskan inte klar; isländska väntar. Uppskjutna röst/enhetsprov och äldre testfel öppna.
 
 Återhämtning:alla källfiler matchade färsk main33e255314a56e79c4bc440636852faee311fc892. Arbetskopia /workspace/scratch/1d034de52893/run25-work. Eget livstidsbundet flock /workspace/scratch/.blomkampen-content.flock på verifierad gemensam värd dd457beb208d;ingen främmande spärr borttagen. Färsk main ochförväntad SHA krävs före sparning;vid konkurrens bevara utkast ochavsluta skrivdelen. Ingen force/överlagring. Eget lås släpps vid exit. Cloudflare separat;ingen prob.
+
+
+### danish109 – 2026-11-11T06:32:26.679295Z
+
+Färsk bas ochslutligt innehålls-/produktionsbygge,21 riktade tester i6 filer,TypeScript6GiB och45 käll-/bevarandekontroller passerar.5 nya runtime-ID:n och2 nya primära stavningar.60 nya språkpar samt180 äldre granskade par.1602 danska poster,196 grammar-completion,17 danska sångluckor,400 unika standard-Lätt-svar och19224 verkliga ledtrådsuppslag. Samtliga tidigare poster,nivåer och12 äldre sångluckor bevaras exakt efter deklarerad rollback. Full produkt/röst/enhet/prestanda ochäldre testfel öppna.
+
+5 nya sångluckor:3 ordningstal och2 nutidsverb.4 Medel/1 Svår.60 nya runtime-språkpar och180 äldre granskade par.2 nya primära stavningar;3 återanvänds i verkliga sångsammanhang. FØRSTE/ANDEN/TREDJE använder verkliga ordningstal för gångerna i sångleken;de äldre ordningsövningarna bevaras. ANDEN får ingen extra den___plads-lucka. RINGER/STÅR har egna direkt/vag-par. De två ordningstalen FØRSTE/TREDJE:s24 par återanvänds efter betydelsegranskning;36 par nyskrivs/anpassas. Källversion ochtextlicens är samma dokumenterade version som108;typografiska apostrofer noterade. Ingen inspelning,melodi eller bild importeras.
+
+Första innehållskontrollen fångade två tomma vaga stödtexter för ANDEN efter att en extra platslucka rensats bort. Egna kinesiska ochjapanska texter införda;slutbygge ochalla kontroller passerar efter rättningen. Ordningstal anges somnumeral,inte adjective. Inga underkända förslag sparas.
+
+Återställning efter miljörensning krävde137 källfiler,full Git-hashkontroll ochberoendeinstallation innan basbygget kunde verifieras. Därefter genomfördes ett sammanhängande block med5 skilda sångmål och240 granskade par. Gemensamma dyra kontroller kördes för hela blocket;inga påhittade verser eller nya ord för att fylla en kvot.
+
+Fortsätt återstående dansk ord- och tematäckning samt belagda lokala barnvisor. Granska kvarvarande TV-/semantikbeslut mot aktuell kö. Danskan inte klar; isländska väntar. Äldre testfel och röst/enhetsprov öppna.
+
+Återhämtning:ny värd dbc2025dd8f6,arbetskopia /workspace/scratch/1d034de52893/run26-work. Miljöunderhåll rensade senaste kopior/beroenden;äldre lokala utkast bevarade.137 källfiler återställda från main42bb205be29ee05204437f0c3f66ff5ca8df0cd6 ochalla1980 Git-blobbar matchade före arbete. Offlineinstallation saknade zod-cache;vanlig npm ci lyckades. Lokal flock knyts till skrivprocessen ochsamordnar inte olika miljöer;färsk main ochförväntad SHA krävs vid sparning. Ingen främmande spärr togs bort;ingen force/överlagring. Eget lås släpps vid exit. Cloudflare separat,ingen prob.
