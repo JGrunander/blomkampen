@@ -17,11 +17,11 @@ test('all questions and labels use initial capitals; every mode has valid rounds
  const counts=Object.fromEntries(soundPlayModes.map(mode=>[mode.value,mode.value==='all'?soundPlayRounds.length:soundPlayRounds.filter(round=>soundPlayRoundMode(round[0])===mode.value).length]));
  for(const count of Object.values(counts))expect(count).toBeGreaterThan(0);
 });
-test('mode can be selected before starting and switched during a solved round',()=>{
+test('starts immediately and switches mode during a solved round',()=>{
  const view=render(<SwedishSoundPlay muted trainingMode="all"/>);
+ expect(screen.queryByRole('button',{name:'Starta Bornholmslek'})).toBeNull();
+ expect(screen.getByRole('heading').textContent).toBe(soundPlayRounds[0][0]);
  view.rerender(<SwedishSoundPlay muted trainingMode="first"/>);
- expect(screen.getByRole('button',{name:'Starta Bornholmslek'})).toBeTruthy();
- fireEvent.click(screen.getByRole('button',{name:'Starta Bornholmslek'}));
  const first=soundPlayRounds.find(round=>soundPlayRoundMode(round[0])==='first')!;
  expect(screen.getByRole('heading').textContent).toBe(first[0]);
  fireEvent.click(screen.getByRole('button',{name:soundPlayText(first[1]),exact:true}));

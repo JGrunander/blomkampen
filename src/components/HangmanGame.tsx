@@ -1113,7 +1113,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={!isSharedCategory ? () => setSoundPlaySelected(true) : undefined}
+                onSoundPlay={!isSharedCategory ? () => { setSoundPlayMode("all"); setSoundPlaySelected(true); } : undefined}
                 onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}

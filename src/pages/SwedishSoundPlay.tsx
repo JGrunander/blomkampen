@@ -28,8 +28,8 @@ type Word = string;
 
 export default function SwedishSoundPlay({ muted, flowerType, potType, trainingMode = "all" }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode }) {
   const rounds = useMemo(() => trainingMode === "all" ? allRounds : allRounds.filter(round => soundPlayRoundMode(round[0]) === trainingMode), [trainingMode]);
-  const previousMode = useRef(trainingMode);
-  const [index, setIndex] = useState(-1);
+  const previousMode = useRef<SoundPlayMode | null>(null);
+  const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
   useEffect(() => () => cancelSpeech(), []);
@@ -37,10 +37,10 @@ export default function SwedishSoundPlay({ muted, flowerType, potType, trainingM
     if (previousMode.current === trainingMode) return;
     previousMode.current = trainingMode;
     cancelSpeech();
-    setIndex(index < 0 ? -1 : 0);
+    setIndex(0);
     setFeedback("");
     setSolved(false);
-    if (index >= 0 && !muted) void speakText(rounds[0][0], "sv");
+    if (!muted) void speakText(rounds[0][0], "sv");
   }, [trainingMode, rounds, muted, index]);
 
 
@@ -56,7 +56,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType, trainingM
     say(rounds[nextIndex][0]);
   }
 
-  const round = index < 0 ? undefined : previousMode.current !== trainingMode ? rounds[0] : rounds[index];
+  const round = previousMode.current !== trainingMode ? rounds[0] : rounds[index];
   function choose(word: Word) {
     const correct = word === round[1];
     const reply = soundPlayText(correct ? "Rätt! " + word + "." : "Det är " + word + ". Försök igen.");
@@ -79,7 +79,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType, trainingM
           </Button>}
         </div>
       </header>
-      {round ? <>
+      <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
         <button type="button" aria-label="Spela upp frågan" title="Spela upp frågan" onClick={() => say(round[0])}
           className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 px-4 py-2 text-white font-bold shadow-md hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
@@ -100,10 +100,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType, trainingM
             <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
           </button>)}</div>
         {!solved && <p role="status">{feedback}</p>}
-      </> : <>
-        <p>Lyssna på frågan och tryck på bilden som passar.</p>
-        <Button onClick={next}>Starta Bornholmslek</Button>
-      </>}
+      </>
   </section>;
 }
 
