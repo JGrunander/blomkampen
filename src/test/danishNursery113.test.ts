@@ -1,0 +1,12 @@
+import {expect,it} from 'vitest';
+import {publishedCatalog,publishedWords} from '@/content/runtime';
+import {exerciseHint} from '@/content/exercises';
+import {answerMatches} from '@/content/answers';
+import {alphabetFor} from '@/utils/gameLanguageRules';
+import {isWordSolved} from '@/utils/letterInput';
+import {gameplayWordLevel} from '@/utils/wordLevels';
+import {eligibleGameplayWords} from '@/utils/wordSelection';
+import source from '../../content/source/danish-113.json';
+it('plays8 additional authentic goals with96 independent clue choices andexplicit exact levels',()=>{const words=publishedWords('da'),alphabet=new Set(alphabetFor('da'));let n=0;for(const r of source.rows){const e=publishedCatalog.entries.find(e=>e.entryId===r.entry.entryId)!;expect(e).toEqual(r.entry);expect(gameplayWordLevel(words.find(w=>w.entryId===e.entryId)!,'da')).toBe(r.level);expect(isWordSolved(e.displayWord,alphabet)).toBe(true);expect(answerMatches(e,e.displayWord.toLocaleLowerCase('da'),publishedCatalog.languageVariants.da)).toBe(true);for(const l of Object.keys(publishedCatalog.languageVariants) as (keyof typeof publishedCatalog.languageVariants)[]){const p=exerciseHint(publishedCatalog,e,l)!;expect(p.hint).not.toBe(p.vagueHint);n++;}}expect(n).toBe(96);expect(words).toHaveLength(1637);});
+it('distinguishes comfortable RAR from theunchanged interpersonal source andpreserves60 oldpairs',()=>{for(const r of source.reviewedOld)expect(exerciseHint(publishedCatalog,publishedCatalog.entries.find(e=>e.entryId===r.entryId)!,r.language as keyof typeof publishedCatalog.languageVariants)).toEqual(r.pair);const rar=source.rows.find(r=>r.entry.displayWord==='RAR')!;expect(rar.entry.hint).toContain('have på');expect(rar.entry.hint).not.toContain('venlig');expect(rar.entry.vagueHint).toContain('hue');expect(publishedCatalog.entries.find(e=>e.entryId==='danish.beginner.82.10')!.hint).toContain('venlig');});
+it('keeps407 Easy exercises separate from400 unique answers andleaves languageacceptance open',()=>{const easy=eligibleGameplayWords(publishedWords('da'),'easy','da');expect(easy).toHaveLength(407);expect(new Set(easy.map(w=>w.word)).size).toBe(400);expect(source.newPrimaryAnswerForms).toBe(3);expect(source.newGrammarEntries).toBe(0);expect(source.complete).toBe(false);});
