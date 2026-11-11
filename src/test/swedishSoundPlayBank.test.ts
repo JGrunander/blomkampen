@@ -2,11 +2,12 @@ import { describe, expect, it } from "vitest";
 import { soundPlayWords, soundPlayPictures, soundPlayRounds } from "../content/swedishSoundPlayWords";
 
 describe("Bornholmslek listening bank", () => {
-  it("offers 300 distinct words and a playable question for every picture", () => {
+  it("preserves 300 sound words and plays every one of the 1,300 pictures", () => {
     expect(soundPlayWords).toHaveLength(300);
     expect(new Set(soundPlayWords.map(([word]) => word)).size).toBe(300);
     expect(new Set(soundPlayRounds.map(([, answer]) => answer))).toEqual(new Set(Object.keys(soundPlayPictures)));
-    expect(soundPlayRounds).toHaveLength(309); // Nine existing rounds remain available.
+    expect(Object.keys(soundPlayPictures)).toHaveLength(1300);
+    expect(soundPlayRounds).toHaveLength(1309);
   });
 
   it("has one answer among three distinct, illustrated options in every round", () => {

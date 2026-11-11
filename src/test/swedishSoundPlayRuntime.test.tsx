@@ -8,10 +8,12 @@ vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div /> }));
 vi.mock("@/utils/speechHelper", () => ({ speakText: vi.fn(), cancelSpeech: vi.fn() }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
-it("plays every old and new round, repeats audio, handles mistakes and loops", () => {
+it("plays every old and new round, repeats audio, handles mistakes and loops", async () => {
   render(<SwedishSoundPlay />);
   fireEvent.click(screen.getByRole("button", { name: "Starta Bornholmslek" }));
   for (const [index, [question, answer, options]] of soundPlayRounds.entries()) {
+    // Let timers, animation cleanup and the test runner process queued work.
+    if (index % 25 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
     expect(screen.getByRole("heading", { name: question })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Lyssna igen" }));
     expect(speakText).toHaveBeenLastCalledWith(question, "sv");
@@ -27,7 +29,7 @@ it("plays every old and new round, repeats audio, handles mistakes and loops", (
     fireEvent.click(screen.getByRole("button", { name: index === soundPlayRounds.length - 1 ? "Spela igen" : "Nästa lek" }));
   }
   expect(screen.getByRole("heading", { name: soundPlayRounds[0][0] })).toBeTruthy();
-}, 30000);
+}, 180000);
 
 it("preserves mute for questions and answer feedback", () => {
   render(<SwedishSoundPlay muted />);

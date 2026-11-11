@@ -6,6 +6,24 @@ import FlowerDisplay, { type FlowerType, type PotType } from "@/components/Flowe
 import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayRounds as rounds } from "@/content/swedishSoundPlayWords";
+import listeningPictures from "@/content/swedishListeningPictures.json";
+
+const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
+const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp", {
+  eager: true, import: "default", query: "?url",
+});
+
+function Picture({ word }: { word: string }) {
+  const index = pictureIndices.get(word);
+  if (index === undefined) return <span aria-hidden="true" className="block text-4xl">{pictures[word]}</span>;
+  const sheet = sheets[`/src/assets/bornholmslek/bilder-${Math.floor(index / 100)}.webp`];
+  const tile = index % 100;
+  return <span aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" style={{
+    backgroundImage: `url("${sheet}")`,
+    backgroundSize: "1000% 1000%",
+    backgroundPosition: `${(tile % 10) * 100 / 9}% ${Math.floor(tile / 10) * 100 / 9}%`,
+  }} />;
+}
 type Word = string;
 
 export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
@@ -56,11 +74,11 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
           className="hint-read-aloud flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg">
           <Volume2 aria-hidden="true" className="h-5 w-5" />
         </button>
-        <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />
+        {!pictureIndices.has(round[1]) && <WordDisplay word={round[1].toLocaleUpperCase("sv")} guessedLetters={new Set<string>()} gameOver={solved} />}
         <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
           <button key={word} disabled={solved} onClick={() => choose(word)} className="rounded-2xl border bg-card p-2 shadow-sm">
-            <span aria-hidden="true" className="block text-4xl">{pictures[word]}</span>
-            <span>{word}</span>
+            <Picture word={word} />
+            <span className="block [overflow-wrap:anywhere]">{word}</span>
           </button>)}</div>
         {!solved && <p role="status">{feedback}</p>}
       </> : <>
@@ -69,3 +87,4 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
       </>}
   </section>;
 }
+

@@ -1,3 +1,5 @@
+import listeningPictures from "./swedishListeningPictures.json";
+
 // A separate listening bank: these words never enter the ordinary All words pool.
 // The optional parts are spoken syllables or the two constituents of a compound.
 // Single-syllable words use an explicitly reviewed consonant-onset comparison.
@@ -142,7 +144,7 @@ export const soundPlayWords: [word: string, picture: string, parts?: string][] =
 
 export type SoundPlayRound = [question: string, answer: string, options: string[]];
 export const soundPlayPictures: Record<string, string> = Object.fromEntries(
-  soundPlayWords.map(([word, picture]) => [word, picture]),
+  [...soundPlayWords.map(([word, picture]) => [word, picture]), ...listeningPictures],
 );
 
 // Conservative groups exclude even potentially similar distractor onsets.
@@ -185,7 +187,7 @@ const rhymePrompts: Record<string, string> = {
 };
 
 // One new round per unique picture word. Keep the nine original rounds intact.
-export const soundPlayRounds: SoundPlayRound[] = [
+const originalSoundPlayRounds: SoundPlayRound[] = [
   ...originalRounds,
   ...soundPlayWords.map(([word, picture, parts], index): SoundPlayRound => {
     const rhyme = rhymePrompts[word];
@@ -212,3 +214,28 @@ export const soundPlayRounds: SoundPlayRound[] = [
     return [question, word, options];
   }),
 ];
+
+// Each picture is a target once. Alternate listening for the first and last
+// name, independently rotating the answer position on the three buttons.
+const listeningRounds = listeningPictures.map(([answer], index): SoundPlayRound => {
+  const other = listeningPictures[(index + 137) % listeningPictures.length][0];
+  const third = listeningPictures[(index + 579) % listeningPictures.length][0];
+  const first = index % 2 === 0;
+  const sequence = first ? [answer, other, third] : [other, third, answer];
+  const options = [third, other];
+  options.splice(index % 3, 0, answer);
+  return [
+    `Vilken bild nämns ${first ? "först" : "sist"}? ${sequence.join(". ")}.`,
+    answer,
+    options,
+  ];
+});
+
+// Introduce the first new picture after the three introductory sound games.
+export const soundPlayRounds: SoundPlayRound[] = originalSoundPlayRounds.flatMap((round, index) => {
+  if (index < 2) return [round];
+  const count = originalSoundPlayRounds.length - 2;
+  const from = Math.floor((index - 2) * listeningRounds.length / count);
+  const to = Math.floor((index - 1) * listeningRounds.length / count);
+  return [round, ...listeningRounds.slice(from, to)];
+});
