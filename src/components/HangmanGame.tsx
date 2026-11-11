@@ -956,20 +956,24 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     ref={reminderButtonRef}
                     onClick={toggleSizeSettings}
                     variant="ghost"
-                    className="relative h-auto min-h-11 min-w-0 rounded-full bg-transparent shadow-none p-0 pr-3.5 text-xs font-extrabold whitespace-normal hover:bg-transparent"
+                    aria-label={sizeSettingsLabel}
+                    className="relative h-auto min-h-24 min-w-0 rounded-full bg-transparent shadow-none p-0 pr-3 text-xs font-extrabold whitespace-normal hover:bg-transparent"
                   >
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 text-white" style={{ filter: "drop-shadow(0 1px 1px #273f36) drop-shadow(0 -1px 1px #273f36)" }}>
                       <span className="absolute inset-y-1 left-0 right-3 rounded-full border-4 border-current" />
-                      <span className="absolute right-0.5 top-[69%] h-1 w-3.5 rotate-45 rounded-full bg-current" />
+                      <span className="absolute right-0.5 top-[83%] h-1 w-5 rotate-45 rounded-full bg-current" />
                     </span>
-                    <span className="relative px-3 py-2 text-foreground">{sizeSettingsLabel}</span>
+                    <span className="relative flex aspect-square w-24 items-center justify-center px-3 py-3 text-center leading-tight text-foreground">
+                      {language === "sv" ? <span>Ändra<br />storlek på<br />spelet</span> : sizeSettingsLabel}
+                    </span>
                   </Button>
                   <Button
                     variant="outline"
                     onClick={hideSizeText}
-                    className="h-auto min-h-10 max-w-36 sm:max-w-44 px-3 py-2 rounded-2xl bg-popover text-popover-foreground text-sm font-bold leading-tight whitespace-normal shadow-sm"
+                    aria-label={hideSizeTextLabel}
+                    className="h-auto min-h-24 w-24 max-w-24 px-2 py-2 rounded-2xl bg-popover text-popover-foreground text-xs font-bold leading-tight whitespace-normal shadow-sm"
                   >
-                    {hideSizeTextLabel}
+                    {language === "sv" ? <span>Visa inte<br />denna<br />text<br />igen</span> : hideSizeTextLabel}
                   </Button>
                 </motion.div>
               )}
