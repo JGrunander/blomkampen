@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { ArrowRight, Check, Volume2 } from "lucide-react";
 import WordDisplay from "@/components/WordDisplay";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
@@ -37,7 +37,19 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
   }
 
   return <section lang="sv" aria-label="Bornholmslek" className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
+      <header className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
+        <div className="justify-self-end">
+          {solved && <p role="status" className="flex flex-wrap items-center justify-center gap-1 rounded-2xl bg-green-100 px-2 py-1 font-bold text-green-900">
+            <Check size={18} aria-hidden="true" />Rätt!<span className="sr-only"> {round[1]}.</span>
+          </p>}
+        </div>
       <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.65} />
+        <div className="justify-self-start">
+          {solved && <Button onClick={next} className="h-auto min-h-11 max-w-full flex-wrap gap-1 whitespace-normal rounded-2xl px-2 py-2 font-bold">
+            {index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}<ArrowRight size={18} aria-hidden="true" />
+          </Button>}
+        </div>
+      </header>
       {round ? <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
         <button type="button" aria-label="Lyssna igen" title="Lyssna igen" onClick={() => say(round[0])}
@@ -50,8 +62,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
             <span aria-hidden="true" className="block text-4xl">{pictures[word]}</span>
             <span>{word}</span>
           </button>)}</div>
-        <p role="status">{feedback}</p>
-        {solved && <Button onClick={next}>{index === rounds.length - 1 ? "Spela igen" : "Nästa lek"}</Button>}
+        {!solved && <p role="status">{feedback}</p>}
       </> : <>
         <p>Lyssna på frågan och tryck på bilden som passar.</p>
         <Button onClick={next}>Starta Bornholmslek</Button>
