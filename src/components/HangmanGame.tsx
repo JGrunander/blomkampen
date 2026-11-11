@@ -967,7 +967,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   <Button
                     variant="outline"
                     onClick={hideSizeText}
-                    className="h-auto min-h-8 max-w-28 sm:max-w-36 px-2 py-1 rounded-2xl bg-popover text-popover-foreground text-[10px] font-bold leading-tight whitespace-normal shadow-sm"
+                    className="h-auto min-h-10 max-w-36 sm:max-w-44 px-3 py-2 rounded-2xl bg-popover text-popover-foreground text-sm font-bold leading-tight whitespace-normal shadow-sm"
                   >
                     {hideSizeTextLabel}
                   </Button>
