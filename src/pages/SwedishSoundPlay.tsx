@@ -6,7 +6,8 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
-import { soundPlayPictures as pictures, soundPlayText, type SoundPlayMode } from "@/content/swedishSoundPlayWords";
+import { soundPlayPictures as pictures, soundPlayText } from "@/content/swedishSoundPlayWords";
+import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
@@ -68,7 +69,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const round = previousMode.current !== trainingMode ? rounds[0] : rounds[index];
   function choose(word: Word) {
     const correct = word === round[1];
-    const reply = soundPlayText(correct ? correctLabel + " " + word + "." : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
+    const comparison = swedish && correct ? round[0].match(/^(Vad rimmar på|Vilket ord börjar med samma ljud som|Vilket ord slutar med samma ljud som) (.+)\?$/u) : null;
+    const explanation = comparison ? (comparison[1] === "Vad rimmar på"
+      ? `${word} rimmar på ${comparison[2]}.`
+      : `${word} och ${comparison[2]} ${comparison[1].includes("börjar") ? "börjar" : "slutar"} med samma ljud.`) : word + ".";
+    const reply = soundPlayText(correct ? correctLabel + " " + explanation : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
     setFeedback(reply);
     say(reply);

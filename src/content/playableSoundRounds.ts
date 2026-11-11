@@ -1,8 +1,10 @@
 import type { ContentLanguage } from "./validation";
 import { englishPictures, englishRounds } from "./englishSoundPlay";
 import { localRounds, localSoundPlay } from "./localSoundPlay";
-import { soundPlayPictures, soundPlayRoundMode, soundPlayRounds, soundPlayText, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
+import { soundPlayPictures, soundPlayRoundMode, soundPlayRounds, soundPlayText, type SoundPlayRound } from "./swedishSoundPlayWords";
 import contrastWords from "./soundPlay/variantWords.json";
+
+import { guidedRounds, type PracticeMode } from "./swedishListeningPath";
 
 const modes = ["rhyme", "onset", "blend", "first", "middle", "last"] as const;
 type Mode = typeof modes[number];
@@ -86,8 +88,30 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
   return rounds;
 }
 
-export function playableSoundRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
+export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
+  if (language === "sv" && mode === "memory") {
+    const banks = (["first", "middle", "last"] as const).map(kind => buildMode(language, kind, pictures));
+    return banks[1].flatMap((_, index) => banks.flatMap(bank => bank[index] ? [bank[index]] : []));
+  }
+  if (mode === "listen" || mode === "syllables" || mode === "compounds" || mode === "ending") {
+    if (language === "sv") return guidedRounds(mode);
+    mode = "all";
+  }
+  if (mode === "memory") mode = "all";
+  if (language === "sv" && mode === "all") {
+    const rhyme = buildMode(language, "rhyme", pictures);
+    const onset = buildMode(language, "onset", pictures);
+    const listen = guidedRounds("listen");
+    const syllables = guidedRounds("syllables");
+    const compounds = guidedRounds("compounds");
+    const ending = guidedRounds("ending");
+    // Each short cycle takes the child from listening to individual sounds.
+    return Array.from({ length: Math.max(rhyme.length, onset.length) }, (_, i) => [
+      listen[i % listen.length], rhyme[i % rhyme.length], syllables[i % syllables.length],
+      compounds[i % compounds.length], onset[i % onset.length], ending[i % ending.length],
+    ]).flat();
+  }
   if (mode !== "all") return buildMode(language, mode, pictures);
   const banks = modes.map(kind => buildMode(language, kind, pictures));
   const rounds: SoundPlayRound[] = [];

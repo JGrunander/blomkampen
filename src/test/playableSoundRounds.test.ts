@@ -28,6 +28,17 @@ describe("the playable sound game", () => {
           && options.every(word => Boolean(pictures[word])))).toBe(true);
         combined.push(...keys);
       }
+      if (code === "sv") {
+        const path = playableSoundRounds(code, "all");
+        const stages = ["listen", "rhyme", "syllables", "compounds", "onset", "ending"] as const;
+        for (const [index, stage] of stages.entries()) {
+          const bank = playableSoundRounds(code, stage);
+          expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(1000);
+          expect(path.filter((_, i) => i % stages.length === index)).toEqual(Array.from({length: path.length / stages.length}, (_, i) => bank[i % bank.length]));
+        }
+        expect(playableSoundRounds(code, "memory").map(key).sort()).toEqual((["first", "middle", "last"] as const).flatMap(stage => playableSoundRounds(code, stage).map(key)).sort());
+        return;
+      }
       expect(playableSoundRounds(code, "all").map(key).sort()).toEqual(combined.sort());
     });
   }

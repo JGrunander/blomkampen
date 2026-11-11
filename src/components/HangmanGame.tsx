@@ -35,7 +35,7 @@ import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
 import SoundPlayModePicker from "./SoundPlayModePicker";
-import { type SoundPlayMode } from "@/content/swedishSoundPlayWords";
+import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import GameCategorySelector from "./GameCategorySelector";
 import DifficultySettings from "./DifficultySettings";
 import LanguageSelector, { Language } from "./LanguageSelector";
