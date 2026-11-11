@@ -169,7 +169,7 @@ export const soundPlayWords: [word: string, picture: string, parts?: string][] =
   ["fallskärm", "🪂", "fall|skärm"], ["dykmask", "🤿", "dyk|mask"],
 ];
 
-export type SoundPlayRound = [question: string, answer: string, options: string[]];
+export type SoundPlayRound = [question: string, answer: string, options: string[], activity?: { clip?: string; taps?: number; unit?: "ord" | "stavelser" }];
 export const soundPlayPictures: Record<string, string> = Object.fromEntries(
   [...soundPlayWords.map(([word, picture]) => [word, picture]), ...listeningPictures],
 );

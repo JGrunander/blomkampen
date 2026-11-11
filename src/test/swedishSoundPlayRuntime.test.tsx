@@ -1,40 +1,54 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
-import { soundPlayRounds } from "../content/swedishSoundPlayWords";
 import { speakText } from "../utils/speechHelper";
 
 vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div /> }));
 vi.mock("@/utils/speechHelper", () => ({ speakText: vi.fn(), cancelSpeech: vi.fn() }));
-afterEach(() => { cleanup(); vi.clearAllMocks(); });
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
-it("plays every old and new round, repeats audio, handles mistakes and loops", async () => {
-  render(<SwedishSoundPlay />);
-  fireEvent.click(screen.getByRole("button", { name: "Starta Bornholmslek" }));
-  for (const [index, [question, answer, options]] of soundPlayRounds.entries()) {
-    // Let timers, animation cleanup and the test runner process queued work.
-    if (index % 25 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
-    expect(screen.getByRole("heading", { name: question })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Lyssna igen" }));
-    expect(speakText).toHaveBeenLastCalledWith(question, "sv");
-    if (index === 10) {
-      const wrong = options.find((word) => word !== answer)!;
-      fireEvent.click(screen.getByRole("button", { name: wrong }));
-      expect(screen.getByRole("status")).toHaveTextContent(`Det är ${wrong}. Försök igen.`);
-      expect(screen.queryByRole("button", { name: "Nästa lek" })).toBeNull();
-    }
-    fireEvent.click(screen.getByRole("button", { name: answer }));
-    expect(screen.getByRole("status")).toHaveTextContent(`Rätt! ${answer}.`);
-    for (const option of options) expect(screen.getByRole("button", { name: option })).toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: index === soundPlayRounds.length - 1 ? "Spela igen" : "Nästa lek" }));
-  }
-  expect(screen.getByRole("heading", { name: soundPlayRounds[0][0] })).toBeTruthy();
-}, 180000);
+it("plays a sound file, replays it and stops it before feedback or a mode change", () => {
+  const play = vi.fn().mockResolvedValue(undefined);
+  const pause = vi.fn();
+  const clips: string[] = [];
+  vi.stubGlobal("Audio", class {
+    play = play;
+    pause = pause;
+    constructor(src: string) { clips.push(src); }
+  });
+  const view = render(<SwedishSoundPlay trainingMode="listen" />);
+  fireEvent.click(screen.getByRole("button", { name: "Spela upp frågan" }));
+  expect(clips).toHaveLength(2);
+  expect(clips[0]).toBe(clips[1]);
+  expect(clips[0]).toContain("knock.mp3");
+  fireEvent.click(screen.getByRole("button", { name: "Dörr" }));
+  expect(screen.getByText("Rätt!")).toBeTruthy();
+  view.rerender(<SwedishSoundPlay trainingMode="phonemes" />);
+  expect(clips.at(-1)).toContain("sol.mp3");
+  expect(pause).toHaveBeenCalled();
+});
 
-it("preserves mute for questions and answer feedback", () => {
-  render(<SwedishSoundPlay muted />);
-  fireEvent.click(screen.getByRole("button", { name: "Starta Bornholmslek" }));
-  fireEvent.click(screen.getByRole("button", { name: "Lyssna igen" }));
-  fireEvent.click(screen.getByRole("button", { name: "stol" }));
+it("lets a child hear a whole sentence, count, retry and move to the next one", () => {
+  render(<SwedishSoundPlay trainingMode="sentence" />);
+  expect(screen.queryByText("Hunden sover.")).toBeNull();
+  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Hunden sover."), "sv");
+  const tap = () => fireEvent.click(screen.getByRole("button", { name: /Tryck här/ }));
+  const check = () => fireEvent.click(screen.getByRole("button", { name: "Klar" }));
+  tap(); check();
+  expect(screen.getByText("0 tryck")).toBeTruthy();
+  tap(); tap(); check();
+  expect(screen.getByText("Rätt!")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: /Nästa lek/ }));
+  expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining("Jag ser dig"), "sv");
+  expect(screen.getByText("0 tryck")).toBeTruthy();
+});
+
+it("keeps a muted listening round silent and shows how to enable playback", () => {
+  const audio = vi.fn();
+  vi.stubGlobal("Audio", audio);
+  render(<SwedishSoundPlay muted trainingMode="listen" />);
+  fireEvent.click(screen.getByRole("button", { name: "Spela upp frågan" }));
+  expect(audio).not.toHaveBeenCalled();
   expect(speakText).not.toHaveBeenCalled();
+  expect(screen.getByText(/Slå på ljudet/)).toBeTruthy();
 });

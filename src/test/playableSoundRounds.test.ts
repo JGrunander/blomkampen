@@ -30,10 +30,17 @@ describe("the playable sound game", () => {
       }
       if (code === "sv") {
         const path = playableSoundRounds(code, "all");
-        const stages = ["listen", "rhyme", "syllables", "compounds", "onset", "ending"] as const;
+        const stages = ["listen", "rhyme", "sentence", "syllables", "compounds", "onset", "ending", "phonemes"] as const;
         for (const [index, stage] of stages.entries()) {
           const bank = playableSoundRounds(code, stage);
-          expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(1000);
+          const course = playableSoundRounds(code, "course");
+          expect(course.slice(index * 3, index * 3 + 3)).toEqual(bank.slice(0, 3));
+          if (stage === "sentence" || stage === "syllables") {
+            expect(bank.every(([, answer, choices, activity]) => activity?.taps === Number(answer) && choices.length === 0)).toBe(true);
+          } else {
+            expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(1000);
+            expect(bank.every(([, answer, choices]) => choices.includes(answer) && choices.every(word => pictures[word]))).toBe(true);
+          }
           expect(path.filter((_, i) => i % stages.length === index)).toEqual(Array.from({length: path.length / stages.length}, (_, i) => bank[i % bank.length]));
         }
         expect(playableSoundRounds(code, "memory").map(key).sort()).toEqual((["first", "middle", "last"] as const).flatMap(stage => playableSoundRounds(code, stage).map(key)).sort());
@@ -43,3 +50,4 @@ describe("the playable sound game", () => {
     });
   }
 });
+

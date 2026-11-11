@@ -4,7 +4,7 @@ import { localRounds, localSoundPlay } from "./localSoundPlay";
 import { soundPlayPictures, soundPlayRoundMode, soundPlayRounds, soundPlayText, type SoundPlayRound } from "./swedishSoundPlayWords";
 import contrastWords from "./soundPlay/variantWords.json";
 
-import { guidedRounds, type PracticeMode } from "./swedishListeningPath";
+import { guidedRounds, tapRounds, type PracticeMode } from "./swedishListeningPath";
 
 const modes = ["rhyme", "onset", "blend", "first", "middle", "last"] as const;
 type Mode = typeof modes[number];
@@ -94,24 +94,29 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     const banks = (["first", "middle", "last"] as const).map(kind => buildMode(language, kind, pictures));
     return banks[1].flatMap((_, index) => banks.flatMap(bank => bank[index] ? [bank[index]] : []));
   }
-  if (mode === "listen" || mode === "syllables" || mode === "compounds" || mode === "ending") {
+  if (mode === "sentence" || mode === "syllables") {
+    if (language === "sv") return tapRounds(mode);
+    mode = "all";
+  }
+  if (mode === "listen" || mode === "phonemes" || mode === "compounds" || mode === "ending") {
     if (language === "sv") return guidedRounds(mode);
     mode = "all";
   }
   if (mode === "memory") mode = "all";
-  if (language === "sv" && mode === "all") {
-    const rhyme = buildMode(language, "rhyme", pictures);
-    const onset = buildMode(language, "onset", pictures);
-    const listen = guidedRounds("listen");
-    const syllables = guidedRounds("syllables");
-    const compounds = guidedRounds("compounds");
-    const ending = guidedRounds("ending");
-    // Each short cycle takes the child from listening to individual sounds.
-    return Array.from({ length: Math.max(rhyme.length, onset.length) }, (_, i) => [
-      listen[i % listen.length], rhyme[i % rhyme.length], syllables[i % syllables.length],
-      compounds[i % compounds.length], onset[i % onset.length], ending[i % ending.length],
-    ]).flat();
+  if (language === "sv" && (mode === "all" || mode === "course")) {
+    const banks = [guidedRounds("listen"), buildMode(language, "rhyme", pictures),
+      tapRounds("sentence"), tapRounds("syllables"), guidedRounds("compounds"),
+      buildMode(language, "onset", pictures), guidedRounds("ending"), guidedRounds("phonemes")];
+    const block = mode === "course" ? 3 : 1;
+    const rounds: SoundPlayRound[] = [];
+    for (let start = 0; start < Math.max(...banks.map(bank => bank.length)); start += block) {
+      for (const bank of banks) {
+        for (let offset = 0; offset < block; offset++) rounds.push(bank[(start + offset) % bank.length]);
+      }
+    }
+    return rounds;
   }
+  if (mode === "course") mode = "all";
   if (mode !== "all") return buildMode(language, mode, pictures);
   const banks = modes.map(kind => buildMode(language, kind, pictures));
   const rounds: SoundPlayRound[] = [];
@@ -120,3 +125,4 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   }
   return rounds;
 }
+

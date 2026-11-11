@@ -7,7 +7,7 @@ import { swedishPracticeModes, type PracticeMode as SoundPlayMode } from "@/cont
 import { englishModes } from "@/content/englishSoundPlay";
 
 const icons: Record<SoundPlayMode, string> = {
-  listen: "👂", syllables: "👏", compounds: "🧩", ending: "🔊", memory: "🧠", all: "🟨🟦", rhyme: "💬", onset: "🔊", blend: "🧩", first: "👂", middle: "👂", last: "👂",
+  course: "👣", sentence: "💬", phonemes: "👂", listen: "👂", syllables: "👏", compounds: "🧩", ending: "🔊", memory: "🧠", all: "🟨🟦", rhyme: "💬", onset: "🔊", blend: "🧩", first: "👂", middle: "👂", last: "👂",
 };
 function ModeIcon({ mode }: { mode: SoundPlayMode }) {
   return <span className="bornholm-mode-icon" aria-hidden="true">{icons[mode]}{(mode === "first" || mode === "middle" || mode === "last") && <small>{mode === "first" ? "1" : mode === "middle" ? "2" : "3"}</small>}</span>;
@@ -34,3 +34,4 @@ export default function SoundPlayModePicker({ language = 'sv', value, onChange }
     </Select.Portal>
   </Select.Root>;
 }
+

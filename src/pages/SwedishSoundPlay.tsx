@@ -6,13 +6,17 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
-import { soundPlayPictures as pictures, soundPlayText } from "@/content/swedishSoundPlayWords";
+import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
+import { isAudioMuted } from "@/utils/audioMute";
 import { englishPictures } from "@/content/englishSoundPlay";
 
+const audioClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.mp3", {
+  eager: true, import: "default", query: "?url",
+});
 const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
 const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp", {
   eager: true, import: "default", query: "?url",
@@ -42,7 +46,49 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
-  useEffect(() => () => cancelSpeech(), []);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const [taps, setTaps] = useState(0);
+  const [audioIssue, setAudioIssue] = useState("");
+  function stopPlayback() {
+    if (audio.current) {
+      audio.current.onerror = null;
+      audio.current.pause();
+      audio.current = null;
+    }
+    cancelSpeech();
+  }
+  useEffect(() => {
+    const handleMute = () => { if (isAudioMuted()) stopPlayback(); };
+    window.addEventListener("blomkampen:audio-muted", handleMute);
+    return () => {
+      window.removeEventListener("blomkampen:audio-muted", handleMute);
+      stopPlayback();
+    };
+  }, []);
+
+  function playRound(item: SoundPlayRound) {
+    stopPlayback();
+    setAudioIssue("");
+    if (muted || isAudioMuted()) {
+      if (swedish) setAudioIssue("Slå på ljudet och tryck på Spela igen.");
+      return;
+    }
+    const activity = item[3];
+    if (activity?.clip) {
+      const clip = new Audio(audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]);
+      audio.current = clip;
+      const onError = () => {
+        if (audio.current === clip) setAudioIssue("Tryck på Spela igen för att höra ljudet.");
+      };
+      clip.onerror = onError;
+      void clip.play().catch(onError);
+    } else {
+      const instruction = activity?.taps
+        ? (activity.unit === "ord" ? "Tryck en gång för varje ord du hör. " : "Tryck en gång för varje stavelse i ordet. ")
+        : "";
+      void speakText(instruction + item[0], language);
+    }
+  }
   useEffect(() => {
     if (previousMode.current === trainingMode) return;
     previousMode.current = trainingMode;
@@ -50,11 +96,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setIndex(0);
     setFeedback("");
     setSolved(false);
-    if (!muted) void speakText(rounds[0][0], language);
+    setTaps(0);
+    playRound(rounds[0]);
   }, [trainingMode, rounds, muted, index, language]);
 
 
   function say(text: string) {
+    stopPlayback();
     if (!muted) void speakText(text, language);
   }
 
@@ -63,10 +111,25 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setIndex(nextIndex);
     setFeedback("");
     setSolved(false);
-    say(rounds[nextIndex][0]);
+    setTaps(0);
+    playRound(rounds[nextIndex]);
   }
 
   const round = previousMode.current !== trainingMode ? rounds[0] : rounds[index];
+  const activity = round[3];
+  const taskLabel = activity?.taps
+    ? (activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
+    : activity?.clip ? round[0] : "Lyssna och välj en bild";
+
+  function checkTaps() {
+    if (!activity?.taps) return;
+    const correct = taps === activity.taps;
+    const reply = correct ? `Rätt! ${round[0]} ${taps} ${taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit}.` : "Lyssna och försök igen.";
+    setSolved(correct);
+    setFeedback(reply);
+    if (!correct) setTaps(0);
+    say(reply);
+  }
   function choose(word: Word) {
     const correct = word === round[1];
     const comparison = swedish && correct ? round[0].match(/^(Vad rimmar på|Vilket ord börjar med samma ljud som|Vilket ord slutar med samma ljud som) (.+)\?$/u) : null;
@@ -94,13 +157,19 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </header>
       <>
-        <h2 className="text-xl font-bold">{swedish && !solved ? "Lyssna och välj en bild" : round[0]}</h2>
-        <button type="button" aria-label={playLabel} title={playLabel} onClick={() => swedish ? void speakText(round[0], language) : say(round[0])}
+        <h2 className="text-xl font-bold">{swedish && !solved ? taskLabel : round[0]}</h2>
+        <button type="button" aria-label={playLabel} title={playLabel} onClick={() => playRound(round)}
           className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 px-4 py-2 text-white font-bold shadow-md hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
           <span>{local?.ui[2] ?? (english ? "Listen again" : "Spela igen")}</span>
         </button>
-        <div className="grid grid-cols-3 gap-2 w-full">{round[2].map((word, position) =>
+        {audioIssue && <p role="status">{audioIssue}</p>}
+        {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2">
+          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14">👏 Tryck här</Button>
+          <output aria-live="polite">{taps} tryck</output>
+          <Button variant="outline" disabled={solved || !taps} onClick={() => setTaps(0)}>Börja om</Button>
+          <Button disabled={solved || !taps} onClick={checkTaps}>Klar</Button>
+        </div> : <div className="grid grid-cols-3 gap-2 w-full">{round[2].map((word, position) =>
           <div key={word} className="flex flex-col gap-1">
           <button disabled={solved} onClick={() => choose(word)} className="flex-1 rounded-2xl border bg-card p-2 shadow-sm"
             aria-label={solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
@@ -113,12 +182,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             {language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
             {(!swedish || solved) && <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>}
           </button>
-          {swedish && !solved && <button type="button" aria-label={`Lyssna på bild ${position + 1}`} onClick={() => void speakText(soundPlayText(word), language)} className="mx-auto grid min-h-11 min-w-11 place-items-center rounded-full border bg-card">
+          {swedish && !solved && <button type="button" aria-label={`Lyssna på bild ${position + 1}`} onClick={() => say(soundPlayText(word))} className="mx-auto grid min-h-11 min-w-11 place-items-center rounded-full border bg-card">
             <Volume2 aria-hidden="true" size={20} />
           </button>}
-          </div>)}</div>
+          </div>)}</div>}
         {!solved && <p role="status">{swedish && feedback ? "Försök igen" : feedback}</p>}
       </>
   </section>;
 }
+
 

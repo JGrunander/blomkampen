@@ -10,8 +10,9 @@ test('keyboard opens the Swedish activities, marks current selection and applies
  const trigger=screen.getByRole('combobox',{name:'Träningssätt'});
  fireEvent.keyDown(trigger,{key:'ArrowDown'});
  const options=await screen.findAllByRole('option');
- expect(options).toHaveLength(8);
+ expect(options).toHaveLength(11);
  expect(screen.getByRole('option',{name:'Alla lägen'}).getAttribute('data-state')).toBe('checked');
  fireEvent.click(screen.getByRole('option',{name:'Rim'}));
  expect(changed).toHaveBeenCalledWith('rhyme');
 });
+

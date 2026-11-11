@@ -20,14 +20,14 @@ test('all questions and labels use initial capitals; every mode has valid rounds
 test('starts immediately and switches mode during a solved round',()=>{
  const view=render(<SwedishSoundPlay muted trainingMode="all"/>);
  expect(screen.queryByRole('button',{name:'Starta Bornholmslek'})).toBeNull();
- expect(screen.getByRole('heading').textContent).toBe(soundPlayRounds[0][0]);
+ expect(screen.getByRole('heading').textContent).toBe('Vad hör du?');
  view.rerender(<SwedishSoundPlay muted trainingMode="first"/>);
  const first=soundPlayRounds.find(round=>soundPlayRoundMode(round[0])==='first')!;
- expect(screen.getByRole('heading').textContent).toBe(first[0]);
+ expect(screen.getByRole('heading').textContent).toBe('Lyssna och välj en bild');
  fireEvent.click(screen.getByRole('button',{name:soundPlayText(first[1])}));
  expect(screen.getByText('Rätt!',{exact:true})).toBeTruthy();
  view.rerender(<SwedishSoundPlay muted trainingMode="rhyme"/>);
  expect(screen.queryByText('Rätt!',{exact:true})).toBeNull();
- expect(screen.getByRole('heading').textContent).toMatch(/^Vad rimmar/);
+ expect(screen.getByRole('heading').textContent).toBe("Lyssna och välj en bild");
  expect(screen.getByRole('button',{name:'Spela upp frågan'})).toBeTruthy();
 });
