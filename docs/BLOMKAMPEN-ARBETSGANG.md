@@ -2992,3 +2992,18 @@ Slutkontroll120: Innehålls-/produktionsbygge,TypeScript app4GiB,40 riktade test
 119+120:1 ny dansk post,588 unika granskade par,89 ändrade/fyllda par varav9 saknade,43 borttagna falska exakta länkar. Inga nya grammatikposter. Två sammanhängande granskade block;nyordsantal ochstödledtrådsrättningar hålls isär. Engångskontrollen förspråklekar rapporteras separat.
 
 Första120-kontrollen fångade8 äldre norska ledtrådsluckor;de fylldes före slutkontroll. Runtime-testet jämförde först rå svensk text medadapter-normaliserad slutpunkt. Exakt råtextbevarande kontrolleras i120:s käll-/rollbackkontroll;runtime-testet kontrollerar facit/kategorier ochde faktiska ändrade ledtrådsuppslagen. Ingen produkttext ellerfryst signatur ändrades föratt dölja felet.
+
+
+### danish121 – 2026-11-11T19:25:51.387Z
+
+12 nya danska ordluckor i belagd morgonsång,9 nya primära svarsstavningar och180 granskade språkpar. Ett äldre engelskt SKY-par rättas så detinte avslöjar detdanska molnordet.5 Lätt/6 Medel/1 Svår;0 nya grammatikposter.
+
+B.S. Ingemann,1837. Wikisource-bidragsgivare,version37871. Äldre text markerad public domain i källan;fördigital återgivning följs CC BY-SA4.0 https://creativecommons.org/licenses/by-sa/4.0/. Endast en ordlucka perbelagd rad. Ingen melodi,inspelning,notbild eller modernt arrangemang importeras.
+
+Två befintliga konkreta betydelser återanvänds efter12-språksgranskning;LYS substantiv ärnytt sammanhang jämfört medfärgadjektivet. Sångens religiösa/poetiska kontext bevaras somsångtext,inte sompåståenden omverklig natur. Titelord somSOLEN/ØSTEN/STIGER/OP läggs inte in somfacit. Ett engelskt par förSKY rättas även i basordet ochdetsamma används i sångmålet;övriga äldre texter,nivåer,facit ochbilder bevaras.
+
+Nästa:stäm av kvarvarande historiska betydelseköer,först SMÖRGÅS/KÖTTBULLAR/HAMBURGARE,RIKKOA ochGLITTER mot befintliga danska mål. Inga synonymdubbletter förattfylla länkköer. Trollmor-sångkontexten ochhel dansk ord-/tematäckning återstår. Röst/enhet/prestanda/äldre testfixturer öppna;isländska väntar.
+Återupptagning:alla spårade basfiler matchade207054a utomfyra kända genererade filer. Eget livstidsbundet flock79068 på6f19727513c0;färsk main/förväntad SHA vid sparning,ingen force/överlagring. Cloudflare separat,ingen prob. Eget lås släpps videxit.
+
+Slutkontroll121: Innehålls-/produktionsbygge,TypeScript app4GiB,43 riktade tester i13 filer och57 käll-/bevarandekontroller passerar.12 nya runtime-ID:n,9 nya primära stavningar,5 Lätt/6 Medel/1 Svår.180 granskade par:144 nya runtime-par och36 äldre par.1 äldre engelskt SKY-par rättat.1668 danska poster,196 grammatik,74 sångluckor,415 vanliga Lätt-poster med403 unika svar;20016 verkliga danska uppslag. Hela föregående banken ochalla äldre nivåbeslut restaureras exakt. Ingen fullsvit/röst/enhet/prestandaacceptans.
+LYS valdes från en annan belagd rad eftersom LYST i den första raden innehöll samma bokstavsföljd och stoppades av befintlig svarsläckekontroll. Ingen validator eller historisk signatur försvagades.
