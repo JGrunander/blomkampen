@@ -282,7 +282,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Word filter (category/word class)
   const [wordFilter, setWordFilter] = useState<WordFilter>({ type: "all" });
   
-  const soundPlayEligible = (language === "sv" || language === "en") && !hasCustomWords && !isSharedCategory;
+  const soundPlayEligible = !hasCustomWords && !isSharedCategory;
   const soundPlay = soundPlayEligible && soundPlaySelected;
 
   // Word class info overlay
@@ -1113,12 +1113,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={!isSharedCategory ? () => { setSoundPlayMode("all"); setSoundPlaySelected(true); } : undefined}
+                onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode("all"); setSoundPlaySelected(true); } : undefined}
                 onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
               />
-              {soundPlay && <SoundPlayModePicker english={language === 'en'} value={soundPlayMode} onChange={setSoundPlayMode} />}
+              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={setSoundPlayMode} />}
             </>
           )}
 
@@ -1198,7 +1198,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
         </div>
 
-        {soundPlay ? <SwedishSoundPlay key={language} english={language === 'en'} muted={muted} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} /> : <>
+        {soundPlay ? <SwedishSoundPlay key={language} language={language} muted={muted} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} /> : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">

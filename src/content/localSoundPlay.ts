@@ -1,0 +1,63 @@
+import type { ContentLanguage } from "./validation";
+import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
+import activities from "./soundPlay/activities.json";
+import pictures0 from "./soundPlay/fi.json";
+import pictures1 from "./soundPlay/nb.json";
+import pictures2 from "./soundPlay/da.json";
+import pictures3 from "./soundPlay/de.json";
+import pictures4 from "./soundPlay/es.json";
+import pictures5 from "./soundPlay/fr.json";
+import pictures6 from "./soundPlay/sr.json";
+import pictures7 from "./soundPlay/zh-Hans.json";
+import pictures8 from "./soundPlay/ja.json";
+import pictures9 from "./soundPlay/ko.json";
+
+const pictures: Record<keyof typeof activities, Record<string, string>> = {
+  "fi": pictures0,
+  "nb": pictures1,
+  "da": pictures2,
+  "de": pictures3,
+  "es": pictures4,
+  "fr": pictures5,
+  "sr": pictures6,
+  "zh-Hans": pictures7,
+  "ja": pictures8,
+  "ko": pictures9,
+};
+const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as const;
+export function localSoundPlay(language: ContentLanguage) {
+  if (language === "sv" || language === "en") return undefined;
+  const activity = activities[language];
+  return { ...activity, pictures: pictures[language], modes: modes.map((value, i) => ({value, label: activity.labels[i]})) };
+}
+
+export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
+  const pack = localSoundPlay(language);
+  if (!pack) return [];
+  const lessons: SoundPlayRound[] = [];
+  for (const [kind, bank] of pack.exercise.entries()) {
+    if (mode !== "all" && mode !== modes[kind + 1]) continue;
+    for (const [i, [cue, answer]] of bank.entries()) {
+      const options = [bank[(i + 1) % bank.length][1], bank[(i + 2) % bank.length][1]];
+      options.splice((kind + i) % 3, 0, answer);
+      lessons.push([pack.questions[kind].replace("%", cue), answer, options]);
+    }
+  }
+  const words = Object.keys(pack.pictures);
+  const separator = " … ";
+  const listeningCount = 2618 - pack.exercise.reduce((n, bank) => n + bank.length, 0);
+  for (let i = 0; i < listeningCount; i++) {
+    const position = i % 3;
+    if (mode !== "all" && mode !== modes[position + 4]) continue;
+    const target = i * 137 % words.length;
+    const cycle = Math.floor(i / words.length);
+    const answer = words[target];
+    const others = [words[(target + 151 + cycle * 23) % words.length], words[(target + 613 + cycle * 47) % words.length]];
+    const sequence = [...others];
+    sequence.splice(position, 0, answer);
+    const options = others.reverse();
+    options.splice(Math.floor(i / 3) % 3, 0, answer);
+    lessons.push([pack.questions[position + 3] + " " + sequence.join(separator), answer, options]);
+  }
+  return lessons;
+}
