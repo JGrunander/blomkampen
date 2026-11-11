@@ -2930,3 +2930,20 @@ Fortsätt dansk ord-/tematäckning,öppna Trollmor-sångkontexten medsäker käl
 Slutligt innehålls- och produktionsbygge,29 riktade tester i8 filer,TypeScript app med6GiB och53 käll-/bevarandekontroller passerar.4 nya danska runtime-ID:n och4 primära stavningar;1 Lätt iNamn-temat,1 Medel och2 Svår förskolbegrepp.187 granskade par:48 nya och139 befintliga.21 äldre par(42 fält) rättade;1 falsk exakt FI-länk borttagen.1651 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar;PIPPI ärseparat Lätt-namn.19812 verkliga danska uppslag. Finska1297 poster oförändrat. Exakt rollback återställer hela tidigare banken ochalla äldre nivåer. Ingen fullsvit,röst/enhet/prestandaacceptans.
 
 Finsk ledtråd i första117-granskningen beskrevLUKIO även undergrundskolans sista år. Denfaktiska12-språkskontrollen visade dessutomfransk skolexamen ochnorsk tvåordsinstruktion somfelaktiga fallbackledtrådar fördetfinska svaret. Eget finskt skolkoncept införs därför meduttryckliga12-språkspar. Förde10 andra skolkontexterna författas finska stödpar före frikopplingen;inget språkval förlorar dem. Äldre källor/signaturer bevaras historiskt. Trollmor ärgranskad köpost menfortsatt öppen,inte dansk innehållsacceptans.
+
+
+### danish118 – 2026-11-11T15:29:36.716333Z
+
+Fyra nya danska skolord med48 egna direkt/vag-par och24 granskade äldre kontrastpar.2 Medel/2 Svår. GRUNDSKOLE äröverordnat skolbegrepp;FOLKESKOLE ochFRISKOLE olika grundskoleformer;EFTERSKOLE ärinternat,inte SKOLEFRITIDSORDNING. BØRNEHAVEKLASSE ärförsta skolåret före1.klasse.12 kontrastpar för GRUNDSKOLE omgranskas från117 ochräknas inte dubbelt somunika par överkontrollpunkterna.
+
+Primära danska utbildningskällor;egna korta definitioner ochvaga kontexter. Inga fasta skolavgifter,exakta åldrar eller juridiska löften införs. Landsspecifika betydelser hålls isär frånordagranna översättningar.
+
+Efter sparad1cb1c238 fortsatte samma körning meddetta delblock.2 Medel/2 Svår bedöms individuellt. Skolformer blirinte varandras exakta översättningar ochEFTERSKOLE förväxlas inte medSFO. Gemensamt genus ochsingular anges föralla4. Inga nya spellägen,teman ellerknappändringar.
+
+117+118 ger8 nya poster och8 primära stavningar.259 granskningshandlingar motsvarar247 unika par eftersom12 GRUNDSKOLE-par från117 återgranskas i118.
+
+Fortsätt återstående dansk ord-/tematäckning ochsäkert belagda lokala barnvisor. Trollmor-kontext ochhistoriska exakta länkköer behöver fortsatt avstämning. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna.
+
+Slutligt innehålls- och produktionsbygge,32 riktade tester i9 filer,TypeScript app med6GiB och54 käll-/bevarandekontroller passerar.4 nya runtime-ID:n och4 primära stavningar,2 Medel/2 Svår,48 egna nya par och24 äldre kontrastpar=72 granskade par.1655 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar och19860 faktiska danska uppslag. Hela föregående bank ochalla äldre nivåbeslut återställs exakt efter rollback.117:s tidigare21 par/42 fält rättningar ochavgränsade finska skolkoncept bevaras. Ingen fullsvit,röst/enhet/prestandaacceptans.
+
+Aktuell kontrollpunkt innehåller inga påståenden omattett landsspecifikt skolord universellt översätter alla high-school-former. FRISKOLE sägsinte automatiskt varaavgiftsfri;EFTERSKOLE ärinternat,inte eftermiddagsfritids;BØRNEHAVEKLASSE ärdel avskolgången före1.klasse. Dessa kontraster ärgranskade påalla12 tillgängliga ledtrådsspråk.

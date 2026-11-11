@@ -1942,37 +1942,29 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish117",
+    "latestCheckpoint": "danish118",
     "latestVerifiedRun": {
-      "date": "2026-11-11T15:21:31.197255Z",
-      "baseCommit": "dd6d6662d4be7a0126665c63d87e241616e32693",
+      "date": "2026-11-11T15:29:36.716333Z",
+      "baseCommit": "1cb1c238fdd8c9cb7a8717154e007f193ccc05a2",
       "complete": false,
       "newPlayableEntries": 4,
       "newPrimaryAnswerForms": 4,
       "newGrammarEntries": 0,
-      "reviewedPairs": 187,
-      "changedPairs": 21,
-      "changedTextFields": 42,
-      "removedFalseExactLinks": 1,
-      "publishedDanishEntries": 1651,
+      "reviewedPairs": 72,
+      "authoredRuntimePairs": 48,
+      "reviewedOldPairs": 24,
+      "overlapWith117Pairs": 12,
+      "publishedDanishEntries": 1655,
       "builtGrammarEntries": 196,
       "builtNurseryEntries": 62,
       "activeEasyExerciseEntries": 410,
       "activeEasyUniqueAnswers": 401,
-      "newNameThemeEasyEntries": 1,
-      "scope": "Fyra nya danska mål:PIPPI,GRUNDSKOLE,UNGDOMSUDDANNELSE ochERHVERVSUDDANNELSE.48 nya egna par och139 befintliga par=187 granskade entryId/språk-par.21 äldre par(42 textfält) rättas kring finska LUKIO ochfinska stödledtrådar för10 andra skolkontexter. Ett falskt exakt FI-mål tas bort;inga nya exakta länkar.0 nya grammar-completion-poster.",
-      "report": "content/source/danish-117.json",
-      "next": "Fortsätt dansk ord-/tematäckning,öppna Trollmor-sångkontexten medsäker käll-/rättighetshantering ochstäm av återstående historiska köer. Pippi-firstname ochutbildningsbegrepp ärdelblock,inte hel språkacceptans. Röst/enhet/prestanda ochäldre testfixturer öppna;isländska väntar.",
-      "boundaries": [
-        "PIPPI får egen dansk förnamnsövning i befintligt Namn-tema via proper-noun ochMänniskor;utanför vanliga Alla ord. Den äldre Barnvisor-klassningen i källspråken ändras inte mekaniskt. Franska Fifi Brindacier ochfinska Peppi Pitkätossu behåller fulla lokala namn,ingen falsk exakt förnamnslänk.",
-        "GRUNDSKOLE ärgrundläggande utbildning;UNGDOMSUDDANNELSE äröverordnat efterföljande utbildningsbegrepp;ERHVERVSUDDANNELSE äryrkesutbildningsväg. Befintligt GYMNASIUM ärdenallmänbildande vägen. Länder ochinstitution/utbildning hålls isär;ingen universell high-school-länk.",
-        "LUKIO fick felaktigt fransk collège/baccalauréat-ledtråd ochnorsk tvåordsinstruktion genom delat conceptId. Nu egets finskt skolkoncept med12 självständiga par. De10 andra källornas finska ledtrådar författas för deras egna skolkontexter,så hintstödet inte försvinner när felkopplingen bryts. Felaktig exakt LUKIO-länk frånengelsk HIGH SCHOOL-variant tas bort,meddess befintliga korrekta finska ledtråd kvar.",
-        "BRODER-gruppen skiljer familjens BROR frånklostrets MUNK ochspråkegna sångtitlar/tiltale. Inga nya mekaniska danska broder-sångluckor.",
-        "TROLLMOR-gruppens20 källpar ärgranskade men svensk sångidentitet ochdansk lämplig målövning förblir öppen;generiska TROLD täcker inte modersrollen. Ingen text ur skyddad svensk vaggvisa kopieras."
-      ],
-      "verification": "Slutligt innehålls- och produktionsbygge,29 riktade tester i8 filer,TypeScript app med6GiB och53 käll-/bevarandekontroller passerar.4 nya danska runtime-ID:n och4 primära stavningar;1 Lätt iNamn-temat,1 Medel och2 Svår förskolbegrepp.187 granskade par:48 nya och139 befintliga.21 äldre par(42 fält) rättade;1 falsk exakt FI-länk borttagen.1651 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar;PIPPI ärseparat Lätt-namn.19812 verkliga danska uppslag. Finska1297 poster oförändrat. Exakt rollback återställer hela tidigare banken ochalla äldre nivåer. Ingen fullsvit,röst/enhet/prestandaacceptans."
+      "scope": "Fyra nya danska skolord med48 egna direkt/vag-par och24 granskade äldre kontrastpar.2 Medel/2 Svår. GRUNDSKOLE äröverordnat skolbegrepp;FOLKESKOLE ochFRISKOLE olika grundskoleformer;EFTERSKOLE ärinternat,inte SKOLEFRITIDSORDNING. BØRNEHAVEKLASSE ärförsta skolåret före1.klasse.12 kontrastpar för GRUNDSKOLE omgranskas från117 ochräknas inte dubbelt somunika par överkontrollpunkterna.",
+      "report": "content/source/danish-118.json",
+      "next": "Fortsätt återstående dansk ord-/tematäckning ochsäkert belagda lokala barnvisor. Trollmor-kontext ochhistoriska exakta länkköer behöver fortsatt avstämning. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna.",
+      "verification": "Slutligt innehålls- och produktionsbygge,32 riktade tester i9 filer,TypeScript app med6GiB och54 käll-/bevarandekontroller passerar.4 nya runtime-ID:n och4 primära stavningar,2 Medel/2 Svår,48 egna nya par och24 äldre kontrastpar=72 granskade par.1655 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar och19860 faktiska danska uppslag. Hela föregående bank ochalla äldre nivåbeslut återställs exakt efter rollback.117:s tidigare21 par/42 fält rättningar ochavgränsade finska skolkoncept bevaras. Ingen fullsvit,röst/enhet/prestandaacceptans."
     },
-    "next": "Fortsätt dansk ord-/tematäckning,öppna Trollmor-sångkontexten medsäker käll-/rättighetshantering ochstäm av återstående historiska köer. Pippi-firstname ochutbildningsbegrepp ärdelblock,inte hel språkacceptans. Röst/enhet/prestanda ochäldre testfixturer öppna;isländska väntar."
+    "next": "Fortsätt återstående dansk ord-/tematäckning ochsäkert belagda lokala barnvisor. Trollmor-kontext ochhistoriska exakta länkköer behöver fortsatt avstämning. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10853,7 +10845,39 @@
     "host": "6f19727513c0",
     "workspace": "/workspace/scratch/1d034de52893/run35-work",
     "policy": "Spårade källor matchade färsk main före arbete utom4 kända genererade arbetsfiler sominte sparas. Exklusivt livstidsbundet OS-flock erhölls atomiskt i session37602 utan att ta bort någon spärr. Färsk main ochförväntad SHA vid sparning;ingen force/överlagring. Eget lås släpps videxit. Cloudflare separat,ingen prob.",
-    "latestSavedLanguageCommit": "dd6d6662d4be7a0126665c63d87e241616e32693",
-    "next": "Fortsätt dansk ord-/tematäckning,öppna Trollmor-sångkontexten medsäker käll-/rättighetshantering ochstäm av återstående historiska köer. Pippi-firstname ochutbildningsbegrepp ärdelblock,inte hel språkacceptans. Röst/enhet/prestanda ochäldre testfixturer öppna;isländska väntar."
+    "latestSavedLanguageCommit": "1cb1c238fdd8c9cb7a8717154e007f193ccc05a2",
+    "next": "Fortsätt återstående dansk ord-/tematäckning ochsäkert belagda lokala barnvisor. Trollmor-kontext ochhistoriska exakta länkköer behöver fortsatt avstämning. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna."
+  },
+  "danish118": {
+    "date": "2026-11-11T15:29:36.716333Z",
+    "baseCommit": "1cb1c238fdd8c9cb7a8717154e007f193ccc05a2",
+    "complete": false,
+    "newPlayableEntries": 4,
+    "newPrimaryAnswerForms": 4,
+    "newGrammarEntries": 0,
+    "reviewedPairs": 72,
+    "authoredRuntimePairs": 48,
+    "reviewedOldPairs": 24,
+    "overlapWith117Pairs": 12,
+    "publishedDanishEntries": 1655,
+    "builtGrammarEntries": 196,
+    "builtNurseryEntries": 62,
+    "activeEasyExerciseEntries": 410,
+    "activeEasyUniqueAnswers": 401,
+    "scope": "Fyra nya danska skolord med48 egna direkt/vag-par och24 granskade äldre kontrastpar.2 Medel/2 Svår. GRUNDSKOLE äröverordnat skolbegrepp;FOLKESKOLE ochFRISKOLE olika grundskoleformer;EFTERSKOLE ärinternat,inte SKOLEFRITIDSORDNING. BØRNEHAVEKLASSE ärförsta skolåret före1.klasse.12 kontrastpar för GRUNDSKOLE omgranskas från117 ochräknas inte dubbelt somunika par överkontrollpunkterna.",
+    "report": "content/source/danish-118.json",
+    "next": "Fortsätt återstående dansk ord-/tematäckning ochsäkert belagda lokala barnvisor. Trollmor-kontext ochhistoriska exakta länkköer behöver fortsatt avstämning. Danskan inte klar;isländska väntar. Röst/enhet/prestanda ochäldre testfixturer öppna.",
+    "verification": "Slutligt innehålls- och produktionsbygge,32 riktade tester i9 filer,TypeScript app med6GiB och54 käll-/bevarandekontroller passerar.4 nya runtime-ID:n och4 primära stavningar,2 Medel/2 Svår,48 egna nya par och24 äldre kontrastpar=72 granskade par.1655 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar och19860 faktiska danska uppslag. Hela föregående bank ochalla äldre nivåbeslut återställs exakt efter rollback.117:s tidigare21 par/42 fält rättningar ochavgränsade finska skolkoncept bevaras. Ingen fullsvit,röst/enhet/prestandaacceptans."
+  },
+  "run35Aggregate": {
+    "newEntries": 8,
+    "newPrimaryForms": 8,
+    "reviewedPairActions": 259,
+    "uniqueReviewedPairs": 247,
+    "overlapBetweenCheckpoints": 12,
+    "changedOldPairs": 21,
+    "newGrammarEntries": 0,
+    "removedFalseExactLinks": 1,
+    "countNote": "117:187 par;118:72 par.12 äldre GRUNDSKOLE-par omgranskas i118.187+72-12=247 unika entryId/språk-par;inte259 olika par ellernya ord.8 nya poster/8 primära stavningar;finska1297 poster oförändrat."
   }
 }
