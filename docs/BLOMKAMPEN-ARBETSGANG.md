@@ -2715,3 +2715,18 @@ Första bygget underkändes korrekt eftersom3 ändrade sandwichstödpar fortfara
 Fortsätt dansk full ord-/tematäckning,inklusive återstående lokala barnvisor med belagda rättigheter. Breda PENNA/KYNÄ/Stift ochnorsk GLITTER har funktionell täckning,ingen påtvingad exakt länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.
 
 Återhämtning:senast sparat f55b7e3cb17b6f3b322bc5a82b0159636400da9e,utkast /workspace/scratch/1d034de52893/run22-work. Eget livstidsbundet OS-flock påverifierad värd dd457beb208d,ingen främmande spärr borttagen. Färsk main-kontroll ochförväntad SHA förevarje skrivning;bevara utkast ochavsluta skrivdelen vid konkurrens. Eget lås släpps vid exit. Cloudflare separat;ingen prob.
+
+
+### danish102 – 2026-11-11T02:28:31.661Z
+
+Innehålls-/produktionsbygge,21 riktade tester i6 filer,38 käll-/bevarandekontroller och14 riktade tvåvalsuppslag passerar efter sista interpunktionsrättningen. Helbanken1556 poster/18672 verkliga ledtrådsuppslag ochspelbara danska tecken,400 unika standard-Lätt-svar. En betydelselänk JOULUKINKKU→befintlig JULESKINKE,7 datum-/interpunktionspar rättade,14 äldre par individuellt granskade. Inga nya poster eller nivåändringar i detta delblock;hela äldre banken restaureras exakt ochordnivåfilen oförändrad. TypeScript6GiB passerade för föregående delblock;senare ändringar är endast validerade innehålls-/byggdata. Full produkt/röst/enhet/prestanda fortfarande öppen.
+
+Första tillämpningskontrollen jämförde pre-publiceringsmetadata medpublicerat snapshot. Kontroll avgränsad till deklarerade stabila fält ochlänken;hela publicerade bankens ursprungliga SHA256 bevaras ochverifieras efter rollback,ingen baslinje omskriven.
+
+Sammanlagt denna körning:1 ny dansk ordövning/primär stavning,0 nya grammatikposter,142 unika granskade par,14 rättade äldre par och7 betydelselänkar. Första sparade kontrollpunkt ac863e8d36fea7e1ce36c304df4809fd6b8b7f4e;fortsatt därefter medett oberoende julskinkeblock. Befintliga svar återanvänds ochbreda betydelser lämnas utan falska exakta länkar. Ledger:docs/content-review/danish-run22-review-accounting.json.
+
+Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.
+
+Stora JS-chunkar ochåldrad Browserslist är kvarstående byggvarningar. Största bankchunk17 639 374 byte under20MiB;DevPanel ej SW-precachad. Full prestanda/offline/enhetsacceptans inte utförd.
+
+Återhämtning:senast sparat ac863e8d36fea7e1ce36c304df4809fd6b8b7f4e;utkast /workspace/scratch/1d034de52893/run22-work. Eget OS-flock hålls avskrivprocess påverifierad värd dd457beb208d ochsläpps vid exit. Main måste vara oförändrad ochGitHub kräver förväntad SHA;ingen force eller automatisk överlagring. Cloudflare separat,ingen prob.

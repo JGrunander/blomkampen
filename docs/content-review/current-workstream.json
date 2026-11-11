@@ -1942,27 +1942,27 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish101",
+    "latestCheckpoint": "danish102",
     "latestVerifiedRun": {
-      "date": "2026-11-11T02:19:01.361871Z",
-      "baseCommit": "f55b7e3cb17b6f3b322bc5a82b0159636400da9e",
+      "date": "2026-11-11T02:28:31.661Z",
+      "baseCommit": "ac863e8d36fea7e1ce36c304df4809fd6b8b7f4e",
       "complete": false,
-      "newPlayableEntries": 1,
-      "newPrimaryAnswerForms": 1,
+      "newPlayableEntries": 0,
       "newGrammarEntries": 0,
-      "reviewedPairs": 128,
+      "newPrimaryAnswerForms": 0,
+      "reviewedPairs": 14,
       "changedPairs": 7,
-      "newMeaningLinks": 6,
+      "newMeaningLinks": 1,
       "publishedDanishEntries": 1556,
-      "activeEasyUniqueAnswers": 400,
       "builtGrammarEntries": 164,
-      "verification": "Innehålls-/produktionsbygge,TypeScript6GiB,21 riktade tester i6 filer och37 innehålls-/bevarandekontroller passerar.1556 danska poster,164 grammatik,400 unika standard-Lätt-svar och18672 verkliga tvåvalsuppslag;alla danska tecken spelbara.1 ny GUIRLANDE med individuellt Svår-beslut och12 språkpar.116 äldre+12 nya=128 unika granskade par,7 rättade par och6 kontextavgränsade betydelselänkar. Alla äldre svar ochordnivåer bevaras exakt efter deklarerad rollback. Full produkt/röst/enhet/prestanda inte godkänd.",
-      "next": "Fortsätt dansk full ord-/tematäckning,inklusive återstående lokala barnvisor med belagda rättigheter. Breda PENNA/KYNÄ/Stift ochnorsk GLITTER har funktionell täckning,ingen påtvingad exakt länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
-      "initialFailures": "Första bygget underkändes korrekt eftersom3 ändrade sandwichstödpar fortfarande deklarerades identiska med äldre källa. Efter individuell granskning avsamtliga12 variantpar ersattes ärvd stöddeklaration medegna explicita par;valideraren oförändrad. Första riktade testkörningen läste gammal bank efter det misslyckade bygget:7 underkända/14 godkända,inte slutacceptans. Nya exakta ordnivån ändrades från felaktig sträng tillschemaobjekt medword+level. Parallellt TypeScript-försök dödades;sekventiell omkörning med6GiB passerar. Slutbygge ochsamtliga21 tester samt37 kontroller exit0.",
-      "remainingReviewGroups": 133,
-      "remainingSourceContexts": 280
+      "activeEasyUniqueAnswers": 400,
+      "verification": "Innehålls-/produktionsbygge,21 riktade tester i6 filer,38 käll-/bevarandekontroller och14 riktade tvåvalsuppslag passerar efter sista interpunktionsrättningen. Helbanken1556 poster/18672 verkliga ledtrådsuppslag ochspelbara danska tecken,400 unika standard-Lätt-svar. En betydelselänk JOULUKINKKU→befintlig JULESKINKE,7 datum-/interpunktionspar rättade,14 äldre par individuellt granskade. Inga nya poster eller nivåändringar i detta delblock;hela äldre banken restaureras exakt ochordnivåfilen oförändrad. TypeScript6GiB passerade för föregående delblock;senare ändringar är endast validerade innehålls-/byggdata. Full produkt/röst/enhet/prestanda fortfarande öppen.",
+      "next": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
+      "remainingReviewGroups": 132,
+      "remainingSourceContexts": 279,
+      "initialFailure": "Första tillämpningskontrollen jämförde pre-publiceringsmetadata medpublicerat snapshot. Kontroll avgränsad till deklarerade stabila fält ochlänken;hela publicerade bankens ursprungliga SHA256 bevaras ochverifieras efter rollback,ingen baslinje omskriven."
     },
-    "next": "Fortsätt dansk full ord-/tematäckning,inklusive återstående lokala barnvisor med belagda rättigheter. Breda PENNA/KYNÄ/Stift ochnorsk GLITTER har funktionell täckning,ingen påtvingad exakt länk. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat."
+    "next": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat."
   },
   "finnishVocabulary07": {
     "added": 138,
@@ -10294,10 +10294,53 @@
     "remainingSourceContexts": 280
   },
   "recoveryRun22": {
-    "previousSavedLanguageCommit": "f55b7e3cb17b6f3b322bc5a82b0159636400da9e",
+    "previousSavedLanguageCommit": "ac863e8d36fea7e1ce36c304df4809fd6b8b7f4e",
     "draft": "/workspace/scratch/1d034de52893/run22-work",
     "lock": "Own lifetime OS flock;host dd457beb208d,path /workspace/scratch/.blomkampen-content.flock. No foreign lock removed. Fresh main and expected SHA required.",
     "baseline": "1944 spårade källfiler stämmer motfärsk main;3 genererade publika ordlistor ochgenererad hanziReadings.json avviker efter byggen ochläggs inte i innehållscommit.",
     "cloudflare": "Separate;not probed."
+  },
+  "danish102": {
+    "date": "2026-11-11T02:28:31.661Z",
+    "baseCommit": "ac863e8d36fea7e1ce36c304df4809fd6b8b7f4e",
+    "complete": false,
+    "newPlayableEntries": 0,
+    "newGrammarEntries": 0,
+    "newPrimaryAnswerForms": 0,
+    "reviewedPairs": 14,
+    "changedPairs": 7,
+    "newMeaningLinks": 1,
+    "publishedDanishEntries": 1556,
+    "builtGrammarEntries": 164,
+    "activeEasyUniqueAnswers": 400,
+    "verification": "Innehålls-/produktionsbygge,21 riktade tester i6 filer,38 käll-/bevarandekontroller och14 riktade tvåvalsuppslag passerar efter sista interpunktionsrättningen. Helbanken1556 poster/18672 verkliga ledtrådsuppslag ochspelbara danska tecken,400 unika standard-Lätt-svar. En betydelselänk JOULUKINKKU→befintlig JULESKINKE,7 datum-/interpunktionspar rättade,14 äldre par individuellt granskade. Inga nya poster eller nivåändringar i detta delblock;hela äldre banken restaureras exakt ochordnivåfilen oförändrad. TypeScript6GiB passerade för föregående delblock;senare ändringar är endast validerade innehålls-/byggdata. Full produkt/röst/enhet/prestanda fortfarande öppen.",
+    "next": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
+    "remainingReviewGroups": 132,
+    "remainingSourceContexts": 279,
+    "initialFailure": "Första tillämpningskontrollen jämförde pre-publiceringsmetadata medpublicerat snapshot. Kontroll avgränsad till deklarerade stabila fält ochlänken;hela publicerade bankens ursprungliga SHA256 bevaras ochverifieras efter rollback,ingen baslinje omskriven."
+  },
+  "run22Aggregate": {
+    "date": "2026-11-11T02:28:31.661Z",
+    "checkpoints": [
+      "danish101",
+      "danish102"
+    ],
+    "newPlayableEntries": 1,
+    "newPrimaryForms": 1,
+    "newGrammarEntries": 0,
+    "reviewedUniquePairs": 142,
+    "reviewedOldPairs": 130,
+    "newAuthoredPairs": 12,
+    "changedOldPairs": 14,
+    "newMeaningLinks": 7,
+    "publishedDanishEntries": 1556,
+    "builtGrammarEntries": 164,
+    "activeEasyUniqueAnswers": 400,
+    "wholeBankLookupDirections": 18672,
+    "accounting": "101:84 native+22 källnative/danska stöd+10 ytterligare sandwichstöd=116 äldre,12 nya.102:12 andra native+2 finska källpar=14 äldre. Inga överlappande par mellan delblocken.",
+    "verification": "Innehålls-/produktionsbygge,21 riktade tester i6 filer,38 käll-/bevarandekontroller och14 riktade tvåvalsuppslag passerar efter sista interpunktionsrättningen. Helbanken1556 poster/18672 verkliga ledtrådsuppslag ochspelbara danska tecken,400 unika standard-Lätt-svar. En betydelselänk JOULUKINKKU→befintlig JULESKINKE,7 datum-/interpunktionspar rättade,14 äldre par individuellt granskade. Inga nya poster eller nivåändringar i detta delblock;hela äldre banken restaureras exakt ochordnivåfilen oförändrad. TypeScript6GiB passerade för föregående delblock;senare ändringar är endast validerade innehålls-/byggdata. Full produkt/röst/enhet/prestanda fortfarande öppen.",
+    "buildNotes": "Stora JS-chunkar ochåldrad Browserslist är kvarstående byggvarningar. Största bankchunk17 639 374 byte under20MiB;DevPanel ej SW-precachad. Full prestanda/offline/enhetsacceptans inte utförd.",
+    "remaining": "Fortsätt dansk full ord-/tematäckning från132 grupper/279 källsammanhang i granskningskön;det är inte antal saknade ord. Bedöm bred SMÖRGÅS kontra öppet/slutet bröd ochnorsk GJENNOM HELE med språkegen fraskontext,utan dubbletter eller falska exakta länkar. Lokala barnviseluckor kräver verklig text ochbelagda rättigheter. Danskan är inte klar;isländska väntar. Full produkt/röst/enhet/prestanda öppen;Cloudflare separat.",
+    "complete": false
   }
 }
