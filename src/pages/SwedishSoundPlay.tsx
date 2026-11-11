@@ -5,7 +5,8 @@ import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { Button } from "@/components/ui/button";
 
-import { soundPlayPictures as pictures, soundPlayRounds as rounds } from "@/content/swedishSoundPlayWords";
+import { soundPlayPictures as pictures, soundPlayRoundsByMode } from "@/content/swedishSoundPlayWords";
+import SoundPlayModePicker, { type SoundPlayMode } from "@/components/SoundPlayModePicker";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
@@ -26,7 +27,22 @@ function Picture({ word }: { word: string }) {
 }
 type Word = string;
 
-export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted?: boolean; flowerType?: FlowerType; potType?: PotType }) {
+type GameProps = { muted?: boolean; flowerType?: FlowerType; potType?: PotType };
+
+export default function SwedishSoundPlay({ mode, onModeChange, ...props }: GameProps & {
+  mode?: SoundPlayMode;
+  onModeChange?: (mode: SoundPlayMode) => void;
+}) {
+  const [localMode, setLocalMode] = useState<SoundPlayMode>("mixed");
+  const selected = mode ?? localMode;
+  return <SoundGame key={selected} {...props} mode={selected} onModeChange={onModeChange ?? setLocalMode} />;
+}
+
+function SoundGame({ mode, onModeChange, muted, flowerType, potType }: GameProps & {
+  mode: SoundPlayMode;
+  onModeChange: (mode: SoundPlayMode) => void;
+}) {
+  const rounds = soundPlayRoundsByMode[mode];
   const [index, setIndex] = useState(-1);
   const [feedback, setFeedback] = useState("");
   const [solved, setSolved] = useState(false);
@@ -68,6 +84,7 @@ export default function SwedishSoundPlay({ muted, flowerType, potType }: { muted
           </Button>}
         </div>
       </header>
+      <SoundPlayModePicker value={mode} onChange={onModeChange} />
       {round ? <>
         <h2 className="text-xl font-bold">{round[0]}</h2>
         <button type="button" aria-label="Lyssna igen" title="Lyssna igen" onClick={() => say(round[0])}

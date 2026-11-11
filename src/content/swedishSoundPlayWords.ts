@@ -239,3 +239,5 @@ export const soundPlayRounds: SoundPlayRound[] = originalSoundPlayRounds.flatMap
   const to = Math.floor((index - 1) * listeningRounds.length / count);
   return [round, ...listeningRounds.slice(from, to)];
 });
+
+export const soundPlayRoundsByMode = { mixed: soundPlayRounds, sounds: originalSoundPlayRounds, order: listeningRounds };
