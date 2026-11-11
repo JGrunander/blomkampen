@@ -2911,3 +2911,22 @@ Efter sparad d9d4b576 fortsatte samma körning mednästa sammanhängande block. 
 Slutligt innehålls- och produktionsbygge,27 riktade tester i8 filer,TypeScript app med6GiB och52 käll-/bevarandekontroller passerar.10 nya runtime-ID:n och8 nya primära stavningar.3 Lätt/5 Medel/2 Svår individuellt bedömda;96 egna nya runtime-par,24 återanvända runtime-par och24 äldre par=144 granskade par.1647 danska poster,196 grammatik,62 sångluckor,410 Lätt-poster med401 unika svar och19764 verkliga ledtrådsuppslag. Hela föregående bank ochalla äldre nivåmappningar restaureras exakt efter rollback. Ingen full produkt/röst/enhet/prestandaacceptans.
 
 116-kontrollen fångade först medium iäldre tvåvärdesfältet difficulty;det rättades tilleasy/hard medan alla tre exakta ordnivåer bevaras iordnivåfilen. Inga underkända byggförsök eller pågående kontroller räknas somacceptans. 115+116 ger186 granskade par och10 nya poster i denna körning;inte186 nya ord.
+
+
+### danish117 – 2026-11-11T15:21:31.197255Z
+
+Fyra nya danska mål:PIPPI,GRUNDSKOLE,UNGDOMSUDDANNELSE ochERHVERVSUDDANNELSE.48 nya egna par och139 befintliga par=187 granskade entryId/språk-par.21 äldre par(42 textfält) rättas kring finska LUKIO ochfinska stödledtrådar för10 andra skolkontexter. Ett falskt exakt FI-mål tas bort;inga nya exakta länkar.0 nya grammar-completion-poster.
+
+PIPPI får egen dansk förnamnsövning i befintligt Namn-tema via proper-noun ochMänniskor;utanför vanliga Alla ord. Den äldre Barnvisor-klassningen i källspråken ändras inte mekaniskt. Franska Fifi Brindacier ochfinska Peppi Pitkätossu behåller fulla lokala namn,ingen falsk exakt förnamnslänk.
+GRUNDSKOLE ärgrundläggande utbildning;UNGDOMSUDDANNELSE äröverordnat efterföljande utbildningsbegrepp;ERHVERVSUDDANNELSE äryrkesutbildningsväg. Befintligt GYMNASIUM ärdenallmänbildande vägen. Länder ochinstitution/utbildning hålls isär;ingen universell high-school-länk.
+LUKIO fick felaktigt fransk collège/baccalauréat-ledtråd ochnorsk tvåordsinstruktion genom delat conceptId. Nu egets finskt skolkoncept med12 självständiga par. De10 andra källornas finska ledtrådar författas för deras egna skolkontexter,så hintstödet inte försvinner när felkopplingen bryts. Felaktig exakt LUKIO-länk frånengelsk HIGH SCHOOL-variant tas bort,meddess befintliga korrekta finska ledtråd kvar.
+BRODER-gruppen skiljer familjens BROR frånklostrets MUNK ochspråkegna sångtitlar/tiltale. Inga nya mekaniska danska broder-sångluckor.
+TROLLMOR-gruppens20 källpar ärgranskade men svensk sångidentitet ochdansk lämplig målövning förblir öppen;generiska TROLD täcker inte modersrollen. Ingen text ur skyddad svensk vaggvisa kopieras.
+
+Fakta kontrollerade i primärkällor,egna korta ledtrådar. Inga bok-/sångtexter,bilder,ljud eller inspelningar kopieras. Trollmors svenska sångidentitet hålls öppen;ingen olicensierad sånglucka eller generisk trold-dubblett införs.
+
+Fortsätt dansk ord-/tematäckning,öppna Trollmor-sångkontexten medsäker käll-/rättighetshantering ochstäm av återstående historiska köer. Pippi-firstname ochutbildningsbegrepp ärdelblock,inte hel språkacceptans. Röst/enhet/prestanda ochäldre testfixturer öppna;isländska väntar.
+
+Slutligt innehålls- och produktionsbygge,29 riktade tester i8 filer,TypeScript app med6GiB och53 käll-/bevarandekontroller passerar.4 nya danska runtime-ID:n och4 primära stavningar;1 Lätt iNamn-temat,1 Medel och2 Svår förskolbegrepp.187 granskade par:48 nya och139 befintliga.21 äldre par(42 fält) rättade;1 falsk exakt FI-länk borttagen.1651 danska poster,196 grammatik,62 sångluckor,410 vanliga Lätt-poster/401 unika svar;PIPPI ärseparat Lätt-namn.19812 verkliga danska uppslag. Finska1297 poster oförändrat. Exakt rollback återställer hela tidigare banken ochalla äldre nivåer. Ingen fullsvit,röst/enhet/prestandaacceptans.
+
+Finsk ledtråd i första117-granskningen beskrevLUKIO även undergrundskolans sista år. Denfaktiska12-språkskontrollen visade dessutomfransk skolexamen ochnorsk tvåordsinstruktion somfelaktiga fallbackledtrådar fördetfinska svaret. Eget finskt skolkoncept införs därför meduttryckliga12-språkspar. Förde10 andra skolkontexterna författas finska stödpar före frikopplingen;inget språkval förlorar dem. Äldre källor/signaturer bevaras historiskt. Trollmor ärgranskad köpost menfortsatt öppen,inte dansk innehållsacceptans.
