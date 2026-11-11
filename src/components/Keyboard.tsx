@@ -4,7 +4,7 @@ import CharacterInput from './CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { ArrowLeft } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
 
@@ -34,6 +34,7 @@ interface KeyboardProps {
 const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
+  const reduceMotion = useReducedMotion();
 
   const [variants, setVariants] = useState<string | null>(null);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -330,8 +331,8 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
     const abcLabel = language === 'sr'?'АБВГ':'ABCD';
     const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
     const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
-    const inactiveAbcClass = "px-1.5 py-0.5 text-foreground/35 text-[11px] sm:text-sm font-normal";
-    const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-foreground/35 text-[11px] sm:text-sm font-normal";
+    const inactiveAbcClass = `px-1.5 py-0.5 text-[11px] sm:text-sm ${blinkToggle ? "font-extrabold text-foreground" : "font-normal text-foreground/35"}`;
+    const inactiveKbClass = `ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-[11px] sm:text-sm ${blinkToggle ? "font-extrabold text-foreground" : "font-normal text-foreground/35"}`;
     return layout === "alphabetical" ?
     <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
     <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
@@ -357,7 +358,16 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}>
 
-            {getToggleText()}
+            <motion.span
+              className="flex items-center gap-0.5 sm:gap-1"
+              initial={false}
+              animate={{ scale: blinkToggle && !reduceMotion ? [1, 0.92, 1] : 1 }}
+              transition={blinkToggle && !reduceMotion
+                ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
+                : { duration: 0.15 }}
+            >
+              {getToggleText()}
+            </motion.span>
           </motion.button>
           {onBackToModePicker && (
             <motion.button
