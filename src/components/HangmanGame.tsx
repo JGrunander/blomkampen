@@ -811,70 +811,53 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Refs for current values to use in global wheel handler
   const keyboardRowCountRef = useRef(keyboardRowCount);
   const keyboardLetterSizeRef = useRef(keyboardLetterSize);
-  const lastWheelTimeRef = useRef(0);
   const lastStepTimeRef = useRef(0);
   const accumulatedDeltaRef = useRef(0);
+  const lastWheelEventRef = useRef(0);
   keyboardRowCountRef.current = keyboardRowCount;
   keyboardLetterSizeRef.current = keyboardLetterSize;
-  
-  // Global wheel event listener for size controls
-  useEffect(() => {
-    if (!activeIndicator) return;
-    
-    // Reset accumulated delta when indicator changes
-    accumulatedDeltaRef.current = 0;
-    
-    const handleWheel = (e: WheelEvent) => {
-      if (aboutOpen || teacherInfoOpen) return;
-      e.preventDefault();
-      
-      if (activeIndicator === 'page') {
-        // Page zoom: use time-based throttle for smooth continuous adjustment
-        const now = Date.now();
-        if (now - lastWheelTimeRef.current < 100) return;
-        lastWheelTimeRef.current = now;
-        const delta = e.deltaY > 0 ? -3 : 3;
-        setActiveViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
-      } else {
-        // Rows & Letters: accumulate delta, trigger at threshold for precise 1-step control
-        accumulatedDeltaRef.current += e.deltaY;
-        const threshold = 80; // Pixels needed to trigger one step
-        
-        if (Math.abs(accumulatedDeltaRef.current) >= threshold) {
-          // Some devices fire multiple wheel events per notch; limit to 1 step per ~250ms
-          const now = Date.now();
-          if (now - lastStepTimeRef.current < 250) {
-            // Keep it clamped at threshold so next allowed tick produces exactly one step
-            accumulatedDeltaRef.current = Math.sign(accumulatedDeltaRef.current) * threshold;
-            return;
-          }
-          lastStepTimeRef.current = now;
 
-          const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
-          accumulatedDeltaRef.current = 0; // Reset after triggering
-          
-          if (activeIndicator === 'rows') {
-            const currentVal = keyboardRowCountRef.current;
-            const newValue = Math.min(6, Math.max(3, currentVal + direction)) as 3 | 4 | 5 | 6;
-            if (newValue !== currentVal) {
-              keyboardRowCountRef.current = newValue;
-              handleKeyboardRowCountChange(newValue);
-            }
-          } else if (activeIndicator === 'letters') {
-            const currentVal = keyboardLetterSizeRef.current;
-            const newValue = Math.min(5, Math.max(1, currentVal + direction)) as 1 | 2 | 3 | 4 | 5;
-            if (newValue !== currentVal) {
-              keyboardLetterSizeRef.current = newValue;
-              handleKeyboardLetterSizeChange(newValue);
-            }
-          }
-        }
+  // Native range inputs handle mouse, touch, pen and keyboard dragging.
+  // Wheel changes stay inside the panel and use small, deliberately paced steps.
+  useEffect(() => {
+    if (!activeIndicator || !sizeMenuOpen) return;
+    const panel = sizePanelRef.current;
+    if (!panel) return;
+    accumulatedDeltaRef.current = 0;
+    lastStepTimeRef.current = 0;
+    lastWheelEventRef.current = 0;
+    const handleWheel = (e: WheelEvent) => {
+      if (aboutOpen || teacherInfoOpen || e.ctrlKey || !e.deltaY) return;
+      e.preventDefault();
+      const now = performance.now();
+      const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? panel.clientHeight : 1);
+      if (now - lastWheelEventRef.current > 250 ||
+          Math.sign(delta) !== Math.sign(accumulatedDeltaRef.current)) {
+        accumulatedDeltaRef.current = 0;
+      }
+      lastWheelEventRef.current = now;
+      accumulatedDeltaRef.current += delta;
+      const interval = activeIndicator === 'page' ? 160 : 350;
+      if (Math.abs(accumulatedDeltaRef.current) < 100 || now - lastStepTimeRef.current < interval) return;
+      const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
+      accumulatedDeltaRef.current = 0;
+      lastStepTimeRef.current = now;
+      resetSizeMenuTimeout();
+      if (activeIndicator === 'page') {
+        setActiveViewScale(prev => Math.min(150, Math.max(50, prev + direction)));
+      } else if (activeIndicator === 'rows') {
+        const next = Math.min(6, Math.max(3, keyboardRowCountRef.current + direction)) as 3 | 4 | 5 | 6;
+        keyboardRowCountRef.current = next;
+        handleKeyboardRowCountChange(next);
+      } else {
+        const next = Math.min(5, Math.max(1, keyboardLetterSizeRef.current + direction)) as 1 | 2 | 3 | 4 | 5;
+        keyboardLetterSizeRef.current = next;
+        handleKeyboardLetterSizeChange(next);
       }
     };
-    
-    window.addEventListener('wheel', handleWheel, { passive: false });
-    return () => window.removeEventListener('wheel', handleWheel);
-  }, [activeIndicator, aboutOpen, teacherInfoOpen, setActiveViewScale]);
+    panel.addEventListener('wheel', handleWheel, { passive: false });
+    return () => panel.removeEventListener('wheel', handleWheel);
+  }, [activeIndicator, sizeMenuOpen, aboutOpen, teacherInfoOpen, setActiveViewScale]);
 
   if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
@@ -926,7 +909,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
           transform: `scale(${activeViewScale / 100})`,
-          transition: 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
+          transition: sizeMenuOpen && activeIndicator === 'page' ? 'none' : 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
           willChange: 'transform'
         }}
       >
@@ -1050,8 +1033,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                             max={150}
                             step={1}
                             value={activeViewScale}
-                            onChange={(e) => { setActiveViewScale(Number(e.target.value)); }}
-                            className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
+                            onChange={(e) => { resetSizeMenuTimeout(); setActiveViewScale(Number(e.target.value)); }}
+                            aria-label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")}
+                            aria-valuetext={`${activeViewScale}%`}
+                            className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-blue-500"
                           />
                           <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
                             {activeViewScale}%
@@ -1097,8 +1082,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                             max={5}
                             step={1}
                             value={keyboardLetterSize}
-                            onChange={(e) => handleKeyboardLetterSizeChange(Number(e.target.value))}
-                            className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-orange-300 to-orange-500"
+                            onChange={(e) => { resetSizeMenuTimeout(); handleKeyboardLetterSizeChange(Number(e.target.value)); }}
+                            aria-label={gameText(language, "Bokstavsstorlek", "Letter size", "Величина слова")}
+                            aria-valuetext={`${keyboardLetterSize}x`}
+                            className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-orange-500"
                           />
                           <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
                             {keyboardLetterSize}x
