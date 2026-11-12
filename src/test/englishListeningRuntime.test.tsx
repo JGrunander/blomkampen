@@ -26,11 +26,11 @@ it('counts and retries the same English sentence without showing its text',()=>{
   render(<SwedishSoundPlay language="en" trainingMode="sentence"/>);
   expect(screen.queryByText('Dogs bark.')).toBeNull();expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining('Dogs bark.'),'en');
   const tap=()=>fireEvent.click(screen.getByRole('button',{name:/Tap here/}));
-  const done=()=>fireEvent.click(screen.getByRole('button',{name:/Done/}));
-  tap();done();expect(screen.getByText('0 taps')).toBeTruthy();
+  const done=()=>fireEvent.click(screen.getByRole('button',{name:/Check answer/}));
+  tap();done();expect(screen.getByText('1 tap')).toBeTruthy();
   fireEvent.click(screen.getByRole('button',{name:'Play the question'}));expect(speakText).toHaveBeenLastCalledWith(expect.stringContaining('Dogs bark.'),'en');
   tap();tap();done();expect(speakText).toHaveBeenLastCalledWith('Correct! Dogs bark. 2 words.','en');
-  fireEvent.click(screen.getByRole('button',{name:'Play again'}));expect(screen.getByText('0 taps')).toBeTruthy();expect(screen.queryByText('Dogs bark.')).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'Next game'}));expect(screen.getByText('0 taps')).toBeTruthy();expect(screen.queryByText('Dogs bark.')).toBeNull();
 });
 
 it('plays an English instruction before the same environmental clip on replay',async()=>{
