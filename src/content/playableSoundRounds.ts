@@ -1,7 +1,7 @@
 import type { ContentLanguage } from "./validation";
 import { englishPictures, englishRounds } from "./englishSoundPlay";
 import { localRounds, localSoundPlay } from "./localSoundPlay";
-import { soundPlayPictures, soundPlayRoundMode, soundPlayRounds, soundPlayText, type SoundPlayRound } from "./swedishSoundPlayWords";
+import { soundPlayPictures, soundPictureContrastKey, soundPlayRoundMode, soundPlayRounds, soundPlayText, type SoundPlayRound } from "./swedishSoundPlayWords";
 import contrastWords from "./soundPlay/variantWords.json";
 
 import { guidedRounds, tapRounds, type PracticeMode } from "./swedishListeningPath";
@@ -61,7 +61,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const answer = words[target];
     const offset = Math.floor(i / words.length);
     const others = [words[(target + 73 + offset) % words.length], words[(target + 389 + offset) % words.length]];
-    const images = [answer, ...others].map(word => pictures[word].replace(/\uFE0F/g, ""));
+    const images = [answer, ...others].map(word => language === "sv" ? soundPictureContrastKey(word) : pictures[word].replace(/\uFE0F/g, ""));
     if (new Set(images).size !== 3) continue;
     const sequence = [...others];
     sequence.splice(position, 0, answer);

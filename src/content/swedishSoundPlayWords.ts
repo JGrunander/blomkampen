@@ -174,6 +174,14 @@ export const soundPlayPictures: Record<string, string> = Object.fromEntries(
   [...soundPlayWords.map(([word, picture]) => [word, picture]), ...listeningPictures],
 );
 
+// Reviewed gesture families: a neutral person and a gendered rendering can
+// both fit the same spoken description. Keep them out of one memory question.
+export function soundPictureContrastKey(word: string): string {
+  const picture = soundPlayPictures[word]?.replace(/\uFE0F/g, "") ?? word;
+  const neutral = picture.replace(/\u200d[♂♀]/g, "");
+  return ["💁", "🤵", "🧎", "🧟", "🦹", "🧛"].includes(neutral) ? neutral : picture;
+}
+
 // Conservative groups exclude even potentially similar distractor onsets.
 // They are only a distractor filter, never a pronunciation rule or a question generator.
 function onsetGroup(word: string): string {
@@ -247,8 +255,17 @@ const originalSoundPlayRounds: SoundPlayRound[] = [
 // Each picture is a target once. Alternate listening for the first and last
 // name, independently rotating the answer position on the three buttons.
 const listeningRounds = listeningPictures.map(([answer], index): SoundPlayRound => {
-  const other = listeningPictures[(index + 137) % listeningPictures.length][0];
-  const third = listeningPictures[(index + 579) % listeningPictures.length][0];
+  const used = new Set([soundPictureContrastKey(answer)]);
+  const selectOther = (start: number) => {
+    for (let n = 0; n < listeningPictures.length; n++) {
+      const name = listeningPictures[(start + n) % listeningPictures.length][0];
+      const key = soundPictureContrastKey(name);
+      if (!used.has(key)) { used.add(key); return name; }
+    }
+    throw new Error("För få tydligt skilda minnesbilder");
+  };
+  const other = selectOther(index + 137);
+  const third = selectOther(index + 579);
   const first = index % 2 === 0;
   const sequence = first ? [answer, other, third] : [other, third, answer];
   const options = [third, other];
@@ -276,8 +293,8 @@ const middleRounds = existingRounds.map(([, answer], index): SoundPlayRound => {
   const others: string[] = [];
   for (let offset = 0; others.length < 2; offset++) {
     const name = pictureNames[(index * 17 + offset) % pictureNames.length];
-    if (name !== answer && soundPlayPictures[name] !== soundPlayPictures[answer]
-      && others.every(other => soundPlayPictures[other] !== soundPlayPictures[name])) {
+    if (name !== answer && soundPictureContrastKey(name) !== soundPictureContrastKey(answer)
+      && others.every(other => soundPictureContrastKey(other) !== soundPictureContrastKey(name))) {
       others.push(name);
     }
   }
