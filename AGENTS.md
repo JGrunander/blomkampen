@@ -79,3 +79,8 @@ The runtime merges Finnish base decisions with word-levels-finnish-continuation.
 - Report sound runs in overview-runs.json with workstream sound-play and matching soundPlayContinuation.latestCheckpoint. Keep languageContinuation.latestCheckpoint as the preserved vocabulary checkpoint; never add audio tasks to vocabulary newEntries/reviewedPairs. Record base tasks, targets, sounds and variants separately, null when unmeasured. The overview renders the two streams separately.
 - Separate code/data, linguistic assessment, actual synthesized audio listening, normal browser flows and physical iPad evidence. Defer unchanged environment failures without claiming they passed; continue independent work.
 - After the remaining list, review the whole current game, all locales/variants and every direct/vague clue pair in every supported clue language. Maintain the review matrix, fix root causes, retest and deliver a Swedish final report with manual device checklist before disabling automation.
+
+
+## Separate ordinary and oral-language workstreams (2026-11-12)
+
+The ordinary backlog handles shared GUI, rules, accessibility and other authorized non-language tasks. Bornholmslek language-bank expansion and phonology belong to the separate language workstream. Do not start parallel sound-bank edits from ordinary work or restore older English-only restrictions onto the separate language task. Preserve both schedules and all drafts. Shared main still requires fresh reads, exclusive local ownership and expected-SHA writes; abort on competing main changes.
