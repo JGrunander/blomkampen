@@ -8,7 +8,7 @@ describe("Swedish Bornholmslek oral expansion", () => {
     expect(additionalSwedishSentences).toHaveLength(60);
     const old = new Set(swedishSentenceCounts.map(([word]) => word.toLocaleLowerCase("sv")));
     for (const [sentence, count] of additionalSwedishSentences) {
-      expect(sentence.trim().split(/\\s+/u)).toHaveLength(count);
+      expect(sentence.trim().split(/\s+/u)).toHaveLength(count);
       expect(old.has(sentence.toLocaleLowerCase("sv"))).toBe(false);
       old.add(sentence.toLocaleLowerCase("sv"));
     }
