@@ -1,0 +1,55 @@
+{
+  "id": "soundPlayFi06",
+  "workstream": "sound-play",
+  "date": "2026-11-12T16:47:15.087Z",
+  "language": "fi",
+  "previous": "soundPlayFi05",
+  "source": [
+    "src/content/finnishListeningMore20261112.ts",
+    "src/content/finnishListeningPath.ts"
+  ],
+  "before": {
+    "baseTasks": 629,
+    "variants": 3629,
+    "sentences": 140,
+    "syllables": 152,
+    "quantity": 12,
+    "memory": 5306
+  },
+  "after": {
+    "baseTasks": 679,
+    "variants": 3679,
+    "sentences": 170,
+    "syllables": 172,
+    "quantity": 12,
+    "memory": 5306
+  },
+  "delta": {
+    "baseTasks": 50,
+    "sentences": 30,
+    "syllables": 20,
+    "ordinaryCatalogEntries": 0,
+    "pictureAssets": 0,
+    "soundAssets": 0
+  },
+  "pedagogy": "Tio tvåords-, tio treords- och tio fyrordsmeningar med barnnära miljöer, djur och rörelser. Tjugo nya uttryckligt stavelseindelade finska ord med diftonger, lång vokal, geminator och varierande 2–4 stavelsefacit; kontrollerade mot tidigare 140/152, inga dubbletter.",
+  "qualityFinding": "Fyra tidigare fi-tester innehöll föråldrade fi03/fi04/fi05-totaler; deras aktuella totalförväntningar justerades. Testerna har inte exekverats.",
+  "verification": {
+    "sourceArraysParsed": true,
+    "existingSentencesChecked": 140,
+    "existingSyllablesChecked": 152,
+    "quantityRowsChecked": 12,
+    "newSentenceTokenCountsChecked": 30,
+    "newSyllableReconstructionsChecked": 20,
+    "sourceDuplicates": 0,
+    "tsSourceGenerated": true,
+    "vitestActuallyExecuted": false,
+    "typescriptActuallyExecuted": false,
+    "productionBuildActuallyExecuted": false,
+    "realFiFISpeechChecked": false,
+    "browserGameplayVerified": false,
+    "physicalIPadVerified": false,
+    "ciObserved": "GitHub Actions workflow runs on main show startup_failure without jobs; this is not a passing build."
+  },
+  "remaining": "Full Vitest, typecheck och produktionbygge i checkout med beroenden samt verklig finsk röst, pedagogisk granskning av alla befintliga uppgifter, bild- och enhetstester. Fortsätt med självständigt finskt arbete eller bokmål efter avstämning av genomförbara kontrollpunkter."
+}

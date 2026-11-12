@@ -42,8 +42,8 @@ describe("Finnish Bornholmslek: native oral counting expansion", () => {
 
   it("wires Finnish sentences and syllables into the actual game answer format", () => {
     const sentences=finnishSentenceRounds(),syllables=finnishTapRounds();
-    expect(sentences).toHaveLength(140);
-    expect(syllables).toHaveLength(152);
+    expect(sentences).toHaveLength(170);
+    expect(syllables).toHaveLength(172);
     expect(playableSoundRounds("fi","sentence")).toEqual(sentences);
     expect(playableSoundRounds("fi","syllables")).toEqual(syllables);
     for (const [prompt,answer,choices,metadata] of sentences) {
@@ -65,9 +65,9 @@ describe("Finnish Bornholmslek: native oral counting expansion", () => {
   it("plays all new tasks in mixed and step-by-step modes without changing the separate memory game", () => {
     const all=playableSoundRounds("fi","all");
     const course=playableSoundRounds("fi","course");
-    expect(all).toHaveLength(3629);
-    expect(createSoundPlayDeck(all,"all",()=>0.5)).toHaveLength(629);
-    expect(createSoundPlayDeck(course,"course",()=>0.5)).toHaveLength(629);
+    expect(all).toHaveLength(3679);
+    expect(createSoundPlayDeck(all,"all",()=>0.5)).toHaveLength(679);
+    expect(createSoundPlayDeck(course,"course",()=>0.5)).toHaveLength(679);
     for (const [text] of additionalFinnishSentences) {
       expect(all.some(round=>round[0]===text+"."&&round[3]?.stage==="sentence")).toBe(true);
     }
@@ -79,7 +79,7 @@ describe("Finnish Bornholmslek: native oral counting expansion", () => {
       const counts=ordered.filter(round=>soundRoundStage(round)===stage).map(round=>round[3]!.taps!);
       expect(counts).toEqual([...counts].sort((a,b)=>a-b));
     }
-    expect(new Set(ordered.map(soundRoundIdentity)).size).toBe(629);
+    expect(new Set(ordered.map(soundRoundIdentity)).size).toBe(679);
     expect(playableSoundRounds("fi","memory")).toHaveLength(5306);
   });
 });
