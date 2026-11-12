@@ -11289,8 +11289,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "fi",
-    "latestCheckpoint": "soundPlayFi02",
+    "activeLocale": "en",
+    "latestCheckpoint": "soundPlayEn08",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11396,22 +11396,22 @@
         "nativeGlyphChecksDeferred": 296
       },
       "en": {
-        "status": "1303 källnamn text-/symbolgenomgångna;1296 bildord i barnens minnesurval;faktisk bild-/ljudacceptans kvar",
+        "status": "Utökat med120 nya muntliga facit:132 meningar/140 stavelseord. Kod- och datakontroll genomförd,men bygg-/TTS-/iPad-acceptans kvar.",
         "complete": false,
-        "baseTasks": 596,
-        "newBaseTasks": 284,
+        "baseTasks": 716,
+        "newBaseTasks": 404,
         "linguisticallyReviewedMainPathTasks": 595,
         "remainingMainPathTextAssessments": 0,
         "moments": {
           "all": {
-            "baseTasks": 596,
-            "variants": 4597,
+            "baseTasks": 716,
+            "variants": 4717,
             "distinctPictureAnswers": 150,
             "distinctClips": 13
           },
           "course": {
-            "baseTasks": 596,
-            "variants": 4597,
+            "baseTasks": 716,
+            "variants": 4717,
             "distinctPictureAnswers": 150,
             "distinctClips": 13
           },
@@ -11428,14 +11428,14 @@
             "distinctClips": 0
           },
           "sentence": {
-            "baseTasks": 72,
-            "variants": 72,
+            "baseTasks": 132,
+            "variants": 132,
             "distinctPictureAnswers": 0,
             "distinctClips": 0
           },
           "syllables": {
-            "baseTasks": 80,
-            "variants": 80,
+            "baseTasks": 140,
+            "variants": 140,
             "distinctPictureAnswers": 0,
             "distinctClips": 0
           },
@@ -11500,11 +11500,11 @@
         "pictureSourceLabels": 1303,
         "clipReferences": 13,
         "newAudioFiles": 0,
-        "variants": 4597,
+        "variants": 4717,
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelska:fyra vuxenanknutna minnesbegrepp uteslutna;råkällans1303 namn/symboler källgenomgångna,1296 bildord i spelbart minne. Fortsatt pedagogisk bedömning av kulturord/personfraser,faktisk bildrendering/TTS/13 sakljud,fonemsyntes,browser/iPad och regionala varianter kvarstår. Engelskan är inte klar.",
+        "remaining": "120 nya engelska grunduppgifter källstrukturellt kontrollerade. Alla nya vokal/stavelseindelningar kräver fortfarande vald engelsk röst och faktisk iPad-acceptans; npm/Vitest/TypeScript/produktionsbygge ej körda i detta block. Befintliga13 sakljud,fonemklipp,svarskortsvisning och regionala engelska varianter kvar. Nytt språk endast efter uttryckligt användarbesked.",
         "reviewedRhymeTasks": 24,
         "reviewedOnsetTasks": 263,
         "pictureMeaningSourceReviewed": 1303,
@@ -11898,7 +11898,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt finska bildnamn ochpedagogiskt minnesurval från1300-råkällan;bevara naula-SVG. Utöka tydliga längdpar/stavelsebredd med faktiska uttalskontroller där möjligt. Källfonologi312+38 bedömd,menfi-röst/13 klipp/browser/iPad ochövriga språkacceptanser är öppna;bokmål därefter.",
+    "next": "Efter detta engelska block krävs uttryckligt nytt användarbesked för nästa språk. Bevara pågående finska checkpoint och den danska130-utkastfilen. Kör engelska tester och uttalsacceptans innan engelskan slutgodkänns.",
     "latestVerifiedRun": {
       "id": "soundPlayFi02",
       "date": "2026-11-12T13:07:19.736647Z",
@@ -12481,6 +12481,21 @@
         "fullTypecheckPassed": true,
         "codeTests": 88,
         "testFiles": 15
+      },
+      "soundPlayEn08": {
+        "date": "2026-11-12T13:56:09.703Z",
+        "language": "en",
+        "report": "docs/content-review/sound-play-en-08.json",
+        "newBaseTasks": 120,
+        "previousBaseTasks": 596,
+        "expectedBaseTasks": 716,
+        "expectedVariants": 4717,
+        "structuralSourceChecksPassed": true,
+        "fullTypecheckPassed": false,
+        "productionBuildPassed": false,
+        "actualAudioListening": false,
+        "physicalIPad": false,
+        "cloudflareVerified": false
       }
     },
     "objectSoundFix": {
@@ -12491,6 +12506,12 @@
       "newAudioFiles": 1,
       "report": "docs/content-review/object-sound-fix-2026-11-12.json",
       "remaining": "Fullt produktionsbygge och app-TypeScript har godkänts i soundPlayEn04Recovered och soundPlayEn05. Faktisk provlyssning av13 klipp inklusive stormljudet samt webbläsare/iPad återstår. Språkens övriga muntliga uppgifter behåller egna öppna acceptanser."
+    },
+    "languageByLanguageApproval": {
+      "currentUserApprovedLocale": "en",
+      "nextLocaleRequiresExplicitUserApproval": true,
+      "noAutomaticSwitchToNextLocale": true,
+      "requestedAt": "2026-11-12T13:56:09.703Z"
     }
   },
   "recoveryRun43": {
