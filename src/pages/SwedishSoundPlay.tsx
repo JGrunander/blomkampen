@@ -220,9 +220,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.82} /></div></div>
         <div className="sound-play-sign-slot justify-self-start">
-          {solved && <Button onClick={next} className="sound-play-forward h-auto min-h-11 max-w-full whitespace-normal">
-            <span>{index === rounds.length - 1 ? (local?.ui[4] ?? (english ? "Play again" : "Spela igen")) : (local?.ui[3] ?? (english ? "Next game" : "Nästa lek"))}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
-          </Button>}
+          <Button onClick={next} className="sound-play-forward h-auto min-h-11 max-w-full whitespace-normal" aria-label={local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}>
+            <span>{local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
+          </Button>
         </div>
       </header>
       {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
