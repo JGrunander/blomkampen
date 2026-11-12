@@ -1,37 +1,81 @@
+import { useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { Check, ChevronDown, X } from "lucide-react";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import type { ContentLanguage } from "@/content/validation";
-import * as Select from "@radix-ui/react-select";
-import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { swedishPracticeModes, type PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-
 import { englishModes } from "@/content/englishSoundPlay";
 
-const icons: Record<SoundPlayMode, string> = {
-  course: "👣", sentence: "💬", phonemes: "👂", listen: "👂", syllables: "👏", compounds: "🧩", ending: "🔊", memory: "🧠", all: "🟨🟦", rhyme: "💬", onset: "🔊", blend: "🧩", first: "👂", middle: "👂", last: "👂",
+const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> = {
+  course: ["Träna steg för steg", "Följ övningarna i en bestämd ordning.", "Step by step", "Follow the activities in a set order."],
+  all: ["Blanda övningar", "Få olika sorters övningar i slumpad ordning.", "Mixed practice", "Try different activities in random order."],
+  listen: ["Lyssna på ljud", "Vad är det som låter?", "Recognise sounds", "What can you hear?"],
+  rhyme: ["Hitta rim", "Vilket ord rimmar på katt?", "Find rhymes", "Which word rhymes with cat?"],
+  sentence: ["Räkna ord", "Hur många ord hör du i meningen?", "Count words", "How many words can you hear in the sentence?"],
+  syllables: ["Klappa stavelser", "Hur många klappar blir det i banan?", "Clap syllables", "How many syllables can you hear?"],
+  compounds: ["Sätt ihop ord", "Vad blir sol + ros?", "Put words together", "What do sun and flower make?"],
+  onset: ["Första ljudet", "Vilka ord börjar med samma ljud?", "First sounds", "Which words start with the same sound?"],
+  ending: ["Sista ljudet", "Vilka ord slutar med samma ljud?", "Last sounds", "Which words end with the same sound?"],
+  phonemes: ["Ljuda ihop", "Lyssna på ljuden och sätt ihop dem till ett ord.", "Blend sounds", "Listen to the sounds and make a word."],
+  memory: ["Lyssningsminne", "Kom ihåg det du hör. En separat minneslek.", "Listening memory", "Remember what you hear. A separate memory game."],
+  first: ["Lyssna – först", "Vilket ord hörde du först?", "Listen – first", "Which word did you hear first?"],
+  middle: ["Lyssna – i mitten", "Vilket ord hörde du i mitten?", "Listen – middle", "Which word did you hear in the middle?"],
+  last: ["Lyssna – sist", "Vilket ord hörde du sist?", "Listen – last", "Which word did you hear last?"],
 };
-function ModeIcon({ mode }: { mode: SoundPlayMode }) {
-  return <span className="bornholm-mode-icon" aria-hidden="true">{icons[mode]}{(mode === "first" || mode === "middle" || mode === "last") && <small>{mode === "first" ? "1" : mode === "middle" ? "2" : "3"}</small>}</span>;
+const icons: Partial<Record<SoundPlayMode, string>> = {
+  course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "💬", syllables: "👏",
+  compounds: "🧩", onset: "🔊", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
+};
+export function soundPracticeLabel(language: ContentLanguage, mode: string) {
+  const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
+  const fallback = modes.find(item => item.value === mode)?.label ?? mode;
+  const copy = details[mode as SoundPlayMode];
+  return copy && (language === "sv" || language === "en") ? copy[language === "en" ? 2 : 0] : fallback;
 }
-export default function SoundPlayModePicker({ language = 'sv', value, onChange }: { language?: ContentLanguage; value: SoundPlayMode; onChange: (mode: SoundPlayMode) => void }) {
+export default function SoundPlayModePicker({ language = "sv", value, onChange }: { language?: ContentLanguage; value: SoundPlayMode; onChange: (mode: SoundPlayMode) => void }) {
+  const [open, setOpen] = useState(false);
   const local = localSoundPlay(language);
-  const english = language === 'en';
-  return <Select.Root value={value} onValueChange={mode => onChange(mode as SoundPlayMode)}>
-    <Select.Trigger className="bornholm-picker-pill bornholm-mode-trigger" aria-label={local?.name ?? (english ? "Practice mode" : "Träningssätt")}>
-      <Select.Value />
-      <Select.Icon asChild><ChevronDown aria-hidden="true" className="bornholm-picker-chevron" /></Select.Icon>
-    </Select.Trigger>
-    <Select.Portal>
-      <Select.Content position="popper" sideOffset={8} collisionPadding={12} className="bornholm-mode-menu">
-        <Select.ScrollUpButton className="bornholm-mode-scroll"><ChevronUp aria-hidden="true" /></Select.ScrollUpButton>
-        <Select.Viewport>
-          {(local?.modes ?? (english ? englishModes : swedishPracticeModes)).map(mode => <Select.Item value={mode.value} key={mode.value} className="bornholm-mode-item" textValue={mode.label}>
-            <Select.ItemText><span className="bornholm-mode-copy"><ModeIcon mode={mode.value}/><span>{mode.label}</span></span></Select.ItemText>
-            <Select.ItemIndicator className="bornholm-mode-check"><Check aria-hidden="true" strokeWidth={3}/></Select.ItemIndicator>
-          </Select.Item>)}
-        </Select.Viewport>
-        <Select.ScrollDownButton className="bornholm-mode-scroll"><ChevronDown aria-hidden="true" /></Select.ScrollDownButton>
-      </Select.Content>
-    </Select.Portal>
-  </Select.Root>;
+  const english = language === "en";
+  const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
+  const title = english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
+  const card = (mode: typeof modes[number]) => {
+    const copy = details[mode.value];
+    const description = copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
+    const selected = value === mode.value;
+    return <button key={mode.value} type="button" aria-pressed={selected}
+      onClick={() => { onChange(mode.value); setOpen(false); }}
+      className={`flex min-h-20 w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 ${selected ? "border-purple-500 bg-purple-100 text-purple-950" : "border-purple-100 bg-white/80 text-purple-950 hover:border-purple-300 hover:bg-purple-50"}`}>
+      <span aria-hidden="true" className="text-2xl shrink-0">{icons[mode.value] ?? "👂"}</span>
+      <span className="min-w-0 flex-1"><span className="block font-extrabold">{soundPracticeLabel(language, mode.value)}</span>
+        {description && <span className="mt-1 block text-sm font-normal leading-snug">{description}</span>}</span>
+      {selected && <Check aria-hidden="true" className="h-5 w-5 shrink-0" />}
+    </button>;
+  };
+  return <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Trigger className="bornholm-picker-pill bornholm-mode-trigger" aria-label={title}>
+      <span aria-hidden="true">{icons[value] ?? "👂"}</span>
+      <span className="flex min-w-0 flex-col items-start leading-tight">
+        <span className="text-[10px] font-normal">{title}</span>
+        <span>{soundPracticeLabel(language, value)}</span>
+      </span>
+      <ChevronDown aria-hidden="true" className="bornholm-picker-chevron" />
+    </Dialog.Trigger>
+    <Dialog.Portal>
+      <Dialog.Overlay className="fixed inset-0 z-[10000] bg-black/25 backdrop-blur-sm" />
+      <Dialog.Content className="fixed left-1/2 top-1/2 z-[10001] flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border-2 border-purple-200 bg-[#fffaf0] p-4 shadow-xl sm:p-6">
+        <div className="flex items-center justify-between gap-3">
+          <Dialog.Title className="text-xl font-extrabold text-purple-950">{title}</Dialog.Title>
+          <Dialog.Close aria-label={english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
+        </div>
+        <Dialog.Description className="mb-4 text-sm text-purple-950">
+          {english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
+        </Dialog.Description>
+        <div className="overflow-y-auto overscroll-contain px-1 pb-1">
+          <div className="grid gap-3 sm:grid-cols-2">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
+          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{modes.filter(mode => mode.value !== "course" && mode.value !== "all").map(card)}</div>
+        </div>
+      </Dialog.Content>
+    </Dialog.Portal>
+  </Dialog.Root>;
 }
-

@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-import { createSoundPlayDeck } from "@/content/soundRoundQueue";
+import { soundPracticeLabel } from "@/components/SoundPlayModePicker";
+import { createSoundPlayDeck, soundRoundStage } from "@/content/soundRoundQueue";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
@@ -195,6 +196,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>}
         </div>
       </header>
+      {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
+        {english ? "Step by step" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
+      </p>}
       <>
         <h2 className="text-xl font-bold">{oral && !solved ? taskLabel : round[0]}</h2>
         <button type="button" aria-label={playLabel} title={playLabel} onClick={() => playRound(round)}
