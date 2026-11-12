@@ -10,7 +10,7 @@ import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
-import { useState, useCallback, useEffect, useRef } from "react";
+import { useState, useCallback, useEffect, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
 import { Search, ArrowRight, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
@@ -387,6 +387,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
   const indicatorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
+  const sizePanelId = useId();
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const { hidden: sizeTextHidden, hide: hideSizeText } = useSizeTextPreference();
@@ -410,15 +411,19 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   const showSizeReminder = !sizeTextHidden;
 
-  // Auto-hide the size button after 30 seconds on initial load
+  // Share the initial idle timer with later interactions so an older deadline
+  // cannot close a freshly opened or adjusted panel.
   useEffect(() => {
-    const t = setTimeout(() => {
+    sizeMenuTimeoutRef.current = setTimeout(() => {
 
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
       startBlinkToggle();
     }, 30000);
-    return () => clearTimeout(t);
+    return () => {
+      if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
+      if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current);
+    };
   }, []);
   
   const resetSizeMenuTimeout = () => {
@@ -439,7 +444,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setSizeButtonVisible(false);
     startBlinkToggle();
   }, []);
-  const { panelRef: sizePanelRef, leftTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
+  const { panelRef: sizePanelRef, leftTriggerRef, rightTriggerRef: reminderTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
 
   const toggleSizeSettings = () => {
     if (sizeMenuOpen) {
@@ -785,6 +790,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (soundPlay || aboutOpen || teacherInfoOpen) return;
+      // Settings own their keyboard input; adjusting them must not spend guesses.
+      if (event.target instanceof Node && sizePanelRef.current?.contains(event.target)) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
       const key = event.key.normalize('NFC').replace(/ß/g,'ẞ').toUpperCase();
       const validLetters = getValidLetters(inputLanguage);
@@ -942,9 +949,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             <span className="header-size-control">
               {showSizeReminder && <span className="header-size-reminder">                  <span className="block w-48 sm:w-60 min-w-0 overflow-hidden rounded-3xl border-2 border-border bg-popover text-popover-foreground shadow-sm">
                     <Button
+                      ref={reminderTriggerRef}
                       onClick={toggleSizeSettings}
                       variant="ghost"
                       aria-label={sizeSettingsLabel}
+                      aria-expanded={sizeMenuOpen}
+                      aria-controls={sizePanelId}
                       className="h-auto min-h-16 w-full justify-between gap-2 rounded-none px-3 py-3 text-sm sm:text-base font-extrabold whitespace-normal hover:bg-accent/50"
                     >
                       <span className="min-w-0 text-left leading-tight">{sizeSettingsLabel}</span>
@@ -971,6 +981,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               className="title-size-trigger title-size-trigger-left relative z-50 pointer-events-auto"
               aria-label={sizeSettingsLabel}
               aria-expanded={sizeMenuOpen}
+              aria-controls={sizePanelId}
               onClick={toggleSizeSettings}
             >
               <TitleFlower colors={getFlowerColors(flowerType, 6)} />
@@ -985,7 +996,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
 
           {/* Size control under title */}
-          <div ref={sizePanelRef} data-visible={sizeMenuOpen} className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
+          <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
+            onPointerDownCapture={resetSizeMenuTimeout}
+            onKeyDownCapture={resetSizeMenuTimeout}
+            onFocusCapture={resetSizeMenuTimeout}
+            className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
             <AnimatePresence>
               {sizeMenuOpen && (
                 <motion.div

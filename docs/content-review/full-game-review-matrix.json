@@ -425,6 +425,15 @@
       "result": "70-pairs-105900-lookup-scope-production-typecheck-and29-clean-tests-passed;2-ja-dom-deferred",
       "open": "Native Bokmål review,actualnb speech includingcategory andbothclues,browser/iPad andwhole-game final review remain open. Language/sound expansion andhistorical Danish work retain their own checkpoints. Två japanska helkomponentfall är uppskjutna efter tids-/RPC-fel;först rena tvåspråkiga helperuppslag,inte full JA-visningsacceptans.",
       "verification": "26 clean core tests,2 clean DE component cases and1 newreporting guard test (other reporting tests areoverlap,not added twice). 2 JA cases skipped aftertime/RPC failure. All19424 rows compared;only70 nb support pairs changed."
+    },
+    {
+      "run": "uiSizeMenu02Recovered",
+      "language": "shared;sv labels exercised",
+      "mode": "ordinary size settings",
+      "scope": "Gemensam storleksmeny i ordinarie spelet. Ingen ändring av Bornholmslekens språkbanker,fonologi,kön eller schema. Befintlig sidplacering/CSS bevarad.",
+      "check": "8 actual HangmanGame regressions and15 existing hook/preference cases;idle race,trigger focus,pointer/touch/pen,keyboard/row activity,andguess isolation.",
+      "result": "23 tests in5 files,production/content build,full app typecheck andtargeted test lint passed;actualbrowser/iPad stillopen",
+      "open": "Continue independent ordinary GUI/rules/accessibility backlog. Actual browser,touch,screen reader,long localized labels,visual side placement,rotation andphysical iPad remain open;no language content acceptance transferred."
     }
   ],
   "findingReport": "sound-play-sv-01.json",
