@@ -13,7 +13,7 @@ it('adds 50 distinct Finnish sentences with explicit spoken word counts',()=>{
   expect(seen.has(s.toLocaleLowerCase('fi'))).toBe(false);seen.add(s.toLocaleLowerCase('fi'));
   expect(t.join(' ')).toBe(s);expect(t).toHaveLength(n);expect(n).toBeGreaterThanOrEqual(2);
  }
- expect(finnishSentenceRounds()).toHaveLength(200);
+ expect(finnishSentenceRounds()).toHaveLength(226);
 });
 it('adds 40 different Finnish syllable words with locally specified spoken unit boundaries',()=>{
  expect(finnishFollowupSyllables).toHaveLength(40);
@@ -24,14 +24,14 @@ it('adds 40 different Finnish syllable words with locally specified spoken unit 
  }
  for(const [w,units] of [['matto','mat|to'],['uuni','uu|ni'],['sataa','sa|taa'],['jääkaappi','jää|kaap|pi'],['taskulamppu','tas|ku|lamp|pu']] as const)
   expect(finnishFollowupSyllables.find(([v])=>v===w)?.[2].join('|')).toBe(units);
- expect(finnishTapRounds()).toHaveLength(192);
+ expect(finnishTapRounds()).toHaveLength(212);
 });
-it('exhausts 729 Finnish main tasks and preserves contrast and separate memory modes',()=>{
- const all=playableSoundRounds('fi','all');expect(all).toHaveLength(3729);
- const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(729);
- expect(new Set(deck.map(soundRoundIdentity)).size).toBe(729);
- expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(200);
- expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(192);
- expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(12);
+it('exhausts 779 Finnish main tasks and preserves contrast and separate memory modes',()=>{
+ const all=playableSoundRounds('fi','all');expect(all).toHaveLength(3779);
+ const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(779);
+ expect(new Set(deck.map(soundRoundIdentity)).size).toBe(779);
+ expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(226);
+ expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(212);
+ expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
 });
