@@ -71,8 +71,8 @@ it('separates English memory and preserves explicit sequence positions',()=>{
   for(const [,answer,choices,activity] of memory){expect(activity?.sequence).toHaveLength(3);expect(activity!.sequence![activity!.position!]).toBe(answer);expect(choices).toContain(answer);}
   const main=playableSoundRounds('en','all');
   expect(main.every(r=>!r[3]?.sequence)).toBe(true);
-  expect(new Set(main.map(soundRoundIdentity)).size).toBe(596);
-  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(596);
+  expect(new Set(main.map(soundRoundIdentity)).size).toBe(716);
+  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(716);
   expect(new Set(englishModes.map(m=>m.value))).toContain('memory');
 });
 
