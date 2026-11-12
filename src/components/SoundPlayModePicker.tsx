@@ -23,7 +23,7 @@ const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> 
   last: ["Lyssna – sist", "Vilket ord hörde du sist?", "Listen – last", "Which word did you hear last?"],
 };
 const icons: Partial<Record<SoundPlayMode, string>> = {
-  course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "💬", syllables: "👏",
+  course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "🔢", syllables: "👏",
   compounds: "🧩", onset: "🔊", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
