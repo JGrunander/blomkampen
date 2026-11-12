@@ -41,7 +41,7 @@ it('keeps every compound grounded in two explicit spoken parts and a distinct im
 
 it('tests spoken endings rather than final letters across the entire generated bank',()=>{
   const bank=playableSoundRounds('en','ending'), finals:Record<string,string>=source.finalSounds;
-  expect(source.ending).toHaveLength(32);expect(bank).toHaveLength(1032);
+  expect(source.ending).toHaveLength(96);expect(bank).toHaveLength(1096);
   for(const round of bank) {
     const cue=round[0].match(/as (.+)\?$/)![1];
     const row=source.ending.find(row=>row.cue===cue)!;
@@ -70,8 +70,8 @@ it('separates English memory and preserves explicit sequence positions',()=>{
   for(const [,answer,choices,activity] of memory){expect(activity?.sequence).toHaveLength(3);expect(activity!.sequence![activity!.position!]).toBe(answer);expect(choices).toContain(answer);}
   const main=playableSoundRounds('en','all');
   expect(main.every(r=>!r[3]?.sequence)).toBe(true);
-  expect(new Set(main.map(soundRoundIdentity)).size).toBe(531);
-  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(531);
+  expect(new Set(main.map(soundRoundIdentity)).size).toBe(595);
+  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(595);
   expect(new Set(englishModes.map(m=>m.value))).toContain('memory');
 });
 

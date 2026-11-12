@@ -27,7 +27,7 @@ export function englishGuidedRounds(mode: 'listen' | 'compounds' | 'ending'): So
   const rounds = rows.map((row, i) => make(row, row.distractors, i));
   const key = ([q, a, options]: SoundPlayRound) => JSON.stringify([q, a, [...options].sort()]);
   const seen = new Set(rounds.map(key));
-  const pool = Object.keys(source.finalSounds);
+  const pool = source.contrastPool;
   const finals: Record<string, string> = source.finalSounds;
   for (let gap = 1; gap < pool.length; gap++) {
     for (let step = 0; step < pool.length; step++) {

@@ -3229,3 +3229,10 @@ Arbetskopian återställd:2158 blobbar hashverifierade. Exklusiv livstidsbunden 
 Fortsatt i samma körning efter verifierad d1a593c3:24 rimpar och263 initialljudsuppgifter har egna facit-/felordsbedömningar.1825 faktiska uppgift–felords-kopplingar följs upp;alla1024 rim- och1264 initialljudsvarianter maskinkontrolleras. Nuvarande531 huvuduppgifter är källbedömda för facit/felord. Inga nya uppgifter och inga bekräftade språkfel i detta delblock;220 nya grunduppgifter hör till soundPlayEn01. Källtranskriptioner för fog/frog och hook/book är separata från faktisk lyssning.
 
 Engelsk fonemsyntes är fortfarande oimplementerad;bredare målord och full bildbank,aktuell engelsk röst,12 miljöklipp,verklig browser/iPad återstår. Ingen regional engelsk variant eller annat språk godkänns av engelsk basgranskning. Rapport och full uppgiftsvis ljudklass/felordsmatris:docs/content-review/sound-play-en-02.json.
+
+
+# Engelska ljudlekar – soundPlayEn03, 2026-11-12
+
+64 nya individuellt källbedömda slutljudsuppgifter med64 skilda bildmål;32 tidigare grundrader bevaras. Hela slutljudsbanken96 grunduppgifter/1096 varianter/95 bildsvar. Huvudspåret595 grunduppgifter/4596 varianter/147 bildmål. Ökningen i huvudspårets skilda mål är37 eftersom övriga nya slutljudsmål redan används i andra moment. Ingen ny katalogpost,ljudfil eller bildfil.
+
+Varje facit/felalternativ har explicit slutljud. En stabil alternativpool skiljs från det utökade ljudregistret,så sammansättningsvarianter bevaras.637 slutljudsvarianter ersätts och701 tillkommer. Engelska fonemklipp kan inte provlyssnas här och ligger öppna;oberoende innehållsutökning genomförd. Faktisk röst,12 miljöklipp,normal browser och fysisk iPad räknas inte godkända av komponenttester. Svenska och övriga språk har separat status. Ord-kontrollpunkt danish129/utkast danish130 bevaras. Rapport:docs/content-review/sound-play-en-03.json.
