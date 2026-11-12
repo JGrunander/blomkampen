@@ -1,5 +1,6 @@
+import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
 import type { ContentLanguage } from "./validation";
-import { englishPictures, englishRounds } from "./englishSoundPlay";
+import { englishPictures, englishRounds, englishMemoryWords } from "./englishSoundPlay";
 import { localRounds, localSoundPlay } from "./localSoundPlay";
 import { soundPlayPictures, soundPictureContrastKey, soundPlayRoundMode, soundPlayRounds, soundPlayText, type SoundPlayRound } from "./swedishSoundPlayWords";
 import contrastWords from "./soundPlay/variantWords.json";
@@ -53,7 +54,7 @@ function soundVariants(base: SoundPlayRound[], language: ContentLanguage, mode: 
 function orderVariants(base: SoundPlayRound[], language: ContentLanguage, position: number, pictures: Record<string, string>) {
   const prompt = base[0][0].match(/^.*?[?？]/u)?.[0];
   if (!prompt) throw new Error(`Missing listening instruction for ${language}`);
-  const words = Object.keys(pictures);
+  const words = language === "en" ? englishMemoryWords : Object.keys(pictures);
   const seen = new Set(base.map(([question]) => question));
   const added: SoundPlayRound[] = [];
   for (let i = 0; added.length < extraCount; i++) {
@@ -69,7 +70,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const question = language === "sv" ? soundPlayText(text) : text;
     if (seen.has(question)) continue;
     seen.add(question);
-    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
+    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
   }
   return added;
 }
@@ -90,6 +91,18 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
+  if (language === "en") {
+    if (mode === "sentence" || mode === "syllables") return englishTapRounds(mode);
+    if (mode === "listen" || mode === "compounds" || mode === "ending") return englishGuidedRounds(mode);
+    if (mode === "memory") return (["first", "middle", "last"] as const).flatMap(kind => buildMode(language, kind, pictures));
+    if (mode === "all" || mode === "course") {
+      // Positional listening memory is a separate game. Phoneme synthesis needs English recordings.
+      const banks = [englishGuidedRounds("listen"), buildMode(language, "rhyme", pictures),
+        englishTapRounds("sentence"), englishTapRounds("syllables"), englishGuidedRounds("compounds"),
+        buildMode(language, "onset", pictures), englishGuidedRounds("ending")];
+      return banks.flat();
+    }
+  }
   if (language === "sv" && mode === "memory") {
     const banks = (["first", "middle", "last"] as const).map(kind => buildMode(language, kind, pictures));
     return banks[1].flatMap((_, index) => banks.flatMap(bank => bank[index] ? [bank[index]] : []));

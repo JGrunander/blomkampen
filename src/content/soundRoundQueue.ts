@@ -15,6 +15,9 @@ function shuffled<T>(values: readonly T[], random: () => number) {
 }
 
 export function soundRoundStage(round: SoundPlayRound) {
+  if (round[3]?.stage) return round[3].stage;
+  if (round[0].startsWith('What rhymes')) return 'rhyme';
+  if (round[0].startsWith('Which word starts')) return 'onset';
   if (round[3]?.unit === 'ord') return 'sentence';
   if (round[3]?.unit === 'stavelser') return 'syllables';
   if (round[3]?.clip) return round[0] === 'Vad hör du?' ? 'listen' : 'phonemes';

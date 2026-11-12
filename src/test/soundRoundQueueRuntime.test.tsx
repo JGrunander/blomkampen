@@ -45,7 +45,7 @@ it('resets a progressed same-mode session when the language changes', () => {
   fireEvent.click(screen.getByRole('button', {name: soundPlayText(deck[0][1])}));
   fireEvent.click(screen.getByRole('button', {name: /Nästa lek/}));
   view.rerender(<SwedishSoundPlay language="en" trainingMode="rhyme"/>);
-  expect(speakText).toHaveBeenLastCalledWith(playableSoundRounds('en', 'rhyme')[0][0], 'en');
+  expect(speakText).toHaveBeenLastCalledWith(createSoundPlayDeck(playableSoundRounds('en', 'rhyme'), 'rhyme', () => 0)[0][0], 'en');
   expect(screen.queryByRole('button', {name: /Next game/})).toBeNull();
   expect(cancelSpeech).toHaveBeenCalled();
 });

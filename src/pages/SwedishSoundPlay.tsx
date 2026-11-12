@@ -42,6 +42,7 @@ type Word = string;
 export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all" }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode }) {
   const swedish = language === "sv";
   const english = language === "en";
+  const oral = swedish || english;
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const playLabel = local?.ui[2] ?? (english ? "Play the question" : "Spela upp frågan");
@@ -49,7 +50,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const sessionKey = language + ":" + trainingMode;
   const rounds = useMemo(() => {
     const bank = playableSoundRounds(language, trainingMode);
-    return language === 'sv' ? createSoundPlayDeck(bank, trainingMode) : bank;
+    return language === 'sv' || language === 'en' ? createSoundPlayDeck(bank, trainingMode) : bank;
   }, [language, trainingMode, cycle]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -81,7 +82,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     stopPlayback();
     setAudioIssue("");
     if (muted || isAudioMuted()) {
-      if (swedish) setAudioIssue("Slå på ljudet och tryck på Spela igen.");
+      if (oral) setAudioIssue(english ? "Turn on sound, then press Listen again." : "Slå på ljudet och tryck på Spela igen.");
       return;
     }
     const activity = item[3];
@@ -92,26 +93,33 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         const clip = new Audio(audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]);
         audio.current = clip;
         const onError = () => {
-          if (audio.current === clip) setAudioIssue("Tryck på Spela igen för att höra ljudet.");
+          if (audio.current === clip) setAudioIssue(english ? "Press Listen again to hear the sound." : "Tryck på Spela igen för att höra ljudet.");
         };
         clip.onerror = onError;
         void clip.play().catch(onError);
       };
-      void Promise.resolve(speakText(item[0] + " Lyssna och välj en bild.", language)).then(result => {
+      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : " Lyssna och välj en bild."), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if (result !== "spoken") setAudioIssue("Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        if (result !== "spoken") setAudioIssue(english ? "The instruction could not be spoken. The sound can still play." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
         if (generation !== playbackGeneration.current) return;
-        setAudioIssue("Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        setAudioIssue(english ? "The instruction could not be spoken. The sound can still play." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
     } else {
       const instruction = activity?.taps
-        ? (activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
+        ? (english ? (activity.unit === "words" ? "After the pause, tap once for each word you hear. Then press the tick. … " : "After the pause, tap once for each syllable you hear. Then press the tick. … ")
+          : activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
         : "";
-      void speakText(instruction + item[0], language);
+      const generation = playbackGeneration.current;
+      void Promise.resolve(speakText(instruction + item[0], language)).then(result => {
+        if (generation !== playbackGeneration.current) return;
+        if (result === "unavailable" || result === "error") setAudioIssue(english ? "The question could not be spoken. Check the English voice and press Listen again." : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
+      }).catch(() => {
+        if (generation === playbackGeneration.current) setAudioIssue(english ? "The question could not be spoken. Press Listen again." : "Frågan kunde inte läsas upp. Tryck på Spela igen.");
+      });
     }
   }
   useEffect(() => {
@@ -144,13 +152,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   useEffect(() => { if (muted) stopPlayback(); }, [muted]);
   const activity = round[3];
   const taskLabel = activity?.taps
-    ? (activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
-    : activity?.clip ? round[0] : "Lyssna och välj en bild";
+    ? (english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
+    : activity?.clip ? round[0] : english ? "Listen and choose a picture" : "Lyssna och välj en bild";
 
   function checkTaps() {
     if (!activity?.taps) return;
     const correct = taps === activity.taps;
-    const reply = correct ? `Rätt! ${round[0]} ${taps} ${taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit}.` : "Lyssna och försök igen.";
+    const unit = english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
+    const reply = correct ? `${correctLabel} ${round[0]} ${taps} ${unit}.` : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
     if (!correct) setTaps(0);
@@ -163,7 +172,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const explanation = compound ? `${compound[1]} och ${compound[2]} blir ${word}.` : comparison ? (comparison[1] === "Vad rimmar på"
       ? `${word} rimmar på ${comparison[2]}.`
       : `${word} och ${comparison[2]} ${comparison[1].includes("börjar") ? "börjar" : "slutar"} med samma ljud.`) : word + ".";
-    const reply = soundPlayText(correct ? correctLabel + " " + explanation : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
+    const englishCompound = english && correct ? round[0].match(/^What word do you get when you put (.+) and (.+) together\?$/) : null;
+    const englishComparison = english && correct ? round[0].match(/^Which word (starts|ends) with the same sound as (.+)\?$/) : null;
+    const englishExplanation = englishCompound ? `${englishCompound[1]} and ${englishCompound[2]} make ${word}.` : englishComparison ? `${word} and ${englishComparison[2]} ${englishComparison[1] === 'starts' ? 'start' : 'end'} with the same sound.` : word + ".";
+    const reply = soundPlayText(correct ? correctLabel + " " + (english ? englishExplanation : explanation) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
     setFeedback(reply);
     say(reply);
@@ -184,7 +196,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </header>
       <>
-        <h2 className="text-xl font-bold">{swedish && !solved ? taskLabel : round[0]}</h2>
+        <h2 className="text-xl font-bold">{oral && !solved ? taskLabel : round[0]}</h2>
         <button type="button" aria-label={playLabel} title={playLabel} onClick={() => playRound(round)}
           className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 px-4 py-2 text-white font-bold shadow-md hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
@@ -192,10 +204,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2">
-          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14">👏 Tryck här</Button>
-          <output aria-live="polite">{taps} tryck</output>
-          <Button variant="outline" disabled={solved || !taps} onClick={() => setTaps(0)}>Börja om</Button>
-          <Button disabled={solved || !taps} onClick={checkTaps}>Klar</Button>
+          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14">👏 {english ? "Tap here" : "Tryck här"}</Button>
+          <output aria-live="polite">{taps} {english ? (taps === 1 ? "tap" : "taps") : "tryck"}</output>
+          <Button variant="outline" disabled={solved || !taps} onClick={() => setTaps(0)}>{english ? "Start over" : "Börja om"}</Button>
+          <Button disabled={solved || !taps} onClick={checkTaps}>{english ? "✓ Done" : "Klar"}</Button>
         </div> : <div className="grid grid-cols-3 gap-2 w-full">{round[2].map((word, position) =>
           <div key={word} className="flex flex-col gap-1">
           <button disabled={solved} onClick={() => choose(word)} className="flex-1 rounded-2xl border bg-card p-2 shadow-sm"
@@ -207,13 +219,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
-            {(!swedish || solved) && <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>}
+            {(!oral || solved) && <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>}
           </button>
-          {swedish && !solved && <button type="button" aria-label={`Lyssna på bild ${position + 1}`} onClick={() => say(soundPlayText(word))} className="mx-auto grid min-h-11 min-w-11 place-items-center rounded-full border bg-card">
+          {oral && !solved && <button type="button" aria-label={english ? `Hear picture ${position + 1}` : `Lyssna på bild ${position + 1}`} onClick={() => say(soundPlayText(word))} className="mx-auto grid min-h-11 min-w-11 place-items-center rounded-full border bg-card">
             <Volume2 aria-hidden="true" size={20} />
           </button>}
           </div>)}</div>}
-        {!solved && <p role="status">{swedish && feedback ? "Försök igen" : feedback}</p>}
+        {!solved && <p role="status">{oral && feedback ? (english ? "Try again" : "Försök igen") : feedback}</p>}
       </>
   </section>;
 }

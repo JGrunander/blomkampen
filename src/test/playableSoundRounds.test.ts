@@ -46,6 +46,11 @@ describe("the playable sound game", () => {
         expect(playableSoundRounds(code, "memory").map(key).sort()).toEqual((["first", "middle", "last"] as const).flatMap(stage => playableSoundRounds(code, stage).map(key)).sort());
         return;
       }
+      if (code === "en") {
+        const path = (["listen","rhyme","sentence","syllables","compounds","onset","ending"] as const).flatMap(stage => playableSoundRounds(code, stage));
+        expect(playableSoundRounds(code, "all").map(key)).toEqual(path.map(key));
+        return;
+      }
       expect(playableSoundRounds(code, "all").map(key).sort()).toEqual(combined.sort());
     });
   }

@@ -1113,7 +1113,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode(language === "sv" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
+                onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode(language === "sv" || language === "en" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
                 onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}

@@ -2,16 +2,23 @@ import pictureBank from "./englishSoundPlayPictures.json";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
 
 export const englishModes = [
-  { value: "all", label: "All games" },
+  { value: "course", label: "Step by step" },
+  { value: "all", label: "Mixed practice" },
+  { value: "listen", label: "Recognise the sound" },
+  { value: "sentence", label: "Count spoken words" },
+  { value: "syllables", label: "Clap syllables" },
+  { value: "compounds", label: "Put words together" },
+  { value: "ending", label: "Last sounds" },
+  { value: "memory", label: "Separate game · Listening memory" },
   { value: "rhyme", label: "Rhyming words" },
   { value: "onset", label: "First sounds" },
-  { value: "blend", label: "Put words together" },
   { value: "first", label: "Listen – first" },
   { value: "middle", label: "Listen – middle" },
   { value: "last", label: "Listen – last" },
 ] as const;
 
-export const englishPictures: Record<string, string> = pictureBank;
+export const englishMemoryWords = Object.keys(pictureBank);
+export const englishPictures: Record<string, string> = {...pictureBank, rain: "🌧️", clock: "🕰️", piano: "🎹"};
 
 const prompts = {
   rhyme: [["hat", "cat"], ["tree", "bee"], ["goat", "boat"], ["car", "star"], ["chair", "bear"], ["fog", "frog"],
@@ -92,7 +99,7 @@ function buildSoundRounds(mode: SoundPlayMode): SoundPlayRound[] {
 }
 
 const positionModes = ["first", "middle", "last"] as const;
-const words = Object.keys(englishPictures);
+const words = englishMemoryWords;
 // Each anchor starts with the same spoken sound as the pictured answer.
 const initialSoundGroups = [
   ["bear", "baby bag bake baker baking balance balcony balloon bamboo band bandage bang banjo bank banner barber bark barn barrel basket bat bath batter beach bead beak beam bean beard beast beat beetle bell belt bench bend berry best bib bicycle"],
@@ -127,7 +134,7 @@ const listening = Array.from({ length: listeningCount }, (_, index) => {
   const options = [third, other];
   options.splice(Math.floor(index / 3) % 3, 0, answer);
   const position = mode === "middle" ? "in the middle" : mode;
-  const round: SoundPlayRound = [`Which picture is named ${position}? ${sequence.join(". ")}.`, answer, options];
+  const round: SoundPlayRound = [`Which picture is named ${position}? ${sequence.join(". ")}.`, answer, options, {sequence, position: index % 3 as 0 | 1 | 2, stage: "memory"}];
   return { mode, round };
 });
 

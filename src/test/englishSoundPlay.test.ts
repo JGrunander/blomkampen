@@ -1,13 +1,14 @@
 import { expect, it } from "vitest";
-import { englishModes, englishPictures, englishRounds } from "../content/englishSoundPlay";
+import { englishMemoryWords, englishPictures, englishRounds } from "../content/englishSoundPlay";
 
 it("plays every English picture with a unique round and one illustrated answer", () => {
   const rounds = englishRounds("all");
   expect(new Set(rounds.map(round => JSON.stringify(round))).size).toBe(2618);
   expect(rounds).toHaveLength(2618);
-  expect(new Set(rounds.map(([, answer]) => answer))).toEqual(new Set(Object.keys(englishPictures)));
-  expect(Object.keys(englishPictures)).toHaveLength(1300);
-  const filtered = englishModes.filter(mode => mode.value !== "all").flatMap(mode => englishRounds(mode.value));
+  expect(new Set(rounds.map(([, answer]) => answer))).toEqual(new Set(englishMemoryWords));
+  expect(englishMemoryWords).toHaveLength(1300);
+  expect(Object.keys(englishPictures)).toHaveLength(1303);
+  const filtered = (["rhyme","onset","blend","first","middle","last"] as const).flatMap(mode => englishRounds(mode));
   expect(new Set(filtered.map(round => JSON.stringify(round)))).toEqual(new Set(rounds.map(round => JSON.stringify(round))));
   for (const [, answer, options] of rounds) {
     expect(options).toHaveLength(3);
