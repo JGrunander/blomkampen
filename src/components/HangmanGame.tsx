@@ -408,7 +408,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     blinkTimeoutRef.current = setTimeout(() => setBlinkLayoutToggle(false), 30000);
   };
 
-  const showSizeReminder = sizeButtonVisible && !sizeMenuOpen && !sizeTextHidden;
+  const showSizeReminder = sizeButtonVisible && !sizeTextHidden;
   const reminderButtonRef = useRef<HTMLDivElement>(null);
   function animateReminderIntoFlower() {
     const source = reminderButtonRef.current;
