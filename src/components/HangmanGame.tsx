@@ -301,6 +301,21 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches ? 100 : 90
   );
   
+  // Sound play keeps its own scale; ordinary word-game zoom is preserved.
+  const [soundPlayScale, setSoundPlayScale] = useState(100);
+  const [soundPlayLargeScreen, setSoundPlayLargeScreen] = useState(() =>
+    window.matchMedia('(min-width: 640px)').matches
+  );
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 640px)');
+    const update = () => setSoundPlayLargeScreen(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const separateSoundScale = soundPlay && soundPlayLargeScreen;
+  const activeViewScale = separateSoundScale ? soundPlayScale : viewScale;
+  const setActiveViewScale = separateSoundScale ? setSoundPlayScale : setViewScale;
+
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false);
   
@@ -819,7 +834,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         if (now - lastWheelTimeRef.current < 100) return;
         lastWheelTimeRef.current = now;
         const delta = e.deltaY > 0 ? -3 : 3;
-        setViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
+        setActiveViewScale(prev => Math.min(150, Math.max(50, prev + delta)));
       } else {
         // Rows & Letters: accumulate delta, trigger at threshold for precise 1-step control
         accumulatedDeltaRef.current += e.deltaY;
@@ -859,7 +874,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     
     window.addEventListener('wheel', handleWheel, { passive: false });
     return () => window.removeEventListener('wheel', handleWheel);
-  }, [activeIndicator, aboutOpen, teacherInfoOpen]);
+  }, [activeIndicator, aboutOpen, teacherInfoOpen, setActiveViewScale]);
 
   if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
@@ -910,7 +925,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       <div 
         className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
-          transform: `scale(${viewScale / 100})`,
+          transform: `scale(${activeViewScale / 100})`,
           transition: 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
           willChange: 'transform'
         }}
@@ -1034,12 +1049,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                             min={50}
                             max={150}
                             step={1}
-                            value={viewScale}
-                            onChange={(e) => { setViewScale(Number(e.target.value)); }}
+                            value={activeViewScale}
+                            onChange={(e) => { setActiveViewScale(Number(e.target.value)); }}
                             className="w-12 sm:w-16 h-1 appearance-none cursor-pointer rounded-full bg-gradient-to-r from-blue-300 to-blue-500"
                           />
                           <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
-                            {viewScale}%
+                            {activeViewScale}%
                           </span>
                         </motion.div>
                       )}
@@ -1113,7 +1128,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode(language === "sv" || language === "en" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
+                onSoundPlay={soundPlayEligible ? () => { setSoundPlayScale(100); setSoundPlayMode(language === "sv" || language === "en" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
                 onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
