@@ -1,11 +1,23 @@
 import {englishPictureContrastKey} from "./englishPictureContrast";
+import {additionalEnglishSentences, additionalEnglishSyllables} from "./englishListeningExpansion20261112";
 import source from './englishListeningPath.json';
 import {englishPictures} from './englishSoundPlay';
 import type {SoundPlayRound} from './swedishSoundPlayWords';
 
 export const englishCountSource = source;
 export function englishTapRounds(mode: 'sentence' | 'syllables'): SoundPlayRound[] {
-  return source[mode === 'sentence' ? 'sentences' : 'syllables'].map(([text, count]) =>
+  const original = source[mode === 'sentence' ? 'sentences' : 'syllables'];
+  const additional = mode === 'sentence' ? additionalEnglishSentences : additionalEnglishSyllables;
+  // One exercise identity per spoken sentence/word. Do not inflate the bank with
+  // duplicated picture positions or translate Swedish syllable facit.
+  const seen = new Set(original.map(([text]) => String(text).toLowerCase()));
+  const fresh = additional.filter(([text]) => {
+    const key = text.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...original, ...fresh].map(([text, count]) =>
     [String(text) + '.', String(count), [], {taps: Number(count), unit: mode === 'sentence' ? 'words' : 'syllables', stage: mode}]);
 }
 
