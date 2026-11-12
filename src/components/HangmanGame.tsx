@@ -408,34 +408,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     blinkTimeoutRef.current = setTimeout(() => setBlinkLayoutToggle(false), 30000);
   };
 
-  const showSizeReminder = sizeButtonVisible && !sizeTextHidden;
-  const reminderButtonRef = useRef<HTMLDivElement>(null);
-  function animateReminderIntoFlower() {
-    const source = reminderButtonRef.current;
-    const target = leftTriggerRef.current?.querySelector(".size-magnifier svg");
-    if (!source || !target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const from = source.getBoundingClientRect();
-    const to = target.getBoundingClientRect();
-    if (!from.width || !to.width) return;
-    const copy = source.cloneNode(true) as HTMLDivElement;
-    copy.removeAttribute("id");
-    copy.setAttribute("aria-hidden", "true");
-    copy.tabIndex = -1;
-    Object.assign(copy.style, { position: "fixed", left: from.x + "px", top: from.y + "px",
-      width: from.width + "px", height: from.height + "px", margin: "0", zIndex: "9999",
-      pointerEvents: "none", transformOrigin: "top left" });
-    document.body.append(copy);
-    const flight = copy.animate([
-      { transform: "none", opacity: 1 },
-      { transform: `translate(${to.x - from.x}px, ${to.y - from.y}px) scale(${to.width / from.width}, ${to.height / from.height})`, opacity: 0 }
-    ], { duration: 420, easing: "ease-in-out" });
-    flight.onfinish = flight.oncancel = () => copy.remove();
-  }
+  const showSizeReminder = !sizeTextHidden;
 
   // Auto-hide the size button after 30 seconds on initial load
   useEffect(() => {
     const t = setTimeout(() => {
-      animateReminderIntoFlower();
+
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
       startBlinkToggle();
@@ -736,7 +714,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setSizeMenuOpen(false);
     if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
     sizeMenuTimeoutRef.current = setTimeout(() => {
-      animateReminderIntoFlower();
+
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
       startBlinkToggle();
@@ -940,11 +918,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         {/* Header + menu grouped so global spacing never inflates this gap */}
         <div className="title-menu-group flex flex-col items-center w-full">
         <style>{`
-          .header-size-control { display: inline-flex; align-items: center; flex-shrink: 0; gap: 8px; }
-          .header-size-reminder { display: block; }
+          .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }
+          /* Position independently of the heading width. */
+          .header-size-reminder { position: absolute; display: block; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); z-index: 60; width: 240px; }
           @media (min-width: 768px) and (max-width: 1279px) {
             .word-game-shell .game-about-trigger.parklek-title span { font-size: clamp(24px, 4vw, 52px); }
-            .header-size-reminder > span { width: 180px; }
+            .header-size-reminder { width: 180px; }
           }
           @media (max-width: 767px) {
             .header-size-reminder { display: none; }
@@ -961,7 +940,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           <h1 aria-label={gameTitles[language]} className="game-title-row mb-0 flex items-center justify-center">
             <span className="header-size-control">
-              {showSizeReminder && <span className="header-size-reminder">                  <span ref={reminderButtonRef} className="block w-48 sm:w-60 min-w-0 overflow-hidden rounded-3xl border-2 border-border bg-popover text-popover-foreground shadow-sm">
+              {showSizeReminder && <span className="header-size-reminder">                  <span className="block w-48 sm:w-60 min-w-0 overflow-hidden rounded-3xl border-2 border-border bg-popover text-popover-foreground shadow-sm">
                     <Button
                       onClick={toggleSizeSettings}
                       variant="ghost"
