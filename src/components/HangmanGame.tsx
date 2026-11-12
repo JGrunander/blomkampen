@@ -20,7 +20,7 @@ import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { WordData, Difficulty, swedishWords } from "@/data/swedishWords";
 import { englishWords } from "@/data/englishWords";
 import { serbianWords } from "@/data/serbianWords";
@@ -297,9 +297,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [showChallengeSuggestion, setShowChallengeSuggestion] = useState(false);
   
   // Zoom/scale control for the entire game view
-  const [viewScale, setViewScale] = useState(() =>
-    window.matchMedia('(min-width: 960px) and (min-height: 600px) and (min-aspect-ratio: 4/3)').matches ? 100 : 90
-  );
+  const [viewScale, setViewScale] = useState(90);
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
@@ -315,6 +313,22 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const separateSoundScale = soundPlay && soundPlayLargeScreen;
   const activeViewScale = separateSoundScale ? soundPlayScale : viewScale;
   const setActiveViewScale = separateSoundScale ? setSoundPlayScale : setViewScale;
+
+  // Keep gameplay mounted normally: fade the new view without delaying audio cleanup.
+  const reduceMotion = useReducedMotion();
+  const gameContentRef = useRef<HTMLDivElement>(null);
+  const previousSoundPlay = useRef(soundPlay);
+  useEffect(() => {
+    if (previousSoundPlay.current === soundPlay) return;
+    previousSoundPlay.current = soundPlay;
+    const content = gameContentRef.current;
+    if (reduceMotion || !content?.animate) return;
+    const transition = content.animate(
+      [{ opacity: 0.65 }, { opacity: 1 }],
+      { duration: 280, easing: "ease-out" }
+    );
+    return () => transition.cancel();
+  }, [soundPlay, reduceMotion]);
 
   // Fullscreen state
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -907,10 +921,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       </button>
       {/* Main content with scale transform */}
       <div 
+        ref={gameContentRef}
         className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
           transform: `scale(${activeViewScale / 100})`,
-          transition: sizeMenuOpen && activeIndicator === 'page' ? 'none' : 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
+          transition: reduceMotion || (sizeMenuOpen && activeIndicator === 'page') ? 'none' : 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
           willChange: 'transform'
         }}
       >
