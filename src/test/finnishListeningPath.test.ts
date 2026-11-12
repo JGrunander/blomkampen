@@ -1,3 +1,4 @@
+import {readFileSync} from 'node:fs';
 import {expect,it} from 'vitest';
 import source from '@/content/finnishListeningPath.json';
 import {finnishPictures,finnishTapRounds,finnishQuantityRounds} from '@/content/finnishListeningPath';
@@ -30,4 +31,26 @@ it('exhausts489 main tasks without replacement and keeps5306 memory sequences se
  const memory=playableSoundRounds('fi','memory');expect(memory).toHaveLength(5306);
  for(const [,a,o,m]of memory){expect(m?.sequence?.[m!.position!]).toBe(a);expect(o).toContain(a);expect(new Set(o.map(w=>finnishPictures[w].replace(/\uFE0F/g,''))).size).toBe(3);}
  expect(playableSoundRounds('en','quantity').length).toBeGreaterThan(0);
+});
+
+it('checks three extra Finnish length pairs and their actual illustration assets',()=>{
+ for(const [shortWord,longWord] of [['mato','matto'],['uni','uuni'],['sata','sataa']] as const){
+   const short=source.quantity.find(row=>row.word===shortWord);
+   const long=source.quantity.find(row=>row.word===longWord);
+   expect(short).toBeDefined();expect(long).toBeDefined();
+   expect(short!.options).toContain(longWord);
+   expect(long!.options).toContain(shortWord);
+   expect(short!.pronunciation).not.toBe(long!.pronunciation);
+   expect(short!.contrastKind).toBe(long!.contrastKind);
+   expect(Object.keys(short!.distractorReasons)).toContain(longWord);
+   expect(Object.keys(long!.distractorReasons)).toContain(shortWord);
+   expect(new Set(short!.options.map(word=>finnishPictures[word])).size).toBe(3);
+ }
+ expect(finnishPictures.matto).toBe('/sound-play/matto.svg');
+ expect(finnishPictures.uuni).toBe('/sound-play/uuni.svg');
+ for(const filename of ['matto','uuni']){
+   const svg=readFileSync('public/sound-play/'+filename+'.svg','utf8');
+   expect(svg).toContain('<svg');
+   expect(svg.length).toBeGreaterThan(200);
+ }
 });
