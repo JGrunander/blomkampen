@@ -484,9 +484,9 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
     "a|pel|si|nen"
   ],
   [
-    "tomaterna",
+    "morötterna",
     4,
-    "to|ma|ter|na"
+    "mo|röt|ter|na"
   ],
   [
     "bananerna",
