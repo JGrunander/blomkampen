@@ -931,6 +931,18 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       >
         {/* Header + menu grouped so global spacing never inflates this gap */}
         <div className="title-menu-group flex flex-col items-center w-full">
+        <style>{`
+          .header-size-control { display: inline-flex; align-items: center; flex-shrink: 0; gap: 8px; }
+          .header-size-reminder { display: block; }
+          @media (min-width: 768px) and (max-width: 1279px) {
+            .word-game-shell .game-about-trigger.parklek-title span { font-size: clamp(24px, 4vw, 52px); }
+            .header-size-reminder > span { width: 180px; }
+          }
+          @media (max-width: 767px) {
+            .header-size-reminder { display: none; }
+            .header-size-control { width: 100%; justify-content: center; }
+          }
+        `}</style>
         {/* Header - compact on all screens */}
         <motion.div className="title-block flex flex-col items-center text-center" initial={{
           opacity: 0,
@@ -940,38 +952,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           y: 0
         }}>
           <h1 aria-label={gameTitles[language]} className="game-title-row mb-0 flex items-center justify-center">
-            {showSizeReminder ? <span aria-hidden="true" className="title-size-trigger shrink-0" /> : (
-<Button
-              ref={leftTriggerRef}
-              variant="ghost"
-              size="icon"
-              className="title-size-trigger title-size-trigger-left relative z-50 pointer-events-auto"
-              aria-label={sizeSettingsLabel}
-              aria-expanded={sizeMenuOpen}
-              onClick={toggleSizeSettings}
-            >
-              <TitleFlower colors={getFlowerColors(flowerType, 6)} />
-              <span aria-hidden="true" className="size-magnifier"><Search strokeWidth={3} /></span>
-            </Button>
-            )}
-            <GameAbout language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
-
-
-            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
-          </h1>
-        </motion.div>
-
-          {/* Size control under title */}
-          <div ref={sizePanelRef} data-visible={sizeMenuOpen || (sizeButtonVisible && !sizeTextHidden)} className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
-            <AnimatePresence>
-              {showSizeReminder && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  className="flex items-center justify-center gap-2 sm:gap-3 max-w-full relative z-50 pointer-events-auto"
-                >
-                  <div ref={reminderButtonRef} className="w-48 sm:w-60 min-w-0 overflow-hidden rounded-3xl border-2 border-border bg-popover text-popover-foreground shadow-sm">
+            <span className="header-size-control">
+              {showSizeReminder && <span className="header-size-reminder">                  <span ref={reminderButtonRef} className="block w-48 sm:w-60 min-w-0 overflow-hidden rounded-3xl border-2 border-border bg-popover text-popover-foreground shadow-sm">
                     <Button
                       onClick={toggleSizeSettings}
                       variant="ghost"
@@ -990,12 +972,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                       <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded border-2 border-current" />
                       <span className="min-w-0 text-left">{hideSizeTextLabel}</span>
                     </Button>
-                  </div>
-                  <Button
+                  </span>
+</span>}
+<Button
               ref={leftTriggerRef}
               variant="ghost"
               size="icon"
-              className="title-size-trigger title-size-trigger-left relative z-50 pointer-events-auto !w-16 !h-16 sm:!w-20 sm:!h-20 [&>svg]:!w-full [&>svg]:!h-full"
+              className="title-size-trigger title-size-trigger-left relative z-50 pointer-events-auto"
               aria-label={sizeSettingsLabel}
               aria-expanded={sizeMenuOpen}
               onClick={toggleSizeSettings}
@@ -1003,9 +986,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               <TitleFlower colors={getFlowerColors(flowerType, 6)} />
               <span aria-hidden="true" className="size-magnifier"><Search strokeWidth={3} /></span>
             </Button>
-                </motion.div>
-              )}
-            </AnimatePresence>
+            </span>
+            <GameAbout language={language} open={aboutOpen} onOpenChange={setAboutOpen} />
+
+
+            {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
+          </h1>
+        </motion.div>
+
+          {/* Size control under title */}
+          <div ref={sizePanelRef} data-visible={sizeMenuOpen} className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
             <AnimatePresence>
               {sizeMenuOpen && (
                 <motion.div
