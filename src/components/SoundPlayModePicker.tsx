@@ -26,6 +26,11 @@ const icons: Partial<Record<SoundPlayMode, string>> = {
   course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "🔢", syllables: "👏", quantity: "⏱️",
   compounds: "🧩", onset: "🔊", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
 };
+const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
+  sentence: "Kuuntele lause ja napauta kerran jokaista sanaa kohti.",
+  syllables: "Kuuntele sana ja taputa tavut. Pitkä äänne ei ole ylimääräinen tavu.",
+  quantity: "Erota lyhyet ja pitkät äänteet toisistaan.",
+};
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   const fallback = modes.find(item => item.value === mode)?.label ?? mode;
@@ -41,7 +46,7 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const title = finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const copy = details[mode.value];
-    const description = copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
+    const description = finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
     const selected = value === mode.value;
     return <button key={mode.value} type="button" aria-pressed={selected}
       onClick={() => { onChange(mode.value); setOpen(false); }}
