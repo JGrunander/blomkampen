@@ -15,8 +15,8 @@ it('keeps the300 source assessments and8 clearer picture names aligned without c
  expect(entries).toHaveLength(1300);
  expect(bank['sleep symbol']).toBe('💤');expect(bank['DNA molecule']).toBe('🧬');expect(bank.DVD).toBe('📀');
 });
-it('protects14 explicit image families while keeping unrelated words independent',()=>{
- expect(englishPictureFamilies).toHaveLength(14);
+it('preserves14 original image families and the reviewed zombie family while keeping unrelated words independent',()=>{
+ expect(englishPictureFamilies).toHaveLength(15);
  expect(englishPictureContrastKey('cat')).toBe(englishPictureContrastKey('cat face'));
  expect(englishPictureContrastKey('dog')).not.toBe(englishPictureContrastKey('hot dog'));
  expect(englishPictureContrastKey('mouse')).not.toBe(englishPictureContrastKey('computer mouse'));

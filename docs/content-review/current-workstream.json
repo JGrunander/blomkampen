@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn06",
+    "latestCheckpoint": "soundPlayEn07",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11396,7 +11396,7 @@
         "nativeGlyphChecksDeferred": 296
       },
       "en": {
-        "status": "Hela1300+3 engelska bildkällbanken text-/symbolbedömd;65 namn förtydligade;fysisk bild-/ljudacceptans kvar",
+        "status": "1303 källnamn text-/symbolgenomgångna;1296 bildord i barnens minnesurval;faktisk bild-/ljudacceptans kvar",
         "complete": false,
         "baseTasks": 596,
         "newBaseTasks": 284,
@@ -11460,7 +11460,7 @@
           "memory": {
             "baseTasks": 5306,
             "variants": 5306,
-            "distinctPictureAnswers": 1300,
+            "distinctPictureAnswers": 1296,
             "distinctClips": 0
           },
           "blend": {
@@ -11472,19 +11472,19 @@
           "first": {
             "baseTasks": 1769,
             "variants": 1769,
-            "distinctPictureAnswers": 1102,
+            "distinctPictureAnswers": 1098,
             "distinctClips": 0
           },
           "middle": {
             "baseTasks": 1769,
             "variants": 1769,
-            "distinctPictureAnswers": 1102,
+            "distinctPictureAnswers": 1099,
             "distinctClips": 0
           },
           "last": {
             "baseTasks": 1768,
             "variants": 1768,
-            "distinctPictureAnswers": 1102,
+            "distinctPictureAnswers": 1099,
             "distinctClips": 0
           },
           "phonemes": {
@@ -11504,13 +11504,15 @@
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelsk bildkällbank är nu genomgången på text-/symbolnivå:1300 råetiketter+3 kompletteringar. Faktisk bildrendering1303,TTS/13 sakljud,ovanliga/kulturella och åldersberoende bildord,fonemsyntes,normal browser/iPad samt varje regional variant kvarstår separat. Språket är inte klart.",
+        "remaining": "Engelska:fyra vuxenanknutna minnesbegrepp uteslutna;råkällans1303 namn/symboler källgenomgångna,1296 bildord i spelbart minne. Fortsatt pedagogisk bedömning av kulturord/personfraser,faktisk bildrendering/TTS/13 sakljud,fonemsyntes,browser/iPad och regionala varianter kvarstår. Engelskan är inte klar.",
         "reviewedRhymeTasks": 24,
         "reviewedOnsetTasks": 263,
         "pictureMeaningSourceReviewed": 1303,
         "remainingPictureSourceAssessments": 0,
         "changedPictureNames": 65,
-        "nativeGlyphChecksDeferred": 1303
+        "nativeGlyphChecksDeferred": 1303,
+        "memoryExcludedPictureConcepts": 4,
+        "playableMemoryPictureWords": 1296
       },
       "fi": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11819,40 +11821,43 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt engelska ljudlekar:åtgärda kvarstående pedagogiska bildord/kompakta personfraser och planera fonemsyntes med faktiska granskade klipp när åtkomst finns. Fysisk bildvisning,TTS/13 sakljud,browser/iPad är öppna separat;fortsätt sedan finska enligt kön när oberoende engelskt innehåll är färdigt.",
+    "next": "Fortsätt engelska språk-/pedagogikbedömningar av personfraser och kulturord;planera fonemsyntes med verkliga granskade klipp när åtkomst finns. Fysisk bild/TTS/13 sakljud/browser/iPad är separata öppna kontroller;fortsätt sedan finska enligt kön när oberoende engelskt innehåll är färdigt.",
     "latestVerifiedRun": {
-      "id": "soundPlayEn06",
-      "date": "2026-11-12T12:24:30.286198Z",
-      "baseCommit": "3414a4bc6978a55ec522b7b0cf1a9ee87c7f4636",
+      "id": "soundPlayEn07",
+      "date": "2026-11-12T12:35:37.306221Z",
+      "baseCommit": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
       "complete": false,
       "verification": {
-        "baselineProductionBuildPassed": true,
+        "baselineProductionAndTypecheck": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
         "actualAudioListening": false,
         "actualImageRendering": false,
         "normalBrowser": false,
         "physicalIPad": false,
         "productionBuildPassed": true,
         "contentBuildPassed": true,
-        "fullTypecheckPassed": true,
         "typecheckPassed": true,
-        "codeTests": 82,
-        "testFiles": 15,
+        "personActivityGroupsMachineChecked": 69,
+        "personActivityCollisionsAfter": 0,
+        "fullTypecheckPassed": true,
+        "codeTests": 86,
+        "testFiles": 16,
         "actualClueLookups": 1800,
         "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
-        "typecheckNote": "Första fulla typkontrollen hittade unsupported exact i det nya getByRole-testet. Testalternativet togs bort;6 runtime-tester passerade igen och isolerad full4GiB-appkontroll passerade med exit0. Första felet räknas inte som godkänt.",
-        "productionWarnings": "Befintlig chunkvarning;PWA603 filer147127.87KiB. Prestandaacceptans kvar."
+        "testNote": "Första86-testkörningen:85 passerade,ett nytt heltäckande urvalstest nådde5s. Samma kontroller samlas nu med en avvikelselista i stället för många enskilda assertions;4 policytester passerar efter ändringen.86 unika godkända totalt,inte90. Inga banker eller förväntade resultat lättades.",
+        "typecheckNote": "Isolerad full4GiB app-TypeScript exit0 efter slutfört bygge/tester.",
+        "productionWarnings": "Befintlig chunkvarning;PWA603 filer147128.43KiB. Ingen prestandaacceptans."
       },
-      "report": "docs/content-review/sound-play-en-06.json",
-      "reviewedPictureNames": 700,
-      "changedPictureNames": 41,
+      "report": "docs/content-review/sound-play-en-07.json",
+      "excludedMemoryConcepts": 4,
+      "changedPictureNames": 0,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "verifiedAt": "2026-11-12T12:32:20.642668Z",
+      "verifiedAt": "2026-11-12T12:41:08.605890Z",
       "productionBuildPassed": true,
       "typecheckPassed": true,
       "fullTypecheckPassed": true,
-      "codeTests": 82,
-      "testFiles": 15
+      "codeTests": 86,
+      "testFiles": 16
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -12294,6 +12299,40 @@
         "fullTypecheckPassed": true,
         "typecheckPassed": true,
         "verifiedAt": "2026-11-12T11:41:44.651856Z"
+      },
+      "soundPlayEn06": {
+        "id": "soundPlayEn06",
+        "date": "2026-11-12T12:24:30.286198Z",
+        "baseCommit": "3414a4bc6978a55ec522b7b0cf1a9ee87c7f4636",
+        "complete": false,
+        "verification": {
+          "baselineProductionBuildPassed": true,
+          "actualAudioListening": false,
+          "actualImageRendering": false,
+          "normalBrowser": false,
+          "physicalIPad": false,
+          "productionBuildPassed": true,
+          "contentBuildPassed": true,
+          "fullTypecheckPassed": true,
+          "typecheckPassed": true,
+          "codeTests": 82,
+          "testFiles": 15,
+          "actualClueLookups": 1800,
+          "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+          "typecheckNote": "Första fulla typkontrollen hittade unsupported exact i det nya getByRole-testet. Testalternativet togs bort;6 runtime-tester passerade igen och isolerad full4GiB-appkontroll passerade med exit0. Första felet räknas inte som godkänt.",
+          "productionWarnings": "Befintlig chunkvarning;PWA603 filer147127.87KiB. Prestandaacceptans kvar."
+        },
+        "report": "docs/content-review/sound-play-en-06.json",
+        "reviewedPictureNames": 700,
+        "changedPictureNames": 41,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verifiedAt": "2026-11-12T12:32:20.642668Z",
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "fullTypecheckPassed": true,
+        "codeTests": 82,
+        "testFiles": 15
       }
     },
     "objectSoundFix": {

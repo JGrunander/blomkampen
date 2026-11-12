@@ -1,4 +1,5 @@
 import {englishPictureContrastKey} from "./englishPictureContrast";
+import {englishMemoryExcludedWords} from "./englishMemoryPolicy";
 import pictureBank from "./englishSoundPlayPictures.json";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
 
@@ -18,7 +19,7 @@ export const englishModes = [
   { value: "last", label: "Listen – last" },
 ] as const;
 
-export const englishMemoryWords = Object.keys(pictureBank);
+export const englishMemoryWords = Object.keys(pictureBank).filter(word => !englishMemoryExcludedWords.has(word));
 export const englishPictures: Record<string, string> = {...pictureBank, rain: "🌧️", clock: "🕰️", piano: "🎹"};
 
 const prompts = {

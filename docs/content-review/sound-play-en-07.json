@@ -1,0 +1,162 @@
+{
+  "id": "soundPlayEn07",
+  "language": "en",
+  "plan": {
+    "inventory": "Separat pedagogisk uppföljning av de fyra uttryckligen identifierade vuxenanknutna bildkällorna i den nu genomgångna engelska banken. Inventera faktiska mål/alternativ i hela minnesbanken före och efter.",
+    "hearDo": "Barnet hör en sekvens med tre bildnamn och väljer bilden på angiven position. Behåll uttryckliga positionsfacit,replay och stabil placering vid nytt försök.",
+    "answer": "Oförändrade positionsregler;vuxenanknutna källbilder väljs inte längre som minnesmål eller alternativ. Bevara råkällans bilder för spårbarhet.",
+    "distractors": "Alla tre ord ska komma ur den uttryckliga barnanpassade minneslistan och ha skilda kontrastnycklar. Ingen generell substring-/bokstavsregel eller ersättningsfyllnad.",
+    "pronunciation": "Återanvänd kvarvarande namn utan att påstå faktisk TTS-acceptans. Inga nya klipp.",
+    "control": "Hela5306 faktiska minnessekvenser och alla äldre first/middle/last-ingångar ska sakna de fyra namnen även i frågetext/metadata;4597 huvudvarianter ska vara oförändrade. Bygge,typkontroll,riktade spel-/innehållstester och sparning efter färsk main."
+  },
+  "excluded": [
+    {
+      "word": "love hotel",
+      "picture": "🏩",
+      "why": "Vuxenanknutet hotellbegrepp ger ingen nödvändig träning i ett barninriktat generellt lyssningsminne."
+    },
+    {
+      "word": "tumbler glass",
+      "picture": "🥃",
+      "why": "Källsymbolen är drinkglas med alkoholanknytning;en neutral vattenbild finns redan separat."
+    },
+    {
+      "word": "tropical drink",
+      "picture": "🍹",
+      "why": "Drink-/cocktailsymbolens innehåll är inte entydigt barnanpassat;andra tydliga dryckesbilder finns."
+    },
+    {
+      "word": "bottle with popping cork",
+      "picture": "🍾",
+      "why": "Källsymbolen är förknippad med champagne;den behövs inte som generellt minnesmål/felalternativ för barn."
+    }
+  ],
+  "newBaseTasks": 0,
+  "newAudioFiles": 0,
+  "newVisualAssets": 0,
+  "actualAudioListening": false,
+  "physicalIPad": false,
+  "date": "2026-11-12T12:35:37.306221Z",
+  "baseCommit": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
+  "complete": false,
+  "inventoryAfter": {
+    "all": {
+      "rows": 4597,
+      "added": 0,
+      "removed": 0,
+      "conflicts": 0
+    },
+    "memory": {
+      "rows": 5306,
+      "added": 4904,
+      "removed": 4904,
+      "conflicts": 0
+    }
+  },
+  "counts": {
+    "rawPictureSources": 1300,
+    "supplementaryPictureSources": 3,
+    "excludedMemoryConcepts": 4,
+    "playableMemoryPictureWords": 1296,
+    "memorySequences": 5306,
+    "beforeMemorySequencesContainingExcludedConcepts": 53,
+    "afterMemorySequencesContainingExcludedConcepts": 0,
+    "baseTasks": 596,
+    "variants": 4597,
+    "newBaseTasks": 0,
+    "newMainVariantIdentities": 0,
+    "removedMainVariantIdentities": 0,
+    "newMemoryVariantIdentities": 4904,
+    "removedMemoryVariantIdentities": 4904,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": 1770,
+    "newAudioFiles": 0,
+    "newVisualAssets": 0,
+    "changedPictureNames": 0
+  },
+  "findings": {
+    "confirmed": [
+      {
+        "id": "en-memory-age-pool",
+        "priority": "P2",
+        "scope": "Fyra engelska bildbegrepp i det separata lyssningsminnet;inte råkällan eller ordkatalogen.",
+        "reproduction": [
+          "Which picture is named first? carousel horse … person standing … bottle with popping cork",
+          "Which picture is named first? bottle with popping cork. taco. light rail.",
+          "Which picture is named first? ledger. seedling. tumbler glass."
+        ],
+        "expected": "Allmän barnanpassad namn-/minnesträning med neutrala bildbegrepp.",
+        "actual": "De fyra identifierade vuxenanknutna begreppen valdes som mål eller alternativ i 53 befintliga sekvenser.",
+        "studentTeacherImpact": "Läraren måste annars hantera vuxenkontext som inte behövs för träningsmålet.",
+        "fix": "Uttrycklig källspårbar uteslutningslista används av både äldre och nya minnesingångar;inga ersättningsbilder eller utfyllnadsord."
+      },
+      {
+        "id": "en-memory-zombie-overlap",
+        "priority": "P2",
+        "scope": "En sekvens i första regenereringen efter urvalsändringen.",
+        "reproduction": "Which picture is named last? zombie. woman zombie. ship.",
+        "answer": "ship",
+        "expected": "Tre begrepp med tydlig skillnad i bildvalet.",
+        "actual": "Generiskt zombie och en kvinnlig zombie förekom tillsammans. Facit ship var fortfarande korrekt;inget felaktigt facit påstås.",
+        "studentTeacherImpact": "Begreppens överlapp kan göra namn-/positionsminnet onödigt otydligt.",
+        "fix": "Båda och man zombie har samma explicita kontrastnyckel i den gemensamma väljaren;hela minnesbanken och69 kandidatgrupper omkontrolleras."
+      }
+    ],
+    "openSuspicions": [
+      "Kulturord,ovanliga benämningar och kompakta person-/yrkesfraser behöver fortsatt pedagogisk och faktisk bild-/röstbedömning.",
+      "Urvalskontrollen är inte en universell certifiering av alla1303 källbilders ålderslämplighet."
+    ],
+    "improvements": [
+      "Råbank1300+3 bevaras för spårbarhet;barnens minnesurval1296 redovisas separat från råbank och ordkatalog."
+    ]
+  },
+  "verification": {
+    "baselineProductionAndTypecheck": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
+    "actualAudioListening": false,
+    "actualImageRendering": false,
+    "normalBrowser": false,
+    "physicalIPad": false,
+    "productionBuildPassed": true,
+    "contentBuildPassed": true,
+    "typecheckPassed": true,
+    "personActivityGroupsMachineChecked": 69,
+    "personActivityCollisionsAfter": 0,
+    "fullTypecheckPassed": true,
+    "codeTests": 86,
+    "testFiles": 16,
+    "actualClueLookups": 1800,
+    "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+    "testNote": "Första86-testkörningen:85 passerade,ett nytt heltäckande urvalstest nådde5s. Samma kontroller samlas nu med en avvikelselista i stället för många enskilda assertions;4 policytester passerar efter ändringen.86 unika godkända totalt,inte90. Inga banker eller förväntade resultat lättades.",
+    "typecheckNote": "Isolerad full4GiB app-TypeScript exit0 efter slutfört bygge/tester.",
+    "productionWarnings": "Befintlig chunkvarning;PWA603 filer147128.43KiB. Ingen prestandaacceptans."
+  },
+  "remaining": "Engelska:fyra vuxenanknutna minnesbegrepp uteslutna;råkällans1303 namn/symboler källgenomgångna,1296 bildord i spelbart minne. Fortsatt pedagogisk bedömning av kulturord/personfraser,faktisk bildrendering/TTS/13 sakljud,fonemsyntes,browser/iPad och regionala varianter kvarstår. Engelskan är inte klar.",
+  "verifiedAt": "2026-11-12T12:41:08.605890Z",
+  "modeCounts": {
+    "first": {
+      "baseTasks": 1769,
+      "variants": 1769,
+      "distinctPictureAnswers": 1098,
+      "distinctClips": 0
+    },
+    "middle": {
+      "baseTasks": 1769,
+      "variants": 1769,
+      "distinctPictureAnswers": 1099,
+      "distinctClips": 0
+    },
+    "last": {
+      "baseTasks": 1768,
+      "variants": 1768,
+      "distinctPictureAnswers": 1099,
+      "distinctClips": 0
+    },
+    "memory": {
+      "baseTasks": 5306,
+      "variants": 5306,
+      "distinctPictureAnswers": 1296,
+      "distinctClips": 0
+    }
+  }
+}

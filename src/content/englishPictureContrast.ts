@@ -87,7 +87,8 @@ export const englishPictureFamilies: readonly (readonly string[])[] = [
   [
     "bee",
     "honeybee"
-  ]
+  ],
+  ["zombie", "man zombie", "woman zombie"]
 ];
 const families = new Map(englishPictureFamilies.flatMap((words,index)=>words.map(word=>[word,"family:"+index] as const)));
 export function englishPictureContrastKey(word:string) { return families.get(word) ?? (pictures as Record<string,string>)[word]?.replace(/\uFE0F/g, "") ?? word; }
