@@ -13,7 +13,7 @@ it('adds 50 distinct Finnish sentences with explicit spoken word counts',()=>{
   expect(seen.has(s.toLocaleLowerCase('fi'))).toBe(false);seen.add(s.toLocaleLowerCase('fi'));
   expect(t.join(' ')).toBe(s);expect(t).toHaveLength(n);expect(n).toBeGreaterThanOrEqual(2);
  }
- expect(finnishSentenceRounds()).toHaveLength(110);
+ expect(finnishSentenceRounds()).toHaveLength(140);
 });
 it('adds 40 different Finnish syllable words with locally specified spoken unit boundaries',()=>{
  expect(finnishFollowupSyllables).toHaveLength(40);
@@ -24,12 +24,12 @@ it('adds 40 different Finnish syllable words with locally specified spoken unit 
  }
  for(const [w,units] of [['matto','mat|to'],['uuni','uu|ni'],['sataa','sa|taa'],['jääkaappi','jää|kaap|pi'],['taskulamppu','tas|ku|lamp|pu']] as const)
   expect(finnishFollowupSyllables.find(([v])=>v===w)?.[2].join('|')).toBe(units);
- expect(finnishTapRounds()).toHaveLength(132);
+ expect(finnishTapRounds()).toHaveLength(152);
 });
-it('exhausts 579 Finnish main tasks and preserves contrast and separate memory modes',()=>{
- const all=playableSoundRounds('fi','all');expect(all).toHaveLength(3579);
- const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(579);
- expect(new Set(deck.map(soundRoundIdentity)).size).toBe(579);
+it('exhausts 629 Finnish main tasks and preserves contrast and separate memory modes',()=>{
+ const all=playableSoundRounds('fi','all');expect(all).toHaveLength(3629);
+ const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(629);
+ expect(new Set(deck.map(soundRoundIdentity)).size).toBe(629);
  expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(110);
  expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(132);
  expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(12);

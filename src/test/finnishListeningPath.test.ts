@@ -24,7 +24,7 @@ it('provides twelve exact duration-contrast answers, explicit pronunciations and
 });
 it('exhausts579 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
  const bank=playableSoundRounds('fi','all'),deck=createSoundPlayDeck(bank,'all',()=>0);
- expect(bank).toHaveLength(3579);expect(deck).toHaveLength(579);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(579);
+ expect(bank).toHaveLength(3629);expect(deck).toHaveLength(629);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(629);
  expect(deck.every(r=>soundRoundStage(r)!=='memory')).toBe(true);
  const course=createSoundPlayDeck(bank,'course',()=>0);expect(course.slice(0,13).every(r=>soundRoundStage(r)==='listen')).toBe(true);
  for (const stage of ['sentence','syllables']) { const counts=course.filter(r=>r[3]?.stage===stage).map(r=>r[3]!.taps!);expect(counts).toEqual([...counts].sort((a,b)=>a-b)); }

@@ -1,0 +1,60 @@
+{
+  "id": "soundPlayFi05",
+  "date": "2026-11-12T15:57:55.160Z",
+  "language": "fi",
+  "previous": "soundPlayFi04",
+  "source": [
+    "src/content/finnishListeningNext20261112.ts",
+    "src/content/finnishListeningPath.ts"
+  ],
+  "before": {
+    "baseTasks": 579,
+    "variants": 3579,
+    "sentences": 110,
+    "syllables": 132,
+    "quantity": 12,
+    "memory": 5306
+  },
+  "after": {
+    "baseTasks": 629,
+    "variants": 3629,
+    "sentences": 140,
+    "syllables": 152,
+    "quantity": 12,
+    "memory": 5306
+  },
+  "delta": {
+    "baseTasks": 50,
+    "sentences": 30,
+    "syllables": 20,
+    "ordinaryCatalogEntries": 0,
+    "pictureAssets": 0,
+    "soundAssets": 0
+  },
+  "pedagogy": "Finska vardagsmeningar för muntlig ordräkning med uttryckliga 2-4-ordsfacit och 20 språkegna fonologiska stavelseindelningar; eu/uo/ou, vokallängder, kluster och geminater. Inga bild-/ljudbanker eller vanliga ordlistor ändras.",
+  "verification": {
+    "staticJSExecuted": true,
+    "existingSentencesChecked": 110,
+    "existingSyllablesChecked": 132,
+    "quantityContrastsChecked": 12,
+    "newSentencesChecked": 30,
+    "newSyllablesChecked": 20,
+    "zeroDuplicateSourceLabels": true,
+    "regressionTestsCreated": [
+      "src/test/finnishListeningNext20261112.test.ts"
+    ],
+    "regressionTestsUpdated": [
+      "src/test/finnishListeningPath.test.ts",
+      "src/test/finnishListeningExpansion20261112.test.ts",
+      "src/test/finnishListeningFollowup20261112.test.ts"
+    ],
+    "vitestActuallyExecuted": false,
+    "typescriptActuallyExecuted": false,
+    "productionBuildActuallyExecuted": false,
+    "spokenVoiceActuallyHeard": false,
+    "browserGameplayActuallyVerified": false,
+    "physicalIPadActuallyVerified": false,
+    "limitations": "Endast GitHub-connector och JS-källgranskning tillgängliga: fullständig projektcheckout med npm-beroenden saknas i denna körmiljö. Detta är inte faktisk Vitest, native finsk språkgranskning eller TTS-acceptans."
+  },
+  "remaining": "Fullt projektbygge+Vitest+typkontroll. Kontrollera naturlig finska och fi-FI-röst med finsktalande granskare, särskilt diftonger och längdkontraster; återstående ljud, barnflöden, iPad och nästa språk nb."
+}
