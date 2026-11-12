@@ -1,0 +1,73 @@
+{
+  "id": "uiAudioControl01",
+  "date": "2026-11-12T22:29:28.772151Z",
+  "baseCommit": "e98efc19eaafcd59bcd63c387ec32b8dc4887c30",
+  "scope": "Ordinarie gemensam ljudstyrning ochintroduktion;inga språkbanker,fonologi,katalogposter,CSS ellerautomationsändringar.",
+  "findings": [
+    {
+      "id": "unvalidated-audio-parent-message",
+      "type": "confirmed",
+      "priority": "P2",
+      "post": "src/components/HangmanGame.tsx:231",
+      "before": "set-muted accepterades utanorigin/source-kontroll ochmuted coercerades med!!;även främmande fönster ochsträngvärden kunde ändra ljudvalet.",
+      "preconditions": "Avsändaren måste ha en Window-referens,t.ex.som iframe-förälder elleröppnare. Detta ärljud-/inställningspåverkan;ingen kodexekvering ellerdatastöld harvisats.",
+      "studentImpact": "Oväntad mute/unmute ochmissvisande ljudval.",
+      "fix": "Endast inbäddad vy,samma origin,verklig parent ochbooleanpayload accepteras. Befintligt legitimt parent-kommando bevaras;standalone self-message ignoreras."
+    },
+    {
+      "id": "audio-intro-overrides-external-choice",
+      "type": "confirmed",
+      "priority": "P2",
+      "post": "src/components/HangmanGame.tsx:215",
+      "reproduction": [
+        "Öppna första besöket",
+        "Ta emot giltigt parent-unmute ellerstorage newValue0 innan5sekunder",
+        "Låt introperioden passera"
+      ],
+      "before": "Introduktionstimer skrevsetAudioMuted(true) över detsenare ljudvalet.",
+      "studentImpact": "Ljudet stängdes av trotsnytt giltigt val.",
+      "fix": "Avsluta audioIntroActive vidgiltigt meddelande ellerljudlagringsändring;befintlig React-effektcleanup tarbort timer/interval."
+    }
+  ],
+  "verification": {
+    "workspaceRecovery": "Efter underhåll:1830 spårade blobs återanvända endastvid SHA-matchning;407 filer hämtade från pinnen. Binära tillgångar hämtade viarepo-returnerade download-URL:er ochGit-blobverifierade;inga ersättningsbilder ellerljud. npm ci medlåstpackage-lock installerade818 paket;inga beroendekällor ändrade.",
+    "initialFailures": [
+      "npm offline Vitest:ENOTCACHED",
+      "CLI Git utan credential:authentication required",
+      "UTF-8 GitHubfetch stöderintebinära blobs;binärfiler återställdes därefterviaAPI-returnerade download-URL:er",
+      "Störreword-levels gavtomcontents-svar;hämtat somUTF-8 gitblob"
+    ],
+    "baselineProductionBuild": "passed-exit0",
+    "sourceOnlyReproductions": {
+      "count": 7,
+      "acceptance": false,
+      "scope": "Exakta två useEffect-block iNodeVM medsimuleradstate,event ochtimer;separat från riktiga React-komponenttesterna."
+    },
+    "beforeComponentTests": "8 failed,2 passed in10 cases;första svagare assertions6fail/4pass räknas inte somfullständig payloadkontroll.",
+    "afterTests": {
+      "passed": 41,
+      "files": 7,
+      "newAudioCases": 10,
+      "existingGuiCases": 31,
+      "scope": "jsdom,fast SOL-lärarord,simulerade meddelanden/storage/timers,stubbat ljud;ingen verklig röstacceptans"
+    },
+    "productionBuild": "passed-exit0",
+    "fullTypecheck": "passed-exit0-4GiB",
+    "testLint": "passed-exit0",
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "contentBuild": "passed aspartofproductionbuild;finalstatus refresh validated separately",
+    "ordinaryBankByteIdentical": true,
+    "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4",
+    "allPinnedLanguageAssetsAndSourcesPreserved": "Git blob comparison:unchanged beyondlisted GUI/report files andfour known generated outputs;generated files excluded fromsave."
+  },
+  "counts": {
+    "newEntries": 0,
+    "linguisticPairsReviewed": 0,
+    "newSoundTasks": 0
+  },
+  "next": "Fortsätt oberoende GUI-/regel-/tillgänglighetsarbete. Riktig editor-iframe,storage överflikar,uppläsning ochfysisk iPad kvarstår;ingen native språkacceptans följeravGUI-tester.",
+  "recovery": "Eget flock session97767,färsk main ochCAS före sparning. Ingen force/automatisk sammanslagning. Bevara tidigare språk-/GUI-kontrollpunkter.",
+  "cloudflare": "Separat uppskjutet;ingen prob."
+}

@@ -229,8 +229,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Listen for mute commands from parent preview window
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
-      if (e.data?.type === "set-muted") {
-        const v = !!e.data.muted;
+      if (window.parent !== window &&
+          e.origin === window.location.origin &&
+          e.source === window.parent &&
+          e.data?.type === "set-muted" &&
+          typeof e.data.muted === "boolean") {
+        const v = e.data.muted;
+        setAudioIntroActive(false);
         setAudioMuted(v);
         setMuted(v);
       }
@@ -238,6 +243,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     const onStorage = (e: StorageEvent) => {
       if (e.key === "blomkampen.audioMuted") {
         const v = e.newValue === "1";
+        setAudioIntroActive(false);
         setAudioMuted(v);
         setMuted(v);
       }

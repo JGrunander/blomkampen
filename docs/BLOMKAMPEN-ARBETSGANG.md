@@ -3314,3 +3314,7 @@ Utkast libfile_39e0283cc6f8819196ae4d9ff0a363f3 jämfört mot färsk main108e043
 ### uiFullscreenState01 – fullskärmskontroll,2026-11-12
 
 Basfde7cc4d:fullskärmsknappen började alltid iav-läge vidmontering,ochbefintligt MS-reservstöd saknade matchande tillstånd/lyssnare.5 av8 nya komponentfall fallerade före ändring. Gemensam avläsning används nu vidstart,klick ochchange-händelser;faktiskt tillstånd,inte lyckad API-begäran,styr etikett/ikon. Språkbanker,CSS,katalog ochschema bevaras. Slutresultat iui-fullscreen-state-01.json ochmatrisen. Simulerade API:er ärinte fysisk browser/iPad-acceptans. Färsk main/eget flock/CAS före sparning;Cloudflare separat.
+
+### uiAudioControl01 – ljudstyrning ochåterställd byggmiljö,2026-11-12
+
+Bas e98efc19. Efter arbetsyteunderhåll återställdes aktuella spårade filer viaGit-blobjämförelse/GitHub ochlåst npmci;ingen språkbank återskapades manuellt. Basbygge exit0.8 av10 nya React-komponentfall fallerade:ljudkommandon saknade avsändar-/booleanvalidering ochintroduktionstimer kundeöverskriva giltigt parent-/storageval. Rättat iHangmanGame utanCSS/språk-/katalogändringar.7 föregåendeNode-källreproduktioner ärseparata frånReact-/browseracceptans. Slutliga kontroller iui-audio-control-01.json. Parent måste vara verklig samma-origin parent förinbäddad vy;standaloneochogiltiga meddelanden ignoreras. Färsk main/eget flock/CAS;ingenCloudflare-prob.

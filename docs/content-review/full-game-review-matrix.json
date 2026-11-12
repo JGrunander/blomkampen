@@ -444,6 +444,16 @@
       "result": "31 tests in6 files,production/content build,full app typecheck andtargeted lint passed. Actualbrowser/device acceptance remains open.",
       "open": "Fortsätt ordinarie GUI/spelregel-/tillgänglighetsgranskning. Verklig fullscreen/touch,rotation,iPad ochalla övriga slutkontroller förblir öppna.",
       "verification": "Standard/WebKit/MS API-egenskaper ochhändelser simuleras i jsdom;detta certifierar inte verkligt browserstöd eller fysisk fullskärm."
+    },
+    {
+      "run": "uiAudioControl01",
+      "language": "shared;sv UI labels exercised",
+      "mode": "ordinary audio control andintro",
+      "scope": "Ordinarie gemensam ljudstyrning ochintroduktion;inga språkbanker,fonologi,katalogposter,CSS ellerautomationsändringar.",
+      "check": "10 nya React-komponentfall förmessageorigin/source/boolean,legitim parent,standalone,storage ochtimer;31 tidigare GUI-regressioner.",
+      "result": "41 tests in7 files,production/content build,full app typecheck andtargeted lint passed;browser/TTS/iPad acceptance open.",
+      "open": "Fortsätt oberoende GUI-/regel-/tillgänglighetsarbete. Riktig editor-iframe,storage överflikar,uppläsning ochfysisk iPad kvarstår;ingen native språkacceptans följeravGUI-tester.",
+      "verification": "Mockade API/händelser/timers i jsdom.7 rena källreproduktioner ärinte ytterligare produktacceptanstester."
     }
   ],
   "findingReport": "sound-play-sv-01.json",
