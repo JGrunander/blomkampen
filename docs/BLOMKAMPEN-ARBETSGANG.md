@@ -3222,3 +3222,10 @@ Slutkontroll soundPlaySv09: Återställt basbygge,ändrat innehålls-/produktion
 Dolt svarsord,hörbara bildnamn,stegvis kurs från vanlig kategorimeny och slumpning utan återläggning;uppgift/bildplacering bevaras vid fel/replay. Engelska knappar och räknarinstruktioner. Normal ingång testas i jsdom med mockad TTS/ljud,inte fysisk browser. Faktisk vald röst,12 miljöklipp och iPad är öppna. Fonemsyntesklipp,äldre rim/initialljud och fortsatt bildgranskning återstår. Nästa block fortsätter engelskan före finska;svenska öppna enhetskontroller ligger kvar i slutöversynen.
 
 Arbetskopian återställd:2158 blobbar hashverifierade. Exklusiv livstidsbunden flock;färsk main/expected_sha vid GitHub-sparning. Bevara danish129 och danish130-utkast. Cloudflare uppskjutet utan innehållsprober. Rapport:docs/content-review/sound-play-en-01.json.
+
+
+# Engelska ljudlekar – soundPlayEn02, 2026-11-12
+
+Fortsatt i samma körning efter verifierad d1a593c3:24 rimpar och263 initialljudsuppgifter har egna facit-/felordsbedömningar.1825 faktiska uppgift–felords-kopplingar följs upp;alla1024 rim- och1264 initialljudsvarianter maskinkontrolleras. Nuvarande531 huvuduppgifter är källbedömda för facit/felord. Inga nya uppgifter och inga bekräftade språkfel i detta delblock;220 nya grunduppgifter hör till soundPlayEn01. Källtranskriptioner för fog/frog och hook/book är separata från faktisk lyssning.
+
+Engelsk fonemsyntes är fortfarande oimplementerad;bredare målord och full bildbank,aktuell engelsk röst,12 miljöklipp,verklig browser/iPad återstår. Ingen regional engelsk variant eller annat språk godkänns av engelsk basgranskning. Rapport och full uppgiftsvis ljudklass/felordsmatris:docs/content-review/sound-play-en-02.json.

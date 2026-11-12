@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn01",
+    "latestCheckpoint": "soundPlayEn02",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,7 +11308,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-01.json",
+    "report": "docs/content-review/sound-play-en-02.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11396,12 +11396,12 @@
         "nativeGlyphChecksDeferred": 296
       },
       "en": {
-        "status": "Första engelska käll-/kodblock implementerat;öppna acceptanser",
+        "status": "531 befintliga huvuduppgifter källbedömda;engelska utökningen och ljud-/bildacceptans återstår",
         "complete": false,
         "baseTasks": 531,
         "newBaseTasks": 220,
-        "linguisticallyReviewedMainPathTasks": 244,
-        "remainingMainPathTextAssessments": 287,
+        "linguisticallyReviewedMainPathTasks": 531,
+        "remainingMainPathTextAssessments": 0,
         "moments": {
           "all": {
             "baseTasks": 531,
@@ -11486,6 +11486,14 @@
             "variants": 1768,
             "distinctPictureAnswers": 1102,
             "distinctClips": 0
+          },
+          "phonemes": {
+            "baseTasks": 0,
+            "variants": 0,
+            "distinctPictureAnswers": 0,
+            "distinctClips": 0,
+            "supported": false,
+            "status": "Saknas;engelska fonemklipp behöver skapas och provlyssnas."
           }
         },
         "pictureAnswerTargets": 110,
@@ -11496,7 +11504,9 @@
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelska:244 nya/äldre uppgiftsrader källbedömda,531 huvudspårsidentiteter. Äldre24 rimpar/263 initialljudsidentiteter behöver full individuell alternativ-/bildgranskning;fonemsyntesklipp saknas. Faktisk en-röst,12 klipp,1303 bildetiketters plattformsvisning,normal browser och fysisk iPad kvar. Nästa block fortsätter engelskan;övriga språk inte godkända av detta."
+        "remaining": "Engelska:alla531 nuvarande huvuduppgifter källbedömda för facit/felord,men fonemsyntesklipp,bredare målord,1303 bildetiketters fulla visuella granskning,faktisk en-TTS/12 miljöklipp,browser/iPad kvar. Nästa block fortsätter engelska ljudlekar;övriga språk och engelska regionvarianter har separata acceptanser.",
+        "reviewedRhymeTasks": 24,
+        "reviewedOnsetTasks": 263
       },
       "fi": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11595,38 +11605,37 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt engelska ljudlekar:individuell rim-/initialljuds-/bildgranskning,engelska fonemsyntesklipp. Dokumentera vald faktiskt provlyssnad en-röst. Därefter finska enligt kön;oförändrade miljökontroller kvar till slutöversyn.",
+    "next": "Fortsätt engelska ljudlekar:fonemsyntes med verkliga granskade engelska ljudklipp och större bredd av distinkta målord;bildbank/vald en-röst kräver egna acceptanser. Därefter finska enligt kön. Ingen oförändrad Chromium-prob och ingen Cloudflare-prob.",
     "latestVerifiedRun": {
-      "id": "soundPlayEn01",
-      "date": "2026-11-12T08:30:50.218822Z",
-      "baseCommit": "bd996b273f2acd09d505d22ad187610cd0f33eb0",
-      "report": "docs/content-review/sound-play-en-01.json",
+      "id": "soundPlayEn02",
+      "date": "2026-11-12T08:43:39.991952Z",
+      "baseCommit": "d1a593c3c5d27688e1c142e1eceb0005cfa4066f",
+      "report": "docs/content-review/sound-play-en-02.json",
       "complete": false,
-      "newBaseTasks": 220,
-      "reviewedSourceRows": 244,
+      "newBaseTasks": 0,
+      "reviewedSourceRows": 287,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "verifiedAt": "2026-11-12T08:30:50.218822Z",
-      "codeTests": 84,
-      "testFiles": 20,
+      "verifiedAt": "2026-11-12T08:43:39.991952Z",
+      "codeTests": 29,
+      "testFiles": 4,
       "productionBuildPassed": true,
       "typecheckPassed": true,
       "verification": {
         "actualAudioListening": false,
-        "normalBrowserStart": false,
         "physicalIPad": false,
-        "reason": "Unchanged Chromium socket launch restriction previously recorded; component/runtime checks are separate, no repeated blocked probe.",
-        "baselineProductionBuildPassed": true,
-        "codeTests": 84,
-        "testFiles": 20,
-        "componentNormalEntry": true,
-        "contentBuildPassed": true,
+        "normalBrowserStart": false,
+        "machineChecksPassed": true,
         "productionBuildPassed": true,
         "typecheckPassed": true,
-        "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
-        "normalBrowserNote": "Normal ingång verifierad i jsdom-komponenttest med mockad TTS och ljuduppspelning. Verklig webbläsarstart/provlyssning inte godkänd.",
+        "codeBaselineProductionBuildPassed": "d1a593c3c5d27688e1c142e1eceb0005cfa4066f",
+        "codeTests": 29,
+        "testFiles": 4,
+        "sourceTasks": 287,
+        "actualWrongWordLinks": 1825,
+        "contentBuildPassed": true,
         "productionWarnings": [
-          "Befintlig chunkstorleksvarning;PWA603 filer,147120.51KiB. Prestanda-/cacheacceptans kvar till slutöversyn."
+          "Befintlig chunkstorleksvarning;PWA603 filer,147120.51KiB. Ingen prestandaacceptans här."
         ]
       }
     },
@@ -11917,6 +11926,40 @@
         "productionBuildPassed": true,
         "typecheckPassed": true,
         "verification": "Återställt basbygge,ändrat innehålls-/produktionsbygge,app-TypeScript4GiB och69 tester i15 filer godkända. Fyra SVG-bilder rasteriserade/visuellt inspekterade och faktiskt kopplade i komponent utan svarstext.300 ord/bild/ljuddel-källpar oförändrade;5309 sekvensfacit och tre kontrastfamiljer kontrollerade.2 minnesidentiteter ersatta utan nettotillväxt;huvudspåret och ordinarie katalogbank byteidentiska.1800 befintliga ledtrådsuppslag i nivåpolicytest passerar.296 native-glyphvisningar,TTS/26 klipp/browser/iPad fortfarande öppna."
+      },
+      "soundPlayEn01": {
+        "id": "soundPlayEn01",
+        "date": "2026-11-12T08:30:50.218822Z",
+        "baseCommit": "bd996b273f2acd09d505d22ad187610cd0f33eb0",
+        "report": "docs/content-review/sound-play-en-01.json",
+        "complete": false,
+        "newBaseTasks": 220,
+        "reviewedSourceRows": 244,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verifiedAt": "2026-11-12T08:30:50.218822Z",
+        "codeTests": 84,
+        "testFiles": 20,
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "verification": {
+          "actualAudioListening": false,
+          "normalBrowserStart": false,
+          "physicalIPad": false,
+          "reason": "Unchanged Chromium socket launch restriction previously recorded; component/runtime checks are separate, no repeated blocked probe.",
+          "baselineProductionBuildPassed": true,
+          "codeTests": 84,
+          "testFiles": 20,
+          "componentNormalEntry": true,
+          "contentBuildPassed": true,
+          "productionBuildPassed": true,
+          "typecheckPassed": true,
+          "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+          "normalBrowserNote": "Normal ingång verifierad i jsdom-komponenttest med mockad TTS och ljuduppspelning. Verklig webbläsarstart/provlyssning inte godkänd.",
+          "productionWarnings": [
+            "Befintlig chunkstorleksvarning;PWA603 filer,147120.51KiB. Prestanda-/cacheacceptans kvar till slutöversyn."
+          ]
+        }
       }
     }
   },
@@ -11979,8 +12022,9 @@
     "fetchedBlobs": 324,
     "lock": "Exklusiv OS-flock /workspace/scratch/.blomkampen-content.flock knuten till levande skrivprocess;egen spärr frigörs vid avslut. Inget övertagande av okänd ägare.",
     "draft": "Isolerad run52-work återställd och hashverifierad;danish130 i tidigare angivet arkiv bevarat. GitHub main kontrolleras färskt och med expected_sha före sparning.",
-    "next": "Fortsätt engelska ljudlekar:individuell rim-/initialljuds-/bildgranskning,engelska fonemsyntesklipp. Dokumentera vald faktiskt provlyssnad en-röst. Därefter finska enligt kön;oförändrade miljökontroller kvar till slutöversyn.",
+    "next": "Fortsätt engelska ljudlekar:fonemsyntes med verkliga granskade engelska ljudklipp och större bredd av distinkta målord;bildbank/vald en-röst kräver egna acceptanser. Därefter finska enligt kön. Ingen oförändrad Chromium-prob och ingen Cloudflare-prob.",
     "githubFirst": true,
-    "cloudflare": "Uppskjuten separat kvällsuppgift;ingen prob i innehållskörningen."
+    "cloudflare": "Uppskjuten separat kvällsuppgift;ingen prob i innehållskörningen.",
+    "latestSavedCommitBeforeSecondBlock": "d1a593c3c5d27688e1c142e1eceb0005cfa4066f"
   }
 }
