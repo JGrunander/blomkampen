@@ -46,6 +46,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const oral = swedish || english;
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
+  const picturePlayLabel: Record<ContentLanguage, string> = {
+    sv: "Spela upp", en: "Play", fi: "Kuuntele", nb: "Spill av", da: "Afspil",
+    de: "Anhören", es: "Escuchar", fr: "Écouter", sr: "Послушај",
+    "zh-Hans": "播放", ja: "再生", ko: "듣기",
+  };
   const playLabel = local?.ui[2] ?? (english ? "Play the question" : "Spela upp frågan");
   const [cycle, setCycle] = useState(0);
   const sessionKey = language + ":" + trainingMode;
@@ -212,9 +217,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <output aria-live="polite">{taps} {english ? (taps === 1 ? "tap" : "taps") : "tryck"}</output>
           <Button variant="outline" disabled={solved || !taps} onClick={() => setTaps(0)}>{english ? "Start over" : "Börja om"}</Button>
           <Button disabled={solved || !taps} onClick={checkTaps}>{english ? "✓ Done" : "Klar"}</Button>
-        </div> : <div className="grid grid-cols-3 gap-2 w-full">{round[2].map((word, position) =>
-          <div key={word} className="flex flex-col gap-1">
-          <button disabled={solved} onClick={() => choose(word)} className="flex-1 rounded-2xl border bg-card p-2 shadow-sm"
+        </div> : <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
+          <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
+          <button disabled={solved} onClick={() => choose(word)} className="flex min-h-28 flex-1 flex-col items-center justify-center rounded-2xl border bg-card p-2 shadow-sm sm:min-h-36 sm:p-3"
             aria-label={solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
@@ -223,11 +228,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
-            {(!oral || solved) && <span className="block [overflow-wrap:anywhere]">{soundPlayText(word)}</span>}
+            <span className="mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
           </button>
-          {oral && !solved && <button type="button" aria-label={english ? `Hear picture ${position + 1}` : `Lyssna på bild ${position + 1}`} onClick={() => say(soundPlayText(word))} className="mx-auto grid min-h-11 min-w-11 place-items-center rounded-full border bg-card">
-            <Volume2 aria-hidden="true" size={20} />
-          </button>}
+          <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => say(soundPlayText(word))} className="mx-auto flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border bg-card px-2 py-2 text-xs sm:text-sm font-bold">
+            <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
+          </button>
           </div>)}</div>}
         {!solved && <p role="status">{oral && feedback ? (english ? "Try again" : "Försök igen") : feedback}</p>}
       </>
