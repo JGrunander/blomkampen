@@ -62,8 +62,9 @@ const DEFAULT_DIFFICULTY: Difficulty = "easy";
 const DEFAULT_LANGUAGE: Language = "en";
 const SUPER_HARD_MAX_WRONG = 2; // 2 fel tillåtet = 2 blad
 
-type VendorDocument=Document & {webkitFullscreenElement?:Element;webkitExitFullscreen?:()=>Promise<void>;msExitFullscreen?:()=>Promise<void>};
+type VendorDocument=Document & {webkitFullscreenElement?:Element;msFullscreenElement?:Element;webkitExitFullscreen?:()=>Promise<void>;msExitFullscreen?:()=>Promise<void>};
 type VendorElement=HTMLElement & {webkitRequestFullscreen?:()=>Promise<void>;msRequestFullscreen?:()=>Promise<void>};
+const fullscreenActive = () => !!(document.fullscreenElement || (document as VendorDocument).webkitFullscreenElement || (document as VendorDocument).msFullscreenElement);
 const usesCategoryWordLevels = (filter?: WordFilter): boolean => !!filter && usesSeparateWordLevels(filter);
 
 const getValidLetters = alphabetFor;
@@ -339,11 +340,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   }, [soundPlay, reduceMotion]);
 
   // Fullscreen state
-  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(fullscreenActive);
   
   const toggleFullscreen = useCallback(async () => {
     try {
-      if (!document.fullscreenElement && !(document as VendorDocument).webkitFullscreenElement) {
+      if (!fullscreenActive()) {
         // Enter fullscreen
         const elem = document.documentElement;
         if (elem.requestFullscreen) {
@@ -371,15 +372,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Listen for fullscreen changes
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement || !!(document as VendorDocument).webkitFullscreenElement);
+      setIsFullscreen(fullscreenActive());
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+    document.addEventListener('MSFullscreenChange', handleFullscreenChange);
     
     return () => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
+      document.removeEventListener('MSFullscreenChange', handleFullscreenChange);
     };
   }, []);
   

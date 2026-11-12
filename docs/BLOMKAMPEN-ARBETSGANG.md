@@ -3310,3 +3310,7 @@ Slutlig kontrollpunkt nbLegacyClues01:innehålls-/produktionsbygge ochfull app-T
 ### uiSizeMenu02Recovered – selektiv GUI-återhämtning,2026-11-12
 
 Utkast libfile_39e0283cc6f8819196ae4d9ff0a363f3 jämfört mot färsk main108e0436. Storleksmenyns källblob oförändrad;enbart källfil ochtest återförda. Senare soundPlayFi09 bevaras. Basbygge exit0,7 av8 regressioner bekräftade på aktuell main. Rättningar:dekalen registrerad somtrigger medfokus/ARIA,samma omstartbara30sekunderstimer föralla reglage,ochbokstavstryck inompanelen förbrukar inte spelgissningar. Befintlig CSS/sidplacering ochspråkbanker bevaras. Ny status byggs ovanpå färsk main. Slutlig verifiering i ui-size-menu-02.json;faktisk browser/iPad öppen. Eget flock ochfärsk main/CAS krävs,ingen Cloudflare-prob.
+
+### uiFullscreenState01 – fullskärmskontroll,2026-11-12
+
+Basfde7cc4d:fullskärmsknappen började alltid iav-läge vidmontering,ochbefintligt MS-reservstöd saknade matchande tillstånd/lyssnare.5 av8 nya komponentfall fallerade före ändring. Gemensam avläsning används nu vidstart,klick ochchange-händelser;faktiskt tillstånd,inte lyckad API-begäran,styr etikett/ikon. Språkbanker,CSS,katalog ochschema bevaras. Slutresultat iui-fullscreen-state-01.json ochmatrisen. Simulerade API:er ärinte fysisk browser/iPad-acceptans. Färsk main/eget flock/CAS före sparning;Cloudflare separat.

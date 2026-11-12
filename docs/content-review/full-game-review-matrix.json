@@ -434,6 +434,16 @@
       "check": "8 actual HangmanGame regressions and15 existing hook/preference cases;idle race,trigger focus,pointer/touch/pen,keyboard/row activity,andguess isolation.",
       "result": "23 tests in5 files,production/content build,full app typecheck andtargeted test lint passed;actualbrowser/iPad stillopen",
       "open": "Continue independent ordinary GUI/rules/accessibility backlog. Actual browser,touch,screen reader,long localized labels,visual side placement,rotation andphysical iPad remain open;no language content acceptance transferred."
+    },
+    {
+      "run": "uiFullscreenState01",
+      "language": "shared;sv accessible labels exercised",
+      "mode": "ordinary fullscreen control",
+      "scope": "Ordinarie gemensam fullskärmskontroll;ingen språkbank,fonologi,layout-CSS eller ordkatalog ändrad. Separat knappstorleks-/layoutacceptans förblir öppen.",
+      "check": "Already-active mount,external entry/exit,existingvendor paths anddenied request;8 new game-component tests plus23 size/audio preference regressions.",
+      "result": "31 tests in6 files,production/content build,full app typecheck andtargeted lint passed. Actualbrowser/device acceptance remains open.",
+      "open": "Fortsätt ordinarie GUI/spelregel-/tillgänglighetsgranskning. Verklig fullscreen/touch,rotation,iPad ochalla övriga slutkontroller förblir öppna.",
+      "verification": "Standard/WebKit/MS API-egenskaper ochhändelser simuleras i jsdom;detta certifierar inte verkligt browserstöd eller fysisk fullskärm."
     }
   ],
   "findingReport": "sound-play-sv-01.json",
