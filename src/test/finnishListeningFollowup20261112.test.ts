@@ -13,7 +13,7 @@ it('adds 50 distinct Finnish sentences with explicit spoken word counts',()=>{
   expect(seen.has(s.toLocaleLowerCase('fi'))).toBe(false);seen.add(s.toLocaleLowerCase('fi'));
   expect(t.join(' ')).toBe(s);expect(t).toHaveLength(n);expect(n).toBeGreaterThanOrEqual(2);
  }
- expect(finnishSentenceRounds()).toHaveLength(170);
+ expect(finnishSentenceRounds()).toHaveLength(200);
 });
 it('adds 40 different Finnish syllable words with locally specified spoken unit boundaries',()=>{
  expect(finnishFollowupSyllables).toHaveLength(40);
@@ -24,14 +24,14 @@ it('adds 40 different Finnish syllable words with locally specified spoken unit 
  }
  for(const [w,units] of [['matto','mat|to'],['uuni','uu|ni'],['sataa','sa|taa'],['jääkaappi','jää|kaap|pi'],['taskulamppu','tas|ku|lamp|pu']] as const)
   expect(finnishFollowupSyllables.find(([v])=>v===w)?.[2].join('|')).toBe(units);
- expect(finnishTapRounds()).toHaveLength(172);
+ expect(finnishTapRounds()).toHaveLength(192);
 });
-it('exhausts 679 Finnish main tasks and preserves contrast and separate memory modes',()=>{
- const all=playableSoundRounds('fi','all');expect(all).toHaveLength(3679);
- const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(679);
- expect(new Set(deck.map(soundRoundIdentity)).size).toBe(679);
- expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(170);
- expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(172);
+it('exhausts 729 Finnish main tasks and preserves contrast and separate memory modes',()=>{
+ const all=playableSoundRounds('fi','all');expect(all).toHaveLength(3729);
+ const deck=createSoundPlayDeck(all,'all',()=>0.25);expect(deck).toHaveLength(729);
+ expect(new Set(deck.map(soundRoundIdentity)).size).toBe(729);
+ expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(200);
+ expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(192);
  expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(12);
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
 });
