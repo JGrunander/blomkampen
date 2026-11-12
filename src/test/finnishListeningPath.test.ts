@@ -11,8 +11,8 @@ it('uses32 explicit spoken syllable answers including vowel length, diphthongs, 
  }
  for(const [word,count]of [['kuu',1],['tie',1],['kissa',2],['pallo',2],['tuuli',2],['viulu',2],['lumiukko',4]]as const)expect(bank.find(r=>r[0]===word)?.[3]?.taps).toBe(count);
 });
-it('provides six exact duration-contrast answers, explicit pronunciations and reasons for every wrong picture',()=>{
- expect(source.quantity).toHaveLength(6);const bank=finnishQuantityRounds();
+it('provides twelve exact duration-contrast answers, explicit pronunciations and reasons for every wrong picture',()=>{
+ expect(source.quantity).toHaveLength(12);const bank=finnishQuantityRounds();
  for(const [i,row]of source.quantity.entries()){
   expect(row.answer).toBe(row.word);expect(row.pronunciation).toMatch(/^\/ˈ/);
   expect(row.options).toContain(row.word);expect(Object.keys(row.distractorReasons).sort()).toEqual(row.options.filter(w=>w!==row.word).sort());
@@ -21,9 +21,9 @@ it('provides six exact duration-contrast answers, explicit pronunciations and re
   expect(row.options.includes('tuli')&&row.options.includes('palo')).toBe(false);
  }
 });
-it('exhausts483 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
+it('exhausts489 main tasks without replacement and keeps5306 memory sequences separate with explicit positions',()=>{
  const bank=playableSoundRounds('fi','all'),deck=createSoundPlayDeck(bank,'all',()=>0);
- expect(bank).toHaveLength(3483);expect(deck).toHaveLength(483);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(483);
+ expect(bank).toHaveLength(3489);expect(deck).toHaveLength(489);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(489);
  expect(deck.every(r=>soundRoundStage(r)!=='memory')).toBe(true);
  const course=createSoundPlayDeck(bank,'course',()=>0);expect(course.slice(0,13).every(r=>soundRoundStage(r)==='listen')).toBe(true);
  for (const stage of ['sentence','syllables']) { const counts=course.filter(r=>r[3]?.stage===stage).map(r=>r[3]!.taps!);expect(counts).toEqual([...counts].sort((a,b)=>a-b)); }
