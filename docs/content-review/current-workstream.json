@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "sv",
-    "latestCheckpoint": "soundPlaySv06",
+    "latestCheckpoint": "soundPlaySv07",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,12 +11308,12 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sv-06.json",
+    "report": "docs/content-review/sound-play-sv-07.json",
     "languages": {
       "sv": {
         "status": "Pågår – svensk referens",
         "baseTasks": 344,
-        "remaining": "600 av1300 bildbenämningar bedömda;fortsätt atlas600–999 och äldre300 symbolbilder. Verklig TTS,26 klipp,normal browser och fysisk iPad öppna. Därefter befintlig engelska.",
+        "remaining": "700 av1300 svenska bildbenämningar text-/bildbedömda;600 återstår:atlas700–999 samt äldre300 symbolbilder. Fortsätt nästa sammanhängande block.26 verkliga klipp,TTS,browser/iPad öppna till slutöversyn. Därefter befintlig engelska enligt ljudkön.",
         "complete": false,
         "moments": {
           "all": {
@@ -11390,8 +11390,8 @@
         "remainingMainPathTextAssessments": 26,
         "memorySequencesMachineChecked": 5309,
         "clipMappingsInspected": 26,
-        "pictureMeaningsReviewed": 600,
-        "pictureMeaningsRemaining": 700
+        "pictureMeaningsReviewed": 700,
+        "pictureMeaningsRemaining": 600
       },
       "en": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11496,24 +11496,23 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "600 av1300 bildbenämningar bedömda;fortsätt atlas600–999 och äldre300 symbolbilder. Verklig TTS,26 klipp,normal browser och fysisk iPad öppna. Därefter befintlig engelska.",
+    "next": "700 av1300 svenska bildbenämningar text-/bildbedömda;600 återstår:atlas700–999 samt äldre300 symbolbilder. Fortsätt nästa sammanhängande block.26 verkliga klipp,TTS,browser/iPad öppna till slutöversyn. Därefter befintlig engelska enligt ljudkön.",
     "latestVerifiedRun": {
-      "id": "soundPlaySv06",
-      "date": "2026-11-12T04:13:13.780584Z",
-      "baseCommit": "0590335c0842b4a3278b09988c3c311b43b51e96",
-      "report": "docs/content-review/sound-play-sv-06.json",
+      "id": "soundPlaySv07",
+      "date": "2026-11-12T04:17:33.397435Z",
+      "baseCommit": "0fbda13376a27a040b71b000c368d123a8b58901",
+      "report": "docs/content-review/sound-play-sv-07.json",
       "complete": false,
-      "reviewedPictureNames": 400,
-      "changedPictureNames": 65,
+      "reviewedPictureNames": 100,
+      "changedPictureNames": 11,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "recoveredDraft": "libfile_41eecf13a1e08191acb53797bd358033",
-      "verification": "Basbygge och slutligt innehålls-/produktionsbygge,app-TypeScript4GiB och61 tester i12 filer godkända.400 bildbeslut återjämförda med oförändrade atlas2–5;5309 minnesfacit datakontrollerade. Ordinarie runtime byteidentisk e29cab55b155319db35594d45c3d999bd58a9f83;1800 befintliga ledtrådsuppslag i nivåpolicytest passerar. Faktisk TTS/browser/iPad öppna.",
-      "verifiedAt": "2026-11-12T04:14:59.464862Z",
-      "codeTests": 61,
-      "testFiles": 12,
+      "verifiedAt": "2026-11-12T04:19:48.711457Z",
+      "codeTests": 62,
+      "testFiles": 13,
       "productionBuildPassed": true,
-      "typecheckPassed": true
+      "typecheckPassed": true,
+      "verification": "Innehålls-/produktionsbygge,app-TypeScript4GiB och62 tester i13 filer godkända.100 nya bildbeslut knutna till oförändrad atlas6;5309 positionsfacit verifierade.141 minnesidentiteter ersatta,huvudspåret och ordinarie runtimebank oförändrade.1800 befintliga katalogledtrådsuppslag i nivåpolicytest passerar;faktisk TTS/browser/iPad öppna."
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -11731,6 +11730,24 @@
         "productionBuildPassed": true,
         "typecheckPassed": true,
         "verification": "Återställt basbygge och ändrat innehålls-/produktionsbygge godkända;57 riktade tester i11 filer och app-TypeScript4GiB godkända.200 bildbeslut knutna till fasta atlasindex/hashar;5309 minnessekvenser kontrollerade. Ordinarie ordkatalog byteidentisk med föregående kontrollpunkt;1800 befintliga ledtrådsuppslag i nivåpolicytest godkända. Ingen faktisk TTS/browser/iPad-certifiering."
+      },
+      "soundPlaySv06": {
+        "id": "soundPlaySv06",
+        "date": "2026-11-12T04:13:13.780584Z",
+        "baseCommit": "0590335c0842b4a3278b09988c3c311b43b51e96",
+        "report": "docs/content-review/sound-play-sv-06.json",
+        "complete": false,
+        "reviewedPictureNames": 400,
+        "changedPictureNames": 65,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "recoveredDraft": "libfile_41eecf13a1e08191acb53797bd358033",
+        "verification": "Basbygge och slutligt innehålls-/produktionsbygge,app-TypeScript4GiB och61 tester i12 filer godkända.400 bildbeslut återjämförda med oförändrade atlas2–5;5309 minnesfacit datakontrollerade. Ordinarie runtime byteidentisk e29cab55b155319db35594d45c3d999bd58a9f83;1800 befintliga ledtrådsuppslag i nivåpolicytest passerar. Faktisk TTS/browser/iPad öppna.",
+        "verifiedAt": "2026-11-12T04:14:59.464862Z",
+        "codeTests": 61,
+        "testFiles": 12,
+        "productionBuildPassed": true,
+        "typecheckPassed": true
       }
     }
   },
