@@ -3245,3 +3245,10 @@ Varje facit/felalternativ har explicit slutljud. En stabil alternativpool skiljs
 Bekräftat byggfel i pinnen:objectSoundFix20261112 rapporterade momentets13 som hela engelska bankens grundantal. Det bröt build-progress.cjs. Rättat till596/4597 med13 bevarat i separata momentfält;kontrollen försvagas inte. Produktionsbygget passerar efter denna grundorsaksrättning innan innehållet integreras. Slutlig full typ-/bygg-/spelkontroll körs före sparning.
 
 1000 engelska bildkällbenämningar och verklig bildvisning/TTS/13 sakljud/browser/iPad/fonemklipp kvar. Ingen regional eller annan språkacceptans överförs. Danskt utkast/ordkontrollpunkt danish129 bevaras;Cloudflare separat. Rapport:docs/content-review/sound-play-en-04.json.
+
+
+# Engelska ljudlekar – soundPlayEn05, 2026-11-12
+
+Fortsatt direkt efter verifierad c816ddb0:Ytterligare300 engelska bildkällpar,index300–599,textbedömda.16 benämningar förtydligade. Exempel:luggage→suitcase,cricket→cricket insect,cooking→frying an egg,unlocked→unlocked padlock.600 källpar och24 förtydliganden över denna körnings två block;603 inklusive3 tidigare kompletteringar källbedömda.700 källbenämningar återstår.
+
+200 minnesidentiteter ersätts av de tydligare namnen;alla5306 explicita positionsfacit bevaras. Huvudspårets596 grunduppgifter/4597 variantidentiteter är oförändrade. Inga nya bilder,ljudfiler,katalogposter eller ledtrådspar. Ovanliga ord och verklig plattformsbild/TTS/13 sakljud/browser/iPad/fonemklipp är fortsatt öppna. Rapport:docs/content-review/sound-play-en-05.json.

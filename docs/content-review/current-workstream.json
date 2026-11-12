@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn04Recovered",
+    "latestCheckpoint": "soundPlayEn05",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,7 +11308,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-04.json",
+    "report": "docs/content-review/sound-play-en-05.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11396,7 +11396,7 @@
         "nativeGlyphChecksDeferred": 296
       },
       "en": {
-        "status": "Engelskt300-bildkällutkast återhämtat,8 namn förtydligade;ljud-/bildacceptans kvar",
+        "status": "600 engelska bildkällpar bedömda,24 namn förtydligade;bild-/ljudacceptans kvar",
         "complete": false,
         "baseTasks": 596,
         "newBaseTasks": 284,
@@ -11504,12 +11504,12 @@
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelska:1000 källbenämningar återstår efter första300. Dessutom fysisk bildvisning,ovanliga bildnamn/förkortningar,fonemklipp,faktisk en-TTS/13 sakljud,browser/iPad. Svenska och andra språk har egna öppna acceptanser.",
+        "remaining": "Engelska:700 bildkällbenämningar återstår. Faktisk bildvisning,TTS/13 sakljud,ovanliga benämningar,fonemsyntes,browser/iPad och regionala uttalsval har egna öppna acceptanser. Ingen annan språkacceptans överförs.",
         "reviewedRhymeTasks": 24,
         "reviewedOnsetTasks": 263,
-        "pictureMeaningSourceReviewed": 303,
-        "remainingPictureSourceAssessments": 1000,
-        "changedPictureNames": 8,
+        "pictureMeaningSourceReviewed": 603,
+        "remainingPictureSourceAssessments": 700,
+        "changedPictureNames": 24,
         "nativeGlyphChecksDeferred": 1303
       },
       "fi": {
@@ -11819,39 +11819,39 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt engelska bildkällor:1000 återstående benämningar. Bevara13 gemensamma sakljud och senare12novemberkort/dialog. Fonemsyntes,faktisk röst,browser/iPad kvar;därefter finska enligt kön.",
+    "next": "Fortsätt engelska bildkällor:700 återstående benämningar från index600. Bevara13 sakljud och senare bildkort/dialog. Fonemklipp,faktisk bildvisning,TTS/browser/iPad kvar;därefter finska enligt kön.",
     "latestVerifiedRun": {
-      "id": "soundPlayEn04Recovered",
-      "date": "2026-11-12T11:25:24.957251Z",
-      "baseCommit": "5ed14eadfd773b4ad86dc54ffb3934b36f5db2c5",
-      "report": "docs/content-review/sound-play-en-04.json",
+      "id": "soundPlayEn05",
+      "date": "2026-11-12T11:34:23.342767Z",
+      "baseCommit": "c816ddb0d932aacd4e38def02c94452080f2c125",
+      "report": "docs/content-review/sound-play-en-05.json",
       "complete": false,
-      "recoveredReviewedPictureNames": 300,
-      "changedPictureNames": 8,
+      "reviewedPictureNames": 300,
+      "changedPictureNames": 16,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
       "verification": {
-        "baselineProductionBuildAfterCounterFix": true,
         "actualAudioListening": false,
+        "actualImageRendering": false,
         "normalBrowser": false,
         "physicalIPad": false,
-        "actualImageRendering": false,
+        "previousCheckpointProductionAndTypecheck": true,
         "productionBuildPassed": true,
         "contentBuildPassed": true,
-        "codeTests": 75,
-        "testFiles": 13,
-        "actualClueLookups": 1800,
+        "codeTests": 58,
+        "testFiles": 9,
         "fullTypecheckPassed": true,
-        "typecheckNote": "Första parallella kontrollen dödades137. Isolerad4GiB-kontroll slutförd medexit0 efter att bygge/tester avslutats. Endast den isolerade kontrollen är godkänd.",
-        "productionWarnings": "Befintlig chunkvarning,PWA603 filer/147127.73KiB;prestandaacceptans kvar.",
-        "typecheckPassed": true
+        "typecheckNote": "Isolerad4GiB-kontroll efter slutfört bygge/tester:exit0.",
+        "productionWarnings": "Befintlig chunkvarning,PWA603 filer/147127.78KiB;prestandaacceptans kvar.",
+        "typecheckPassed": true,
+        "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83"
       },
       "productionBuildPassed": true,
-      "codeTests": 75,
-      "testFiles": 13,
+      "codeTests": 58,
+      "testFiles": 9,
       "fullTypecheckPassed": true,
       "typecheckPassed": true,
-      "verifiedAt": "2026-11-12T11:29:52.216441Z"
+      "verifiedAt": "2026-11-12T11:41:44.651856Z"
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -12227,6 +12227,39 @@
           "componentPlaybackAll12Languages": true,
           "audioFileHeaders": true
         }
+      },
+      "soundPlayEn04Recovered": {
+        "id": "soundPlayEn04Recovered",
+        "date": "2026-11-12T11:25:24.957251Z",
+        "baseCommit": "5ed14eadfd773b4ad86dc54ffb3934b36f5db2c5",
+        "report": "docs/content-review/sound-play-en-04.json",
+        "complete": false,
+        "recoveredReviewedPictureNames": 300,
+        "changedPictureNames": 8,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verification": {
+          "baselineProductionBuildAfterCounterFix": true,
+          "actualAudioListening": false,
+          "normalBrowser": false,
+          "physicalIPad": false,
+          "actualImageRendering": false,
+          "productionBuildPassed": true,
+          "contentBuildPassed": true,
+          "codeTests": 75,
+          "testFiles": 13,
+          "actualClueLookups": 1800,
+          "fullTypecheckPassed": true,
+          "typecheckNote": "Första parallella kontrollen dödades137. Isolerad4GiB-kontroll slutförd medexit0 efter att bygge/tester avslutats. Endast den isolerade kontrollen är godkänd.",
+          "productionWarnings": "Befintlig chunkvarning,PWA603 filer/147127.73KiB;prestandaacceptans kvar.",
+          "typecheckPassed": true
+        },
+        "productionBuildPassed": true,
+        "codeTests": 75,
+        "testFiles": 13,
+        "fullTypecheckPassed": true,
+        "typecheckPassed": true,
+        "verifiedAt": "2026-11-12T11:29:52.216441Z"
       }
     },
     "objectSoundFix": {
@@ -12316,7 +12349,8 @@
     "draft": "soundPlayEn04 återhämtat ur bevarat utkast;tidigare main-konflikt7b898790 redovisas i rapporten. Danskt danish130 bevaras.",
     "lock": "Exklusiv livstidsbunden flock /workspace/scratch/.blomkampen-content.flock;färsk main och expected_sha vid sparning. Egen spärr frigörs vid avslut.",
     "buildFix": "13 är sakljudsmoment,596 är engelska huvudbankens grunduppgifter. Nya regressionstestet skiljer dessa mått.",
-    "next": "Fortsätt engelska bildkällor:1000 återstående benämningar. Bevara13 gemensamma sakljud och senare12novemberkort/dialog. Fonemsyntes,faktisk röst,browser/iPad kvar;därefter finska enligt kön.",
-    "cloudflare": "Separat uppskjuten;ingen prob."
+    "next": "Fortsätt engelska bildkällor:700 återstående benämningar från index600. Bevara13 sakljud och senare bildkort/dialog. Fonemklipp,faktisk bildvisning,TTS/browser/iPad kvar;därefter finska enligt kön.",
+    "cloudflare": "Separat uppskjuten;ingen prob.",
+    "latestSavedCommitBeforeSecondBlock": "c816ddb0d932aacd4e38def02c94452080f2c125"
   }
 }
