@@ -139,7 +139,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       });
     } else {
       const instruction = activity?.taps
-        ? (finnish ? "Kuuntele sana tauon jälkeen. Napauta kerran jokaista tavua kohti. Paina lopuksi Valmis-painiketta. … " : english ? (activity.unit === "words" ? "After the pause, tap once for each word you hear. Then press the tick. … " : "After the pause, tap once for each syllable you hear. Then press the tick. … ")
+        ? (finnish ? (activity.unit === "words" ? "Kuuntele lause tauon jälkeen. Napauta kerran jokaista kuulemaasi sanaa kohti. Tarkista sitten vastaus. … " : "Kuuntele sana tauon jälkeen. Napauta kerran jokaista kuulemaasi tavua kohti. Tarkista sitten vastaus. … ") : english ? (activity.unit === "words" ? "After the pause, tap once for each word you hear. Then press the tick. … " : "After the pause, tap once for each syllable you hear. Then press the tick. … ")
           : activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
         : "";
       const generation = playbackGeneration.current;
@@ -182,14 +182,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const activity = round[3];
   const environmental = activity?.stage === "listen";
   const taskLabel = activity?.taps
-    ? (finnish ? "Napauta kerran tavua kohti" : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
+    ? (finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
     : activity?.clip ? round[0] : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : "Lyssna och välj en bild";
 
   function checkTaps() {
     if (!activity?.taps) return;
     const correct = taps === activity.taps;
-    const unit = finnish ? (taps === 1 ? "tavu" : "tavua") : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
-    const reply = correct ? (finnish ? `${correctLabel} Sanassa ${round[0]} on ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : finnish ? "Kuuntele ja yritä uudelleen." : english ? "Listen and try again." : "Lyssna och försök igen.";
+    const unit = finnish ? (activity.unit === "words" ? (taps === 1 ? "sana" : "sanaa") : (taps === 1 ? "tavu" : "tavua")) : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
+    const reply = correct ? (finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0]} on ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : finnish ? "Kuuntele ja yritä uudelleen." : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
     // Keep the count after a wrong answer so the child can adjust it or reset manually.
