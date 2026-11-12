@@ -1,4 +1,4 @@
-import {finnishMemoryWords,finnishTapRounds,finnishQuantityRounds} from "./finnishListeningPath";
+import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -99,9 +99,10 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
   if(language === "fi") {
     if(mode === "syllables") return finnishTapRounds();
+    if(mode === "sentence") return finnishSentenceRounds();
     if(mode === "compounds") return buildMode(language,"blend",pictures);
     if(mode === "memory") return (["first","middle","last"]as const).flatMap(kind=>buildMode(language,kind,pictures));
-    if(mode === "all" || mode === "course") return [objectSoundRounds(language),buildMode(language,"rhyme",pictures),finnishTapRounds(),finnishQuantityRounds(),buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)].flat();
+    if(mode === "all" || mode === "course") return [objectSoundRounds(language),buildMode(language,"rhyme",pictures),finnishSentenceRounds(),finnishTapRounds(),finnishQuantityRounds(),buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)].flat();
   }
   if (language === "en") {
     if (mode === "sentence" || mode === "syllables") return englishTapRounds(mode);
