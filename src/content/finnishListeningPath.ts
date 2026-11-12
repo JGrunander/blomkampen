@@ -3,7 +3,7 @@ import {additionalFinnishSentences, additionalFinnishSyllables} from './finnishL
 import rawPictures from './soundPlay/fi.json';
 import type {SoundPlayRound} from './swedishSoundPlayWords';
 export const finnishMemoryWords=Object.keys(rawPictures);
-export const finnishPictureOverrides:Readonly<Record<string,string>>={naula:"/sound-play/nail.svg"};
+export const finnishPictureOverrides:Readonly<Record<string,string>>={naula:"/sound-play/nail.svg",matto:"/sound-play/matto.svg",uuni:"/sound-play/uuni.svg"};
 export const finnishPictures:Record<string,string>={...rawPictures,...source.extraPictures,...finnishPictureOverrides};
 export const finnishModes=[
  {value:'course',label:'Vaiheittain'},{value:'all',label:'Sekoitettu harjoittelu'},
