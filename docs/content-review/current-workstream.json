@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "sv",
-    "latestCheckpoint": "soundPlaySv03",
+    "latestCheckpoint": "soundPlaySv04",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,12 +11308,12 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sv-03.json",
+    "report": "docs/content-review/sound-play-sv-04.json",
     "languages": {
       "sv": {
         "status": "Pågår – svensk referens",
         "baseTasks": 344,
-        "remaining": "26 huvuduppgifter återstår för ljud-/innehållsbedömning:12 miljöljud och14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,verklig svensk röst,bildtydlighet och iPad kvar. Därefter befintlig engelska;oförändrat miljöhinder förs till slutöversyn och pausar inte oberoende innehåll.",
+        "remaining": "Svenskans26 klippkopplingar och instruktionsflöde är kodkontrollerade,men verklig ljud-/fonemgranskning är öppen. Lyssningsminnets5309 sekvenser har full datakontroll;1300 bildbenämningar/semantik och faktisk uppläsning behöver fortsatt bedömning. Fortsätt oberoende svensk bild-/benämningsgranskning,därefter engelska;oförändrat Chromium/iPad-hinder förs till slutöversyn utan falskt godkännande.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11387,7 +11387,9 @@
         "clipReferences": 26,
         "variants": 6348,
         "linguisticallyReviewedMainPathTasks": 318,
-        "remainingMainPathTextAssessments": 26
+        "remainingMainPathTextAssessments": 26,
+        "memorySequencesMachineChecked": 5309,
+        "clipMappingsInspected": 26
       },
       "en": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11492,23 +11494,23 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "26 huvuduppgifter återstår för ljud-/innehållsbedömning:12 miljöljud och14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,verklig svensk röst,bildtydlighet och iPad kvar. Därefter befintlig engelska;oförändrat miljöhinder förs till slutöversyn och pausar inte oberoende innehåll.",
+    "next": "Svenskans26 klippkopplingar och instruktionsflöde är kodkontrollerade,men verklig ljud-/fonemgranskning är öppen. Lyssningsminnets5309 sekvenser har full datakontroll;1300 bildbenämningar/semantik och faktisk uppläsning behöver fortsatt bedömning. Fortsätt oberoende svensk bild-/benämningsgranskning,därefter engelska;oförändrat Chromium/iPad-hinder förs till slutöversyn utan falskt godkännande.",
     "latestVerifiedRun": {
-      "id": "soundPlaySv03",
-      "date": "2026-11-12T00:23:40.580191Z",
-      "baseCommit": "f85a5af66a6973bf72e438dc95a1084c9f3c9c52",
-      "reviewedPhonologyTasks": 94,
-      "correctedBaseTasks": 1,
-      "report": "docs/content-review/sound-play-sv-03.json",
+      "id": "soundPlaySv04",
+      "date": "2026-11-12T01:18:14.999280Z",
+      "baseCommit": "62773cc66936d6d007bde1052b2461bb40f9e009",
+      "report": "docs/content-review/sound-play-sv-04.json",
       "complete": false,
+      "memorySequencesMachineChecked": 5309,
+      "clipMappingsInspected": 26,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "verifiedAt": "2026-11-12T00:26:51.797612Z",
-      "codeTests": 46,
-      "testFiles": 9,
+      "verifiedAt": "2026-11-12T01:21:44.149222Z",
+      "codeTests": 53,
+      "testFiles": 10,
       "productionBuildPassed": true,
       "typecheckPassed": true,
-      "verification": "Baseline och ändrat innehålls-/produktionsbygge godkända:19424 katalogposter,599 precachefiler147091.27KiB.46 riktade tester i9 filer och app-TypeScript4GiB godkända. Befintligt nivåpolicytest gör1800 verkliga ledtrådsuppslag för150 äldre katalogposter över12 ledtrådsspråk. Byggd ordkatalog byteidentisk med föregående kontrollpunkt."
+      "verification": "Baseline och ändrat innehålls-/produktionsbygge godkända;53 riktade tester i10 filer och app-TypeScript4GiB godkända.5309 explicita minnessekvenser jämförda med talad frågetext,facit,position och3 olika bildalternativ.26 MP3-referenser behålls;ordkatalogens bytehash oförändrad e29cab55b155319db35594d45c3d999bd58a9f83. Nivåpolicytestets1800 befintliga ledtrådsuppslag godkända. Ingen faktisk ljud-/bild-/iPad-certifiering."
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -11675,6 +11677,23 @@
         "typecheckPassed": true,
         "verifiedAt": "2026-11-11T23:52:39.753568Z",
         "verification": "44 unika tester i8 filer,innehålls-/produktionsbygge och app-TypeScript4GiB godkända.357 ordkatalogkällor/nivåfiler och byggd katalog bevaras;1800 befintliga ledtrådsuppslag i nivåpolicytest åter godkända. Verklig TTS,browserstart och iPad öppna."
+      },
+      "soundPlaySv03": {
+        "id": "soundPlaySv03",
+        "date": "2026-11-12T00:23:40.580191Z",
+        "baseCommit": "f85a5af66a6973bf72e438dc95a1084c9f3c9c52",
+        "reviewedPhonologyTasks": 94,
+        "correctedBaseTasks": 1,
+        "report": "docs/content-review/sound-play-sv-03.json",
+        "complete": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verifiedAt": "2026-11-12T00:26:51.797612Z",
+        "codeTests": 46,
+        "testFiles": 9,
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "verification": "Baseline och ändrat innehålls-/produktionsbygge godkända:19424 katalogposter,599 precachefiler147091.27KiB.46 riktade tester i9 filer och app-TypeScript4GiB godkända. Befintligt nivåpolicytest gör1800 verkliga ledtrådsuppslag för150 äldre katalogposter över12 ledtrådsspråk. Byggd ordkatalog byteidentisk med föregående kontrollpunkt."
       }
     }
   },
@@ -11694,5 +11713,13 @@
     "draft": "Danska130 bevaras enligt tidigare Library-ID;inget danskt innehåll återinfört.",
     "cloudflare": "Separat;ingen prob.",
     "next": "26 huvuduppgifter återstår för ljud-/innehållsbedömning:12 miljöljud och14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,verklig svensk röst,bildtydlighet och iPad kvar. Därefter befintlig engelska;oförändrat miljöhinder förs till slutöversyn och pausar inte oberoende innehåll."
+  },
+  "recoveryRun45": {
+    "date": "2026-11-12T01:18:14.999280Z",
+    "baseCommit": "62773cc66936d6d007bde1052b2461bb40f9e009",
+    "lock": "Eget flock /workspace/scratch/.blomkampen-content.flock,host6f19727513c0,session26096. Ingen främmande spärr borttagen;släpps vid exit. Färsk main och CAS-sparning även över miljöer.",
+    "preservedDraft": "Danish130 fortsatt separat bevarat enligt tidigare Library-ID;ej infört.",
+    "cloudflare": "Separat kvällsarbete;ingen prob.",
+    "next": "Svenskans26 klippkopplingar och instruktionsflöde är kodkontrollerade,men verklig ljud-/fonemgranskning är öppen. Lyssningsminnets5309 sekvenser har full datakontroll;1300 bildbenämningar/semantik och faktisk uppläsning behöver fortsatt bedömning. Fortsätt oberoende svensk bild-/benämningsgranskning,därefter engelska;oförändrat Chromium/iPad-hinder förs till slutöversyn utan falskt godkännande."
   }
 }

@@ -169,7 +169,7 @@ export const soundPlayWords: [word: string, picture: string, parts?: string][] =
   ["fallskärm", "🪂", "fall|skärm"], ["dykmask", "🤿", "dyk|mask"],
 ];
 
-export type SoundPlayRound = [question: string, answer: string, options: string[], activity?: { clip?: string; taps?: number; unit?: "ord" | "stavelser" }];
+export type SoundPlayRound = [question: string, answer: string, options: string[], activity?: { clip?: string; taps?: number; unit?: "ord" | "stavelser"; sequence?: string[]; position?: 0 | 1 | 2 }];
 export const soundPlayPictures: Record<string, string> = Object.fromEntries(
   [...soundPlayWords.map(([word, picture]) => [word, picture]), ...listeningPictures],
 );
@@ -257,6 +257,7 @@ const listeningRounds = listeningPictures.map(([answer], index): SoundPlayRound 
     `Vilken bild nämns ${first ? "först" : "sist"}? ${sequence.join(". ")}.`,
     answer,
     options,
+    {sequence, position: first ? 0 : 2},
   ];
 });
 
@@ -267,7 +268,7 @@ const existingRounds: SoundPlayRound[] = originalSoundPlayRounds.flatMap((round,
   const from = Math.floor((index - 2) * listeningRounds.length / count);
   const to = Math.floor((index - 1) * listeningRounds.length / count);
   return [round, ...listeningRounds.slice(from, to)];
-}).map(([question, answer, options]): SoundPlayRound => [soundPlayText(question), answer, options]);
+}).map(([question, answer, options, activity]): SoundPlayRound => [soundPlayText(question), answer, options, activity]);
 
 const pictureNames = Object.keys(soundPlayPictures);
 const middleRounds = existingRounds.map(([, answer], index): SoundPlayRound => {
@@ -283,7 +284,7 @@ const middleRounds = existingRounds.map(([, answer], index): SoundPlayRound => {
   const sequence = [others[0], answer, others[1]];
   const options = [others[1], others[0]];
   options.splice(index % 3, 0, answer);
-  return [soundPlayText(`Vilken bild nämns i mitten? ${sequence.join(". ")}.`), answer, options];
+  return [soundPlayText(`Vilken bild nämns i mitten? ${sequence.join(". ")}.`), answer, options, {sequence, position: 1}];
 });
 
 export const soundPlayRounds = existingRounds.flatMap((round, index) =>

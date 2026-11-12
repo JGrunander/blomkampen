@@ -1,13 +1,14 @@
-import { afterEach, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { speakText } from "../utils/speechHelper";
 
 vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div /> }));
 vi.mock("@/utils/speechHelper", () => ({ speakText: vi.fn(), cancelSpeech: vi.fn() }));
+beforeEach(() => {vi.mocked(speakText).mockResolvedValue("spoken");});
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks(); });
 
-it("plays a sound file, replays it and stops it before feedback or a mode change", () => {
+it("plays a sound file, replays it and stops it before feedback or a mode change", async () => {
   const play = vi.fn().mockResolvedValue(undefined);
   const pause = vi.fn();
   const clips: string[] = [];
@@ -17,14 +18,15 @@ it("plays a sound file, replays it and stops it before feedback or a mode change
     constructor(src: string) { clips.push(src); }
   });
   const view = render(<SwedishSoundPlay trainingMode="listen" />);
+  await waitFor(() => expect(clips).toHaveLength(1));
   fireEvent.click(screen.getByRole("button", { name: "Spela upp frågan" }));
-  expect(clips).toHaveLength(2);
+  await waitFor(() => expect(clips).toHaveLength(2));
   expect(clips[0]).toBe(clips[1]);
   expect(clips[0]).toContain("knock.mp3");
   fireEvent.click(screen.getByRole("button", { name: "Dörr" }));
   expect(screen.getByText("Rätt!")).toBeTruthy();
   view.rerender(<SwedishSoundPlay trainingMode="phonemes" />);
-  expect(clips.at(-1)).toContain("sol.mp3");
+  await waitFor(() => expect(clips.at(-1)).toContain("sol.mp3"));
   expect(pause).toHaveBeenCalled();
 });
 

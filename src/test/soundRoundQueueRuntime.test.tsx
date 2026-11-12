@@ -1,5 +1,5 @@
-import {afterEach, expect, it, vi} from 'vitest';
-import {cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {afterEach, beforeEach, expect, it, vi} from 'vitest';
+import {cleanup, fireEvent, render, screen, waitFor} from '@testing-library/react';
 import SwedishSoundPlay from '@/pages/SwedishSoundPlay';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
 import * as roundSource from '@/content/playableSoundRounds';
@@ -9,6 +9,7 @@ import {speakText, cancelSpeech} from '@/utils/speechHelper';
 
 vi.mock('@/components/FlowerDisplay', () => ({default: () => <div/>}));
 vi.mock('@/utils/speechHelper', () => ({speakText: vi.fn(), cancelSpeech: vi.fn()}));
+beforeEach(() => {vi.mocked(speakText).mockResolvedValue("spoken");});
 afterEach(() => {cleanup(); vi.restoreAllMocks(); vi.clearAllMocks(); vi.unstubAllGlobals();});
 
 it('explains the actual compound after the child solves the skola task', () => {
@@ -49,15 +50,17 @@ it('resets a progressed same-mode session when the language changes', () => {
   expect(cancelSpeech).toHaveBeenCalled();
 });
 
-it('starts a fresh deck only after all twelve listening tasks are solved', () => {
+it('starts a fresh deck only after all twelve listening tasks are solved', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   const play = vi.fn().mockResolvedValue(undefined), pause = vi.fn();
   vi.stubGlobal('Audio', class {play = play; pause = pause;});
   const deck = createSoundPlayDeck(playableSoundRounds('sv', 'listen'), 'listen', () => 0);
   const view = render(<SwedishSoundPlay trainingMode="listen"/>);
+  await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
   for (let i = 0; i < deck.length; i++) {
     fireEvent.click(screen.getByRole('button', {name: soundPlayText(deck[i][1])}));
     fireEvent.click(screen.getByRole('button', {name: i === deck.length - 1 ? 'Spela igen' : /Nästa lek/}));
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(i + 2));
   }
   expect(play).toHaveBeenCalledTimes(13);
   expect(screen.getByRole('button', {name: soundPlayText(deck[0][1])})).not.toBeDisabled();

@@ -55,7 +55,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
   const [audioIssue, setAudioIssue] = useState("");
+  const playbackGeneration = useRef(0);
   function stopPlayback() {
+    playbackGeneration.current++;
     if (audio.current) {
       audio.current.onerror = null;
       audio.current.pause();
@@ -81,13 +83,27 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     }
     const activity = item[3];
     if (activity?.clip) {
-      const clip = new Audio(audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]);
-      audio.current = clip;
-      const onError = () => {
-        if (audio.current === clip) setAudioIssue("Tryck på Spela igen för att höra ljudet.");
+      const generation = playbackGeneration.current;
+      const startClip = () => {
+        if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
+        const clip = new Audio(audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]);
+        audio.current = clip;
+        const onError = () => {
+          if (audio.current === clip) setAudioIssue("Tryck på Spela igen för att höra ljudet.");
+        };
+        clip.onerror = onError;
+        void clip.play().catch(onError);
       };
-      clip.onerror = onError;
-      void clip.play().catch(onError);
+      void Promise.resolve(speakText(item[0] + " Lyssna och välj en bild.", language)).then(result => {
+        if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
+        if (result === "cancelled") return;
+        if (result !== "spoken") setAudioIssue("Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        startClip();
+      }).catch(() => {
+        if (generation !== playbackGeneration.current) return;
+        setAudioIssue("Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        startClip();
+      });
     } else {
       const instruction = activity?.taps
         ? (activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
