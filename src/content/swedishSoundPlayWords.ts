@@ -176,7 +176,11 @@ export const soundPlayPictures: Record<string, string> = Object.fromEntries(
 
 // Reviewed gesture families: a neutral person and a gendered rendering can
 // both fit the same spoken description. Keep them out of one memory question.
+const related: Record<string,string> = { får: 'sheep-family', lamm: 'sheep-family', hjort: 'deer-family', ren: 'deer-family', korg: 'basket-family', svampkorg: 'basket-family' };
 export function soundPictureContrastKey(word: string): string {
+  // A plant/snowflake does not make the same animal outline a safe competitor.
+  // The generic basket can also describe the mushroom basket.
+  if (related[word]) return related[word];
   const picture = soundPlayPictures[word]?.replace(/\uFE0F/g, "") ?? word;
   const neutral = picture.replace(/\u200d[♂♀]/g, "");
   return ["💁", "🤵", "🧎", "🧟", "🦹", "🧛"].includes(neutral) ? neutral : picture;

@@ -14,6 +14,7 @@ import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
 import { englishPictures } from "@/content/englishSoundPlay";
+import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
 
 const audioClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.mp3", {
   eager: true, import: "default", query: "?url",
@@ -23,7 +24,9 @@ const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp"
   eager: true, import: "default", query: "?url",
 });
 
-function Picture({ word }: { word: string }) {
+export function Picture({ word }: { word: string }) {
+  const reviewed = swedishPictureOverrides[word];
+  if (reviewed) return <img src={reviewed} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" />;
   const index = pictureIndices.get(word);
   if (index === undefined) return <span aria-hidden="true" className="block text-4xl">{pictures[word]}</span>;
   const sheet = sheets[`/src/assets/bornholmslek/bilder-${Math.floor(index / 100)}.webp`];
