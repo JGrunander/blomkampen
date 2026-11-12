@@ -55,7 +55,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     de: "Anhören", es: "Escuchar", fr: "Écouter", sr: "Послушај",
     "zh-Hans": "播放", ja: "再生", ko: "듣기",
   };
-  const playLabel = local?.ui[2] ?? (english ? "Play the question" : "Spela upp frågan");
+  // One short playback command per language, including the accessible button name.
+  const playLabel: Record<ContentLanguage, string> = {
+    sv: "Spela", en: "Play", fi: "Toista", nb: "Spill av", da: "Afspil",
+    de: "Abspielen", es: "Reproducir", fr: "Écouter", sr: "Пусти",
+    "zh-Hans": "播放", ja: "再生", ko: "재생",
+  };
   const [cycle, setCycle] = useState(0);
   const sessionKey = language + ":" + trainingMode;
   const rounds = useMemo(() => {
@@ -231,10 +236,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       </p>}
       <>
         <h2 className="text-xl font-bold">{oral && !solved ? taskLabel : round[0]}</h2>
-        <button type="button" aria-label={playLabel} title={playLabel} onClick={() => playRound(round)}
+        <button type="button" aria-label={playLabel[language]} title={playLabel[language]} onClick={() => playRound(round)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span>{swedish ? "Spela" : english ? "Play" : local?.ui[2] ?? "Spela"}</span>
+          <span>{playLabel[language]}</span>
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
