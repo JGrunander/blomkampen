@@ -58,7 +58,21 @@ function progressFor(work, history = []) {
   languages: soundWork.order.map(code => ({code, ...soundWork.languages[code], moments: soundWork.languages[code].moments ?? {}})),
   runs: runs.filter(run => run.workstream === 'sound-play'),
  } : {active: null, checkpoint: null, languages: [], runs: []};
- return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters, runs: runs.filter(run => run.workstream !== 'sound-play'), soundPlay};
+ const ordinary = work.ordinaryWorkstream20261112;
+ const guiId = ordinary?.latestGuiCheckpoint;
+ let gui = null;
+ if (guiId != null) {
+  const run = ordinary.latestGuiRun;
+  const summary = run?.overview?.summary ?? run?.scope;
+  const remaining = run?.overview?.remaining ?? run?.next;
+  if (typeof guiId !== 'string' || !guiId.trim() || run?.id !== guiId ||
+      typeof run?.date !== 'string' || !Number.isFinite(Date.parse(run.date)) ||
+      typeof summary !== 'string' || !summary.trim() || typeof remaining !== 'string' || !remaining.trim()) {
+   throw new Error('GUI-kontrollpunkt saknar matchande rapport, datum eller översiktstext.');
+  }
+  gui = {checkpoint: guiId, date: run.date, summary, remaining};
+ }
+ return {languages, stages, active, checkpoint: work.languageContinuation?.latestCheckpoint ?? null, reviewedAt: checkpoint.date ?? null, counters, runs: runs.filter(run => run.workstream !== 'sound-play'), soundPlay, gui};
 }
 function writeProgress(root, published) {
  const source = fs.readFileSync(path.join(root, 'docs/content-review/current-workstream.json'), 'utf8');

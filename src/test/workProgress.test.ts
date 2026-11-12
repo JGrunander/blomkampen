@@ -75,3 +75,30 @@ it('records independently checkpointed clue repairs without moving the vocabular
  expect(()=>assertRunMatches(w,[{...row,publishedEntries:2}],bank)).toThrow('antal stämmer inte');
  expect(()=>assertRunMatches(w,[{...row,language:'unavailable',publishedEntries:0}],bank)).toThrow('arbetsspråk');
 });
+
+it('projects GUI checkpoint separately and preserves the vocabulary checkpoint and history',()=>{
+ const w=structuredClone(work);
+ const before=JSON.stringify(w);
+ const p=progressFor(w);
+ expect(p.gui.checkpoint).toBe(w.ordinaryWorkstream20261112.latestGuiCheckpoint);
+ expect(p.checkpoint).toBe(w.languageContinuation.latestCheckpoint);
+ expect(p.gui).not.toHaveProperty('newEntries');
+ expect(p.gui).not.toHaveProperty('reviewedPairs');
+ expect(JSON.stringify(w)).toBe(before);
+});
+it('does not invent a GUI checkpoint from a vocabulary or sound checkpoint',()=>{
+ const w=structuredClone(work);delete w.ordinaryWorkstream20261112;
+ expect(progressFor(w).gui).toBeNull();
+});
+it.each(['id','date','scope','next'])('rejects incomplete or mismatched GUI metadata: %s',field=>{
+ const w=structuredClone(work);
+ w.ordinaryWorkstream20261112.latestGuiRun[field]=field==='date'?'not-a-date':field==='id'?'other':'';
+ delete w.ordinaryWorkstream20261112.latestGuiRun.overview;
+ expect(()=>progressFor(w)).toThrow('GUI-kontrollpunkt');
+});
+it('can project reviewed overview wording without exposing the full technical report',()=>{
+ const w=structuredClone(work);
+ w.ordinaryWorkstream20261112.latestGuiRun.overview={summary:'Inställningar rättade.',remaining:'Pekskärm återstår.'};
+ expect(progressFor(w).gui.summary).toBe('Inställningar rättade.');
+ expect(progressFor(w).gui.remaining).toBe('Pekskärm återstår.');
+});

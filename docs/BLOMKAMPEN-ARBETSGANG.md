@@ -3318,3 +3318,7 @@ Basfde7cc4d:fullskärmsknappen började alltid iav-läge vidmontering,ochbefintl
 ### uiAudioControl01 – ljudstyrning ochåterställd byggmiljö,2026-11-12
 
 Bas e98efc19. Efter arbetsyteunderhåll återställdes aktuella spårade filer viaGit-blobjämförelse/GitHub ochlåst npmci;ingen språkbank återskapades manuellt. Basbygge exit0.8 av10 nya React-komponentfall fallerade:ljudkommandon saknade avsändar-/booleanvalidering ochintroduktionstimer kundeöverskriva giltigt parent-/storageval. Rättat iHangmanGame utanCSS/språk-/katalogändringar.7 föregåendeNode-källreproduktioner ärseparata frånReact-/browseracceptans. Slutliga kontroller iui-audio-control-01.json. Parent måste vara verklig samma-origin parent förinbäddad vy;standaloneochogiltiga meddelanden ignoreras. Färsk main/eget flock/CAS;ingenCloudflare-prob.
+
+### uiStatusStreams01 – separata kontrollpunkter,2026-11-13
+
+Pinnadmainb34c2a57 harredan markeratäldre engelska startspärren somhistorisk/ersatt. Språkstatusen ändras inte här. Bekräftad översiktsbrist:GUI-rapporter fanns iarbetsstatus menprojekterades inte till/oversikt. GUI fårnu egenmärkt ruta ochvaliderad explicitkontrollpunkt,utanattflytta ord-/ljud-ID:n ellerräknare. latestCheckpoint behålls förregistrerad ord-/ledtrådsreparation;checkpointRoles förklararfälten.8 nya regressioner fallerade föreändring. Resultat iui-status-streams-01.json. Ingen språkbank/CSS/schemaredigering ellerCloudflare-prob.

@@ -454,6 +454,15 @@
       "result": "41 tests in7 files,production/content build,full app typecheck andtargeted lint passed;browser/TTS/iPad acceptance open.",
       "open": "Fortsätt oberoende GUI-/regel-/tillgänglighetsarbete. Riktig editor-iframe,storage överflikar,uppläsning ochfysisk iPad kvarstår;ingen native språkacceptans följeravGUI-tester.",
       "verification": "Mockade API/händelser/timers i jsdom.7 rena källreproduktioner ärinte ytterligare produktacceptanstester."
+    },
+    {
+      "run": "uiStatusStreams01",
+      "language": "sv administrative overview;shared status data",
+      "mode": "overview reporting",
+      "scope": "Översiktens separata GUI-kontrollpunkt och validering av statusmetadata. Inga språkbanker, fonologi, ordkataloger, språkgodkännanden eller scheman ändras.",
+      "check": "Separata kontrollpunkter,fallbackutanGUI,metadatafel,historikbevarande ochsynlig märkt GUI-ruta.",
+      "result": "21 tests in2 files,production/content build andfull app typecheck passed. Actualbrowser/iPad acceptance open.",
+      "open": "Verklig mobil- och iPad-visning, uppläsning och övrig slutöversyn återstår."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

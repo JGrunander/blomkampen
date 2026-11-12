@@ -2,7 +2,7 @@ import {render,screen} from '@testing-library/react';
 import {vi,afterEach,it,expect} from 'vitest';
 vi.mock('@/content/runtime',()=>({publishedCatalog:{entries:[{language:'da',displayWord:'HUND',categoryIds:['animals']}],languageVariants:{sv:{name:'Svenska'},fi:{name:'Suomi'},nb:{name:'Norsk bokmål'},da:{name:'Dansk'}}},publishedWords:()=>[]}));
 vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
-vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[],stages:[],counters:[],fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
+vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[],stages:[],counters:[],gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';
 afterEach(()=>{vi.unstubAllGlobals();localStorage.clear();});
 it('shows built Danish/Norwegian and planned languages despite an old local draft',async()=>{
@@ -23,4 +23,15 @@ it('reports a failed version check without claiming latest publication',async()=
  vi.stubGlobal('fetch',vi.fn().mockRejectedValue(new Error('offline')));render(<ProgressOverview/>);
  await screen.findByText('Kunde inte kontrollera serverns version. Tabellen visar den inlästa versionen.');
  expect(screen.queryByRole('button',{name:'Ladda om sidan'})).toBeNull();
+});
+
+it('shows a separately labelled GUI checkpoint without adding catalogue counters',async()=>{
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
+ render(<ProgressOverview/>);
+ const card=screen.getByRole('complementary',{name:'GUI och spelregler'});
+ expect(card).toHaveTextContent('gui-sample');
+ expect(card).toHaveTextContent('GUI-funktioner kontrollerade.');
+ expect(card).toHaveTextContent('Fysisk iPad återstår.');
+ expect(card).not.toHaveTextContent('nya ord');
+ await screen.findByText('Den inlästa versionen matchar serverns version.');
 });

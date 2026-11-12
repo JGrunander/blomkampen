@@ -84,3 +84,5 @@ The runtime merges Finnish base decisions with word-levels-finnish-continuation.
 ## Separate ordinary and oral-language workstreams (2026-11-12)
 
 The ordinary backlog handles shared GUI, rules, accessibility and other authorized non-language tasks. Bornholmslek language-bank expansion and phonology belong to the separate language workstream. Do not start parallel sound-bank edits from ordinary work or restore older English-only restrictions onto the separate language task. Preserve both schedules and all drafts. Shared main still requires fresh reads, exclusive local ownership and expected-SHA writes; abort on competing main changes.
+
+- Ordinary GUI checkpoints use ordinaryWorkstream20261112.latestGuiCheckpoint plus a matching latestGuiRun (id,date,scope,next;optional overview.summary/remaining in plain Swedish). Keep the legacy latestCheckpoint as the preserved catalogue/clue-repair alias;do not replace languageContinuation or soundPlayContinuation IDs with GUI IDs. The overview projects GUI status separately without catalogue/audio counters and rejects mismatched or incomplete GUI reports. Do not infer language,TTS ordevice acceptance from this GUI record.
