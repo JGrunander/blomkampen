@@ -192,7 +192,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const reply = correct ? (finnish ? `${correctLabel} Sanassa ${round[0]} on ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : finnish ? "Kuuntele ja yritä uudelleen." : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
-    if (!correct) setTaps(0);
+    // Keep the count after a wrong answer so the child can adjust it or reset manually.
     say(reply);
   }
   function choose(word: Word) {
@@ -220,7 +220,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.82} /></div></div>
         <div className="sound-play-sign-slot justify-self-start">
-          <Button onClick={next} className="sound-play-forward h-auto min-h-11 max-w-full whitespace-normal" aria-label={local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}>
+          <Button onClick={next} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}>
             <span>{local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
           </Button>
         </div>
@@ -231,19 +231,19 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <>
         <h2 className="text-xl font-bold">{oral && !solved ? taskLabel : round[0]}</h2>
         <button type="button" aria-label={playLabel} title={playLabel} onClick={() => playRound(round)}
-          className="flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-gradient-to-br from-sky-400 to-blue-500 px-4 py-2 text-white font-bold shadow-md hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-          <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
+          className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span>{local?.ui[2] ?? (english ? "Listen again" : "Spela igen")}</span>
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
-        {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2">
-          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14">👏 {finnish ? "Napauta" : english ? "Tap here" : "Tryck här"}</Button>
-          <output aria-live="polite">{taps} {finnish ? (taps === 1 ? "napautus" : "napautusta") : english ? (taps === 1 ? "tap" : "taps") : "tryck"}</output>
-          <Button variant="outline" disabled={solved || !taps} onClick={() => setTaps(0)}>{finnish ? "Aloita alusta" : english ? "Start over" : "Börja om"}</Button>
-          <Button disabled={solved || !taps} onClick={checkTaps}>{finnish ? "✓ Valmis" : english ? "✓ Done" : "Klar"}</Button>
-        </div> : <div className="grid grid-cols-3 gap-2 w-full">{round[2].map(word =>
+        {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
+          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-white bg-gradient-to-b from-yellow-300 to-amber-400 px-5 sm:px-7 text-base sm:text-lg font-extrabold text-purple-950 shadow-md hover:from-yellow-200 hover:to-amber-300">👏 {finnish ? "Napauta" : english ? "Tap here" : "Tryck här"}</Button>
+          <output aria-live="polite" className="min-h-14 sm:min-h-16 flex items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/80 px-4 text-base sm:text-lg font-bold text-purple-950 shadow-sm">{taps} {finnish ? (taps === 1 ? "napautus" : "napautusta") : english ? (taps === 1 ? "tap" : "taps") : "tryck"}</output>
+          <Button variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-purple-100 bg-white/85 px-4 sm:px-5 text-base sm:text-lg font-bold text-purple-950 shadow-sm">{finnish ? "Aloita alusta" : english ? "Start over" : "Börja om"}</Button>
+          <Button disabled={solved || !taps} onClick={checkTaps} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-white bg-gradient-to-b from-yellow-300 to-amber-400 px-4 sm:px-6 text-base sm:text-lg font-extrabold text-purple-950 shadow-md hover:from-yellow-200 hover:to-amber-300">{finnish ? "✓ Tarkista vastaus" : english ? "✓ Check answer" : "✓ Rätta svar"}</Button>
+        </div> : <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
           <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
-          <button disabled={solved} onClick={() => choose(word)} className="flex min-h-28 flex-1 flex-col items-center justify-center rounded-2xl border bg-card p-2 shadow-sm sm:min-h-36 sm:p-3"
+          <button disabled={solved} onClick={() => choose(word)} className="flex min-h-32 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/85 p-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl sm:p-3"
             aria-label={solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
@@ -254,7 +254,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
             <span className="mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
           </button>
-          <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border bg-card px-2 py-2 text-xs sm:text-sm font-bold">
+          <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>
           </div>)}</div>}
