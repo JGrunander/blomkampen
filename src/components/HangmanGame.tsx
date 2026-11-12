@@ -961,7 +961,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                       className="h-auto min-h-16 w-full justify-between gap-2 rounded-none px-3 py-3 text-sm sm:text-base font-extrabold whitespace-normal hover:bg-accent/50"
                     >
                       <span className="min-w-0 text-left leading-tight">{sizeSettingsLabel}</span>
-                      <ArrowRight aria-hidden="true" className="h-7 w-7 shrink-0" strokeWidth={3} />
+                      <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-2">
+                        <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={3} />
+                        <span className="size-magnifier" style={{ position: "relative", inset: "auto", width: "clamp(23px, 3vw, 34px)", height: "clamp(23px, 3vw, 34px)", flexShrink: 0 }}><Search strokeWidth={3} /></span>
+                      </span>
                     </Button>
                     <Button
                       variant="ghost"
