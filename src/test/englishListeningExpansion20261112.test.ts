@@ -68,4 +68,17 @@ describe('English sound-play oral expansion, separate from Swedish and the pictu
     expect(ordered.map(soundRoundStage).filter((s,i,a)=>i===0||s!==a[i-1]))
       .toEqual(['listen','rhyme','sentence','syllables','compounds','onset','ending']);
   });
+  it('keeps spoken count units distinct from written letters and verifies explicit answer metadata', () => {
+    for (const [mode, unit] of [['sentence','words'], ['syllables','syllables']] as const) {
+      const rounds = englishTapRounds(mode);
+      expect(rounds.length).toBeGreaterThan(100);
+      for (const round of rounds) {
+        expect(round[2]).toEqual([]);
+        expect(round[3]?.unit).toBe(unit);
+        expect(round[3]?.taps).toBe(Number(round[1]));
+        expect(round[3]?.stage).toBe(mode);
+      }
+    }
+  });
+
 });
