@@ -13,14 +13,14 @@ it('Fi08 keeps 26 additional explicitly counted Finnish spoken phrases unique',(
  expect(finnishReviewSentences).toHaveLength(26);
  const seen=new Set([...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences].map(([s])=>s.toLocaleLowerCase('fi')));
  for(const [s,n,words] of finnishReviewSentences){expect(seen.has(s.toLocaleLowerCase('fi')),s).toBe(false);seen.add(s.toLocaleLowerCase('fi'));expect(words.join(' ')).toBe(s);expect(words.length).toBe(n);expect(n).toBeGreaterThanOrEqual(2);expect(n).toBeLessThanOrEqual(4);}
- expect(finnishSentenceRounds()).toHaveLength(226);
+ expect(finnishSentenceRounds()).toHaveLength(256);
 });
 it('Fi08 includes 20 novel Finnish syllable segments with one vowel nucleus per part',()=>{
  expect(finnishReviewSyllables).toHaveLength(20);
  const seen=new Set([...source.syllables.map(x=>x.word),...additionalFinnishSyllables.map(([w])=>w),...finnishFollowupSyllables.map(([w])=>w),...finnishNextSyllables.map(([w])=>w),...finnishMoreSyllables.map(([w])=>w),...finnishExtraSyllables.map(([w])=>w)]);
  for(const [w,n,parts] of finnishReviewSyllables){expect(seen.has(w),w).toBe(false);seen.add(w);expect(parts.join('')).toBe(w);expect(parts.length).toBe(n);expect(parts.every(s=>(s.match(/[aeiouyäö]+/gu)||[]).length===1),w).toBe(true);}
  expect(finnishReviewSyllables.find(([w])=>w==='vaatekauppa')?.[2].join('|')).toBe('vaa|te|kaup|pa');
- expect(finnishTapRounds()).toHaveLength(212);
+ expect(finnishTapRounds()).toHaveLength(236);
 });
 it('Fi08 includes two short-long sound pairs with non-colliding and justified images',()=>{
  expect(source.quantity).toHaveLength(16);expect(finnishQuantityRounds()).toHaveLength(16);
@@ -31,6 +31,6 @@ it('Fi08 includes two short-long sound pairs with non-colliding and justified im
  }
 });
 it('Fi08 deck counts fundamental tasks separately from derived variants and memory',()=>{
- for(const mode of ['all','course'] as const){const bank=playableSoundRounds('fi',mode);expect(bank).toHaveLength(3779);const deck=createSoundPlayDeck(bank,mode,()=>0.4);expect(deck).toHaveLength(779);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(779);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(226);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(212);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
+ for(const mode of ['all','course'] as const){const bank=playableSoundRounds('fi',mode);expect(bank).toHaveLength(3833);const deck=createSoundPlayDeck(bank,mode,()=>0.4);expect(deck).toHaveLength(833);expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);expect(deck.filter(r=>soundRoundStage(r)==='sentence')).toHaveLength(256);expect(deck.filter(r=>soundRoundStage(r)==='syllables')).toHaveLength(236);expect(deck.filter(r=>soundRoundStage(r)==='quantity')).toHaveLength(16);}
  expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
 });

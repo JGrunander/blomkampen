@@ -5,6 +5,7 @@ import {finnishNextSentences,finnishNextSyllables} from './finnishListeningNext2
 import {finnishMoreSentences,finnishMoreSyllables} from './finnishListeningMore20261112';
 import {finnishExtraSentences,finnishExtraSyllables} from './finnishListeningExtra20261112';
 import {finnishReviewSentences,finnishReviewSyllables} from './finnishListeningReview20261112';
+import {finnishAuditSentences,finnishAuditSyllables} from './finnishListeningAudit20261112';
 import rawPictures from './soundPlay/fi.json';
 import type {SoundPlayRound} from './swedishSoundPlayWords';
 export const finnishMemoryWords=Object.keys(rawPictures);
@@ -21,10 +22,10 @@ export const finnishModes=[
 export function finnishTapRounds():SoundPlayRound[]{
  const original:SoundPlayRound[]=source.syllables.map(row=>[row.word,String(row.count),[],{taps:row.count,unit:'syllables',stage:'syllables'}]);
  const existing=new Set(source.syllables.map(row=>row.word));
- const extra:SoundPlayRound[]=[...additionalFinnishSyllables,...finnishFollowupSyllables,...finnishNextSyllables,...finnishMoreSyllables,...finnishExtraSyllables,...finnishReviewSyllables].filter(([word])=>!existing.has(word)).map(([word,count])=>[word,String(count),[],{taps:count,unit:'syllables',stage:'syllables'}]);
+ const extra:SoundPlayRound[]=[...additionalFinnishSyllables,...finnishFollowupSyllables,...finnishNextSyllables,...finnishMoreSyllables,...finnishExtraSyllables,...finnishReviewSyllables,...finnishAuditSyllables].filter(([word])=>!existing.has(word)).map(([word,count])=>[word,String(count),[],{taps:count,unit:'syllables',stage:'syllables'}]);
  return [...original,...extra];
 }
 export function finnishSentenceRounds():SoundPlayRound[]{
- return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences].map(([sentence,count])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
+ return [...additionalFinnishSentences,...finnishFollowupSentences,...finnishNextSentences,...finnishMoreSentences,...finnishExtraSentences,...finnishReviewSentences,...finnishAuditSentences].map(([sentence,count])=>[sentence+'.',String(count),[],{taps:count,unit:'words',stage:'sentence'}]);
 }
 export function finnishQuantityRounds():SoundPlayRound[]{return source.quantity.map(row=>[row.context,row.answer,[...row.options],{stage:'quantity'}]);}

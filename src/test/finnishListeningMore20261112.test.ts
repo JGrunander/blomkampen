@@ -18,7 +18,7 @@ it('fi06 has thirty individually tokenized oral sentences without earlier duplic
     expect(sentence.trim().split(/\s+/u).length).toBe(answer);
     expect(answer).toBeGreaterThanOrEqual(2);expect(answer).toBeLessThanOrEqual(4);
   }
-  expect(finnishSentenceRounds()).toHaveLength(226);
+  expect(finnishSentenceRounds()).toHaveLength(256);
 });
 
 it('fi06 has twenty unique Finnish syllable words with explicit auditable units',()=>{
@@ -34,18 +34,18 @@ it('fi06 has twenty unique Finnish syllable words with explicit auditable units'
   for(const [word,units] of [['mehiläinen','me|hi|läi|nen'],['hiutale','hiu|ta|le'],
     ['nauris','nau|ris'],['laatikko','laa|tik|ko'],['simpukka','sim|puk|ka']] as const)
     expect(keyed.get(word)).toBe(units);
-  expect(finnishTapRounds()).toHaveLength(212);
+  expect(finnishTapRounds()).toHaveLength(236);
 });
 
 it('fi06 preserves main versus memory decks and counts distinct tasks, not answer permutations',()=>{
   const main=playableSoundRounds('fi','all');
-  expect(main).toHaveLength(3779);
+  expect(main).toHaveLength(3833);
   for(const mode of ['all','course'] as const){
     const deck=createSoundPlayDeck(playableSoundRounds('fi',mode),mode,()=>0.31);
-    expect(deck).toHaveLength(779);
-    expect(new Set(deck.map(soundRoundIdentity)).size).toBe(779);
-    expect(deck.filter(round=>soundRoundStage(round)==='sentence')).toHaveLength(226);
-    expect(deck.filter(round=>soundRoundStage(round)==='syllables')).toHaveLength(212);
+    expect(deck).toHaveLength(833);
+    expect(new Set(deck.map(soundRoundIdentity)).size).toBe(833);
+    expect(deck.filter(round=>soundRoundStage(round)==='sentence')).toHaveLength(256);
+    expect(deck.filter(round=>soundRoundStage(round)==='syllables')).toHaveLength(236);
     expect(deck.filter(round=>soundRoundStage(round)==='quantity')).toHaveLength(16);
   }
   expect(playableSoundRounds('fi','memory')).toHaveLength(5306);
