@@ -75,7 +75,13 @@ function assertRunMatches(work, history, published) {
  const run = history.find(row=>row.id===checkpoint);
  if (!run) throw new Error('Statusöversikten saknar senaste kontrollpunkten '+checkpoint+'. Uppdatera overview-runs.json i samma innehållsblock.');
  const active = work.activeLanguageSequence?.activeLocale ?? work.languageContinuation?.current;
- if (run.language !== active) throw new Error('Senaste ordkörningens språk matchar inte aktuellt arbetsspråk.');
+ // A separately recorded clue repair may improve an existing support language
+ // without advancing the vocabulary queue or claiming new catalogue entries.
+ const independentRepair = run.workstream === 'clue-repair' && run.newEntries === 0
+  && Number.isInteger(run.reviewedPairs) && run.reviewedPairs > 0
+  && published.entries.some(entry => entry.language === run.language)
+  && work.ordinaryWorkstream20261112?.latestCheckpoint === checkpoint;
+ if (run.language !== active && !independentRepair) throw new Error('Senaste ordkörningens språk matchar inte aktuellt arbetsspråk.');
  const total = published.entries.filter(e=>e.language===run.language).length;
  if (run.publishedEntries !== total) throw new Error('Statushistorikens antal stämmer inte med den byggda spelbanken. Uppdatera senaste körningens publishedEntries.');
  if (work.soundPlayContinuation) {

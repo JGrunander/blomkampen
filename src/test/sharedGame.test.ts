@@ -20,15 +20,24 @@ describe('shared game in every language',()=>{
  it('accepts only complete CJK input units and rejects unfinished jamo and multiple units',()=>{
   expect(isScriptGuess('猫','zh-Hans')).toBe(true);expect(isScriptGuess('mao','zh-Hans')).toBe(false);expect(isScriptGuess('고','ko')).toBe(true);expect(isScriptGuess('ㄱ','ko')).toBe(false);expect(isScriptGuess('고양','ko')).toBe(false);expect(isScriptGuess('ぞ','ja')).toBe(true);
  });
- it('shared-bank words and grammar have distinct clues and all nine support languages',()=>{
+ it('shared-bank words and grammar have distinct clues in all selectable support languages',()=>{
+  const violations: {entryId:string;language:string;problem:string}[]=[];
+  let checked=0;
   for(const entry of publishedCatalog.entries.filter(e=>['de','es','zh-Hans','ja','ko','fr'].includes(e.language)&&!e.entryId.startsWith('extension.')&&e.exerciseType!=='nursery-lyric'&&!e.categoryIds.some(id=>examCategory(id))))for(const {code} of languageOptions){
    const hint=exerciseHint(publishedCatalog,entry,code);
-   // Several Han characters can form a complete clue; Latin character counts
-   // are not a valid minimum length for Chinese, Japanese or Korean.
+   // Keep every lookup and the same language-specific thresholds. Collect
+   // failures before asserting so105900 successful lookups do not create
+   // hundreds of thousands of assertion/reporting objects or stall worker RPC.
    const minimum=['zh-Hans','ja','ko'].includes(code)?1:4;
-   expect(hint?.hint.length,entry.entryId+' '+code).toBeGreaterThan(minimum);
-   if(entry.exerciseType!=='grammar-completion'){expect(hint?.vagueHint).not.toBe(hint?.hint);expect(hint?.vagueHint?.length,entry.entryId+' '+code).toBeGreaterThan(minimum);}
+   if(!hint || !(hint.hint.length>minimum))violations.push({entryId:entry.entryId,language:code,problem:'missing-or-short-direct'});
+   if(entry.exerciseType!=='grammar-completion'){
+    if(hint?.vagueHint===hint?.hint)violations.push({entryId:entry.entryId,language:code,problem:'identical-pair'});
+    if(!hint || !((hint.vagueHint?.length??0)>minimum))violations.push({entryId:entry.entryId,language:code,problem:'missing-or-short-vague'});
+   }
+   checked++;
   }
+  expect(checked).toBeGreaterThan(0);
+  expect(violations).toEqual([]);
  });
  it('language-specific nursery lyrics keep their existing native clues',()=>{
   for(const entry of publishedCatalog.entries.filter(e=>e.exerciseType==='nursery-lyric')){

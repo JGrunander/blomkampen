@@ -412,7 +412,19 @@
       "scope": "Full machine loop of8825 entries/105900 lookups in existing6-source-language test scope;not all game content or linguistic assessment.",
       "check": "Null,minimum-length and identical direct/vague output.",
       "result": "70 null Bokmål lookups across14 legacy nursery concepts;0 short/identical non-null pairs.",
-      "open": "All70 sources match the ordinary noun filter;0 matchAll/AllThemes/Barnvisor. Data-level reproduction in inventory report;browser and semantic correction pending."
+      "open": "All70 sources match the ordinary noun filter;0 matchAll/AllThemes/Barnvisor. Data-level reproduction in inventory report;browser and semantic correction pending.",
+      "resolvedBy": "nbLegacyClues01",
+      "resolution": "All70 tracked nullnb lookups now resolve;original IDs andsnapshot preserved. Semantic/native anddevice acceptance still scoped separately."
+    },
+    {
+      "run": "nbLegacyClues01",
+      "language": "nb clues;de/es/zh-Hans/ja/ko answers",
+      "mode": "ordinary-nouns/explicit-entry-support",
+      "scope": "70 existing rows,15 authored pairforms,14 concepts;no sound-play edits.",
+      "check": "70 exerciseHint +70 UI helper results;exact whole-bank preservation;DE andJA component rounds,direct andvague;broader105900 lookup scope.",
+      "result": "70-pairs-105900-lookup-scope-production-typecheck-and29-clean-tests-passed;2-ja-dom-deferred",
+      "open": "Native Bokmål review,actualnb speech includingcategory andbothclues,browser/iPad andwhole-game final review remain open. Language/sound expansion andhistorical Danish work retain their own checkpoints. Två japanska helkomponentfall är uppskjutna efter tids-/RPC-fel;först rena tvåspråkiga helperuppslag,inte full JA-visningsacceptans.",
+      "verification": "26 clean core tests,2 clean DE component cases and1 newreporting guard test (other reporting tests areoverlap,not added twice). 2 JA cases skipped aftertime/RPC failure. All19424 rows compared;only70 nb support pairs changed."
     }
   ],
   "findingReport": "sound-play-sv-01.json",
