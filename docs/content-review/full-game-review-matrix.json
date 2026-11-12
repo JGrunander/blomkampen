@@ -345,6 +345,16 @@
       "scope": "Källa/text,inte faktisk rendering/TTS.200 minnesidentiteter ersätts;hela huvudspårets4597 varianter oförändrade.",
       "result": "source-and-regression;actual-image-speech-browser-ipad-open",
       "open": "Engelska:700 bildkällbenämningar återstår. Faktisk bildvisning,TTS/13 sakljud,ovanliga benämningar,fonemsyntes,browser/iPad och regionala uttalsval har egna öppna acceptanser. Ingen annan språkacceptans överförs."
+    },
+    {
+      "run": "soundPlayEn06",
+      "language": "en",
+      "mode": "picture-names/memory",
+      "check": "700 källpar index600–1299;41 namnförtydliganden/grammatiska rättningar;hela5306 positionsfacit",
+      "scope": "Källa/text/symbol,inte faktisk bildrendering/TTS. 499 minnesidentiteter ersätts;huvudspåret4597 bytevis oförändrat.69 person-/aktivitetsgrupper gav0 befintliga kollisioner.",
+      "result": "source-and-machine-component-checks-passed;actual-image-speech-browser-ipad-open",
+      "open": "Engelsk bildkällbank är nu genomgången på text-/symbolnivå:1300 råetiketter+3 kompletteringar. Faktisk bildrendering1303,TTS/13 sakljud,ovanliga/kulturella och åldersberoende bildord,fonemsyntes,normal browser/iPad samt varje regional variant kvarstår separat. Språket är inte klart.",
+      "verification": "82 unika tester i15 filer,innehålls-/produktionsbygge och isolerad full app-TypeScript4GiB godkända. Ett testtypfel rättat och6 runtime-tester omkörda;inga dubbla tester räknas.1800 befintliga katalogledtrådsuppslag passerar."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

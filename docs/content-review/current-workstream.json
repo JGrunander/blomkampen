@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn05",
+    "latestCheckpoint": "soundPlayEn06",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11396,7 +11396,7 @@
         "nativeGlyphChecksDeferred": 296
       },
       "en": {
-        "status": "600 engelska bildkällpar bedömda,24 namn förtydligade;bild-/ljudacceptans kvar",
+        "status": "Hela1300+3 engelska bildkällbanken text-/symbolbedömd;65 namn förtydligade;fysisk bild-/ljudacceptans kvar",
         "complete": false,
         "baseTasks": 596,
         "newBaseTasks": 284,
@@ -11504,12 +11504,12 @@
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelska:700 bildkällbenämningar återstår. Faktisk bildvisning,TTS/13 sakljud,ovanliga benämningar,fonemsyntes,browser/iPad och regionala uttalsval har egna öppna acceptanser. Ingen annan språkacceptans överförs.",
+        "remaining": "Engelsk bildkällbank är nu genomgången på text-/symbolnivå:1300 råetiketter+3 kompletteringar. Faktisk bildrendering1303,TTS/13 sakljud,ovanliga/kulturella och åldersberoende bildord,fonemsyntes,normal browser/iPad samt varje regional variant kvarstår separat. Språket är inte klart.",
         "reviewedRhymeTasks": 24,
         "reviewedOnsetTasks": 263,
-        "pictureMeaningSourceReviewed": 603,
-        "remainingPictureSourceAssessments": 700,
-        "changedPictureNames": 24,
+        "pictureMeaningSourceReviewed": 1303,
+        "remainingPictureSourceAssessments": 0,
+        "changedPictureNames": 65,
         "nativeGlyphChecksDeferred": 1303
       },
       "fi": {
@@ -11819,39 +11819,40 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt engelska bildkällor:700 återstående benämningar från index600. Bevara13 sakljud och senare bildkort/dialog. Fonemklipp,faktisk bildvisning,TTS/browser/iPad kvar;därefter finska enligt kön.",
+    "next": "Fortsätt engelska ljudlekar:åtgärda kvarstående pedagogiska bildord/kompakta personfraser och planera fonemsyntes med faktiska granskade klipp när åtkomst finns. Fysisk bildvisning,TTS/13 sakljud,browser/iPad är öppna separat;fortsätt sedan finska enligt kön när oberoende engelskt innehåll är färdigt.",
     "latestVerifiedRun": {
-      "id": "soundPlayEn05",
-      "date": "2026-11-12T11:34:23.342767Z",
-      "baseCommit": "c816ddb0d932aacd4e38def02c94452080f2c125",
-      "report": "docs/content-review/sound-play-en-05.json",
+      "id": "soundPlayEn06",
+      "date": "2026-11-12T12:24:30.286198Z",
+      "baseCommit": "3414a4bc6978a55ec522b7b0cf1a9ee87c7f4636",
       "complete": false,
-      "reviewedPictureNames": 300,
-      "changedPictureNames": 16,
-      "actualAudioVerified": false,
-      "physicalIPadVerified": false,
       "verification": {
+        "baselineProductionBuildPassed": true,
         "actualAudioListening": false,
         "actualImageRendering": false,
         "normalBrowser": false,
         "physicalIPad": false,
-        "previousCheckpointProductionAndTypecheck": true,
         "productionBuildPassed": true,
         "contentBuildPassed": true,
-        "codeTests": 58,
-        "testFiles": 9,
         "fullTypecheckPassed": true,
-        "typecheckNote": "Isolerad4GiB-kontroll efter slutfört bygge/tester:exit0.",
-        "productionWarnings": "Befintlig chunkvarning,PWA603 filer/147127.78KiB;prestandaacceptans kvar.",
         "typecheckPassed": true,
-        "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83"
+        "codeTests": 82,
+        "testFiles": 15,
+        "actualClueLookups": 1800,
+        "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+        "typecheckNote": "Första fulla typkontrollen hittade unsupported exact i det nya getByRole-testet. Testalternativet togs bort;6 runtime-tester passerade igen och isolerad full4GiB-appkontroll passerade med exit0. Första felet räknas inte som godkänt.",
+        "productionWarnings": "Befintlig chunkvarning;PWA603 filer147127.87KiB. Prestandaacceptans kvar."
       },
+      "report": "docs/content-review/sound-play-en-06.json",
+      "reviewedPictureNames": 700,
+      "changedPictureNames": 41,
+      "actualAudioVerified": false,
+      "physicalIPadVerified": false,
+      "verifiedAt": "2026-11-12T12:32:20.642668Z",
       "productionBuildPassed": true,
-      "codeTests": 58,
-      "testFiles": 9,
-      "fullTypecheckPassed": true,
       "typecheckPassed": true,
-      "verifiedAt": "2026-11-12T11:41:44.651856Z"
+      "fullTypecheckPassed": true,
+      "codeTests": 82,
+      "testFiles": 15
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -12260,6 +12261,39 @@
         "fullTypecheckPassed": true,
         "typecheckPassed": true,
         "verifiedAt": "2026-11-12T11:29:52.216441Z"
+      },
+      "soundPlayEn05": {
+        "id": "soundPlayEn05",
+        "date": "2026-11-12T11:34:23.342767Z",
+        "baseCommit": "c816ddb0d932aacd4e38def02c94452080f2c125",
+        "report": "docs/content-review/sound-play-en-05.json",
+        "complete": false,
+        "reviewedPictureNames": 300,
+        "changedPictureNames": 16,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verification": {
+          "actualAudioListening": false,
+          "actualImageRendering": false,
+          "normalBrowser": false,
+          "physicalIPad": false,
+          "previousCheckpointProductionAndTypecheck": true,
+          "productionBuildPassed": true,
+          "contentBuildPassed": true,
+          "codeTests": 58,
+          "testFiles": 9,
+          "fullTypecheckPassed": true,
+          "typecheckNote": "Isolerad4GiB-kontroll efter slutfört bygge/tester:exit0.",
+          "productionWarnings": "Befintlig chunkvarning,PWA603 filer/147127.78KiB;prestandaacceptans kvar.",
+          "typecheckPassed": true,
+          "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83"
+        },
+        "productionBuildPassed": true,
+        "codeTests": 58,
+        "testFiles": 9,
+        "fullTypecheckPassed": true,
+        "typecheckPassed": true,
+        "verifiedAt": "2026-11-12T11:41:44.651856Z"
       }
     },
     "objectSoundFix": {
@@ -12269,7 +12303,7 @@
       "ordinaryVocabularyEntriesAdded": 0,
       "newAudioFiles": 1,
       "report": "docs/content-review/object-sound-fix-2026-11-12.json",
-      "remaining": "Fullt produktionsbygge och full typkontroll, faktisk provlyssning av befintliga klipp och nya stormljudet samt webbläsare/iPad. Språkens övriga muntliga uppgifter behåller sin tidigare öppna status."
+      "remaining": "Fullt produktionsbygge och app-TypeScript har godkänts i soundPlayEn04Recovered och soundPlayEn05. Faktisk provlyssning av13 klipp inklusive stormljudet samt webbläsare/iPad återstår. Språkens övriga muntliga uppgifter behåller egna öppna acceptanser."
     }
   },
   "recoveryRun43": {

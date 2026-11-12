@@ -61,9 +61,9 @@ export const englishPictureFamilies: readonly (readonly string[])[] = [
     "ferry",
     "motor boat",
     "speedboat",
-    "man rowing boat",
-    "woman rowing boat",
-    "person rowing boat"
+    "man rowing a boat",
+    "woman rowing a boat",
+    "person rowing a boat"
   ],
   [
     "bell",

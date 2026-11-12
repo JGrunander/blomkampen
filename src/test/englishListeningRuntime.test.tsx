@@ -55,3 +55,18 @@ it('resets the English queue and count after switching away and back',()=>{
   expect(screen.getByText('0 tryck')).toBeTruthy();expect(speakText).toHaveBeenLastCalledWith(expect.any(String),'sv');
   view.rerender(<SwedishSoundPlay language="en" trainingMode="sentence"/>);expect(screen.getByText('0 taps')).toBeTruthy();expect(cancelSpeech).toHaveBeenCalled();expect(speakText).toHaveBeenLastCalledWith(expect.any(String),'en');
 });
+
+it('replays the unchanged multiword memory sequence and card placements after an incorrect answer',()=>{
+  const task=playableSoundRounds('en','memory').find(r=>r[1]==='bald man')!;
+  expect(task).toBeTruthy();expect(task[3]?.sequence?.[task[3]!.position!]).toBe('bald man');
+  vi.spyOn(rounds,'playableSoundRounds').mockReturnValue([task]);
+  render(<SwedishSoundPlay language="en" trainingMode="memory"/>);
+  const positions=()=>screen.getAllByRole('button').filter(b=>b.classList.contains('flex-1')).map(b=>b.getAttribute('aria-label'));
+  const before=positions();const wrong=task[2].find(w=>w!==task[1])!;
+  fireEvent.click(screen.getByRole('button',{name:wrong.charAt(0).toUpperCase()+wrong.slice(1)}));
+  expect(positions()).toEqual(before);
+  fireEvent.click(screen.getByRole('button',{name:'Play the question'}));
+  expect(speakText).toHaveBeenLastCalledWith(task[0],'en');expect(positions()).toEqual(before);
+  fireEvent.click(screen.getByRole('button',{name:'Play: Bald man'}));
+  expect(speakText).toHaveBeenLastCalledWith('Bald man','en');expect(positions()).toEqual(before);
+});
