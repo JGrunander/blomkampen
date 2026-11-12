@@ -203,10 +203,12 @@ const originalRounds: SoundPlayRound[] = [
   ["Vilket ord hör du? A … pa.", "apa", ["raket", "sol", "apa"]],
 ];
 
+// Ost and post have different stressed vowels. Ost uses the explicit
+// osthyvel onset anchor instead of an orthographic pseudo-rhyme.
 const rhymePrompts: Record<string, string> = {
   katt: "hatt", hatt: "katt", hus: "mus", mus: "hus", stol: "sol", sol: "stol",
   bil: "pil", sko: "bro", ko: "sko", får: "hår", lamm: "damm", räv: "gräv",
-  haj: "paj", val: "skal", bi: "fri", lök: "sök", bröd: "röd", ost: "post",
+  haj: "paj", val: "skal", bi: "fri", lök: "sök", bröd: "röd",
   ägg: "vägg", glass: "vass", ris: "gris", skål: "mål", bok: "lok",
   boll: "troll", buss: "puss", tåg: "såg", båt: "låt", bro: "bo",
   tält: "fält", slott: "blått", gran: "svan", ros: "mos", sten: "ren",

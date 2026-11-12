@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "sv",
-    "latestCheckpoint": "soundPlaySv02",
+    "latestCheckpoint": "soundPlaySv03",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,12 +11308,12 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sv-02.json",
+    "report": "docs/content-review/sound-play-sv-03.json",
     "languages": {
       "sv": {
         "status": "Pågår – svensk referens",
         "baseTasks": 344,
-        "remaining": "120 av344 huvuduppgifter återstår för första individuella språkbedömningen:39 rim,55 initialljud,12 miljöljud,14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,bilder och faktisk röst/enhet återstår. Därefter engelsk plan/implementation;oförändrat miljöhinder pausar inte oberoende innehåll.",
+        "remaining": "26 huvuduppgifter återstår för ljud-/innehållsbedömning:12 miljöljud och14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,verklig svensk röst,bildtydlighet och iPad kvar. Därefter befintlig engelska;oförändrat miljöhinder förs till slutöversyn och pausar inte oberoende innehåll.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11323,9 +11323,9 @@
             "distinctClips": 12
           },
           "rhyme": {
-            "baseTasks": 39,
-            "variants": 1042,
-            "distinctPictureAnswers": 39,
+            "baseTasks": 38,
+            "variants": 1041,
+            "distinctPictureAnswers": 38,
             "distinctClips": 0
           },
           "sentence": {
@@ -11347,9 +11347,9 @@
             "distinctClips": 0
           },
           "onset": {
-            "baseTasks": 55,
-            "variants": 1056,
-            "distinctPictureAnswers": 55,
+            "baseTasks": 56,
+            "variants": 1057,
+            "distinctPictureAnswers": 56,
             "distinctClips": 0
           },
           "ending": {
@@ -11386,8 +11386,8 @@
         "pictureAnswerTargets": 154,
         "clipReferences": 26,
         "variants": 6348,
-        "linguisticallyReviewedMainPathTasks": 224,
-        "remainingMainPathTextAssessments": 120
+        "linguisticallyReviewedMainPathTasks": 318,
+        "remainingMainPathTextAssessments": 26
       },
       "en": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11492,26 +11492,23 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "120 av344 huvuduppgifter återstår för första individuella språkbedömningen:39 rim,55 initialljud,12 miljöljud,14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,bilder och faktisk röst/enhet återstår. Därefter engelsk plan/implementation;oförändrat miljöhinder pausar inte oberoende innehåll.",
+    "next": "26 huvuduppgifter återstår för ljud-/innehållsbedömning:12 miljöljud och14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,verklig svensk röst,bildtydlighet och iPad kvar. Därefter befintlig engelska;oförändrat miljöhinder förs till slutöversyn och pausar inte oberoende innehåll.",
     "latestVerifiedRun": {
-      "id": "soundPlaySv02",
-      "date": "2026-11-11T23:48:41.863308Z",
-      "baseCommit": "f35a28f3f82347d71dd1dbbe4f42f6ec8c85e2b9",
-      "report": "docs/content-review/sound-play-sv-02.json",
-      "complete": false,
-      "reviewedCompoundTasks": 48,
+      "id": "soundPlaySv03",
+      "date": "2026-11-12T00:23:40.580191Z",
+      "baseCommit": "f85a5af66a6973bf72e438dc95a1084c9f3c9c52",
+      "reviewedPhonologyTasks": 94,
       "correctedBaseTasks": 1,
-      "newBaseTasks": 0,
-      "newTargetWords": 0,
-      "newAudioFiles": 0,
-      "variants": 6348,
-      "codeTests": 44,
+      "report": "docs/content-review/sound-play-sv-03.json",
+      "complete": false,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
+      "verifiedAt": "2026-11-12T00:26:51.797612Z",
+      "codeTests": 46,
+      "testFiles": 9,
       "productionBuildPassed": true,
       "typecheckPassed": true,
-      "verifiedAt": "2026-11-11T23:52:39.753568Z",
-      "verification": "44 unika tester i8 filer,innehålls-/produktionsbygge och app-TypeScript4GiB godkända.357 ordkatalogkällor/nivåfiler och byggd katalog bevaras;1800 befintliga ledtrådsuppslag i nivåpolicytest åter godkända. Verklig TTS,browserstart och iPad öppna."
+      "verification": "Baseline och ändrat innehålls-/produktionsbygge godkända:19424 katalogposter,599 precachefiler147091.27KiB.46 riktade tester i9 filer och app-TypeScript4GiB godkända. Befintligt nivåpolicytest gör1800 verkliga ledtrådsuppslag för150 äldre katalogposter över12 ledtrådsspråk. Byggd ordkatalog byteidentisk med föregående kontrollpunkt."
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -11658,6 +11655,26 @@
           "verifiedAt": "2026-11-11T23:41:57.667182Z"
         },
         "courseProgression": "Stegvis kurs sorterar uttryckligt bedömda menings-/stavelsefacit kort→långt,slumpar inom samma antal;blandat läge blandar längderna."
+      },
+      "soundPlaySv02": {
+        "id": "soundPlaySv02",
+        "date": "2026-11-11T23:48:41.863308Z",
+        "baseCommit": "f35a28f3f82347d71dd1dbbe4f42f6ec8c85e2b9",
+        "report": "docs/content-review/sound-play-sv-02.json",
+        "complete": false,
+        "reviewedCompoundTasks": 48,
+        "correctedBaseTasks": 1,
+        "newBaseTasks": 0,
+        "newTargetWords": 0,
+        "newAudioFiles": 0,
+        "variants": 6348,
+        "codeTests": 44,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "verifiedAt": "2026-11-11T23:52:39.753568Z",
+        "verification": "44 unika tester i8 filer,innehålls-/produktionsbygge och app-TypeScript4GiB godkända.357 ordkatalogkällor/nivåfiler och byggd katalog bevaras;1800 befintliga ledtrådsuppslag i nivåpolicytest åter godkända. Verklig TTS,browserstart och iPad öppna."
       }
     }
   },
@@ -11669,5 +11686,13 @@
     "cloudflare": "Separat kvällsautomation;ingen prob eller publiceringsacceptans här.",
     "danishDraft": "Bevarat run38-work/Library danish130;ej räknat som infört.",
     "next": "Återstående svensk språk-/bild- och klippgranskning; verklig provspelning/provlyssning och iPad öppna. Därefter engelska enligt kön, utan att oförändrade miljöhinder pausar oberoende arbete."
+  },
+  "recoveryRun44": {
+    "date": "2026-11-12T00:26:51.797612Z",
+    "baseCommit": "f85a5af66a6973bf72e438dc95a1084c9f3c9c52",
+    "lock": "Eget flock /workspace/scratch/.blomkampen-content.flock på host6f19727513c0;ägarskal PID5,session19050. Exklusivt förvärvat;ingen främmande spärr borttagen. Släpps före exit. Färsk main/förväntad SHA krävs även mellan miljöer.",
+    "draft": "Danska130 bevaras enligt tidigare Library-ID;inget danskt innehåll återinfört.",
+    "cloudflare": "Separat;ingen prob.",
+    "next": "26 huvuduppgifter återstår för ljud-/innehållsbedömning:12 miljöljud och14 fonemklipp. Separat lyssningsminne5309 sekvensuppgifter,verklig svensk röst,bildtydlighet och iPad kvar. Därefter befintlig engelska;oförändrat miljöhinder förs till slutöversyn och pausar inte oberoende innehåll."
   }
 }

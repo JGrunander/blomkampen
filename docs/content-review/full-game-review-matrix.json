@@ -237,6 +237,15 @@
       "scope": "48 grunduppgifter,45 alternativa bildord,1048 varianter med regelkontroll",
       "result": "linguistic-text-reviewed-and-code-tested",
       "open": "Faktisk TTS/bildvisning/iPad kvar;inte fullständig svensk acceptans."
+    },
+    {
+      "run": "soundPlaySv03",
+      "language": "sv",
+      "mode": "rhyme/onset",
+      "check": "Positiva ljudpar och faktiskt förekommande felord",
+      "scope": "94 grunduppgifter,38 rim+56 initialljud efter rättning",
+      "result": "linguistic-text-reviewed;actual-audio-open",
+      "open": "Vald svensk röst,normal browserstart,bilder och fysisk iPad kvar."
     }
   ],
   "findingReport": "sound-play-sv-01.json",
