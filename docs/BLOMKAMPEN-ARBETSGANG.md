@@ -3236,3 +3236,12 @@ Engelsk fonemsyntes är fortfarande oimplementerad;bredare målord och full bild
 64 nya individuellt källbedömda slutljudsuppgifter med64 skilda bildmål;32 tidigare grundrader bevaras. Hela slutljudsbanken96 grunduppgifter/1096 varianter/95 bildsvar. Huvudspåret595 grunduppgifter/4596 varianter/147 bildmål. Ökningen i huvudspårets skilda mål är37 eftersom övriga nya slutljudsmål redan används i andra moment. Ingen ny katalogpost,ljudfil eller bildfil.
 
 Varje facit/felalternativ har explicit slutljud. En stabil alternativpool skiljs från det utökade ljudregistret,så sammansättningsvarianter bevaras.637 slutljudsvarianter ersätts och701 tillkommer. Engelska fonemklipp kan inte provlyssnas här och ligger öppna;oberoende innehållsutökning genomförd. Faktisk röst,12 miljöklipp,normal browser och fysisk iPad räknas inte godkända av komponenttester. Svenska och övriga språk har separat status. Ord-kontrollpunkt danish129/utkast danish130 bevaras. Rapport:docs/content-review/sound-play-en-03.json.
+
+
+# Engelska ljudlekar – soundPlayEn04Recovered, 2026-11-12
+
+Återhämtat soundPlayEn04 från libfile_0bcf723b0c448191bbafb79410065f32 efter jämförelse mot5ed14ead.300 bildkällpar bedömda,8 namnförtydliganden och14 kontrastfamiljer återanvänds;ingen dubbelräkning som nya ord.100 minnesidentiteter och2 speedboat-varianter ersätts.596 huvuduppgifter/4597 varianter och5306 minnesuppgifter bevaras.13 senare sakljud inklusive snöstorm,senare träningsdialog och kort med benämning/Spela-knapp bevaras;testerna följer dessa senare beslut.
+
+Bekräftat byggfel i pinnen:objectSoundFix20261112 rapporterade momentets13 som hela engelska bankens grundantal. Det bröt build-progress.cjs. Rättat till596/4597 med13 bevarat i separata momentfält;kontrollen försvagas inte. Produktionsbygget passerar efter denna grundorsaksrättning innan innehållet integreras. Slutlig full typ-/bygg-/spelkontroll körs före sparning.
+
+1000 engelska bildkällbenämningar och verklig bildvisning/TTS/13 sakljud/browser/iPad/fonemklipp kvar. Ingen regional eller annan språkacceptans överförs. Danskt utkast/ordkontrollpunkt danish129 bevaras;Cloudflare separat. Rapport:docs/content-review/sound-play-en-04.json.

@@ -1,3 +1,4 @@
+import {englishPictureContrastKey} from "./englishPictureContrast";
 import pictureBank from "./englishSoundPlayPictures.json";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
 
@@ -127,8 +128,12 @@ const listening = Array.from({ length: listeningCount }, (_, index) => {
   const target = index * 137 % words.length;
   const cycle = Math.floor(index / words.length);
   const answer = words[target];
-  const other = words[(target + 151 + cycle * 23) % words.length];
-  const third = words[(target + 613 + cycle * 47) % words.length];
+  let left = (target + 151 + cycle * 23) % words.length;
+  while (englishPictureContrastKey(words[left]) === englishPictureContrastKey(answer)) left = (left + 1) % words.length;
+  const other = words[left];
+  let right = (target + 613 + cycle * 47) % words.length;
+  while ([answer, other].some(word => englishPictureContrastKey(word) === englishPictureContrastKey(words[right]))) right = (right + 1) % words.length;
+  const third = words[right];
   const sequence = [other, third];
   sequence.splice(index % 3, 0, answer);
   const options = [third, other];

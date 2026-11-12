@@ -1123,10 +1123,10 @@
     "newEntries": 0,
     "reviewedPairs": 0,
     "publishedEntries": 1770,
-    "baseTasks": 13,
+    "baseTasks": 596,
     "sounds": 13,
-    "variants": 13,
-    "summary": "13 ljudkopplade objekt per språk. Bildknappar spelar sakljud. Snöstorm får egen storm/vind-WAV; Snö erbjuds inte i sakljudsläget. Inga ordkatalogposter.",
+    "variants": 4597,
+    "summary": "13 ljudkopplade objekt per språk. Bildknappar spelar sakljud. Snöstorm får egen storm/vind-WAV; Snö erbjuds inte i sakljudsläget. Inga ordkatalogposter. Statusrättning:13 avser sakljudsmomentet,596 hela engelska huvudspåret och4597 dess varianter.",
     "remaining": "Fullt produktionsbygge och full typkontroll, faktisk provlyssning av befintliga klipp och nya stormljudet samt webbläsare/iPad. Språkens övriga muntliga uppgifter behåller sin tidigare öppna status.",
     "report": "docs/content-review/object-sound-fix-2026-11-12.json",
     "affectedLanguages": [
@@ -1143,6 +1143,32 @@
       "ja",
       "ko"
     ],
-    "totalLocalizedSoundTasks": 156
+    "totalLocalizedSoundTasks": 156,
+    "objectSoundBaseTasks": 13,
+    "objectSoundVariants": 13
+  },
+  {
+    "id": "soundPlayEn04Recovered",
+    "workstream": "sound-play",
+    "date": "2026-11-12T11:25:24.957251Z",
+    "language": "en",
+    "outcome": "Återhämtat300 engelska bildkällpar och8 namnförtydliganden",
+    "summary": "Tidigare block avbröts vid konkurrerande main;nu integrerat mot5ed14ead med13 sakljud och senare kort/dialog bevarade.14 kontrastfamiljer,100 ersatta minnesvarianter och2 huvudvarianter. Statusbyggets felaktiga moment-/bankräkning rättas:13 respektive596. Inga nya katalogposter,bilder eller ljud.",
+    "remaining": "Engelska:1000 källbenämningar återstår efter första300. Dessutom fysisk bildvisning,ovanliga bildnamn/förkortningar,fonemklipp,faktisk en-TTS/13 sakljud,browser/iPad. Svenska och andra språk har egna öppna acceptanser.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": 1770,
+    "baseTasks": 596,
+    "newBaseTasks": 0,
+    "reviewedPictureNames": 300,
+    "recoveredReviewedPictureNames": 300,
+    "changedPictureNames": 8,
+    "variants": 4597,
+    "newVariantIdentities": 2,
+    "removedVariantIdentities": 2,
+    "newMemoryVariantIdentities": 100,
+    "removedMemoryVariantIdentities": 100,
+    "newAudioFiles": 0,
+    "newVisualAssets": 0
   }
 ]

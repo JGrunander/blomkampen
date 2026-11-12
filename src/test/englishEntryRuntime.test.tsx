@@ -15,10 +15,10 @@ it('enters the English course from the normal game category menu and switches to
   fireEvent.click(screen.getByRole('radio',{name:/Sound Games/}));
   fireEvent.click(screen.getByRole('button',{name:'Play Sound Games'}));
   expect(screen.getByRole('heading',{name:'What can you hear?'})).toBeTruthy();
-  expect(screen.getByRole('combobox',{name:'Practice mode'}).textContent).toContain('Step by step');
+  expect(screen.getByRole('button',{name:'Choose your practice'}).textContent).toContain('Step by step');
   expect(speakText).toHaveBeenCalledWith('What can you hear? Listen and choose a picture.','en');
-  fireEvent.keyDown(screen.getByRole('combobox',{name:'Practice mode'}),{key:'ArrowDown'});
-  fireEvent.click(await screen.findByRole('option',{name:'Count spoken words'}));
+  fireEvent.click(screen.getByRole('button',{name:'Choose your practice'}));
+  fireEvent.click(await screen.findByRole('button',{name:/Count words How many/}));
   expect(screen.getByRole('heading',{name:'Tap once per word'})).toBeTruthy();
   expect(screen.queryByText('Dogs bark.')).toBeNull();
 },45000);

@@ -1,6 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {englishCountSource as source} from '@/content/englishListeningPath';
+import {objectSound} from '@/content/objectSoundPlay';
 import {englishPictures, englishModes} from '@/content/englishSoundPlay';
 import {playableSoundRounds} from '@/content/playableSoundRounds';
 import {createSoundPlayDeck, soundRoundIdentity, soundRoundStage} from '@/content/soundRoundQueue';
@@ -58,9 +59,9 @@ it('validates all new picture choices and clip assets without claiming to hear t
   for(const mode of ['listen','compounds','ending'] as const) {
     for(const [,answer,choices,activity] of playableSoundRounds('en',mode)) {
       expect(new Set(choices).size).toBe(3);expect(choices).toContain(answer);
-      const images=choices.map(w=>englishPictures[w]?.replace(/\uFE0F/g,''));
+      const images=choices.map(w=>(objectSound('en',w)?.picture ?? englishPictures[w])?.replace(/\uFE0F/g,''));
       expect(images.every(Boolean)).toBe(true);expect(new Set(images).size).toBe(3);
-      if(activity?.clip)expect(readFileSync('src/assets/bornholmslek/ljud/'+activity.clip+'.mp3').length).toBeGreaterThan(100);
+      if(activity?.clip)expect(readFileSync('src/assets/bornholmslek/ljud/'+activity.clip+(activity.clip==='snowstorm'?'.wav':'.mp3')).length).toBeGreaterThan(100);
     }
   }
 });
@@ -70,8 +71,8 @@ it('separates English memory and preserves explicit sequence positions',()=>{
   for(const [,answer,choices,activity] of memory){expect(activity?.sequence).toHaveLength(3);expect(activity!.sequence![activity!.position!]).toBe(answer);expect(choices).toContain(answer);}
   const main=playableSoundRounds('en','all');
   expect(main.every(r=>!r[3]?.sequence)).toBe(true);
-  expect(new Set(main.map(soundRoundIdentity)).size).toBe(595);
-  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(595);
+  expect(new Set(main.map(soundRoundIdentity)).size).toBe(596);
+  expect(createSoundPlayDeck(main,'all',()=>0)).toHaveLength(596);
   expect(new Set(englishModes.map(m=>m.value))).toContain('memory');
 });
 

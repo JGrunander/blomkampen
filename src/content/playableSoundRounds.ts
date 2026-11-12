@@ -1,3 +1,4 @@
+import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
 import type { ContentLanguage } from "./validation";
@@ -63,7 +64,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const answer = words[target];
     const offset = Math.floor(i / words.length);
     const others = [words[(target + 73 + offset) % words.length], words[(target + 389 + offset) % words.length]];
-    const images = [answer, ...others].map(word => language === "sv" ? soundPictureContrastKey(word) : pictures[word].replace(/\uFE0F/g, ""));
+    const images = [answer, ...others].map(word => language === "sv" ? soundPictureContrastKey(word) : language === "en" ? englishPictureContrastKey(word) : pictures[word].replace(/\uFE0F/g, ""));
     if (new Set(images).size !== 3) continue;
     const sequence = [...others];
     sequence.splice(position, 0, answer);

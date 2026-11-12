@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "objectSoundFix20261112",
+    "latestCheckpoint": "soundPlayEn04Recovered",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,7 +11308,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-03.json",
+    "report": "docs/content-review/sound-play-en-04.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11396,7 +11396,7 @@
         "nativeGlyphChecksDeferred": 296
       },
       "en": {
-        "status": "Engelsk slutljudsbank breddad;fonemklipp och slutacceptanser återstår",
+        "status": "Engelskt300-bildkällutkast återhämtat,8 namn förtydligade;ljud-/bildacceptans kvar",
         "complete": false,
         "baseTasks": 596,
         "newBaseTasks": 284,
@@ -11504,9 +11504,13 @@
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelska:595 huvuduppgifter källbedömda;96 slutljudsuppgifter med95 skilda bildmål. Fonemsyntes med granskade engelska klipp saknas. Full bildbank/vald faktisk en-röst/12 miljöklipp/browser/iPad kvar. Regionala varianter och övriga språk har egna acceptanser. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "remaining": "Engelska:1000 källbenämningar återstår efter första300. Dessutom fysisk bildvisning,ovanliga bildnamn/förkortningar,fonemklipp,faktisk en-TTS/13 sakljud,browser/iPad. Svenska och andra språk har egna öppna acceptanser.",
         "reviewedRhymeTasks": 24,
-        "reviewedOnsetTasks": 263
+        "reviewedOnsetTasks": 263,
+        "pictureMeaningSourceReviewed": 303,
+        "remainingPictureSourceAssessments": 1000,
+        "changedPictureNames": 8,
+        "nativeGlyphChecksDeferred": 1303
       },
       "fi": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11815,26 +11819,39 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt engelska ljudlekar:granskade engelska fonemklipp och bildbank. Fortsätt oberoende innehållsarbete när faktisk röst/browser/iPad saknas;inga oförändrade blockerade prober. Därefter finska enligt kön.",
+    "next": "Fortsätt engelska bildkällor:1000 återstående benämningar. Bevara13 gemensamma sakljud och senare12novemberkort/dialog. Fonemsyntes,faktisk röst,browser/iPad kvar;därefter finska enligt kön.",
     "latestVerifiedRun": {
-      "id": "objectSoundFix20261112",
-      "date": "2026-11-12T10:44:33.439Z",
-      "baseCommit": "aea463b6f2cfe619db60afd148b8753e299147a2",
-      "report": "docs/content-review/object-sound-fix-2026-11-12.json",
+      "id": "soundPlayEn04Recovered",
+      "date": "2026-11-12T11:25:24.957251Z",
+      "baseCommit": "5ed14eadfd773b4ad86dc54ffb3934b36f5db2c5",
+      "report": "docs/content-review/sound-play-en-04.json",
       "complete": false,
+      "recoveredReviewedPictureNames": 300,
+      "changedPictureNames": 8,
+      "actualAudioVerified": false,
+      "physicalIPadVerified": false,
       "verification": {
-        "bankInvariantChecks": true,
-        "tsxSyntaxTranspilation": true,
-        "fullTypecheck": false,
-        "fullProductionBuild": false,
+        "baselineProductionBuildAfterCounterFix": true,
         "actualAudioListening": false,
-        "physicalIPad": false,
         "normalBrowser": false,
-        "codeTests": 47,
-        "testFiles": 4,
-        "componentPlaybackAll12Languages": true,
-        "audioFileHeaders": true
-      }
+        "physicalIPad": false,
+        "actualImageRendering": false,
+        "productionBuildPassed": true,
+        "contentBuildPassed": true,
+        "codeTests": 75,
+        "testFiles": 13,
+        "actualClueLookups": 1800,
+        "fullTypecheckPassed": true,
+        "typecheckNote": "Första parallella kontrollen dödades137. Isolerad4GiB-kontroll slutförd medexit0 efter att bygge/tester avslutats. Endast den isolerade kontrollen är godkänd.",
+        "productionWarnings": "Befintlig chunkvarning,PWA603 filer/147127.73KiB;prestandaacceptans kvar.",
+        "typecheckPassed": true
+      },
+      "productionBuildPassed": true,
+      "codeTests": 75,
+      "testFiles": 13,
+      "fullTypecheckPassed": true,
+      "typecheckPassed": true,
+      "verifiedAt": "2026-11-12T11:29:52.216441Z"
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -12195,22 +12212,8 @@
         "id": "objectSoundFix20261112",
         "date": "2026-11-12T10:44:33.439Z",
         "baseCommit": "aea463b6f2cfe619db60afd148b8753e299147a2",
-        "scope": "Användarbeställd rättning av sakljud i alla 12 befintliga språk. Övriga ljud-/ordmoment bevaras.",
-        "implementation": [
-          "Gemensam uttrycklig ljudbank och lokala namn/frågor för sv,en,fi,nb,da,de,es,fr,sr,zh-Hans,ja,ko.",
-          "Frågan kan läsas upp före sakljudet. Bildknappar i listen spelar bara det valda objektets klipp; ingen uppläsning av namnet eller ord-TTS-fallback.",
-          "Endast 13 ljudkopplade objekt erbjuds; vanliga Snö och Ko ingår inte eftersom de saknar motsvarande sakljudsklipp i banken.",
-          "Snöstorm använder nytt egenproducerat 4 sekunder långt WAV-storm/vindljud, inte ord-sno.mp3. Vindljud kan inte ensamt bevisa snöfall; ingen vanlig vind erbjuds som konkurrerande svar.",
-          "Alla språk får separat val för ljudigenkänning och ljuduppgifter i blandat läge; sv/en även i stegvis kurs.",
-          "Oförändrade övriga moment använder fortfarande uppläsning av bildnamn."
-        ],
-        "counts": {
-          "languages": 12,
-          "environmentalTasksPerLanguage": 13,
-          "optionMappingsChecked": 468,
-          "ordinaryVocabularyEntriesAdded": 0,
-          "newAudioFiles": 1
-        },
+        "report": "docs/content-review/object-sound-fix-2026-11-12.json",
+        "complete": false,
         "verification": {
           "bankInvariantChecks": true,
           "tsxSyntaxTranspilation": true,
@@ -12223,252 +12226,7 @@
           "testFiles": 4,
           "componentPlaybackAll12Languages": true,
           "audioFileHeaders": true
-        },
-        "remaining": "Fullt produktionsbygge och full typkontroll, faktisk provlyssning av befintliga klipp och nya stormljudet samt webbläsare/iPad. Språkens övriga muntliga uppgifter behåller sin tidigare öppna status.",
-        "workflow": "Direkt uttrycklig användarorder att genomföra nu i denna chatt efter rapporterad gemensam-host-blockering. GitHub-sparning använder färsk main och expected-SHA; ingen samtidig ändring skrivs över.",
-        "measuredRuntimeCounts": {
-          "sv": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 345,
-              "variants": 5349,
-              "distinctPictureAnswers": 159,
-              "distinctClips": 27
-            },
-            "course": {
-              "baseTasks": 345,
-              "variants": 5349,
-              "distinctPictureAnswers": 159,
-              "distinctClips": 27
-            }
-          },
-          "fi": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            }
-          },
-          "da": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            }
-          },
-          "nb": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            }
-          },
-          "en": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 596,
-              "variants": 4597,
-              "distinctPictureAnswers": 150,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 596,
-              "variants": 4597,
-              "distinctPictureAnswers": 150,
-              "distinctClips": 13
-            }
-          },
-          "es": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            }
-          },
-          "fr": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            }
-          },
-          "de": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1306,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1306,
-              "distinctClips": 13
-            }
-          },
-          "sr": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1313,
-              "distinctClips": 13
-            }
-          },
-          "zh-Hans": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1305,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1305,
-              "distinctClips": 13
-            }
-          },
-          "ko": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1303,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1303,
-              "distinctClips": 13
-            }
-          },
-          "ja": {
-            "listen": {
-              "baseTasks": 13,
-              "variants": 13,
-              "distinctPictureAnswers": 13,
-              "distinctClips": 13
-            },
-            "all": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1308,
-              "distinctClips": 13
-            },
-            "course": {
-              "baseTasks": 5631,
-              "variants": 8631,
-              "distinctPictureAnswers": 1308,
-              "distinctClips": 13
-            }
-          }
-        },
-        "countingNote": "Helhetsmått är maskinellt räknade runtime-identiteter och bildsvarsstavningar, inte språk-/ljudgranskade uppgifter eller unika begrepp."
+        }
       }
     },
     "objectSoundFix": {
@@ -12552,5 +12310,13 @@
     "draft": "danish130 bevarat enligt befintligt arkiv;ingen katalogändring.",
     "next": "Fortsätt engelska ljudlekar:granskade engelska fonemklipp och bildbank. Fortsätt oberoende innehållsarbete när faktisk röst/browser/iPad saknas;inga oförändrade blockerade prober. Därefter finska enligt kön.",
     "cloudflare": "Uppskjuten separat;inga prober."
+  },
+  "run55Recovery": {
+    "baseCommit": "5ed14eadfd773b4ad86dc54ffb3934b36f5db2c5",
+    "draft": "soundPlayEn04 återhämtat ur bevarat utkast;tidigare main-konflikt7b898790 redovisas i rapporten. Danskt danish130 bevaras.",
+    "lock": "Exklusiv livstidsbunden flock /workspace/scratch/.blomkampen-content.flock;färsk main och expected_sha vid sparning. Egen spärr frigörs vid avslut.",
+    "buildFix": "13 är sakljudsmoment,596 är engelska huvudbankens grunduppgifter. Nya regressionstestet skiljer dessa mått.",
+    "next": "Fortsätt engelska bildkällor:1000 återstående benämningar. Bevara13 gemensamma sakljud och senare12novemberkort/dialog. Fonemsyntes,faktisk röst,browser/iPad kvar;därefter finska enligt kön.",
+    "cloudflare": "Separat uppskjuten;ingen prob."
   }
 }

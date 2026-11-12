@@ -1,3 +1,4 @@
+import {englishPictureContrastKey} from "./englishPictureContrast";
 import source from './englishListeningPath.json';
 import {englishPictures} from './englishSoundPlay';
 import type {SoundPlayRound} from './swedishSoundPlayWords';
@@ -37,7 +38,7 @@ export function englishGuidedRounds(mode: 'listen' | 'compounds' | 'ending'): So
         if (mode === 'ending' && others.some(word => finals[word] === finals[row.answer])) continue;
         // A compound answer must not compete with another name for that picture.
         if (others.includes(row.answer)) continue;
-        const images = [row.answer, ...others].map(word => englishPictures[word]?.replace(/\uFE0F/g, ''));
+        const images = [row.answer, ...others].map(word => englishPictures[word] ? englishPictureContrastKey(word) : undefined);
         if (images.some(image => !image) || new Set(images).size !== 3) continue;
         const round = make(row, others, rounds.length);
         if (seen.has(key(round))) continue;

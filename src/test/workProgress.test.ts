@@ -55,3 +55,10 @@ it('keeps run history newest first and rejects duplicate IDs without inflating c
 it('does not infer Norwegian acceptance merely from zero remaining planned tasks',()=>{const pending=structuredClone(work);pending.newLanguageGrammarExpansion.norwegian.contentComplete=false;pending.newLanguageGrammarExpansion.norwegian.complete=false;expect(progressFor(pending).languages.nb.status).toBe('Pågår – grammatikutökning');});
 
 it('shows the current language next step without reviving obsolete blanket work',()=>{const changed=structuredClone(work);changed.languageContinuation.latestVerifiedRun.next='Verifiera lokala sångkontexter; nivåmålet är redan uppnått.';expect(progressFor(changed).languages.da.remaining).toBe(changed.languageContinuation.latestVerifiedRun.next);});
+
+it('reports object-sound moment counts separately from the full English bank',()=>{
+ const history=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
+ const row=history.find((r:any)=>r.id==='objectSoundFix20261112');
+ expect(row.objectSoundBaseTasks).toBe(13);expect(row.objectSoundVariants).toBe(13);
+ expect(row.baseTasks).toBe(596);expect(row.variants).toBe(4597);
+});

@@ -10,12 +10,12 @@ vi.mock('@/utils/speechHelper',()=>({speakText:vi.fn(),cancelSpeech:vi.fn()}));
 beforeEach(()=>{vi.mocked(speakText).mockResolvedValue('spoken');vi.spyOn(Math,'random').mockReturnValue(0);});
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.clearAllMocks();vi.unstubAllGlobals();});
 
-it('hides English answer words, names each picture aloud and retains placements after retry',()=>{
+it('shows the reviewed English card labels, names each picture aloud and retains placements after retry',()=>{
   const deck=createSoundPlayDeck(playableSoundRounds('en','ending'),'ending',()=>0);
   render(<SwedishSoundPlay language="en" trainingMode="ending"/>);
   const task=deck[0],positions=()=>screen.getAllByRole('button').filter(b=>b.classList.contains('flex-1')).map(b=>b.getAttribute('aria-label'));
-  expect(screen.queryByText(task[0])).toBeNull();expect(screen.queryByText(task[1])).toBeNull();
-  const before=positions();fireEvent.click(screen.getByRole('button',{name:'Hear picture 1'}));
+  expect(screen.queryByText(task[0])).toBeNull();for(const word of task[2])expect(screen.getByText(word.charAt(0).toUpperCase()+word.slice(1))).toBeVisible();
+  const before=positions();fireEvent.click(screen.getByRole('button',{name:'Play: '+task[2][0].charAt(0).toUpperCase()+task[2][0].slice(1)}));
   expect(speakText).toHaveBeenLastCalledWith(task[2][0].charAt(0).toUpperCase()+task[2][0].slice(1),'en');
   fireEvent.click(screen.getByRole('button',{name:before.find(w=>w?.toLowerCase()!==task[1])!}));expect(positions()).toEqual(before);
   fireEvent.click(screen.getByRole('button',{name:'Play the question'}));expect(speakText).toHaveBeenLastCalledWith(task[0],'en');expect(positions()).toEqual(before);
