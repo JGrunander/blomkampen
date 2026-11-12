@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "sv",
-    "latestCheckpoint": "soundPlaySv05",
+    "latestCheckpoint": "soundPlaySv06",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,12 +11308,12 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sv-05.json",
+    "report": "docs/content-review/sound-play-sv-06.json",
     "languages": {
       "sv": {
         "status": "Pågår – svensk referens",
         "baseTasks": 344,
-        "remaining": "200 av1300 svenska bildbenämningar visuellt/språkligt bedömda;1100 återstår,inklusive resterande800 atlasrutor och300 äldre symbolbilder. Fortsätt med nästa sammanhängande bildblock.26 verkliga klippljud,särskilt14 fonemsegmenteringar,samt browser/iPad/uppläsning är öppna och förs till slutöversyn utan oförändrade prober. Därefter befintlig engelska enligt ljudkön.",
+        "remaining": "600 av1300 bildbenämningar bedömda;fortsätt atlas600–999 och äldre300 symbolbilder. Verklig TTS,26 klipp,normal browser och fysisk iPad öppna. Därefter befintlig engelska.",
         "complete": false,
         "moments": {
           "all": {
@@ -11390,8 +11390,8 @@
         "remainingMainPathTextAssessments": 26,
         "memorySequencesMachineChecked": 5309,
         "clipMappingsInspected": 26,
-        "pictureMeaningsReviewed": 200,
-        "pictureMeaningsRemaining": 1100
+        "pictureMeaningsReviewed": 600,
+        "pictureMeaningsRemaining": 700
       },
       "en": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11496,23 +11496,24 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "200 av1300 svenska bildbenämningar visuellt/språkligt bedömda;1100 återstår,inklusive resterande800 atlasrutor och300 äldre symbolbilder. Fortsätt med nästa sammanhängande bildblock.26 verkliga klippljud,särskilt14 fonemsegmenteringar,samt browser/iPad/uppläsning är öppna och förs till slutöversyn utan oförändrade prober. Därefter befintlig engelska enligt ljudkön.",
+    "next": "600 av1300 bildbenämningar bedömda;fortsätt atlas600–999 och äldre300 symbolbilder. Verklig TTS,26 klipp,normal browser och fysisk iPad öppna. Därefter befintlig engelska.",
     "latestVerifiedRun": {
-      "id": "soundPlaySv05",
-      "date": "2026-11-12T02:41:23.161802Z",
-      "baseCommit": "f940d8bbe9da1db55b14f93317feaf7d74dfa5f9",
-      "report": "docs/content-review/sound-play-sv-05.json",
+      "id": "soundPlaySv06",
+      "date": "2026-11-12T04:13:13.780584Z",
+      "baseCommit": "0590335c0842b4a3278b09988c3c311b43b51e96",
+      "report": "docs/content-review/sound-play-sv-06.json",
       "complete": false,
-      "reviewedPictureNames": 200,
-      "changedPictureNames": 20,
+      "reviewedPictureNames": 400,
+      "changedPictureNames": 65,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "verifiedAt": "2026-11-12T02:46:50.785352Z",
-      "codeTests": 57,
-      "testFiles": 11,
+      "recoveredDraft": "libfile_41eecf13a1e08191acb53797bd358033",
+      "verification": "Basbygge och slutligt innehålls-/produktionsbygge,app-TypeScript4GiB och61 tester i12 filer godkända.400 bildbeslut återjämförda med oförändrade atlas2–5;5309 minnesfacit datakontrollerade. Ordinarie runtime byteidentisk e29cab55b155319db35594d45c3d999bd58a9f83;1800 befintliga ledtrådsuppslag i nivåpolicytest passerar. Faktisk TTS/browser/iPad öppna.",
+      "verifiedAt": "2026-11-12T04:14:59.464862Z",
+      "codeTests": 61,
+      "testFiles": 12,
       "productionBuildPassed": true,
-      "typecheckPassed": true,
-      "verification": "Återställt basbygge och ändrat innehålls-/produktionsbygge godkända;57 riktade tester i11 filer och app-TypeScript4GiB godkända.200 bildbeslut knutna till fasta atlasindex/hashar;5309 minnessekvenser kontrollerade. Ordinarie ordkatalog byteidentisk med föregående kontrollpunkt;1800 befintliga ledtrådsuppslag i nivåpolicytest godkända. Ingen faktisk TTS/browser/iPad-certifiering."
+      "typecheckPassed": true
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -11713,6 +11714,23 @@
         "productionBuildPassed": true,
         "typecheckPassed": true,
         "verification": "Baseline och ändrat innehålls-/produktionsbygge godkända;53 riktade tester i10 filer och app-TypeScript4GiB godkända.5309 explicita minnessekvenser jämförda med talad frågetext,facit,position och3 olika bildalternativ.26 MP3-referenser behålls;ordkatalogens bytehash oförändrad e29cab55b155319db35594d45c3d999bd58a9f83. Nivåpolicytestets1800 befintliga ledtrådsuppslag godkända. Ingen faktisk ljud-/bild-/iPad-certifiering."
+      },
+      "soundPlaySv05": {
+        "id": "soundPlaySv05",
+        "date": "2026-11-12T02:41:23.161802Z",
+        "baseCommit": "f940d8bbe9da1db55b14f93317feaf7d74dfa5f9",
+        "report": "docs/content-review/sound-play-sv-05.json",
+        "complete": false,
+        "reviewedPictureNames": 200,
+        "changedPictureNames": 20,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verifiedAt": "2026-11-12T02:46:50.785352Z",
+        "codeTests": 57,
+        "testFiles": 11,
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "verification": "Återställt basbygge och ändrat innehålls-/produktionsbygge godkända;57 riktade tester i11 filer och app-TypeScript4GiB godkända.200 bildbeslut knutna till fasta atlasindex/hashar;5309 minnessekvenser kontrollerade. Ordinarie ordkatalog byteidentisk med föregående kontrollpunkt;1800 befintliga ledtrådsuppslag i nivåpolicytest godkända. Ingen faktisk TTS/browser/iPad-certifiering."
       }
     }
   },

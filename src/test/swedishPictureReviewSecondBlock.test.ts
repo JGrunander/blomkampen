@@ -1,0 +1,60 @@
+import {it,expect} from 'vitest';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import pictures from '@/content/swedishListeningPictures.json';
+import {soundPlayPictures} from '@/content/swedishSoundPlayWords';
+import {playableSoundRounds} from '@/content/playableSoundRounds';
+
+const report=JSON.parse(readFileSync('docs/content-review/sound-play-sv-06.json','utf8'));
+const digest=(text:string)=>createHash('sha256').update(text).digest('hex');
+
+it('ties all400 assessed captions to the inspected atlas2–5 pixels and positions',()=>{
+ expect(report.entries).toHaveLength(400);
+ expect(report.entries.map(e=>e.index)).toEqual(Array.from({length:400},(_,i)=>i+200));
+ expect(report.entries.filter(e=>e.decision==='changed')).toHaveLength(65);
+ for(const e of report.entries){
+  expect(pictures[e.index]).toEqual([e.after,e.symbol]);
+  expect(e.tile).toBe(e.index%100);
+  expect(e.sprite).toBe(`src/assets/bornholmslek/bilder-${Math.floor(e.index/100)}.webp`);
+ }
+ for(const [path,sha]of Object.entries(report.atlasHashes)){
+  const bytes=readFileSync(path);
+  expect(createHash('sha1').update(`blob ${bytes.length}\0`).update(bytes).digest('hex')).toBe(sha);
+ }
+});
+
+it('preserves all1300 distinct targets',()=>{
+ expect(pictures).toHaveLength(1000);
+ expect(new Set(pictures.map(r=>r[0])).size).toBe(1000);
+ expect(Object.keys(soundPlayPictures)).toHaveLength(1300);
+});
+
+it('corrects the observed feeding,moon,antenna and spelling examples in actual target keys',()=>{
+ for(const [index,label]of [[411,'person som matar ett spädbarn med flaska'],[366,'avtagande månskära'],[523,'parabolantenn'],[496,'bumerang']] as const){
+  expect(pictures[index][0]).toBe(label);
+  expect(soundPlayPictures[label]).toBe(pictures[index][1]);
+ }
+ expect(pictures[404][0]).toBe('amning');
+ expect(pictures[448][0]).toBe('satellit');
+ expect(soundPlayPictures['boomerang']).toBeUndefined();
+ expect(soundPlayPictures['person ammar spädbarn']).toBeUndefined();
+});
+
+it('keeps the whole main path unchanged and verifies actual memory answer/contrast mappings',()=>{
+ const main=playableSoundRounds('sv','all');
+ const keys=main.map(r=>JSON.stringify([r[0],r[1],[...r[2]].sort()]));
+ expect(main).toHaveLength(8456);
+ expect(new Set(keys).size).toBe(6348);
+ expect(digest(keys.join('\n'))).toBe(report.mainPath.identityDigest);
+ const memory=playableSoundRounds('sv','memory');
+ expect(memory).toHaveLength(5309);
+ const targets=new Set(memory.map(r=>r[1]));
+ for(const e of report.entries)expect(targets.has(e.after)).toBe(true);
+ for(const r of memory){
+  expect(r[3]!.sequence![r[3]!.position!]).toBe(r[1]);
+  expect(new Set(r[2])).toEqual(new Set(r[3]!.sequence));
+  for(const group of report.sampledContrastFamilies){
+   expect(r[2].filter(n=>group.names.includes(n)).length).toBeLessThan(2);
+  }
+ }
+});
