@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useEffect, useId, useRef, useState} from 'react';
 import {Share2, Copy} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {categoryShareUrl} from '@/utils/categorySharing';
@@ -19,23 +19,38 @@ const copy = {
 export default function ShareCategories({language, support, ids, label, disabled}: {
  language: ContentLanguage; support: ContentLanguage; ids: string[]; label: string; disabled?: boolean;
 }) {
+ const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
+ return <ShareCategoryLink key={url} language={language} url={url} label={label} disabled={disabled}/>;
+}
+
+function ShareCategoryLink({language, url, label, disabled}: {
+ language: ContentLanguage; url: string; label: string; disabled?: boolean;
+}) {
  const [expanded, setExpanded] = useState(false);
  const [status, setStatus] = useState('');
+ const panelId = useId();
+ const request = useRef(0);
+ useEffect(() => () => { request.current++; }, []);
  const t = copy[language] ?? copy.en;
- const url = ids.length ? categoryShareUrl(window.location.origin, language, support, ids) : '';
  const share = async () => {
+  const current = ++request.current;
   setExpanded(true); setStatus('');
   if (!navigator.share) return;
   try { await navigator.share({title: `Blomkampen – ${label}`, text: `${t[4]} ${label}`, url}); }
-  catch (error) { if (!(error instanceof Error && error.name === 'AbortError')) setStatus(t[3]); }
+  catch (error) {
+   const cancelled = error !== null && typeof error === 'object' && 'name' in error && error.name === 'AbortError';
+   if (request.current === current && !cancelled) setStatus(t[3]);
+  }
  };
  const copyLink = async () => {
-  try { await navigator.clipboard.writeText(url); setStatus(t[2]); }
-  catch { setStatus(t[3]); }
+  const current = ++request.current;
+  setStatus('');
+  try { await navigator.clipboard.writeText(url); if (request.current === current) setStatus(t[2]); }
+  catch { if (request.current === current) setStatus(t[3]); }
  };
- return <div className="w-full min-w-0 space-y-2" key={url}>
-  <button type="button" className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={share}><Share2 size={18} aria-hidden="true"/>{t[0]}</button>
-  {expanded && !disabled && <div className="space-y-2">
+ return <div className="w-full min-w-0 space-y-2">
+  <button type="button" aria-expanded={expanded && !disabled} aria-controls={expanded && !disabled ? panelId : undefined} className="category-choice w-full justify-center gap-2" disabled={disabled || !url} onClick={share}><Share2 size={18} aria-hidden="true"/>{t[0]}</button>
+  {expanded && !disabled && <div id={panelId} className="space-y-2">
    <input aria-label={t[1]} readOnly value={url} onFocus={e => e.target.select()} className="w-full min-w-0 rounded-lg border bg-background p-2 text-sm"/>
    <button type="button" onClick={copyLink} className="category-choice w-full justify-center gap-2"><Copy size={16} aria-hidden="true"/>{t[1]}</button>
    <p role="status" className="text-sm">{status}</p>

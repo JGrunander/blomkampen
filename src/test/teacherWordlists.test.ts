@@ -23,8 +23,12 @@ import {
 import { languageOptions } from "@/content/languages";
 import { getHintInLanguage } from "@/utils/hintLanguageHelper";
 import { teacherText } from "@/content/teacherLocale";
-const samples = {
+import type {ContentLanguage} from "@/content/validation";
+const samples: Record<ContentLanguage, string> = {
   sv: "ÄPPLE",
+  fi: "OMENA",
+  da: "ÆBLE",
+  nb: "EPLE",
   en: "APPLE",
   sr: "ЈАБУКА",
   de: "ÄPFEL",
