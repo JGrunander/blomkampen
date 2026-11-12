@@ -1,3 +1,4 @@
+import {finnishMemoryWords,finnishTapRounds,finnishQuantityRounds} from "./finnishListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -56,7 +57,7 @@ function soundVariants(base: SoundPlayRound[], language: ContentLanguage, mode: 
 function orderVariants(base: SoundPlayRound[], language: ContentLanguage, position: number, pictures: Record<string, string>) {
   const prompt = base[0][0].match(/^.*?[?？]/u)?.[0];
   if (!prompt) throw new Error(`Missing listening instruction for ${language}`);
-  const words = language === "en" ? englishMemoryWords : Object.keys(pictures);
+  const words = language === "en" ? englishMemoryWords : language === "fi" ? finnishMemoryWords : Object.keys(pictures);
   const seen = new Set(base.map(([question]) => question));
   const added: SoundPlayRound[] = [];
   for (let i = 0; added.length < extraCount; i++) {
@@ -72,7 +73,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const question = language === "sv" ? soundPlayText(text) : text;
     if (seen.has(question)) continue;
     seen.add(question);
-    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
+    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" || language === "fi" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
   }
   return added;
 }
@@ -88,12 +89,20 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
+  if(language === "fi") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   if (mode === "listen") return objectSoundRounds(language);
+  if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
+  if(language === "fi") {
+    if(mode === "syllables") return finnishTapRounds();
+    if(mode === "compounds") return buildMode(language,"blend",pictures);
+    if(mode === "memory") return (["first","middle","last"]as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if(mode === "all" || mode === "course") return [objectSoundRounds(language),buildMode(language,"rhyme",pictures),finnishTapRounds(),finnishQuantityRounds(),buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)].flat();
+  }
   if (language === "en") {
     if (mode === "sentence" || mode === "syllables") return englishTapRounds(mode);
     if (mode === "compounds" || mode === "ending") return englishGuidedRounds(mode);

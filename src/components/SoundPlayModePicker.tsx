@@ -36,8 +36,9 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const [open, setOpen] = useState(false);
   const local = localSoundPlay(language);
   const english = language === "en";
+  const finnish = language === "fi";
   const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
-  const title = english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
+  const title = finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const copy = details[mode.value];
     const description = copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
@@ -65,14 +66,14 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
       <Dialog.Content className="fixed left-1/2 top-1/2 z-[10001] flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border-2 border-purple-200 bg-[#fffaf0] p-4 shadow-xl sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <Dialog.Title className="text-xl font-extrabold text-purple-950">{title}</Dialog.Title>
-          <Dialog.Close aria-label={english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
+          <Dialog.Close aria-label={finnish ? "Sulje" : english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
         </div>
         <Dialog.Description className="mb-4 text-sm text-purple-950">
-          {english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
+          {finnish ? "Harjoittele vaiheittain, sekoita tehtäviä tai valitse harjoitus." : english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
         </Dialog.Description>
         <div className="overflow-y-auto overscroll-contain px-1 pb-1">
           <div className="grid gap-3 sm:grid-cols-2">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
-          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
+          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{modes.filter(mode => mode.value !== "course" && mode.value !== "all").map(card)}</div>
         </div>
       </Dialog.Content>

@@ -1,3 +1,4 @@
+import {finnishMemoryWords,finnishModes,finnishPictures} from "./finnishListeningPath";
 import {objectSoundCopy} from "./objectSoundPlay";
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
@@ -14,7 +15,7 @@ import pictures8 from "./soundPlay/ja.json";
 import pictures9 from "./soundPlay/ko.json";
 
 const pictures: Record<keyof typeof activities, Record<string, string>> = {
-  "fi": pictures0,
+  "fi": finnishPictures,
   "nb": pictures1,
   "da": pictures2,
   "de": pictures3,
@@ -29,7 +30,7 @@ const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as c
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
@@ -44,7 +45,7 @@ export function localRounds(language: ContentLanguage, mode: SoundPlayMode): Sou
       lessons.push([pack.questions[kind].replace("%", cue), answer, options]);
     }
   }
-  const words = Object.keys(pack.pictures);
+  const words = language === "fi" ? finnishMemoryWords : Object.keys(pack.pictures);
   const separator = " … ";
   const listeningCount = 2618 - pack.exercise.reduce((n, bank) => n + bank.length, 0);
   for (let i = 0; i < listeningCount; i++) {
@@ -58,7 +59,9 @@ export function localRounds(language: ContentLanguage, mode: SoundPlayMode): Sou
     sequence.splice(position, 0, answer);
     const options = others.reverse();
     options.splice(Math.floor(i / 3) % 3, 0, answer);
-    lessons.push([pack.questions[position + 3] + " " + sequence.join(separator), answer, options]);
+    const round:SoundPlayRound=[pack.questions[position + 3] + " " + sequence.join(separator), answer, options];
+    if(language === "fi") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
+    lessons.push(round);
   }
   return lessons;
 }

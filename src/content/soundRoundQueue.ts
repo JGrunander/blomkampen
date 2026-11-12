@@ -44,7 +44,7 @@ export function createSoundPlayDeck(
     return [round[0], round[1], shuffled(round[2], random), round[3]] as SoundPlayRound;
   });
   if (mode !== 'course') return shuffled(chosen, random);
-  const stages = ['listen', 'rhyme', 'sentence', 'syllables', 'compounds', 'onset', 'ending', 'phonemes', 'memory'];
+  const stages = ['listen', 'rhyme', 'sentence', 'syllables', 'quantity', 'compounds', 'onset', 'ending', 'phonemes', 'memory'];
   return stages.flatMap(stage => {
     const tasks = shuffled(chosen.filter(round => soundRoundStage(round) === stage), random);
     // In the course, progress from shorter spoken examples to longer ones.

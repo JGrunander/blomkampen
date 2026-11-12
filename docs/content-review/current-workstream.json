@@ -11289,8 +11289,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn07",
+    "activeLocale": "fi",
+    "latestCheckpoint": "soundPlayFi01",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11515,31 +11515,101 @@
         "playableMemoryPictureWords": 1296
       },
       "fi": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Stavelser samt kort/lång vokal och enkel/dubbel konsonant i tydliga ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Finsk muntlig grundväg med38 nya källbedömda uppgifter;bygge/kod verifierade,faktisk språk-/ljud-/enhetsacceptans öppen",
+        "baseTasks": 363,
+        "remaining": "Finska:38 nya grunduppgifter källbedömda. Full individuell granskning av äldre312 ljuduppgifter och samtliga1300 bildnamn,utökad bredd i stavelse-/längdträning,ordgränser/slutljud där tillämpligt,verkligt fi-FI-uttal av ord och hela instruktionen,13 sakljud,browser/iPad och alla slutkontroller återstår. Svenska,engelska och övriga språk behåller sina separata öppna punkter.",
         "complete": false,
         "moments": {
+          "all": {
+            "baseTasks": 363,
+            "variants": 3363,
+            "distinctPictureAnswers": 96,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 363,
+            "variants": 3363,
+            "distinctPictureAnswers": 96,
+            "distinctClips": 13
+          },
           "listen": {
             "baseTasks": 13,
             "variants": 13,
             "distinctPictureAnswers": 13,
             "distinctClips": 13
           },
-          "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024,
+            "distinctPictureAnswers": 24,
+            "distinctClips": 0
           },
-          "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+          "syllables": {
+            "baseTasks": 32,
+            "variants": 32,
+            "distinctPictureAnswers": 0,
+            "distinctClips": 0
+          },
+          "quantity": {
+            "baseTasks": 6,
+            "variants": 6,
+            "distinctPictureAnswers": 6,
+            "distinctClips": 0
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024,
+            "distinctPictureAnswers": 24,
+            "distinctClips": 0
+          },
+          "blend": {
+            "baseTasks": 24,
+            "variants": 1024,
+            "distinctPictureAnswers": 24,
+            "distinctClips": 0
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264,
+            "distinctPictureAnswers": 44,
+            "distinctClips": 0
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "distinctPictureAnswers": 1300,
+            "distinctClips": 0
+          },
+          "first": {
+            "baseTasks": 1769,
+            "variants": 1769,
+            "distinctPictureAnswers": 1102,
+            "distinctClips": 0
+          },
+          "middle": {
+            "baseTasks": 1769,
+            "variants": 1769,
+            "distinctPictureAnswers": 1102,
+            "distinctClips": 0
+          },
+          "last": {
+            "baseTasks": 1768,
+            "variants": 1768,
+            "distinctPictureAnswers": 1102,
+            "distinctClips": 0
           }
         },
-        "variants": 8631
+        "variants": 3363,
+        "newBaseTasks": 38,
+        "linguisticallyReviewedNewTasks": 38,
+        "pictureAnswerTargets": 96,
+        "pictureSourceLabels": 1303,
+        "rawPictureSourceLabels": 1300,
+        "newPictureLabels": 3,
+        "clipReferences": 13,
+        "newAudioFiles": 0,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       },
       "nb": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11821,14 +11891,13 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt engelska språk-/pedagogikbedömningar av personfraser och kulturord;planera fonemsyntes med verkliga granskade klipp när åtkomst finns. Fysisk bild/TTS/13 sakljud/browser/iPad är separata öppna kontroller;fortsätt sedan finska enligt kön när oberoende engelskt innehåll är färdigt.",
+    "next": "Fortsätt finska enligt sound-play-fi-01:individuell granskning av312 äldre facit/felbilder och1300 råbildnamn,utöka språkegen stavelse-/längdträning efter provlyssning där åtkomst finns. Faktisk fi-röst/instruktionsuttal,browser/iPad kvar;bokmål därefter. Engelska fonemklipp/kulturord/personfraser och verklig ljud-/bildacceptans hålls separat öppna.",
     "latestVerifiedRun": {
-      "id": "soundPlayEn07",
-      "date": "2026-11-12T12:35:37.306221Z",
-      "baseCommit": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
+      "id": "soundPlayFi01",
+      "date": "2026-11-12T12:49:57.819764Z",
+      "baseCommit": "b60f185f837b605d0290a92a45012a1f525be28c",
       "complete": false,
       "verification": {
-        "baselineProductionAndTypecheck": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
         "actualAudioListening": false,
         "actualImageRendering": false,
         "normalBrowser": false,
@@ -11836,28 +11905,28 @@
         "productionBuildPassed": true,
         "contentBuildPassed": true,
         "typecheckPassed": true,
-        "personActivityGroupsMachineChecked": 69,
-        "personActivityCollisionsAfter": 0,
+        "nonFinnishLocalesPreserved": 11,
+        "fiMemoryPositionAndDistinctSymbolChecks": 5306,
         "fullTypecheckPassed": true,
-        "codeTests": 86,
-        "testFiles": 16,
+        "codeTests": 88,
+        "testFiles": 15,
         "actualClueLookups": 1800,
         "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
-        "testNote": "Första86-testkörningen:85 passerade,ett nytt heltäckande urvalstest nådde5s. Samma kontroller samlas nu med en avvikelselista i stället för många enskilda assertions;4 policytester passerar efter ändringen.86 unika godkända totalt,inte90. Inga banker eller förväntade resultat lättades.",
-        "typecheckNote": "Isolerad full4GiB app-TypeScript exit0 efter slutfört bygge/tester.",
-        "productionWarnings": "Befintlig chunkvarning;PWA603 filer147128.43KiB. Ingen prestandaacceptans."
+        "componentNormalEntry": true,
+        "testNote": "Första88-testkörningen hade2 fel:instruktionsförväntan och jsdom-gradientassertion. Finsk välj-bild-instruktion/återkoppling färdigställd,testet kontrollerar faktisk grön svarsfärg. Slutlig ren körning:88/88 i15 filer.",
+        "typecheckNote": "Första fulla kontrollen hittade tappad tuple-inferens i buildMode. Explicit map<SoundPlayRound> rättar grundorsaken,med byteidentisk emitterad JavaScript jämfört med före typannoteringen.15 riktade banktester omkörda;isolerad full4GiB app-TypeScript därefter exit0. Enbart den slutliga kontrollen räknas godkänd.",
+        "productionWarnings": "Befintlig chunkvarning;PWA603 filer147137.06KiB. Ingen prestandaacceptans."
       },
-      "report": "docs/content-review/sound-play-en-07.json",
-      "excludedMemoryConcepts": 4,
-      "changedPictureNames": 0,
+      "report": "docs/content-review/sound-play-fi-01.json",
+      "newBaseTasks": 38,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "verifiedAt": "2026-11-12T12:41:08.605890Z",
+      "verifiedAt": "2026-11-12T13:02:09.249065Z",
       "productionBuildPassed": true,
       "typecheckPassed": true,
       "fullTypecheckPassed": true,
-      "codeTests": 86,
-      "testFiles": 16
+      "codeTests": 88,
+      "testFiles": 15
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -12333,6 +12402,43 @@
         "fullTypecheckPassed": true,
         "codeTests": 82,
         "testFiles": 15
+      },
+      "soundPlayEn07": {
+        "id": "soundPlayEn07",
+        "date": "2026-11-12T12:35:37.306221Z",
+        "baseCommit": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
+        "complete": false,
+        "verification": {
+          "baselineProductionAndTypecheck": "1379597c034a5f073439e943a8c40ce3a4df6e3d",
+          "actualAudioListening": false,
+          "actualImageRendering": false,
+          "normalBrowser": false,
+          "physicalIPad": false,
+          "productionBuildPassed": true,
+          "contentBuildPassed": true,
+          "typecheckPassed": true,
+          "personActivityGroupsMachineChecked": 69,
+          "personActivityCollisionsAfter": 0,
+          "fullTypecheckPassed": true,
+          "codeTests": 86,
+          "testFiles": 16,
+          "actualClueLookups": 1800,
+          "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+          "testNote": "Första86-testkörningen:85 passerade,ett nytt heltäckande urvalstest nådde5s. Samma kontroller samlas nu med en avvikelselista i stället för många enskilda assertions;4 policytester passerar efter ändringen.86 unika godkända totalt,inte90. Inga banker eller förväntade resultat lättades.",
+          "typecheckNote": "Isolerad full4GiB app-TypeScript exit0 efter slutfört bygge/tester.",
+          "productionWarnings": "Befintlig chunkvarning;PWA603 filer147128.43KiB. Ingen prestandaacceptans."
+        },
+        "report": "docs/content-review/sound-play-en-07.json",
+        "excludedMemoryConcepts": 4,
+        "changedPictureNames": 0,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verifiedAt": "2026-11-12T12:41:08.605890Z",
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "fullTypecheckPassed": true,
+        "codeTests": 86,
+        "testFiles": 16
       }
     },
     "objectSoundFix": {
