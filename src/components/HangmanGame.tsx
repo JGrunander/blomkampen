@@ -285,6 +285,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const soundPlayEligible = !hasCustomWords && !isSharedCategory;
   const soundPlay = soundPlayEligible && soundPlaySelected;
 
+  // Bornholmslek is an intentional listen-on-demand activity: no global mute choice.
+  useEffect(() => {
+    if (!soundPlay) return;
+    setAudioIntroActive(false);
+    setAudioMuted(false);
+    setMuted(false);
+  }, [soundPlay]);
+
   // Word class info overlay
   const [wordClassInfo, setWordClassInfo] = useState<WordClass | null>(null);
   
@@ -879,7 +887,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   return (
     <div className="word-game-shell min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
-      <div className={`game-audio-corner fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
+      {!soundPlay && <div className={`game-audio-corner fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
           onClick={() => {
             setAudioIntroActive(false);
@@ -906,7 +914,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             ? (gameText(language, "LJUD PÅ", "SOUND ON", "УКЉУЧИ ЗВУК"))
             : (gameText(language, "LJUD AV", "SOUND OFF", "ИСКЉУЧИ ЗВУК"))}
         </span>}
-      </div>
+      </div>}
       {/* Fullscreen toggle button - fixed top right */}
       <button
         onClick={toggleFullscreen}
