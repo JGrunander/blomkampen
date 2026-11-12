@@ -1,4 +1,5 @@
 import {swedishFinalSound} from "./swedishFinalSounds";
+import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
 
 export const swedishPracticeModes = [
@@ -295,8 +296,17 @@ export const swedishSyllableCounts: readonly [string, number][] = [
 ];
 
 export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
-  const reviewed = mode === "sentence" ? swedishSentenceCounts : swedishSyllableCounts;
-  return reviewed.map(([text,count]) => [text + ".",String(count),[],{taps:count,unit:mode === "sentence" ? "ord" : "stavelser"}]);
+  const existing = mode === "sentence" ? swedishSentenceCounts : swedishSyllableCounts;
+  const expansion = mode === "sentence" ? additionalSwedishSentences : additionalSwedishSyllables;
+  // Preserve all original rounds, then append genuinely new base questions only.
+  const seen = new Set(existing.map(([word]) => word.toLocaleLowerCase("sv")));
+  const extra = expansion.filter(([word]) => {
+    const key = word.toLocaleLowerCase("sv");
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+  return [...existing, ...extra].map(([text,count]) => [text + ".",String(count),[],{taps:count,unit:mode === "sentence" ? "ord" : "stavelser"}]);
 }
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
