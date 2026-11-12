@@ -11289,8 +11289,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn08",
+    "activeLocale": "fi",
+    "latestCheckpoint": "soundPlayFi03",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11308,7 +11308,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-05.json",
+    "report": "docs/content-review/sound-play-fi-03.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11515,21 +11515,21 @@
         "playableMemoryPictureWords": 1296
       },
       "fi": {
-        "status": "350 huvuduppgifter käll-/fonologiskt bedömda;spikbild visuellt rättad;bygge/kod verifierade,övrig ljud-/bild-/enhetsacceptans kvar",
-        "baseTasks": 363,
-        "remaining": "Finska:312 äldre momentuppgifter och38 nya är nu käll-/fonologiskt bedömda,menbildbankens återstående1299 rånamn/visningar och3 nya etiketters native-visning ochpedagogiska urval kräver språkvis fortsättning. Faktisk fi-FI-uppläsning av ord och instruktioner,13 sakljud,bredare längdpar,övriga språkegna moment,browser/iPad och slutöversyn kvar. En granskad spikbild är inte acceptans av alla bilder eller andra språk.",
+        "status": "60 nya finska ordräkningsmeningar,60 nya stavelseord och6 nya fonemlängdssvar inkopplade. Statiska käll-/bildkopplingskontroller utan påvisade fel; GitHub-tester skapade men inte exekverade. Faktisk fi-FI-röst, browser/iPad och full byggkontroll återstår.",
+        "baseTasks": 489,
+        "remaining": "Finska:126 nya muntliga grunduppgifter har skrivits in och validerats statiskt, men slutlig individuell finskspråkig uttals-/pedagogikkontroll av alla126 nya facit kvarstår. Kör Vitest, TypeScript och produktionsbygge i verklig projektcheckout och lyssna med fi-FI-röst på ordgränser,stavelseindelning och samtliga6 längdpar. Fysisk iPad, bilderna och1299 äldre bildkällor behöver också provning. Fortsätt nästa genomförbara finska block, sedan nb utan manuellt godkännandestopp.",
         "complete": false,
         "moments": {
           "all": {
-            "baseTasks": 363,
-            "variants": 3363,
-            "distinctPictureAnswers": 96,
+            "baseTasks": 489,
+            "variants": 3489,
+            "distinctPictureAnswers": 101,
             "distinctClips": 13
           },
           "course": {
-            "baseTasks": 363,
-            "variants": 3363,
-            "distinctPictureAnswers": 96,
+            "baseTasks": 489,
+            "variants": 3489,
+            "distinctPictureAnswers": 101,
             "distinctClips": 13
           },
           "listen": {
@@ -11545,15 +11545,15 @@
             "distinctClips": 0
           },
           "syllables": {
-            "baseTasks": 32,
-            "variants": 32,
+            "baseTasks": 92,
+            "variants": 92,
             "distinctPictureAnswers": 0,
             "distinctClips": 0
           },
           "quantity": {
-            "baseTasks": 6,
-            "variants": 6,
-            "distinctPictureAnswers": 6,
+            "baseTasks": 12,
+            "variants": 12,
+            "distinctPictureAnswers": 12,
             "distinctClips": 0
           },
           "compounds": {
@@ -11597,26 +11597,38 @@
             "variants": 1768,
             "distinctPictureAnswers": 1102,
             "distinctClips": 0
+          },
+          "sentence": {
+            "baseTasks": 60,
+            "variants": 60,
+            "distinctPictureAnswers": 0,
+            "distinctClips": 0
           }
         },
-        "variants": 3363,
-        "newBaseTasks": 38,
+        "variants": 3489,
+        "newBaseTasks": 164,
         "linguisticallyReviewedNewTasks": 38,
-        "pictureAnswerTargets": 96,
-        "pictureSourceLabels": 1303,
+        "pictureAnswerTargets": 101,
+        "pictureSourceLabels": 1308,
         "rawPictureSourceLabels": 1300,
-        "newPictureLabels": 3,
+        "newPictureLabels": 8,
         "clipReferences": 13,
         "newAudioFiles": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "linguisticallyReviewedMainPathTasks": 350,
-        "remainingMainPathTextAssessments": 0,
+        "remainingMainPathTextAssessments": 126,
         "reviewedExistingSourceTasks": 312,
         "actualWrongWordLinksChecked": 6624,
         "reviewedEffectivePictureOverrides": 1,
         "remainingPictureSourceAssessments": 1299,
-        "nativeGlyphChecksDeferred": 1302
+        "nativeGlyphChecksDeferred": 1302,
+        "newBaseTasksInLatestBlock": 126,
+        "additionalFi03StaticCheckedTasks": 126,
+        "newVisualAssetsInLatestBlock": 2,
+        "latestCheckpoint": "soundPlayFi03",
+        "latestReport": "docs/content-review/sound-play-fi-03.json",
+        "testsExecutedInLatestBlock": false
       },
       "nb": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12512,7 +12524,9 @@
       "nextLocaleRequiresExplicitUserApproval": true,
       "noAutomaticSwitchToNextLocale": true,
       "requestedAt": "2026-11-12T13:56:09.703Z"
-    }
+    },
+    "latestIndependentSoundPlaySchedule": "Varje timme :46 Europe/Stockholm. Separat från ordinarie arbetslista :16; den senare tar inga överlappande Bornholmslek-uppgifter. GitHub först; Cloudflare separat.",
+    "nextLanguageRule": "Fortsätt fi till genomförbara käll-, språk- och testblock är avstämda; gå sedan automatiskt till nb och därefter enligt soundPlayContinuation.order utan nytt godkännande. Skilj uppskjutet fysiskt iPad-/TTS-prov från genomförbara kontroller. Lägg inte överlappande kodändringar mot :16-körningen."
   },
   "recoveryRun43": {
     "date": "2026-11-11T23:28:57.612509Z",
