@@ -1,6 +1,6 @@
 import {learningGoalOptions} from '@/content/grammar';
 import { useMemo, useState } from 'react';
-import { catalog, languageIds, inspectImport } from '@/content/catalog';
+import { catalog, inspectImport } from '@/content/catalog';
 import { validatePackage, type ContentPackage, type ContentEntry, type ContentLanguage } from '@/content/validation';
 import { editedEntry, publicationIssues } from '@/content/workflow';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,8 @@ type Category=ContentPackage['categories'][number];
 const categoryName=(b:ContentPackage,e:ContentEntry,l:ContentLanguage=e.language)=>b.categories.find(c=>c.id===e.categoryIds[0])?.labels[l]??e.categoryLabel??e.categoryIds[0];
 export default function ContentPanel(){
  const [bank,setBank]=useState<ContentPackage>(()=>{try{const saved=JSON.parse(localStorage.getItem(KEY)??'null');const p=saved?.bank??saved;if(validatePackage(p).valid)return p;}catch{/* Unavailable local storage/preview uses the saved defaults. */}return catalog;});
+ // Older validated drafts may predate optional languages in the current catalog.
+ const languageIds=useMemo(()=>Object.keys(bank.languageVariants) as ContentLanguage[],[bank.languageVariants]);
  const [draftBaseRevision,setDraftBaseRevision]=useState(()=>{try{const saved=JSON.parse(localStorage.getItem(KEY)??'null');return saved?.baseRevision??saved?.revision??catalog.revision??1;}catch{return catalog.revision??1;}});
  const [query,setQuery]=useState(''),[lang,setLang]=useState('all'),[category,setCategory]=useState('all'),[status,setStatus]=useState('all'),[page,setPage]=useState(0);
  const [message,setMessage]=useState(''),[issues,setIssues]=useState<string[]>([]),[edit,setEdit]=useState<ContentEntry|null>(null),[pending,setPending]=useState<ContentPackage|null>(null),[practice,setPractice]=useState<ContentEntry|null>(null),[editCategory,setEditCategory]=useState<Category|null>(null);
