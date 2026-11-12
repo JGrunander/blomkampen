@@ -1,3 +1,4 @@
+import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import type { ContentLanguage } from "@/content/validation";
@@ -250,7 +251,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               borderColor: "#68b876",
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
-            {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
+            {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
             <span className="mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
           </button>
           <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border bg-card px-2 py-2 text-xs sm:text-sm font-bold">

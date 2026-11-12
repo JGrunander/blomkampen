@@ -2,7 +2,8 @@ import source from './finnishListeningPath.json';
 import rawPictures from './soundPlay/fi.json';
 import type {SoundPlayRound} from './swedishSoundPlayWords';
 export const finnishMemoryWords=Object.keys(rawPictures);
-export const finnishPictures:Record<string,string>={...rawPictures,...source.extraPictures};
+export const finnishPictureOverrides:Readonly<Record<string,string>>={naula:"/sound-play/nail.svg"};
+export const finnishPictures:Record<string,string>={...rawPictures,...source.extraPictures,...finnishPictureOverrides};
 export const finnishModes=[
  {value:'course',label:'Vaiheittain'},{value:'all',label:'Sekoitettu harjoittelu'},
  {value:'listen',label:'Tunnista ääni'},{value:'rhyme',label:'Riimit'},

@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "fi",
-    "latestCheckpoint": "soundPlayFi01",
+    "latestCheckpoint": "soundPlayFi02",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11515,9 +11515,9 @@
         "playableMemoryPictureWords": 1296
       },
       "fi": {
-        "status": "Finsk muntlig grundväg med38 nya källbedömda uppgifter;bygge/kod verifierade,faktisk språk-/ljud-/enhetsacceptans öppen",
+        "status": "350 huvuduppgifter käll-/fonologiskt bedömda;spikbild visuellt rättad;bygge/kod verifierade,övrig ljud-/bild-/enhetsacceptans kvar",
         "baseTasks": 363,
-        "remaining": "Finska:38 nya grunduppgifter källbedömda. Full individuell granskning av äldre312 ljuduppgifter och samtliga1300 bildnamn,utökad bredd i stavelse-/längdträning,ordgränser/slutljud där tillämpligt,verkligt fi-FI-uttal av ord och hela instruktionen,13 sakljud,browser/iPad och alla slutkontroller återstår. Svenska,engelska och övriga språk behåller sina separata öppna punkter.",
+        "remaining": "Finska:312 äldre momentuppgifter och38 nya är nu käll-/fonologiskt bedömda,menbildbankens återstående1299 rånamn/visningar och3 nya etiketters native-visning ochpedagogiska urval kräver språkvis fortsättning. Faktisk fi-FI-uppläsning av ord och instruktioner,13 sakljud,bredare längdpar,övriga språkegna moment,browser/iPad och slutöversyn kvar. En granskad spikbild är inte acceptans av alla bilder eller andra språk.",
         "complete": false,
         "moments": {
           "all": {
@@ -11609,7 +11609,14 @@
         "clipReferences": 13,
         "newAudioFiles": 0,
         "actualAudioVerified": false,
-        "physicalIPadVerified": false
+        "physicalIPadVerified": false,
+        "linguisticallyReviewedMainPathTasks": 350,
+        "remainingMainPathTextAssessments": 0,
+        "reviewedExistingSourceTasks": 312,
+        "actualWrongWordLinksChecked": 6624,
+        "reviewedEffectivePictureOverrides": 1,
+        "remainingPictureSourceAssessments": 1299,
+        "nativeGlyphChecksDeferred": 1302
       },
       "nb": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11891,42 +11898,41 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt finska enligt sound-play-fi-01:individuell granskning av312 äldre facit/felbilder och1300 råbildnamn,utöka språkegen stavelse-/längdträning efter provlyssning där åtkomst finns. Faktisk fi-röst/instruktionsuttal,browser/iPad kvar;bokmål därefter. Engelska fonemklipp/kulturord/personfraser och verklig ljud-/bildacceptans hålls separat öppna.",
+    "next": "Fortsätt finska bildnamn ochpedagogiskt minnesurval från1300-råkällan;bevara naula-SVG. Utöka tydliga längdpar/stavelsebredd med faktiska uttalskontroller där möjligt. Källfonologi312+38 bedömd,menfi-röst/13 klipp/browser/iPad ochövriga språkacceptanser är öppna;bokmål därefter.",
     "latestVerifiedRun": {
-      "id": "soundPlayFi01",
-      "date": "2026-11-12T12:49:57.819764Z",
-      "baseCommit": "b60f185f837b605d0290a92a45012a1f525be28c",
+      "id": "soundPlayFi02",
+      "date": "2026-11-12T13:07:19.736647Z",
+      "baseCommit": "348c27be8c8f1c9b75938a6ca4398f924ef1e446",
       "complete": false,
       "verification": {
-        "actualAudioListening": false,
-        "actualImageRendering": false,
-        "normalBrowser": false,
-        "physicalIPad": false,
         "productionBuildPassed": true,
         "contentBuildPassed": true,
         "typecheckPassed": true,
-        "nonFinnishLocalesPreserved": 11,
-        "fiMemoryPositionAndDistinctSymbolChecks": 5306,
+        "actualAudioListening": false,
+        "normalBrowser": false,
+        "physicalIPad": false,
+        "newNailVectorRenderedAndInspected": true,
+        "allNativeGlyphsReviewed": false,
         "fullTypecheckPassed": true,
-        "codeTests": 88,
-        "testFiles": 15,
+        "codeTests": 70,
+        "testFiles": 12,
         "actualClueLookups": 1800,
         "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
-        "componentNormalEntry": true,
-        "testNote": "Första88-testkörningen hade2 fel:instruktionsförväntan och jsdom-gradientassertion. Finsk välj-bild-instruktion/återkoppling färdigställd,testet kontrollerar faktisk grön svarsfärg. Slutlig ren körning:88/88 i15 filer.",
-        "typecheckNote": "Första fulla kontrollen hittade tappad tuple-inferens i buildMode. Explicit map<SoundPlayRound> rättar grundorsaken,med byteidentisk emitterad JavaScript jämfört med före typannoteringen.15 riktade banktester omkörda;isolerad full4GiB app-TypeScript därefter exit0. Enbart den slutliga kontrollen räknas godkänd.",
-        "productionWarnings": "Befintlig chunkvarning;PWA603 filer147137.06KiB. Ingen prestandaacceptans."
+        "testNote": "Första70-testkörningen:69 passerade,en befintlig exakt-nivåkontroll nådde5s under parallellt bygge. Isolerad oförändrad nivåpolicyfil med1 worker:3/3 passerade.70 unika godkända totalt,inte72;första timeout räknas inte godkänd.",
+        "typecheckNote": "Isolerad full4GiB app-TypeScript efter avslutat bygge/tester:exit0.",
+        "productionWarnings": "Befintlig chunkvarning;PWA604 filer147137.69KiB. Ingen prestandaacceptans."
       },
-      "report": "docs/content-review/sound-play-fi-01.json",
-      "newBaseTasks": 38,
+      "report": "docs/content-review/sound-play-fi-02.json",
+      "reviewedSourceTasks": 312,
+      "newBaseTasks": 0,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
-      "verifiedAt": "2026-11-12T13:02:09.249065Z",
+      "verifiedAt": "2026-11-12T13:12:54.391592Z",
       "productionBuildPassed": true,
       "typecheckPassed": true,
       "fullTypecheckPassed": true,
-      "codeTests": 88,
-      "testFiles": 15
+      "codeTests": 70,
+      "testFiles": 12
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -12439,6 +12445,42 @@
         "fullTypecheckPassed": true,
         "codeTests": 86,
         "testFiles": 16
+      },
+      "soundPlayFi01": {
+        "id": "soundPlayFi01",
+        "date": "2026-11-12T12:49:57.819764Z",
+        "baseCommit": "b60f185f837b605d0290a92a45012a1f525be28c",
+        "complete": false,
+        "verification": {
+          "actualAudioListening": false,
+          "actualImageRendering": false,
+          "normalBrowser": false,
+          "physicalIPad": false,
+          "productionBuildPassed": true,
+          "contentBuildPassed": true,
+          "typecheckPassed": true,
+          "nonFinnishLocalesPreserved": 11,
+          "fiMemoryPositionAndDistinctSymbolChecks": 5306,
+          "fullTypecheckPassed": true,
+          "codeTests": 88,
+          "testFiles": 15,
+          "actualClueLookups": 1800,
+          "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
+          "componentNormalEntry": true,
+          "testNote": "Första88-testkörningen hade2 fel:instruktionsförväntan och jsdom-gradientassertion. Finsk välj-bild-instruktion/återkoppling färdigställd,testet kontrollerar faktisk grön svarsfärg. Slutlig ren körning:88/88 i15 filer.",
+          "typecheckNote": "Första fulla kontrollen hittade tappad tuple-inferens i buildMode. Explicit map<SoundPlayRound> rättar grundorsaken,med byteidentisk emitterad JavaScript jämfört med före typannoteringen.15 riktade banktester omkörda;isolerad full4GiB app-TypeScript därefter exit0. Enbart den slutliga kontrollen räknas godkänd.",
+          "productionWarnings": "Befintlig chunkvarning;PWA603 filer147137.06KiB. Ingen prestandaacceptans."
+        },
+        "report": "docs/content-review/sound-play-fi-01.json",
+        "newBaseTasks": 38,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "verifiedAt": "2026-11-12T13:02:09.249065Z",
+        "productionBuildPassed": true,
+        "typecheckPassed": true,
+        "fullTypecheckPassed": true,
+        "codeTests": 88,
+        "testFiles": 15
       }
     },
     "objectSoundFix": {

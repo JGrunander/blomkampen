@@ -29,3 +29,11 @@ it('uses Finnish speech failure and mute messages without accepting an unheard e
  await waitFor(()=>expect(screen.getByText(/Tarkista suomenkielinen ääni/)).toBeTruthy());
  view.rerender(<SwedishSoundPlay language="fi" trainingMode="syllables" muted/>);vi.mocked(speakText).mockClear();fireEvent.click(screen.getByRole('button',{name:'Kuuntele uudelleen'}));expect(speakText).not.toHaveBeenCalled();expect(screen.getByText(/Laita ääni päälle/)).toBeTruthy();
 });
+
+it('renders a concrete nail for naula without printing the answer in the image',()=>{
+ const task=rounds.playableSoundRounds('fi','rhyme').find(r=>r[1]==='naula')!;vi.spyOn(rounds,'playableSoundRounds').mockReturnValue([task]);
+ render(<SwedishSoundPlay language="fi" trainingMode="rhyme"/>);
+ const card=screen.getByRole('button',{name:'Naula'}),image=card.querySelector('img')!;
+ expect(image.getAttribute('src')).toBe('/sound-play/nail.svg');expect(image.getAttribute('alt')).toBe('');expect(image.getAttribute('aria-hidden')).toBe('true');
+ fireEvent.click(screen.getByRole('button',{name:'Kuuntele: Naula'}));expect(speakText).toHaveBeenLastCalledWith('Naula','fi');
+});
