@@ -758,10 +758,10 @@
 }
 
 /* Matching corner controls on tablets in either orientation and computers.
-   Both dimensions grow 10% from the previous size in each orientation. */
+   Both dimensions grow an additional 10%; the mobile portrait exception stays unchanged. */
 @media (min-width: 768px) and (min-height: 600px) {
-  .game-audio-corner.game-audio-corner { scale: 1.1; transform-origin: top left; }
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.1; transform-origin: top right; }
+  .game-audio-corner.game-audio-corner { scale: 1.21; transform-origin: top left; }
+  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.21; transform-origin: top right; }
   .game-audio-corner.game-audio-corner > button,
   .game-fullscreen-corner.game-fullscreen-corner {
     box-sizing: border-box;
@@ -779,7 +779,7 @@
 }
 @media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
   .game-audio-corner.game-audio-corner,
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
+  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.452; }
 }
 
 /* Keep the pot on the centerline when hints appear in portrait rounds. */
