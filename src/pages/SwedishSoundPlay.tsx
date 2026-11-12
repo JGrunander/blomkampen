@@ -189,7 +189,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     if (!activity?.taps) return;
     const correct = taps === activity.taps;
     const unit = finnish ? (activity.unit === "words" ? (taps === 1 ? "sana" : "sanaa") : (taps === 1 ? "tavu" : "tavua")) : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
-    const reply = correct ? (finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0]} on ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : finnish ? "Kuuntele ja yritä uudelleen." : english ? "Listen and try again." : "Lyssna och försök igen.";
+    const reply = correct ? (finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0].replace(/\\.$/, "")} on ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : finnish ? "Kuuntele ja yritä uudelleen." : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
     // Keep the count after a wrong answer so the child can adjust it or reset manually.
