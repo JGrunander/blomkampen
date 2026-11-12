@@ -1,0 +1,51 @@
+import type {ContentLanguage} from "./validation";
+import type {SoundPlayRound} from "./swedishSoundPlayWords";
+
+// Stable concept order: names are localized explicitly, never inferred from pictures.
+const concepts = [
+  ["knock", "🚪"], ["phone", "☎️"], ["piano", "🎹"], ["drum", "🥁"],
+  ["clock", "⏰"], ["flute", "🪈"], ["siren", "🚑"], ["engine", "🏍️"],
+  ["rain", "🌧️"], ["guitar", "🎸"], ["ticking", "🕰️"], ["shutter", "📷"],
+  ["snowstorm", "🌨️💨"],
+] as const;
+const labels: Record<ContentLanguage, string[]> = {
+  sv: ["Dörr","Telefon","Piano","Trumma","Väckarklocka","Flöjt","Ambulans","Motorcykel","Regn","Gitarr","Klocka","Kamera","Snöstorm"],
+  en: ["Door","Telephone","Piano","Drum","Alarm clock","Flute","Ambulance","Motorcycle","Rain","Guitar","Clock","Camera","Snowstorm"],
+  fi: ["Ovi","Puhelin","Piano","Rumpu","Herätyskello","Huilu","Ambulanssi","Moottoripyörä","Sade","Kitara","Kello","Kamera","Lumimyrsky"],
+  nb: ["Dør","Telefon","Piano","Tromme","Vekkerklokke","Fløyte","Ambulanse","Motorsykkel","Regn","Gitar","Klokke","Kamera","Snøstorm"],
+  da: ["Dør","Telefon","Klaver","Tromme","Vækkeur","Fløjte","Ambulance","Motorcykel","Regn","Guitar","Ur","Kamera","Snestorm"],
+  de: ["Tür","Telefon","Klavier","Trommel","Wecker","Flöte","Krankenwagen","Motorrad","Regen","Gitarre","Uhr","Kamera","Schneesturm"],
+  es: ["Puerta","Teléfono","Piano","Tambor","Despertador","Flauta","Ambulancia","Motocicleta","Lluvia","Guitarra","Reloj","Cámara","Tormenta de nieve"],
+  fr: ["Porte","Téléphone","Piano","Tambour","Réveil","Flûte","Ambulance","Moto","Pluie","Guitare","Horloge","Appareil photo","Tempête de neige"],
+  sr: ["Врата","Телефон","Клавир","Бубањ","Будилник","Флаута","Хитна помоћ","Мотоцикл","Киша","Гитара","Сат","Фотоапарат","Снежна олуја"],
+  "zh-Hans": ["门","电话","钢琴","鼓","闹钟","长笛","救护车","摩托车","雨","吉他","时钟","照相机","暴风雪"],
+  ja: ["ドア","電話","ピアノ","太鼓","目覚まし時計","フルート","救急車","オートバイ","雨","ギター","時計","カメラ","吹雪"],
+  ko: ["문","전화기","피아노","북","알람 시계","플루트","구급차","오토바이","비","기타","시계","카메라","눈보라"],
+};
+export const objectSoundCopy: Record<ContentLanguage, {mode: string; question: string; error: string}> = {
+  sv: {mode:"Lyssna på ljud",question:"Vad hör du?",error:"Ljudet kunde inte spelas. Tryck på Spela igen."},
+  en: {mode:"Recognise sounds",question:"What can you hear?",error:"The sound could not play. Press Listen again."},
+  fi: {mode:"Tunnista ääni",question:"Mitä kuulet?",error:"Ääntä ei voitu toistaa. Yritä uudelleen."},
+  nb: {mode:"Kjenn igjen lyden",question:"Hva hører du?",error:"Lyden kunne ikke spilles av. Prøv igjen."},
+  da: {mode:"Genkend lyden",question:"Hvad hører du?",error:"Lyden kunne ikke afspilles. Prøv igen."},
+  de: {mode:"Geräusche erkennen",question:"Was hörst du?",error:"Der Ton konnte nicht abgespielt werden. Versuche es erneut."},
+  es: {mode:"Reconoce el sonido",question:"¿Qué oyes?",error:"No se pudo reproducir el sonido. Inténtalo de nuevo."},
+  fr: {mode:"Reconnaître les sons",question:"Qu’entends-tu ?",error:"Le son n’a pas pu être lu. Réessaie."},
+  sr: {mode:"Препознај звук",question:"Шта чујеш?",error:"Звук није могао да се пусти. Покушај поново."},
+  "zh-Hans": {mode:"辨认声音",question:"你听到了什么？",error:"无法播放声音。请重试。"},
+  ja: {mode:"音を聞き分けよう",question:"何の音が聞こえる？",error:"音を再生できませんでした。もう一度試してください。"},
+  ko: {mode:"소리 알아맞히기",question:"무슨 소리가 들리나요?",error:"소리를 재생할 수 없습니다. 다시 시도해 주세요."},
+};
+export function objectSound(language: ContentLanguage, word: string) {
+  const index = labels[language].indexOf(word);
+  if (index < 0) return undefined;
+  return {clip: concepts[index][0], picture: concepts[index][1]};
+}
+export function objectSoundRounds(language: ContentLanguage): SoundPlayRound[] {
+  return concepts.map(([clip], index) => {
+    const names = labels[language];
+    const choices = [names[(index + 3) % names.length], names[(index + 7) % names.length]];
+    choices.splice(index % 3, 0, names[index]);
+    return [objectSoundCopy[language].question, names[index], choices, {clip, stage:"listen"}];
+  });
+}

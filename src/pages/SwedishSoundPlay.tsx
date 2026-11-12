@@ -1,3 +1,4 @@
+import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -20,6 +21,7 @@ import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
 const audioClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.mp3", {
   eager: true, import: "default", query: "?url",
 });
+const stormClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.wav", {eager: true, import: "default", query: "?url"});
 const pictureIndices = new Map(listeningPictures.map(([name], index) => [name, index]));
 const sheets = import.meta.glob<string>("/src/assets/bornholmslek/bilder-*.webp", {
   eager: true, import: "default", query: "?url",
@@ -84,6 +86,22 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     };
   }, []);
 
+  function playObjectSound(name: string) {
+    stopPlayback();
+    setAudioIssue("");
+    if (muted || isAudioMuted()) return;
+    const url = audioClips[`/src/assets/bornholmslek/ljud/${name}.mp3`]
+      ?? stormClips[`/src/assets/bornholmslek/ljud/${name}.wav`];
+    if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
+    const clip = new Audio(url);
+    audio.current = clip;
+    const failed = () => {
+      if (audio.current === clip) setAudioIssue(objectSoundCopy[language].error);
+    };
+    clip.onerror = failed;
+    void clip.play().catch(failed);
+  }
+
   function playRound(item: SoundPlayRound) {
     stopPlayback();
     setAudioIssue("");
@@ -96,7 +114,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const generation = playbackGeneration.current;
       const startClip = () => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        const clip = new Audio(audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]);
+        const url = audioClips[`/src/assets/bornholmslek/ljud/${activity.clip}.mp3`]
+          ?? stormClips[`/src/assets/bornholmslek/ljud/${activity.clip}.wav`];
+        if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
+        const clip = new Audio(url);
         audio.current = clip;
         const onError = () => {
           if (audio.current === clip) setAudioIssue(english ? "Press Listen again to hear the sound." : "Tryck på Spela igen för att höra ljudet.");
@@ -104,7 +125,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         clip.onerror = onError;
         void clip.play().catch(onError);
       };
-      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : " Lyssna och välj en bild."), language)).then(result => {
+      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : ""), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
         if (result !== "spoken") setAudioIssue(english ? "The instruction could not be spoken. The sound can still play." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
@@ -157,6 +178,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   useEffect(() => { playRound(round); }, [round, language]);
   useEffect(() => { if (muted) stopPlayback(); }, [muted]);
   const activity = round[3];
+  const environmental = activity?.stage === "listen";
   const taskLabel = activity?.taps
     ? (english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
     : activity?.clip ? round[0] : english ? "Listen and choose a picture" : "Lyssna och välj en bild";
@@ -227,10 +249,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               borderColor: "#68b876",
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
-            {language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
+            {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : language !== "sv" ? <span aria-hidden="true" className="block text-4xl">{local?.pictures[word] ?? englishPictures[word]}</span> : <Picture word={word} />}
             <span className="mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
           </button>
-          <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => say(soundPlayText(word))} className="mx-auto flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border bg-card px-2 py-2 text-xs sm:text-sm font-bold">
+          <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-11 max-w-full items-center justify-center gap-1.5 rounded-full border bg-card px-2 py-2 text-xs sm:text-sm font-bold">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>
           </div>)}</div>}

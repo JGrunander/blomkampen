@@ -1,3 +1,4 @@
+import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
 import type { ContentLanguage } from "./validation";
 import { englishPictures, englishRounds, englishMemoryWords } from "./englishSoundPlay";
@@ -90,14 +91,15 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
 }
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
+  if (mode === "listen") return objectSoundRounds(language);
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
   if (language === "en") {
     if (mode === "sentence" || mode === "syllables") return englishTapRounds(mode);
-    if (mode === "listen" || mode === "compounds" || mode === "ending") return englishGuidedRounds(mode);
+    if (mode === "compounds" || mode === "ending") return englishGuidedRounds(mode);
     if (mode === "memory") return (["first", "middle", "last"] as const).flatMap(kind => buildMode(language, kind, pictures));
     if (mode === "all" || mode === "course") {
       // Positional listening memory is a separate game. Phoneme synthesis needs English recordings.
-      const banks = [englishGuidedRounds("listen"), buildMode(language, "rhyme", pictures),
+      const banks = [objectSoundRounds(language), buildMode(language, "rhyme", pictures),
         englishTapRounds("sentence"), englishTapRounds("syllables"), englishGuidedRounds("compounds"),
         buildMode(language, "onset", pictures), englishGuidedRounds("ending")];
       return banks.flat();
@@ -111,13 +113,13 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (language === "sv") return tapRounds(mode);
     mode = "all";
   }
-  if (mode === "listen" || mode === "phonemes" || mode === "compounds" || mode === "ending") {
+  if (mode === "phonemes" || mode === "compounds" || mode === "ending") {
     if (language === "sv") return guidedRounds(mode);
     mode = "all";
   }
   if (mode === "memory") mode = "all";
   if (language === "sv" && (mode === "all" || mode === "course")) {
-    const banks = [guidedRounds("listen"), buildMode(language, "rhyme", pictures),
+    const banks = [objectSoundRounds(language), buildMode(language, "rhyme", pictures),
       tapRounds("sentence"), tapRounds("syllables"), guidedRounds("compounds"),
       buildMode(language, "onset", pictures), guidedRounds("ending"), guidedRounds("phonemes")];
     const block = mode === "course" ? 3 : 1;
@@ -131,7 +133,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   }
   if (mode === "course") mode = "all";
   if (mode !== "all") return buildMode(language, mode, pictures);
-  const banks = modes.map(kind => buildMode(language, kind, pictures));
+  const banks = [objectSoundRounds(language), ...modes.map(kind => buildMode(language, kind, pictures))];
   const rounds: SoundPlayRound[] = [];
   for (let i = 0; i < Math.max(...banks.map(bank => bank.length)); i++) {
     for (const bank of banks) if (i < bank.length) rounds.push(bank[i]);

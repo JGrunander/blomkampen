@@ -11290,7 +11290,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEn03",
+    "latestCheckpoint": "objectSoundFix20261112",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11312,27 +11312,27 @@
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
-        "baseTasks": 344,
-        "remaining": "Svenska:300 äldre källpar bedömda,4 konkreta bilder förbättrade och3 kontrastfamiljer skyddade.1300 källbetydelser bedömda men endast1004 fasta/vectorbilder visuellt verifierade;296 native-glyphvisningar och verklig TTS/26 klipp/browser/iPad kvar till slutöversyn. Engelskt första oberoende käll-/kodblock följs i egen språkstatus. Svenskan inte fullständigt klar.",
+        "baseTasks": 345,
+        "remaining": "Svenska:300 äldre källpar bedömda,4 konkreta bilder förbättrade och3 kontrastfamiljer skyddade.1300 källbetydelser bedömda men endast1004 fasta/vectorbilder visuellt verifierade;296 native-glyphvisningar och verklig TTS/26 klipp/browser/iPad kvar till slutöversyn. Engelskt första oberoende käll-/kodblock följs i egen språkstatus. Svenskan inte fullständigt klar. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
         "complete": false,
         "moments": {
           "all": {
-            "baseTasks": 344,
-            "variants": 6348,
-            "distinctPictureAnswers": 154,
-            "distinctClips": 26
+            "baseTasks": 345,
+            "variants": 5349,
+            "distinctPictureAnswers": 159,
+            "distinctClips": 27
           },
           "course": {
-            "baseTasks": 344,
-            "variants": 6348,
-            "distinctPictureAnswers": 154,
-            "distinctClips": 26
+            "baseTasks": 345,
+            "variants": 5349,
+            "distinctPictureAnswers": 159,
+            "distinctClips": 27
           },
           "listen": {
-            "baseTasks": 12,
-            "variants": 1012,
-            "distinctPictureAnswers": 12,
-            "distinctClips": 12
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
           },
           "rhyme": {
             "baseTasks": 38,
@@ -11383,9 +11383,9 @@
             "distinctClips": 0
           }
         },
-        "pictureAnswerTargets": 154,
-        "clipReferences": 26,
-        "variants": 6348,
+        "pictureAnswerTargets": 159,
+        "clipReferences": 27,
+        "variants": 5349,
         "linguisticallyReviewedMainPathTasks": 318,
         "remainingMainPathTextAssessments": 26,
         "memorySequencesMachineChecked": 5309,
@@ -11398,28 +11398,28 @@
       "en": {
         "status": "Engelsk slutljudsbank breddad;fonemklipp och slutacceptanser återstår",
         "complete": false,
-        "baseTasks": 595,
+        "baseTasks": 596,
         "newBaseTasks": 284,
         "linguisticallyReviewedMainPathTasks": 595,
         "remainingMainPathTextAssessments": 0,
         "moments": {
           "all": {
-            "baseTasks": 595,
-            "variants": 4596,
-            "distinctPictureAnswers": 147,
-            "distinctClips": 12
+            "baseTasks": 596,
+            "variants": 4597,
+            "distinctPictureAnswers": 150,
+            "distinctClips": 13
           },
           "course": {
-            "baseTasks": 595,
-            "variants": 4596,
-            "distinctPictureAnswers": 147,
-            "distinctClips": 12
+            "baseTasks": 596,
+            "variants": 4597,
+            "distinctPictureAnswers": 150,
+            "distinctClips": 13
           },
           "listen": {
-            "baseTasks": 12,
-            "variants": 12,
-            "distinctPictureAnswers": 12,
-            "distinctClips": 12
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
           },
           "rhyme": {
             "baseTasks": 24,
@@ -11496,77 +11496,287 @@
             "status": "Saknas;engelska fonemklipp behöver skapas och provlyssnas."
           }
         },
-        "pictureAnswerTargets": 147,
+        "pictureAnswerTargets": 150,
         "pictureSourceLabels": 1303,
-        "clipReferences": 12,
+        "clipReferences": 13,
         "newAudioFiles": 0,
-        "variants": 4596,
+        "variants": 4597,
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Engelska:595 huvuduppgifter källbedömda;96 slutljudsuppgifter med95 skilda bildmål. Fonemsyntes med granskade engelska klipp saknas. Full bildbank/vald faktisk en-röst/12 miljöklipp/browser/iPad kvar. Regionala varianter och övriga språk har egna acceptanser.",
+        "remaining": "Engelska:595 huvuduppgifter källbedömda;96 slutljudsuppgifter med95 skilda bildmål. Fonemsyntes med granskade engelska klipp saknas. Full bildbank/vald faktisk en-röst/12 miljöklipp/browser/iPad kvar. Regionala varianter och övriga språk har egna acceptanser. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
         "reviewedRhymeTasks": 24,
         "reviewedOnsetTasks": 263
       },
       "fi": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Stavelser samt kort/lång vokal och enkel/dubbel konsonant i tydliga ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Stavelser samt kort/lång vokal och enkel/dubbel konsonant i tydliga ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "nb": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Vardagsord och sammansättningar; konsekvent vald norsk röst. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Vardagsord och sammansättningar; konsekvent vald norsk röst. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "da": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Hörbara ordgränser, stavelser och slutljud i faktiskt upplästa exempel. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Hörbara ordgränser, stavelser och slutljud i faktiskt upplästa exempel. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "es": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Kombinera/dela talade stavelser och enkla ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Kombinera/dela talade stavelser och enkla ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "fr": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Tydliga muntliga stavelser, hörbara slutljud och kontextkänsliga uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Tydliga muntliga stavelser, hörbara slutljud och kontextkänsliga uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "de": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Sammansättningar och slutljud utifrån uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Sammansättningar och slutljud utifrån uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1306,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1306,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "sr": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Segmentering och syntes med lokalt uttal och kyrilliska etiketter. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Segmentering och syntes med lokalt uttal och kyrilliska etiketter. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1313,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "zh-Hans": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Tonkontraster i kontrollerad kontext, förenklade tecken, entydiga bilder och explicit segmentering. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Tonkontraster i kontrollerad kontext, förenklade tecken, entydiga bilder och explicit segmentering. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1305,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1305,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "ja": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Mora med uttryckliga facit inklusive ん, っ och långa vokaler. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Mora med uttryckliga facit inklusive ん, っ och långa vokaler. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1308,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1308,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "ko": {
         "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Talade stavelser och hörbara slutljud; uttalsform både isolerat och i instruktionen. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "baseTasks": 5631,
+        "remaining": "Talade stavelser och hörbara slutljud; uttalsform både isolerat och i instruktionen. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "complete": false,
+        "moments": {
+          "listen": {
+            "baseTasks": 13,
+            "variants": 13,
+            "distinctPictureAnswers": 13,
+            "distinctClips": 13
+          },
+          "all": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1303,
+            "distinctClips": 13
+          },
+          "course": {
+            "baseTasks": 5631,
+            "variants": 8631,
+            "distinctPictureAnswers": 1303,
+            "distinctClips": 13
+          }
+        },
+        "variants": 8631
       },
       "is": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11607,35 +11817,24 @@
     },
     "next": "Fortsätt engelska ljudlekar:granskade engelska fonemklipp och bildbank. Fortsätt oberoende innehållsarbete när faktisk röst/browser/iPad saknas;inga oförändrade blockerade prober. Därefter finska enligt kön.",
     "latestVerifiedRun": {
-      "id": "soundPlayEn03",
-      "date": "2026-11-12T09:24:54.590061Z",
-      "baseCommit": "4861b03d368436522b1ce66786ffe004ec90813b",
-      "report": "docs/content-review/sound-play-en-03.json",
+      "id": "objectSoundFix20261112",
+      "date": "2026-11-12T10:44:33.439Z",
+      "baseCommit": "aea463b6f2cfe619db60afd148b8753e299147a2",
+      "report": "docs/content-review/object-sound-fix-2026-11-12.json",
       "complete": false,
-      "newBaseTasks": 64,
-      "reviewedSourceRows": 64,
-      "actualAudioVerified": false,
-      "physicalIPadVerified": false,
       "verification": {
+        "bankInvariantChecks": true,
+        "tsxSyntaxTranspilation": true,
+        "fullTypecheck": false,
+        "fullProductionBuild": false,
         "actualAudioListening": false,
-        "normalBrowser": false,
         "physicalIPad": false,
-        "baselineProductionBuildPassed": true,
-        "sourceReviewedTasks": 64,
+        "normalBrowser": false,
         "codeTests": 47,
-        "testFiles": 10,
-        "productionBuildPassed": true,
-        "typecheckPassed": true,
-        "contentBuildPassed": true,
-        "actualClueLookups": 1800,
-        "ordinaryRuntimeSha": "e29cab55b155319db35594d45c3d999bd58a9f83",
-        "developmentFailures": "Tidiga körningar mot ofärdigt utkast och överlappande testloggar räknas inte godkända. Endast separat slutlogg47 godkända tester används.",
-        "productionWarnings": "Befintlig chunkvarning och PWA603 filer/147134.67KiB;kvar till prestandaöversyn."
-      },
-      "productionBuildPassed": true,
-      "typecheckPassed": true,
-      "codeTests": 47,
-      "testFiles": 10
+        "testFiles": 4,
+        "componentPlaybackAll12Languages": true,
+        "audioFileHeaders": true
+      }
     },
     "checkpoints": {
       "soundPlaySv01": {
@@ -11991,7 +12190,295 @@
             "Befintlig chunkstorleksvarning;PWA603 filer,147120.51KiB. Ingen prestandaacceptans här."
           ]
         }
+      },
+      "objectSoundFix20261112": {
+        "id": "objectSoundFix20261112",
+        "date": "2026-11-12T10:44:33.439Z",
+        "baseCommit": "aea463b6f2cfe619db60afd148b8753e299147a2",
+        "scope": "Användarbeställd rättning av sakljud i alla 12 befintliga språk. Övriga ljud-/ordmoment bevaras.",
+        "implementation": [
+          "Gemensam uttrycklig ljudbank och lokala namn/frågor för sv,en,fi,nb,da,de,es,fr,sr,zh-Hans,ja,ko.",
+          "Frågan kan läsas upp före sakljudet. Bildknappar i listen spelar bara det valda objektets klipp; ingen uppläsning av namnet eller ord-TTS-fallback.",
+          "Endast 13 ljudkopplade objekt erbjuds; vanliga Snö och Ko ingår inte eftersom de saknar motsvarande sakljudsklipp i banken.",
+          "Snöstorm använder nytt egenproducerat 4 sekunder långt WAV-storm/vindljud, inte ord-sno.mp3. Vindljud kan inte ensamt bevisa snöfall; ingen vanlig vind erbjuds som konkurrerande svar.",
+          "Alla språk får separat val för ljudigenkänning och ljuduppgifter i blandat läge; sv/en även i stegvis kurs.",
+          "Oförändrade övriga moment använder fortfarande uppläsning av bildnamn."
+        ],
+        "counts": {
+          "languages": 12,
+          "environmentalTasksPerLanguage": 13,
+          "optionMappingsChecked": 468,
+          "ordinaryVocabularyEntriesAdded": 0,
+          "newAudioFiles": 1
+        },
+        "verification": {
+          "bankInvariantChecks": true,
+          "tsxSyntaxTranspilation": true,
+          "fullTypecheck": false,
+          "fullProductionBuild": false,
+          "actualAudioListening": false,
+          "physicalIPad": false,
+          "normalBrowser": false,
+          "codeTests": 47,
+          "testFiles": 4,
+          "componentPlaybackAll12Languages": true,
+          "audioFileHeaders": true
+        },
+        "remaining": "Fullt produktionsbygge och full typkontroll, faktisk provlyssning av befintliga klipp och nya stormljudet samt webbläsare/iPad. Språkens övriga muntliga uppgifter behåller sin tidigare öppna status.",
+        "workflow": "Direkt uttrycklig användarorder att genomföra nu i denna chatt efter rapporterad gemensam-host-blockering. GitHub-sparning använder färsk main och expected-SHA; ingen samtidig ändring skrivs över.",
+        "measuredRuntimeCounts": {
+          "sv": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 345,
+              "variants": 5349,
+              "distinctPictureAnswers": 159,
+              "distinctClips": 27
+            },
+            "course": {
+              "baseTasks": 345,
+              "variants": 5349,
+              "distinctPictureAnswers": 159,
+              "distinctClips": 27
+            }
+          },
+          "fi": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            }
+          },
+          "da": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            }
+          },
+          "nb": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            }
+          },
+          "en": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 596,
+              "variants": 4597,
+              "distinctPictureAnswers": 150,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 596,
+              "variants": 4597,
+              "distinctPictureAnswers": 150,
+              "distinctClips": 13
+            }
+          },
+          "es": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            }
+          },
+          "fr": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            }
+          },
+          "de": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1306,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1306,
+              "distinctClips": 13
+            }
+          },
+          "sr": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1313,
+              "distinctClips": 13
+            }
+          },
+          "zh-Hans": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1305,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1305,
+              "distinctClips": 13
+            }
+          },
+          "ko": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1303,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1303,
+              "distinctClips": 13
+            }
+          },
+          "ja": {
+            "listen": {
+              "baseTasks": 13,
+              "variants": 13,
+              "distinctPictureAnswers": 13,
+              "distinctClips": 13
+            },
+            "all": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1308,
+              "distinctClips": 13
+            },
+            "course": {
+              "baseTasks": 5631,
+              "variants": 8631,
+              "distinctPictureAnswers": 1308,
+              "distinctClips": 13
+            }
+          }
+        },
+        "countingNote": "Helhetsmått är maskinellt räknade runtime-identiteter och bildsvarsstavningar, inte språk-/ljudgranskade uppgifter eller unika begrepp."
       }
+    },
+    "objectSoundFix": {
+      "languages": 12,
+      "environmentalTasksPerLanguage": 13,
+      "optionMappingsChecked": 468,
+      "ordinaryVocabularyEntriesAdded": 0,
+      "newAudioFiles": 1,
+      "report": "docs/content-review/object-sound-fix-2026-11-12.json",
+      "remaining": "Fullt produktionsbygge och full typkontroll, faktisk provlyssning av befintliga klipp och nya stormljudet samt webbläsare/iPad. Språkens övriga muntliga uppgifter behåller sin tidigare öppna status."
     }
   },
   "recoveryRun43": {
@@ -12039,8 +12526,8 @@
   "bornholmslekDecision20261111": {
     "status": "historiska beslut bevarade;aktuell språkvis utveckling i soundPlayContinuation",
     "commits": {
-      "5af9d424": "Svensk muntlig lyssna/välj utan avslöjande svarstext.",
       "38676527": "Svensk stegvis ljudträning;lyssningsminne separat.",
+      "5af9d424": "Svensk muntlig lyssna/välj utan avslöjande svarstext.",
       "9e84f259": "Historisk sexlägesutökning1000 extra varianter/moment på12 språk;aktuella svenska och engelska huvudspår har senare språkegen ombyggnad."
     },
     "counterPolicy": "Bildbankens etiketter och spelbara mål/grunduppgifter/varianter redovisas separat från ordkatalogen.1300 ursprungliga engelska bildetiketter är inte1300 nya katalogövningar. Regionala språkval räknas separat."
