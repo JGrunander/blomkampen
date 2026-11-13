@@ -95,7 +95,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
-  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
@@ -168,6 +168,17 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       serbianSentenceRounds(),serbianSyllableRounds(),
       buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+    ].flat();
+  }
+  // Mandarin keeps its positional listening memory separate from the
+  // everyday oral game; picture-option permutations are not new base tasks.
+  // Tone-sensitive rhyme/onset facit still require actual zh-CN TTS listening.
+  if (language === "zh-Hans") {
+    if (mode === "memory") return (["first","middle","last"] as const)
+      .flatMap(kind => buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language), buildMode(language,"rhyme",pictures),
+      buildMode(language,"blend",pictures), buildMode(language,"onset",pictures),
     ].flat();
   }
   if (language === "en") {
