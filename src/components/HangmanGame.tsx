@@ -1517,8 +1517,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   {(isSignCategory ? !withoutFailure : !isCurrentWordSpecial) && (
                   <motion.div 
                     className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
-                    initial={{ opacity: 0 }}
+                    role="img"
+                    aria-label={`${gameText(language, "Fel", "Wrong", "Грешке")}: ${wrongGuesses} / ${maxWrongGuesses}`}
+                    lang={language}
+                    initial={reduceMotion ? false : { opacity: 0 }}
                     animate={{ opacity: 1 }}
+                    transition={reduceMotion ? { duration: 0 } : undefined}
                   >
                     <span className="text-[10px] sm:text-xs md:text-sm font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50" style={{ fontFamily: "'Baloo 2', cursive" }}>
                       {gameText(language, "Fel", "Wrong", "Грешке")}
@@ -1540,8 +1544,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                                       ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
                                       : "bg-white border-2 border-red-300 shadow-sm"
                                   }`} 
-                                  animate={i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                                  transition={{ duration: 0.3 }} 
+                                  animate={reduceMotion ? { scale: 1 } : i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                                  transition={{ duration: reduceMotion ? 0 : 0.3 }} 
                                 />
                               ))}
                             </div>
@@ -1557,8 +1561,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                                           ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
                                           : "bg-white border-2 border-red-300 shadow-sm"
                                       }`} 
-                                      animate={dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
-                                      transition={{ duration: 0.3 }} 
+                                      animate={reduceMotion ? { scale: 1 } : dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
+                                      transition={{ duration: reduceMotion ? 0 : 0.3 }} 
                                     />
                                   );
                                 })}

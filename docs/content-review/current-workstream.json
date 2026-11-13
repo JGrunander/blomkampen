@@ -13916,46 +13916,122 @@
         "recovery": "Ny pinnad main och exakt blob-SHA-jämförelse vid återställning av byggkopian. Eget livstidsbundet OS-flock med sparat sessionshandtag; färsk main och expected_sha före GitHub-sparning. Ingen force eller automatisk sammanslagning. Befintliga språkbanker, utkast och katalog-/ljudhistorik bevaras.",
         "cloudflare": "Separat uppskjutet; inga prober eller deploymentanspråk.",
         "status": "implemented-source-component-production-typecheck-verified;actual-device-open"
+      },
+      {
+        "id": "uiMistakeCounter01",
+        "date": "2026-11-13T08:34:44.515Z",
+        "baseCommit": "0af98f7e2ae100b89461d057cd960fe1889f0b6f",
+        "scope": "Ordinarie felräknarens hjälpmedelsbeskrivning och minskad Framer-rörelse i båda prickraderna. Befintlig felräkning, gränser, kategorivillkor och spelregler bevaras.",
+        "overview": {
+          "summary": "Felräknaren beskriver antal fel och gräns för hjälpmedel på tolv GUI-språk. Prickarna och räknarens entré blir stilla vid minskad rörelse utan att rundan återställs.",
+          "remaining": "Övriga Framer-entréer/portaler och faktisk webbläsar-/skärmläsar-/iPad-kontroll återstår. Historisk sångspråkslucka kvarstår."
+        },
+        "findings": [
+          {
+            "id": "mistake-state-color-dots-only",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Starta en vanlig runda och läs felindikatorns hjälpmedelsinformation; gissa fyra felaktiga tecken. Tidigare fanns etiketten Fel och färgade prickar men inget sammanhållet textvärde för antal fel/gräns.",
+            "impact": "Barn/lärare som använder hjälpmedel saknade motsvarande numerisk information om rundans felstatus.",
+            "fix": "Befintlig indikator får role=img med språkmarkerat namn som återanvänder dess befintliga GUI-etikett och exakta wrongGuesses/maxWrongGuesses-värden. Ingen live-region eller ny TTS införs. Befintlig synlighet för specialkategorier lämnas oförändrad.",
+            "coverage": "Tolv GUI-språk vid start, fyra fel över båda raderna, rätt gissning utan ändrat felantal och lärargräns fem med ojämna rader. Inte full acceptans av varje specialkategori eller terminalt modalflöde."
+          },
+          {
+            "id": "mistake-pulse-ignores-reduced-motion",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Aktivera minskad rörelse och gör en felgissning, även första pricken på nedre raden. Skalningspulsen kom från Framer och stoppades inte av den tidigare CSS-regeln.",
+            "fix": "Båda raderna får statisk scale=1 och duration=0 vid minskad rörelse; räknarens egen entré avstår initial rörelse och väntetid. Normal puls bevaras när rörelse tillåts. Levande preferensbyte återställer inte ord, felantal eller fokus."
+          }
+        ],
+        "verification": {
+          "baseline": "Föräldrakontrollpunkten uiHintMotion01 verifierad på main med 243 riktade tester, produktions-/innehållsbygge och full typkontroll. Fortsatt eget OS-flock i samma körning.",
+          "beforeTests": {
+            "failed": 15,
+            "passed": 0,
+            "total": 15,
+            "note": "Ytterligare bevarandefall med lärargräns fem tillkom därefter."
+          },
+          "fixtureCorrection": "Danskans befintliga etikett är FEJL, inte Fejl. Testet rättades till exakt befintlig text; ingen översättning ändrades. Tidigare riktad/bred körning med detta testfel räknas inte som godkänd.",
+          "afterTests": {
+            "passed": 259,
+            "files": 22,
+            "newCases": 16,
+            "scope": "257 tester i ren samlad körning av 21 filer plus två riktade sång-UI-fall (sex övriga sångfall ej körda där). Slutomkörningen täcker även första blockets 14 nya fall; tidigare misslyckade fixturekörningar är inte godkända."
+          },
+          "productionBuild": "passed-exit0",
+          "contentBuild": "passed-as-part-of-production-build",
+          "fullTypecheck": "passed-exit0-4GiB",
+          "targetedLint": {
+            "exitCode": 0,
+            "errors": 0,
+            "existingWarnings": 10,
+            "note": "Befintliga hookberoendevarningar i HangmanGame; inga nya hookar eller beroendelistor ändras i detta block."
+          },
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "screenReader": false,
+          "actualTTS": false,
+          "limits": "React/jsdom, simulerade mediahändelser och instrumenterade Framer-props; inga faktiska animations-, röst-, skärmläsar- eller iPad-tester. Bildgruppens avläsning och upptäckbarhet måste verifieras i verkliga hjälpmedel.",
+          "ordinaryBankByteIdentical": true,
+          "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+        },
+        "counts": {
+          "newEntries": 0,
+          "newSoundTasks": 0,
+          "linguisticPairsReviewed": 0,
+          "newRegressionCases": 16,
+          "guiLocalesTested": 12,
+          "newGuiTranslations": 0
+        },
+        "next": "Fortsätt ordinarie GUI-/spelregelgranskning med återstående Framer-entréer och portaler samt hjälpmedelsläsning i övriga maskade vyer. I slutöversynen: läs felräknaren efter rätt/fel på fysisk enhet, testa gränser/specialkategorier och minskad rörelse i båda prickrader. Behåll sångspråksluckan och övriga språk-/enhetskontroller öppna.",
+        "recovery": "Fortsättning efter egen verifierad kontrollpunkt. Eget livstidsbundet OS-flock och färsk main/expected_sha; ingen sammanslagning på konkurrerande main. Språkbanker, fonologi, katalog-/ljudhistorik och scheman bevaras.",
+        "cloudflare": "Separat uppskjutet; inga prober eller deploymentanspråk.",
+        "status": "implemented-source-component-production-typecheck-verified;actual-device-open"
       }
     ],
-    "latestGuiCheckpoint": "uiHintMotion01",
+    "latestGuiCheckpoint": "uiMistakeCounter01",
     "latestGuiRun": {
-      "id": "uiHintMotion01",
-      "date": "2026-11-13T08:27:18.995Z",
-      "baseCommit": "fceb6396a028afcbe26e9ac3a66a4bdbda63044d",
-      "scope": "Minskad rörelse för ledtrådskortets entré, uppläsningsknapp och nästa-ord-kontroll samt alla tre typer av hjälpruta. Inga språkbanker, fonologiska regler eller gissningsalgoritmer ändras.",
+      "id": "uiMistakeCounter01",
+      "date": "2026-11-13T08:34:44.515Z",
+      "baseCommit": "0af98f7e2ae100b89461d057cd960fe1889f0b6f",
+      "scope": "Ordinarie felräknarens hjälpmedelsbeskrivning och minskad Framer-rörelse i båda prickraderna. Befintlig felräkning, gränser, kategorivillkor och spelregler bevaras.",
       "overview": {
-        "summary": "Ledtrådskort och hjälprutor följer nu minskad rörelse även när inställningen ändras under rundan. Fokus, ledtrådsspråk och knappåtgärder bevaras.",
-        "remaining": "Övriga Framer-entréer, felräknarens pulser och övriga portaler samt faktisk webbläsar-/skärmläsar-/iPad-kontroll återstår. Sångspråkens historiska lucka är fortfarande öppen."
+        "summary": "Felräknaren beskriver antal fel och gräns för hjälpmedel på tolv GUI-språk. Prickarna och räknarens entré blir stilla vid minskad rörelse utan att rundan återställs.",
+        "remaining": "Övriga Framer-entréer/portaler och faktisk webbläsar-/skärmläsar-/iPad-kontroll återstår. Historisk sångspråkslucka kvarstår."
       },
       "findings": [
         {
-          "id": "hint-motion-ignores-preference",
+          "id": "mistake-state-color-dots-only",
           "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Aktivera minskad rörelse och visa ledtrådskortet eller erbjudanden om ledtråd, enklare ledtråd och bokstav. Kortet skalar in, ljud-/nästa-kontroller skalar vid interaktion och hjälprutorna behåller spring-entré/exit. Byt preferens medan vyn är monterad.",
-          "impact": "Dekorativ rörelse i ledtråds- och hjälpflödet följer inte enhetens val, trots ordspelets tidigare CSS-/tangentbordsrättning.",
-          "fix": "Båda komponenterna använder befintlig levande useSystemReducedMotion. Minskad rörelse ger initial=false och duration=0 för kort/hjälpruta; ljud- och nästa-kontroller får inga hover-/tryckskalningar. Slutläge och ordinarie animationer när rörelse tillåts bevaras.",
-          "preservation": "Fyra motion-wrappers ändras. Tre hjälptyper, visningsvillkor, exakta ledtrådstexter, separat ledtrådsspråk, TTS-anropsargument, fokus, callbacks och befintlig geografisk metadata/porträttlayout bevaras."
+          "reproduction": "Starta en vanlig runda och läs felindikatorns hjälpmedelsinformation; gissa fyra felaktiga tecken. Tidigare fanns etiketten Fel och färgade prickar men inget sammanhållet textvärde för antal fel/gräns.",
+          "impact": "Barn/lärare som använder hjälpmedel saknade motsvarande numerisk information om rundans felstatus.",
+          "fix": "Befintlig indikator får role=img med språkmarkerat namn som återanvänder dess befintliga GUI-etikett och exakta wrongGuesses/maxWrongGuesses-värden. Ingen live-region eller ny TTS införs. Befintlig synlighet för specialkategorier lämnas oförändrad.",
+          "coverage": "Tolv GUI-språk vid start, fyra fel över båda raderna, rätt gissning utan ändrat felantal och lärargräns fem med ojämna rader. Inte full acceptans av varje specialkategori eller terminalt modalflöde."
+        },
+        {
+          "id": "mistake-pulse-ignores-reduced-motion",
+          "type": "confirmed",
+          "priority": "P2",
+          "reproduction": "Aktivera minskad rörelse och gör en felgissning, även första pricken på nedre raden. Skalningspulsen kom från Framer och stoppades inte av den tidigare CSS-regeln.",
+          "fix": "Båda raderna får statisk scale=1 och duration=0 vid minskad rörelse; räknarens egen entré avstår initial rörelse och väntetid. Normal puls bevaras när rörelse tillåts. Levande preferensbyte återställer inte ord, felantal eller fokus."
         }
       ],
       "verification": {
-        "baselineProductionBuild": "passed-exit0",
-        "correctedBaselineTests": {
-          "failed": 8,
-          "passed": 6,
-          "total": 14
+        "baseline": "Föräldrakontrollpunkten uiHintMotion01 verifierad på main med 243 riktade tester, produktions-/innehållsbygge och full typkontroll. Fortsatt eget OS-flock i samma körning.",
+        "beforeTests": {
+          "failed": 15,
+          "passed": 0,
+          "total": 15,
+          "note": "Ytterligare bevarandefall med lärargräns fem tillkom därefter."
         },
-        "newTargetedCases": {
-          "passed": 14,
-          "scope": "Båda preferenslägena, riktiga simulerade matchMedia-händelser i båda riktningar, kvarvarande fokus, fransk ledtråd/engelskt GUI, ljud- och hjälpknappar, dolda hjälpåtgärder."
-        },
-        "fixtureCorrection": "Den första testfixturen krävde blanksteg där befintliga knapptexter har avsiktliga radbrytningar. Matcharen normaliserar nu endast whitespace före exakt namnjämförelse. Både oförändrad bas och rättad kod kördes därefter om separat. Misslyckade tidigare körningar räknas inte som godkända.",
+        "fixtureCorrection": "Danskans befintliga etikett är FEJL, inte Fejl. Testet rättades till exakt befintlig text; ingen översättning ändrades. Tidigare riktad/bred körning med detta testfel räknas inte som godkänd.",
         "afterTests": {
-          "passed": 243,
-          "files": 21,
-          "newCases": 14,
-          "scope": "241 tester i ren samlad körning av 20 filer samt två riktade sång-UI-fall (sex övriga sångfall ej körda där; historiskt inventeringsfel kvarstår öppet)."
+          "passed": 259,
+          "files": 22,
+          "newCases": 16,
+          "scope": "257 tester i ren samlad körning av 21 filer plus två riktade sång-UI-fall (sex övriga sångfall ej körda där). Slutomkörningen täcker även första blockets 14 nya fall; tidigare misslyckade fixturekörningar är inte godkända."
         },
         "productionBuild": "passed-exit0",
         "contentBuild": "passed-as-part-of-production-build",
@@ -13963,26 +14039,27 @@
         "targetedLint": {
           "exitCode": 0,
           "errors": 0,
-          "warnings": 0
+          "existingWarnings": 10,
+          "note": "Befintliga hookberoendevarningar i HangmanGame; inga nya hookar eller beroendelistor ändras i detta block."
         },
         "actualBrowser": false,
         "physicalIPad": false,
         "screenReader": false,
         "actualTTS": false,
-        "limits": "React/jsdom, simulerad matchMedia och instrumenterade Framer-props. Ingen computed-style-, fysisk rörelse-, verklig uppläsnings- eller enhetsacceptans. Testerna ersätter AnimatePresence vid avmontering; verklig visning/exit kvarstår i slutöversynen.",
+        "limits": "React/jsdom, simulerade mediahändelser och instrumenterade Framer-props; inga faktiska animations-, röst-, skärmläsar- eller iPad-tester. Bildgruppens avläsning och upptäckbarhet måste verifieras i verkliga hjälpmedel.",
         "ordinaryBankByteIdentical": true,
         "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
       },
       "counts": {
         "newEntries": 0,
-        "linguisticPairsReviewed": 0,
         "newSoundTasks": 0,
-        "motionWrappers": 4,
-        "offerTypes": 3,
-        "newRegressionCases": 14
+        "linguisticPairsReviewed": 0,
+        "newRegressionCases": 16,
+        "guiLocalesTested": 12,
+        "newGuiTranslations": 0
       },
-      "next": "Fortsätt inventera och rätta ordspelets återstående Framer-entréer, felräknarpulser och portaler. I slutöversynen: växla systemets minskade rörelse under öppen ledtråd och hjälpruta; kontrollera synligt stilla läge, oförändrat fokus, nästa ord, uppläsning i valt ledtrådsspråk samt pekskärm och fysisk iPad. Övrig språk-/innehållsacceptans hålls separat.",
-      "recovery": "Ny pinnad main och exakt blob-SHA-jämförelse vid återställning av byggkopian. Eget livstidsbundet OS-flock med sparat sessionshandtag; färsk main och expected_sha före GitHub-sparning. Ingen force eller automatisk sammanslagning. Befintliga språkbanker, utkast och katalog-/ljudhistorik bevaras.",
+      "next": "Fortsätt ordinarie GUI-/spelregelgranskning med återstående Framer-entréer och portaler samt hjälpmedelsläsning i övriga maskade vyer. I slutöversynen: läs felräknaren efter rätt/fel på fysisk enhet, testa gränser/specialkategorier och minskad rörelse i båda prickrader. Behåll sångspråksluckan och övriga språk-/enhetskontroller öppna.",
+      "recovery": "Fortsättning efter egen verifierad kontrollpunkt. Eget livstidsbundet OS-flock och färsk main/expected_sha; ingen sammanslagning på konkurrerande main. Språkbanker, fonologi, katalog-/ljudhistorik och scheman bevaras.",
       "cloudflare": "Separat uppskjutet; inga prober eller deploymentanspråk.",
       "status": "implemented-source-component-production-typecheck-verified;actual-device-open"
     },
