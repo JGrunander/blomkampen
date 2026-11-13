@@ -11426,8 +11426,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "sr",
-    "latestCheckpoint": "soundPlaySr03MemoryPictureQA",
+    "activeLocale": "zh-Hans",
+    "latestCheckpoint": "soundPlayZh01SeparatedMemorySourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11445,7 +11445,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sr-03-memory-picture-qa.json",
+    "report": "docs/content-review/sound-play-zh-01-separated-memory-source-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12203,9 +12203,9 @@
         "checkedMemoryPictureRoundsInLatestBlock": 5306
       },
       "zh-Hans": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Tonkontraster i kontrollerad kontext, förenklade tecken, entydiga bilder och explicit segmentering. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Zh01: Chinese listening-memory separated from main; 322 current main source tasks +3000 variants and 5306 separate memory sequences; Chinese picker/instruction/replay UI wired. Source-level JS only, spoken tone/voice/browser/iPad not yet accepted.",
+        "baseTasks": 322,
+        "remaining": "24 Mandarin-rim/264 första ljud: granska vokalfinaler och toner individuellt, tillför explicit författade talade räkne-/stavelsefacit, bekräfta TTS/tonväxling/sakljud/bilder och licenser; full Vitest/TSC/bygge, riktiga webbläsarspel och iPad öppna. Nästa språk ja när genomförbar zh-kvalitet säkrats.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12215,19 +12215,53 @@
             "distinctClips": 10
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1305,
-            "distinctClips": 13
+            "baseTasks": 322,
+            "variants": 3322,
+            "distinctPictureAnswers": 55,
+            "distinctClips": 10,
+            "separateMemory": false
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1305,
-            "distinctClips": 13
+            "baseTasks": 322,
+            "variants": 3322,
+            "distinctPictureAnswers": 55,
+            "distinctClips": 10,
+            "separateMemory": false
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024,
+            "phonologicalReview": "Source/picture only; Mandarin tone, finals and neutral tones require individual review"
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264,
+            "phonologicalReview": "Source/picture only; initial sounds and tones must be heard"
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "memory": {
+            "baseTasks": 2306,
+            "variants": 5306,
+            "pictureSourceLabels": 1300,
+            "generated": true,
+            "separateFromAll": true
           }
         },
-        "variants": 8631
+        "variants": 3322,
+        "separateMemoryVariants": 5306,
+        "latestCheckpoint": "soundPlayZh01SeparatedMemorySourceQA",
+        "latestReport": "docs/content-review/sound-play-zh-01-separated-memory-source-qa.json",
+        "newBaseTasksInLatestBlock": 0,
+        "correctedBaseTasksInLatestBlock": 0,
+        "reviewedSourceSeedTasksInLatestBlock": 312,
+        "independentJavascriptGeneratorChecksLatestBlock": 6323,
+        "independentJavascriptMemoryChecksLatestBlock": 8241,
+        "testsExecutedInLatestBlock": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       },
       "ja": {
         "status": "Väntar på föregående ljudleksspråk",
