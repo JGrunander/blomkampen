@@ -4,6 +4,7 @@ import {danishModes} from "./danishListeningPath";
 import {spanishModes} from "./spanishListeningPath";
 import {frenchModes} from "./frenchListeningPath";
 import {germanModes} from "./germanListeningPath";
+import {serbianModes} from "./serbianListeningPath";
 import {objectSoundCopy} from "./objectSoundPlay";
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
@@ -35,7 +36,7 @@ const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as c
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
