@@ -270,10 +270,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <Check size={28} strokeWidth={4} aria-hidden="true" /><span>{correctLabel}</span><span className="sr-only"> {soundPlayText(round[1])}.</span>
           </p>}
         </div>
-        <h2 className="min-w-0 break-words text-xl font-bold">{oral ? taskLabel : round[0]}</h2>
+        <h2 className="sound-play-task min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
         <div className="sound-play-sign-slot w-full">
           <Button onClick={next} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}>
-            <span className="whitespace-nowrap">{local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
+            <span className="sound-play-next-label">{local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
           </Button>
         </div>
       </header>

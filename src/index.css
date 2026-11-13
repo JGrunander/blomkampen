@@ -1038,3 +1038,41 @@
 @media (max-width: 1100px) {
   .size-help-note { position: relative; right: auto; top: auto; width: min(300px, calc(100vw - 32px)); margin: 0 auto 8px; }
 }
+
+/* Compact matching side signs give the instruction the most space. */
+.sound-play-signs.sound-play-signs {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+  column-gap: clamp(6px, 1.5vw, 14px);
+}
+.sound-play-signs .sound-play-correct.sound-play-correct,
+.sound-play-signs .sound-play-forward.sound-play-forward {
+  min-height: 48px;
+  height: 100%;
+  padding: 7px 8px;
+  gap: 5px;
+  border-width: 2px;
+  border-radius: 19px;
+  font-size: clamp(.8rem, 2.1vw, 1.125rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  flex-wrap: nowrap;
+}
+.sound-play-signs .sound-play-correct svg {
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+}
+.sound-play-signs .sound-play-forward .sound-play-next-hand {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+.sound-play-next-label { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
+.sound-play-signs .sound-play-task {
+  font-size: clamp(1.2rem, 3vw, 1.75rem);
+  font-weight: 900;
+  line-height: 1.2;
+  color: #422454;
+}
+@media (max-width: 359px) {
+  .sound-play-signs .sound-play-correct.sound-play-correct,
+  .sound-play-signs .sound-play-forward.sound-play-forward { flex-direction: column; padding: 6px 4px; gap: 2px; }
+}

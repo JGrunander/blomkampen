@@ -15758,22 +15758,21 @@
         "sharedReportingPrevention": "AGENTS förtydligar redan gällande schema: sound-play kräver uttryckliga vanliga katalogräknare newEntries=0 och reviewedPairs=0; omätt separat katalogtotal kan vara null. Ingen ljudbank eller acceptans ändras."
       }
     ],
-    "latestGuiCheckpoint": "uiSoundTaskRowFeedback01",
+    "latestGuiCheckpoint": "uiSoundCompactSigns01",
     "latestGuiRun": {
-      "id": "uiSoundTaskRowFeedback01",
-      "date": "2026-11-13T18:09:26.486Z",
-      "scope": "Gemensam Bornholmslek-GUI: centrerad stabil uppgiftsrubrik mellan lika breda Rätt-/Nästa-fält. Fel svar ger ledsen mun utan att ta bort kronblad. Rätt svar och nästa lek återställer uttrycket. Inga språkbanker eller scheman ändrade.",
-      "next": "Verifiera publicerad layout på dator, mobil och iPad.",
+      "id": "uiSoundCompactSigns01",
+      "date": "2026-11-13T18:14:13.468Z",
+      "scope": "Mindre lika stora Rätt-/Nästa-skyltar, mindre hand och text som kan radbrytas. Mer bredd till centrerad uppgiftstext med större 900-fet stil.",
+      "next": "Kontrollera publicerad layout på mobil, iPad och dator.",
       "verification": {
-        "focusedTests": 5,
-        "tsxParse": true,
+        "cssParse": true,
         "productionBuild": false,
         "actualBrowser": false,
         "physicalIPad": false
       },
       "overview": {
-        "summary": "Uppgiftstext i mitten, lika stora sidfält och ledsen blomma vid fel svar.",
-        "remaining": "Publicerad visuell enhetskontroll återstår."
+        "summary": "Kompakta sidoknappar och större, fetare uppgiftstext.",
+        "remaining": "Visuell kontroll av publicerad version återstår."
       }
     },
     "checkpointRoles": {
