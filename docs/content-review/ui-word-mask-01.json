@@ -1,0 +1,75 @@
+{
+  "id": "uiWordMask01",
+  "date": "2026-11-13T06:23:02.019Z",
+  "baseCommit": "e6fba4e55bff223c73d022e2953d9b4a853fec14",
+  "scope": "Ordmaskens hjälpmedelsbeskrivning i det vanliga ordspelet och födelsedagssånger. Ingen språkbank, fonologi, vanlig ordkatalog eller ljudleksprogression ändras.",
+  "overview": {
+    "summary": "Ordmasken får en beskrivning av synliga och dolda tecken på tolv språk. Ogissade tecken avslöjas inte. Ordets språk följs oberoende av ledtrådsspråket.",
+    "remaining": "Faktisk VoiceOver/NVDA, fysisk iPad och sångernas kvarvarande språktäckningslucka återstår."
+  },
+  "recovery": {
+    "fromLibraryFileId": "libfile_c9c0c085ecb48191bef4dac4e41694d6",
+    "previousDraftBase": "66e7cc1e8ea91b9a59cc996c04d4b38f931f3587",
+    "previousDraftGitHubSaved": false,
+    "comparison": "Samtliga fyra befintliga käll-/testfilers basblobbar stämmer fortfarande exakt mot ny main; två nya filer saknas fortfarande på main. Endast dessa sex filer återhämtas. Senare danska källor och färsk status bevaras.",
+    "ownership": "Eget livstidsbundet OS-flock erhållet utan att ta bort eller kringgå tidigare lås. Sessionshandtag sparat för uttrycklig frigöring. Färsk main och expected_sha krävs vid GitHub-sparning; ingen force eller automatisk sammanslagning."
+  },
+  "findings": [
+    {
+      "id": "word-mask-no-accessible-positions",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Läs hjälpmedelsinformationen för en ogissad SOL-runda, gissa S och därefter B. Den visuella ordmasken saknade en namngiven beskrivning av de dolda positionerna.",
+      "impact": "Barn/lärare som använder hjälpmedel saknade motsvarande läsbar positionsinformation.",
+      "fix": "En namngiven bildgrupp beskriver samma NFC-normaliserade teckenpositioner som visas. Delad synlighetsregel för visuell rendering och beskrivning hindrar att ogissade tecken avslöjas. Synliga mellanslag, bindestreck, apostrofer och mellanpunkt benämns.",
+      "coverage": "Alla tre befintliga runtime-anrop till WordDisplay: två i HangmanGame och ett i BirthdaySongs. inputLanguage respektive song.language förmedlas. 72 GUI-termer på tolv valbara språk, modell-/källgranskade separat från modersmåls- och uppläsningsacceptans.",
+      "preservation": "Inga nya TTS-anrop, live-regioner, stavelse-/fonemräkningar eller ändrade gissningsregler. Visuell mask, layout, reducerad rörelse, korrekta/felaktiga gissningar och sångprogression bevaras."
+    },
+    {
+      "id": "birthday-stale-mask-tests",
+      "type": "confirmed-test-fixture",
+      "priority": "P2",
+      "reproduction": "Två befintliga testfall för ny sång/språkbyte krävde gamla understreck i textContent trots att WordDisplay visar tomma positioner. Föregående körning verifierade tre ursprungliga fel även med oförändrade pinnade originalkomponenter.",
+      "fix": "De två ändrade UI-fallen kontrollerar dold text, rätt beskrivning av teckenpositioner samt fransk språkmarkering efter språkbyte med fortsatt svensk ledtrådsinställning.",
+      "open": "Det tredje ursprungliga inventeringsfelet kvarstår: nio sångspråk jämförs med tolv valbara språk. Finska, bokmål och danska saknar sånger. Ingen sångbank har ändrats; hela birthdaySongs-sviten är inte godkänd."
+    }
+  ],
+  "verification": {
+    "baselineProductionBuild": "passed-exit0",
+    "historicalDraftReproduction": {
+      "beforeWordMaskTests": "5 failed, 1 passed; six original cases in previous isolated draft run",
+      "birthdayOriginalBaseline": "3 failed, 5 passed on unchanged original source; previous draft verification"
+    },
+    "afterTests": {
+      "passed": 184,
+      "files": 16,
+      "newMaskCases": 22,
+      "scope": "182 tester i ren samlad körning av 15 filer samt 2 riktade ändrade sång-UI-fall i separat fil (6 övriga fall ej körda där). Sv/en-spelkomponenterna använder motsatt ledtrådsspråk. Ingen acceptans av sånginventeringens öppna fall."
+    },
+    "productionBuild": "passed-exit0",
+    "contentBuild": "passed-exit0-in-production-build-and-final-status-validation",
+    "fullTypecheck": "passed-exit0-4GiB",
+    "targetedLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "existingWarnings": 11
+    },
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "screenReader": false,
+    "actualTTS": false,
+    "limits": "React/jsdom och DOM:s beräknade hjälpmedelsnamn. Faktisk skärmläsarupplevelse, bildgruppens barnsemantik och teckenuttal på verklig enhet återstår. Inga språk- eller fysisk-enhetsacceptanser överförs från språkströmmen.",
+    "ordinaryBankByteIdentical": true,
+    "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+  },
+  "counts": {
+    "newEntries": 0,
+    "linguisticPairsReviewed": 0,
+    "newSoundTasks": 0,
+    "guiTerms": 72,
+    "guiLocales": 12
+  },
+  "next": "Fortsätt ordinarie GUI-/spelregel-/tillgänglighetsgranskning: kvarvarande Framer-/portalanimationer och hjälpmedelsläsning i övriga maskade vyer. Följ upp separat sånginventeringens nio/tolv språk. I slutöversynen: läs ogissad/partiell/färdig mask med VoiceOver/NVDA; kontrollera E/É, avskiljare, ord-/ledtrådsspråk, ny runda/sångbyte och fysisk iPad.",
+  "cloudflare": "Separat uppskjutet; inga prober eller publiceringsanspråk.",
+  "status": "implemented-source-component-production-typecheck-verified;physical-screenreader-open"
+}

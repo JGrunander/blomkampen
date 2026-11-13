@@ -1,5 +1,5 @@
 import {describe,it,expect,afterEach} from 'vitest';
-import {cleanup,fireEvent,render,screen} from '@testing-library/react';
+import {cleanup,fireEvent,render,screen,within} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import BirthdaySongs from '@/pages/BirthdaySongs';
 import {birthdaySongs,birthdayClues,birthdayScriptLetters,collectedLines,puzzleTokens,isSolved,lettersOf} from '@/content/birthday/engine';
@@ -58,7 +58,8 @@ describe('Birthday song progression',()=>{
   expect(screen.getByTestId('collected-song')).toHaveTextContent(/^Happy birthday$/);
   fireEvent.change(screen.getByRole('combobox'),{target:{value:'en-jolly-he'}});
   expect(screen.getByTestId('collected-song')).not.toHaveTextContent('Happy');
-  expect(screen.getByTestId('current-word')).toHaveTextContent('＿＿＿');
+  expect(within(screen.getByTestId('current-word')).getByRole('img')).toHaveAccessibleName('Word: hidden character, hidden character, hidden character');
+  expect(screen.getByTestId('current-word').textContent).toBe('');
  });
  it('does not let typing in the name field solve the current puzzle',()=>{
   render(<MemoryRouter initialEntries={['/fodelsedag?lang=en']}><BirthdaySongs/></MemoryRouter>);
@@ -76,7 +77,9 @@ describe('Birthday song progression',()=>{
   expect(screen.getByRole('combobox')).toHaveValue('fr-joyeux');
   expect(screen.getByRole('button',{name:'Langue des indices Svenska'})).toBeInTheDocument();
   expect(screen.getByTestId('collected-song')).not.toHaveTextContent('Happy');
-  expect(screen.getByTestId('current-word')).toHaveTextContent('＿＿＿＿＿＿');
+  expect(within(screen.getByTestId('current-word')).getByRole('img')).toHaveAccessibleName('Mot: caractère caché, caractère caché, caractère caché, caractère caché, caractère caché, caractère caché');
+  expect(within(screen.getByTestId('current-word')).getByRole('img')).toHaveAttribute('lang','fr');
+  expect(screen.getByTestId('current-word').textContent).toBe('');
  });
  it('completes the selected song without offering nonexistent audio and can restart',()=>{
   render(<MemoryRouter initialEntries={['/fodelsedag?lang=en']}><BirthdaySongs/></MemoryRouter>);

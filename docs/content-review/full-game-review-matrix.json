@@ -523,6 +523,16 @@
       "result": "160 tester i 14 filer, produktions-/innehållsbygge och full typkontroll passerade. Lint: inga fel, 10 befintliga varningar.",
       "open": "Verklig skärmläsar-/iPad-kontroll, läsning av ordmasken och övrig spel-/rörelsegranskning återstår.",
       "verification": "React/jsdom och DOM:s beräknade tillgängliga beskrivningar. Kontroll av VoiceOver/NVDA, utforskning av redan använda/disabled tangenter och upplevelsen av återkopplingen på verklig enhet återstår. Inga automatiska skärmläsarannonseringar eller nya TTS-anrop har införts."
+    },
+    {
+      "run": "uiWordMask01",
+      "language": "12 GUI-språk; sv/en med motsatt ledtrådsspråk, en/fr i sång-UI",
+      "mode": "Ordmaskens hjälpmedelsbeskrivning",
+      "scope": "Ordmaskens hjälpmedelsbeskrivning i det vanliga ordspelet och födelsedagssånger. Ingen språkbank, fonologi, vanlig ordkatalog eller ljudleksprogression ändras.",
+      "check": "Dolda/synliga positioner, NFC, exakta accenter, avskiljare, ny runda, alla runtime-anrop och sång-/språkbyte.",
+      "result": "184 riktade tester i 16 filer, produktions-/innehållsbygge och full typkontroll passerar. Lint: inga fel, 11 befintliga varningar.",
+      "open": "Faktisk VoiceOver/NVDA, fysisk iPad och sångernas kvarvarande språktäckningslucka återstår.",
+      "verification": "React/jsdom och DOM:s beräknade hjälpmedelsnamn. Faktisk skärmläsarupplevelse, bildgruppens barnsemantik och teckenuttal på verklig enhet återstår. Inga språk- eller fysisk-enhetsacceptanser överförs från språkströmmen."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

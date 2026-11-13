@@ -2,23 +2,27 @@ import {isWordSeparator} from '@/utils/letterInput';
 import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
+import type { ContentLanguage } from '@/content/validation';
+import { wordCharacterVisible, wordMaskDescription } from '@/utils/wordMaskDescription';
 
 interface WordDisplayProps {
   word: string;
   keepTogether?: boolean;
   guessedLetters: Set<string>;
   gameOver: boolean;
+  language?: ContentLanguage;
 }
 
-const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false }: WordDisplayProps) => {
+const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, language = 'sv' }: WordDisplayProps) => {
   const reduceMotion = useSystemReducedMotion();
+  const description = wordMaskDescription(word, guessedLetters, gameOver, language);
   return (
     <div className={keepTogether ? "answer-fit-container" : "contents"} style={keepTogether ? {"--answer-length": Array.from(word.normalize("NFC")).length} as CSSProperties : undefined}>
-    <div className={`${keepTogether ? "answer-fit-letters " : ""}flex gap-1.5 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4`}>
+    <div role={description ? 'img' : undefined} aria-label={description} lang={language} className={`${keepTogether ? "answer-fit-letters " : ""}flex gap-1.5 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4`}>
       {Array.from(word.normalize("NFC")).map((letter, index) => {
         const isNonLetter = isWordSeparator(letter);
         const isGuessed = guessedLetters.has(letter);
-        const showLetter = isNonLetter || isGuessed || gameOver;
+        const showLetter = wordCharacterVisible(letter, guessedLetters, gameOver);
 
         if (letter === " ") {
           return (

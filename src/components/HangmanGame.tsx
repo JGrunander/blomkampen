@@ -1489,7 +1489,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             ) : dragEligible && toddlerInputMode === "keyboard" ? (
               /* Special category keyboard mode with a back button. */
               <>
-                <WordDisplay keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
@@ -1511,7 +1511,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 {/* Word Display + Wrong guesses counter - hidden when sign alphabet drag mode is active */}
                 {!(currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode) && (
                 <div className={`answer-and-mistakes flex items-center gap-2 sm:gap-4 ${keepAnswerTogether ? "answer-fit-row" : ""}`}>
-                  <WordDisplay keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
+                  <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                   
                   {/* Wrong guesses counter - hidden for special categories */}
                   {(isSignCategory ? !withoutFailure : !isCurrentWordSpecial) && (

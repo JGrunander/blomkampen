@@ -97,7 +97,7 @@ export default function BirthdaySongs(){
      </div>
      {clue&&<div className="mx-auto max-w-xl rounded-3xl border-2 border-sky-200 bg-sky-100/40 p-4"><button type="button" aria-pressed={picture} onClick={()=>setPicture(p=>!p)} className="mb-2 min-h-11 rounded-xl border border-amber-200 bg-white px-3 font-semibold">{picture?t('picture'):t('hint')} ↔</button><p lang={picture?undefined:hintLanguage} className={picture?'text-3xl':'text-lg'}>{picture?clue.picture:clue.direct[hintLanguage]}</p></div>}
      <div className="flex justify-center"><FlowerDisplay wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.55}/></div>
-     <div data-testid="current-word" lang={song.language}><WordDisplay word={normalise(token.text)} guessedLetters={guessed} gameOver={solved}/></div>
+     <div data-testid="current-word" lang={song.language}><WordDisplay language={song.language} word={normalise(token.text)} guessedLetters={guessed} gameOver={solved}/></div>
      <p role="status" className="min-h-6 text-sm">{feedback}</p>
      {solved?<button type="button" className="min-h-12 rounded-2xl bg-primary px-8 py-3 text-xl font-bold text-white" onClick={()=>{setRound(r=>r+1);setGuessed(new Set());setFeedback('');}}>{t('next')} →</button>:<>
       <Keyboard extraScriptLetters={birthdayScriptLetters(song.language)} language={song.language} guessedLetters={guessed} correctLetters={correctLetters} onGuess={guess} disabled={false} letterSize={1} rowCount={rows} onRowCountChange={setRows} userSetRowCount={false}/>
