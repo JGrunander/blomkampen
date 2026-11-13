@@ -11462,7 +11462,7 @@
       "en-AU"
     ],
     "activeLocale": "zh-Hans",
-    "latestCheckpoint": "soundPlayZh02PhonologyAndPictureQA",
+    "latestCheckpoint": "soundPlayZh03ExplicitOralUnitsQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11480,7 +11480,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-zh-02-phonology-picture-qa.json",
+    "report": "docs/content-review/sound-play-zh-03-explicit-oral-units-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12238,9 +12238,9 @@
         "checkedMemoryPictureRoundsInLatestBlock": 5306
       },
       "zh-Hans": {
-        "status": "Zh02: 24 rimpairs and 264 onset seeds individually mapped at source to explicit Mandarin pinyin finals/initials; 23 invalid generated rhyme trios removed by eliminating 香蕉 as false alternative to 桃, and 木马 picture corrected to 🎠. Only independent JS QA, no actual audio/device approval.",
-        "baseTasks": 322,
-        "remaining": "Native zh-CN tone/final/onset and TTS check; author explicit oral sentence/syllable banks; verify 10 licensed object audio clips and picture semantics (notably 冰山 etc); run full Vitest/TSC/build/browser/iPad. Then ja without asking.",
+        "status": "Zh03: 36 lexical-token Chinese sentences + 42 pinyin syllable tasks integrated in oral game; source JS audit only, actual voice/browser/iPad open.",
+        "baseTasks": 400,
+        "remaining": "36 lexical word boundary judgments plus 42 Mandarin tone/neutral-tone syllabifications need native zh-CN voice listening. Object clips/images, Vitest, TSC, production build, browser and iPad still open. Then Japanese.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12250,15 +12250,15 @@
             "distinctClips": 10
           },
           "all": {
-            "baseTasks": 322,
-            "variants": 3322,
+            "baseTasks": 400,
+            "variants": 3400,
             "distinctPictureAnswers": 55,
             "distinctClips": 10,
             "separateMemory": false
           },
           "course": {
-            "baseTasks": 322,
-            "variants": 3322,
+            "baseTasks": 400,
+            "variants": 3400,
             "distinctPictureAnswers": 55,
             "distinctClips": 10,
             "separateMemory": false
@@ -12283,13 +12283,23 @@
             "pictureSourceLabels": 1300,
             "generated": true,
             "separateFromAll": true
+          },
+          "sentence": {
+            "baseTasks": 36,
+            "variants": 36,
+            "explicitLexicalTokens": true
+          },
+          "syllables": {
+            "baseTasks": 42,
+            "variants": 42,
+            "explicitPinyin": true
           }
         },
-        "variants": 3322,
+        "variants": 3400,
         "separateMemoryVariants": 5306,
-        "latestCheckpoint": "soundPlayZh02PhonologyAndPictureQA",
-        "latestReport": "docs/content-review/sound-play-zh-02-phonology-picture-qa.json",
-        "newBaseTasksInLatestBlock": 0,
+        "latestCheckpoint": "soundPlayZh03ExplicitOralUnitsQA",
+        "latestReport": "docs/content-review/sound-play-zh-03-explicit-oral-units-qa.json",
+        "newBaseTasksInLatestBlock": 78,
         "correctedBaseTasksInLatestBlock": 0,
         "reviewedSourceSeedTasksInLatestBlock": 312,
         "independentJavascriptGeneratorChecksLatestBlock": 2600,
@@ -12298,7 +12308,9 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "correctedPictureMappingsInLatestBlock": 1,
-        "removedFalseRhymeAlternativesInLatestBlock": 1
+        "removedFalseRhymeAlternativesInLatestBlock": 1,
+        "newSentenceTasksInLatestBlock": 36,
+        "newSyllableTasksInLatestBlock": 42
       },
       "ja": {
         "status": "Väntar på föregående ljudleksspråk",
