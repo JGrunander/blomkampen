@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "da",
-    "latestCheckpoint": "soundPlayDa01PictureQA",
+    "latestCheckpoint": "soundPlayDa02Oral",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-da-01-picture-qa.json",
+    "report": "docs/content-review/sound-play-da-02-oral.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11767,40 +11767,62 @@
         }
       },
       "da": {
-        "status": "Aktiv dansk ljudlek: Da01 rättar sex felvisande sammansättningsbilder; språkegen fonologisk QA och muntlig utbyggnad kvar.",
-        "baseTasks": 5631,
-        "remaining": "Danska huvudbanken har 325 distinkta grundfrågor (13 sakljud,24 rim,264 första ljud,24 sammansättningar) samt5306 positionsminnen. Da01: sex felbilder rättade i både exercise och pictures, 24 sammansättningar och 24 rim källinspekterade,264 onset graphemstrukturellt kontrollkörda. Verkliga da-DK-röster/browser/iPad/Vitest/tsc/bygge och språkegna räkna-/stavelseövningar återstår.",
+        "status": "Da02: 72 danska orala grunduppgifter, dansk respons och separat minne, spelgång via gemensam slumpning.",
+        "baseTasks": 397,
+        "remaining": "Dansk språkpedagogisk slutgranskning av 36 stavelsefacit och 36 ordräkningsmeningar, 24 rimpar och 264 begynnelseljud, riktig da-DK TTS, webbläsarspel, sex SVG:s rendering och fysisk iPad. Full Vitest/tsc/produktionbygge kräver komplett checkout och npm-dependencies. Fi/nb:s TTS/iPad-rester är öppna. Fortsätt da och därefter es.",
         "complete": false,
         "moments": {
           "listen": {
             "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "variants": 13
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "sentence": {
+            "baseTasks": 36,
+            "variants": 36
+          },
+          "syllables": {
+            "baseTasks": 36,
+            "variants": 36
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 397,
+            "variants": 3397
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 397,
+            "variants": 3397
           }
         },
-        "variants": 8631,
-        "latestCheckpoint": "soundPlayDa01PictureQA",
-        "latestReport": "docs/content-review/sound-play-da-01-picture-qa.json",
+        "variants": 3397,
+        "latestCheckpoint": "soundPlayDa02Oral",
+        "latestReport": "docs/content-review/sound-play-da-02-oral.json",
         "correctedPictureMappingsInLatestBlock": 6,
-        "newBaseTasksInLatestBlock": 0,
+        "newBaseTasksInLatestBlock": 72,
         "testsExecutedInLatestBlock": false,
-        "mainOralBaseTasksExcludingMemory": 325,
+        "mainOralBaseTasksExcludingMemory": 397,
         "separatePositionalMemoryBaseTasks": 5306,
         "pictureSourcesReviewed": 24,
-        "sourceOnsetGraphemeChecked": 264
+        "sourceOnsetGraphemeChecked": 264,
+        "totalDistinctTasksIncludingMemory": 5703,
+        "totalVariantsIncludingMemory": 8703,
+        "newSentenceTasksInLatestBlock": 36,
+        "newSyllableTasksInLatestBlock": 36
       },
       "es": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12028,8 +12050,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt granska bokmålets hörbara fonem, felalternativ och uttalsvariation. Rätta endast konkreta fynd och starta därefter da automatiskt. TTS/browser/iPad markeras öppna; :16 får inte skriva Bornholmslek.",
-    "latestVerifiedRun": "Nb05: 0 nya/korrigerade grunduppgifter. Bokmåls rättningsfeedback för 24 rimpar, 264 begynnelseljud och 24 sammansättningar får pedagogiska förklaringar; korrekt ord- och stavelseantal visas. 388 källrader i JS-kontroller, 0 struktur-/bildfel. Ej Vitest/tsc/bygge/TTS/browser/iPad.",
+    "next": "Fortsätt granska danska uttal, rim och första ljud. Kör riktad Vitest, app-TypeScript och bygge i komplett miljö när den finns. Därefter es utan godkännandestopp.",
+    "latestVerifiedRun": "Da02: 36 danska meningsfacit och 36 segmenterade stavelseord tillagda; 397 huvudgrunduppgifter/3397 varianter, 5306 separata minnen. JS-struktur kontrollerad; Vitest/tsc/bygge/TTS/browser/iPad ej körda.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
