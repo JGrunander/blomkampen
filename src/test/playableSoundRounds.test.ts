@@ -52,6 +52,12 @@ describe("the playable sound game", () => {
         expect(playableSoundRounds(code, "all").map(key)).toEqual(path.map(key));
         return;
       }
+      if(code === "nb") {
+        const main=(["listen","rhyme","sentence","syllables","blend","onset"] as const).flatMap(stage=>playableSoundRounds(code,stage));
+        expect(playableSoundRounds(code,"all").map(key)).toEqual(main.map(key));
+        expect(playableSoundRounds(code,"memory").map(key)).toEqual((["first","middle","last"] as const).flatMap(stage=>playableSoundRounds(code,stage)).map(key));
+        return;
+      }
       if(code === "fi") {
         const path=(["listen","rhyme","sentence","syllables","quantity","blend","onset"]as const).flatMap(stage=>playableSoundRounds(code,stage));
         expect(playableSoundRounds(code,"all").map(key)).toEqual(path.map(key));

@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "nb",
-    "latestCheckpoint": "soundPlayNb01QA",
+    "latestCheckpoint": "soundPlayNb02Oral",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-nb-01-qa.json",
+    "report": "docs/content-review/sound-play-nb-02.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11692,36 +11692,59 @@
         "feasibleQaCheckpoint": "soundPlayNb01QA"
       },
       "nb": {
-        "status": "Aktiv språkgranskning, sex bildfel korrigerade i befintliga sammansättningsuppgifter",
-        "baseTasks": 5631,
-        "remaining": "Bokmål: fortsatt språkgranskning av 24 rimpar, 264 första-ljudspar, 24 sammansättningar och merparten av bildbanken; språkegna räkna/stavelse-facit, riktig nb-NO-röst, webbläsare och iPad. Fi-FI-TTS och individuell finsk fonologisk slutgranskning kvar. Komplett lokalt repository/npm-beroenden saknas (DNS github.com blockerad); Vitest/typkontroll/produktionsbygge ej utförda.",
+        "status": "Aktivt bokmål: 36 explicita muntliga ordräkningar och 40 individuellt segmenterade stavelseord; minneslek separat och 6 SVG-rättningar i bildrenderingen.",
+        "baseTasks": 401,
+        "remaining": "Riktig nb-NO-TTS och norsk modersmålsgranskning av 76 nya uppgifter kvar. Vitest/typkontroll/produktionsbygge i komplett repo, webbläsare, iPad och 6 SVG-bilders verkliga rendering ej körda. Rim, förstljud, sammansättningar och större bildbanken kvar för fonologisk granskning.",
         "complete": false,
         "moments": {
           "listen": {
             "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "variants": 13
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "sentence": {
+            "baseTasks": 36,
+            "variants": 36
+          },
+          "syllables": {
+            "baseTasks": 40,
+            "variants": 40
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 401,
+            "variants": 3401
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 401,
+            "variants": 3401
           }
         },
-        "variants": 8631,
-        "latestCheckpoint": "soundPlayNb01QA",
-        "latestReport": "docs/content-review/sound-play-nb-01-qa.json",
-        "newBaseTasksInLatestBlock": 0,
+        "variants": 3401,
+        "latestCheckpoint": "soundPlayNb02Oral",
+        "latestReport": "docs/content-review/sound-play-nb-02.json",
+        "newBaseTasksInLatestBlock": 76,
         "correctedPictureMappingsInLatestBlock": 6,
-        "testsExecutedInLatestBlock": false
+        "testsExecutedInLatestBlock": false,
+        "separateMemoryBaseTasks": 5306,
+        "totalDistinctTasksIncludingMemory": 5707,
+        "totalVariantsIncludingMemory": 8707,
+        "newSentenceTasksInLatestBlock": 36,
+        "newSyllableTasksInLatestBlock": 40
       },
       "da": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11976,8 +11999,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt finsk individuell fonologisk/pedagogisk QA och försök köra Vitest/typkontroll/bygge om full projektmiljö finns. Efter genomförbart fi-arbete gå automatiskt till bokmål (nb); behåll :16-körningen utanför Bornholmslek.",
-    "latestVerifiedRun": "Fi11QA: 256 menings-/236 stavelsefacit och16 längdfrågor källstrukturellt kontrollerade; ny heltäckande Vitest-svit sparad men ännu inte körd. Finsk röst, riktig spelstart, iPad och produktionsbygge inte verifierade.",
+    "next": "Fortsätt språkegen QA av nb-rim, förstljud, syntes och nya 76 uppgifter. Provkör verkliga tester när komplett projektmiljö finns. Sedan da utan ny godkännandegate. :16 får inte ändra Bornholmslek.",
+    "latestVerifiedRun": "Nb02: 36 muntliga norska meningar och 40 stavelsefacit, JS-strukturassertioner; Vitest/tsc/bygge ej körda. 401 huvuduppgifter och 5306 separata minnesuppgifter.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",

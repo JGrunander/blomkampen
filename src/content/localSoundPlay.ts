@@ -1,4 +1,5 @@
 import {finnishMemoryWords,finnishModes,finnishPictures} from "./finnishListeningPath";
+import {norwegianModes} from "./norwegianListeningPath";
 import {objectSoundCopy} from "./objectSoundPlay";
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
@@ -30,7 +31,7 @@ const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as c
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {

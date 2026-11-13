@@ -1,4 +1,5 @@
 import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
+import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -89,7 +90,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
-  if(language === "fi") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  if(language === "fi" || language === "nb") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
@@ -103,6 +104,16 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if(mode === "compounds") return buildMode(language,"blend",pictures);
     if(mode === "memory") return (["first","middle","last"]as const).flatMap(kind=>buildMode(language,kind,pictures));
     if(mode === "all" || mode === "course") return [objectSoundRounds(language),buildMode(language,"rhyme",pictures),finnishSentenceRounds(),finnishTapRounds(),finnishQuantityRounds(),buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)].flat();
+  }
+  if (language === "nb") {
+    if (mode === "sentence") return norwegianSentenceRounds();
+    if (mode === "syllables") return norwegianSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      norwegianSentenceRounds(),norwegianSyllableRounds(),
+      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures),
+    ].flat();
   }
   if (language === "en") {
     if (mode === "sentence" || mode === "syllables") return englishTapRounds(mode);
