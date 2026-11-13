@@ -11427,7 +11427,7 @@
       "en-AU"
     ],
     "activeLocale": "zh-Hans",
-    "latestCheckpoint": "soundPlayZh01SeparatedMemorySourceQA",
+    "latestCheckpoint": "soundPlayZh02PhonologyAndPictureQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11445,7 +11445,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-zh-01-separated-memory-source-qa.json",
+    "report": "docs/content-review/sound-play-zh-02-phonology-picture-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12203,9 +12203,9 @@
         "checkedMemoryPictureRoundsInLatestBlock": 5306
       },
       "zh-Hans": {
-        "status": "Zh01: Chinese listening-memory separated from main; 322 current main source tasks +3000 variants and 5306 separate memory sequences; Chinese picker/instruction/replay UI wired. Source-level JS only, spoken tone/voice/browser/iPad not yet accepted.",
+        "status": "Zh02: 24 rimpairs and 264 onset seeds individually mapped at source to explicit Mandarin pinyin finals/initials; 23 invalid generated rhyme trios removed by eliminating 香蕉 as false alternative to 桃, and 木马 picture corrected to 🎠. Only independent JS QA, no actual audio/device approval.",
         "baseTasks": 322,
-        "remaining": "24 Mandarin-rim/264 första ljud: granska vokalfinaler och toner individuellt, tillför explicit författade talade räkne-/stavelsefacit, bekräfta TTS/tonväxling/sakljud/bilder och licenser; full Vitest/TSC/bygge, riktiga webbläsarspel och iPad öppna. Nästa språk ja när genomförbar zh-kvalitet säkrats.",
+        "remaining": "Native zh-CN tone/final/onset and TTS check; author explicit oral sentence/syllable banks; verify 10 licensed object audio clips and picture semantics (notably 冰山 etc); run full Vitest/TSC/build/browser/iPad. Then ja without asking.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12231,12 +12231,12 @@
           "rhyme": {
             "baseTasks": 24,
             "variants": 1024,
-            "phonologicalReview": "Source/picture only; Mandarin tone, finals and neutral tones require individual review"
+            "phonologicalReview": "24/24 seeds mapped manually to spoken pinyin main final in source; excludes tone distinctions in rhyme lesson. 23 generated 桃–香蕉 false-choice rounds eliminated. Native tone/voice phonological acceptance open."
           },
           "onset": {
             "baseTasks": 264,
             "variants": 1264,
-            "phonologicalReview": "Source/picture only; initial sounds and tones must be heard"
+            "phonologicalReview": "264/264 seeds checked against explicit 66-character pinyin-initial cue map and 24-answer initial map (m/d/t/b/f/sh); actual zh-CN voice/audio accept still open."
           },
           "compounds": {
             "baseTasks": 24,
@@ -12252,16 +12252,18 @@
         },
         "variants": 3322,
         "separateMemoryVariants": 5306,
-        "latestCheckpoint": "soundPlayZh01SeparatedMemorySourceQA",
-        "latestReport": "docs/content-review/sound-play-zh-01-separated-memory-source-qa.json",
+        "latestCheckpoint": "soundPlayZh02PhonologyAndPictureQA",
+        "latestReport": "docs/content-review/sound-play-zh-02-phonology-picture-qa.json",
         "newBaseTasksInLatestBlock": 0,
         "correctedBaseTasksInLatestBlock": 0,
         "reviewedSourceSeedTasksInLatestBlock": 312,
-        "independentJavascriptGeneratorChecksLatestBlock": 6323,
-        "independentJavascriptMemoryChecksLatestBlock": 8241,
+        "independentJavascriptGeneratorChecksLatestBlock": 2600,
+        "independentJavascriptMemoryChecksLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
-        "physicalIPadVerified": false
+        "physicalIPadVerified": false,
+        "correctedPictureMappingsInLatestBlock": 1,
+        "removedFalseRhymeAlternativesInLatestBlock": 1
       },
       "ja": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12354,8 +12356,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Sr01 source-only: Native Serbian phonology, actual TTS voice/object clips, playable browser/iPad and full repository Vitest/TSC/content+production build remain open. Continue feasible sr linguistic and image QA then zh-Hans per order, without explicit approval.",
-    "latestVerifiedRun": "Sr01: 48 spoken Serbian sentence word counts and 36 explicit Cyrillic syllable-clap words authored and integrated. Independent JS 3790 source assertions with 0 structural failures, including 312 seed tasks, 3000 synthetic option trios and 9000 image choices. Main source base 406, derived 3406 total, memory 5306 separate. NO Vitest/TypeScript/full build/TTS/browser/iPad executed.",
+    "next": "Zh02 source QA saved: 24 Mandarin rhymes,264 onsets,312 source picture mappings reviewed,23 ambiguity rounds fixed; actual voice/tones/audio/browser/iPad remain open. Continue feasible zh, then ja automatically.",
+    "latestVerifiedRun": "Zh02: Mandarin source pinyin audit 24 rhyme/264 onset,312 picture source checks,1000+1000 generated choice rounds tested independently in JS. 23 false 桃–香蕉 distractor rounds corrected, 木马 🐴→🎠, no new base tasks. No Vitest/TSC/build/TTS/browser/iPad acceptance.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -13135,6 +13137,34 @@
         "realTTS": false,
         "browser": false,
         "physicalIPad": false,
+        "complete": false
+      },
+      "soundPlayZh02PhonologyAndPictureQA": {
+        "id": "soundPlayZh02PhonologyAndPictureQA",
+        "date": "2026-11-13",
+        "language": "zh-Hans",
+        "report": "docs/content-review/sound-play-zh-02-phonology-picture-qa.json",
+        "newBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "correctedDistractorPoolEntries": 1,
+        "correctedPictureMappings": 1,
+        "reviewedRhymeSeeds": 24,
+        "reviewedOnsetSeeds": 264,
+        "reviewedPictureMappings": 312,
+        "generatedRhymeChecked": 1000,
+        "generatedOnsetChecked": 1000,
+        "ambiguousGeneratedRhymeBefore": 23,
+        "ambiguousGeneratedRhymeAfter": 0,
+        "sourceMainBaseTasks": 322,
+        "sourceMainVariants": 3322,
+        "separateMemoryVariants": 5306,
+        "independentJavascriptAssertions": 2600,
+        "vitestExecuted": false,
+        "appTypeScriptExecuted": false,
+        "productionBuildPassed": false,
+        "actualAudioVerified": false,
+        "browserVerified": false,
+        "physicalIPadVerified": false,
         "complete": false
       }
     },
