@@ -12,6 +12,7 @@ import type { HintLanguage } from "@/utils/hintLanguageHelper";
 import { isAudioMuted } from "@/utils/audioMute";
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { thematicCategories } from "@/utils/wordClassHelper";
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 
 interface HintCardProps {
   partOfSpeech?: string;
@@ -39,6 +40,7 @@ const HintCard = ({
   onNewGame, 
   showHint = true,
 }: HintCardProps) => {
+  const reduceMotion = useSystemReducedMotion();
   const [portraitLayout, setPortraitLayout] = useState(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches
@@ -111,8 +113,8 @@ const HintCard = ({
   );
   const audioControl = (!muted && showHint && hint && (
             <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.95 }}
               onClick={handleSpeak}
               className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
               title={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
@@ -138,9 +140,9 @@ const HintCard = ({
   return (
     <motion.div
       className="game-hint-card bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 max-w-2xl mx-2 shadow-sm"
-      initial={{ opacity: 0, scale: 0.9 }}
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.3 }}
+      transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
     >
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
@@ -162,7 +164,7 @@ const HintCard = ({
         <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
           {!portraitLayout && audioControl}
           {onNewGame && (
-            <motion.div className="hint-new-word" whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <motion.div className="hint-new-word" whileHover={reduceMotion ? undefined : { scale: 1.05 }} whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
               <Button
                 variant="ghost"
                 size="sm"

@@ -543,6 +543,16 @@
       "result": "209 riktade tester i 17 filer, produktions-/innehållsbygge, full typkontroll och lint utan fel/varningar passerar. Två CSS-mediaregler verifierade.",
       "open": "Faktisk webbläsar-/skärmläsar- och iPad-kontroll, övriga entré-/portalanimationer och den befintliga sångspråksluckan återstår.",
       "verification": "DOM/jsdom, källor och byggd CSS; ingen faktisk skärmläsar-, webbläsar-, ljud- eller fysisk enhetsacceptans."
+    },
+    {
+      "run": "uiHintMotion01",
+      "language": "GUI en/sv och fransk ledtråd; befintlig geografi-/metadatakontroll återkörd",
+      "mode": "Ledtrådskort och alla tre hjälptyper",
+      "scope": "Minskad rörelse för ledtrådskortets entré, uppläsningsknapp och nästa-ord-kontroll samt alla tre typer av hjälpruta. Inga språkbanker, fonologiska regler eller gissningsalgoritmer ändras.",
+      "check": "Reducerad/normal rörelse och levande preferensbyte utan fokusförlust, automatiska åtgärder eller ändrat ledtrådsspråk. Dolda hjälpåtgärder och callbacks bevaras.",
+      "result": "243 riktade tester i 21 filer, produktions-/innehållsbygge, full typkontroll och lint utan fel/varningar passerar.",
+      "open": "Övriga Framer-entréer, felräknarens pulser och övriga portaler samt faktisk webbläsar-/skärmläsar-/iPad-kontroll återstår. Sångspråkens historiska lucka är fortfarande öppen.",
+      "verification": "React/jsdom, simulerad matchMedia och instrumenterade Framer-props. Ingen computed-style-, fysisk rörelse-, verklig uppläsnings- eller enhetsacceptans. Testerna ersätter AnimatePresence vid avmontering; verklig visning/exit kvarstår i slutöversynen."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

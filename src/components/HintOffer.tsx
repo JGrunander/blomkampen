@@ -1,6 +1,7 @@
 import {gameText} from '@/content/gameLocale';
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "./ui/button";
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 
 interface HintOfferProps {
   show: boolean;
@@ -10,6 +11,7 @@ interface HintOfferProps {
 }
 
 const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
+  const reduceMotion = useSystemReducedMotion();
   const getText = () => {
     if(language!=='sv'&&language!=='en'&&language!=='sr')return {title:gameText(language,'','Help?',''),button:gameText(language,'',type==='showHint'?'Show hint':type==='easyHint'?'Easier hint':'Reveal a letter?','')};
     if (type === "showHint") {
@@ -34,10 +36,10 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
       {show && (
         <motion.div
           className={type === "revealLetter" ? "w-[6rem] sm:w-[7rem]" : "bg-warning/30 border border-warning/60 rounded-lg py-1.5 px-3 shadow-sm"}
-          initial={{ opacity: 0, scale: 0.8, y: -10 }}
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.8, y: -10 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: -10 }}
-          transition={{ type: "spring", stiffness: 300, damping: 25 }}
+          transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 25 }}
         >
           {type === "revealLetter" ? (
             <button
