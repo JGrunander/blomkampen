@@ -1,3 +1,4 @@
+import latest133 from '../../content/source/danish-133.json';
 import continuation130 from '../../content/source/danish-130.json';
 // Frozen historical totals exclude the128 noun and129 definite-form IDs; current totals are checked by the latest block.
 import {it,expect} from 'vitest';
@@ -18,6 +19,6 @@ it('preserves Danish and imported Nordic alternatives with their existing answer
 });
 it('preserves source answers and source clues while every specifically reviewed pair resolves',()=>{
  for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.requiredMediaId).toBe((o as any).requiredMediaId);expect(e.hint).toBe(formatHintText(o.hint,o.language as any));expect(e.vagueHint).toBe(formatHintText(o.vagueHint,o.language as any));}
- for(const r of s.reviewed){const p=pair(r.entryId,r.language);expect(p.hint).toBe(formatHintText(r.pair.hint,r.language as any));expect(p.vagueHint).toBe(formatHintText(r.pair.vagueHint,r.language as any));}
+ for(const r of s.reviewed){const p=pair(r.entryId,r.language);const update=r.language==='da'?latest133.changes.find(c=>c.entryId===r.entryId):undefined;if(update)expect(update.before).toEqual(r.pair);const expected=update?.after??r.pair;expect(p.hint).toBe(formatHintText(expected.hint,r.language as any));expect(p.vagueHint).toBe(formatHintText(expected.vagueHint,r.language as any));}
  expect(new Set(s.reviewed.map(r=>r.entryId+'/'+r.language)).size).toBe(126);
 });

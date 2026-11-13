@@ -1942,131 +1942,130 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish132",
+    "latestCheckpoint": "danish133",
     "latestVerifiedRun": {
-      "id": "danish132",
-      "date": "2026-11-13T14:34:05.066820Z",
+      "id": "danish133",
+      "date": "2026-11-13T16:21:30.800932Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "f5f0e7ffeeaa02329b18d89aa1200e2c86fccdcc",
+      "baseCommit": "55ec0669287a3116ed313e39df84845b928b5a35",
       "complete": false,
       "newEntries": 0,
-      "reviewedPairs": 126,
-      "correctedPairs": 13,
+      "reviewedPairs": 131,
+      "correctedPairs": 12,
       "publishedDanishEntries": 1691,
-      "source": "content/source/danish-132.json",
-      "scope": "93 danska stödpar till verkliga sv/en/sr/de/es/fr/fi/nb/zh-Hans/ja/ko-svar och 33 olika danska kontrastmål återgranskade. Tio Trollmor-par, två Pippi-vaga ledtrådar och ett VANTAR-par förbättras.",
-      "report": "docs/content-review/danish-semantic-review-132.json",
-      "counts": {
-        "newEntries": 0,
-        "reviewedPairs": 126,
-        "reviewedSourceContexts": 93,
-        "reviewedNativePairs": 33,
-        "correctedPairs": 13,
-        "newPrimaryAnswerForms": 0,
-        "publishedEntries": 1691,
-        "remainingHistoricalContexts": 113
-      },
+      "source": "content/source/danish-133.json",
+      "report": "docs/content-review/danish-tv-review-133.json",
+      "scope": "Återhämtat danish133: 113 tidigare granskade TV-källkontexter och 18 danska målpar jämförda mot färsk main. 12 danska stödpar förtydligar landsversion eller full titel. 131 tidigare osparade par tillgodoräknas först vid denna verifierade GitHub-leverans; ingen dubbelräkning eller nya ord.",
       "findings": [
         {
-          "id": "literal-troll-parent-gloss",
+          "id": "local-format-ambiguous-vague",
           "priority": "P2",
-          "type": "confirmed-pedagogical-weakness",
-          "reproduction": "Välj en av de 10 befintliga Trollmor-riktningarna med danska ledtrådar. Den direkta beskriver mor/trolde, vilket nästan direkt översätter ordleden i flera svar.",
-          "impact": "Eleven får en nära glosöversättning i stället för att identifiera en känd figur ur sammanhang.",
-          "rootCause": "Samma ordledsdefinition återanvändes i dessa riktningar.",
-          "fix": "Nyskrivet direkt stöd identifierar vuggevise/elleve barn utan mor/trold; vagt stöd beskriver omsorg och kväll. Alla originalnamn, språk, kategorier och sångacceptansgränser bevaras.",
-          "retest": "Samtliga 10 faktiska exerciseHint-/GUI-helperpar och systematisk sökning i hela det aktuella begreppet."
+          "classification": "confirmed-pedagogical-improvement",
+          "reproduction": "Välj Vag dansk ledtråd för svenska Talang/Idol/Bäst i test/Wild Kids eller norska Maskorama/Kongen befaler, med deras befintliga ordspråk. Den tidigare vaga texten saknar landsavgränsning och passar även andra lokalversioner.",
+          "impact": "Eleven kan ange ett rimligt annat programnamn och få fel; läraren måste tillföra land eller titelform.",
+          "rootCause": "Gemensamt formatstöd återanvändes, medan landsvillkoret bara stod i direkt ledtråd eller antogs följa ordspråket.",
+          "scope": "9 danska stödpar",
+          "fix": "Landsversion och svensk kortform med fyra bokstäver framgår i relevant stödval. Svenska titlar i bokmålsbanken förblir svenska; ingen mekanisk landbestämning från ordspråk.",
+          "retest": "Samtliga 113 faktiska exerciseHint-/GUI-helperuppslag, 18 danska bevarandefall och negativa alternativa svar."
         },
         {
-          "id": "local-name-vague-support",
+          "id": "finnish-full-title",
           "priority": "P2",
-          "type": "confirmed-improvement",
-          "reproduction": "Franskt/finskt Pippi-helnamn med danska vaga ledtrådar. Tidigare text upprepade att figuren har lokalt namn.",
-          "impact": "Begränsat eget stöd utöver det som redan stod i direktledtråden.",
-          "fix": "Två egna nya ledtrådar tillför boende med apa/häst och bevarar kravet på helt lokalt namn. Ingen karaktärsbild ändras.",
-          "retest": "Båda helnamnens exakta kopplingar och faktiska helpersträngar."
-        },
-        {
-          "id": "handwear-contrast",
-          "priority": "P2",
-          "type": "confirmed-pedagogical-improvement",
-          "scope": "En svensk VANTAR-riktning, inte alla generiska glove-ord",
-          "fix": "Ett konkret tumvante-exempel skiljer gemensamt fingerrum från separat fingerhandske. Brett handbeklädnadsstöd i andra skriftspråk lämnas orört.",
-          "retest": "HANDSKER/VANTER bevaras som två separata danska kontrastmål; alla ursprungliga svenska svar och nivåer bevaras."
+          "classification": "confirmed-answer-format-clarification",
+          "reproduction": "Finska LEGO MASTERS SUOMI, MASKED SINGER SUOMI eller FORT BOYARD SUOMI med danska ledtrådar. Förkortad titel utan SUOMI accepteras inte.",
+          "impact": "En korrekt formatidentifiering kan få fel eftersom full nationell titel krävs utan uttryckligt stöd.",
+          "rootCause": "Instruktionen sade bara programnamnet på ordspråket.",
+          "scope": "3 danska stödpar",
+          "fix": "Båda stödvalen begär full finsk titel inklusive avslutande landsbeteckning utan att skriva ut svaret. Befintliga svarskrav bevaras.",
+          "retest": "Fullt svar accepteras; varianten utan landsbeteckning nekas enligt oförändrat facit."
         }
       ],
-      "confirmedPreservation": [
-        {
-          "id": "cousin-alternatives",
-          "detail": "Tyska och franska poster accepterar både COUSIN/COUSINE. Könsneutralt danskt stöd bevaras efter kontroll mot faktiskt accepterade svar; ingen påhittad könsspärr införs."
-        },
-        {
-          "id": "functional-not-identical",
-          "detail": "Penna/pen/blyant, snedker/tømrer, barnevogn/klapvogn, öppen/stängd smörgås, skolnivåer och nyår/jul skiljs. Funktionell dansk täckning är ingen automatisk exakt lexem-/skollänk."
-        }
-      ],
-      "reviewLevel": "Individuell modell-/källgranskning av 93 danska stödpar och 33 olika danska målpar. Källspråkets egna par sparas som jämförelse men räknas inte som ny språkacceptans. Granskaren känner facit; modersmåls-, elev-, TTS- och iPad-acceptans saknas.",
+      "reviewLevel": "Individuell modell- och källbedömning med känt facit. 38 olika stödformuleringar jämförda med samtliga 113 källsvar och 18 danska målpar. Ingen blind elevstudie eller oberoende språk-/titel-, ljud- eller enhetsacceptans. Äldre 265 ID-kontexter är nu återlästa, inte hela banken.",
+      "counts": {
+        "reviewedSourceContexts": 113,
+        "reviewedNativePairs": 18,
+        "remainingHistoricalContexts": 0,
+        "newEntries": 0,
+        "correctedPairs": 12,
+        "publishedEntries": 1691
+      },
       "verification": {
         "baselineProductionBuild": true,
-        "bankDelta": {
-          "newEntries": 0,
-          "changedPairs": 13,
-          "onlyField": "hintTranslations.da",
-          "allOtherBankDataPreserved": true,
-          "sourceContextsReviewed": 93,
-          "remainingHistoricalContexts": 113,
-          "changedEntryIds": [
-            "legacy.sv.0453",
-            "legacy.sv.0495",
-            "extension.fr.sv.0453",
-            "extension.fr.sv.0460",
-            "shared.next.0453.de",
-            "shared.next.0453.es",
-            "shared.next.0453.zh-Hans",
-            "shared.next.0453.ja",
-            "shared.next.0453.ko",
-            "shared.next.0453.en",
-            "shared.next.0453.sr",
-            "legacy.sv.0453.fi",
-            "legacy.sv.0460.fi"
-          ]
+        "recoverySourceComparison": {
+          "matchedSourceContexts": 113,
+          "matchedNativeEntries": 18,
+          "matchedBeforePairs": 12
         },
+        "contentBuild": true,
         "focusedTests": {
-          "passed": 159,
-          "files": 5,
-          "newCases": 129,
+          "passed": 292,
+          "files": 7,
+          "newCases": 133,
           "failed": 0
         },
         "productionBuild": true,
-        "fullTypecheck": true,
+        "applicationTypecheck": true,
         "targetedLint": true,
         "actualBrowser": false,
         "actualTTS": false,
         "physicalIPad": false,
         "nativeSpeaker": false,
-        "attemptNotes": "Första körningen 150/159:sex nya jämförelser behövde samma befintliga punktnormalisering som runtime; tre äldre tester hade frysta bankhashar/totaler. Andra körningen 154 godkända men en felaktig extra import till historisk testfixtur; det räknas inte som godkänd helkörning. Gamla semantiska påståenden bevaras i de justerade testerna.",
-        "contentBuild": true,
         "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
-        "focusedTestFiles": [
-          "danishSemantic132.test.ts",
-          "danishSemantic115.test.ts",
-          "danishContext117.test.ts",
-          "newWordLevelPolicy.test.ts",
-          "workProgress.test.ts"
-        ]
+        "bankDelta": {
+          "newEntries": 0,
+          "changedPairs": 12,
+          "onlyChangedField": "hintTranslations.da",
+          "allOtherDataPreserved": true,
+          "entryIds": [
+            "pop.tv.talang.sv",
+            "pop.tv.idol.sv",
+            "pop.image.wildkids.sv",
+            "pop.image.bastitest.sv",
+            "pop.image.legomasters.fi",
+            "pop.image.maskedsinger.fi",
+            "pop.image.fortet.fi",
+            "pop.tv.talang.sv.nb",
+            "pop.tv.idol.sv.nb",
+            "pop.image.maskedsinger.nb",
+            "pop.image.wildkids.nb",
+            "pop.image.bastitest.nb"
+          ]
+        }
       },
-      "remaining": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
-      "next": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+      "limits": "Samtliga aktuella svar och par har lästs med känt facit. Formatfakta och utvalda landsskillnader har primärkällestöd; detta certifierar inte officiell titel/stavning i varje ordspråk eller hela danska banken. Inga sångluckor har godkänts i detta TV-block.",
+      "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
+      "remaining": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
       "sourceRefs": [
-        "https://ordnet.dk/ddo/ordbog/vante",
-        "https://www.astridlindgren.com/gb/pippi-longstocking-900202",
-        "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=1368413",
-        "https://uvm.dk/grundskole/frie-grundskoler/om-frie-grundskoler/om-frie-grundskoler/",
-        "https://www.oph.fi/en/education-system/general-upper-secondary-education"
+        "https://www.tv4.se/artikel/4fc01bf204bf72519400bba9/det-har-ar-idol-i-tv4",
+        "https://www.tv4.se/talang",
+        "https://www.lego.com/nb-no/page/lego-masters",
+        "https://info.nrk.no/wp-content/uploads/2024/03/NrkLista-ny2023.pdf",
+        "https://www.tv4.se/bast-i-test",
+        "https://presse.warnerbrosdiscovery.no/post/her-er-de-nye-deltakerne-i-kongen-befaler-2",
+        "https://www.taskmaster.tv/",
+        "https://www.eurovision.com/eurovision-song-contest/countries/sweden/",
+        "https://www.mtvuutiset.fi/artikkeli/hanna-pakarinen-muistelee-euroviisukokemustaan-tosi-erilaista-ja-aika-raskasta-aikaa/9086742"
       ],
-      "cloudflare": "Ingen produktionsprob eller manuell dubbeldeployment; GitHub-leverans till befintlig byggkoppling."
+      "cloudflare": "Ingen prob eller separat deployment; GitHub-leverans är inte verifierad publicering.",
+      "recovery": {
+        "originalDraftBase": "c4fb01dba752cb4520661e5eb2dc1828c011b844",
+        "originalDraftDate": "2026-11-13T15:20:38.257091Z",
+        "draft": "libfile_7be8a89faa608191a5c861f1d19f5773",
+        "previousWriteAbortedAtMain": "8fa6bdb68ecc4786fe1f5314fb7427e19aa402ef",
+        "comparison": "113 källkontexter och 18 danska originalposter matchar färsk byggd bank exakt. Alla 12 före-par är oförändrade. Inga utkast till status-/GUI-/ljudhistorik har överlagrats.",
+        "newReviewCountThisRecovery": 0,
+        "firstGitHubCreditOfDraftReview": 131
+      },
+      "categoryInventory": {
+        "report": "docs/content-review/danish-category-inventory-133.json",
+        "categories": 42,
+        "publishedEntries": 1691,
+        "grammarCompletionEntries": 210,
+        "nurseryLyricEntries": 82,
+        "linguisticAcceptance": false
+      }
     },
-    "next": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+    "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -15337,6 +15336,128 @@
           "summary": "Bokstavsstorleken kan skrivas i en ruta under reglaget.",
           "remaining": "Verklig enhetskontroll återstår."
         }
+      },
+      {
+        "id": "danish133",
+        "date": "2026-11-13T16:21:30.800932Z",
+        "label": "Stora arbetslistan – xx:16",
+        "baseCommit": "55ec0669287a3116ed313e39df84845b928b5a35",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 131,
+        "correctedPairs": 12,
+        "publishedDanishEntries": 1691,
+        "source": "content/source/danish-133.json",
+        "report": "docs/content-review/danish-tv-review-133.json",
+        "scope": "Återhämtat danish133: 113 tidigare granskade TV-källkontexter och 18 danska målpar jämförda mot färsk main. 12 danska stödpar förtydligar landsversion eller full titel. 131 tidigare osparade par tillgodoräknas först vid denna verifierade GitHub-leverans; ingen dubbelräkning eller nya ord.",
+        "findings": [
+          {
+            "id": "local-format-ambiguous-vague",
+            "priority": "P2",
+            "classification": "confirmed-pedagogical-improvement",
+            "reproduction": "Välj Vag dansk ledtråd för svenska Talang/Idol/Bäst i test/Wild Kids eller norska Maskorama/Kongen befaler, med deras befintliga ordspråk. Den tidigare vaga texten saknar landsavgränsning och passar även andra lokalversioner.",
+            "impact": "Eleven kan ange ett rimligt annat programnamn och få fel; läraren måste tillföra land eller titelform.",
+            "rootCause": "Gemensamt formatstöd återanvändes, medan landsvillkoret bara stod i direkt ledtråd eller antogs följa ordspråket.",
+            "scope": "9 danska stödpar",
+            "fix": "Landsversion och svensk kortform med fyra bokstäver framgår i relevant stödval. Svenska titlar i bokmålsbanken förblir svenska; ingen mekanisk landbestämning från ordspråk.",
+            "retest": "Samtliga 113 faktiska exerciseHint-/GUI-helperuppslag, 18 danska bevarandefall och negativa alternativa svar."
+          },
+          {
+            "id": "finnish-full-title",
+            "priority": "P2",
+            "classification": "confirmed-answer-format-clarification",
+            "reproduction": "Finska LEGO MASTERS SUOMI, MASKED SINGER SUOMI eller FORT BOYARD SUOMI med danska ledtrådar. Förkortad titel utan SUOMI accepteras inte.",
+            "impact": "En korrekt formatidentifiering kan få fel eftersom full nationell titel krävs utan uttryckligt stöd.",
+            "rootCause": "Instruktionen sade bara programnamnet på ordspråket.",
+            "scope": "3 danska stödpar",
+            "fix": "Båda stödvalen begär full finsk titel inklusive avslutande landsbeteckning utan att skriva ut svaret. Befintliga svarskrav bevaras.",
+            "retest": "Fullt svar accepteras; varianten utan landsbeteckning nekas enligt oförändrat facit."
+          }
+        ],
+        "reviewLevel": "Individuell modell- och källbedömning med känt facit. 38 olika stödformuleringar jämförda med samtliga 113 källsvar och 18 danska målpar. Ingen blind elevstudie eller oberoende språk-/titel-, ljud- eller enhetsacceptans. Äldre 265 ID-kontexter är nu återlästa, inte hela banken.",
+        "counts": {
+          "reviewedSourceContexts": 113,
+          "reviewedNativePairs": 18,
+          "remainingHistoricalContexts": 0,
+          "newEntries": 0,
+          "correctedPairs": 12,
+          "publishedEntries": 1691
+        },
+        "verification": {
+          "baselineProductionBuild": true,
+          "recoverySourceComparison": {
+            "matchedSourceContexts": 113,
+            "matchedNativeEntries": 18,
+            "matchedBeforePairs": 12
+          },
+          "contentBuild": true,
+          "focusedTests": {
+            "passed": 292,
+            "files": 7,
+            "newCases": 133,
+            "failed": 0
+          },
+          "productionBuild": true,
+          "applicationTypecheck": true,
+          "targetedLint": true,
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "nativeSpeaker": false,
+          "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
+          "bankDelta": {
+            "newEntries": 0,
+            "changedPairs": 12,
+            "onlyChangedField": "hintTranslations.da",
+            "allOtherDataPreserved": true,
+            "entryIds": [
+              "pop.tv.talang.sv",
+              "pop.tv.idol.sv",
+              "pop.image.wildkids.sv",
+              "pop.image.bastitest.sv",
+              "pop.image.legomasters.fi",
+              "pop.image.maskedsinger.fi",
+              "pop.image.fortet.fi",
+              "pop.tv.talang.sv.nb",
+              "pop.tv.idol.sv.nb",
+              "pop.image.maskedsinger.nb",
+              "pop.image.wildkids.nb",
+              "pop.image.bastitest.nb"
+            ]
+          }
+        },
+        "limits": "Samtliga aktuella svar och par har lästs med känt facit. Formatfakta och utvalda landsskillnader har primärkällestöd; detta certifierar inte officiell titel/stavning i varje ordspråk eller hela danska banken. Inga sångluckor har godkänts i detta TV-block.",
+        "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
+        "remaining": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
+        "sourceRefs": [
+          "https://www.tv4.se/artikel/4fc01bf204bf72519400bba9/det-har-ar-idol-i-tv4",
+          "https://www.tv4.se/talang",
+          "https://www.lego.com/nb-no/page/lego-masters",
+          "https://info.nrk.no/wp-content/uploads/2024/03/NrkLista-ny2023.pdf",
+          "https://www.tv4.se/bast-i-test",
+          "https://presse.warnerbrosdiscovery.no/post/her-er-de-nye-deltakerne-i-kongen-befaler-2",
+          "https://www.taskmaster.tv/",
+          "https://www.eurovision.com/eurovision-song-contest/countries/sweden/",
+          "https://www.mtvuutiset.fi/artikkeli/hanna-pakarinen-muistelee-euroviisukokemustaan-tosi-erilaista-ja-aika-raskasta-aikaa/9086742"
+        ],
+        "cloudflare": "Ingen prob eller separat deployment; GitHub-leverans är inte verifierad publicering.",
+        "recovery": {
+          "originalDraftBase": "c4fb01dba752cb4520661e5eb2dc1828c011b844",
+          "originalDraftDate": "2026-11-13T15:20:38.257091Z",
+          "draft": "libfile_7be8a89faa608191a5c861f1d19f5773",
+          "previousWriteAbortedAtMain": "8fa6bdb68ecc4786fe1f5314fb7427e19aa402ef",
+          "comparison": "113 källkontexter och 18 danska originalposter matchar färsk byggd bank exakt. Alla 12 före-par är oförändrade. Inga utkast till status-/GUI-/ljudhistorik har överlagrats.",
+          "newReviewCountThisRecovery": 0,
+          "firstGitHubCreditOfDraftReview": 131
+        },
+        "categoryInventory": {
+          "report": "docs/content-review/danish-category-inventory-133.json",
+          "categories": 42,
+          "publishedEntries": 1691,
+          "grammarCompletionEntries": 210,
+          "nurseryLyricEntries": 82,
+          "linguisticAcceptance": false
+        }
       }
     ],
     "latestGuiCheckpoint": "uiLettersNumeric01",
@@ -15377,7 +15498,7 @@
       "currentOrdinaryLanguage": "da",
       "soundWorkIsNotWaitingGate": true,
       "bornholmslekEditsHere": false,
-      "next": "Sammanställ dansk kategori-/tematäckning och återstående kultur-/sångsammanhang enligt aktuell ordstatus; inventera danish130 innan återanvändning. Isländska väntar på vanligt danskt innehåll, inte på ljudströmmen."
+      "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar."
     },
     "danishCoverageResume01": {
       "date": "2026-11-13T11:25:00.343490Z",
@@ -15436,11 +15557,11 @@
       "delivery": "GitHub main utlöser befintligt Cloudflare-bygge direkt. Nattuppdraget stämmer av;ingen dubbel deployment."
     },
     "danishSemanticReviewProgress20261113": {
-      "report": "docs/content-review/danish-semantic-review-132.json",
+      "report": "docs/content-review/danish-tv-review-133.json",
       "previouslyNamedHistoricalContexts": 265,
-      "sourceContextsIndividuallyReReviewed": 152,
-      "currentRunSourceContexts": 93,
-      "remainingHistoricalContexts": 113,
+      "sourceContextsIndividuallyReReviewed": 265,
+      "currentRunSourceContexts": 113,
+      "remainingHistoricalContexts": 0,
       "notWholeLanguageAcceptance": true
     }
   },
@@ -15854,5 +15975,127 @@
       "https://www.oph.fi/en/education-system/general-upper-secondary-education"
     ],
     "cloudflare": "Ingen produktionsprob eller manuell dubbeldeployment; GitHub-leverans till befintlig byggkoppling."
+  },
+  "danish133": {
+    "id": "danish133",
+    "date": "2026-11-13T16:21:30.800932Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "55ec0669287a3116ed313e39df84845b928b5a35",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 131,
+    "correctedPairs": 12,
+    "publishedDanishEntries": 1691,
+    "source": "content/source/danish-133.json",
+    "report": "docs/content-review/danish-tv-review-133.json",
+    "scope": "Återhämtat danish133: 113 tidigare granskade TV-källkontexter och 18 danska målpar jämförda mot färsk main. 12 danska stödpar förtydligar landsversion eller full titel. 131 tidigare osparade par tillgodoräknas först vid denna verifierade GitHub-leverans; ingen dubbelräkning eller nya ord.",
+    "findings": [
+      {
+        "id": "local-format-ambiguous-vague",
+        "priority": "P2",
+        "classification": "confirmed-pedagogical-improvement",
+        "reproduction": "Välj Vag dansk ledtråd för svenska Talang/Idol/Bäst i test/Wild Kids eller norska Maskorama/Kongen befaler, med deras befintliga ordspråk. Den tidigare vaga texten saknar landsavgränsning och passar även andra lokalversioner.",
+        "impact": "Eleven kan ange ett rimligt annat programnamn och få fel; läraren måste tillföra land eller titelform.",
+        "rootCause": "Gemensamt formatstöd återanvändes, medan landsvillkoret bara stod i direkt ledtråd eller antogs följa ordspråket.",
+        "scope": "9 danska stödpar",
+        "fix": "Landsversion och svensk kortform med fyra bokstäver framgår i relevant stödval. Svenska titlar i bokmålsbanken förblir svenska; ingen mekanisk landbestämning från ordspråk.",
+        "retest": "Samtliga 113 faktiska exerciseHint-/GUI-helperuppslag, 18 danska bevarandefall och negativa alternativa svar."
+      },
+      {
+        "id": "finnish-full-title",
+        "priority": "P2",
+        "classification": "confirmed-answer-format-clarification",
+        "reproduction": "Finska LEGO MASTERS SUOMI, MASKED SINGER SUOMI eller FORT BOYARD SUOMI med danska ledtrådar. Förkortad titel utan SUOMI accepteras inte.",
+        "impact": "En korrekt formatidentifiering kan få fel eftersom full nationell titel krävs utan uttryckligt stöd.",
+        "rootCause": "Instruktionen sade bara programnamnet på ordspråket.",
+        "scope": "3 danska stödpar",
+        "fix": "Båda stödvalen begär full finsk titel inklusive avslutande landsbeteckning utan att skriva ut svaret. Befintliga svarskrav bevaras.",
+        "retest": "Fullt svar accepteras; varianten utan landsbeteckning nekas enligt oförändrat facit."
+      }
+    ],
+    "reviewLevel": "Individuell modell- och källbedömning med känt facit. 38 olika stödformuleringar jämförda med samtliga 113 källsvar och 18 danska målpar. Ingen blind elevstudie eller oberoende språk-/titel-, ljud- eller enhetsacceptans. Äldre 265 ID-kontexter är nu återlästa, inte hela banken.",
+    "counts": {
+      "reviewedSourceContexts": 113,
+      "reviewedNativePairs": 18,
+      "remainingHistoricalContexts": 0,
+      "newEntries": 0,
+      "correctedPairs": 12,
+      "publishedEntries": 1691
+    },
+    "verification": {
+      "baselineProductionBuild": true,
+      "recoverySourceComparison": {
+        "matchedSourceContexts": 113,
+        "matchedNativeEntries": 18,
+        "matchedBeforePairs": 12
+      },
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 292,
+        "files": 7,
+        "newCases": 133,
+        "failed": 0
+      },
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualBrowser": false,
+      "actualTTS": false,
+      "physicalIPad": false,
+      "nativeSpeaker": false,
+      "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
+      "bankDelta": {
+        "newEntries": 0,
+        "changedPairs": 12,
+        "onlyChangedField": "hintTranslations.da",
+        "allOtherDataPreserved": true,
+        "entryIds": [
+          "pop.tv.talang.sv",
+          "pop.tv.idol.sv",
+          "pop.image.wildkids.sv",
+          "pop.image.bastitest.sv",
+          "pop.image.legomasters.fi",
+          "pop.image.maskedsinger.fi",
+          "pop.image.fortet.fi",
+          "pop.tv.talang.sv.nb",
+          "pop.tv.idol.sv.nb",
+          "pop.image.maskedsinger.nb",
+          "pop.image.wildkids.nb",
+          "pop.image.bastitest.nb"
+        ]
+      }
+    },
+    "limits": "Samtliga aktuella svar och par har lästs med känt facit. Formatfakta och utvalda landsskillnader har primärkällestöd; detta certifierar inte officiell titel/stavning i varje ordspråk eller hela danska banken. Inga sångluckor har godkänts i detta TV-block.",
+    "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
+    "remaining": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
+    "sourceRefs": [
+      "https://www.tv4.se/artikel/4fc01bf204bf72519400bba9/det-har-ar-idol-i-tv4",
+      "https://www.tv4.se/talang",
+      "https://www.lego.com/nb-no/page/lego-masters",
+      "https://info.nrk.no/wp-content/uploads/2024/03/NrkLista-ny2023.pdf",
+      "https://www.tv4.se/bast-i-test",
+      "https://presse.warnerbrosdiscovery.no/post/her-er-de-nye-deltakerne-i-kongen-befaler-2",
+      "https://www.taskmaster.tv/",
+      "https://www.eurovision.com/eurovision-song-contest/countries/sweden/",
+      "https://www.mtvuutiset.fi/artikkeli/hanna-pakarinen-muistelee-euroviisukokemustaan-tosi-erilaista-ja-aika-raskasta-aikaa/9086742"
+    ],
+    "cloudflare": "Ingen prob eller separat deployment; GitHub-leverans är inte verifierad publicering.",
+    "recovery": {
+      "originalDraftBase": "c4fb01dba752cb4520661e5eb2dc1828c011b844",
+      "originalDraftDate": "2026-11-13T15:20:38.257091Z",
+      "draft": "libfile_7be8a89faa608191a5c861f1d19f5773",
+      "previousWriteAbortedAtMain": "8fa6bdb68ecc4786fe1f5314fb7427e19aa402ef",
+      "comparison": "113 källkontexter och 18 danska originalposter matchar färsk byggd bank exakt. Alla 12 före-par är oförändrade. Inga utkast till status-/GUI-/ljudhistorik har överlagrats.",
+      "newReviewCountThisRecovery": 0,
+      "firstGitHubCreditOfDraftReview": 131
+    },
+    "categoryInventory": {
+      "report": "docs/content-review/danish-category-inventory-133.json",
+      "categories": 42,
+      "publishedEntries": 1691,
+      "grammarCompletionEntries": 210,
+      "nurseryLyricEntries": 82,
+      "linguisticAcceptance": false
+    }
   }
 }

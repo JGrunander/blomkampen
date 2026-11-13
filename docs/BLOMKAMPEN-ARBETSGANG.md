@@ -3396,3 +3396,11 @@ Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namng
 93 avde återstående206 historiska källkontexterna är individuellt jämförda med aktuellt danskt stöd och33 danska kontrastmål.126 par återgranskade,0 nya ord.13 danska stödpar förbättras:10 Trollmor-riktningar undviker nära ordledsöversättning,2 lokala Pippi-helnamn får eget berättelsestöd och1 svensk VANTAR-riktning ett tydligt tumvante-exempel. Breda generiska ord i andra språk smalnas inte av mekaniskt. COUSIN/COUSINE accepteras redan i de franska/tyska posterna,så könsneutralt stöd behålls. Alla19436 befintliga poster,facit,nivåer,kategorier ochövriga språk bevaras. Se danish-semantic-review-132.json.
 
 Fortsätt dansk regranskning av113 återstående TV-källkontexter i grupperna125–127. Av265 äldre ID-belägg är nu59 verbkontexter och93 övriga kontexter återgranskade;den separata12-kontextgruppen i129 är tidigare behandlad. Fem lokala sångsammanhang ochTrollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd;isländska väntar på genomförbar dansk täckning,inte på Bornholmslek.
+
+### Stora arbetslistan – xx:16: återhämtat danish133, 2026-11-13
+
+Återhämtat danish133: 113 tidigare granskade TV-källkontexter och 18 danska målpar jämförda mot färsk main. 12 danska stödpar förtydligar landsversion eller full titel. 131 tidigare osparade par tillgodoräknas först vid denna verifierade GitHub-leverans; ingen dubbelräkning eller nya ord. Föregående skrivdel avbröts när main ändrades till 8fa6bdb6. Ny bas 55ec0669287a3116ed313e39df84845b928b5a35; alla före-par och originalposter är jämförda på nytt. Ingen gammal statusfil har överlagrats. Se docs/content-review/danish-tv-review-133.json.
+
+Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.
+
+Maskinell dansk inventering i danish-category-inventory-133.json: 42 kategorier, 1691 poster, 210 grammar-completion och 82 nursery-lyric. Antal är inte kategori-/sångacceptans; de fem äldre sångsammanhangen och Trollmor kräver fortsatt individuell avstämning.
