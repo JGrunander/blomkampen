@@ -1,8 +1,9 @@
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 import {gameText} from '@/content/gameLocale';
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { useEffect, useRef } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Volume2 } from "lucide-react";
 import Confetti from "./Confetti";
@@ -21,6 +22,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
   const nextActionRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const reduceMotion = useSystemReducedMotion();
 
   useEffect(() => {
     if ((!gameWon && !gameLost) || !word.trim()) return;
@@ -103,14 +105,14 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
   return (
     <Dialog.Root open={gameWon || gameLost}>
     <Dialog.Portal>
-    <AnimatePresence>
       {(gameWon || gameLost) && (
         <Dialog.Overlay asChild>
         <motion.div
           className="fixed inset-0 bg-foreground/20 backdrop-blur-sm flex items-center justify-center z-50 p-4"
-          initial={{ opacity: 0 }}
+          initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
+          transition={reduceMotion ? { duration: 0 } : undefined}
         >
           {gameWon && <Confetti />}
           
@@ -129,20 +131,21 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
           >
           <motion.div
             className="bg-card rounded-[2rem] p-6 sm:p-8 shadow-card max-w-sm w-full text-center"
-            initial={{ scale: 0, rotate: -10 }}
+            initial={reduceMotion ? false : { scale: 0, rotate: -10 }}
             animate={{ scale: 1, rotate: 0 }}
             exit={{ scale: 0, rotate: 10 }}
-            transition={{ type: "spring", stiffness: 200, damping: 20 }}
+            transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 20 }}
           >
             <motion.div
               className="text-5xl sm:text-6xl mb-4"
-              animate={{ 
+              initial={false}
+              animate={reduceMotion ? { scale: 1, rotate: 0 } : {
                 scale: [1, 1.2, 1],
                 rotate: gameWon ? [0, 10, -10, 0] : 0
               }}
               transition={{ 
-                duration: 0.5, 
-                repeat: gameWon ? Infinity : 0, 
+                duration: reduceMotion ? 0 : 0.5,
+                repeat: gameWon && !reduceMotion ? Infinity : 0,
                 repeatDelay: 2 
               }}
             >
@@ -190,7 +193,6 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
         </motion.div>
         </Dialog.Overlay>
       )}
-    </AnimatePresence>
     </Dialog.Portal>
     </Dialog.Root>
   );

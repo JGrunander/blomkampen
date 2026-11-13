@@ -1,3 +1,4 @@
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 import { motion, AnimatePresence } from "framer-motion";
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
@@ -71,6 +72,7 @@ const getPotColors = (type: PotType): { main: string; rim: string } => {
 };
 
 const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange }: FlowerDisplayProps) => {
+  const reduceMotion = useSystemReducedMotion();
   const petalsToShow = maxWrong - wrongGuesses;
   
   const petalColors = getFlowerColors(flowerType, maxWrong);
@@ -150,9 +152,9 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
           bottom: `${64 * scale}px`,
           width: `${12 * scale}px`,
         }}
-        initial={{ height: 0 }}
+        initial={reduceMotion ? false : { height: 0 }}
         animate={{ height: petalsToShow > 0 ? 80 * scale : 40 * scale }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: reduceMotion ? 0 : 0.5 }}
       />
       
       {/* Leaves */}
@@ -167,9 +169,9 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
               width: `${32 * scale}px`,
               height: `${16 * scale}px`,
             }}
-            initial={{ scale: 0, rotate: -30 }}
+            initial={reduceMotion ? false : { scale: 0, rotate: -30 }}
             animate={{ scale: 1, rotate: -30 }}
-            transition={{ delay: 0.2, type: "spring" }}
+            transition={reduceMotion ? { duration: 0 } : { delay: 0.2, type: "spring" }}
           />
           <motion.div
             className="absolute left-1/2 rounded-full origin-right"
@@ -180,9 +182,9 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
               width: `${32 * scale}px`,
               height: `${16 * scale}px`,
             }}
-            initial={{ scale: 0, rotate: 30 }}
+            initial={reduceMotion ? false : { scale: 0, rotate: 30 }}
             animate={{ scale: 1, rotate: 30 }}
-            transition={{ delay: 0.3, type: "spring" }}
+            transition={reduceMotion ? { duration: 0 } : { delay: 0.3, type: "spring" }}
           />
         </>
       )}
@@ -192,8 +194,9 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
         className="absolute flex items-center justify-center cursor-pointer"
         onClick={handleFlowerClick}
         style={{ bottom: `${128 * scale}px` }}
-        animate={gameWon ? { scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] } : {}}
-        transition={{ duration: 0.5, repeat: gameWon ? Infinity : 0, repeatDelay: 1 }}
+        initial={false}
+        animate={reduceMotion ? { scale: 1, rotate: 0 } : gameWon ? { scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] } : {}}
+        transition={{ duration: reduceMotion ? 0 : 0.5, repeat: gameWon && !reduceMotion ? Infinity : 0, repeatDelay: 1 }}
       >
         {/* Petals */}
         <AnimatePresence>
@@ -208,10 +211,10 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
                 width: `${40 * scale}px`,
                 height: `${40 * scale}px`,
               }}
-              initial={{ scale: 0, opacity: 0 }}
+              initial={reduceMotion ? false : { scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0, opacity: 0, transition: { duration: 0.3 } }}
-              transition={{ type: "spring", stiffness: 200, damping: 15 }}
+              exit={{ scale: 0, opacity: 0, transition: { duration: reduceMotion ? 0 : 0.3 } }}
+              transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 15 }}
             />
           ))}
         </AnimatePresence>
@@ -225,9 +228,9 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
               height: `${40 * scale}px`,
               backgroundColor: getCenterColor(flowerType),
             }}
-            initial={{ scale: 0 }}
+            initial={reduceMotion ? false : { scale: 0 }}
             animate={{ scale: 1 }}
-            transition={{ type: "spring", delay: 0.2 }}
+            transition={reduceMotion ? { duration: 0 } : { type: "spring", delay: 0.2 }}
           >
             <span style={{ fontSize: `${20 * scale}px` }}>
               {gameWon ? "😊" : wrongGuesses > Math.floor(maxWrong / 2) ? "😟" : "🙂"}
@@ -241,9 +244,9 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
         <motion.div
           className="absolute"
           style={{ bottom: `${128 * scale}px`, fontSize: `${50 * scale}px` }}
-          initial={{ scale: 0, rotate: -180 }}
+          initial={reduceMotion ? false : { scale: 0, rotate: -180 }}
           animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring" }}
+          transition={reduceMotion ? { duration: 0 } : { type: "spring" }}
         >
           😢
         </motion.div>

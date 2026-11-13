@@ -13316,80 +13316,156 @@
         "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning. I slutöversynen: provspela vinst/förlust med Tab, Shift+Tab och Enter; kontrollera skärmläsarens resultat/svar och resultatrutans täckning vid skalning, rotation och fysisk iPad.",
         "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha vid sparning; avbryt vid konkurrerande main.",
         "cloudflare": "Separat uppskjuten uppgift; ingen prob eller deployment."
+      },
+      {
+        "id": "uiReducedMotion01",
+        "date": "2026-11-13T02:21:52Z",
+        "baseCommit": "a02e80e2de925c87ae73afd17f39ac52e4ab2531",
+        "scope": "Minskad rörelse i ordspelets rubrikblomma, spelblomma, resultatruta och konfetti. Inga språkbanker eller fonologiska regler ändras.",
+        "overview": {
+          "summary": "Blommor och resultat visas stilla och konfetti utelämnas vid minskad rörelse. Inställningsbyte fångas även medan vyn är öppen.",
+          "remaining": "Övriga animationer och CSS-effekter samt verklig enhets-, skärmläsar- och iPad-kontroll återstår i slutöversynen."
+        },
+        "findings": [
+          {
+            "id": "feedback-ignores-reduced-motion",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Aktivera systemets minskade rörelse och avsluta en runda. Konfetti och upprepade rotationer/pulser i rubrik, spelblomma och resultat saknade skydd för inställningen.",
+            "impact": "En användare som valt bort rörelse får ändå dekorativa rörelser under spelet och vid resultat.",
+            "fix": "Gemensam systempreferens styr fyra befintliga komponenter. Konfetti renderas inte; övriga visar stilla slutlägen utan entrérörelser eller rörelseloopar. Kronblad, färger, vinst/förlust och resultatknappar bevaras."
+          },
+          {
+            "id": "motion-preference-only-read-at-mount",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Den installerade Framer-krokens källkod använder useState(prefersReducedMotion.current) utan uppdaterande state-prenumeration.",
+            "impact": "Att bara lägga till den kroken skulle inte uppfylla växling av inställningen medan komponenten är monterad.",
+            "fix": "useSystemReducedMotion använder useSyncExternalStore och matchMedia, inklusive modern change och äldre addListener/removeListener. Prenumerationen städar bara egen lyssnare.",
+            "limits": "Testade simulerade MediaQueryList-händelser; verkligt systembyte på iPad återstår."
+          },
+          {
+            "id": "result-portal-ref-warning",
+            "type": "confirmed",
+            "priority": "P3",
+            "reproduction": "Verkliga resultatrutetester gav varning om ref på AnimatePresence som direkt Portal-barn.",
+            "fix": "Ta bort den överflödiga AnimatePresence-nivån under portalen. Befintlig Radix-närvaro och öppningsanimation behålls, och dialogens fokusregressioner passerar."
+          }
+        ],
+        "verification": {
+          "baselineProductionBuild": "passed-exit0",
+          "beforeTests": {
+            "failed": 6,
+            "passed": 5,
+            "total": 11
+          },
+          "afterTests": {
+            "passed": 55,
+            "files": 6,
+            "newCases": 18,
+            "scope": "11 reducerad-rörelse-fall, 7 systempreferensfall och 37 befintliga GUI-fall."
+          },
+          "productionBuild": "passed-exit0",
+          "fullTypecheck": "passed-exit0-4GiB",
+          "contentBuild": "passed-as-part-of-production-build",
+          "targetedLint": {
+            "exitCode": 0,
+            "errors": 0,
+            "warnings": 1,
+            "note": "Befintlig react-refresh/only-export-components-varning för getFlowerColors i FlowerDisplay; inga nya lintfel."
+          },
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "screenReader": false,
+          "actualTTS": false,
+          "limits": "Animationsprop-kontroller med instrumenterade motion-element och separat verklig React-hook mot simulerad matchMedia. Inte fysisk rörelse-, webbläsar- eller enhetsacceptans. Ingen fullständig kontroll av samtliga animationer/CSS i spelet.",
+          "ordinaryBankByteIdentical": true,
+          "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+        },
+        "counts": {
+          "newEntries": 0,
+          "linguisticPairsReviewed": 0,
+          "newSoundTasks": 0
+        },
+        "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive kvarvarande CSS-effekter och tangentbordsåtkomst till blommans val. I slutöversynen: växla minskad rörelse i enheten under en öppen runda, kontrollera stilla vinst/förlust och fungerande Nästa samt normal animation när inställningen stängs av.",
+        "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
+        "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
       }
     ],
-    "latestGuiCheckpoint": "uiResultDialog01",
+    "latestGuiCheckpoint": "uiReducedMotion01",
     "latestGuiRun": {
-      "id": "uiResultDialog01",
-      "date": "2026-11-13T01:23:00Z",
-      "baseCommit": "50d4a282e2938890210f0d228b6631d9dc8314e4",
-      "scope": "Ordinarie resultatruta efter vunnen eller förlorad runda: dialogsemantik, tangentbordsfokus och visning utanför spelområdets skalning. Skilda språkmarkeringar för gränssnitt och svar.",
+      "id": "uiReducedMotion01",
+      "date": "2026-11-13T02:21:52Z",
+      "baseCommit": "a02e80e2de925c87ae73afd17f39ac52e4ab2531",
+      "scope": "Minskad rörelse i ordspelets rubrikblomma, spelblomma, resultatruta och konfetti. Inga språkbanker eller fonologiska regler ändras.",
       "overview": {
-        "summary": "Resultatrutan håller fokus, beskriver resultat och svar med skilda språkmarkeringar och återför fokus efter nästa runda.",
-        "remaining": "Verklig skärmläsare, tangentbord, pekskärm och fysisk iPad samt övrig slutöversyn återstår."
+        "summary": "Blommor och resultat visas stilla och konfetti utelämnas vid minskad rörelse. Inställningsbyte fångas även medan vyn är öppen.",
+        "remaining": "Övriga animationer och CSS-effekter samt verklig enhets-, skärmläsar- och iPad-kontroll återstår i slutöversynen."
       },
       "findings": [
         {
-          "id": "result-overlay-without-modal-semantics",
+          "id": "feedback-ignores-reduced-motion",
           "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Avsluta en ordspelsrunda. Resultatet täcker spelet visuellt men saknar dialogroll, kopplat namn/svar och fokusflytt. Tab eller programmatisk fokus kan nå reglagen bakom rutan.",
-          "impact": "Tangentbords- och skärmläsaranvändare får inte samma tydliga åtkomst till resultat och nästa runda som en seende musanvändare.",
-          "fix": "Återanvänd projektets Radix-dialog för fokusbegränsning och bakgrundsavskärmning. Koppla rubrik och svar som dialognamn/beskrivning, fokusera Nästa och återför anslutet tidigare fokus vid stängning. Escape och utanförtryck hoppar inte över nästa-runda-åtgärden. Behåll befintliga knappar, språkval och ljudföljd."
+          "reproduction": "Aktivera systemets minskade rörelse och avsluta en runda. Konfetti och upprepade rotationer/pulser i rubrik, spelblomma och resultat saknade skydd för inställningen.",
+          "impact": "En användare som valt bort rörelse får ändå dekorativa rörelser under spelet och vid resultat.",
+          "fix": "Gemensam systempreferens styr fyra befintliga komponenter. Konfetti renderas inte; övriga visar stilla slutlägen utan entrérörelser eller rörelseloopar. Kronblad, färger, vinst/förlust och resultatknappar bevaras."
         },
         {
-          "id": "result-overlay-inside-scaled-game",
+          "id": "motion-preference-only-read-at-mount",
           "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Resultatrutan var en fixed-descendant i spelområdet, vilket kan skalas med transform.",
-          "impact": "Resultatets viewport-täckning var beroende av spelområdets transform.",
-          "fix": "Dialogen placeras i en body-portal. Ett komponenttest verifierar att den ligger utanför en skalad spelbehållare.",
-          "limits": "Käll-/DOM-verifiering; faktisk visuell layout på mobil och iPad är inte godkänd här."
+          "reproduction": "Den installerade Framer-krokens källkod använder useState(prefersReducedMotion.current) utan uppdaterande state-prenumeration.",
+          "impact": "Att bara lägga till den kroken skulle inte uppfylla växling av inställningen medan komponenten är monterad.",
+          "fix": "useSystemReducedMotion använder useSyncExternalStore och matchMedia, inklusive modern change och äldre addListener/removeListener. Prenumerationen städar bara egen lyssnare.",
+          "limits": "Testade simulerade MediaQueryList-händelser; verkligt systembyte på iPad återstår."
         },
         {
-          "id": "result-answer-language-metadata",
+          "id": "result-portal-ref-warning",
           "type": "confirmed",
-          "priority": "P2",
-          "reproduction": "Visa engelskt svar med svenskt gränssnitt. Resultatrutan och svarsordet saknade egna lang-attribut.",
-          "impact": "Skärmläsaren kan välja samma uttalsspråk för gränssnittet och ordet trots separata språkval.",
-          "fix": "Dialogen märks med gränssnittsspråket och svarsordet med det befintliga speechLanguage-valet. Ett riktat fall fallerade före tillägget; mockad ljuduppspelning behåller samma ord och språk.",
-          "limits": "Rätt DOM-metadata och mockat anrop; verklig skärmläsarväxling är fortfarande öppen."
+          "priority": "P3",
+          "reproduction": "Verkliga resultatrutetester gav varning om ref på AnimatePresence som direkt Portal-barn.",
+          "fix": "Ta bort den överflödiga AnimatePresence-nivån under portalen. Befintlig Radix-närvaro och öppningsanimation behålls, och dialogens fokusregressioner passerar."
         }
       ],
       "verification": {
         "baselineProductionBuild": "passed-exit0",
         "beforeTests": {
           "failed": 6,
-          "passed": 2,
-          "total": 8
+          "passed": 5,
+          "total": 11
         },
         "afterTests": {
-          "passed": 37,
-          "files": 4,
-          "newCases": 11,
-          "scope": "11 resultatrutefall, 8 fullskärmsfall, 10 ljudstyrningsfall och 8 storleksmenyfall."
+          "passed": 55,
+          "files": 6,
+          "newCases": 18,
+          "scope": "11 reducerad-rörelse-fall, 7 systempreferensfall och 37 befintliga GUI-fall."
         },
         "productionBuild": "passed-exit0",
         "fullTypecheck": "passed-exit0-4GiB",
-        "targetedLint": "passed-exit0",
-        "ordinaryBankByteIdentical": true,
-        "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4",
+        "contentBuild": "passed-as-part-of-production-build",
+        "targetedLint": {
+          "exitCode": 0,
+          "errors": 0,
+          "warnings": 1,
+          "note": "Befintlig react-refresh/only-export-components-varning för getFlowerColors i FlowerDisplay; inga nya lintfel."
+        },
         "actualBrowser": false,
         "physicalIPad": false,
         "screenReader": false,
         "actualTTS": false,
-        "limits": "React/jsdom med simulerade händelser, fokus och mockad uppläsning. Ingen faktisk röst-, skärmläsar- eller enhetsacceptans.",
-        "preserved": "Språkbanker, fonologi, ord-/ljudhistorik, gamla kontrollpunkter, befintliga etiketter och ljudföljd bevaras.",
-        "contentBuild": "passed"
+        "limits": "Animationsprop-kontroller med instrumenterade motion-element och separat verklig React-hook mot simulerad matchMedia. Inte fysisk rörelse-, webbläsar- eller enhetsacceptans. Ingen fullständig kontroll av samtliga animationer/CSS i spelet.",
+        "ordinaryBankByteIdentical": true,
+        "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
       },
       "counts": {
         "newEntries": 0,
         "linguisticPairsReviewed": 0,
         "newSoundTasks": 0
       },
-      "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning. I slutöversynen: provspela vinst/förlust med Tab, Shift+Tab och Enter; kontrollera skärmläsarens resultat/svar och resultatrutans täckning vid skalning, rotation och fysisk iPad.",
-      "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha vid sparning; avbryt vid konkurrerande main.",
-      "cloudflare": "Separat uppskjuten uppgift; ingen prob eller deployment."
+      "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive kvarvarande CSS-effekter och tangentbordsåtkomst till blommans val. I slutöversynen: växla minskad rörelse i enheten under en öppen runda, kontrollera stilla vinst/förlust och fungerande Nästa samt normal animation när inställningen stängs av.",
+      "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
+      "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
     },
     "checkpointRoles": {
       "latestCheckpoint": "Bevarad ord- och ledtrådskontrollpunkt samt kompatibilitetsfält för registrerad clue-repair; inte senaste GUI-arbetet.",

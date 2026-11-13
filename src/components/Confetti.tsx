@@ -1,3 +1,4 @@
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -9,10 +10,7 @@ interface ConfettiPiece {
   rotation: number;
 }
 
-const Confetti = () => {
-  const [pieces, setPieces] = useState<ConfettiPiece[]>([]);
-
-  const colors = [
+const colors = [
     "hsl(340, 70%, 75%)", // pink
     "hsl(45, 95%, 65%)",  // yellow
     "hsl(280, 60%, 75%)", // purple
@@ -21,7 +19,15 @@ const Confetti = () => {
     "hsl(10, 80%, 70%)",  // coral
   ];
 
+const Confetti = () => {
+  const [pieces, setPieces] = useState<ConfettiPiece[]>([]);
+  const reduceMotion = useSystemReducedMotion();
+
   useEffect(() => {
+    if (reduceMotion) {
+      setPieces([]);
+      return;
+    }
     const newPieces: ConfettiPiece[] = [];
     for (let i = 0; i < 50; i++) {
       newPieces.push({
@@ -33,7 +39,9 @@ const Confetti = () => {
       });
     }
     setPieces(newPieces);
-  }, []);
+  }, [reduceMotion]);
+
+  if (reduceMotion) return null;
 
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-50">

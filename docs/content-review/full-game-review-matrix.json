@@ -483,6 +483,16 @@
       "result": "37 tester i fyra filer, produktions-/innehållsbygge, full typkontroll och riktad lint passerade.",
       "open": "Verklig skärmläsare, tangentbord, pekskärm och fysisk iPad samt övrig slutöversyn återstår.",
       "verification": "React/jsdom med simulerade händelser, fokus och mockad uppläsning. Ingen faktisk röst-, skärmläsar- eller enhetsacceptans."
+    },
+    {
+      "run": "uiReducedMotion01",
+      "language": "Gemensamt GUI; svenska etiketter i komponentfallen",
+      "mode": "Rörelse i ordspelets blommor och resultat",
+      "scope": "Minskad rörelse i ordspelets rubrikblomma, spelblomma, resultatruta och konfetti. Inga språkbanker eller fonologiska regler ändras.",
+      "check": "Stilla/normal visning, inställningsbyte utan ommontering, moderna/äldre mediahändelser, städning, kronblad, vinst/förlust och bevarade resultat-/GUI-funktioner.",
+      "result": "55 tester i sex filer, produktions-/innehållsbygge och full typkontroll passerade. Riktad lint: 0 fel och 1 befintlig fast-refresh-varning.",
+      "open": "Övriga animationer och CSS-effekter samt verklig enhets-, skärmläsar- och iPad-kontroll återstår i slutöversynen.",
+      "verification": "Animationsprop-kontroller med instrumenterade motion-element och separat verklig React-hook mot simulerad matchMedia. Inte fysisk rörelse-, webbläsar- eller enhetsacceptans. Ingen fullständig kontroll av samtliga animationer/CSS i spelet."
     }
   ],
   "findingReport": "sound-play-sv-01.json",
