@@ -4520,13 +4520,13 @@
   },
   "controlsSizeAfterBabblarna": {
     "decisionDate": "2026-11-08",
-    "status": "planned-not-started",
+    "status": "manually-completed-by-user-removed-from-remaining-work",
     "afterTask": "babblarnaVisualCluesAfterLanguages",
-    "startCondition": "Start immediately after the Babblarna visual clues task is complete.",
-    "task": "Increase both the sound on/off button and the fullscreen button on the opposite side by 25% on larger screens.",
+    "startCondition": "Ingen ny implementation; äldre procentplan är ersatt.",
+    "task": "Ljud- och helskärmsknapparna manuellt klara enligt användaren. Inga ytterligare storleks-/designändringar från äldre uppdrag.",
     "sizeIncreasePercent": 25,
     "exception": "Keep the current button sizes on mobile screens in portrait orientation.",
-    "verification": "Check both buttons on larger screens and confirm that portrait mobile sizes remain unchanged.",
+    "verification": "Användarens färdigbesked;ingen ny fysisk/browser-acceptans påstås. Ordinarie slutöversyn av faktiska flöden kvarstår.",
     "additionalUiDecision20261109": {
       "status": "implemented-in-later-user-directed-ui-work-acceptance-open",
       "after": "all languages then Babblarna; same controls block before fullReviewAfterControls",
@@ -4543,8 +4543,11 @@
       "implemented": true,
       "verified": false,
       "latestImplementationCommit": "297d72abcca41defeef617f5237624bdd54069d0",
-      "verificationScope": "Källkod och produktionsbygge kontrollerade;alla språk,långa texter,tangentbord,pekdon,rörelse och verkliga enheter kräver slutacceptans. Separat ljud/fullskärm25%-uppgift kvarstår planerad."
-    }
+      "verificationScope": "Källkod och produktionsbygge kontrollerade;alla språk,långa texter,tangentbord,pekdon,rörelse och verkliga enheter kräver slutacceptans. Ljud/fullskärm manuellt klart enligt användaren13november;ingen ny procentändring."
+    },
+    "completedBy": "user",
+    "completionDecisionDate": "2026-11-13",
+    "sizeIncreasePercentHistoricalOnly": true
   },
   "norwegianBokmal70": {
     "date": "2026-11-07",
@@ -14829,6 +14832,42 @@
       "newEntries": 12,
       "reviewedPairs": 144,
       "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna."
+    },
+    "sharedDependency20261113": {
+      "id": "ordinarySharedMetadata01",
+      "date": "2026-11-13T13:25:09.663384Z",
+      "label": "Stora arbetslistan – xx:16",
+      "baseCommit": "b06cfc6e6aba67cc4136042883beef89516f8661",
+      "scope": "Byggblockerande nulltotal i gemensam körningshistorik och senaste manuella kontrollbeslut. Inga språkbank-/fonologiskrivningar.",
+      "finding": {
+        "reproduction": "npm run build på pinnad main stoppar i build-progress.cjs:107 eftersom senaste ljudradens publishedEntries är null.",
+        "impact": "Vanliga arbetslistan kan inte verifiera nya oberoende block.",
+        "rootCause": "Okänd ordkatalogtotal i ljudhistorikraden trots att byggkontrollen kräver faktisk ordtotal.",
+        "fix": "Mät ordinarie franska bankens1772 poster och komplettera just detta fält med separat datum/commit för mätningen;bevara ljudcheckpoint,uppgiftsantal och samtliga acceptansflaggor.",
+        "baselineBuild": false,
+        "afterBuild": true
+      },
+      "userDecision": "Ljud/fullskärm manuellt klart och borttaget från återstående implementation. Äldre procentkrav återaktiveras inte.",
+      "newEntries": 0,
+      "reviewedPairs": 0,
+      "next": "Fortsätt dansk funktionell betydelsegranskning av59 historiska verbkontexter. Bornholmslek fortsätter separat även om dess egen kö senare blir klar.",
+      "verification": {
+        "productionBuild": true,
+        "reportingTests": {
+          "passed": 21,
+          "files": 2
+        },
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "soundTestsAccepted": false
+      }
+    },
+    "ownershipDecision20261113": {
+      "label": "Stora arbetslistan – xx:16",
+      "continuesIndependentlyAfterBornholmslekCompletion": true,
+      "bornholmslekIsNotNewOrdinaryQueue": true,
+      "manualSoundFullscreenComplete": true,
+      "delivery": "GitHub main utlöser befintligt Cloudflare-bygge direkt. Nattuppdraget stämmer av;ingen dubbel deployment."
     }
   },
   "danish130": {
