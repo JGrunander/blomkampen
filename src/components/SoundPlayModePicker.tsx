@@ -38,7 +38,9 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
-  const fallback = modes.find(item => item.value === mode)?.label ?? mode;
+  // The Norwegian content stage is "compounds" while its mode selector uses "blend".
+  const pickerMode = language === "nb" && mode === "compounds" ? "blend" : mode;
+  const fallback = modes.find(item => item.value === pickerMode)?.label ?? mode;
   const copy = details[mode as SoundPlayMode];
   return copy && (language === "sv" || language === "en") ? copy[language === "en" ? 2 : 0] : fallback;
 }

@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "nb",
-    "latestCheckpoint": "soundPlayNb03DeckQA",
+    "latestCheckpoint": "soundPlayNb04OralQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12001,8 +12001,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt bokmålets fonologiska QA, rim/initialljud/sammansättningar och provkör tester när komplett miljö finns. När genomförbar granskning är klar: da utan nytt godkännande; :16 får inte skriva ljudbanken.",
-    "latestVerifiedRun": "Nb03: 0 nya/korrigerade grunduppgifter; 2 verifierade källkodsfynd rättade (Bokmål-deck samt norsk instruktion). 36 meningar,40 stavelser,264 förstljuds- och24 sammansättningspar kontrollerade i källan; inga riktiga Vitest/tsc/byggen/TTS/browser/iPad.",
+    "next": "Fortsätt språkegen fonologisk och ljudmässig QA i nb; tillgänglig testmiljö först när komplett checkout finns. Därefter da automatiskt utan nytt godkännande. :16 får inte skriva Bornholmslek.",
+    "latestVerifiedRun": "Nb04: 0 nya/korrigerade grunduppgifter; 36 norska meningar, 40 stavelseord, 24 rimpar, 24 sammansättningar och 264 begynnelsepar strukturellt avstämda. 24 sammansättningar får muntlig paus i stället för plus; norsk kursrubrik använder 'Sett sammen ord'. JS-kontroller körda, ingen Vitest/tsc/bygge/TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12579,6 +12579,26 @@
         "baseTasks": 401,
         "separateMemoryBaseTasks": 5306,
         "variants": 3401,
+        "testsExecuted": false,
+        "actualTTS": false,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "complete": false
+      },
+      "soundPlayNb04OralQA": {
+        "id": "soundPlayNb04OralQA",
+        "date": "2026-11-13T02:54:06.169Z",
+        "baseCommit": "124a1a2df0da6c2d5e26ec0db198776b23951301",
+        "report": "docs/content-review/sound-play-nb-04-oral-qa.json",
+        "language": "nb",
+        "newBaseTasks": 0,
+        "correctedExistingBaseTasks": 0,
+        "correctedTtsPromptFormattingRules": 1,
+        "correctedNorwegianStageLabels": 1,
+        "baseTasks": 401,
+        "separateMemoryBaseTasks": 5306,
+        "variants": 3401,
+        "independentJavascriptAuditExecuted": true,
         "testsExecuted": false,
         "actualTTS": false,
         "actualBrowser": false,

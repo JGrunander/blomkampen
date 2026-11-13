@@ -149,7 +149,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           : activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
         : "";
       const generation = playbackGeneration.current;
-      void Promise.resolve(speakText(instruction + item[0], language)).then(result => {
+      // In Norwegian compound synthesis, speak the two parts with a pause, not a plus sign.
+      const spokenQuestion = norwegian && activity?.stage === "compounds"
+        ? item[0].replace(/\s+\+\s+/gu, " … ")
+        : item[0];
+      void Promise.resolve(speakText(instruction + spokenQuestion, language)).then(result => {
         if (generation !== playbackGeneration.current) return;
         if (result === "unavailable" || result === "error") setAudioIssue(norwegian ? "Spørsmålet kunne ikke leses opp. Kontroller norsk stemme og spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Tarkista suomenkielinen ääni ja kuuntele uudelleen." : english ? "The question could not be spoken. Check the English voice and press Listen again." : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
       }).catch(() => {
