@@ -47,6 +47,13 @@ const frenchDescriptions: Partial<Record<SoundPlayMode,string>> = {
  blend:"Recompose le mot à partir des syllabes.",onset:"Trouve le même premier son.",
  memory:"Retiens les mots dans l’ordre dans un jeu séparé."
 };
+const chineseDescriptions: Partial<Record<SoundPlayMode,string>> = {
+  course:"按步骤练习不同的听力任务。",all:"混合练习不同的听力任务。",
+  listen:"听录音，找出发出声音的事物。",rhyme:"听词尾的韵母，辨认押韵。",
+  onset:"听词语开头的声母。",blend:"把听到的词语部分连起来。",
+  memory:"记住听到的三个词语的先后顺序；不混入主游戏。",
+  first:"第一个听到的词语是什么？",middle:"中间听到的词语是什么？",last:"最后听到的词语是什么？"
+};
 const serbianDescriptions: Partial<Record<SoundPlayMode,string>> = {
  course:"Вежбај редом, корак по корак.",all:"Мешај различите звучне игре.",
  listen:"Послушај звук и пронађи одговарајућу слику.",
@@ -74,7 +81,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   // Local compound tasks use the "compounds" stage, while their selector uses "blend".
-  const pickerMode = (language === "nb" || language === "da" || language === "fr" || language === "de") && mode === "compounds" ? "blend" : mode;
+  const pickerMode = language !== "sv" && language !== "en" && mode === "compounds" ? "blend" : mode;
   const fallback = modes.find(item => item.value === pickerMode)?.label ?? mode;
   const copy = details[mode as SoundPlayMode];
   return copy && (language === "sv" || language === "en") ? copy[language === "en" ? 2 : 0] : fallback;
@@ -89,11 +96,12 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const french = language === "fr";
   const german = language === "de";
   const serbian = language === "sr";
+  const chinese = language === "zh-Hans";
   const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
-  const title = serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
+  const title = chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const copy = details[mode.value];
-    const description = serbian ? (serbianDescriptions[mode.value] ?? "") : german ? (germanDescriptions[mode.value] ?? "") : french ? (frenchDescriptions[mode.value] ?? "") : danish ? (danishDescriptions[mode.value] ?? "") : norwegian ? (norwegianDescriptions[mode.value] ?? "") : finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
+    const description = chinese ? (chineseDescriptions[mode.value] ?? "") : serbian ? (serbianDescriptions[mode.value] ?? "") : german ? (germanDescriptions[mode.value] ?? "") : french ? (frenchDescriptions[mode.value] ?? "") : danish ? (danishDescriptions[mode.value] ?? "") : norwegian ? (norwegianDescriptions[mode.value] ?? "") : finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
     const selected = value === mode.value;
     return <button key={mode.value} type="button" aria-pressed={selected}
       onClick={() => { onChange(mode.value); setOpen(false); }}
