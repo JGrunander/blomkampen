@@ -981,14 +981,60 @@
   .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
 }
 
-/* Desktop: keep all THREE size actions in one horizontal row immediately
-   LEFT of the magnifier flower. The heading retains its original typography.
-   The fourth (active) slider/control occupies a separate row below the three
-   buttons so it cannot force the buttons to stack vertically. */
+/* Magnifier menu: horizontal controls, never a falling vertical column.
+   At wide desktop widths they occupy the space LEFT of the flower.
+   Narrower landscape/tablet widths have insufficient space for title + controls:
+   put the three controls ABOVE the title, not underneath it or over the flower.
+   Mobile portrait keeps its established layout. */
+@media (min-width: 768px) {
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) {
+    width: 100%;
+    max-width: 100%;
+    align-items: center;
+  }
+  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] {
+    width: max-content;
+    max-width: calc(100vw - 24px);
+    min-width: 0;
+    margin: 0;
+  }
+  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div {
+    width: max-content;
+    max-width: 100%;
+  }
+  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div > div {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    grid-auto-rows: minmax(32px, auto);
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    flex-wrap: nowrap;
+  }
+  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div > div > :nth-child(n + 4) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) .header-size-reminder {
+    display: none;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel {
+    order: -1;
+  }
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .title-block {
+    order: 0;
+  }
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .menu-row {
+    order: 1;
+  }
+}
 @media (min-width: 1200px) {
   .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) {
     display: grid;
-    grid-template-columns: 390px max-content;
+    grid-template-columns: minmax(0, 340px) max-content;
     grid-template-rows: auto auto;
     justify-content: center;
     align-items: center;
@@ -1006,36 +1052,13 @@
     grid-column: 1;
     grid-row: 1;
     justify-self: end;
-    width: 390px;
-    max-width: 390px;
-    margin: 0;
+    width: max-content;
+    max-width: 340px;
     overflow: visible;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel > div {
-    width: 100%;
-    max-width: none;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel > div > div {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    grid-template-rows: auto auto;
-    justify-content: end;
-    align-items: center;
-    column-gap: 6px;
-    row-gap: 6px;
-    width: 100%;
-    flex-wrap: nowrap;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel > div > div > :nth-child(n + 4) {
-    grid-column: 1 / -1;
-    justify-self: end;
   }
   .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .menu-row {
     grid-column: 1 / -1;
     grid-row: 2;
     justify-self: center;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) .header-size-reminder {
-    display: none;
   }
 }
