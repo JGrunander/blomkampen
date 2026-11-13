@@ -39,6 +39,14 @@ const danishDescriptions: Partial<Record<SoundPlayMode, string>> = {
  onset:"Find ord med samme første lyd.",memory:"Husk ordenes rækkefølge i en separat lytteleg.",
  first:"Hvilket ord hørte du først?",middle:"Hvilket ord hørte du i midten?",last:"Hvilket ord hørte du sidst.",
 };
+const frenchDescriptions: Partial<Record<SoundPlayMode,string>> = {
+ course:"Suis les étapes dans l’ordre.",all:"Mélange les activités.",
+ listen:"Écoute un son et choisis l’image.",rhyme:"Trouve les mots qui riment.",
+ sentence:"Écoute et compte les mots prononcés.",
+ syllables:"Écoute et frappe les syllabes entendues.",
+ blend:"Recompose le mot à partir des syllabes.",onset:"Trouve le même premier son.",
+ memory:"Retiens les mots dans l’ordre dans un jeu séparé."
+};
 const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
   sentence: "Kuuntele lause ja napauta kerran jokaista sanaa kohti.",
   syllables: "Kuuntele sana ja taputa tavut. Pitkä äänne ei ole ylimääräinen tavu.",
@@ -47,7 +55,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   // The Norwegian content stage is "compounds" while its mode selector uses "blend".
-  const pickerMode = (language === "nb" || language === "da") && mode === "compounds" ? "blend" : mode;
+  const pickerMode = (language === "nb" || language === "da" || language === "fr") && mode === "compounds" ? "blend" : mode;
   const fallback = modes.find(item => item.value === pickerMode)?.label ?? mode;
   const copy = details[mode as SoundPlayMode];
   return copy && (language === "sv" || language === "en") ? copy[language === "en" ? 2 : 0] : fallback;
@@ -59,11 +67,12 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const finnish = language === "fi";
   const norwegian = language === "nb";
   const danish = language === "da";
+  const french = language === "fr";
   const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
-  const title = danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
+  const title = french ? "Choisir une activité" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const copy = details[mode.value];
-    const description = danish ? (danishDescriptions[mode.value] ?? "") : norwegian ? (norwegianDescriptions[mode.value] ?? "") : finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
+    const description = french ? (frenchDescriptions[mode.value] ?? "") : danish ? (danishDescriptions[mode.value] ?? "") : norwegian ? (norwegianDescriptions[mode.value] ?? "") : finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
     const selected = value === mode.value;
     return <button key={mode.value} type="button" aria-pressed={selected}
       onClick={() => { onChange(mode.value); setOpen(false); }}
@@ -88,14 +97,14 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
       <Dialog.Content className="fixed left-1/2 top-1/2 z-[10001] flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border-2 border-purple-200 bg-[#fffaf0] p-4 shadow-xl sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <Dialog.Title className="text-xl font-extrabold text-purple-950">{title}</Dialog.Title>
-          <Dialog.Close aria-label={danish ? "Luk" : norwegian ? "Lukk" : finnish ? "Sulje" : english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
+          <Dialog.Close aria-label={french ? "Fermer" : danish ? "Luk" : norwegian ? "Lukk" : finnish ? "Sulje" : english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
         </div>
         <Dialog.Description className="mb-4 text-sm text-purple-950">
-          {danish ? "Øv trin for trin, bland opgaverne eller vælg én øvelse." : norwegian ? "Øv trinnvis, bland oppgavene eller velg én øvelse." : finnish ? "Harjoittele vaiheittain, sekoita tehtäviä tai valitse harjoitus." : english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
+          {french ? "Avance pas à pas, mélange les jeux ou choisis un exercice." : danish ? "Øv trin for trin, bland opgaverne eller vælg én øvelse." : norwegian ? "Øv trinnvis, bland oppgavene eller velg én øvelse." : finnish ? "Harjoittele vaiheittain, sekoita tehtäviä tai valitse harjoitus." : english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
         </Dialog.Description>
         <div className="overflow-y-auto overscroll-contain px-1 pb-1">
           <div className="grid gap-3 sm:grid-cols-2">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
-          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{danish ? "Vælg én øvelse" : norwegian ? "Velg én øvelse" : finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
+          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{french ? "Choisir un exercice" : danish ? "Vælg én øvelse" : norwegian ? "Velg én øvelse" : finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{modes.filter(mode => mode.value !== "course" && mode.value !== "all").map(card)}</div>
         </div>
       </Dialog.Content>

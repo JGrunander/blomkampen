@@ -11416,8 +11416,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "es",
-    "latestCheckpoint": "soundPlayEs02ControlsAndObjectsQA",
+    "activeLocale": "fr",
+    "latestCheckpoint": "soundPlayFr01OralFoundationAndRhymeQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12009,9 +12009,12 @@
         "correctedDistractorCandidatesInLatestBlock": 2
       },
       "fr": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Tydliga muntliga stavelser, hörbara slutljud och kontextkänsliga uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Fr01: 84 individuellt författade muntliga grunduppgifter tillagda; två rimdistraktorer uteslutna.",
+        "baseTasks": 406,
+        "sourceAuthoredBaseTasks": 406,
+        "variants": 3406,
+        "mainVariants": 3406,
+        "separateMemoryBaseTasks": 5306,
         "complete": false,
         "moments": {
           "listen": {
@@ -12020,20 +12023,49 @@
             "distinctPictureAnswers": 10,
             "distinctClips": 10
           },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "sentence": {
+            "baseTasks": 38,
+            "variants": 38
+          },
+          "syllables": {
+            "baseTasks": 46,
+            "variants": 46
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "generated": true
+          },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 406,
+            "variants": 3406
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 406,
+            "variants": 3406
           }
         },
-        "variants": 8631
+        "latestCheckpoint": "soundPlayFr01OralFoundationAndRhymeQA",
+        "latestReport": "docs/content-review/sound-play-fr-01-oral-foundation-qa.json",
+        "newBaseTasksInLatestBlock": 84,
+        "correctedBaseTasksInLatestBlock": 0,
+        "removedDistractorCandidatesInLatestBlock": 2,
+        "testsExecutedInLatestBlock": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "remaining": "Kvar: verklig fransk TTS med hörbara stavelser och fonologi, genomgång av samtliga genererade variantalternativ och bilder, provlyssning av 10 sakljud, tillgängliga Vitest/TSC/bygge, browser och iPad."
       },
       "de": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12207,8 +12239,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt es uttals-/bildkontroll och kontrollera browser/TTS när miljö finns; därefter fr språk för språk. Naturljud bort även i felalternativ.",
-    "latestVerifiedRun": "Es02: 120 sakljudskällrundor i 12 språk, 480 JavaScript-kontroller av valbild/konflikter, 312 spanska skriftliga rim/onset/synteskällor och 96 ord-/stavelsekällor inventerade. Inga riktiga ljud eller byggtester.",
+    "next": "Fortsätt franska stavelsernas och rimvariantbankens fonologi, bilder och spelgång. Fr-FR TTS, sakljud, webbläsare, iPad och fulla byggtester öppna. Därefter de enligt språkordning.",
+    "latestVerifiedRun": "Fr01: 38 meningsräkningar och 46 muntliga stavelseord nya (84 GRUND), 24 fr rim, 264 fr onset, 24 fr syntes och 24 es rim/264 es onset källinventerade. Två franska felalternativ (chien/escargot) borttagna p.g.a. faktiskt rim med facit i variantpool. JS-inventering och 528 onset-teckenjämförelser körda; ingen Vitest/TS/bygg/TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12863,6 +12895,34 @@
         "typescriptExecuted": false,
         "productionBuildExecuted": false,
         "actualAudioListened": false
+      },
+      "soundPlayFr01OralFoundationAndRhymeQA": {
+        "id": "soundPlayFr01OralFoundationAndRhymeQA",
+        "date": "2026-11-13T12:48:35Z",
+        "baseCommit": "98e9faba9e1f7eae9ac6d15319824b041e3cdbc2",
+        "report": "docs/content-review/sound-play-fr-01-oral-foundation-qa.json",
+        "addedBaseTasks": 84,
+        "sentenceTasks": 38,
+        "syllableTasks": 46,
+        "correctedBaseTasks": 0,
+        "removedAmbiguousDistractors": 2,
+        "sourceInventoried": {
+          "frRhymes": 24,
+          "frOnset": 264,
+          "frBlend": 24,
+          "esRhymes": 24,
+          "esOnset": 264,
+          "frGraphemeOnsetMismatches": 0,
+          "esGraphemeOnsetMismatches": 0
+        },
+        "independentJavascriptExecuted": true,
+        "vitestExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualAudioListened": false,
+        "browserTested": false,
+        "physicalIPadTested": false,
+        "complete": false
       }
     },
     "objectSoundFix": {

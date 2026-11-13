@@ -20,3 +20,9 @@ Varje checkpoint anger verkliga ändrade/nya/borttagna grunduppgifter, varianter
 
 ## Första genomförda blocket
 Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och alternativval. Tolv språk × tio kvarvarande uppgifter: 120 körda JS-kontroller, tre distinkta alternativ, facit bland alternativen och inga exkluderade bildval. TypeScript-transpilering utan diagnostik. Ingen faktisk provlyssning, Vitest, full typkontroll, full produktionsbyggnad eller fysisk iPad i detta block.
+
+## Separat ägarskap, leverans och slutbesked – användarbeslut 2026-11-13
+- **Bornholmslek – xx:46** äger ENBART Bornholmslekens samlade språk-, ljud-, bild-, övnings-, spelgångs-, test- och regionvariantlista. Ordinarie ordspel, språk/grammatik och hela huvudlistan tillhör **xx:16**, som fortsätter oberoende även om Bornholmslek slutförs. Inga överlappande filskrivningar.
+- Varje granskad och verifierad Bornholmslek-kontrollpunkt sparas direkt på säker GitHub main; befintlig GitHub→Cloudflare-integration utlöser bygge. Ingen manuell dubbelpublicering och ingen väntan till 23:30. Kvällskörningen 23:30 avstämmer båda listorna, är inte en andra innehållskörning.
+- Ge separat slutbesked **först** när samtliga överenskomna språk/regionvarianter och moment fungerar och relevanta verkliga ljud-/röst-, webbläsar- och enhetsprov har godkänts. Ett källtest, kodkontroll eller grönt bygge är inte fullständig acceptans. Så länge sådana prov saknas fortsätter xx:46 med tydlig delstatus och öppna prov.
+- Först efter verkligt slutgodkännande avaktiveras **endast** xx:46-automationen; xx:16 och 23:30 lämnas orörda. Inget påhittat slutdatum.
