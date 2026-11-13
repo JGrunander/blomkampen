@@ -563,6 +563,16 @@
       "result": "259 riktade tester i 22 filer, produktions-/innehållsbygge och full typkontroll passerar. Lint: inga fel, tio befintliga hookvarningar.",
       "open": "Övriga Framer-entréer/portaler och faktisk webbläsar-/skärmläsar-/iPad-kontroll återstår. Historisk sångspråkslucka kvarstår.",
       "verification": "React/jsdom, simulerade mediahändelser och instrumenterade Framer-props; inga faktiska animations-, röst-, skärmläsar- eller iPad-tester. Bildgruppens avläsning och upptäckbarhet måste verifieras i verkliga hjälpmedel."
+    },
+    {
+      "run": "uiInfoReading01",
+      "language": "Tolv GUI-språk; fi/da text kompletterad",
+      "mode": "Spel- och lärarinformation",
+      "scope": "Informationsytans explicita tangentbordsfokus och kompletterad finsk/dansk GUI-information samt rättade arbetsregler. Inga ord-/ljudbanker eller storleksreglage ändrade.",
+      "check": "Explicit fokus, namngiven läsyta, Escape/fokusåtergång, ingen gissning vid läsning, språkvis ämnestäckning.",
+      "result": "72 riktade tester i fem filer passerar. Bygg-/typresultat i separat rapport.",
+      "open": "Verklig rullning, VoiceOver/NVDA, TTS, modersmålsgranskning och fysisk iPad; åtta äldre storleks-/rörelseförväntningar kvar att stämma av.",
+      "verification": "React/jsdom; ingen fysisk acceptans."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

@@ -26,7 +26,8 @@ export function GameInfoDialog({ copy, language, onCloseAutoFocus }: {
      <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
     </Dialog.Close>
    </header>
-   <div className="game-about-reading">
+   <div className="game-about-reading focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-[#27613a] focus-visible:outline-offset-[-3px]"
+    role="region" aria-label={copy.title} tabIndex={0}>
     <div className="game-about-article">
      <Dialog.Description className="game-about-intro">{copy.intro}</Dialog.Description>
      {copy.sections.map(([heading, body]) => <section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}

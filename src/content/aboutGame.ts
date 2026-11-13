@@ -2,8 +2,30 @@ import type { ContentLanguage } from './validation';
 
 type AboutGameCopy = { title: string; back: string; intro: string; sections: [string, string][] };
 export const aboutGame: Record<ContentLanguage, AboutGameCopy> = {
- fi: {title:'Tietoa Kukkakisasta',back:'Takaisin peliin',intro:'Kukkakisa on sanapeli, jossa harjoitellaan sanoja, oikeinkirjoitusta ja kieliä vihjeiden avulla.',sections:[['Näin pelaat','Valitse kirjaimia ja ratkaise sana. Oikeat arvaukset täydentävät vastauksen. Väärät arvaukset vaikuttavat kukkaan. Jatka kierroksen jälkeen seuraavaan sanaan.'],['Kielet ja vihjeet','Sanan ja vihjeen kielen voi valita erikseen. Sanan vaikeustaso ja suoran tai epäsuoran vihjeen valinta ovat eri asetuksia.'],['Ääni','Kuuntele luokka ja vihje kaiutinpainikkeella. Käytettävissä olevat äänet riippuvat laitteesta.'],['Opettajalle','Avaa opettajan tila otsikon oikealla puolella olevasta kukasta. Voit valmistella sanalistoja ja jakaa ne linkillä tai QR-koodilla. Listat tallentuvat tälle laitteelle.']]},
- da: {title:'Om Blomsterkampen',back:'Tilbage til spillet',intro:'Blomsterkampen er et ordspil, hvor du øver ord, stavning og sprog med ledetråde.',sections:[['Sådan spiller du','Vælg bogstaver for at finde ordet. Rigtige gæt udfylder svaret, og forkerte gæt påvirker blomsten. Fortsæt med et nyt ord, når runden er slut.'],['Sprog og ledetråde','Vælg ordets og ledetrådens sprog hver for sig. Ordets niveau og valget mellem direkte og indirekte ledetråd er uafhængige.'],['Lyd','Højttaleren læser kategori og ledetråd. Tilgængelige stemmer afhænger af enheden. Manglende stemmer kan ikke erstattes af et løfte om dansk udtale.'],['Omfang','Den danske ordbank er under udbygning. Kun tilgængelige kategorier og niveauer kan vælges.'],['For lærere','Åbn lærertilstanden ved blomsten til højre for titlen. Forbered ordlister, og del dem med et link eller en QR-kode. Lister gemmes på denne enhed.']]},
+ fi: {
+  title: "Tietoa Kukkakisasta", back: "Takaisin peliin",
+  intro: "Kukkakisa on sanapeli, jossa harjoitellaan sanoja, oikeinkirjoitusta ja kieliä vihjeiden avulla.",
+  sections: [
+   ["Näin pelaat", "Valitse aihe tai sanaluokka. Lue vihje ja valitse kirjaimia tai merkkejä ratkaistaksesi sanan. Oikeat arvaukset täydentävät vastauksen. Väärät arvaukset vaikuttavat kukkaan. Jatka kierroksen jälkeen seuraavaan sanaan."],
+   ["Kielet ja vihjeet", "Sanan ja vihjeen kielen voi valita erikseen. Kuuntele luokka ja vihje kaiutinpainikkeella. Käytettävissä olevat äänet riippuvat laitteesta."],
+   ["Mukauta harjoittelua", "Sanan vaikeustaso ja suoran tai epäsuoran vihjeen valinta ovat eri asetuksia. Voit valita yhden tai useamman kategorian. Sanaluokat ja kielioppitehtävät vaihtelevat kielittäin."],
+   ["Erityiset tehtävät", "Babblarna- ja sormiaakkostehtävissä voi vetää ja pudottaa kirjaimia. Viittomakieliosiossa näkyy ruotsalaisia viittomia myös silloin, kun tekstin kieli vaihtuu. Lastenlauluissa etsitään laulun riviltä puuttuva sana."],
+   ["Opettajalle", "Avaa opettajan tila opettajan valikosta. Voit valmistella sanalistoja ja jakaa ne linkillä tai QR-koodilla. Listat tallentuvat tälle laitteelle. Jaetun listan voi avata uudelleen samalla linkillä."],
+   ["Lue ja jatka", "Avaa tämä ohje painamalla pelin otsikkoa. Sulje ohje alla olevalla painikkeella tai Escape-näppäimellä. Keskeneräinen kierros säilyy."],
+  ],
+ },
+ da: {
+  title: "Om Blomsterkampen", back: "Tilbage til spillet",
+  intro: "Blomsterkampen er et ordspil, hvor du øver ord, stavning og sprog med ledetråde.",
+  sections: [
+   ["Sådan spiller du", "Vælg et tema eller en ordklasse. Læs ledetråden, og vælg bogstaver eller tegn for at finde ordet. Rigtige gæt udfylder svaret, og forkerte gæt påvirker blomsten. Fortsæt med et nyt ord, når runden er slut."],
+   ["Sprog og ledetråde", "Vælg ordets og ledetrådens sprog hver for sig. Højttalerknappen læser kategori og ledetråd højt. Tilgængelige stemmer afhænger af enheden. En dansk stemme er ikke garanteret på alle enheder."],
+   ["Tilpas træningen", "Ordets sværhedsgrad og valget mellem en direkte og en indirekte ledetråd er separate indstillinger. Vælg en eller flere kategorier. Ordklasser og grammatikopgaver varierer mellem sprogene. Den danske ordbank er under udbygning, så kun tilgængelige kategorier og niveauer kan vælges."],
+   ["Særlige kategorier", "I Babblarna og håndalfabetet kan du trække og slippe bogstaver. Tegnsprogsdelen viser svenske tegn, også når tekstens sprog ændres. I børnesange finder du et manglende ord i en sanglinje."],
+   ["For lærere", "Åbn lærertilstanden via lærermenuen. Forbered ordlister, og del dem med et link eller en QR-kode. Lister gemmes på denne enhed. En delt liste kan åbnes igen med det samme link."],
+   ["Læs og fortsæt", "Tryk på spillets titel for at åbne denne information. Luk med knappen nedenfor eller Escape. Din igangværende runde bevares."],
+  ],
+ },
  sv: {
   title: 'Om Blomkampen', back: 'Tillbaka till spelet',
   intro: 'Blomkampen är ett ordspel där du tränar ord, stavning och språk med hjälp av ledtrådar.',
