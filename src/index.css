@@ -1002,6 +1002,8 @@
     margin: 0;
     z-index: 80;
   }
+}
+@media (min-width: 1024px), (max-width: 767px) and (orientation: portrait) {
   .word-game-shell .size-panel[data-visible="true"] > div { width: 100%; max-width: 100%; }
   .word-game-shell .size-panel[data-visible="true"] > div > div {
     flex-direction: column;
@@ -1123,4 +1125,20 @@
 }
 @media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
   .flower-row.flower-row:has(> .flower-geography) { --geography-flower-scale: .5; }
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .flower-panel-layout {
+    display: grid;
+    width: 100%;
+    align-items: center;
+  }
+  .word-game-shell .flower-panel-layout > * { grid-area: 1 / 1; }
+  .word-game-shell .flower-panel-layout > .flower-row { justify-self: center; }
+  .word-game-shell .flower-panel-layout > .size-panel {
+    width: min(38%, 160px);
+    justify-self: start;
+  }
+  .word-game-shell .flower-panel-layout input[type="range"] { width: 100%; min-width: 0; }
+  .word-game-shell .flower-panel-layout input[type="number"] { width: 4ch; box-sizing: content-box; }
 }
