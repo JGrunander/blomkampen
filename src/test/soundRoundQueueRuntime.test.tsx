@@ -17,7 +17,8 @@ it('explains the actual compound after the child solves the skola task', () => {
   vi.spyOn(roundSource, 'playableSoundRounds').mockReturnValue([task]);
   render(<SwedishSoundPlay trainingMode="compounds"/>);
   fireEvent.click(screen.getByRole('button', {name: 'Skolväska'}));
-  expect(speakText).toHaveBeenLastCalledWith('Rätt! Skola och väska blir skolväska.', 'sv');
+  expect(screen.getByText('Rätt! Skola och väska blir skolväska.')).toBeTruthy();
+  expect(speakText).not.toHaveBeenCalled();
 });
 
 it('keeps the real shuffled task and picture positions on wrong answer and replay', () => {
@@ -29,12 +30,12 @@ it('keeps the real shuffled task and picture positions on wrong answer and repla
   const before = positions();
   fireEvent.click(screen.getByRole('button', {name: soundPlayText(options.find(word => word !== answer)!)}));
   expect(positions()).toEqual(before);
-  fireEvent.click(screen.getByRole('button', {name: 'Spela upp frågan'}));
+  fireEvent.click(screen.getByRole('button', {name: 'Spela'}));
   expect(speakText).toHaveBeenLastCalledWith(question, 'sv');
   expect(positions()).toEqual(before);
   fireEvent.click(screen.getByRole('button', {name: soundPlayText(answer)}));
   fireEvent.click(screen.getByRole('button', {name: /Nästa lek/}));
-  expect(speakText).toHaveBeenLastCalledWith(deck[1][0], 'sv');
+  expect(speakText).toHaveBeenLastCalledWith(question, 'sv'); // Next never autoplays
   expect(deck[1][0]).not.toBe(question);
 });
 
@@ -45,8 +46,8 @@ it('resets a progressed same-mode session when the language changes', () => {
   fireEvent.click(screen.getByRole('button', {name: soundPlayText(deck[0][1])}));
   fireEvent.click(screen.getByRole('button', {name: /Nästa lek/}));
   view.rerender(<SwedishSoundPlay language="en" trainingMode="rhyme"/>);
-  expect(speakText).toHaveBeenLastCalledWith(createSoundPlayDeck(playableSoundRounds('en', 'rhyme'), 'rhyme', () => 0)[0][0], 'en');
-  expect(screen.queryByRole('button', {name: /Next game/})).toBeNull();
+  expect(speakText).not.toHaveBeenCalled();
+  expect(screen.getByRole('button', {name: /Next game/})).toBeTruthy();
   expect(cancelSpeech).toHaveBeenCalled();
 });
 

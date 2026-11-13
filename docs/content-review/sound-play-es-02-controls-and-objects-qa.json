@@ -1,0 +1,62 @@
+{
+  "id": "soundPlayEs02ControlsAndObjectsQA",
+  "workstream": "sound-play",
+  "language": "es",
+  "date": "2026-11-13T11:45:00Z",
+  "baseCommit": "7d27460e47c7c85cccab73ad7cb3eb5848c9b227",
+  "plan": "docs/BORNHOLMSLEK-GENOMFORANDEPLAN-2026-11-13.md",
+  "scope": "Sakljudens 12-språkiga felalternativ och spansk muntlig spelgång",
+  "changes": {
+    "newAuthoredBaseTasks": 0,
+    "correctedAuthoredBaseTasks": 0,
+    "removedAmbiguousSpanishOnsetDistractors": 2,
+    "correctedSharedObjectSoundDistractorMappings": 10,
+    "localesAffected": 12,
+    "previouslyRemovedSoundConcepts": [
+      "rain",
+      "snowstorm",
+      "ticking"
+    ],
+    "remainingActiveSoundTasksPerLanguage": 10,
+    "spanishControls": "Knappstart, fördröjd visning av frågetext, spanska instruktioner/klappreglage/rättning, stabilt Nästa utan automatiskt ljud; spansk session får samma unika deck-logik.",
+    "correctFeedbackDisplay": "Löst fråga visar återkopplingsförklaring även för sv/en/fi."
+  },
+  "sourceChecks": {
+    "independentJavascriptAssertionsExecuted": 480,
+    "locales": 12,
+    "sourceSoundTasks": 120,
+    "sourceSoundOptionMappings": 360,
+    "ambiguousPhoneClockSirenCombinations": 0,
+    "esRhymeSourceRows": 24,
+    "esOnsetWrittenInitialRows": 264,
+    "esCompoundSourceRows": 24,
+    "esSentenceRows": 48,
+    "esSyllableRows": 48,
+    "newSourceErrors": 0
+  },
+  "spanishMain": {
+    "baseAuthoredTasks": 418,
+    "playableVariants": 3418,
+    "separateGeneratedListeningMemory": 5306,
+    "notCatalogEntries": true
+  },
+  "buildStatusAtStart": {
+    "es01Check": "failure",
+    "mostRecentPreRunCommit": "99143e4185026fa8c638cdc9c40387f3b5deb226",
+    "preRunWorkersBuild": "success",
+    "newCommitBuild": "not yet verified",
+    "publicProduction": "not checked"
+  },
+  "verification": {
+    "sourceAudit": true,
+    "vitest": false,
+    "typescriptApp": false,
+    "contentBuild": false,
+    "productionBuild": false,
+    "actualSoundListened": false,
+    "spanishTTSListened": false,
+    "browser": false,
+    "ipad": false
+  },
+  "remaining": "Fysisk provlyssning av tio aktiva sakljud, telefon/väckarklocka/siren särskilt. Spansk fonologisk slutgranskning av 264 onset och 24 rim; motsvarande franska på tur. Full Vitest/tsc/build i komplett isolerad checkout, webbläsare och iPad är öppna. De publicerade språktotalerna behöver verifieras från faktisk byggd bank."
+}

@@ -11460,7 +11460,7 @@
       "en-AU"
     ],
     "activeLocale": "es",
-    "latestCheckpoint": "soundPlayEs01OralFoundation",
+    "latestCheckpoint": "soundPlayEs02ControlsAndObjectsQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11478,7 +11478,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-es-01-oral-foundation.json",
+    "report": "docs/content-review/sound-play-es-02-controls-and-objects-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11499,10 +11499,10 @@
             "distinctClips": 27
           },
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "rhyme": {
             "baseTasks": 38,
@@ -11586,10 +11586,10 @@
             "distinctClips": 13
           },
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "rhyme": {
             "baseTasks": 24,
@@ -11703,10 +11703,10 @@
             "distinctClips": 13
           },
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "rhyme": {
             "baseTasks": 24,
@@ -11849,8 +11849,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "rhyme": {
             "baseTasks": 24,
@@ -11924,8 +11926,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "rhyme": {
             "baseTasks": 24,
@@ -11985,14 +11989,16 @@
         "physicalIPadVerified": false
       },
       "es": {
-        "status": "Es01: 96 nya spanska muntliga grunduppgifter lagda till källbank och spel; källkod granskad, audio/device öppet.",
-        "baseTasks": 421,
-        "remaining": "Es01 nya 48 ord-/48 stavelsefacit källgranskade; individuell spansk fonetik, 24 rim, 264 begynnelseljud, 13 sakljud, riktiga felalternativ/bilder i spel, es-TTS, riktad Vitest/TypeScript/produktion, webbläsare och iPad kvar. Inga ordkatalogposter.",
+        "status": "Es02: spanska muntliga räknare och återkoppling justerad; delade sakljudsval saknar telefon-/larm-/sirenkollisioner på källnivå.",
+        "baseTasks": 418,
+        "remaining": "Fysisk provlyssning av tio aktiva sakljud, telefon/väckarklocka/siren särskilt. Spansk fonologisk slutgranskning av 264 onset och 24 rim; motsvarande franska på tur. Full Vitest/tsc/build i komplett isolerad checkout, webbläsare och iPad är öppna. De publicerade språktotalerna behöver verifieras från faktisk byggd bank.",
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "rhyme": {
             "baseTasks": 24,
@@ -12020,29 +12026,30 @@
             "generated": true
           },
           "all": {
-            "baseTasks": 421,
-            "variants": 3421
+            "baseTasks": 418,
+            "variants": 3418
           },
           "course": {
-            "baseTasks": 421,
-            "variants": 3421
+            "baseTasks": 418,
+            "variants": 3418
           }
         },
-        "variants": 3421,
-        "sourceAuthoredBaseTasks": 421,
-        "mainVariants": 3421,
+        "variants": 3418,
+        "sourceAuthoredBaseTasks": 418,
+        "mainVariants": 3418,
         "separateMemoryBaseTasks": 5306,
-        "totalBaseTasksIncludingMemory": 5727,
-        "totalVariantsIncludingMemory": 8727,
-        "latestCheckpoint": "soundPlayEs01OralFoundation",
-        "latestReport": "docs/content-review/sound-play-es-01-oral-foundation.json",
-        "newBaseTasksInLatestBlock": 96,
+        "totalBaseTasksIncludingMemory": 5724,
+        "totalVariantsIncludingMemory": 8724,
+        "latestCheckpoint": "soundPlayEs02ControlsAndObjectsQA",
+        "latestReport": "docs/content-review/sound-play-es-02-controls-and-objects-qa.json",
+        "newBaseTasksInLatestBlock": 0,
         "newSentenceTasksInLatestBlock": 48,
         "newSyllableTasksInLatestBlock": 48,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
-        "physicalIPadVerified": false
+        "physicalIPadVerified": false,
+        "correctedDistractorCandidatesInLatestBlock": 2
       },
       "fr": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12051,10 +12058,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "all": {
             "baseTasks": 5631,
@@ -12078,10 +12085,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "all": {
             "baseTasks": 5631,
@@ -12105,10 +12112,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "all": {
             "baseTasks": 5631,
@@ -12132,10 +12139,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "all": {
             "baseTasks": 5631,
@@ -12159,10 +12166,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "all": {
             "baseTasks": 5631,
@@ -12186,10 +12193,10 @@
         "complete": false,
         "moments": {
           "listen": {
-            "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "baseTasks": 10,
+            "variants": 10,
+            "distinctPictureAnswers": 10,
+            "distinctClips": 10
           },
           "all": {
             "baseTasks": 5631,
@@ -12243,8 +12250,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt es: språkgranska rim, uttal, vokalmöten och bildalternativ; därefter fr automatiskt. TTS och iPad öppna separat.",
-    "latestVerifiedRun": "Es01:96 spanska språkförfattade ljudleksbasuppgifter (48 meningsordantal,48 stavelseklappar), källassertioner körda i JavaScript. Ingen Vitest/TS/build/TTS/browser/iPad.",
+    "next": "Fortsätt es uttals-/bildkontroll och kontrollera browser/TTS när miljö finns; därefter fr språk för språk. Naturljud bort även i felalternativ.",
+    "latestVerifiedRun": "Es02: 120 sakljudskällrundor i 12 språk, 480 JavaScript-kontroller av valbild/konflikter, 312 spanska skriftliga rim/onset/synteskällor och 96 ord-/stavelsekällor inventerade. Inga riktiga ljud eller byggtester.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12881,6 +12888,24 @@
         "vitestExecuted": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false
+      },
+      "soundPlayEs02ControlsAndObjectsQA": {
+        "id": "soundPlayEs02ControlsAndObjectsQA",
+        "date": "2026-11-13T11:45:00Z",
+        "baseCommit": "7d27460e47c7c85cccab73ad7cb3eb5848c9b227",
+        "addedBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "distractorCandidatesRemoved": 2,
+        "sourceSoundRoundsChecked": 120,
+        "objectSoundOptionsChecked": 360,
+        "sourceAssertions": 480,
+        "spanishBaseTasks": 418,
+        "spanishVariants": 3418,
+        "report": "docs/content-review/sound-play-es-02-controls-and-objects-qa.json",
+        "vitestExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualAudioListened": false
       }
     },
     "objectSoundFix": {
@@ -12918,8 +12943,11 @@
       "remainingPerLanguage": 10,
       "checks": 120,
       "plan": "docs/BORNHOLMSLEK-GENOMFORANDEPLAN-2026-11-13.md",
-      "countsNote": "Äldre språk-/momenttotaler är historiska före borttagandet av tre sakljud per språk; räkna om från runtime vid nästa säkra språkcheckpoint. Inga nya uppgifter införda.",
-      "actualAudio": false
+      "countsNote": "12 språk × 10 faktiska objektljudsrundor och 360 bildalternativ kontrollerade direkt mot källgeneratorn. ES huvudmått omräknade från aktuella uttryckliga källbanker; andra språks tidigare all/course-aggregat är ännu historiska och måste köras mot komplett runtime innan de ersätts.",
+      "actualAudio": false,
+      "latestSourceAudit": "soundPlayEs02ControlsAndObjectsQA",
+      "optionsSemanticSourceChecked": true,
+      "phoneClockSirenDoubleChoices": 0
     }
   },
   "recoveryRun43": {

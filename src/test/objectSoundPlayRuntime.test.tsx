@@ -30,7 +30,7 @@ describe("picture buttons play object sounds", () => {
       await waitFor(()=>expect(sources).toHaveLength(1));
       expect(sources[0]).toContain("knock.mp3");
       const round=objectSoundRounds(language)[0];
-      const expected=["knock","drum","engine"];
+      const expected=["knock","guitar","engine"];
       for (const [index,word] of round[2].entries()) {
         vi.mocked(speakText).mockClear();
         const button=screen.getAllByRole("button").find(button=>button.getAttribute("aria-label")?.endsWith(": "+word));

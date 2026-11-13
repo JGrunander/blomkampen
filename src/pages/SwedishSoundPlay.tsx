@@ -288,7 +288,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>
           </div>)}</div>}
-        {(norwegian || danish || spanish) && solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
+        {solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
         {!solved && <p role="status">{oral && feedback ? (danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : "Försök igen") : feedback}</p>}
       </>
   </section>;

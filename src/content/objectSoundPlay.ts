@@ -45,13 +45,35 @@ export function objectSound(language: ContentLanguage, word: string) {
   if (index < 0 || excludedListeningClips.has(concepts[index][0])) return undefined;
   return {clip: concepts[index][0], picture: concepts[index][1]};
 }
+// Children should not need to distinguish a telephone bell from an alarm or
+// siren in one question. These distractor pairs are stable across all locales
+// and avoid both ambiguous clock/phone choices and similar percussive sources.
+// Audio acceptance is separate; these are source-level semantic safeguards.
+const distractorClips: Record<string, readonly [string, string]> = {
+  knock: ["guitar", "engine"],
+  phone: ["drum", "engine"],
+  piano: ["knock", "engine"],
+  drum: ["flute", "guitar"],
+  clock: ["guitar", "engine"],
+  flute: ["engine", "shutter"],
+  siren: ["piano", "drum"],
+  engine: ["flute", "shutter"],
+  guitar: ["knock", "engine"],
+  shutter: ["piano", "engine"],
+};
 export function objectSoundRounds(language: ContentLanguage): SoundPlayRound[] {
   // Filter before choosing distractors: excluded sounds must never remain as answer options.
   const active = concepts.map(([clip], index) => ({clip, index}))
     .filter(({clip}) => !excludedListeningClips.has(clip));
   return active.map(({clip, index}, position) => {
     const names = labels[language];
-    const choices = [names[active[(position + 3) % active.length].index], names[active[(position + 7) % active.length].index]];
+    const safe = distractorClips[clip];
+    if (!safe) throw new Error(`Missing reviewed sound distractors for ${clip}`);
+    const choices = safe.map(otherClip => {
+      const other = active.find(entry => entry.clip === otherClip);
+      if (!other) throw new Error(`Unavailable sound distractor: ${otherClip}`);
+      return names[other.index];
+    });
     choices.splice(position % 3, 0, names[index]);
     return [objectSoundCopy[language].question, names[index], choices, {clip, stage:"listen"}];
   });

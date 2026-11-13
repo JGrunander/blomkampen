@@ -17,6 +17,8 @@ describe("environmental sound tasks", () => {
       }
       expect(rounds.some(round => ["rain", "snowstorm", "ticking"].includes(round[3]?.clip ?? ""))).toBe(false);
       expect(rounds.every(round => round[2].every(choice => objectSound(language, choice) !== undefined))).toBe(true);
+      const similar = new Set(["phone", "clock", "siren"]);
+      for (const round of rounds) expect(round[2].filter(choice => similar.has(objectSound(language, choice)?.clip ?? "")).length).toBeLessThanOrEqual(1);
     });
   }
   it("keeps ordinary snow and unrelated vocabulary outside the environmental bank", () => {
