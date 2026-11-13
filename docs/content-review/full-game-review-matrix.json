@@ -573,6 +573,16 @@
       "result": "72 riktade tester i fem filer passerar. Bygg-/typresultat i separat rapport.",
       "open": "Verklig rullning, VoiceOver/NVDA, TTS, modersmålsgranskning och fysisk iPad; åtta äldre storleks-/rörelseförväntningar kvar att stämma av.",
       "verification": "React/jsdom; ingen fysisk acceptans."
+    },
+    {
+      "run": "nbLegacyClues02",
+      "language": "Bokmål som ledtrådsspråk till12 sv/en/sr/fr-ord; dansk maskintäckning",
+      "mode": "Vanligt ordspel, direkt/vag ledtråd och grammatik",
+      "scope": "Tolv saknade bokmålsstödpar i vanliga ordspelet rättade efter dansk täckningsavstämning. Sju individuellt författade kontextpar, inga nya ord eller Bornholmslekändringar.",
+      "check": "Tolv saknade riktningar, exakta svar/kontexter, GUI-helper, hela bankdiffen;277 källkontexter x12 ledtrådsspråk och198 grammatikövningar x12.",
+      "result": "3324 köuppslag och2376 grammatikuppslag passerar efter reparation.295 historiska par matchar. Se separat rapport för tester och bygge.",
+      "open": "Ingen ny semantisk helacceptans av277 kontexter. Modersmåls-, TTS-, browser- och iPad-kontroll samt dansk sångacceptans kvarstår.",
+      "verification": "Källmodell och maskinella runtime-uppslag; inte faktisk enhetsacceptans."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

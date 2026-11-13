@@ -1942,20 +1942,171 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "nbLegacyClues01",
+    "latestCheckpoint": "nbLegacyClues02",
     "latestVerifiedRun": {
-      "date": "2026-11-12T18:22:20.600392Z",
-      "baseCommit": "88d8701a90b3d7b9f6dfb5df7bf9b97e406937ac",
+      "id": "nbLegacyClues02",
+      "date": "2026-11-13T11:25:00.343490Z",
+      "baseCommit": "34bc59319c18b37fcc913ac007dc11aa1a346a48",
+      "scope": "Tolv saknade bokmålsstödpar i vanliga ordspelet rättade efter dansk täckningsavstämning. Sju individuellt författade kontextpar, inga nya ord eller Bornholmslekändringar.",
       "complete": false,
-      "newPlayableEntries": 0,
-      "reviewedPairs": 70,
-      "publishedNorwegianEntries": 1258,
-      "scope": "Bokmålsstöd för70 befintliga ordposter på de/es/zh-Hans/ja/ko;15 författade ledtrådspar över14 begrepp. Inga nya katalogövningar eller ljudleksuppgifter.",
-      "report": "docs/content-review/norwegian-legacy-clues-01.json",
-      "next": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
-      "verification": "Innehålls-/produktionsbygge,full app-TypeScript4GiB och29 unika tester i6 filer godkända i rena delkörningar. Hela19424-postbanken jämförd:enbart70 hintTranslations.nb ändrade. Bred105900-uppslagskontroll passerar. Två japanska full-DOM-fall explicit uppskjutna eftertimeout/RPC,inte godkända. Ingen faktisk norsk röst/browser/iPad-acceptans."
+      "source": "content/source/norwegian-legacy-nursery-clues-02.json",
+      "counts": {
+        "newEntries": 0,
+        "reviewedEntryCluePairs": 12,
+        "authoredPairForms": 7,
+        "publishedNorwegianEntries": 1258,
+        "publishedDanishEntries": 1679
+      },
+      "findings": [
+        {
+          "id": "remaining-nb-legacy-directions",
+          "priority": "P2",
+          "type": "confirmed",
+          "reproduction": "Välj sv/en/sr/fr-ordet för Trollmor eller Pippi, de svenska bestämda djurnamnen eller Broder/frère med bokmål som ledtrådsspråk. De tolv ID:na i rapporten gav null i exerciseHint.",
+          "impact": "Barn/lärare fick saknat-översättningsmeddelande i stället för två valda bokmålsledtrådar.",
+          "rootCause": "Tidigare nbLegacyClues01 reparerade70 andra riktningar; dessa tolv poster saknade uttryckligt stöd och entydig fallback.",
+          "fix": "Tolv explicita ID-/facitbundna stödpar. Bevara svensk bestämd form, franskt första tittelord och fullständigt franskt karaktärsnamn som separata uppgifter. Ingen automatisk begreppsöversättning.",
+          "retest": "Alla tolv exerciseHint- och verkliga GUI-helperuppslag samt hela bankdiffen kontrollerade. Faktiskt browser-/TTS-test saknas."
+        },
+        {
+          "id": "danish-historical-queue-projection",
+          "type": "confirmed-status-ambiguity",
+          "priority": "P2",
+          "scope": "133 länkkögrupper/277 källkontexter",
+          "impact": "Den gamla danish107-baserade kön74/218 kan missförstås som saknade danska ord.",
+          "fix": "Separat nutida avstämning länkar alla277 till historiska ID-belägg och matchar295 kvarvarande par från127–129 exakt; inga historiska par räknas som ny språkgranskning.",
+          "limits": "ID-belägg är inte ny semantisk acceptans.265 tidigare sammanhang behöver sammanvägas med sina individuella ursprungsbeslut; fem sångkontexter och Trollmor kvarstår."
+        }
+      ],
+      "linguisticReview": {
+        "level": "Individuell modell-/källbedömning av faktiska svar, uppgiftskontext och alternativa svar. Sju egna par över tolv befintliga poster.",
+        "answerKnownDuringAuthoring": true,
+        "nativeSpeaker": false,
+        "actualTTS": false,
+        "studentPerspective": "Direkt/vagt stöd och rimliga felalternativ dokumenterade per grupp i källan. De vaga kan vara breda ensamma, men ger eget stöd. Inga sångtexter kopieras."
+      },
+      "verification": {
+        "focusedTests": {
+          "passed": 21,
+          "files": 3,
+          "newCases": 14,
+          "note": "Efter korrigerad grammatisk källtext byggdes runtimebanken om och hela urvalet kördes rent. Den tidigare enstaka testavvikelsen räknas inte som godkänd."
+        },
+        "productionBuild": true,
+        "fullTypecheck": true,
+        "wholeBankDelta": {
+          "totalEntries": 19424,
+          "onlyChangedField": "hintTranslations.nb",
+          "changedEntryIds": [
+            "legacy.sv.0453",
+            "legacy.sv.0454",
+            "legacy.sv.0456",
+            "legacy.sv.0459",
+            "legacy.sv.0460",
+            "legacy.en.0460",
+            "legacy.sr.0460",
+            "extension.fr.sv.0453",
+            "extension.fr.sv.0459",
+            "extension.fr.sv.0460",
+            "shared.next.0453.en",
+            "shared.next.0453.sr"
+          ],
+          "allOtherFieldsAndBankMetadataPreserved": true
+        },
+        "queueBeforeMissingDirections": [
+          {
+            "entryId": "legacy.sv.0453",
+            "answer": "TROLLMOR",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "shared.next.0453.en",
+            "answer": "TROLL MOTHER",
+            "wordLanguage": "en",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "shared.next.0453.sr",
+            "answer": "МАЈКА ТРОЛ",
+            "wordLanguage": "sr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "extension.fr.sv.0453",
+            "answer": "maman troll",
+            "wordLanguage": "fr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0454",
+            "answer": "RÄVEN",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0456",
+            "answer": "BJÖRNEN",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0459",
+            "answer": "BRODER",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "extension.fr.sv.0459",
+            "answer": "frère",
+            "wordLanguage": "fr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0460",
+            "answer": "PIPPI",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.en.0460",
+            "answer": "PIPPI",
+            "wordLanguage": "en",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sr.0460",
+            "answer": "ПИПИ",
+            "wordLanguage": "sr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "extension.fr.sv.0460",
+            "answer": "Fifi Brindacier",
+            "wordLanguage": "fr",
+            "clueLanguage": "nb"
+          }
+        ],
+        "queueAfterMissingDirections": [],
+        "queueAfterSuccessfulClueLookups": 3324,
+        "grammarEntriesChecked": 198,
+        "grammarClueLookups": 2376,
+        "historicalSnapshotPairsMatched": 295,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "actualTTS": false,
+        "screenReader": false,
+        "contentBuild": true,
+        "targetedLint": {
+          "errors": 0,
+          "eslintWarnings": 0,
+          "exitCode": 0
+        }
+      },
+      "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
+      "cloudflare": "Ingen prob. GitHub-sparning är inte verifierad publicering."
     },
-    "next": "Nästa: sammanställ dansk kategori-/tematäckningsacceptans med belägg från107–129. De12 avgränsade kontexterna är nu jämförda,men265 historiska ID-belägg måste behandlas som belägg ochinte automatisk helcertifiering. Lokalt giltiga sångsammanhang/fem äldre sångluckor ochTrollmor förblir öppna;två nya böjningsövningar ersätter inte sångacceptans. Danskan är inte klar. Röst-,enhets-,prestanda- ochbreda slutkontroller är öppna;isländska väntar.",
+    "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -12854,95 +13005,169 @@
   },
   "ordinaryWorkstream20261112": {
     "priority": "Full ordinary backlog: ordinary vocabulary/grammar/levels/direct-vague clues and GUI/rules/accessibility. Bornholmslek has exclusive separate ownership and is not a waiting gate. Ordinary languages precede Babblarna, remaining controls and final review; urgent authorized fixes may proceed.",
-    "latestCheckpoint": "nbLegacyClues01",
+    "latestCheckpoint": "nbLegacyClues02",
     "latestRun": {
-      "id": "nbLegacyClues01",
-      "date": "2026-11-12T18:22:20.600392Z",
-      "baseCommit": "88d8701a90b3d7b9f6dfb5df7bf9b97e406937ac",
+      "id": "nbLegacyClues02",
+      "date": "2026-11-13T11:25:00.343490Z",
+      "baseCommit": "34bc59319c18b37fcc913ac007dc11aa1a346a48",
+      "scope": "Tolv saknade bokmålsstödpar i vanliga ordspelet rättade efter dansk täckningsavstämning. Sju individuellt författade kontextpar, inga nya ord eller Bornholmslekändringar.",
       "complete": false,
-      "scope": "Bokmålsstöd för70 befintliga ordposter på de/es/zh-Hans/ja/ko;15 författade ledtrådspar över14 begrepp. Inga nya katalogövningar eller ljudleksuppgifter.",
-      "source": "content/source/norwegian-legacy-nursery-clues-01.json",
-      "plan": [
-        "Kontrollera varje faktiskt målord och dess betydelse;bevara ordspråk/format/nivå.",
-        "Författa direkt ochvag bokmålsledtråd med skilda faktaspår ochrimliga alternativ;skilj religiöst tilltal från munkbeteckning.",
-        "Verifiera70 exerciseHint-uppslag och70 getHintInLanguage-uppslag,synligt direkt/vagt stöd med tyskt/japanskt svar,bred historisk kontroll ochhel bankdiff.",
-        "Håll modell-/källbedömning separat från modersmålsgranskning,faktisk uppläsning ochiPad."
-      ],
+      "source": "content/source/norwegian-legacy-nursery-clues-02.json",
       "counts": {
         "newEntries": 0,
+        "reviewedEntryCluePairs": 12,
+        "authoredPairForms": 7,
         "publishedNorwegianEntries": 1258,
-        "reviewedEntryCluePairs": 70,
-        "authoredPairForms": 15,
-        "concepts": 14,
-        "sourceRowsPerLanguage": {
-          "de": 14,
-          "es": 14,
-          "zh-Hans": 14,
-          "ja": 14,
-          "ko": 14
-        }
-      },
-      "linguisticReview": {
-        "level": "Author/model source review of actual answers andclue alternatives;not independent native-speaker acceptance.",
-        "answerKnownDuringAuthoring": true,
-        "studentPerspective": "Alternative answers andnarrowing constraints recorded for each authored pair;vague clues may remain broad alone butprovide an independent supporting fact.",
-        "nativeSpeaker": false,
-        "actualTTS": false
-      },
-      "verification": {
-        "baselineProductionBuild": true,
-        "contentBuild": true,
-        "wholeBankDelta": "All19424 rows compared:onlyhintTranslations.nb on70 checked IDs changes;answers,levels,categories,images,otherclue languages andall otherrows preserved.",
-        "targeted70ExerciseHintAnd70UiHintLookups": "passed",
-        "firstBroadRun": "30s lookup timeout plusworker RPC;not a clean accepted run. Replaced repeated assertions withsame-condition collected failures andreran cleanly.",
-        "isolatedBroadRun": "Optimized8-test sharedGame file passed;lookup case23881ms withsame105900 rows/thresholds. An earlier unoptimized run interrupted130 is not counted.",
-        "productionBuild": "passed-exit0",
-        "fullTypecheck": "passed-exit0",
-        "physicalIPad": false,
-        "actualBrowser": false,
-        "coreCleanRun": {
-          "passed": 26,
-          "files": 5,
-          "exitCode": 0,
-          "broadLookupMilliseconds": 23881,
-          "note": "Same105900 lookup scope with collected violations andunchanged thresholds. No full-language linguistic acceptance."
-        },
-        "attemptNotes": [
-          "Initial6-file run:29 passed,one broad lookup test timed out30s andworker RPC error;not accepted as clean.",
-          "An isolated unoptimized broad run was interrupted130 before replacing repeated assertions with collected errors.",
-          "Clean optimized5-file core run26/26 exit0. Runtime cases are rerun in smaller groups to avoid theearlier worker error.",
-          "Clean German DOM pair passed;Japanese pair later hit45s/RPC andis deferred without acceptance. Reporting follow-up13/13 passes,including one newguard case (29 unique accepted tests total)."
-        ],
-        "cleanUniqueTestsPassed": 29,
-        "cleanTestFiles": 6,
-        "deferredJapaneseDomTests": 2,
-        "germanDom": "2/2 clean tests passed",
-        "japaneseDom": "Open:45s timeout andworker RPC;2 cases explicitly skipped for final performance/device review. Prior apparent passes withRPC are not counted.",
-        "reportingGuards": "13 reporting tests pass;one new test keeps active vocabulary queue while accepting onlyregistered zero-new-entry clue repairs. Wrong totals,unknown languages,new entries andunregistered repairs rejected.",
-        "publishedTotal": 19424,
-        "allNonTargetBankFieldsPreserved": true
+        "publishedDanishEntries": 1679
       },
       "findings": [
         {
-          "id": "missing-nb-legacy-support",
+          "id": "remaining-nb-legacy-directions",
           "priority": "P2",
           "type": "confirmed",
-          "before": "70 nullnb directions in prior105900-lookup audit.All70 entries reachable throughnoun filter.",
-          "studentImpact": "Selected Bokmål clues showed missing-translation fallback instead of meaningful help.",
-          "fix": "Explicit reviewed per-ID support;no list-position ormechanical grammar translation.",
-          "retest": "All70 exerciseHint pairs andall70 actual UI-helper results pass;2 clean German direct/vague DOM rounds. Japanese full DOM acceptance remains OPEN."
+          "reproduction": "Välj sv/en/sr/fr-ordet för Trollmor eller Pippi, de svenska bestämda djurnamnen eller Broder/frère med bokmål som ledtrådsspråk. De tolv ID:na i rapporten gav null i exerciseHint.",
+          "impact": "Barn/lärare fick saknat-översättningsmeddelande i stället för två valda bokmålsledtrådar.",
+          "rootCause": "Tidigare nbLegacyClues01 reparerade70 andra riktningar; dessa tolv poster saknade uttryckligt stöd och entydig fallback.",
+          "fix": "Tolv explicita ID-/facitbundna stödpar. Bevara svensk bestämd form, franskt första tittelord och fullständigt franskt karaktärsnamn som separata uppgifter. Ingen automatisk begreppsöversättning.",
+          "retest": "Alla tolv exerciseHint- och verkliga GUI-helperuppslag samt hela bankdiffen kontrollerade. Faktiskt browser-/TTS-test saknas."
         },
         {
-          "id": "religious-title-vs-member",
-          "type": "semantic-distinction-preserved",
-          "scope": "2 Latin answers BRUDER/HERMANO asreligious title;3 CJK answers 修士/しゅうどうし/수도사 asmonk/religious member.",
-          "fix": "Two separately authored pairs;no family-brother,Jakob orliteraltranslation leakage."
+          "id": "danish-historical-queue-projection",
+          "type": "confirmed-status-ambiguity",
+          "priority": "P2",
+          "scope": "133 länkkögrupper/277 källkontexter",
+          "impact": "Den gamla danish107-baserade kön74/218 kan missförstås som saknade danska ord.",
+          "fix": "Separat nutida avstämning länkar alla277 till historiska ID-belägg och matchar295 kvarvarande par från127–129 exakt; inga historiska par räknas som ny språkgranskning.",
+          "limits": "ID-belägg är inte ny semantisk acceptans.265 tidigare sammanhang behöver sammanvägas med sina individuella ursprungsbeslut; fem sångkontexter och Trollmor kvarstår."
         }
       ],
-      "remaining": "Native Bokmål review,actualnb speech includingcategory andbothclues,browser/iPad andwhole-game final review remain open. Language/sound expansion andhistorical Danish work retain their own checkpoints. Två japanska helkomponentfall är uppskjutna efter tids-/RPC-fel;först rena tvåspråkiga helperuppslag,inte full JA-visningsacceptans.",
-      "recovery": "Fresh main/expected-SHA write;no force orauto merge. Release onlyown OS flock. Preserve previousEnglish/Finnish/Danish drafts.",
-      "implementationComplete": true,
-      "contentAndCodeVerified": true
+      "linguisticReview": {
+        "level": "Individuell modell-/källbedömning av faktiska svar, uppgiftskontext och alternativa svar. Sju egna par över tolv befintliga poster.",
+        "answerKnownDuringAuthoring": true,
+        "nativeSpeaker": false,
+        "actualTTS": false,
+        "studentPerspective": "Direkt/vagt stöd och rimliga felalternativ dokumenterade per grupp i källan. De vaga kan vara breda ensamma, men ger eget stöd. Inga sångtexter kopieras."
+      },
+      "verification": {
+        "focusedTests": {
+          "passed": 21,
+          "files": 3,
+          "newCases": 14,
+          "note": "Efter korrigerad grammatisk källtext byggdes runtimebanken om och hela urvalet kördes rent. Den tidigare enstaka testavvikelsen räknas inte som godkänd."
+        },
+        "productionBuild": true,
+        "fullTypecheck": true,
+        "wholeBankDelta": {
+          "totalEntries": 19424,
+          "onlyChangedField": "hintTranslations.nb",
+          "changedEntryIds": [
+            "legacy.sv.0453",
+            "legacy.sv.0454",
+            "legacy.sv.0456",
+            "legacy.sv.0459",
+            "legacy.sv.0460",
+            "legacy.en.0460",
+            "legacy.sr.0460",
+            "extension.fr.sv.0453",
+            "extension.fr.sv.0459",
+            "extension.fr.sv.0460",
+            "shared.next.0453.en",
+            "shared.next.0453.sr"
+          ],
+          "allOtherFieldsAndBankMetadataPreserved": true
+        },
+        "queueBeforeMissingDirections": [
+          {
+            "entryId": "legacy.sv.0453",
+            "answer": "TROLLMOR",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "shared.next.0453.en",
+            "answer": "TROLL MOTHER",
+            "wordLanguage": "en",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "shared.next.0453.sr",
+            "answer": "МАЈКА ТРОЛ",
+            "wordLanguage": "sr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "extension.fr.sv.0453",
+            "answer": "maman troll",
+            "wordLanguage": "fr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0454",
+            "answer": "RÄVEN",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0456",
+            "answer": "BJÖRNEN",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0459",
+            "answer": "BRODER",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "extension.fr.sv.0459",
+            "answer": "frère",
+            "wordLanguage": "fr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sv.0460",
+            "answer": "PIPPI",
+            "wordLanguage": "sv",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.en.0460",
+            "answer": "PIPPI",
+            "wordLanguage": "en",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "legacy.sr.0460",
+            "answer": "ПИПИ",
+            "wordLanguage": "sr",
+            "clueLanguage": "nb"
+          },
+          {
+            "entryId": "extension.fr.sv.0460",
+            "answer": "Fifi Brindacier",
+            "wordLanguage": "fr",
+            "clueLanguage": "nb"
+          }
+        ],
+        "queueAfterMissingDirections": [],
+        "queueAfterSuccessfulClueLookups": 3324,
+        "grammarEntriesChecked": 198,
+        "grammarClueLookups": 2376,
+        "historicalSnapshotPairsMatched": 295,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "actualTTS": false,
+        "screenReader": false,
+        "contentBuild": true,
+        "targetedLint": {
+          "errors": 0,
+          "eslintWarnings": 0,
+          "exitCode": 0
+        }
+      },
+      "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
+      "cloudflare": "Ingen prob. GitHub-sparning är inte verifierad publicering."
     },
     "languageWorkstreamScheduleChanged": false,
     "cloudflare": {
@@ -14163,6 +14388,169 @@
           "rule": "Tre målfilers bas-SHA jämförda med ny main; oförändrade. Inga äldre statusfiler eller layoutiterationer överlagrade."
         },
         "cloudflare": "Ingen ny prob; separat daterad byggfelsavstämning registrerad utan visuell acceptans."
+      },
+      {
+        "id": "nbLegacyClues02",
+        "date": "2026-11-13T11:25:00.343490Z",
+        "baseCommit": "34bc59319c18b37fcc913ac007dc11aa1a346a48",
+        "scope": "Tolv saknade bokmålsstödpar i vanliga ordspelet rättade efter dansk täckningsavstämning. Sju individuellt författade kontextpar, inga nya ord eller Bornholmslekändringar.",
+        "complete": false,
+        "source": "content/source/norwegian-legacy-nursery-clues-02.json",
+        "counts": {
+          "newEntries": 0,
+          "reviewedEntryCluePairs": 12,
+          "authoredPairForms": 7,
+          "publishedNorwegianEntries": 1258,
+          "publishedDanishEntries": 1679
+        },
+        "findings": [
+          {
+            "id": "remaining-nb-legacy-directions",
+            "priority": "P2",
+            "type": "confirmed",
+            "reproduction": "Välj sv/en/sr/fr-ordet för Trollmor eller Pippi, de svenska bestämda djurnamnen eller Broder/frère med bokmål som ledtrådsspråk. De tolv ID:na i rapporten gav null i exerciseHint.",
+            "impact": "Barn/lärare fick saknat-översättningsmeddelande i stället för två valda bokmålsledtrådar.",
+            "rootCause": "Tidigare nbLegacyClues01 reparerade70 andra riktningar; dessa tolv poster saknade uttryckligt stöd och entydig fallback.",
+            "fix": "Tolv explicita ID-/facitbundna stödpar. Bevara svensk bestämd form, franskt första tittelord och fullständigt franskt karaktärsnamn som separata uppgifter. Ingen automatisk begreppsöversättning.",
+            "retest": "Alla tolv exerciseHint- och verkliga GUI-helperuppslag samt hela bankdiffen kontrollerade. Faktiskt browser-/TTS-test saknas."
+          },
+          {
+            "id": "danish-historical-queue-projection",
+            "type": "confirmed-status-ambiguity",
+            "priority": "P2",
+            "scope": "133 länkkögrupper/277 källkontexter",
+            "impact": "Den gamla danish107-baserade kön74/218 kan missförstås som saknade danska ord.",
+            "fix": "Separat nutida avstämning länkar alla277 till historiska ID-belägg och matchar295 kvarvarande par från127–129 exakt; inga historiska par räknas som ny språkgranskning.",
+            "limits": "ID-belägg är inte ny semantisk acceptans.265 tidigare sammanhang behöver sammanvägas med sina individuella ursprungsbeslut; fem sångkontexter och Trollmor kvarstår."
+          }
+        ],
+        "linguisticReview": {
+          "level": "Individuell modell-/källbedömning av faktiska svar, uppgiftskontext och alternativa svar. Sju egna par över tolv befintliga poster.",
+          "answerKnownDuringAuthoring": true,
+          "nativeSpeaker": false,
+          "actualTTS": false,
+          "studentPerspective": "Direkt/vagt stöd och rimliga felalternativ dokumenterade per grupp i källan. De vaga kan vara breda ensamma, men ger eget stöd. Inga sångtexter kopieras."
+        },
+        "verification": {
+          "focusedTests": {
+            "passed": 21,
+            "files": 3,
+            "newCases": 14,
+            "note": "Efter korrigerad grammatisk källtext byggdes runtimebanken om och hela urvalet kördes rent. Den tidigare enstaka testavvikelsen räknas inte som godkänd."
+          },
+          "productionBuild": true,
+          "fullTypecheck": true,
+          "wholeBankDelta": {
+            "totalEntries": 19424,
+            "onlyChangedField": "hintTranslations.nb",
+            "changedEntryIds": [
+              "legacy.sv.0453",
+              "legacy.sv.0454",
+              "legacy.sv.0456",
+              "legacy.sv.0459",
+              "legacy.sv.0460",
+              "legacy.en.0460",
+              "legacy.sr.0460",
+              "extension.fr.sv.0453",
+              "extension.fr.sv.0459",
+              "extension.fr.sv.0460",
+              "shared.next.0453.en",
+              "shared.next.0453.sr"
+            ],
+            "allOtherFieldsAndBankMetadataPreserved": true
+          },
+          "queueBeforeMissingDirections": [
+            {
+              "entryId": "legacy.sv.0453",
+              "answer": "TROLLMOR",
+              "wordLanguage": "sv",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "shared.next.0453.en",
+              "answer": "TROLL MOTHER",
+              "wordLanguage": "en",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "shared.next.0453.sr",
+              "answer": "МАЈКА ТРОЛ",
+              "wordLanguage": "sr",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "extension.fr.sv.0453",
+              "answer": "maman troll",
+              "wordLanguage": "fr",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "legacy.sv.0454",
+              "answer": "RÄVEN",
+              "wordLanguage": "sv",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "legacy.sv.0456",
+              "answer": "BJÖRNEN",
+              "wordLanguage": "sv",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "legacy.sv.0459",
+              "answer": "BRODER",
+              "wordLanguage": "sv",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "extension.fr.sv.0459",
+              "answer": "frère",
+              "wordLanguage": "fr",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "legacy.sv.0460",
+              "answer": "PIPPI",
+              "wordLanguage": "sv",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "legacy.en.0460",
+              "answer": "PIPPI",
+              "wordLanguage": "en",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "legacy.sr.0460",
+              "answer": "ПИПИ",
+              "wordLanguage": "sr",
+              "clueLanguage": "nb"
+            },
+            {
+              "entryId": "extension.fr.sv.0460",
+              "answer": "Fifi Brindacier",
+              "wordLanguage": "fr",
+              "clueLanguage": "nb"
+            }
+          ],
+          "queueAfterMissingDirections": [],
+          "queueAfterSuccessfulClueLookups": 3324,
+          "grammarEntriesChecked": 198,
+          "grammarClueLookups": 2376,
+          "historicalSnapshotPairsMatched": 295,
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "actualTTS": false,
+          "screenReader": false,
+          "contentBuild": true,
+          "targetedLint": {
+            "errors": 0,
+            "eslintWarnings": 0,
+            "exitCode": 0
+          }
+        },
+        "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
+        "cloudflare": "Ingen prob. GitHub-sparning är inte verifierad publicering."
       }
     ],
     "latestGuiCheckpoint": "uiInfoReading01",
@@ -14257,6 +14645,18 @@
       "soundWorkIsNotWaitingGate": true,
       "bornholmslekEditsHere": false,
       "next": "Sammanställ dansk kategori-/tematäckning och återstående kultur-/sångsammanhang enligt aktuell ordstatus; inventera danish130 innan återanvändning. Isländska väntar på vanligt danskt innehåll, inte på ljudströmmen."
+    },
+    "danishCoverageResume01": {
+      "date": "2026-11-13T11:25:00.343490Z",
+      "report": "docs/content-review/danish-continuation-coverage-resume-01.json",
+      "complete": false,
+      "newEntries": 0,
+      "newLinguisticallyReviewedPairs": 0,
+      "groups": 133,
+      "contexts": 277,
+      "historicalSnapshotPairsMatched": 295,
+      "grammarEntriesChecked": 198,
+      "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen."
     }
   }
 }
