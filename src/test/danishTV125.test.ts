@@ -1,3 +1,5 @@
+import later135 from '../../content/source/danish-135.json';
+const later135Ids=new Set(later135.rows.map(r=>r.entry.entryId));
 import latest133 from '../../content/source/danish-133.json';
 import continuation130 from '../../content/source/danish-130.json';
 // Frozen historical totals exclude the128 noun and129 definite-form IDs; current totals are checked by the latest block.
@@ -17,7 +19,7 @@ it('keeps US, German and Finnish singing contests distinct in Danish clues',()=>
 it('clarifies local titles without inferring every programme country from its answer language',()=>{
  expect(pair('pop.image.legomasters.fi','da').hint).toContain('finske');expect(pair('pop.image.maskedsinger.fi','da').hint).toContain('finske');expect(pair('pop.tv.talang.fr','da').hint).toContain('franske');expect(pair('pop.tv.talang.zh-Hans','da').hint).toContain('kinesiske');
  expect(entry('danish.tv.94.10').acceptedAnswers).toEqual(['DANMARK HAR TALENT']);expect(entry('danish.tv.5').acceptedAnswers).toEqual(['MASKORAMA']);
- expect(publishedWords('da').filter(w=>!continuation130.rows.some(r=>r.entry.entryId===w.entryId)).filter(w=>!w.entryId?.startsWith('da.grammar.129.')).filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
+ expect(publishedWords('da').filter(w=>!later135Ids.has(w.entryId!)).filter(w=>!continuation130.rows.some(r=>r.entry.entryId===w.entryId)).filter(w=>!w.entryId?.startsWith('da.grammar.129.')).filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
 });
 it('preserves source answers and source clues while every specifically reviewed pair resolves',()=>{
  for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.requiredMediaId).toBe((o as any).requiredMediaId);expect(e.hint).toBe(formatHintText(o.hint,o.language as any));expect(e.vagueHint).toBe(formatHintText(o.vagueHint,o.language as any));}

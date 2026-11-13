@@ -1942,166 +1942,133 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish134",
+    "latestCheckpoint": "danish135",
     "latestVerifiedRun": {
-      "id": "danish134",
-      "date": "2026-11-13T16:27:41.829435Z",
+      "id": "danish135",
+      "date": "2026-11-13T17:20:44.377483Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "d5c335215ec83f749883ac79485df14251107979",
+      "baseCommit": "8aeb1d91f6b8a8a8f2855ae44ed70a318ec97b96",
       "complete": false,
-      "newEntries": 0,
-      "reviewedPairs": 10,
-      "correctedPairs": 2,
-      "publishedDanishEntries": 1691,
-      "source": "content/source/danish-134.json",
-      "report": "docs/content-review/danish-song-context-review-134.json",
-      "scope": "Fem äldre utländska sångluckor och fem vanliga danska målpar modellbedömda. Två vaga ULL/WOOL-stöd avgränsas till fårklippning, eftersom garn/tröjor också kan bestå av andra fibrer. 82 danska sångluckor och 984 ledtrådsriktningar kontrolleras separat maskinellt.",
-      "findings": [
+      "newEntries": 5,
+      "newPrimaryAnswerForms": 2,
+      "reviewedPairs": 60,
+      "publishedDanishEntries": 1696,
+      "builtGrammarEntries": 210,
+      "scope": "5 nya danska ordluckeövningar i en belagd dansk rad: MOR, JEG, FRYSER, VIL, HJEM. 60 egna språkvisa direkt/vag-par, 1 Lätt och 4 Medel med individuella beslut. Två nya primära svarsstavningar: FRYSER och VIL. JEG maskeras på två ställen och ska lösas samtidigt. Inga nya grammar-completion-poster eller Bornholmslek-ändringar.",
+      "source": "content/source/danish-135.json",
+      "report": "docs/content-review/danish-native-song-135.json",
+      "textEvidence": {
+        "canonicalLine": "Mor, jeg fryser, jeg vil hjem!",
+        "historicalCitation": "ODS mæ cites the first verse in 1865, referring to J. T. Sadolin 1924 p.124; apostrophe form Mo’er modernised to Mor.",
+        "sources": [
+          "https://www.ordnet.dk/ods/ordbog/60093043",
+          "https://www.aarhussymfoni.dk/wp-content/uploads/2019/09/musikkens-b%C3%B8rn-sangh%C3%A6fte-2_web.pdf",
+          "https://www.retsinformation.dk/eli/lta/2023/1093"
+        ],
+        "editorialReuseBasis": "Only the six-word line from the historically attested anonymous first verse. Anonymous-publication term assessed against §63(3); modern arrangements, recordings, images and later newly written verses are not imported or certified.",
+        "notSameAsWoolSong": true
+      },
+      "pedagogicalDecisions": [
         {
-          "id": "wool-vague-too-wide",
-          "classification": "confirmed-pedagogical-improvement",
-          "priority": "P2",
-          "reproduction": "Välj Vag dansk ledtråd för svenska ULL eller engelska WOOL i de två äldre lammviseluckorna. Texten nämner bara garn och stickning/varm tröja.",
-          "impact": "Även bomull eller lin kan passa den vaga texten. Eleven får otillräckligt stöd för djurfibern.",
-          "rootCause": "Den indirekta ledtråden beskriver slutprodukten men saknar materialets ursprung.",
-          "scope": [
-            "nursery.lyric.sv-lamm.1.sv",
-            "nursery.lyric.en-sheep.1.en"
-          ],
-          "fix": "Egen dansk formulering beskriver vägen från fårklippning till garn och anger svenska respektive engelska som svarsspråk. Originalrader, svar och nivåer ändras inte.",
-          "retest": "Exakta faktiska danska stödval, andra språk bevarade, hela bankdiffen samt alla 82 danska maskerade rader."
-        }
-      ],
-      "reviewLevel": "10 danska direkt/vag-par individuellt modellbedömda med känt facit: fem stödpar till äldre utländska sångluckor och fem danska vanliga mål. 82 danska sångluckor och 984 språkvisa uppslag kontrolleras maskinellt, inte som 82/984 språkbedömningar.",
-      "sourceContextCases": [
-        {
-          "entryId": "nursery.lyric.sv-lamm.1.sv",
-          "answer": "ULL",
-          "songTitle": "Bä, bä, vita lamm",
-          "existingDanishSupport": true,
-          "exactDanishSongEquivalent": false,
-          "status": "open-local-song-context"
-        },
-        {
-          "entryId": "nursery.lyric.sv-lamm.3.sv",
-          "answer": "FULL",
-          "songTitle": "Bä, bä, vita lamm",
-          "existingDanishSupport": true,
-          "exactDanishSongEquivalent": false,
-          "status": "open-local-song-context"
-        },
-        {
-          "entryId": "nursery.lyric.en-sheep.1.en",
-          "answer": "WOOL",
-          "songTitle": "Baa, Baa, Black Sheep",
-          "existingDanishSupport": true,
-          "exactDanishSongEquivalent": false,
-          "status": "open-local-song-context"
-        },
-        {
-          "entryId": "nursery.lyric.en-sheep.3.en",
-          "answer": "FULL",
-          "songTitle": "Baa, Baa, Black Sheep",
-          "existingDanishSupport": true,
-          "exactDanishSongEquivalent": false,
-          "status": "open-local-song-context"
-        },
-        {
-          "entryId": "nursery.lyric.sr-jez.1.sr",
-          "answer": "ДОМ",
-          "songTitle": "Мали јеж",
-          "existingDanishSupport": true,
-          "exactDanishSongEquivalent": false,
-          "status": "open-local-song-context"
-        }
-      ],
-      "ordinaryDanishContrasts": [
-        {
-          "entryId": "danish.material.sheep-wool",
-          "answer": "ULD",
+          "entryId": "nursery.lyric.da-lam.expansion135.mother",
+          "answer": "MOR",
           "partOfSpeech": "noun",
-          "exerciseType": "vocabulary",
-          "songAcceptance": false
+          "level": "easy",
+          "why": "Kort välbekant släktskapsord med tre bokstäver; den korta formen framgår av ledtråden.",
+          "plausibleWrongAnswer": "FAR",
+          "whyWrong": "FAR anger den manliga föräldern; raden efterfrågar barnets korta ord för den kvinnliga föräldern. MODER är en längre form än det citerade MOR."
         },
         {
-          "entryId": "danish.beginner.78.full",
-          "answer": "FULD",
-          "partOfSpeech": "adjective",
-          "exerciseType": "vocabulary",
-          "songAcceptance": false
+          "entryId": "nursery.lyric.da-lam.expansion135.self",
+          "answer": "JEG",
+          "partOfSpeech": "pronoun",
+          "level": "medium",
+          "why": "Första person singular och dansk skrivning trots avvikande uttal; samma ord maskeras två gånger.",
+          "plausibleWrongAnswer": "DU",
+          "whyWrong": "DU pekar på den tilltalade, inte på lammet som själv talar i första person singular."
         },
         {
-          "entryId": "danish.beginner.81.32",
+          "entryId": "nursery.lyric.da-lam.expansion135.cold",
+          "answer": "FRYSER",
+          "partOfSpeech": "verb",
+          "level": "medium",
+          "why": "Ändelsen -er i presens och skillnaden känsla av kyla/frysapparat avgörs av satsen.",
+          "plausibleWrongAnswer": "FRØS",
+          "whyWrong": "FRØS är dåtid; den aktuella raden uttrycker hur lammet känner sig nu. FROST och substantivet FRYSER tränas inte här."
+        },
+        {
+          "entryId": "nursery.lyric.da-lam.expansion135.want",
+          "answer": "VIL",
+          "partOfSpeech": "verb",
+          "level": "medium",
+          "why": "Modalverb i presens uttrycker en önskan, inte förmåga eller dåtid.",
+          "plausibleWrongAnswer": "KAN",
+          "whyWrong": "KAN uttrycker förmåga eller möjlighet, inte lammets önskan att komma hem. VILLE är dåtid och passar inte den citerade presensformen."
+        },
+        {
+          "entryId": "nursery.lyric.da-lam.expansion135.home",
           "answer": "HJEM",
           "partOfSpeech": "adverb",
-          "exerciseType": "vocabulary",
-          "songAcceptance": false
-        },
-        {
-          "entryId": "danish.context.119.troll-mother",
-          "answer": "TROLDEMOR",
-          "partOfSpeech": "noun",
-          "exerciseType": "vocabulary",
-          "songAcceptance": false
-        },
-        {
-          "entryId": "danish.context.128.home-noun",
-          "answer": "HJEM",
-          "partOfSpeech": "noun",
-          "exerciseType": "vocabulary",
-          "songAcceptance": false
+          "level": "medium",
+          "why": "Riktningsadverb med stumt h; skiljs från platsadverbet hjemme och substantivet hjem.",
+          "plausibleWrongAnswer": "HJEMME",
+          "whyWrong": "HJEMME betecknar befintlighet, inte riktningen efter vil. Substantivet HJEM och det serbiska ДОМ är ett annat träningsmål."
         }
       ],
-      "trollmor": {
-        "ordinaryEntryId": "danish.context.119.troll-mother",
-        "answer": "TROLDEMOR",
-        "exerciseType": "vocabulary",
-        "songAcceptance": false,
-        "remaining": "Ett generiskt sagoväsen är inte en lokalt belagd dansk version av den svenska vaggvisan. Ingen ny sångtext eller rättighetsbedömning införs."
+      "songDistinction": {
+        "newSong": "Mæ, si’r det lille lam",
+        "notAWoolSong": true,
+        "sourceIdsNotClosed": [
+          "nursery.lyric.sv-lamm.1.sv",
+          "nursery.lyric.sv-lamm.3.sv",
+          "nursery.lyric.en-sheep.1.en",
+          "nursery.lyric.en-sheep.3.en",
+          "nursery.lyric.sr-jez.1.sr"
+        ],
+        "trollmor": "Svenskt visarkiv tillskriver text/musik Margit Holmberg 1912–1989. Ingen svensk eller påhittad dansk sångtext importeras; den separata generiska TROLDEMOR-posten bevaras.",
+        "trollmorSource": "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=963640"
       },
-      "songInventory": {
-        "Mester Jakob": 2,
-        "Bro bro brille": 15,
-        "Jeg gik mig over sø og land": 11,
-        "Højt fra træets grønne top": 24,
-        "I skovens dybe, stille ro": 10,
-        "I østen stiger solen op": 20
-      },
+      "reviewLevel": "60 egna direkt/vag-par individuellt modell- och källgranskade för fem danska målord på tolv ledtrådsspråk. Inte oberoende modersmåls-, faktisk TTS- eller fysisk enhetsacceptans.",
       "verification": {
         "contentBuild": true,
         "focusedTests": {
-          "passed": 378,
-          "files": 6,
-          "newCases": 93,
+          "passed": 454,
+          "files": 10,
+          "newCases": 67,
           "failed": 0
         },
         "productionBuild": true,
         "applicationTypecheck": true,
+        "bankDelta": {
+          "newEntries": 5,
+          "newPrimaryAnswerForms": [
+            "FRYSER",
+            "VIL"
+          ],
+          "publishedEntries": 19441,
+          "publishedDanishEntries": 1696,
+          "newGrammarCompletionEntries": 0,
+          "publishedDanishGrammarEntries": 210,
+          "allPreviousBankDataPreserved": true,
+          "allPreviousLevelDataPreserved": true,
+          "newLevels": {
+            "easy": 1,
+            "medium": 4
+          }
+        },
         "actualBrowser": false,
         "actualTTS": false,
         "physicalIPad": false,
-        "nativeSpeaker": false,
-        "rightsAcceptance": false,
-        "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated rerun)",
-        "targetedLint": true,
-        "bankDelta": {
-          "changedPairs": 2,
-          "newEntries": 0,
-          "onlyChangedField": "hintTranslations.da.vagueHint",
-          "allOtherBankDataPreserved": true,
-          "entryIds": [
-            "nursery.lyric.sv-lamm.1.sv",
-            "nursery.lyric.en-sheep.1.en"
-          ]
-        },
-        "machineCheckedDanishLyricEntries": 82,
-        "machineCheckedClueDirections": 984,
-        "attemptNotes": "Första nya kärnkörningen: 376 godkända tester. Det äldre 60-testets frysta par behövde en explicit, före-parskontrollerad hänvisning till de två granskade 134-ändringarna. En omkörning från fel arbetskatalog gav saknade relativa filer; den räknas inte som acceptans. Första app-typkontrollen avbröts med exit 137 medan fler testprocesser kördes. Ren omkörning från rätt katalog med en testworker: 378/378. Isolerad app-typkontroll passerar."
+        "independentNativeSpeaker": false,
+        "textReuseAssessment": "Källbelagd kort rad, historisk anonym publicering och §63(3) jämförda redaktionellt. Ingen modern not-, bild-, översättnings- eller inspelningslicens påstås.",
+        "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated)",
+        "targetedLint": true
       },
-      "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
-      "remaining": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
+      "next": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
+      "remaining": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
+      "sharedReportingPrevention": "AGENTS förtydligar redan gällande schema: sound-play kräver uttryckliga vanliga katalogräknare newEntries=0 och reviewedPairs=0; omätt separat katalogtotal kan vara null. Ingen ljudbank eller acceptans ändras."
     },
-    "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
+    "next": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -15664,6 +15631,131 @@
         },
         "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
         "remaining": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
+      },
+      {
+        "id": "danish135",
+        "date": "2026-11-13T17:20:44.377483Z",
+        "label": "Stora arbetslistan – xx:16",
+        "baseCommit": "8aeb1d91f6b8a8a8f2855ae44ed70a318ec97b96",
+        "complete": false,
+        "newEntries": 5,
+        "newPrimaryAnswerForms": 2,
+        "reviewedPairs": 60,
+        "publishedDanishEntries": 1696,
+        "builtGrammarEntries": 210,
+        "scope": "5 nya danska ordluckeövningar i en belagd dansk rad: MOR, JEG, FRYSER, VIL, HJEM. 60 egna språkvisa direkt/vag-par, 1 Lätt och 4 Medel med individuella beslut. Två nya primära svarsstavningar: FRYSER och VIL. JEG maskeras på två ställen och ska lösas samtidigt. Inga nya grammar-completion-poster eller Bornholmslek-ändringar.",
+        "source": "content/source/danish-135.json",
+        "report": "docs/content-review/danish-native-song-135.json",
+        "textEvidence": {
+          "canonicalLine": "Mor, jeg fryser, jeg vil hjem!",
+          "historicalCitation": "ODS mæ cites the first verse in 1865, referring to J. T. Sadolin 1924 p.124; apostrophe form Mo’er modernised to Mor.",
+          "sources": [
+            "https://www.ordnet.dk/ods/ordbog/60093043",
+            "https://www.aarhussymfoni.dk/wp-content/uploads/2019/09/musikkens-b%C3%B8rn-sangh%C3%A6fte-2_web.pdf",
+            "https://www.retsinformation.dk/eli/lta/2023/1093"
+          ],
+          "editorialReuseBasis": "Only the six-word line from the historically attested anonymous first verse. Anonymous-publication term assessed against §63(3); modern arrangements, recordings, images and later newly written verses are not imported or certified.",
+          "notSameAsWoolSong": true
+        },
+        "pedagogicalDecisions": [
+          {
+            "entryId": "nursery.lyric.da-lam.expansion135.mother",
+            "answer": "MOR",
+            "partOfSpeech": "noun",
+            "level": "easy",
+            "why": "Kort välbekant släktskapsord med tre bokstäver; den korta formen framgår av ledtråden.",
+            "plausibleWrongAnswer": "FAR",
+            "whyWrong": "FAR anger den manliga föräldern; raden efterfrågar barnets korta ord för den kvinnliga föräldern. MODER är en längre form än det citerade MOR."
+          },
+          {
+            "entryId": "nursery.lyric.da-lam.expansion135.self",
+            "answer": "JEG",
+            "partOfSpeech": "pronoun",
+            "level": "medium",
+            "why": "Första person singular och dansk skrivning trots avvikande uttal; samma ord maskeras två gånger.",
+            "plausibleWrongAnswer": "DU",
+            "whyWrong": "DU pekar på den tilltalade, inte på lammet som själv talar i första person singular."
+          },
+          {
+            "entryId": "nursery.lyric.da-lam.expansion135.cold",
+            "answer": "FRYSER",
+            "partOfSpeech": "verb",
+            "level": "medium",
+            "why": "Ändelsen -er i presens och skillnaden känsla av kyla/frysapparat avgörs av satsen.",
+            "plausibleWrongAnswer": "FRØS",
+            "whyWrong": "FRØS är dåtid; den aktuella raden uttrycker hur lammet känner sig nu. FROST och substantivet FRYSER tränas inte här."
+          },
+          {
+            "entryId": "nursery.lyric.da-lam.expansion135.want",
+            "answer": "VIL",
+            "partOfSpeech": "verb",
+            "level": "medium",
+            "why": "Modalverb i presens uttrycker en önskan, inte förmåga eller dåtid.",
+            "plausibleWrongAnswer": "KAN",
+            "whyWrong": "KAN uttrycker förmåga eller möjlighet, inte lammets önskan att komma hem. VILLE är dåtid och passar inte den citerade presensformen."
+          },
+          {
+            "entryId": "nursery.lyric.da-lam.expansion135.home",
+            "answer": "HJEM",
+            "partOfSpeech": "adverb",
+            "level": "medium",
+            "why": "Riktningsadverb med stumt h; skiljs från platsadverbet hjemme och substantivet hjem.",
+            "plausibleWrongAnswer": "HJEMME",
+            "whyWrong": "HJEMME betecknar befintlighet, inte riktningen efter vil. Substantivet HJEM och det serbiska ДОМ är ett annat träningsmål."
+          }
+        ],
+        "songDistinction": {
+          "newSong": "Mæ, si’r det lille lam",
+          "notAWoolSong": true,
+          "sourceIdsNotClosed": [
+            "nursery.lyric.sv-lamm.1.sv",
+            "nursery.lyric.sv-lamm.3.sv",
+            "nursery.lyric.en-sheep.1.en",
+            "nursery.lyric.en-sheep.3.en",
+            "nursery.lyric.sr-jez.1.sr"
+          ],
+          "trollmor": "Svenskt visarkiv tillskriver text/musik Margit Holmberg 1912–1989. Ingen svensk eller påhittad dansk sångtext importeras; den separata generiska TROLDEMOR-posten bevaras.",
+          "trollmorSource": "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=963640"
+        },
+        "reviewLevel": "60 egna direkt/vag-par individuellt modell- och källgranskade för fem danska målord på tolv ledtrådsspråk. Inte oberoende modersmåls-, faktisk TTS- eller fysisk enhetsacceptans.",
+        "verification": {
+          "contentBuild": true,
+          "focusedTests": {
+            "passed": 454,
+            "files": 10,
+            "newCases": 67,
+            "failed": 0
+          },
+          "productionBuild": true,
+          "applicationTypecheck": true,
+          "bankDelta": {
+            "newEntries": 5,
+            "newPrimaryAnswerForms": [
+              "FRYSER",
+              "VIL"
+            ],
+            "publishedEntries": 19441,
+            "publishedDanishEntries": 1696,
+            "newGrammarCompletionEntries": 0,
+            "publishedDanishGrammarEntries": 210,
+            "allPreviousBankDataPreserved": true,
+            "allPreviousLevelDataPreserved": true,
+            "newLevels": {
+              "easy": 1,
+              "medium": 4
+            }
+          },
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false,
+          "textReuseAssessment": "Källbelagd kort rad, historisk anonym publicering och §63(3) jämförda redaktionellt. Ingen modern not-, bild-, översättnings- eller inspelningslicens påstås.",
+          "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated)",
+          "targetedLint": true
+        },
+        "next": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
+        "remaining": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
+        "sharedReportingPrevention": "AGENTS förtydligar redan gällande schema: sound-play kräver uttryckliga vanliga katalogräknare newEntries=0 och reviewedPairs=0; omätt separat katalogtotal kan vara null. Ingen ljudbank eller acceptans ändras."
       }
     ],
     "latestGuiCheckpoint": "uiLettersNumeric01",
@@ -15704,7 +15796,7 @@
       "currentOrdinaryLanguage": "da",
       "soundWorkIsNotWaitingGate": true,
       "bornholmslekEditsHere": false,
-      "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
+      "next": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen."
     },
     "danishCoverageResume01": {
       "date": "2026-11-13T11:25:00.343490Z",
@@ -15771,14 +15863,15 @@
       "notWholeLanguageAcceptance": true
     },
     "danishSongContextProgress20261113": {
-      "report": "docs/content-review/danish-song-context-review-134.json",
+      "report": "docs/content-review/danish-native-song-135.json",
       "openSourceContexts": 5,
       "trollmorSongAcceptance": false,
       "ordinaryTargetsAlreadyImplemented": true,
-      "publishedDanishLyricEntries": 82,
-      "machineCheckedClueDirections": 984,
+      "publishedDanishLyricEntries": 87,
+      "machineCheckedClueDirections": null,
       "actualTTS": false,
-      "physicalIPad": false
+      "physicalIPad": false,
+      "newLocallySourcedLyricEntries": 5
     },
     "sharedDependencyRun86": {
       "id": "ordinarySharedMetadata02",
@@ -16502,5 +16595,130 @@
     },
     "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
     "remaining": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
+  },
+  "danish135": {
+    "id": "danish135",
+    "date": "2026-11-13T17:20:44.377483Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "8aeb1d91f6b8a8a8f2855ae44ed70a318ec97b96",
+    "complete": false,
+    "newEntries": 5,
+    "newPrimaryAnswerForms": 2,
+    "reviewedPairs": 60,
+    "publishedDanishEntries": 1696,
+    "builtGrammarEntries": 210,
+    "scope": "5 nya danska ordluckeövningar i en belagd dansk rad: MOR, JEG, FRYSER, VIL, HJEM. 60 egna språkvisa direkt/vag-par, 1 Lätt och 4 Medel med individuella beslut. Två nya primära svarsstavningar: FRYSER och VIL. JEG maskeras på två ställen och ska lösas samtidigt. Inga nya grammar-completion-poster eller Bornholmslek-ändringar.",
+    "source": "content/source/danish-135.json",
+    "report": "docs/content-review/danish-native-song-135.json",
+    "textEvidence": {
+      "canonicalLine": "Mor, jeg fryser, jeg vil hjem!",
+      "historicalCitation": "ODS mæ cites the first verse in 1865, referring to J. T. Sadolin 1924 p.124; apostrophe form Mo’er modernised to Mor.",
+      "sources": [
+        "https://www.ordnet.dk/ods/ordbog/60093043",
+        "https://www.aarhussymfoni.dk/wp-content/uploads/2019/09/musikkens-b%C3%B8rn-sangh%C3%A6fte-2_web.pdf",
+        "https://www.retsinformation.dk/eli/lta/2023/1093"
+      ],
+      "editorialReuseBasis": "Only the six-word line from the historically attested anonymous first verse. Anonymous-publication term assessed against §63(3); modern arrangements, recordings, images and later newly written verses are not imported or certified.",
+      "notSameAsWoolSong": true
+    },
+    "pedagogicalDecisions": [
+      {
+        "entryId": "nursery.lyric.da-lam.expansion135.mother",
+        "answer": "MOR",
+        "partOfSpeech": "noun",
+        "level": "easy",
+        "why": "Kort välbekant släktskapsord med tre bokstäver; den korta formen framgår av ledtråden.",
+        "plausibleWrongAnswer": "FAR",
+        "whyWrong": "FAR anger den manliga föräldern; raden efterfrågar barnets korta ord för den kvinnliga föräldern. MODER är en längre form än det citerade MOR."
+      },
+      {
+        "entryId": "nursery.lyric.da-lam.expansion135.self",
+        "answer": "JEG",
+        "partOfSpeech": "pronoun",
+        "level": "medium",
+        "why": "Första person singular och dansk skrivning trots avvikande uttal; samma ord maskeras två gånger.",
+        "plausibleWrongAnswer": "DU",
+        "whyWrong": "DU pekar på den tilltalade, inte på lammet som själv talar i första person singular."
+      },
+      {
+        "entryId": "nursery.lyric.da-lam.expansion135.cold",
+        "answer": "FRYSER",
+        "partOfSpeech": "verb",
+        "level": "medium",
+        "why": "Ändelsen -er i presens och skillnaden känsla av kyla/frysapparat avgörs av satsen.",
+        "plausibleWrongAnswer": "FRØS",
+        "whyWrong": "FRØS är dåtid; den aktuella raden uttrycker hur lammet känner sig nu. FROST och substantivet FRYSER tränas inte här."
+      },
+      {
+        "entryId": "nursery.lyric.da-lam.expansion135.want",
+        "answer": "VIL",
+        "partOfSpeech": "verb",
+        "level": "medium",
+        "why": "Modalverb i presens uttrycker en önskan, inte förmåga eller dåtid.",
+        "plausibleWrongAnswer": "KAN",
+        "whyWrong": "KAN uttrycker förmåga eller möjlighet, inte lammets önskan att komma hem. VILLE är dåtid och passar inte den citerade presensformen."
+      },
+      {
+        "entryId": "nursery.lyric.da-lam.expansion135.home",
+        "answer": "HJEM",
+        "partOfSpeech": "adverb",
+        "level": "medium",
+        "why": "Riktningsadverb med stumt h; skiljs från platsadverbet hjemme och substantivet hjem.",
+        "plausibleWrongAnswer": "HJEMME",
+        "whyWrong": "HJEMME betecknar befintlighet, inte riktningen efter vil. Substantivet HJEM och det serbiska ДОМ är ett annat träningsmål."
+      }
+    ],
+    "songDistinction": {
+      "newSong": "Mæ, si’r det lille lam",
+      "notAWoolSong": true,
+      "sourceIdsNotClosed": [
+        "nursery.lyric.sv-lamm.1.sv",
+        "nursery.lyric.sv-lamm.3.sv",
+        "nursery.lyric.en-sheep.1.en",
+        "nursery.lyric.en-sheep.3.en",
+        "nursery.lyric.sr-jez.1.sr"
+      ],
+      "trollmor": "Svenskt visarkiv tillskriver text/musik Margit Holmberg 1912–1989. Ingen svensk eller påhittad dansk sångtext importeras; den separata generiska TROLDEMOR-posten bevaras.",
+      "trollmorSource": "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=963640"
+    },
+    "reviewLevel": "60 egna direkt/vag-par individuellt modell- och källgranskade för fem danska målord på tolv ledtrådsspråk. Inte oberoende modersmåls-, faktisk TTS- eller fysisk enhetsacceptans.",
+    "verification": {
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 454,
+        "files": 10,
+        "newCases": 67,
+        "failed": 0
+      },
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "bankDelta": {
+        "newEntries": 5,
+        "newPrimaryAnswerForms": [
+          "FRYSER",
+          "VIL"
+        ],
+        "publishedEntries": 19441,
+        "publishedDanishEntries": 1696,
+        "newGrammarCompletionEntries": 0,
+        "publishedDanishGrammarEntries": 210,
+        "allPreviousBankDataPreserved": true,
+        "allPreviousLevelDataPreserved": true,
+        "newLevels": {
+          "easy": 1,
+          "medium": 4
+        }
+      },
+      "actualBrowser": false,
+      "actualTTS": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "textReuseAssessment": "Källbelagd kort rad, historisk anonym publicering och §63(3) jämförda redaktionellt. Ingen modern not-, bild-, översättnings- eller inspelningslicens påstås.",
+      "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated)",
+      "targetedLint": true
+    },
+    "next": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
+    "remaining": "Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.",
+    "sharedReportingPrevention": "AGENTS förtydligar redan gällande schema: sound-play kräver uttryckliga vanliga katalogräknare newEntries=0 och reviewedPairs=0; omätt separat katalogtotal kan vara null. Ingen ljudbank eller acceptans ändras."
   }
 }

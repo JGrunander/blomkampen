@@ -3414,3 +3414,9 @@ Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-I
 ### Stora arbetslistan – xx:16: gemensam metadata 02, 2026-11-13
 
 Pinnad main 7f823a59 stoppade bygget eftersom senaste sound-play-raden saknade obligatoriska reviewedPairs=0 för vanliga ordspelets ledtrådar. Endast detta fält och en avgränsande notis kompletteras. Den omätta katalogtotalen null, ljuduppgiftsantal, checkpoint och alla ljud-/enhetsflaggor bevaras. Produktionsbygge och 18 rapporteringstester passerar efteråt; vanlig bank är byteidentisk med föregående kontrollpunkt. Se ordinary-shared-metadata-02.json. Detta är ingen språk-/ljudacceptans. Danskt sångarbete fortsätter självständigt.
+
+### Stora arbetslistan – xx:16: danish135, 2026-11-13
+
+5 nya danska ordluckeövningar i en belagd dansk rad: MOR, JEG, FRYSER, VIL, HJEM. 60 egna språkvisa direkt/vag-par, 1 Lätt och 4 Medel med individuella beslut. Två nya primära svarsstavningar: FRYSER och VIL. JEG maskeras på två ställen och ska lösas samtidigt. Inga nya grammar-completion-poster eller Bornholmslek-ändringar. ODS belägger första versen historiskt (1865) och Aarhus Symfoniorkesters material bekräftar den använda raden. Endast den korta textraden används; inga bilder, noter eller inspelningar importeras. Denna danska lammvisa får inte förväxlas med ull-/full-raderna i svenska eller engelska visan. Se docs/content-review/danish-native-song-135.json.
+
+Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.

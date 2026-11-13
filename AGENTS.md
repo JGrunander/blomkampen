@@ -74,6 +74,8 @@ Override earlier standalone nursery instructions: Music shows ONE Barnvisor word
 - After saving, verify the intended Cloudflare commit/build-info when access permits. If deployment is blocked or unverified, report it explicitly; GitHub saving is not publication. Preserve the hourly schedule and language order.
 
 
+- Shared reporting contract (2026-11-13): every `workstream: sound-play` history row must explicitly contain both `newEntries: 0` and `reviewedPairs: 0`. These are ordinary catalogue counters, not sound-task or phonology-review counts; keep sound counts in their separate fields. The measured ordinary-language `publishedEntries` may be null when unmeasured, as supported by the validator. Do not infer any audio, linguistic or device acceptance from a reporting repair.
+
 ## Latest GitHub-first continuation decision 2026-11-10
 
 Verified GitHub checkpoints are the content-work deliverable. Cloudflare is a separate deferred nightly task:do not probe it or wait for deployment in content runs. Finnish grammar extension precedes Norwegian supplementation and remaining Danish work; original Finnish completion does not complete the new scope. Preserve current UI changes. Use lifetime-bound OS flock on a verified shared host,never infer a dead owner from timestamps alone;fresh main and expected-SHA writes remain required. Preserve drafts on conflict,release own lock at exit. Do not repeat unchanged blocked device/browser/voice checks;carry them explicitly open to the final review.

@@ -1,3 +1,5 @@
+import later135 from '../../content/source/danish-135.json';
+const later135Ids=new Set(later135.rows.map(r=>r.entry.entryId));
 import {it,expect} from 'vitest';
 import source from '../../content/source/danish-132.json';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
@@ -32,7 +34,7 @@ it('retains both explicitly accepted cousin forms and avoids a fabricated sex re
 it('removes literal compound glosses only in selected Danish Trollmor directions',()=>{
  const changes=source.changes.filter(r=>r.conceptId==='legacy.sv.0453');expect(changes).toHaveLength(10);
  for(const row of changes){expect(row.after.hint).not.toMatch(/mor|trold/i);expect(row.after.vagueHint).not.toMatch(/mor|trold/i);expect(row.after.hint).toContain('elleve');}
- expect(publishedWords('da')).toHaveLength(1691);expect(publishedCatalog.entries).toHaveLength(19436);expect(source.changes).toHaveLength(13);expect(source.reviewedPairs).toBe(126);expect(source.newEntries).toBe(0);
+ expect(publishedWords('da').filter(w=>!later135Ids.has(w.entryId!))).toHaveLength(1691);expect(publishedCatalog.entries.filter(e=>!later135Ids.has(e.entryId))).toHaveLength(19436);expect(source.changes).toHaveLength(13);expect(source.reviewedPairs).toBe(126);expect(source.newEntries).toBe(0);
 });
 it('adds an independent story clue while retaining the full French and Finnish answer',()=>{
  for(const id of ['extension.fr.sv.0460','legacy.sv.0460.fi']){const row=source.changes.find(c=>c.entryId===id)!;expect(row.after.vagueHint).toContain('en abe og en hest');expect(row.after.vagueHint).toContain('hele');}
