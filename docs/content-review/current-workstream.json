@@ -11428,8 +11428,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "ja",
-    "latestCheckpoint": "soundPlayJa01ExplicitMoraAndMemoryQA",
+    "activeLocale": "ko",
+    "latestCheckpoint": "soundPlayKo01ExplicitSyllablesAndMemoryQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11447,7 +11447,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-ja-01-explicit-mora-and-memory-qa.json",
+    "report": "docs/content-review/sound-play-ko-01-explicit-syllables-memory-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12325,31 +12325,54 @@
         "separateMemoryVariants": 5306
       },
       "ko": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Talade stavelser och hörbara slutljud; uttalsform både isolerat och i instruktionen. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Ko01: 50 individuellt segmenterade koreanska stavelseord och separerat lyssningsminne. Käll-JS passerad; verklig ljud-/enhetsacceptans öppen.",
+        "baseTasks": 372,
+        "variants": 3372,
         "complete": false,
         "moments": {
           "listen": {
             "baseTasks": 10,
-            "variants": 10,
-            "distinctPictureAnswers": 10,
-            "distinctClips": 10
+            "variants": 10
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "syllables": {
+            "baseTasks": 50,
+            "variants": 50,
+            "explicitOralSegments": true
+          },
+          "blend": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1303,
-            "distinctClips": 13
+            "baseTasks": 372,
+            "variants": 3372
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1303,
-            "distinctClips": 13
+            "baseTasks": 372,
+            "variants": 3372
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "separateFromMain": true
           }
         },
-        "variants": 8631
+        "latestCheckpoint": "soundPlayKo01ExplicitSyllablesAndMemoryQA",
+        "latestReport": "docs/content-review/sound-play-ko-01-explicit-syllables-memory-qa.json",
+        "newBaseTasksInLatestBlock": 50,
+        "sourceRecordChecks": 362,
+        "generatedRhymeOnsetCandidatesChecked": 2020,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "remaining": "Korean ko-KR native review of syllable coda, liaison, tense consonants and first-sound contrasts; 50 isolated TTS pronunciations and 10 object clips actual listening. Korean eojeol/word-count tasks need individually accepted segmentation before any addition. Full Vitest/TypeScript/build, real browser/replay/skip/retry and portrait/landscape physical iPad are open."
       },
       "is": {
         "status": "Väntar på föregående ljudleksspråk",

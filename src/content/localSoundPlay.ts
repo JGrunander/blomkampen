@@ -59,10 +59,24 @@ const japaneseModes = [
   {value:"middle",label:"まんなかにきいたことば"},
   {value:"last",label:"さいごにきいたことば"},
 ] as const;
+const koreanModes = [
+  {value:"course",label:"차근차근 연습"},
+  {value:"all",label:"소리 놀이 모두"},
+  {value:"listen",label:"물건 소리 듣기"},
+  {value:"rhyme",label:"끝음절 찾기"},
+  {value:"syllables",label:"음절 박수치기"},
+  {value:"blend",label:"음절 이어 말하기"},
+  {value:"onset",label:"첫 자음 찾기"},
+  {value:"memory",label:"따로 하는 듣기 기억"},
+  {value:"first",label:"첫 번째 말 기억"},
+  {value:"middle",label:"가운데 말 기억"},
+  {value:"last",label:"마지막 말 기억"},
+] as const;
+
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : language === "zh-Hans" ? chineseModes : language === "ja" ? japaneseModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : language === "zh-Hans" ? chineseModes : language === "ja" ? japaneseModes : language === "ko" ? koreanModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
@@ -92,7 +106,7 @@ export function localRounds(language: ContentLanguage, mode: SoundPlayMode): Sou
     const options = others.reverse();
     options.splice(Math.floor(i / 3) % 3, 0, answer);
     const round:SoundPlayRound=[pack.questions[position + 3] + " " + sequence.join(separator), answer, options];
-    if(language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
+    if(language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja" || language === "ko") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
     lessons.push(round);
   }
   return lessons;

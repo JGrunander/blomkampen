@@ -7,6 +7,7 @@ import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
 import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPath";
 import {japaneseMoraRounds} from "./japaneseListeningPath";
+import {koreanSyllableRounds} from "./koreanListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -81,7 +82,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const question = language === "sv" ? soundPlayText(text) : text;
     if (seen.has(question)) continue;
     seen.add(question);
-    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" || language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
+    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" || language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja" || language === "ko" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
   }
   return added;
 }
@@ -97,7 +98,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
-  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans" || language === "ja") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans" || language === "ja" || language === "ko") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
@@ -195,6 +196,19 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       japaneseMoraRounds(),buildMode(language,"blend",pictures),
+      buildMode(language,"onset",pictures),
+    ].flat();
+  }
+  // In Korean, count spoken Hangul syllables rather than Latin letters or
+  // word tokens. Assimilation/tensification requires real ko-KR listening QA.
+  // Positional listening memory belongs only to its separate training mode.
+  if (language === "ko") {
+    if (mode === "syllables") return koreanSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const)
+      .flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      koreanSyllableRounds(),buildMode(language,"blend",pictures),
       buildMode(language,"onset",pictures),
     ].flat();
   }
