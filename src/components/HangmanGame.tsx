@@ -313,6 +313,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
+  const [zoomInput, setZoomInput] = useState<string | null>(null);
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
@@ -829,6 +830,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     lastWheelEventRef.current = 0;
     const handleWheel = (e: WheelEvent) => {
       if (aboutOpen || teacherInfoOpen || e.ctrlKey || !e.deltaY) return;
+      if (e.target instanceof HTMLInputElement && e.target.type === 'number') { e.preventDefault(); return; }
       e.preventDefault();
       const now = performance.now();
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? panel.clientHeight : 1);
@@ -839,11 +841,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       lastWheelEventRef.current = now;
       accumulatedDeltaRef.current += delta;
       if (activeIndicator === 'page') {
-        const steps = Math.trunc(accumulatedDeltaRef.current / 24);
-        if (!steps) return;
-        accumulatedDeltaRef.current -= steps * 24;
+        if (Math.abs(accumulatedDeltaRef.current) < 24) return;
+        const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
+        accumulatedDeltaRef.current = 0;
         resetSizeMenuTimeout();
-        setActiveViewScale(prev => Math.min(150, Math.max(50, prev - steps)));
+        setActiveViewScale(prev => Math.min(150, Math.max(50, prev + direction)));
         return;
       }
       const interval = 350;
@@ -1016,8 +1018,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: -10 }}
                           transition={{ duration: 0.15 }}
-                          className="flex items-center gap-1"
+                          className="flex flex-col items-center gap-1"
                         >
+                          <div className="flex items-center gap-1">
                           <input
                             type="range"
                             min={50}
@@ -1052,6 +1055,31 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                           <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
                             {activeViewScale}%
                           </span>
+                          </div>
+                          <label className="flex items-center justify-center gap-1 text-xs font-bold text-blue-600">
+                            <span>Zoom</span>
+                            <input
+                              type="number"
+                              min={50}
+                              max={150}
+                              step={1}
+                              inputMode="numeric"
+                              value={zoomInput ?? String(activeViewScale)}
+                              onChange={(e) => { resetSizeMenuTimeout(); setZoomInput(e.target.value); }}
+                              onBlur={() => {
+                                const value = zoomInput?.trim();
+                                if (value && Number.isFinite(Number(value))) {
+                                  setActiveViewScale(Math.min(150, Math.max(50, Math.round(Number(value)))));
+                                }
+                                setZoomInput(null);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+                              }}
+                              className="w-20 min-h-9 rounded-lg border border-blue-300 bg-white px-2 text-center text-sm text-blue-700"
+                            />
+                            <span>%</span>
+                          </label>
                         </motion.div>
                       )}
                       {activeIndicator === 'rows' && (

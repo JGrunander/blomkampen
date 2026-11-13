@@ -15147,29 +15147,39 @@
           "https://www.oph.fi/en/education-system/general-upper-secondary-education"
         ],
         "cloudflare": "Ingen produktionsprob eller manuell dubbeldeployment; GitHub-leverans till befintlig byggkoppling."
+      },
+      {
+        "id": "uiZoomNumeric01",
+        "date": "2026-11-13T15:08:07.501Z",
+        "scope": "Skrivbar zoomruta under Helsidans reglage, 50–150 %, Enter/fokusbyte verkställer. Mushjul ändrar högst en procentenhet per händelse.",
+        "next": "Kontrollera verklig mus-/tangentbordsanvändning och publicerad Cloudflare-version.",
+        "verification": {
+          "tsxParse": true,
+          "productionBuild": false,
+          "actualBrowser": false,
+          "physicalIPad": false
+        },
+        "overview": {
+          "summary": "Zoom kan anges direkt i procent under Helsidans reglage.",
+          "remaining": "Verklig webbläsar- och enhetsacceptans återstår."
+        }
       }
     ],
-    "latestGuiCheckpoint": "uiManualControlsOverview01",
+    "latestGuiCheckpoint": "uiZoomNumeric01",
     "latestGuiRun": {
-      "id": "uiManualControlsOverview01",
-      "date": "2026-11-13T13:34:16.023842Z",
-      "label": "Stora arbetslistan – xx:16",
-      "scope": "Statusöversikten visar ljud-/helskärmsblocket som manuellt klart enligt användarbesked,utan ny designändring eller fysisk acceptans.",
-      "next": "Vanligt språkbygge och Babblarna kvarstår före helspelsöversynen. Storleksreglagens separata funktion och andra GUI-fynd behåller egna rapporter.",
-      "overview": {
-        "summary": "Ljud- och helskärmsknapparna visas som manuellt klara och återaktiverar inte äldre procentuppdrag.",
-        "remaining": "Verkliga knappflöden kontrolleras i slutöversynen. Ordinarie språkbygge fortsätter;ingen fysisk enhetsacceptans läggs till."
-      },
+      "id": "uiZoomNumeric01",
+      "date": "2026-11-13T15:08:07.501Z",
+      "scope": "Skrivbar zoomruta under Helsidans reglage, 50–150 %, Enter/fokusbyte verkställer. Mushjul ändrar högst en procentenhet per händelse.",
+      "next": "Kontrollera verklig mus-/tangentbordsanvändning och publicerad Cloudflare-version.",
       "verification": {
-        "sourceReview": true,
-        "targetedTests": 22,
+        "tsxParse": true,
+        "productionBuild": false,
         "actualBrowser": false,
         "physicalIPad": false
       },
-      "counts": {
-        "newEntries": 0,
-        "reviewedPairs": 0,
-        "newSoundTasks": 0
+      "overview": {
+        "summary": "Zoom kan anges direkt i procent under Helsidans reglage.",
+        "remaining": "Verklig webbläsar- och enhetsacceptans återstår."
       }
     },
     "checkpointRoles": {
