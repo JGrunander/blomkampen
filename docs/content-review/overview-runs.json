@@ -2083,5 +2083,31 @@
     "independentJavascriptAuditExecuted": true,
     "testsExecuted": false,
     "report": "docs/content-review/sound-play-sr-02-syllabic-r-qa.json"
+  },
+  {
+    "id": "soundPlaySr03MemoryPictureQA",
+    "date": "2026-11-13",
+    "workstream": "sound-play",
+    "language": "sr",
+    "outcome": "En blandad Latin/Kyrillisk bildetikett rättad för серbisk lyssningsminnesbank; 5306 syntetiska bildtrior kontrollerade utan fel.",
+    "summary": "Bildetiketten пaтлиџaн → патлиџан (🍆), utan ändring av grunduppgifter. Oberoende JavaScript med färsk 1300-etiketters källa och 2306 basminnes-/3000 genererade trior: 10618 assertioner, 0 fel. Ny Vitest-regression har lagts in men ej körts.",
+    "remaining": "sr-RS fonologisk modersmåls-/TTS-kontroll, sakljudsklippslyssning och rättighetskontroll, full Vitest/TSC/bygge, verklig webbläsare/iPad. Fortsätt sedan zh-Hans.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "publishedEntriesEvidence": "Ordinary catalog not checked or changed in this sound-play correction.",
+    "baseTasks": 434,
+    "variants": 3434,
+    "separateMemoryVariants": 5306,
+    "newBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "correctedPictureLabels": 1,
+    "sourceObjectSoundCount": 10,
+    "serbianPictureLabels": 1300,
+    "checkedMemoryRounds": 5306,
+    "independentJavascriptAssertions": 10618,
+    "independentJavascriptAuditExecuted": true,
+    "testsExecuted": false,
+    "report": "docs/content-review/sound-play-sr-03-memory-picture-qa.json"
   }
 ]
