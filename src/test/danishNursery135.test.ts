@@ -1,3 +1,5 @@
+import later136 from '../../content/source/danish-136.json';
+const later136Ids=new Set(later136.rows.map(r=>r.entry.entryId));
 import {it,expect} from 'vitest';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
 import {exerciseHint} from '@/content/exercises';
@@ -10,7 +12,7 @@ import {formatHintText} from '@/content/hintOrthography';
 import type {ContentLanguage} from '@/content/validation';
 import source from '../../content/source/danish-135.json';
 const entries=new Map(publishedCatalog.entries.map(e=>[e.entryId,e]));
-const words=new Map(publishedWords('da').map(w=>[w.entryId,w]));
+const words=new Map(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).map(w=>[w.entryId,w]));
 for(const row of source.rows){
  it('plays the independently assessed Danish lyric target '+row.entry.displayWord,()=>{
   const e=entries.get(row.entry.entryId)!;const word=words.get(e.entryId)!;
@@ -38,9 +40,9 @@ it('reveals both repeated first-person gaps without hiding the surrounding words
 });
 it('counts new exercise IDs separately from two newly playable Danish answer spellings',()=>{
  expect(source.newEntries).toBe(5);expect(source.reviewedPairs).toBe(60);expect(source.newPrimaryAnswerForms).toBe(2);
- expect(publishedCatalog.entries).toHaveLength(19441);expect(publishedWords('da')).toHaveLength(1696);
- const ids=new Set(source.rows.map(r=>r.entry.entryId));const old=new Set(publishedWords('da').filter(w=>!ids.has(w.entryId!)).map(w=>w.word));
+ expect(publishedCatalog.entries.filter(e=>!later136Ids.has(e.entryId))).toHaveLength(19441);expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!))).toHaveLength(1696);
+ const ids=new Set(source.rows.map(r=>r.entry.entryId));const old=new Set(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).filter(w=>!ids.has(w.entryId!)).map(w=>w.word));
  expect(source.rows.filter(r=>!old.has(r.entry.displayWord)).map(r=>r.entry.displayWord).sort()).toEqual(['FRYSER','VIL']);
- expect(publishedWords('da').filter(w=>w.exerciseType==='nursery-lyric')).toHaveLength(87);
+ expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).filter(w=>w.exerciseType==='nursery-lyric')).toHaveLength(87);
  expect(source.complete).toBe(false);
 });

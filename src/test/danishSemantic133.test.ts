@@ -1,3 +1,5 @@
+import later136 from '../../content/source/danish-136.json';
+const later136Ids=new Set(later136.rows.map(r=>r.entry.entryId));
 import later135 from '../../content/source/danish-135.json';
 const later135Ids=new Set(later135.rows.map(r=>r.entry.entryId));
 import {it,expect} from 'vitest';
@@ -37,5 +39,5 @@ it('specifies the actual local format and required full Finnish titles',()=>{
 });
 it('preserves totals and reviews the complete bounded TV queue without new words',()=>{
  expect(source.rows).toHaveLength(113);expect(source.native).toHaveLength(18);expect(source.reviewedPairs).toBe(131);expect(source.changes).toHaveLength(12);expect(source.newEntries).toBe(0);
- expect(publishedWords('da').filter(w=>!later135Ids.has(w.entryId!))).toHaveLength(1691);expect(publishedCatalog.entries.filter(e=>!later135Ids.has(e.entryId))).toHaveLength(19436);expect(source.remainingHistoricalContexts).toBe(0);
+ expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).filter(w=>!later135Ids.has(w.entryId!))).toHaveLength(1691);expect(publishedCatalog.entries.filter(e=>!later135Ids.has(e.entryId)&&!later136Ids.has(e.entryId))).toHaveLength(19436);expect(source.remainingHistoricalContexts).toBe(0);
 });

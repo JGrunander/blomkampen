@@ -1,0 +1,401 @@
+{
+  "id": "danish136",
+  "date": "2026-11-13T20:22:32Z",
+  "label": "Stora arbetslistan – xx:16",
+  "baseCommit": "7c583d7826c446eb65b320c0407b26466b768a60",
+  "complete": false,
+  "newEntries": 9,
+  "reviewedPairs": 108,
+  "scope": "Återhämtade nio danska ordluckor,108 språkvisa direkt/vag-par och fem nya primära svarsstavningar. Två svarsläckor rättade före första GitHub-leverans. Inga nya grammar-completion-poster eller ljudbankändringar.",
+  "source": "content/source/danish-136.json",
+  "report": "docs/content-review/danish-native-song-136.json",
+  "pedagogicalDecisions": [
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.wait",
+      "answer": "VENT",
+      "level": "medium",
+      "reason": "Imperativ utan infinitivets -e eller presensets -er; uppmaning, inte påstående.",
+      "wrongAnswer": "VENTER",
+      "whyWrong": "Imperativ utan infinitivets -e eller presensets -er; uppmaning, inte påstående."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.until",
+      "answer": "TIL",
+      "level": "hard",
+      "reason": "Temporalt bindeord för slutpunkten i väntan, inte riktningspreposition eller före.",
+      "wrongAnswer": "FØR",
+      "whyWrong": "Temporalt bindeord för slutpunkten i väntan, inte riktningspreposition eller före."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.bell",
+      "answer": "AFTENKLOKKEN",
+      "level": "hard",
+      "reason": "Lång dansk sammansättning och bestämd singular -en; dubbeltecknat k.",
+      "wrongAnswer": "AFTENKLOKKE",
+      "whyWrong": "Lång dansk sammansättning och bestämd singular -en; dubbeltecknat k."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.chime",
+      "answer": "SLÅR",
+      "level": "medium",
+      "reason": "Dansk oregelbunden presens slå–slår, med Å; klockklang, inte personvåld eller dåtid.",
+      "wrongAnswer": "SLOG",
+      "whyWrong": "Dansk oregelbunden presens slå–slår, med Å; klockklang, inte personvåld eller dåtid."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.then",
+      "answer": "SÅ",
+      "level": "medium",
+      "reason": "Temporalt efteråt i löftet; inte nutid nu, dåtiden såg eller infinitiven att så frön.",
+      "wrongAnswer": "NU",
+      "whyWrong": "Temporalt efteråt i löftet; inte nutid nu, dåtiden såg eller infinitiven att så frön."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.promise",
+      "answer": "SKAL",
+      "level": "medium",
+      "reason": "Nutid av skulle i en framtidsförsäkran; inte en mekaniskt översatt plikt eller dåtid.",
+      "wrongAnswer": "SKULLE",
+      "whyWrong": "Nutid av skulle i en framtidsförsäkran; inte en mekaniskt översatt plikt eller dåtid."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.you",
+      "answer": "DU",
+      "level": "easy",
+      "reason": "Kort vanligt pronomen med två bokstäver; den tilltalade är lammet och inte talaren.",
+      "wrongAnswer": "JEG",
+      "whyWrong": "Kort vanligt pronomen med två bokstäver; den tilltalade är lammet och inte talaren."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.assurance",
+      "answer": "NOK",
+      "level": "hard",
+      "reason": "Satsens lugnande modaladverb skiljs från tillräcklig mängd. Sikkert kan likna betydelsen men är inte den citerade kortformen.",
+      "wrongAnswer": "SIKKERT",
+      "whyWrong": "Satsens lugnande modaladverb skiljs från tillräcklig mängd. Sikkert kan likna betydelsen men är inte den citerade kortformen."
+    },
+    {
+      "entryId": "nursery.lyric.da-lam.expansion136.come",
+      "answer": "KOMME",
+      "level": "medium",
+      "reason": "Infinitiv utan at efter modalverb, med dubbel-m; presensformen kommer passar inte här.",
+      "wrongAnswer": "KOMMER",
+      "whyWrong": "Infinitiv utan at efter modalverb, med dubbel-m; presensformen kommer passar inte här."
+    }
+  ],
+  "reviewNotes": [
+    "Aftenklockan behandlas som en ljudande klocka/bell; stöd på engelska, tyska, franska, spanska, serbiska, japanska och koreanska justerat till detta konkreta föremål.",
+    "NOK uttrycker här en lugnande bedömning i försäkran, inte tillräcklig mängd. SKAL är dansk presens i ett framtidslöfte, inte mekanisk måste-översättning.",
+    "TIL är temporalt bindeord i den aktuella bisatsen; DU anger den tilltalade och KOMME infinitiv efter modalverb."
+  ],
+  "verification": {
+    "baselineProductionBuild": true,
+    "contentBuild": true,
+    "focusedTests": {
+      "passed": 574,
+      "files": 11,
+      "failed": 0,
+      "newTargetFileCases": 120
+    },
+    "applicationTypecheck": true,
+    "productionBuild": true,
+    "targetedLint": true,
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "modeEquivalence": {
+      "passed": 12,
+      "failed": 0,
+      "scope": "Alla aktuella språkval, inklusive Ko02:s nya sentence-val."
+    },
+    "bankDelta": {
+      "newEntries": 9,
+      "publishedEntries": 19450,
+      "publishedDanishEntries": 1705,
+      "newPrimaryAnswers": [
+        "AFTENKLOKKEN",
+        "NOK",
+        "SKAL",
+        "SLÅR",
+        "VENT"
+      ],
+      "publishedDanishNurseryEntries": 96,
+      "publishedDanishGrammarEntries": 210,
+      "allPriorBankDataPreserved": true,
+      "allPriorLevelDataPreserved": true
+    },
+    "clueTextsCheckedForLiteralAnswer": 216,
+    "typecheckCommand": "tsc --noEmit -p tsconfig.app.json,4 GiB,isolated"
+  },
+  "reviewLevel": "108 författade direkt/vag-par individuellt modell- och källbedömda på tolv ledtrådsspråk. Ingen blind elevstudie, oberoende modersmåls-, verklig TTS-/browser-/iPad-acceptans.",
+  "textEvidence": {
+    "source": "https://www.aarhussymfoni.dk/wp-content/uploads/2019/09/musikkens-b%C3%B8rn-sangh%C3%A6fte-2_web.pdf",
+    "page": 8,
+    "scope": "Endast rader ur den traditionella första versen, inte modernt tillagd sista vers, bilder, noter eller ljud. Stor bokstav och interpunktion normaliserade.",
+    "historicalSource": "https://slaegtsbibliotek.dk/920755.pdf",
+    "historicalPrintedPage": 124,
+    "reuseBasis": "Samma historiska anonyma förstavers och redaktionella §63(3)-bedömning som135; ingen ny licens för modern bearbetning påstås."
+  },
+  "meaningSources": [
+    "https://ordnet.dk/ddo/ordbog/nok",
+    "https://ordnet.dk/ddo/ordbog/skulle"
+  ],
+  "next": "Fortsätt dansk kategori-/tematäckning och källbelagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår; den nya danska lammvisan är inte ull-/full-visan och riktnings-HJEM ersätter inte ДОМ-substantiv. Fortsätt isländska när genomförbart danskt innehåll är klart. Röst-/enhetspunkter kvar i slutöversynen.",
+  "remaining": "Fortsätt dansk kategori-/tematäckning och källbelagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår; den nya danska lammvisan är inte ull-/full-visan och riktnings-HJEM ersätter inte ДОМ-substantiv. Fortsätt isländska när genomförbart danskt innehåll är klart. Röst-/enhetspunkter kvar i slutöversynen.",
+  "findings": [
+    {
+      "id": "danish136-draft-vague-answer-leak",
+      "classification": "confirmed-draft-defect",
+      "priority": "P2",
+      "entryId": "nursery.lyric.da-lam.expansion136.chime",
+      "scope": [
+        "sv",
+        "nb"
+      ],
+      "reproduction": "Välj Vag ledtråd på svenska eller bokmål för utkastets danska SLÅR. Den tidigare texten säger slår någon annan/slår noen andre.",
+      "impact": "Eleven kan läsa det exakta svaret i ledtråden.",
+      "rootCause": "Översatt betydelsekontrast råkade återge samma stavning som det danska målordet.",
+      "fix": "Egen indirekt ledtråd beskriver klanger från tornet utan att skriva svaret.",
+      "focusedRetest": "Faktiskt getHintInLanguage för båda fallen plus ordgränskontroll av alla 216 texter i nio uppgifter på tolv språk."
+    }
+  ],
+  "categoryInventory": {
+    "scope": "Full maskinell inventering av lokala danska katalogen; inte språk-/temaacceptans.",
+    "categories": [
+      {
+        "categoryId": "animals",
+        "label": "Dyr",
+        "entries": 92
+      },
+      {
+        "categoryId": "famous-buildings",
+        "label": "Kendte bygningsværker",
+        "entries": 55
+      },
+      {
+        "categoryId": "food",
+        "label": "Mad",
+        "entries": 92
+      },
+      {
+        "categoryId": "french-expressions",
+        "label": "Ord og udtryk",
+        "entries": 71
+      },
+      {
+        "categoryId": "legacy-416672696b61",
+        "label": "Afrika",
+        "entries": 40
+      },
+      {
+        "categoryId": "legacy-417369656e",
+        "label": "Asien",
+        "entries": 9
+      },
+      {
+        "categoryId": "legacy-426162626c61726e61",
+        "label": "Babblarna",
+        "entries": 6
+      },
+      {
+        "categoryId": "legacy-4261726e7669736f72",
+        "label": "🎵 Børnesange",
+        "entries": 96
+      },
+      {
+        "categoryId": "legacy-4575726f7061",
+        "label": "Europa",
+        "entries": 80
+      },
+      {
+        "categoryId": "legacy-46616d696c6a",
+        "label": "👨‍👩‍👧‍👦 Familie",
+        "entries": 31
+      },
+      {
+        "categoryId": "legacy-46726f7374",
+        "label": "Frost",
+        "entries": 10
+      },
+      {
+        "categoryId": "legacy-46c3a472676572",
+        "label": "Farver",
+        "entries": 27
+      },
+      {
+        "categoryId": "legacy-48616e646c696e676172",
+        "label": "🏃 Handlinger",
+        "entries": 142
+      },
+      {
+        "categoryId": "legacy-4861727279506f74746572",
+        "label": "Harry Potter",
+        "entries": 10
+      },
+      {
+        "categoryId": "legacy-48656d6d61",
+        "label": "🏠 Hjemme",
+        "entries": 58
+      },
+      {
+        "categoryId": "legacy-48c3b6677469646572",
+        "label": "🎉 Højtider",
+        "entries": 34
+      },
+      {
+        "categoryId": "legacy-4b6cc3a4646572",
+        "label": "👗 Tøj",
+        "entries": 35
+      },
+      {
+        "categoryId": "legacy-4b726f7070656e",
+        "label": "👋 Kroppen",
+        "entries": 52
+      },
+      {
+        "categoryId": "legacy-4bc3a46e736c6f72",
+        "label": "😊 Følelser",
+        "entries": 24
+      },
+      {
+        "categoryId": "legacy-4e6f7264616d6572696b61",
+        "label": "Nordamerika",
+        "entries": 8
+      },
+      {
+        "categoryId": "legacy-4f6365616e69656e",
+        "label": "Oceanien",
+        "entries": 4
+      },
+      {
+        "categoryId": "legacy-53616b6572",
+        "label": "Ting",
+        "entries": 139
+      },
+      {
+        "categoryId": "legacy-536b616e64696e617669656e",
+        "label": "Norden",
+        "entries": 10
+      },
+      {
+        "categoryId": "legacy-536b6f6c61",
+        "label": "Skole",
+        "entries": 59
+      },
+      {
+        "categoryId": "legacy-53706f7274",
+        "label": "🏅 Sport",
+        "entries": 36
+      },
+      {
+        "categoryId": "legacy-537964616d6572696b61",
+        "label": "Sydamerika",
+        "entries": 8
+      },
+      {
+        "categoryId": "legacy-59726b656e",
+        "label": "💼 Erhverv",
+        "entries": 29
+      },
+      {
+        "categoryId": "math-cardinals",
+        "label": "Talord",
+        "entries": 22
+      },
+      {
+        "categoryId": "math-large",
+        "label": "Store tal",
+        "entries": 3
+      },
+      {
+        "categoryId": "math-ordinals",
+        "label": "Ordenstal",
+        "entries": 15
+      },
+      {
+        "categoryId": "math-tens",
+        "label": "Hele tiere",
+        "entries": 7
+      },
+      {
+        "categoryId": "nature",
+        "label": "Natur",
+        "entries": 69
+      },
+      {
+        "categoryId": "people",
+        "label": "Personer",
+        "entries": 5
+      },
+      {
+        "categoryId": "pop-disney-lionking",
+        "label": "🦁 Løvernes Konge",
+        "entries": 6
+      },
+      {
+        "categoryId": "pop-film",
+        "label": "Film – titler",
+        "entries": 10
+      },
+      {
+        "categoryId": "pop-music",
+        "label": "Musik – artister",
+        "entries": 10
+      },
+      {
+        "categoryId": "pop-paw-patrol",
+        "label": "🐾 PAW Patrol",
+        "entries": 6
+      },
+      {
+        "categoryId": "pop-pixar-toystory",
+        "label": "🤠 Toy Story",
+        "entries": 6
+      },
+      {
+        "categoryId": "pop-tv-programs",
+        "label": "TV-programmer",
+        "entries": 24
+      },
+      {
+        "categoryId": "pop-tv-series",
+        "label": "TV-serier",
+        "entries": 10
+      },
+      {
+        "categoryId": "practice-wordclasses",
+        "label": "Grammatik i sætninger",
+        "entries": 210
+      },
+      {
+        "categoryId": "properties",
+        "label": "Egenskaber",
+        "entries": 72
+      }
+    ],
+    "exerciseTypes": {
+      "vocabulary": 1310,
+      "character-image": 34,
+      "building-image": 55,
+      "grammar-completion": 210,
+      "nursery-lyric": 96
+    }
+  },
+  "newPrimaryAnswerForms": 5,
+  "publishedDanishEntries": 1705,
+  "builtGrammarEntries": 210,
+  "recovery": {
+    "drafts": [
+      "danish136DraftRun87",
+      "danish136DraftRun88"
+    ],
+    "sourceLibraryFile": "libfile_fde3_f-c1c743de8ab88191be9ef55c6a121ffd_6807d0bfee188191930c6b759c9b3c39",
+    "firstGitHubCredit": true,
+    "sourceAndPriorBankComparedAgain": true,
+    "noArchivedStatusOverlay": true,
+    "lockHost": "c267bb1f439d",
+    "lifetimeBoundFlockAcquired": true
+  },
+  "sharedDependencyReport": "docs/content-review/ordinary-shared-type-03.json"
+}

@@ -5,7 +5,6 @@ import {spanishModes} from "./spanishListeningPath";
 import {frenchModes} from "./frenchListeningPath";
 import {germanModes} from "./germanListeningPath";
 import {serbianModes} from "./serbianListeningPath";
-import {objectSoundCopy} from "./objectSoundPlay";
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
 import activities from "./soundPlay/activities.json";
@@ -74,10 +73,20 @@ const koreanModes = [
   {value:"last",label:"마지막 말 기억"},
 ] as const;
 
+// All supported local packs have their own reviewed mode list. Keep the mapping
+// exhaustive so adding a language cannot silently inherit another pack's modes.
+const localizedModes = {
+  fi: finnishModes, nb: norwegianModes, da: danishModes,
+  es: spanishModes, fr: frenchModes, de: germanModes,
+  sr: serbianModes, "zh-Hans": chineseModes,
+  ja: japaneseModes, ko: koreanModes,
+} satisfies Record<Exclude<ContentLanguage, "sv" | "en">,
+  readonly {value: string; label: string}[]>;
+
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : language === "zh-Hans" ? chineseModes : language === "ja" ? japaneseModes : language === "ko" ? koreanModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: localizedModes[language] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {

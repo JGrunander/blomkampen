@@ -3420,3 +3420,10 @@ Pinnad main 7f823a59 stoppade bygget eftersom senaste sound-play-raden saknade o
 5 nya danska ordluckeövningar i en belagd dansk rad: MOR, JEG, FRYSER, VIL, HJEM. 60 egna språkvisa direkt/vag-par, 1 Lätt och 4 Medel med individuella beslut. Två nya primära svarsstavningar: FRYSER och VIL. JEG maskeras på två ställen och ska lösas samtidigt. Inga nya grammar-completion-poster eller Bornholmslek-ändringar. ODS belägger första versen historiskt (1865) och Aarhus Symfoniorkesters material bekräftar den använda raden. Endast den korta textraden används; inga bilder, noter eller inspelningar importeras. Denna danska lammvisa får inte förväxlas med ull-/full-raderna i svenska eller engelska visan. Se docs/content-review/danish-native-song-135.json.
 
 Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår som exakt lokal sångmotsvarighet; det nya riktningsordet HJEM ersätter inte substantivmålet ДОМ. Granska fler källbelagda rader utan mekanisk översättning. Isländska följer när genomförbart danskt innehåll är klart; oförändrade röst-/enhetshinder ligger kvar i slutöversynen.
+
+
+### Stora arbetslistan – xx:16: återhämtat danish136, 2026-11-13T20:22:32Z
+
+Nio danska ordluckor och108 egna språkvisa direkt/vag-par från osparade run87/88 återförs selektivt mot färsk main 7c583d7826c446eb65b320c0407b26466b768a60. Fem nya primära svarsstavningar;1 Lätt,5 Medel,3 Svår. Två vaga SLÅR-ledtrådar avslöjade svaret och är rättade. Alla tidigare ord/nivåer och senare GUI/ljudbanker bevaras. Separat typfix ersätter oåtkomlig reservgren med uttömmande tabell för exakt samma listor inklusive senaste koreanska sentence-valet;ingen fonologi eller ljudacceptans övertas. Se danish-native-song-136.json och ordinary-shared-type-03.json.
+
+Fortsätt dansk kategori-/tematäckning och källbelagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår; den nya danska lammvisan är inte ull-/full-visan och riktnings-HJEM ersätter inte ДОМ-substantiv. Fortsätt isländska när genomförbart danskt innehåll är klart. Röst-/enhetspunkter kvar i slutöversynen.

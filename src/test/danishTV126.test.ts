@@ -1,3 +1,5 @@
+import later136 from '../../content/source/danish-136.json';
+const later136Ids=new Set(later136.rows.map(r=>r.entry.entryId));
 import later135 from '../../content/source/danish-135.json';
 const later135Ids=new Set(later135.rows.map(r=>r.entry.entryId));
 import latest133 from '../../content/source/danish-133.json';
@@ -17,7 +19,7 @@ it('keeps British originals distinct from Finnish, Swedish and Norwegian local t
 });
 it('preserves Danish and imported Nordic alternatives with their existing answer mappings',()=>{
  expect(entry('danish.tv.94.01').acceptedAnswers).toEqual(['STORMESTER']);expect(entry('danish.tv.94.02').acceptedAnswers).toEqual(['DEN STORE BAGEDYST']);expect(entry('danish.tv.9').acceptedAnswers).toEqual(['KONGEN BEFALER']);
- expect(publishedWords('da').filter(w=>!later135Ids.has(w.entryId!)).filter(w=>!continuation130.rows.some(r=>r.entry.entryId===w.entryId)).filter(w=>!w.entryId?.startsWith('da.grammar.129.')).filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
+ expect(publishedWords('da').filter(w=>!later136Ids.has(w.entryId!)).filter(w=>!later135Ids.has(w.entryId!)).filter(w=>!continuation130.rows.some(r=>r.entry.entryId===w.entryId)).filter(w=>!w.entryId?.startsWith('da.grammar.129.')).filter(w=>w.entryId!=='danish.context.128.home-noun')).toHaveLength(1676);expect(s.newEntries).toBe(0);expect(s.complete).toBe(false);
 });
 it('preserves source answers and source clues while every specifically reviewed pair resolves',()=>{
  for(const o of s.originalEntries){const e=entry(o.entryId);expect(e.acceptedAnswers).toEqual(o.acceptedAnswers);expect(e.categoryIds).toEqual(o.categoryIds);expect(e.requiredMediaId).toBe((o as any).requiredMediaId);expect(e.hint).toBe(formatHintText(o.hint,o.language as any));expect(e.vagueHint).toBe(formatHintText(o.vagueHint,o.language as any));}
