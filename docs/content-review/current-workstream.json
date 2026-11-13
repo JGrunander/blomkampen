@@ -11427,7 +11427,7 @@
       "en-AU"
     ],
     "activeLocale": "de",
-    "latestCheckpoint": "soundPlayDe02BuildProgressNullGuardQA",
+    "latestCheckpoint": "soundPlayDe03OralFoundationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11445,7 +11445,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-es-02-controls-and-objects-qa.json",
+    "report": "docs/content-review/sound-play-de-03-oral-foundation-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12078,9 +12078,9 @@
         "remaining": "Fr-FR-ljud och individuell stavelse-/rimgranskning, tio sakljud provlyssning, riktad Vitest/TSC/bygge och faktisk browser-/iPad-acceptans. Därefter de. Ordinarie katalog och övriga språk oförändrade."
       },
       "de": {
-        "status": "De01: muntlig syntes korrigerad för 1024 befintliga visningsvarianter; tysk rim-/onset-/syntesbank källinventerad.",
-        "baseTasks": 5628,
-        "remaining": "Reconstruct exact German built catalogue total in a complete repository and run content:build, Vitest, TSC and production; German spoken word-count/syllables, all real audio/TTS, browser and iPad remain.",
+        "status": "De03: 96 German spoken count/clap base tasks integrated; source QA only, real audio/device still OPEN.",
+        "baseTasks": 418,
+        "remaining": "Real de-DE TTS syllable/word-count playback, individual native phonetics, object clips/pictures, browser and iPad, full Vitest/TSC/content/production build. Move to sr after remaining feasible German source work.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12090,16 +12090,14 @@
             "distinctClips": 10
           },
           "all": {
-            "baseTasks": 5628,
-            "variants": 8628,
-            "distinctPictureAnswers": 1306,
-            "distinctClips": 10
+            "baseTasks": 418,
+            "variants": 3418,
+            "calculation": "10+24+48+48+24+264, plus 3000 generated distractor variants; memory separate"
           },
           "course": {
-            "baseTasks": 5628,
-            "variants": 8628,
-            "distinctPictureAnswers": 1306,
-            "distinctClips": 10
+            "baseTasks": 418,
+            "variants": 3418,
+            "calculation": "Same source set, staged sequence"
           },
           "rhyme": {
             "baseTasks": 24,
@@ -12116,17 +12114,29 @@
           "memory": {
             "baseTasks": 5306,
             "variants": 5306,
-            "generated": true
+            "generated": true,
+            "separateFromAll": true
+          },
+          "sentence": {
+            "baseTasks": 48,
+            "variants": 48,
+            "explicitWordTokens": true
+          },
+          "syllables": {
+            "baseTasks": 48,
+            "variants": 48,
+            "explicitOralSegments": true
           }
         },
-        "variants": 8628,
-        "latestCheckpoint": "soundPlayDe02BuildProgressNullGuardQA",
-        "latestReport": "docs/content-review/sound-play-de-02-build-progress-qa.json",
-        "newBaseTasksInLatestBlock": 0,
+        "variants": 3418,
+        "latestCheckpoint": "soundPlayDe03OralFoundationQA",
+        "latestReport": "docs/content-review/sound-play-de-03-oral-foundation-qa.json",
+        "newBaseTasksInLatestBlock": 96,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
-        "physicalIPadVerified": false
+        "physicalIPadVerified": false,
+        "separateMemoryVariants": 5306
       },
       "sr": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12273,8 +12283,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Continue German local oral sentences/syllables and rebuild in complete checkout. Measure actual German published catalogue and validate real TTS, sounds, browser and iPad before final accept.",
-    "latestVerifiedRun": "De02: sound-play-only build-progress null guard corrected. Unknown German catalogue total remains explicitly null, not an invented figure. Three logical guard cases verified independently. Ordinary catalogue total remains strictly checked. No project build/test, TTS, browser or iPad executed.",
+    "next": "De03 German source QA integrated. Run actual repo-backed Vitest, app TypeScript and production build when complete checkout exists. German real pronunciation, sound clips, browser/iPad remain open. Continue German individual source phonology while feasible, then move automatically to Serbian (sr) without new approval.",
+    "latestVerifiedRun": "De03: 48 spoken sentence word counts and 48 explicitly segmented German syllable words added; 312 prior DE source seeds and 3000 synthetic option trios checked by independent JS mirror (9000 picture options). 418 main base tasks / 3418 main variants, separate listening memory 5306. No Vitest/TSC/build/voice/browser/iPad executed.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -13008,6 +13018,29 @@
         "complete": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false
+      },
+      "soundPlayDe03OralFoundationQA": {
+        "id": "soundPlayDe03OralFoundationQA",
+        "date": "2026-11-13",
+        "language": "de",
+        "baseCommit": "a91d76f72353c6cdee731daf0169eeb277e44f68",
+        "report": "docs/content-review/sound-play-de-03-oral-foundation-qa.json",
+        "newBaseTasks": 96,
+        "correctedBaseTasks": 0,
+        "reviewedNewBaseTasks": 96,
+        "sentenceBaseTasks": 48,
+        "syllableBaseTasks": 48,
+        "baseTasks": 418,
+        "variants": 3418,
+        "separateMemoryVariants": 5306,
+        "independentJavascriptAuditExecuted": true,
+        "testsExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualTTS": false,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "complete": false
       }
     },
     "objectSoundFix": {
