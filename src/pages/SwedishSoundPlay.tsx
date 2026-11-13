@@ -51,7 +51,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const danish = language === "da";
   const spanish = language === "es";
   const french = language === "fr";
-  const oral = swedish || english || finnish || norwegian || danish || spanish || french;
+  const german = language === "de";
+  const oral = swedish || english || finnish || norwegian || danish || spanish || french || german;
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const picturePlayLabel: Record<ContentLanguage, string> = {
@@ -69,7 +70,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const sessionKey = language + ":" + trainingMode;
   const rounds = useMemo(() => {
     const bank = playableSoundRounds(language, trainingMode);
-    return language === 'sv' || language === 'en' || language === 'fi' || language === 'nb' || language === 'da' || language === 'es' || language === 'fr' ? createSoundPlayDeck(bank, trainingMode) : bank;
+    return language === 'sv' || language === 'en' || language === 'fi' || language === 'nb' || language === 'da' || language === 'es' || language === 'fr' || language === 'de' ? createSoundPlayDeck(bank, trainingMode) : bank;
   }, [language, trainingMode, cycle]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -117,7 +118,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     stopPlayback();
     setAudioIssue("");
     if (muted || isAudioMuted()) {
-      if (oral) setAudioIssue(danish ? "Slå lyden til, og tryk på Afspil igen." : norwegian ? "Slå på lyden og trykk Spill av igjen." : finnish ? "Laita ääni päälle ja paina Kuuntele uudelleen." : english ? "Turn on sound, then press Listen again." : spanish ? "Activa el sonido y pulsa Reproducir otra vez." : french ? "Active le son et appuie sur Écouter." : "Slå på ljudet och tryck på Spela igen.");
+      if (oral) setAudioIssue(danish ? "Slå lyden til, og tryk på Afspil igen." : norwegian ? "Slå på lyden og trykk Spill av igjen." : finnish ? "Laita ääni päälle ja paina Kuuntele uudelleen." : english ? "Turn on sound, then press Listen again." : spanish ? "Activa el sonido y pulsa Reproducir otra vez." : french ? "Active le son et appuie sur Écouter." : german ? "Schalte den Ton ein und drücke erneut auf Abspielen." : "Slå på ljudet och tryck på Spela igen.");
       return;
     }
     const activity = item[3];
@@ -131,19 +132,19 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         const clip = new Audio(url);
         audio.current = clip;
         const onError = () => {
-          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : french ? "Appuie sur Écouter à nouveau pour entendre le son." : "Tryck på Spela igen för att höra ljudet.");
+          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : french ? "Appuie sur Écouter à nouveau pour entendre le son." : german ? "Drücke erneut auf Abspielen, um das Geräusch zu hören." : "Tryck på Spela igen för att höra ljudet.");
         };
         clip.onerror = onError;
         void clip.play().catch(onError);
       };
-      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : ""), language)).then(result => {
+      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : german ? " Hör zu und wähle ein Bild." : ""), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
         if (generation !== playbackGeneration.current) return;
-        setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
     } else {
@@ -151,6 +152,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         ? (danish ? (activity.unit === "words" ? "Lyt til sætningen efter pausen. Tryk én gang for hvert ord. Tjek derefter svaret. … " : "Lyt til ordet efter pausen. Klap én gang for hver stavelse. Tjek derefter svaret. … ") : norwegian ? (activity.unit === "words" ? "Lytt til setningen etter pausen. Trykk én gang for hvert ord. Sjekk så svaret. … " : "Lytt til ordet etter pausen. Klapp én gang for hver stavelse. Sjekk så svaret. … ") : finnish ? (activity.unit === "words" ? "Kuuntele lause tauon jälkeen. Napauta kerran jokaista kuulemaasi sanaa kohti. Tarkista sitten vastaus. … " : "Kuuntele sana tauon jälkeen. Napauta kerran jokaista kuulemaasi tavua kohti. Tarkista sitten vastaus. … ") : english ? (activity.unit === "words" ? "After the pause, tap once for each word you hear. Then press the tick. … " : "After the pause, tap once for each syllable you hear. Then press the tick. … ")
           : spanish ? (activity.unit === "words" ? "Escucha la frase después de la pausa. Da una palmada por cada palabra. Comprueba tu respuesta. … " : "Escucha la palabra después de la pausa. Da una palmada por cada sílaba. Comprueba tu respuesta. … ")
           : french ? (activity.unit === "words" ? "Écoute la phrase après la pause. Compte chaque mot. Vérifie ta réponse. … " : "Écoute le mot après la pause. Frappe pour chaque syllabe. Vérifie ta réponse. … ")
+          : german ? (activity.unit === "words" ? "Hör nach der Pause den Satz. Tippe für jedes gesprochene Wort einmal. Prüfe dann deine Antwort. … " : "Hör nach der Pause das Wort. Klatsche für jede gesprochene Silbe einmal. Prüfe dann deine Antwort. … ")
           : activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
         : "";
       const generation = playbackGeneration.current;
@@ -198,14 +200,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const activity = round[3];
   const environmental = activity?.stage === "listen";
   const taskLabel = activity?.taps
-    ? (danish ? (activity.unit === "words" ? "Tryk én gang pr. ord" : "Klap én gang pr. stavelse") : norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : spanish ? (activity.unit === "words" ? "Cuenta las palabras que escuchas" : "Da una palmada por cada sílaba") : french ? (activity.unit === "words" ? "Compte les mots entendus" : "Frappe pour chaque syllabe") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
-    : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : "Lyssna och välj en bild";
+    ? (danish ? (activity.unit === "words" ? "Tryk én gang pr. ord" : "Klap én gang pr. stavelse") : norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : spanish ? (activity.unit === "words" ? "Cuenta las palabras que escuchas" : "Da una palmada por cada sílaba") : french ? (activity.unit === "words" ? "Compte les mots entendus" : "Frappe pour chaque syllabe") : german ? (activity.unit === "words" ? "Zähle die gesprochenen Wörter" : "Klatsche die Silben") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
+    : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : "Lyssna och välj en bild";
 
   function checkTaps() {
     if (!activity?.taps) return;
     const correct = taps === activity.taps;
-    const unit = danish ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : norwegian ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : finnish ? (activity.unit === "words" ? (taps === 1 ? "sana" : "sanaa") : (taps === 1 ? "tavu" : "tavua")) : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : spanish ? (activity.unit === "words" ? (taps === 1 ? "palabra" : "palabras") : (taps === 1 ? "sílaba" : "sílabas")) : french ? (activity.unit === "words" ? (taps === 1 ? "mot" : "mots") : (taps === 1 ? "syllabe" : "syllabes")) : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
-    const reply = correct ? (danish ? `${correctLabel} ${activity.unit === "words" ? "Sætningen" : "Ordet"} har ${taps} ${unit}.` : norwegian ? `${correctLabel} ${activity.unit === "words" ? "Setningen" : "Ordet"} har ${taps} ${unit}.` : finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0].replace(/\.$/, "")} on ${taps} ${unit}.` : spanish ? `${correctLabel} ${activity.unit === "words" ? "La frase" : "La palabra"} tiene ${taps} ${unit}.` : french ? `${correctLabel} ${activity.unit === "words" ? "La phrase" : "Le mot"} contient ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : danish ? "Lyt, og prøv igen." : norwegian ? "Lytt og prøv igjen." : finnish ? "Kuuntele ja yritä uudelleen." : spanish ? "Escucha y vuelve a intentarlo." : french ? "Écoute et réessaie." : english ? "Listen and try again." : "Lyssna och försök igen.";
+    const unit = danish ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : norwegian ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : finnish ? (activity.unit === "words" ? (taps === 1 ? "sana" : "sanaa") : (taps === 1 ? "tavu" : "tavua")) : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : spanish ? (activity.unit === "words" ? (taps === 1 ? "palabra" : "palabras") : (taps === 1 ? "sílaba" : "sílabas")) : french ? (activity.unit === "words" ? (taps === 1 ? "mot" : "mots") : (taps === 1 ? "syllabe" : "syllabes")) : german ? (activity.unit === "words" ? (taps === 1 ? "Wort" : "Wörter") : (taps === 1 ? "Silbe" : "Silben")) : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
+    const reply = correct ? (danish ? `${correctLabel} ${activity.unit === "words" ? "Sætningen" : "Ordet"} har ${taps} ${unit}.` : norwegian ? `${correctLabel} ${activity.unit === "words" ? "Setningen" : "Ordet"} har ${taps} ${unit}.` : finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0].replace(/\.$/, "")} on ${taps} ${unit}.` : spanish ? `${correctLabel} ${activity.unit === "words" ? "La frase" : "La palabra"} tiene ${taps} ${unit}.` : french ? `${correctLabel} ${activity.unit === "words" ? "La phrase" : "Le mot"} contient ${taps} ${unit}.` : german ? `${correctLabel} ${activity.unit === "words" ? "Der Satz" : "Das Wort"} hat ${taps} ${unit}.` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : danish ? "Lyt, og prøv igen." : norwegian ? "Lytt og prøv igjen." : finnish ? "Kuuntele ja yritä uudelleen." : spanish ? "Escucha y vuelve a intentarlo." : french ? "Écoute et réessaie." : german ? "Hör noch einmal zu und versuche es erneut." : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
     // Keep the count after a wrong answer so the child can adjust it or reset manually.
@@ -236,7 +238,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       : danishOnset ? `${word} og ${danishOnset[1]} begynder med samme lyd.`
       : danishCompound ? `${danishCompound[1]} og ${danishCompound[2]} bliver til ${word}.`
       : `${word}.`;
-    const reply = soundPlayText(correct ? correctLabel + " " + (danish ? danishExplanation : norwegian ? norwegianExplanation : english ? englishExplanation : explanation) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
+    const germanRhyme = german && correct ? round[0].match(/^Was reimt sich auf „(.+)“\?$/u) : null;
+    const germanOnset = german && correct ? round[0].match(/^Welches Wort beginnt mit demselben Laut wie „(.+)“\?$/u) : null;
+    const germanCompound = german && correct ? round[0].match(/^Welches Wort entsteht aus diesen Teilen\? (.+) \+ (.+)$/u) : null;
+    const germanExplanation = germanRhyme ? `${word} reimt sich auf ${germanRhyme[1]}.` : germanOnset ? `${word} und ${germanOnset[1]} beginnen mit demselben Laut.` : germanCompound ? `${germanCompound[1]} und ${germanCompound[2]} ergeben ${word}.` : `${word}.`;
+    const reply = soundPlayText(correct ? correctLabel + " " + (german ? germanExplanation : danish ? danishExplanation : norwegian ? norwegianExplanation : english ? englishExplanation : explanation) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
     setFeedback(reply);
     // Feedback is visual only; never start speech automatically after an answer.
@@ -258,7 +264,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </header>
       {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
-        {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
+        {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
       </p>}
       <>
         <h2 className="text-xl font-bold">{oral && !solved ? taskLabel : round[0]}</h2>
@@ -269,10 +275,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
-          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-white bg-gradient-to-b from-yellow-300 to-amber-400 px-5 sm:px-7 text-base sm:text-lg font-extrabold text-purple-950 shadow-md hover:from-yellow-200 hover:to-amber-300">👏 {danish ? "Tryk her" : norwegian ? "Trykk her" : finnish ? "Napauta" : english ? "Tap here" : spanish ? "Da una palmada" : french ? "Frappe ici" : "Tryck här"}</Button>
-          <output aria-live="polite" className="min-h-14 sm:min-h-16 flex items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/80 px-4 text-base sm:text-lg font-bold text-purple-950 shadow-sm">{taps} {danish ? "tryk" : norwegian ? "trykk" : finnish ? (taps === 1 ? "napautus" : "napautusta") : english ? (taps === 1 ? "tap" : "taps") : spanish ? (taps === 1 ? "palmada" : "palmadas") : french ? (taps === 1 ? "frappe" : "frappes") : "tryck"}</output>
-          <Button variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-purple-100 bg-white/85 px-4 sm:px-5 text-base sm:text-lg font-bold text-purple-950 shadow-sm">{danish ? "Start forfra" : norwegian ? "Start på nytt" : finnish ? "Aloita alusta" : english ? "Start over" : spanish ? "Empezar de nuevo" : french ? "Recommencer" : "Börja om"}</Button>
-          <Button disabled={solved || !taps} onClick={checkTaps} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-white bg-gradient-to-b from-yellow-300 to-amber-400 px-4 sm:px-6 text-base sm:text-lg font-extrabold text-purple-950 shadow-md hover:from-yellow-200 hover:to-amber-300">{danish ? "✓ Tjek svaret" : norwegian ? "✓ Sjekk svaret" : finnish ? "✓ Tarkista vastaus" : english ? "✓ Check answer" : spanish ? "✓ Comprobar respuesta" : french ? "✓ Vérifier" : "✓ Rätta svar"}</Button>
+          <Button disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-white bg-gradient-to-b from-yellow-300 to-amber-400 px-5 sm:px-7 text-base sm:text-lg font-extrabold text-purple-950 shadow-md hover:from-yellow-200 hover:to-amber-300">👏 {danish ? "Tryk her" : norwegian ? "Trykk her" : finnish ? "Napauta" : english ? "Tap here" : spanish ? "Da una palmada" : french ? "Frappe ici" : german ? "Hier klatschen" : "Tryck här"}</Button>
+          <output aria-live="polite" className="min-h-14 sm:min-h-16 flex items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/80 px-4 text-base sm:text-lg font-bold text-purple-950 shadow-sm">{taps} {danish ? "tryk" : norwegian ? "trykk" : finnish ? (taps === 1 ? "napautus" : "napautusta") : english ? (taps === 1 ? "tap" : "taps") : spanish ? (taps === 1 ? "palmada" : "palmadas") : french ? (taps === 1 ? "frappe" : "frappes") : german ? "Mal" : "tryck"}</output>
+          <Button variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-purple-100 bg-white/85 px-4 sm:px-5 text-base sm:text-lg font-bold text-purple-950 shadow-sm">{danish ? "Start forfra" : norwegian ? "Start på nytt" : finnish ? "Aloita alusta" : english ? "Start over" : spanish ? "Empezar de nuevo" : french ? "Recommencer" : german ? "Zurücksetzen" : "Börja om"}</Button>
+          <Button disabled={solved || !taps} onClick={checkTaps} className="min-h-14 sm:min-h-16 rounded-2xl border-2 border-white bg-gradient-to-b from-yellow-300 to-amber-400 px-4 sm:px-6 text-base sm:text-lg font-extrabold text-purple-950 shadow-md hover:from-yellow-200 hover:to-amber-300">{danish ? "✓ Tjek svaret" : norwegian ? "✓ Sjekk svaret" : finnish ? "✓ Tarkista vastaus" : english ? "✓ Check answer" : spanish ? "✓ Comprobar respuesta" : french ? "✓ Vérifier" : german ? "✓ Antwort prüfen" : "✓ Rätta svar"}</Button>
         </div> : <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
           <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
           <button disabled={solved} onClick={() => choose(word)} className="flex min-h-32 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/85 p-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl sm:p-3"
@@ -291,7 +297,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </button>
           </div>)}</div>}
         {solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
-        {!solved && <p role="status">{oral && feedback ? (danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : "Försök igen") : feedback}</p>}
+        {!solved && <p role="status">{oral && feedback ? (danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : "Försök igen") : feedback}</p>}
       </>
   </section>;
 }
