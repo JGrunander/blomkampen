@@ -3384,3 +3384,9 @@ Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska k
 ### Stora arbetslistan – xx:16: gemensam metadata och manuellt färdigbesked, 2026-11-13
 
 Pinnad main b06cfc6e stoppade produktionsbygget på null i senaste ljudhistorikradens ordkatalogtotal. Den vanliga franska banken är maskinellt uppmätt till1772 poster;endast detta metadatafält kompletteras med eget mätdatum/commit. Ljudbank,fonologi,ljudräknare,checkpoint och tidigare testflaggor lämnas orörda. Se ordinary-shared-metadata-01.json. Ljud- och helskärmsknapparna är manuellt klara enligt användaren13november och stryks från återstående implementation. Äldre procentsatser gäller inte som nya uppdrag. Huvudlistan fortsätter oberoende även efter Bornholmslekens färdigbesked. GitHub utlöser befintliga byggen löpande;23:30 stämmer av utan dubbel deployment.
+
+### Stora arbetslistan – xx:16: danish131, 2026-11-13
+
+59 av265 tidigare historiska källkontexter har återlästs mot aktuella danska stödpar och21 olika danska träningsmål.80 danska direkt/vag-par räknas som återgranskade,inte nya ord.18 vaga verbledtrådar var generiska och hänvisade även till hjälpverb/uppmaningar utan stöd i satsen. De får nu individuella ledtrådar till relevant verbform via separata clue-keys;de delade ursprungstexterna och alla andra språk bevaras. Ingen mekanisk tempusöversättning mellan svenska,engelska,serbiska och danska. Alla19436 poster,facit och nivåer bevaras. Se danish-functional-review-131.json och content/source/danish-131.json.
+
+Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.

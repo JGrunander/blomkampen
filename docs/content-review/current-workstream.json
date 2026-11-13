@@ -1942,127 +1942,177 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish130",
+    "latestCheckpoint": "danish131",
     "latestVerifiedRun": {
-      "id": "danish130",
-      "date": "2026-11-13T12:25:43.138399Z",
-      "baseCommit": "4d92c93437ffe6e1c3dc5f83a07d67250c4a0a33",
+      "id": "danish131",
+      "date": "2026-11-13T13:31:55.713246Z",
+      "label": "Stora arbetslistan – xx:16",
+      "baseCommit": "4950c375be06d7200bfba439ecc77a5752851005",
       "complete": false,
-      "newEntries": 12,
-      "newGrammarEntries": 12,
-      "newPrimaryAnswerForms": 12,
-      "reviewedPairs": 144,
-      "historicalContrastPairsMachineChecked": 24,
+      "newEntries": 0,
+      "reviewedPairs": 80,
+      "correctedPairs": 18,
       "publishedDanishEntries": 1691,
-      "builtGrammarEntries": 210,
-      "scope": "Återhämtat neutrumblock:12 egna danska satsluckor,10 individuellt Medel och2 Svår.144 nya språkvisa direkt/vag-par;24 gamla kontrastpar maskinjämförda utan ny granskningsräkning.",
-      "report": "docs/content-review/danish-130-recovery-20261113.json",
-      "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna.",
+      "scope": "59 historiska funktionella verbkontexter återgranskade genom deras danska stödpar och21 olika danska träningsmål.18 vaga danska ledtrådar anpassas till faktisk verbform.",
+      "report": "docs/content-review/danish-functional-review-131.json",
+      "source": "content/source/danish-131.json",
+      "counts": {
+        "newEntries": 0,
+        "reviewedPairs": 80,
+        "danishSupportPairs": 59,
+        "nativeDanishPairs": 21,
+        "correctedDanishPairs": 18,
+        "newPrimaryAnswers": 0,
+        "publishedEntries": 1691
+      },
+      "findings": [
+        {
+          "id": "generic-verb-vague-clue",
+          "priority": "P2",
+          "type": "confirmed-pedagogical-defect",
+          "reproduction": "Spela någon av18 namngivna da.grammar.expansion-verbövningar med danska ledtrådar och välj vag. Standardtexten talar om tid,hjälpverb och besked till andra oberoende av sats.",
+          "impact": "Eleven får generiskt eller irrelevant stöd i stället för ett användbart tips till aktuell verbform.",
+          "rootCause": "Två delade verb-clueSets användes även där de beskrev andra grammatiksituationer.",
+          "fix": "Var och en av18 uppgifter får separat clue-key som klonar befintliga språkinstruktioner och ändrar endast den danska vaga ledtråden. Direkt ledtråd,dansk sats,facit,individuella nivåer och övriga11 språks upplästa/visade strängar bevaras.",
+          "retest": "18x12 språkvisa exerciseHint- och faktiska GUI-helperuppslag;59 riktiga danska stödpar och ursprungliga kontext/mål-mappningar;370 historiska par med18 explicita uppdateringar."
+        }
+      ],
+      "reviewLevel": {
+        "scope": "80 individuellt modell-/källbedömda danska par. Granskaren känner facit;ingen blind elevstudie eller oberoende modersmålsacceptans.",
+        "alternatives": "Tid,person/genus och skrivspråk hålls isär. Lege/spille,tegne/male och starka/svaga verb skiljs. Engelskt -ing kopieras inte som dansk böjning. Andra lexikala verb kan passa en fri lucka,men parentesens lemma/form och ordmasken avgränsar träningsmålet.",
+        "machineOnly": "59 främmande originalpar och12 språkvisa mappningar är inte extra ny språkgranskning.",
+        "nativeSpeaker": false,
+        "actualTTS": false
+      },
       "verification": {
-        "baselineProductionBuild": true,
-        "sourceCheck": true,
-        "newDanishRuntimeIds": 12,
-        "actualDanishClueLookups": 20292,
-        "existingBankAndLevelsPreserved": true,
+        "sourceReview": true,
+        "wholeBankDelta": {
+          "existingEntries": 19436,
+          "changedEntries": 18,
+          "newEntries": 0,
+          "newDedicatedClueSets": 18,
+          "changedFields": [
+            "vagueHint",
+            "supportClueKey"
+          ],
+          "allOtherBankDataPreserved": true
+        },
+        "focusedTests": {
+          "uniquePassed": 122,
+          "files": 6,
+          "cleanCombinedRun": {
+            "passed": 121,
+            "files": 6
+          },
+          "afterProjectionChange": {
+            "passed": 22,
+            "files": 2,
+            "newCase": 1
+          },
+          "finalAdversarialRun": {
+            "passed": 80,
+            "files": 1,
+            "rejectedContrastForms": 36
+          },
+          "noDoubleCounting": "21 rapportfall och80 innehållsfall överlappar tidigare samlad körning;unika accepterade fall är122,inte summan av omkörningarna."
+        },
         "productionBuild": true,
         "fullTypecheck": true,
-        "focusedTests": {
-          "passed": 57,
-          "files": 12,
-          "newCases": 14,
-          "priorRun": "Nio äldre totalsifferassertioner fallerade före exakt ID-avgränsning; ingen tidigare misslyckad körning räknas som godkänd."
-        },
-        "actualTTS": false,
         "actualBrowser": false,
         "physicalIPad": false,
-        "nativeSpeaker": false,
+        "screenReader": false,
+        "limits": "DOM/helper och källgranskning; ingen faktisk röst,tangentbords-/pekflödes- eller elevacceptans. Första testkörningen98/100 godkända:fixturen behövde lyricPrompt och ett historiskt totaltest stod kvar på1613. De felen räknas inte som godkända.",
         "contentBuild": true,
-        "lint": {
-          "exitCode": 0,
+        "targetedLint": {
           "errors": 0,
-          "eslintWarnings": 0
+          "eslintWarnings": 0,
+          "exitCode": 0
         },
-        "coverage": {
-          "queueContexts": 277,
-          "queueClueLookups": 3324,
-          "grammarEntries": 210,
-          "grammarClueLookups": 2520,
-          "historicalSnapshotPairsMatched": 295,
-          "notLinguisticAcceptance": true
-        },
-        "bankDelta": {
-          "oldEntries": 19424,
-          "newTotalEntries": 19436,
-          "newDanishEntries": 12,
-          "danishTotal": 1691,
-          "newGrammarEntries": 12,
-          "grammarTotal": 210,
-          "existingBankAndAllExistingLevelsPreserved": true,
-          "newIds": [
-            "da.grammar.130.ceiling",
-            "da.grammar.130.cupboard",
-            "da.grammar.130.floor",
-            "da.grammar.130.home",
-            "da.grammar.130.letter",
-            "da.grammar.130.mirror",
-            "da.grammar.130.picture",
-            "da.grammar.130.room",
-            "da.grammar.130.rug",
-            "da.grammar.130.table",
-            "da.grammar.130.toy",
-            "da.grammar.130.window"
-          ]
+        "sharedHostLock": {
+          "host": "c267bb1f439d",
+          "probeWhileOwnLockHeld": "flock -n refused (exit1)",
+          "method": "Own lifetime-bound OS flock;fresh main and expected SHA required"
         }
       },
-      "recovery": {
-        "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
-        "policy": "Twelve source rows only; no historical workstream, levels or build scripts overlaid. Exact IDs, answers and contexts absent on fresh main."
-      },
-      "levelReasons": {
-        "HJEMMET": "Stumt h och dubblerat m i konkret bostadskontext;Medel trots välkänt grundord.",
-        "VÆRELSET": "Lång stavning med æ,obetonade stavelser och ändelsen-t efter-e;Svår.",
-        "BORDET": "Vanligt konkret föremål,men suffixet-et och sammanhanget måste lösas;Medel.",
-        "VINDUET": "Grundformens-e behålls före-t;vanligt ord i tydlig miljö,Medel.",
-        "GULVET": "Kort konkret stam med lv-följd och-et;Medel i satsluckan.",
-        "LOFTET": "Loft betyder här innertak,inte vindsvåning;ft-följd och-et gerMedel.",
-        "SKABET": "Konkret förvaringsmöbel och-et;skillnad mellan tal och stavning görMedel rimligt.",
-        "TÆPPET": "Æ och dubbel-p bevaras,grundformens-e följs av-t;Medel.",
-        "BREVET": "Vanligt sakord medbr-stavning och-et;Medel för explicit böjning.",
-        "BILLEDET": "Dubbel-l och flera stavelser,men konkret bildkontext;Medel.",
-        "SPEJLET": "Ej-ljud ochjl-följd med-et;konkret spegelbetydelse,Medel.",
-        "LEGETØJET": "Längre sammansättning medø/øj och mass-/kollektiv betydelse i neutrum;Svår."
-      },
-      "linguisticReview": "Individuell modell-/källgranskning av12 danska satsluckor med144 språkvisa direkt/vag-par. Böjningar kontrollerade i Den Danske Ordbog13november. Tolv språk har gemensam grammatikfunktion men dansk sats bevaras. Två tidigare fælleskøn-övningars24 par maskinjämförs och räknas inte som ny språkgranskning. Ingen faktisk TTS/modersmåls-/iPad-acceptans.",
-      "counts": {
-        "newEntries": 12,
-        "reviewedPairs": 144,
-        "newPrimaryAnswerForms": 12,
-        "publishedEntries": 1691,
-        "grammarEntries": 210
-      },
-      "testAdjustment": "Nio historiska tester jämför gamla bankutdrag. De utesluter nu bara130:s exakt angivna12 ID:n i sina historiska totalsiffror; övriga svar-/ledtråds-/nivåassertioner bevaras. De12 nya ingår i det nya runtime-/hinthelpertestet och hela bankdiffen.",
-      "cloudflare": "Ingen prob eller publiceringsacceptans i denna körning.",
-      "sourceVerification": {
-        "date": "2026-11-13",
-        "source": "Den Danske Ordbog, Det Danske Sprog- og Litteraturselskab",
-        "urls": [
-          "https://ordnet.dk/ddo/ordbog/hjem",
-          "https://ordnet.dk/ddo/ordbog/v%C3%A6relse",
-          "https://ordnet.dk/ddo/ordbog/bord",
-          "https://ordnet.dk/ddo/ordbog/vindue",
-          "https://ordnet.dk/ddo/ordbog/gulv",
-          "https://ordnet.dk/ddo/ordbog/loft",
-          "https://ordnet.dk/ddo/ordbog/skab",
-          "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe",
-          "https://ordnet.dk/ddo/ordbog/brev",
-          "https://ordnet.dk/ddo/ordbog/billede",
-          "https://ordnet.dk/ddo/ordbog/spejl",
-          "https://ordnet.dk/ddo/ordbog/leget%C3%B8j"
-        ],
-        "scope": "Samtliga tolv substantivs genus, böjningsuppgift och avsedd sakbetydelse. Intetkön, bestämd singular; legetøj kollektivt, skab möbel och loft innertak. Ingen kopiering av ordbokens exempel; egna satser."
-      }
+      "sourceRefs": [
+        "https://ordnet.dk/ddo/ordbog/løbe",
+        "https://ordnet.dk/ddo/ordbog/sove",
+        "https://ordnet.dk/ddo/ordbog/synge",
+        "https://ordnet.dk/ddo/ordbog/drømme"
+      ],
+      "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
+      "openSuspicions": [
+        {
+          "id": "dreamt-dreamed-variant",
+          "type": "open-alternative-answer-question",
+          "entryId": "legacy.en.0383",
+          "detail": "DREAMT har en sexpositionsmask;DREAMED är en möjlig annan stavning/form att undersöka i senare engelsk variantgranskning. Ingen ändrad facitregel eller påstådd regression i denna danska regranskning."
+        }
+      ],
+      "cloudflare": "Löpande GitHub-leverans till befintlig koppling;ingen manuell deployment eller produktionsprob.",
+      "reviewedHistoricalIds": [
+        "legacy.sv.0366",
+        "legacy.sv.0367",
+        "legacy.sv.0368",
+        "legacy.sv.0369",
+        "legacy.sv.0370",
+        "legacy.sv.0371",
+        "legacy.sv.0372",
+        "legacy.sv.0373",
+        "legacy.sv.0374",
+        "legacy.sv.0375",
+        "legacy.sv.0376",
+        "legacy.sv.0377",
+        "legacy.sv.0378",
+        "legacy.sv.0379",
+        "legacy.sv.0380",
+        "legacy.sv.0381",
+        "legacy.sv.0382",
+        "legacy.sv.0383",
+        "legacy.sv.0384",
+        "legacy.sv.0385",
+        "legacy.en.0366",
+        "legacy.en.0367",
+        "legacy.en.0369",
+        "legacy.en.0370",
+        "legacy.en.0371",
+        "legacy.en.0372",
+        "legacy.en.0373",
+        "legacy.en.0374",
+        "legacy.en.0375",
+        "legacy.en.0376",
+        "legacy.en.0377",
+        "legacy.en.0378",
+        "legacy.en.0379",
+        "legacy.en.0380",
+        "legacy.en.0381",
+        "legacy.en.0382",
+        "legacy.en.0383",
+        "legacy.en.0384",
+        "legacy.en.0385",
+        "legacy.sr.0366",
+        "legacy.sr.0367",
+        "legacy.sr.0368",
+        "legacy.sr.0369",
+        "legacy.sr.0370",
+        "legacy.sr.0371",
+        "legacy.sr.0372",
+        "legacy.sr.0373",
+        "legacy.sr.0374",
+        "legacy.sr.0375",
+        "legacy.sr.0376",
+        "legacy.sr.0377",
+        "legacy.sr.0378",
+        "legacy.sr.0379",
+        "legacy.sr.0380",
+        "legacy.sr.0381",
+        "legacy.sr.0382",
+        "legacy.sr.0383",
+        "legacy.sr.0384",
+        "legacy.sr.0385"
+      ]
     },
-    "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna.",
+    "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -4547,7 +4597,9 @@
     },
     "completedBy": "user",
     "completionDecisionDate": "2026-11-13",
-    "sizeIncreasePercentHistoricalOnly": true
+    "sizeIncreasePercentHistoricalOnly": true,
+    "implementationComplete": true,
+    "deviceAcceptanceComplete": false
   },
   "norwegianBokmal70": {
     "date": "2026-11-07",
@@ -4949,7 +5001,7 @@
   "fullReviewAfterControls": {
     "decisionDate": "2026-11-08",
     "status": "planned-not-started",
-    "afterTask": "controlsSizeAfterBabblarna",
+    "afterTask": "babblarnaVisualCluesAfterLanguages",
     "scope": [
       "All languages: spelling, translations, accepted answers, duplicates and coverage",
       "Direct/vague clues, categories and difficulty levels",
@@ -5072,7 +5124,8 @@
       "evidence": "Fullständiga datakontroller där möjligt; skilj stickprov/full kontroll och maskinell/språklig/ljud/fysisk acceptans. Fynd med post-ID/repro,omfattning,elevkonsekvens,prioritet; bekräftat fel,misstanke,förslag separat. Rätta grundorsak,omtesta ursprungsfall/närliggande språk/lägen och riktat regressionstest vid behov.",
       "matrix": "docs/content-review/full-game-review-matrix.json",
       "finalReport": "Svenska med testad commit,omfattning,resultat,rättningar,öppna manuella kontroller. Beskriv inte spelet som färdiggranskat utan belägg."
-    }
+    },
+    "controlsCompletedByUser20261113": true
   },
   "norwegianAcceptanceRecheck20261108": {
     "date": "2026-11-08",
@@ -14718,77 +14771,221 @@
           ],
           "scope": "Samtliga tolv substantivs genus, böjningsuppgift och avsedd sakbetydelse. Intetkön, bestämd singular; legetøj kollektivt, skab möbel och loft innertak. Ingen kopiering av ordbokens exempel; egna satser."
         }
+      },
+      {
+        "id": "danish131",
+        "date": "2026-11-13T13:31:55.713246Z",
+        "label": "Stora arbetslistan – xx:16",
+        "baseCommit": "4950c375be06d7200bfba439ecc77a5752851005",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 80,
+        "correctedPairs": 18,
+        "publishedDanishEntries": 1691,
+        "scope": "59 historiska funktionella verbkontexter återgranskade genom deras danska stödpar och21 olika danska träningsmål.18 vaga danska ledtrådar anpassas till faktisk verbform.",
+        "report": "docs/content-review/danish-functional-review-131.json",
+        "source": "content/source/danish-131.json",
+        "counts": {
+          "newEntries": 0,
+          "reviewedPairs": 80,
+          "danishSupportPairs": 59,
+          "nativeDanishPairs": 21,
+          "correctedDanishPairs": 18,
+          "newPrimaryAnswers": 0,
+          "publishedEntries": 1691
+        },
+        "findings": [
+          {
+            "id": "generic-verb-vague-clue",
+            "priority": "P2",
+            "type": "confirmed-pedagogical-defect",
+            "reproduction": "Spela någon av18 namngivna da.grammar.expansion-verbövningar med danska ledtrådar och välj vag. Standardtexten talar om tid,hjälpverb och besked till andra oberoende av sats.",
+            "impact": "Eleven får generiskt eller irrelevant stöd i stället för ett användbart tips till aktuell verbform.",
+            "rootCause": "Två delade verb-clueSets användes även där de beskrev andra grammatiksituationer.",
+            "fix": "Var och en av18 uppgifter får separat clue-key som klonar befintliga språkinstruktioner och ändrar endast den danska vaga ledtråden. Direkt ledtråd,dansk sats,facit,individuella nivåer och övriga11 språks upplästa/visade strängar bevaras.",
+            "retest": "18x12 språkvisa exerciseHint- och faktiska GUI-helperuppslag;59 riktiga danska stödpar och ursprungliga kontext/mål-mappningar;370 historiska par med18 explicita uppdateringar."
+          }
+        ],
+        "reviewLevel": {
+          "scope": "80 individuellt modell-/källbedömda danska par. Granskaren känner facit;ingen blind elevstudie eller oberoende modersmålsacceptans.",
+          "alternatives": "Tid,person/genus och skrivspråk hålls isär. Lege/spille,tegne/male och starka/svaga verb skiljs. Engelskt -ing kopieras inte som dansk böjning. Andra lexikala verb kan passa en fri lucka,men parentesens lemma/form och ordmasken avgränsar träningsmålet.",
+          "machineOnly": "59 främmande originalpar och12 språkvisa mappningar är inte extra ny språkgranskning.",
+          "nativeSpeaker": false,
+          "actualTTS": false
+        },
+        "verification": {
+          "sourceReview": true,
+          "wholeBankDelta": {
+            "existingEntries": 19436,
+            "changedEntries": 18,
+            "newEntries": 0,
+            "newDedicatedClueSets": 18,
+            "changedFields": [
+              "vagueHint",
+              "supportClueKey"
+            ],
+            "allOtherBankDataPreserved": true
+          },
+          "focusedTests": {
+            "uniquePassed": 122,
+            "files": 6,
+            "cleanCombinedRun": {
+              "passed": 121,
+              "files": 6
+            },
+            "afterProjectionChange": {
+              "passed": 22,
+              "files": 2,
+              "newCase": 1
+            },
+            "finalAdversarialRun": {
+              "passed": 80,
+              "files": 1,
+              "rejectedContrastForms": 36
+            },
+            "noDoubleCounting": "21 rapportfall och80 innehållsfall överlappar tidigare samlad körning;unika accepterade fall är122,inte summan av omkörningarna."
+          },
+          "productionBuild": true,
+          "fullTypecheck": true,
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "screenReader": false,
+          "limits": "DOM/helper och källgranskning; ingen faktisk röst,tangentbords-/pekflödes- eller elevacceptans. Första testkörningen98/100 godkända:fixturen behövde lyricPrompt och ett historiskt totaltest stod kvar på1613. De felen räknas inte som godkända.",
+          "contentBuild": true,
+          "targetedLint": {
+            "errors": 0,
+            "eslintWarnings": 0,
+            "exitCode": 0
+          },
+          "sharedHostLock": {
+            "host": "c267bb1f439d",
+            "probeWhileOwnLockHeld": "flock -n refused (exit1)",
+            "method": "Own lifetime-bound OS flock;fresh main and expected SHA required"
+          }
+        },
+        "sourceRefs": [
+          "https://ordnet.dk/ddo/ordbog/løbe",
+          "https://ordnet.dk/ddo/ordbog/sove",
+          "https://ordnet.dk/ddo/ordbog/synge",
+          "https://ordnet.dk/ddo/ordbog/drømme"
+        ],
+        "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
+        "openSuspicions": [
+          {
+            "id": "dreamt-dreamed-variant",
+            "type": "open-alternative-answer-question",
+            "entryId": "legacy.en.0383",
+            "detail": "DREAMT har en sexpositionsmask;DREAMED är en möjlig annan stavning/form att undersöka i senare engelsk variantgranskning. Ingen ändrad facitregel eller påstådd regression i denna danska regranskning."
+          }
+        ],
+        "cloudflare": "Löpande GitHub-leverans till befintlig koppling;ingen manuell deployment eller produktionsprob.",
+        "reviewedHistoricalIds": [
+          "legacy.sv.0366",
+          "legacy.sv.0367",
+          "legacy.sv.0368",
+          "legacy.sv.0369",
+          "legacy.sv.0370",
+          "legacy.sv.0371",
+          "legacy.sv.0372",
+          "legacy.sv.0373",
+          "legacy.sv.0374",
+          "legacy.sv.0375",
+          "legacy.sv.0376",
+          "legacy.sv.0377",
+          "legacy.sv.0378",
+          "legacy.sv.0379",
+          "legacy.sv.0380",
+          "legacy.sv.0381",
+          "legacy.sv.0382",
+          "legacy.sv.0383",
+          "legacy.sv.0384",
+          "legacy.sv.0385",
+          "legacy.en.0366",
+          "legacy.en.0367",
+          "legacy.en.0369",
+          "legacy.en.0370",
+          "legacy.en.0371",
+          "legacy.en.0372",
+          "legacy.en.0373",
+          "legacy.en.0374",
+          "legacy.en.0375",
+          "legacy.en.0376",
+          "legacy.en.0377",
+          "legacy.en.0378",
+          "legacy.en.0379",
+          "legacy.en.0380",
+          "legacy.en.0381",
+          "legacy.en.0382",
+          "legacy.en.0383",
+          "legacy.en.0384",
+          "legacy.en.0385",
+          "legacy.sr.0366",
+          "legacy.sr.0367",
+          "legacy.sr.0368",
+          "legacy.sr.0369",
+          "legacy.sr.0370",
+          "legacy.sr.0371",
+          "legacy.sr.0372",
+          "legacy.sr.0373",
+          "legacy.sr.0374",
+          "legacy.sr.0375",
+          "legacy.sr.0376",
+          "legacy.sr.0377",
+          "legacy.sr.0378",
+          "legacy.sr.0379",
+          "legacy.sr.0380",
+          "legacy.sr.0381",
+          "legacy.sr.0382",
+          "legacy.sr.0383",
+          "legacy.sr.0384",
+          "legacy.sr.0385"
+        ]
+      },
+      {
+        "id": "uiManualControlsOverview01",
+        "date": "2026-11-13T13:34:16.023842Z",
+        "label": "Stora arbetslistan – xx:16",
+        "scope": "Statusöversikten visar ljud-/helskärmsblocket som manuellt klart enligt användarbesked,utan ny designändring eller fysisk acceptans.",
+        "next": "Vanligt språkbygge och Babblarna kvarstår före helspelsöversynen. Storleksreglagens separata funktion och andra GUI-fynd behåller egna rapporter.",
+        "overview": {
+          "summary": "Ljud- och helskärmsknapparna visas som manuellt klara och återaktiverar inte äldre procentuppdrag.",
+          "remaining": "Verkliga knappflöden kontrolleras i slutöversynen. Ordinarie språkbygge fortsätter;ingen fysisk enhetsacceptans läggs till."
+        },
+        "verification": {
+          "sourceReview": true,
+          "targetedTests": 22,
+          "actualBrowser": false,
+          "physicalIPad": false
+        },
+        "counts": {
+          "newEntries": 0,
+          "reviewedPairs": 0,
+          "newSoundTasks": 0
+        }
       }
     ],
-    "latestGuiCheckpoint": "uiInfoReading01",
+    "latestGuiCheckpoint": "uiManualControlsOverview01",
     "latestGuiRun": {
-      "id": "uiInfoReading01",
-      "date": "2026-11-13T11:17:50.455541Z",
-      "baseCommit": "43796714e8e2611104aaec9a15e2df4f86dc09d4",
-      "scope": "Informationsytans explicita tangentbordsfokus och kompletterad finsk/dansk GUI-information samt rättade arbetsregler. Inga ord-/ljudbanker eller storleksreglage ändrade.",
-      "next": "Fortsätt vanlig dansk kategori-/tematäckning och grammatikkö enligt huvudlistan; bevara danish130-utkastet. Stäm av äldre storleks-/rörelsetester mot godkänd aktuell design. Faktisk webbläsar-/skärmläsar-/iPad-kontroll kvarstår.",
+      "id": "uiManualControlsOverview01",
+      "date": "2026-11-13T13:34:16.023842Z",
+      "label": "Stora arbetslistan – xx:16",
+      "scope": "Statusöversikten visar ljud-/helskärmsblocket som manuellt klart enligt användarbesked,utan ny designändring eller fysisk acceptans.",
+      "next": "Vanligt språkbygge och Babblarna kvarstår före helspelsöversynen. Storleksreglagens separata funktion och andra GUI-fynd behåller egna rapporter.",
       "overview": {
-        "summary": "Informationsrutan får en namngiven, fokuserbar läsyta. Finsk och dansk spelinformation har nu sex användbara avsnitt vardera. Huvudlistans språkbygge är aktivt oberoende av Bornholmslek.",
-        "remaining": "Dansk täckning, senare vanliga språk och regioner, Babblarna, kvarvarande kontroller och helspelsgranskning återstår. Verklig uppläsning och iPad är öppna."
+        "summary": "Ljud- och helskärmsknapparna visas som manuellt klara och återaktiverar inte äldre procentuppdrag.",
+        "remaining": "Verkliga knappflöden kontrolleras i slutöversynen. Ordinarie språkbygge fortsätter;ingen fysisk enhetsacceptans läggs till."
       },
-      "findings": [
-        {
-          "id": "reading-region-explicit-focus",
-          "priority": "P2",
-          "reproduction": "Öppna spelinformationen eller lärarinformationen och följ Tab-ordningen från rubrikens stängknapp. Den rullbara läsytan saknade eget uttryckligt tabbstopp och namn.",
-          "impact": "Tangentbordsanvändare saknade en konsekvent namngiven läsyta att fokusera för rullning. Webbläsares automatiska fokus på rullytor varierar.",
-          "rootCause": "overflow-y:auto fanns men ingen explicit region/tabIndex.",
-          "fix": "role=region, lokaliserat aria-label, tabIndex=0 och inåtriktad fokusmarkering. Rubrikens initialfokus, Escape och återgång bevaras.",
-          "retest": "28 React/jsdom-fall för båda konsumenterna och tolv GUI-språk, Tab-ordning i DOM, stängning/återöppning samt inga spelgissningar medan informationen är öppen."
-        },
-        {
-          "id": "fi-da-game-information-coverage",
-          "priority": "P2",
-          "reproduction": "Finsk information hade fyra avsnitt, dansk fem; jämför särskilda kategorier och stängningsinstruktioner med spelets regler.",
-          "impact": "Elever/lärare saknade instruktioner om svenska tecken trots textspråksbyte, saknat ord i sångrad och bevarad runda.",
-          "rootCause": "Kortare tidigare GUI-kopior saknade motsvarande ämnestäckning.",
-          "fix": "Sex individuellt modell-/källgranskade avsnitt per språk. Behåller ljud-/röstbegränsningar och dansk tillgänglighetsnotis. Övriga tio språkkopior identiska.",
-          "retest": "Alla 13 befintliga gameAbout-fall passerar efter kompletteringen; före fanns två fel. Inte modersmåls- eller TTS-acceptans."
-        }
-      ],
       "verification": {
-        "baselineProductionBuild": true,
-        "focusedTests": {
-          "passed": 72,
-          "files": 5,
-          "newCases": 28
-        },
-        "productionBuild": true,
-        "fullTypecheck": true,
-        "targetedLint": {
-          "exitCode": 0,
-          "errors": 0,
-          "eslintWarnings": 0
-        },
+        "sourceReview": true,
+        "targetedTests": 22,
         "actualBrowser": false,
-        "physicalIPad": false,
-        "screenReader": false,
-        "actualTTS": false,
-        "nativeSpeaker": false,
-        "limits": "DOM-fokus och tangenthantering, inte verklig webbläsarrullning eller fysisk Tab-/VoiceOver-acceptans. De åtta tidigare felen i storleks-/rörelsesviterna räknas inte som godkända och ingår inte i dessa 72 riktade fall.",
-        "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+        "physicalIPad": false
       },
       "counts": {
         "newEntries": 0,
         "reviewedPairs": 0,
-        "newSoundTasks": 0,
-        "guiLocalesWithNewCopy": 2,
-        "guiSectionsReviewed": 12
-      },
-      "recovery": {
-        "draft": "libfile_74ffed30937c8191838004eea9d85801",
-        "priorAbortedBases": [
-          "73f95f3c47ac93895fbdae8a243bb416b457b207",
-          "9875ca2587f49d4f96dd1987e8280eb862cd805e"
-        ],
-        "rule": "Tre målfilers bas-SHA jämförda med ny main; oförändrade. Inga äldre statusfiler eller layoutiterationer överlagrade."
-      },
-      "cloudflare": "Ingen ny prob; separat daterad byggfelsavstämning registrerad utan visuell acceptans."
+        "newSoundTasks": 0
+      }
     },
     "checkpointRoles": {
       "latestCheckpoint": "Bevarad ord- och ledtrådskontrollpunkt samt kompatibilitetsfält för registrerad clue-repair; inte senaste GUI-arbetet.",
@@ -14868,6 +15065,13 @@
       "bornholmslekIsNotNewOrdinaryQueue": true,
       "manualSoundFullscreenComplete": true,
       "delivery": "GitHub main utlöser befintligt Cloudflare-bygge direkt. Nattuppdraget stämmer av;ingen dubbel deployment."
+    },
+    "danishSemanticReviewProgress20261113": {
+      "report": "docs/content-review/danish-functional-review-131.json",
+      "previouslyNamedHistoricalContexts": 265,
+      "sourceContextsIndividuallyReReviewed": 59,
+      "remainingHistoricalContexts": 206,
+      "notWholeLanguageAcceptance": true
     }
   },
   "danish130": {
@@ -14988,5 +15192,174 @@
       ],
       "scope": "Samtliga tolv substantivs genus, böjningsuppgift och avsedd sakbetydelse. Intetkön, bestämd singular; legetøj kollektivt, skab möbel och loft innertak. Ingen kopiering av ordbokens exempel; egna satser."
     }
+  },
+  "danish131": {
+    "id": "danish131",
+    "date": "2026-11-13T13:31:55.713246Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "4950c375be06d7200bfba439ecc77a5752851005",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 80,
+    "correctedPairs": 18,
+    "publishedDanishEntries": 1691,
+    "scope": "59 historiska funktionella verbkontexter återgranskade genom deras danska stödpar och21 olika danska träningsmål.18 vaga danska ledtrådar anpassas till faktisk verbform.",
+    "report": "docs/content-review/danish-functional-review-131.json",
+    "source": "content/source/danish-131.json",
+    "counts": {
+      "newEntries": 0,
+      "reviewedPairs": 80,
+      "danishSupportPairs": 59,
+      "nativeDanishPairs": 21,
+      "correctedDanishPairs": 18,
+      "newPrimaryAnswers": 0,
+      "publishedEntries": 1691
+    },
+    "findings": [
+      {
+        "id": "generic-verb-vague-clue",
+        "priority": "P2",
+        "type": "confirmed-pedagogical-defect",
+        "reproduction": "Spela någon av18 namngivna da.grammar.expansion-verbövningar med danska ledtrådar och välj vag. Standardtexten talar om tid,hjälpverb och besked till andra oberoende av sats.",
+        "impact": "Eleven får generiskt eller irrelevant stöd i stället för ett användbart tips till aktuell verbform.",
+        "rootCause": "Två delade verb-clueSets användes även där de beskrev andra grammatiksituationer.",
+        "fix": "Var och en av18 uppgifter får separat clue-key som klonar befintliga språkinstruktioner och ändrar endast den danska vaga ledtråden. Direkt ledtråd,dansk sats,facit,individuella nivåer och övriga11 språks upplästa/visade strängar bevaras.",
+        "retest": "18x12 språkvisa exerciseHint- och faktiska GUI-helperuppslag;59 riktiga danska stödpar och ursprungliga kontext/mål-mappningar;370 historiska par med18 explicita uppdateringar."
+      }
+    ],
+    "reviewLevel": {
+      "scope": "80 individuellt modell-/källbedömda danska par. Granskaren känner facit;ingen blind elevstudie eller oberoende modersmålsacceptans.",
+      "alternatives": "Tid,person/genus och skrivspråk hålls isär. Lege/spille,tegne/male och starka/svaga verb skiljs. Engelskt -ing kopieras inte som dansk böjning. Andra lexikala verb kan passa en fri lucka,men parentesens lemma/form och ordmasken avgränsar träningsmålet.",
+      "machineOnly": "59 främmande originalpar och12 språkvisa mappningar är inte extra ny språkgranskning.",
+      "nativeSpeaker": false,
+      "actualTTS": false
+    },
+    "verification": {
+      "sourceReview": true,
+      "wholeBankDelta": {
+        "existingEntries": 19436,
+        "changedEntries": 18,
+        "newEntries": 0,
+        "newDedicatedClueSets": 18,
+        "changedFields": [
+          "vagueHint",
+          "supportClueKey"
+        ],
+        "allOtherBankDataPreserved": true
+      },
+      "focusedTests": {
+        "uniquePassed": 122,
+        "files": 6,
+        "cleanCombinedRun": {
+          "passed": 121,
+          "files": 6
+        },
+        "afterProjectionChange": {
+          "passed": 22,
+          "files": 2,
+          "newCase": 1
+        },
+        "finalAdversarialRun": {
+          "passed": 80,
+          "files": 1,
+          "rejectedContrastForms": 36
+        },
+        "noDoubleCounting": "21 rapportfall och80 innehållsfall överlappar tidigare samlad körning;unika accepterade fall är122,inte summan av omkörningarna."
+      },
+      "productionBuild": true,
+      "fullTypecheck": true,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "screenReader": false,
+      "limits": "DOM/helper och källgranskning; ingen faktisk röst,tangentbords-/pekflödes- eller elevacceptans. Första testkörningen98/100 godkända:fixturen behövde lyricPrompt och ett historiskt totaltest stod kvar på1613. De felen räknas inte som godkända.",
+      "contentBuild": true,
+      "targetedLint": {
+        "errors": 0,
+        "eslintWarnings": 0,
+        "exitCode": 0
+      },
+      "sharedHostLock": {
+        "host": "c267bb1f439d",
+        "probeWhileOwnLockHeld": "flock -n refused (exit1)",
+        "method": "Own lifetime-bound OS flock;fresh main and expected SHA required"
+      }
+    },
+    "sourceRefs": [
+      "https://ordnet.dk/ddo/ordbog/løbe",
+      "https://ordnet.dk/ddo/ordbog/sove",
+      "https://ordnet.dk/ddo/ordbog/synge",
+      "https://ordnet.dk/ddo/ordbog/drømme"
+    ],
+    "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
+    "openSuspicions": [
+      {
+        "id": "dreamt-dreamed-variant",
+        "type": "open-alternative-answer-question",
+        "entryId": "legacy.en.0383",
+        "detail": "DREAMT har en sexpositionsmask;DREAMED är en möjlig annan stavning/form att undersöka i senare engelsk variantgranskning. Ingen ändrad facitregel eller påstådd regression i denna danska regranskning."
+      }
+    ],
+    "cloudflare": "Löpande GitHub-leverans till befintlig koppling;ingen manuell deployment eller produktionsprob.",
+    "reviewedHistoricalIds": [
+      "legacy.sv.0366",
+      "legacy.sv.0367",
+      "legacy.sv.0368",
+      "legacy.sv.0369",
+      "legacy.sv.0370",
+      "legacy.sv.0371",
+      "legacy.sv.0372",
+      "legacy.sv.0373",
+      "legacy.sv.0374",
+      "legacy.sv.0375",
+      "legacy.sv.0376",
+      "legacy.sv.0377",
+      "legacy.sv.0378",
+      "legacy.sv.0379",
+      "legacy.sv.0380",
+      "legacy.sv.0381",
+      "legacy.sv.0382",
+      "legacy.sv.0383",
+      "legacy.sv.0384",
+      "legacy.sv.0385",
+      "legacy.en.0366",
+      "legacy.en.0367",
+      "legacy.en.0369",
+      "legacy.en.0370",
+      "legacy.en.0371",
+      "legacy.en.0372",
+      "legacy.en.0373",
+      "legacy.en.0374",
+      "legacy.en.0375",
+      "legacy.en.0376",
+      "legacy.en.0377",
+      "legacy.en.0378",
+      "legacy.en.0379",
+      "legacy.en.0380",
+      "legacy.en.0381",
+      "legacy.en.0382",
+      "legacy.en.0383",
+      "legacy.en.0384",
+      "legacy.en.0385",
+      "legacy.sr.0366",
+      "legacy.sr.0367",
+      "legacy.sr.0368",
+      "legacy.sr.0369",
+      "legacy.sr.0370",
+      "legacy.sr.0371",
+      "legacy.sr.0372",
+      "legacy.sr.0373",
+      "legacy.sr.0374",
+      "legacy.sr.0375",
+      "legacy.sr.0376",
+      "legacy.sr.0377",
+      "legacy.sr.0378",
+      "legacy.sr.0379",
+      "legacy.sr.0380",
+      "legacy.sr.0381",
+      "legacy.sr.0382",
+      "legacy.sr.0383",
+      "legacy.sr.0384",
+      "legacy.sr.0385"
+    ]
   }
 }

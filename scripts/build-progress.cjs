@@ -44,8 +44,14 @@ function progressFor(work, history = []) {
  const stages = [
   ['babblarnaVisualCluesAfterLanguages', 'Babblarna: nya bildledtrådar', 'Efter samtliga planerade språk.'],
   ['controlsSizeAfterBabblarna', 'Ljud-, fullskärms- och storleksknappar', 'Efter Babblarna.'],
-  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter knappändringarna; omfattar även öppna röst- och enhetskontroller.'],
- ].map(([key, title, remaining]) => ({title, remaining, status: work[key]?.complete ? 'Klart' : work[key]?.status === 'planned-not-started' ? 'Planerat' : 'Se arbetslista'}));
+  ['fullReviewAfterControls', 'Stor slutöversyn och testlista', 'Efter språkbygget och Babblarnas bildledtrådar; omfattar även öppna röst- och enhetskontroller.'],
+ ].map(([key, title, remaining]) => {
+  if (key === 'controlsSizeAfterBabblarna' && work[key]?.status === 'manually-completed-by-user-removed-from-remaining-work') return {
+   title: 'Ljud- och fullskärmsknappar', status: 'Manuellt klart',
+   remaining: 'Klart enligt användaren 2026-11-13. Ingen ny procent-/designändring planeras; verkliga flöden ingår i slutöversynen.',
+  };
+  return {title, remaining, status: work[key]?.complete ? 'Klart' : work[key]?.status === 'planned-not-started' ? 'Planerat' : 'Se arbetslista'};
+ });
  const counters = [];
  if (active === 'da') {
   if (Number.isFinite(checkpoint.remainingOriginalEnglish400DistinctTargetsToReview)) counters.push(`${checkpoint.remainingOriginalEnglish400DistinctTargetsToReview} olika danska svar återstår att granska i referenslistan med 400 engelska nybörjarord.`);

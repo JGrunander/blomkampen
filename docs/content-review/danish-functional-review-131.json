@@ -1,0 +1,169 @@
+{
+  "id": "danish131",
+  "date": "2026-11-13T13:31:55.713246Z",
+  "label": "Stora arbetslistan – xx:16",
+  "baseCommit": "4950c375be06d7200bfba439ecc77a5752851005",
+  "complete": false,
+  "newEntries": 0,
+  "reviewedPairs": 80,
+  "correctedPairs": 18,
+  "publishedDanishEntries": 1691,
+  "scope": "59 historiska funktionella verbkontexter återgranskade genom deras danska stödpar och21 olika danska träningsmål.18 vaga danska ledtrådar anpassas till faktisk verbform.",
+  "report": "docs/content-review/danish-functional-review-131.json",
+  "source": "content/source/danish-131.json",
+  "counts": {
+    "newEntries": 0,
+    "reviewedPairs": 80,
+    "danishSupportPairs": 59,
+    "nativeDanishPairs": 21,
+    "correctedDanishPairs": 18,
+    "newPrimaryAnswers": 0,
+    "publishedEntries": 1691
+  },
+  "findings": [
+    {
+      "id": "generic-verb-vague-clue",
+      "priority": "P2",
+      "type": "confirmed-pedagogical-defect",
+      "reproduction": "Spela någon av18 namngivna da.grammar.expansion-verbövningar med danska ledtrådar och välj vag. Standardtexten talar om tid,hjälpverb och besked till andra oberoende av sats.",
+      "impact": "Eleven får generiskt eller irrelevant stöd i stället för ett användbart tips till aktuell verbform.",
+      "rootCause": "Två delade verb-clueSets användes även där de beskrev andra grammatiksituationer.",
+      "fix": "Var och en av18 uppgifter får separat clue-key som klonar befintliga språkinstruktioner och ändrar endast den danska vaga ledtråden. Direkt ledtråd,dansk sats,facit,individuella nivåer och övriga11 språks upplästa/visade strängar bevaras.",
+      "retest": "18x12 språkvisa exerciseHint- och faktiska GUI-helperuppslag;59 riktiga danska stödpar och ursprungliga kontext/mål-mappningar;370 historiska par med18 explicita uppdateringar."
+    }
+  ],
+  "reviewLevel": {
+    "scope": "80 individuellt modell-/källbedömda danska par. Granskaren känner facit;ingen blind elevstudie eller oberoende modersmålsacceptans.",
+    "alternatives": "Tid,person/genus och skrivspråk hålls isär. Lege/spille,tegne/male och starka/svaga verb skiljs. Engelskt -ing kopieras inte som dansk böjning. Andra lexikala verb kan passa en fri lucka,men parentesens lemma/form och ordmasken avgränsar träningsmålet.",
+    "machineOnly": "59 främmande originalpar och12 språkvisa mappningar är inte extra ny språkgranskning.",
+    "nativeSpeaker": false,
+    "actualTTS": false
+  },
+  "verification": {
+    "sourceReview": true,
+    "wholeBankDelta": {
+      "existingEntries": 19436,
+      "changedEntries": 18,
+      "newEntries": 0,
+      "newDedicatedClueSets": 18,
+      "changedFields": [
+        "vagueHint",
+        "supportClueKey"
+      ],
+      "allOtherBankDataPreserved": true
+    },
+    "focusedTests": {
+      "uniquePassed": 122,
+      "files": 6,
+      "cleanCombinedRun": {
+        "passed": 121,
+        "files": 6
+      },
+      "afterProjectionChange": {
+        "passed": 22,
+        "files": 2,
+        "newCase": 1
+      },
+      "finalAdversarialRun": {
+        "passed": 80,
+        "files": 1,
+        "rejectedContrastForms": 36
+      },
+      "noDoubleCounting": "21 rapportfall och80 innehållsfall överlappar tidigare samlad körning;unika accepterade fall är122,inte summan av omkörningarna."
+    },
+    "productionBuild": true,
+    "fullTypecheck": true,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "screenReader": false,
+    "limits": "DOM/helper och källgranskning; ingen faktisk röst,tangentbords-/pekflödes- eller elevacceptans. Första testkörningen98/100 godkända:fixturen behövde lyricPrompt och ett historiskt totaltest stod kvar på1613. De felen räknas inte som godkända.",
+    "contentBuild": true,
+    "targetedLint": {
+      "errors": 0,
+      "eslintWarnings": 0,
+      "exitCode": 0
+    },
+    "sharedHostLock": {
+      "host": "c267bb1f439d",
+      "probeWhileOwnLockHeld": "flock -n refused (exit1)",
+      "method": "Own lifetime-bound OS flock;fresh main and expected SHA required"
+    }
+  },
+  "sourceRefs": [
+    "https://ordnet.dk/ddo/ordbog/løbe",
+    "https://ordnet.dk/ddo/ordbog/sove",
+    "https://ordnet.dk/ddo/ordbog/synge",
+    "https://ordnet.dk/ddo/ordbog/drømme"
+  ],
+  "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
+  "openSuspicions": [
+    {
+      "id": "dreamt-dreamed-variant",
+      "type": "open-alternative-answer-question",
+      "entryId": "legacy.en.0383",
+      "detail": "DREAMT har en sexpositionsmask;DREAMED är en möjlig annan stavning/form att undersöka i senare engelsk variantgranskning. Ingen ändrad facitregel eller påstådd regression i denna danska regranskning."
+    }
+  ],
+  "cloudflare": "Löpande GitHub-leverans till befintlig koppling;ingen manuell deployment eller produktionsprob.",
+  "reviewedHistoricalIds": [
+    "legacy.sv.0366",
+    "legacy.sv.0367",
+    "legacy.sv.0368",
+    "legacy.sv.0369",
+    "legacy.sv.0370",
+    "legacy.sv.0371",
+    "legacy.sv.0372",
+    "legacy.sv.0373",
+    "legacy.sv.0374",
+    "legacy.sv.0375",
+    "legacy.sv.0376",
+    "legacy.sv.0377",
+    "legacy.sv.0378",
+    "legacy.sv.0379",
+    "legacy.sv.0380",
+    "legacy.sv.0381",
+    "legacy.sv.0382",
+    "legacy.sv.0383",
+    "legacy.sv.0384",
+    "legacy.sv.0385",
+    "legacy.en.0366",
+    "legacy.en.0367",
+    "legacy.en.0369",
+    "legacy.en.0370",
+    "legacy.en.0371",
+    "legacy.en.0372",
+    "legacy.en.0373",
+    "legacy.en.0374",
+    "legacy.en.0375",
+    "legacy.en.0376",
+    "legacy.en.0377",
+    "legacy.en.0378",
+    "legacy.en.0379",
+    "legacy.en.0380",
+    "legacy.en.0381",
+    "legacy.en.0382",
+    "legacy.en.0383",
+    "legacy.en.0384",
+    "legacy.en.0385",
+    "legacy.sr.0366",
+    "legacy.sr.0367",
+    "legacy.sr.0368",
+    "legacy.sr.0369",
+    "legacy.sr.0370",
+    "legacy.sr.0371",
+    "legacy.sr.0372",
+    "legacy.sr.0373",
+    "legacy.sr.0374",
+    "legacy.sr.0375",
+    "legacy.sr.0376",
+    "legacy.sr.0377",
+    "legacy.sr.0378",
+    "legacy.sr.0379",
+    "legacy.sr.0380",
+    "legacy.sr.0381",
+    "legacy.sr.0382",
+    "legacy.sr.0383",
+    "legacy.sr.0384",
+    "legacy.sr.0385"
+  ]
+}

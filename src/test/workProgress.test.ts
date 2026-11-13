@@ -102,3 +102,13 @@ it('can project reviewed overview wording without exposing the full technical re
  expect(progressFor(w).gui.summary).toBe('Inställningar rättade.');
  expect(progressFor(w).gui.remaining).toBe('Pekskärm återstår.');
 });
+
+it('projects the user-completed sound/fullscreen block without certifying device acceptance',()=>{
+ const changed=structuredClone(work);
+ changed.controlsSizeAfterBabblarna.status='manually-completed-by-user-removed-from-remaining-work';
+ const control=progressFor(changed).stages.find((s:{title:string})=>s.title==='Ljud- och fullskärmsknappar');
+ expect(control.status).toBe('Manuellt klart');expect(control.remaining).toContain('slutöversynen');
+ expect(progressFor(changed).languages.da.status).toBe('Pågår');
+ changed.controlsSizeAfterBabblarna.status='planned-not-started';
+ expect(progressFor(changed).stages.find((s:{title:string})=>s.title.includes('Ljud-')).status).toBe('Planerat');
+});
