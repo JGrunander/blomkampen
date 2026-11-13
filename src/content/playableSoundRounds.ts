@@ -3,6 +3,7 @@ import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListen
 import {danishSentenceRounds,danishSyllableRounds} from "./danishListeningPath";
 import {spanishSentenceRounds,spanishSyllableRounds} from "./spanishListeningPath";
 import {frenchSentenceRounds,frenchSyllableRounds} from "./frenchListeningPath";
+import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -145,6 +146,16 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       frenchSentenceRounds(),frenchSyllableRounds(),
+      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+    ].flat();
+  }
+  if (language === "de") {
+    if (mode === "sentence") return germanSentenceRounds();
+    if (mode === "syllables") return germanSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      germanSentenceRounds(),germanSyllableRounds(),
       buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
     ].flat();
   }
