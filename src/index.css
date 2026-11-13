@@ -223,40 +223,7 @@
   min-width: 0;
 }
 
-/* Desktop: place the size tools in a left-side panel beside the game menu,
-   not between the title and the ordinary menu. Keep the existing compact
-   under-title placement on narrower tablet/phone screens. */
-@media (min-width: 1024px) {
-  .word-game-shell .title-menu-group { position: relative; }
-  .word-game-shell .size-panel[data-visible="true"] {
-    position: absolute;
-    top: clamp(82px, 8.5vw, 112px);
-    left: 0;
-    width: 192px;
-    max-width: 192px;
-    margin: 0;
-    z-index: 80;
-  }
-  .word-game-shell .size-panel[data-visible="true"] > div {
-    width: 100%;
-    max-width: 100%;
-  }
-  .word-game-shell .size-panel[data-visible="true"] > div > div {
-    flex-direction: column;
-    align-items: stretch;
-    flex-wrap: nowrap;
-    border-radius: 20px;
-    width: 100%;
-    padding: 8px;
-  }
-  .word-game-shell .size-panel[data-visible="true"] > div > div > button {
-    min-height: 38px;
-  }
-  .word-game-shell .size-panel[data-visible="true"] input[type="range"] {
-    max-width: 140px;
-  }
-}
-
+/* Keep size tools in the shared centered stack below the title on every screen. */
 /* Size panel takes no height (and no gap) when nothing is shown. */
 .size-panel:empty,
 .size-panel[data-visible="false"] {
