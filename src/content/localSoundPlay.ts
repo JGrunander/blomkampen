@@ -46,10 +46,23 @@ const chineseModes = [
   {value:"last",label:"听一听：最后一个"}
 ] as const;
 
+const japaneseModes = [
+  {value:"course",label:"じゅんばんにれんしゅう"},
+  {value:"all",label:"いろいろな音あそび"},
+  {value:"listen",label:"音をききわける"},
+  {value:"rhyme",label:"おわりの拍をきく"},
+  {value:"syllables",label:"拍（モーラ）をたたく"},
+  {value:"blend",label:"音をつなげる"},
+  {value:"onset",label:"はじめの音をきく"},
+  {value:"memory",label:"べつのあそび・きくきおく"},
+  {value:"first",label:"さいしょにきいたことば"},
+  {value:"middle",label:"まんなかにきいたことば"},
+  {value:"last",label:"さいごにきいたことば"},
+] as const;
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : language === "zh-Hans" ? chineseModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : language === "zh-Hans" ? chineseModes : language === "ja" ? japaneseModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
@@ -79,7 +92,7 @@ export function localRounds(language: ContentLanguage, mode: SoundPlayMode): Sou
     const options = others.reverse();
     options.splice(Math.floor(i / 3) % 3, 0, answer);
     const round:SoundPlayRound=[pack.questions[position + 3] + " " + sequence.join(separator), answer, options];
-    if(language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
+    if(language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
     lessons.push(round);
   }
   return lessons;

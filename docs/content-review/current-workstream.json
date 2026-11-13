@@ -11428,8 +11428,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "zh-Hans",
-    "latestCheckpoint": "soundPlayZh03ExplicitOralUnitsQA",
+    "activeLocale": "ja",
+    "latestCheckpoint": "soundPlayJa01ExplicitMoraAndMemoryQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11447,7 +11447,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-zh-03-explicit-oral-units-qa.json",
+    "report": "docs/content-review/sound-play-ja-01-explicit-mora-and-memory-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12280,31 +12280,49 @@
         "newSyllableTasksInLatestBlock": 42
       },
       "ja": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Mora med uttryckliga facit inklusive ん, っ och långa vokaler. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Ja01: 60 uttryckligen segmenterade japanska mora-facit i huvudleken; minnet separerat. Källkontroll klar, ljud-/enhetstest öppna.",
+        "baseTasks": 382,
+        "remaining": "Japanese natural sentence word boundaries not yet individually approved; no new sentence-count exercises. Ja-JP listening for all 60 new mora words, 10 existing object sound clips/pictures, independent human phonology, full Vitest/TypeScript/build, browser/playback/skip/retry and physical iPad QA. Next Korean after feasible Japanese source QA.",
         "complete": false,
         "moments": {
           "listen": {
             "baseTasks": 10,
             "variants": 10,
-            "distinctPictureAnswers": 10,
             "distinctClips": 10
           },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "syllables": {
+            "baseTasks": 60,
+            "variants": 60,
+            "moraNotSyllables": true
+          },
+          "blend": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1308,
-            "distinctClips": 13
+            "baseTasks": 382,
+            "variants": 3382
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1308,
-            "distinctClips": 13
+            "baseTasks": 382,
+            "variants": 3382
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "separateFromAll": true
           }
         },
-        "variants": 8631
+        "variants": 3382,
+        "separateMemoryVariants": 5306
       },
       "ko": {
         "status": "Väntar på föregående ljudleksspråk",

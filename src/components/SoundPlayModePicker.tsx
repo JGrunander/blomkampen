@@ -56,6 +56,19 @@ const chineseDescriptions: Partial<Record<SoundPlayMode,string>> = {
   memory:"记住听到的三个词语的先后顺序；不混入主游戏。",
   first:"第一个听到的词语是什么？",middle:"中间听到的词语是什么？",last:"最后听到的词语是什么？"
 };
+const japaneseDescriptions: Partial<Record<SoundPlayMode,string>> = {
+  course:"いろいろな音あそびを順番に練習します。",
+  all:"音あそびをまぜて練習します。",
+  listen:"録音を聞いて、音の出るものをえらびます。",
+  rhyme:"さいごに同じ拍（モーラ）が聞こえることばをさがします。",
+  syllables:"文字の数ではなく、聞こえる拍を数えます。っ・ん・長い母音も一拍。",
+  blend:"音をゆっくりつなげて、ことばをつくります。",
+  onset:"はじめに聞こえる音をえらびます。",
+  memory:"聞こえた三つのことばの順番をおぼえる、べつのあそびです。",
+  first:"さいしょに聞こえたことばは？",
+  middle:"まんなかに聞こえたことばは？",
+  last:"さいごに聞こえたことばは？",
+};
 const serbianDescriptions: Partial<Record<SoundPlayMode,string>> = {
  course:"Вежбај редом, корак по корак.",all:"Мешај различите звучне игре.",
  listen:"Послушај звук и пронађи одговарајућу слику.",
@@ -99,11 +112,12 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const german = language === "de";
   const serbian = language === "sr";
   const chinese = language === "zh-Hans";
+  const japanese = language === "ja";
   const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
-  const title = chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
+  const title = japanese ? "れんしゅうをえらぶ" : chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const copy = details[mode.value];
-    const description = chinese ? (chineseDescriptions[mode.value] ?? "") : serbian ? (serbianDescriptions[mode.value] ?? "") : german ? (germanDescriptions[mode.value] ?? "") : french ? (frenchDescriptions[mode.value] ?? "") : danish ? (danishDescriptions[mode.value] ?? "") : norwegian ? (norwegianDescriptions[mode.value] ?? "") : finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
+    const description = japanese ? (japaneseDescriptions[mode.value] ?? "") : chinese ? (chineseDescriptions[mode.value] ?? "") : serbian ? (serbianDescriptions[mode.value] ?? "") : german ? (germanDescriptions[mode.value] ?? "") : french ? (frenchDescriptions[mode.value] ?? "") : danish ? (danishDescriptions[mode.value] ?? "") : norwegian ? (norwegianDescriptions[mode.value] ?? "") : finnish ? (finnishDescriptions[mode.value] ?? "") : copy && (language === "sv" || english) ? copy[english ? 3 : 1] : "";
     const selected = value === mode.value;
     return <button key={mode.value} type="button" aria-pressed={selected}
       onClick={() => { onChange(mode.value); setOpen(false); }}
@@ -128,14 +142,14 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
       <Dialog.Content className="fixed left-1/2 top-1/2 z-[10001] flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border-2 border-purple-200 bg-[#fffaf0] p-4 shadow-xl sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <Dialog.Title className="text-xl font-extrabold text-purple-950">{title}</Dialog.Title>
-          <Dialog.Close aria-label={serbian ? "Затвори" : german ? "Schließen" : french ? "Fermer" : danish ? "Luk" : norwegian ? "Lukk" : finnish ? "Sulje" : english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
+          <Dialog.Close aria-label={japanese ? "とじる" : serbian ? "Затвори" : german ? "Schließen" : french ? "Fermer" : danish ? "Luk" : norwegian ? "Lukk" : finnish ? "Sulje" : english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
         </div>
         <Dialog.Description className="mb-4 text-sm text-purple-950">
-          {serbian ? "Вежбај корак по корак, помешај игре или изабери једну вежбу." : german ? "Übe Schritt für Schritt, mische die Spiele oder wähle eine Übung." : french ? "Avance pas à pas, mélange les jeux ou choisis un exercice." : danish ? "Øv trin for trin, bland opgaverne eller vælg én øvelse." : norwegian ? "Øv trinnvis, bland oppgavene eller velg én øvelse." : finnish ? "Harjoittele vaiheittain, sekoita tehtäviä tai valitse harjoitus." : english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
+          {japanese ? "じゅんばんに練習したり、ひとつの音あそびを選んだりできます。" : serbian ? "Вежбај корак по корак, помешај игре или изабери једну вежбу." : german ? "Übe Schritt für Schritt, mische die Spiele oder wähle eine Übung." : french ? "Avance pas à pas, mélange les jeux ou choisis un exercice." : danish ? "Øv trin for trin, bland opgaverne eller vælg én øvelse." : norwegian ? "Øv trinnvis, bland oppgavene eller velg én øvelse." : finnish ? "Harjoittele vaiheittain, sekoita tehtäviä tai valitse harjoitus." : english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
         </Dialog.Description>
         <div className="overflow-y-auto overscroll-contain px-1 pb-1">
           <div className="grid gap-3 sm:grid-cols-2">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
-          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{serbian ? "Изабери једну вежбу" : german ? "Eine Übung wählen" : french ? "Choisir un exercice" : danish ? "Vælg én øvelse" : norwegian ? "Velg én øvelse" : finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
+          <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{japanese ? "ひとつえらぼう" : serbian ? "Изабери једну вежбу" : german ? "Eine Übung wählen" : french ? "Choisir un exercice" : danish ? "Vælg én øvelse" : norwegian ? "Velg én øvelse" : finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{modes.filter(mode => mode.value !== "course" && mode.value !== "all").map(card)}</div>
         </div>
       </Dialog.Content>
