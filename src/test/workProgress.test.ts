@@ -41,7 +41,7 @@ it('reports oral runs separately and rejects missing oral checkpoints or inflate
  expect(progressFor(w,[word,sound]).soundPlay.runs.map(r=>r.id)).toEqual(['oral']);
  expect(()=>assertRunMatches(w,[word],bank)).toThrow('Ljudleksöversikten');
  expect(()=>assertRunMatches(w,[word,sound],bank)).not.toThrow();
- expect(()=>assertRunMatches(w,[word,{...sound,newEntries:344}],bank)).toThrow('katalogposter');
+ expect(()=>assertRunMatches(w,[word,{...sound,newEntries:344}],bank)).toThrow('newEntries:0');
  expect(()=>assertRunMatches(w,[word,{...sound,baseTasks:1000}],bank)).toThrow('grunduppgifter');
 });
 it('keeps run history newest first and rejects duplicate IDs without inflating counts',()=>{

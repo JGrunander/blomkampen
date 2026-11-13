@@ -1,0 +1,81 @@
+{
+  "id": "uiIndependentWorkstreams01",
+  "date": "2026-11-13T23:27:05Z",
+  "baseCommit": "f172396bde5ada87e63434094add523329db7752",
+  "label": "Stora arbetslistan – xx:16",
+  "scope": "Rättad väntespärr i översiktens presentation och inaktuell prioritetssammanfattning. Vanliga ord-/grammatikbygget fortsätter oberoende av Bornholmslek; inga språkbanker, räknare, ljud-/helskärmsknappar eller layoutregler ändras.",
+  "overview": {
+    "summary": "Vanliga ordspelets arbetslista och Bornholmslek fortsätter självständigt med separata kontrollpunkter. Ljud- och helskärmsknapparna är manuellt klara.",
+    "remaining": "Danskt språkbygge fortsätter före isländska, italienska, engelska regionvarianter och Babblarnas bildledtrådar. Helspelsgranskning, verklig uppläsning och fysisk enhetskontroll återstår."
+  },
+  "findings": [
+    {
+      "id": "overview-implied-sound-wait-gate",
+      "type": "confirmed-presentation-error",
+      "priority": "P2",
+      "reproduction": "Öppna /oversikt och läs meningen efter ljudlekarnas kontrollpunkt. Den anger att ord-/grammatikcheckpoint bevaras tills ljudblocket är genomfört.",
+      "impact": "Läraren eller nästa körning kan tolka huvudlistan som pausad trots att danskt innehåll fortsätter.",
+      "scope": "En gemensam informationsmening i översikten.",
+      "rootCause": "Äldre prioriteringsformulering överlevde uppdelningen i två självständiga listor.",
+      "fix": "Beskriv självständig fortsatt drift och separata kontrollpunkter.",
+      "retest": "Källgranskning och befintlig statusprojektion kontrollerar självständiga GUI-, ord- och ljudkontrollpunkter."
+    },
+    {
+      "id": "priority-implied-remaining-controls",
+      "type": "confirmed-status-error",
+      "priority": "P2",
+      "reproduction": "Läs ordinaryWorkstream20261112.priority och jämför med controlsSizeAfterBabblarna.status.",
+      "impact": "Det manuellt färdiga knappblocket kan återaktiveras av en sammanfattning.",
+      "scope": "En prioritetssammanfattning.",
+      "rootCause": "Detaljstatus uppdaterades, men dess korta sammanfattning behöll remaining controls.",
+      "fix": "Ange språk, Babblarna och slutgranskning samt att knappimplementationen är manuellt klar.",
+      "retest": "Befintlig statuskontroll för manuellt klart och bevarad dansk arbetsstatus."
+    },
+    {
+      "id": "status-test-stale-error-expectation",
+      "type": "confirmed-test-regression",
+      "priority": "P2",
+      "reproduction": "Kör workProgress.test.ts på pinnad main: 19 passerar, ett äldre test kräver katalogposter medan den nyare gemensamma valideringen stoppar samma fel tidigare med newEntries:0.",
+      "impact": "En giltig statusrättning får röd testsvit trots att skyddet mot uppblåsta räknare fungerar.",
+      "scope": "En gammal felmeddelandeförväntan i gemensamt statusprov; ingen ljudbank eller fonologi.",
+      "rootCause": "Den senare historikvalideringen körs före den ursprungliga katalogjämförelsen.",
+      "fix": "Behåll det avsiktligt felaktiga newEntries:344-fallet och kravet på avvisning; matcha aktuell newEntries:0-diagnos.",
+      "retest": "Hela befintliga statussviten körs om, inklusive historiska räknare, GUI-separation och användarklara kontroller."
+    }
+  ],
+  "preserved": {
+    "vocabularyCheckpoint": "danish142",
+    "soundCheckpoint": "soundPlayIs02StructuralSourceAndHistoryQA",
+    "legacyCatalogueAlias": "nbLegacyClues02",
+    "previousGuiCheckpoint": "uiBornholmPeachButton01",
+    "manualPortraitDecisions": [
+      "05d8c49",
+      "0ba2c344"
+    ],
+    "layoutSourceUnchanged": true,
+    "ordinaryBankUnchanged": true,
+    "soundBanksUnchanged": true
+  },
+  "verification": {
+    "baselineProductionBuild": true,
+    "sourceReview": true,
+    "focusedTests": {
+      "passed": 20,
+      "files": 1,
+      "initialFailure": "Stale expected error text; 19 passed/1 failed before assertion correction."
+    },
+    "typecheck": true,
+    "productionBuild": true,
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "contentBuild": true,
+    "targetedLint": {
+      "exitCode": 0,
+      "errors": 0
+    },
+    "ordinaryRuntimeSha256": "5e1497125f8dd1e82d481f78e63a9bfeadc591d5b82fdc569355891a63daa4fe"
+  },
+  "next": "Fortsätt nästa ännu ej avstämd dansk verb-/kategori-/temagrupp och fem öppna utländska sångkontexter/Trollmor. Inget nytt knapp- eller Bornholmslekblock.",
+  "cloudflare": "Ingen prob eller manuell deployment; befintlig GitHub-koppling hanterar push."
+}

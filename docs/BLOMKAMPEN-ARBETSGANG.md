@@ -3467,3 +3467,10 @@ Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt 
 30 danska/finska/bokmålska stödpar för141:s10 danska verb individuellt modellbedömda och behållna. Faktiska uppslag/kategorispråk verifieras separat;0 texter ändras och0 ord tillkommer.141–142:120 par på12 ledtrådsspråk för10 verb. Tillsammans med138–140 är28 olika danska verb/336 par avstämda,inte alla verb eller hela språket. Se danish-clue-coverage-142.json.
 
 Fortsätt nästa ännu ej avstämd danska verb-/kategori-/temagrupp och fem öppna utländska sångkontexter/Trollmor.138–142 omfattar28 danska verb på12 ledtrådsspråk,inte hela banken. Isländska följer när genomförbar dansk täckning är klar;faktisk TTS/browser/iPad och oberoende språkbedömning kvar i slutöversynen.
+
+
+### Stora arbetslistan – xx:16 · uiIndependentWorkstreams01 · 2026-11-13T23:27:05Z
+
+Översiktens äldre formulering om att invänta ljudleksblocket är ersatt av självständig drift med separata kontrollpunkter. Prioritetssammanfattningen följer språkbygge → Babblarnas omarbetade bildledtrådar → full helspelsgranskning; ljud-/helskärmsimplementationen är användarklar. danish142 och ljudströmmen bevaras, liksom manuella mobilbeslut 05d8c49/0ba2c344. Ingen layout-, bank-, fonologi- eller schemaskrivning. Fynd, omtest och kvarvarande verklig enhets-/röstkontroll: docs/content-review/ui-independent-workstreams-01.json.
+
+Verifiering: produktionsbygge före och efter ändringen,20 statusprov,appens typkontroll(4GiB),riktad lint och slutligt innehållsbygge. Ett gammalt felmeddelandekrav i statusprovet anpassades till nyare validering; samma felaktiga räknare avvisas fortfarande. Ingen faktisk browser/TTS/iPad-kontroll.
