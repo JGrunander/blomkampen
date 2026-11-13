@@ -1,6 +1,7 @@
 import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantityRounds} from "./finnishListeningPath";
 import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListeningPath";
 import {danishSentenceRounds,danishSyllableRounds} from "./danishListeningPath";
+import {spanishSentenceRounds,spanishSyllableRounds} from "./spanishListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -75,7 +76,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const question = language === "sv" ? soundPlayText(text) : text;
     if (seen.has(question)) continue;
     seen.add(question);
-    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" || language === "fi" || language === "da" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
+    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" || language === "fi" || language === "da" || language === "es" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
   }
   return added;
 }
@@ -91,7 +92,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
-  if(language === "fi" || language === "nb" || language === "da") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  if(language === "fi" || language === "nb" || language === "da" || language === "es") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
@@ -123,6 +124,16 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       danishSentenceRounds(),danishSyllableRounds(),
+      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+    ].flat();
+  }
+  if (language === "es") {
+    if (mode === "sentence") return spanishSentenceRounds();
+    if (mode === "syllables") return spanishSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      spanishSentenceRounds(),spanishSyllableRounds(),
       buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
     ].flat();
   }

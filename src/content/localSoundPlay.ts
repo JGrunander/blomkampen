@@ -1,6 +1,7 @@
 import {finnishMemoryWords,finnishModes,finnishPictures} from "./finnishListeningPath";
 import {norwegianModes} from "./norwegianListeningPath";
 import {danishModes} from "./danishListeningPath";
+import {spanishModes} from "./spanishListeningPath";
 import {objectSoundCopy} from "./objectSoundPlay";
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayMode, SoundPlayRound } from "./swedishSoundPlayWords";
@@ -32,7 +33,7 @@ const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as c
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
@@ -62,7 +63,7 @@ export function localRounds(language: ContentLanguage, mode: SoundPlayMode): Sou
     const options = others.reverse();
     options.splice(Math.floor(i / 3) % 3, 0, answer);
     const round:SoundPlayRound=[pack.questions[position + 3] + " " + sequence.join(separator), answer, options];
-    if(language === "fi" || language === "da") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
+    if(language === "fi" || language === "da" || language === "es") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
     lessons.push(round);
   }
   return lessons;

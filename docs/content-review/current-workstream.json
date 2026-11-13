@@ -11308,8 +11308,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "da",
-    "latestCheckpoint": "soundPlayDa05OralSourceQA",
+    "activeLocale": "es",
+    "latestCheckpoint": "soundPlayEs01OralFoundation",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-da-05-oral-source-qa.json",
+    "report": "docs/content-review/sound-play-es-01-oral-foundation.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11834,31 +11834,64 @@
         "physicalIPadVerified": false
       },
       "es": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Kombinera/dela talade stavelser och enkla ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Es01: 96 nya spanska muntliga grunduppgifter lagda till källbank och spel; källkod granskad, audio/device öppet.",
+        "baseTasks": 421,
+        "remaining": "Es01 nya 48 ord-/48 stavelsefacit källgranskade; individuell spansk fonetik, 24 rim, 264 begynnelseljud, 13 sakljud, riktiga felalternativ/bilder i spel, es-TTS, riktad Vitest/TypeScript/produktion, webbläsare och iPad kvar. Inga ordkatalogposter.",
         "complete": false,
         "moments": {
           "listen": {
             "baseTasks": 13,
-            "variants": 13,
-            "distinctPictureAnswers": 13,
-            "distinctClips": 13
+            "variants": 13
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "sentence": {
+            "baseTasks": 48,
+            "variants": 48
+          },
+          "syllables": {
+            "baseTasks": 48,
+            "variants": 48
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "generated": true
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 421,
+            "variants": 3421
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 421,
+            "variants": 3421
           }
         },
-        "variants": 8631
+        "variants": 3421,
+        "sourceAuthoredBaseTasks": 421,
+        "mainVariants": 3421,
+        "separateMemoryBaseTasks": 5306,
+        "totalBaseTasksIncludingMemory": 5727,
+        "totalVariantsIncludingMemory": 8727,
+        "latestCheckpoint": "soundPlayEs01OralFoundation",
+        "latestReport": "docs/content-review/sound-play-es-01-oral-foundation.json",
+        "newBaseTasksInLatestBlock": 96,
+        "newSentenceTasksInLatestBlock": 48,
+        "newSyllableTasksInLatestBlock": 48,
+        "correctedBaseTasksInLatestBlock": 0,
+        "testsExecutedInLatestBlock": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       },
       "fr": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12059,8 +12092,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt dansk fonologisk QA av schwa/stød i 36 stavelseord, rim och första ljud; sedan es automatiskt utan nytt godkännande. Verklig TTS/iPad öppen separat.",
-    "latestVerifiedRun": "Da05: Dansk muntlig käll-QA på 384 basuppgifter (36 meningar, 36 stavelseord, 24 rim, 264 förstaljud, 24 synteser) och 312 bildreferenser med oberoende JavaScript-assertioner, 0 strukturavvikelser. Ett uttalsbelagt skolnära rimord idol ersätter pistol till sol. 0 tillagda, 1 korrigerad befintlig uppgift. Ingen Vitest/TSC/bygge/TTS/webbläsare/iPad.",
+    "next": "Fortsätt es: språkgranska rim, uttal, vokalmöten och bildalternativ; därefter fr automatiskt. TTS och iPad öppna separat.",
+    "latestVerifiedRun": "Es01:96 spanska språkförfattade ljudleksbasuppgifter (48 meningsordantal,48 stavelseklappar), källassertioner körda i JavaScript. Ingen Vitest/TS/build/TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
