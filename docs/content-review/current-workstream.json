@@ -1942,177 +1942,131 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish131",
+    "latestCheckpoint": "danish132",
     "latestVerifiedRun": {
-      "id": "danish131",
-      "date": "2026-11-13T13:31:55.713246Z",
+      "id": "danish132",
+      "date": "2026-11-13T14:34:05.066820Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "4950c375be06d7200bfba439ecc77a5752851005",
+      "baseCommit": "f5f0e7ffeeaa02329b18d89aa1200e2c86fccdcc",
       "complete": false,
       "newEntries": 0,
-      "reviewedPairs": 80,
-      "correctedPairs": 18,
+      "reviewedPairs": 126,
+      "correctedPairs": 13,
       "publishedDanishEntries": 1691,
-      "scope": "59 historiska funktionella verbkontexter återgranskade genom deras danska stödpar och21 olika danska träningsmål.18 vaga danska ledtrådar anpassas till faktisk verbform.",
-      "report": "docs/content-review/danish-functional-review-131.json",
-      "source": "content/source/danish-131.json",
+      "source": "content/source/danish-132.json",
+      "scope": "93 danska stödpar till verkliga sv/en/sr/de/es/fr/fi/nb/zh-Hans/ja/ko-svar och 33 olika danska kontrastmål återgranskade. Tio Trollmor-par, två Pippi-vaga ledtrådar och ett VANTAR-par förbättras.",
+      "report": "docs/content-review/danish-semantic-review-132.json",
       "counts": {
         "newEntries": 0,
-        "reviewedPairs": 80,
-        "danishSupportPairs": 59,
-        "nativeDanishPairs": 21,
-        "correctedDanishPairs": 18,
-        "newPrimaryAnswers": 0,
-        "publishedEntries": 1691
+        "reviewedPairs": 126,
+        "reviewedSourceContexts": 93,
+        "reviewedNativePairs": 33,
+        "correctedPairs": 13,
+        "newPrimaryAnswerForms": 0,
+        "publishedEntries": 1691,
+        "remainingHistoricalContexts": 113
       },
       "findings": [
         {
-          "id": "generic-verb-vague-clue",
+          "id": "literal-troll-parent-gloss",
           "priority": "P2",
-          "type": "confirmed-pedagogical-defect",
-          "reproduction": "Spela någon av18 namngivna da.grammar.expansion-verbövningar med danska ledtrådar och välj vag. Standardtexten talar om tid,hjälpverb och besked till andra oberoende av sats.",
-          "impact": "Eleven får generiskt eller irrelevant stöd i stället för ett användbart tips till aktuell verbform.",
-          "rootCause": "Två delade verb-clueSets användes även där de beskrev andra grammatiksituationer.",
-          "fix": "Var och en av18 uppgifter får separat clue-key som klonar befintliga språkinstruktioner och ändrar endast den danska vaga ledtråden. Direkt ledtråd,dansk sats,facit,individuella nivåer och övriga11 språks upplästa/visade strängar bevaras.",
-          "retest": "18x12 språkvisa exerciseHint- och faktiska GUI-helperuppslag;59 riktiga danska stödpar och ursprungliga kontext/mål-mappningar;370 historiska par med18 explicita uppdateringar."
+          "type": "confirmed-pedagogical-weakness",
+          "reproduction": "Välj en av de 10 befintliga Trollmor-riktningarna med danska ledtrådar. Den direkta beskriver mor/trolde, vilket nästan direkt översätter ordleden i flera svar.",
+          "impact": "Eleven får en nära glosöversättning i stället för att identifiera en känd figur ur sammanhang.",
+          "rootCause": "Samma ordledsdefinition återanvändes i dessa riktningar.",
+          "fix": "Nyskrivet direkt stöd identifierar vuggevise/elleve barn utan mor/trold; vagt stöd beskriver omsorg och kväll. Alla originalnamn, språk, kategorier och sångacceptansgränser bevaras.",
+          "retest": "Samtliga 10 faktiska exerciseHint-/GUI-helperpar och systematisk sökning i hela det aktuella begreppet."
+        },
+        {
+          "id": "local-name-vague-support",
+          "priority": "P2",
+          "type": "confirmed-improvement",
+          "reproduction": "Franskt/finskt Pippi-helnamn med danska vaga ledtrådar. Tidigare text upprepade att figuren har lokalt namn.",
+          "impact": "Begränsat eget stöd utöver det som redan stod i direktledtråden.",
+          "fix": "Två egna nya ledtrådar tillför boende med apa/häst och bevarar kravet på helt lokalt namn. Ingen karaktärsbild ändras.",
+          "retest": "Båda helnamnens exakta kopplingar och faktiska helpersträngar."
+        },
+        {
+          "id": "handwear-contrast",
+          "priority": "P2",
+          "type": "confirmed-pedagogical-improvement",
+          "scope": "En svensk VANTAR-riktning, inte alla generiska glove-ord",
+          "fix": "Ett konkret tumvante-exempel skiljer gemensamt fingerrum från separat fingerhandske. Brett handbeklädnadsstöd i andra skriftspråk lämnas orört.",
+          "retest": "HANDSKER/VANTER bevaras som två separata danska kontrastmål; alla ursprungliga svenska svar och nivåer bevaras."
         }
       ],
-      "reviewLevel": {
-        "scope": "80 individuellt modell-/källbedömda danska par. Granskaren känner facit;ingen blind elevstudie eller oberoende modersmålsacceptans.",
-        "alternatives": "Tid,person/genus och skrivspråk hålls isär. Lege/spille,tegne/male och starka/svaga verb skiljs. Engelskt -ing kopieras inte som dansk böjning. Andra lexikala verb kan passa en fri lucka,men parentesens lemma/form och ordmasken avgränsar träningsmålet.",
-        "machineOnly": "59 främmande originalpar och12 språkvisa mappningar är inte extra ny språkgranskning.",
-        "nativeSpeaker": false,
-        "actualTTS": false
-      },
+      "confirmedPreservation": [
+        {
+          "id": "cousin-alternatives",
+          "detail": "Tyska och franska poster accepterar både COUSIN/COUSINE. Könsneutralt danskt stöd bevaras efter kontroll mot faktiskt accepterade svar; ingen påhittad könsspärr införs."
+        },
+        {
+          "id": "functional-not-identical",
+          "detail": "Penna/pen/blyant, snedker/tømrer, barnevogn/klapvogn, öppen/stängd smörgås, skolnivåer och nyår/jul skiljs. Funktionell dansk täckning är ingen automatisk exakt lexem-/skollänk."
+        }
+      ],
+      "reviewLevel": "Individuell modell-/källgranskning av 93 danska stödpar och 33 olika danska målpar. Källspråkets egna par sparas som jämförelse men räknas inte som ny språkacceptans. Granskaren känner facit; modersmåls-, elev-, TTS- och iPad-acceptans saknas.",
       "verification": {
-        "sourceReview": true,
-        "wholeBankDelta": {
-          "existingEntries": 19436,
-          "changedEntries": 18,
+        "baselineProductionBuild": true,
+        "bankDelta": {
           "newEntries": 0,
-          "newDedicatedClueSets": 18,
-          "changedFields": [
-            "vagueHint",
-            "supportClueKey"
-          ],
-          "allOtherBankDataPreserved": true
+          "changedPairs": 13,
+          "onlyField": "hintTranslations.da",
+          "allOtherBankDataPreserved": true,
+          "sourceContextsReviewed": 93,
+          "remainingHistoricalContexts": 113,
+          "changedEntryIds": [
+            "legacy.sv.0453",
+            "legacy.sv.0495",
+            "extension.fr.sv.0453",
+            "extension.fr.sv.0460",
+            "shared.next.0453.de",
+            "shared.next.0453.es",
+            "shared.next.0453.zh-Hans",
+            "shared.next.0453.ja",
+            "shared.next.0453.ko",
+            "shared.next.0453.en",
+            "shared.next.0453.sr",
+            "legacy.sv.0453.fi",
+            "legacy.sv.0460.fi"
+          ]
         },
         "focusedTests": {
-          "uniquePassed": 122,
-          "files": 6,
-          "cleanCombinedRun": {
-            "passed": 121,
-            "files": 6
-          },
-          "afterProjectionChange": {
-            "passed": 22,
-            "files": 2,
-            "newCase": 1
-          },
-          "finalAdversarialRun": {
-            "passed": 80,
-            "files": 1,
-            "rejectedContrastForms": 36
-          },
-          "noDoubleCounting": "21 rapportfall och80 innehållsfall överlappar tidigare samlad körning;unika accepterade fall är122,inte summan av omkörningarna."
+          "passed": 159,
+          "files": 5,
+          "newCases": 129,
+          "failed": 0
         },
         "productionBuild": true,
         "fullTypecheck": true,
+        "targetedLint": true,
         "actualBrowser": false,
+        "actualTTS": false,
         "physicalIPad": false,
-        "screenReader": false,
-        "limits": "DOM/helper och källgranskning; ingen faktisk röst,tangentbords-/pekflödes- eller elevacceptans. Första testkörningen98/100 godkända:fixturen behövde lyricPrompt och ett historiskt totaltest stod kvar på1613. De felen räknas inte som godkända.",
+        "nativeSpeaker": false,
+        "attemptNotes": "Första körningen 150/159:sex nya jämförelser behövde samma befintliga punktnormalisering som runtime; tre äldre tester hade frysta bankhashar/totaler. Andra körningen 154 godkända men en felaktig extra import till historisk testfixtur; det räknas inte som godkänd helkörning. Gamla semantiska påståenden bevaras i de justerade testerna.",
         "contentBuild": true,
-        "targetedLint": {
-          "errors": 0,
-          "eslintWarnings": 0,
-          "exitCode": 0
-        },
-        "sharedHostLock": {
-          "host": "c267bb1f439d",
-          "probeWhileOwnLockHeld": "flock -n refused (exit1)",
-          "method": "Own lifetime-bound OS flock;fresh main and expected SHA required"
-        }
+        "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
+        "focusedTestFiles": [
+          "danishSemantic132.test.ts",
+          "danishSemantic115.test.ts",
+          "danishContext117.test.ts",
+          "newWordLevelPolicy.test.ts",
+          "workProgress.test.ts"
+        ]
       },
+      "remaining": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+      "next": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
       "sourceRefs": [
-        "https://ordnet.dk/ddo/ordbog/løbe",
-        "https://ordnet.dk/ddo/ordbog/sove",
-        "https://ordnet.dk/ddo/ordbog/synge",
-        "https://ordnet.dk/ddo/ordbog/drømme"
+        "https://ordnet.dk/ddo/ordbog/vante",
+        "https://www.astridlindgren.com/gb/pippi-longstocking-900202",
+        "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=1368413",
+        "https://uvm.dk/grundskole/frie-grundskoler/om-frie-grundskoler/om-frie-grundskoler/",
+        "https://www.oph.fi/en/education-system/general-upper-secondary-education"
       ],
-      "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
-      "openSuspicions": [
-        {
-          "id": "dreamt-dreamed-variant",
-          "type": "open-alternative-answer-question",
-          "entryId": "legacy.en.0383",
-          "detail": "DREAMT har en sexpositionsmask;DREAMED är en möjlig annan stavning/form att undersöka i senare engelsk variantgranskning. Ingen ändrad facitregel eller påstådd regression i denna danska regranskning."
-        }
-      ],
-      "cloudflare": "Löpande GitHub-leverans till befintlig koppling;ingen manuell deployment eller produktionsprob.",
-      "reviewedHistoricalIds": [
-        "legacy.sv.0366",
-        "legacy.sv.0367",
-        "legacy.sv.0368",
-        "legacy.sv.0369",
-        "legacy.sv.0370",
-        "legacy.sv.0371",
-        "legacy.sv.0372",
-        "legacy.sv.0373",
-        "legacy.sv.0374",
-        "legacy.sv.0375",
-        "legacy.sv.0376",
-        "legacy.sv.0377",
-        "legacy.sv.0378",
-        "legacy.sv.0379",
-        "legacy.sv.0380",
-        "legacy.sv.0381",
-        "legacy.sv.0382",
-        "legacy.sv.0383",
-        "legacy.sv.0384",
-        "legacy.sv.0385",
-        "legacy.en.0366",
-        "legacy.en.0367",
-        "legacy.en.0369",
-        "legacy.en.0370",
-        "legacy.en.0371",
-        "legacy.en.0372",
-        "legacy.en.0373",
-        "legacy.en.0374",
-        "legacy.en.0375",
-        "legacy.en.0376",
-        "legacy.en.0377",
-        "legacy.en.0378",
-        "legacy.en.0379",
-        "legacy.en.0380",
-        "legacy.en.0381",
-        "legacy.en.0382",
-        "legacy.en.0383",
-        "legacy.en.0384",
-        "legacy.en.0385",
-        "legacy.sr.0366",
-        "legacy.sr.0367",
-        "legacy.sr.0368",
-        "legacy.sr.0369",
-        "legacy.sr.0370",
-        "legacy.sr.0371",
-        "legacy.sr.0372",
-        "legacy.sr.0373",
-        "legacy.sr.0374",
-        "legacy.sr.0375",
-        "legacy.sr.0376",
-        "legacy.sr.0377",
-        "legacy.sr.0378",
-        "legacy.sr.0379",
-        "legacy.sr.0380",
-        "legacy.sr.0381",
-        "legacy.sr.0382",
-        "legacy.sr.0383",
-        "legacy.sr.0384",
-        "legacy.sr.0385"
-      ]
+      "cloudflare": "Ingen produktionsprob eller manuell dubbeldeployment; GitHub-leverans till befintlig byggkoppling."
     },
-    "next": "Fortsätt dansk semantisk täckning med återstående206 av de265 tidigare namngivna källkontexterna;59 funktionella verbkontexter är nu återgranskade. Den separata12-kontextgruppen i129 är redan behandlad. Fem lokala sångsammanhang och Trollmor kvarstår. Ingen full dansk acceptans eller isländsk start ännu;oförändrade röst-/enhetshinder flyttas till slutöversynen.",
+    "next": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -15037,6 +14991,129 @@
           "reviewedPairs": 0,
           "newSoundTasks": 0
         }
+      },
+      {
+        "id": "danish132",
+        "date": "2026-11-13T14:34:05.066820Z",
+        "label": "Stora arbetslistan – xx:16",
+        "baseCommit": "f5f0e7ffeeaa02329b18d89aa1200e2c86fccdcc",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 126,
+        "correctedPairs": 13,
+        "publishedDanishEntries": 1691,
+        "source": "content/source/danish-132.json",
+        "scope": "93 danska stödpar till verkliga sv/en/sr/de/es/fr/fi/nb/zh-Hans/ja/ko-svar och 33 olika danska kontrastmål återgranskade. Tio Trollmor-par, två Pippi-vaga ledtrådar och ett VANTAR-par förbättras.",
+        "report": "docs/content-review/danish-semantic-review-132.json",
+        "counts": {
+          "newEntries": 0,
+          "reviewedPairs": 126,
+          "reviewedSourceContexts": 93,
+          "reviewedNativePairs": 33,
+          "correctedPairs": 13,
+          "newPrimaryAnswerForms": 0,
+          "publishedEntries": 1691,
+          "remainingHistoricalContexts": 113
+        },
+        "findings": [
+          {
+            "id": "literal-troll-parent-gloss",
+            "priority": "P2",
+            "type": "confirmed-pedagogical-weakness",
+            "reproduction": "Välj en av de 10 befintliga Trollmor-riktningarna med danska ledtrådar. Den direkta beskriver mor/trolde, vilket nästan direkt översätter ordleden i flera svar.",
+            "impact": "Eleven får en nära glosöversättning i stället för att identifiera en känd figur ur sammanhang.",
+            "rootCause": "Samma ordledsdefinition återanvändes i dessa riktningar.",
+            "fix": "Nyskrivet direkt stöd identifierar vuggevise/elleve barn utan mor/trold; vagt stöd beskriver omsorg och kväll. Alla originalnamn, språk, kategorier och sångacceptansgränser bevaras.",
+            "retest": "Samtliga 10 faktiska exerciseHint-/GUI-helperpar och systematisk sökning i hela det aktuella begreppet."
+          },
+          {
+            "id": "local-name-vague-support",
+            "priority": "P2",
+            "type": "confirmed-improvement",
+            "reproduction": "Franskt/finskt Pippi-helnamn med danska vaga ledtrådar. Tidigare text upprepade att figuren har lokalt namn.",
+            "impact": "Begränsat eget stöd utöver det som redan stod i direktledtråden.",
+            "fix": "Två egna nya ledtrådar tillför boende med apa/häst och bevarar kravet på helt lokalt namn. Ingen karaktärsbild ändras.",
+            "retest": "Båda helnamnens exakta kopplingar och faktiska helpersträngar."
+          },
+          {
+            "id": "handwear-contrast",
+            "priority": "P2",
+            "type": "confirmed-pedagogical-improvement",
+            "scope": "En svensk VANTAR-riktning, inte alla generiska glove-ord",
+            "fix": "Ett konkret tumvante-exempel skiljer gemensamt fingerrum från separat fingerhandske. Brett handbeklädnadsstöd i andra skriftspråk lämnas orört.",
+            "retest": "HANDSKER/VANTER bevaras som två separata danska kontrastmål; alla ursprungliga svenska svar och nivåer bevaras."
+          }
+        ],
+        "confirmedPreservation": [
+          {
+            "id": "cousin-alternatives",
+            "detail": "Tyska och franska poster accepterar både COUSIN/COUSINE. Könsneutralt danskt stöd bevaras efter kontroll mot faktiskt accepterade svar; ingen påhittad könsspärr införs."
+          },
+          {
+            "id": "functional-not-identical",
+            "detail": "Penna/pen/blyant, snedker/tømrer, barnevogn/klapvogn, öppen/stängd smörgås, skolnivåer och nyår/jul skiljs. Funktionell dansk täckning är ingen automatisk exakt lexem-/skollänk."
+          }
+        ],
+        "reviewLevel": "Individuell modell-/källgranskning av 93 danska stödpar och 33 olika danska målpar. Källspråkets egna par sparas som jämförelse men räknas inte som ny språkacceptans. Granskaren känner facit; modersmåls-, elev-, TTS- och iPad-acceptans saknas.",
+        "verification": {
+          "baselineProductionBuild": true,
+          "bankDelta": {
+            "newEntries": 0,
+            "changedPairs": 13,
+            "onlyField": "hintTranslations.da",
+            "allOtherBankDataPreserved": true,
+            "sourceContextsReviewed": 93,
+            "remainingHistoricalContexts": 113,
+            "changedEntryIds": [
+              "legacy.sv.0453",
+              "legacy.sv.0495",
+              "extension.fr.sv.0453",
+              "extension.fr.sv.0460",
+              "shared.next.0453.de",
+              "shared.next.0453.es",
+              "shared.next.0453.zh-Hans",
+              "shared.next.0453.ja",
+              "shared.next.0453.ko",
+              "shared.next.0453.en",
+              "shared.next.0453.sr",
+              "legacy.sv.0453.fi",
+              "legacy.sv.0460.fi"
+            ]
+          },
+          "focusedTests": {
+            "passed": 159,
+            "files": 5,
+            "newCases": 129,
+            "failed": 0
+          },
+          "productionBuild": true,
+          "fullTypecheck": true,
+          "targetedLint": true,
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "nativeSpeaker": false,
+          "attemptNotes": "Första körningen 150/159:sex nya jämförelser behövde samma befintliga punktnormalisering som runtime; tre äldre tester hade frysta bankhashar/totaler. Andra körningen 154 godkända men en felaktig extra import till historisk testfixtur; det räknas inte som godkänd helkörning. Gamla semantiska påståenden bevaras i de justerade testerna.",
+          "contentBuild": true,
+          "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
+          "focusedTestFiles": [
+            "danishSemantic132.test.ts",
+            "danishSemantic115.test.ts",
+            "danishContext117.test.ts",
+            "newWordLevelPolicy.test.ts",
+            "workProgress.test.ts"
+          ]
+        },
+        "remaining": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+        "next": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+        "sourceRefs": [
+          "https://ordnet.dk/ddo/ordbog/vante",
+          "https://www.astridlindgren.com/gb/pippi-longstocking-900202",
+          "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=1368413",
+          "https://uvm.dk/grundskole/frie-grundskoler/om-frie-grundskoler/om-frie-grundskoler/",
+          "https://www.oph.fi/en/education-system/general-upper-secondary-education"
+        ],
+        "cloudflare": "Ingen produktionsprob eller manuell dubbeldeployment; GitHub-leverans till befintlig byggkoppling."
       }
     ],
     "latestGuiCheckpoint": "uiManualControlsOverview01",
@@ -15142,10 +15219,11 @@
       "delivery": "GitHub main utlöser befintligt Cloudflare-bygge direkt. Nattuppdraget stämmer av;ingen dubbel deployment."
     },
     "danishSemanticReviewProgress20261113": {
-      "report": "docs/content-review/danish-functional-review-131.json",
+      "report": "docs/content-review/danish-semantic-review-132.json",
       "previouslyNamedHistoricalContexts": 265,
-      "sourceContextsIndividuallyReReviewed": 59,
-      "remainingHistoricalContexts": 206,
+      "sourceContextsIndividuallyReReviewed": 152,
+      "currentRunSourceContexts": 93,
+      "remainingHistoricalContexts": 113,
       "notWholeLanguageAcceptance": true
     }
   },
@@ -15436,5 +15514,128 @@
       "legacy.sr.0384",
       "legacy.sr.0385"
     ]
+  },
+  "danish132": {
+    "id": "danish132",
+    "date": "2026-11-13T14:34:05.066820Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "f5f0e7ffeeaa02329b18d89aa1200e2c86fccdcc",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 126,
+    "correctedPairs": 13,
+    "publishedDanishEntries": 1691,
+    "source": "content/source/danish-132.json",
+    "scope": "93 danska stödpar till verkliga sv/en/sr/de/es/fr/fi/nb/zh-Hans/ja/ko-svar och 33 olika danska kontrastmål återgranskade. Tio Trollmor-par, två Pippi-vaga ledtrådar och ett VANTAR-par förbättras.",
+    "report": "docs/content-review/danish-semantic-review-132.json",
+    "counts": {
+      "newEntries": 0,
+      "reviewedPairs": 126,
+      "reviewedSourceContexts": 93,
+      "reviewedNativePairs": 33,
+      "correctedPairs": 13,
+      "newPrimaryAnswerForms": 0,
+      "publishedEntries": 1691,
+      "remainingHistoricalContexts": 113
+    },
+    "findings": [
+      {
+        "id": "literal-troll-parent-gloss",
+        "priority": "P2",
+        "type": "confirmed-pedagogical-weakness",
+        "reproduction": "Välj en av de 10 befintliga Trollmor-riktningarna med danska ledtrådar. Den direkta beskriver mor/trolde, vilket nästan direkt översätter ordleden i flera svar.",
+        "impact": "Eleven får en nära glosöversättning i stället för att identifiera en känd figur ur sammanhang.",
+        "rootCause": "Samma ordledsdefinition återanvändes i dessa riktningar.",
+        "fix": "Nyskrivet direkt stöd identifierar vuggevise/elleve barn utan mor/trold; vagt stöd beskriver omsorg och kväll. Alla originalnamn, språk, kategorier och sångacceptansgränser bevaras.",
+        "retest": "Samtliga 10 faktiska exerciseHint-/GUI-helperpar och systematisk sökning i hela det aktuella begreppet."
+      },
+      {
+        "id": "local-name-vague-support",
+        "priority": "P2",
+        "type": "confirmed-improvement",
+        "reproduction": "Franskt/finskt Pippi-helnamn med danska vaga ledtrådar. Tidigare text upprepade att figuren har lokalt namn.",
+        "impact": "Begränsat eget stöd utöver det som redan stod i direktledtråden.",
+        "fix": "Två egna nya ledtrådar tillför boende med apa/häst och bevarar kravet på helt lokalt namn. Ingen karaktärsbild ändras.",
+        "retest": "Båda helnamnens exakta kopplingar och faktiska helpersträngar."
+      },
+      {
+        "id": "handwear-contrast",
+        "priority": "P2",
+        "type": "confirmed-pedagogical-improvement",
+        "scope": "En svensk VANTAR-riktning, inte alla generiska glove-ord",
+        "fix": "Ett konkret tumvante-exempel skiljer gemensamt fingerrum från separat fingerhandske. Brett handbeklädnadsstöd i andra skriftspråk lämnas orört.",
+        "retest": "HANDSKER/VANTER bevaras som två separata danska kontrastmål; alla ursprungliga svenska svar och nivåer bevaras."
+      }
+    ],
+    "confirmedPreservation": [
+      {
+        "id": "cousin-alternatives",
+        "detail": "Tyska och franska poster accepterar både COUSIN/COUSINE. Könsneutralt danskt stöd bevaras efter kontroll mot faktiskt accepterade svar; ingen påhittad könsspärr införs."
+      },
+      {
+        "id": "functional-not-identical",
+        "detail": "Penna/pen/blyant, snedker/tømrer, barnevogn/klapvogn, öppen/stängd smörgås, skolnivåer och nyår/jul skiljs. Funktionell dansk täckning är ingen automatisk exakt lexem-/skollänk."
+      }
+    ],
+    "reviewLevel": "Individuell modell-/källgranskning av 93 danska stödpar och 33 olika danska målpar. Källspråkets egna par sparas som jämförelse men räknas inte som ny språkacceptans. Granskaren känner facit; modersmåls-, elev-, TTS- och iPad-acceptans saknas.",
+    "verification": {
+      "baselineProductionBuild": true,
+      "bankDelta": {
+        "newEntries": 0,
+        "changedPairs": 13,
+        "onlyField": "hintTranslations.da",
+        "allOtherBankDataPreserved": true,
+        "sourceContextsReviewed": 93,
+        "remainingHistoricalContexts": 113,
+        "changedEntryIds": [
+          "legacy.sv.0453",
+          "legacy.sv.0495",
+          "extension.fr.sv.0453",
+          "extension.fr.sv.0460",
+          "shared.next.0453.de",
+          "shared.next.0453.es",
+          "shared.next.0453.zh-Hans",
+          "shared.next.0453.ja",
+          "shared.next.0453.ko",
+          "shared.next.0453.en",
+          "shared.next.0453.sr",
+          "legacy.sv.0453.fi",
+          "legacy.sv.0460.fi"
+        ]
+      },
+      "focusedTests": {
+        "passed": 159,
+        "files": 5,
+        "newCases": 129,
+        "failed": 0
+      },
+      "productionBuild": true,
+      "fullTypecheck": true,
+      "targetedLint": true,
+      "actualBrowser": false,
+      "actualTTS": false,
+      "physicalIPad": false,
+      "nativeSpeaker": false,
+      "attemptNotes": "Första körningen 150/159:sex nya jämförelser behövde samma befintliga punktnormalisering som runtime; tre äldre tester hade frysta bankhashar/totaler. Andra körningen 154 godkända men en felaktig extra import till historisk testfixtur; det räknas inte som godkänd helkörning. Gamla semantiska påståenden bevaras i de justerade testerna.",
+      "contentBuild": true,
+      "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
+      "focusedTestFiles": [
+        "danishSemantic132.test.ts",
+        "danishSemantic115.test.ts",
+        "danishContext117.test.ts",
+        "newWordLevelPolicy.test.ts",
+        "workProgress.test.ts"
+      ]
+    },
+    "remaining": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+    "next": "Fortsätt dansk regranskning av 113 återstående TV-källkontexter i grupperna 125–127. Av 265 äldre ID-belägg är nu 59 verbkontexter och 93 övriga kontexter återgranskade; den separata 12-kontextgruppen i 129 är tidigare behandlad. Fem lokala sångsammanhang och Trollmor är öppna som egen sångacceptans. Danskan är inte helgodkänd; isländska väntar på genomförbar dansk täckning, inte på Bornholmslek.",
+    "sourceRefs": [
+      "https://ordnet.dk/ddo/ordbog/vante",
+      "https://www.astridlindgren.com/gb/pippi-longstocking-900202",
+      "https://katalog.visarkiv.se/lib/views/visolat/ShowRecord.aspx?id=1368413",
+      "https://uvm.dk/grundskole/frie-grundskoler/om-frie-grundskoler/om-frie-grundskoler/",
+      "https://www.oph.fi/en/education-system/general-upper-secondary-education"
+    ],
+    "cloudflare": "Ingen produktionsprob eller manuell dubbeldeployment; GitHub-leverans till befintlig byggkoppling."
   }
 }

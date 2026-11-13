@@ -1,5 +1,12 @@
+import later119Review from '../../content/source/danish-119.json';
+import later121Review from '../../content/source/danish-121.json';
+import later122Review from '../../content/source/danish-122.json';
+import later128Review from '../../content/source/danish-128.json';
+import later129Review from '../../content/source/danish-129.json';
+import later130Review from '../../content/source/danish-130.json';
 import later118 from '../../content/source/danish-118.json';
-const later118Ids=new Set(later118.rows.map(r=>r.entry.entryId));
+// Historical117 total excludes precisely40 declared later exercise IDs.
+const later118Ids=new Set([...later118.rows,...later119Review.rows,...later121Review.rows,...later122Review.rows,...later128Review.rows,...later129Review.rows,...later130Review.rows].map(r=>r.entry.entryId));
 import {expect,it} from 'vitest';
 import source from '../../content/source/danish-117.json';
 import {publishedCatalog,publishedWords} from '@/content/runtime';
