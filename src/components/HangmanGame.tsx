@@ -13,7 +13,7 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { Search, ArrowRight, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -45,7 +45,6 @@ import { isCountryCategory, getCountryCode, getCountryCoords } from "@/utils/cou
 import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import {canUseDragDrop} from "@/utils/dragModePolicy";
-import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
@@ -400,9 +399,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const sizePanelId = useId();
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
-  const { hidden: sizeTextHidden, hide: hideSizeText } = useSizeTextPreference();
   const sizeSettingsLabel = gameText(language, "Ändra storlek på spelet", "Change game size", "Промени величину игре");
-  const hideSizeTextLabel = gameText(language, "Visa inte denna ruta igen", "Do not show this box again", "Не приказуј овај оквир поново");
   const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
   const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | null>(null);
   // Cities always use their exact map point, independently of the country's choice.
@@ -418,8 +415,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current);
     blinkTimeoutRef.current = setTimeout(() => setBlinkLayoutToggle(false), 30000);
   };
-
-  const showSizeReminder = !sizeTextHidden;
 
   // Share the initial idle timer with later interactions so an older deadline
   // cannot close a freshly opened or adjusted panel.
@@ -454,7 +449,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setSizeButtonVisible(false);
     startBlinkToggle();
   }, []);
-  const { panelRef: sizePanelRef, leftTriggerRef, rightTriggerRef: reminderTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
+  const { panelRef: sizePanelRef, leftTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
 
   const toggleSizeSettings = () => {
     if (sizeMenuOpen) {
@@ -936,14 +931,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         <div className="title-menu-group flex flex-col items-center w-full">
         <style>{`
           .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }
-          /* Position independently of the heading width. */
-          .header-size-reminder { position: absolute; display: block; right: calc(100% + 12px); top: 50%; transform: translateY(-50%); z-index: 60; width: 240px; }
           @media (min-width: 768px) and (max-width: 1279px) {
             .word-game-shell .game-about-trigger.parklek-title span { font-size: clamp(24px, 4vw, 52px); }
-            .header-size-reminder { width: 180px; }
           }
           @media (max-width: 767px) {
-            .header-size-reminder { display: none; }
             .header-size-control { width: 100%; justify-content: center; }
           }
         `}</style>
@@ -957,33 +948,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           <h1 aria-label={gameTitles[language]} className="game-title-row mb-0 flex items-center justify-center">
             <span className="header-size-control">
-              {showSizeReminder && <span className="header-size-reminder">                  <span className="block w-48 sm:w-60 min-w-0 overflow-hidden rounded-3xl border-2 border-border bg-popover text-popover-foreground shadow-sm">
-                    <Button
-                      ref={reminderTriggerRef}
-                      onClick={toggleSizeSettings}
-                      variant="ghost"
-                      aria-label={sizeSettingsLabel}
-                      aria-expanded={sizeMenuOpen}
-                      aria-controls={sizePanelId}
-                      className="h-auto min-h-16 w-full justify-between gap-2 rounded-none px-3 py-3 text-sm sm:text-base font-extrabold whitespace-normal hover:bg-accent/50"
-                    >
-                      <span className="min-w-0 text-left leading-tight">{sizeSettingsLabel}</span>
-                      <span aria-hidden="true" className="inline-flex shrink-0 items-center gap-2">
-                        <ArrowRight className="h-5 w-5 shrink-0" strokeWidth={3} />
-                        <span className="size-magnifier" style={{ position: "relative", inset: "auto", width: "clamp(23px, 3vw, 34px)", height: "clamp(23px, 3vw, 34px)", flexShrink: 0 }}><Search strokeWidth={3} /></span>
-                      </span>
-                    </Button>
-                    <Button
-                      variant="ghost"
-                      onClick={hideSizeText}
-                      aria-label={hideSizeTextLabel}
-                      className="h-auto min-h-12 w-full justify-start gap-2 rounded-none border-t border-border px-3 py-2 text-xs sm:text-sm font-bold leading-tight whitespace-normal hover:bg-accent/50"
-                    >
-                      <span aria-hidden="true" className="h-5 w-5 shrink-0 rounded border-2 border-current" />
-                      <span className="min-w-0 text-left">{hideSizeTextLabel}</span>
-                    </Button>
-                  </span>
-</span>}
+              {/* The flower magnifier is the only entry point for size settings. */}
 <Button
               ref={leftTriggerRef}
               variant="ghost"
