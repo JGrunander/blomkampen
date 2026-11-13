@@ -503,6 +503,16 @@
       "result": "74 tester i sju filer, produktions-/innehållsbygge och full typkontroll passerade. Lint: inga fel, 11 befintliga varningar.",
       "open": "Verklig Tab-/Enter-/Space-användning, skärmläsare, pekträffar och fokusmarkering på mobil/iPad samt övrig slutöversyn återstår.",
       "verification": "React/jsdom verifierar nativa knappar, fokuserbarhet och simulerade klick. Browserns verkliga standardaktivering med Enter/Space, visuella pekträffar och fysisk iPad återstår. GUI-etiketter är inte full språkacceptans."
+    },
+    {
+      "run": "uiReducedMotion02",
+      "language": "Gemensamt GUI; svenska etiketter i spelkomponentfallen",
+      "mode": "CSS-rörelse, tangentbord och bokstavsvisning",
+      "scope": "Ordinarie ordspelets CSS-rörelse, tangentbordets entré/hover/glöd, bokstavsvisning och levande preferens för sidövergångar. Inga språkbanker eller fonologiska regler ändras.",
+      "check": "Minskad/normal rörelse, stilla tangenter och bokstäver, CSS-scope, byggd CSS och levande sidövergång utan zoomreset eller extra fade.",
+      "result": "132 unika tester i elva filer, produktions-/innehållsbygge, full typkontroll och byggd CSS-kontroll passerade. Lint: inga fel, 10 befintliga varningar.",
+      "open": "Övriga Framer-entréer och portalanimationer, faktisk webbläsarvisning, skärmläsare och fysisk iPad återstår.",
+      "verification": "Instrumenterade animationsprop-kontroller, CSS-käll-/produktionsparsning och React/jsdom mot simulerad matchMedia. Detta är inte computed-style-, synlig animations- eller fysisk enhetsacceptans. Body-portaler utanför ordspelsskalet och övriga Framer-entréer är inte fullständigt inventerade."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

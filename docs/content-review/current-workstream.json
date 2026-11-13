@@ -13473,69 +13473,152 @@
         "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning samt kvarvarande CSS-rörelse. I slutöversynen: nå färgvalen med Tab, aktivera med Enter/Space, kontrollera fokusmarkering och separata blom-/krukträffytor på mobil och fysisk iPad.",
         "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
         "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
+      },
+      {
+        "id": "uiReducedMotion02",
+        "date": "2026-11-13T03:25:19Z",
+        "baseCommit": "9ff7d094235fe499e007259c3b6a353e00344c18",
+        "scope": "Ordinarie ordspelets CSS-rörelse, tangentbordets entré/hover/glöd, bokstavsvisning och levande preferens för sidövergångar. Inga språkbanker eller fonologiska regler ändras.",
+        "overview": {
+          "summary": "Minskad rörelse stoppar ordspelets CSS-animationer och tangentbordets och bokstävernas rörelser. Storleksövergången följer inställningsbyte utan att zoomen återställs.",
+          "remaining": "Övriga Framer-entréer och portalanimationer, faktisk webbläsarvisning, skärmläsare och fysisk iPad återstår."
+        },
+        "findings": [
+          {
+            "id": "ordinary-css-and-keyboard-motion",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Aktivera minskad rörelse. Rubrikens CSS-animation och tangentbordets CSS-glöd samt tangent-/bokstavsentréer saknade fullständig preferenshantering.",
+            "impact": "Dekorativ rörelse fortsatte trots enhetens inställning, även efter föregående rättning av blomma/resultat.",
+            "fix": "En mediaregel inom .word-game-shell stoppar CSS-animationer och övergångstid, även för pseudoelement. Tangentbord och WordDisplay använder stilla slutlägen och avstår skalning på hover/tryck; layoutomkopplarens statiska markering finns kvar.",
+            "preservation": "CSS-regeln återställer inte transform, zoom, display eller färger. Normallägets rubrikanimation och tangentbordsrörelser bevaras; dolda bokstäver avslöjas inte."
+          },
+          {
+            "id": "page-motion-stale-preference",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Ändra systemets minskade rörelse medan ordspelet är monterat. Sidans inline-övergång läste tidigare den befintliga Framer-krokens startvärde.",
+            "fix": "HangmanGame och Keyboard använder befintlig useSystemReducedMotion. Ett faktiskt spelkomponentfall verifierar växling i båda riktningar utan ändrad zoom. Preferensbyte ensamt startar ingen ny vy-fade.",
+            "limits": "Simulerade mediahändelser; ingen fysisk system- eller iPad-kontroll."
+          }
+        ],
+        "verification": {
+          "baselineProductionBuild": "passed-exit0",
+          "beforeTests": {
+            "failed": 5,
+            "passed": 3,
+            "total": 8,
+            "note": "Två kompletterande bevarandefall tillkom därefter."
+          },
+          "afterTests": {
+            "passed": 132,
+            "files": 11,
+            "newCases": 10,
+            "scope": "10 nya rörelse-/CSS-fall, 48 alfabet-/accentfall och 74 befintliga GUI-fall. Två nya testfiler kontrolleras om efter korrigerad typangivelse för media-mocken."
+          },
+          "productionBuild": "passed-exit0",
+          "fullTypecheck": "passed-exit0-4GiB",
+          "contentBuild": "passed-as-part-of-production-build",
+          "compiledCss": {
+            "passed": true,
+            "matchingReducedMotionRules": 1,
+            "note": "Den byggda CSS-filen är parsad: rätt mediaquery, scoped selector, viktiga animation/transition-deklarationer och ingen transform-återställning."
+          },
+          "targetedLint": {
+            "exitCode": 0,
+            "errors": 0,
+            "warnings": 10,
+            "note": "Befintliga hookberoendevarningar i HangmanGame; inga lintfel."
+          },
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "screenReader": false,
+          "actualTTS": false,
+          "limits": "Instrumenterade animationsprop-kontroller, CSS-käll-/produktionsparsning och React/jsdom mot simulerad matchMedia. Detta är inte computed-style-, synlig animations- eller fysisk enhetsacceptans. Body-portaler utanför ordspelsskalet och övriga Framer-entréer är inte fullständigt inventerade.",
+          "ordinaryBankByteIdentical": true,
+          "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+        },
+        "counts": {
+          "newEntries": 0,
+          "linguisticPairsReviewed": 0,
+          "newSoundTasks": 0
+        },
+        "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive återstående Framer-entréer och portalanimationer. I slutöversynen: växla minskad rörelse under en öppen runda och kontrollera stilla rubrik/tangentbord/bokstäver, oförändrad zoom samt pek-, skärmläsar- och iPad-flöden.",
+        "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
+        "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
       }
     ],
-    "latestGuiCheckpoint": "uiFlowerControls01",
+    "latestGuiCheckpoint": "uiReducedMotion02",
     "latestGuiRun": {
-      "id": "uiFlowerControls01",
-      "date": "2026-11-13T02:30:18Z",
-      "baseCommit": "5b2ad57dbfa51e296de22eb44bc33567d65327ae",
-      "scope": "Tangentbords- och skärmläsaråtkomst till befintliga färgval för ordspelets blomma och kruka. Samma paletter och växlingsordning; inga språkbanker ändras.",
+      "id": "uiReducedMotion02",
+      "date": "2026-11-13T03:25:19Z",
+      "baseCommit": "9ff7d094235fe499e007259c3b6a353e00344c18",
+      "scope": "Ordinarie ordspelets CSS-rörelse, tangentbordets entré/hover/glöd, bokstavsvisning och levande preferens för sidövergångar. Inga språkbanker eller fonologiska regler ändras.",
       "overview": {
-        "summary": "Blomma och kruka har två namngivna knappar med tangentbordsfokus och synlig fokusmarkering. Etiketterna följer valt gränssnittsspråk.",
-        "remaining": "Verklig Tab-/Enter-/Space-användning, skärmläsare, pekträffar och fokusmarkering på mobil/iPad samt övrig slutöversyn återstår."
+        "summary": "Minskad rörelse stoppar ordspelets CSS-animationer och tangentbordets och bokstävernas rörelser. Storleksövergången följer inställningsbyte utan att zoomen återställs.",
+        "remaining": "Övriga Framer-entréer och portalanimationer, faktisk webbläsarvisning, skärmläsare och fysisk iPad återstår."
       },
       "findings": [
         {
-          "id": "flower-appearance-pointer-only",
+          "id": "ordinary-css-and-keyboard-motion",
           "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Använd Tab i ordspelet och försök nå blommans respektive krukans färgval. Befintliga onClick satt på div-element utan knappsemantik, namn eller tangentbordsfokus.",
-          "impact": "Färgvalen kunde inte nås via normal tangentbordsnavigering och saknade åtgärdsnamn för skärmläsare.",
-          "fix": "Två nativa type=button-kontroller med separata träffytor och synlig focus-visible-markering. Krukans kant och kropp använder samma knapp. Samma callbacks och palettcykler används, och klick stoppar fortsatt bubbla. Färgval renderas bara när respektive callback finns.",
-          "visualPreservation": "Befintliga ritade delar och deras storlek/placering bevaras; transparenta knappar täcker blomma respektive kruka. Ingen global CSS ändras.",
-          "language": "24 korta GUI-etiketter för de 12 nu valbara språken. HangmanGame förmedlar valt gränssnittsspråk. Modell-/källgranskning, inte modersmålsacceptans eller nya katalogövningar."
+          "reproduction": "Aktivera minskad rörelse. Rubrikens CSS-animation och tangentbordets CSS-glöd samt tangent-/bokstavsentréer saknade fullständig preferenshantering.",
+          "impact": "Dekorativ rörelse fortsatte trots enhetens inställning, även efter föregående rättning av blomma/resultat.",
+          "fix": "En mediaregel inom .word-game-shell stoppar CSS-animationer och övergångstid, även för pseudoelement. Tangentbord och WordDisplay använder stilla slutlägen och avstår skalning på hover/tryck; layoutomkopplarens statiska markering finns kvar.",
+          "preservation": "CSS-regeln återställer inte transform, zoom, display eller färger. Normallägets rubrikanimation och tangentbordsrörelser bevaras; dolda bokstäver avslöjas inte."
+        },
+        {
+          "id": "page-motion-stale-preference",
+          "type": "confirmed",
+          "priority": "P2",
+          "reproduction": "Ändra systemets minskade rörelse medan ordspelet är monterat. Sidans inline-övergång läste tidigare den befintliga Framer-krokens startvärde.",
+          "fix": "HangmanGame och Keyboard använder befintlig useSystemReducedMotion. Ett faktiskt spelkomponentfall verifierar växling i båda riktningar utan ändrad zoom. Preferensbyte ensamt startar ingen ny vy-fade.",
+          "limits": "Simulerade mediahändelser; ingen fysisk system- eller iPad-kontroll."
         }
       ],
       "verification": {
         "baselineProductionBuild": "passed-exit0",
         "beforeTests": {
-          "failed": 16,
-          "passed": 1,
-          "total": 17
+          "failed": 5,
+          "passed": 3,
+          "total": 8,
+          "note": "Två kompletterande bevarandefall tillkom därefter."
         },
         "afterTests": {
-          "passed": 74,
-          "files": 7,
-          "newCases": 19,
-          "scope": "12 språkval, separat aktivering/fokus/bubbla/palettcykel/dekorativ visning och två faktiska spelkomponentfall på sv/en, plus 55 befintliga GUI-fall."
+          "passed": 132,
+          "files": 11,
+          "newCases": 10,
+          "scope": "10 nya rörelse-/CSS-fall, 48 alfabet-/accentfall och 74 befintliga GUI-fall. Två nya testfiler kontrolleras om efter korrigerad typangivelse för media-mocken."
         },
         "productionBuild": "passed-exit0",
         "fullTypecheck": "passed-exit0-4GiB",
         "contentBuild": "passed-as-part-of-production-build",
+        "compiledCss": {
+          "passed": true,
+          "matchingReducedMotionRules": 1,
+          "note": "Den byggda CSS-filen är parsad: rätt mediaquery, scoped selector, viktiga animation/transition-deklarationer och ingen transform-återställning."
+        },
         "targetedLint": {
           "exitCode": 0,
           "errors": 0,
-          "warnings": 11,
-          "note": "Befintliga fast-refresh-/hookberoendevarningar i FlowerDisplay/HangmanGame; inga lintfel."
+          "warnings": 10,
+          "note": "Befintliga hookberoendevarningar i HangmanGame; inga lintfel."
         },
         "actualBrowser": false,
-        "physicalKeyboard": false,
         "physicalIPad": false,
         "screenReader": false,
         "actualTTS": false,
-        "limits": "React/jsdom verifierar nativa knappar, fokuserbarhet och simulerade klick. Browserns verkliga standardaktivering med Enter/Space, visuella pekträffar och fysisk iPad återstår. GUI-etiketter är inte full språkacceptans.",
+        "limits": "Instrumenterade animationsprop-kontroller, CSS-käll-/produktionsparsning och React/jsdom mot simulerad matchMedia. Detta är inte computed-style-, synlig animations- eller fysisk enhetsacceptans. Body-portaler utanför ordspelsskalet och övriga Framer-entréer är inte fullständigt inventerade.",
         "ordinaryBankByteIdentical": true,
         "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
       },
       "counts": {
         "newEntries": 0,
         "linguisticPairsReviewed": 0,
-        "newSoundTasks": 0,
-        "guiLabels": 24,
-        "guiLocales": 12
+        "newSoundTasks": 0
       },
-      "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning samt kvarvarande CSS-rörelse. I slutöversynen: nå färgvalen med Tab, aktivera med Enter/Space, kontrollera fokusmarkering och separata blom-/krukträffytor på mobil och fysisk iPad.",
+      "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive återstående Framer-entréer och portalanimationer. I slutöversynen: växla minskad rörelse under en öppen runda och kontrollera stilla rubrik/tangentbord/bokstäver, oförändrad zoom samt pek-, skärmläsar- och iPad-flöden.",
       "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
       "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
     },

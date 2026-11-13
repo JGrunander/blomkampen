@@ -1,6 +1,7 @@
 import {isWordSeparator} from '@/utils/letterInput';
 import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 
 interface WordDisplayProps {
   word: string;
@@ -10,6 +11,7 @@ interface WordDisplayProps {
 }
 
 const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false }: WordDisplayProps) => {
+  const reduceMotion = useSystemReducedMotion();
   return (
     <div className={keepTogether ? "answer-fit-container" : "contents"} style={keepTogether ? {"--answer-length": Array.from(word.normalize("NFC")).length} as CSSProperties : undefined}>
     <div className={`${keepTogether ? "answer-fit-letters " : ""}flex gap-1.5 sm:gap-2 md:gap-3 justify-center flex-wrap px-2 sm:px-4`}>
@@ -30,17 +32,17 @@ const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false }: W
             className={`w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 lg:w-14 lg:h-16 flex items-center justify-center ${
               isNonLetter ? "" : "border-b-[3px] sm:border-b-4 rounded-b-sm border-amber-400 drop-shadow-[0_0_4px_rgba(251,191,36,0.5)]"
             }`}
-            initial={{ opacity: 0, y: 20 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.08 }}
+            transition={reduceMotion ? { duration: 0 } : { delay: index * 0.08 }}
           >
             <motion.span
               className={`text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold ${
                 !isGuessed && !isNonLetter && gameOver ? "text-destructive" : "text-foreground"
               }`}
-              initial={showLetter ? { scale: 0 } : {}}
+              initial={reduceMotion ? false : showLetter ? { scale: 0 } : {}}
               animate={showLetter ? { scale: 1 } : {}}
-              transition={{ type: "spring", stiffness: 300, damping: 15 }}
+              transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 15 }}
             >
               {showLetter ? letter : ""}
             </motion.span>

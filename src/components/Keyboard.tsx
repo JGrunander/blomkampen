@@ -4,7 +4,8 @@ import CharacterInput from './CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
 import { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
 import { ArrowLeft } from "lucide-react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
 
@@ -34,7 +35,7 @@ interface KeyboardProps {
 const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSystemReducedMotion();
 
   const [variants, setVariants] = useState<string | null>(null);
   const variantPanelId = useId();
@@ -333,13 +334,13 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
         transition-all duration-300 ease-out
         ${
     getButtonStyle(letter)}
-        ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : "cursor-pointer hover:scale-105 active:scale-95"}
+        ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : `cursor-pointer ${reduceMotion ? "" : "hover:scale-105 active:scale-95"}`}
       `}
-    initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
+    initial={reduceMotion ? false : { opacity: 0, scale: 0.5, rotate: -10 }}
     animate={{ opacity: 1, scale: 1, rotate: 0 }}
-    transition={{ delay: Math.min(index, 15) * 0.02, type: "spring", stiffness: 400, damping: 15 }}
-    whileTap={{ scale: 0.9 }}
-    whileHover={!disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}>
+    transition={reduceMotion ? { duration: 0 } : { delay: Math.min(index, 15) * 0.02, type: "spring", stiffness: 400, damping: 15 }}
+    whileTap={reduceMotion ? undefined : { scale: 0.9 }}
+    whileHover={reduceMotion ? undefined : !disabled && !guessedLetters.has(letter) ? { y: -4, rotate: 2 } : {}}>
 
       {letter}
     </motion.button>
@@ -370,18 +371,18 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 
       <motion.div
         className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full mt-2"
-        initial={{ opacity: 0, y: 20 }}
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4 }}>
+        transition={{ duration: reduceMotion ? 0 : 0.4 }}>
 
         {/* Layout toggle + Sign toggle */}
         <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
           <motion.button
             onClick={toggleLayout}
-            className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle ? "animate-[glow-green_2s_ease-in-out_infinite]" : ""}`}
+            className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle && !reduceMotion ? "animate-[glow-green_2s_ease-in-out_infinite]" : ""}`}
             style={blinkToggle ? { boxShadow: '0 0 12px 4px rgba(34,197,94,0.5)' } : undefined}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}>
+            whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+            whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
 
             <motion.span
               className="flex items-center gap-0.5 sm:gap-1"
@@ -404,8 +405,8 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
               style={geographyModePicker ? undefined : { background: '#FF6B6B' }}
               onMouseEnter={e => { if (!geographyModePicker) e.currentTarget.style.background = '#e05555'; }}
               onMouseLeave={e => { if (!geographyModePicker) e.currentTarget.style.background = '#FF6B6B'; }}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.92 }}
+              whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.92 }}
               title={geographyModePicker ? geographyChoiceLabel : gameText(language, "Tillbaka", "Back", "Назад")}
               aria-label={geographyModePicker ? geographyChoiceLabel : gameText(language, "Tillbaka", "Back", "Назад")}
             >
@@ -416,8 +417,8 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
             <motion.button
               onClick={onSignToggle}
               className="relative flex items-center justify-center w-[116px] h-[116px] sm:w-[132px] sm:h-[132px] bg-transparent transition-all overflow-visible"
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}>
+              whileHover={reduceMotion ? undefined : { scale: 1.08 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.92 }}>
               <CircularArrowsSvg className="absolute inset-0 w-full h-full text-foreground pointer-events-none" />
               <span className="relative z-10 text-[8px] sm:text-[9px] font-bold text-white leading-tight text-center -mt-1">✋<br/>{gameText(language,'Dra & Släpp','Drag & Drop','Превуци')}</span>
             </motion.button>

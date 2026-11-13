@@ -20,7 +20,8 @@ import ReactCountryFlag from "@/components/LocalFlag";
 import BabblarnaCharacter from "./BabblarnaCharacter";
 import SignLanguageCharacter from "./SignLanguageCharacter";
 import ToddlerDragDrop from "./ToddlerDragDrop";
-import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 import { WordData, Difficulty, swedishWords } from "@/data/swedishWords";
 import { englishWords } from "@/data/englishWords";
 import { serbianWords } from "@/data/serbianWords";
@@ -330,7 +331,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const setActiveViewScale = separateSoundScale ? setSoundPlayScale : setViewScale;
 
   // Keep gameplay mounted normally: fade the new view without delaying audio cleanup.
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useSystemReducedMotion();
   const gameContentRef = useRef<HTMLDivElement>(null);
   const previousSoundPlay = useRef(soundPlay);
   useEffect(() => {

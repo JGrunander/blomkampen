@@ -392,6 +392,20 @@
   50% { box-shadow: 0 0 20px 8px rgb(255 255 255 / 55%); }
 }
 
+/* Limit this preference to the ordinary game; keep its static zoom and layout. */
+@media (prefers-reduced-motion: reduce) {
+  .word-game-shell,
+  .word-game-shell::before,
+  .word-game-shell::after,
+  .word-game-shell *,
+  .word-game-shell *::before,
+  .word-game-shell *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 
 /* Text grows in normal flow; navigation is never scaled or clipped. */
 .multilingual-game .text-xs { font-size: calc(.75rem * var(--practice-text-scale, 1)); }
