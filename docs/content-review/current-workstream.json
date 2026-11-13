@@ -11471,7 +11471,7 @@
       "en-AU"
     ],
     "activeLocale": "is",
-    "latestCheckpoint": "soundPlayIs02StructuralSourceAndHistoryQA",
+    "latestCheckpoint": "soundPlayIs03InitialSoundsSourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11489,7 +11489,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-is-02-structural-and-history-qa.json",
+    "report": "docs/content-review/sound-play-is-03-onset-source-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12431,24 +12431,27 @@
         "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
-        "status": "Is02: 83 isländska källutkast oberoende strukturkontrollerade, 0 spelbara; rapporteringskontrakt rättat",
+        "status": "Is03: 25 isländska initialljudsutkast på fem muntliga ljudfamiljer, totalt 108 källutkast; 0 spelbara.",
         "complete": false,
         "baseTasks": 0,
         "variants": 0,
-        "draftBaseTasks": 83,
+        "draftBaseTasks": 108,
         "draftMoments": {
           "sentence": 36,
-          "syllables": 47
+          "syllables": 47,
+          "onset": 25
         },
         "newPlayableBaseTasks": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayIs02StructuralSourceAndHistoryQA",
-        "report": "docs/content-review/sound-play-is-02-structural-and-history-qa.json",
-        "remaining": "Is01:s 36 talade fraser och 47 stavelseord är fortfarande oaktiverade. Säker separat isländsk registrering, uttrycklig fonologisk rim-/initial-/slutljudsbank, provlyssnad is-IS-röst, sakljud/licens, individuellt modersmålsgodkännande, Vitest/TSC/bygge, verklig webbläsare och fysisk iPad återstår.",
+        "latestCheckpoint": "soundPlayIs03InitialSoundsSourceQA",
+        "report": "docs/content-review/sound-play-is-03-onset-source-qa.json",
+        "remaining": "25 nya onsetkällor och tidigare 83 muntliga uppgifter är enbart utkast (0 spelbara); full språkregistrering, rim, syntes, finala ljud, sakljud inklusive licens/bild/lyssning, is-IS röst/modersmålsgranskning, Vitest/TSC/bygge, faktisk browser och fysisk iPad kvar.",
         "newBaseTasksInLatestBlock": 0,
         "sourceAuditAssertions": 460,
-        "sourceAuditErrors": 0
+        "sourceAuditErrors": 0,
+        "newDraftBaseTasksInLatestBlock": 25,
+        "sourceAuditAssertionsLatestBlock": 313
       },
       "it": {
         "status": "Väntar på föregående ljudleksspråk",
