@@ -33,10 +33,22 @@ const pictures: Record<keyof typeof activities, Record<string, string>> = {
   "ko": pictures9,
 };
 const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as const;
+// Mandarin oral training and listening memory are distinct. These labels
+// refer to the spoken-language concepts, not written-character counting.
+const chineseModes = [
+  {value:"course",label:"循序练习"},{value:"all",label:"混合练习"},
+  {value:"listen",label:"辨认声音"},{value:"rhyme",label:"找韵脚"},
+  {value:"onset",label:"找声母"},{value:"blend",label:"合成词语"},
+  {value:"memory",label:"听觉记忆"},
+  {value:"first",label:"听一听：第一个"},
+  {value:"middle",label:"听一听：中间"},
+  {value:"last",label:"听一听：最后一个"}
+] as const;
+
 export function localSoundPlay(language: ContentLanguage) {
   if (language === "sv" || language === "en") return undefined;
   const activity = activities[language];
-  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
+  return { ...activity, pictures: pictures[language], modes: language === "fi" ? finnishModes : language === "nb" ? norwegianModes : language === "da" ? danishModes : language === "es" ? spanishModes : language === "fr" ? frenchModes : language === "de" ? germanModes : language === "sr" ? serbianModes : language === "zh-Hans" ? chineseModes : [{value: "listen" as const, label: objectSoundCopy[language].mode}, ...modes.map((value, i) => ({value, label: activity.labels[i]}))] };
 }
 
 export function localRounds(language: ContentLanguage, mode: SoundPlayMode): SoundPlayRound[] {
