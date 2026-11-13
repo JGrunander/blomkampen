@@ -13,6 +13,7 @@ interface FlowerDisplayProps {
   wrongGuesses: number;
   maxWrong: number;
   gameWon: boolean;
+  sad?: boolean;
   scale?: number;
   flowerType?: FlowerType;
   potType?: PotType;
@@ -88,7 +89,7 @@ const getPotColors = (type: PotType): { main: string; rim: string } => {
   return colors[type];
 };
 
-const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange, language = 'sv' }: FlowerDisplayProps) => {
+const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, sad = false, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange, language = 'sv' }: FlowerDisplayProps) => {
   const reduceMotion = useSystemReducedMotion();
   const petalsToShow = maxWrong - wrongGuesses;
   
@@ -263,7 +264,7 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
             transition={reduceMotion ? { duration: 0 } : { type: "spring", delay: 0.2 }}
           >
             <span style={{ fontSize: `${20 * scale}px` }}>
-              {gameWon ? "😊" : wrongGuesses > Math.floor(maxWrong / 2) ? "😟" : "🙂"}
+              {gameWon ? "😊" : sad ? "☹️" : wrongGuesses > Math.floor(maxWrong / 2) ? "😟" : "🙂"}
             </span>
           </motion.div>
         )}

@@ -879,7 +879,15 @@
 }
 
 /* Child-friendly feedback and forward action, with a stable centered flower. */
-.sound-play-signs.sound-play-signs { column-gap: clamp(4px, 1.5vw, 18px); }
+.sound-play-signs.sound-play-signs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); column-gap: clamp(4px, 1.5vw, 18px); }
+.sound-play-signs > h2 { text-align: center; }
+.sound-play-signs .sound-play-correct, .sound-play-signs .sound-play-forward { width: 100%; height: 100%; min-height: clamp(52px, 8vw, 76px); }
+.sound-play-signs .sound-play-sign-slot { align-self: stretch; display: flex; align-items: stretch; }
+@media (max-width: 480px) {
+  .sound-play-signs.sound-play-signs { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr); }
+  .sound-play-signs .sound-play-next-hand { font-size: 1.5rem; }
+  .sound-play-signs .sound-play-forward { flex-wrap: wrap; }
+}
 .sound-play-sign-slot { min-width: 0; max-width: 100%; }
 .sound-play-correct.sound-play-correct,
 .sound-play-forward.sound-play-forward {
