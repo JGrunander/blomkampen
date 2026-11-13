@@ -150,3 +150,17 @@ it("checks explicit Serbian Cyrillic speech counts and distinct memory vs main t
       && round[3]?.unit===(mode==="sentence"?"words":"syllables"))).toBe(true);
   }
 });
+
+it("uses unmixed Serbian Cyrillic picture labels and distinct images in listening memory", () => {
+  const pictures=localSoundPlay("sr")!.pictures;
+  const labels=Object.keys(pictures);
+  expect(labels).toHaveLength(1300);
+  expect(labels.some(label=>/[A-Za-z]/u.test(label) && /[\u0400-\u052f]/u.test(label))).toBe(false);
+  expect(pictures["патлиџан"]).toBe("🍆");
+  for(const round of playableSoundRounds("sr","memory")){
+    expect(round[2]).toHaveLength(3);
+    const images=round[2].map(option=>pictures[option]?.replace(/\uFE0F/g,""));
+    expect(images.every(Boolean)).toBe(true);
+    expect(new Set(images).size).toBe(3);
+  }
+});
