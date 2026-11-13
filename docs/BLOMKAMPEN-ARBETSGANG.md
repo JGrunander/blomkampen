@@ -3460,3 +3460,10 @@ Fortsätt övriga danska verb-/kategori-/temapar och de fem öppna sångkontexte
 Efter återhämtat140 granskades90 direkt/vag-par för10 danska verb på9 ledtrådsspråk.100 texter förbättras utan nya ord:egna vaga scener,tydligare liggande tillstånd förLIGGE och smak i koreansk SMAGE-text.10 plausibla felhandlingar jämförs mot rätt betydelse. Övriga språk och infödda danska par är ingen ärvd acceptans. Se danish-verb-scenes-141.json.
 
 Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart.
+
+
+### Stora arbetslistan – xx:16: danish142, 2026-11-13T22:34:01Z
+
+30 danska/finska/bokmålska stödpar för141:s10 danska verb individuellt modellbedömda och behållna. Faktiska uppslag/kategorispråk verifieras separat;0 texter ändras och0 ord tillkommer.141–142:120 par på12 ledtrådsspråk för10 verb. Tillsammans med138–140 är28 olika danska verb/336 par avstämda,inte alla verb eller hela språket. Se danish-clue-coverage-142.json.
+
+Fortsätt nästa ännu ej avstämd danska verb-/kategori-/temagrupp och fem öppna utländska sångkontexter/Trollmor.138–142 omfattar28 danska verb på12 ledtrådsspråk,inte hela banken. Isländska följer när genomförbar dansk täckning är klar;faktisk TTS/browser/iPad och oberoende språkbedömning kvar i slutöversynen.
