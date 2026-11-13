@@ -1,3 +1,14 @@
+# Aktuella beslut och företräde – 2026-11-13
+
+Denna sektion samlar användarens senaste beslut och ersätter motstridiga äldre instruktioner nedan och i daterade arbetsloggar. Historiska beskrivningar är inte nya uppdrag.
+
+- Förstoringsglaset i rubrikblomman öppnar och stänger endast storleksmenyn. Det får inte starta blinkning, textmarkering eller ändra ABCD/Tangentbord. Tangentbordsläget ändras endast genom dess egen kontroll.
+- Behåll användarens senast godkända lodräta storleksmeny till vänster på större skärmar. Äldre krav på en gemensam stapel under rubriken eller horisontell sidmeny är ersatta. Mobilens befintliga responsiva beteende bevaras.
+- För denna uttryckligen begärda GUI-/publiceringsfelsökning gäller GitHub main → befintlig Cloudflare-produktion på https://blomkampen.joakimgrunander.workers.dev/. Äldre instruktioner om att vänta till nattkörningen eller inte kontrollera Cloudflare hindrar inte denna uppgift. Språkkörningarnas separata avgränsning och scheman ändras inte.
+- Skilj alltid på sparad GitHub-kod, godkänt bygge och verifierad publicering. Ett misslyckat Cloudflare-bygge lämnar den tidigare versionen aktiv. Påstå inte att ändringen syns innan den publicerade versionen kontrollerats.
+- Läs färsk main före skrivning och behåll exklusivt eget lås samt expected-SHA-skydd. Vid konkurrerande ändring: stoppa, bevara utkast och rapportera.
+- Senast kontrollerat: efb19a2a7d1c9ac83f0c8867789a09a18c505942 innehåller tangentbordets frikoppling; dess Workers Builds-kontroll misslyckades. Detaljerad Cloudflare-fellogg har ännu inte lästs. Ingen verifierad felorsak eller lyckad publicering påstås.
+
 # Project rules
 
 - Swedish fingerspelling uses HandAlphabetLetter and the shared 29-cell atlas from the user's 51597.jpg reference. Keep movement arrows and tight printed-letter masks intact; a mask must not cut a finger or an arrow. Never restore the old alfa_*.png illustrations. UI language changes do not change the sign language. The six existing ordinary word-sign images are restored at the user’s request; keep their explicit word mappings.
