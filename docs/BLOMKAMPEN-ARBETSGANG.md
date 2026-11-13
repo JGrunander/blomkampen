@@ -3439,3 +3439,10 @@ Efter sparat danish136 fortsatte systematisk sökning efter svarsläckor. PLANTE
 162 direkt/vag-par för18 danska verb individuellt modellbedömda på nio stödsspråk. Vaga föremålsfragment ersätts med egna handlingsscener;STRIKKE skiljs från HÆKLE genom två stickor,och fransk HENTE-direkttext fullföljs.172 texter rättas utan nya ord,svar,nivåer eller Bornholmslek-ändringar. Alla kontraster och avgränsningar finns i danish-verb-hints-138.json.
 
 Fortsätt dansk kategori-/tematäckning,övriga verbstöd samt fem öppna utländska sångkontexter och Trollmor. 18 verb×9 språk är inte full dansk språkacceptans. Isländska följer när genomförbar dansk täckning är klar;verklig TTS/enhet kvar i slutöversynen.
+
+
+### Stora arbetslistan – xx:16: danish139, 2026-11-13T21:29:36Z
+
+Efter sparat138 granskades18 danska originalpar.17 behålls;STRIKKE får två pinnar och maskornas rörelse som eget stöd,utan facit som synlig ordled.18 granskade par är0 nya ord och1 parförbättring. Sammanlagt138–139:180 par för18 verb på10 ledtrådsspråk. Se danish-native-verbs-139.json.
+
+Fortsätt dansk kategori-/tematäckning,återstående verbpar och de fem öppna utländska sångkontexterna/Trollmor.138–139 täcker18 verb på10 ledtrådsspråk,inte alla danska verb eller hela språket. Isländska följer enligt huvudkön när genomförbar dansk täckning är klar.

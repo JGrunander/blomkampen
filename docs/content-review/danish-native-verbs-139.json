@@ -1,0 +1,51 @@
+{
+  "id": "danish139",
+  "date": "2026-11-13T21:29:36Z",
+  "baseCommit": "2f019c8fb2e46d080b4b80ab2e8fe9c678e70028",
+  "label": "Stora arbetslistan – xx:16",
+  "complete": false,
+  "newEntries": 0,
+  "reviewedPairs": 18,
+  "changedPairs": 1,
+  "changedTexts": 2,
+  "publishedDanishEntries": 1705,
+  "source": "content/source/danish-139.json",
+  "report": "docs/content-review/danish-native-verbs-139.json",
+  "scope": "18 danska originalpar för samma verb som138;17 behålls och1 stickningspar förtydligas. Inga stödöversättningar,facit,nivåer eller antal ändras.",
+  "reviewLevel": "18 danska direkt/vag-par individuellt modellbedömda.17 behålls och1 rättas;inte18 nya ord eller18 fel. Ingen oberoende modersmåls-/TTS-/enhetsacceptans.",
+  "finding": {
+    "entryId": "danish.action.093",
+    "classification": "pedagogical-ambiguity-improvement",
+    "reproduction": "Välj danska STRIKKE och dansk Vag ledtråd. Den gamla texten nämner bara en ullhalsduk.",
+    "impact": "Även virkning kan ge en ullhalsduk. Den vaga texten behöver egen hjälp att avgränsa handlingen.",
+    "rootCause": "Resultatföremålet beskrev inte redskapens rörelse.",
+    "fix": "Direkttexten anger två pinnar och maskor;vag beskriver flytt mellan pinnarna medan halsduken växer. Inget facitord i en dansk sammansättning.",
+    "priority": "P2"
+  },
+  "contrasts": "STRIKKE/HÆKLE:maskor mellan två pinnar kontra en virknål. Övriga17 kontraster finns redan i138 och ändras inte.",
+  "verification": {
+    "contentBuild": true,
+    "focusedTests": {
+      "passed": 789,
+      "files": 14,
+      "failed": 0,
+      "newCases": 20
+    },
+    "applicationTypecheck": true,
+    "productionBuild": true,
+    "targetedLint": true,
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "bankDelta": {
+      "newEntries": 0,
+      "changedEntries": 1,
+      "changedPairs": 1,
+      "changedTexts": 2,
+      "allOtherDataPreserved": true
+    }
+  },
+  "openLinguisticNuance": "VÆLGE/BESTEMME och andra närsynonymer kan överlappa semantiskt. Scenerna är stöd i bokstavsspelet,inte bevis på att varje formulering ensam utesluter alla legitima alternativa verb. Befintliga facit och nivåer ändras inte.",
+  "next": "Stäm av finska/bokmålska ledtrådsuppslag för de18 danska verben separat;de räknas inte som accepterade genom delad bas. Fortsätt därefter övrig dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor.138–139 omfattar18 verb på10 av12 ledtrådsspråk,inte hela språket."
+}
