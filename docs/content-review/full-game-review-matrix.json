@@ -463,6 +463,16 @@
       "check": "Separata kontrollpunkter,fallbackutanGUI,metadatafel,historikbevarande ochsynlig märkt GUI-ruta.",
       "result": "21 tests in2 files,production/content build andfull app typecheck passed. Actualbrowser/iPad acceptance open.",
       "open": "Verklig mobil- och iPad-visning, uppläsning och övrig slutöversyn återstår."
+    },
+    {
+      "run": "uiAccentKeyboard01",
+      "language": "Gemensamt GUI; franska, spanska och tyska accentval samt befintliga alfabetlayouter",
+      "mode": "Ordinarie tangentbord",
+      "scope": "Tangentbordsåtkomst till befintliga accentval i den gemensamma ordspelskomponenten. Franska, spanska och tyska används som GUI-testfall; inga språkbanker eller uttalsregler ändras.",
+      "check": "Nedåtpil, fokus på första tillgängliga accent, använda accenter, Escape, stängning, exakt val, ARIA-koppling och befintliga alfabet-/storleksregler.",
+      "result": "76 tester i 6 filer samt produktions-/innehållsbygge, fullständig typkontroll och riktad lint passerade.",
+      "open": "Verkligt tangentbord, pekskärm, skärmläsare och fysisk iPad återstår tillsammans med övrig slutöversyn.",
+      "verification": "React/jsdom med simulerade händelser är inte verklig webbläsar-, pekskärms-, skärmläsar- eller språkacceptans."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

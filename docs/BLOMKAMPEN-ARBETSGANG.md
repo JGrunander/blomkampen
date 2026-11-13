@@ -3322,3 +3322,7 @@ Bas e98efc19. Efter arbetsyteunderhåll återställdes aktuella spårade filer v
 ### uiStatusStreams01 – separata kontrollpunkter,2026-11-13
 
 Pinnadmainb34c2a57 harredan markeratäldre engelska startspärren somhistorisk/ersatt. Språkstatusen ändras inte här. Bekräftad översiktsbrist:GUI-rapporter fanns iarbetsstatus menprojekterades inte till/oversikt. GUI fårnu egenmärkt ruta ochvaliderad explicitkontrollpunkt,utanattflytta ord-/ljud-ID:n ellerräknare. latestCheckpoint behålls förregistrerad ord-/ledtrådsreparation;checkpointRoles förklararfälten.8 nya regressioner fallerade föreändring. Resultat iui-status-streams-01.json. Ingen språkbank/CSS/schemaredigering ellerCloudflare-prob.
+
+### uiAccentKeyboard01 – accentval med tangentbord, 2026-11-13
+
+Bas 16a637fb. Alla återställda spårade filer matchade GitHub-blobbarnas SHA och grundbygget passerade. Nio riktade regressioner bekräftade fokusbrister före rättningen. Nedåtpilen fokuserar nu första tillgängliga accent. Escape, stängknappen och exakt bokstavsval återför fokus till grundbokstaven; båda öppnarna har aria-controls. Totalt 76 tester i sex filer, produktions-/innehållsbygge, fullständig typkontroll och riktad lint passerade. Se ui-accent-keyboard-01.json och granskningsmatrisen. Inga språkbanker, fonologiska beslut, CSS eller scheman ändras. Testerna är React/jsdom; fysisk tangentbords-, skärmläsar-, pekskärms- och iPad-kontroll återstår. Eget flock, färsk main och expected_sha krävs; Cloudflare hanteras separat.

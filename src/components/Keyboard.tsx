@@ -2,7 +2,7 @@ import {gameText} from '@/content/gameLocale';
 import GeographyChoiceIcon from './GeographyChoiceIcon';
 import CharacterInput from './CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import CircularArrowsSvg from "./CircularArrowsSvg";
@@ -37,6 +37,19 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
   const reduceMotion = useReducedMotion();
 
   const [variants, setVariants] = useState<string | null>(null);
+  const variantPanelId = useId();
+  const variantPanelRef = useRef<HTMLDivElement>(null);
+  const letterButtons = useRef(new Map<string, HTMLButtonElement>());
+  const focusVariantsOnOpen = useRef(false);
+  const focusFirstVariant = () => variantPanelRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus();
+  const closeVariants = () => {
+    if (variants) letterButtons.current.get(variants)?.focus();
+    setVariants(null);
+  };
+  useLayoutEffect(() => {
+    if (variants && focusVariantsOnOpen.current) focusFirstVariant();
+    focusVariantsOnOpen.current = false;
+  }, [variants]);
   const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const held = useRef(false);
   const clearHold = () => { if (holdTimer.current) clearTimeout(holdTimer.current); };
@@ -188,7 +201,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 
   const getRows = () => {
     if(language==='de'||language==='es'||language==='ja'||language==='fr'||language==='nb'||language==='fi'||language==='da'){
-      let letters=Array.from(alphabetFor(language));
+      const letters=Array.from(alphabetFor(language));
       if(layout==='qwerty'&&language==='fr')return ['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(row=>Array.from(row));
       if(layout==='qwerty'&&language==='de')return [...['QWERTZUIOPÜ','ASDFGHJKLÖÄ','YXCVBNM'].map(row=>Array.from(row))];
       if(layout==='qwerty'&&language==='es')return ['QWERTYUIOP','ASDFGHJKLÑ','ZXCVBNM'].map(row=>Array.from(row));
@@ -279,11 +292,23 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
   const renderButton = (letter: string, index: number) =>
   <div key={letter} className={!isQwerty || language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
   <motion.button
+    ref={button => { if (button) letterButtons.current.set(letter, button); else letterButtons.current.delete(letter); }}
     type="button"
     aria-label={letter}
     aria-expanded={alternatives(letter) ? variants===letter : undefined}
+    aria-controls={alternatives(letter) ? variantPanelId : undefined}
     aria-keyshortcuts={alternatives(letter) ? "ArrowDown" : undefined}
-    onKeyDown={e=>{if(alternatives(letter)&&e.key==="ArrowDown"){e.preventDefault();setVariants(letter);}if(e.key==="Escape")setVariants(null);}}
+    onKeyDown={e => {
+      if (!disabled && alternatives(letter) && e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (variants === letter) focusFirstVariant();
+        else {
+          focusVariantsOnOpen.current = true;
+          setVariants(letter);
+        }
+      }
+      if (e.key === 'Escape') closeVariants();
+    }}
     onPointerDown={(e) => {
       if(e.button!==0)return;
       clearHold();
@@ -318,7 +343,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 
       {letter}
     </motion.button>
-    {alternatives(letter) && <button type="button" aria-label={letter+' · '+alternatives(letter)} aria-expanded={variants===letter} disabled={disabled} onClick={()=>{clearHold();held.current=false;setVariants(variants===letter?null:letter);}} className="absolute -bottom-1 -right-1 rounded-full bg-white border border-primary/30 w-5 h-5 text-xs leading-none shadow">▾</button>}
+    {alternatives(letter) && <button type="button" aria-label={letter+' · '+alternatives(letter)} aria-expanded={variants===letter} aria-controls={variantPanelId} disabled={disabled} onClick={()=>{clearHold();held.current=false;setVariants(variants===letter?null:letter);}} className="absolute -bottom-1 -right-1 rounded-full bg-white border border-primary/30 w-5 h-5 text-xs leading-none shadow">▾</button>}
     </div>;
 
 
@@ -417,9 +442,16 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
           })}
         </div>
 
-        {variants && isQwerty && <div role="group" aria-label={variants} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">
-          {Array.from(alternatives(variants)).map(c=><button type="button" key={c} disabled={disabled||guessedLetters.has(c)} onClick={()=>{setVariants(null);onGuess(c);}} className={`rounded-xl min-w-10 min-h-10 px-2 text-xl font-bold ${getButtonStyle(c)}`}>{c}</button>)}
-          <button type="button" aria-label={gameText(language,'Stäng','Close','Затвори')} onClick={()=>setVariants(null)} className="px-3">×</button>
+        {variants && isQwerty && <div id={variantPanelId} ref={variantPanelRef} role="group" aria-label={variants}
+          onKeyDown={e => {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              e.stopPropagation();
+              closeVariants();
+            }
+          }} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">
+          {Array.from(alternatives(variants)).map(c=><button type="button" key={c} disabled={disabled||guessedLetters.has(c)} onClick={()=>{closeVariants();onGuess(c);}} className={`rounded-xl min-w-10 min-h-10 px-2 text-xl font-bold ${getButtonStyle(c)}`}>{c}</button>)}
+          <button type="button" aria-label={gameText(language,'Stäng','Close','Затвори')} onClick={closeVariants} className="px-3">×</button>
         </div>}
 
       </motion.div>
