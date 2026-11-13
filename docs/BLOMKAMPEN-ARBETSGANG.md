@@ -3427,3 +3427,8 @@ Fortsätt dansk kategori-/tematäckning och lokalt belagda sångmål. Fem äldre
 Nio danska ordluckor och108 egna språkvisa direkt/vag-par från osparade run87/88 återförs selektivt mot färsk main 7c583d7826c446eb65b320c0407b26466b768a60. Fem nya primära svarsstavningar;1 Lätt,5 Medel,3 Svår. Två vaga SLÅR-ledtrådar avslöjade svaret och är rättade. Alla tidigare ord/nivåer och senare GUI/ljudbanker bevaras. Separat typfix ersätter oåtkomlig reservgren med uttömmande tabell för exakt samma listor inklusive senaste koreanska sentence-valet;ingen fonologi eller ljudacceptans övertas. Se danish-native-song-136.json och ordinary-shared-type-03.json.
 
 Fortsätt dansk kategori-/tematäckning och källbelagda sångmål. Fem äldre utländska sångkontexter och Trollmor kvarstår; den nya danska lammvisan är inte ull-/full-visan och riktnings-HJEM ersätter inte ДОМ-substantiv. Fortsätt isländska när genomförbart danskt innehåll är klart. Röst-/enhetspunkter kvar i slutöversynen.
+
+
+### Stora arbetslistan – xx:16: danish137
+
+Efter sparat danish136 fortsatte systematisk sökning efter svarsläckor. PLANTE i fransk direktledtråd,FEST i svensk direktledtråd och IRLAND i bokmål/danska ordleden Nordirland rättas. PLANTE:s nio översatta vaga substantivfragment ersätts med egna scener för verbhandlingen.12 par/13 texter ändras,0 nya poster. Se danish-clue-review-137.json. Alla facit,nivåer,kategorier och geografiska kopplingar bevaras;Bornholmslek berörs inte.
