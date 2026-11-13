@@ -1,0 +1,63 @@
+{
+  "id": "uiFlowerControls01",
+  "date": "2026-11-13T02:30:18Z",
+  "baseCommit": "5b2ad57dbfa51e296de22eb44bc33567d65327ae",
+  "scope": "Tangentbords- och skärmläsaråtkomst till befintliga färgval för ordspelets blomma och kruka. Samma paletter och växlingsordning; inga språkbanker ändras.",
+  "overview": {
+    "summary": "Blomma och kruka har två namngivna knappar med tangentbordsfokus och synlig fokusmarkering. Etiketterna följer valt gränssnittsspråk.",
+    "remaining": "Verklig Tab-/Enter-/Space-användning, skärmläsare, pekträffar och fokusmarkering på mobil/iPad samt övrig slutöversyn återstår."
+  },
+  "findings": [
+    {
+      "id": "flower-appearance-pointer-only",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Använd Tab i ordspelet och försök nå blommans respektive krukans färgval. Befintliga onClick satt på div-element utan knappsemantik, namn eller tangentbordsfokus.",
+      "impact": "Färgvalen kunde inte nås via normal tangentbordsnavigering och saknade åtgärdsnamn för skärmläsare.",
+      "fix": "Två nativa type=button-kontroller med separata träffytor och synlig focus-visible-markering. Krukans kant och kropp använder samma knapp. Samma callbacks och palettcykler används, och klick stoppar fortsatt bubbla. Färgval renderas bara när respektive callback finns.",
+      "visualPreservation": "Befintliga ritade delar och deras storlek/placering bevaras; transparenta knappar täcker blomma respektive kruka. Ingen global CSS ändras.",
+      "language": "24 korta GUI-etiketter för de 12 nu valbara språken. HangmanGame förmedlar valt gränssnittsspråk. Modell-/källgranskning, inte modersmålsacceptans eller nya katalogövningar."
+    }
+  ],
+  "verification": {
+    "baselineProductionBuild": "passed-exit0",
+    "beforeTests": {
+      "failed": 16,
+      "passed": 1,
+      "total": 17
+    },
+    "afterTests": {
+      "passed": 74,
+      "files": 7,
+      "newCases": 19,
+      "scope": "12 språkval, separat aktivering/fokus/bubbla/palettcykel/dekorativ visning och två faktiska spelkomponentfall på sv/en, plus 55 befintliga GUI-fall."
+    },
+    "productionBuild": "passed-exit0",
+    "fullTypecheck": "passed-exit0-4GiB",
+    "contentBuild": "passed-as-part-of-production-build",
+    "targetedLint": {
+      "exitCode": 0,
+      "errors": 0,
+      "warnings": 11,
+      "note": "Befintliga fast-refresh-/hookberoendevarningar i FlowerDisplay/HangmanGame; inga lintfel."
+    },
+    "actualBrowser": false,
+    "physicalKeyboard": false,
+    "physicalIPad": false,
+    "screenReader": false,
+    "actualTTS": false,
+    "limits": "React/jsdom verifierar nativa knappar, fokuserbarhet och simulerade klick. Browserns verkliga standardaktivering med Enter/Space, visuella pekträffar och fysisk iPad återstår. GUI-etiketter är inte full språkacceptans.",
+    "ordinaryBankByteIdentical": true,
+    "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+  },
+  "counts": {
+    "newEntries": 0,
+    "linguisticPairsReviewed": 0,
+    "newSoundTasks": 0,
+    "guiLabels": 24,
+    "guiLocales": 12
+  },
+  "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning samt kvarvarande CSS-rörelse. I slutöversynen: nå färgvalen med Tab, aktivera med Enter/Space, kontrollera fokusmarkering och separata blom-/krukträffytor på mobil och fysisk iPad.",
+  "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
+  "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
+}

@@ -493,6 +493,16 @@
       "result": "55 tester i sex filer, produktions-/innehållsbygge och full typkontroll passerade. Riktad lint: 0 fel och 1 befintlig fast-refresh-varning.",
       "open": "Övriga animationer och CSS-effekter samt verklig enhets-, skärmläsar- och iPad-kontroll återstår i slutöversynen.",
       "verification": "Animationsprop-kontroller med instrumenterade motion-element och separat verklig React-hook mot simulerad matchMedia. Inte fysisk rörelse-, webbläsar- eller enhetsacceptans. Ingen fullständig kontroll av samtliga animationer/CSS i spelet."
+    },
+    {
+      "run": "uiFlowerControls01",
+      "language": "12 GUI-språkval; sv/en i faktisk HangmanGame-komponent",
+      "mode": "Färgval för blomma och kruka",
+      "scope": "Tangentbords- och skärmläsaråtkomst till befintliga färgval för ordspelets blomma och kruka. Samma paletter och växlingsordning; inga språkbanker ändras.",
+      "check": "Namngivna nativa knappar, fokus, en krukknapp, separata callbacks/bubbla, palettcykel, dekorativa anrop utan kontroller och faktisk spelkoppling.",
+      "result": "74 tester i sju filer, produktions-/innehållsbygge och full typkontroll passerade. Lint: inga fel, 11 befintliga varningar.",
+      "open": "Verklig Tab-/Enter-/Space-användning, skärmläsare, pekträffar och fokusmarkering på mobil/iPad samt övrig slutöversyn återstår.",
+      "verification": "React/jsdom verifierar nativa knappar, fokuserbarhet och simulerade klick. Browserns verkliga standardaktivering med Enter/Space, visuella pekträffar och fysisk iPad återstår. GUI-etiketter är inte full språkacceptans."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

@@ -1,5 +1,6 @@
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
 import { motion, AnimatePresence } from "framer-motion";
+import type { ContentLanguage } from '@/content/validation';
 
 export type FlowerType = "classic" | "sunflower" | "tulip" | "rose" | "daisy";
 export type PotType = "terracotta" | "blue" | "green" | "purple" | "gold";
@@ -8,6 +9,7 @@ const flowerTypes: FlowerType[] = ["classic", "sunflower", "tulip", "rose", "dai
 const potTypes: PotType[] = ["terracotta", "blue", "green", "purple", "gold"];
 
 interface FlowerDisplayProps {
+  language?: ContentLanguage;
   wrongGuesses: number;
   maxWrong: number;
   gameWon: boolean;
@@ -17,6 +19,21 @@ interface FlowerDisplayProps {
   onFlowerTypeChange?: (type: FlowerType) => void;
   onPotTypeChange?: (type: PotType) => void;
 }
+
+const appearanceLabels: Record<ContentLanguage, { flower: string; pot: string }> = {
+  sv: { flower: 'Ändra blommans färg', pot: 'Ändra krukans färg' },
+  en: { flower: 'Change flower color', pot: 'Change pot color' },
+  fi: { flower: 'Vaihda kukan väriä', pot: 'Vaihda ruukun väriä' },
+  nb: { flower: 'Endre blomstens farge', pot: 'Endre blomsterpottens farge' },
+  da: { flower: 'Skift blomstens farve', pot: 'Skift urtepottens farve' },
+  de: { flower: 'Blütenfarbe ändern', pot: 'Topffarbe ändern' },
+  es: { flower: 'Cambiar el color de la flor', pot: 'Cambiar el color de la maceta' },
+  fr: { flower: 'Changer la couleur de la fleur', pot: 'Changer la couleur du pot' },
+  sr: { flower: 'Промени боју цвета', pot: 'Промени боју саксије' },
+  'zh-Hans': { flower: '更改花朵颜色', pot: '更改花盆颜色' },
+  ja: { flower: '花の色を変える', pot: '植木鉢の色を変える' },
+  ko: { flower: '꽃 색 바꾸기', pot: '화분 색 바꾸기' },
+};
 
 export const getFlowerColors = (type: FlowerType, count: number): string[] => {
   const colorSchemes: Record<FlowerType, string[]> = {
@@ -71,7 +88,7 @@ const getPotColors = (type: PotType): { main: string; rim: string } => {
   return colors[type];
 };
 
-const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange }: FlowerDisplayProps) => {
+const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType = "classic", potType = "terracotta", onFlowerTypeChange, onPotTypeChange, language = 'sv' }: FlowerDisplayProps) => {
   const reduceMotion = useSystemReducedMotion();
   const petalsToShow = maxWrong - wrongGuesses;
   
@@ -125,24 +142,30 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
     >
       {/* Pot - clickable */}
       <div 
-        className="absolute bottom-0 rounded-b-2xl rounded-t-lg shadow-soft cursor-pointer transition-colors duration-300" 
+        className="absolute bottom-0 rounded-b-2xl rounded-t-lg shadow-soft transition-colors duration-300"
         style={{ 
           width: `${80 * scale}px`, 
           height: `${64 * scale}px`,
           background: `linear-gradient(to bottom, ${potColors.main}, ${potColors.rim})`,
         }}
-        onClick={handlePotClick}
       />
       <div 
-        className="absolute rounded-t-lg shadow-soft cursor-pointer transition-colors duration-300" 
+        className="absolute rounded-t-lg shadow-soft transition-colors duration-300"
         style={{ 
           bottom: `${56 * scale}px`, 
           width: `${96 * scale}px`, 
           height: `${16 * scale}px`,
           backgroundColor: potColors.rim,
         }}
-        onClick={handlePotClick}
       />
+      {onPotTypeChange && <button
+        type="button"
+        lang={language}
+        aria-label={appearanceLabels[language].pot}
+        onClick={handlePotClick}
+        className="absolute bottom-0 z-20 appearance-none border-0 bg-transparent p-0 rounded-lg cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+        style={{ width: `${96 * scale}px`, height: `${72 * scale}px` }}
+      />}
       
       {/* Stem */}
       <motion.div 
@@ -191,13 +214,20 @@ const FlowerDisplay = ({ wrongGuesses, maxWrong, gameWon, scale = 1, flowerType 
       
       {/* Flower head container - clickable */}
       <motion.div 
-        className="absolute flex items-center justify-center cursor-pointer"
-        onClick={handleFlowerClick}
+        className="absolute flex items-center justify-center"
         style={{ bottom: `${128 * scale}px` }}
         initial={false}
         animate={reduceMotion ? { scale: 1, rotate: 0 } : gameWon ? { scale: [1, 1.2, 1], rotate: [0, 10, -10, 0] } : {}}
         transition={{ duration: reduceMotion ? 0 : 0.5, repeat: gameWon && !reduceMotion ? Infinity : 0, repeatDelay: 1 }}
       >
+        {onFlowerTypeChange && <button
+          type="button"
+          lang={language}
+          aria-label={appearanceLabels[language].flower}
+          onClick={handleFlowerClick}
+          className="absolute z-20 appearance-none border-0 bg-transparent p-0 rounded-full cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          style={{ width: `${100 * scale}px`, height: `${100 * scale}px` }}
+        />}
         {/* Petals */}
         <AnimatePresence>
           {petalPositions.slice(0, petalsToShow).map((pos, index) => (
