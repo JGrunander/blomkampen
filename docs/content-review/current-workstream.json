@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "nb",
-    "latestCheckpoint": "soundPlayNb04OralQA",
+    "latestCheckpoint": "soundPlayNb05FeedbackQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-nb-02.json",
+    "report": "docs/content-review/sound-play-nb-05-feedback-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11692,9 +11692,9 @@
         "feasibleQaCheckpoint": "soundPlayNb01QA"
       },
       "nb": {
-        "status": "Aktivt bokmål: källbank Nb02 bevarad (401 huvuduppgifter +5306 minnen). Nb03 rättar att gränssnittet tidigare hoppade över deck-urval/slumpning för nb, samt svensk bildvalsrubrik.",
+        "status": "Aktivt bokmål: Nb05 kompletterar rättningsfeedback och gör den synlig efter rätt svar. Innehållsbank Nb02–Nb04 oförändrad.",
         "baseTasks": 401,
-        "remaining": "Norsk modersmålsgranskning av de 76 muntliga uppgifterna, 24 rimpar samt 264 förstljud och 24 synteser återstår utöver textbaserad kontroll; provlyssning nb-NO, sex SVG i verklig browser, iPad och fulla Vitest/TypeScript/bygge återstår. Miljö: git ls-remote blockerad av DNS, ingen komplett checkout eller npm-dependencies. Fi-FI TTS och fysisk iPad kvar separat. Därefter fortsätt da automatiskt.",
+        "remaining": "Individuell modersmåls-/uttalsbedömning av bokmåls rim, begynnelseljud och sammansättningar samt nb-NO TTS kvar. Nb05 exekverade 388 käll-/bild-/frågekontroller, men Vitest/typkontroll/bygge och browser/iPad återstår. Fortsätt bokmål eller övergå da efter genomförbar QA; fi-FI TTS/iPad separat.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11735,8 +11735,8 @@
           }
         },
         "variants": 3401,
-        "latestCheckpoint": "soundPlayNb03DeckQA",
-        "latestReport": "docs/content-review/sound-play-nb-03-qa.json",
+        "latestCheckpoint": "soundPlayNb05FeedbackQA",
+        "latestReport": "docs/content-review/sound-play-nb-05-feedback-qa.json",
         "newBaseTasksInLatestBlock": 0,
         "correctedPictureMappingsInLatestBlock": 6,
         "testsExecutedInLatestBlock": false,
@@ -11746,7 +11746,9 @@
         "newSentenceTasksInLatestBlock": 36,
         "newSyllableTasksInLatestBlock": 40,
         "correctedRuntimeSelectionRulesInLatestBlock": 1,
-        "correctedNorwegianUiLabelsInLatestBlock": 1
+        "correctedNorwegianUiLabelsInLatestBlock": 1,
+        "correctedBaseTasksInLatestBlock": 0,
+        "correctedFeedbackRulesInLatestBlock": 2
       },
       "da": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12001,8 +12003,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt språkegen fonologisk och ljudmässig QA i nb; tillgänglig testmiljö först när komplett checkout finns. Därefter da automatiskt utan nytt godkännande. :16 får inte skriva Bornholmslek.",
-    "latestVerifiedRun": "Nb04: 0 nya/korrigerade grunduppgifter; 36 norska meningar, 40 stavelseord, 24 rimpar, 24 sammansättningar och 264 begynnelsepar strukturellt avstämda. 24 sammansättningar får muntlig paus i stället för plus; norsk kursrubrik använder 'Sett sammen ord'. JS-kontroller körda, ingen Vitest/tsc/bygge/TTS/browser/iPad.",
+    "next": "Fortsätt granska bokmålets hörbara fonem, felalternativ och uttalsvariation. Rätta endast konkreta fynd och starta därefter da automatiskt. TTS/browser/iPad markeras öppna; :16 får inte skriva Bornholmslek.",
+    "latestVerifiedRun": "Nb05: 0 nya/korrigerade grunduppgifter. Bokmåls rättningsfeedback för 24 rimpar, 264 begynnelseljud och 24 sammansättningar får pedagogiska förklaringar; korrekt ord- och stavelseantal visas. 388 källrader i JS-kontroller, 0 struktur-/bildfel. Ej Vitest/tsc/bygge/TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12595,6 +12597,27 @@
         "correctedExistingBaseTasks": 0,
         "correctedTtsPromptFormattingRules": 1,
         "correctedNorwegianStageLabels": 1,
+        "baseTasks": 401,
+        "separateMemoryBaseTasks": 5306,
+        "variants": 3401,
+        "independentJavascriptAuditExecuted": true,
+        "testsExecuted": false,
+        "actualTTS": false,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "complete": false
+      },
+      "soundPlayNb05FeedbackQA": {
+        "id": "soundPlayNb05FeedbackQA",
+        "date": "2026-11-13T03:52:59.343Z",
+        "baseCommit": "10e0d3e14160b4aa46d450394fdea8430e91aa38",
+        "report": "docs/content-review/sound-play-nb-05-feedback-qa.json",
+        "language": "nb",
+        "newBaseTasks": 0,
+        "correctedExistingBaseTasks": 0,
+        "correctedFeedbackRules": 2,
+        "sourceRowsChecked": 388,
+        "explanationMappingsChecked": 312,
         "baseTasks": 401,
         "separateMemoryBaseTasks": 5306,
         "variants": 3401,

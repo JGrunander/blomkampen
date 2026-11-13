@@ -216,7 +216,15 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const englishCompound = english && correct ? round[0].match(/^What word do you get when you put (.+) and (.+) together\?$/) : null;
     const englishComparison = english && correct ? round[0].match(/^Which word (starts|ends) with the same sound as (.+)\?$/) : null;
     const englishExplanation = englishCompound ? `${englishCompound[1]} and ${englishCompound[2]} make ${word}.` : englishComparison ? `${word} and ${englishComparison[2]} ${englishComparison[1] === 'starts' ? 'start' : 'end'} with the same sound.` : word + ".";
-    const reply = soundPlayText(correct ? correctLabel + " " + (english ? englishExplanation : explanation) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
+    // Norwegian correctness feedback explains the oral relation, not just the answer word.
+    const norwegianRhyme = norwegian && correct ? round[0].match(/^Hva rimer på «(.+)»\\?$/u) : null;
+    const norwegianOnset = norwegian && correct ? round[0].match(/^Hvilket ord begynner med samme lyd som «(.+)»\\?$/u) : null;
+    const norwegianCompound = norwegian && correct ? round[0].match(/^Hvilket ord får du av disse delene\\? (.+) \\+ (.+)$/u) : null;
+    const norwegianExplanation = norwegianRhyme ? `${word} rimer på ${norwegianRhyme[1]}.`
+      : norwegianOnset ? `${word} og ${norwegianOnset[1]} begynner med samme lyd.`
+      : norwegianCompound ? `${norwegianCompound[1]} og ${norwegianCompound[2]} blir ${word}.`
+      : `${word}.`;
+    const reply = soundPlayText(correct ? correctLabel + " " + (norwegian ? norwegianExplanation : english ? englishExplanation : explanation) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
     setFeedback(reply);
     // Feedback is visual only; never start speech automatically after an answer.
@@ -270,6 +278,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>
           </div>)}</div>}
+        {norwegian && solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
         {!solved && <p role="status">{oral && feedback ? (norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : "Försök igen") : feedback}</p>}
       </>
   </section>;
