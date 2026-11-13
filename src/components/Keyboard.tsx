@@ -334,7 +334,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
         ${!isQwerty || language!=='sv' ? "!w-full min-w-0 select-none touch-manipulation" : ""}
         select-none touch-manipulation
         rounded-lg sm:rounded-xl md:rounded-2xl font-bold
-        transition-all duration-300 ease-out
+        transition-[width,height,font-size,line-height,background-color] duration-150 ease-out motion-reduce:transition-none
         ${
     getButtonStyle(letter)}
         ${disabled || guessedLetters.has(letter) ? "cursor-not-allowed" : `cursor-pointer ${reduceMotion ? "" : "hover:scale-105 active:scale-95"}`}
