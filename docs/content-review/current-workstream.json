@@ -13772,83 +13772,160 @@
         "next": "Fortsätt ordinarie GUI-/spelregel-/tillgänglighetsgranskning: kvarvarande Framer-/portalanimationer och hjälpmedelsläsning i övriga maskade vyer. Följ upp separat sånginventeringens nio/tolv språk. I slutöversynen: läs ogissad/partiell/färdig mask med VoiceOver/NVDA; kontrollera E/É, avskiljare, ord-/ledtrådsspråk, ny runda/sångbyte och fysisk iPad.",
         "cloudflare": "Separat uppskjutet; inga prober eller publiceringsanspråk.",
         "status": "implemented-source-component-production-typecheck-verified;physical-screenreader-open"
+      },
+      {
+        "id": "uiResultActions01",
+        "date": "2026-11-13T07:31:36.675Z",
+        "baseCommit": "c33822e1e573047b1a17b8a7fa261e3d0c2a6474",
+        "scope": "Resultatrutans nästa-ord-knapp på alla tolv GUI-språk samt minskad CSS-rörelse på resultatknappar i body-portalen. Inga språkbanker, fonologiska regler eller gissningsalgoritmer ändras.",
+        "overview": {
+          "summary": "Nästa-ord-knappen använder nu finska, bokmål, danska och förenklad kinesiska. Båda resultatknapparnas hovringsrörelse stängs av vid minskad rörelse.",
+          "remaining": "Faktisk webbläsar-/skärmläsar- och iPad-kontroll, övriga entré-/portalanimationer och den befintliga sångspråksluckan återstår."
+        },
+        "findings": [
+          {
+            "id": "next-word-label-locale-fallback",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Avsluta en runda med finska, bokmål, danska eller zh-Hans som gränssnittsspråk, både vid vinst och förlust. Knappen visar New word.",
+            "impact": "Barn möttes av ett främmande åtgärdsnamn efter rundan trots valt språk.",
+            "fix": "Tre saknade GUI-texter läggs till och den kinesiska nyckeln zh rättas till registrerade zh-Hans. Record för hela ContentLanguage-unionen ger byggfel om en registrerad nyckel saknas. Övriga åtta knapptexter bevaras.",
+            "review": "Seuraava sana, Nytt ord och Nyt ord är modell-/källgranskade GUI-texter. Befintlig kinesisk text 新词 återanvänds. Ingen ny ordpost eller språk-/TTS-acceptans."
+          },
+          {
+            "id": "result-button-motion-outside-shell",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Öppna resultatrutan med minskad rörelse. Dess body-portal ligger utanför .word-game-shell; actionButtonClass hade transition-all och hover-översättning utan egen preferensregel.",
+            "impact": "De två resultatknapparna behöll dekorativ hovringsrörelse trots att övriga rutan redan använder minskad rörelse.",
+            "fix": "Båda knappar får mediaavgränsade transform-none och transition-none med important så att hover-specificitet inte överstyr. Vanliga hover-/fokusstilar, knapparnas storlek och handlingar bevaras.",
+            "limits": "Komponentklasser och byggd CSS kontrolleras; ingen faktisk pek-/mus- eller synlig rörelseacceptans."
+          }
+        ],
+        "verification": {
+          "baselineProductionBuild": "passed-exit0",
+          "beforeTests": {
+            "failed": 9,
+            "passed": 16,
+            "total": 25
+          },
+          "afterTests": {
+            "passed": 209,
+            "files": 17,
+            "newCases": 25,
+            "scope": "207 tester i ren samlad körning av 16 filer samt 2 riktade sång-UI-fall. De 6 övriga sångfallen ingår inte i den riktade körningen; tidigare språkinventeringsfel förblir öppet."
+          },
+          "productionBuild": "passed-exit0",
+          "contentBuild": "passed-as-part-of-production-build",
+          "fullTypecheck": "passed-exit0-4GiB",
+          "lint": {
+            "exitCode": 0,
+            "errors": 0,
+            "warnings": 0
+          },
+          "compiledCss": {
+            "passed": true,
+            "rules": 2,
+            "scope": "Parsad produktions-CSS: båda important-deklarationerna finns inom prefers-reduced-motion:reduce. Ingen fysisk eller computed-style-acceptans."
+          },
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "screenReader": false,
+          "actualTTS": false,
+          "ordinaryBankByteIdentical": true,
+          "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+        },
+        "counts": {
+          "newEntries": 0,
+          "newSoundTasks": 0,
+          "linguisticPairsReviewed": 0,
+          "guiLabelsAdded": 3,
+          "guiLocaleKeyFixed": 1,
+          "guiLocalesTested": 12,
+          "resultButtonsWithReducedMotion": 2
+        },
+        "recovery": "Tidigare byggkopior saknades efter arbetsytans underhåll. Återställt aktuell GitHub-version, kontrollerat varje spårad fils blob-SHA mot pinnad main och installerat från befintlig package-lock. Föråldrade nedladdningslänkar ersattes; även filer hämtade via ny main-länk måste stämma exakt mot pinnad blob-SHA. Tillfälliga länkfiler borttagna. Eget livstidsbundet flock; färsk main och expected_sha före sparning; ingen force/sammanslagning.",
+        "next": "Fortsätt ordinarie tillgänglighets-/spelregelgranskning, kvarvarande Framer-/portalanimationer och hjälpmedelsläsning i övriga maskade vyer. I slutöversynen: öppna resultatrutan på alla språk, kontrollera nästa-ord-fokus och aktivering samt minskad rörelse i faktisk webbläsare och på fysisk iPad. Sångernas nio/tolv språk förblir en separat öppen punkt.",
+        "cloudflare": "Separat uppskjutet; inga prober eller deploymentanspråk.",
+        "status": "implemented-source-component-production-typecheck-css-verified;actual-device-open"
       }
     ],
-    "latestGuiCheckpoint": "uiWordMask01",
+    "latestGuiCheckpoint": "uiResultActions01",
     "latestGuiRun": {
-      "id": "uiWordMask01",
-      "date": "2026-11-13T06:23:02.019Z",
-      "baseCommit": "e6fba4e55bff223c73d022e2953d9b4a853fec14",
-      "scope": "Ordmaskens hjälpmedelsbeskrivning i det vanliga ordspelet och födelsedagssånger. Ingen språkbank, fonologi, vanlig ordkatalog eller ljudleksprogression ändras.",
+      "id": "uiResultActions01",
+      "date": "2026-11-13T07:31:36.675Z",
+      "baseCommit": "c33822e1e573047b1a17b8a7fa261e3d0c2a6474",
+      "scope": "Resultatrutans nästa-ord-knapp på alla tolv GUI-språk samt minskad CSS-rörelse på resultatknappar i body-portalen. Inga språkbanker, fonologiska regler eller gissningsalgoritmer ändras.",
       "overview": {
-        "summary": "Ordmasken får en beskrivning av synliga och dolda tecken på tolv språk. Ogissade tecken avslöjas inte. Ordets språk följs oberoende av ledtrådsspråket.",
-        "remaining": "Faktisk VoiceOver/NVDA, fysisk iPad och sångernas kvarvarande språktäckningslucka återstår."
-      },
-      "recovery": {
-        "fromLibraryFileId": "libfile_c9c0c085ecb48191bef4dac4e41694d6",
-        "previousDraftBase": "66e7cc1e8ea91b9a59cc996c04d4b38f931f3587",
-        "previousDraftGitHubSaved": false,
-        "comparison": "Samtliga fyra befintliga käll-/testfilers basblobbar stämmer fortfarande exakt mot ny main; två nya filer saknas fortfarande på main. Endast dessa sex filer återhämtas. Senare danska källor och färsk status bevaras.",
-        "ownership": "Eget livstidsbundet OS-flock erhållet utan att ta bort eller kringgå tidigare lås. Sessionshandtag sparat för uttrycklig frigöring. Färsk main och expected_sha krävs vid GitHub-sparning; ingen force eller automatisk sammanslagning."
+        "summary": "Nästa-ord-knappen använder nu finska, bokmål, danska och förenklad kinesiska. Båda resultatknapparnas hovringsrörelse stängs av vid minskad rörelse.",
+        "remaining": "Faktisk webbläsar-/skärmläsar- och iPad-kontroll, övriga entré-/portalanimationer och den befintliga sångspråksluckan återstår."
       },
       "findings": [
         {
-          "id": "word-mask-no-accessible-positions",
+          "id": "next-word-label-locale-fallback",
           "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Läs hjälpmedelsinformationen för en ogissad SOL-runda, gissa S och därefter B. Den visuella ordmasken saknade en namngiven beskrivning av de dolda positionerna.",
-          "impact": "Barn/lärare som använder hjälpmedel saknade motsvarande läsbar positionsinformation.",
-          "fix": "En namngiven bildgrupp beskriver samma NFC-normaliserade teckenpositioner som visas. Delad synlighetsregel för visuell rendering och beskrivning hindrar att ogissade tecken avslöjas. Synliga mellanslag, bindestreck, apostrofer och mellanpunkt benämns.",
-          "coverage": "Alla tre befintliga runtime-anrop till WordDisplay: två i HangmanGame och ett i BirthdaySongs. inputLanguage respektive song.language förmedlas. 72 GUI-termer på tolv valbara språk, modell-/källgranskade separat från modersmåls- och uppläsningsacceptans.",
-          "preservation": "Inga nya TTS-anrop, live-regioner, stavelse-/fonemräkningar eller ändrade gissningsregler. Visuell mask, layout, reducerad rörelse, korrekta/felaktiga gissningar och sångprogression bevaras."
+          "reproduction": "Avsluta en runda med finska, bokmål, danska eller zh-Hans som gränssnittsspråk, både vid vinst och förlust. Knappen visar New word.",
+          "impact": "Barn möttes av ett främmande åtgärdsnamn efter rundan trots valt språk.",
+          "fix": "Tre saknade GUI-texter läggs till och den kinesiska nyckeln zh rättas till registrerade zh-Hans. Record för hela ContentLanguage-unionen ger byggfel om en registrerad nyckel saknas. Övriga åtta knapptexter bevaras.",
+          "review": "Seuraava sana, Nytt ord och Nyt ord är modell-/källgranskade GUI-texter. Befintlig kinesisk text 新词 återanvänds. Ingen ny ordpost eller språk-/TTS-acceptans."
         },
         {
-          "id": "birthday-stale-mask-tests",
-          "type": "confirmed-test-fixture",
+          "id": "result-button-motion-outside-shell",
+          "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Två befintliga testfall för ny sång/språkbyte krävde gamla understreck i textContent trots att WordDisplay visar tomma positioner. Föregående körning verifierade tre ursprungliga fel även med oförändrade pinnade originalkomponenter.",
-          "fix": "De två ändrade UI-fallen kontrollerar dold text, rätt beskrivning av teckenpositioner samt fransk språkmarkering efter språkbyte med fortsatt svensk ledtrådsinställning.",
-          "open": "Det tredje ursprungliga inventeringsfelet kvarstår: nio sångspråk jämförs med tolv valbara språk. Finska, bokmål och danska saknar sånger. Ingen sångbank har ändrats; hela birthdaySongs-sviten är inte godkänd."
+          "reproduction": "Öppna resultatrutan med minskad rörelse. Dess body-portal ligger utanför .word-game-shell; actionButtonClass hade transition-all och hover-översättning utan egen preferensregel.",
+          "impact": "De två resultatknapparna behöll dekorativ hovringsrörelse trots att övriga rutan redan använder minskad rörelse.",
+          "fix": "Båda knappar får mediaavgränsade transform-none och transition-none med important så att hover-specificitet inte överstyr. Vanliga hover-/fokusstilar, knapparnas storlek och handlingar bevaras.",
+          "limits": "Komponentklasser och byggd CSS kontrolleras; ingen faktisk pek-/mus- eller synlig rörelseacceptans."
         }
       ],
       "verification": {
         "baselineProductionBuild": "passed-exit0",
-        "historicalDraftReproduction": {
-          "beforeWordMaskTests": "5 failed, 1 passed; six original cases in previous isolated draft run",
-          "birthdayOriginalBaseline": "3 failed, 5 passed on unchanged original source; previous draft verification"
+        "beforeTests": {
+          "failed": 9,
+          "passed": 16,
+          "total": 25
         },
         "afterTests": {
-          "passed": 184,
-          "files": 16,
-          "newMaskCases": 22,
-          "scope": "182 tester i ren samlad körning av 15 filer samt 2 riktade ändrade sång-UI-fall i separat fil (6 övriga fall ej körda där). Sv/en-spelkomponenterna använder motsatt ledtrådsspråk. Ingen acceptans av sånginventeringens öppna fall."
+          "passed": 209,
+          "files": 17,
+          "newCases": 25,
+          "scope": "207 tester i ren samlad körning av 16 filer samt 2 riktade sång-UI-fall. De 6 övriga sångfallen ingår inte i den riktade körningen; tidigare språkinventeringsfel förblir öppet."
         },
         "productionBuild": "passed-exit0",
-        "contentBuild": "passed-exit0-in-production-build-and-final-status-validation",
+        "contentBuild": "passed-as-part-of-production-build",
         "fullTypecheck": "passed-exit0-4GiB",
-        "targetedLint": {
+        "lint": {
           "exitCode": 0,
           "errors": 0,
-          "existingWarnings": 11
+          "warnings": 0
+        },
+        "compiledCss": {
+          "passed": true,
+          "rules": 2,
+          "scope": "Parsad produktions-CSS: båda important-deklarationerna finns inom prefers-reduced-motion:reduce. Ingen fysisk eller computed-style-acceptans."
         },
         "actualBrowser": false,
         "physicalIPad": false,
         "screenReader": false,
         "actualTTS": false,
-        "limits": "React/jsdom och DOM:s beräknade hjälpmedelsnamn. Faktisk skärmläsarupplevelse, bildgruppens barnsemantik och teckenuttal på verklig enhet återstår. Inga språk- eller fysisk-enhetsacceptanser överförs från språkströmmen.",
         "ordinaryBankByteIdentical": true,
         "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
       },
       "counts": {
         "newEntries": 0,
-        "linguisticPairsReviewed": 0,
         "newSoundTasks": 0,
-        "guiTerms": 72,
-        "guiLocales": 12
+        "linguisticPairsReviewed": 0,
+        "guiLabelsAdded": 3,
+        "guiLocaleKeyFixed": 1,
+        "guiLocalesTested": 12,
+        "resultButtonsWithReducedMotion": 2
       },
-      "next": "Fortsätt ordinarie GUI-/spelregel-/tillgänglighetsgranskning: kvarvarande Framer-/portalanimationer och hjälpmedelsläsning i övriga maskade vyer. Följ upp separat sånginventeringens nio/tolv språk. I slutöversynen: läs ogissad/partiell/färdig mask med VoiceOver/NVDA; kontrollera E/É, avskiljare, ord-/ledtrådsspråk, ny runda/sångbyte och fysisk iPad.",
-      "cloudflare": "Separat uppskjutet; inga prober eller publiceringsanspråk.",
-      "status": "implemented-source-component-production-typecheck-verified;physical-screenreader-open"
+      "recovery": "Tidigare byggkopior saknades efter arbetsytans underhåll. Återställt aktuell GitHub-version, kontrollerat varje spårad fils blob-SHA mot pinnad main och installerat från befintlig package-lock. Föråldrade nedladdningslänkar ersattes; även filer hämtade via ny main-länk måste stämma exakt mot pinnad blob-SHA. Tillfälliga länkfiler borttagna. Eget livstidsbundet flock; färsk main och expected_sha före sparning; ingen force/sammanslagning.",
+      "next": "Fortsätt ordinarie tillgänglighets-/spelregelgranskning, kvarvarande Framer-/portalanimationer och hjälpmedelsläsning i övriga maskade vyer. I slutöversynen: öppna resultatrutan på alla språk, kontrollera nästa-ord-fokus och aktivering samt minskad rörelse i faktisk webbläsare och på fysisk iPad. Sångernas nio/tolv språk förblir en separat öppen punkt.",
+      "cloudflare": "Separat uppskjutet; inga prober eller deploymentanspråk.",
+      "status": "implemented-source-component-production-typecheck-css-verified;actual-device-open"
     },
     "checkpointRoles": {
       "latestCheckpoint": "Bevarad ord- och ledtrådskontrollpunkt samt kompatibilitetsfält för registrerad clue-repair; inte senaste GUI-arbetet.",

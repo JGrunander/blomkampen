@@ -533,6 +533,16 @@
       "result": "184 riktade tester i 16 filer, produktions-/innehållsbygge och full typkontroll passerar. Lint: inga fel, 11 befintliga varningar.",
       "open": "Faktisk VoiceOver/NVDA, fysisk iPad och sångernas kvarvarande språktäckningslucka återstår.",
       "verification": "React/jsdom och DOM:s beräknade hjälpmedelsnamn. Faktisk skärmläsarupplevelse, bildgruppens barnsemantik och teckenuttal på verklig enhet återstår. Inga språk- eller fysisk-enhetsacceptanser överförs från språkströmmen."
+    },
+    {
+      "run": "uiResultActions01",
+      "language": "Samtliga tolv valbara GUI-språk; ordets uppläsningsspråk hålls separat",
+      "mode": "Resultatrutans åtgärdsknappar",
+      "scope": "Resultatrutans nästa-ord-knapp på alla tolv GUI-språk samt minskad CSS-rörelse på resultatknappar i body-portalen. Inga språkbanker, fonologiska regler eller gissningsalgoritmer ändras.",
+      "check": "Nästa-ord-etikett, initialt fokus och exakt en nästa-runda-aktivering vid vinst/förlust i tolv språk. Minskad rörelse på båda portal-knapparna och bevarade normala hover-/fokusklasser. Parsning av byggd CSS.",
+      "result": "209 riktade tester i 17 filer, produktions-/innehållsbygge, full typkontroll och lint utan fel/varningar passerar. Två CSS-mediaregler verifierade.",
+      "open": "Faktisk webbläsar-/skärmläsar- och iPad-kontroll, övriga entré-/portalanimationer och den befintliga sångspråksluckan återstår.",
+      "verification": "DOM/jsdom, källor och byggd CSS; ingen faktisk skärmläsar-, webbläsar-, ljud- eller fysisk enhetsacceptans."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

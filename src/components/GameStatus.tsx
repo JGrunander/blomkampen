@@ -94,12 +94,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     return gameText(language, "Ordet var: ", "The word was: ", "Реч је била: ");
   };
 
-  const newWordLabels: Record<string, string> = {
+  const newWordLabels: Record<NonNullable<GameStatusProps['language']>, string> = {
     sv: "Nästa", en: "New word", sr: "Нова реч",
     fr: "Nouveau mot", de: "Neues Wort", es: "Nueva palabra",
-    zh: "新词", ja: "新しい単語", ko: "새 단어",
+    'zh-Hans': "新词", ja: "新しい単語", ko: "새 단어",
+    fi: "Seuraava sana", nb: "Nytt ord", da: "Nyt ord",
   };
-  const actionButtonClass = "w-full h-14 min-h-14 gap-3 rounded-2xl border-2 px-4 py-2 text-lg font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 focus-visible:ring-offset-2 [&_svg]:size-7";
+  const actionButtonClass = "w-full h-14 min-h-14 gap-3 rounded-2xl border-2 px-4 py-2 text-lg font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
 
 
   return (
@@ -173,7 +174,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               onClick={handleNewGame}
               className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
-              <span className="min-w-0">{newWordLabels[language] ?? newWordLabels.en}</span>
+              <span className="min-w-0">{newWordLabels[language]}</span>
               <svg
                 aria-hidden="true"
                 viewBox="0 0 32 28"
