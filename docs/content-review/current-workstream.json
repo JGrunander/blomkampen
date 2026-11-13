@@ -1942,171 +1942,127 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "nbLegacyClues02",
+    "latestCheckpoint": "danish130",
     "latestVerifiedRun": {
-      "id": "nbLegacyClues02",
-      "date": "2026-11-13T11:25:00.343490Z",
-      "baseCommit": "34bc59319c18b37fcc913ac007dc11aa1a346a48",
-      "scope": "Tolv saknade bokmålsstödpar i vanliga ordspelet rättade efter dansk täckningsavstämning. Sju individuellt författade kontextpar, inga nya ord eller Bornholmslekändringar.",
+      "id": "danish130",
+      "date": "2026-11-13T12:25:43.138399Z",
+      "baseCommit": "4d92c93437ffe6e1c3dc5f83a07d67250c4a0a33",
       "complete": false,
-      "source": "content/source/norwegian-legacy-nursery-clues-02.json",
-      "counts": {
-        "newEntries": 0,
-        "reviewedEntryCluePairs": 12,
-        "authoredPairForms": 7,
-        "publishedNorwegianEntries": 1258,
-        "publishedDanishEntries": 1679
-      },
-      "findings": [
-        {
-          "id": "remaining-nb-legacy-directions",
-          "priority": "P2",
-          "type": "confirmed",
-          "reproduction": "Välj sv/en/sr/fr-ordet för Trollmor eller Pippi, de svenska bestämda djurnamnen eller Broder/frère med bokmål som ledtrådsspråk. De tolv ID:na i rapporten gav null i exerciseHint.",
-          "impact": "Barn/lärare fick saknat-översättningsmeddelande i stället för två valda bokmålsledtrådar.",
-          "rootCause": "Tidigare nbLegacyClues01 reparerade70 andra riktningar; dessa tolv poster saknade uttryckligt stöd och entydig fallback.",
-          "fix": "Tolv explicita ID-/facitbundna stödpar. Bevara svensk bestämd form, franskt första tittelord och fullständigt franskt karaktärsnamn som separata uppgifter. Ingen automatisk begreppsöversättning.",
-          "retest": "Alla tolv exerciseHint- och verkliga GUI-helperuppslag samt hela bankdiffen kontrollerade. Faktiskt browser-/TTS-test saknas."
-        },
-        {
-          "id": "danish-historical-queue-projection",
-          "type": "confirmed-status-ambiguity",
-          "priority": "P2",
-          "scope": "133 länkkögrupper/277 källkontexter",
-          "impact": "Den gamla danish107-baserade kön74/218 kan missförstås som saknade danska ord.",
-          "fix": "Separat nutida avstämning länkar alla277 till historiska ID-belägg och matchar295 kvarvarande par från127–129 exakt; inga historiska par räknas som ny språkgranskning.",
-          "limits": "ID-belägg är inte ny semantisk acceptans.265 tidigare sammanhang behöver sammanvägas med sina individuella ursprungsbeslut; fem sångkontexter och Trollmor kvarstår."
-        }
-      ],
-      "linguisticReview": {
-        "level": "Individuell modell-/källbedömning av faktiska svar, uppgiftskontext och alternativa svar. Sju egna par över tolv befintliga poster.",
-        "answerKnownDuringAuthoring": true,
-        "nativeSpeaker": false,
-        "actualTTS": false,
-        "studentPerspective": "Direkt/vagt stöd och rimliga felalternativ dokumenterade per grupp i källan. De vaga kan vara breda ensamma, men ger eget stöd. Inga sångtexter kopieras."
-      },
+      "newEntries": 12,
+      "newGrammarEntries": 12,
+      "newPrimaryAnswerForms": 12,
+      "reviewedPairs": 144,
+      "historicalContrastPairsMachineChecked": 24,
+      "publishedDanishEntries": 1691,
+      "builtGrammarEntries": 210,
+      "scope": "Återhämtat neutrumblock:12 egna danska satsluckor,10 individuellt Medel och2 Svår.144 nya språkvisa direkt/vag-par;24 gamla kontrastpar maskinjämförda utan ny granskningsräkning.",
+      "report": "docs/content-review/danish-130-recovery-20261113.json",
+      "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna.",
       "verification": {
-        "focusedTests": {
-          "passed": 21,
-          "files": 3,
-          "newCases": 14,
-          "note": "Efter korrigerad grammatisk källtext byggdes runtimebanken om och hela urvalet kördes rent. Den tidigare enstaka testavvikelsen räknas inte som godkänd."
-        },
+        "baselineProductionBuild": true,
+        "sourceCheck": true,
+        "newDanishRuntimeIds": 12,
+        "actualDanishClueLookups": 20292,
+        "existingBankAndLevelsPreserved": true,
         "productionBuild": true,
         "fullTypecheck": true,
-        "wholeBankDelta": {
-          "totalEntries": 19424,
-          "onlyChangedField": "hintTranslations.nb",
-          "changedEntryIds": [
-            "legacy.sv.0453",
-            "legacy.sv.0454",
-            "legacy.sv.0456",
-            "legacy.sv.0459",
-            "legacy.sv.0460",
-            "legacy.en.0460",
-            "legacy.sr.0460",
-            "extension.fr.sv.0453",
-            "extension.fr.sv.0459",
-            "extension.fr.sv.0460",
-            "shared.next.0453.en",
-            "shared.next.0453.sr"
-          ],
-          "allOtherFieldsAndBankMetadataPreserved": true
+        "focusedTests": {
+          "passed": 57,
+          "files": 12,
+          "newCases": 14,
+          "priorRun": "Nio äldre totalsifferassertioner fallerade före exakt ID-avgränsning; ingen tidigare misslyckad körning räknas som godkänd."
         },
-        "queueBeforeMissingDirections": [
-          {
-            "entryId": "legacy.sv.0453",
-            "answer": "TROLLMOR",
-            "wordLanguage": "sv",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "shared.next.0453.en",
-            "answer": "TROLL MOTHER",
-            "wordLanguage": "en",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "shared.next.0453.sr",
-            "answer": "МАЈКА ТРОЛ",
-            "wordLanguage": "sr",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "extension.fr.sv.0453",
-            "answer": "maman troll",
-            "wordLanguage": "fr",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "legacy.sv.0454",
-            "answer": "RÄVEN",
-            "wordLanguage": "sv",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "legacy.sv.0456",
-            "answer": "BJÖRNEN",
-            "wordLanguage": "sv",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "legacy.sv.0459",
-            "answer": "BRODER",
-            "wordLanguage": "sv",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "extension.fr.sv.0459",
-            "answer": "frère",
-            "wordLanguage": "fr",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "legacy.sv.0460",
-            "answer": "PIPPI",
-            "wordLanguage": "sv",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "legacy.en.0460",
-            "answer": "PIPPI",
-            "wordLanguage": "en",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "legacy.sr.0460",
-            "answer": "ПИПИ",
-            "wordLanguage": "sr",
-            "clueLanguage": "nb"
-          },
-          {
-            "entryId": "extension.fr.sv.0460",
-            "answer": "Fifi Brindacier",
-            "wordLanguage": "fr",
-            "clueLanguage": "nb"
-          }
-        ],
-        "queueAfterMissingDirections": [],
-        "queueAfterSuccessfulClueLookups": 3324,
-        "grammarEntriesChecked": 198,
-        "grammarClueLookups": 2376,
-        "historicalSnapshotPairsMatched": 295,
+        "actualTTS": false,
         "actualBrowser": false,
         "physicalIPad": false,
-        "actualTTS": false,
-        "screenReader": false,
+        "nativeSpeaker": false,
         "contentBuild": true,
-        "targetedLint": {
+        "lint": {
+          "exitCode": 0,
           "errors": 0,
-          "eslintWarnings": 0,
-          "exitCode": 0
+          "eslintWarnings": 0
+        },
+        "coverage": {
+          "queueContexts": 277,
+          "queueClueLookups": 3324,
+          "grammarEntries": 210,
+          "grammarClueLookups": 2520,
+          "historicalSnapshotPairsMatched": 295,
+          "notLinguisticAcceptance": true
+        },
+        "bankDelta": {
+          "oldEntries": 19424,
+          "newTotalEntries": 19436,
+          "newDanishEntries": 12,
+          "danishTotal": 1691,
+          "newGrammarEntries": 12,
+          "grammarTotal": 210,
+          "existingBankAndAllExistingLevelsPreserved": true,
+          "newIds": [
+            "da.grammar.130.ceiling",
+            "da.grammar.130.cupboard",
+            "da.grammar.130.floor",
+            "da.grammar.130.home",
+            "da.grammar.130.letter",
+            "da.grammar.130.mirror",
+            "da.grammar.130.picture",
+            "da.grammar.130.room",
+            "da.grammar.130.rug",
+            "da.grammar.130.table",
+            "da.grammar.130.toy",
+            "da.grammar.130.window"
+          ]
         }
       },
-      "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
-      "cloudflare": "Ingen prob. GitHub-sparning är inte verifierad publicering."
+      "recovery": {
+        "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
+        "policy": "Twelve source rows only; no historical workstream, levels or build scripts overlaid. Exact IDs, answers and contexts absent on fresh main."
+      },
+      "levelReasons": {
+        "HJEMMET": "Stumt h och dubblerat m i konkret bostadskontext;Medel trots välkänt grundord.",
+        "VÆRELSET": "Lång stavning med æ,obetonade stavelser och ändelsen-t efter-e;Svår.",
+        "BORDET": "Vanligt konkret föremål,men suffixet-et och sammanhanget måste lösas;Medel.",
+        "VINDUET": "Grundformens-e behålls före-t;vanligt ord i tydlig miljö,Medel.",
+        "GULVET": "Kort konkret stam med lv-följd och-et;Medel i satsluckan.",
+        "LOFTET": "Loft betyder här innertak,inte vindsvåning;ft-följd och-et gerMedel.",
+        "SKABET": "Konkret förvaringsmöbel och-et;skillnad mellan tal och stavning görMedel rimligt.",
+        "TÆPPET": "Æ och dubbel-p bevaras,grundformens-e följs av-t;Medel.",
+        "BREVET": "Vanligt sakord medbr-stavning och-et;Medel för explicit böjning.",
+        "BILLEDET": "Dubbel-l och flera stavelser,men konkret bildkontext;Medel.",
+        "SPEJLET": "Ej-ljud ochjl-följd med-et;konkret spegelbetydelse,Medel.",
+        "LEGETØJET": "Längre sammansättning medø/øj och mass-/kollektiv betydelse i neutrum;Svår."
+      },
+      "linguisticReview": "Individuell modell-/källgranskning av12 danska satsluckor med144 språkvisa direkt/vag-par. Böjningar kontrollerade i Den Danske Ordbog13november. Tolv språk har gemensam grammatikfunktion men dansk sats bevaras. Två tidigare fælleskøn-övningars24 par maskinjämförs och räknas inte som ny språkgranskning. Ingen faktisk TTS/modersmåls-/iPad-acceptans.",
+      "counts": {
+        "newEntries": 12,
+        "reviewedPairs": 144,
+        "newPrimaryAnswerForms": 12,
+        "publishedEntries": 1691,
+        "grammarEntries": 210
+      },
+      "testAdjustment": "Nio historiska tester jämför gamla bankutdrag. De utesluter nu bara130:s exakt angivna12 ID:n i sina historiska totalsiffror; övriga svar-/ledtråds-/nivåassertioner bevaras. De12 nya ingår i det nya runtime-/hinthelpertestet och hela bankdiffen.",
+      "cloudflare": "Ingen prob eller publiceringsacceptans i denna körning.",
+      "sourceVerification": {
+        "date": "2026-11-13",
+        "source": "Den Danske Ordbog, Det Danske Sprog- og Litteraturselskab",
+        "urls": [
+          "https://ordnet.dk/ddo/ordbog/hjem",
+          "https://ordnet.dk/ddo/ordbog/v%C3%A6relse",
+          "https://ordnet.dk/ddo/ordbog/bord",
+          "https://ordnet.dk/ddo/ordbog/vindue",
+          "https://ordnet.dk/ddo/ordbog/gulv",
+          "https://ordnet.dk/ddo/ordbog/loft",
+          "https://ordnet.dk/ddo/ordbog/skab",
+          "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe",
+          "https://ordnet.dk/ddo/ordbog/brev",
+          "https://ordnet.dk/ddo/ordbog/billede",
+          "https://ordnet.dk/ddo/ordbog/spejl",
+          "https://ordnet.dk/ddo/ordbog/leget%C3%B8j"
+        ],
+        "scope": "Samtliga tolv substantivs genus, böjningsuppgift och avsedd sakbetydelse. Intetkön, bestämd singular; legetøj kollektivt, skab möbel och loft innertak. Ingen kopiering av ordbokens exempel; egna satser."
+      }
     },
-    "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
+    "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -8875,7 +8831,7 @@
     "sequence": "Färdigställ finsk grammatikutökning först,därefter norsk komplettering,återstående danska,isländska,italienska och engelska regionala varianter.",
     "englishVariants": "Återanvänd gemensam engelsk basgrammatik; endast verkliga regionala skillnader.",
     "acceptance": "Individuella språkegna Lätt/Medel/Svår-beslut, två oberoende ledtrådar, exakta svar och spelbart tangentbord. Verifierade byggen och riktade tester. Redovisa verkliga nya poster per körning i overview-runs.json.",
-    "completionScope": "Finska120 och norska98 tillägg har innehålls-/kodacceptans,öppna röst-/enhetskontroller. Danska171 nya grammatikövningar utöver ursprungliga27,totalt198 enligt danish129. Ursprunglig88/115-acceptans är historisk.404 unika danska standard-Lätt-svar;full ord-/tematäckning kvar. Danska130:s12 utkastposter är inte införda. Vanligt språkbygge fortsätter oberoende av separat Bornholmslek enligt13november.",
+    "completionScope": "Finska120 och norska98 tillägg har innehålls-/kodacceptans, öppna röst-/enhetskontroller. Danska183 nya grammatikövningar utöver ursprungliga27, totalt210 efter återhämtatdanish130. Ursprunglig88/115-acceptans är historisk.404 unika danska standard-Lätt-svar; full ord-/tematäckning och sångacceptans kvar. Vanligt språkbygge fortsätter oberoende av separat Bornholmslek enligt13november.",
     "finnish": {
       "complete": true,
       "newEntriesImplemented": 120,
@@ -8906,11 +8862,11 @@
     "danish": {
       "complete": true,
       "contentComplete": true,
-      "newEntriesTarget": 171,
-      "newEntriesImplemented": 171,
+      "newEntriesTarget": 183,
+      "newEntriesImplemented": 183,
       "remainingNewEntries": 0,
       "originalGrammarEntries": 27,
-      "builtGrammarEntries": 198,
+      "builtGrammarEntries": 210,
       "inventory": "docs/content-review/danish-grammar-expansion-inventory-2026-11-10.json",
       "acceptanceStatus": "agreed-grammar-extension-content-code-verified-vocabulary-and-device-checks-open",
       "deviceAcceptanceComplete": false,
@@ -8921,14 +8877,15 @@
         "builtGrammarEntries": 115,
         "scope": "Historisk ursprunglig acceptans,inte aktuell total."
       },
-      "additionalEntriesAfterOriginalAcceptance": 83,
+      "additionalEntriesAfterOriginalAcceptance": 95,
       "additionalCheckpoint": "danish92Recovered",
-      "countBasis": "27 ursprungliga+88 första tillägg+25 verbformer+24 plural+32 nya verbövningar=196 grammar-completion. Senaste32 är18 kort tillægsform,6 nutid,8 bydemåde;30 nya primära stavningar,2 återanvända för nya träningsmål. +2 bestämd singular i129=198;två nya primära former.",
+      "countBasis": "27 ursprungliga+88 första tillägg+25 verbformer+24 plural+32 nya verbövningar=196 grammar-completion. Senaste32 är18 kort tillægsform,6 nutid,8 bydemåde;30 nya primära stavningar,2 återanvända för nya träningsmål. +2 bestämd singular i129=198;två nya primära former. +12 återhämtade neutrumövningar i130=210.",
       "additionalCheckpoints": [
         "danish92Recovered",
         "danish99",
         "danish106",
-        "danish129"
+        "danish129",
+        "danish130"
       ],
       "pluralExpansionEntries": 24,
       "pluralAcceptanceDate": "2026-11-11T01:21:18.285015Z",
@@ -8936,7 +8893,7 @@
       "verbProgressionAcceptanceDate": "2026-11-11T04:27:23.716895Z",
       "agreedTargetAtAcceptance": 169,
       "additionalDefiniteAnimalForms": 2,
-      "latestSupplementCheckpoint": "danish129"
+      "latestSupplementCheckpoint": "danish130"
     }
   },
   "finnishGrammarExpansion01": {
@@ -14579,6 +14536,125 @@
         },
         "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen.",
         "cloudflare": "Ingen prob. GitHub-sparning är inte verifierad publicering."
+      },
+      {
+        "id": "danish130",
+        "date": "2026-11-13T12:25:43.138399Z",
+        "baseCommit": "4d92c93437ffe6e1c3dc5f83a07d67250c4a0a33",
+        "complete": false,
+        "newEntries": 12,
+        "newGrammarEntries": 12,
+        "newPrimaryAnswerForms": 12,
+        "reviewedPairs": 144,
+        "historicalContrastPairsMachineChecked": 24,
+        "publishedDanishEntries": 1691,
+        "builtGrammarEntries": 210,
+        "scope": "Återhämtat neutrumblock:12 egna danska satsluckor,10 individuellt Medel och2 Svår.144 nya språkvisa direkt/vag-par;24 gamla kontrastpar maskinjämförda utan ny granskningsräkning.",
+        "report": "docs/content-review/danish-130-recovery-20261113.json",
+        "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna.",
+        "verification": {
+          "baselineProductionBuild": true,
+          "sourceCheck": true,
+          "newDanishRuntimeIds": 12,
+          "actualDanishClueLookups": 20292,
+          "existingBankAndLevelsPreserved": true,
+          "productionBuild": true,
+          "fullTypecheck": true,
+          "focusedTests": {
+            "passed": 57,
+            "files": 12,
+            "newCases": 14,
+            "priorRun": "Nio äldre totalsifferassertioner fallerade före exakt ID-avgränsning; ingen tidigare misslyckad körning räknas som godkänd."
+          },
+          "actualTTS": false,
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "nativeSpeaker": false,
+          "contentBuild": true,
+          "lint": {
+            "exitCode": 0,
+            "errors": 0,
+            "eslintWarnings": 0
+          },
+          "coverage": {
+            "queueContexts": 277,
+            "queueClueLookups": 3324,
+            "grammarEntries": 210,
+            "grammarClueLookups": 2520,
+            "historicalSnapshotPairsMatched": 295,
+            "notLinguisticAcceptance": true
+          },
+          "bankDelta": {
+            "oldEntries": 19424,
+            "newTotalEntries": 19436,
+            "newDanishEntries": 12,
+            "danishTotal": 1691,
+            "newGrammarEntries": 12,
+            "grammarTotal": 210,
+            "existingBankAndAllExistingLevelsPreserved": true,
+            "newIds": [
+              "da.grammar.130.ceiling",
+              "da.grammar.130.cupboard",
+              "da.grammar.130.floor",
+              "da.grammar.130.home",
+              "da.grammar.130.letter",
+              "da.grammar.130.mirror",
+              "da.grammar.130.picture",
+              "da.grammar.130.room",
+              "da.grammar.130.rug",
+              "da.grammar.130.table",
+              "da.grammar.130.toy",
+              "da.grammar.130.window"
+            ]
+          }
+        },
+        "recovery": {
+          "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
+          "policy": "Twelve source rows only; no historical workstream, levels or build scripts overlaid. Exact IDs, answers and contexts absent on fresh main."
+        },
+        "levelReasons": {
+          "HJEMMET": "Stumt h och dubblerat m i konkret bostadskontext;Medel trots välkänt grundord.",
+          "VÆRELSET": "Lång stavning med æ,obetonade stavelser och ändelsen-t efter-e;Svår.",
+          "BORDET": "Vanligt konkret föremål,men suffixet-et och sammanhanget måste lösas;Medel.",
+          "VINDUET": "Grundformens-e behålls före-t;vanligt ord i tydlig miljö,Medel.",
+          "GULVET": "Kort konkret stam med lv-följd och-et;Medel i satsluckan.",
+          "LOFTET": "Loft betyder här innertak,inte vindsvåning;ft-följd och-et gerMedel.",
+          "SKABET": "Konkret förvaringsmöbel och-et;skillnad mellan tal och stavning görMedel rimligt.",
+          "TÆPPET": "Æ och dubbel-p bevaras,grundformens-e följs av-t;Medel.",
+          "BREVET": "Vanligt sakord medbr-stavning och-et;Medel för explicit böjning.",
+          "BILLEDET": "Dubbel-l och flera stavelser,men konkret bildkontext;Medel.",
+          "SPEJLET": "Ej-ljud ochjl-följd med-et;konkret spegelbetydelse,Medel.",
+          "LEGETØJET": "Längre sammansättning medø/øj och mass-/kollektiv betydelse i neutrum;Svår."
+        },
+        "linguisticReview": "Individuell modell-/källgranskning av12 danska satsluckor med144 språkvisa direkt/vag-par. Böjningar kontrollerade i Den Danske Ordbog13november. Tolv språk har gemensam grammatikfunktion men dansk sats bevaras. Två tidigare fælleskøn-övningars24 par maskinjämförs och räknas inte som ny språkgranskning. Ingen faktisk TTS/modersmåls-/iPad-acceptans.",
+        "counts": {
+          "newEntries": 12,
+          "reviewedPairs": 144,
+          "newPrimaryAnswerForms": 12,
+          "publishedEntries": 1691,
+          "grammarEntries": 210
+        },
+        "testAdjustment": "Nio historiska tester jämför gamla bankutdrag. De utesluter nu bara130:s exakt angivna12 ID:n i sina historiska totalsiffror; övriga svar-/ledtråds-/nivåassertioner bevaras. De12 nya ingår i det nya runtime-/hinthelpertestet och hela bankdiffen.",
+        "cloudflare": "Ingen prob eller publiceringsacceptans i denna körning.",
+        "sourceVerification": {
+          "date": "2026-11-13",
+          "source": "Den Danske Ordbog, Det Danske Sprog- og Litteraturselskab",
+          "urls": [
+            "https://ordnet.dk/ddo/ordbog/hjem",
+            "https://ordnet.dk/ddo/ordbog/v%C3%A6relse",
+            "https://ordnet.dk/ddo/ordbog/bord",
+            "https://ordnet.dk/ddo/ordbog/vindue",
+            "https://ordnet.dk/ddo/ordbog/gulv",
+            "https://ordnet.dk/ddo/ordbog/loft",
+            "https://ordnet.dk/ddo/ordbog/skab",
+            "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe",
+            "https://ordnet.dk/ddo/ordbog/brev",
+            "https://ordnet.dk/ddo/ordbog/billede",
+            "https://ordnet.dk/ddo/ordbog/spejl",
+            "https://ordnet.dk/ddo/ordbog/leget%C3%B8j"
+          ],
+          "scope": "Samtliga tolv substantivs genus, böjningsuppgift och avsedd sakbetydelse. Intetkön, bestämd singular; legetøj kollektivt, skab möbel och loft innertak. Ingen kopiering av ordbokens exempel; egna satser."
+        }
       }
     ],
     "latestGuiCheckpoint": "uiInfoReading01",
@@ -14685,6 +14761,133 @@
       "historicalSnapshotPairsMatched": 295,
       "grammarEntriesChecked": 198,
       "next": "Fortsätt vanlig dansk kategori-/tematäckning: värdera265 historiska källkontexter mot ursprungsbeslut; fem lokala sångsammanhang och Trollmor förblir öppna. Inventera danish130-utkast mot färsk main utan dubblering. Därefter isländska enligt kön. Röst-/enhetskontroller förs till slutöversynen."
+    },
+    "danish130Recovery20261113": {
+      "date": "2026-11-13T12:25:43.138399Z",
+      "checkpoint": "danish130",
+      "report": "docs/content-review/danish-130-recovery-20261113.json",
+      "newEntries": 12,
+      "reviewedPairs": 144,
+      "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna."
+    }
+  },
+  "danish130": {
+    "id": "danish130",
+    "date": "2026-11-13T12:25:43.138399Z",
+    "baseCommit": "4d92c93437ffe6e1c3dc5f83a07d67250c4a0a33",
+    "complete": false,
+    "newEntries": 12,
+    "newGrammarEntries": 12,
+    "newPrimaryAnswerForms": 12,
+    "reviewedPairs": 144,
+    "historicalContrastPairsMachineChecked": 24,
+    "publishedDanishEntries": 1691,
+    "builtGrammarEntries": 210,
+    "scope": "Återhämtat neutrumblock:12 egna danska satsluckor,10 individuellt Medel och2 Svår.144 nya språkvisa direkt/vag-par;24 gamla kontrastpar maskinjämförda utan ny granskningsräkning.",
+    "report": "docs/content-review/danish-130-recovery-20261113.json",
+    "next": "Fortsätt vanlig dansk kategori-/tematäckning genom att förena265 historiska källkontexter med deras ursprungsbeslut. Fem äldre sångsammanhang och Trollmor förblir öppna som sångacceptans. danish130:s12 tidigare osparade grammatikposter är nu återhämtade; återinför dem inte igen. Isländska följer när dansk genomförbar täckning är klar. Röst-,browser-,iPad- ochhelspelskontroller hålls öppna.",
+    "verification": {
+      "baselineProductionBuild": true,
+      "sourceCheck": true,
+      "newDanishRuntimeIds": 12,
+      "actualDanishClueLookups": 20292,
+      "existingBankAndLevelsPreserved": true,
+      "productionBuild": true,
+      "fullTypecheck": true,
+      "focusedTests": {
+        "passed": 57,
+        "files": 12,
+        "newCases": 14,
+        "priorRun": "Nio äldre totalsifferassertioner fallerade före exakt ID-avgränsning; ingen tidigare misslyckad körning räknas som godkänd."
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "nativeSpeaker": false,
+      "contentBuild": true,
+      "lint": {
+        "exitCode": 0,
+        "errors": 0,
+        "eslintWarnings": 0
+      },
+      "coverage": {
+        "queueContexts": 277,
+        "queueClueLookups": 3324,
+        "grammarEntries": 210,
+        "grammarClueLookups": 2520,
+        "historicalSnapshotPairsMatched": 295,
+        "notLinguisticAcceptance": true
+      },
+      "bankDelta": {
+        "oldEntries": 19424,
+        "newTotalEntries": 19436,
+        "newDanishEntries": 12,
+        "danishTotal": 1691,
+        "newGrammarEntries": 12,
+        "grammarTotal": 210,
+        "existingBankAndAllExistingLevelsPreserved": true,
+        "newIds": [
+          "da.grammar.130.ceiling",
+          "da.grammar.130.cupboard",
+          "da.grammar.130.floor",
+          "da.grammar.130.home",
+          "da.grammar.130.letter",
+          "da.grammar.130.mirror",
+          "da.grammar.130.picture",
+          "da.grammar.130.room",
+          "da.grammar.130.rug",
+          "da.grammar.130.table",
+          "da.grammar.130.toy",
+          "da.grammar.130.window"
+        ]
+      }
+    },
+    "recovery": {
+      "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
+      "policy": "Twelve source rows only; no historical workstream, levels or build scripts overlaid. Exact IDs, answers and contexts absent on fresh main."
+    },
+    "levelReasons": {
+      "HJEMMET": "Stumt h och dubblerat m i konkret bostadskontext;Medel trots välkänt grundord.",
+      "VÆRELSET": "Lång stavning med æ,obetonade stavelser och ändelsen-t efter-e;Svår.",
+      "BORDET": "Vanligt konkret föremål,men suffixet-et och sammanhanget måste lösas;Medel.",
+      "VINDUET": "Grundformens-e behålls före-t;vanligt ord i tydlig miljö,Medel.",
+      "GULVET": "Kort konkret stam med lv-följd och-et;Medel i satsluckan.",
+      "LOFTET": "Loft betyder här innertak,inte vindsvåning;ft-följd och-et gerMedel.",
+      "SKABET": "Konkret förvaringsmöbel och-et;skillnad mellan tal och stavning görMedel rimligt.",
+      "TÆPPET": "Æ och dubbel-p bevaras,grundformens-e följs av-t;Medel.",
+      "BREVET": "Vanligt sakord medbr-stavning och-et;Medel för explicit böjning.",
+      "BILLEDET": "Dubbel-l och flera stavelser,men konkret bildkontext;Medel.",
+      "SPEJLET": "Ej-ljud ochjl-följd med-et;konkret spegelbetydelse,Medel.",
+      "LEGETØJET": "Längre sammansättning medø/øj och mass-/kollektiv betydelse i neutrum;Svår."
+    },
+    "linguisticReview": "Individuell modell-/källgranskning av12 danska satsluckor med144 språkvisa direkt/vag-par. Böjningar kontrollerade i Den Danske Ordbog13november. Tolv språk har gemensam grammatikfunktion men dansk sats bevaras. Två tidigare fælleskøn-övningars24 par maskinjämförs och räknas inte som ny språkgranskning. Ingen faktisk TTS/modersmåls-/iPad-acceptans.",
+    "counts": {
+      "newEntries": 12,
+      "reviewedPairs": 144,
+      "newPrimaryAnswerForms": 12,
+      "publishedEntries": 1691,
+      "grammarEntries": 210
+    },
+    "testAdjustment": "Nio historiska tester jämför gamla bankutdrag. De utesluter nu bara130:s exakt angivna12 ID:n i sina historiska totalsiffror; övriga svar-/ledtråds-/nivåassertioner bevaras. De12 nya ingår i det nya runtime-/hinthelpertestet och hela bankdiffen.",
+    "cloudflare": "Ingen prob eller publiceringsacceptans i denna körning.",
+    "sourceVerification": {
+      "date": "2026-11-13",
+      "source": "Den Danske Ordbog, Det Danske Sprog- og Litteraturselskab",
+      "urls": [
+        "https://ordnet.dk/ddo/ordbog/hjem",
+        "https://ordnet.dk/ddo/ordbog/v%C3%A6relse",
+        "https://ordnet.dk/ddo/ordbog/bord",
+        "https://ordnet.dk/ddo/ordbog/vindue",
+        "https://ordnet.dk/ddo/ordbog/gulv",
+        "https://ordnet.dk/ddo/ordbog/loft",
+        "https://ordnet.dk/ddo/ordbog/skab",
+        "https://ordnet.dk/ddo/ordbog/t%C3%A6ppe",
+        "https://ordnet.dk/ddo/ordbog/brev",
+        "https://ordnet.dk/ddo/ordbog/billede",
+        "https://ordnet.dk/ddo/ordbog/spejl",
+        "https://ordnet.dk/ddo/ordbog/leget%C3%B8j"
+      ],
+      "scope": "Samtliga tolv substantivs genus, böjningsuppgift och avsedd sakbetydelse. Intetkön, bestämd singular; legetøj kollektivt, skab möbel och loft innertak. Ingen kopiering av ordbokens exempel; egna satser."
     }
   }
 }
