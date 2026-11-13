@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "nb",
-    "latestCheckpoint": "soundPlayNb02Oral",
+    "latestCheckpoint": "soundPlayNb03DeckQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11692,9 +11692,9 @@
         "feasibleQaCheckpoint": "soundPlayNb01QA"
       },
       "nb": {
-        "status": "Aktivt bokmål: 36 explicita muntliga ordräkningar och 40 individuellt segmenterade stavelseord; minneslek separat och 6 SVG-rättningar i bildrenderingen.",
+        "status": "Aktivt bokmål: källbank Nb02 bevarad (401 huvuduppgifter +5306 minnen). Nb03 rättar att gränssnittet tidigare hoppade över deck-urval/slumpning för nb, samt svensk bildvalsrubrik.",
         "baseTasks": 401,
-        "remaining": "Riktig nb-NO-TTS och norsk modersmålsgranskning av 76 nya uppgifter kvar. Vitest/typkontroll/produktionsbygge i komplett repo, webbläsare, iPad och 6 SVG-bilders verkliga rendering ej körda. Rim, förstljud, sammansättningar och större bildbanken kvar för fonologisk granskning.",
+        "remaining": "Norsk modersmålsgranskning av de 76 muntliga uppgifterna, 24 rimpar samt 264 förstljud och 24 synteser återstår utöver textbaserad kontroll; provlyssning nb-NO, sex SVG i verklig browser, iPad och fulla Vitest/TypeScript/bygge återstår. Miljö: git ls-remote blockerad av DNS, ingen komplett checkout eller npm-dependencies. Fi-FI TTS och fysisk iPad kvar separat. Därefter fortsätt da automatiskt.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11735,16 +11735,18 @@
           }
         },
         "variants": 3401,
-        "latestCheckpoint": "soundPlayNb02Oral",
-        "latestReport": "docs/content-review/sound-play-nb-02.json",
-        "newBaseTasksInLatestBlock": 76,
+        "latestCheckpoint": "soundPlayNb03DeckQA",
+        "latestReport": "docs/content-review/sound-play-nb-03-qa.json",
+        "newBaseTasksInLatestBlock": 0,
         "correctedPictureMappingsInLatestBlock": 6,
         "testsExecutedInLatestBlock": false,
         "separateMemoryBaseTasks": 5306,
         "totalDistinctTasksIncludingMemory": 5707,
         "totalVariantsIncludingMemory": 8707,
         "newSentenceTasksInLatestBlock": 36,
-        "newSyllableTasksInLatestBlock": 40
+        "newSyllableTasksInLatestBlock": 40,
+        "correctedRuntimeSelectionRulesInLatestBlock": 1,
+        "correctedNorwegianUiLabelsInLatestBlock": 1
       },
       "da": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -11999,8 +12001,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt språkegen QA av nb-rim, förstljud, syntes och nya 76 uppgifter. Provkör verkliga tester när komplett projektmiljö finns. Sedan da utan ny godkännandegate. :16 får inte ändra Bornholmslek.",
-    "latestVerifiedRun": "Nb02: 36 muntliga norska meningar och 40 stavelsefacit, JS-strukturassertioner; Vitest/tsc/bygge ej körda. 401 huvuduppgifter och 5306 separata minnesuppgifter.",
+    "next": "Fortsätt bokmålets fonologiska QA, rim/initialljud/sammansättningar och provkör tester när komplett miljö finns. När genomförbar granskning är klar: da utan nytt godkännande; :16 får inte skriva ljudbanken.",
+    "latestVerifiedRun": "Nb03: 0 nya/korrigerade grunduppgifter; 2 verifierade källkodsfynd rättade (Bokmål-deck samt norsk instruktion). 36 meningar,40 stavelser,264 förstljuds- och24 sammansättningspar kontrollerade i källan; inga riktiga Vitest/tsc/byggen/TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12563,6 +12565,25 @@
         "actualAudioListening": false,
         "physicalIPad": false,
         "cloudflareVerified": false
+      },
+      "soundPlayNb03DeckQA": {
+        "id": "soundPlayNb03DeckQA",
+        "date": "2026-11-13T01:53:51.142Z",
+        "baseCommit": "c0702de9c8da335cd76b22d7552c08dc377c1227",
+        "report": "docs/content-review/sound-play-nb-03-qa.json",
+        "language": "nb",
+        "newBaseTasks": 0,
+        "correctedExistingBaseTasks": 0,
+        "correctedRuntimeSelectionRules": 1,
+        "correctedNorwegianUiLabels": 1,
+        "baseTasks": 401,
+        "separateMemoryBaseTasks": 5306,
+        "variants": 3401,
+        "testsExecuted": false,
+        "actualTTS": false,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "complete": false
       }
     },
     "objectSoundFix": {

@@ -66,7 +66,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const sessionKey = language + ":" + trainingMode;
   const rounds = useMemo(() => {
     const bank = playableSoundRounds(language, trainingMode);
-    return language === 'sv' || language === 'en' || language === 'fi' ? createSoundPlayDeck(bank, trainingMode) : bank;
+    return language === 'sv' || language === 'en' || language === 'fi' || language === 'nb' ? createSoundPlayDeck(bank, trainingMode) : bank;
   }, [language, trainingMode, cycle]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -190,7 +190,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const environmental = activity?.stage === "listen";
   const taskLabel = activity?.taps
     ? (norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
-    : activity?.clip ? round[0] : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : "Lyssna och välj en bild";
+    : activity?.clip ? round[0] : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : "Lyssna och välj en bild";
 
   function checkTaps() {
     if (!activity?.taps) return;
