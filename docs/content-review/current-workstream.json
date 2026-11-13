@@ -11427,7 +11427,7 @@
       "en-AU"
     ],
     "activeLocale": "sr",
-    "latestCheckpoint": "soundPlaySr02SyllabicRQA",
+    "latestCheckpoint": "soundPlaySr03MemoryPictureQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11445,7 +11445,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sr-02-syllabic-r-qa.json",
+    "report": "docs/content-review/sound-play-sr-03-memory-picture-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12139,9 +12139,9 @@
         "separateMemoryVariants": 5306
       },
       "sr": {
-        "status": "Sr02: 28 nya individuellt källgranskade serbiska fonologiska syllabic-р-kontraster tillagda (64 stavelsefacit totalt). 356 oberoende käll-JS-villkor körda utan fel; native/TTS/browser/iPad och fulla tester kvar.",
+        "status": "Sr03: 28 språkegna syllabic-р-övningar införda i Sr02; nu även 1 blandad Latin/Cyrillic etikett rättad (патлиџан), 5306 minnesrundors bildtrior oberoende JS-granskade utan fel. Verkligt ljud, Vitest/TSC/bygge/browser/iPad öppna.",
         "baseTasks": 434,
-        "remaining": "Native sr-RS uttals- och stressprov inklusive syllabic-р, verklig TTS/röst/10 sakljud+licenser+bilder, fulla Vitest/TSC/bygge, browser och fysisk iPad öppna; därefter zh-Hans enligt kö.",
+        "remaining": "Bekräfta serbisk fonologi/intonation och syllabic-р med modersmålstalare/TTS, provlyssna 10 sakljud och rättigheter, full Vitest/TSC/bygge samt riktiga spel- och iPad-prov. Därefter zh-Hans; språkbyte utan nytt godkännande.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12190,15 +12190,17 @@
         },
         "variants": 3434,
         "separateMemoryVariants": 5306,
-        "latestCheckpoint": "soundPlaySr02SyllabicRQA",
-        "latestReport": "docs/content-review/sound-play-sr-02-syllabic-r-qa.json",
-        "newBaseTasksInLatestBlock": 28,
+        "latestCheckpoint": "soundPlaySr03MemoryPictureQA",
+        "latestReport": "docs/content-review/sound-play-sr-03-memory-picture-qa.json",
+        "newBaseTasksInLatestBlock": 0,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "independentJavascriptChecksLatestBlock": 356,
-        "fonologicalSyllabicRExamplesAdded": 28
+        "independentJavascriptChecksLatestBlock": 10618,
+        "fonologicalSyllabicRExamplesAdded": 28,
+        "correctedPictureLabelsInLatestBlock": 1,
+        "checkedMemoryPictureRoundsInLatestBlock": 5306
       },
       "zh-Hans": {
         "status": "Väntar på föregående ljudleksspråk",
