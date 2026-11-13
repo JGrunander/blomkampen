@@ -11426,8 +11426,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "de",
-    "latestCheckpoint": "soundPlayDe03OralFoundationQA",
+    "activeLocale": "sr",
+    "latestCheckpoint": "soundPlaySr01OralFoundationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11445,7 +11445,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-de-03-oral-foundation-qa.json",
+    "report": "docs/content-review/sound-play-sr-01-oral-foundation-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12139,31 +12139,64 @@
         "separateMemoryVariants": 5306
       },
       "sr": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Segmentering och syntes med lokalt uttal och kyrilliska etiketter. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "Sr01: 84 Serbian Cyrillic oral base tasks integrated; source assertions passed; human phonology and real audio/device/tests open.",
+        "baseTasks": 406,
+        "remaining": "Run native sr-RS phonology/TTS plus object audio/license/image assessment, browser and physical iPad, full isolated Vitest/TypeScript/content/production build; then zh-Hans.",
         "complete": false,
         "moments": {
           "listen": {
             "baseTasks": 10,
             "variants": 10,
-            "distinctPictureAnswers": 10,
             "distinctClips": 10
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 406,
+            "variants": 3406,
+            "separateMemory": false
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
-            "distinctPictureAnswers": 1313,
-            "distinctClips": 13
+            "baseTasks": 406,
+            "variants": 3406,
+            "separateMemory": false
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "sentence": {
+            "baseTasks": 48,
+            "variants": 48,
+            "explicitSpokenWordCount": true
+          },
+          "syllables": {
+            "baseTasks": 36,
+            "variants": 36,
+            "explicitCyrillicSegments": true
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "generated": true,
+            "separateFromAll": true
           }
         },
-        "variants": 8631
+        "variants": 3406,
+        "separateMemoryVariants": 5306,
+        "latestCheckpoint": "soundPlaySr01OralFoundationQA",
+        "latestReport": "docs/content-review/sound-play-sr-01-oral-foundation-qa.json",
+        "newBaseTasksInLatestBlock": 84,
+        "correctedBaseTasksInLatestBlock": 0,
+        "testsExecutedInLatestBlock": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       },
       "zh-Hans": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12283,8 +12316,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "De03 German source QA integrated. Run actual repo-backed Vitest, app TypeScript and production build when complete checkout exists. German real pronunciation, sound clips, browser/iPad remain open. Continue German individual source phonology while feasible, then move automatically to Serbian (sr) without new approval.",
-    "latestVerifiedRun": "De03: 48 spoken sentence word counts and 48 explicitly segmented German syllable words added; 312 prior DE source seeds and 3000 synthetic option trios checked by independent JS mirror (9000 picture options). 418 main base tasks / 3418 main variants, separate listening memory 5306. No Vitest/TSC/build/voice/browser/iPad executed.",
+    "next": "Sr01 source-only: Native Serbian phonology, actual TTS voice/object clips, playable browser/iPad and full repository Vitest/TSC/content+production build remain open. Continue feasible sr linguistic and image QA then zh-Hans per order, without explicit approval.",
+    "latestVerifiedRun": "Sr01: 48 spoken Serbian sentence word counts and 36 explicit Cyrillic syllable-clap words authored and integrated. Independent JS 3790 source assertions with 0 structural failures, including 312 seed tasks, 3000 synthetic option trios and 9000 image choices. Main source base 406, derived 3406 total, memory 5306 separate. NO Vitest/TypeScript/full build/TTS/browser/iPad executed.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -13039,6 +13072,30 @@
         "productionBuildExecuted": false,
         "actualTTS": false,
         "actualBrowser": false,
+        "physicalIPad": false,
+        "complete": false
+      },
+      "soundPlaySr01OralFoundationQA": {
+        "id": "soundPlaySr01OralFoundationQA",
+        "date": "2026-11-13",
+        "language": "sr",
+        "baseCommit": "67e0b94531794a6fe7d4802db64c162f851a408e",
+        "report": "docs/content-review/sound-play-sr-01-oral-foundation-qa.json",
+        "newBaseTasks": 84,
+        "reviewedNewBaseTasks": 84,
+        "correctedBaseTasks": 0,
+        "sentenceBaseTasks": 48,
+        "syllableBaseTasks": 36,
+        "baseTasks": 406,
+        "variants": 3406,
+        "separateMemoryVariants": 5306,
+        "independentJavascriptAuditExecuted": true,
+        "sourceAssertionsExecuted": 3790,
+        "testsExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "realTTS": false,
+        "browser": false,
         "physicalIPad": false,
         "complete": false
       }
