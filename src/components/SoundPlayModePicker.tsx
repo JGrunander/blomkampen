@@ -50,6 +50,8 @@ const frenchDescriptions: Partial<Record<SoundPlayMode,string>> = {
 const chineseDescriptions: Partial<Record<SoundPlayMode,string>> = {
   course:"按步骤练习不同的听力任务。",all:"混合练习不同的听力任务。",
   listen:"听录音，找出发出声音的事物。",rhyme:"听词尾的韵母，辨认押韵。",
+  sentence:"听完整句话，数一数里面有几个词，不按汉字个数数。",
+  syllables:"听一个词，按听到的音节拍手，不按笔画或字形数。",
   onset:"听词语开头的声母。",blend:"把听到的词语部分连起来。",
   memory:"记住听到的三个词语的先后顺序；不混入主游戏。",
   first:"第一个听到的词语是什么？",middle:"中间听到的词语是什么？",last:"最后听到的词语是什么？"

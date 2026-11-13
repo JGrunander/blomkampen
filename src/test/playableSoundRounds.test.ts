@@ -2,6 +2,7 @@ import {objectSound, objectSoundRounds} from "../content/objectSoundPlay";
 import { describe, expect, it } from "vitest";
 import {germanSentenceSource,germanSyllableSource,germanModes} from "../content/germanListeningPath";
 import {serbianSentenceSource,serbianSyllableSource,serbianModes} from "../content/serbianListeningPath";
+import {chineseSentenceSource,chineseSyllableSource} from "../content/chineseListeningPath";
 import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
 import { languageOptions } from "../content/languages";
 import { playableSoundRounds } from "../content/playableSoundRounds";
@@ -62,18 +63,18 @@ describe("the playable sound game", () => {
         return;
       }
       if(code === "zh-Hans") {
-        const main=(["listen","rhyme","blend","onset"] as const)
+        const main=(["listen","rhyme","sentence","syllables","blend","onset"] as const)
           .flatMap(stage=>playableSoundRounds(code,stage));
         const memory=(["first","middle","last"] as const)
           .flatMap(stage=>playableSoundRounds(code,stage));
-        expect(main).toHaveLength(3322);
+        expect(main).toHaveLength(3400);
         expect(memory).toHaveLength(5306);
         expect(playableSoundRounds(code,"all").map(key)).toEqual(main.map(key));
         expect(playableSoundRounds(code,"course").map(key)).toEqual(main.map(key));
         expect(playableSoundRounds(code,"memory").map(key)).toEqual(memory.map(key));
         const deck=createSoundPlayDeck(main,"all",()=>0.39);
-        expect(deck).toHaveLength(322);
-        expect(new Set(deck.map(soundRoundIdentity)).size).toBe(322);
+        expect(deck).toHaveLength(400);
+        expect(new Set(deck.map(soundRoundIdentity)).size).toBe(400);
         expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
         return;
       }
@@ -239,4 +240,23 @@ it("checks explicitly grouped Mandarin finals and initials, avoids near-rhyme di
   expect(blend.some(([, answer]) => answer === "木马")).toBe(true);
   expect(localSoundPlay("zh-Hans")!.pictures["木马"]).toBe("🎠");
   // The previous plain horse icon 🐴 was not the toy/ride meant by 木马.
+});
+
+it("checks Mandarin explicit word tokens and pinyin syllables",()=>{
+ expect(chineseSentenceSource).toHaveLength(36);
+ expect(chineseSyllableSource).toHaveLength(42);
+ expect(new Set(chineseSentenceSource.map(r=>r.text)).size).toBe(36);
+ expect(new Set(chineseSyllableSource.map(r=>r.word)).size).toBe(42);
+ for(const r of chineseSentenceSource){expect(r.words.join("")).toBe(r.text);expect(r.count).toBe(r.words.length);}
+ for(const r of chineseSyllableSource){expect(r.units.join("")).toBe(r.word);expect(r.pinyin.length).toBe(r.count);}
+ expect(chineseSyllableSource.find(r=>r.word==="妈妈")?.pinyin).toEqual(["mā","ma"]);
+ expect(chineseSyllableSource.find(r=>r.word==="巧克力")?.count).toBe(3);
+ for(const mode of ["sentence","syllables"] as const){
+  const bank=playableSoundRounds("zh-Hans",mode);
+  expect(bank).toHaveLength(mode==="sentence"?36:42);
+  expect(bank.every(r=>r[2].length===0&&r[3]?.taps===Number(r[1])&&r[3]?.stage===mode)).toBe(true);
+ }
+ expect(playableSoundRounds("zh-Hans","all")).toHaveLength(3400);
+ expect(createSoundPlayDeck(playableSoundRounds("zh-Hans","all"),"all",()=>0.39)).toHaveLength(400);
+ expect(playableSoundRounds("zh-Hans","memory")).toHaveLength(5306);
 });

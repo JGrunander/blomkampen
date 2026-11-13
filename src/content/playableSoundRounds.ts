@@ -5,6 +5,7 @@ import {spanishSentenceRounds,spanishSyllableRounds} from "./spanishListeningPat
 import {frenchSentenceRounds,frenchSyllableRounds} from "./frenchListeningPath";
 import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
+import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPath";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -174,10 +175,13 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   // everyday oral game; picture-option permutations are not new base tasks.
   // Tone-sensitive rhyme/onset facit still require actual zh-CN TTS listening.
   if (language === "zh-Hans") {
+    if (mode === "sentence") return chineseSentenceRounds();
+    if (mode === "syllables") return chineseSyllableRounds();
     if (mode === "memory") return (["first","middle","last"] as const)
       .flatMap(kind => buildMode(language,kind,pictures));
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language), buildMode(language,"rhyme",pictures),
+      chineseSentenceRounds(), chineseSyllableRounds(),
       buildMode(language,"blend",pictures), buildMode(language,"onset",pictures),
     ].flat();
   }

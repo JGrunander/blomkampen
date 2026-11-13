@@ -38,6 +38,7 @@ const modes = ["all", "rhyme", "onset", "blend", "first", "middle", "last"] as c
 const chineseModes = [
   {value:"course",label:"循序练习"},{value:"all",label:"混合练习"},
   {value:"listen",label:"辨认声音"},{value:"rhyme",label:"找韵脚"},
+  {value:"sentence",label:"数一数听到的词"},{value:"syllables",label:"拍拍音节"},
   {value:"onset",label:"找声母"},{value:"blend",label:"合成词语"},
   {value:"memory",label:"听觉记忆"},
   {value:"first",label:"听一听：第一个"},
