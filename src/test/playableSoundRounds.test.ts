@@ -1,6 +1,7 @@
 import {objectSound, objectSoundRounds} from "../content/objectSoundPlay";
 import { describe, expect, it } from "vitest";
 import {germanSentenceSource,germanSyllableSource,germanModes} from "../content/germanListeningPath";
+import {serbianSentenceSource,serbianSyllableSource,serbianModes} from "../content/serbianListeningPath";
 import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
 import { languageOptions } from "../content/languages";
 import { playableSoundRounds } from "../content/playableSoundRounds";
@@ -102,5 +103,39 @@ it("preserves explicit German word and syllable oral facit and de-DE mode select
     const bank=playableSoundRounds("de",mode);
     expect(bank).toHaveLength(48);
     expect(bank.every(row=>row[2].length===0&&row[3]?.taps===Number(row[1])&&row[3]?.unit===(mode==="sentence"?"words":"syllables"))).toBe(true);
+  }
+});
+
+it("checks explicit Serbian Cyrillic speech counts and distinct memory vs main tasks", () => {
+  expect(serbianSentenceSource).toHaveLength(48);
+  expect(serbianSyllableSource).toHaveLength(36);
+  expect(new Set(serbianSentenceSource.map(row=>row.text)).size).toBe(48);
+  expect(new Set(serbianSyllableSource.map(row=>row.word)).size).toBe(36);
+  for(const row of serbianSentenceSource){
+    expect(row.words.join(" ")).toBe(row.text);
+    expect(row.words).toHaveLength(row.count);
+  }
+  for(const row of serbianSyllableSource){
+    expect(row.segments.join("")).toBe(row.word);
+    expect(row.segments).toHaveLength(row.count);
+  }
+  for(const [word,count] of [["пас",1],["мама",2],["банана",3],["поморанџа",4]] as const){
+    expect(serbianSyllableSource.find(row=>row.word===word)?.count).toBe(count);
+  }
+  expect(serbianModes.some(mode=>mode.value==="memory")).toBe(true);
+  const main=playableSoundRounds("sr","all");
+  const memory=playableSoundRounds("sr","memory");
+  expect(main).toHaveLength(3406);
+  expect(memory).toHaveLength(5306);
+  const deck=createSoundPlayDeck(main,"all",()=>0.39);
+  expect(deck).toHaveLength(406);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(406);
+  expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
+  for(const mode of ["sentence","syllables"] as const){
+    const rows=playableSoundRounds("sr",mode);
+    expect(rows).toHaveLength(mode==="sentence"?48:36);
+    expect(rows.every(round=>round[2].length===0
+      && round[3]?.taps===Number(round[1])
+      && round[3]?.unit===(mode==="sentence"?"words":"syllables"))).toBe(true);
   }
 });
