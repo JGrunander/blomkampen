@@ -314,6 +314,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
   const [zoomInput, setZoomInput] = useState<string | null>(null);
+  const [letterSizeInput, setLetterSizeInput] = useState<string | null>(null);
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
@@ -1113,8 +1114,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                           animate={{ opacity: 1, x: 0 }}
                           exit={{ opacity: 0, x: -10 }}
                           transition={{ duration: 0.15 }}
-                          className="flex items-center gap-1"
+                          className="flex flex-col items-center gap-1"
                         >
+                          <div className="flex items-center gap-1">
                           <input
                             type="range"
                             min={1}
@@ -1129,6 +1131,31 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                           <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
                             {keyboardLetterSize}x
                           </span>
+                                                  </div>
+                          <label className="flex items-center justify-center gap-1 text-xs font-bold text-orange-600">
+                            <span>{gameText(language, "Bokstäver", "Letters", "Слова")}</span>
+                            <input
+                              type="number"
+                              min={1}
+                              max={5}
+                              step={1}
+                              inputMode="numeric"
+                              value={letterSizeInput ?? String(keyboardLetterSize)}
+                              onChange={(e) => { resetSizeMenuTimeout(); setLetterSizeInput(e.target.value); }}
+                              onBlur={() => {
+                                const value = letterSizeInput?.trim();
+                                if (value && Number.isFinite(Number(value))) {
+                                  handleKeyboardLetterSizeChange(Math.min(5, Math.max(1, Math.round(Number(value)))));
+                                }
+                                setLetterSizeInput(null);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+                              }}
+                              className="w-20 min-h-9 rounded-lg border border-orange-300 bg-white px-2 text-center text-sm text-orange-700"
+                            />
+                            <span>×</span>
+                          </label>
                         </motion.div>
                       )}
                     </AnimatePresence>

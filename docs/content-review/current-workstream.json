@@ -15291,23 +15291,39 @@
           "summary": "Nästa lek pressas inte längre ihop av en fjärdedels rubrikrad.",
           "remaining": "Publicerad visuell kontroll återstår."
         }
+      },
+      {
+        "id": "uiLettersNumeric01",
+        "date": "2026-11-13T15:40:27.757Z",
+        "scope": "Skrivbar ruta under Bokstäver med befintliga storleksnivåer 1–5. Enter eller fokusbyte verkställer, avrundar och begränsar; tomt eller ogiltigt värde återställs som Zoom.",
+        "next": "Verifiera verklig webbläsaranvändning och publicerad version.",
+        "verification": {
+          "tsxParse": true,
+          "productionBuild": false,
+          "actualBrowser": false,
+          "physicalIPad": false
+        },
+        "overview": {
+          "summary": "Bokstavsstorleken kan skrivas i en ruta under reglaget.",
+          "remaining": "Verklig enhetskontroll återstår."
+        }
       }
     ],
-    "latestGuiCheckpoint": "uiNextButtonProportions01",
+    "latestGuiCheckpoint": "uiLettersNumeric01",
     "latestGuiRun": {
-      "id": "uiNextButtonProportions01",
-      "date": "2026-11-13T15:38:02.912Z",
-      "scope": "Återställ Nästa lek-knappens naturliga bredd efter rubrikflytten. Auto-breda sidokolumner och knapptext på en rad; befintlig färg, hand, placering och nästa-funktion bevarade.",
-      "next": "Visuell kontroll på publicerad dator/iPad/mobil återstår.",
+      "id": "uiLettersNumeric01",
+      "date": "2026-11-13T15:40:27.757Z",
+      "scope": "Skrivbar ruta under Bokstäver med befintliga storleksnivåer 1–5. Enter eller fokusbyte verkställer, avrundar och begränsar; tomt eller ogiltigt värde återställs som Zoom.",
+      "next": "Verifiera verklig webbläsaranvändning och publicerad version.",
       "verification": {
-        "sourceReview": true,
+        "tsxParse": true,
         "productionBuild": false,
         "actualBrowser": false,
         "physicalIPad": false
       },
       "overview": {
-        "summary": "Nästa lek pressas inte längre ihop av en fjärdedels rubrikrad.",
-        "remaining": "Publicerad visuell kontroll återstår."
+        "summary": "Bokstavsstorleken kan skrivas i en ruta under reglaget.",
+        "remaining": "Verklig enhetskontroll återstår."
       }
     },
     "checkpointRoles": {
