@@ -2287,5 +2287,31 @@
     "actualAudioVerified": false,
     "physicalIPadVerified": false,
     "report": "docs/content-review/sound-play-ko-01-explicit-syllables-memory-qa.json"
+  },
+  {
+    "id": "soundPlayKo02ExplicitEojeolAndQueueQA",
+    "date": "2026-11-13",
+    "language": "ko",
+    "workstream": "sound-play",
+    "outcome": "48 granskade koreanska eojeol-meningar med explicita frasenheter införda, samt rättad spelkö för koreanska.",
+    "summary": "12 två-, 12 tre-, 12 fyra- och 12 fem-enhetsmeningar med författade facit; eojel är grammatiska mellanrumsenheter, inte fonetiskt certifierad ordsegmentering. Koreanska ansluter nu samma createSoundPlayDeck som övriga språk, för slumpning, variantavdubblering och stegvis sortering. Native ko-KR/TTS inte provlyssnad.",
+    "remaining": "48 ko-KR eojeol-fraser och 50 stavelseord behöver faktiskt uttalsprov och språklig ord-/prosodiacceptans; 10 sakljud och licenser, coda/assimilation/tensifiering, full Vitest/TSC/bygg, webbläsare, iPad stående/liggande kvar. Fortsätt QA och därefter isländska.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "newBaseTasks": 48,
+    "newSentenceBaseTasks": 48,
+    "correctedBaseTasks": 0,
+    "baseTasks": 420,
+    "variants": 3420,
+    "separateMemoryVariants": 5306,
+    "syllableBaseTasks": 50,
+    "activeObjectSoundTasks": 10,
+    "sourceJavascriptAssertions": 183,
+    "independentJavascriptAuditExecuted": true,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "report": "docs/content-review/sound-play-ko-02-eojeol-deck-qa.json"
   }
 ]

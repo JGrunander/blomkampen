@@ -61,6 +61,7 @@ const koreanDescriptions: Partial<Record<SoundPlayMode,string>> = {
   all:"여러 소리 놀이를 섞어서 연습해요.",
   listen:"녹음된 소리를 듣고 알맞은 그림을 골라요.",
   rhyme:"끝 음절이 같은 낱말을 찾아요.",
+  sentence:"문장을 듣고 띄어 읽는 말 덩어리(어절)를 세어 봐요. 조사는 앞말과 함께 세요.",
   syllables:"실제로 들리는 음절마다 한 번씩 박수 쳐요.",
   blend:"소리를 천천히 이어서 낱말을 만들어요.",
   onset:"첫 자음 소리가 같은 낱말을 찾아요.",

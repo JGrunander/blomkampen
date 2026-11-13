@@ -64,6 +64,7 @@ const koreanModes = [
   {value:"all",label:"소리 놀이 모두"},
   {value:"listen",label:"물건 소리 듣기"},
   {value:"rhyme",label:"끝음절 찾기"},
+  {value:"sentence",label:"말 덩어리 세기"},
   {value:"syllables",label:"음절 박수치기"},
   {value:"blend",label:"음절 이어 말하기"},
   {value:"onset",label:"첫 자음 찾기"},

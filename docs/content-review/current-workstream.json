@@ -11429,7 +11429,7 @@
       "en-AU"
     ],
     "activeLocale": "ko",
-    "latestCheckpoint": "soundPlayKo01ExplicitSyllablesAndMemoryQA",
+    "latestCheckpoint": "soundPlayKo02ExplicitEojeolAndQueueQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11447,7 +11447,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-ko-01-explicit-syllables-memory-qa.json",
+    "report": "docs/content-review/sound-play-ko-02-eojeol-deck-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12325,9 +12325,9 @@
         "separateMemoryVariants": 5306
       },
       "ko": {
-        "status": "Ko01: 50 individuellt segmenterade koreanska stavelseord och separerat lyssningsminne. Käll-JS passerad; verklig ljud-/enhetsacceptans öppen.",
-        "baseTasks": 372,
-        "variants": 3372,
+        "status": "Ko02: 48 uttryckligt segmenterade koreanska eojeol-meningar och gemensam korrekt slump-/stegkö; ljud-/enhetsacceptans öppen.",
+        "baseTasks": 420,
+        "variants": 3420,
         "complete": false,
         "moments": {
           "listen": {
@@ -12352,27 +12352,34 @@
             "variants": 1264
           },
           "all": {
-            "baseTasks": 372,
-            "variants": 3372
+            "baseTasks": 420,
+            "variants": 3420
           },
           "course": {
-            "baseTasks": 372,
-            "variants": 3372
+            "baseTasks": 420,
+            "variants": 3420,
+            "usesSharedShuffledDeck": true
           },
           "memory": {
             "baseTasks": 5306,
             "variants": 5306,
             "separateFromMain": true
+          },
+          "sentence": {
+            "baseTasks": 48,
+            "variants": 48,
+            "explicitEojeolSegmentation": true,
+            "actualKoVoiceVerified": false
           }
         },
-        "latestCheckpoint": "soundPlayKo01ExplicitSyllablesAndMemoryQA",
-        "latestReport": "docs/content-review/sound-play-ko-01-explicit-syllables-memory-qa.json",
-        "newBaseTasksInLatestBlock": 50,
+        "latestCheckpoint": "soundPlayKo02ExplicitEojeolAndQueueQA",
+        "latestReport": "docs/content-review/sound-play-ko-02-eojeol-deck-qa.json",
+        "newBaseTasksInLatestBlock": 48,
         "sourceRecordChecks": 362,
         "generatedRhymeOnsetCandidatesChecked": 2020,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Korean ko-KR native review of syllable coda, liaison, tense consonants and first-sound contrasts; 50 isolated TTS pronunciations and 10 object clips actual listening. Korean eojeol/word-count tasks need individually accepted segmentation before any addition. Full Vitest/TypeScript/build, real browser/replay/skip/retry and portrait/landscape physical iPad are open."
+        "remaining": "48 ko-KR eojeol-fraser och 50 stavelseord behöver faktiskt uttalsprov och språklig ord-/prosodiacceptans; 10 sakljud och licenser, coda/assimilation/tensifiering, full Vitest/TSC/bygg, webbläsare, iPad stående/liggande kvar. Fortsätt QA och därefter isländska."
       },
       "is": {
         "status": "Väntar på föregående ljudleksspråk",
