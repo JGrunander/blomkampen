@@ -3481,3 +3481,10 @@ Verifiering: produktionsbygge före och efter ändringen,20 statusprov,appens ty
 Nio danska vardagsverb ×12 ledtrådsspråk:108 faktiskt uppslagna direkt/vagt-par individuellt modellbedömda,67 förbättrade/69 ändrade texter,41 behållna. Inga nya ord. Egna handlingar skiljs från föremålsassociationer och från närliggande svar som skubbe/lukke/klippe/låne. Full runtimebankdiff begränsar ändringarna till hintTranslations i åtta danska ordposter;alla svar,nivåer,länkar,kategorier och övriga bankdata bevaras.138–143 täcker37 olika verb och444 språkriktningar,inte hela danskan. Kategoriinventering42kategorier/1705poster inkluderar210grammatik- och96barnviseposter;antal är inte språkacceptans. Fem äldre sångkontexter och Trollmor kvarstår,inga nya sångpåståenden. Rapport:docs/content-review/danish-action-hints-143.json. Separat GUI-kontrollpunkt bevaras. Bornholmslekbanker/fonologi/scheman orörda.
 
 Verifiering143:1083 tester/18filer följt av141 fokuserade omtester/3filer efter sista franska preciseringen;app-typkontroll4GiB,riktad lint och produktionsbygge godkända. Separat återkörbar maskinkontroll: npm run content:build följt av node scripts/check-danish-clue-reachability.cjs kontrollerar20460 faktisk exerciseHint-uppslag(1705×12),två icke-tomma ledtrådar och noll saknade. Det är inte semantisk acceptans av20460par.
+
+
+### Stora arbetslistan – xx:16 · danish144 · 2026-11-13T23:43:07.299633Z
+
+36 da/fi/nb-par för12 andra danska vardagsverb modellbedömda.35 behålls. LEGE:s danska definition ersätter legetøj med konkreta exempel utan målordets stam. Grundorsaken och exakta återanvända kopior hanteras före deduplicering;slutlig bankdiff ändrar bara den danska ordpostens hint,allt annat bevaras.0 nya ord. Övriga9 ledtrådsspråk för dessa12 verb kvarstår. Rapport:docs/content-review/danish-native-clues-144.json. Ingen faktisk TTS/browser/iPad-/oberoende modersmålsacceptans.
+
+Verifiering144:178 tester/4filer,varav37 nya,riktad lint,node-syntaxkontroll,innehålls-/produktionsbygge och20460 ledtrådsuppslag godkända. Appens TypeScript ändrades inte efter143:s godkända typkontroll;inget nytt fullständigt typkontrollresultat påstås för144.
