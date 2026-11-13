@@ -980,3 +980,53 @@
   .bornholm-picker-chevron, .bornholm-category-trigger > svg { width: 18px; height: 18px; }
   .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
 }
+
+/* Desktop size controls sit immediately LEFT of the title's magnifier flower.
+   Keep the heading's original font size, the flower in normal document flow,
+   and all three controls on their own horizontal row. Smaller screens retain
+   the original stacked layout, avoiding clipped controls and squeezed text. */
+@media (min-width: 1200px) {
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) max-content;
+    grid-template-rows: auto auto;
+    justify-content: center;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 6px;
+    width: max-content;
+    max-width: none;
+  }
+
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .title-block {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+  }
+
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 320px;
+    max-width: 320px;
+    min-width: 0;
+    margin: 0;
+  }
+
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .menu-row {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: center;
+  }
+
+  /* The introductory size reminder otherwise overlaps the three controls. */
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) .header-size-reminder {
+    display: none;
+  }
+
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel > div > div {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
