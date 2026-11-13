@@ -1,0 +1,83 @@
+{
+  "id": "soundPlayZh02PhonologyAndPictureQA",
+  "workstream": "Bornholmslek – xx:46",
+  "date": "2026-11-13",
+  "language": "zh-Hans",
+  "scope": "Mandarin oral rhyme/onset source-group audit, 23 concretely ambiguous generated picture rounds, one wrong pictogram for compound, no ordinary words, no general GUI.",
+  "verifiedMainSourceCommits": [
+    "51b8aa7ef778eb3feacd4494be55d164d0e5b6cb",
+    "159b1c043f4952e085b103b43fc45429ce0e5064",
+    "1705d0755cb406b71304e71cf10d8b5821193239",
+    "5dde1d330be17f2996c6acd86e69cda2798e4e55"
+  ],
+  "counts": {
+    "newAuthoredBaseTasks": 0,
+    "correctedBaseFacit": 0,
+    "reviewedRhymeSourcePairs": 24,
+    "reviewedOnsetSourcePairs": 264,
+    "reviewedBlendSourcePictureMappings": 24,
+    "allAuditedSourcePictureMappings": 312,
+    "correctedRhymeDistractorPoolEntries": 1,
+    "actuallyAmbiguousGeneratedRhymeRoundsBefore": 23,
+    "actuallyAmbiguousGeneratedRhymeRoundsAfter": 0,
+    "correctedPictureSemanticMappings": 1,
+    "sourceMainBaseTasks": 322,
+    "sourceMainVariants": 3322,
+    "separateMemoryVariants": 5306
+  },
+  "corrections": [
+    {
+      "type": "oral_rhyme_distractor",
+      "language": "zh-Hans",
+      "answer": "桃 táo",
+      "removedDistractor": "香蕉 xiāngjiāo",
+      "reason": "Båda har hörbar slutrim -ao. 23 av de 1000 genererade rimvarianterna satte dem i samma svarstrio före rättningen; efter borttagningen 0. Bananen ligger kvar där dess första ljud är tydligt annorlunda."
+    },
+    {
+      "type": "answer_picture",
+      "language": "zh-Hans",
+      "word": "木马 mùmǎ",
+      "before": "🐴",
+      "after": "🎠",
+      "reason": "Tidigare en vanlig häst, medan ordet i barnets sammansättningslek betecknar en leksaks-/karusellhäst. Källfråga och bildordlista uppdaterades tillsammans. Visuell barnacceptans kvarstår."
+    }
+  ],
+  "method": "Manuell pinyin-grupperad källa (24 rim +264 initialljud) med separat exekverad JavaScript-granskning av 312 bildmappningar och speglad exakt variantalgoritm: 1000 rim +1000 initialljud. Source-only, no native zh-CN recording or browser playback.",
+  "independentJavascript": {
+    "executed": true,
+    "principalAssertions": 2600,
+    "rhymeSeedsChecked": 24,
+    "onsetSeedsChecked": 264,
+    "allSourceImageMappingsChecked": 312,
+    "generatedRhymeVariantsChecked": 1000,
+    "generatedOnsetVariantsChecked": 1000,
+    "structuralFailures": 0,
+    "ambiguousPeachBananaAfter": 0,
+    "recordedBefore": 23
+  },
+  "regressionTest": {
+    "file": "src/test/playableSoundRounds.test.ts",
+    "added": true,
+    "vitestExecuted": false,
+    "checks": "24 explicit final labels,264 explicit onset groups,1000 generated rhyme rounds and 木马 picture mapping."
+  },
+  "tested": {
+    "sourceIndependentJS": true,
+    "vitest": false,
+    "appTypeScript": false,
+    "contentBuild": false,
+    "productionBuild": false,
+    "realZhCNTTS": false,
+    "realObjectSoundListening": false,
+    "browser": false,
+    "physicalIPad": false
+  },
+  "openItems": [
+    "Riktigt modersmåls- och zh-CN TTS-lyssningsprov: tone sandhi, neutralton, skillnad mellan pinyin-finaler med medial och enskilda initialer; källgranskningen godkänner inte faktisk fonologi i varje röst.",
+    "Semantisk slutgranskning av bilder: 🧊 för både 冰 och 冰山; 🥬 för 白菜/菠菜; 🌸 för 梅花/花朵; 🍑 för 桃/桃子. 🎠 för 木马 är närmare men inte ett fysiskt verifierat barnprov.",
+    "Exakt källbild, licens och provlyssning av tio sakljud; ingen ny ljudfil aktiverad.",
+    "Språkspecifikt redigerade talade ord- och stavelsefacit för mandarin, inte genom tecken- eller blankstegsräkning.",
+    "Komplett repo + dependency install för Vitest, TypeScript, content/production build; Git-klon via lokal DNS saknades. Webbläsaruppspelning och fysisk iPad återstår."
+  ],
+  "next": "Fortsätt zh-Hans talat ord-/stavelsematerial och tonsäker granskning utan kvantitetsutfyllnad. När genomförbar QA avslutats gå direkt vidare till ja. Ingen Cloudflare-prob i denna körning."
+}
