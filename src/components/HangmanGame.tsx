@@ -811,6 +811,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const keyboardRowCountRef = useRef(keyboardRowCount);
   const keyboardLetterSizeRef = useRef(keyboardLetterSize);
   const lastStepTimeRef = useRef(0);
+  // Measure once so scaling the page cannot move the slider beneath the pointer.
+  const pageDrag = useRef<{ id: number; x: number; width: number; value: number } | null>(null);
   const accumulatedDeltaRef = useRef(0);
   const lastWheelEventRef = useRef(0);
   keyboardRowCountRef.current = keyboardRowCount;
@@ -836,15 +838,21 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       }
       lastWheelEventRef.current = now;
       accumulatedDeltaRef.current += delta;
-      const interval = activeIndicator === 'page' ? 160 : 350;
+      if (activeIndicator === 'page') {
+        const steps = Math.trunc(accumulatedDeltaRef.current / 24);
+        if (!steps) return;
+        accumulatedDeltaRef.current -= steps * 24;
+        resetSizeMenuTimeout();
+        setActiveViewScale(prev => Math.min(150, Math.max(50, prev - steps)));
+        return;
+      }
+      const interval = 350;
       if (Math.abs(accumulatedDeltaRef.current) < 100 || now - lastStepTimeRef.current < interval) return;
       const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
       accumulatedDeltaRef.current = 0;
       lastStepTimeRef.current = now;
       resetSizeMenuTimeout();
-      if (activeIndicator === 'page') {
-        setActiveViewScale(prev => Math.min(150, Math.max(50, prev + direction)));
-      } else if (activeIndicator === 'rows') {
+      if (activeIndicator === 'rows') {
         const next = Math.min(6, Math.max(3, keyboardRowCountRef.current + direction)) as 3 | 4 | 5 | 6;
         keyboardRowCountRef.current = next;
         handleKeyboardRowCountChange(next);
@@ -1016,6 +1024,26 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                             max={150}
                             step={1}
                             value={activeViewScale}
+                            onPointerDown={(e) => {
+                              if (e.button !== 0 || !e.isPrimary) return;
+                              const input = e.currentTarget;
+                              const rect = input.getBoundingClientRect();
+                              if (!rect.width) return;
+                              e.preventDefault();
+                              input.focus();
+                              input.setPointerCapture(e.pointerId);
+                              const clicked = Math.round(50 + 100 * (e.clientX - rect.left) / rect.width);
+                              const value = Math.abs(clicked - activeViewScale) <= 4 ? activeViewScale : Math.min(150, Math.max(50, clicked));
+                              pageDrag.current = { id: e.pointerId, x: e.clientX, width: rect.width, value };
+                              setActiveViewScale(value);
+                            }}
+                            onPointerMove={(e) => {
+                              const drag = pageDrag.current;
+                              if (!drag || drag.id !== e.pointerId) return;
+                              resetSizeMenuTimeout();
+                              setActiveViewScale(Math.min(150, Math.max(50, Math.round(drag.value + 100 * (e.clientX - drag.x) / drag.width))));
+                            }}
+                            onLostPointerCapture={() => { pageDrag.current = null; }}
                             onChange={(e) => { resetSizeMenuTimeout(); setActiveViewScale(Number(e.target.value)); }}
                             aria-label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")}
                             aria-valuetext={`${activeViewScale}%`}
