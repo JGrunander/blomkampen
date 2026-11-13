@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import hanziReadings from './hanziReadings.json';
+import {useGuessFeedback} from '@/hooks/useGuessFeedback';
 
 // JIS kana keys (including the number row), and Korean standard two-set keys.
 export const kanaRows=['ぬふあうえおやゆよわほへー','たていすかんなにらせ゛゜','ちとしはきくまのりれけむ','つさそひこみもねるめろ'];
@@ -45,6 +46,7 @@ export function pinyinCandidates(query:string,letters:string[]):string[]{
 type Props={language:string;letters:string[];onGuess:(c:string)=>void;disabled:boolean;guessedLetters:Set<string>;correctLetters:Set<string>;letterSize:number};
 
 export default function ScriptKeyboard({language,letters,onGuess,disabled,guessedLetters,correctLetters,letterSize}:Props){
+ const feedback=useGuessFeedback(language,guessedLetters,correctLetters);
  const [draft,setDraft]=useState(''),[kat,setKat]=useState(false),[open,setOpen]=useState<string|null>(null);
  const [candidatePage,setCandidatePage]=useState(0);
  const [shift,setShift]=useState(false);
@@ -79,6 +81,7 @@ export default function ScriptKeyboard({language,letters,onGuess,disabled,guesse
  const copy=ja?{back:'削除',send:'回答',close:'閉じる',help:'文字を選び、必要なら ゛・゜ を付けて送信。長押し・▾ でも変体を選べます。',prev:'前の文字',next:'次の文字'}:ko?{back:'지우기',send:'정답 확인',close:'닫기',help:'자음과 모음으로 한 글자를 만든 뒤 보내세요. 길게 누르거나 ▾ 를 누르면 다른 글자가 나옵니다.',prev:'이전 글자',next:'다음 글자'}:{back:'删除',send:'提交',close:'关闭',help:'每次输入一个汉字的拼音，选择汉字后按 ✓ 提交。ü 用 V 输入。输入拼音时不会扣分。',prev:'上一组字',next:'下一组字'};
  const style=(c:string)=>guessedLetters.has(c)?correctLetters.has(c)?'bg-success text-white':'bg-muted/30 text-muted-foreground/40':'bg-white/90 text-foreground border-primary/20';
  return <div className="relative space-y-1 w-full min-w-0 max-w-[340px] sm:max-w-md md:max-w-lg lg:max-w-2xl mx-auto" data-testid="script-keyboard">
+  {feedback.descriptions}
   <div className="flex items-center justify-between gap-2 text-xs">
    <span>{ja?'かなを選ぶ → ✓ 回答':ko?'자음 + 모음 → 한 글자 → ✓':'一个字的拼音 → 选汉字 → ✓'}</span>
    <button type="button" disabled={disabled} aria-pressed={native} onClick={()=>{setNative(v=>!v);setDraft('');setSelected('');setNativeDraft('');setComposing(false);composingRef.current=false;}} className="shrink-0 rounded-lg border px-2 py-1">{native?(ja?'画面のキー':ko?'화면 키':'屏幕键盘'):(ja?'端末のキーボード':ko?'기기 키보드':'设备键盘')}</button>
@@ -101,7 +104,7 @@ export default function ScriptKeyboard({language,letters,onGuess,disabled,guesse
    onKeyDown={e=>{e.stopPropagation();}}
    className="w-full h-11 rounded-lg border border-primary/30 bg-white px-3 text-xl text-center"/>}
   {!native&&<div className="flex flex-col items-center gap-1 sm:gap-1.5 w-full" data-testid="script-key-rows">{rows.map((row,i)=><div key={i} className="flex gap-1 w-full" style={{maxWidth:`${Array.from(row).length/Math.max(...rows.map(r=>r.length))*100}%`}}>{Array.from(row).map(c=><div className="relative min-w-0 flex-1" key={c}>
-   <button type="button" aria-label={label(c)} aria-expanded={variants(c).length?open===c:undefined} disabled={disabled}
+   <button type="button" aria-label={label(c)} aria-describedby={ja?feedback.descriptionFor(label(c)):undefined} aria-expanded={variants(c).length?open===c:undefined} disabled={disabled}
     onPointerDown={e=>{if(e.button!==0)return;clearHold();held.current=false;if(variants(c).length){e.currentTarget.setPointerCapture(e.pointerId);timer.current=setTimeout(()=>{held.current=true;setOpen(c);},450);}}}
     onPointerUp={clearHold} onPointerLeave={clearHold} onPointerCancel={()=>{clearHold();held.current=true;}}
     onContextMenu={e=>{if(variants(c).length)e.preventDefault();}}
@@ -110,9 +113,9 @@ export default function ScriptKeyboard({language,letters,onGuess,disabled,guesse
     className={`w-full min-w-0 min-h-11 rounded-lg border shadow-sm select-none touch-manipulation font-bold ${ja?style(label(c)):'bg-white/90 border-primary/20'}`} style={{fontSize:`clamp(14px, ${2+letterSize*.2}vw, ${18+letterSize*3}px)`,minHeight:34+letterSize*4}}>{label(c)}</button>
    {!!variants(c).length&&<button type="button" disabled={disabled} aria-label={label(c)+' · '+variants(c).join(' ')} aria-expanded={open===c} onClick={()=>{clearHold();held.current=false;setOpen(open===c?null:c);}} className="absolute bottom-0 right-0 w-5 h-5 text-[10px] leading-none rounded-br-lg text-foreground/45 hover:bg-primary/10">▾</button>}
   </div>)}</div>)}</div>}
-  {!native&&open&&<div role="group" aria-label={label(open)} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">{variants(open).map(c=><button type="button" key={c} disabled={disabled||(ja&&guessedLetters.has(c))} onClick={()=>press(c)} className={`rounded-xl min-w-11 min-h-11 px-2 text-xl font-bold ${ja?style(c):'bg-white'}`}>{c}</button>)}<button type="button" aria-label={copy.close} onClick={()=>setOpen(null)} className="px-3">×</button></div>}
+  {!native&&open&&<div role="group" aria-label={label(open)} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">{variants(open).map(c=><button type="button" key={c} aria-describedby={ja?feedback.descriptionFor(c):undefined} disabled={disabled||(ja&&guessedLetters.has(c))} onClick={()=>press(c)} className={`rounded-xl min-w-11 min-h-11 px-2 text-xl font-bold ${ja?style(c):'bg-white'}`}>{c}</button>)}<button type="button" aria-label={copy.close} onClick={()=>setOpen(null)} className="px-3">×</button></div>}
   {!native&&!ko&&!ja&&draft&&<div className="space-y-1" data-testid="pinyin-candidates">
-   <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-1" aria-live="polite">{candidates.slice(safePage*12,safePage*12+12).map(c=><button type="button" key={c} disabled={disabled||guessedLetters.has(c)} aria-pressed={selected===c} onClick={()=>setSelected(c)} className={`shrink-0 min-w-10 min-h-10 rounded-lg border text-xl ${selected===c?'ring-2 ring-primary':''} ${style(c)}`}>{c}</button>)}</div>
+   <div className="flex gap-1 overflow-x-auto overscroll-x-contain pb-1" aria-live="polite">{candidates.slice(safePage*12,safePage*12+12).map(c=><button type="button" key={c} aria-describedby={feedback.descriptionFor(c)} disabled={disabled||guessedLetters.has(c)} aria-pressed={selected===c} onClick={()=>setSelected(c)} className={`shrink-0 min-w-10 min-h-10 rounded-lg border text-xl ${selected===c?'ring-2 ring-primary':''} ${style(c)}`}>{c}</button>)}</div>
    {<p className="text-xs text-center" role="status">{pinyinHint}</p>}
    {pages>1&&<div className="flex justify-center items-center gap-3"><button type="button" aria-label={copy.prev} disabled={disabled||safePage===0} onClick={()=>setCandidatePage(p=>p-1)} className="p-2">‹</button><span>{safePage+1} / {pages}</span><button type="button" aria-label={copy.next} disabled={disabled||safePage===pages-1} onClick={()=>setCandidatePage(p=>p+1)} className="p-2">›</button></div>}
   </div>}

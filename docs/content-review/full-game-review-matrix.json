@@ -513,6 +513,16 @@
       "result": "132 unika tester i elva filer, produktions-/innehållsbygge, full typkontroll och byggd CSS-kontroll passerade. Lint: inga fel, 10 befintliga varningar.",
       "open": "Övriga Framer-entréer och portalanimationer, faktisk webbläsarvisning, skärmläsare och fysisk iPad återstår.",
       "verification": "Instrumenterade animationsprop-kontroller, CSS-käll-/produktionsparsning och React/jsdom mot simulerad matchMedia. Detta är inte computed-style-, synlig animations- eller fysisk enhetsacceptans. Body-portaler utanför ordspelsskalet och övriga Framer-entréer är inte fullständigt inventerade."
+    },
+    {
+      "run": "uiGuessFeedback01",
+      "language": "12 tangentbordsspråk; sv/en i faktisk ordspelskomponent",
+      "mode": "Hjälpmedelsbeskrivning av gissade tangenter",
+      "scope": "Hjälpmedelsbeskrivningar av rätt/fel för gissade tangenter i ordspelets vanliga, accent- och asiatiska tangentbordsvyer. Inga språkbanker, fonologiska regler eller inmatningsalgoritmer ändras.",
+      "check": "Rätt/fel utan namnändring, ingen information före gissning, återställning, instansunika ID:n, accenter/varianter/kandidater, kompositionsgräns och befintliga inmatningsflöden.",
+      "result": "160 tester i 14 filer, produktions-/innehållsbygge och full typkontroll passerade. Lint: inga fel, 10 befintliga varningar.",
+      "open": "Verklig skärmläsar-/iPad-kontroll, läsning av ordmasken och övrig spel-/rörelsegranskning återstår.",
+      "verification": "React/jsdom och DOM:s beräknade tillgängliga beskrivningar. Kontroll av VoiceOver/NVDA, utforskning av redan använda/disabled tangenter och upplevelsen av återkopplingen på verklig enhet återstår. Inga automatiska skärmläsarannonseringar eller nya TTS-anrop har införts."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

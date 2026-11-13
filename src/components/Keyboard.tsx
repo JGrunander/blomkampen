@@ -6,6 +6,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
+import { useGuessFeedback } from '@/hooks/useGuessFeedback';
 import CircularArrowsSvg from "./CircularArrowsSvg";
 import { Language } from "./LanguageSelector";
 
@@ -36,6 +37,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
+  const feedback = useGuessFeedback(language, guessedLetters, correctLetters);
 
   const [variants, setVariants] = useState<string | null>(null);
   const variantPanelId = useId();
@@ -296,6 +298,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
     ref={button => { if (button) letterButtons.current.set(letter, button); else letterButtons.current.delete(letter); }}
     type="button"
     aria-label={letter}
+    aria-describedby={feedback.descriptionFor(letter)}
     aria-expanded={alternatives(letter) ? variants===letter : undefined}
     aria-controls={alternatives(letter) ? variantPanelId : undefined}
     aria-keyshortcuts={alternatives(letter) ? "ArrowDown" : undefined}
@@ -368,6 +371,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 
   return (
     <div className="relative w-full">
+      {feedback.descriptions}
 
       <motion.div
         className="flex flex-col gap-1 sm:gap-1.5 md:gap-2 items-center px-1 sm:px-3 py-2 sm:py-3 bg-gradient-to-b from-muted/30 to-muted/10 rounded-xl sm:rounded-3xl backdrop-blur-sm w-full mt-2"
@@ -451,7 +455,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
               closeVariants();
             }
           }} className="flex flex-wrap justify-center gap-2 p-2 rounded-xl bg-white border border-primary/30">
-          {Array.from(alternatives(variants)).map(c=><button type="button" key={c} disabled={disabled||guessedLetters.has(c)} onClick={()=>{closeVariants();onGuess(c);}} className={`rounded-xl min-w-10 min-h-10 px-2 text-xl font-bold ${getButtonStyle(c)}`}>{c}</button>)}
+          {Array.from(alternatives(variants)).map(c=><button type="button" key={c} aria-describedby={feedback.descriptionFor(c)} disabled={disabled||guessedLetters.has(c)} onClick={()=>{closeVariants();onGuess(c);}} className={`rounded-xl min-w-10 min-h-10 px-2 text-xl font-bold ${getButtonStyle(c)}`}>{c}</button>)}
           <button type="button" aria-label={gameText(language,'Stäng','Close','Затвори')} onClick={closeVariants} className="px-3">×</button>
         </div>}
 

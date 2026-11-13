@@ -13571,79 +13571,132 @@
         "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive återstående Framer-entréer och portalanimationer. I slutöversynen: växla minskad rörelse under en öppen runda och kontrollera stilla rubrik/tangentbord/bokstäver, oförändrad zoom samt pek-, skärmläsar- och iPad-flöden.",
         "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
         "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
+      },
+      {
+        "id": "uiGuessFeedback01",
+        "date": "2026-11-13T04:30:51Z",
+        "baseCommit": "835237fb84af2b78f0230a71cfd6703b8af3bdc3",
+        "scope": "Hjälpmedelsbeskrivningar av rätt/fel för gissade tangenter i ordspelets vanliga, accent- och asiatiska tangentbordsvyer. Inga språkbanker, fonologiska regler eller inmatningsalgoritmer ändras.",
+        "overview": {
+          "summary": "Gissade tangenter får textbeskrivningar av rätt och fel för skärmläsare på tolv språk. Ogissade tangenter får ingen information om svaret.",
+          "remaining": "Verklig skärmläsar-/iPad-kontroll, läsning av ordmasken och övrig spel-/rörelsegranskning återstår."
+        },
+        "findings": [
+          {
+            "id": "guessed-key-result-color-only",
+            "type": "confirmed",
+            "priority": "P2",
+            "reproduction": "Gissa S och därefter B i det svenska ordet SOL. Knapparnas färger skiljer rätt/fel, men deras hjälpmedelsnamn innehöll bara bokstaven och det saknades resultatbeskrivning.",
+            "impact": "En användare som läser tangenternas hjälpmedelsinformation kunde inte avgöra rätt/fel från den färgmarkerade tangentstatusen.",
+            "fix": "Gemensam useGuessFeedback kopplar aria-describedby till två instansunika, dolda beskrivningar med språkmarkering. Bara tangenter i guessedLetters får en beskrivning; correctLetters skiljer rätt från fel. Namn, färger, disabled-status, gissningar och ljud bevaras.",
+            "coverage": "Latinska/kyrilliska tangenter, exakta accentval, asiatiska teckenpaletter, japanska varianter och kinesiska kandidater. Koreanska kompositionstangenter och pinyinbokstäver behandlas inte som färdiga svar.",
+            "guiCopy": "24 modell-/källgranskade GUI-texter på de tolv nu valbara språken. Detta är inte ord-/ledtrådsposter, fonologisk utbyggnad, modersmålsacceptans eller faktisk uppläsningskontroll."
+          }
+        ],
+        "verification": {
+          "baselineProductionBuild": "passed-exit0",
+          "beforeTests": {
+            "failed": 16,
+            "passed": 2,
+            "total": 18
+          },
+          "afterTests": {
+            "passed": 160,
+            "files": 14,
+            "newCases": 21,
+            "scope": "21 nya beskrivningsfall (12 språkval, ogissade tecken, ny runda, ID-isolering, accenter/varianter/kandidater och faktisk sv/en-spelkomponent), 132 tidigare GUI-/alfabetfall och 7 befintliga asiatiska/lärarinmatningsfall."
+          },
+          "productionBuild": "passed-exit0",
+          "fullTypecheck": "passed-exit0-4GiB",
+          "contentBuild": "passed-as-part-of-production-build",
+          "targetedLint": {
+            "exitCode": 0,
+            "errors": 0,
+            "warnings": 10,
+            "note": "Befintliga fast-refresh-varningar för exporterade hjälpfunktioner i CharacterInput/ScriptKeyboard; inga lintfel."
+          },
+          "fixtureCorrection": "En ofullständig runtime-fixtur i två tillagda integrationstest fick kategori/hint/nivå. Därefter passerade hela den samlade körningen; detta var inte ett produktfel.",
+          "actualBrowser": false,
+          "physicalIPad": false,
+          "screenReader": false,
+          "actualTTS": false,
+          "limits": "React/jsdom och DOM:s beräknade tillgängliga beskrivningar. Kontroll av VoiceOver/NVDA, utforskning av redan använda/disabled tangenter och upplevelsen av återkopplingen på verklig enhet återstår. Inga automatiska skärmläsarannonseringar eller nya TTS-anrop har införts.",
+          "ordinaryBankByteIdentical": true,
+          "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
+        },
+        "counts": {
+          "newEntries": 0,
+          "linguisticPairsReviewed": 0,
+          "newSoundTasks": 0,
+          "guiDescriptions": 24,
+          "guiLocales": 12
+        },
+        "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning. Följ upp hjälpmedelsläsning av ordmasken och redan använda tangenter samt återstående Framer-/portalanimationer. I slutöversynen: testa rätt/fel med VoiceOver/NVDA, svenska/andra tangentbord och fysisk iPad utan att ogissade tecken avslöjas.",
+        "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
+        "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
       }
     ],
-    "latestGuiCheckpoint": "uiReducedMotion02",
+    "latestGuiCheckpoint": "uiGuessFeedback01",
     "latestGuiRun": {
-      "id": "uiReducedMotion02",
-      "date": "2026-11-13T03:25:19Z",
-      "baseCommit": "9ff7d094235fe499e007259c3b6a353e00344c18",
-      "scope": "Ordinarie ordspelets CSS-rörelse, tangentbordets entré/hover/glöd, bokstavsvisning och levande preferens för sidövergångar. Inga språkbanker eller fonologiska regler ändras.",
+      "id": "uiGuessFeedback01",
+      "date": "2026-11-13T04:30:51Z",
+      "baseCommit": "835237fb84af2b78f0230a71cfd6703b8af3bdc3",
+      "scope": "Hjälpmedelsbeskrivningar av rätt/fel för gissade tangenter i ordspelets vanliga, accent- och asiatiska tangentbordsvyer. Inga språkbanker, fonologiska regler eller inmatningsalgoritmer ändras.",
       "overview": {
-        "summary": "Minskad rörelse stoppar ordspelets CSS-animationer och tangentbordets och bokstävernas rörelser. Storleksövergången följer inställningsbyte utan att zoomen återställs.",
-        "remaining": "Övriga Framer-entréer och portalanimationer, faktisk webbläsarvisning, skärmläsare och fysisk iPad återstår."
+        "summary": "Gissade tangenter får textbeskrivningar av rätt och fel för skärmläsare på tolv språk. Ogissade tangenter får ingen information om svaret.",
+        "remaining": "Verklig skärmläsar-/iPad-kontroll, läsning av ordmasken och övrig spel-/rörelsegranskning återstår."
       },
       "findings": [
         {
-          "id": "ordinary-css-and-keyboard-motion",
+          "id": "guessed-key-result-color-only",
           "type": "confirmed",
           "priority": "P2",
-          "reproduction": "Aktivera minskad rörelse. Rubrikens CSS-animation och tangentbordets CSS-glöd samt tangent-/bokstavsentréer saknade fullständig preferenshantering.",
-          "impact": "Dekorativ rörelse fortsatte trots enhetens inställning, även efter föregående rättning av blomma/resultat.",
-          "fix": "En mediaregel inom .word-game-shell stoppar CSS-animationer och övergångstid, även för pseudoelement. Tangentbord och WordDisplay använder stilla slutlägen och avstår skalning på hover/tryck; layoutomkopplarens statiska markering finns kvar.",
-          "preservation": "CSS-regeln återställer inte transform, zoom, display eller färger. Normallägets rubrikanimation och tangentbordsrörelser bevaras; dolda bokstäver avslöjas inte."
-        },
-        {
-          "id": "page-motion-stale-preference",
-          "type": "confirmed",
-          "priority": "P2",
-          "reproduction": "Ändra systemets minskade rörelse medan ordspelet är monterat. Sidans inline-övergång läste tidigare den befintliga Framer-krokens startvärde.",
-          "fix": "HangmanGame och Keyboard använder befintlig useSystemReducedMotion. Ett faktiskt spelkomponentfall verifierar växling i båda riktningar utan ändrad zoom. Preferensbyte ensamt startar ingen ny vy-fade.",
-          "limits": "Simulerade mediahändelser; ingen fysisk system- eller iPad-kontroll."
+          "reproduction": "Gissa S och därefter B i det svenska ordet SOL. Knapparnas färger skiljer rätt/fel, men deras hjälpmedelsnamn innehöll bara bokstaven och det saknades resultatbeskrivning.",
+          "impact": "En användare som läser tangenternas hjälpmedelsinformation kunde inte avgöra rätt/fel från den färgmarkerade tangentstatusen.",
+          "fix": "Gemensam useGuessFeedback kopplar aria-describedby till två instansunika, dolda beskrivningar med språkmarkering. Bara tangenter i guessedLetters får en beskrivning; correctLetters skiljer rätt från fel. Namn, färger, disabled-status, gissningar och ljud bevaras.",
+          "coverage": "Latinska/kyrilliska tangenter, exakta accentval, asiatiska teckenpaletter, japanska varianter och kinesiska kandidater. Koreanska kompositionstangenter och pinyinbokstäver behandlas inte som färdiga svar.",
+          "guiCopy": "24 modell-/källgranskade GUI-texter på de tolv nu valbara språken. Detta är inte ord-/ledtrådsposter, fonologisk utbyggnad, modersmålsacceptans eller faktisk uppläsningskontroll."
         }
       ],
       "verification": {
         "baselineProductionBuild": "passed-exit0",
         "beforeTests": {
-          "failed": 5,
-          "passed": 3,
-          "total": 8,
-          "note": "Två kompletterande bevarandefall tillkom därefter."
+          "failed": 16,
+          "passed": 2,
+          "total": 18
         },
         "afterTests": {
-          "passed": 132,
-          "files": 11,
-          "newCases": 10,
-          "scope": "10 nya rörelse-/CSS-fall, 48 alfabet-/accentfall och 74 befintliga GUI-fall. Två nya testfiler kontrolleras om efter korrigerad typangivelse för media-mocken."
+          "passed": 160,
+          "files": 14,
+          "newCases": 21,
+          "scope": "21 nya beskrivningsfall (12 språkval, ogissade tecken, ny runda, ID-isolering, accenter/varianter/kandidater och faktisk sv/en-spelkomponent), 132 tidigare GUI-/alfabetfall och 7 befintliga asiatiska/lärarinmatningsfall."
         },
         "productionBuild": "passed-exit0",
         "fullTypecheck": "passed-exit0-4GiB",
         "contentBuild": "passed-as-part-of-production-build",
-        "compiledCss": {
-          "passed": true,
-          "matchingReducedMotionRules": 1,
-          "note": "Den byggda CSS-filen är parsad: rätt mediaquery, scoped selector, viktiga animation/transition-deklarationer och ingen transform-återställning."
-        },
         "targetedLint": {
           "exitCode": 0,
           "errors": 0,
           "warnings": 10,
-          "note": "Befintliga hookberoendevarningar i HangmanGame; inga lintfel."
+          "note": "Befintliga fast-refresh-varningar för exporterade hjälpfunktioner i CharacterInput/ScriptKeyboard; inga lintfel."
         },
+        "fixtureCorrection": "En ofullständig runtime-fixtur i två tillagda integrationstest fick kategori/hint/nivå. Därefter passerade hela den samlade körningen; detta var inte ett produktfel.",
         "actualBrowser": false,
         "physicalIPad": false,
         "screenReader": false,
         "actualTTS": false,
-        "limits": "Instrumenterade animationsprop-kontroller, CSS-käll-/produktionsparsning och React/jsdom mot simulerad matchMedia. Detta är inte computed-style-, synlig animations- eller fysisk enhetsacceptans. Body-portaler utanför ordspelsskalet och övriga Framer-entréer är inte fullständigt inventerade.",
+        "limits": "React/jsdom och DOM:s beräknade tillgängliga beskrivningar. Kontroll av VoiceOver/NVDA, utforskning av redan använda/disabled tangenter och upplevelsen av återkopplingen på verklig enhet återstår. Inga automatiska skärmläsarannonseringar eller nya TTS-anrop har införts.",
         "ordinaryBankByteIdentical": true,
         "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4"
       },
       "counts": {
         "newEntries": 0,
         "linguisticPairsReviewed": 0,
-        "newSoundTasks": 0
+        "newSoundTasks": 0,
+        "guiDescriptions": 24,
+        "guiLocales": 12
       },
-      "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning, inklusive återstående Framer-entréer och portalanimationer. I slutöversynen: växla minskad rörelse under en öppen runda och kontrollera stilla rubrik/tangentbord/bokstäver, oförändrad zoom samt pek-, skärmläsar- och iPad-flöden.",
+      "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning. Följ upp hjälpmedelsläsning av ordmasken och redan använda tangenter samt återstående Framer-/portalanimationer. I slutöversynen: testa rätt/fel med VoiceOver/NVDA, svenska/andra tangentbord och fysisk iPad utan att ogissade tecken avslöjas.",
       "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha krävs vid sparning; ingen force eller automatisk sammanslagning.",
       "cloudflare": "Separat uppskjuten uppgift; inga prober eller deploymentanspråk."
     },
