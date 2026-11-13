@@ -39,7 +39,7 @@ describe("the playable sound game", () => {
           if (stage === "sentence" || stage === "syllables") {
             expect(bank.every(([, answer, choices, activity]) => activity?.taps === Number(answer) && choices.length === 0)).toBe(true);
           } else {
-            expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(stage === "listen" ? 13 : 1000);
+            expect(new Set(bank.map(key)).size).toBeGreaterThanOrEqual(stage === "listen" ? 10 : 1000);
             expect(bank.every(([, answer, choices]) => choices.includes(answer) && choices.every(word => pictures[word] || (stage === "listen" && objectSound(code, word))))).toBe(true);
           }
           expect(path.filter((_, i) => i % stages.length === index)).toEqual(Array.from({length: path.length / stages.length}, (_, i) => bank[i % bank.length]));

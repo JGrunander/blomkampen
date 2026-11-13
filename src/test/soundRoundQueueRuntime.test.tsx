@@ -50,21 +50,21 @@ it('resets a progressed same-mode session when the language changes', () => {
   expect(cancelSpeech).toHaveBeenCalled();
 });
 
-it('starts a fresh deck only after all twelve listening tasks are solved', async () => {
+it('keeps ten listening tasks and requires explicit playback', async () => {
   vi.spyOn(Math, 'random').mockReturnValue(0);
   const play = vi.fn().mockResolvedValue(undefined), pause = vi.fn();
   vi.stubGlobal('Audio', class {play = play; pause = pause;});
   const deck = createSoundPlayDeck(playableSoundRounds('sv', 'listen'), 'listen', () => 0);
+  expect(deck).toHaveLength(10);
   const view = render(<SwedishSoundPlay trainingMode="listen"/>);
-  await waitFor(() => expect(play).toHaveBeenCalledTimes(1));
+  expect(play).not.toHaveBeenCalled();
   for (let i = 0; i < deck.length; i++) {
-    fireEvent.click(screen.getByRole('button', {name: soundPlayText(deck[i][1])}));
-    fireEvent.click(screen.getByRole('button', {name: i === deck.length - 1 ? 'Spela igen' : /Nästa lek/}));
-    await waitFor(() => expect(play).toHaveBeenCalledTimes(i + 2));
+    fireEvent.click(screen.getByRole('button', {name: 'Spela'}));
+    await waitFor(() => expect(play).toHaveBeenCalledTimes(i + 1));
+    fireEvent.click(screen.getByRole('button', {name: /Nästa lek/}));
+    expect(play).toHaveBeenCalledTimes(i + 1);
   }
-  expect(play).toHaveBeenCalledTimes(13);
   expect(screen.getByRole('button', {name: soundPlayText(deck[0][1])})).not.toBeDisabled();
   view.rerender(<SwedishSoundPlay muted trainingMode="listen"/>);
   expect(pause).toHaveBeenCalled();
-  vi.unstubAllGlobals();
 });

@@ -6,8 +6,8 @@ describe("environmental sound tasks", () => {
   for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
     it(language + ": every selectable picture can play its own sound", () => {
       const rounds = objectSoundRounds(language);
-      expect(rounds).toHaveLength(13);
-      expect(new Set(rounds.map(round => round[1])).size).toBe(13);
+      expect(rounds).toHaveLength(10);
+      expect(new Set(rounds.map(round => round[1])).size).toBe(10);
       for (const [, answer, choices, activity] of rounds) {
         expect(choices.filter(choice => choice === answer)).toHaveLength(1);
         expect(new Set(choices).size).toBe(3);
@@ -15,13 +15,16 @@ describe("environmental sound tasks", () => {
         expect(objectSound(language, answer)?.clip).toBe(activity?.clip);
         for (const choice of choices) expect(objectSound(language, choice)?.clip).toBeTruthy();
       }
-      const storm = rounds.filter(round => round[3]?.clip === "snowstorm");
-      expect(storm).toHaveLength(1);
-      expect(storm[0][1]).not.toBe("Snö");
+      expect(rounds.some(round => ["rain", "snowstorm", "ticking"].includes(round[3]?.clip ?? ""))).toBe(false);
+      expect(rounds.every(round => round[2].every(choice => objectSound(language, choice) !== undefined))).toBe(true);
     });
   }
   it("keeps ordinary snow and unrelated vocabulary outside the environmental bank", () => {
     expect(objectSound("sv", "Snö")).toBeUndefined();
+    expect(objectSound("sv", "Regn")).toBeUndefined();
+    expect(objectSound("sv", "Snöstorm")).toBeUndefined();
+    expect(objectSound("sv", "Klocka")).toBeUndefined();
+    expect(objectSound("sv", "Väckarklocka")?.clip).toBe("clock");
     expect(objectSound("sv", "Banan")).toBeUndefined();
   });
 });

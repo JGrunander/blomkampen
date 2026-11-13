@@ -24,6 +24,9 @@ describe("picture buttons play object sounds", () => {
   for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
     it(language + ": plays the selected picture's clip without reading its name", async () => {
       render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
+      expect(sources).toHaveLength(0);
+      const playLabels:Record<ContentLanguage,string>={sv:"Spela",en:"Play",fi:"Toista",nb:"Spill av",da:"Afspil",de:"Abspielen",es:"Reproducir",fr:"Écouter",sr:"Пусти","zh-Hans":"播放",ja:"再生",ko:"재생"};
+      fireEvent.click(screen.getByRole("button",{name:playLabels[language]}));
       await waitFor(()=>expect(sources).toHaveLength(1));
       expect(sources[0]).toContain("knock.mp3");
       const round=objectSoundRounds(language)[0];
