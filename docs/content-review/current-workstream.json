@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "da",
-    "latestCheckpoint": "soundPlayDa02Oral",
+    "latestCheckpoint": "soundPlayDa03RhymeQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-da-02-oral.json",
+    "report": "docs/content-review/sound-play-da-03-rhyme-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11767,9 +11767,9 @@
         }
       },
       "da": {
-        "status": "Da02: 72 danska orala grunduppgifter, dansk respons och separat minne, spelgång via gemensam slumpning.",
+        "status": "Da03: 1 otydlig rimfråga korrigerad; grundbank oförändrad i antal. Uttal/device fortfarande ej godkänt.",
         "baseTasks": 397,
-        "remaining": "Dansk språkpedagogisk slutgranskning av 36 stavelsefacit och 36 ordräkningsmeningar, 24 rimpar och 264 begynnelseljud, riktig da-DK TTS, webbläsarspel, sex SVG:s rendering och fysisk iPad. Full Vitest/tsc/produktionbygge kräver komplett checkout och npm-dependencies. Fi/nb:s TTS/iPad-rester är öppna. Fortsätt da och därefter es.",
+        "remaining": "Återstående 23 danska rimpar behöver uttals-/röstkontroll; de 264 initialparen är källkontrollerade men inte fonologiskt certifierade; 36 ord-/36 stavelsefacit behöver da-DK provlyssning inklusive schwa/stød. Fullt Vitest, TypeScript, content-/produktionsbygge, faktisk webbläsare, sex SVG-renderingar och iPad återstår. Fi/nb:s motsvarande enhets-/TTS-kontroller står öppna. Efter genomförbar dansk QA fortsätt es utan godkännande.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11810,10 +11810,10 @@
           }
         },
         "variants": 3397,
-        "latestCheckpoint": "soundPlayDa02Oral",
-        "latestReport": "docs/content-review/sound-play-da-02-oral.json",
+        "latestCheckpoint": "soundPlayDa03RhymeQA",
+        "latestReport": "docs/content-review/sound-play-da-03-rhyme-qa.json",
         "correctedPictureMappingsInLatestBlock": 6,
-        "newBaseTasksInLatestBlock": 72,
+        "newBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "mainOralBaseTasksExcludingMemory": 397,
         "separatePositionalMemoryBaseTasks": 5306,
@@ -11822,7 +11822,11 @@
         "totalDistinctTasksIncludingMemory": 5703,
         "totalVariantsIncludingMemory": 8703,
         "newSentenceTasksInLatestBlock": 36,
-        "newSyllableTasksInLatestBlock": 36
+        "newSyllableTasksInLatestBlock": 36,
+        "correctedBaseTasksInLatestBlock": 1,
+        "rhymeSourceReviewed": 24,
+        "onsetWrittenInitialRowsChecked": 264,
+        "sourceRowsCheckedInLatestBlock": 384
       },
       "es": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12050,8 +12054,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt granska danska uttal, rim och första ljud. Kör riktad Vitest, app-TypeScript och bygge i komplett miljö när den finns. Därefter es utan godkännandestopp.",
-    "latestVerifiedRun": "Da02: 36 danska meningsfacit och 36 segmenterade stavelseord tillagda; 397 huvudgrunduppgifter/3397 varianter, 5306 separata minnen. JS-struktur kontrollerad; Vitest/tsc/bygge/TTS/browser/iPad ej körda.",
+    "next": "Fortsätt danska fonologiska uttals- och bild-QA; därefter es utan särskilt godkännande.",
+    "latestVerifiedRun": "Da03: Ett tvetydigt danskt rim (mat→nat) korrigerat, 24 rim/264 skriftliga initialpar/24 bildpar/72 muntliga rader källkontrollerade; 397 huvud- och 5306 separata minnesgrunduppgifter bevarade. Inga fulla tester/TTS/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12676,6 +12680,18 @@
         "complete": false,
         "postWriteRegexVerified": true,
         "intermediateBugFixed": true
+      },
+      "soundPlayDa03RhymeQA": {
+        "id": "soundPlayDa03RhymeQA",
+        "date": "2026-11-13T06:56:07.876Z",
+        "baseCommit": "8ced21f0ab61e533df1fcd06355350e6830a4afb",
+        "report": "docs/content-review/sound-play-da-03-rhyme-qa.json",
+        "correctedBaseTasks": 1,
+        "newBaseTasks": 0,
+        "sourceRowsChecked": 384,
+        "vitestExecuted": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       }
     },
     "objectSoundFix": {
