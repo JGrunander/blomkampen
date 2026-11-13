@@ -15758,21 +15758,23 @@
         "sharedReportingPrevention": "AGENTS förtydligar redan gällande schema: sound-play kräver uttryckliga vanliga katalogräknare newEntries=0 och reviewedPairs=0; omätt separat katalogtotal kan vara null. Ingen ljudbank eller acceptans ändras."
       }
     ],
-    "latestGuiCheckpoint": "uiSoundCompactSigns01",
+    "latestGuiCheckpoint": "uiGeographyFlowerAlignment01",
     "latestGuiRun": {
-      "id": "uiSoundCompactSigns01",
-      "date": "2026-11-13T18:14:13.468Z",
-      "scope": "Mindre lika stora Rätt-/Nästa-skyltar, mindre hand och text som kan radbrytas. Mer bredd till centrerad uppgiftstext med större 900-fet stil.",
-      "next": "Kontrollera publicerad layout på mobil, iPad och dator.",
+      "id": "uiGeographyFlowerAlignment01",
+      "date": "2026-11-13T18:19:30.171Z",
+      "scope": "Från 768px följer flagga och karta blommans synliga skalade 192×256-yta. Gemensam 96px bildplats med mitt i blomhuvudets höjd och responsivt 12–24px avstånd. Oförändrad placering under768px. Ingen ändring av geografiidentiteter, ljud, innehåll eller schema.",
+      "next": "Kontrollera visuellt på publicerad dator16:9 och liggande iPad.",
       "verification": {
         "cssParse": true,
+        "geometry": "Head center at128×scale; reserved canvas256×scale, geography aligned to its midpoint; existing .6/.75/.85/.5 breakpoints retained.",
         "productionBuild": false,
         "actualBrowser": false,
-        "physicalIPad": false
+        "physicalIPad": false,
+        "browserBlocker": "Playwright Chromium executable unavailable."
       },
       "overview": {
-        "summary": "Kompakta sidoknappar och större, fetare uppgiftstext.",
-        "remaining": "Visuell kontroll av publicerad version återstår."
+        "summary": "Flagga/karta följer samma position relativt blomhuvudet på större skärmar.",
+        "remaining": "Publicerad visuell kontroll återstår."
       }
     },
     "checkpointRoles": {

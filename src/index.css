@@ -1076,3 +1076,51 @@
   .sound-play-signs .sound-play-correct.sound-play-correct,
   .sound-play-signs .sound-play-forward.sound-play-forward { flex-direction: column; padding: 6px 4px; gap: 2px; }
 }
+
+/* Larger-screen geography follows the visible flower canvas, not its unscaled box.
+   FlowerDisplay's head center is halfway down its 192 × 256 canvas. */
+@media (min-width: 768px) {
+  .flower-row.flower-row:has(> .flower-geography) {
+    --geography-flower-scale: .6;
+    gap: clamp(12px, 1.5vw, 24px);
+    margin-block: .75rem;
+    align-items: center;
+  }
+  .flower-row:has(> .flower-geography) > .flower-canvas-wrap.flower-canvas-wrap {
+    width: calc(192px * var(--geography-flower-scale));
+    height: calc(256px * var(--geography-flower-scale));
+    flex: 0 0 auto;
+  }
+  .flower-row:has(> .flower-geography) .game-flower-scale.game-flower-scale {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: scale(var(--geography-flower-scale));
+    transform-origin: top left !important;
+  }
+  .flower-row > .flower-geography.flower-geography {
+    width: 96px;
+    min-width: 96px;
+    height: 96px;
+    justify-content: center;
+  }
+  .flower-geography > .group {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    min-height: 96px;
+  }
+  .flower-geography > .group > img { width: 96px !important; height: auto !important; }
+  .flower-geography > .group > svg,
+  .flower-geography > .group > .h-28 { width: 96px; height: 96px; }
+}
+@media (min-width: 1024px) {
+  .flower-row.flower-row:has(> .flower-geography) { --geography-flower-scale: .75; }
+}
+@media (min-width: 1536px) and (min-height: 900px) {
+  .flower-row.flower-row:has(> .flower-geography) { --geography-flower-scale: .85; }
+}
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 840px) {
+  .flower-row.flower-row:has(> .flower-geography) { --geography-flower-scale: .5; }
+}
