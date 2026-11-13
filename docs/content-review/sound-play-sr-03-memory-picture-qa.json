@@ -1,0 +1,52 @@
+{
+  "id": "soundPlaySr03MemoryPictureQA",
+  "date": "2026-11-13",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "sr",
+  "scope": "Correction of one mixed Latin/Cyrillic sound-memory picture label only; verify explicit answers vs visual alternatives without altering ordinary words",
+  "sourceCommit": "ba0a76b8f59deb0785902a19cd5c76a761a8741e",
+  "testCommit": "6ccaf30faa35329781955f04cad97b81cc1f54e3",
+  "corrections": {
+    "pictureLabelKeys": 1,
+    "old": "пaтлиџaн",
+    "new": "патлиџан",
+    "expectedPicture": "🍆",
+    "newBaseTasks": 0,
+    "correctedBaseFacit": 0,
+    "ordinaryCatalogEntries": 0
+  },
+  "counts": {
+    "mainBaseTasks": 434,
+    "mainVariants": 3434,
+    "separateMemoryVariants": 5306,
+    "serbianPictureLabels": 1300,
+    "activeObjectSounds": 10
+  },
+  "independentJavascriptExecuted": {
+    "assertions": 10618,
+    "failures": 0,
+    "baseMemoryRoundImageSets": 2306,
+    "generatedMemoryRoundImageSets": 3000,
+    "allMemoryImageSets": 5306,
+    "mixedCyrillicLatinLabelsAfter": 0
+  },
+  "regressionTestAdded": "src/test/playableSoundRounds.test.ts: Serbian Cyrillic mixed-script labels, 🍆 and unique pictures across all 5306 memory rounds. Test was edited but Vitest NOT executed.",
+  "qaMethod": "Actual fresh GitHub Serbian pictures and exercises parsed. Reproduced local memory selection and 3 x 1000 variant generation in isolated JS; validated three distinct labels and three distinct picture glyphs per simulated round, no mixed-script keys. Not compiled runtime/browser gameplay.",
+  "tests": {
+    "independentJavascriptExecuted": true,
+    "vitestExecuted": false,
+    "fullTypeScriptExecuted": false,
+    "productionBuildExecuted": false,
+    "actualTTS": false,
+    "actualSoundListening": false,
+    "browserGameplay": false,
+    "physicalIPad": false
+  },
+  "openItems": [
+    "Native Serbian review of Cyrillic labels and 28 syllabic р additions, plus stress",
+    "Real Serbian TTS and 10 object sound clips; licenses, loudness and pictorial distinctness",
+    "Complete project Vitest, TS check, content/production builds",
+    "Real browser retry/Next/skip and iPad portrait/landscape",
+    "Next language zh-Hans after feasible source QA; retained open acceptance tests"
+  ]
+}
