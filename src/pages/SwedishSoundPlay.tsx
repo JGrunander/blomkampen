@@ -53,7 +53,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const french = language === "fr";
   const german = language === "de";
   const serbian = language === "sr";
-  const oral = swedish || english || finnish || norwegian || danish || spanish || french || german || serbian;
+  const chinese = language === "zh-Hans";
+  const oral = swedish || english || finnish || norwegian || danish || spanish || french || german || serbian || chinese;
   const local = localSoundPlay(language);
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const picturePlayLabel: Record<ContentLanguage, string> = {
@@ -71,7 +72,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const sessionKey = language + ":" + trainingMode;
   const rounds = useMemo(() => {
     const bank = playableSoundRounds(language, trainingMode);
-    return language === 'sv' || language === 'en' || language === 'fi' || language === 'nb' || language === 'da' || language === 'es' || language === 'fr' || language === 'de' || language === 'sr' ? createSoundPlayDeck(bank, trainingMode) : bank;
+    return language === 'sv' || language === 'en' || language === 'fi' || language === 'nb' || language === 'da' || language === 'es' || language === 'fr' || language === 'de' || language === 'sr' || language === 'zh-Hans' ? createSoundPlayDeck(bank, trainingMode) : bank;
   }, [language, trainingMode, cycle]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
@@ -119,7 +120,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     stopPlayback();
     setAudioIssue("");
     if (muted || isAudioMuted()) {
-      if (oral) setAudioIssue(danish ? "Slå lyden til, og tryk på Afspil igen." : norwegian ? "Slå på lyden og trykk Spill av igjen." : finnish ? "Laita ääni päälle ja paina Kuuntele uudelleen." : english ? "Turn on sound, then press Listen again." : spanish ? "Activa el sonido y pulsa Reproducir otra vez." : french ? "Active le son et appuie sur Écouter." : german ? "Schalte den Ton ein und drücke erneut auf Abspielen." : serbian ? "Укључи звук и поново притисни Пусти." : "Slå på ljudet och tryck på Spela igen.");
+      if (oral) setAudioIssue(danish ? "Slå lyden til, og tryk på Afspil igen." : norwegian ? "Slå på lyden og trykk Spill av igjen." : finnish ? "Laita ääni päälle ja paina Kuuntele uudelleen." : english ? "Turn on sound, then press Listen again." : spanish ? "Activa el sonido y pulsa Reproducir otra vez." : french ? "Active le son et appuie sur Écouter." : german ? "Schalte den Ton ein und drücke erneut auf Abspielen." : serbian ? "Укључи звук и поново притисни Пусти." : chinese ? "请打开声音，然后再按播放。" : "Slå på ljudet och tryck på Spela igen.");
       return;
     }
     const activity = item[3];
@@ -133,19 +134,19 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         const clip = new Audio(url);
         audio.current = clip;
         const onError = () => {
-          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : french ? "Appuie sur Écouter à nouveau pour entendre le son." : german ? "Drücke erneut auf Abspielen, um das Geräusch zu hören." : serbian ? "Поново притисни Пусти да чујеш звук." : "Tryck på Spela igen för att höra ljudet.");
+          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : french ? "Appuie sur Écouter à nouveau pour entendre le son." : german ? "Drücke erneut auf Abspielen, um das Geräusch zu hören." : serbian ? "Поново притисни Пусти да чујеш звук." : chinese ? "请再次按播放，听一听这个声音。" : "Tryck på Spela igen för att höra ljudet.");
         };
         clip.onerror = onError;
         void clip.play().catch(onError);
       };
-      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : german ? " Hör zu und wähle ein Bild." : serbian ? " Слушај и изабери слику." : ""), language)).then(result => {
+      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : german ? " Hör zu und wähle ein Bild." : serbian ? " Слушај и изабери слику." : chinese ? " 请听声音，选择对应的图片。" : ""), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
         if (generation !== playbackGeneration.current) return;
-        setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
     } else {
@@ -203,7 +204,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const environmental = activity?.stage === "listen";
   const taskLabel = activity?.taps
     ? (danish ? (activity.unit === "words" ? "Tryk én gang pr. ord" : "Klap én gang pr. stavelse") : norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : spanish ? (activity.unit === "words" ? "Cuenta las palabras que escuchas" : "Da una palmada por cada sílaba") : french ? (activity.unit === "words" ? "Compte les mots entendus" : "Frappe pour chaque syllabe") : german ? (activity.unit === "words" ? "Zähle die gesprochenen Wörter" : "Klatsche die Silben") : serbian ? (activity.unit === "words" ? "Преброј изговорене речи" : "Пљесни за сваки слог") : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
-    : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : serbian ? "Слушај и изабери слику" : "Lyssna och välj en bild";
+    : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : serbian ? "Слушај и изабери слику" : chinese ? "听一听，选出对应的图片" : "Lyssna och välj en bild";
 
   function checkTaps() {
     if (!activity?.taps) return;
@@ -259,7 +260,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} scale={0.82} /></div></div>
       </div>
       {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
-        {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
+        {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : chinese ? "循序练习" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
       </p>}
       <>
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1fr)] items-center">
