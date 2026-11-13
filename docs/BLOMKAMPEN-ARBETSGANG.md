@@ -3404,3 +3404,9 @@ Fortsätt dansk regranskning av113 återstående TV-källkontexter i grupperna12
 Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.
 
 Maskinell dansk inventering i danish-category-inventory-133.json: 42 kategorier, 1691 poster, 210 grammar-completion och 82 nursery-lyric. Antal är inte kategori-/sångacceptans; de fem äldre sångsammanhangen och Trollmor kräver fortsatt individuell avstämning.
+
+### Stora arbetslistan – xx:16: danish134, 2026-11-13
+
+Fem äldre utländska sångluckor och fem vanliga danska målpar modellbedömda. Två vaga ULL/WOOL-stöd avgränsas till fårklippning, eftersom garn/tröjor också kan bestå av andra fibrer. 82 danska sångluckor och 984 ledtrådsriktningar kontrolleras separat maskinellt. De fem öppna källkontexterna är svenska ULL/FULL, engelska WOOL/FULL och serbiska ДОМ i sina ursprungliga sångluckor. Danska ULD, FULD, riktning-HJEM, bostad-HJEM och TROLDEMOR är redan vanliga ordövningar. De är inte automatiskt lokala sångmotsvarigheter. Se docs/content-review/danish-song-context-review-134.json.
+
+Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.

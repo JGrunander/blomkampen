@@ -1942,130 +1942,166 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish133",
+    "latestCheckpoint": "danish134",
     "latestVerifiedRun": {
-      "id": "danish133",
-      "date": "2026-11-13T16:21:30.800932Z",
+      "id": "danish134",
+      "date": "2026-11-13T16:27:41.829435Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "55ec0669287a3116ed313e39df84845b928b5a35",
+      "baseCommit": "d5c335215ec83f749883ac79485df14251107979",
       "complete": false,
       "newEntries": 0,
-      "reviewedPairs": 131,
-      "correctedPairs": 12,
+      "reviewedPairs": 10,
+      "correctedPairs": 2,
       "publishedDanishEntries": 1691,
-      "source": "content/source/danish-133.json",
-      "report": "docs/content-review/danish-tv-review-133.json",
-      "scope": "Återhämtat danish133: 113 tidigare granskade TV-källkontexter och 18 danska målpar jämförda mot färsk main. 12 danska stödpar förtydligar landsversion eller full titel. 131 tidigare osparade par tillgodoräknas först vid denna verifierade GitHub-leverans; ingen dubbelräkning eller nya ord.",
+      "source": "content/source/danish-134.json",
+      "report": "docs/content-review/danish-song-context-review-134.json",
+      "scope": "Fem äldre utländska sångluckor och fem vanliga danska målpar modellbedömda. Två vaga ULL/WOOL-stöd avgränsas till fårklippning, eftersom garn/tröjor också kan bestå av andra fibrer. 82 danska sångluckor och 984 ledtrådsriktningar kontrolleras separat maskinellt.",
       "findings": [
         {
-          "id": "local-format-ambiguous-vague",
-          "priority": "P2",
+          "id": "wool-vague-too-wide",
           "classification": "confirmed-pedagogical-improvement",
-          "reproduction": "Välj Vag dansk ledtråd för svenska Talang/Idol/Bäst i test/Wild Kids eller norska Maskorama/Kongen befaler, med deras befintliga ordspråk. Den tidigare vaga texten saknar landsavgränsning och passar även andra lokalversioner.",
-          "impact": "Eleven kan ange ett rimligt annat programnamn och få fel; läraren måste tillföra land eller titelform.",
-          "rootCause": "Gemensamt formatstöd återanvändes, medan landsvillkoret bara stod i direkt ledtråd eller antogs följa ordspråket.",
-          "scope": "9 danska stödpar",
-          "fix": "Landsversion och svensk kortform med fyra bokstäver framgår i relevant stödval. Svenska titlar i bokmålsbanken förblir svenska; ingen mekanisk landbestämning från ordspråk.",
-          "retest": "Samtliga 113 faktiska exerciseHint-/GUI-helperuppslag, 18 danska bevarandefall och negativa alternativa svar."
-        },
-        {
-          "id": "finnish-full-title",
           "priority": "P2",
-          "classification": "confirmed-answer-format-clarification",
-          "reproduction": "Finska LEGO MASTERS SUOMI, MASKED SINGER SUOMI eller FORT BOYARD SUOMI med danska ledtrådar. Förkortad titel utan SUOMI accepteras inte.",
-          "impact": "En korrekt formatidentifiering kan få fel eftersom full nationell titel krävs utan uttryckligt stöd.",
-          "rootCause": "Instruktionen sade bara programnamnet på ordspråket.",
-          "scope": "3 danska stödpar",
-          "fix": "Båda stödvalen begär full finsk titel inklusive avslutande landsbeteckning utan att skriva ut svaret. Befintliga svarskrav bevaras.",
-          "retest": "Fullt svar accepteras; varianten utan landsbeteckning nekas enligt oförändrat facit."
+          "reproduction": "Välj Vag dansk ledtråd för svenska ULL eller engelska WOOL i de två äldre lammviseluckorna. Texten nämner bara garn och stickning/varm tröja.",
+          "impact": "Även bomull eller lin kan passa den vaga texten. Eleven får otillräckligt stöd för djurfibern.",
+          "rootCause": "Den indirekta ledtråden beskriver slutprodukten men saknar materialets ursprung.",
+          "scope": [
+            "nursery.lyric.sv-lamm.1.sv",
+            "nursery.lyric.en-sheep.1.en"
+          ],
+          "fix": "Egen dansk formulering beskriver vägen från fårklippning till garn och anger svenska respektive engelska som svarsspråk. Originalrader, svar och nivåer ändras inte.",
+          "retest": "Exakta faktiska danska stödval, andra språk bevarade, hela bankdiffen samt alla 82 danska maskerade rader."
         }
       ],
-      "reviewLevel": "Individuell modell- och källbedömning med känt facit. 38 olika stödformuleringar jämförda med samtliga 113 källsvar och 18 danska målpar. Ingen blind elevstudie eller oberoende språk-/titel-, ljud- eller enhetsacceptans. Äldre 265 ID-kontexter är nu återlästa, inte hela banken.",
-      "counts": {
-        "reviewedSourceContexts": 113,
-        "reviewedNativePairs": 18,
-        "remainingHistoricalContexts": 0,
-        "newEntries": 0,
-        "correctedPairs": 12,
-        "publishedEntries": 1691
+      "reviewLevel": "10 danska direkt/vag-par individuellt modellbedömda med känt facit: fem stödpar till äldre utländska sångluckor och fem danska vanliga mål. 82 danska sångluckor och 984 språkvisa uppslag kontrolleras maskinellt, inte som 82/984 språkbedömningar.",
+      "sourceContextCases": [
+        {
+          "entryId": "nursery.lyric.sv-lamm.1.sv",
+          "answer": "ULL",
+          "songTitle": "Bä, bä, vita lamm",
+          "existingDanishSupport": true,
+          "exactDanishSongEquivalent": false,
+          "status": "open-local-song-context"
+        },
+        {
+          "entryId": "nursery.lyric.sv-lamm.3.sv",
+          "answer": "FULL",
+          "songTitle": "Bä, bä, vita lamm",
+          "existingDanishSupport": true,
+          "exactDanishSongEquivalent": false,
+          "status": "open-local-song-context"
+        },
+        {
+          "entryId": "nursery.lyric.en-sheep.1.en",
+          "answer": "WOOL",
+          "songTitle": "Baa, Baa, Black Sheep",
+          "existingDanishSupport": true,
+          "exactDanishSongEquivalent": false,
+          "status": "open-local-song-context"
+        },
+        {
+          "entryId": "nursery.lyric.en-sheep.3.en",
+          "answer": "FULL",
+          "songTitle": "Baa, Baa, Black Sheep",
+          "existingDanishSupport": true,
+          "exactDanishSongEquivalent": false,
+          "status": "open-local-song-context"
+        },
+        {
+          "entryId": "nursery.lyric.sr-jez.1.sr",
+          "answer": "ДОМ",
+          "songTitle": "Мали јеж",
+          "existingDanishSupport": true,
+          "exactDanishSongEquivalent": false,
+          "status": "open-local-song-context"
+        }
+      ],
+      "ordinaryDanishContrasts": [
+        {
+          "entryId": "danish.material.sheep-wool",
+          "answer": "ULD",
+          "partOfSpeech": "noun",
+          "exerciseType": "vocabulary",
+          "songAcceptance": false
+        },
+        {
+          "entryId": "danish.beginner.78.full",
+          "answer": "FULD",
+          "partOfSpeech": "adjective",
+          "exerciseType": "vocabulary",
+          "songAcceptance": false
+        },
+        {
+          "entryId": "danish.beginner.81.32",
+          "answer": "HJEM",
+          "partOfSpeech": "adverb",
+          "exerciseType": "vocabulary",
+          "songAcceptance": false
+        },
+        {
+          "entryId": "danish.context.119.troll-mother",
+          "answer": "TROLDEMOR",
+          "partOfSpeech": "noun",
+          "exerciseType": "vocabulary",
+          "songAcceptance": false
+        },
+        {
+          "entryId": "danish.context.128.home-noun",
+          "answer": "HJEM",
+          "partOfSpeech": "noun",
+          "exerciseType": "vocabulary",
+          "songAcceptance": false
+        }
+      ],
+      "trollmor": {
+        "ordinaryEntryId": "danish.context.119.troll-mother",
+        "answer": "TROLDEMOR",
+        "exerciseType": "vocabulary",
+        "songAcceptance": false,
+        "remaining": "Ett generiskt sagoväsen är inte en lokalt belagd dansk version av den svenska vaggvisan. Ingen ny sångtext eller rättighetsbedömning införs."
+      },
+      "songInventory": {
+        "Mester Jakob": 2,
+        "Bro bro brille": 15,
+        "Jeg gik mig over sø og land": 11,
+        "Højt fra træets grønne top": 24,
+        "I skovens dybe, stille ro": 10,
+        "I østen stiger solen op": 20
       },
       "verification": {
-        "baselineProductionBuild": true,
-        "recoverySourceComparison": {
-          "matchedSourceContexts": 113,
-          "matchedNativeEntries": 18,
-          "matchedBeforePairs": 12
-        },
         "contentBuild": true,
         "focusedTests": {
-          "passed": 292,
-          "files": 7,
-          "newCases": 133,
+          "passed": 378,
+          "files": 6,
+          "newCases": 93,
           "failed": 0
         },
         "productionBuild": true,
         "applicationTypecheck": true,
-        "targetedLint": true,
         "actualBrowser": false,
         "actualTTS": false,
         "physicalIPad": false,
         "nativeSpeaker": false,
-        "typecheckCommand": "tsc --noEmit -p tsconfig.app.json",
+        "rightsAcceptance": false,
+        "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated rerun)",
+        "targetedLint": true,
         "bankDelta": {
+          "changedPairs": 2,
           "newEntries": 0,
-          "changedPairs": 12,
-          "onlyChangedField": "hintTranslations.da",
-          "allOtherDataPreserved": true,
+          "onlyChangedField": "hintTranslations.da.vagueHint",
+          "allOtherBankDataPreserved": true,
           "entryIds": [
-            "pop.tv.talang.sv",
-            "pop.tv.idol.sv",
-            "pop.image.wildkids.sv",
-            "pop.image.bastitest.sv",
-            "pop.image.legomasters.fi",
-            "pop.image.maskedsinger.fi",
-            "pop.image.fortet.fi",
-            "pop.tv.talang.sv.nb",
-            "pop.tv.idol.sv.nb",
-            "pop.image.maskedsinger.nb",
-            "pop.image.wildkids.nb",
-            "pop.image.bastitest.nb"
+            "nursery.lyric.sv-lamm.1.sv",
+            "nursery.lyric.en-sheep.1.en"
           ]
-        }
+        },
+        "machineCheckedDanishLyricEntries": 82,
+        "machineCheckedClueDirections": 984,
+        "attemptNotes": "Första nya kärnkörningen: 376 godkända tester. Det äldre 60-testets frysta par behövde en explicit, före-parskontrollerad hänvisning till de två granskade 134-ändringarna. En omkörning från fel arbetskatalog gav saknade relativa filer; den räknas inte som acceptans. Första app-typkontrollen avbröts med exit 137 medan fler testprocesser kördes. Ren omkörning från rätt katalog med en testworker: 378/378. Isolerad app-typkontroll passerar."
       },
-      "limits": "Samtliga aktuella svar och par har lästs med känt facit. Formatfakta och utvalda landsskillnader har primärkällestöd; detta certifierar inte officiell titel/stavning i varje ordspråk eller hela danska banken. Inga sångluckor har godkänts i detta TV-block.",
-      "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
-      "remaining": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
-      "sourceRefs": [
-        "https://www.tv4.se/artikel/4fc01bf204bf72519400bba9/det-har-ar-idol-i-tv4",
-        "https://www.tv4.se/talang",
-        "https://www.lego.com/nb-no/page/lego-masters",
-        "https://info.nrk.no/wp-content/uploads/2024/03/NrkLista-ny2023.pdf",
-        "https://www.tv4.se/bast-i-test",
-        "https://presse.warnerbrosdiscovery.no/post/her-er-de-nye-deltakerne-i-kongen-befaler-2",
-        "https://www.taskmaster.tv/",
-        "https://www.eurovision.com/eurovision-song-contest/countries/sweden/",
-        "https://www.mtvuutiset.fi/artikkeli/hanna-pakarinen-muistelee-euroviisukokemustaan-tosi-erilaista-ja-aika-raskasta-aikaa/9086742"
-      ],
-      "cloudflare": "Ingen prob eller separat deployment; GitHub-leverans är inte verifierad publicering.",
-      "recovery": {
-        "originalDraftBase": "c4fb01dba752cb4520661e5eb2dc1828c011b844",
-        "originalDraftDate": "2026-11-13T15:20:38.257091Z",
-        "draft": "libfile_7be8a89faa608191a5c861f1d19f5773",
-        "previousWriteAbortedAtMain": "8fa6bdb68ecc4786fe1f5314fb7427e19aa402ef",
-        "comparison": "113 källkontexter och 18 danska originalposter matchar färsk byggd bank exakt. Alla 12 före-par är oförändrade. Inga utkast till status-/GUI-/ljudhistorik har överlagrats.",
-        "newReviewCountThisRecovery": 0,
-        "firstGitHubCreditOfDraftReview": 131
-      },
-      "categoryInventory": {
-        "report": "docs/content-review/danish-category-inventory-133.json",
-        "categories": 42,
-        "publishedEntries": 1691,
-        "grammarCompletionEntries": 210,
-        "nurseryLyricEntries": 82,
-        "linguisticAcceptance": false
-      }
+      "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
+      "remaining": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
     },
-    "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar.",
+    "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -15458,6 +15494,164 @@
           "nurseryLyricEntries": 82,
           "linguisticAcceptance": false
         }
+      },
+      {
+        "id": "danish134",
+        "date": "2026-11-13T16:27:41.829435Z",
+        "label": "Stora arbetslistan – xx:16",
+        "baseCommit": "d5c335215ec83f749883ac79485df14251107979",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 10,
+        "correctedPairs": 2,
+        "publishedDanishEntries": 1691,
+        "source": "content/source/danish-134.json",
+        "report": "docs/content-review/danish-song-context-review-134.json",
+        "scope": "Fem äldre utländska sångluckor och fem vanliga danska målpar modellbedömda. Två vaga ULL/WOOL-stöd avgränsas till fårklippning, eftersom garn/tröjor också kan bestå av andra fibrer. 82 danska sångluckor och 984 ledtrådsriktningar kontrolleras separat maskinellt.",
+        "findings": [
+          {
+            "id": "wool-vague-too-wide",
+            "classification": "confirmed-pedagogical-improvement",
+            "priority": "P2",
+            "reproduction": "Välj Vag dansk ledtråd för svenska ULL eller engelska WOOL i de två äldre lammviseluckorna. Texten nämner bara garn och stickning/varm tröja.",
+            "impact": "Även bomull eller lin kan passa den vaga texten. Eleven får otillräckligt stöd för djurfibern.",
+            "rootCause": "Den indirekta ledtråden beskriver slutprodukten men saknar materialets ursprung.",
+            "scope": [
+              "nursery.lyric.sv-lamm.1.sv",
+              "nursery.lyric.en-sheep.1.en"
+            ],
+            "fix": "Egen dansk formulering beskriver vägen från fårklippning till garn och anger svenska respektive engelska som svarsspråk. Originalrader, svar och nivåer ändras inte.",
+            "retest": "Exakta faktiska danska stödval, andra språk bevarade, hela bankdiffen samt alla 82 danska maskerade rader."
+          }
+        ],
+        "reviewLevel": "10 danska direkt/vag-par individuellt modellbedömda med känt facit: fem stödpar till äldre utländska sångluckor och fem danska vanliga mål. 82 danska sångluckor och 984 språkvisa uppslag kontrolleras maskinellt, inte som 82/984 språkbedömningar.",
+        "sourceContextCases": [
+          {
+            "entryId": "nursery.lyric.sv-lamm.1.sv",
+            "answer": "ULL",
+            "songTitle": "Bä, bä, vita lamm",
+            "existingDanishSupport": true,
+            "exactDanishSongEquivalent": false,
+            "status": "open-local-song-context"
+          },
+          {
+            "entryId": "nursery.lyric.sv-lamm.3.sv",
+            "answer": "FULL",
+            "songTitle": "Bä, bä, vita lamm",
+            "existingDanishSupport": true,
+            "exactDanishSongEquivalent": false,
+            "status": "open-local-song-context"
+          },
+          {
+            "entryId": "nursery.lyric.en-sheep.1.en",
+            "answer": "WOOL",
+            "songTitle": "Baa, Baa, Black Sheep",
+            "existingDanishSupport": true,
+            "exactDanishSongEquivalent": false,
+            "status": "open-local-song-context"
+          },
+          {
+            "entryId": "nursery.lyric.en-sheep.3.en",
+            "answer": "FULL",
+            "songTitle": "Baa, Baa, Black Sheep",
+            "existingDanishSupport": true,
+            "exactDanishSongEquivalent": false,
+            "status": "open-local-song-context"
+          },
+          {
+            "entryId": "nursery.lyric.sr-jez.1.sr",
+            "answer": "ДОМ",
+            "songTitle": "Мали јеж",
+            "existingDanishSupport": true,
+            "exactDanishSongEquivalent": false,
+            "status": "open-local-song-context"
+          }
+        ],
+        "ordinaryDanishContrasts": [
+          {
+            "entryId": "danish.material.sheep-wool",
+            "answer": "ULD",
+            "partOfSpeech": "noun",
+            "exerciseType": "vocabulary",
+            "songAcceptance": false
+          },
+          {
+            "entryId": "danish.beginner.78.full",
+            "answer": "FULD",
+            "partOfSpeech": "adjective",
+            "exerciseType": "vocabulary",
+            "songAcceptance": false
+          },
+          {
+            "entryId": "danish.beginner.81.32",
+            "answer": "HJEM",
+            "partOfSpeech": "adverb",
+            "exerciseType": "vocabulary",
+            "songAcceptance": false
+          },
+          {
+            "entryId": "danish.context.119.troll-mother",
+            "answer": "TROLDEMOR",
+            "partOfSpeech": "noun",
+            "exerciseType": "vocabulary",
+            "songAcceptance": false
+          },
+          {
+            "entryId": "danish.context.128.home-noun",
+            "answer": "HJEM",
+            "partOfSpeech": "noun",
+            "exerciseType": "vocabulary",
+            "songAcceptance": false
+          }
+        ],
+        "trollmor": {
+          "ordinaryEntryId": "danish.context.119.troll-mother",
+          "answer": "TROLDEMOR",
+          "exerciseType": "vocabulary",
+          "songAcceptance": false,
+          "remaining": "Ett generiskt sagoväsen är inte en lokalt belagd dansk version av den svenska vaggvisan. Ingen ny sångtext eller rättighetsbedömning införs."
+        },
+        "songInventory": {
+          "Mester Jakob": 2,
+          "Bro bro brille": 15,
+          "Jeg gik mig over sø og land": 11,
+          "Højt fra træets grønne top": 24,
+          "I skovens dybe, stille ro": 10,
+          "I østen stiger solen op": 20
+        },
+        "verification": {
+          "contentBuild": true,
+          "focusedTests": {
+            "passed": 378,
+            "files": 6,
+            "newCases": 93,
+            "failed": 0
+          },
+          "productionBuild": true,
+          "applicationTypecheck": true,
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "nativeSpeaker": false,
+          "rightsAcceptance": false,
+          "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated rerun)",
+          "targetedLint": true,
+          "bankDelta": {
+            "changedPairs": 2,
+            "newEntries": 0,
+            "onlyChangedField": "hintTranslations.da.vagueHint",
+            "allOtherBankDataPreserved": true,
+            "entryIds": [
+              "nursery.lyric.sv-lamm.1.sv",
+              "nursery.lyric.en-sheep.1.en"
+            ]
+          },
+          "machineCheckedDanishLyricEntries": 82,
+          "machineCheckedClueDirections": 984,
+          "attemptNotes": "Första nya kärnkörningen: 376 godkända tester. Det äldre 60-testets frysta par behövde en explicit, före-parskontrollerad hänvisning till de två granskade 134-ändringarna. En omkörning från fel arbetskatalog gav saknade relativa filer; den räknas inte som acceptans. Första app-typkontrollen avbröts med exit 137 medan fler testprocesser kördes. Ren omkörning från rätt katalog med en testworker: 378/378. Isolerad app-typkontroll passerar."
+        },
+        "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
+        "remaining": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
       }
     ],
     "latestGuiCheckpoint": "uiLettersNumeric01",
@@ -15498,7 +15692,7 @@
       "currentOrdinaryLanguage": "da",
       "soundWorkIsNotWaitingGate": true,
       "bornholmslekEditsHere": false,
-      "next": "Sammanställ dansk kategori-/tematäckning med individuella belägg samt fem äldre lokala sångsammanhang och Trollmor. Alla 265 tidigare namngivna historiska källkontexter är nu modell-/källbedömda i 131–133; detta är ingen helbank-, modersmåls-, titel-, TTS- eller enhetsacceptans. Fortsätt därefter isländska enligt huvudkön när genomförbar dansk täckning är klar."
+      "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
     },
     "danishCoverageResume01": {
       "date": "2026-11-13T11:25:00.343490Z",
@@ -15563,6 +15757,16 @@
       "currentRunSourceContexts": 113,
       "remainingHistoricalContexts": 0,
       "notWholeLanguageAcceptance": true
+    },
+    "danishSongContextProgress20261113": {
+      "report": "docs/content-review/danish-song-context-review-134.json",
+      "openSourceContexts": 5,
+      "trollmorSongAcceptance": false,
+      "ordinaryTargetsAlreadyImplemented": true,
+      "publishedDanishLyricEntries": 82,
+      "machineCheckedClueDirections": 984,
+      "actualTTS": false,
+      "physicalIPad": false
     }
   },
   "danish130": {
@@ -16097,5 +16301,163 @@
       "nurseryLyricEntries": 82,
       "linguisticAcceptance": false
     }
+  },
+  "danish134": {
+    "id": "danish134",
+    "date": "2026-11-13T16:27:41.829435Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "d5c335215ec83f749883ac79485df14251107979",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 10,
+    "correctedPairs": 2,
+    "publishedDanishEntries": 1691,
+    "source": "content/source/danish-134.json",
+    "report": "docs/content-review/danish-song-context-review-134.json",
+    "scope": "Fem äldre utländska sångluckor och fem vanliga danska målpar modellbedömda. Två vaga ULL/WOOL-stöd avgränsas till fårklippning, eftersom garn/tröjor också kan bestå av andra fibrer. 82 danska sångluckor och 984 ledtrådsriktningar kontrolleras separat maskinellt.",
+    "findings": [
+      {
+        "id": "wool-vague-too-wide",
+        "classification": "confirmed-pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "Välj Vag dansk ledtråd för svenska ULL eller engelska WOOL i de två äldre lammviseluckorna. Texten nämner bara garn och stickning/varm tröja.",
+        "impact": "Även bomull eller lin kan passa den vaga texten. Eleven får otillräckligt stöd för djurfibern.",
+        "rootCause": "Den indirekta ledtråden beskriver slutprodukten men saknar materialets ursprung.",
+        "scope": [
+          "nursery.lyric.sv-lamm.1.sv",
+          "nursery.lyric.en-sheep.1.en"
+        ],
+        "fix": "Egen dansk formulering beskriver vägen från fårklippning till garn och anger svenska respektive engelska som svarsspråk. Originalrader, svar och nivåer ändras inte.",
+        "retest": "Exakta faktiska danska stödval, andra språk bevarade, hela bankdiffen samt alla 82 danska maskerade rader."
+      }
+    ],
+    "reviewLevel": "10 danska direkt/vag-par individuellt modellbedömda med känt facit: fem stödpar till äldre utländska sångluckor och fem danska vanliga mål. 82 danska sångluckor och 984 språkvisa uppslag kontrolleras maskinellt, inte som 82/984 språkbedömningar.",
+    "sourceContextCases": [
+      {
+        "entryId": "nursery.lyric.sv-lamm.1.sv",
+        "answer": "ULL",
+        "songTitle": "Bä, bä, vita lamm",
+        "existingDanishSupport": true,
+        "exactDanishSongEquivalent": false,
+        "status": "open-local-song-context"
+      },
+      {
+        "entryId": "nursery.lyric.sv-lamm.3.sv",
+        "answer": "FULL",
+        "songTitle": "Bä, bä, vita lamm",
+        "existingDanishSupport": true,
+        "exactDanishSongEquivalent": false,
+        "status": "open-local-song-context"
+      },
+      {
+        "entryId": "nursery.lyric.en-sheep.1.en",
+        "answer": "WOOL",
+        "songTitle": "Baa, Baa, Black Sheep",
+        "existingDanishSupport": true,
+        "exactDanishSongEquivalent": false,
+        "status": "open-local-song-context"
+      },
+      {
+        "entryId": "nursery.lyric.en-sheep.3.en",
+        "answer": "FULL",
+        "songTitle": "Baa, Baa, Black Sheep",
+        "existingDanishSupport": true,
+        "exactDanishSongEquivalent": false,
+        "status": "open-local-song-context"
+      },
+      {
+        "entryId": "nursery.lyric.sr-jez.1.sr",
+        "answer": "ДОМ",
+        "songTitle": "Мали јеж",
+        "existingDanishSupport": true,
+        "exactDanishSongEquivalent": false,
+        "status": "open-local-song-context"
+      }
+    ],
+    "ordinaryDanishContrasts": [
+      {
+        "entryId": "danish.material.sheep-wool",
+        "answer": "ULD",
+        "partOfSpeech": "noun",
+        "exerciseType": "vocabulary",
+        "songAcceptance": false
+      },
+      {
+        "entryId": "danish.beginner.78.full",
+        "answer": "FULD",
+        "partOfSpeech": "adjective",
+        "exerciseType": "vocabulary",
+        "songAcceptance": false
+      },
+      {
+        "entryId": "danish.beginner.81.32",
+        "answer": "HJEM",
+        "partOfSpeech": "adverb",
+        "exerciseType": "vocabulary",
+        "songAcceptance": false
+      },
+      {
+        "entryId": "danish.context.119.troll-mother",
+        "answer": "TROLDEMOR",
+        "partOfSpeech": "noun",
+        "exerciseType": "vocabulary",
+        "songAcceptance": false
+      },
+      {
+        "entryId": "danish.context.128.home-noun",
+        "answer": "HJEM",
+        "partOfSpeech": "noun",
+        "exerciseType": "vocabulary",
+        "songAcceptance": false
+      }
+    ],
+    "trollmor": {
+      "ordinaryEntryId": "danish.context.119.troll-mother",
+      "answer": "TROLDEMOR",
+      "exerciseType": "vocabulary",
+      "songAcceptance": false,
+      "remaining": "Ett generiskt sagoväsen är inte en lokalt belagd dansk version av den svenska vaggvisan. Ingen ny sångtext eller rättighetsbedömning införs."
+    },
+    "songInventory": {
+      "Mester Jakob": 2,
+      "Bro bro brille": 15,
+      "Jeg gik mig over sø og land": 11,
+      "Højt fra træets grønne top": 24,
+      "I skovens dybe, stille ro": 10,
+      "I østen stiger solen op": 20
+    },
+    "verification": {
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 378,
+        "files": 6,
+        "newCases": 93,
+        "failed": 0
+      },
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "actualBrowser": false,
+      "actualTTS": false,
+      "physicalIPad": false,
+      "nativeSpeaker": false,
+      "rightsAcceptance": false,
+      "typecheckCommand": "tsc --noEmit -p tsconfig.app.json (4 GiB, isolated rerun)",
+      "targetedLint": true,
+      "bankDelta": {
+        "changedPairs": 2,
+        "newEntries": 0,
+        "onlyChangedField": "hintTranslations.da.vagueHint",
+        "allOtherBankDataPreserved": true,
+        "entryIds": [
+          "nursery.lyric.sv-lamm.1.sv",
+          "nursery.lyric.en-sheep.1.en"
+        ]
+      },
+      "machineCheckedDanishLyricEntries": 82,
+      "machineCheckedClueDirections": 984,
+      "attemptNotes": "Första nya kärnkörningen: 376 godkända tester. Det äldre 60-testets frysta par behövde en explicit, före-parskontrollerad hänvisning till de två granskade 134-ändringarna. En omkörning från fel arbetskatalog gav saknade relativa filer; den räknas inte som acceptans. Första app-typkontrollen avbröts med exit 137 medan fler testprocesser kördes. Ren omkörning från rätt katalog med en testworker: 378/378. Isolerad app-typkontroll passerar."
+    },
+    "next": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart.",
+    "remaining": "Fortsätt belägga lokalt giltiga danska sångsammanhang för fem exakta käll-ID:n och Trollmor enligt danish-song-context-review-134.json. Ordens vanliga danska motsvarigheter är redan spelbara och ska inte byggas igen. De 82 danska sångluckorna i sex sånger är maskinkontrollerade, inte helcertifierade. Sammanställ därefter återstående kategori-/tematäckningsacceptans; isländska följer när genomförbart danskt innehåll är klart."
   }
 }
