@@ -1,0 +1,71 @@
+{
+  "id": "danish141",
+  "date": "2026-11-13T22:27:42Z",
+  "baseCommit": "b45447b948808273edad9bb5fe844b25215f714a",
+  "label": "Stora arbetslistan – xx:16",
+  "complete": false,
+  "newEntries": 0,
+  "reviewedPairs": 90,
+  "changedEntries": 10,
+  "changedTexts": 100,
+  "publishedDanishEntries": 1705,
+  "source": "content/source/danish-141.json",
+  "report": "docs/content-review/danish-verb-scenes-141.json",
+  "scope": "90 par för10 befintliga danska verb på9 ledtrådsspråk.90 vaga texter blir konkreta handlingsscener;LIGGE:s9 direkttexter beskriver liggande tillstånd och1 koreansk SMAGE-text preciserar smak.0 nya ord.",
+  "findings": [
+    {
+      "id": "action-scene-support",
+      "classification": "pedagogical-improvement",
+      "priority": "P2",
+      "reproduction": "Välj Vag ledtråd för ett av10 verb.Exempel SMAGE:En sked soppa;LUGTE:En ros;TØMME:En full papperskorg.",
+      "impact": "Föremålet kan passa flera olika handlingar eller motsatta förlopp.",
+      "rootCause": "Stödöversättningar förkortades till en association utan tydlig handling/resultat.",
+      "fix": "Egna korta scener skiljer till exempel tomt/fyllt,smak/doft,tugga/svälja och minnas/glömma. Äldre användbara associationer är inte automatiskt sakfel."
+    },
+    {
+      "id": "lying-state",
+      "classification": "linguistic-precision-improvement",
+      "priority": "P2",
+      "entryId": "danish.action.105",
+      "issue": "Vissa direkta texter kunde läsas som att lägga kroppen i ett läge snarare än att redan ligga.",
+      "fix": "Alla9 direkttexter anger det vågräta vilande tillståndet;ingen ändrad dansk verbform."
+    },
+    {
+      "id": "taste-vs-mouthfeel",
+      "classification": "semantic-precision-improvement",
+      "priority": "P2",
+      "entryId": "danish.action.100",
+      "locale": "ko",
+      "before": "혀로 음식의 느낌을 살피다.",
+      "after": "혀로 음식의 맛을 확인하다.",
+      "issue": "Matens känsla kan avse textur;målet är smak."
+    }
+  ],
+  "verification": {
+    "contentBuild": true,
+    "focusedTests": {
+      "passed": 932,
+      "files": 16,
+      "failed": 0,
+      "newCases": 101
+    },
+    "applicationTypecheck": true,
+    "productionBuild": true,
+    "targetedLint": true,
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "bankDelta": {
+      "newEntries": 0,
+      "changedEntries": 10,
+      "changedPairs": 90,
+      "changedTexts": 100,
+      "allOtherDataPreserved": true,
+      "allAnswersLevelsCategoriesCountsPreserved": true
+    }
+  },
+  "reviewLevel": "90 direkt/vag-par individuellt modellbedömda på9 ledtrådsspråk för10 befintliga danska verb. Ingen oberoende modersmåls-,faktisk TTS-/browser-/iPad-acceptans.",
+  "limitations": "Scenerna ger stöd till det valda ordet i bokstavsspelet och är inte ett påstående att alla legitima närsynonymer utesluts av texten ensam. Danska,finska och bokmål behöver egen avstämning för denna grupp.",
+  "next": "Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart."
+}

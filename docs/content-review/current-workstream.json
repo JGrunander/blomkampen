@@ -1942,116 +1942,57 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish140",
+    "latestCheckpoint": "danish141",
     "latestVerifiedRun": {
-      "id": "danish140",
-      "date": "2026-11-13T22:21:30Z",
-      "baseCommit": "69b7651e21aa72dfeb63dbef6faa3cc99844670a",
+      "id": "danish141",
+      "date": "2026-11-13T22:27:42Z",
+      "baseCommit": "b45447b948808273edad9bb5fe844b25215f714a",
       "label": "Stora arbetslistan – xx:16",
       "complete": false,
       "newEntries": 0,
-      "reviewedPairs": 36,
+      "reviewedPairs": 90,
+      "changedEntries": 10,
+      "changedTexts": 100,
       "publishedDanishEntries": 1705,
-      "changedPairs": 5,
-      "changedTexts": 7,
-      "source": "content/source/danish-140.json",
-      "report": "docs/content-review/danish-shared-hints-140.json",
-      "scope": "Finska/bokmålska stöd till18 danska verb:36 par granskade,31 bevaras och5 källpar rättas.4 finska och1 bokmålsk vanlig ordpost uppdateras så att förbättringen gäller alla deras användningar;inga Bornholmslek-banker eller ljudräknare ändras.",
+      "source": "content/source/danish-141.json",
+      "report": "docs/content-review/danish-verb-scenes-141.json",
+      "scope": "90 par för10 befintliga danska verb på9 ledtrådsspråk.90 vaga texter blir konkreta handlingsscener;LIGGE:s9 direkttexter beskriver liggande tillstånd och1 koreansk SMAGE-text preciserar smak.0 nya ord.",
       "findings": [
         {
-          "entryId": "danish.action.078",
-          "targetEntryId": "vocabulary.fi.20261105.verb.forget",
-          "locale": "fi",
-          "before": {
-            "hint": "Menettää jokin asia mielestään.",
-            "vagueHint": "Et enää saa mieleesi sitä, mitä piti tuoda kouluun."
-          },
-          "after": {
-            "hint": "Aiemmin tiedetty asia ei enää tule mieleen.",
-            "vagueHint": "Et enää saa mieleesi sitä, mitä piti tuoda kouluun."
-          },
-          "reason": "Idiomaattisempi suomi:muistettu asia ei palaudu mieleen.",
+          "id": "action-scene-support",
+          "classification": "pedagogical-improvement",
           "priority": "P2",
-          "reproduction": "Välj danskt ord med finsk/bokmålsk ledtråd;uppslaget ärver detta par via befintligt koncept/explicit postlänk.",
-          "impact": "Otydlig handling,fel subjekt för stigande vattenyta,eller synligt facitord i sammansättning."
+          "reproduction": "Välj Vag ledtråd för ett av10 verb.Exempel SMAGE:En sked soppa;LUGTE:En ros;TØMME:En full papperskorg.",
+          "impact": "Föremålet kan passa flera olika handlingar eller motsatta förlopp.",
+          "rootCause": "Stödöversättningar förkortades till en association utan tydlig handling/resultat.",
+          "fix": "Egna korta scener skiljer till exempel tomt/fyllt,smak/doft,tugga/svälja och minnas/glömma. Äldre användbara associationer är inte automatiskt sakfel."
         },
         {
-          "entryId": "danish.action.087",
-          "targetEntryId": "vocabulary.fi.20261105.verb.dry",
-          "locale": "fi",
-          "before": {
-            "hint": "Poistaa vettä esimerkiksi pyyhkeellä.",
-            "vagueHint": "Märät kädet eivät enää tiputa pesun jälkeen."
-          },
-          "after": {
-            "hint": "Poistaa vettä esimerkiksi pyyhkeellä.",
-            "vagueHint": "Pyyhkeen käytön jälkeen käsistä ei enää tipu vettä."
-          },
-          "reason": "Pelkkä pesu ei kuivaa käsiä;pyyhkeen käyttö selittää muutoksen.",
+          "id": "lying-state",
+          "classification": "linguistic-precision-improvement",
           "priority": "P2",
-          "reproduction": "Välj danskt ord med finsk/bokmålsk ledtråd;uppslaget ärver detta par via befintligt koncept/explicit postlänk.",
-          "impact": "Otydlig handling,fel subjekt för stigande vattenyta,eller synligt facitord i sammansättning."
+          "entryId": "danish.action.105",
+          "issue": "Vissa direkta texter kunde läsas som att lägga kroppen i ett läge snarare än att redan ligga.",
+          "fix": "Alla9 direkttexter anger det vågräta vilande tillståndet;ingen ändrad dansk verbform."
         },
         {
-          "entryId": "danish.action.093",
-          "targetEntryId": "vocabulary.fi.20261105.verb.knit",
-          "locale": "fi",
-          "before": {
-            "hint": "Tehdä lankasilmukoista kangasta puikkojen avulla.",
-            "vagueHint": "Näin voi syntyä lämmin villahuivi."
-          },
-          "after": {
-            "hint": "Muodostaa lankasilmukoita kahden puikon avulla.",
-            "vagueHint": "Huivi pitenee, kun lankasilmukat siirtyvät puikolta toiselle."
-          },
-          "reason": "Kaksi puikkoa ja niiden välillä siirtyvät silmukat erottavat neulomisen virkkaamisesta.",
+          "id": "taste-vs-mouthfeel",
+          "classification": "semantic-precision-improvement",
           "priority": "P2",
-          "reproduction": "Välj danskt ord med finsk/bokmålsk ledtråd;uppslaget ärver detta par via befintligt koncept/explicit postlänk.",
-          "impact": "Otydlig handling,fel subjekt för stigande vattenyta,eller synligt facitord i sammansättning."
-        },
-        {
-          "entryId": "danish.action.093",
-          "targetEntryId": "sync.nb.49.063",
-          "locale": "nb",
-          "before": {
-            "hint": "Lage stoff av løkker i garn med strikkepinner.",
-            "vagueHint": "Slik kan et varmt ullskjerf bli til."
-          },
-          "after": {
-            "hint": "Danne masker av garn ved hjelp av to pinner.",
-            "vagueHint": "Maskene flyttes fra den ene pinnen til den andre mens skjerfet blir lengre."
-          },
-          "reason": "Strikkepinner sisältää koko vastauksen STRIKKE sananosana.",
-          "priority": "P2",
-          "reproduction": "Välj danskt ord med finsk/bokmålsk ledtråd;uppslaget ärver detta par via befintligt koncept/explicit postlänk.",
-          "impact": "Otydlig handling,fel subjekt för stigande vattenyta,eller synligt facitord i sammansättning."
-        },
-        {
-          "entryId": "danish.action.098",
-          "targetEntryId": "vocabulary.fi.20261105.verb.fill",
-          "locale": "fi",
-          "before": {
-            "hint": "Panna astiaan sisältöä niin, ettei siihen jää tilaa.",
-            "vagueHint": "Aluksi tyhjän ämpärin pinta nousee reunaa kohti."
-          },
-          "after": {
-            "hint": "Panna astiaan sisältöä niin, ettei siihen jää tilaa.",
-            "vagueHint": "Vedenpinta nousee kohti aluksi tyhjän ämpärin reunaa."
-          },
-          "reason": "Nouseva pinta on vedenpinta,ei ämpärin pinta.",
-          "priority": "P2",
-          "reproduction": "Välj danskt ord med finsk/bokmålsk ledtråd;uppslaget ärver detta par via befintligt koncept/explicit postlänk.",
-          "impact": "Otydlig handling,fel subjekt för stigande vattenyta,eller synligt facitord i sammansättning."
+          "entryId": "danish.action.100",
+          "locale": "ko",
+          "before": "혀로 음식의 느낌을 살피다.",
+          "after": "혀로 음식의 맛을 확인하다.",
+          "issue": "Matens känsla kan avse textur;målet är smak."
         }
       ],
       "verification": {
-        "baselineProductionBuild": true,
         "contentBuild": true,
         "focusedTests": {
-          "passed": 831,
-          "files": 15,
+          "passed": 932,
+          "files": 16,
           "failed": 0,
-          "newCases": 42
+          "newCases": 101
         },
         "applicationTypecheck": true,
         "productionBuild": true,
@@ -2062,50 +2003,18 @@
         "independentNativeSpeaker": false,
         "bankDelta": {
           "newEntries": 0,
-          "changedEntries": 5,
-          "changedPairs": 5,
-          "changedTexts": 7,
-          "allOtherBankDataPreserved": true,
-          "affectedOrdinarySourceLocales": {
-            "fi": 4,
-            "nb": 1
-          },
-          "allCountsPreserved": true
+          "changedEntries": 10,
+          "changedPairs": 90,
+          "changedTexts": 100,
+          "allOtherDataPreserved": true,
+          "allAnswersLevelsCategoriesCountsPreserved": true
         }
       },
-      "reviewLevel": "36 danska ord-/ledtrådsriktningar individuellt modellbedömda på finska och bokmål.5 ärvda källpar rättas i sina vanliga ordposter,inte i Bornholmslek. De5 källparen dubbelräknas inte som ytterligare5 granskade par.",
-      "coverage": "138–140:18 danska verb på samtliga12 befintliga ledtrådsspråk,216 par. Räknas inte som kontroll av alla verb,hela danskan eller något annat språks fulla bank.",
-      "next": "Fortsätt övriga danska verb-/kategori-/temapar och de fem öppna sångkontexterna/Trollmor.138–140 täcker18 verb på12 ledtrådsspråk,inte alla verb eller hela språket. Oförändrade TTS/browser/iPad-punkter ligger kvar i slutöversynen.",
-      "rootCauseDetail": "Kanoniska ledtrådar hade också identiska äldre kopior på relaterade ord. Enbart ändrad källtext fick9 tidigare redundanta kopior att behållas av publiceringssteget,så gamla texter kunde skymma rättningen. Endast exakt matchande före-par med samma koncept och oförändrad källkoppling uppdateras före befintlig deduplicering. Slutlig publicerad diff är bara5 ursprungsposter/7 texter.",
-      "attemptNote": "Första återkontrollen upptäckte9 gamla kopior efter källändring. Den pågående testkörningen avbröts och räknas inte som acceptans. Riktad byggfix och ren omkörning används för slutlig verifiering.",
-      "classifications": {
-        "confirmedDefects": [
-          "Finnish bucket-surface vs water-level subject",
-          "Finnish towel needed after washing",
-          "Norwegian full answer inside compound",
-          "Stale identical copies hiding corrected canonical clues"
-        ],
-        "pedagogicalImprovements": [
-          "Finnish forgetting idiom",
-          "Knitting-vs-crochet context"
-        ],
-        "openPoints": [
-          "Independent native-language review",
-          "Actual TTS",
-          "Physical iPad"
-        ]
-      },
-      "recovery": {
-        "draft": "danish140DraftRun90",
-        "artifact": "libfile_fde3_f-6d5b3b4260d481918e815a34ef3bf699_6807d0bfee188191930c6b759c9b3c39",
-        "firstGitHubCredit": true,
-        "freshBankComparedToDraftBase": true,
-        "allPriorMainSourceHashesMatched": true,
-        "noArchivedStatusOverlay": true,
-        "previousConflict": "0ba2c344b5a7faeb138332fa221864eb5c986833"
-      }
+      "reviewLevel": "90 direkt/vag-par individuellt modellbedömda på9 ledtrådsspråk för10 befintliga danska verb. Ingen oberoende modersmåls-,faktisk TTS-/browser-/iPad-acceptans.",
+      "limitations": "Scenerna ger stöd till det valda ordet i bokstavsspelet och är inte ett påstående att alla legitima närsynonymer utesluts av texten ensam. Danska,finska och bokmål behöver egen avstämning för denna grupp.",
+      "next": "Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart."
     },
-    "next": "Fortsätt övriga danska verb-/kategori-/temapar och de fem öppna sångkontexterna/Trollmor.138–140 täcker18 verb på12 ledtrådsspråk,inte alla verb eller hela språket. Oförändrade TTS/browser/iPad-punkter ligger kvar i slutöversynen.",
+    "next": "Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -16813,6 +16722,77 @@
           "noArchivedStatusOverlay": true,
           "previousConflict": "0ba2c344b5a7faeb138332fa221864eb5c986833"
         }
+      },
+      {
+        "id": "danish141",
+        "date": "2026-11-13T22:27:42Z",
+        "baseCommit": "b45447b948808273edad9bb5fe844b25215f714a",
+        "label": "Stora arbetslistan – xx:16",
+        "complete": false,
+        "newEntries": 0,
+        "reviewedPairs": 90,
+        "changedEntries": 10,
+        "changedTexts": 100,
+        "publishedDanishEntries": 1705,
+        "source": "content/source/danish-141.json",
+        "report": "docs/content-review/danish-verb-scenes-141.json",
+        "scope": "90 par för10 befintliga danska verb på9 ledtrådsspråk.90 vaga texter blir konkreta handlingsscener;LIGGE:s9 direkttexter beskriver liggande tillstånd och1 koreansk SMAGE-text preciserar smak.0 nya ord.",
+        "findings": [
+          {
+            "id": "action-scene-support",
+            "classification": "pedagogical-improvement",
+            "priority": "P2",
+            "reproduction": "Välj Vag ledtråd för ett av10 verb.Exempel SMAGE:En sked soppa;LUGTE:En ros;TØMME:En full papperskorg.",
+            "impact": "Föremålet kan passa flera olika handlingar eller motsatta förlopp.",
+            "rootCause": "Stödöversättningar förkortades till en association utan tydlig handling/resultat.",
+            "fix": "Egna korta scener skiljer till exempel tomt/fyllt,smak/doft,tugga/svälja och minnas/glömma. Äldre användbara associationer är inte automatiskt sakfel."
+          },
+          {
+            "id": "lying-state",
+            "classification": "linguistic-precision-improvement",
+            "priority": "P2",
+            "entryId": "danish.action.105",
+            "issue": "Vissa direkta texter kunde läsas som att lägga kroppen i ett läge snarare än att redan ligga.",
+            "fix": "Alla9 direkttexter anger det vågräta vilande tillståndet;ingen ändrad dansk verbform."
+          },
+          {
+            "id": "taste-vs-mouthfeel",
+            "classification": "semantic-precision-improvement",
+            "priority": "P2",
+            "entryId": "danish.action.100",
+            "locale": "ko",
+            "before": "혀로 음식의 느낌을 살피다.",
+            "after": "혀로 음식의 맛을 확인하다.",
+            "issue": "Matens känsla kan avse textur;målet är smak."
+          }
+        ],
+        "verification": {
+          "contentBuild": true,
+          "focusedTests": {
+            "passed": 932,
+            "files": 16,
+            "failed": 0,
+            "newCases": 101
+          },
+          "applicationTypecheck": true,
+          "productionBuild": true,
+          "targetedLint": true,
+          "actualBrowser": false,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false,
+          "bankDelta": {
+            "newEntries": 0,
+            "changedEntries": 10,
+            "changedPairs": 90,
+            "changedTexts": 100,
+            "allOtherDataPreserved": true,
+            "allAnswersLevelsCategoriesCountsPreserved": true
+          }
+        },
+        "reviewLevel": "90 direkt/vag-par individuellt modellbedömda på9 ledtrådsspråk för10 befintliga danska verb. Ingen oberoende modersmåls-,faktisk TTS-/browser-/iPad-acceptans.",
+        "limitations": "Scenerna ger stöd till det valda ordet i bokstavsspelet och är inte ett påstående att alla legitima närsynonymer utesluts av texten ensam. Danska,finska och bokmål behöver egen avstämning för denna grupp.",
+        "next": "Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart."
       }
     ],
     "latestGuiCheckpoint": "uiBornholmPeachButton01",
@@ -16852,7 +16832,7 @@
       "currentOrdinaryLanguage": "da",
       "soundWorkIsNotWaitingGate": true,
       "bornholmslekEditsHere": false,
-      "next": "Fortsätt övriga danska verb-/kategori-/temapar och de fem öppna sångkontexterna/Trollmor.138–140 täcker18 verb på12 ledtrådsspråk,inte alla verb eller hela språket. Oförändrade TTS/browser/iPad-punkter ligger kvar i slutöversynen."
+      "next": "Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart."
     },
     "danishCoverageResume01": {
       "date": "2026-11-13T11:25:00.343490Z",
@@ -18795,5 +18775,76 @@
     "reason": "Main ändrades av separat porträttlayout till0ba2c344.",
     "recoveredIn": "danish140",
     "firstDeliveredPairs": 36
+  },
+  "danish141": {
+    "id": "danish141",
+    "date": "2026-11-13T22:27:42Z",
+    "baseCommit": "b45447b948808273edad9bb5fe844b25215f714a",
+    "label": "Stora arbetslistan – xx:16",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 90,
+    "changedEntries": 10,
+    "changedTexts": 100,
+    "publishedDanishEntries": 1705,
+    "source": "content/source/danish-141.json",
+    "report": "docs/content-review/danish-verb-scenes-141.json",
+    "scope": "90 par för10 befintliga danska verb på9 ledtrådsspråk.90 vaga texter blir konkreta handlingsscener;LIGGE:s9 direkttexter beskriver liggande tillstånd och1 koreansk SMAGE-text preciserar smak.0 nya ord.",
+    "findings": [
+      {
+        "id": "action-scene-support",
+        "classification": "pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "Välj Vag ledtråd för ett av10 verb.Exempel SMAGE:En sked soppa;LUGTE:En ros;TØMME:En full papperskorg.",
+        "impact": "Föremålet kan passa flera olika handlingar eller motsatta förlopp.",
+        "rootCause": "Stödöversättningar förkortades till en association utan tydlig handling/resultat.",
+        "fix": "Egna korta scener skiljer till exempel tomt/fyllt,smak/doft,tugga/svälja och minnas/glömma. Äldre användbara associationer är inte automatiskt sakfel."
+      },
+      {
+        "id": "lying-state",
+        "classification": "linguistic-precision-improvement",
+        "priority": "P2",
+        "entryId": "danish.action.105",
+        "issue": "Vissa direkta texter kunde läsas som att lägga kroppen i ett läge snarare än att redan ligga.",
+        "fix": "Alla9 direkttexter anger det vågräta vilande tillståndet;ingen ändrad dansk verbform."
+      },
+      {
+        "id": "taste-vs-mouthfeel",
+        "classification": "semantic-precision-improvement",
+        "priority": "P2",
+        "entryId": "danish.action.100",
+        "locale": "ko",
+        "before": "혀로 음식의 느낌을 살피다.",
+        "after": "혀로 음식의 맛을 확인하다.",
+        "issue": "Matens känsla kan avse textur;målet är smak."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 932,
+        "files": 16,
+        "failed": 0,
+        "newCases": 101
+      },
+      "applicationTypecheck": true,
+      "productionBuild": true,
+      "targetedLint": true,
+      "actualBrowser": false,
+      "actualTTS": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "bankDelta": {
+        "newEntries": 0,
+        "changedEntries": 10,
+        "changedPairs": 90,
+        "changedTexts": 100,
+        "allOtherDataPreserved": true,
+        "allAnswersLevelsCategoriesCountsPreserved": true
+      }
+    },
+    "reviewLevel": "90 direkt/vag-par individuellt modellbedömda på9 ledtrådsspråk för10 befintliga danska verb. Ingen oberoende modersmåls-,faktisk TTS-/browser-/iPad-acceptans.",
+    "limitations": "Scenerna ger stöd till det valda ordet i bokstavsspelet och är inte ett påstående att alla legitima närsynonymer utesluts av texten ensam. Danska,finska och bokmål behöver egen avstämning för denna grupp.",
+    "next": "Stäm av danska,finska och bokmålska par för10-verbgruppen separat. Fortsätt återstående dansk kategori-/tematäckning och de fem öppna sångkontexterna/Trollmor. Maskinkontroller ersätter inte full språk-/TTS-/enhetsacceptans;isländska följer när genomförbart danskt innehåll är klart."
   }
 }
