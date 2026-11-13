@@ -33,7 +33,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, blinkToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -360,8 +360,8 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
     const abcLabel = language === 'sr'?'АБВГ':'ABCD';
     const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
     const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
-    const inactiveAbcClass = `px-1.5 py-0.5 text-[11px] sm:text-sm ${blinkToggle ? "font-extrabold text-foreground" : "font-normal text-foreground/35"}`;
-    const inactiveKbClass = `ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-[11px] sm:text-sm ${blinkToggle ? "font-extrabold text-foreground" : "font-normal text-foreground/35"}`;
+    const inactiveAbcClass = "px-1.5 py-0.5 text-[11px] sm:text-sm font-normal text-foreground/50";
+    const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-[11px] sm:text-sm font-normal text-foreground/50";
     return layout === "alphabetical" ?
     <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
     <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
@@ -383,18 +383,15 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
         <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
           <motion.button
             onClick={toggleLayout}
-            className={`flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all ${blinkToggle && !reduceMotion ? "animate-[glow-green_2s_ease-in-out_infinite]" : ""}`}
-            style={blinkToggle ? { boxShadow: '0 0 12px 4px rgba(34,197,94,0.5)' } : undefined}
+            className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
             whileHover={reduceMotion ? undefined : { scale: 1.05 }}
             whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
 
             <motion.span
               className="flex items-center gap-0.5 sm:gap-1"
               initial={false}
-              animate={{ scale: blinkToggle && !reduceMotion ? [1, 0.92, 1] : 1 }}
-              transition={blinkToggle && !reduceMotion
-                ? { duration: 2, repeat: Infinity, ease: "easeInOut" }
-                : { duration: 0.15 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.15 }}
             >
               {getToggleText()}
             </motion.span>
