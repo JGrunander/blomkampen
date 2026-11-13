@@ -981,84 +981,62 @@
   .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
 }
 
-/* Magnifier menu: horizontal controls, never a falling vertical column.
-   At wide desktop widths they occupy the space LEFT of the flower.
-   Narrower landscape/tablet widths have insufficient space for title + controls:
-   put the three controls ABOVE the title, not underneath it or over the flower.
-   Mobile portrait keeps its established layout. */
+/* The title stays centred when its flower magnifier opens the size panel.
+   On wide screens the panel is OUT OF FLOW, immediately left of the flower.
+   On narrower screens the three actions stay horizontal above the title;
+   portrait phones retain the existing compact stacked layout. */
 @media (min-width: 768px) {
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) {
-    width: 100%;
-    max-width: 100%;
-    align-items: center;
+  .word-game-shell .title-menu-group {
+    position: relative;
   }
+
   .word-game-shell .title-menu-group > .size-panel[data-visible="true"] {
     width: max-content;
-    max-width: calc(100vw - 24px);
     min-width: 0;
+    max-width: calc(100vw - 24px);
     margin: 0;
   }
+
   .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div {
     width: max-content;
     max-width: 100%;
   }
+
   .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div > div {
     display: grid;
     grid-template-columns: repeat(3, max-content);
-    grid-auto-rows: minmax(32px, auto);
+    grid-auto-rows: auto;
     justify-content: center;
     align-items: center;
     gap: 6px;
     max-width: 100%;
     flex-wrap: nowrap;
   }
+
   .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div > div > :nth-child(n + 4) {
     grid-column: 1 / -1;
     justify-self: center;
   }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) .header-size-reminder {
-    display: none;
-  }
 }
-@media (min-width: 768px) and (max-width: 1199px) {
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel {
-    order: -1;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .title-block {
-    order: 0;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .menu-row {
-    order: 1;
-  }
-}
-@media (min-width: 1200px) {
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) {
-    display: grid;
-    grid-template-columns: minmax(0, 340px) max-content;
-    grid-template-rows: auto auto;
-    justify-content: center;
-    align-items: center;
-    column-gap: 8px;
-    row-gap: 6px;
-    width: max-content;
-    max-width: none;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .title-block {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: start;
-  }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: end;
-    width: max-content;
+
+/* Desktop screens with enough physical room: anchor directly before the
+   magnifier flower, without changing the title or category menu position. */
+@media (min-width: 1280px) {
+  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] {
+    position: absolute;
+    top: 0;
+    right: calc(100% + 10px);
+    z-index: 60;
     max-width: 340px;
+    transform: none;
     overflow: visible;
   }
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .menu-row {
-    grid-column: 1 / -1;
-    grid-row: 2;
-    justify-self: center;
+}
+
+/* Medium screens cannot fit both the full-size heading and the size panel
+   side by side. Keep a single horizontal line above, never a vertical stack. */
+@media (min-width: 768px) and (max-width: 1279px) {
+  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel {
+    order: -1;
   }
 }
