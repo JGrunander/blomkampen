@@ -327,6 +327,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
+  const portraitQuery = '(max-width: 767px) and (orientation: portrait)';
+  const [phonePortrait, setPhonePortrait] = useState(() => window.matchMedia(portraitQuery).matches);
+  useEffect(() => {
+    const media = window.matchMedia(portraitQuery);
+    const update = () => setPhonePortrait(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [portraitQuery]);
+  const panelBesideFlower = phonePortrait && !soundPlay;
   const separateSoundScale = soundPlay && soundPlayLargeScreen;
   const activeViewScale = separateSoundScale ? soundPlayScale : viewScale;
   const setActiveViewScale = separateSoundScale ? setSoundPlayScale : setViewScale;
@@ -873,6 +883,182 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
+  const sizePanel = (
+    <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
+      onPointerDownCapture={resetSizeMenuTimeout}
+      onKeyDownCapture={resetSizeMenuTimeout}
+      onFocusCapture={resetSizeMenuTimeout}
+      className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
+      <AnimatePresence>
+        {sizeMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="max-w-full"
+          >
+            <div className="flex flex-wrap justify-center items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
+              <button
+                onClick={() => showIndicator('page')}
+                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
+              >
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                  <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                </span>
+                {gameText(language, "Helsida", "Page", "Страница")}
+              </button>
+              <button
+                onClick={() => showIndicator('rows')}
+                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
+              >
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                  <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                </span>
+                {gameText(language, "Rader", "Rows", "Редови")}
+              </button>
+              <button
+                onClick={() => showIndicator('letters')}
+                className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
+              >
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
+                  <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                </span>
+                {gameText(language, "Bokstäver", "Letters", "Слова")}
+              </button>
+              
+              <AnimatePresence mode="wait">
+                {activeIndicator === 'page' && (
+                  <motion.div
+                    key="page-slider"
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.15 }}
+                    className="flex flex-col items-center gap-1"
+                  >
+                    <div className="flex items-center gap-1">
+                    <input
+                      type="range"
+                      min={50}
+                      max={150}
+                      step={1}
+                      value={activeViewScale}
+                      onPointerDown={(e) => {
+                        if (e.button !== 0 || !e.isPrimary) return;
+                        const input = e.currentTarget;
+                        const rect = input.getBoundingClientRect();
+                        if (!rect.width) return;
+                        e.preventDefault();
+                        input.focus();
+                        input.setPointerCapture(e.pointerId);
+                        const clicked = Math.round(50 + 100 * (e.clientX - rect.left) / rect.width);
+                        const value = Math.abs(clicked - activeViewScale) <= 4 ? activeViewScale : Math.min(150, Math.max(50, clicked));
+                        pageDrag.current = { id: e.pointerId, x: e.clientX, width: rect.width, value };
+                        setActiveViewScale(value);
+                      }}
+                      onPointerMove={(e) => {
+                        const drag = pageDrag.current;
+                        if (!drag || drag.id !== e.pointerId) return;
+                        resetSizeMenuTimeout();
+                        setActiveViewScale(Math.min(150, Math.max(50, Math.round(drag.value + 100 * (e.clientX - drag.x) / drag.width))));
+                      }}
+                      onLostPointerCapture={() => { pageDrag.current = null; }}
+                      onChange={(e) => { resetSizeMenuTimeout(); setActiveViewScale(Number(e.target.value)); }}
+                      aria-label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")}
+                      aria-valuetext={`${activeViewScale}%`}
+                      className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-blue-500"
+                    />
+                    <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
+                      {activeViewScale}%
+                    </span>
+                    </div>
+                    <label className="flex items-center justify-center gap-1 text-xs font-bold text-blue-600">
+                      <span>Zoom</span>
+                      <input
+                        type="number"
+                        min={50}
+                        max={150}
+                        step={1}
+                        inputMode="numeric"
+                        value={zoomInput ?? String(activeViewScale)}
+                        onChange={(e) => { resetSizeMenuTimeout(); setZoomInput(e.target.value); }}
+                        onBlur={() => {
+                          const value = zoomInput?.trim();
+                          if (value && Number.isFinite(Number(value))) {
+                            setActiveViewScale(Math.min(150, Math.max(50, Math.round(Number(value)))));
+                          }
+                          setZoomInput(null);
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+                        }}
+                        className="w-20 min-h-9 rounded-lg border border-blue-300 bg-white px-2 text-center text-sm text-blue-700"
+                      />
+                      <span>%</span>
+                    </label>
+                  </motion.div>
+                )}
+                {activeIndicator === 'rows' && (
+                  <motion.div
+                    key="rows-buttons"
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.15 }}
+                    className="flex items-center gap-0.5"
+                  >
+                    {[3, 4, 5, 6].map((num) => (
+                      <button
+                        key={num}
+                        onClick={() => handleKeyboardRowCountChange(num)}
+                        className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold text-[8px] sm:text-[10px] transition-all ${
+                          keyboardRowCount === num
+                            ? 'bg-emerald-500 text-white shadow-sm'
+                            : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+                        }`}
+                      >
+                        {num}
+                      </button>
+                    ))}
+                  </motion.div>
+                )}
+                {activeIndicator === 'letters' && (
+                  <motion.div
+                    key="letters-slider"
+                    initial={{ opacity: 0, x: 10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -10 }}
+                    transition={{ duration: 0.15 }}
+                    className="flex flex-col items-center gap-1"
+                  >
+                    <div className="flex items-center gap-1">
+                    <input
+                      type="range"
+                      min={1}
+                      max={5}
+                      step={1}
+                      value={keyboardLetterSize}
+                      onChange={(e) => { resetSizeMenuTimeout(); handleKeyboardLetterSizeChange(Number(e.target.value)); }}
+                      aria-label={gameText(language, "Bokstavsstorlek", "Letter size", "Величина слова")}
+                      aria-valuetext={`${keyboardLetterSize}x`}
+                      className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-orange-500"
+                    />
+                    <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
+                      {keyboardLetterSize}x
+                    </span>
+                                            </div>
+
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+
   return (
     <div className="word-game-shell min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
@@ -979,180 +1165,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           </h1>
         </motion.div>
 
-          {/* Size control under title */}
-          <div id={sizePanelId} ref={sizePanelRef} data-visible={sizeMenuOpen}
-            onPointerDownCapture={resetSizeMenuTimeout}
-            onKeyDownCapture={resetSizeMenuTimeout}
-            onFocusCapture={resetSizeMenuTimeout}
-            className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
-            <AnimatePresence>
-              {sizeMenuOpen && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  className="max-w-full"
-                >
-                  <div className="flex flex-wrap justify-center items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
-                    <button
-                      onClick={() => showIndicator('page')}
-                      className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
-                    >
-                      <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
-                        <ZoomIn className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                      </span>
-                      {gameText(language, "Helsida", "Page", "Страница")}
-                    </button>
-                    <button
-                      onClick={() => showIndicator('rows')}
-                      className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-sm"
-                    >
-                      <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
-                        <Rows3 className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                      </span>
-                      {gameText(language, "Rader", "Rows", "Редови")}
-                    </button>
-                    <button
-                      onClick={() => showIndicator('letters')}
-                      className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 shadow-sm"
-                    >
-                      <span className="flex items-center justify-center w-4 h-4 rounded-full bg-black/20">
-                        <Type className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                      </span>
-                      {gameText(language, "Bokstäver", "Letters", "Слова")}
-                    </button>
-                    
-                    <AnimatePresence mode="wait">
-                      {activeIndicator === 'page' && (
-                        <motion.div
-                          key="page-slider"
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.15 }}
-                          className="flex flex-col items-center gap-1"
-                        >
-                          <div className="flex items-center gap-1">
-                          <input
-                            type="range"
-                            min={50}
-                            max={150}
-                            step={1}
-                            value={activeViewScale}
-                            onPointerDown={(e) => {
-                              if (e.button !== 0 || !e.isPrimary) return;
-                              const input = e.currentTarget;
-                              const rect = input.getBoundingClientRect();
-                              if (!rect.width) return;
-                              e.preventDefault();
-                              input.focus();
-                              input.setPointerCapture(e.pointerId);
-                              const clicked = Math.round(50 + 100 * (e.clientX - rect.left) / rect.width);
-                              const value = Math.abs(clicked - activeViewScale) <= 4 ? activeViewScale : Math.min(150, Math.max(50, clicked));
-                              pageDrag.current = { id: e.pointerId, x: e.clientX, width: rect.width, value };
-                              setActiveViewScale(value);
-                            }}
-                            onPointerMove={(e) => {
-                              const drag = pageDrag.current;
-                              if (!drag || drag.id !== e.pointerId) return;
-                              resetSizeMenuTimeout();
-                              setActiveViewScale(Math.min(150, Math.max(50, Math.round(drag.value + 100 * (e.clientX - drag.x) / drag.width))));
-                            }}
-                            onLostPointerCapture={() => { pageDrag.current = null; }}
-                            onChange={(e) => { resetSizeMenuTimeout(); setActiveViewScale(Number(e.target.value)); }}
-                            aria-label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")}
-                            aria-valuetext={`${activeViewScale}%`}
-                            className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-blue-500"
-                          />
-                          <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
-                            {activeViewScale}%
-                          </span>
-                          </div>
-                          <label className="flex items-center justify-center gap-1 text-xs font-bold text-blue-600">
-                            <span>Zoom</span>
-                            <input
-                              type="number"
-                              min={50}
-                              max={150}
-                              step={1}
-                              inputMode="numeric"
-                              value={zoomInput ?? String(activeViewScale)}
-                              onChange={(e) => { resetSizeMenuTimeout(); setZoomInput(e.target.value); }}
-                              onBlur={() => {
-                                const value = zoomInput?.trim();
-                                if (value && Number.isFinite(Number(value))) {
-                                  setActiveViewScale(Math.min(150, Math.max(50, Math.round(Number(value)))));
-                                }
-                                setZoomInput(null);
-                              }}
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
-                              }}
-                              className="w-20 min-h-9 rounded-lg border border-blue-300 bg-white px-2 text-center text-sm text-blue-700"
-                            />
-                            <span>%</span>
-                          </label>
-                        </motion.div>
-                      )}
-                      {activeIndicator === 'rows' && (
-                        <motion.div
-                          key="rows-buttons"
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.15 }}
-                          className="flex items-center gap-0.5"
-                        >
-                          {[3, 4, 5, 6].map((num) => (
-                            <button
-                              key={num}
-                              onClick={() => handleKeyboardRowCountChange(num)}
-                              className={`w-5 h-5 sm:w-6 sm:h-6 rounded-full font-bold text-[8px] sm:text-[10px] transition-all ${
-                                keyboardRowCount === num
-                                  ? 'bg-emerald-500 text-white shadow-sm'
-                                  : 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
-                              }`}
-                            >
-                              {num}
-                            </button>
-                          ))}
-                        </motion.div>
-                      )}
-                      {activeIndicator === 'letters' && (
-                        <motion.div
-                          key="letters-slider"
-                          initial={{ opacity: 0, x: 10 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -10 }}
-                          transition={{ duration: 0.15 }}
-                          className="flex flex-col items-center gap-1"
-                        >
-                          <div className="flex items-center gap-1">
-                          <input
-                            type="range"
-                            min={1}
-                            max={5}
-                            step={1}
-                            value={keyboardLetterSize}
-                            onChange={(e) => { resetSizeMenuTimeout(); handleKeyboardLetterSizeChange(Number(e.target.value)); }}
-                            aria-label={gameText(language, "Bokstavsstorlek", "Letter size", "Величина слова")}
-                            aria-valuetext={`${keyboardLetterSize}x`}
-                            className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-orange-500"
-                          />
-                          <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
-                            {keyboardLetterSize}x
-                          </span>
-                                                  </div>
-
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          {!panelBesideFlower && sizePanel}
 
         {/* Action Buttons - smaller on mobile */}
         <motion.div style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-1.5 sm:gap-3`} initial={{
@@ -1285,6 +1298,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             })()}
             
           </div>
+          <div className={panelBesideFlower && sizeMenuOpen ? "flower-panel-layout" : "contents"}>
+          {panelBesideFlower && sizePanel}
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
@@ -1433,6 +1448,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 )}
               </div>
             )}
+          </div>
           </div>
         </div>
 
