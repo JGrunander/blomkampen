@@ -217,9 +217,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const englishComparison = english && correct ? round[0].match(/^Which word (starts|ends) with the same sound as (.+)\?$/) : null;
     const englishExplanation = englishCompound ? `${englishCompound[1]} and ${englishCompound[2]} make ${word}.` : englishComparison ? `${word} and ${englishComparison[2]} ${englishComparison[1] === 'starts' ? 'start' : 'end'} with the same sound.` : word + ".";
     // Norwegian correctness feedback explains the oral relation, not just the answer word.
-    const norwegianRhyme = norwegian && correct ? round[0].match(/^Hva rimer på «(.+)»\\?$/u) : null;
-    const norwegianOnset = norwegian && correct ? round[0].match(/^Hvilket ord begynner med samme lyd som «(.+)»\\?$/u) : null;
-    const norwegianCompound = norwegian && correct ? round[0].match(/^Hvilket ord får du av disse delene\\? (.+) \\+ (.+)$/u) : null;
+    const norwegianRhyme = norwegian && correct ? round[0].match(/^Hva rimer på «(.+)»\?$/u) : null;
+    const norwegianOnset = norwegian && correct ? round[0].match(/^Hvilket ord begynner med samme lyd som «(.+)»\?$/u) : null;
+    const norwegianCompound = norwegian && correct ? round[0].match(/^Hvilket ord får du av disse delene\? (.+) \+ (.+)$/u) : null;
     const norwegianExplanation = norwegianRhyme ? `${word} rimer på ${norwegianRhyme[1]}.`
       : norwegianOnset ? `${word} og ${norwegianOnset[1]} begynner med samme lyd.`
       : norwegianCompound ? `${norwegianCompound[1]} og ${norwegianCompound[2]} blir ${word}.`

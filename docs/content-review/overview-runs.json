@@ -1665,7 +1665,7 @@
     "date": "2026-11-13T03:52:59.343Z",
     "language": "nb",
     "outcome": "Två norska återkopplingsfel rättade: förklara muntligt facit och visa resultatet även vid korrekt svar.",
-    "summary": "24 rimpar,264 första-ljudspar och24 sammansättningsfrågor matchade mot norska förklaringar, tre unika bildval och tillgänglig bildbank;36 ordräkningar och40 stavelsekällor kontrollerade strukturellt.0 nya/korrigerade GRUNDuppgifter. Bokmåls korrekt-feedback visades tidigare inte alls efter löst uppgift; nu visas facit/förklaring även för ord- och stavelseklappning. Ingen automatisk uppläsning ändrad. JS-assertioner körda men inte full Vitest/TypeScript/bygge/TTS/browser/iPad.",
+    "summary": "24 rimpar,264 första-ljudspar och24 sammansättningsfrågor matchade mot norska förklaringar, tre unika bildval och tillgänglig bildbank;36 ordräkningar och40 stavelsekällor kontrollerade strukturellt.0 nya/korrigerade GRUNDuppgifter. Bokmåls korrekt-feedback visades tidigare inte alls efter löst uppgift; nu visas facit/förklaring även för ord- och stavelseklappning. Ingen automatisk uppläsning ändrad. JS-assertioner körda men inte full Vitest/TypeScript/bygge/TTS/browser/iPad. Tre regex-escapes i första mellancommiten korrigerades efter återläsning; slutlig källregex matchar alla 312 facitfrågor.",
     "remaining": "Riktiga Vitest/tsc/byggen i full checkout, nb-NO ljudprov, ny rättningsvisning i webbläsare/iPad, 264 onsetpar och rimparens fonologiska/dialektala slutgranskning, sex SVG:s faktiska rendering. Separata fi-FI-TTS/iPad öppna. Fortsätt bokmål tills genomförbar QA avstämts, därefter danska utan nytt godkännande.",
     "newEntries": 0,
     "reviewedPairs": 0,
@@ -1682,6 +1682,8 @@
     "explanationsChecked": 312,
     "independentJavascriptAuditExecuted": true,
     "testsExecuted": false,
-    "report": "docs/content-review/sound-play-nb-05-feedback-qa.json"
+    "report": "docs/content-review/sound-play-nb-05-feedback-qa.json",
+    "postWriteRegexVerified": true,
+    "intermediateBugFixed": true
   }
 ]

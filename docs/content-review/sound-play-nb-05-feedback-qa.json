@@ -40,7 +40,10 @@
     "realBrowser": false,
     "physicalIPad": false,
     "localRepoAvailable": false,
-    "dnsCloneBlocked": true
+    "dnsCloneBlocked": true,
+    "postWriteRegexExtractedAndExecuted": true,
+    "regexpFixAppliedAfterInitialCommit": true,
+    "regexpFixNote": "Första mellancommiten hade en extra escape i tre regex; upptäckt vid återläsning och rättad före slutlig verifiering. Samtliga312 källfrågor matchar nu det faktiskt sparade TSX-uttrycket."
   },
   "delta": {
     "newBaseTasks": 0,
@@ -56,5 +59,6 @@
     "totalVariantsWithMemory": 8707
   },
   "remaining": "Riktiga Vitest/tsc/byggen i full checkout, nb-NO ljudprov, ny rättningsvisning i webbläsare/iPad, 264 onsetpar och rimparens fonologiska/dialektala slutgranskning, sex SVG:s faktiska rendering. Separata fi-FI-TTS/iPad öppna. Fortsätt bokmål tills genomförbar QA avstämts, därefter danska utan nytt godkännande.",
-  "cloudflare": "Ingen Cloudflare-kontroll eller publicering."
+  "cloudflare": "Ingen Cloudflare-kontroll eller publicering.",
+  "followUpCorrection": "Det första SHA:t i denna körning är inte korrekt spelbeteende. Använd den senare korrigerande commit som slutlig kontrollpunkt."
 }
