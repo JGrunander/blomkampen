@@ -1964,5 +1964,26 @@
     "independentJavascriptAuditExecuted": true,
     "testsExecuted": false,
     "report": "docs/content-review/sound-play-de-01-compound-listening-qa.json"
+  },
+  {
+    "id": "soundPlayDe02BuildProgressNullGuardQA",
+    "date": "2026-11-13T14:07:42.279Z",
+    "language": "de",
+    "workstream": "sound-play",
+    "outcome": "Förebyggt byggfel för omätt ljudleks-katalogtotal utan att sänka ordlistans validering.",
+    "summary": "De01:s publishedEntries:null gav byggblockerande jämförelse mot reellt totalantal. Enbart ljudleksraden accepterar nu null som omätt; faktiska kända antal och vanliga ordkatalogens senaste rad kontrolleras strikt. Tre logikfall kontrollerade separat, inte full bygge.",
+    "remaining": "Reconstruct exact German built catalogue total in a complete repository and run content:build, Vitest, TSC and production; German spoken word-count/syllables, all real audio/TTS, browser and iPad remain.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "publishedEntriesEvidence": "Ej mätt från verkligt byggd tysk katalog; ska inte ersättas med historisk siffra.",
+    "baseTasks": 5628,
+    "variants": 8628,
+    "newBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "correctedBuildGuard": 1,
+    "independentJavascriptAuditExecuted": true,
+    "testsExecuted": false,
+    "report": "docs/content-review/sound-play-de-02-build-progress-qa.json"
   }
 ]

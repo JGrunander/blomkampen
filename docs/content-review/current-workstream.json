@@ -11473,7 +11473,7 @@
       "en-AU"
     ],
     "activeLocale": "de",
-    "latestCheckpoint": "soundPlayDe01CompoundListeningAndPictureQA",
+    "latestCheckpoint": "soundPlayDe02BuildProgressNullGuardQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12126,7 +12126,7 @@
       "de": {
         "status": "De01: muntlig syntes korrigerad för 1024 befintliga visningsvarianter; tysk rim-/onset-/syntesbank källinventerad.",
         "baseTasks": 5628,
-        "remaining": "De-DE: 24 syntesfrågors uttal och 1000 varianters faktisk TTS; samtliga rim-/onset-fonem, bildfacit, 10 sakljud, stegvis/slumpad spelgång, verklig browser/iPad, fulla Vitest/TSC/bygge. Tyska ordantal/stavelser ej införda. Nästa block de muntliga ord-/stavelseövningar; därefter sr.",
+        "remaining": "Reconstruct exact German built catalogue total in a complete repository and run content:build, Vitest, TSC and production; German spoken word-count/syllables, all real audio/TTS, browser and iPad remain.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12166,8 +12166,8 @@
           }
         },
         "variants": 8628,
-        "latestCheckpoint": "soundPlayDe01CompoundListeningAndPictureQA",
-        "latestReport": "docs/content-review/sound-play-de-01-compound-listening-qa.json",
+        "latestCheckpoint": "soundPlayDe02BuildProgressNullGuardQA",
+        "latestReport": "docs/content-review/sound-play-de-02-build-progress-qa.json",
         "newBaseTasksInLatestBlock": 0,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
@@ -12319,8 +12319,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Utöka tyskans lokala ordantal/stavelsebank med noggrann fonologisk granskning; sedan sr enligt språkordningen. Ljud/TTS/browser/iPad och full byggkontroll fortfarande öppna.",
-    "latestVerifiedRun": "De01: 24 tyska syntes-grunduppgifter och 1000 härledda syntesrundor får paus i talad uppläsning i stället för '+'; stage/namn mappas korrekt. 24 tyska rim, 264 första ljud och 24 synteser inventerade; 3000 tyska variantkombinationer kontrollerades i oberoende JavaScript-spegel (0 strukturella bild-/svarsfel). Två de-DE ljudfeltexter rättade. Ingen ny grunduppgift eller ljudklipp; ej Vitest/tsc/bygge/TTS/browser/iPad.",
+    "next": "Continue German local oral sentences/syllables and rebuild in complete checkout. Measure actual German published catalogue and validate real TTS, sounds, browser and iPad before final accept.",
+    "latestVerifiedRun": "De02: sound-play-only build-progress null guard corrected. Unknown German catalogue total remains explicitly null, not an invented figure. Three logical guard cases verified independently. Ordinary catalogue total remains strictly checked. No project build/test, TTS, browser or iPad executed.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -13039,6 +13039,21 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "complete": false
+      },
+      "soundPlayDe02BuildProgressNullGuardQA": {
+        "id": "soundPlayDe02BuildProgressNullGuardQA",
+        "date": "2026-11-13T14:07:42.279Z",
+        "language": "de",
+        "baseCommit": "5418dfde01270afe3b1f6819d93e407511acef46",
+        "report": "docs/content-review/sound-play-de-02-build-progress-qa.json",
+        "newBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "correctedBuildGuard": 1,
+        "independentJavascriptAuditExecuted": true,
+        "testsExecuted": false,
+        "complete": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       }
     },
     "objectSoundFix": {

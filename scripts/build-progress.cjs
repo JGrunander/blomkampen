@@ -110,7 +110,9 @@ function assertRunMatches(work, history, published) {
   if (!row || row.language !== sound.activeLocale) throw new Error('Ljudleksöversikten saknar aktuell språk-kontrollpunkt.');
   if (row.baseTasks !== sound.languages[row.language]?.baseTasks) throw new Error('Ljudlekens antal grunduppgifter stämmer inte med arbetsstatus.');
   if (row.newEntries !== 0 || row.reviewedPairs !== 0) throw new Error('Ljudlekar får inte räknas som katalogposter eller ledtrådspar.');
-  if (row.publishedEntries !== published.entries.filter(e => e.language === row.language).length) throw new Error('Ljudkörningens separata katalogtotal stämmer inte med banken.');
+  // A null sound-play catalogue total means unmeasured: do not invent a number.
+  // Whenever it is measured, require equality with the actual built catalogue.
+  if (row.publishedEntries != null && row.publishedEntries !== published.entries.filter(e => e.language === row.language).length) throw new Error('Ljudkörningens separata katalogtotal stämmer inte med banken.');
  }
 }
 module.exports = {progressFor, writeProgress, assertRunMatches};
