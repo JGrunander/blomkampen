@@ -1938,5 +1938,31 @@
     "independentJavascriptAuditExecuted": true,
     "testsExecuted": false,
     "report": "docs/content-review/sound-play-fr-02-phonetic-distractors-qa.json"
+  },
+  {
+    "id": "soundPlayDe01CompoundListeningAndPictureQA",
+    "workstream": "sound-play",
+    "language": "de",
+    "date": "2026-11-13T14:04:39.988Z",
+    "outcome": "Tyska syntesuppgifter använder nu talpaus och tysk lägesetikett; 3000 variantbilder källkontrollerade.",
+    "summary": "24 tyska syntes-GRUNDuppgifter,1000 genererade syntesvarianter,24 rim,264 begynnelseljud och1000 genererade varianter vardera källgranskade. 0 felaktiga svarstrios/bildkontraster enligt oberoende JS-spegel. Alla 1024 tyska syntesfrågor hade rått '+' före TTS, ny stage-metadata gör att gemensam uppspelning byter till hörbar paus. 2 tyska ljudfelmeddelanden översatta. Ingen verklig röstlyssning eller Vitest/TS/bygge.",
+    "remaining": "De-DE: 24 syntesfrågors uttal och 1000 varianters faktisk TTS; samtliga rim-/onset-fonem, bildfacit, 10 sakljud, stegvis/slumpad spelgång, verklig browser/iPad, fulla Vitest/TSC/bygge. Tyska ordantal/stavelser ej införda. Nästa block de muntliga ord-/stavelseövningar; därefter sr.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "publishedEntriesEvidence": "Ej mätt från byggd ordinarie katalog i denna Bornholmslekkörning.",
+    "baseTasks": 5628,
+    "variants": 8628,
+    "newBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "reviewedRhymeBaseTasks": 24,
+    "reviewedOnsetBaseTasks": 264,
+    "reviewedCompoundBaseTasks": 24,
+    "checkedGeneratedVariants": 3000,
+    "affectedCompoundVariants": 1024,
+    "sourceDerivedObjectSoundCount": 10,
+    "independentJavascriptAuditExecuted": true,
+    "testsExecuted": false,
+    "report": "docs/content-review/sound-play-de-01-compound-listening-qa.json"
   }
 ]

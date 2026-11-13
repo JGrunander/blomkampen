@@ -11472,8 +11472,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "fr",
-    "latestCheckpoint": "soundPlayFr02PhoneticDistractorsAndAudioCopyQA",
+    "activeLocale": "de",
+    "latestCheckpoint": "soundPlayDe01CompoundListeningAndPictureQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12124,9 +12124,9 @@
         "remaining": "Fr-FR-ljud och individuell stavelse-/rimgranskning, tio sakljud provlyssning, riktad Vitest/TSC/bygge och faktisk browser-/iPad-acceptans. Därefter de. Ordinarie katalog och övriga språk oförändrade."
       },
       "de": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": 5631,
-        "remaining": "Sammansättningar och slutljud utifrån uttal. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "status": "De01: muntlig syntes korrigerad för 1024 befintliga visningsvarianter; tysk rim-/onset-/syntesbank källinventerad.",
+        "baseTasks": 5628,
+        "remaining": "De-DE: 24 syntesfrågors uttal och 1000 varianters faktisk TTS; samtliga rim-/onset-fonem, bildfacit, 10 sakljud, stegvis/slumpad spelgång, verklig browser/iPad, fulla Vitest/TSC/bygge. Tyska ordantal/stavelser ej införda. Nästa block de muntliga ord-/stavelseövningar; därefter sr.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12136,19 +12136,43 @@
             "distinctClips": 10
           },
           "all": {
-            "baseTasks": 5631,
-            "variants": 8631,
+            "baseTasks": 5628,
+            "variants": 8628,
             "distinctPictureAnswers": 1306,
-            "distinctClips": 13
+            "distinctClips": 10
           },
           "course": {
-            "baseTasks": 5631,
-            "variants": 8631,
+            "baseTasks": 5628,
+            "variants": 8628,
             "distinctPictureAnswers": 1306,
-            "distinctClips": 13
+            "distinctClips": 10
+          },
+          "rhyme": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "onset": {
+            "baseTasks": 264,
+            "variants": 1264
+          },
+          "compounds": {
+            "baseTasks": 24,
+            "variants": 1024
+          },
+          "memory": {
+            "baseTasks": 5306,
+            "variants": 5306,
+            "generated": true
           }
         },
-        "variants": 8631
+        "variants": 8628,
+        "latestCheckpoint": "soundPlayDe01CompoundListeningAndPictureQA",
+        "latestReport": "docs/content-review/sound-play-de-01-compound-listening-qa.json",
+        "newBaseTasksInLatestBlock": 0,
+        "correctedBaseTasksInLatestBlock": 0,
+        "testsExecutedInLatestBlock": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       },
       "sr": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12295,8 +12319,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt fransk fonologisk och faktisk röst-/bildgranskning när möjligt; därefter tyska enligt språkordningen. Fortfarande öppet med TTS, sakljud, browser/iPad och byggen.",
-    "latestVerifiedRun": "Fr02: franska cerises /s/ borttaget ur onset-distraktorer mot sac /s/ (5 tvetydiga genererade bildrundor före, 0 efter). 3000 franska varianter källstrukturellt spegelkontrollerade med JS; 24 rim/264 onset/24 syntes och 38 meningar/46 stavelser inventerade. Tre franska ljudfeltexter rättade. Ej Vitest/tsc/bygge/TTS/browser/iPad.",
+    "next": "Utöka tyskans lokala ordantal/stavelsebank med noggrann fonologisk granskning; sedan sr enligt språkordningen. Ljud/TTS/browser/iPad och full byggkontroll fortfarande öppna.",
+    "latestVerifiedRun": "De01: 24 tyska syntes-grunduppgifter och 1000 härledda syntesrundor får paus i talad uppläsning i stället för '+'; stage/namn mappas korrekt. 24 tyska rim, 264 första ljud och 24 synteser inventerade; 3000 tyska variantkombinationer kontrollerades i oberoende JavaScript-spegel (0 strukturella bild-/svarsfel). Två de-DE ljudfeltexter rättade. Ingen ny grunduppgift eller ljudklipp; ej Vitest/tsc/bygge/TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -12991,6 +13015,25 @@
         "removedDistractorCandidates": 1,
         "affectedGeneratedVariants": 5,
         "generatedVariantsSourceChecked": 3000,
+        "independentJavascriptAuditExecuted": true,
+        "testsExecuted": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "complete": false
+      },
+      "soundPlayDe01CompoundListeningAndPictureQA": {
+        "id": "soundPlayDe01CompoundListeningAndPictureQA",
+        "date": "2026-11-13T14:04:39.988Z",
+        "language": "de",
+        "baseCommit": "3e2a297246a92736ade5bd307a510b47a79506a6",
+        "report": "docs/content-review/sound-play-de-01-compound-listening-qa.json",
+        "newBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "reviewedBaseRhyme": 24,
+        "reviewedBaseOnset": 264,
+        "reviewedBaseCompounds": 24,
+        "reviewedGeneratedVariants": 3000,
+        "affectedGermanCompoundVariants": 1024,
         "independentJavascriptAuditExecuted": true,
         "testsExecuted": false,
         "actualAudioVerified": false,

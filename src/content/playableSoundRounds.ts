@@ -93,7 +93,7 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
-  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
