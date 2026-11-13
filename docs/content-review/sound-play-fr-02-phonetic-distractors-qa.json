@@ -1,0 +1,43 @@
+{
+  "id": "soundPlayFr02PhoneticDistractorsAndAudioCopyQA",
+  "date": "2026-11-13T13:50:54Z",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "fr",
+  "baseCommit": "14fe934b63a34f1572fdc6f6a940609061a362c7",
+  "scope": "Fransk fonologisk kontroll av felalternativ, fullständig källstrukturell variantkontroll och franska ljudfelmeddelanden",
+  "changes": {
+    "newBaseTasks": 0,
+    "correctedBaseFacit": 0,
+    "removedDistractorCandidates": 1,
+    "removedWord": "cerises",
+    "reason": "cerises /səʁiz/ och sac /sak/ börjar båda med /s/ och får inte stå som rätt/fel i samma fråga",
+    "generatedOnsetVariantsWithFalseChoiceBefore": 5,
+    "after": 0,
+    "localizedFrenchAudioFailureTextBranches": 3,
+    "newAudioClips": 0
+  },
+  "executedChecks": {
+    "independentJavaScriptMirrorOfVariantGenerator": true,
+    "rhymeBase": 24,
+    "onsetBase": 264,
+    "blendBase": 24,
+    "generatedRhymeVariants": 1000,
+    "generatedOnsetVariants": 1000,
+    "generatedBlendVariants": 1000,
+    "invalidGeneratedOptionOrImageSets": 0,
+    "sourceSentenceCount": 38,
+    "sourceSyllableCount": 46,
+    "sourceDuplicates": 0,
+    "verifiedOnsetPoolSize": 26
+  },
+  "limitations": {
+    "vitestExecuted": false,
+    "typescriptProjectChecked": false,
+    "productionBuildExecuted": false,
+    "actualFrenchTTSListened": false,
+    "actualObjectSoundListened": false,
+    "browserPlayed": false,
+    "physicalIPadTested": false
+  },
+  "remaining": "Fr-FR-ljud och individuell stavelse-/rimgranskning, tio sakljud provlyssning, riktad Vitest/TSC/bygge och faktisk browser-/iPad-acceptans. Därefter de. Ordinarie katalog och övriga språk oförändrade."
+}

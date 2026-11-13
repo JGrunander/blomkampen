@@ -131,7 +131,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         const clip = new Audio(url);
         audio.current = clip;
         const onError = () => {
-          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : "Tryck på Spela igen för att höra ljudet.");
+          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : french ? "Appuie sur Écouter à nouveau pour entendre le son." : "Tryck på Spela igen för att höra ljudet.");
         };
         clip.onerror = onError;
         void clip.play().catch(onError);
@@ -139,11 +139,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : ""), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
         if (generation !== playbackGeneration.current) return;
-        setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
+        setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
     } else {
