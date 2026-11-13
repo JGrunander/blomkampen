@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "da",
-    "latestCheckpoint": "soundPlayDa03RhymeQA",
+    "latestCheckpoint": "soundPlayDa04TopPictureQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-da-03-rhyme-qa.json",
+    "report": "docs/content-review/sound-play-da-04-top-picture-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11767,9 +11767,9 @@
         }
       },
       "da": {
-        "status": "Da03: 1 otydlig rimfråga korrigerad; grundbank oförändrad i antal. Uttal/device fortfarande ej godkänt.",
+        "status": "Da04: 1 missvisande danskt bildbegrepp korrigerat (4 rimfrågor); bankens muntliga facit och antal bevarade. Språkuttal/device inte godkända.",
         "baseTasks": 397,
-        "remaining": "Återstående 23 danska rimpar behöver uttals-/röstkontroll; de 264 initialparen är källkontrollerade men inte fonologiskt certifierade; 36 ord-/36 stavelsefacit behöver da-DK provlyssning inklusive schwa/stød. Fullt Vitest, TypeScript, content-/produktionsbygge, faktisk webbläsare, sex SVG-renderingar och iPad återstår. Fi/nb:s motsvarande enhets-/TTS-kontroller står öppna. Efter genomförbar dansk QA fortsätt es utan godkännande.",
+        "remaining": "Danska: verklig da-DK TTS inkl. schwa/stød och enstaka rim, 36 talade menings-/36 stavelsefacit, webbläsarspelskontroll av den nya SVG-bilden, sex tidigare SVG, fysisk iPad och Vitest/TypeScript/content-/produktionsbygge i komplett checkout. Svenska/engelska/finska/norska öppna ljud-/enhetskontroller kvar separat. Fortsätt danska käll-/fonologigranskning, sedan spanska automatiskt.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11810,9 +11810,9 @@
           }
         },
         "variants": 3397,
-        "latestCheckpoint": "soundPlayDa03RhymeQA",
-        "latestReport": "docs/content-review/sound-play-da-03-rhyme-qa.json",
-        "correctedPictureMappingsInLatestBlock": 6,
+        "latestCheckpoint": "soundPlayDa04TopPictureQA",
+        "latestReport": "docs/content-review/sound-play-da-04-top-picture-qa.json",
+        "correctedPictureMappingsInLatestBlock": 1,
         "newBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "mainOralBaseTasksExcludingMemory": 397,
@@ -11823,10 +11823,11 @@
         "totalVariantsIncludingMemory": 8703,
         "newSentenceTasksInLatestBlock": 36,
         "newSyllableTasksInLatestBlock": 36,
-        "correctedBaseTasksInLatestBlock": 1,
+        "correctedBaseTasksInLatestBlock": 0,
         "rhymeSourceReviewed": 24,
         "onsetWrittenInitialRowsChecked": 264,
-        "sourceRowsCheckedInLatestBlock": 384
+        "sourceRowsCheckedInLatestBlock": 384,
+        "affectedRhymeTasksPictureOnlyInLatestBlock": 4
       },
       "es": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12054,8 +12055,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt danska fonologiska uttals- och bild-QA; därefter es utan särskilt godkännande.",
-    "latestVerifiedRun": "Da03: Ett tvetydigt danskt rim (mat→nat) korrigerat, 24 rim/264 skriftliga initialpar/24 bildpar/72 muntliga rader källkontrollerade; 397 huvud- och 5306 separata minnesgrunduppgifter bevarade. Inga fulla tester/TTS/iPad.",
+    "next": "Fortsätt da-DK fonologisk/källgranskning (rim, stavelser och dansk talrytm), håll TTS/iPad öppna; gå sedan vidare till es utan nytt godkännande.",
+    "latestVerifiedRun": "Da04: Dansk top i fyra befintliga rim får nu en SVG-bild av en verklig snurretop i stället för TOP-pil. 1 bildbegrepp/4 bildreferenser korrigerade, 0 nya eller omfaciterade grunduppgifter. 312 käll-/bildval kontrollerade med JS, SVG rasterförhandsgranskad; inga fulla Vitest/TSC/byggen, TTS/browser/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",

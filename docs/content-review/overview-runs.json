@@ -1752,5 +1752,31 @@
     "testsExecuted": false,
     "independentJavascriptAuditExecuted": true,
     "report": "docs/content-review/sound-play-da-03-rhyme-qa.json"
+  },
+  {
+    "id": "soundPlayDa04TopPictureQA",
+    "workstream": "sound-play",
+    "date": "2026-11-13T08:00:55.219Z",
+    "language": "da",
+    "outcome": "En missvisande dansk svarssymbol (TOP-pil) ersatt med SVG-snurretop i fyra befintliga rimfrågor.",
+    "summary": "Danska: kop/hop/stop/krop→top behåller sina muntliga facit, men fyra bildkopplingar och bildbankens TOP har en semantiskt korrekt leksaksbild. 312 bankposter/valbildskopplingar kontrollerade med oberoende JavaScript; SVG XML/raster lokalt kontrollerad. Inga nya grunduppgifter, inga ordlisteändringar. Inte Vitest/tsc/bygge/TTS/browser/iPad.",
+    "remaining": "Danska: verklig da-DK TTS inkl. schwa/stød och enstaka rim, 36 talade menings-/36 stavelsefacit, webbläsarspelskontroll av den nya SVG-bilden, sex tidigare SVG, fysisk iPad och Vitest/TypeScript/content-/produktionsbygge i komplett checkout. Svenska/engelska/finska/norska öppna ljud-/enhetskontroller kvar separat. Fortsätt danska käll-/fonologigranskning, sedan spanska automatiskt.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": 1679,
+    "baseTasks": 397,
+    "newBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "correctedPictureConcepts": 1,
+    "affectedExistingRhymeBaseTasks": 4,
+    "variants": 3397,
+    "separateMemoryBaseTasks": 5306,
+    "totalSoundBaseTasks": 5703,
+    "totalVariantsWithMemory": 8703,
+    "sourceRowsChecked": 384,
+    "actualOptionsImageLinksChecked": 312,
+    "independentJavascriptAuditExecuted": true,
+    "testsExecuted": false,
+    "report": "docs/content-review/sound-play-da-04-top-picture-qa.json"
   }
 ]
