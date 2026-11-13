@@ -1,0 +1,127 @@
+{
+  "id": "soundPlaySr02SyllabicRQA",
+  "date": "2026-11-13",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "sr",
+  "scope": "Serbian Cyrillic oral clapping: syllabic р nuclei contrasted with ordinary vowel-adjacent р; no ordinary catalog/grammar/GUI writes",
+  "baselineMain": "8826c5ed995a2404ae6407230ff21f21d79d701a",
+  "sourceCommit": "2244c6985093220231cf43c373086c4513b3c428",
+  "sourceTestCommit": "8826c5ed995a2404ae6407230ff21f21d79d701a",
+  "newBaseTasks": {
+    "sentence": 0,
+    "syllables": 28,
+    "rhyme": 0,
+    "onset": 0,
+    "compounds": 0,
+    "objectSounds": 0,
+    "total": 28
+  },
+  "correctedOldFacit": 0,
+  "reviewed": {
+    "existingSentenceRows": 48,
+    "existingSyllableRows": 36,
+    "newSyllabicRContrastRows": 28,
+    "allSyllablesAfter": 64
+  },
+  "newSyllableDistribution": {
+    "1": 8,
+    "2": 15,
+    "3": 4,
+    "4": 1
+  },
+  "after": {
+    "sentenceBase": 48,
+    "syllableBase": 64,
+    "rhymeSeedBase": 24,
+    "onsetSeedBase": 264,
+    "blendSeedBase": 24,
+    "objectSoundBase": 10,
+    "mainBaseTasks": 434,
+    "generatedMainVariants": 3000,
+    "mainVariantsIncludingBase": 3434,
+    "separateMemorySequences": 5306
+  },
+  "phonologicalSamples": [
+    {
+      "word": "прст",
+      "parts": [
+        "прст"
+      ],
+      "count": 1
+    },
+    {
+      "word": "врх",
+      "parts": [
+        "врх"
+      ],
+      "count": 1
+    },
+    {
+      "word": "срце",
+      "parts": [
+        "ср",
+        "це"
+      ],
+      "count": 2
+    },
+    {
+      "word": "дрво",
+      "parts": [
+        "др",
+        "во"
+      ],
+      "count": 2
+    },
+    {
+      "word": "Србија",
+      "parts": [
+        "Ср",
+        "би",
+        "ја"
+      ],
+      "count": 3
+    },
+    {
+      "word": "трава",
+      "parts": [
+        "тра",
+        "ва"
+      ],
+      "count": 2
+    }
+  ],
+  "pedagogicalSourceReview": {
+    "basis": [
+      "https://srednjeskole.edukacija.rs/srpski-jezik/gramatika/podela-reci-na-slogove",
+      "https://lingomir.com/en/serbian/lessons/syllabic-r/"
+    ],
+    "status": "Source-based linguistic sanity check, not native-speaker acceptance; segmentation and choice of TTS voice must be validated by listening"
+  },
+  "executedIndependentJavascript": {
+    "checks": 356,
+    "failures": 0,
+    "checkedSentences": 48,
+    "checkedSyllableWords": 64,
+    "method": "Parsed current GitHub source and evaluated Cyrillic script, sentence token counts, uniqueness, 1 phonological nucleus per authored spoken segment including syllabic р. Not app runtime."
+  },
+  "repositoryTestUpdated": "src/test/playableSoundRounds.test.ts; changed sr count/deck assertions and added 12 explicit segmentation examples; test code not executed",
+  "tests": {
+    "isolatedJavascriptExecuted": true,
+    "vitestExecuted": false,
+    "typescriptFullExecuted": false,
+    "productionBuildExecuted": false,
+    "actualSerbianTTSHeard": false,
+    "actualObjectClipsHeard": false,
+    "realBrowserPlayed": false,
+    "physicalIPadPlayed": false
+  },
+  "openItems": [
+    "Native Serbian phonological/stress and connected-speech acceptance for 64 words, especially syllabic р and stress",
+    "Actual sr-RS TTS: spoken forms/word vs segment and numeric feedback",
+    "Listen to 10 object sounds, check licenses/clip volume and image distinctness",
+    "Full Vitest, TypeScript, content and production build in checked-out repository",
+    "Browser: tap/replay/wrong/Next/skip; physical iPad portrait and landscape",
+    "Next language zh-Hans after feasible Serbian QA; record deferred checks rather than claiming complete"
+  ],
+  "changesRestrictedTo": "Bornholmslek sr source/test and sound-play tracking files only"
+}
