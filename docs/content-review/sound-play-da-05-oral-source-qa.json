@@ -1,0 +1,76 @@
+{
+  "id": "soundPlayDa05OralSourceQA",
+  "workstream": "sound-play",
+  "language": "da",
+  "date": "2026-11-13T09:48:57.192Z",
+  "baseCommit": "6e65e820bef5c8a89a993828545e7dc579e47da9",
+  "previous": "soundPlayDa04TopPictureQA",
+  "scope": "Danska Bornholmslekens egen muntliga källbank: ordgränser, stavelseklapp, rim, begynnelseljud, syntes och svarsbilder; avgränsat från katalog och annan GUI.",
+  "sourceAudit": {
+    "method": "Oberoende exekverade JavaScript-assertioner i V8 mot senaste lästa GitHub-main; inte Vitest eller app-runtime",
+    "sentenceTasksChecked": 36,
+    "syllableTasksChecked": 36,
+    "rhymeTasksChecked": 24,
+    "onsetTasksChecked": 264,
+    "compoundTasksChecked": 24,
+    "totalSourceTasksChecked": 384,
+    "answerPictureReferencesChecked": 312,
+    "orthographicOnsetPairsChecked": 264,
+    "literalCompoundJoinPairsChecked": 24,
+    "uniqueSentenceStrings": true,
+    "uniqueSyllableWords": true,
+    "errors": 0,
+    "note": "Strukturkontroll verifierar källfält och skrivna facit, inte faktiskt talade fonem eller TTS."
+  },
+  "linguisticEdit": {
+    "moment": "rhyme",
+    "before": {
+      "cue": "pistol",
+      "answer": "sol",
+      "picture": "☀️"
+    },
+    "after": {
+      "cue": "idol",
+      "answer": "sol",
+      "picture": "☀️"
+    },
+    "justification": "Båda orden har i Den Danske Ordbog betonad rimdel [oˀl] i dansk standardspråksuttal. Idol är mer skolnära än vapenordet pistol. Endast en befintlig dansk muntlig rimuppgift justerad, ingen ny grunduppgift.",
+    "dictionarySources": [
+      "https://ordnet.dk/ddo/ordbog/idol",
+      "https://ordnet.dk/ddo/ordbog/sol"
+    ],
+    "newBaseTasks": 0,
+    "correctedBaseTasks": 1,
+    "variantsDelta": 0
+  },
+  "countsAfter": {
+    "mainBaseTasks": 397,
+    "mainVariants": 3397,
+    "independentMemoryBaseTasks": 5306,
+    "totalBaseTasksIncludingMemory": 5703,
+    "totalVariantsIncludingMemory": 8703,
+    "ordinaryWordCatalogAdditions": 0
+  },
+  "phonologicalReview": {
+    "structuralSourceRowsChecked": 384,
+    "phonologicalDictionaryValidatedCuePairs": 1,
+    "remainingUncertainties": [
+      "Danisk schwa-bortfall, syllabiska konsonanter och varianter i stavelseklapp – källa säger 36 ord men verkligt uttal är ej provlyssnat",
+      "da-DK TTS och stød, rimmets ljud och 24 rimpars akustiska tydlighet",
+      "Begynnelseljud i talad danska och 264 textmatchande källpar; bokstavsinitial är endast strukturkontroll",
+      "Alla 13 sakljud och 312 svarsbilder behöver verklig mobil-/webbläsarinteraktion"
+    ]
+  },
+  "testExecution": {
+    "independentJavascriptAssertions": true,
+    "vitest": false,
+    "typescript": false,
+    "contentBuild": false,
+    "productionBuild": false,
+    "actualDanishTts": false,
+    "browser": false,
+    "physicalIPad": false,
+    "whyNoFullBuild": "Denna körning saknar komplett isolerad repo-checkout och installerade npm-beroenden; GitHub-innehåll hämtat med connector, ej körbar Vitest/tsc/Vite-miljö."
+  },
+  "next": "Fortsätt danska: särskilt schwa/stød, fonologiska rim och säker TTS; när genomförbar kontroll är färdig gå automatiskt till es. Uppskjutna röster/iPad blockerar inte språkbyte."
+}
