@@ -11308,8 +11308,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "nb",
-    "latestCheckpoint": "soundPlayNb05FeedbackQA",
+    "activeLocale": "da",
+    "latestCheckpoint": "soundPlayDa01PictureQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-nb-05-feedback-qa.json",
+    "report": "docs/content-review/sound-play-da-01-picture-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11692,9 +11692,9 @@
         "feasibleQaCheckpoint": "soundPlayNb01QA"
       },
       "nb": {
-        "status": "Aktivt bokmål: Nb05 kompletterar rättningsfeedback och gör den synlig efter rätt svar. Innehållsbank Nb02–Nb04 oförändrad.",
+        "status": "Bokmål: genomförbar text-/käll-QA avstämd; språkbyte till danska, verklig TTS/iPad fortfarande öppna.",
         "baseTasks": 401,
-        "remaining": "Individuell modersmåls-/uttalsbedömning av bokmåls rim, begynnelseljud och sammansättningar samt nb-NO TTS kvar. Nb05 exekverade 388 käll-/bild-/frågekontroller, men Vitest/typkontroll/bygge och browser/iPad återstår. Fortsätt bokmål eller övergå da efter genomförbar QA; fi-FI TTS/iPad separat.",
+        "remaining": "Nb05 spel- och återkopplingsändringar bevarade. 24 rimpar och 264 begynnelseljudskopplingar har källa/text och sex inledande fonemfamiljer bedömda men inte provlyssnade; riktig nb-NO TTS, modersmåls-/dialektgranskning och fysisk iPad kvar separat.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11748,12 +11748,28 @@
         "correctedRuntimeSelectionRulesInLatestBlock": 1,
         "correctedNorwegianUiLabelsInLatestBlock": 1,
         "correctedBaseTasksInLatestBlock": 0,
-        "correctedFeedbackRulesInLatestBlock": 2
+        "correctedFeedbackRulesInLatestBlock": 2,
+        "feasibleQaHandoff": {
+          "date": "2026-11-13T04:47:30.841Z",
+          "checkpoint": "soundPlayDa01PictureQA",
+          "rhymeSourcePairs": 24,
+          "onsetSourcePairs": 264,
+          "phonemeFamilies": [
+            "b",
+            "f",
+            "h",
+            "l",
+            "r",
+            "t"
+          ],
+          "actualTTS": false,
+          "physicalIPad": false
+        }
       },
       "da": {
-        "status": "Väntar på föregående ljudleksspråk",
+        "status": "Aktiv dansk ljudlek: Da01 rättar sex felvisande sammansättningsbilder; språkegen fonologisk QA och muntlig utbyggnad kvar.",
         "baseTasks": 5631,
-        "remaining": "Hörbara ordgränser, stavelser och slutljud i faktiskt upplästa exempel. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår. Gemensam sakljudsrättning objectSoundFix20261112:13 sakljud och maskinellt omräknade runtime-mått;faktisk ljud-/enhetsacceptans kvarstår.",
+        "remaining": "Danska huvudbanken har 325 distinkta grundfrågor (13 sakljud,24 rim,264 första ljud,24 sammansättningar) samt5306 positionsminnen. Da01: sex felbilder rättade i både exercise och pictures, 24 sammansättningar och 24 rim källinspekterade,264 onset graphemstrukturellt kontrollkörda. Verkliga da-DK-röster/browser/iPad/Vitest/tsc/bygge och språkegna räkna-/stavelseövningar återstår.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11775,7 +11791,16 @@
             "distinctClips": 13
           }
         },
-        "variants": 8631
+        "variants": 8631,
+        "latestCheckpoint": "soundPlayDa01PictureQA",
+        "latestReport": "docs/content-review/sound-play-da-01-picture-qa.json",
+        "correctedPictureMappingsInLatestBlock": 6,
+        "newBaseTasksInLatestBlock": 0,
+        "testsExecutedInLatestBlock": false,
+        "mainOralBaseTasksExcludingMemory": 325,
+        "separatePositionalMemoryBaseTasks": 5306,
+        "pictureSourcesReviewed": 24,
+        "sourceOnsetGraphemeChecked": 264
       },
       "es": {
         "status": "Väntar på föregående ljudleksspråk",
