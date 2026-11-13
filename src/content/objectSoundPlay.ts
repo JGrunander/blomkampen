@@ -36,16 +36,23 @@ export const objectSoundCopy: Record<ContentLanguage, {mode: string; question: s
   ja: {mode:"音を聞き分けよう",question:"何の音が聞こえる？",error:"音を再生できませんでした。もう一度試してください。"},
   ko: {mode:"소리 알아맞히기",question:"무슨 소리가 들리나요?",error:"소리를 재생할 수 없습니다. 다시 시도해 주세요."},
 };
+// Natural sounds lack a reliably recognisable source for young children.
+// Keep only one clock task; ticking and alarm-clock pictures are too easy to confuse.
+const excludedListeningClips = new Set<string>(["rain", "snowstorm", "ticking"]);
+
 export function objectSound(language: ContentLanguage, word: string) {
   const index = labels[language].indexOf(word);
-  if (index < 0) return undefined;
+  if (index < 0 || excludedListeningClips.has(concepts[index][0])) return undefined;
   return {clip: concepts[index][0], picture: concepts[index][1]};
 }
 export function objectSoundRounds(language: ContentLanguage): SoundPlayRound[] {
-  return concepts.map(([clip], index) => {
+  // Filter before choosing distractors: excluded sounds must never remain as answer options.
+  const active = concepts.map(([clip], index) => ({clip, index}))
+    .filter(({clip}) => !excludedListeningClips.has(clip));
+  return active.map(({clip, index}, position) => {
     const names = labels[language];
-    const choices = [names[(index + 3) % names.length], names[(index + 7) % names.length]];
-    choices.splice(index % 3, 0, names[index]);
+    const choices = [names[active[(position + 3) % active.length].index], names[active[(position + 7) % active.length].index]];
+    choices.splice(position % 3, 0, names[index]);
     return [objectSoundCopy[language].question, names[index], choices, {clip, stage:"listen"}];
   });
 }

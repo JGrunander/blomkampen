@@ -1,0 +1,22 @@
+# Bornholmslek – genomförandeplan 2026-11-13
+
+## Gemensamma krav
+Gäller alla nuvarande tolv språk samt senare godkända språk/regionvarianter. Naturljud tas bort ur ljudigenkänning, både mål och felalternativ. Regn och snöstorm exkluderas nu. Tickande klocka exkluderas; endast väckarklocka behålls. Naturord i andra språkövningar omfattas inte av detta borttagande.
+
+## Prioriterad arbetslista
+1. Verifiera publicering och byggkedja, inklusive spansk Es01. Skilj sparat, byggt, publicerat och faktiskt speltestat.
+2. Sakljud: inventera varje kvarvarande klipp, lyssna på det, bedöm begriplighet för barn, kontrollera bild och samtliga felalternativ. Två rimliga svar innebär att uppgiften ändras eller utesluts. Ingen ord-TTS får ersätta ett sakljud. Ta bort naturljud även i äldre ingångar.
+3. Föreslagna ersättningar: hundskall, kattjamande, sax som klipper, dragkedja. Dessa är förslag, inte införda ljud. Ta fram rättighetsklarerade klipp och tydliga bilder; verifiera en ljudkälla, entydigt facit och skilda felalternativ innan aktivering. Inga förväxlingsbara klockor/telefoner/sirener i samma uppgift.
+4. Gemensamt spel: ingen automatisk uppspelning där användaren begärt knappstart, synlig replay, stabilt ljud/uppgift/bildplacering vid omförsök, grön rättmarkering, tydlig nästa-knapp som även kan hoppa över, inga avslöjande svar före lösning, rätt ljudvolym och felsvar utan falskt facit. Kontrollera tidigare beslut mot faktisk kod, inte enbart historiska rapporter.
+5. Slutför språkvis ordantal, stavelser, rim, sammansättningar, första/sista ljud, ljudsyntes och separat lyssningsminne enligt stödda moment. Facit ska följa talat språk, inte mekaniskt tecken-/blankstegsantal. Källgranskning, riktade tester, vald TTS-röst och fysisk iPad redovisas separat.
+6. Språkordning från färsk soundPlayContinuation: sv/en/fi/nb/da öppna QA-punkter bevaras; aktiv es fortsätter efter gemensam sakljudsrättning, sedan fr,de,sr,zh-Hans,ja,ko,is,it,en-US,en-CA,en-AU. Återskapa inga redan införda block. Regional engelska delar bas med egna granskade avvikelser.
+7. Inventera osparade Bornholmslek-utkast mot färsk main; återför bara saknade, granskade ändringar. Följ upp felaktiga bilder, översättningar, räknare och saknade moment per språk.
+8. Slutgranskning i faktisk spelgång: varje moment, språkbyte, omförsök, replay, saknad röst, ljud av/på, återbesök, mobil, iPad stående/liggande och dator. Kontrollera ord-/ledtrådsspråk där de används. Bevara vanlig ordkatalog, lärarläge och QR. Dokumentera täckning och manuella luckor; byggframgång är inte språk-/ljudacceptans.
+
+## Arbetsmetod för automationen
+Arbeta varje befintlig körning :46 i så stora sammanhängande, individuellt granskade block som praktiskt ryms. Ingen fast liten kvot och ingen utfyllnad för antal. Efter en säker checkpoint fortsätt nästa delblock om kapacitet finns. Reservera tid för riktade tester, innehålls-/produktionsbygge, atomisk GitHub-sparning och rapport. Använd färsk main, eget flock på gemensam värd och expected-SHA; stoppa skrivning vid konkurrerande main. Ingen överlappning med GUI-körningen :16. Ett oförändrat fysiskt miljöhinder blockerar bara den kontrollen, inte oberoende arbete.
+
+Varje checkpoint anger verkliga ändrade/nya/borttagna grunduppgifter, varianter separat, språk, tester som körts, öppna ljud-/enhetsprov och konkret nästa steg. Synka current-workstream och overview-runs utan att skriva om historiska resultat.
+
+## Första genomförda blocket
+Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och alternativval. Tolv språk × tio kvarvarande uppgifter: 120 körda JS-kontroller, tre distinkta alternativ, facit bland alternativen och inga exkluderade bildval. TypeScript-transpilering utan diagnostik. Ingen faktisk provlyssning, Vitest, full typkontroll, full produktionsbyggnad eller fysisk iPad i detta block.
