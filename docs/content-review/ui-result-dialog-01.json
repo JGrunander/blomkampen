@@ -1,0 +1,72 @@
+{
+  "id": "uiResultDialog01",
+  "date": "2026-11-13T01:23:00Z",
+  "baseCommit": "50d4a282e2938890210f0d228b6631d9dc8314e4",
+  "scope": "Ordinarie resultatruta efter vunnen eller förlorad runda: dialogsemantik, tangentbordsfokus och visning utanför spelområdets skalning. Skilda språkmarkeringar för gränssnitt och svar.",
+  "overview": {
+    "summary": "Resultatrutan håller fokus, beskriver resultat och svar med skilda språkmarkeringar och återför fokus efter nästa runda.",
+    "remaining": "Verklig skärmläsare, tangentbord, pekskärm och fysisk iPad samt övrig slutöversyn återstår."
+  },
+  "findings": [
+    {
+      "id": "result-overlay-without-modal-semantics",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Avsluta en ordspelsrunda. Resultatet täcker spelet visuellt men saknar dialogroll, kopplat namn/svar och fokusflytt. Tab eller programmatisk fokus kan nå reglagen bakom rutan.",
+      "impact": "Tangentbords- och skärmläsaranvändare får inte samma tydliga åtkomst till resultat och nästa runda som en seende musanvändare.",
+      "fix": "Återanvänd projektets Radix-dialog för fokusbegränsning och bakgrundsavskärmning. Koppla rubrik och svar som dialognamn/beskrivning, fokusera Nästa och återför anslutet tidigare fokus vid stängning. Escape och utanförtryck hoppar inte över nästa-runda-åtgärden. Behåll befintliga knappar, språkval och ljudföljd."
+    },
+    {
+      "id": "result-overlay-inside-scaled-game",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Resultatrutan var en fixed-descendant i spelområdet, vilket kan skalas med transform.",
+      "impact": "Resultatets viewport-täckning var beroende av spelområdets transform.",
+      "fix": "Dialogen placeras i en body-portal. Ett komponenttest verifierar att den ligger utanför en skalad spelbehållare.",
+      "limits": "Käll-/DOM-verifiering; faktisk visuell layout på mobil och iPad är inte godkänd här."
+    },
+    {
+      "id": "result-answer-language-metadata",
+      "type": "confirmed",
+      "priority": "P2",
+      "reproduction": "Visa engelskt svar med svenskt gränssnitt. Resultatrutan och svarsordet saknade egna lang-attribut.",
+      "impact": "Skärmläsaren kan välja samma uttalsspråk för gränssnittet och ordet trots separata språkval.",
+      "fix": "Dialogen märks med gränssnittsspråket och svarsordet med det befintliga speechLanguage-valet. Ett riktat fall fallerade före tillägget; mockad ljuduppspelning behåller samma ord och språk.",
+      "limits": "Rätt DOM-metadata och mockat anrop; verklig skärmläsarväxling är fortfarande öppen."
+    }
+  ],
+  "verification": {
+    "baselineProductionBuild": "passed-exit0",
+    "beforeTests": {
+      "failed": 6,
+      "passed": 2,
+      "total": 8
+    },
+    "afterTests": {
+      "passed": 37,
+      "files": 4,
+      "newCases": 11,
+      "scope": "11 resultatrutefall, 8 fullskärmsfall, 10 ljudstyrningsfall och 8 storleksmenyfall."
+    },
+    "productionBuild": "passed-exit0",
+    "fullTypecheck": "passed-exit0-4GiB",
+    "targetedLint": "passed-exit0",
+    "ordinaryBankByteIdentical": true,
+    "ordinaryRuntimeBlob": "2192b0645d847fdb5c6178c849e73bd23847cae4",
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "screenReader": false,
+    "actualTTS": false,
+    "limits": "React/jsdom med simulerade händelser, fokus och mockad uppläsning. Ingen faktisk röst-, skärmläsar- eller enhetsacceptans.",
+    "preserved": "Språkbanker, fonologi, ord-/ljudhistorik, gamla kontrollpunkter, befintliga etiketter och ljudföljd bevaras.",
+    "contentBuild": "passed"
+  },
+  "counts": {
+    "newEntries": 0,
+    "linguisticPairsReviewed": 0,
+    "newSoundTasks": 0
+  },
+  "next": "Fortsätt ordinarie GUI-, spelregel- och tillgänglighetsgranskning. I slutöversynen: provspela vinst/förlust med Tab, Shift+Tab och Enter; kontrollera skärmläsarens resultat/svar och resultatrutans täckning vid skalning, rotation och fysisk iPad.",
+  "recovery": "Eget livstidsbundet flock på /workspace/scratch/.blomkampen-content.flock. Färsk main och expected_sha vid sparning; avbryt vid konkurrerande main.",
+  "cloudflare": "Separat uppskjuten uppgift; ingen prob eller deployment."
+}

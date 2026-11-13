@@ -3326,3 +3326,9 @@ Pinnadmainb34c2a57 harredan markeratäldre engelska startspärren somhistorisk/e
 ### uiAccentKeyboard01 – accentval med tangentbord, 2026-11-13
 
 Bas 16a637fb. Alla återställda spårade filer matchade GitHub-blobbarnas SHA och grundbygget passerade. Nio riktade regressioner bekräftade fokusbrister före rättningen. Nedåtpilen fokuserar nu första tillgängliga accent. Escape, stängknappen och exakt bokstavsval återför fokus till grundbokstaven; båda öppnarna har aria-controls. Totalt 76 tester i sex filer, produktions-/innehållsbygge, fullständig typkontroll och riktad lint passerade. Se ui-accent-keyboard-01.json och granskningsmatrisen. Inga språkbanker, fonologiska beslut, CSS eller scheman ändras. Testerna är React/jsdom; fysisk tangentbords-, skärmläsar-, pekskärms- och iPad-kontroll återstår. Eget flock, färsk main och expected_sha krävs; Cloudflare hanteras separat.
+
+### uiResultDialog01 – tillgänglig resultatruta, 2026-11-13
+
+Bas 50d4a282. Resultatrutan var en visuell överlagring utan dialogsemantik och fokushantering. Sex av åtta ursprungliga komponentfall fallerade. Den använder nu befintlig Radix-dialog i en body-portal: kopplad rubrik/svar, fokus på Nästa, begränsat fokus och återgång efter nästa runda. Befintliga resultatknappar, översättningar och ljudföljd bevaras. Elva nya fall och 26 befintliga GUI-fall passerar (37 totalt); produktions-/innehållsbygge, full typkontroll och riktad lint passerar. Se ui-result-dialog-01.json och granskningsmatrisen. React/jsdom är inte faktisk skärmläsar-, webbläsar-, röst- eller iPad-acceptans. Språkbanker, historik och scheman bevaras. Eget flock samt färsk main/expected_sha före sparning; Cloudflare separat.
+
+Resultatrutan och svarsordet har även separata lang-attribut för gränssnitts- respektive ordspråk. Det riktade fallet fallerade före tillägget; verklig skärmläsarväxling förblir öppen.

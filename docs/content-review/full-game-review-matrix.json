@@ -473,6 +473,16 @@
       "result": "76 tester i 6 filer samt produktions-/innehållsbygge, fullständig typkontroll och riktad lint passerade.",
       "open": "Verkligt tangentbord, pekskärm, skärmläsare och fysisk iPad återstår tillsammans med övrig slutöversyn.",
       "verification": "React/jsdom med simulerade händelser är inte verklig webbläsar-, pekskärms-, skärmläsar- eller språkacceptans."
+    },
+    {
+      "run": "uiResultDialog01",
+      "language": "Gemensamt GUI; svenska etiketter och separata UI-/ordsspråk i test",
+      "mode": "Ordinarie resultat efter vinst/förlust",
+      "scope": "Ordinarie resultatruta efter vunnen eller förlorad runda: dialogsemantik, tangentbordsfokus och visning utanför spelområdets skalning. Skilda språkmarkeringar för gränssnitt och svar.",
+      "check": "Dialognamn och svar, initialt fokus, fokusbegränsning, Tab/Shift+Tab, Escape, nästa runda, återgång, body-portal och oberoende uppläsningsspråk.",
+      "result": "37 tester i fyra filer, produktions-/innehållsbygge, full typkontroll och riktad lint passerade.",
+      "open": "Verklig skärmläsare, tangentbord, pekskärm och fysisk iPad samt övrig slutöversyn återstår.",
+      "verification": "React/jsdom med simulerade händelser, fokus och mockad uppläsning. Ingen faktisk röst-, skärmläsar- eller enhetsacceptans."
     }
   ],
   "findingReport": "sound-play-sv-01.json",

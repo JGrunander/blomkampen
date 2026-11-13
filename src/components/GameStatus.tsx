@@ -1,6 +1,7 @@
 import {gameText} from '@/content/gameLocale';
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Volume2 } from "lucide-react";
@@ -18,6 +19,8 @@ interface GameStatusProps {
 
 const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
+  const nextActionRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if ((!gameWon && !gameLost) || !word.trim()) return;
@@ -98,8 +101,11 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
 
 
   return (
+    <Dialog.Root open={gameWon || gameLost}>
+    <Dialog.Portal>
     <AnimatePresence>
       {(gameWon || gameLost) && (
+        <Dialog.Overlay asChild>
         <motion.div
           className="fixed inset-0 bg-foreground/20 backdrop-blur-sm flex items-center justify-center z-50 p-4"
           initial={{ opacity: 0 }}
@@ -108,6 +114,19 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
         >
           {gameWon && <Confetti />}
           
+          <Dialog.Content asChild aria-modal="true" lang={language}
+            onOpenAutoFocus={event => {
+              previousFocusRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+              event.preventDefault();
+              nextActionRef.current?.focus();
+            }}
+            onCloseAutoFocus={event => {
+              event.preventDefault();
+              if (previousFocusRef.current?.isConnected) previousFocusRef.current.focus();
+            }}
+            onEscapeKeyDown={event => event.preventDefault()}
+            onPointerDownOutside={event => event.preventDefault()}
+          >
           <motion.div
             className="bg-card rounded-[2rem] p-6 sm:p-8 shadow-card max-w-sm w-full text-center"
             initial={{ scale: 0, rotate: -10 }}
@@ -130,14 +149,14 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               {gameWon ? "🎊" : "🌸"}
             </motion.div>
             
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
+            <Dialog.Title asChild><h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
               {getMessage()}
-            </h2>
+            </h2></Dialog.Title>
             
-            <div className="flex flex-col items-center gap-2 mb-5">
+            <Dialog.Description asChild><div className="flex flex-col items-center gap-2 mb-5">
               <p className="text-muted-foreground">{getWordLabel()}</p>
-              <p className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 text-2xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
-            </div>
+              <p lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 text-2xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
+            </div></Dialog.Description>
             <Button
               variant="outline"
               onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
@@ -147,6 +166,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               <span className="min-w-0">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
             </Button>
             <Button
+              ref={nextActionRef}
               onClick={handleNewGame}
               className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
@@ -166,9 +186,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               </svg>
             </Button>
           </motion.div>
+          </Dialog.Content>
         </motion.div>
+        </Dialog.Overlay>
       )}
     </AnimatePresence>
+    </Dialog.Portal>
+    </Dialog.Root>
   );
 };
 
