@@ -11427,7 +11427,7 @@
       "en-AU"
     ],
     "activeLocale": "sr",
-    "latestCheckpoint": "soundPlaySr01OralFoundationQA",
+    "latestCheckpoint": "soundPlaySr02SyllabicRQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11445,7 +11445,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sr-01-oral-foundation-qa.json",
+    "report": "docs/content-review/sound-play-sr-02-syllabic-r-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12139,9 +12139,9 @@
         "separateMemoryVariants": 5306
       },
       "sr": {
-        "status": "Sr01: 84 Serbian Cyrillic oral base tasks integrated; source assertions passed; human phonology and real audio/device/tests open.",
-        "baseTasks": 406,
-        "remaining": "Run native sr-RS phonology/TTS plus object audio/license/image assessment, browser and physical iPad, full isolated Vitest/TypeScript/content/production build; then zh-Hans.",
+        "status": "Sr02: 28 nya individuellt källgranskade serbiska fonologiska syllabic-р-kontraster tillagda (64 stavelsefacit totalt). 356 oberoende käll-JS-villkor körda utan fel; native/TTS/browser/iPad och fulla tester kvar.",
+        "baseTasks": 434,
+        "remaining": "Native sr-RS uttals- och stressprov inklusive syllabic-р, verklig TTS/röst/10 sakljud+licenser+bilder, fulla Vitest/TSC/bygge, browser och fysisk iPad öppna; därefter zh-Hans enligt kö.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12150,13 +12150,13 @@
             "distinctClips": 10
           },
           "all": {
-            "baseTasks": 406,
-            "variants": 3406,
+            "baseTasks": 434,
+            "variants": 3434,
             "separateMemory": false
           },
           "course": {
-            "baseTasks": 406,
-            "variants": 3406,
+            "baseTasks": 434,
+            "variants": 3434,
             "separateMemory": false
           },
           "rhyme": {
@@ -12177,8 +12177,8 @@
             "explicitSpokenWordCount": true
           },
           "syllables": {
-            "baseTasks": 36,
-            "variants": 36,
+            "baseTasks": 64,
+            "variants": 64,
             "explicitCyrillicSegments": true
           },
           "memory": {
@@ -12188,15 +12188,17 @@
             "separateFromAll": true
           }
         },
-        "variants": 3406,
+        "variants": 3434,
         "separateMemoryVariants": 5306,
-        "latestCheckpoint": "soundPlaySr01OralFoundationQA",
-        "latestReport": "docs/content-review/sound-play-sr-01-oral-foundation-qa.json",
-        "newBaseTasksInLatestBlock": 84,
+        "latestCheckpoint": "soundPlaySr02SyllabicRQA",
+        "latestReport": "docs/content-review/sound-play-sr-02-syllabic-r-qa.json",
+        "newBaseTasksInLatestBlock": 28,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
-        "physicalIPadVerified": false
+        "physicalIPadVerified": false,
+        "independentJavascriptChecksLatestBlock": 356,
+        "fonologicalSyllabicRExamplesAdded": 28
       },
       "zh-Hans": {
         "status": "Väntar på föregående ljudleksspråk",
