@@ -11354,8 +11354,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "ko",
-    "latestCheckpoint": "soundPlayKo03FinalCodaContrastQA",
+    "activeLocale": "is",
+    "latestCheckpoint": "soundPlayIs01OralSourceDraftQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11373,7 +11373,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-ko-03-final-coda-qa.json",
+    "report": "docs/content-review/sound-play-is-01-source-draft-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12315,10 +12315,21 @@
         "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Lokala rim, stavelser och tydliga initialljud; skapa spelbart språkpaket först. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "status": "Is01: 83 separata muntliga källutkast, ännu inte spelbara eller uttalsgodkända",
+        "complete": false,
+        "baseTasks": 0,
+        "variants": 0,
+        "draftBaseTasks": 83,
+        "draftMoments": {
+          "sentence": 36,
+          "syllables": 47
+        },
+        "newPlayableBaseTasks": 0,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "latestCheckpoint": "soundPlayIs01OralSourceDraftQA",
+        "report": "docs/content-review/sound-play-is-01-source-draft-qa.json",
+        "remaining": "Säker språkregistrering, is-IS-TTS/modersmålsavlyssning, rim/fonem/sakljud/bilder, verklig webbläsare/iPad samt full build/Vitest/typkontroll."
       },
       "it": {
         "status": "Väntar på föregående ljudleksspråk",
