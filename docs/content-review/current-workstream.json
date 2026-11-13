@@ -15275,24 +15275,39 @@
           "summary": "Bornholmslekens befintliga rättstatus och Nästa lek flyttade till rubrikraden.",
           "remaining": "Visuell webbläsar- och enhetskontroll återstår."
         }
+      },
+      {
+        "id": "uiNextButtonProportions01",
+        "date": "2026-11-13T15:38:02.912Z",
+        "scope": "Återställ Nästa lek-knappens naturliga bredd efter rubrikflytten. Auto-breda sidokolumner och knapptext på en rad; befintlig färg, hand, placering och nästa-funktion bevarade.",
+        "next": "Visuell kontroll på publicerad dator/iPad/mobil återstår.",
+        "verification": {
+          "sourceReview": true,
+          "productionBuild": false,
+          "actualBrowser": false,
+          "physicalIPad": false
+        },
+        "overview": {
+          "summary": "Nästa lek pressas inte längre ihop av en fjärdedels rubrikrad.",
+          "remaining": "Publicerad visuell kontroll återstår."
+        }
       }
     ],
-    "latestGuiCheckpoint": "uiSoundControlPlacement01",
+    "latestGuiCheckpoint": "uiNextButtonProportions01",
     "latestGuiRun": {
-      "id": "uiSoundControlPlacement01",
-      "date": "2026-11-13T15:14:13.519Z",
-      "scope": "Enbart placering: befintlig Rätt!-status vänster om övningsrubriken, befintlig Nästa lek höger. Blomman ensam ovanför. Ingen räknare införs.",
-      "next": "Verifiera publicerad placering på dator/iPad/mobil.",
+      "id": "uiNextButtonProportions01",
+      "date": "2026-11-13T15:38:02.912Z",
+      "scope": "Återställ Nästa lek-knappens naturliga bredd efter rubrikflytten. Auto-breda sidokolumner och knapptext på en rad; befintlig färg, hand, placering och nästa-funktion bevarade.",
+      "next": "Visuell kontroll på publicerad dator/iPad/mobil återstår.",
       "verification": {
-        "tsxParse": true,
-        "logicBeforeRenderByteIdentical": true,
+        "sourceReview": true,
         "productionBuild": false,
         "actualBrowser": false,
         "physicalIPad": false
       },
       "overview": {
-        "summary": "Bornholmslekens befintliga rättstatus och Nästa lek flyttade till rubrikraden.",
-        "remaining": "Visuell webbläsar- och enhetskontroll återstår."
+        "summary": "Nästa lek pressas inte längre ihop av en fjärdedels rubrikrad.",
+        "remaining": "Publicerad visuell kontroll återstår."
       }
     },
     "checkpointRoles": {
