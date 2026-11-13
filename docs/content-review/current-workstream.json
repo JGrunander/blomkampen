@@ -11309,7 +11309,7 @@
       "en-AU"
     ],
     "activeLocale": "da",
-    "latestCheckpoint": "soundPlayDa04TopPictureQA",
+    "latestCheckpoint": "soundPlayDa05OralSourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11327,7 +11327,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-da-04-top-picture-qa.json",
+    "report": "docs/content-review/sound-play-da-05-oral-source-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11767,9 +11767,9 @@
         }
       },
       "da": {
-        "status": "Da04: 1 missvisande danskt bildbegrepp korrigerat (4 rimfrågor); bankens muntliga facit och antal bevarade. Språkuttal/device inte godkända.",
+        "status": "Da05: Käll-QA 384 befintliga danska muntliga uppgifter, 312 bildreferenser, 1 belagd rimkorrigering; fonologiska röster/device ej godkända.",
         "baseTasks": 397,
-        "remaining": "Danska: verklig da-DK TTS inkl. schwa/stød och enstaka rim, 36 talade menings-/36 stavelsefacit, webbläsarspelskontroll av den nya SVG-bilden, sex tidigare SVG, fysisk iPad och Vitest/TypeScript/content-/produktionsbygge i komplett checkout. Svenska/engelska/finska/norska öppna ljud-/enhetskontroller kvar separat. Fortsätt danska käll-/fonologigranskning, sedan spanska automatiskt.",
+        "remaining": "Danska: 36 stavelseord behöver verklig da-DK schwa-/stød-provlyssning; 24 rim, 264 första ljud behöver fonetisk acceptans i tal; 13 sakljud, verkliga browser-/iPad-prov, Vitest/TSC/build i komplett repo. Fortsätt språkegen QA, sedan spanska utan nytt godkännande.",
         "complete": false,
         "moments": {
           "listen": {
@@ -11810,8 +11810,8 @@
           }
         },
         "variants": 3397,
-        "latestCheckpoint": "soundPlayDa04TopPictureQA",
-        "latestReport": "docs/content-review/sound-play-da-04-top-picture-qa.json",
+        "latestCheckpoint": "soundPlayDa05OralSourceQA",
+        "latestReport": "docs/content-review/sound-play-da-05-oral-source-qa.json",
         "correctedPictureMappingsInLatestBlock": 1,
         "newBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
@@ -11823,11 +11823,15 @@
         "totalVariantsIncludingMemory": 8703,
         "newSentenceTasksInLatestBlock": 36,
         "newSyllableTasksInLatestBlock": 36,
-        "correctedBaseTasksInLatestBlock": 0,
+        "correctedBaseTasksInLatestBlock": 1,
         "rhymeSourceReviewed": 24,
         "onsetWrittenInitialRowsChecked": 264,
         "sourceRowsCheckedInLatestBlock": 384,
-        "affectedRhymeTasksPictureOnlyInLatestBlock": 4
+        "affectedRhymeTasksPictureOnlyInLatestBlock": 4,
+        "pictureReferencesCheckedInLatestBlock": 312,
+        "dictionaryVerifiedRhymeCorrectionsInLatestBlock": 1,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false
       },
       "es": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12055,8 +12059,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt da-DK fonologisk/källgranskning (rim, stavelser och dansk talrytm), håll TTS/iPad öppna; gå sedan vidare till es utan nytt godkännande.",
-    "latestVerifiedRun": "Da04: Dansk top i fyra befintliga rim får nu en SVG-bild av en verklig snurretop i stället för TOP-pil. 1 bildbegrepp/4 bildreferenser korrigerade, 0 nya eller omfaciterade grunduppgifter. 312 käll-/bildval kontrollerade med JS, SVG rasterförhandsgranskad; inga fulla Vitest/TSC/byggen, TTS/browser/iPad.",
+    "next": "Fortsätt dansk fonologisk QA av schwa/stød i 36 stavelseord, rim och första ljud; sedan es automatiskt utan nytt godkännande. Verklig TTS/iPad öppen separat.",
+    "latestVerifiedRun": "Da05: Dansk muntlig käll-QA på 384 basuppgifter (36 meningar, 36 stavelseord, 24 rim, 264 förstaljud, 24 synteser) och 312 bildreferenser med oberoende JavaScript-assertioner, 0 strukturavvikelser. Ett uttalsbelagt skolnära rimord idol ersätter pistol till sol. 0 tillagda, 1 korrigerad befintlig uppgift. Ingen Vitest/TSC/bygge/TTS/webbläsare/iPad.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
