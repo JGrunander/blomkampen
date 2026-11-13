@@ -400,7 +400,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
   const sizeSettingsLabel = gameText(language, "Ändra storlek på spelet", "Change game size", "Промени величину игре");
-  const [blinkLayoutToggle, setBlinkLayoutToggle] = useState(false);
   const [countryViewMode, setCountryViewMode] = useState<"flag" | "map" | null>(null);
   // Cities always use their exact map point, independently of the country's choice.
   const isCityQuestion = currentWord.geoEntityId?.startsWith('capital:') || currentWord.geoEntityId?.startsWith('city:');
@@ -408,13 +407,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const geographyViewMode = isCityQuestion ? "map" : countryViewMode;
   const [countryVisible, setCountryVisible] = useState(true);
   const [showFlagEnlarged, setShowFlagEnlarged] = useState(false);
-  const blinkTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
-  const startBlinkToggle = () => {
-    setBlinkLayoutToggle(true);
-    if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current);
-    blinkTimeoutRef.current = setTimeout(() => setBlinkLayoutToggle(false), 30000);
-  };
 
   // Share the initial idle timer with later interactions so an older deadline
   // cannot close a freshly opened or adjusted panel.
@@ -423,11 +416,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
-      startBlinkToggle();
     }, 30000);
     return () => {
       if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
-      if (blinkTimeoutRef.current) clearTimeout(blinkTimeoutRef.current);
     };
   }, []);
   
@@ -437,7 +428,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       setActiveIndicator(null);
       setSizeMenuOpen(false);
       setSizeButtonVisible(false);
-      startBlinkToggle();
     }, 30000);
   };
 
@@ -447,7 +437,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setSizeMenuOpen(false);
     setActiveIndicator(null);
     setSizeButtonVisible(false);
-    startBlinkToggle();
   }, []);
   const { panelRef: sizePanelRef, leftTriggerRef } = useSizeSettingsDismiss(sizeMenuOpen, dismissSizeSettings);
 
@@ -457,7 +446,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     } else {
       setSizeMenuOpen(true);
       setSizeButtonVisible(true);
-      setBlinkLayoutToggle(false);
       resetSizeMenuTimeout();
     }
   };
@@ -720,14 +708,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setActiveHintDifficulty(hintDifficulty);
     // Show size adjustment button on language change
     setSizeButtonVisible(true);
-    setBlinkLayoutToggle(false);
     setSizeMenuOpen(false);
     if (sizeMenuTimeoutRef.current) clearTimeout(sizeMenuTimeoutRef.current);
     sizeMenuTimeoutRef.current = setTimeout(() => {
 
       setSizeButtonVisible(false);
       setSizeMenuOpen(false);
-      startBlinkToggle();
     }, 30000);
   }, [difficulty, wordFilter, hintDifficulty]);
 
@@ -1466,7 +1452,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   rowCount={keyboardRowCount}
                   onRowCountChange={setKeyboardRowCount}
                   userSetRowCount={userSetRowCount}
-                  blinkToggle={blinkLayoutToggle}
                   onBackToModePicker={() => setToddlerInputMode(null)}
                 />
               </>
@@ -1592,7 +1577,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     userSetRowCount={userSetRowCount}
                     showSignToggle={isCurrentWordSpecial && currentWord.category.includes("Teckenspråk Alfabet")}
                     onSignToggle={() => setSignAlphabetDragMode(true)}
-                    blinkToggle={blinkLayoutToggle}
                     geographyModePicker={isGeographyQuestion && !isCityQuestion}
                     geographyViewMode={geographyViewMode}
                     onBackToModePicker={isGeographyQuestion && !isCityQuestion && countryViewMode ? () => setCountryViewMode(null) : undefined}

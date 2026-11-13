@@ -981,62 +981,28 @@
   .bornholm-category-icon, .bornholm-mode-trigger .bornholm-mode-icon { font-size: 1.4rem; }
 }
 
-/* The title stays centred when its flower magnifier opens the size panel.
-   On wide screens the panel is OUT OF FLOW, immediately left of the flower.
-   On narrower screens the three actions stay horizontal above the title;
-   portrait phones retain the existing compact stacked layout. */
-@media (min-width: 768px) {
-  .word-game-shell .title-menu-group {
-    position: relative;
-  }
 
-  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] {
-    width: max-content;
-    min-width: 0;
-    max-width: calc(100vw - 24px);
-    margin: 0;
-  }
-
-  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div {
-    width: max-content;
-    max-width: 100%;
-  }
-
-  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div > div {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    grid-auto-rows: auto;
-    justify-content: center;
-    align-items: center;
-    gap: 6px;
-    max-width: 100%;
-    flex-wrap: nowrap;
-  }
-
-  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] > div > div > :nth-child(n + 4) {
-    grid-column: 1 / -1;
-    justify-self: center;
-  }
-}
-
-/* Desktop screens with enough physical room: anchor directly before the
-   magnifier flower, without changing the title or category menu position. */
-@media (min-width: 1280px) {
-  .word-game-shell .title-menu-group > .size-panel[data-visible="true"] {
+/* Keep the approved vertical size panel at the left of the game. */
+@media (min-width: 1024px) {
+  .word-game-shell .title-menu-group { position: relative; }
+  .word-game-shell .size-panel[data-visible="true"] {
     position: absolute;
-    top: 0;
-    right: calc(100% + 10px);
-    z-index: 60;
-    max-width: 340px;
-    transform: none;
-    overflow: visible;
+    top: clamp(82px, 8.5vw, 112px);
+    left: 0;
+    width: 192px;
+    max-width: 192px;
+    margin: 0;
+    z-index: 80;
   }
-}
-
-/* Medium screens cannot fit both the full-size heading and the size panel
-   side by side. Keep a single horizontal line above, never a vertical stack. */
-@media (min-width: 768px) and (max-width: 1279px) {
-  .word-game-shell .title-menu-group:has(> .size-panel[data-visible="true"]) > .size-panel {
-    order: -1;
+  .word-game-shell .size-panel[data-visible="true"] > div { width: 100%; max-width: 100%; }
+  .word-game-shell .size-panel[data-visible="true"] > div > div {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    border-radius: 20px;
+    width: 100%;
+    padding: 8px;
   }
+  .word-game-shell .size-panel[data-visible="true"] > div > div > button { min-height: 38px; }
+  .word-game-shell .size-panel[data-visible="true"] input[type="range"] { max-width: 140px; }
 }

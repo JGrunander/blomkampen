@@ -14009,25 +14009,38 @@
           "physicalIPad": false
         },
         "baseCommit": "73cafdb42323c7c042f255342cd7554cdd379321"
+      },
+      {
+        "id": "uiSizeKeyboardDecouple01",
+        "date": "2026-11-13T10:34:25.048Z",
+        "scope": "Ta bort storleksblommans uppmärksamhetsmarkering för ABCD/Tangentbord.",
+        "next": "Verifiera publicering efter att Cloudflares befintliga byggfel har lösts.",
+        "overview": {
+          "summary": "Storlekskontroller skickar inte längre blinkToggle eller aktiverar tangentbordets textmarkering.",
+          "remaining": "Cloudflare-publicering och visuell enhetskontroll återstår."
+        },
+        "verification": {
+          "sourceReview": true,
+          "productionBuild": false,
+          "actualBrowser": false
+        }
       }
     ],
-    "latestGuiCheckpoint": "uiSizeCentered01",
+    "latestGuiCheckpoint": "uiSizeKeyboardDecouple01",
     "latestGuiRun": {
-      "id": "uiSizeCentered01",
-      "date": "2026-11-13T08:52:50.396Z",
-      "scope": "Storleksmenyn centrerad under rubriken i en horisontell rad enligt användarens referens.",
-      "next": "Kontrollera synlig placering och reglage i webbläsare och på iPad.",
+      "id": "uiSizeKeyboardDecouple01",
+      "date": "2026-11-13T10:34:25.048Z",
+      "scope": "Ta bort storleksblommans uppmärksamhetsmarkering för ABCD/Tangentbord. Behåll den publicerade lodräta storleksmenyn enligt användarens nya beslut.",
+      "next": "Verifiera publicering efter att Cloudflares befintliga byggfel har lösts.",
       "overview": {
-        "summary": "Datorns absoluta sidplacering och vertikala stapling tas bort. Gemensam layout under rubriken används igen.",
-        "remaining": "Visuell webbläsar- och iPad-kontroll återstår."
+        "summary": "Storlekskontroller skickar inte längre blinkToggle eller aktiverar tangentbordets textmarkering. Tidigare opublicerade försök till horisontell sidmeny ersätts med den befintliga publicerade lodräta varianten.",
+        "remaining": "Cloudflare-publicering och visuell enhetskontroll återstår."
       },
       "verification": {
         "sourceReview": true,
         "productionBuild": false,
-        "actualBrowser": false,
-        "physicalIPad": false
-      },
-      "baseCommit": "73cafdb42323c7c042f255342cd7554cdd379321"
+        "actualBrowser": false
+      }
     },
     "checkpointRoles": {
       "latestCheckpoint": "Bevarad ord- och ledtrådskontrollpunkt samt kompatibilitetsfält för registrerad clue-repair; inte senaste GUI-arbetet.",
