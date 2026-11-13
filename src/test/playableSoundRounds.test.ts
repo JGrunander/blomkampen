@@ -61,6 +61,22 @@ describe("the playable sound game", () => {
         expect(playableSoundRounds(code,"memory").map(key)).toEqual((["first","middle","last"] as const).flatMap(stage=>playableSoundRounds(code,stage)).map(key));
         return;
       }
+      if(code === "zh-Hans") {
+        const main=(["listen","rhyme","blend","onset"] as const)
+          .flatMap(stage=>playableSoundRounds(code,stage));
+        const memory=(["first","middle","last"] as const)
+          .flatMap(stage=>playableSoundRounds(code,stage));
+        expect(main).toHaveLength(3322);
+        expect(memory).toHaveLength(5306);
+        expect(playableSoundRounds(code,"all").map(key)).toEqual(main.map(key));
+        expect(playableSoundRounds(code,"course").map(key)).toEqual(main.map(key));
+        expect(playableSoundRounds(code,"memory").map(key)).toEqual(memory.map(key));
+        const deck=createSoundPlayDeck(main,"all",()=>0.39);
+        expect(deck).toHaveLength(322);
+        expect(new Set(deck.map(soundRoundIdentity)).size).toBe(322);
+        expect(deck.every(round=>soundRoundStage(round)!=="memory")).toBe(true);
+        return;
+      }
       if(code === "fi") {
         const path=(["listen","rhyme","sentence","syllables","quantity","blend","onset"]as const).flatMap(stage=>playableSoundRounds(code,stage));
         expect(playableSoundRounds(code,"all").map(key)).toEqual(path.map(key));
