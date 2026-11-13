@@ -11559,7 +11559,7 @@
       "en-AU"
     ],
     "activeLocale": "ko",
-    "latestCheckpoint": "soundPlayKo02ExplicitEojeolAndQueueQA",
+    "latestCheckpoint": "soundPlayKo03FinalCodaContrastQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11577,7 +11577,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-ko-02-eojeol-deck-qa.json",
+    "report": "docs/content-review/sound-play-ko-03-final-coda-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12455,9 +12455,9 @@
         "separateMemoryVariants": 5306
       },
       "ko": {
-        "status": "Ko02: 48 uttryckligt segmenterade koreanska eojeol-meningar och gemensam korrekt slump-/stegkö; ljud-/enhetsacceptans öppen.",
-        "baseTasks": 420,
-        "variants": 3420,
+        "status": "Ko03: 22 källgranskade koreanska slutljudskontraster i sju koda-klasser; ko-KR/röst och enhetsprov öppna.",
+        "baseTasks": 442,
+        "variants": 3442,
         "complete": false,
         "moments": {
           "listen": {
@@ -12482,12 +12482,12 @@
             "variants": 1264
           },
           "all": {
-            "baseTasks": 420,
-            "variants": 3420
+            "baseTasks": 442,
+            "variants": 3442
           },
           "course": {
-            "baseTasks": 420,
-            "variants": 3420,
+            "baseTasks": 442,
+            "variants": 3442,
             "usesSharedShuffledDeck": true
           },
           "memory": {
@@ -12500,16 +12500,23 @@
             "variants": 48,
             "explicitEojeolSegmentation": true,
             "actualKoVoiceVerified": false
+          },
+          "ending": {
+            "baseTasks": 22,
+            "variants": 22,
+            "explicitSpokenCoda": true,
+            "sevenFinalClasses": true,
+            "nativeVoiceVerified": false
           }
         },
-        "latestCheckpoint": "soundPlayKo02ExplicitEojeolAndQueueQA",
-        "latestReport": "docs/content-review/sound-play-ko-02-eojeol-deck-qa.json",
-        "newBaseTasksInLatestBlock": 48,
-        "sourceRecordChecks": 362,
+        "latestCheckpoint": "soundPlayKo03FinalCodaContrastQA",
+        "latestReport": "docs/content-review/sound-play-ko-03-final-coda-qa.json",
+        "newBaseTasksInLatestBlock": 22,
+        "sourceRecordChecks": 22,
         "generatedRhymeOnsetCandidatesChecked": 2020,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "48 ko-KR eojeol-fraser och 50 stavelseord behöver faktiskt uttalsprov och språklig ord-/prosodiacceptans; 10 sakljud och licenser, coda/assimilation/tensifiering, full Vitest/TSC/bygg, webbläsare, iPad stående/liggande kvar. Fortsätt QA och därefter isländska."
+        "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
         "status": "Väntar på föregående ljudleksspråk",

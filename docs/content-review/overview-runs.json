@@ -2338,5 +2338,30 @@
     "reviewedPairs": 12,
     "publishedEntries": 1705,
     "report": "docs/content-review/danish-clue-review-137.json"
+  },
+  {
+    "id": "soundPlayKo03FinalCodaContrastQA",
+    "date": "2026-11-13",
+    "language": "ko",
+    "workstream": "sound-play",
+    "outcome": "22 nya koreanska slutljudsgrunduppgifter med separata slutkonsonantkontraster och fyra saknade svarsbilder.",
+    "summary": "7 fonetiska slutkonsonantklasser; 176 oberoende JavaScript-källkontroller (före och efter bildmappning), 0 källfel. Endast källnivå, inte verklig ko-KR uttalsacceptans. Regressionstest författat men ej Vitest-kört.",
+    "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "publishedEntriesEvidence": "Ordinarie katalog inte ändrad eller räknad.",
+    "newBaseTasks": 22,
+    "newEndingBaseTasks": 22,
+    "correctedBaseTasks": 0,
+    "baseTasks": 442,
+    "variants": 3442,
+    "separateMemoryVariants": 5306,
+    "sourceJavascriptAssertions": 176,
+    "independentJavascriptAuditExecuted": true,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "report": "docs/content-review/sound-play-ko-03-final-coda-qa.json"
   }
 ]

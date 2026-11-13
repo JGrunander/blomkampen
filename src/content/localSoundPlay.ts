@@ -67,6 +67,7 @@ const koreanModes = [
   {value:"syllables",label:"음절 박수치기"},
   {value:"blend",label:"음절 이어 말하기"},
   {value:"onset",label:"첫 자음 찾기"},
+  {value:"ending",label:"끝 받침 소리 찾기"},
   {value:"memory",label:"따로 하는 듣기 기억"},
   {value:"first",label:"첫 번째 말 기억"},
   {value:"middle",label:"가운데 말 기억"},

@@ -9,6 +9,7 @@ import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPat
 import {japaneseMoraRounds} from "./japaneseListeningPath";
 import {koreanSyllableRounds} from "./koreanListeningPath";
 import {koreanSentenceRounds} from "./koreanSentenceListening";
+import {koreanEndingRounds} from "./koreanFinalSounds";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
@@ -204,6 +205,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   // word tokens. Assimilation/tensification requires real ko-KR listening QA.
   // Positional listening memory belongs only to its separate training mode.
   if (language === "ko") {
+    if (mode === "ending") return koreanEndingRounds();
     if (mode === "sentence") return koreanSentenceRounds();
     if (mode === "syllables") return koreanSyllableRounds();
     if (mode === "memory") return (["first","middle","last"] as const)
@@ -211,7 +213,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       koreanSentenceRounds(),koreanSyllableRounds(),buildMode(language,"blend",pictures),
-      buildMode(language,"onset",pictures),
+      buildMode(language,"onset",pictures),koreanEndingRounds(),
     ].flat();
   }
   if (language === "en") {
