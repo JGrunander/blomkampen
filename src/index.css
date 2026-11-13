@@ -1006,3 +1006,27 @@
   .word-game-shell .size-panel[data-visible="true"] > div > div > button { min-height: 38px; }
   .word-game-shell .size-panel[data-visible="true"] input[type="range"] { max-width: 140px; }
 }
+
+/* First-visit help stays separate from the flower's size-menu control. */
+.size-help-note {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 0;
+  width: 210px;
+  padding: 15px 22px 12px 12px;
+  border: 1px solid #e6d8b4;
+  border-radius: 16px;
+  background: #fff9e9;
+  color: #594526;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: left;
+  z-index: 40;
+}
+.size-help-close { position: absolute; right: 5px; top: 2px; min-width: 24px; min-height: 24px; font-size: 21px; }
+.size-help-preference { display: flex; align-items: center; gap: 5px; margin-top: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+.size-help-preference input { flex-shrink: 0; }
+@media (max-width: 1100px) {
+  .size-help-note { position: relative; right: auto; top: auto; width: min(300px, calc(100vw - 32px)); margin: 0 auto 8px; }
+}
