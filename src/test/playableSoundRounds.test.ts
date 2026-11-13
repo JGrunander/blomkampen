@@ -180,3 +180,63 @@ it("uses unmixed Serbian Cyrillic picture labels and distinct images in listenin
     expect(new Set(images).size).toBe(3);
   }
 });
+
+
+it("checks explicitly grouped Mandarin finals and initials, avoids near-rhyme distractors and fixes rocking-horse picture", () => {
+  // Source-level pinyin mapping: final grouping ignores lexical tones for the
+  // rhyme task. It does NOT replace native speaker or real zh-CN TTS QA.
+  const rhymeCueGroups: Record<string, string> = {
+    ao: "猫 包 刀 高", u: "猪 湖 鼓 路",
+    ang: "羊 房 王 光", i: "鸡 皮 西 衣",
+    ai: "海 台 白 麦", ing: "冰 晴 铃 庭",
+  };
+  const rhymeAnswerGroups: Record<string, string> = {
+    "桃": "ao", "书": "u", "糖": "ang", "梨": "i",
+    "白菜": "ai", "星星": "ing",
+  };
+  const rhymeCues = new Map<string, string>();
+  for (const [final, words] of Object.entries(rhymeCueGroups))
+    for (const word of words.split(" ")) rhymeCues.set(word, final);
+  const rhymeSeeds = localRounds("zh-Hans", "rhyme");
+  expect(rhymeSeeds).toHaveLength(24);
+  for (const [question, answer] of rhymeSeeds) {
+    const cue = question.match(/“([^”]+)”/u)?.[1] ?? "";
+    expect(rhymeCues.get(cue)).toBe(rhymeAnswerGroups[answer]);
+  }
+  const onsetCueGroups: Record<string, string> = {
+    m: "米 门 面 木 马 慢 美 毛 妈 明 忙",
+    d: "灯 地 读 豆 冬 东 动 低 多 等 电",
+    t: "桃 天 太 糖 塔 听 田 同 台 头 图",
+    b: "八 白 百 北 半 把 班 笔 比 变 本",
+    f: "风 分 方 飞 发 饭 放 翻 房 非 福",
+    sh: "山 水 诗 深 身 闪 上 少 声 生 手",
+  };
+  const onsetAnswerGroups: Record<string, string> = {
+    m: "猫 帽子 蜜蜂 梅花", d: "大象 袋子 刀 地球",
+    t: "兔 桃子 太阳 梯子", b: "杯子 冰 菠菜 包子",
+    f: "飞机 风筝 蜂蜜 斧头", sh: "书 狮子 树 勺子",
+  };
+  const cueInitials = new Map<string, string>();
+  const answerInitials = new Map<string, string>();
+  for (const [initial, words] of Object.entries(onsetCueGroups))
+    for (const word of words.split(" ")) cueInitials.set(word, initial);
+  for (const [initial, words] of Object.entries(onsetAnswerGroups))
+    for (const word of words.split(" ")) answerInitials.set(word, initial);
+  const onsetSeeds = localRounds("zh-Hans", "onset");
+  expect(onsetSeeds).toHaveLength(264);
+  for (const [question, answer] of onsetSeeds) {
+    const cue = question.match(/“([^”]+)”/u)?.[1] ?? "";
+    expect(cueInitials.get(cue)).toBe(answerInitials.get(answer));
+  }
+  // 香蕉 xiang1jiao1 and 桃 tao2 both have -ao as their last spoken final:
+  // 香蕉 cannot be presented as an unambiguous non-rhyme picture here.
+  const rhymeRounds = playableSoundRounds("zh-Hans", "rhyme");
+  expect(rhymeRounds).toHaveLength(1024);
+  expect(rhymeRounds.every(([, answer, options]) =>
+    answer !== "桃" || !options.includes("香蕉"))).toBe(true);
+  const blend = localRounds("zh-Hans", "blend");
+  expect(blend).toHaveLength(24);
+  expect(blend.some(([, answer]) => answer === "木马")).toBe(true);
+  expect(localSoundPlay("zh-Hans")!.pictures["木马"]).toBe("🎠");
+  // The previous plain horse icon 🐴 was not the toy/ride meant by 木马.
+});
