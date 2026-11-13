@@ -1,5 +1,7 @@
 import {objectSound, objectSoundRounds} from "../content/objectSoundPlay";
 import { describe, expect, it } from "vitest";
+import {germanSentenceSource,germanSyllableSource,germanModes} from "../content/germanListeningPath";
+import {createSoundPlayDeck,soundRoundIdentity,soundRoundStage} from "../content/soundRoundQueue";
 import { languageOptions } from "../content/languages";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { localRounds, localSoundPlay } from "../content/localSoundPlay";
@@ -52,7 +54,7 @@ describe("the playable sound game", () => {
         expect(playableSoundRounds(code, "all").map(key)).toEqual(path.map(key));
         return;
       }
-      if(code === "nb" || code === "da") {
+      if(code === "nb" || code === "da" || code === "es" || code === "fr" || code === "de") {
         const main=(["listen","rhyme","sentence","syllables","blend","onset"] as const).flatMap(stage=>playableSoundRounds(code,stage));
         expect(playableSoundRounds(code,"all").map(key)).toEqual(main.map(key));
         expect(playableSoundRounds(code,"memory").map(key)).toEqual((["first","middle","last"] as const).flatMap(stage=>playableSoundRounds(code,stage)).map(key));
@@ -69,3 +71,36 @@ describe("the playable sound game", () => {
   }
 });
 
+
+it("preserves explicit German word and syllable oral facit and de-DE mode selection", () => {
+  expect(germanSentenceSource).toHaveLength(48);
+  expect(germanSyllableSource).toHaveLength(48);
+  expect(new Set(germanSentenceSource.map(row=>row.text)).size).toBe(48);
+  expect(new Set(germanSyllableSource.map(row=>row.word)).size).toBe(48);
+  for (const row of germanSentenceSource) {
+    expect(row.text).toBe(row.words.join(" "));
+    expect(row.count).toBe(row.words.length);
+  }
+  for (const row of germanSyllableSource) {
+    expect(row.word).toBe(row.segments.join(""));
+    expect(row.count).toBe(row.segments.length);
+  }
+  expect(germanSyllableSource.find(row=>row.word==="Haus")?.count).toBe(1);
+  expect(germanSyllableSource.find(row=>row.word==="Auto")?.count).toBe(2);
+  expect(germanSyllableSource.find(row=>row.word==="Schokolade")?.count).toBe(4);
+  expect(germanSyllableSource.find(row=>row.word==="Regenbogen")?.count).toBe(4);
+  expect(germanModes.some(mode=>mode.value==="memory")).toBe(true);
+  const mixed=playableSoundRounds("de","all");
+  const memory=playableSoundRounds("de","memory");
+  expect(mixed).toHaveLength(3418);
+  expect(memory).toHaveLength(5306);
+  const deck=createSoundPlayDeck(mixed,"all",()=>0.39);
+  expect(deck).toHaveLength(418);
+  expect(new Set(deck.map(soundRoundIdentity)).size).toBe(418);
+  expect(deck.every(row=>soundRoundStage(row)!=="memory")).toBe(true);
+  for (const mode of ["sentence","syllables"] as const) {
+    const bank=playableSoundRounds("de",mode);
+    expect(bank).toHaveLength(48);
+    expect(bank.every(row=>row[2].length===0&&row[3]?.taps===Number(row[1])&&row[3]?.unit===(mode==="sentence"?"words":"syllables"))).toBe(true);
+  }
+});
