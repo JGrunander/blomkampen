@@ -3432,3 +3432,10 @@ Fortsätt dansk kategori-/tematäckning och källbelagda sångmål. Fem äldre u
 ### Stora arbetslistan – xx:16: danish137
 
 Efter sparat danish136 fortsatte systematisk sökning efter svarsläckor. PLANTE i fransk direktledtråd,FEST i svensk direktledtråd och IRLAND i bokmål/danska ordleden Nordirland rättas. PLANTE:s nio översatta vaga substantivfragment ersätts med egna scener för verbhandlingen.12 par/13 texter ändras,0 nya poster. Se danish-clue-review-137.json. Alla facit,nivåer,kategorier och geografiska kopplingar bevaras;Bornholmslek berörs inte.
+
+
+### Stora arbetslistan – xx:16: danish138, 2026-11-13T21:23:47Z
+
+162 direkt/vag-par för18 danska verb individuellt modellbedömda på nio stödsspråk. Vaga föremålsfragment ersätts med egna handlingsscener;STRIKKE skiljs från HÆKLE genom två stickor,och fransk HENTE-direkttext fullföljs.172 texter rättas utan nya ord,svar,nivåer eller Bornholmslek-ändringar. Alla kontraster och avgränsningar finns i danish-verb-hints-138.json.
+
+Fortsätt dansk kategori-/tematäckning,övriga verbstöd samt fem öppna utländska sångkontexter och Trollmor. 18 verb×9 språk är inte full dansk språkacceptans. Isländska följer när genomförbar dansk täckning är klar;verklig TTS/enhet kvar i slutöversynen.
