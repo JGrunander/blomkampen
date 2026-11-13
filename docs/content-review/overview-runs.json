@@ -2263,7 +2263,8 @@
     "testsExecuted": false,
     "realAudioVerified": false,
     "physicalIPadVerified": false,
-    "report": "docs/content-review/sound-play-ja-01-explicit-mora-and-memory-qa.json"
+    "report": "docs/content-review/sound-play-ja-01-explicit-mora-and-memory-qa.json",
+    "reviewedPairs": 0
   },
   {
     "id": "soundPlayKo01ExplicitSyllablesAndMemoryQA",
@@ -2447,5 +2448,30 @@
     "reviewedPairs": 30,
     "publishedEntries": 1705,
     "report": "docs/content-review/danish-clue-coverage-142.json"
+  },
+  {
+    "id": "soundPlayIs02StructuralSourceAndHistoryQA",
+    "date": "2026-11-13T22:48:23.136Z",
+    "language": "is",
+    "workstream": "sound-play",
+    "outcome": "83 befintliga isländska källutkast kontrollräknade; Ja01-historik och generell Bornholmslek-radvalidering rättade. Fortfarande 0 spelbara.",
+    "summary": "460 fristående JavaScript-assertioner över 36 fraser och 47 stavelseord, distributionsvärden, NFC, unika facit, explicit segmentering och utkaststatus, 0 fel. En tidigare Ja01-rad kompletterades med reviewedPairs:0. Ingen röst-, webbläsar-, iPad- eller full Vitest-/TypeScript-/byggacceptans.",
+    "remaining": "Isländsk språkregistrering avvaktas tills säker separat integration kan testas. 83 källutkast kvar, 0 spelbara. Röst- och sakljudskontroll, bild/fonologi, regionalt språkstöd och riktade verkliga tester kvar.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "newBaseTasks": 0,
+    "baseTasks": 0,
+    "variants": 0,
+    "draftBaseTasks": 83,
+    "reviewedDraftBaseTasks": 83,
+    "draftSentenceTasks": 36,
+    "draftSyllableTasks": 47,
+    "sourceJavascriptAssertions": 460,
+    "sourceErrors": 0,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "report": "docs/content-review/sound-play-is-02-structural-and-history-qa.json"
   }
 ]

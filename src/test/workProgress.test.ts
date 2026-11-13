@@ -34,7 +34,7 @@ it('rejects unreported checkpoints and totals that differ from the actual built 
 });
 it('reports oral runs separately and rejects missing oral checkpoints or inflated catalogue counts',()=>{
  const word={id:'word',date:'2026-11-11',language:'sv',outcome:'Sparat',summary:'Ord',remaining:'Nästa',newEntries:0,reviewedPairs:0,publishedEntries:1};
- const sound={...word,id:'oral',workstream:'sound-play',baseTasks:344};
+ const sound={...word,id:'oral',workstream:'sound-play',baseTasks:344,variants:344};
  const w={languageContinuation:{current:'sv',latestCheckpoint:'word'},soundPlayContinuation:{activeLocale:'sv',latestCheckpoint:'oral',order:['sv'],languages:{sv:{baseTasks:344}}}};
  const bank={entries:[{language:'sv'}]};
  expect(progressFor(w,[word,sound]).runs.map(r=>r.id)).toEqual(['word']);
@@ -111,4 +111,36 @@ it('projects the user-completed sound/fullscreen block without certifying device
  expect(progressFor(changed).languages.da.status).toBe('Pågår');
  changed.controlsSizeAfterBabblarna.status='planned-not-started';
  expect(progressFor(changed).stages.find((s:{title:string})=>s.title.includes('Ljud-')).status).toBe('Planerat');
+});
+
+it('enforces explicit Bornholmslek counters in every saved historical row, not only the latest',()=>{
+ const runs=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
+ const oral=runs.filter((run:any)=>run.workstream==='sound-play');
+ expect(oral.length).toBeGreaterThan(50);
+ expect(oral.find((run:any)=>run.id==='soundPlayJa01ExplicitMoraAndMemoryQA')?.reviewedPairs).toBe(0);
+ expect(()=>progressFor(work,runs)).not.toThrow();
+ const old={...oral[0],id:'independent-history-guard'};
+ expect(()=>progressFor(work,[old])).not.toThrow();
+ expect(()=>progressFor(work,[{...old,reviewedPairs:undefined}])).toThrow('reviewedPairs:0');
+ expect(()=>progressFor(work,[{...old,newEntries:undefined}])).toThrow('newEntries:0');
+ expect(()=>progressFor(work,[{...old,reviewedPairs:1}])).toThrow('reviewedPairs:0');
+ expect(()=>progressFor(work,[{...old,baseTasks:undefined}])).toThrow('grunduppgifter');
+ expect(()=>progressFor(work,[{...old,variants:undefined}])).toThrow('grunduppgifter');
+});
+it('keeps the Icelandic source QA distinct from playable language activation',()=>{
+ const sound=work.soundPlayContinuation;
+ expect(sound.activeLocale).toBe('is');
+ expect(sound.languages.is.complete).toBe(false);
+ expect(sound.languages.is.baseTasks).toBe(0);
+ expect(sound.languages.is.variants).toBe(0);
+ expect(sound.languages.is.draftBaseTasks).toBe(83);
+ const history=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
+ const latest=history.find((run:any)=>run.id===sound.latestCheckpoint);
+ expect(latest?.newEntries).toBe(0);
+ expect(latest?.reviewedPairs).toBe(0);
+ expect(latest?.baseTasks).toBe(0);
+ expect(latest?.variants).toBe(0);
+ expect(latest?.draftBaseTasks).toBe(83);
+ expect(latest?.actualAudioVerified).toBe(false);
+ expect(latest?.physicalIPadVerified).toBe(false);
 });

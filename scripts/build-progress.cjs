@@ -3,6 +3,20 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
+function assertSoundRunCounters(history) {
+ // Validate EVERY saved sound-play checkpoint, not just the currently active one.
+ // Normal catalogue/clue counts must be explicit zero; isolated drafts stay at zero playable tasks.
+ for (const run of history) {
+  if (run.workstream !== 'sound-play') continue;
+  if (run.newEntries !== 0 || run.reviewedPairs !== 0) {
+   throw new Error('Ljudleksrad ' + run.id + ' måste ange newEntries:0 och reviewedPairs:0.');
+  }
+  if (!Number.isInteger(run.baseTasks) || run.baseTasks < 0 ||
+      !Number.isInteger(run.variants) || run.variants < 0) {
+   throw new Error('Ljudleksrad ' + run.id + ' saknar giltiga spelbara grunduppgifter/varianter.');
+  }
+ }
+}
 function progressFor(work, history = []) {
  const runs = [...history];
  const ids = new Set();
@@ -11,6 +25,7 @@ function progressFor(work, history = []) {
   ids.add(run.id);
   for (const key of ["newEntries", "reviewedPairs", "publishedEntries", "baseTasks", "newBaseTasks", "replacedBaseTasks", "correctedBaseTasks", "newAudioFiles", "reviewedCountTasks", "reviewedFinalSoundTasks", "reviewedCompoundTasks", "reviewedPhonologyTasks", "reviewedPictureNames", "changedPictureNames", "newMemoryVariantIdentities", "removedMemoryVariantIdentities", "variants"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
  }
+ assertSoundRunCounters(runs);
  runs.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
  const sequence = work.activeLanguageSequence?.orderedLocales ?? work.languageContinuation?.order ?? [];
  const active = work.activeLanguageSequence?.activeLocale ?? work.languageContinuation?.current;
@@ -91,6 +106,7 @@ function writeProgress(root, published) {
  fs.writeFileSync(path.join(root, 'public/build-info.json'), JSON.stringify({fingerprint, builtAt: progress.builtAt, commit: progress.commit})+'\n');
 }
 function assertRunMatches(work, history, published) {
+ assertSoundRunCounters(history);
  const checkpoint = work.languageContinuation?.latestCheckpoint;
  const run = history.find(row=>row.id===checkpoint);
  if (!run) throw new Error('Statusöversikten saknar senaste kontrollpunkten '+checkpoint+'. Uppdatera overview-runs.json i samma innehållsblock.');
