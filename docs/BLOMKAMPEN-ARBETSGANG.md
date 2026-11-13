@@ -3446,3 +3446,10 @@ Fortsätt dansk kategori-/tematäckning,övriga verbstöd samt fem öppna utlän
 Efter sparat138 granskades18 danska originalpar.17 behålls;STRIKKE får två pinnar och maskornas rörelse som eget stöd,utan facit som synlig ordled.18 granskade par är0 nya ord och1 parförbättring. Sammanlagt138–139:180 par för18 verb på10 ledtrådsspråk. Se danish-native-verbs-139.json.
 
 Fortsätt dansk kategori-/tematäckning,återstående verbpar och de fem öppna utländska sångkontexterna/Trollmor.138–139 täcker18 verb på10 ledtrådsspråk,inte alla danska verb eller hela språket. Isländska följer enligt huvudkön när genomförbar dansk täckning är klar.
+
+
+### Stora arbetslistan – xx:16: återhämtat danish140, 2026-11-13T22:21:30Z
+
+36 finska/bokmålska uppslag för18 danska verb återkontrollerade mot färsk main 69b7651e21aa72dfeb63dbef6faa3cc99844670a.5 källpar/7 texter rättas;exakt matchande gamla kopior med samma begrepp och källkoppling följer källan före befintlig deduplicering. Utkastets tidigare main-konflikt återförs som historik,utan gamla status-/GUI-/byggöverlagringar. Ingen ny ordpost eller ljudbankändring. Se danish-shared-hints-140.json.
+
+Fortsätt övriga danska verb-/kategori-/temapar och de fem öppna sångkontexterna/Trollmor.138–140 täcker18 verb på12 ledtrådsspråk,inte alla verb eller hela språket. Oförändrade TTS/browser/iPad-punkter ligger kvar i slutöversynen.

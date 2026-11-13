@@ -120,7 +120,8 @@ const danishMotion100=require('./danish-100.cjs').applyDanishMotion100(danishPlu
 require('./danish-136.cjs').apply(bank);
 require('./danish-137.cjs').apply(bank);
 require('./danish-138.cjs').apply(bank);
-require('./danish-139.cjs').apply(bank);assertValid(bank);
+require('./danish-139.cjs').apply(bank);
+require('./danish-140.cjs').apply(bank);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
