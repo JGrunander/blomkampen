@@ -3714,3 +3714,14 @@ Källbelägg: docs/content-review/icelandic-primary-evidence-02.json. Nytt käll
 Nästa: Fortsätt isländskt källbygge med fler individuella ordklasser,nivåer,kategorier/teman och grammatikkontexter.49 primära lemma-/genusbekräftelser är öppna:7 frånförsta blocket och42 frånnästa. Bygg ordinarie UI/tangentbord/röstval innan språkaktivering;håll isländska dolt tills införandet är klart och avgränsat från Bornholmslek. Danska fem äldre sångsammanhang/Trollmor och verklig språk-/röst-/enhetsacceptans är fortfarande separata uppföljningar enligt175. Därefter italienska→en-US→en-CA→en-AU;Babblarna och helspelsgranskning följer huvudordningen.
 
 Verifieringicelandic02:1 054 riktade tester i5 filer,app-TypeScript,riktad lint,innehålls-/produktionsbygge godkända.72 individuella nivåmappningar och936 källpar;hela spelbanken19450 poster exakt oförändrad. Ingen verklig TTS,webbläsar-,modersmåls- eller fysisk iPad-acceptans utförd.
+
+
+## Stora arbetslistan – xx:16: icelandic03 (2026-11-14T17:20:53.605948Z)
+
+32 nya isländska verbkandidater med egna infinitivsvar,nivåbeslut och32 direkt/vagt-par;384 befintliga stödpar återanvänds utan ny semantisk granskning. Totalt104 källkandidater:72 substantiv och32 verb,1352 källpar.25 primära infinitivbelägg,7 öppna.0 nya spelbara poster och ingen språkaktivering.
+
+Källkompilatorn bevarar tidigare substantiv ochkräver egen infinitivform utan genus/tal för verb. Befintliga engelska lemma-ID:n väljs explicit,så exempelvisREAD i presens/bas inte förväxlas medREAD som dåtid. Svarsformen kräver infinitiv utan að;ingen synonym eller böjd form accepteras automatiskt. Hela blocket är source/draft ochspråket visas inte. Bornholmslek ochgodkänd UI bevaras.
+
+Nästa: Fortsätt isländska med fler individuella nivåer,ordklasser,kategorier/teman och grammatikkontexter.49 primära substantivbekräftelser och7 infinitivbekräftelser kvarstår;detta är inte full språkacceptans. Förbered UI,tangentbord och röstval före språkaktivering;håll språket dolt tills införandet är klart. Danska fem äldre sångsammanhang/Trollmor samt faktisk språk-/röst-/enhetsacceptans följs separat enligt175. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.
+
+Verifieringicelandic03:1 506 tester i6 filer,innehålls-/produktionsbygge ochriktad lint godkända. Första app-TypeScript passerade;ett samtidigt slutomprov avbröts med137 utan typdiagnostik,separat slutomprov passerade. Tidigare72 kandidater ochhela19450-posters runtimebanken exakt oförändrade. Ingen faktisk TTS,webbläsare,modersmåls- eller fysisk iPad-acceptans utförd.

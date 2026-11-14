@@ -1942,620 +1942,483 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandic02",
+    "latestCheckpoint": "icelandic03",
     "latestVerifiedRun": {
-      "id": "icelandic02",
-      "date": "2026-11-14T16:25:02.840268Z",
+      "id": "icelandic03",
+      "date": "2026-11-14T17:20:53.605948Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0",
+      "baseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c",
       "complete": false,
       "newEntries": 0,
       "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
-      "source": "content/source/icelandic-02.json",
-      "sources": [
-        "content/source/icelandic-01.json",
-        "content/source/icelandic-02.json"
-      ],
-      "report": "docs/content-review/icelandic-source-02.json",
-      "primaryEvidenceReport": "docs/content-review/icelandic-primary-evidence-02.json",
+      "source": "content/source/icelandic-03.json",
+      "report": "docs/content-review/icelandic-source-03.json",
       "stage": "ordinary-source-candidate-not-runtime",
-      "scope": "48 nya isländska källkandidater med egna lemma-/genus-/nivåbeslut och48 nya direkt/vagt-par;576 stödpar återanvända från exakt samma betydelsereferenser.72 kandidater och936 källpar totalt.7 av14 tidigare öppna primära lemma-/genusbelägg kompletterade;6 av48 nya har lästa primärbelägg.0 nya spelbara ord,0 runtimegranskade par;isländska visas inte.",
+      "scope": "32 nya isländska verbkandidater med egna infinitivsvar,nivåbeslut och32 direkt/vagt-par;384 befintliga stödpar återanvänds utan ny semantisk granskning. Totalt104 källkandidater:72 substantiv och32 verb,1352 källpar.25 primära infinitivbelägg,7 öppna.0 nya spelbara poster och ingen språkaktivering.",
       "sourceReviewCounters": {
-        "newStagedEntries": 48,
-        "existingStagedEntries": 24,
-        "stagedEntries": 72,
-        "newNativeModelPairs": 48,
-        "reusedSupportPairs": 576,
-        "newBlockCandidateLookupPairs": 624,
-        "cumulativeCandidateLookupPairs": 936,
+        "newStagedEntries": 32,
+        "stagedEntries": 104,
+        "stagedNouns": 72,
+        "stagedVerbs": 32,
+        "newNativeModelPairs": 32,
+        "reusedSupportPairs": 384,
+        "newBlockCandidateLookupPairs": 416,
+        "cumulativeCandidateLookupPairs": 1352,
         "newRuntimeEntries": 0,
         "newRuntimeReviewedPairs": 0
       },
-      "dictionaryReview": {
-        "previousPrimaryEvidenceInFirstBlock": 10,
-        "firstBlockAdditionalPrimaryLemmaGenderEvidence": 7,
-        "firstBlockPrimaryEvidenceNow": 17,
-        "firstBlockConfirmationOpen": 7,
-        "newBlockPrimaryLemmaGenderEvidence": 6,
-        "newBlockConfirmationOpen": 42,
-        "cumulativePrimaryLemmaGenderEvidence": 23,
-        "cumulativePrimaryLemmaGenderConfirmationOpen": 49,
-        "newFullDictionaryEntryReads": 0,
-        "previousIndexedFullEntryReads": 2,
-        "limitation": "Kontrollen gäller utvalda lemma-/genusfakta,inte godkännande av alla betydelser,ledtrådar,böjningsformer eller uttal. Två nya belägg kommer från indexerade primärkällhuvuden;direktuppslagen gav inget läsbart innehåll. Misslyckade eller ovidkommande sökträffar räknas inte som belägg."
+      "lexicalEvidence": {
+        "primaryInfinitiveRead": 25,
+        "primaryInfinitiveConfirmationOpen": 7,
+        "olderNounPrimaryConfirmationOpen": 49,
+        "fullDictionarySenseReads": 0,
+        "independentNativeAcceptance": false,
+        "source": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+        "author": "Þorbjörg Halldórsdóttir",
+        "section": "2.2.3,printed pages55–59,andthe surrounding verb grammar. Lemma/infinitivefacts only;no paradigms or definitions copied.",
+        "openWords": [
+          "KLIFRA",
+          "BYGGJA",
+          "DREYMA",
+          "ÞRÍFA",
+          "KASTA",
+          "GRAFA",
+          "FLAUTA"
+        ]
       },
-      "coverage": {
-        "newBlockWordLevels": {
-          "hard": 14,
-          "easy": 7,
-          "medium": 27
-        },
-        "cumulativeWordLevels": {
-          "medium": 41,
-          "easy": 13,
-          "hard": 18
-        },
-        "categories": {
-          "animals": 10,
-          "food": 12,
-          "legacy-53616b6572": 28,
-          "nature": 8,
-          "legacy-4b726f7070656e": 10,
-          "legacy-48656d6d61": 1,
-          "legacy-536b6f6c61": 3
-        },
-        "newReferences": [
-          {
-            "entryId": "is.ordinary.02.01",
-            "word": "HÖFUÐ",
-            "reference": {
-              "entryId": "legacy.en.0242",
-              "answer": "HEAD",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.02",
-            "word": "HÁR",
-            "reference": {
-              "entryId": "legacy.en.0233",
-              "answer": "HAIR",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.03",
-            "word": "AUGA",
-            "reference": {
-              "entryId": "legacy.en.0230",
-              "answer": "EYE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.04",
-            "word": "EYRA",
-            "reference": {
-              "entryId": "legacy.en.0231",
-              "answer": "EAR",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.05",
-            "word": "NEF",
-            "reference": {
-              "entryId": "legacy.en.0232",
-              "answer": "NOSE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.06",
-            "word": "MUNNUR",
-            "reference": {
-              "entryId": "legacy.en.0229",
-              "answer": "MOUTH",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.07",
-            "word": "TÖNN",
-            "reference": {
-              "entryId": "legacy.en.0238",
-              "answer": "TOOTH",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.08",
-            "word": "TUNGA",
-            "reference": {
-              "entryId": "legacy.en.0239",
-              "answer": "TONGUE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.09",
-            "word": "HÖND",
-            "reference": {
-              "entryId": "legacy.en.0227",
-              "answer": "HAND",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.10",
-            "word": "FÓTUR",
-            "reference": {
-              "entryId": "legacy.en.0228",
-              "answer": "FOOT",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.11",
-            "word": "HURÐ",
-            "reference": {
-              "entryId": "legacy.en.0187",
-              "answer": "DOOR",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.12",
-            "word": "GLUGGI",
-            "reference": {
-              "entryId": "legacy.en.0566",
-              "answer": "WINDOW",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.13",
-            "word": "BORÐ",
-            "reference": {
-              "entryId": "legacy.en.0186",
-              "answer": "TABLE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.14",
-            "word": "STÓLL",
-            "reference": {
-              "entryId": "legacy.en.0184",
-              "answer": "CHAIR",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.15",
-            "word": "RÚM",
-            "reference": {
-              "entryId": "legacy.en.0185",
-              "answer": "BED",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.16",
-            "word": "LAMPI",
-            "reference": {
-              "entryId": "legacy.en.0188",
-              "answer": "LAMP",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.17",
-            "word": "KLUKKA",
-            "reference": {
-              "entryId": "legacy.en.0189",
-              "answer": "CLOCK",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.18",
-            "word": "SPEGILL",
-            "reference": {
-              "entryId": "legacy.en.0190",
-              "answer": "MIRROR",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.19",
-            "word": "SKÓLI",
-            "reference": {
-              "entryId": "legacy.en.0262",
-              "answer": "SCHOOL",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.20",
-            "word": "BLÝANTUR",
-            "reference": {
-              "entryId": "danish.beginner.79.25",
-              "answer": "BLYANT",
-              "language": "da",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.21",
-            "word": "PENNI",
-            "reference": {
-              "entryId": "legacy.en.0202",
-              "answer": "PEN",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.22",
-            "word": "PAPPÍR",
-            "reference": {
-              "entryId": "danish.beginner.79.24",
-              "answer": "PAPIR",
-              "language": "da",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.23",
-            "word": "TASKA",
-            "reference": {
-              "entryId": "legacy.en.0204",
-              "answer": "BAG",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.24",
-            "word": "REGNHLÍF",
-            "reference": {
-              "entryId": "legacy.en.0212",
-              "answer": "UMBRELLA",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.25",
-            "word": "BANANI",
-            "reference": {
-              "entryId": "legacy.en.0088",
-              "answer": "BANANA",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.26",
-            "word": "APPELSÍNA",
-            "reference": {
-              "entryId": "danish.beginner.88.11",
-              "answer": "APPELSIN",
-              "language": "da",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.27",
-            "word": "OSTUR",
-            "reference": {
-              "entryId": "legacy.en.0093",
-              "answer": "CHEESE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.28",
-            "word": "SMJÖR",
-            "reference": {
-              "entryId": "legacy.en.0101",
-              "answer": "BUTTER",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.29",
-            "word": "SYKUR",
-            "reference": {
-              "entryId": "danish.beginner.88.02",
-              "answer": "SUKKER",
-              "language": "da",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.30",
-            "word": "KARTAFLA",
-            "reference": {
-              "entryId": "legacy.en.0118",
-              "answer": "POTATO",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.31",
-            "word": "GULRÓT",
-            "reference": {
-              "entryId": "legacy.en.0117",
-              "answer": "CARROT",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.32",
-            "word": "VÖRUBÍLL",
-            "reference": {
-              "entryId": "legacy.en.0200",
-              "answer": "TRUCK",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.33",
-            "word": "BÍLL",
-            "reference": {
-              "entryId": "legacy.en.0192",
-              "answer": "CAR",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.34",
-            "word": "REIÐHJÓL",
-            "reference": {
-              "entryId": "legacy.en.0193",
-              "answer": "BIKE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.35",
-            "word": "BÁTUR",
-            "reference": {
-              "entryId": "legacy.en.0194",
-              "answer": "BOAT",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.36",
-            "word": "FLUGVÉL",
-            "reference": {
-              "entryId": "legacy.en.0207",
-              "answer": "AIRPLANE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.37",
-            "word": "LEST",
-            "reference": {
-              "entryId": "legacy.en.0195",
-              "answer": "TRAIN",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.38",
-            "word": "BOLTI",
-            "reference": {
-              "entryId": "legacy.en.0182",
-              "answer": "BALL",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.39",
-            "word": "GLAS",
-            "reference": {
-              "entryId": "legacy.en.0205",
-              "answer": "GLASS",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.40",
-            "word": "DISKUR",
-            "reference": {
-              "entryId": "legacy.en.0206",
-              "answer": "PLATE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.41",
-            "word": "BRÚÐA",
-            "reference": {
-              "entryId": "legacy.en.0191",
-              "answer": "DOLL",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.42",
-            "word": "BANGSI",
-            "reference": {
-              "entryId": "legacy.en.0197",
-              "answer": "TEDDY",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.43",
-            "word": "PÚSLUSPIL",
-            "reference": {
-              "entryId": "legacy.en.0198",
-              "answer": "PUZZLE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.44",
-            "word": "STROKLEÐUR",
-            "reference": {
-              "entryId": "legacy.en.0203",
-              "answer": "ERASER",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.45",
-            "word": "SÍMI",
-            "reference": {
-              "entryId": "legacy.en.0209",
-              "answer": "PHONE",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.46",
-            "word": "TÖLVA",
-            "reference": {
-              "entryId": "legacy.en.0210",
-              "answer": "COMPUTER",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.47",
-            "word": "MYNDAVÉL",
-            "reference": {
-              "entryId": "legacy.en.0211",
-              "answer": "CAMERA",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
-          },
-          {
-            "entryId": "is.ordinary.02.48",
-            "word": "BAKPOKI",
-            "reference": {
-              "entryId": "legacy.en.0213",
-              "answer": "BACKPACK",
-              "language": "en",
-              "pairs": 12,
-              "bankBaseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0"
-            }
+      "newBlockLevelCounts": {
+        "hard": 8,
+        "medium": 16,
+        "easy": 8
+      },
+      "individualReferences": [
+        {
+          "entryId": "is.ordinary.03.01",
+          "word": "HLAUPA",
+          "level": "hard",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0341",
+            "answer": "RUN",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
           }
-        ],
-        "ordinaryRuntimeCatalogueEntries": 19450,
-        "visibleIcelandicLanguageOptions": 0
-      },
+        },
+        {
+          "entryId": "is.ordinary.03.02",
+          "word": "BORÐA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0342",
+            "answer": "EAT",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.03",
+          "word": "SOFA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0343",
+            "answer": "SLEEP",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.04",
+          "word": "LEIKA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0344",
+            "answer": "PLAY",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.05",
+          "word": "TEIKNA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0345",
+            "answer": "DRAW",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.06",
+          "word": "SYNGJA",
+          "level": "hard",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0346",
+            "answer": "SING",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.07",
+          "word": "DANSA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0347",
+            "answer": "DANCE",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.08",
+          "word": "HOPPA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0348",
+            "answer": "JUMP",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.09",
+          "word": "SYNDA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0349",
+            "answer": "SWIM",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.10",
+          "word": "LESA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0350",
+            "answer": "READ",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.11",
+          "word": "SKRIFA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0351",
+            "answer": "WRITE",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.12",
+          "word": "BAKA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0352",
+            "answer": "BAKE",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.13",
+          "word": "ELDA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0353",
+            "answer": "COOK",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.14",
+          "word": "HLÆJA",
+          "level": "hard",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0354",
+            "answer": "LAUGH",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.15",
+          "word": "DREKKA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0355",
+            "answer": "DRINK",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.16",
+          "word": "KLIFRA",
+          "level": "medium",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0356",
+            "answer": "CLIMB",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.17",
+          "word": "BYGGJA",
+          "level": "hard",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0357",
+            "answer": "BUILD",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.18",
+          "word": "MÁLA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0358",
+            "answer": "PAINT",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.19",
+          "word": "DREYMA",
+          "level": "hard",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0359",
+            "answer": "DREAM",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.20",
+          "word": "HUGSA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0360",
+            "answer": "THINK",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.21",
+          "word": "ÞRÍFA",
+          "level": "hard",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0361",
+            "answer": "CLEAN",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.22",
+          "word": "KASTA",
+          "level": "medium",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0362",
+            "answer": "THROW",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.23",
+          "word": "GRAFA",
+          "level": "medium",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0363",
+            "answer": "DIG",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.24",
+          "word": "FLJÚGA",
+          "level": "hard",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "legacy.en.0364",
+            "answer": "FLY",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.25",
+          "word": "FLAUTA",
+          "level": "medium",
+          "primaryInfinitiveRead": false,
+          "reference": {
+            "entryId": "legacy.en.0365",
+            "answer": "WHISTLE",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.26",
+          "word": "GANGA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.walk",
+            "answer": "WALK",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.27",
+          "word": "TALA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.talk",
+            "answer": "TALK",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.28",
+          "word": "BROSA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.smile",
+            "answer": "SMILE",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.29",
+          "word": "GRÁTA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.cry",
+            "answer": "CRY",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.30",
+          "word": "TELJA",
+          "level": "medium",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.count",
+            "answer": "COUNT",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.31",
+          "word": "HJÁLPA",
+          "level": "hard",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.help",
+            "answer": "HELP",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        },
+        {
+          "entryId": "is.ordinary.03.32",
+          "word": "GEFA",
+          "level": "easy",
+          "primaryInfinitiveRead": true,
+          "reference": {
+            "entryId": "beginner.en.20261104.verb.give",
+            "answer": "GIVE",
+            "language": "en",
+            "pairs": 12,
+            "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+          }
+        }
+      ],
       "findings": [
         {
-          "id": "is02-primary-evidence",
-          "reproduction": "Första källblocket hade14 öppna primära lemma-/genusbekräftelser. Ny läsning hittar individuella fakta förHUNDUR,KIND,BÓK,SÓL,TRÉ,STEINN,SNJÓR;övriga sju lämnas öppna.",
-          "impact": "Källstadiet behöver skilja kontrollerade språkfakta från modellbeslut så elever senare inte får obelagda genusuppgifter presenterade som fullt accepterade. Inget av orden är ännu spelbart.",
-          "scope": "Endast dictionary-metadata och kontrollräknare för7 befintliga källkandidater;inga tidigare svar,ledtrådar,nivåer eller historiska körningsrader ändras.",
-          "rootCause": "Dynamiska uppslag gav ofta JavaScript-skal eller saknade indexerat träffstöd;ett misslyckat uppslag är inte positivt belägg.",
-          "fix": "Separat13-raders primärbeläggsledger:7 befintliga och6 nya lemma/genus. Fulla ordboksuppslag och modersmålsacceptans hålls separata.",
-          "retest": "13 individuella metadataanknytningar mot exakt ID,svar,genus,URL och fortsatt falsk full-entry-flagga. Äldre källtexter/nivåer jämförs separat före sparning."
-        },
-        {
-          "id": "is02-multiple-source-blocks",
-          "reproduction": "Kandidatkompilatorn krävde exakt24 poster och saknade sammanfogning av flera isolerade källblock. Ett granskat andra block kunde därmed inte förberedas i samma kandidatmodell.",
-          "impact": "Risk för att ett nästa språkblock får en separat eller okontrollerad nivå-/svarsmodell före framtida integration. Detta var ett källverktygsproblem,inte en observerad elevregression.",
-          "scope": "Fristående isländsk kandidatkompilator och nya källtester;ingen gemensam språkregistrering,spelbank eller Bornholmslek-bank.",
-          "rootCause": "Det första blockets storlek låg hårdkodad i kandidatverktyget.",
-          "fix": "Validera varje blocks verkliga poster/källpar/återanvända par mot dess deklarerade tal. Sammanfoga källblock med avvisning av dubbla svar/ID:n även mellan block,med fortsatt draft-status och0 publicerade poster.",
-          "retest": "24+48 kandidater,936 direkt/vagt-uppslag,svarens gemener/NFD/diakriter och72 individuella nivåmappningar. Negativa prov för falska räknare,fel locale,för tidig synlighet/publicering,dubbla block och ändrad stödreferens."
+          "id": "is03-verb-source-model",
+          "reproduction": "Den befintliga kandidatkompilatorn antog noun ochsingular för varje rad och avvisade därmed ett verbblock.",
+          "studentTeacherImpact": "Framtida integration skulle annars riskera falsk ordklass/genus eller fel förväntad svarsform. Inget av det nya språket är ännu spelbart.",
+          "scope": "Isolerad isländsk källkompilator,32 verbkällor ochtester;ingen runtime,UI eller Bornholmslek-bank ändras.",
+          "rootCause": "Första två källblocken bestod endast av substantiv ochverktygets metadata var hårdkodad för dem.",
+          "fix": "Egen verbgren kräver infinitiv ochtydlig svarsformsinstruktion,förbjuder genus/tal,bevarar substantivgrenen ochkontrollerar den återanvända referensens ordklass/övningstyp.",
+          "retest": "416 individuella direkt/vagt-uppslag,32 exakta svar ochnivåer,Unicode/gemener samt avvisning av að-prefix,engelskt svar,böjda alias,fel verbform/genus/tal ochsaknad svarsformsinstruktion. Alla72 tidigare kandidater bevaras."
         }
       ],
       "verification": {
@@ -2564,12 +2427,13 @@
         "applicationTypecheck": true,
         "targetedLint": true,
         "focusedTests": {
-          "passed": 1054,
-          "files": 5,
+          "passed": 1506,
+          "files": 6,
           "failed": 0,
           "source01Cases": 339,
-          "source02AndEvidenceCases": 689,
-          "currentPublishedBankPolicyAndStatusCases": 26
+          "source02Cases": 689,
+          "source03Cases": 452,
+          "publishedPolicyAndStatusCases": 26
         },
         "actualTTS": false,
         "actualBrowser": false,
@@ -2577,33 +2441,25 @@
         "independentNativeSpeaker": false,
         "wholeRuntimeBankStructurallyIdentical": true,
         "visibleIcelandicLanguageOptions": 0,
-        "preservationChecks": "24 äldre källraders svar,ledtrådar,nivåer och stödpar exakt bevarade. Alla tidigare current-workstream-rötter förutom languageContinuation oförändrade;alla gamla historikrader/matrisrader bevarade. Sju färska Bornholmslek-filer exakt verifierade mot Git-blob-SHA. Hela runtimebanken strukturellt identisk,19450 poster."
-      },
-      "preservation": "24 gamla källkandidater bevaras i svar,ledtrådar,nivåer,betydelselänkar och12 stödpar.48 nya hålls utanför runtime. Tidigare ord-/GUI-/ljudhistorik och Bornholmslek-filer frånfärsk bas bevaras;endast ordinarie källcheckpoint förs vidare.",
-      "next": "Fortsätt isländskt källbygge med fler individuella ordklasser,nivåer,kategorier/teman och grammatikkontexter.49 primära lemma-/genusbekräftelser är öppna:7 frånförsta blocket och42 frånnästa. Bygg ordinarie UI/tangentbord/röstval innan språkaktivering;håll isländska dolt tills införandet är klart och avgränsat från Bornholmslek. Danska fem äldre sångsammanhang/Trollmor och verklig språk-/röst-/enhetsacceptans är fortfarande separata uppföljningar enligt175. Därefter italienska→en-US→en-CA→en-AU;Babblarna och helspelsgranskning följer huvudordningen.",
-      "authoringReviewAdjustments": [
-        {
-          "word": "FÓTUR",
-          "finding": "Första osparade direktledtråden beskrev den nedersta delen av fætinum,vilket kan bli cirkulärt för vald fotbetydelse.",
-          "impact": "Ledtråden behöver skilja foten från benet. Ingen publicerad elevregression.",
-          "rootCause": "Fótur kan omfatta både ben och fot;den valda referensen är enbart foot.",
-          "fix": "Direktledtråden använder nu fótleggnum som tydlig referens för benet. Vaga ledtråden använder sock/skokontext.",
-          "retest": "Exakt vald FOOT-referens ochsamtliga13 kandidatpar kontrollerade;native-speakeracceptans öppen."
+        "initialTypecheck": {
+          "passed": true,
+          "log": "run110-tsc.log"
         },
-        {
-          "word": "SPEGILL",
-          "finding": "Första osparade ledtråden använde sammansättningen spegilmynd nära svarets stam.",
-          "impact": "En definition utan den närliggande ordstammen ger ett bättre eget ordval. Ingen publicerad elevregression.",
-          "rootCause": "Spegilmynd valdes som bekväm beskrivning vid författandet.",
-          "fix": "Beskrivningen handlar nu om ljusreflexion och bilden framför ytan;den indirekta ledtråden behåller en konkret handrörelse.",
-          "retest": "Native direkt/vagt-par och12 återanvända stödpar kontrollerade i kandidatmodellen;ingen faktisk bild-/röstacceptans påstås."
+        "finalConcurrentTypecheck": {
+          "passed": false,
+          "exitCode": 137,
+          "diagnostics": "Process killed;no type diagnostics. Retried separately before saving."
+        },
+        "finalIsolatedTypecheck": {
+          "passed": true,
+          "exitCode": 0,
+          "log": "run110-retry-tsc.log"
         }
-      ],
-      "qaHarnessNotes": [
-        "Ett avslutande npm-omprov startades först i arbetsytans överordnade katalog och gav ENOENT för package.json. Det efterföljande npx-anropet avbröts;inget testresultat räknas därifrån. Slutkontroller kördes därefter med projektets befintliga verktyg i run109-work. Ingen dependency- eller package-lock-ändring ingår."
-      ]
+      },
+      "next": "Fortsätt isländska med fler individuella nivåer,ordklasser,kategorier/teman och grammatikkontexter.49 primära substantivbekräftelser och7 infinitivbekräftelser kvarstår;detta är inte full språkacceptans. Förbered UI,tangentbord och röstval före språkaktivering;håll språket dolt tills införandet är klart. Danska fem äldre sångsammanhang/Trollmor samt faktisk språk-/röst-/enhetsacceptans följs separat enligt175. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
+      "preservation": "Samtliga72 tidigare källkandidater exakt bevarade. Hela19450-posters runtimebanken oförändrad. Alla äldre historikrader ochstatusrötter förutom languageContinuation bevarade;8 senaste Bornholmslek-filer verifierade mot färsk bas-SHA."
     },
-    "next": "Fortsätt isländskt källbygge med fler individuella ordklasser,nivåer,kategorier/teman och grammatikkontexter.49 primära lemma-/genusbekräftelser är öppna:7 frånförsta blocket och42 frånnästa. Bygg ordinarie UI/tangentbord/röstval innan språkaktivering;håll isländska dolt tills införandet är klart och avgränsat från Bornholmslek. Danska fem äldre sångsammanhang/Trollmor och verklig språk-/röst-/enhetsacceptans är fortfarande separata uppföljningar enligt175. Därefter italienska→en-US→en-CA→en-AU;Babblarna och helspelsgranskning följer huvudordningen.",
+    "next": "Fortsätt isländska med fler individuella nivåer,ordklasser,kategorier/teman och grammatikkontexter.49 primära substantivbekräftelser och7 infinitivbekräftelser kvarstår;detta är inte full språkacceptans. Förbered UI,tangentbord och röstval före språkaktivering;håll språket dolt tills införandet är klart. Danska fem äldre sångsammanhang/Trollmor samt faktisk språk-/röst-/enhetsacceptans följs separat enligt175. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2896,6 +2752,15 @@
         "baseCommit": "0da47c553f5ac27633d390446e6edccd28229cc0",
         "source": "content/source/icelandic-02.json",
         "report": "docs/content-review/icelandic-source-02.json",
+        "newEntries": 0,
+        "reviewedPairs": 0,
+        "stage": "ordinary-source-candidate-not-runtime"
+      },
+      "icelandic03": {
+        "date": "2026-11-14T17:20:53.605948Z",
+        "baseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c",
+        "source": "content/source/icelandic-03.json",
+        "report": "docs/content-review/icelandic-source-03.json",
         "newEntries": 0,
         "reviewedPairs": 0,
         "stage": "ordinary-source-candidate-not-runtime"
@@ -40474,5 +40339,521 @@
     "qaHarnessNotes": [
       "Ett avslutande npm-omprov startades först i arbetsytans överordnade katalog och gav ENOENT för package.json. Det efterföljande npx-anropet avbröts;inget testresultat räknas därifrån. Slutkontroller kördes därefter med projektets befintliga verktyg i run109-work. Ingen dependency- eller package-lock-ändring ingår."
     ]
+  },
+  "icelandic03": {
+    "id": "icelandic03",
+    "date": "2026-11-14T17:20:53.605948Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedIcelandicEntries": 0,
+    "source": "content/source/icelandic-03.json",
+    "report": "docs/content-review/icelandic-source-03.json",
+    "stage": "ordinary-source-candidate-not-runtime",
+    "scope": "32 nya isländska verbkandidater med egna infinitivsvar,nivåbeslut och32 direkt/vagt-par;384 befintliga stödpar återanvänds utan ny semantisk granskning. Totalt104 källkandidater:72 substantiv och32 verb,1352 källpar.25 primära infinitivbelägg,7 öppna.0 nya spelbara poster och ingen språkaktivering.",
+    "sourceReviewCounters": {
+      "newStagedEntries": 32,
+      "stagedEntries": 104,
+      "stagedNouns": 72,
+      "stagedVerbs": 32,
+      "newNativeModelPairs": 32,
+      "reusedSupportPairs": 384,
+      "newBlockCandidateLookupPairs": 416,
+      "cumulativeCandidateLookupPairs": 1352,
+      "newRuntimeEntries": 0,
+      "newRuntimeReviewedPairs": 0
+    },
+    "lexicalEvidence": {
+      "primaryInfinitiveRead": 25,
+      "primaryInfinitiveConfirmationOpen": 7,
+      "olderNounPrimaryConfirmationOpen": 49,
+      "fullDictionarySenseReads": 0,
+      "independentNativeAcceptance": false,
+      "source": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+      "author": "Þorbjörg Halldórsdóttir",
+      "section": "2.2.3,printed pages55–59,andthe surrounding verb grammar. Lemma/infinitivefacts only;no paradigms or definitions copied.",
+      "openWords": [
+        "KLIFRA",
+        "BYGGJA",
+        "DREYMA",
+        "ÞRÍFA",
+        "KASTA",
+        "GRAFA",
+        "FLAUTA"
+      ]
+    },
+    "newBlockLevelCounts": {
+      "hard": 8,
+      "medium": 16,
+      "easy": 8
+    },
+    "individualReferences": [
+      {
+        "entryId": "is.ordinary.03.01",
+        "word": "HLAUPA",
+        "level": "hard",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0341",
+          "answer": "RUN",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.02",
+        "word": "BORÐA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0342",
+          "answer": "EAT",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.03",
+        "word": "SOFA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0343",
+          "answer": "SLEEP",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.04",
+        "word": "LEIKA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0344",
+          "answer": "PLAY",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.05",
+        "word": "TEIKNA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0345",
+          "answer": "DRAW",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.06",
+        "word": "SYNGJA",
+        "level": "hard",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0346",
+          "answer": "SING",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.07",
+        "word": "DANSA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0347",
+          "answer": "DANCE",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.08",
+        "word": "HOPPA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0348",
+          "answer": "JUMP",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.09",
+        "word": "SYNDA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0349",
+          "answer": "SWIM",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.10",
+        "word": "LESA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0350",
+          "answer": "READ",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.11",
+        "word": "SKRIFA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0351",
+          "answer": "WRITE",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.12",
+        "word": "BAKA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0352",
+          "answer": "BAKE",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.13",
+        "word": "ELDA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0353",
+          "answer": "COOK",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.14",
+        "word": "HLÆJA",
+        "level": "hard",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0354",
+          "answer": "LAUGH",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.15",
+        "word": "DREKKA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0355",
+          "answer": "DRINK",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.16",
+        "word": "KLIFRA",
+        "level": "medium",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0356",
+          "answer": "CLIMB",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.17",
+        "word": "BYGGJA",
+        "level": "hard",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0357",
+          "answer": "BUILD",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.18",
+        "word": "MÁLA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0358",
+          "answer": "PAINT",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.19",
+        "word": "DREYMA",
+        "level": "hard",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0359",
+          "answer": "DREAM",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.20",
+        "word": "HUGSA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0360",
+          "answer": "THINK",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.21",
+        "word": "ÞRÍFA",
+        "level": "hard",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0361",
+          "answer": "CLEAN",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.22",
+        "word": "KASTA",
+        "level": "medium",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0362",
+          "answer": "THROW",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.23",
+        "word": "GRAFA",
+        "level": "medium",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0363",
+          "answer": "DIG",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.24",
+        "word": "FLJÚGA",
+        "level": "hard",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "legacy.en.0364",
+          "answer": "FLY",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.25",
+        "word": "FLAUTA",
+        "level": "medium",
+        "primaryInfinitiveRead": false,
+        "reference": {
+          "entryId": "legacy.en.0365",
+          "answer": "WHISTLE",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.26",
+        "word": "GANGA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.walk",
+          "answer": "WALK",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.27",
+        "word": "TALA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.talk",
+          "answer": "TALK",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.28",
+        "word": "BROSA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.smile",
+          "answer": "SMILE",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.29",
+        "word": "GRÁTA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.cry",
+          "answer": "CRY",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.30",
+        "word": "TELJA",
+        "level": "medium",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.count",
+          "answer": "COUNT",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.31",
+        "word": "HJÁLPA",
+        "level": "hard",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.help",
+          "answer": "HELP",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      },
+      {
+        "entryId": "is.ordinary.03.32",
+        "word": "GEFA",
+        "level": "easy",
+        "primaryInfinitiveRead": true,
+        "reference": {
+          "entryId": "beginner.en.20261104.verb.give",
+          "answer": "GIVE",
+          "language": "en",
+          "pairs": 12,
+          "bankBaseCommit": "c48ae73017a1885c1ce439be2a0bb9bfb6254c3c"
+        }
+      }
+    ],
+    "findings": [
+      {
+        "id": "is03-verb-source-model",
+        "reproduction": "Den befintliga kandidatkompilatorn antog noun ochsingular för varje rad och avvisade därmed ett verbblock.",
+        "studentTeacherImpact": "Framtida integration skulle annars riskera falsk ordklass/genus eller fel förväntad svarsform. Inget av det nya språket är ännu spelbart.",
+        "scope": "Isolerad isländsk källkompilator,32 verbkällor ochtester;ingen runtime,UI eller Bornholmslek-bank ändras.",
+        "rootCause": "Första två källblocken bestod endast av substantiv ochverktygets metadata var hårdkodad för dem.",
+        "fix": "Egen verbgren kräver infinitiv ochtydlig svarsformsinstruktion,förbjuder genus/tal,bevarar substantivgrenen ochkontrollerar den återanvända referensens ordklass/övningstyp.",
+        "retest": "416 individuella direkt/vagt-uppslag,32 exakta svar ochnivåer,Unicode/gemener samt avvisning av að-prefix,engelskt svar,böjda alias,fel verbform/genus/tal ochsaknad svarsformsinstruktion. Alla72 tidigare kandidater bevaras."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "focusedTests": {
+        "passed": 1506,
+        "files": 6,
+        "failed": 0,
+        "source01Cases": 339,
+        "source02Cases": 689,
+        "source03Cases": 452,
+        "publishedPolicyAndStatusCases": 26
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "visibleIcelandicLanguageOptions": 0,
+      "initialTypecheck": {
+        "passed": true,
+        "log": "run110-tsc.log"
+      },
+      "finalConcurrentTypecheck": {
+        "passed": false,
+        "exitCode": 137,
+        "diagnostics": "Process killed;no type diagnostics. Retried separately before saving."
+      },
+      "finalIsolatedTypecheck": {
+        "passed": true,
+        "exitCode": 0,
+        "log": "run110-retry-tsc.log"
+      }
+    },
+    "next": "Fortsätt isländska med fler individuella nivåer,ordklasser,kategorier/teman och grammatikkontexter.49 primära substantivbekräftelser och7 infinitivbekräftelser kvarstår;detta är inte full språkacceptans. Förbered UI,tangentbord och röstval före språkaktivering;håll språket dolt tills införandet är klart. Danska fem äldre sångsammanhang/Trollmor samt faktisk språk-/röst-/enhetsacceptans följs separat enligt175. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
+    "preservation": "Samtliga72 tidigare källkandidater exakt bevarade. Hela19450-posters runtimebanken oförändrad. Alla äldre historikrader ochstatusrötter förutom languageContinuation bevarade;8 senaste Bornholmslek-filer verifierade mot färsk bas-SHA."
   }
 }

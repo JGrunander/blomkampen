@@ -18,18 +18,21 @@ function compile(source,bank){
   assert.equal(row.displayWord,row.displayWord.normalize('NFC').toLocaleUpperCase('is-IS'));
   assert([...row.displayWord].every(letter=>source.alphabet.includes(letter)));
   assert(['easy','medium','hard'].includes(row.level)&&row.levelReason.trim());
-  assert(['masculine','feminine','neuter'].includes(row.grammaticalGender));
-  assert.deepEqual(row.acceptedAnswers,[row.displayWord]);assert.equal(row.partOfSpeech,'noun');
+  assert(['noun','verb'].includes(row.partOfSpeech));
+  if(row.partOfSpeech==='noun')assert(['masculine','feminine','neuter'].includes(row.grammaticalGender));
+  else {assert.equal(row.verbForm,'infinitive');assert(row.answerFormInstruction?.trim());assert.equal(row.grammaticalGender,undefined);assert.equal(row.grammaticalNumber,undefined);}
+  assert.deepEqual(row.acceptedAnswers,[row.displayWord]);
   assert(row.hint.trim()&&row.vagueHint.trim()&&row.hint!==row.vagueHint);
   const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
   assert(reference&&reference.displayWord===row.reusedSupportEvidence.answer&&reference.language===row.reusedSupportEvidence.language);
+  assert.equal(reference.partOfSpeech,row.partOfSpeech);assert.equal(reference.exerciseType,'vocabulary');
   assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds,row.categoryIds);
   assert.deepEqual(Object.keys(row.hintTranslations),locales);
   // The runtime adapter applies the established hint orthography rules. Raw
   // source and adapted bank must agree after that same punctuation formatting.
   for(const locale of locales){const actual=exerciseHint(bank,reference,locale),saved=row.hintTranslations[locale];assert(actual&&saved);assert.equal(formatHintText(actual.hint,locale),formatHintText(saved.hint,locale));assert.equal(formatHintText(actual.vagueHint,locale),formatHintText(saved.vagueHint,locale));assert(saved.hint.trim()&&saved.vagueHint.trim()&&saved.hint!==saved.vagueHint);}
   levels[row.entryId]={word:row.displayWord,level:row.level};
-  return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:'noun',grammaticalGender:row.grammaticalGender,grammaticalNumber:'singular',exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
+  return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:row.partOfSpeech,...(row.partOfSpeech==='noun'?{grammaticalGender:row.grammaticalGender,grammaticalNumber:'singular'}:{verbForm:'infinitive',answerFormInstruction:row.answerFormInstruction}),exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
  });
  assert.equal(entries.length,source.stagedEntries);
  assert.equal(source.newNativePairs,entries.length);assert.equal(source.reusedSupportPairs,entries.length*locales.length);
