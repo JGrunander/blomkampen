@@ -3683,3 +3683,8 @@ Run104: Produktionsbygge och 575 riktade prov i sex filer passerade. Full app-ty
 ### Stora arbetslistan – xx:16 · danish172 · 2026-11-14T11:32:18.541Z
 
 Avstämning av132 tidigare författade par för11 befintliga danska poster:8 interjektioner,2 adverbiella uttryck och1 tidsuttryck med befintlig prepositionstagg. Två direkttexter preciseras;130 oförändrade par räknas inte som ny semantisk granskning.0 nya ord. Historiska källor37/82/104 bevaras. Individuellt register, fynd,reproduktion,konsekvens,grundorsak och omtest finns i docs/content-review/danish-small-pos-172.json. Svar,nivåer,kategorier,GUI och ljudbanker bevaras. Det öppna typfelet i separat ljudkod följer med som begränsning och räknas inte som löst.
+
+
+### Stora arbetslistan – xx:16 · danish173 · 2026-11-14T12:17:43.008Z
+
+45 befintliga räkneord:30 grundtal och15 ordningstal, med540 historiska ledtrådspar på12 språk. Befintliga nivåer och accepterade svar avstäms. Tre separata sångposter utesluts. Ingen ny semantisk granskning eller innehållsändring. Individuella käll- och nivåbelägg samt reproducerbar kontroll finns i docs/content-review/danish-numeral-coverage-173.json. Ingen bank-,nivå-,GUI- eller ljudändring. Fem äldre exakta sångkontexter och Trollmor är fortsatt öppna.
