@@ -1003,7 +1003,7 @@
     z-index: 80;
   }
 }
-@media (min-width: 1024px), (max-width: 767px) and (orientation: portrait) {
+@media (min-width: 1024px) {
   .word-game-shell .size-panel[data-visible="true"] > div { width: 100%; max-width: 100%; }
   .word-game-shell .size-panel[data-visible="true"] > div > div {
     flex-direction: column;
@@ -1015,6 +1015,20 @@
   }
   .word-game-shell .size-panel[data-visible="true"] > div > div > button { min-height: 38px; }
   .word-game-shell .size-panel[data-visible="true"] input[type="range"] { max-width: 140px; }
+}
+/* On phones only the keyboard game's side panel uses the vertical controls. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .word-game-shell .flower-panel-layout > .size-panel[data-visible="true"] > div { width: 100%; max-width: 100%; }
+  .word-game-shell .flower-panel-layout > .size-panel[data-visible="true"] > div > div {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    border-radius: 20px;
+    width: 100%;
+    padding: 8px;
+  }
+  .word-game-shell .flower-panel-layout > .size-panel[data-visible="true"] > div > div > button { min-height: 38px; }
+  .word-game-shell .flower-panel-layout > .size-panel[data-visible="true"] input[type="range"] { max-width: 140px; }
 }
 
 /* First-visit help stays separate from the flower's size-menu control. */
