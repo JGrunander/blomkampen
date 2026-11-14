@@ -3619,3 +3619,19 @@ Slutligt statusomtest efter checkpoint-/historikuppdatering och regenerering:23 
 Verifiering163:654 tester/7 filer före fyra sista textputsningar. Ett för tidigt omtest under regenereringen gav176 pass/4 fail mot äldre genererade klausuler; efter färdigt produktionsbygge passerade180/180 tester i3 filer. App-TSC, riktad lint, Node-syntax och20460 faktiska danska ledtrådsuppslag godkända. Separat bankdiff visar bara hintTranslations i12 danska poster,74 ändrade par/97 texter,0 nya poster och all övrig bank bevarad. Ingen faktisk TTS/browser/iPad-/modersmålsacceptans, Cloudflare-prob eller manuell deployment.
 
 Slutligt statusomtest163 efter metadatauppdatering och regenerering:23 tester/2 filer godkända. Sparning mot färsk main med expected-SHA; ingen extra deployment.
+
+
+### Stora arbetslistan – xx:16 · danish164 · 2026-11-14T08:16:29.072397Z
+
+144 par för12 danska egenskapsadjektiv på12 ledtrådsspråk.39 par/46 texter förbättrade,105 par behållna;0 nya ord. Individuella språkbeslut i content/source/danish-164.json; fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest i docs/content-review/danish-clues-164.json. VARM skiljs från färsk/behaglig och koreanska direkttexter förklarar valda egenskaper. Fem gruppers vaga jämförelsefragment blir vardagsscener.70 av122 adjektiv avgränsat på12 språk/840 par,inte helbanksacceptans. Svar/nivåer/kategorier och GUI/Bornholmslek/scheman bevaras. Fem sångkontexter/Trollmor och verklig röst-/enhetsacceptans kvarstår.
+
+
+### Stora arbetslistan – xx:16 · danish165 · 2026-11-14T08:18:55.382072Z
+
+144 par för12 danska egenskapsadjektiv på12 ledtrådsspråk.53 par/59 texter förbättrade,91 par behållna;0 nya ord. Individuella språkbeslut i content/source/danish-165.json; fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest i docs/content-review/danish-clues-165.json. Smakord får valda smakdefinitioner i stället för falskt exklusiva motsatser; kraft/pris/uppgiftssvårighet får konkreta relativa exempel.82 av122 adjektiv avgränsat på12 språk/984 par,inte helbanksacceptans. Svar/nivåer/kategorier och GUI/Bornholmslek/scheman bevaras. Fem sångkontexter/Trollmor och verklig röst-/enhetsacceptans kvarstår.
+
+Gemensam verifiering164–165:497 tester/6 filer godkända,314 nya testfall i två filer; app-TSC (4GiB),riktad lint,Node-syntax,innehålls-/produktionsbygge och20460 faktiska danska ledtrådsuppslag godkända. Bankdiff ändrar endast tillåtna ledtrådsfält i24 befintliga danska poster:92 par/105 texter.288 par individuellt modellbedömda;196 behållna,0 nya ord,1705 danska/19450 totalt. Aktuellt register159–165 omfattar82 av122 adjektiv×12 språk/984 par,inte helbanksacceptans.
+
+Separat gemensam testrättning: första körningen496 pass/1 fail eftersom isländskt käll-QA-test låste global aktiv ljudlokal till is. Färsk main hade gått till it. Testet följer nu språkets egen checkpoint för historik och global aktuell projektion oberoende av språkval. Fyra äldre explicit-any-fel i samma testfil rättades med en ID/workstream-typ efter riktad lint. Efter rättning497/497 samt riktad lint och app-TSC godkända. Ingen ljudbank eller ljud-/GUI-checkpoint ändrad och inga extra ord/par räknas för testrättningen. Faktisk TTS/browser/iPad och oberoende språkacceptans kvarstår. Ingen Cloudflare-prob,manuell deployment eller schemauppdatering.
+
+Slutligt omtest efter checkpoint165,historik,gemensam testtypning och regenerering:497/497 i6 filer godkända. Sparning med färsk main och expected-SHA; ingen separat deployment.

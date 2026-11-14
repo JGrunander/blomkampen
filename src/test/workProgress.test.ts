@@ -1,5 +1,6 @@
 import {createRequire} from 'node:module';
 import {describe,it,expect} from 'vitest';
+type HistoryIdentity={id:string;workstream?:string};
 const require=createRequire(import.meta.url);
 const {progressFor,assertRunMatches}=require('../../scripts/build-progress.cjs');
 import {readFileSync} from 'node:fs';
@@ -58,7 +59,7 @@ it('shows the current language next step without reviving obsolete blanket work'
 
 it('reports object-sound moment counts separately from the full English bank',()=>{
  const history=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
- const row=history.find((r:any)=>r.id==='objectSoundFix20261112');
+ const row=history.find((r:HistoryIdentity)=>r.id==='objectSoundFix20261112');
  expect(row.objectSoundBaseTasks).toBe(13);expect(row.objectSoundVariants).toBe(13);
  expect(row.baseTasks).toBe(596);expect(row.variants).toBe(4597);
 });
@@ -115,9 +116,9 @@ it('projects the user-completed sound/fullscreen block without certifying device
 
 it('enforces explicit Bornholmslek counters in every saved historical row, not only the latest',()=>{
  const runs=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
- const oral=runs.filter((run:any)=>run.workstream==='sound-play');
+ const oral=runs.filter((run:HistoryIdentity)=>run.workstream==='sound-play');
  expect(oral.length).toBeGreaterThan(50);
- expect(oral.find((run:any)=>run.id==='soundPlayJa01ExplicitMoraAndMemoryQA')?.reviewedPairs).toBe(0);
+ expect(oral.find((run:HistoryIdentity)=>run.id==='soundPlayJa01ExplicitMoraAndMemoryQA')?.reviewedPairs).toBe(0);
  expect(()=>progressFor(work,runs)).not.toThrow();
  const old={...oral[0],id:'independent-history-guard'};
  expect(()=>progressFor(work,[old])).not.toThrow();
@@ -129,14 +130,15 @@ it('enforces explicit Bornholmslek counters in every saved historical row, not o
 });
 it('keeps the Icelandic source QA distinct from playable language activation',()=>{
  const sound=work.soundPlayContinuation;
- expect(sound.activeLocale).toBe('is');
+ expect(progressFor(work).soundPlay.active).toBe(sound.activeLocale);
  expect(sound.languages.is.complete).toBe(false);
  expect(sound.languages.is.baseTasks).toBe(0);
  expect(sound.languages.is.variants).toBe(0);
  const draftTotal=Object.values(sound.languages.is.draftMoments).reduce((sum:number,n)=>sum+Number(n),0);
  expect(draftTotal).toBeGreaterThan(0);expect(sound.languages.is.draftBaseTasks).toBe(draftTotal);
  const history=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
- const latest=history.find((run:any)=>run.id===sound.latestCheckpoint);
+ const latest=history.find((run:HistoryIdentity)=>run.id===sound.languages.is.latestCheckpoint);
+ expect(latest?.language).toBe('is');
  expect(latest?.newEntries).toBe(0);
  expect(latest?.reviewedPairs).toBe(0);
  expect(latest?.baseTasks).toBe(0);
