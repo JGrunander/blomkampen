@@ -4,7 +4,7 @@ import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
-import { RotateCcw, Volume2 } from "lucide-react";
+import { RotateCcw, Lightbulb } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
@@ -13,6 +13,15 @@ import { isAudioMuted } from "@/utils/audioMute";
 import { speakText, cancelSpeech } from "@/utils/speechHelper";
 import { thematicCategories } from "@/utils/wordClassHelper";
 import { useSystemReducedMotion } from '@/hooks/useSystemReducedMotion';
+
+const clueLabels = {
+  sv: ["Hör", "Hör ledtråden"], en: ["Listen", "Listen to the clue"],
+  fi: ["Kuuntele", "Kuuntele vihje"], nb: ["Hør", "Hør ledetråden"],
+  da: ["Hør", "Hør ledetråden"], de: ["Anhören", "Hinweis anhören"],
+  es: ["Escucha", "Escucha la pista"], fr: ["Écoute", "Écoute l’indice"],
+  sr: ["Слушај", "Слушај траг"], "zh-Hans": ["听", "听提示"],
+  ja: ["聞く", "ヒントを聞く"], ko: ["듣기", "힌트 듣기"],
+} as const;
 
 interface HintCardProps {
   partOfSpeech?: string;
@@ -116,13 +125,14 @@ const HintCard = ({
               whileHover={reduceMotion ? undefined : { scale: 1.05 }}
               whileTap={reduceMotion ? undefined : { scale: 0.95 }}
               onClick={handleSpeak}
+              style={{ width: "auto", flexBasis: "auto", paddingInline: ".55rem", gap: ".25rem" }}
               className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
-              title={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
-              aria-label={gameText(language, "Läs upp kategori och ledtråd", "Read category and hint aloud", "Прочитај категорију и наговештај")}
+              title={clueLabels[language][1]}
+              aria-label={clueLabels[language][1]}
             >
-              <Volume2 className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
-              <span className="max-w-0 group-hover:max-w-[6rem] group-active:max-w-[6rem] overflow-hidden whitespace-nowrap text-xs sm:text-sm font-bold transition-all duration-200 opacity-0 group-hover:opacity-100 group-active:opacity-100">
-                {gameText(language, "Läs upp", "Listen", "Слушај")}
+              <Lightbulb aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <span style={{ display: "inline" }} className="whitespace-nowrap text-xs sm:text-sm font-bold">
+                {clueLabels[language][0]}
               </span>
             </motion.button>
           ));
