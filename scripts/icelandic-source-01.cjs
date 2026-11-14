@@ -6,6 +6,9 @@ const {formatHintText}=loadTS('src/content/hintOrthography.ts');
 const {normalizeAnswer}=loadTS('src/content/validation.ts');
 function compile(source,bank){
  assert.equal(source.stage,'ordinary-source-candidate-not-runtime');
+ assert.equal(source.wordLanguage,'is');assert.equal(source.locale,'is-IS');
+ assert.equal(source.publishedEntries,0);assert.equal(source.visibleInLanguageOptions,false);
+ assert(Number.isInteger(source.stagedEntries)&&source.stagedEntries>0);
  assert.equal(source.alphabet,'AÁBDÐEÉFGHIÍJKLMNOÓPRSTUÚVXYÝÞÆÖ');
  assert.equal(new Set([...source.alphabet]).size,32);
  const locales=Object.keys(bank.languageVariants);assert.deepEqual(source.clueLocales,[...locales,'is']);
@@ -28,7 +31,23 @@ function compile(source,bank){
   levels[row.entryId]={word:row.displayWord,level:row.level};
   return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:'noun',grammaticalGender:row.grammaticalGender,grammaticalNumber:'singular',exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
  });
- assert.equal(entries.length,24);return{stage:source.stage,visibleInLanguageOptions:false,publishedEntries:0,entries,levels:{is:levels},languageDefinition:{locale:'is-IS',name:'Íslenska',alphabet:source.alphabet},clueLocales:source.clueLocales};
+ assert.equal(entries.length,source.stagedEntries);
+ assert.equal(source.newNativePairs,entries.length);assert.equal(source.reusedSupportPairs,entries.length*locales.length);
+ assert.equal(source.sourcePairs,entries.length*(locales.length+1));
+ return{stage:source.stage,visibleInLanguageOptions:false,publishedEntries:0,entries,levels:{is:levels},languageDefinition:{locale:'is-IS',name:'Íslenska',alphabet:source.alphabet},clueLocales:source.clueLocales};
+}
+function compileSources(sources,bank){
+ assert(sources.length>0);const ids=new Set(),answers=new Set(),entries=[],levels={};
+ const candidates=sources.map(source=>compile(source,bank));
+ for(const candidate of candidates){
+  assert.deepEqual(candidate.clueLocales,candidates[0].clueLocales);
+  for(const entry of candidate.entries){
+   assert(!ids.has(entry.entryId),'Duplicate candidate ID across source blocks');
+   assert(!answers.has(entry.displayWord),'Duplicate candidate answer across source blocks');
+   ids.add(entry.entryId);answers.add(entry.displayWord);entries.push(entry);levels[entry.entryId]=candidate.levels.is[entry.entryId];
+  }
+ }
+ return{...candidates[0],entries,levels:{is:levels}};
 }
 function candidatePair(candidate,entryId,locale){
  const entry=candidate.entries.find(e=>e.entryId===entryId);assert(entry,'Unknown Icelandic candidate');
@@ -36,5 +55,5 @@ function candidatePair(candidate,entryId,locale){
  assert(candidate.clueLocales.includes(locale),'Unavailable clue locale');const pair=entry.hintTranslations[locale];assert(pair);return pair;
 }
 function candidateAnswerMatches(candidate,entryId,value){const entry=candidate.entries.find(e=>e.entryId===entryId);assert(entry,'Unknown Icelandic candidate');const normalize=text=>normalizeAnswer(text,'is',candidate.languageDefinition.locale);return entry.acceptedAnswers.some(answer=>normalize(answer)===normalize(value));}
-module.exports={compile,candidatePair,candidateAnswerMatches};
+module.exports={compile,compileSources,candidatePair,candidateAnswerMatches};
 if(require.main===module){const s=JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-01.json'),'utf8'));const b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));const c=compile(s,b);console.log(JSON.stringify({stagedEntries:c.entries.length,publishedEntries:0,sourcePairs:c.entries.length*c.clueLocales.length,visible:false,explicitLevelMappings:Object.keys(c.levels.is).length}));}

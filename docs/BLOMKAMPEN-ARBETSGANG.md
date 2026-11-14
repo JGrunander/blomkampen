@@ -3703,3 +3703,14 @@ Samlad dansk matris för1705 katalogposter i42 kategorier. Tidigare15720 vokabul
 ### Stora arbetslistan – xx:16 · icelandic01 · 2026-11-14T15:19:47.944Z
 
 Första isländska källblocket:24 egna lemma-/genus-/nivåbeslut och24 nya isländska direkt/vagt-par.288 befintliga stödpar återanvänds för samma konkreta betydelser. Kandidatkompilator med312 uppslag,exakt svarsnormalisering och separat nivåmappning.0 spelbara tillägg;inget nytt språkval visas. Individuella ord-/nivå-/genusbeslut och nativepar i content/source/icelandic-01.json;öppen extern kontroll och verifiering i docs/content-review/icelandic-source-01.json. Arbetsstatus går vidare tillis,källbygge pågår;detta aktiverar inget språkval. Den fulla danska acceptansen och dess exakta sånguppföljningar markeras inte klara. Bornholmslekens banker,fonologi och framsteg bevaras.
+
+
+## Stora arbetslistan – xx:16: icelandic02 (2026-11-14T16:25:02.840268Z)
+
+48 nya isländska källkandidater med egna lemma-/genus-/nivåbeslut och48 nya direkt/vagt-par;576 stödpar återanvända från exakt samma betydelsereferenser.72 kandidater och936 källpar totalt.7 av14 tidigare öppna primära lemma-/genusbelägg kompletterade;6 av48 nya har lästa primärbelägg.0 nya spelbara ord,0 runtimegranskade par;isländska visas inte.
+
+Källbelägg: docs/content-review/icelandic-primary-evidence-02.json. Nytt källblock: content/source/icelandic-02.json. HUNDUR/SNJÓR har indexerat primärt huvudordsbelägg,inte lästa fulla ordboksartiklar. Äldre24 svar/ledtrådar/nivåer bevaras;ingen språkregistrering eller Bornholmslek-ändring. Källkompilatorn hanterar flera block med dupliceringsskydd. Maskintest bevisar struktur och uppslag,inte modersmålsacceptans eller verkligt ljud.
+
+Nästa: Fortsätt isländskt källbygge med fler individuella ordklasser,nivåer,kategorier/teman och grammatikkontexter.49 primära lemma-/genusbekräftelser är öppna:7 frånförsta blocket och42 frånnästa. Bygg ordinarie UI/tangentbord/röstval innan språkaktivering;håll isländska dolt tills införandet är klart och avgränsat från Bornholmslek. Danska fem äldre sångsammanhang/Trollmor och verklig språk-/röst-/enhetsacceptans är fortfarande separata uppföljningar enligt175. Därefter italienska→en-US→en-CA→en-AU;Babblarna och helspelsgranskning följer huvudordningen.
+
+Verifieringicelandic02:1 054 riktade tester i5 filer,app-TypeScript,riktad lint,innehålls-/produktionsbygge godkända.72 individuella nivåmappningar och936 källpar;hela spelbanken19450 poster exakt oförändrad. Ingen verklig TTS,webbläsar-,modersmåls- eller fysisk iPad-acceptans utförd.
