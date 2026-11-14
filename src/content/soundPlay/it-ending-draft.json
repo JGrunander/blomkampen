@@ -1,0 +1,470 @@
+{
+  "language": "it",
+  "locale": "it-IT",
+  "status": "source-draft-not-playable",
+  "activeInGame": false,
+  "scope": "24 individuellt valda slutvokalsfrågor (/a o e i/) med uttalade ledord; oaktiverade bild-/röstkandidater",
+  "phonologyAcceptance": "open",
+  "notes": [
+    "Grupperingen avser sista HÖRDA vokalljudet, inte en generell sista-bokstaven-regel; Italienska har också ord med andra slutförlopp som inte ingår.",
+    "Lånorden kiwi/taxi/bikini och substantiven sci/spaghetti/occhiali kräver it-IT-röst och modersmålsacceptans. Final /i/ är preliminär även när grafem och fonem verkar sammanfalla.",
+    "Alla svar visar preliminära emoji, utan verifierad barnförståelse eller rättighetstillstånd. Källtext/ordbild får inte avslöja facit innan ljud spelats upp.",
+    "Användaren startar ljudet med knapp, inte vid sidöppning; dessa utkast importeras inte av den aktiva ljudleken."
+  ],
+  "finalSoundGroups": [
+    {
+      "finalSound": "/a/",
+      "words": [
+        {
+          "word": "mela",
+          "picture": "🍎"
+        },
+        {
+          "word": "luna",
+          "picture": "🌙"
+        },
+        {
+          "word": "pera",
+          "picture": "🍐"
+        },
+        {
+          "word": "sedia",
+          "picture": "🪑"
+        },
+        {
+          "word": "casa",
+          "picture": "🏠"
+        },
+        {
+          "word": "barca",
+          "picture": "⛵"
+        }
+      ]
+    },
+    {
+      "finalSound": "/o/",
+      "words": [
+        {
+          "word": "libro",
+          "picture": "📘"
+        },
+        {
+          "word": "sasso",
+          "picture": "🪨"
+        },
+        {
+          "word": "gatto",
+          "picture": "🐈"
+        },
+        {
+          "word": "treno",
+          "picture": "🚂"
+        },
+        {
+          "word": "uovo",
+          "picture": "🥚"
+        },
+        {
+          "word": "gelato",
+          "picture": "🍦"
+        }
+      ]
+    },
+    {
+      "finalSound": "/e/",
+      "words": [
+        {
+          "word": "pane",
+          "picture": "🍞"
+        },
+        {
+          "word": "cane",
+          "picture": "🐕"
+        },
+        {
+          "word": "fiore",
+          "picture": "🌻"
+        },
+        {
+          "word": "leone",
+          "picture": "🦁"
+        },
+        {
+          "word": "limone",
+          "picture": "🍋"
+        },
+        {
+          "word": "sole",
+          "picture": "☀️"
+        }
+      ]
+    },
+    {
+      "finalSound": "/i/",
+      "words": [
+        {
+          "word": "kiwi",
+          "picture": "🥝"
+        },
+        {
+          "word": "sci",
+          "picture": "🎿"
+        },
+        {
+          "word": "taxi",
+          "picture": "🚕"
+        },
+        {
+          "word": "spaghetti",
+          "picture": "🍝"
+        },
+        {
+          "word": "occhiali",
+          "picture": "👓"
+        },
+        {
+          "word": "bikini",
+          "picture": "👙"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "it-ending-001",
+      "cue": "luna",
+      "answer": "mela",
+      "finalSound": "/a/",
+      "distractors": [
+        "libro",
+        "cane"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-002",
+      "cue": "pera",
+      "answer": "luna",
+      "finalSound": "/a/",
+      "distractors": [
+        "gatto",
+        "kiwi"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-003",
+      "cue": "sedia",
+      "answer": "pera",
+      "finalSound": "/a/",
+      "distractors": [
+        "treno",
+        "pane"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-004",
+      "cue": "casa",
+      "answer": "sedia",
+      "finalSound": "/a/",
+      "distractors": [
+        "uovo",
+        "occhiali"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-005",
+      "cue": "barca",
+      "answer": "casa",
+      "finalSound": "/a/",
+      "distractors": [
+        "gelato",
+        "sole"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-006",
+      "cue": "mela",
+      "answer": "barca",
+      "finalSound": "/a/",
+      "distractors": [
+        "sasso",
+        "taxi"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-007",
+      "cue": "sasso",
+      "answer": "libro",
+      "finalSound": "/o/",
+      "distractors": [
+        "mela",
+        "sole"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-008",
+      "cue": "gatto",
+      "answer": "sasso",
+      "finalSound": "/o/",
+      "distractors": [
+        "luna",
+        "kiwi"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-009",
+      "cue": "treno",
+      "answer": "gatto",
+      "finalSound": "/o/",
+      "distractors": [
+        "pera",
+        "pane"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-010",
+      "cue": "uovo",
+      "answer": "treno",
+      "finalSound": "/o/",
+      "distractors": [
+        "sedia",
+        "bikini"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-011",
+      "cue": "gelato",
+      "answer": "uovo",
+      "finalSound": "/o/",
+      "distractors": [
+        "casa",
+        "limone"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-012",
+      "cue": "libro",
+      "answer": "gelato",
+      "finalSound": "/o/",
+      "distractors": [
+        "barca",
+        "sci"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-013",
+      "cue": "cane",
+      "answer": "pane",
+      "finalSound": "/e/",
+      "distractors": [
+        "libro",
+        "mela"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-014",
+      "cue": "fiore",
+      "answer": "cane",
+      "finalSound": "/e/",
+      "distractors": [
+        "gatto",
+        "occhiali"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-015",
+      "cue": "leone",
+      "answer": "fiore",
+      "finalSound": "/e/",
+      "distractors": [
+        "sasso",
+        "luna"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-016",
+      "cue": "limone",
+      "answer": "leone",
+      "finalSound": "/e/",
+      "distractors": [
+        "treno",
+        "kiwi"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-017",
+      "cue": "sole",
+      "answer": "limone",
+      "finalSound": "/e/",
+      "distractors": [
+        "gelato",
+        "pera"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-018",
+      "cue": "pane",
+      "answer": "sole",
+      "finalSound": "/e/",
+      "distractors": [
+        "uovo",
+        "taxi"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-019",
+      "cue": "sci",
+      "answer": "kiwi",
+      "finalSound": "/i/",
+      "distractors": [
+        "luna",
+        "sole"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-020",
+      "cue": "taxi",
+      "answer": "sci",
+      "finalSound": "/i/",
+      "distractors": [
+        "sasso",
+        "pane"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-021",
+      "cue": "spaghetti",
+      "answer": "taxi",
+      "finalSound": "/i/",
+      "distractors": [
+        "mela",
+        "gelato"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-022",
+      "cue": "occhiali",
+      "answer": "spaghetti",
+      "finalSound": "/i/",
+      "distractors": [
+        "cane",
+        "treno"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-023",
+      "cue": "bikini",
+      "answer": "occhiali",
+      "finalSound": "/i/",
+      "distractors": [
+        "sole",
+        "casa"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    },
+    {
+      "id": "it-ending-024",
+      "cue": "kiwi",
+      "answer": "bikini",
+      "finalSound": "/i/",
+      "distractors": [
+        "uovo",
+        "fiore"
+      ],
+      "distractorReason": "Båda felorden slutar med ett annat talat vokalljud än facit (kontrolleras med verklig it-IT-uppläsning).",
+      "voiceApproved": false,
+      "picturesApproved": false,
+      "playable": false
+    }
+  ]
+}

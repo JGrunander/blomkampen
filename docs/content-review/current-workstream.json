@@ -12057,7 +12057,7 @@
       "en-AU"
     ],
     "activeLocale": "it",
-    "latestCheckpoint": "soundPlayIt02FirstSoundRhymeDraftQA",
+    "latestCheckpoint": "soundPlayIt03BlendEndingSourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12075,7 +12075,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-it-02-first-sound-rhyme-qa.json",
+    "report": "docs/content-review/sound-play-it-03-blend-ending-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13059,29 +13059,31 @@
         "sourceRehearsalRoundIds": 163
       },
       "it": {
-        "status": "It02: 132 oaktiverade italienska muntliga källutkast med 20 första-ljud och 18 rimutkast.",
+        "status": "It03: 183 individuella italienska muntliga källutkast (inklusive 24 slutvokal och 27 stavelsesyntes); 0 spelbara.",
         "baseTasks": 0,
-        "remaining": "It02: 132 italienska källutkast, 0 spelbara, varav 38 bildsatta rim-/initialfrågor med icke godkända ikonplatshållare. Verklig it-IT fonologi/TTS, särskilt betonade rim och konsonantlängd, samt bildförståelse, bildrättigheter, övriga moment, sakljudslyssning, projekt-Vitest/TSC/bygge, webbläsare och fysisk iPad återstår. Isländskans 163 källutkast och 975 öppna acceptanskontroller ligger separat kvar.",
+        "remaining": "It03: italienska 183 individuella källutkast (36 ordantal,58 stavelser,20 första ljud,18 rim,24 slutvokal,27 stavelsesynteser), 0 spelbara. Slutvokal /a o e i/ och stavelsesyntes kräver verklig it-IT TTS/modersmålsbedömning, barn-/bildrättighetsacceptans och kontrollerad ljudstart/replay/Nästa i webbläsare samt fysisk iPad. Node/Vitest/TSC/produktionsbygge saknas. Isländska 163 oaktiverade och 975 öppna verkliga kontroller kvarstår separat.",
         "complete": false,
         "variants": 0,
-        "draftBaseTasks": 132,
+        "draftBaseTasks": 183,
         "draftMoments": {
           "sentence": 36,
           "syllables": 58,
           "onset": 20,
-          "rhyme": 18
+          "rhyme": 18,
+          "ending": 24,
+          "blend": 27
         },
         "newPlayableBaseTasks": 0,
-        "newDraftBaseTasksInLatestBlock": 38,
+        "newDraftBaseTasksInLatestBlock": 51,
         "openPerTaskChecks": 376,
         "acceptedPerTaskChecks": 0,
-        "sourceAuditAssertions": 433,
-        "sourceAuditNegativeCases": 6,
+        "sourceAuditAssertions": 825,
+        "sourceAuditNegativeCases": 8,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayIt02FirstSoundRhymeDraftQA",
-        "report": "docs/content-review/sound-play-it-02-first-sound-rhyme-qa.json",
+        "latestCheckpoint": "soundPlayIt03BlendEndingSourceQA",
+        "report": "docs/content-review/sound-play-it-03-blend-ending-qa.json",
         "distinctDraftPictureConcepts": 35
       },
       "en-US": {
