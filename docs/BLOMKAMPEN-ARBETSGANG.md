@@ -3582,3 +3582,12 @@ Gemensam verifiering 154–156: 654 tester/7 filer, 472 nya prov i de tre filern
 120 par för samtliga tio vanliga verbförbindelser på tolv ledtrådsspråk. 45 par/55 texter förbättrade, 75 par behållna; inga nya ord. Fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-158.json. Fortsätt dansk kategori-/tematäckning med övriga ordklasser och tidigare individuella belägg i157; tio verbförbindelser har nu tolv språk och ska inte räknas om. Fem äldre sångkontexter/Trollmor förblir öppna. Därefter isländska enligt huvudkön; verklig TTS/browser/iPad och oberoende språkacceptans kvarstår. GUI/Bornholmslek/scheman bevaras.
 
 Gemensam verifiering 157–158: 629 tester/7 filer, därefter 154 omtester/3 filer efter sista kinesiska språkputsen. 134 nya testfall: 3 för beläggsmatchning och131 för uttryckspar/svar. Samma prov räknas inte dubbelt. App-TSC, riktad lint, innehålls-/produktionsbygge och20460 faktiska danska ledtrådsuppslag godkända. Hela bankdiffen ändrar bara hintTranslations i6 danska poster; alla andra data och nivåer bevaras. 157:s maskinavstämning ger0 nygranskade par; 158:s individuella modellbedömning ger120 par/45 förbättrade par/55 texter,0 nya ord. Historiska rapporter och separata GUI-/ljudcheckpoints bevaras. Ingen Cloudflare-prob/manuell deployment eller faktisk röst-/browser-/iPad-acceptans.
+
+
+### Stora arbetslistan – xx:16 · danish159 · 2026-11-14T06:34:11.049817Z
+
+120 par för tio färgadjektiv på tolv ledtrådsspråk.21 par/21 texter förbättrade,99 par behållna; inga nya ord. Vanliga färgassociationer förtydligas: tomat i stället för figurdräkt, ren/färsk snö, friskt gräs och grått mellan vitt/svart. Pumpalyktans skal beskrivs som befintligt och färgen gäller vanlig sort. Fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-159.json. Bara hintTranslations i fem danska poster ändras. Elva tidigare fallbackpar får explicit stöd där en text ändras; kvarvarande återlagrade klausuler räknas inte som nya textförbättringar. Samtliga120 verkliga före/efter-par visar21 ändrade texter.0 nya ord;1705 danska/19450 totalt. GUI/Bornholmslek/scheman bevaras.
+
+Verifiering159:288 tester/5 filer,varav131 nya,app-TSC och riktad lint godkända. Ingen faktisk röst-/browser-/iPad-/oberoende modersmålsacceptans.
+
+Produktionsbygge159 och20460 faktiska danska ledtrådsuppslag godkända. GitHub-sparning verifieras med expected-SHA; ingen produktionsprob/manuell deployment eller schemauppdatering.

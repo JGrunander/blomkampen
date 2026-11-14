@@ -1942,136 +1942,82 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish158",
+    "latestCheckpoint": "danish159",
     "latestVerifiedRun": {
-      "id": "danish158",
-      "date": "2026-11-14T06:26:43.153697Z",
+      "id": "danish159",
+      "date": "2026-11-14T06:34:11.049817Z",
       "label": "Stora arbetslistan – xx:16",
       "newEntries": 0,
       "reviewedPairs": 120,
-      "changedPairs": 45,
-      "changedTexts": 55,
-      "reviewLevel": "120 faktiskt uppslagna par för tio verbförbindelser, individuellt modellbedömda med känt facit. Inte blind elev-, oberoende språk-, verklig TTS-, browser- eller fysisk iPad-acceptans.",
-      "baseCommit": "b80526028ec598c99569e7d2536216b1f2ed0014",
+      "changedPairs": 21,
+      "changedTexts": 21,
+      "reviewLevel": "120 faktiska par för tio färgadjektiv individuellt modellbedömda, känt facit. Vanliga associationer skiljs från universella fakta; ingen blind elev-/modersmåls-/röst-/browser-/iPad-acceptans.",
+      "baseCommit": "e2148b3e69c0e0f961c94ef3a0fd0fb4fdc4a289",
       "complete": false,
+      "source": "content/source/danish-159.json",
+      "report": "docs/content-review/danish-clues-159.json",
       "publishedDanishEntries": 1705,
-      "source": "content/source/danish-158.json",
-      "report": "docs/content-review/danish-clues-158.json",
-      "scope": "120 par för samtliga tio vanliga verbförbindelser på tolv ledtrådsspråk. 45 par/55 texter förbättrade, 75 par behållna; inga nya ord.",
+      "scope": "120 par för tio färgadjektiv på tolv ledtrådsspråk.21 par/21 texter förbättrade,99 par behållna; inga nya ord.",
       "findings": [
         {
-          "id": "verbal-expressions-need-actions-and-correct-meaning",
-          "type": "confirmed-pedagogical-weakness",
+          "id": "colour-associations-and-ambiguous-pumpkin-shell",
+          "type": "confirmed-pedagogical-improvement",
           "priority": "P2",
-          "reproduction": "LÆRE FRA SIG får En elev, REDE HÅR får Trassligt hår, påklädning Morgonens tröja och avklädning Dags att duscha i flera språk. Engelsk GØRE RENT beskriver bara prydlighet, och sju LAVE MAD-definitioner kräver kök.",
-          "impact": "Eleven får ett föremål eller en tidpunkt i stället för stöd till handlingen. Att ordna prydligt kan blandas ihop med smutsborttagning och matlagning kan missförstås som beroende av platsen.",
-          "rootCause": "Äldre tvärspråkligt stöd använde substantivfragment och typiska situationer som betydelsevillkor.",
-          "fix": "Konkreta scener med vän som lär sig spel, kamtänder som löser tovor och klädrörelser. Mat från ingredienser utan kökskrav, smutsborttagning skild från bara ordning; utvald asiatisk språkdräkt/interpunktion rättas.",
-          "scope": "Endast hintTranslations i sex befintliga danska uttrycksposter. Danska original, nivåer, facit, ordmasker och kategorier bevaras.",
-          "retest": "Alla120 faktiska exerciseHint-/GUI-helperuppslag och tio exakta felaktiga svar jämförs. Kontextuellt överlappande synonymer förklaras i källans individuella bedömning; maskintestet är ingen semantisk certifiering."
+          "reproduction": "RØD med svensk/engelsk/serbisk direkt ledtråd anger tomtens kläder. HVID/GRØN/GRÅ anger snö/gräs/regnväder utan precisering. ORANGE:s vaga texter beskriver att pysslet ger en lykta ett varmt skal.",
+          "impact": "Lokal figurdräkt, smutsig snö/torrt gräs eller väder kan förväxlas med en generell färgregel. Varmt skal kan tolkas som temperatur eller som att skalet uppstår av pysslet.",
+          "rootCause": "Vanliga associationer uttrycktes som generella eller otydliga påståenden.",
+          "scope": "Tolv direkttexter för fyra färger och nio vaga ORANGE-texter. Övriga99 par bedöms individuellt och behålls; inga nya färgord.",
+          "fix": "Vanlig mogen tomat, ren nyfallen snö, friskt gräs och färg mellan vitt/svart. Pumpascenen frågar efter befintligt skals färg för den vanliga sorten.",
+          "retest": "Alla120 faktiska exerciseHint-/GUI-helperuppslag, tio exakta svarskontraster samt effektiv före/efter-jämförelse. Rå lagring materialiserar elva tidigare fallbackpar, men bara21 texter ändrar faktisk betydelsetext. Originalkällor/facit/nivåer bevaras."
         }
       ],
-      "coverage": {
-        "verbalExpressionEntries": 10,
-        "reviewedCluePairs": 120,
-        "byClueLanguage": {
-          "sv": 10,
-          "en": 10,
-          "sr": 10,
-          "de": 10,
-          "es": 10,
-          "fr": 10,
-          "zh-Hans": 10,
-          "ja": 10,
-          "ko": 10,
-          "fi": 10,
-          "nb": 10,
-          "da": 10
-        },
-        "ordinaryVerbsPreviouslyScoped": 133,
-        "verbsAndExpressionsScopedPairs": 1716,
-        "notWholeDanishBankAcceptance": true
-      },
       "verification": {
         "contentBuild": true,
         "productionBuild": true,
         "applicationTypecheck": true,
-        "focusedTests": {
-          "passed": 629,
-          "files": 7,
-          "failed": 0,
-          "sharedAcrossCheckpoints": [
-            157,
-            158
-          ],
-          "newCasesForThisCheckpoint": 131
-        },
         "targetedLint": true,
+        "focusedTests": {
+          "passed": 288,
+          "files": 5,
+          "failed": 0,
+          "newCases": 131
+        },
         "bankDelta": {
           "changedEntries": [
             {
-              "entryId": "danish.action.012",
-              "locales": [
-                "en",
-                "sr",
-                "de",
-                "es",
-                "zh-Hans",
-                "ja",
-                "ko"
-              ]
-            },
-            {
-              "entryId": "danish.action.020",
-              "locales": [
-                "en",
-                "fi"
-              ]
-            },
-            {
-              "entryId": "danish.action.076",
+              "entryId": "danish.color.legacy.sv.0060",
               "locales": [
                 "sv",
                 "en",
-                "sr",
-                "de",
-                "es",
-                "zh-Hans",
-                "ja",
-                "ko",
-                "fr"
+                "sr"
               ]
             },
             {
-              "entryId": "danish.action.089",
+              "entryId": "danish.color.legacy.sv.0063",
               "locales": [
                 "sv",
                 "en",
-                "sr",
-                "de",
-                "es",
-                "zh-Hans",
-                "ja",
-                "ko",
-                "fr"
+                "sr"
               ]
             },
             {
-              "entryId": "danish.action.090",
+              "entryId": "danish.color.legacy.sv.0064",
               "locales": [
                 "sv",
                 "en",
-                "sr",
-                "de",
-                "es",
-                "zh-Hans",
-                "ja",
-                "ko",
-                "fr"
+                "sr"
               ]
             },
             {
-              "entryId": "danish.action.091",
+              "entryId": "danish.color.legacy.sv.0067",
+              "locales": [
+                "sv",
+                "en",
+                "sr"
+              ]
+            },
+            {
+              "entryId": "danish.color.legacy.sv.0069",
               "locales": [
                 "sv",
                 "en",
@@ -2085,21 +2031,21 @@
               ]
             }
           ],
-          "changedPairs": 45,
-          "allOtherBankFieldsEntriesAndMetadataPreserved": true,
-          "newRuntimeIds": []
+          "effectivePairDelta": {
+            "effectiveChangedPairs": 21,
+            "effectiveChangedTexts": 21,
+            "newExplicitSupportPairs": 11,
+            "note": "Existing fallback pairs become explicit only where changed. Retained texts materialized inline are not new text improvements."
+          },
+          "newRuntimeIds": [],
+          "allOtherBankFieldsEntriesAndMetadataPreserved": true
         },
         "actualTTS": false,
         "actualBrowser": false,
         "physicalIPad": false,
         "independentNativeSpeaker": false,
-        "postEditorialRetests": {
-          "passed": 154,
-          "files": 3,
-          "failed": 0
-        },
         "wholeDanishClueReachability": {
-          "date": "2026-11-14T06:30:30.231Z",
+          "date": "2026-11-14T06:37:42.569Z",
           "wordLanguage": "da",
           "catalogueEntries": 1705,
           "lookups": 20460,
@@ -2180,9 +2126,29 @@
           ]
         }
       },
-      "next": "Fortsätt dansk kategori-/tematäckning med övriga ordklasser och tidigare individuella belägg i157; tio verbförbindelser har nu tolv språk och ska inte räknas om. Fem äldre sångkontexter/Trollmor förblir öppna. Därefter isländska enligt huvudkön; verklig TTS/browser/iPad och oberoende språkacceptans kvarstår."
+      "coverage": {
+        "scopedAdjectiveEntries": 10,
+        "totalVocabularyAdjectiveEntries": 122,
+        "scopedPairs": 120,
+        "byClueLanguage": {
+          "sv": 10,
+          "en": 10,
+          "sr": 10,
+          "de": 10,
+          "es": 10,
+          "fr": 10,
+          "zh-Hans": 10,
+          "ja": 10,
+          "ko": 10,
+          "fi": 10,
+          "nb": 10,
+          "da": 10
+        },
+        "notWholeAdjectiveOrDanishBankAcceptance": true
+      },
+      "next": "Fortsätt dansk kategori-/tematäckning med nästa ännu ej avgränsat granskade adjektiv-/annan ordklassgrupp och tidigare belägg från157. Återräkna inte tio färgord, tio verbförbindelser eller133 verb. Fem sångkontexter/Trollmor och verklig språk-/röst-/enhetsacceptans kvarstår; därefter isländska enligt huvudkön."
     },
-    "next": "Fortsätt dansk kategori-/tematäckning med övriga ordklasser och tidigare individuella belägg i157; tio verbförbindelser har nu tolv språk och ska inte räknas om. Fem äldre sångkontexter/Trollmor förblir öppna. Därefter isländska enligt huvudkön; verklig TTS/browser/iPad och oberoende språkacceptans kvarstår.",
+    "next": "Fortsätt dansk kategori-/tematäckning med nästa ännu ej avgränsat granskade adjektiv-/annan ordklassgrupp och tidigare belägg från157. Återräkna inte tio färgord, tio verbförbindelser eller133 verb. Fem sångkontexter/Trollmor och verklig språk-/röst-/enhetsacceptans kvarstår; därefter isländska enligt huvudkön.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2323,6 +2289,14 @@
         "baseCommit": "b80526028ec598c99569e7d2536216b1f2ed0014",
         "source": "content/source/danish-158.json",
         "report": "docs/content-review/danish-clues-158.json",
+        "newEntries": 0,
+        "reviewedPairs": 120
+      },
+      "danish159": {
+        "date": "2026-11-14T06:34:11.049817Z",
+        "baseCommit": "e2148b3e69c0e0f961c94ef3a0fd0fb4fdc4a289",
+        "source": "content/source/danish-159.json",
+        "report": "docs/content-review/danish-clues-159.json",
         "newEntries": 0,
         "reviewedPairs": 120
       }
@@ -24528,5 +24502,210 @@
       }
     },
     "next": "Fortsätt dansk kategori-/tematäckning med övriga ordklasser och tidigare individuella belägg i157; tio verbförbindelser har nu tolv språk och ska inte räknas om. Fem äldre sångkontexter/Trollmor förblir öppna. Därefter isländska enligt huvudkön; verklig TTS/browser/iPad och oberoende språkacceptans kvarstår."
+  },
+  "danish159": {
+    "id": "danish159",
+    "date": "2026-11-14T06:34:11.049817Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 120,
+    "changedPairs": 21,
+    "changedTexts": 21,
+    "reviewLevel": "120 faktiska par för tio färgadjektiv individuellt modellbedömda, känt facit. Vanliga associationer skiljs från universella fakta; ingen blind elev-/modersmåls-/röst-/browser-/iPad-acceptans.",
+    "baseCommit": "e2148b3e69c0e0f961c94ef3a0fd0fb4fdc4a289",
+    "complete": false,
+    "source": "content/source/danish-159.json",
+    "report": "docs/content-review/danish-clues-159.json",
+    "publishedDanishEntries": 1705,
+    "scope": "120 par för tio färgadjektiv på tolv ledtrådsspråk.21 par/21 texter förbättrade,99 par behållna; inga nya ord.",
+    "findings": [
+      {
+        "id": "colour-associations-and-ambiguous-pumpkin-shell",
+        "type": "confirmed-pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "RØD med svensk/engelsk/serbisk direkt ledtråd anger tomtens kläder. HVID/GRØN/GRÅ anger snö/gräs/regnväder utan precisering. ORANGE:s vaga texter beskriver att pysslet ger en lykta ett varmt skal.",
+        "impact": "Lokal figurdräkt, smutsig snö/torrt gräs eller väder kan förväxlas med en generell färgregel. Varmt skal kan tolkas som temperatur eller som att skalet uppstår av pysslet.",
+        "rootCause": "Vanliga associationer uttrycktes som generella eller otydliga påståenden.",
+        "scope": "Tolv direkttexter för fyra färger och nio vaga ORANGE-texter. Övriga99 par bedöms individuellt och behålls; inga nya färgord.",
+        "fix": "Vanlig mogen tomat, ren nyfallen snö, friskt gräs och färg mellan vitt/svart. Pumpascenen frågar efter befintligt skals färg för den vanliga sorten.",
+        "retest": "Alla120 faktiska exerciseHint-/GUI-helperuppslag, tio exakta svarskontraster samt effektiv före/efter-jämförelse. Rå lagring materialiserar elva tidigare fallbackpar, men bara21 texter ändrar faktisk betydelsetext. Originalkällor/facit/nivåer bevaras."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "focusedTests": {
+        "passed": 288,
+        "files": 5,
+        "failed": 0,
+        "newCases": 131
+      },
+      "bankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.color.legacy.sv.0060",
+            "locales": [
+              "sv",
+              "en",
+              "sr"
+            ]
+          },
+          {
+            "entryId": "danish.color.legacy.sv.0063",
+            "locales": [
+              "sv",
+              "en",
+              "sr"
+            ]
+          },
+          {
+            "entryId": "danish.color.legacy.sv.0064",
+            "locales": [
+              "sv",
+              "en",
+              "sr"
+            ]
+          },
+          {
+            "entryId": "danish.color.legacy.sv.0067",
+            "locales": [
+              "sv",
+              "en",
+              "sr"
+            ]
+          },
+          {
+            "entryId": "danish.color.legacy.sv.0069",
+            "locales": [
+              "sv",
+              "en",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          }
+        ],
+        "effectivePairDelta": {
+          "effectiveChangedPairs": 21,
+          "effectiveChangedTexts": 21,
+          "newExplicitSupportPairs": 11,
+          "note": "Existing fallback pairs become explicit only where changed. Retained texts materialized inline are not new text improvements."
+        },
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T06:37:42.569Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "coverage": {
+      "scopedAdjectiveEntries": 10,
+      "totalVocabularyAdjectiveEntries": 122,
+      "scopedPairs": 120,
+      "byClueLanguage": {
+        "sv": 10,
+        "en": 10,
+        "sr": 10,
+        "de": 10,
+        "es": 10,
+        "fr": 10,
+        "zh-Hans": 10,
+        "ja": 10,
+        "ko": 10,
+        "fi": 10,
+        "nb": 10,
+        "da": 10
+      },
+      "notWholeAdjectiveOrDanishBankAcceptance": true
+    },
+    "next": "Fortsätt dansk kategori-/tematäckning med nästa ännu ej avgränsat granskade adjektiv-/annan ordklassgrupp och tidigare belägg från157. Återräkna inte tio färgord, tio verbförbindelser eller133 verb. Fem sångkontexter/Trollmor och verklig språk-/röst-/enhetsacceptans kvarstår; därefter isländska enligt huvudkön."
   }
 }
