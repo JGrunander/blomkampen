@@ -3782,3 +3782,16 @@ Fortsätt isländsk kategori-/tematäckning och fler egna grammatikkontexter;fö
 Fokuserat statusprov hittade även två saknade false-flaggor på samma historikrad. actualAudioVerified:false ochphysicalIPadVerified:false återförs från befintlig soundPlayContinuation.languages.is;ingen ny ljud-/enhetsacceptans. Första3334/3335-testresultatet bevaras i rapporten.
 
 Verifiering:3 335 riktade tester i12 filer,app-TSC,ESLint ochproduktionsbygge godkända.204 äldre isländska kandidater och19450 runtimeposter bevarade. Sex färska Bornholmslek-filer bytebevarade;inga bank-/fonologiändringar. Tre saknade historikfält kompletterade utan räknar-/acceptansändring. Ingen Cloudflare-prob/manuell deployment.
+
+
+### Stora arbetslistan – xx:16 · icelandic09 / uiHistoricalGuiNext01 · 2026-11-14T23:17:37.457Z
+
+32 nya isländska mat- och hemkandidater med individuella lemma/genus/tal/nivåbeslut och32 egna direkt/vagt-par;384 befintliga stödpar återanvända. Totalt260 källkandidater:248 vokabulär och12 grammatik,3380 källpar.0 nya spelbara ord;isländska förblir dolt.
+
+SeparatGUI-rapport:docs/content-review/gui-historical-next-01.json. ÄldreGUI-språkordning historisk;senaste ordinarie checkpoint styr. Två saknade ljudhistoriktotaler återförda från ägarens uttryckliga0/0;inga ljudbanksändringar.
+
+Fortsätt isländsk kategori-/tematäckning ochfler egna grammatikkontexter;förbered språkgränssnitt,tangentbord ochröstval.44 Lätt-kandidater är inte uppnått400-mål.122 substantiv-,7 infinitiv- och36 adjektivbekräftelser är öppna. Oberoende betydelse-/ledtrådsacceptans,TTS,browser ochfysisk iPad återstår. Dansk sång-/Trollmoruppföljning bevaras separat. Håll isländska dolt tills införandet är klart. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
+
+Första3818/3819-testkörningen hittade saknat draftBaseTasks påsamma ljudhistorikrad. Ägarens uttryckliga204 kompletteras utan ny uppgifts-/acceptansräkning. JÓGÚRT har dokumenterat genusvariant kvk/hk;vald neutrumvariant bevaras utan full artikel-/nativeacceptans.
+
+Verifiering:3819 riktade tester i13 filer,app-TSC,ESLint ochproduktionsbygge godkända. GUI-kontrollpunkt separat;inga layout-/bankändringar.228 äldre kandidater och19450 runtimeposter bevarade. Sju färska Bornholmslek-filer bytebevarade. Inga faktiska TTS/browser/iPad-prov ellerCloudflare-prober utförda.

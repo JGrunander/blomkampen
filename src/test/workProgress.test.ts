@@ -154,3 +154,13 @@ it('keeps the Icelandic source QA distinct from playable language activation',()
  expect(latest?.actualAudioVerified).toBe(false);
  expect(latest?.physicalIPadVerified).toBe(false);
 });
+
+it('keeps historical GUI language order separate from the current ordinary queue',()=>{
+ const p=progressFor(currentWork);
+ expect(p.gui.checkpoint).toBe('uiHistoricalGuiNext01');
+ expect(p.gui.remaining).toContain('senaste ordinarie språkcheckpoint');
+ expect(p.gui.remaining).not.toContain('Danskt språkbygge fortsätter');
+ expect(currentWork.ordinaryWorkstream20261112.latestGuiRun.previousGuiRun.id).toBe('uiIndependentWorkstreams01');
+ expect(currentWork.ordinaryWorkstream20261112.latestGuiRun.previousGuiRun.overview.remaining).toContain('Danskt språkbygge');
+ expect(p.checkpoint).toBe(currentWork.languageContinuation.latestCheckpoint);
+});
