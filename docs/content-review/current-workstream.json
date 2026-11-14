@@ -1942,127 +1942,393 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish148",
+    "latestCheckpoint": "danish149",
     "latestVerifiedRun": {
-      "id": "danish148",
-      "date": "2026-11-14T02:34:32.461880Z",
+      "id": "danish149",
+      "date": "2026-11-14T03:24:23.164366Z",
+      "baseCommit": "d4e2b5ddc5e627d959f4f8be201ad5782610f72e",
       "label": "Stora arbetslistan – xx:16",
       "newEntries": 0,
-      "reviewedPairs": 36,
-      "changedPairs": 2,
-      "changedTexts": 2,
-      "sourceCorrections": [
+      "reviewedPairs": 108,
+      "changedPairs": 83,
+      "changedTexts": 95,
+      "contrasts": [
         {
-          "targetEntryId": "danish.action.031",
-          "locale": "da",
-          "answer": "STAVE",
-          "before": {
-            "hint": "At angive bogstaverne i et ord i den rigtige rækkefølge.",
-            "vagueHint": "Et langt navn bliver tydeligt, når du siger ét bogstav ad gangen."
-          },
-          "after": {
-            "hint": "At sige eller skrive hvert bogstav i et ord i den rigtige rækkefølge.",
-            "vagueHint": "Et langt navn bliver tydeligt, når du siger ét bogstav ad gangen."
-          }
+          "entryId": "danish.action.029",
+          "answer": "SE",
+          "alternative": "HØRE",
+          "reason": "Synintryck och ögon används för visuell uppfattning;vägscenen är ett exempel,inte en full undervisning om trafiksäkerhet."
         },
         {
-          "targetEntryId": "sync.nb.49.025",
-          "locale": "nb",
+          "entryId": "danish.action.030",
+          "answer": "TÆLLE",
+          "alternative": "STAVE",
+          "reason": "Antal och ordnade räkneord;inte att läsa eller skriva bokstäver."
+        },
+        {
+          "entryId": "danish.action.031",
           "answer": "STAVE",
-          "before": {
-            "hint": "Si eller skrive bokstavene i et ord i riktig rekkefølge.",
-            "vagueHint": "Et langt navn kan forklares bokstav for bokstav."
-          },
-          "after": {
-            "hint": "Si eller skrive én bokstav om gangen, i ordets riktige rekkefølge.",
-            "vagueHint": "Et langt navn kan forklares bokstav for bokstav."
-          }
+          "alternative": "TÆLLE",
+          "reason": "Säga eller skriva ett ords bokstäver i ordning;inte enbart räkna dem. Direkttexten får inte innehålla hela målordets bokstäver som del av ett längre ord."
+        },
+        {
+          "entryId": "danish.action.032",
+          "answer": "SPØRGE",
+          "alternative": "SVARE",
+          "reason": "Fråga för att få veta;inte svara. Lärare/vägvisning ger självständiga tillfällen."
+        },
+        {
+          "entryId": "danish.action.033",
+          "answer": "FORTÆLLE",
+          "alternative": "SPØRGE",
+          "reason": "Återge information/händelse med ord;vag reseskildring pekar mot berättandet,inte bara ett kort svar."
+        },
+        {
+          "entryId": "danish.action.034",
+          "answer": "HJÆLPE",
+          "alternative": "FORHINDRE",
+          "reason": "Underlätta för annan;vännens börda ger egen scen,inte ett krav att alltid bära en låda."
+        },
+        {
+          "entryId": "danish.action.037",
+          "answer": "TAGE",
+          "alternative": "GIVE",
+          "reason": "Få något i handen eller ta med;plocka upp/bagage är olika exempel. Inte nödvändigtvis stjäla."
+        },
+        {
+          "entryId": "danish.action.039",
+          "answer": "HOLDE",
+          "alternative": "SLIPPE",
+          "reason": "Behålla greppet utan att släppa;ballongsnöret skiljer från att bara ta tag en gång."
+        },
+        {
+          "entryId": "danish.action.040",
+          "answer": "LØFTE",
+          "alternative": "SÆNKE",
+          "reason": "Förflyttning uppåt;golv till bord skiljer från att hålla still eller bara bära horisontellt."
+        },
+        {
+          "entryId": "danish.action.041",
+          "answer": "SKUBBE",
+          "alternative": "TRÆKKE",
+          "reason": "Kraft bort från sig;kundvagnens riktning skiljer från dra mot sig."
+        },
+        {
+          "entryId": "danish.action.043",
+          "answer": "GRIBE",
+          "alternative": "KASTE",
+          "reason": "Fånga det rörliga föremålet i detta valda sammanhang;ordets andra betydelser återges inte som universella fel."
+        },
+        {
+          "entryId": "danish.action.044",
+          "answer": "SPARKE",
+          "alternative": "KASTE",
+          "reason": "Träffa med foten;fotbollsscen skiljer från kast med handen."
         }
       ],
-      "reviewLevel": "36 danska uppslag påda/fi/nb individuellt modellbedömda. Två källparformer korrigeras;den återanvända norska originalformen räknas inte en gång till som nytt granskat par. Facit känt;ingen blind elev-,modersmåls-,TTS-,browser- eller fysisk iPad-acceptans.",
-      "baseCommit": "069713f0cd6616a2eb4c63cb745f0b5fcd611a08",
+      "reviewLevel": "Individuell modellbedömning av108 faktiska direkt/vagt-par på9 ledtrådsspråk. Facit känt under författandet;inte blind elev-,modersmåls-,TTS-,browser- eller fysisk iPad-acceptans.148:s3 språk räknas inte om.",
       "complete": false,
-      "source": "content/source/danish-148.json",
-      "report": "docs/content-review/danish-clues-148.json",
+      "source": "content/source/danish-149.json",
+      "report": "docs/content-review/danish-clues-149.json",
       "publishedDanishEntries": 1705,
-      "scope": "36 par för12 andra danska verb påda/fi/nb. Två direkta par rättade förSTAVE;34 behållna. Samma norska källtext repareras i dess ursprung,utan extra gransknings- eller ordräknare.",
-      "finding": {
-        "id": "stave-stem-in-definition",
-        "type": "confirmed-pedagogical-leak",
-        "priority": "P2",
-        "reproduction": "Välj STAVE somdanskt ord och dansk eller norsk direktledtråd. STAVE finns som sammanhängande bokstäver i bogstaverne respektive bokstavene.",
-        "impact": "Barnet kan kopiera målordets bokstäver ur definitionen i stället för att tolka betydelsen.",
-        "scope": "Danska originalposten danish.action.031 och dess norska kanoniska källa sync.nb.49.025;exakta kopior i samma vanliga ordbegrepp avstäms före deduplicering.",
-        "rootCause": "Ett korrekt ämnesord i plural råkade innehålla hela målordet. Norskt stöd hämtas från kanonisk peer,så enbart lokal dansk override skulle lämna ursprunget orättat.",
-        "fix": "Använd idiomatisk singularform: hvert bogstav och én bokstav om gangen. Ändra originalen och enbart identiska gamla kopior med rätt begrepp/kontext. Behåll vaga namnscener.",
-        "retest": "36 faktiska runtime-/GUI-helperuppslag,kanoniska original och hela bankdiffen. Slutlig runtimebank ändrar exakt2 hintfält;alla andra bankfält bevaras."
-      },
+      "scope": "108 par för12 danska verb på9 ledtrådsspråk.83 par/95 texter förbättrade,25 par behållna. Inga nya ord.",
+      "findings": [
+        {
+          "id": "noun-only-indirect-action-hints",
+          "type": "confirmed-pedagogical-weakness",
+          "priority": "P2",
+          "reproduction": "Välj exempelvis SE med svensk vag ledtråd:En bild. Eller LØFTE:En låda från golvet,GRIBE:En boll i luften.",
+          "impact": "Barnet får bara ett föremål,vilket även passar andra handlingar och ger svagt eget stöd.",
+          "scope": "Åtta vaga riktningar per tio verb utöverHOLDE/STAVE:80par. Engelska ochHOLDE har redan konkreta fungerande scener ochbehålls.",
+          "rootCause": "Äldre stödöversättningar bevarade substantivassociationer i stället för handlingsscener.",
+          "fix": "Konkreta,talbara vardagsscener med aktör,riktning och resultat utan det danska målordet.",
+          "retest": "Alla108 faktiska runtime-/GUI-helperuppslag och12 rimliga felaktiga svar. Hela bankdiffen bevarar allt utom hintTranslations i11 danska poster."
+        },
+        {
+          "id": "word-spelling-and-spoken-question-boundaries",
+          "type": "confirmed-semantic-ambiguity",
+          "priority": "P2",
+          "reproduction": "STAVE medzh/ja/ko angav bara att skriva/ordna tecken,utan att det gäller ett ord. SPØRGE medfr angav bara att söka ett svar.",
+          "impact": "Eleven kan tänka på alfabetisk sortering eller eget sökande i stället för ordstavning respektive att fråga någon.",
+          "scope": "Tre direkta ochtre vagaSTAVE-riktningar samt franskSPØRGE-direkttext.",
+          "rootCause": "Ordets respektive samtalspartnerns roll saknades i definitionen.",
+          "fix": "Ett ords tecken i rätt ordning,muntligt eller skriftligt;namnscenerna anger alfabetnamn så andra skriftsystem inte får ett universellt bokstavsfacit. Fransk fråga riktas till någon för information.",
+          "retest": "STAVE jämförs medTÆLLE ochSPØRGE medSVARE i riktad svarsmatchning;inget fonologi-/ljudbankarbete."
+        },
+        {
+          "id": "push-take-catch-and-french-register",
+          "type": "confirmed-pedagogical-improvement",
+          "priority": "P2",
+          "reproduction": "SKUBBE:s gamla knappassociation och abstrakta krafttexter kunde peka mot en knapptryckning. KoreanskTAGE beskrev mest grepp,japanskGRIBE bara stopp. FranskHJÆLPE använde formellt autrui.",
+          "impact": "Närliggande handlingar blandas ihop eller språkdräkten blir onödigt svår.",
+          "scope": "Fem direktaSKUBBE-riktningar,koreanskTAGE,japanskGRIBE ochfranskHJÆLPE inom de83 förbättrade paren.",
+          "rootCause": "Riktning,förvärv av föremålet eller kvarhållet grepp saknades,eller ordvalet var för formellt.",
+          "fix": "Kundvagn bort från kroppen,ta upp placerat föremål,fånga och behålla med händerna,samt enklare fransk definition.",
+          "retest": "Bland annatTRÆKKE/GIVE/KASTE prövas;korrekta svar och alla nivåbeslut bevaras."
+        }
+      ],
+      "dictionaryChecks": [
+        {
+          "url": "https://ordnet.dk/ddo/ordbog/skubbe?entry_id=11047128&def_id=21074213",
+          "consultedDate": "2026-11-14",
+          "selectedSense": "Huvudbetydelse1",
+          "note": "Vald betydelse gäller tryck som förflyttar något bort från personen;trække anges som motsats. Ingen provlyssning av ordbokens ljud gjordes."
+        },
+        {
+          "url": "https://ordnet.dk/ddo/ordbog/stave_1",
+          "consultedDate": "2026-11-14",
+          "selectedSense": "Verbum stave2,betydelse1;i sidan med flera träffar,inte substantivet stave1.",
+          "note": "Vald verbbetydelse gäller ett ords bokstäver i rätt ordning,muntligt eller skriftligt. Ingen universell ord-/stavelse-/teckenräkning införs."
+        }
+      ],
       "coverage": {
-        "completeTwelveLanguageGroup": {
-          "distinctVerbs": 61,
-          "pairs": 732,
-          "checkpoints": "138–147"
+        "totalScopedDistinctVerbs": 73,
+        "totalScopedPairs": 876,
+        "checkpoints": "138–149",
+        "byClueLanguage": {
+          "da": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "de": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "en": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "es": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "fi": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "fr": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "ja": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "ko": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "nb": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "sr": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "sv": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          },
+          "zh-Hans": {
+            "modelReviewedPairs": 73,
+            "actualTTS": false,
+            "physicalIPad": false,
+            "independentNativeSpeaker": false
+          }
         },
-        "additionalThreeLanguageGroup": {
-          "distinctVerbs": 12,
-          "pairs": 36,
-          "languages": [
-            "da",
-            "fi",
-            "nb"
-          ]
-        },
-        "remainingNineClueLanguagesForCurrentGroup": [
-          "sv",
-          "en",
-          "sr",
-          "de",
-          "es",
-          "fr",
-          "zh-Hans",
-          "ja",
-          "ko"
-        ],
-        "notWholeDanishBankAcceptance": true
+        "vocabularyVerbEntries": 133,
+        "outsideThisScopedGroup": 60,
+        "notWholeDanishBankAcceptance": true,
+        "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas."
       },
       "verification": {
+        "baselineProductionBuild": true,
         "contentBuild": true,
         "focusedTests": {
-          "passed": 182,
-          "files": 4,
+          "passed": 992,
+          "files": 14,
           "failed": 0,
-          "newCasesIn148": 38,
-          "scope": "Efter kompletterande alternativa-svar-fall förSTAVE."
+          "newCases": 121
         },
+        "applicationTypecheck": true,
         "productionBuild": true,
-        "applicationTypecheck": "Passed in147;application TypeScript unchanged in148.",
+        "targetedLint": true,
         "bankDelta": {
           "changedEntries": [
             {
-              "entryId": "sync.nb.49.025",
-              "language": "nb",
-              "fields": [
-                "hint"
+              "entryId": "danish.action.029",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.030",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
               ]
             },
             {
               "entryId": "danish.action.031",
-              "language": "da",
-              "fields": [
-                "hint"
+              "locales": [
+                "ja",
+                "ko",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.032",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.033",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.034",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.037",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.040",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.041",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.043",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
+              ]
+            },
+            {
+              "entryId": "danish.action.044",
+              "locales": [
+                "de",
+                "es",
+                "fr",
+                "ja",
+                "ko",
+                "sr",
+                "sv",
+                "zh-Hans"
               ]
             }
           ],
+          "changedDirections": 83,
+          "catalogueTotal": 19450,
+          "danishTotal": 1705,
           "newRuntimeIds": [],
-          "allOtherBankDataPreserved": true
+          "allOtherBankFieldsEntriesAndMetadataPreserved": true
         },
         "actualBrowser": false,
         "actualTTS": false,
         "physicalIPad": false,
         "independentNativeSpeaker": false,
-        "targetedLint": true,
         "wholeDanishClueReachability": {
-          "date": "2026-11-14T02:37:18.844Z",
+          "date": "2026-11-14T03:31:10.355Z",
           "wordLanguage": "da",
           "catalogueEntries": 1705,
           "lookups": 20460,
@@ -2141,22 +2407,11 @@
               "missingEntryIds": []
             }
           ]
-        },
-        "focusedBroadTests": {
-          "passed": 494,
-          "files": 8,
-          "failed": 0,
-          "scope": "Före sista kompletterande STAVE-alternativtestet."
         }
       },
-      "next": "Granska återstående nio ledtrådsspråk för148:s12 verb och fortsätt dansk kategori-/tematäckning samt fem öppna sångkontexter/Trollmor.61 andra verb har12 språk genom138–147. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår.",
-      "delayedBlockedRunReporting": {
-        "id": "ordinaryRun94RecoveryBlocked",
-        "originalDate": "2026-11-14T01:26:10.015225Z",
-        "note": "Den isolerade,osparade run94 loggas historiskt vid denna säkra checkpoint. Null för omätt runtimegranskning/språktotal;36 kandidater hålls skilda från publicerat innehåll. Aktuell ordcheckpoint är fortsatt danish148."
-      }
+      "next": "Fortsätt nästa danska verb-/kategori-/temagrupp samt fem öppna sångkontexter/Trollmor.138–149 omfattar73 olika verb på12 ledtrådsspråk,inte hela banken. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår."
     },
-    "next": "Granska återstående nio ledtrådsspråk för148:s12 verb och fortsätt dansk kategori-/tematäckning samt fem öppna sångkontexter/Trollmor.61 andra verb har12 språk genom138–147. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår.",
+    "next": "Fortsätt nästa danska verb-/kategori-/temagrupp samt fem öppna sångkontexter/Trollmor.138–149 omfattar73 olika verb på12 ledtrådsspråk,inte hela banken. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2219,6 +2474,14 @@
         "report": "docs/content-review/danish-clues-148.json",
         "newEntries": 0,
         "reviewedPairs": 36
+      },
+      "danish149": {
+        "date": "2026-11-14T03:24:23.164366Z",
+        "baseCommit": "d4e2b5ddc5e627d959f4f8be201ad5782610f72e",
+        "source": "content/source/danish-149.json",
+        "report": "docs/content-review/danish-clues-149.json",
+        "newEntries": 0,
+        "reviewedPairs": 108
       }
     }
   },
@@ -21661,5 +21924,473 @@
       "originalDate": "2026-11-14T01:26:10.015225Z",
       "note": "Den isolerade,osparade run94 loggas historiskt vid denna säkra checkpoint. Null för omätt runtimegranskning/språktotal;36 kandidater hålls skilda från publicerat innehåll. Aktuell ordcheckpoint är fortsatt danish148."
     }
+  },
+  "danish149": {
+    "id": "danish149",
+    "date": "2026-11-14T03:24:23.164366Z",
+    "baseCommit": "d4e2b5ddc5e627d959f4f8be201ad5782610f72e",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 108,
+    "changedPairs": 83,
+    "changedTexts": 95,
+    "contrasts": [
+      {
+        "entryId": "danish.action.029",
+        "answer": "SE",
+        "alternative": "HØRE",
+        "reason": "Synintryck och ögon används för visuell uppfattning;vägscenen är ett exempel,inte en full undervisning om trafiksäkerhet."
+      },
+      {
+        "entryId": "danish.action.030",
+        "answer": "TÆLLE",
+        "alternative": "STAVE",
+        "reason": "Antal och ordnade räkneord;inte att läsa eller skriva bokstäver."
+      },
+      {
+        "entryId": "danish.action.031",
+        "answer": "STAVE",
+        "alternative": "TÆLLE",
+        "reason": "Säga eller skriva ett ords bokstäver i ordning;inte enbart räkna dem. Direkttexten får inte innehålla hela målordets bokstäver som del av ett längre ord."
+      },
+      {
+        "entryId": "danish.action.032",
+        "answer": "SPØRGE",
+        "alternative": "SVARE",
+        "reason": "Fråga för att få veta;inte svara. Lärare/vägvisning ger självständiga tillfällen."
+      },
+      {
+        "entryId": "danish.action.033",
+        "answer": "FORTÆLLE",
+        "alternative": "SPØRGE",
+        "reason": "Återge information/händelse med ord;vag reseskildring pekar mot berättandet,inte bara ett kort svar."
+      },
+      {
+        "entryId": "danish.action.034",
+        "answer": "HJÆLPE",
+        "alternative": "FORHINDRE",
+        "reason": "Underlätta för annan;vännens börda ger egen scen,inte ett krav att alltid bära en låda."
+      },
+      {
+        "entryId": "danish.action.037",
+        "answer": "TAGE",
+        "alternative": "GIVE",
+        "reason": "Få något i handen eller ta med;plocka upp/bagage är olika exempel. Inte nödvändigtvis stjäla."
+      },
+      {
+        "entryId": "danish.action.039",
+        "answer": "HOLDE",
+        "alternative": "SLIPPE",
+        "reason": "Behålla greppet utan att släppa;ballongsnöret skiljer från att bara ta tag en gång."
+      },
+      {
+        "entryId": "danish.action.040",
+        "answer": "LØFTE",
+        "alternative": "SÆNKE",
+        "reason": "Förflyttning uppåt;golv till bord skiljer från att hålla still eller bara bära horisontellt."
+      },
+      {
+        "entryId": "danish.action.041",
+        "answer": "SKUBBE",
+        "alternative": "TRÆKKE",
+        "reason": "Kraft bort från sig;kundvagnens riktning skiljer från dra mot sig."
+      },
+      {
+        "entryId": "danish.action.043",
+        "answer": "GRIBE",
+        "alternative": "KASTE",
+        "reason": "Fånga det rörliga föremålet i detta valda sammanhang;ordets andra betydelser återges inte som universella fel."
+      },
+      {
+        "entryId": "danish.action.044",
+        "answer": "SPARKE",
+        "alternative": "KASTE",
+        "reason": "Träffa med foten;fotbollsscen skiljer från kast med handen."
+      }
+    ],
+    "reviewLevel": "Individuell modellbedömning av108 faktiska direkt/vagt-par på9 ledtrådsspråk. Facit känt under författandet;inte blind elev-,modersmåls-,TTS-,browser- eller fysisk iPad-acceptans.148:s3 språk räknas inte om.",
+    "complete": false,
+    "source": "content/source/danish-149.json",
+    "report": "docs/content-review/danish-clues-149.json",
+    "publishedDanishEntries": 1705,
+    "scope": "108 par för12 danska verb på9 ledtrådsspråk.83 par/95 texter förbättrade,25 par behållna. Inga nya ord.",
+    "findings": [
+      {
+        "id": "noun-only-indirect-action-hints",
+        "type": "confirmed-pedagogical-weakness",
+        "priority": "P2",
+        "reproduction": "Välj exempelvis SE med svensk vag ledtråd:En bild. Eller LØFTE:En låda från golvet,GRIBE:En boll i luften.",
+        "impact": "Barnet får bara ett föremål,vilket även passar andra handlingar och ger svagt eget stöd.",
+        "scope": "Åtta vaga riktningar per tio verb utöverHOLDE/STAVE:80par. Engelska ochHOLDE har redan konkreta fungerande scener ochbehålls.",
+        "rootCause": "Äldre stödöversättningar bevarade substantivassociationer i stället för handlingsscener.",
+        "fix": "Konkreta,talbara vardagsscener med aktör,riktning och resultat utan det danska målordet.",
+        "retest": "Alla108 faktiska runtime-/GUI-helperuppslag och12 rimliga felaktiga svar. Hela bankdiffen bevarar allt utom hintTranslations i11 danska poster."
+      },
+      {
+        "id": "word-spelling-and-spoken-question-boundaries",
+        "type": "confirmed-semantic-ambiguity",
+        "priority": "P2",
+        "reproduction": "STAVE medzh/ja/ko angav bara att skriva/ordna tecken,utan att det gäller ett ord. SPØRGE medfr angav bara att söka ett svar.",
+        "impact": "Eleven kan tänka på alfabetisk sortering eller eget sökande i stället för ordstavning respektive att fråga någon.",
+        "scope": "Tre direkta ochtre vagaSTAVE-riktningar samt franskSPØRGE-direkttext.",
+        "rootCause": "Ordets respektive samtalspartnerns roll saknades i definitionen.",
+        "fix": "Ett ords tecken i rätt ordning,muntligt eller skriftligt;namnscenerna anger alfabetnamn så andra skriftsystem inte får ett universellt bokstavsfacit. Fransk fråga riktas till någon för information.",
+        "retest": "STAVE jämförs medTÆLLE ochSPØRGE medSVARE i riktad svarsmatchning;inget fonologi-/ljudbankarbete."
+      },
+      {
+        "id": "push-take-catch-and-french-register",
+        "type": "confirmed-pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "SKUBBE:s gamla knappassociation och abstrakta krafttexter kunde peka mot en knapptryckning. KoreanskTAGE beskrev mest grepp,japanskGRIBE bara stopp. FranskHJÆLPE använde formellt autrui.",
+        "impact": "Närliggande handlingar blandas ihop eller språkdräkten blir onödigt svår.",
+        "scope": "Fem direktaSKUBBE-riktningar,koreanskTAGE,japanskGRIBE ochfranskHJÆLPE inom de83 förbättrade paren.",
+        "rootCause": "Riktning,förvärv av föremålet eller kvarhållet grepp saknades,eller ordvalet var för formellt.",
+        "fix": "Kundvagn bort från kroppen,ta upp placerat föremål,fånga och behålla med händerna,samt enklare fransk definition.",
+        "retest": "Bland annatTRÆKKE/GIVE/KASTE prövas;korrekta svar och alla nivåbeslut bevaras."
+      }
+    ],
+    "dictionaryChecks": [
+      {
+        "url": "https://ordnet.dk/ddo/ordbog/skubbe?entry_id=11047128&def_id=21074213",
+        "consultedDate": "2026-11-14",
+        "selectedSense": "Huvudbetydelse1",
+        "note": "Vald betydelse gäller tryck som förflyttar något bort från personen;trække anges som motsats. Ingen provlyssning av ordbokens ljud gjordes."
+      },
+      {
+        "url": "https://ordnet.dk/ddo/ordbog/stave_1",
+        "consultedDate": "2026-11-14",
+        "selectedSense": "Verbum stave2,betydelse1;i sidan med flera träffar,inte substantivet stave1.",
+        "note": "Vald verbbetydelse gäller ett ords bokstäver i rätt ordning,muntligt eller skriftligt. Ingen universell ord-/stavelse-/teckenräkning införs."
+      }
+    ],
+    "coverage": {
+      "totalScopedDistinctVerbs": 73,
+      "totalScopedPairs": 876,
+      "checkpoints": "138–149",
+      "byClueLanguage": {
+        "da": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "de": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "en": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "es": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "fi": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "fr": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "ja": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "ko": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "nb": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "sr": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "sv": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        },
+        "zh-Hans": {
+          "modelReviewedPairs": 73,
+          "actualTTS": false,
+          "physicalIPad": false,
+          "independentNativeSpeaker": false
+        }
+      },
+      "vocabularyVerbEntries": 133,
+      "outsideThisScopedGroup": 60,
+      "notWholeDanishBankAcceptance": true,
+      "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas."
+    },
+    "verification": {
+      "baselineProductionBuild": true,
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 992,
+        "files": 14,
+        "failed": 0,
+        "newCases": 121
+      },
+      "applicationTypecheck": true,
+      "productionBuild": true,
+      "targetedLint": true,
+      "bankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.action.029",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.030",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.031",
+            "locales": [
+              "ja",
+              "ko",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.032",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.033",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.034",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.037",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.040",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.041",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.043",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          },
+          {
+            "entryId": "danish.action.044",
+            "locales": [
+              "de",
+              "es",
+              "fr",
+              "ja",
+              "ko",
+              "sr",
+              "sv",
+              "zh-Hans"
+            ]
+          }
+        ],
+        "changedDirections": 83,
+        "catalogueTotal": 19450,
+        "danishTotal": 1705,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "actualBrowser": false,
+      "actualTTS": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T03:31:10.355Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "next": "Fortsätt nästa danska verb-/kategori-/temagrupp samt fem öppna sångkontexter/Trollmor.138–149 omfattar73 olika verb på12 ledtrådsspråk,inte hela banken. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår."
   }
 }

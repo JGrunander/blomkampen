@@ -3516,3 +3516,10 @@ Verifiering147:821 tester/12filer följt av181 omtester/4filer med12 ytterligare
 Nästa12 verb påda/fi/nb:36 par modellbedömda,34 behållna. STAVE:s2 direkta källtexter läckte hela ordstammen i bogstaverne/bokstavene. Singularform löser det pådanska och i norskt kanoniskt original,samt exakta använda kopior före deduplicering. Slutlig bankdiff ändrar bara2 hintfält ochbevararalla andra data.0 nya ord;övriga9 språk för denna grupp återstår. Rapport:docs/content-review/danish-clues-148.json. GUI/Bornholmslek/scheman orörda.
 
 Verifiering148:494 tester/8filer och därefter182 omtester/4filer efter sista alternativa-svar-fallet;38nya prov. Riktad lint,node-syntax,innehålls-/produktionsbygge och20460 uppslag godkända. Appens TypeScript oförändrad efter147:s godkända typkontroll;ingen ny full typkontroll påstås för148. Historisk blockerad run94 loggas utan att kandidater räknas som runtimegranskning eller nya ord. GUI-/ljudcheckpoints bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish149 · 2026-11-14T03:24:23.164366Z
+
+108 par för12 danska verb på9 ledtrådsspråk:83 par/95 texter förbättrade,25 behållna,0 nya ord. Föremålsassociationer ersatta med konkreta handlingar;STAVE avgränsas till ett ords alfabetiska tecken i ordning ochSKUBBE till rörelse bort från personen. Danska ordbokens relevanta verbbetydelser avstämda;källor och språkvisa beslut i docs/content-review/danish-clues-149.json. Bara hintTranslations i11 danska poster ändras;svar,nivåer,kategorier ochövrigbank bevaras.138–149 täcker73 olika verb på12 språk/876par,inte fullbanksacceptans. Fem sångkontexter/Trollmor kvar. GUI/Bornholmslek/scheman orörda.
+
+Verifiering149:992 tester/14filer,varav121nya prov;app-typkontroll4GiB,riktad lint,innehålls-/produktionsbygge och20460 ledtrådsuppslag godkända. Den aktuella main-deltans filer SHA-kontrollerade före eget innehållsblock. Ingen faktisk browser/TTS/iPad-/oberoende modersmålsacceptans.
