@@ -11721,8 +11721,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "is",
-    "latestCheckpoint": "soundPlayIs13ExpandedAcceptanceAndIntakeQA",
+    "activeLocale": "it",
+    "latestCheckpoint": "soundPlayIt05OddOnsetRemovePartSourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11740,7 +11740,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-is-13-acceptance-intake-qa.json",
+    "report": "docs/content-review/sound-play-it-05-odd-onset-remove-part-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12954,12 +12954,12 @@
         }
       },
       "it": {
-        "status": "It04: 211 italienska muntliga källutkast; 18 sammansättningar och 10 konsonantlängdspar tillkom, allt oaktiverat.",
+        "status": "It05: 245 italienska källutkast, 0 spelbara; 20 avvikande startljud och 14 borttagna ordled tillagda.",
         "baseTasks": 0,
-        "remaining": "Italienska 211 oaktiverade individuella källutkast; 18 sammansättningar och 10 geminatkontrastpar med 20 riktningsvarianter är inte ljud-/bildgodkända. Ingen it-IT TTS, modersmåls-/betoningskontroll, licensierad barnbild, Vitest/TSC/bygge, webbläsarspel eller fysisk iPad verifierad. Granska även alla aktiva sakljud och deras rättigheter. Isländska 163 källutkast och 975 öppna evidenskrav bevaras.",
+        "remaining": "245 italienska källutkast och 0 spelbara; it-IT modersmåls-/verklig TTS-granskning, ljudkälla, licensierade och barnbegripliga bilder, säker separat/blandad/stegvis spelintegration, Node/Vitest/TSC/bygge, verklig browser och fysisk iPad är öppna. Isländska 204 utkast och 0 spelbara bevaras.",
         "complete": false,
         "variants": 0,
-        "draftBaseTasks": 211,
+        "draftBaseTasks": 245,
         "draftMoments": {
           "sentence": 36,
           "syllables": 58,
@@ -12968,19 +12968,21 @@
           "ending": 24,
           "blend": 27,
           "compounds": 18,
-          "lengthContrastPairs": 10
+          "lengthContrastPairs": 10,
+          "oddOnset": 20,
+          "removePart": 14
         },
         "newPlayableBaseTasks": 0,
-        "newDraftBaseTasksInLatestBlock": 28,
+        "newDraftBaseTasksInLatestBlock": 34,
         "openPerTaskChecks": 376,
         "acceptedPerTaskChecks": 0,
-        "sourceAuditAssertions": 214,
+        "sourceAuditAssertions": 373,
         "sourceAuditNegativeCases": 7,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayIt04CompoundsLengthContrastsDraftQA",
-        "report": "docs/content-review/sound-play-it-04-compounds-length-qa.json",
+        "latestCheckpoint": "soundPlayIt05OddOnsetRemovePartSourceQA",
+        "report": "docs/content-review/sound-play-it-05-odd-onset-remove-part-qa.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20
       },
