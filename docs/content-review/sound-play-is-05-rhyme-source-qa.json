@@ -1,0 +1,47 @@
+{
+  "id": "soundPlayIs05RhymeSourceQA",
+  "date": "2026-11-14T00:53:04.199Z",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "is",
+  "prevCheckpoint": "soundPlayIs04SyllableBlendDraftQA",
+  "baseMain": "98099557ff6c33c2a80b34aed4b27089c172b57e",
+  "stage": "isolated-rhyme-source-draft",
+  "sourceFiles": [
+    "src/content/soundPlay/is-rhyme-draft.json",
+    "src/content/icelandicRhymeDraft.ts"
+  ],
+  "testsAuthored": [
+    "src/test/icelandicRhymeDraft.test.ts"
+  ],
+  "changes": {
+    "newPlayableBaseTasks": 0,
+    "newRhymeDraftBaseTasks": 14,
+    "previousDraftBaseTasks": 128,
+    "totalDraftBaseTasks": 142,
+    "previousSentenceDrafts": 36,
+    "previousSyllableDrafts": 47,
+    "previousOnsetDrafts": 25,
+    "previousBlendDrafts": 20,
+    "newAudioFiles": 0,
+    "newImageAssets": 0
+  },
+  "sourceChecks": {
+    "independentJavascriptAssertions": 173,
+    "failures": 0,
+    "groupCount": 5,
+    "uniqueTargetCount": 14,
+    "distinctOptionTriples": 14,
+    "wrongAnswersReviewed": 28
+  },
+  "verification": {
+    "vitestExecuted": false,
+    "typescriptFull": false,
+    "productionBuild": false,
+    "actualObjectAudioListening": false,
+    "realIsIsTTS": false,
+    "nativeSpeaker": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "remaining": "Isländska: 142 oaktiverade källutkast (36 fraser,47 stavelser,25 onset,20 ljudsyntes,14 rim), 0 spelbara. Behöver sista ljudet, oberoende modersmålsgranskning, is-IS TTS/ljudprov, licensierade sakljud, bildacceptans, isländsk språkregistrering, Vitest/TSC/bygge, browser och fysisk iPad."
+}
