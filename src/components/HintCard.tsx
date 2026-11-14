@@ -4,7 +4,7 @@ import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
-import { RotateCcw, Lightbulb } from "lucide-react";
+import { RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
@@ -130,7 +130,7 @@ const HintCard = ({
               title={clueLabels[language][1]}
               aria-label={clueLabels[language][1]}
             >
-              <Lightbulb aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+              <Volume2 aria-hidden="true" className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
               <span style={{ display: "inline" }} className="whitespace-nowrap text-xs sm:text-sm font-bold">
                 {clueLabels[language][0]}
               </span>
