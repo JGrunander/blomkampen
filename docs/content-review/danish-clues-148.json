@@ -1,0 +1,213 @@
+{
+  "id": "danish148",
+  "date": "2026-11-14T02:34:32.461880Z",
+  "label": "Stora arbetslistan – xx:16",
+  "newEntries": 0,
+  "reviewedPairs": 36,
+  "changedPairs": 2,
+  "changedTexts": 2,
+  "sourceCorrections": [
+    {
+      "targetEntryId": "danish.action.031",
+      "locale": "da",
+      "answer": "STAVE",
+      "before": {
+        "hint": "At angive bogstaverne i et ord i den rigtige rækkefølge.",
+        "vagueHint": "Et langt navn bliver tydeligt, når du siger ét bogstav ad gangen."
+      },
+      "after": {
+        "hint": "At sige eller skrive hvert bogstav i et ord i den rigtige rækkefølge.",
+        "vagueHint": "Et langt navn bliver tydeligt, når du siger ét bogstav ad gangen."
+      }
+    },
+    {
+      "targetEntryId": "sync.nb.49.025",
+      "locale": "nb",
+      "answer": "STAVE",
+      "before": {
+        "hint": "Si eller skrive bokstavene i et ord i riktig rekkefølge.",
+        "vagueHint": "Et langt navn kan forklares bokstav for bokstav."
+      },
+      "after": {
+        "hint": "Si eller skrive én bokstav om gangen, i ordets riktige rekkefølge.",
+        "vagueHint": "Et langt navn kan forklares bokstav for bokstav."
+      }
+    }
+  ],
+  "reviewLevel": "36 danska uppslag påda/fi/nb individuellt modellbedömda. Två källparformer korrigeras;den återanvända norska originalformen räknas inte en gång till som nytt granskat par. Facit känt;ingen blind elev-,modersmåls-,TTS-,browser- eller fysisk iPad-acceptans.",
+  "baseCommit": "069713f0cd6616a2eb4c63cb745f0b5fcd611a08",
+  "complete": false,
+  "source": "content/source/danish-148.json",
+  "report": "docs/content-review/danish-clues-148.json",
+  "publishedDanishEntries": 1705,
+  "scope": "36 par för12 andra danska verb påda/fi/nb. Två direkta par rättade förSTAVE;34 behållna. Samma norska källtext repareras i dess ursprung,utan extra gransknings- eller ordräknare.",
+  "finding": {
+    "id": "stave-stem-in-definition",
+    "type": "confirmed-pedagogical-leak",
+    "priority": "P2",
+    "reproduction": "Välj STAVE somdanskt ord och dansk eller norsk direktledtråd. STAVE finns som sammanhängande bokstäver i bogstaverne respektive bokstavene.",
+    "impact": "Barnet kan kopiera målordets bokstäver ur definitionen i stället för att tolka betydelsen.",
+    "scope": "Danska originalposten danish.action.031 och dess norska kanoniska källa sync.nb.49.025;exakta kopior i samma vanliga ordbegrepp avstäms före deduplicering.",
+    "rootCause": "Ett korrekt ämnesord i plural råkade innehålla hela målordet. Norskt stöd hämtas från kanonisk peer,så enbart lokal dansk override skulle lämna ursprunget orättat.",
+    "fix": "Använd idiomatisk singularform: hvert bogstav och én bokstav om gangen. Ändra originalen och enbart identiska gamla kopior med rätt begrepp/kontext. Behåll vaga namnscener.",
+    "retest": "36 faktiska runtime-/GUI-helperuppslag,kanoniska original och hela bankdiffen. Slutlig runtimebank ändrar exakt2 hintfält;alla andra bankfält bevaras."
+  },
+  "coverage": {
+    "completeTwelveLanguageGroup": {
+      "distinctVerbs": 61,
+      "pairs": 732,
+      "checkpoints": "138–147"
+    },
+    "additionalThreeLanguageGroup": {
+      "distinctVerbs": 12,
+      "pairs": 36,
+      "languages": [
+        "da",
+        "fi",
+        "nb"
+      ]
+    },
+    "remainingNineClueLanguagesForCurrentGroup": [
+      "sv",
+      "en",
+      "sr",
+      "de",
+      "es",
+      "fr",
+      "zh-Hans",
+      "ja",
+      "ko"
+    ],
+    "notWholeDanishBankAcceptance": true
+  },
+  "verification": {
+    "contentBuild": true,
+    "focusedTests": {
+      "passed": 182,
+      "files": 4,
+      "failed": 0,
+      "newCasesIn148": 38,
+      "scope": "Efter kompletterande alternativa-svar-fall förSTAVE."
+    },
+    "productionBuild": true,
+    "applicationTypecheck": "Passed in147;application TypeScript unchanged in148.",
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "sync.nb.49.025",
+          "language": "nb",
+          "fields": [
+            "hint"
+          ]
+        },
+        {
+          "entryId": "danish.action.031",
+          "language": "da",
+          "fields": [
+            "hint"
+          ]
+        }
+      ],
+      "newRuntimeIds": [],
+      "allOtherBankDataPreserved": true
+    },
+    "actualBrowser": false,
+    "actualTTS": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "targetedLint": true,
+    "wholeDanishClueReachability": {
+      "date": "2026-11-14T02:37:18.844Z",
+      "wordLanguage": "da",
+      "catalogueEntries": 1705,
+      "lookups": 20460,
+      "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+      "byClueLanguage": [
+        {
+          "clueLanguage": "sv",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "en",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "sr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "de",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "es",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "zh-Hans",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ja",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ko",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fi",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "nb",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "da",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        }
+      ]
+    },
+    "focusedBroadTests": {
+      "passed": 494,
+      "files": 8,
+      "failed": 0,
+      "scope": "Före sista kompletterande STAVE-alternativtestet."
+    }
+  },
+  "next": "Granska återstående nio ledtrådsspråk för148:s12 verb och fortsätt dansk kategori-/tematäckning samt fem öppna sångkontexter/Trollmor.61 andra verb har12 språk genom138–147. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår.",
+  "delayedBlockedRunReporting": {
+    "id": "ordinaryRun94RecoveryBlocked",
+    "originalDate": "2026-11-14T01:26:10.015225Z",
+    "note": "Den isolerade,osparade run94 loggas historiskt vid denna säkra checkpoint. Null för omätt runtimegranskning/språktotal;36 kandidater hålls skilda från publicerat innehåll. Aktuell ordcheckpoint är fortsatt danish148."
+  }
+}

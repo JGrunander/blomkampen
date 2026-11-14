@@ -3509,3 +3509,10 @@ Verifiering146:336 tester/6filer(varav37nya),riktad lint och innehålls-/produkt
 Byggmiljön återställd från färskmain via SHA-kontrollerade text-/binärblobbar och npm ci,utan äldre arkivöverlagring. Det tidigare36parskandidatutkastet har nu avstämts mot faktiskruntime;bara16 riktningars användbara delar valdes. Totalt108par för12 danska verb på9 språk,42par/45texter förbättrade och66behållna. Inga nya ord;1705 danska/19450 totalt. Svar,nivåer,kategorier ochövrigbank bevaras;endast hintTranslations i7 danska poster ändras.138–147 täcker61 olika verb på12 språk/732par,inte fullbanksacceptans. Rapport:docs/content-review/danish-clues-147.json. Bornholmslekbanker/fonologi,GUI-status ochscheman bevaras.
 
 Verifiering147:821 tester/12filer följt av181 omtester/4filer med12 ytterligare alternativa-svar-fall;121nya prov i147. App-typkontroll4GiB,riktad lint,innehålls-/produktionsbygge och20460 uppslag godkända. Alla Git-spårade text-/binärfiler återställda och SHA-kontrollerade;endast avsedda källändringar och förväntade genererade filer avviker. Ingen faktisk browser/TTS/iPad-acceptans.
+
+
+### Stora arbetslistan – xx:16 · danish148 · 2026-11-14T02:34:32.461880Z
+
+Nästa12 verb påda/fi/nb:36 par modellbedömda,34 behållna. STAVE:s2 direkta källtexter läckte hela ordstammen i bogstaverne/bokstavene. Singularform löser det pådanska och i norskt kanoniskt original,samt exakta använda kopior före deduplicering. Slutlig bankdiff ändrar bara2 hintfält ochbevararalla andra data.0 nya ord;övriga9 språk för denna grupp återstår. Rapport:docs/content-review/danish-clues-148.json. GUI/Bornholmslek/scheman orörda.
+
+Verifiering148:494 tester/8filer och därefter182 omtester/4filer efter sista alternativa-svar-fallet;38nya prov. Riktad lint,node-syntax,innehålls-/produktionsbygge och20460 uppslag godkända. Appens TypeScript oförändrad efter147:s godkända typkontroll;ingen ny full typkontroll påstås för148. Historisk blockerad run94 loggas utan att kandidater räknas som runtimegranskning eller nya ord. GUI-/ljudcheckpoints bevaras.
