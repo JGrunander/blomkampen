@@ -3656,3 +3656,12 @@ Historisk avbruten run102:main ändrades till6834ca2 (HintCard.tsx) under arbete
 Återtagningens nya integrationsverifiering166–168 mot b1441a88:550 tester/6 filer,app-TSC (4GiB),riktad lint,Node-syntax,innehålls-/produktionsbygge och20460 faktiska danska ledtrådsuppslag godkända. Helbankdiff bevarar alla data utom tillåtna ledtrådsfält i24 danska poster:122 par/131 texter.480 tidigare individuellt modellbedömda par införs för första gången;0 ytterligare semantiska granskningar och0 nya ord räknas för återtagningen.13 tidigare fallbackpar materialiseras utan extra texträknare.1464 unika par för122 nuvarande vokabuläradjektiv i159–168 avstäms,inte modersmåls-/elev-/röst-/enhetsacceptans. Verklig TTS/browser/iPad och full dansk kategori-/tematäckning,fem sångkontexter/Trollmor samt övrig huvudlista kvarstår. Ingen GUI-/ljudcheckpoint flyttad,Cloudflare-prob,manuell deployment eller schemauppdatering.
 
 Slutligt statusomtest efter återtagen checkpoint168 och regenerering:23/23 i2 filer godkända. Tidigare status-/historik-/matrisposter och14 övriga färska GUI-/ljudfiler bevarade exakt där inga ordinarie rapporttillägg gjorts. GitHub-sparning skyddas av färsk main och expected-SHA.
+
+
+### Stora arbetslistan – xx:16 · danish169 · 2026-11-14T10:22:11.460734Z
+
+42 danska kategorier avstämda med individuella ID-/parbelägg för122 tidigare modellgranskade adjektiv på12 ledtrådsspråk:1464 exakta källmatchningar. Adjektiven ligger i4 kategorier.0 nya ord och0 nya semantiskt granskade par. Fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest:docs/content-review/danish-adjective-coverage-169.json. Adjektivgranskning är inte hel kategoriacceptans;alla42 kategorier behåller uttryckligt öppet helgranskningsläge. Utanför detta register betyder inte saknad äldre granskning. Runtime,GUI,Bornholmslek,språkordning och scheman bevaras.
+
+Verifiering169:237 tester/5 filer,varav1 nytt beläggstest,app-TSC,riktad lint,Node-syntax och innehålls-/produktionsbygge godkända. Hela runtimebanken är byteidentisk före/efter avstämningen;0 nya ord,0 ändrade ledtrådstexter och0 nya semantiska granskningar. Faktisk röst-/browser-/iPad- och oberoende språkacceptans kvarstår. Inga GUI-/ljudbank-/checkpoint-/schemaändringar,Cloudflare-prober eller manuella deploymenter.
+
+Slutligt statusomtest169:23/23 i2 filer efter metadata och regenerering. Runtimebanken fortsatt byteidentisk. Sparning skyddas av färsk main och expected-SHA.
