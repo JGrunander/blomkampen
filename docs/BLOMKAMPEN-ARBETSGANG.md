@@ -3688,3 +3688,8 @@ Avstämning av132 tidigare författade par för11 befintliga danska poster:8 int
 ### Stora arbetslistan – xx:16 · danish173 · 2026-11-14T12:17:43.008Z
 
 45 befintliga räkneord:30 grundtal och15 ordningstal, med540 historiska ledtrådspar på12 språk. Befintliga nivåer och accepterade svar avstäms. Tre separata sångposter utesluts. Ingen ny semantisk granskning eller innehållsändring. Individuella käll- och nivåbelägg samt reproducerbar kontroll finns i docs/content-review/danish-numeral-coverage-173.json. Ingen bank-,nivå-,GUI- eller ljudändring. Fem äldre exakta sångkontexter och Trollmor är fortsatt öppna.
+
+
+### Stora arbetslistan – xx:16 · danish174 · 2026-11-14T13:17:08.065Z
+
+963 befintliga danska vokabulärposter:739 substantiv och224 egennamn med11556 direkta/vaga par på12 ledtrådsspråk, i32 kategorier. Exakt historisk källspårning, ingen ny semantisk granskning eller innehållsändring. Individuella källor, JSON-positioner och båda texternas signatur finns i docs/content-review/danish-noun-coverage-174.json.35 initiala källavvikelser löstes utan produktändring. Varken källmatchning eller maskintest innebär blind språklig, verklig röst- eller fysisk enhetsacceptans. Bank,nivåer,GUI och ljudägarskap bevaras.
