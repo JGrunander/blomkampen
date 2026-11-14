@@ -5,11 +5,11 @@ vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
 vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[],stages:[],counters:[],gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';
 afterEach(()=>{vi.unstubAllGlobals();localStorage.clear();});
-it('shows built Danish/Norwegian and planned languages despite an old local draft',async()=>{
+it('shows built Danish/Norwegian while keeping unfinished Icelandic hidden despite an old local draft',async()=>{
  localStorage.setItem('blomkampen.content.draft.v1',JSON.stringify({bank:{languageVariants:{sv:{name:'Old'}}}}));
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
  render(<ProgressOverview/>);
- expect(screen.getByText('Dansk')).toBeInTheDocument();expect(screen.getByText('Norsk bokmål')).toBeInTheDocument();expect(screen.getByText('Íslenska')).toBeInTheDocument();
+ expect(screen.getByText('Dansk')).toBeInTheDocument();expect(screen.getByText('Norsk bokmål')).toBeInTheDocument();expect(screen.queryByText('Íslenska')).toBeNull();
  expect(screen.getByText('Klart för överenskommen omfattning')).toBeInTheDocument();expect(screen.getByText('Infört – slutkontroller återstår')).toBeInTheDocument();
  await screen.findByText('Den inlästa versionen matchar serverns version.');
  expect(JSON.parse(localStorage.getItem('blomkampen.content.draft.v1')!).bank.languageVariants.sv.name).toBe('Old');

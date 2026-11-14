@@ -41,7 +41,7 @@ it('combines72 draft candidates without changing the19450-entry bank or exposing
  expect(publishedCatalog.entries.some(e=>String(e.language)==='is')).toBe(false);
  expect(languageOptions.some(o=>String(o.code)==='is')).toBe(false);
  expect(source01.dictionaryReviewCounts.primaryLemmaGenderConfirmationOpen).toBe(7);
- expect(source02.dictionaryReviewCounts.primaryLemmaGenderConfirmationOpen).toBe(42);
+ expect(source02.dictionaryReviewCounts.primaryLemmaGenderConfirmationOpen).toBe(40);
  expect(evidence.existingCandidatesNewlyConfirmed).toBe(7);
  expect(evidence.newCandidatesWithReadPrimaryEvidence).toBe(6);
 });

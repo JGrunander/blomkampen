@@ -3747,3 +3747,14 @@ Grammatiken har explicita isländska föräldrakandidater,ett luckställe ochind
 Nästa: Fortsätt isländsk kategori-/tematäckning och fler individuellt granskade grammatikkontexter;förbered sedan ordinarie språkgränssnitt,tangentbord och röstval. Svarsformsinstruktionerna finns nu på13 källspråk,men faktisk gränssnittsintegration och oberoende språkacceptans återstår.49 äldre substantiv-,7 infinitiv- och30 adjektivbekräftelser är fortsatt öppna;de12 nya grammatikformernas primära stavningsbelägg är inte kontext-/modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS/browser/iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.
 
 Verifieringicelandic05:2 155 unika tester i8 filer med en worker,innehålls-/produktionsbygge,separat app-TypeScript ochriktad lint godkända.12 nya formkandidater/156 kontextpar,24 nya instruktionsöversättningar. Hela19450-posters runtimebanken oförändrad. Inga faktiska språk-/TTS-/browser-/iPad-prov påstås godkända.
+
+
+### Stora arbetslistan – xx:16 · icelandic06 · 2026-11-14T20:39:32.830984Z
+
+32 nya isländska natur-/kroppskandidater med individuella lemma-/genus-/nivåbeslut och32 egna direkt/vagt-par;384 befintliga stödpar återanvända.4 äldre primära metadatafakta kompletterade och7 nya belagda. Totalt180 källkandidater:168 vokabulär och12 grammatik,2340 källpar.0 nya spelbara poster;isländska förblir dolt.
+
+Täckning: `docs/content-review/icelandic-coverage-06.json`. 27 Lätt-,96 Medel- och57 Svår-kandidater;inte uppnått Lätt-mål eller språkacceptans. Primära vokabulärfakta:32/104 substantiv,25/32 verb,4/32 adjektiv;107 öppna. Grammatik12 är separat. Äldre utkast/svar/par/nivåer bevarade;Bornholmslek ochanvändarens layoutbeslut orörda.
+
+Fortsätt isländska med individuella ord och par för ännu ej representerade vanliga kategorier,bland annat färger,familj och kläder,samt fler egna grammatikkontexter.72 substantiv-,7 infinitiv- och28 adjektivbekräftelser är öppna.61 primära lemma-/formfakta och12 grammatikstavningar är inte oberoende betydelse-/kontextacceptans. Förbered ordinarie språkgränssnitt,tangentbord och röstval;håll isländska dolt tills införandet är klart.27 Lätt-kandidater är underlag,inte uppnått400-mål. Dansk sång-/Trollmoruppföljning,faktisk TTS/browser/iPad och slutöversyn kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.
+
+Verifiering: 2 617 tester i nio filer,app-TSC,riktad ESLint och produktionsbygge godkända. Första testkörningen hade en dokumenterad inaktuell synlighetsförväntning;slutkörningen är helt godkänd. Faktisk TTS,browser,fysisk iPad ochoberoende språkacceptans återstår. Ingen Cloudflare-prob eller manuell deployment gjord.

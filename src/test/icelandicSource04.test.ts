@@ -31,7 +31,7 @@ it('keeps136 candidates outside runtime and preserves104 earlier candidate recor
  expect(c.entries.filter((e:{partOfSpeech:string})=>e.partOfSpeech==='adjective')).toHaveLength(32);
  expect(Object.keys(c.levels.is)).toHaveLength(136);expect(c.publishedEntries).toBe(0);expect(c.visibleInLanguageOptions).toBe(false);
  expect(publishedCatalog.entries).toHaveLength(19450);expect(publishedCatalog.entries.some(e=>String(e.language)==='is')).toBe(false);expect(languageOptions.some(o=>String(o.code)==='is')).toBe(false);
- expect(s4.rows.filter(r=>r.lexicalEvidence.primarySelectedFormRead)).toHaveLength(2);
+ expect(s4.rows.filter(r=>r.lexicalEvidence.primarySelectedFormRead)).toHaveLength(4);
 });
 it('rejects missing or contradictory adjective agreement and degree decisions',()=>{
  for(const patch of [{grammaticalGender:'feminine'},{grammaticalNumber:'plural'},{grammaticalCase:'accusative'},{adjectiveDegree:'comparative'},{adjectiveInflection:'weak'},{answerFormInstruction:''},{verbForm:'infinitive'}]){
