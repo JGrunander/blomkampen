@@ -54,7 +54,6 @@ const firstPhoneme:Record<string,string>={
   "Lupe": "l",
   "Leiter": "l",
   "Lama": "l",
-  "Ente": "ɛ",
   "Socke": "z",
   "Seife": "z",
   "Salat": "z",
@@ -190,9 +189,9 @@ const onsetRows = [
   [
     "Leiter",
     "Lama",
-    "Ente",
+    "Maus",
     "l",
-    "ɛ"
+    "m"
   ],
   [
     "Sonne",
