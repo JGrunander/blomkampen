@@ -16598,7 +16598,7 @@
       "en-AU"
     ],
     "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEnChallenge01GameIntegrationQA",
+    "latestCheckpoint": "soundPlayEnRouting02TypeGuardQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -16616,7 +16616,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sv-challenges-2026-11-14.json",
+    "report": "docs/content-review/sound-play-en-routing-02-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -16831,8 +16831,8 @@
         "nativeGlyphChecksDeferred": 1303,
         "memoryExcludedPictureConcepts": 4,
         "playableMemoryPictureWords": 1296,
-        "latestCheckpoint": "soundPlayEnChallenge01GameIntegrationQA",
-        "latestReport": "docs/content-review/sound-play-en-challenges-2026-11-14.json",
+        "latestCheckpoint": "soundPlayEnRouting02TypeGuardQA",
+        "latestReport": "docs/content-review/sound-play-en-routing-02-2026-11-14.json",
         "newChallengeBaseTasks": 34,
         "challengeBaseTaskCounts": {
           "oddOnset": 16,
@@ -16844,6 +16844,17 @@
           "browser": false,
           "ipad": false,
           "childPictures": false
+        },
+        "routingTypeGuardQA": {
+          "date": "2026-11-14T12:50:07.079Z",
+          "typecheckRepair": "type predicate for six legacy core sound modes; no variant/entry count change",
+          "sourceStructuralChecks": 141,
+          "isolatedTypescript58": true,
+          "fullProjectTypecheck": false,
+          "vitest": false,
+          "browser": false,
+          "iPad": false,
+          "complete": false
         }
       },
       "fi": {

@@ -27,6 +27,13 @@ const modes = ["rhyme", "onset", "blend", "first", "middle", "last"] as const;
 type Mode = typeof modes[number];
 const extraCount = 1000;
 
+// Only the six core modes may reach buildMode. Challenge modes are handled
+// explicitly for sv/en; unsupported locales fall through to their existing
+// full practice bank without passing invalid modes to the phonology builder.
+function isCoreSoundMode(mode: PracticeMode): mode is Mode {
+  return modes.some(kind => kind === mode);
+}
+
 // Swapping the three buttons is still the same exercise.
 function roundKey([question, answer, options]: SoundPlayRound) {
   return JSON.stringify([question, answer, [...options].sort()]);
@@ -263,7 +270,9 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     return rounds;
   }
   if (mode === "course") mode = "all";
-  if (mode !== "all") return buildMode(language, mode, pictures);
+  // Other supported modes have returned above or were normalized to "all".
+  // Never pass oddOnset/removePart to buildMode (which only accepts Mode).
+  if (isCoreSoundMode(mode)) return buildMode(language, mode, pictures);
   const banks = [objectSoundRounds(language), ...modes.map(kind => buildMode(language, kind, pictures))];
   const rounds: SoundPlayRound[] = [];
   for (let i = 0; i < Math.max(...banks.map(bank => bank.length)); i++) {
