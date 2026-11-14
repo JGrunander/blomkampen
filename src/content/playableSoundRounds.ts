@@ -6,6 +6,7 @@ import {spanishOddOnsetRounds,spanishRemovePartRounds} from "./spanishOralChalle
 import {frenchSentenceRounds,frenchSyllableRounds} from "./frenchListeningPath";
 import {frenchOddOnsetRounds,frenchRemovePartRounds} from "./frenchOralChallenges";
 import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
+import {germanOddOnsetRounds,germanRemovePartRounds} from "./germanOralChallenges";
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
 import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPath";
 import {japaneseMoraRounds} from "./japaneseListeningPath";
@@ -133,6 +134,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "es" && mode === "removePart") return spanishRemovePartRounds;
   if (language === "fr" && mode === "oddOnset") return frenchOddOnsetRounds;
   if (language === "fr" && mode === "removePart") return frenchRemovePartRounds;
+  if (language === "de" && mode === "oddOnset") return germanOddOnsetRounds;
+  if (language === "de" && mode === "removePart") return germanRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -193,7 +196,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       germanSentenceRounds(),germanSyllableRounds(),
-      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+      buildMode(language,"blend",pictures),germanRemovePartRounds,
+      buildMode(language,"onset",pictures),germanOddOnsetRounds
     ].flat();
   }
   if (language === "sr") {

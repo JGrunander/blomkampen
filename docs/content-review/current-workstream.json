@@ -12109,8 +12109,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "fr",
-    "latestCheckpoint": "soundPlayFrChallenge01GameIntegrationQA",
+    "activeLocale": "de",
+    "latestCheckpoint": "soundPlayDeChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12128,7 +12128,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-fr-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-de-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12859,9 +12859,9 @@
         }
       },
       "de": {
-        "status": "De03: 96 German spoken count/clap base tasks integrated; source QA only, real audio/device still OPEN.",
+        "status": "DeChallenge01: 24 neue Anlaut-Trios + 19 Wortteilentfernungen auf Codeebene integriert, reale de-DE Hör-/Geräteabnahme offen",
         "baseTasks": 418,
-        "remaining": "Real de-DE TTS syllable/word-count playback, individual native phonetics, object clips/pictures, browser and iPad, full Vitest/TSC/content/production build. Move to sr after remaining feasible German source work.",
+        "remaining": "Echte de-DE TTS und native Phonem-/Kompositumprüfung, Bildbedeutung/Lizenzen, Browser/iPad, gezielter Vitest, kompletter Projekt-TSC und Build sowie Geräusche. Danach Sprache sr. Ältere de418/3418 sind historische Daten.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12910,14 +12910,23 @@
           }
         },
         "variants": 3418,
-        "latestCheckpoint": "soundPlayDe03OralFoundationQA",
-        "latestReport": "docs/content-review/sound-play-de-03-oral-foundation-qa.json",
+        "latestCheckpoint": "soundPlayDeChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-de-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 96,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "separateMemoryVariants": 5306
+        "separateMemoryVariants": 5306,
+        "newChallengeBaseTasks": 43,
+        "newChallengeAcceptance": {
+          "oddOnset": 24,
+          "removePart": 19,
+          "tts": false,
+          "browser": false,
+          "ipad": false,
+          "childPictures": false
+        }
       },
       "sr": {
         "status": "Sr03: 28 språkegna syllabic-р-övningar införda i Sr02; nu även 1 blandad Latin/Cyrillic etikett rättad (патлиџан), 5306 minnesrundors bildtrior oberoende JS-granskade utan fel. Verkligt ljud, Vitest/TSC/bygge/browser/iPad öppna.",

@@ -11,7 +11,8 @@ export const germanModes=[
  {value:"course",label:"Schritt für Schritt"},{value:"all",label:"Spiele mischen"},
  {value:"listen",label:"Geräusche erkennen"},{value:"rhyme",label:"Reime finden"},
  {value:"sentence",label:"Wörter zählen"},{value:"syllables",label:"Silben klatschen"},
- {value:"blend",label:"Wörter zusammensetzen"},{value:"onset",label:"Anfangslaute"},
+ {value:"blend",label:"Wörter zusammensetzen"},{value:"removePart",label:"Nimm einen Wortteil weg"},
+ {value:"onset",label:"Anfangslaute"},{value:"oddOnset",label:"Welches Wort beginnt anders?"},
  {value:"memory",label:"Separates Spiel · Hörgedächtnis"},
  {value:"first",label:"Hören: zuerst"},{value:"middle",label:"Hören: in der Mitte"},
  {value:"last",label:"Hören: zuletzt"}
