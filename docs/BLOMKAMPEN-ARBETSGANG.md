@@ -3698,3 +3698,8 @@ Avstämning av132 tidigare författade par för11 befintliga danska poster:8 int
 ### Stora arbetslistan – xx:16 · danish175 · 2026-11-14T14:19:28.859Z
 
 Samlad dansk matris för1705 katalogposter i42 kategorier. Tidigare15720 vokabulärpar refereras till sina individuella belägg. Ytterligare4740 befintliga grammatik-,sång- och bildpar källspåras. Ingen ny semantisk granskning eller innehållsändring. Exakta sångkontexter och Trollmor är separat öppna enligt docs/content-review/danish-context-coverage-175.json. Nästa oberoende implementation är isländska; ingen full dansk språkacceptans påstås,och ett ofärdigt språkval ska inte visas. ActiveLocale behålls till nästa atomiska isländska checkpoint. Bornholmslekens banker,fonologi och status bevaras.
+
+
+### Stora arbetslistan – xx:16 · icelandic01 · 2026-11-14T15:19:47.944Z
+
+Första isländska källblocket:24 egna lemma-/genus-/nivåbeslut och24 nya isländska direkt/vagt-par.288 befintliga stödpar återanvänds för samma konkreta betydelser. Kandidatkompilator med312 uppslag,exakt svarsnormalisering och separat nivåmappning.0 spelbara tillägg;inget nytt språkval visas. Individuella ord-/nivå-/genusbeslut och nativepar i content/source/icelandic-01.json;öppen extern kontroll och verifiering i docs/content-review/icelandic-source-01.json. Arbetsstatus går vidare tillis,källbygge pågår;detta aktiverar inget språkval. Den fulla danska acceptansen och dess exakta sånguppföljningar markeras inte klara. Bornholmslekens banker,fonologi och framsteg bevaras.

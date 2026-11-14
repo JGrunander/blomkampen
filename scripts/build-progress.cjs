@@ -39,6 +39,10 @@ function progressFor(work, history = []) {
    const grammar=work.newLanguageGrammarExpansion.finnish;
    status=grammar.complete ? 'Utökning införd – slutkontroller återstår' : 'Pågår – grammatikutökning';
    remaining=`${grammar.remainingNewEntries} planerade nya grammatikövningar återstår. Ursprunglig finsk omfattning är separat klar; enhetskontroller återstår.`; date=grammar.acceptanceDate ?? work.finnishGrammarExpansion03?.date ?? work.finnishGrammarExpansion01?.date ?? null;
+  } else if (code === 'da' && active !== 'da' && work.danish175?.handoff?.nextOrdinaryLocale === 'is') {
+   status='Underlag sammanfört – uppföljning återstår';
+   remaining='Fem äldre exakta sångsammanhang, Trollmor och faktisk språk-/röst-/enhetsacceptans är fortsatt öppna. Nästa vanliga språkbygge är isländska.';
+   date=work.danish175.date;
   } else if (code === 'da' && work.danish75 && active !== 'da') {
    status=work.newLanguageGrammarExpansion?.norwegian?.contentComplete ? 'Pågår – nästa innehållsspråk' : 'Pågår – fortsätter efter finska/norska';remaining=work.danish75.next;date=work.danish75.date;
   } else if (code === 'fi' && work.finnishLevelsFinal04And05?.complete) {

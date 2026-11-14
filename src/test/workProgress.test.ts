@@ -4,7 +4,14 @@ type HistoryIdentity={id:string;workstream?:string};
 const require=createRequire(import.meta.url);
 const {progressFor,assertRunMatches}=require('../../scripts/build-progress.cjs');
 import {readFileSync} from 'node:fs';
-const work=JSON.parse(readFileSync('docs/content-review/current-workstream.json','utf8'));
+const currentWork=JSON.parse(readFileSync('docs/content-review/current-workstream.json','utf8'));
+// These baseline scenarios explicitly exercise ongoing Danish work. Keep that
+// fixture independent of the live ordinary queue advancing to another locale.
+const work={...currentWork,
+ activeLanguageSequence:{...currentWork.activeLanguageSequence,activeLocale:'da'},
+ languageContinuation:{...currentWork.languageContinuation,current:'da',
+  latestVerifiedRun:{...currentWork.languageContinuation.latestVerifiedRun,complete:false}},
+};
 describe('authoritative progress projection',()=>{
  it('keeps completion separate from implementation and deferred device acceptance',()=>{
   const p=progressFor(work);

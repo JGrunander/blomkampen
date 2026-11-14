@@ -1,0 +1,73 @@
+{
+  "id": "icelandic01",
+  "date": "2026-11-14T15:19:47.944Z",
+  "label": "Stora arbetslistan – xx:16",
+  "baseCommit": "33873b61c81abd0fd0354930e99d730d511f161f",
+  "complete": false,
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "publishedIcelandicEntries": 0,
+  "source": "content/source/icelandic-01.json",
+  "report": "docs/content-review/icelandic-source-01.json",
+  "stage": "ordinary-source-candidate-not-runtime",
+  "scope": "Första isländska källblocket:24 egna lemma-/genus-/nivåbeslut och24 nya isländska direkt/vagt-par.288 befintliga stödpar återanvänds för samma konkreta betydelser. Kandidatkompilator med312 uppslag,exakt svarsnormalisering och separat nivåmappning.0 spelbara tillägg;inget nytt språkval visas.",
+  "sourceReviewCounters": {
+    "stagedEntries": 24,
+    "newNativePairs": 24,
+    "reusedSupportPairs": 288,
+    "candidateLookupPairs": 312,
+    "newRuntimeEntries": 0,
+    "newRuntimeReviewedPairs": 0
+  },
+  "dictionaryReview": {
+    "primaryLemmaGenderEvidenceRead": 10,
+    "indexedFullEntryRead": 2,
+    "primaryLemmaGenderConfirmationOpen": 14
+  },
+  "dictionaryEvidence": {
+    "consulted": "2026-11-14",
+    "alphabet": "https://arnastofnun.is/sites/default/files/2019-02/Stafrof_og_stafrofsrod.pdf",
+    "metadata": "https://bin.arnastofnun.is/DMII/LTdata/comp-format/word/",
+    "schoolGenderReference": "https://vefir.mms.is/flettibaekur/namsefni/Finnbjorg/23/",
+    "indexedAppleEntry": "https://islenskordabok.arnastofnun.is/leit/epli",
+    "indexedMilkEntry": "https://bin.arnastofnun.is/leit?ordmyndir=on&q=Mj%C3%B3lk",
+    "limitation": "Flera uppslag var otillgängliga eller gav endast JavaScript-skal.14 lemma-/genusbekräftelser och oberoende språkacceptans kvarstår;de är inte maskintest-godkända."
+  },
+  "findings": [
+    {
+      "id": "is-source-before-visibility",
+      "reproduction": "Färsk ordinarie bank har0 isländska poster och inget registrerat isländskt språkval. En gemensam tidig registrering skulle även kunna påverka separat ägda ljudlägen.",
+      "impact": "Elever riskerar annars tomt innehåll eller reservspråk under fel etikett.",
+      "rootCause": "Båda lägena använder delar av språkregistret; ny vanlig språkbank behöver egen färdigstatus före aktivering.",
+      "scope": "Ny vanlig källfil,fristående kandidatkompilator och statusprojektion. Ingen isländsk runtimeaktivering eller ljudbank.",
+      "fix": "Förbered24 utkast med explicita isländska svar/nivåer och12 återanvända stödpar per ord. Kandidaten har draft-status;befintlig spelbank lämnas oförändrad.",
+      "retest": "312 kandidatpar,24 exakta svar med NFC/NFD/gemener och avvisning av borttagna diakriter;fail-closed för saknade stödpar,nivåskäl och dubbla svar. Kontroller av dold kandidat och dansk uppföljning."
+    }
+  ],
+  "verification": {
+    "contentBuild": true,
+    "productionBuild": true,
+    "applicationTypecheck": true,
+    "targetedLint": true,
+    "actualTTS": false,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "focusedTests": {
+      "passed": 365,
+      "files": 4,
+      "failed": 0,
+      "sourceCases": 339,
+      "currentPublishedBankPolicyAndStatusCases": 26
+    },
+    "wholeRuntimeBankStructurallyIdentical": true,
+    "visibleIcelandicLanguageOptions": 0
+  },
+  "initialTestHarnessCorrection": "Den första kandidatkontrollen jämförde råa återanvända texter med runtimebankens redan punktformaterade texter. Käll-/runtimejämförelsen använder nu samma etablerade ortografifunktion på båda sidor;inga produkttexter ändrades.",
+  "next": "Fortsätt det isländska källbygget med större individuellt bedömda block. Bekräfta de14 öppna lemma-/genusbeläggen,utöka nivå-/kategori-/tematäckningen och bygg ordinarie UI/tangentbord/röstval. Registrera eller visa inte språket förrän det är färdigt för införande;samordna separat synlighet så ingen Bornholmslek-reservbank får fel språketikett. Danska fem äldre sångsammanhang,Trollmor och faktisk acceptans förblir öppna enligt175. Därefter italienska→en-US→en-CA→en-AU.",
+  "qaHarnessCorrections": [
+    "Råa stödkällor jämförs med den anpassade banken efter samma befintliga ortografiformatering.",
+    "Kandidatens svarsprov återanvänder den befintliga fristående normaliseraren;VM-laddaren kan inte läsa answers.ts med dess runtime-import. Ingen delad laddare eller spelkod ändrades.",
+    "Äldre statusprov för dansk pågående fas har nu en uttrycklig dansk testfixture. De använder inte den nya faktiska isländska arbetsstatusen som om den fortfarande vore dansk. Isländsk kandidat-/dansk uppföljningsprojektion testas separat."
+  ]
+}
