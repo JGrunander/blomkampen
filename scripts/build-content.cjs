@@ -148,7 +148,8 @@ require('./danish-166.cjs').apply(bank);
 require('./danish-167.cjs').apply(bank);
 require('./danish-168.cjs').apply(bank);
 require('./danish-170.cjs').apply(bank);
-require('./danish-171.cjs').apply(bank);assertValid(bank);
+require('./danish-171.cjs').apply(bank);
+require('./danish-172.cjs').apply(bank);assertValid(bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');

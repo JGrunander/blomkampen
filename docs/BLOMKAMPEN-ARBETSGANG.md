@@ -3678,3 +3678,8 @@ Slutligt statusomtest169:23/23 i2 filer efter metadata och regenerering. Runtime
 
 
 Run104: Produktionsbygge och 575 riktade prov i sex filer passerade. Full app-typkontroll är inte godkänd: TS2345 i src/content/playableSoundRounds.ts:262, oförändrad färsk huvudversionskod för de nya separat ägda ljudlägena. Fyndet överlämnas till xx:46; ingen ljudbank, fonologi eller lägesroutning ändras här. Endast en ljudhistorikrads obligatoriska referensfält kompletteras med uttrycklig avgränsning från nya moment och acceptans.
+
+
+### Stora arbetslistan – xx:16 · danish172 · 2026-11-14T11:32:18.541Z
+
+Avstämning av132 tidigare författade par för11 befintliga danska poster:8 interjektioner,2 adverbiella uttryck och1 tidsuttryck med befintlig prepositionstagg. Två direkttexter preciseras;130 oförändrade par räknas inte som ny semantisk granskning.0 nya ord. Historiska källor37/82/104 bevaras. Individuellt register, fynd,reproduktion,konsekvens,grundorsak och omtest finns i docs/content-review/danish-small-pos-172.json. Svar,nivåer,kategorier,GUI och ljudbanker bevaras. Det öppna typfelet i separat ljudkod följer med som begränsning och räknas inte som löst.

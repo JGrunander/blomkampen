@@ -1942,125 +1942,1778 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish171",
+    "latestCheckpoint": "danish172",
     "latestVerifiedRun": {
-      "id": "danish171",
-      "date": "2026-11-14T11:21:40.630369Z",
+      "id": "danish172",
+      "date": "2026-11-14T11:32:18.541Z",
       "label": "Stora arbetslistan – xx:16",
       "newEntries": 0,
-      "reviewedPairs": 156,
-      "changedPairs": 49,
-      "changedTexts": 49,
-      "reviewLevel": "156 faktiska adverbpar individuellt modellbedömda med känt facit i valda betydelser;ingen blind elev-/modersmåls-/TTS-/browser-/iPad-acceptans.",
-      "baseCommit": "1457a7bfb7fc02c918b58ed703c662dc687092b7",
+      "reviewedPairs": 2,
+      "changedPairs": 2,
+      "changedTexts": 2,
+      "reviewLevel": "Två befintliga språkpar granskas och preciseras.132 tidigare författade par avstäms mot individuella källposter;130 oförändrade par räknas inte som ny semantisk granskning.",
+      "baseCommit": "171e694d5d926ac5698787888984a4df2c2da293",
       "complete": false,
-      "source": "content/source/danish-171.json",
-      "report": "docs/content-review/danish-clues-171.json",
+      "source": "content/source/danish-172.json",
+      "report": "docs/content-review/danish-small-pos-172.json",
+      "scope": "Avstämning av132 tidigare författade par för11 befintliga danska poster:8 interjektioner,2 adverbiella uttryck och1 tidsuttryck med befintlig prepositionstagg. Två direkttexter preciseras;130 oförändrade par räknas inte som ny semantisk granskning.0 nya ord.",
       "publishedDanishEntries": 1705,
-      "scope": "156 par för 13 danska adverb på 12 ledtrådsspråk. 49 par/49 texter förbättrade, 107 par behållna; 0 nya ord.",
       "findings": [
         {
-          "id": "adverb-direction-and-location-171",
-          "type": "confirmed-pedagogical-improvement",
-          "priority": "P2",
-          "reproduction": "INDE anger under tak som tillräckligt. UDE begränsas till friluft. HENNE behöver precis relativ avståndsbetydelse;HJEMME kräver eget vardagsrum/familj i scenen. UDENFOR fi har onaturlig dörrfras.",
-          "impact": "Ett skärmtak kan förväxlas med insida. Relativ rumsposition eller hemmavaro kan få onödiga avstånds-/boendekrav.",
-          "rootCause": "För snävt valda exempel överfördes till definitioner,eller breda positionsmallar saknade precis vald betydelse. Vissa översättningar hade ofullständig syntax.",
-          "scope": "156 par för13 danska adverb på12 ledtrådsspråk.49 par/49 texter förbättrade,107 par behållna;0 nya ord.",
-          "fix": "36 tydliga statiska direkttexter för INDE/UDE/HENNE,12 scener på platsen där man bor och1 finsk dörrfras. HENNE preciseras enligt DDO1 till relativt kort avstånd,inte generell obligatorisk avlägsenhet.",
-          "retest": "Alla156 faktiska exerciseHint-/GUI-helperpar mot språkvisa före/efter-rader och13 exakta svarskontraster. Riktning kontra statisk plats provas utan att hävda att verkliga situationer bara kan beskrivas med ett adverb. Gemensam helbanksdiff för170–171."
+          "id": "helsinki-greeting-agent",
+          "reproduction": "HEJ med finska ledtrådar visar toisen kohdatessa, med otydlig aktör vid mötet.",
+          "impact": "Eleven kan få en mindre naturlig och tvetydig finsk beskrivning av hälsningen.",
+          "rootCause": "Komprimerad participialfras i språkstödet.",
+          "scope": "En finsk direkttext;facit HEJ och vagtext bevaras.",
+          "fix": "Skriv kun kohtaat jonkun med uttrycklig aktör.",
+          "retest": "Faktisk exerciseHint och GUI-helper för finska samt historiskt register över alla132 par."
+        },
+        {
+          "id": "everywhere-static-distribution",
+          "reproduction": "OVERALT I med kinesiska ledtrådar har 到达, som uttrycker att nå eller komma fram.",
+          "impact": "Rörelse kan läsas in i en vald beskrivning av statisk utbredning.",
+          "rootCause": "Verbvalet blandar rörelse med rumslig fördelning.",
+          "scope": "En kinesisk direkttext;facit och klassrummets vaga scen bevaras.",
+          "fix": "Ange platsens eller områdets varje del utan verbet nå.",
+          "retest": "Faktisk exerciseHint och GUI-helper för kinesiska samt historiskt register över alla132 par."
         }
       ],
-      "dictionaryChecks": [
-        {
-          "url": "https://ordnet.dk/ddo/ordbog/inde",
-          "consulted": "2026-11-14",
-          "sense": "1 och1a",
-          "finding": "Statisk insida/omslutenhet,med byggnadsinsida som delbetydelse.",
-          "actualAudioListened": false
-        },
-        {
-          "url": "https://ordnet.dk/ddo/ordbog/ude",
-          "consulted": "2026-11-14",
-          "sense": "1 och1a",
-          "finding": "Statisk utsida av avgränsning;friluft är en delbetydelse.",
-          "actualAudioListened": false
-        },
-        {
-          "url": "https://ordnet.dk/ddo/ordbog/henne",
-          "consulted": "2026-11-14",
-          "sense": "1",
-          "finding": "Statisk plats på relativt kort avstånd från en given plats.1a med hvor är separat och påstås inte fullgranskad.",
-          "actualAudioListened": false
-        }
-      ],
-      "sharedReportingRepair": {
-        "id": "soundPlaySvChallenge01GameIntegrationQA",
-        "reproduction": "Färsk bas content:build avbryts eftersom senaste ljudleksrad saknar obligatoriska baseTasks/variants.",
-        "impact": "Gemensam statusgenerering blockerar även oberoende ordinarie innehållsarbete.",
-        "rootCause": "Ny ljudintegrationsrad utelämnade kontraktets referensfält.",
-        "scope": "Endast den historikradens saknade schemafält och explicit counterScope;ingen ljudbank,fonologi,ägarstatus eller acceptans ändrad.",
-        "fix": "Kopiera redan registrerade345/5349 från soundPlayContinuation.languages.sv. Markera dem som bevarade referensvärden,inte ny runtime-omräkning efter34 separat angivna nya moment. Omräkning av aktuella ljudtotaler kvarstår hos ägande ljudström.",
-        "newOrdinaryEntries": 0,
-        "newOrdinaryReviewedPairs": 0,
-        "source": {
-          "id": "soundPlaySvChallenge01GameIntegrationQA",
-          "recordedReferenceBaseTasks": 345,
-          "recordedReferenceVariants": 5349,
-          "newSoundBaseTasksKeptSeparate": 34,
-          "soundStatusChanged": false,
-          "soundBanksChanged": false,
-          "newAcceptance": false
-        },
-        "retest": "Strikt innehålls-/statusgenerering och 20 statusprov passerar utan försvagad validering. App-typkontrollen har ett separat bevarat fel i den nya ljudlägesintegrationen; se verification.applicationTypecheckFailure. Ingen ny ljudacceptans."
-      },
       "coverage": {
-        "scopedAdverbEntries": 26,
-        "totalVocabularyAdverbEntries": 26,
-        "scopedPairs": 312,
-        "cumulativeEntryIds": [
-          "danish.expression.12",
-          "danish.beginner.81.15",
-          "danish.beginner.81.16",
-          "danish.beginner.81.17",
-          "danish.beginner.81.18",
-          "danish.beginner.81.19",
-          "danish.beginner.81.20",
-          "danish.beginner.81.21",
-          "danish.beginner.81.22",
-          "danish.beginner.81.23",
-          "danish.beginner.81.24",
-          "danish.beginner.81.25",
-          "danish.beginner.81.26",
-          "danish.beginner.81.27",
-          "danish.beginner.81.28",
-          "danish.beginner.81.29",
-          "danish.beginner.81.30",
-          "danish.beginner.81.31",
-          "danish.beginner.81.32",
-          "danish.beginner.89.17",
-          "danish.beginner.89.18",
-          "danish.beginner.89.19",
-          "danish.beginner.89.20",
-          "danish.beginner.89.21",
-          "danish.beginner.89.22",
-          "danish.beginner.89.23"
-        ],
-        "byClueLanguage": {
-          "sv": 26,
-          "en": 26,
-          "sr": 26,
-          "de": 26,
-          "es": 26,
-          "fr": 26,
-          "zh-Hans": 26,
-          "ja": 26,
-          "ko": 26,
-          "fi": 26,
-          "nb": 26,
-          "da": 26
+        "date": "2026-11-14T11:33:07.611Z",
+        "verification": "Historical source reconciliation, with two explicitly recorded text clarifications. No new words, no new semantic acceptance for the130 unchanged pairs, no native-speaker, pupil, audio or device acceptance.",
+        "scopedEntries": 11,
+        "scopedPairs": 132,
+        "unchangedHistoricalPairs": 130,
+        "newlyClarifiedPairs": 2,
+        "newEntries": 0,
+        "byPartOfSpeech": {
+          "interjection": 8,
+          "adverbial-expression": 2,
+          "preposition": 1
         },
-        "notWholeDanishAcceptance": true
+        "pairRows": [
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "bfcdec136ea24c77f3f41d96b41f12ff88687edfd1a14c0a9692851c39ba966f"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "2cf56dca0c7bc30650a19878768cf73a313400d1fa983e0d4ed9ea60d9fe1388"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "f8e19848c569e260d50eb50c920e393bc64f1db0c5dfd718f9db95bc7abaaa9a"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c4901b9673bf6329cafb6c022e4b6b83a05084d2f99f93c7a04f85422ef6ae68"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "863fa522ec1506fc90b1c37c6d7bdf7a30df193be7127e0b90deef7be9ca8d3f"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "dff70a87dfcea84c47682e4298f2fbc754177e331d17c5593bd7a3ff2705c9f4"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "874499a1278d52bbdb6e60a93c45ae4edf1c06932273bedbd15fddf97f46fdee"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c7056589ca9e19438617259fe3cbe3b4c49e81c6c1a5a009f561808c97e6940b"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "ee5f1499a105519f3d1bf040f511c065a030f50f032bfe2662f9facc29e718d6"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "01c566465a25b902683eacaa9c875c441cd06510bb261614997619326f5de00c"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "b9de30930c1481e22f429d0753c254e0ca4da5877436ae5263f53c6b824be842"
+          },
+          {
+            "entryId": "danish.expression.10",
+            "answer": "I MELLEMTIDEN",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "8c428ec74d34bb6081e5a269012203ecc8670a13181cf1d926832341a955e620"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "820d79391b229b94b0f254aeb2ad520e0a118b67ed63027f1b04cca05928b48f"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "2e866745bdf0c59f6ace922f69b6a9d241bde595f093a26f4e4cff3b25cfa776"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "278185963ae5a1e2d5e4e280eaa585390be2718b73f0b7db1256c0d135b7b862"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "5fb58bb797c6faf227775c15e7bdd8fc94bb9694ca62616e6934be49a921f6a9"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "9711b222b5b186094a7056cd751bac97e267fc41186a625f3bb73ac2482fdc25"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-172.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "two-text-clarification",
+            "pairSha256": "81c20b315e276329fd22fc696182d6333ae6d533b235823af7e2e0d4e5e52754"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "9b5850d42224cc82959f3fcb80865225b640bff38dbca36e3b33a0eab5d0a669"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "8edfc0b6cdb97f86bdd36a82facf7a050afab5a0e447604e0bf6398ec6ed87ad"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "809426fa78d55a727c51230a23c04259519d081666ab463758ab3343bedfa15b"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "78e40e4f5b46ba606610c18e2962e738c08d090d611f8defc4c0bd4b0acfd9d7"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "3612f6ec5a1becbe048a83c3818c845e081daff053e20469b54dfc8f40545b4a"
+          },
+          {
+            "entryId": "danish.expression.13",
+            "answer": "OVERALT I",
+            "partOfSpeech": "adverbial-expression",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-37.json",
+            "originalSource": "content/source/danish-37.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "46a2ecf3420f501d41155dcbd287eefed21ac469937a16ed11cb09756f65344a"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "dcae578e133495f8004eec852349e85369672b94d63e1a06e449360493d20942"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "366bde8f38c15e5c8d7773795318e3b3c408f5a5ec28650dc33567b8f76a1bb6"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "bf7262fc4f12f8f7497e0441a8ff3a22f495a7441c117dc16ec767a8ff71f249"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "49ec270d566a6970cc8dc512d188ddd09391db352dec6441ce06e8584b6c85c4"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "37eae41ba95cc2d51c0171dc5e6afc1d6ba2b45f0b50cc732ab4591395fda9c7"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "e55154bb85bc13d69a70e7b3f3173e250447daafa718d200e6b3f1920b7ccceb"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "0bec8081d7c26e1c2abe5c1e3e5d3195c266c111c898f6b1e17039ab1be71ebe"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "9353fcfb7eb25abc208d70e2029f32279a57dd7082f0d67e2dc88062fb5042dc"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "7ff878b8cb486fdf8c4fdb7051e8048ee1e692195c052fa1a6ede227d78e79c8"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "f185f9b542656a367c6a2bf58fd684b82dcc2e96e36085471932e15630d441db"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d7fcf8292f3e8566eeec7af32ee60354fb121e1308e87ef9bfbf57db5e3a76ea"
+          },
+          {
+            "entryId": "danish.beginner.82.01",
+            "answer": "JA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "dc99e6e4c1cc98327283ae781e0f0f77e8b22257345b6b963e1d18b2595cd750"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "9e73550923d5e1bef251fc54d1c160eb2ac2415efa6f9a25a6f181de0a66c497"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "a4aeed8e8de0934fe1f43f931c7d0178ae50b7a7834b442e782e071bb020d082"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "541f599afd296c3e43262e645d472341c62c61d3104e4250d0c6906311c44489"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d0f401b09ca7af2a41015b3ad7a6894c8539babb0004973664fe161135a44ef5"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "df07cd5447d7396b8e1dec9c7578daa7066a18e66079ddbd9a3d5e4d81e03267"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "72c6f0cc0e05d3203e35b65456b408d5c688b98032555ee0574ac2fab5a7e70a"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "30c18d6512de6d39e8d404bd45a710ab32d1529c9bd5ca542e91206ac7e52e1f"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c03bcd1ad1582e552b651a42c82c2f383a1caea5c2b0e5779436dac49600a4e1"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "150494b273130baf9f637671a21d6365b6b51b75543104363b00ca7168d2ecaa"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "64f4cd129f62257eb7cee588d017a85746c2c150efbd46b5f56dd2b7ab377510"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "1b772f5d48d0c5b2d6a0cedbc2fede6b72a1ed88738c6e12c804890f9fad7a7d"
+          },
+          {
+            "entryId": "danish.beginner.82.02",
+            "answer": "NEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "aad55067f1060c490cad3a9a3c79a65e9a097fde92f7e0f57128541422c476eb"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "52dc4128e706d204f274d5a0cf72463e417c539b0a8353916871aeb6a7e1fefb"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "38078b09659e1666539f4ba3e7be66bde7e759f4234566a9734a2ce2d5ba394c"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "47a87bf183f9fac7b03e55d80aa254c228d1843a27ad72b78fb73bff3c8396b1"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c33d9d8f74d569af32fa96aee150801be9882b410dc5694251025da9ed1accfa"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "7c770beed3adc1fd7ee1ee0b356b2b7825896951d0cb39262d13a936d5fb82d0"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "573b0cc4c25924722124cecc61cceebdda8d302294775ddf614f341a123ba5f0"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "e89d6fa5348248ddf5d82a4479bf4ef83aae6c0a4bad1ce951b6bbf6defc0b74"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "a77f9c21eeb2cc8425ae0cd192d89a9c3427de3b30336dfebd46baa0a5a23f23"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "43a6a66ae3122f9099e0c196382342326250ce530c6f92f6321932fcc6750b21"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-172.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "two-text-clarification",
+            "pairSha256": "304c8c1c12dfef2017f8412b9d8336a328746360765bd02f1e5f4b7d90280deb"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "cbf7154a4fadde6e2a0ef00d1353fa5d73e087725cc89687d422efde9899ed14"
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "answer": "HEJ",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "f517fe26485a8d333abd34647c1c656cdbbf30453acffa44b5905375f4f7107c"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d447967ac0da6396920bd533e6a2d0f8b891123ecc594ee701ede04c7abb929a"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "f94827685f72bdbb96b2112349306296e856ac21b2dccad584a5ef60c22e1ab1"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "93df70ef8a6ce233ce709c7f4e1b77c1a3906ceeb678844e9a6c0a4e86e7b088"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "cd7e67806b457a278b2c7316581513f6c66cafc164d5cf5296ef3c9cba80324b"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d35332147341da093954b69455e5b01f708134ebe21d1f0427cbdc4bf6054acf"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "3d714d48887fcbb3c470f3714124f1b26e9dd03368179b82fada03eab62bef19"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "0e446371ea0457d17595c813a6ab181209ada2a943cd0d1cdae8f2cdee561dd5"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "26fb0fb7a6845d517511921a85e88c55cd75bcc0c794cc73b968e5e835393b04"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "e0b1fcce926dfa32a67406d8e3549faef346dad5534741ae26d103c222267ac5"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "8bdc12e1ba18ec52a2141339a56302e4cbbd621f6795bdcaed1d4d0ead1da2eb"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "2ac7a73c3352abd6c9cece357b82103b539e476204581694b0e6b60aaac80e8a"
+          },
+          {
+            "entryId": "danish.beginner.82.04",
+            "answer": "TAK",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "83d5dd17c8dce68ef6d8e0fc57fa9834979d41c1d508cb576ca7f5d9bc30aa7f"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "5775387261dadacd8d327325b406df6147ecbaa94e7cbcf7cb51620a6286f947"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "6b029900491ce52d899f364985ca90174f8a6d83882846f690fed1342a6847e6"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "f10cf2af4797ac9bf0e26dd41c11452a8726a907af8f36e79553439ff6c49c62"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "68ac7bb7080017a43e3092aafd7ce48242b77f6e3de82f589feef92e17ba1fad"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "25506ace4b443e701c500ef43ceb946f1f3aaa74bba6a85e59ae174a49b1db87"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "6f90a8efda2686502bf703b89f1fdd57675ef013f1790dfc99f9564b0411534f"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c212c395fa89a0a70ee75e6de988b89f1a5998c28418dd88d5148d0731f99941"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "559464f3fed633f954bb16496b9bb4c4d5cdcfeb96f9f9cae71d68e976af4c05"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "0a65ee0f5d9e2b97f3226a1cdadc0e9719160ce6bcbb99dad49a7d2c182cbd84"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "195a2c4025d5e6346fe0ba201f37f66fb7c90b23a20cae4cc836f9e6cf495324"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "af84836e7c1fb70731541668eb50860547516ddba64c511868702594d66a559f"
+          },
+          {
+            "entryId": "danish.beginner.82.05",
+            "answer": "AV",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c39db45062b576bd5121c8c004c3eb1682437dff80962d02f8d7f593529fd497"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "0825127a4e7f13ce9d833aaf1811e7c261b8cb92ba84c0085309a36fb3a70966"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "dd8182f5cd744f4b515992cc1bb91935e9dbfd46bdc9cc7e1a196bddd5ff9d39"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "b6ba0ca7d84c5f3686d075b4077466757dce39a17600eddbe22addea265b5b18"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "5923f4ca5f6a81db5c40a75683a2066e3ef06a11d298c9a866937cfa9cc7bca2"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "1d65ca2f58f4d1eb76ec225ac6a5e4890b8c9c05830c8ed451cc7cbc61213582"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "337445e8557f3481a9926d54730d86b3e86ecf0cccff9c62feda618c1d535995"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "4d8e92b84c740c321c9778169a46a5e8908fe7f70126471eaa33411d5fd8de63"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "ed62f33c93d49f64a5cf6895043fdd13938174e6ca9942bddc603af515080538"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "4dec14e4bbd8c82cad02086a4af729bea32277267b01cc8f7e4265967d10b432"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d98d0cc9c21613980a726b6f1b6ae8ac06a464131b04ab876c2d36d696f09880"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "5d22609223962db0ab120a78261d30b59a858e6e6f14fb1878cad055cb5f542f"
+          },
+          {
+            "entryId": "danish.beginner.82.06",
+            "answer": "PYT",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "a890b851126584e882235f93396ab362408d12bb2efb322996d77b1bcf1cd4b7"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "11d3dc778fca0dc10d7a6b8b046bf7bc8986c1387cf32f117de879c3fe3f68e1"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "88b84bae92d14b7a7fed85fe23e08e4c7148ed90b3829805817425b3c586e630"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d4a2aeaa887df0e69b1050c2c1e024bc296181605130dab72a8fe5a3cbff2923"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "49f0ba9a24dda3ad3ce37fc0168412cf49c7a67baba5c7df378f46237d7642d5"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "4b83c5104ce5ca51aca3813102004ed2481ac8e1179a33679e651001371ace2b"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "80d2f128b6629ca161b20ef9bddc034c4dd758ae65eacbd585000bcadc0f40c5"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d98b03857d178db10a86343efd7e93453bbfda1e15d93a4d291f32ddeac83eb4"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "572e268da9243d5ab17d36aee7e070e8ebb11863dd1384526201573e26101700"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "09cc5b3a092b13e2a9aebef5cf3a402e4c5ca3d874478e188b563fd3738beef9"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "3aa674a315402a9e3efc6dca14d88cab5e09be64cc695403c34529c80b0cefb1"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "cd30b03d4f6816ed527e3ce9d5e46b32cb3c44b75785a81385e886ce43b98901"
+          },
+          {
+            "entryId": "danish.beginner.82.07",
+            "answer": "HURRA",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "0f168d33d72b28333062770f3829defe7b275c88bf47cd02d49ed0901f305348"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "4c5182b7b3fac4fba24a9dc6e7411ed117e1230484da3cead8e727cb26fb5141"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "91dc903e9c8e2f4e73afd50463010a15e0300a6278c4e9a6d0f773fbeea1d23b"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "c73088109ac38e57857451c45da9920c7f588b2e40e7b10ed5e7fa47bc7c50b7"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "286c3cb7d7cea898a311fd7fefb465d95df43424504a39b80b725cef765d2eac"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "bace5f3f64882c0336811c63324721b4433313e0e2c778ed1c974b4906706450"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "d7b5ae54bf4b6183ced2f6c9b476449f66771a328158df4bd7e263a031f433ef"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "b2962dc9b5fd1ec21db71ee6fc95c3cda24caee7c7e5795d9a36ab3ebe3467d1"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "1833da5546841aa248090e66a07f7370becbcdda150fb9b5403783894cee0417"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "7bdef8b26044085f335ce5dcb0dc3693b88ec942c06b4657538e44d25d3bb6ec"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "ee672fd21d51247cba773d42b504f5a453108af1823caa4af9ad5acdb137bb6a"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "45f29896ef7c673761530d11b711fafde6d51ae332489e77b05a791e4e8fff72"
+          },
+          {
+            "entryId": "danish.beginner.82.08",
+            "answer": "FARVEL",
+            "partOfSpeech": "interjection",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-82.json",
+            "originalSource": "content/source/danish-82.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "784a3becf8d40bf9c893369bfb862e8a1b1178d0876eb6141c439e519df3fd80"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sv",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "35a44c35915ed1241318ed1bf0aee2bf6743fc9d21ffc8dcb2433d040105be92"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "en",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "4e58fa333111e1821504ad3faecd1e4109b98f753bf01261b30342ed90df10dc"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "sr",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "74ba4e2d3dbc31cb68162bf76336b2b4fd720720306ac3bfa788c286c82b06ac"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "de",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "e9f9cd09bf8565493c40d75f9bdc092b7ffb91aa536c7ee5c11fbf31384da0b0"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "es",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "a47d35d213b62fabd52865209b392309fd1453e2f47ac2d8c53e7d4002600c70"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "zh-Hans",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "53a2b531e0229b1b00e24d2c418d6ca4912fea2c9a3e840782ba5562b76808eb"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ja",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "3b4ffa7d4d929872b7dc08d7514b47b8393acc36919e16875d98998ce9274993"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "ko",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "17b8e33591747a14ac870e888aeb7117c947e5e0682208f406afbe9a69b92cc3"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fr",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "2c714bc027b386ee867333cda83cfd548c54b1911f50b52d80c70ca9d40da556"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "fi",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "364b018de5efd5844c62d0fd29a7631087aa2d258e4b9d13badebff9a084c003"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "nb",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "0a262b39719108439eda1bdecc6b62b4695db0665d10ad38e0a9fc18f46e1de4"
+          },
+          {
+            "entryId": "danish.context.104.whole-time-period",
+            "answer": "GENNEM HELE",
+            "partOfSpeech": "preposition",
+            "categoryIds": [
+              "french-expressions"
+            ],
+            "clueLanguage": "da",
+            "source": "content/source/danish-104.json",
+            "originalSource": "content/source/danish-104.json",
+            "status": "exact-historical-source-match",
+            "pairSha256": "ef166da5b23ae508efb04c125837dba0cb69b7c146afa9767ead09a60374db15"
+          }
+        ],
+        "wholeDanishAccepted": false,
+        "notes": [
+          "Preposition is the existing schema tag for the multiword temporal answer GENNEM HELE. This is not a claim that the entire phrase is a single preposition or that all senses are accepted.",
+          "No answer variants, levels, categories or historical source files changed."
+        ]
       },
       "verification": {
         "contentBuild": true,
@@ -2071,6 +3724,28 @@
         "actualBrowser": false,
         "physicalIPad": false,
         "independentNativeSpeaker": false,
+        "wholeBankDelta": {
+          "changedEntries": [
+            {
+              "entryId": "danish.expression.13",
+              "locale": "zh-Hans",
+              "changedFields": [
+                "hintTranslations.zh-Hans.hint"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.82.03",
+              "locale": "fi",
+              "changedFields": [
+                "hintTranslations.fi.hint"
+              ]
+            }
+          ],
+          "effectiveChangedPairs": 2,
+          "effectiveChangedTexts": 2,
+          "newRuntimeIds": [],
+          "allOtherBankFieldsEntriesAndMetadataPreserved": true
+        },
         "applicationTypecheckFailure": {
           "exitCode": 2,
           "source": "src/content/playableSoundRounds.ts:262",
@@ -2082,206 +3757,23 @@
           "handoff": "Till ägaren xx:46. Ingen ljudbank, fonologi, lägesroutning eller acceptans rättas eller räknas i ordströmmen. Produktionsbygget passerar; full app-typkontroll är inte godkänd."
         },
         "focusedTests": {
-          "passed": 575,
-          "files": 6,
+          "passed": 367,
+          "files": 5,
           "failed": 0,
-          "sharedAcross": [
-            "danish170",
-            "danish171"
-          ],
-          "newSourceCases": 171,
-          "note": "Samma gemensamma körning räknas inte två gånger.171 inkluderar ett nytt registerprov för exakt 26 nuvarande adverb × 12 ledtrådsspråk."
+          "newCases": 3,
+          "note": "Två faktiska GUI-/runtimepar och ett registerprov för132 historiska par; övriga prov är relevanta regressioner. Samma gamla prov räknas inte som nya."
         },
-        "coherentTwoBlockBankDelta": {
-          "changedEntries": [
-            {
-              "entryId": "danish.expression.12",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.15",
-              "fields": [
-                "hint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.16",
-              "fields": [
-                "hint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.18",
-              "fields": [
-                "vagueHint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.19",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.20",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.23",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.24",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.30",
-              "fields": [
-                "hint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.81.31",
-              "fields": [
-                "hint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.89.20",
-              "fields": [
-                "hint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.89.21",
-              "fields": [
-                "vagueHint",
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.beginner.89.22",
-              "fields": [
-                "hintTranslations"
-              ]
-            }
-          ],
-          "effectiveChangedPairs": 90,
-          "effectiveChangedTexts": 90,
-          "newExplicitSupportPairs": 0,
-          "newRuntimeIds": [],
-          "allOtherBankFieldsEntriesAndMetadataPreserved": true
-        },
-        "wholeDanishClueReachability": {
-          "date": "2026-11-14T11:26:40.996Z",
-          "wordLanguage": "da",
-          "catalogueEntries": 1705,
-          "lookups": 20460,
-          "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
-          "byClueLanguage": [
-            {
-              "clueLanguage": "sv",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "en",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "sr",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "de",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "es",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "zh-Hans",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "ja",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "ko",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "fr",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "fi",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "nb",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            },
-            {
-              "clueLanguage": "da",
-              "checked": 1705,
-              "available": 1705,
-              "missingEntryIds": []
-            }
-          ]
-        },
-        "baselineContentBuildFailure": {
-          "exitCode": 1,
-          "cause": "Saknade obligatoriska referensfält i en ljudhistorikrad. Avgränsad schemareparation dokumenterad separat.",
-          "afterRepairExitCode": 0
-        },
+        "testHarnessCorrection": "Första nya registerförsöket stoppade före Vitest eftersom deepStrictEqual jämförde VM-objektens prototyper. Jämförelsen rättades till två explicita strängfält; inga förväntade produkttexter ändrades för att få provet att passera.",
         "finalStatusTests": {
           "passed": 23,
           "files": 2,
           "failed": 0,
-          "note": "Gemensamt slutomtest efter verifieringsmetadata, checkpoint och historik. Full app-typkontroll förblir uttryckligen underkänd på oförändrad separat ljudkod."
+          "note": "Efter checkpoint172, verifieringsmetadata och regenerering. Full app-typkontroll är fortsatt underkänd på samma bevarade separata ljudkod."
         }
       },
-      "next": "Fortsätt dansk kategori-/tematäckning och återstående ordklasser med individuella belägg157/169.26 nuvarande adverb×12 ledtrådsspråk/312 par har nu avgränsade modellbedömningar;återräkna inte dessa,122 adjektiv,tio verbförbindelser eller133 verb. Substantiv,egennamn,räkneord och andra avgränsade grupper behöver fortsatt beläggsavstämning;äldre granskning ska återanvändas där den finns. Fem exakta sångkontexter/Trollmor samt verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Ingen väntan på Bornholmslek."
+      "next": "Fortsätt avstämning av danska räkneord,substantiv och egennamn mot befintliga individuella belägg;återbygg inte godkända block.133 verb,122 adjektiv,26 adverb och tio verbförbindelser har avgränsade tidigare granskningsregister. Fem exakta sångkontexter/Trollmor och verklig språk-/röst-/enhetsacceptans är öppna. Därefter isländska→italienska→en-US→en-CA→en-AU,oberoende av Bornholmslek."
     },
-    "next": "Fortsätt dansk kategori-/tematäckning och återstående ordklasser med individuella belägg157/169.26 nuvarande adverb×12 ledtrådsspråk/312 par har nu avgränsade modellbedömningar;återräkna inte dessa,122 adjektiv,tio verbförbindelser eller133 verb. Substantiv,egennamn,räkneord och andra avgränsade grupper behöver fortsatt beläggsavstämning;äldre granskning ska återanvändas där den finns. Fem exakta sångkontexter/Trollmor samt verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Ingen väntan på Bornholmslek.",
+    "next": "Fortsätt avstämning av danska räkneord,substantiv och egennamn mot befintliga individuella belägg;återbygg inte godkända block.133 verb,122 adjektiv,26 adverb och tio verbförbindelser har avgränsade tidigare granskningsregister. Fem exakta sångkontexter/Trollmor och verklig språk-/röst-/enhetsacceptans är öppna. Därefter isländska→italienska→en-US→en-CA→en-AU,oberoende av Bornholmslek.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2528,6 +4020,14 @@
         "report": "docs/content-review/danish-clues-171.json",
         "newEntries": 0,
         "reviewedPairs": 156
+      },
+      "danish172": {
+        "date": "2026-11-14T11:32:18.541Z",
+        "baseCommit": "171e694d5d926ac5698787888984a4df2c2da293",
+        "source": "content/source/danish-172.json",
+        "report": "docs/content-review/danish-small-pos-172.json",
+        "newEntries": 0,
+        "reviewedPairs": 2
       }
     }
   },
@@ -32119,5 +33619,1835 @@
       }
     },
     "next": "Fortsätt dansk kategori-/tematäckning och återstående ordklasser med individuella belägg157/169.26 nuvarande adverb×12 ledtrådsspråk/312 par har nu avgränsade modellbedömningar;återräkna inte dessa,122 adjektiv,tio verbförbindelser eller133 verb. Substantiv,egennamn,räkneord och andra avgränsade grupper behöver fortsatt beläggsavstämning;äldre granskning ska återanvändas där den finns. Fem exakta sångkontexter/Trollmor samt verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Ingen väntan på Bornholmslek."
+  },
+  "danish172": {
+    "id": "danish172",
+    "date": "2026-11-14T11:32:18.541Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 2,
+    "changedPairs": 2,
+    "changedTexts": 2,
+    "reviewLevel": "Två befintliga språkpar granskas och preciseras.132 tidigare författade par avstäms mot individuella källposter;130 oförändrade par räknas inte som ny semantisk granskning.",
+    "baseCommit": "171e694d5d926ac5698787888984a4df2c2da293",
+    "complete": false,
+    "source": "content/source/danish-172.json",
+    "report": "docs/content-review/danish-small-pos-172.json",
+    "scope": "Avstämning av132 tidigare författade par för11 befintliga danska poster:8 interjektioner,2 adverbiella uttryck och1 tidsuttryck med befintlig prepositionstagg. Två direkttexter preciseras;130 oförändrade par räknas inte som ny semantisk granskning.0 nya ord.",
+    "publishedDanishEntries": 1705,
+    "findings": [
+      {
+        "id": "helsinki-greeting-agent",
+        "reproduction": "HEJ med finska ledtrådar visar toisen kohdatessa, med otydlig aktör vid mötet.",
+        "impact": "Eleven kan få en mindre naturlig och tvetydig finsk beskrivning av hälsningen.",
+        "rootCause": "Komprimerad participialfras i språkstödet.",
+        "scope": "En finsk direkttext;facit HEJ och vagtext bevaras.",
+        "fix": "Skriv kun kohtaat jonkun med uttrycklig aktör.",
+        "retest": "Faktisk exerciseHint och GUI-helper för finska samt historiskt register över alla132 par."
+      },
+      {
+        "id": "everywhere-static-distribution",
+        "reproduction": "OVERALT I med kinesiska ledtrådar har 到达, som uttrycker att nå eller komma fram.",
+        "impact": "Rörelse kan läsas in i en vald beskrivning av statisk utbredning.",
+        "rootCause": "Verbvalet blandar rörelse med rumslig fördelning.",
+        "scope": "En kinesisk direkttext;facit och klassrummets vaga scen bevaras.",
+        "fix": "Ange platsens eller områdets varje del utan verbet nå.",
+        "retest": "Faktisk exerciseHint och GUI-helper för kinesiska samt historiskt register över alla132 par."
+      }
+    ],
+    "coverage": {
+      "date": "2026-11-14T11:33:07.611Z",
+      "verification": "Historical source reconciliation, with two explicitly recorded text clarifications. No new words, no new semantic acceptance for the130 unchanged pairs, no native-speaker, pupil, audio or device acceptance.",
+      "scopedEntries": 11,
+      "scopedPairs": 132,
+      "unchangedHistoricalPairs": 130,
+      "newlyClarifiedPairs": 2,
+      "newEntries": 0,
+      "byPartOfSpeech": {
+        "interjection": 8,
+        "adverbial-expression": 2,
+        "preposition": 1
+      },
+      "pairRows": [
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "bfcdec136ea24c77f3f41d96b41f12ff88687edfd1a14c0a9692851c39ba966f"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "2cf56dca0c7bc30650a19878768cf73a313400d1fa983e0d4ed9ea60d9fe1388"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "f8e19848c569e260d50eb50c920e393bc64f1db0c5dfd718f9db95bc7abaaa9a"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c4901b9673bf6329cafb6c022e4b6b83a05084d2f99f93c7a04f85422ef6ae68"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "863fa522ec1506fc90b1c37c6d7bdf7a30df193be7127e0b90deef7be9ca8d3f"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "dff70a87dfcea84c47682e4298f2fbc754177e331d17c5593bd7a3ff2705c9f4"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "874499a1278d52bbdb6e60a93c45ae4edf1c06932273bedbd15fddf97f46fdee"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c7056589ca9e19438617259fe3cbe3b4c49e81c6c1a5a009f561808c97e6940b"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "ee5f1499a105519f3d1bf040f511c065a030f50f032bfe2662f9facc29e718d6"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "01c566465a25b902683eacaa9c875c441cd06510bb261614997619326f5de00c"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "b9de30930c1481e22f429d0753c254e0ca4da5877436ae5263f53c6b824be842"
+        },
+        {
+          "entryId": "danish.expression.10",
+          "answer": "I MELLEMTIDEN",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "8c428ec74d34bb6081e5a269012203ecc8670a13181cf1d926832341a955e620"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "820d79391b229b94b0f254aeb2ad520e0a118b67ed63027f1b04cca05928b48f"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "2e866745bdf0c59f6ace922f69b6a9d241bde595f093a26f4e4cff3b25cfa776"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "278185963ae5a1e2d5e4e280eaa585390be2718b73f0b7db1256c0d135b7b862"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "5fb58bb797c6faf227775c15e7bdd8fc94bb9694ca62616e6934be49a921f6a9"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "9711b222b5b186094a7056cd751bac97e267fc41186a625f3bb73ac2482fdc25"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-172.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "two-text-clarification",
+          "pairSha256": "81c20b315e276329fd22fc696182d6333ae6d533b235823af7e2e0d4e5e52754"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "9b5850d42224cc82959f3fcb80865225b640bff38dbca36e3b33a0eab5d0a669"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "8edfc0b6cdb97f86bdd36a82facf7a050afab5a0e447604e0bf6398ec6ed87ad"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "809426fa78d55a727c51230a23c04259519d081666ab463758ab3343bedfa15b"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "78e40e4f5b46ba606610c18e2962e738c08d090d611f8defc4c0bd4b0acfd9d7"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "3612f6ec5a1becbe048a83c3818c845e081daff053e20469b54dfc8f40545b4a"
+        },
+        {
+          "entryId": "danish.expression.13",
+          "answer": "OVERALT I",
+          "partOfSpeech": "adverbial-expression",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-37.json",
+          "originalSource": "content/source/danish-37.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "46a2ecf3420f501d41155dcbd287eefed21ac469937a16ed11cb09756f65344a"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "dcae578e133495f8004eec852349e85369672b94d63e1a06e449360493d20942"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "366bde8f38c15e5c8d7773795318e3b3c408f5a5ec28650dc33567b8f76a1bb6"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "bf7262fc4f12f8f7497e0441a8ff3a22f495a7441c117dc16ec767a8ff71f249"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "49ec270d566a6970cc8dc512d188ddd09391db352dec6441ce06e8584b6c85c4"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "37eae41ba95cc2d51c0171dc5e6afc1d6ba2b45f0b50cc732ab4591395fda9c7"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "e55154bb85bc13d69a70e7b3f3173e250447daafa718d200e6b3f1920b7ccceb"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "0bec8081d7c26e1c2abe5c1e3e5d3195c266c111c898f6b1e17039ab1be71ebe"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "9353fcfb7eb25abc208d70e2029f32279a57dd7082f0d67e2dc88062fb5042dc"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "7ff878b8cb486fdf8c4fdb7051e8048ee1e692195c052fa1a6ede227d78e79c8"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "f185f9b542656a367c6a2bf58fd684b82dcc2e96e36085471932e15630d441db"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d7fcf8292f3e8566eeec7af32ee60354fb121e1308e87ef9bfbf57db5e3a76ea"
+        },
+        {
+          "entryId": "danish.beginner.82.01",
+          "answer": "JA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "dc99e6e4c1cc98327283ae781e0f0f77e8b22257345b6b963e1d18b2595cd750"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "9e73550923d5e1bef251fc54d1c160eb2ac2415efa6f9a25a6f181de0a66c497"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "a4aeed8e8de0934fe1f43f931c7d0178ae50b7a7834b442e782e071bb020d082"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "541f599afd296c3e43262e645d472341c62c61d3104e4250d0c6906311c44489"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d0f401b09ca7af2a41015b3ad7a6894c8539babb0004973664fe161135a44ef5"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "df07cd5447d7396b8e1dec9c7578daa7066a18e66079ddbd9a3d5e4d81e03267"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "72c6f0cc0e05d3203e35b65456b408d5c688b98032555ee0574ac2fab5a7e70a"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "30c18d6512de6d39e8d404bd45a710ab32d1529c9bd5ca542e91206ac7e52e1f"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c03bcd1ad1582e552b651a42c82c2f383a1caea5c2b0e5779436dac49600a4e1"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "150494b273130baf9f637671a21d6365b6b51b75543104363b00ca7168d2ecaa"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "64f4cd129f62257eb7cee588d017a85746c2c150efbd46b5f56dd2b7ab377510"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "1b772f5d48d0c5b2d6a0cedbc2fede6b72a1ed88738c6e12c804890f9fad7a7d"
+        },
+        {
+          "entryId": "danish.beginner.82.02",
+          "answer": "NEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "aad55067f1060c490cad3a9a3c79a65e9a097fde92f7e0f57128541422c476eb"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "52dc4128e706d204f274d5a0cf72463e417c539b0a8353916871aeb6a7e1fefb"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "38078b09659e1666539f4ba3e7be66bde7e759f4234566a9734a2ce2d5ba394c"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "47a87bf183f9fac7b03e55d80aa254c228d1843a27ad72b78fb73bff3c8396b1"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c33d9d8f74d569af32fa96aee150801be9882b410dc5694251025da9ed1accfa"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "7c770beed3adc1fd7ee1ee0b356b2b7825896951d0cb39262d13a936d5fb82d0"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "573b0cc4c25924722124cecc61cceebdda8d302294775ddf614f341a123ba5f0"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "e89d6fa5348248ddf5d82a4479bf4ef83aae6c0a4bad1ce951b6bbf6defc0b74"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "a77f9c21eeb2cc8425ae0cd192d89a9c3427de3b30336dfebd46baa0a5a23f23"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "43a6a66ae3122f9099e0c196382342326250ce530c6f92f6321932fcc6750b21"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-172.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "two-text-clarification",
+          "pairSha256": "304c8c1c12dfef2017f8412b9d8336a328746360765bd02f1e5f4b7d90280deb"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "cbf7154a4fadde6e2a0ef00d1353fa5d73e087725cc89687d422efde9899ed14"
+        },
+        {
+          "entryId": "danish.beginner.82.03",
+          "answer": "HEJ",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "f517fe26485a8d333abd34647c1c656cdbbf30453acffa44b5905375f4f7107c"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d447967ac0da6396920bd533e6a2d0f8b891123ecc594ee701ede04c7abb929a"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "f94827685f72bdbb96b2112349306296e856ac21b2dccad584a5ef60c22e1ab1"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "93df70ef8a6ce233ce709c7f4e1b77c1a3906ceeb678844e9a6c0a4e86e7b088"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "cd7e67806b457a278b2c7316581513f6c66cafc164d5cf5296ef3c9cba80324b"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d35332147341da093954b69455e5b01f708134ebe21d1f0427cbdc4bf6054acf"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "3d714d48887fcbb3c470f3714124f1b26e9dd03368179b82fada03eab62bef19"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "0e446371ea0457d17595c813a6ab181209ada2a943cd0d1cdae8f2cdee561dd5"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "26fb0fb7a6845d517511921a85e88c55cd75bcc0c794cc73b968e5e835393b04"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "e0b1fcce926dfa32a67406d8e3549faef346dad5534741ae26d103c222267ac5"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "8bdc12e1ba18ec52a2141339a56302e4cbbd621f6795bdcaed1d4d0ead1da2eb"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "2ac7a73c3352abd6c9cece357b82103b539e476204581694b0e6b60aaac80e8a"
+        },
+        {
+          "entryId": "danish.beginner.82.04",
+          "answer": "TAK",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "83d5dd17c8dce68ef6d8e0fc57fa9834979d41c1d508cb576ca7f5d9bc30aa7f"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "5775387261dadacd8d327325b406df6147ecbaa94e7cbcf7cb51620a6286f947"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "6b029900491ce52d899f364985ca90174f8a6d83882846f690fed1342a6847e6"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "f10cf2af4797ac9bf0e26dd41c11452a8726a907af8f36e79553439ff6c49c62"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "68ac7bb7080017a43e3092aafd7ce48242b77f6e3de82f589feef92e17ba1fad"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "25506ace4b443e701c500ef43ceb946f1f3aaa74bba6a85e59ae174a49b1db87"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "6f90a8efda2686502bf703b89f1fdd57675ef013f1790dfc99f9564b0411534f"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c212c395fa89a0a70ee75e6de988b89f1a5998c28418dd88d5148d0731f99941"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "559464f3fed633f954bb16496b9bb4c4d5cdcfeb96f9f9cae71d68e976af4c05"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "0a65ee0f5d9e2b97f3226a1cdadc0e9719160ce6bcbb99dad49a7d2c182cbd84"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "195a2c4025d5e6346fe0ba201f37f66fb7c90b23a20cae4cc836f9e6cf495324"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "af84836e7c1fb70731541668eb50860547516ddba64c511868702594d66a559f"
+        },
+        {
+          "entryId": "danish.beginner.82.05",
+          "answer": "AV",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c39db45062b576bd5121c8c004c3eb1682437dff80962d02f8d7f593529fd497"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "0825127a4e7f13ce9d833aaf1811e7c261b8cb92ba84c0085309a36fb3a70966"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "dd8182f5cd744f4b515992cc1bb91935e9dbfd46bdc9cc7e1a196bddd5ff9d39"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "b6ba0ca7d84c5f3686d075b4077466757dce39a17600eddbe22addea265b5b18"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "5923f4ca5f6a81db5c40a75683a2066e3ef06a11d298c9a866937cfa9cc7bca2"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "1d65ca2f58f4d1eb76ec225ac6a5e4890b8c9c05830c8ed451cc7cbc61213582"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "337445e8557f3481a9926d54730d86b3e86ecf0cccff9c62feda618c1d535995"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "4d8e92b84c740c321c9778169a46a5e8908fe7f70126471eaa33411d5fd8de63"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "ed62f33c93d49f64a5cf6895043fdd13938174e6ca9942bddc603af515080538"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "4dec14e4bbd8c82cad02086a4af729bea32277267b01cc8f7e4265967d10b432"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d98d0cc9c21613980a726b6f1b6ae8ac06a464131b04ab876c2d36d696f09880"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "5d22609223962db0ab120a78261d30b59a858e6e6f14fb1878cad055cb5f542f"
+        },
+        {
+          "entryId": "danish.beginner.82.06",
+          "answer": "PYT",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "a890b851126584e882235f93396ab362408d12bb2efb322996d77b1bcf1cd4b7"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "11d3dc778fca0dc10d7a6b8b046bf7bc8986c1387cf32f117de879c3fe3f68e1"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "88b84bae92d14b7a7fed85fe23e08e4c7148ed90b3829805817425b3c586e630"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d4a2aeaa887df0e69b1050c2c1e024bc296181605130dab72a8fe5a3cbff2923"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "49f0ba9a24dda3ad3ce37fc0168412cf49c7a67baba5c7df378f46237d7642d5"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "4b83c5104ce5ca51aca3813102004ed2481ac8e1179a33679e651001371ace2b"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "80d2f128b6629ca161b20ef9bddc034c4dd758ae65eacbd585000bcadc0f40c5"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d98b03857d178db10a86343efd7e93453bbfda1e15d93a4d291f32ddeac83eb4"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "572e268da9243d5ab17d36aee7e070e8ebb11863dd1384526201573e26101700"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "09cc5b3a092b13e2a9aebef5cf3a402e4c5ca3d874478e188b563fd3738beef9"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "3aa674a315402a9e3efc6dca14d88cab5e09be64cc695403c34529c80b0cefb1"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "cd30b03d4f6816ed527e3ce9d5e46b32cb3c44b75785a81385e886ce43b98901"
+        },
+        {
+          "entryId": "danish.beginner.82.07",
+          "answer": "HURRA",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "0f168d33d72b28333062770f3829defe7b275c88bf47cd02d49ed0901f305348"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "4c5182b7b3fac4fba24a9dc6e7411ed117e1230484da3cead8e727cb26fb5141"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "91dc903e9c8e2f4e73afd50463010a15e0300a6278c4e9a6d0f773fbeea1d23b"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "c73088109ac38e57857451c45da9920c7f588b2e40e7b10ed5e7fa47bc7c50b7"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "286c3cb7d7cea898a311fd7fefb465d95df43424504a39b80b725cef765d2eac"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "bace5f3f64882c0336811c63324721b4433313e0e2c778ed1c974b4906706450"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "d7b5ae54bf4b6183ced2f6c9b476449f66771a328158df4bd7e263a031f433ef"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "b2962dc9b5fd1ec21db71ee6fc95c3cda24caee7c7e5795d9a36ab3ebe3467d1"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "1833da5546841aa248090e66a07f7370becbcdda150fb9b5403783894cee0417"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "7bdef8b26044085f335ce5dcb0dc3693b88ec942c06b4657538e44d25d3bb6ec"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "ee672fd21d51247cba773d42b504f5a453108af1823caa4af9ad5acdb137bb6a"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "45f29896ef7c673761530d11b711fafde6d51ae332489e77b05a791e4e8fff72"
+        },
+        {
+          "entryId": "danish.beginner.82.08",
+          "answer": "FARVEL",
+          "partOfSpeech": "interjection",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-82.json",
+          "originalSource": "content/source/danish-82.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "784a3becf8d40bf9c893369bfb862e8a1b1178d0876eb6141c439e519df3fd80"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sv",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "35a44c35915ed1241318ed1bf0aee2bf6743fc9d21ffc8dcb2433d040105be92"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "en",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "4e58fa333111e1821504ad3faecd1e4109b98f753bf01261b30342ed90df10dc"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "sr",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "74ba4e2d3dbc31cb68162bf76336b2b4fd720720306ac3bfa788c286c82b06ac"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "de",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "e9f9cd09bf8565493c40d75f9bdc092b7ffb91aa536c7ee5c11fbf31384da0b0"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "es",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "a47d35d213b62fabd52865209b392309fd1453e2f47ac2d8c53e7d4002600c70"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "zh-Hans",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "53a2b531e0229b1b00e24d2c418d6ca4912fea2c9a3e840782ba5562b76808eb"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ja",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "3b4ffa7d4d929872b7dc08d7514b47b8393acc36919e16875d98998ce9274993"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "ko",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "17b8e33591747a14ac870e888aeb7117c947e5e0682208f406afbe9a69b92cc3"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fr",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "2c714bc027b386ee867333cda83cfd548c54b1911f50b52d80c70ca9d40da556"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "fi",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "364b018de5efd5844c62d0fd29a7631087aa2d258e4b9d13badebff9a084c003"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "nb",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "0a262b39719108439eda1bdecc6b62b4695db0665d10ad38e0a9fc18f46e1de4"
+        },
+        {
+          "entryId": "danish.context.104.whole-time-period",
+          "answer": "GENNEM HELE",
+          "partOfSpeech": "preposition",
+          "categoryIds": [
+            "french-expressions"
+          ],
+          "clueLanguage": "da",
+          "source": "content/source/danish-104.json",
+          "originalSource": "content/source/danish-104.json",
+          "status": "exact-historical-source-match",
+          "pairSha256": "ef166da5b23ae508efb04c125837dba0cb69b7c146afa9767ead09a60374db15"
+        }
+      ],
+      "wholeDanishAccepted": false,
+      "notes": [
+        "Preposition is the existing schema tag for the multiword temporal answer GENNEM HELE. This is not a claim that the entire phrase is a single preposition or that all senses are accepted.",
+        "No answer variants, levels, categories or historical source files changed."
+      ]
+    },
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": false,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.expression.13",
+            "locale": "zh-Hans",
+            "changedFields": [
+              "hintTranslations.zh-Hans.hint"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.03",
+            "locale": "fi",
+            "changedFields": [
+              "hintTranslations.fi.hint"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 2,
+        "effectiveChangedTexts": 2,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "applicationTypecheckFailure": {
+        "exitCode": 2,
+        "source": "src/content/playableSoundRounds.ts:262",
+        "code": "TS2345",
+        "observed": "Den senaste separat ägda integrationens removePart/oddOnset är möjliga vid ett anrop som bara accepterar de sex äldre lägena.",
+        "freshMainFilePreserved": true,
+        "introducedByOrdinaryChange": false,
+        "reproduction": "node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit -p tsconfig.app.json",
+        "handoff": "Till ägaren xx:46. Ingen ljudbank, fonologi, lägesroutning eller acceptans rättas eller räknas i ordströmmen. Produktionsbygget passerar; full app-typkontroll är inte godkänd."
+      },
+      "focusedTests": {
+        "passed": 367,
+        "files": 5,
+        "failed": 0,
+        "newCases": 3,
+        "note": "Två faktiska GUI-/runtimepar och ett registerprov för132 historiska par; övriga prov är relevanta regressioner. Samma gamla prov räknas inte som nya."
+      },
+      "testHarnessCorrection": "Första nya registerförsöket stoppade före Vitest eftersom deepStrictEqual jämförde VM-objektens prototyper. Jämförelsen rättades till två explicita strängfält; inga förväntade produkttexter ändrades för att få provet att passera.",
+      "finalStatusTests": {
+        "passed": 23,
+        "files": 2,
+        "failed": 0,
+        "note": "Efter checkpoint172, verifieringsmetadata och regenerering. Full app-typkontroll är fortsatt underkänd på samma bevarade separata ljudkod."
+      }
+    },
+    "next": "Fortsätt avstämning av danska räkneord,substantiv och egennamn mot befintliga individuella belägg;återbygg inte godkända block.133 verb,122 adjektiv,26 adverb och tio verbförbindelser har avgränsade tidigare granskningsregister. Fem exakta sångkontexter/Trollmor och verklig språk-/röst-/enhetsacceptans är öppna. Därefter isländska→italienska→en-US→en-CA→en-AU,oberoende av Bornholmslek."
   }
 }
