@@ -11848,7 +11848,7 @@
       "en-AU"
     ],
     "activeLocale": "is",
-    "latestCheckpoint": "soundPlayIs08CrossLexemePictureAndAliasQA",
+    "latestCheckpoint": "soundPlayIs09OralIntakeGateQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11866,7 +11866,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-is-08-cross-lexeme-picture-alias-qa.json",
+    "report": "docs/content-review/sound-play-is-09-oral-intake-gate-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12808,7 +12808,7 @@
         "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
-        "status": "Is08: 4 källbildreferenser korrigerade, 3 semantiska aliasfamiljer spärrade; 163 utkast, 0 spelbara.",
+        "status": "Is09: 163 isländska muntliga källövningar har isolerad, typad mottagningsstruktur; 0 spelbara, alla ljud-/bild-/enhetsgrindar stängda.",
         "complete": false,
         "baseTasks": 0,
         "variants": 0,
@@ -12824,19 +12824,22 @@
         "newPlayableBaseTasks": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayIs08CrossLexemePictureAndAliasQA",
-        "report": "docs/content-review/sound-play-is-08-cross-lexeme-picture-alias-qa.json",
-        "remaining": "Isländska 163 oaktiverade källutkast, 0 spelbara. Tre semantiska bildaliasfamiljer får inte bli konkurrerande svar. Nya ikoner är preliminära och behöver barn-/modersmåls- och rättighetsbedömning. Is-IS TTS, fonologisk QA, 10 aktiva sakljud, sound-play-only språkregistrering, Node/Vitest/TSC/produktionsbygge, webbläsare och fysisk iPad återstår.",
+        "latestCheckpoint": "soundPlayIs09OralIntakeGateQA",
+        "report": "docs/content-review/sound-play-is-09-oral-intake-gate-qa.json",
+        "remaining": "Isländska: 163 individuella källuppgifter (36 meningar, 47 stavelser, 25 första ljud, 20 syntes, 14 rim, 21 sista ljud), alla i isolerad mottagningsbank och 0 spelbara. Ej modersmåls-/TTS-, bildrättighets-, sakljudsavlyssnings-, spel-/browser-/iPad- eller Vitest/TSC/build-godkända. Sound-only språkregistrering och verklig fonologisk acceptans återstår; inkludera inte is i aktiv ContentLanguage.",
         "newBaseTasksInLatestBlock": 0,
         "sourceAuditAssertions": 460,
         "sourceAuditErrors": 0,
         "newDraftBaseTasksInLatestBlock": 0,
-        "sourceAuditAssertionsLatestBlock": 1334,
+        "sourceAuditAssertionsLatestBlock": 164,
         "sourceAuditErrorsLatestBlock": 0,
         "correctedPictureReferencesInLatestBlock": 4,
         "correctedDistinctPictureConceptsInLatestBlock": 2,
         "testsExecutedInLatestBlock": false,
-        "semanticAliasFamilies": 3
+        "semanticAliasFamilies": 3,
+        "sourceIntakeCandidates": 163,
+        "sourceIntakePicturedCandidates": 80,
+        "sourceIntakeExplicitCountCandidates": 83
       },
       "it": {
         "status": "Väntar på föregående ljudleksspråk",
