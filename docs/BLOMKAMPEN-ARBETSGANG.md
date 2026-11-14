@@ -3523,3 +3523,12 @@ Verifiering148:494 tester/8filer och därefter182 omtester/4filer efter sista al
 108 par för12 danska verb på9 ledtrådsspråk:83 par/95 texter förbättrade,25 behållna,0 nya ord. Föremålsassociationer ersatta med konkreta handlingar;STAVE avgränsas till ett ords alfabetiska tecken i ordning ochSKUBBE till rörelse bort från personen. Danska ordbokens relevanta verbbetydelser avstämda;källor och språkvisa beslut i docs/content-review/danish-clues-149.json. Bara hintTranslations i11 danska poster ändras;svar,nivåer,kategorier ochövrigbank bevaras.138–149 täcker73 olika verb på12 språk/876par,inte fullbanksacceptans. Fem sångkontexter/Trollmor kvar. GUI/Bornholmslek/scheman orörda.
 
 Verifiering149:992 tester/14filer,varav121nya prov;app-typkontroll4GiB,riktad lint,innehålls-/produktionsbygge och20460 ledtrådsuppslag godkända. Den aktuella main-deltans filer SHA-kontrollerade före eget innehållsblock. Ingen faktisk browser/TTS/iPad-/oberoende modersmålsacceptans.
+
+
+### Stora arbetslistan – xx:16 · danish150 · 2026-11-14T03:33:42.702010Z
+
+36 par för nästa tolv danska verb på da/fi/nb individuellt modellbedömda. 35 behålls. FEJE:s bokstavsföljd i fejebladet tas bort ur den vaga danska källtexten och dess exakta använda kopior före deduplicering. Slutlig bankdiff: bara danish.action.066/vagueHint ändras, alla andra data bevaras. 0 nya ord; 1705 danska/19450 totalt. Återstående nio språk för gruppen kvarstår; 73 andra verb har alla tolv språk i 138–149. Fynd, elevkonsekvens, grundorsak, omtest och täckning: docs/content-review/danish-clues-150.json. GUI/Bornholmslek/scheman bevaras.
+
+Verifiering 150: 654 tester/10 filer, varav 38 nya; riktad lint, Node-syntax, innehållsbygge och 20460 faktiska ledtrådsuppslag godkända. Appens TypeScript är oförändrad efter 149:s godkända typkontroll; ingen ny full typkontroll påstås för 150. Verklig browser/TTS/iPad och oberoende modersmålsgranskning återstår.
+
+Produktionsbygge 150: godkänt, exit 0. Ingen Cloudflare-prob eller manuell deployment.
