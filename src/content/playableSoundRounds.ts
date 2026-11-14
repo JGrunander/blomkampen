@@ -2,6 +2,7 @@ import {finnishMemoryWords,finnishTapRounds,finnishSentenceRounds,finnishQuantit
 import {norwegianSentenceRounds,norwegianSyllableRounds} from "./norwegianListeningPath";
 import {danishSentenceRounds,danishSyllableRounds} from "./danishListeningPath";
 import {spanishSentenceRounds,spanishSyllableRounds} from "./spanishListeningPath";
+import {spanishOddOnsetRounds,spanishRemovePartRounds} from "./spanishOralChallenges";
 import {frenchSentenceRounds,frenchSyllableRounds} from "./frenchListeningPath";
 import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
@@ -127,6 +128,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "nb" && mode === "removePart") return norwegianRemovePartRounds;
   if (language === "da" && mode === "oddOnset") return danishOddOnsetRounds;
   if (language === "da" && mode === "removePart") return danishRemovePartRounds;
+  if (language === "es" && mode === "oddOnset") return spanishOddOnsetRounds;
+  if (language === "es" && mode === "removePart") return spanishRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -165,7 +168,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       spanishSentenceRounds(),spanishSyllableRounds(),
-      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+      buildMode(language,"blend",pictures),spanishRemovePartRounds,
+      buildMode(language,"onset",pictures),spanishOddOnsetRounds
     ].flat();
   }
   if (language === "fr") {

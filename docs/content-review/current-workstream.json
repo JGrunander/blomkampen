@@ -11648,8 +11648,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "da",
-    "latestCheckpoint": "soundPlayDaChallenge01GameIntegrationQA",
+    "activeLocale": "es",
+    "latestCheckpoint": "soundPlayEsChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11667,7 +11667,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-da-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-es-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12250,9 +12250,9 @@
         }
       },
       "es": {
-        "status": "Es02: spanska muntliga räknare och återkoppling justerad; delade sakljudsval saknar telefon-/larm-/sirenkollisioner på källnivå.",
+        "status": "EsChallenge01:16+12 nya spanska muntliga uppgifter, 145 källkontroller utförda; TTS/bild/browser/iPad öppna.",
         "baseTasks": 418,
-        "remaining": "Fysisk provlyssning av tio aktiva sakljud, telefon/väckarklocka/siren särskilt. Spansk fonologisk slutgranskning av 264 onset och 24 rim; motsvarande franska på tur. Full Vitest/tsc/build i komplett isolerad checkout, webbläsare och iPad är öppna. De publicerade språktotalerna behöver verifieras från faktisk byggd bank.",
+        "remaining": "Fysisk provlyssning av tio aktiva sakljud, telefon/väckarklocka/siren särskilt. Spansk fonologisk slutgranskning av 264 onset och 24 rim; motsvarande franska på tur. Full Vitest/tsc/build i komplett isolerad checkout, webbläsare och iPad är öppna. De publicerade språktotalerna behöver verifieras från faktisk byggd bank. EsChallenge01:16+12 nya grunduppgifter,11 provisoriska bildsvar. Ingen ny TTS-/enhetsacceptans eller runtime-omräkning; därefter franska.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12301,8 +12301,8 @@
         "separateMemoryBaseTasks": 5306,
         "totalBaseTasksIncludingMemory": 5724,
         "totalVariantsIncludingMemory": 8724,
-        "latestCheckpoint": "soundPlayEs02ControlsAndObjectsQA",
-        "latestReport": "docs/content-review/sound-play-es-02-controls-and-objects-qa.json",
+        "latestCheckpoint": "soundPlayEsChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-es-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 0,
         "newSentenceTasksInLatestBlock": 48,
         "newSyllableTasksInLatestBlock": 48,
@@ -12310,7 +12310,20 @@
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "correctedDistractorCandidatesInLatestBlock": 2
+        "correctedDistractorCandidatesInLatestBlock": 2,
+        "newChallengeBaseTasks": 28,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 16,
+          "removePart": 12
+        },
+        "challengeAcceptance": {
+          "actualSpanishVoice": false,
+          "nativeReview": false,
+          "childPictureAndRights": false,
+          "projectTests": false,
+          "browser": false,
+          "iPad": false
+        }
       },
       "fr": {
         "status": "Fr02: felaktigt /s/-alternativ borttaget; 3000 franska genererade varianter källgranskade med JS och 3 ljudfeltexter lokaliserade.",

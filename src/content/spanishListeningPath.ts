@@ -12,7 +12,8 @@ export const spanishModes=[
  {value:"course",label:"Practicar paso a paso"},{value:"all",label:"Juegos variados"},
  {value:"listen",label:"Reconoce el sonido"},{value:"rhyme",label:"Rimas"},
  {value:"sentence",label:"Cuenta las palabras"},{value:"syllables",label:"Da palmas a las sílabas"},
- {value:"blend",label:"Forma palabras"},{value:"onset",label:"Sonido inicial"},
+ {value:"blend",label:"Forma palabras"},{value:"removePart",label:"Quita una parte"},{value:"onset",label:"Sonido inicial"},
+ {value:"oddOnset",label:"¿Qué palabra empieza diferente?"},
  {value:"memory",label:"Juego aparte · Memoria auditiva"},
  {value:"first",label:"Escucha: primero"},{value:"middle",label:"Escucha: en medio"},
  {value:"last",label:"Escucha: al final"}
