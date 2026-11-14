@@ -3502,3 +3502,10 @@ Verifiering145:675 tester/10filer,varav121nya,riktad lint,app-typkontroll4GiB oc
 Nästa12 verb påda/fi/nb:36 par individuellt modellbedömda och behållna. Tydlig direkt betydelse och konkret eget stöd;villkorliga exempel bedöms inte som universella fakta.0 ändrade texter/nya ord. Övriga9 språk för denna grupp återstår;49 andra verb har12 språk. Rapport:docs/content-review/danish-clues-146.json. Runtimebanken,GUI och Bornholmslek är oförändrade.
 
 Verifiering146:336 tester/6filer(varav37nya),riktad lint och innehålls-/produktionsbygge godkända. Runtimebanken är byte-identisk med145. Appens TypeScript är oförändrad efter145:s godkända typkontroll;ingen ny full typkontroll påstås för146. Ett första nytt prov använde fel källschema(300pass/36fail);testet korrigerades till källans faktiska hint/vagueHint och hela urvalet kördes rent.
+
+
+### Stora arbetslistan – xx:16 · danish147 · 2026-11-14T02:23:54.775550Z
+
+Byggmiljön återställd från färskmain via SHA-kontrollerade text-/binärblobbar och npm ci,utan äldre arkivöverlagring. Det tidigare36parskandidatutkastet har nu avstämts mot faktiskruntime;bara16 riktningars användbara delar valdes. Totalt108par för12 danska verb på9 språk,42par/45texter förbättrade och66behållna. Inga nya ord;1705 danska/19450 totalt. Svar,nivåer,kategorier ochövrigbank bevaras;endast hintTranslations i7 danska poster ändras.138–147 täcker61 olika verb på12 språk/732par,inte fullbanksacceptans. Rapport:docs/content-review/danish-clues-147.json. Bornholmslekbanker/fonologi,GUI-status ochscheman bevaras.
+
+Verifiering147:821 tester/12filer följt av181 omtester/4filer med12 ytterligare alternativa-svar-fall;121nya prov i147. App-typkontroll4GiB,riktad lint,innehålls-/produktionsbygge och20460 uppslag godkända. Alla Git-spårade text-/binärfiler återställda och SHA-kontrollerade;endast avsedda källändringar och förväntade genererade filer avviker. Ingen faktisk browser/TTS/iPad-acceptans.
