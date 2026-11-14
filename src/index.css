@@ -1142,36 +1142,34 @@
   .word-game-shell .flower-panel-layout input[type="range"] { width: 100%; min-width: 0; }
   .word-game-shell .flower-panel-layout input[type="number"] { width: 4ch; box-sizing: content-box; }
 
-  /* Give expanded controls their own space between the choices and flower. */
-  .word-game-shell .flower-panel-layout:has(.size-panel > div > div > div) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    column-gap: .25rem;
+  /* The editor floats beside the original buttons. Only the flower moves. */
+  .flower-panel-layout .size-panel > div > div {
+    position: relative;
   }
-  .word-game-shell .flower-panel-layout:has(.size-panel > div > div > div) > .size-panel {
-    grid-area: 1 / 1;
-    width: 100%;
-  }
-  .word-game-shell .flower-panel-layout:has(.size-panel > div > div > div) > .flower-row {
-    grid-area: 1 / 2;
-    min-width: 0;
-    width: 100%;
-  }
-  .word-game-shell .flower-panel-layout .size-panel[data-visible="true"] > div > div:has(> div) {
-    display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    align-items: center;
-  }
-  .flower-panel-layout .size-panel > div > div > button { grid-column: 1; }
   .flower-panel-layout .size-panel > div > div > div {
-    grid-area: 1 / 2 / span 3;
-    min-width: 0;
+    position: absolute;
+    left: calc(100% + 4px);
+    top: 50%;
+    translate: 0 -50%;
+    width: clamp(74px, 78%, 124px);
+    box-sizing: border-box;
+    padding: 4px;
+    border-radius: 12px;
+    background: hsl(var(--background));
     flex-wrap: wrap;
     justify-content: center;
   }
   .flower-panel-layout .size-panel > div > div > div > div,
   .flower-panel-layout .size-panel label {
-    max-width: 100%;
+    width: 100%;
     min-width: 0;
     flex-wrap: wrap;
+    justify-content: center;
+  }
+  .word-game-shell .flower-panel-layout:has(.size-panel > div > div > div) {
+    container-type: inline-size;
+  }
+  .flower-panel-layout:has(.size-panel > div > div > div) .flower-canvas-wrap {
+    translate: 30cqw 0;
   }
 }
