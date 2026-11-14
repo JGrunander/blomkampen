@@ -16,6 +16,7 @@ import {japaneseOddOnsetRounds,japaneseRemovePartRounds} from "./japaneseOralCha
 import {koreanSyllableRounds} from "./koreanListeningPath";
 import {koreanSentenceRounds} from "./koreanSentenceListening";
 import {koreanEndingRounds} from "./koreanFinalSounds";
+import {koreanOddOnsetRounds,koreanRemovePartRounds} from "./koreanOralChallenges";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
@@ -145,6 +146,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "zh-Hans" && mode === "removePart") return chineseRemovePartRounds;
   if (language === "ja" && mode === "oddOnset") return japaneseOddOnsetRounds;
   if (language === "ja" && mode === "removePart") return japaneseRemovePartRounds;
+  if (language === "ko" && mode === "oddOnset") return koreanOddOnsetRounds;
+  if (language === "ko" && mode === "removePart") return koreanRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -260,7 +263,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       koreanSentenceRounds(),koreanSyllableRounds(),buildMode(language,"blend",pictures),
-      buildMode(language,"onset",pictures),koreanEndingRounds(),
+      koreanRemovePartRounds,buildMode(language,"onset",pictures),koreanOddOnsetRounds,koreanEndingRounds(),
     ].flat();
   }
   if (language === "en") {

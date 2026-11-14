@@ -195,3 +195,9 @@ Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och altern
 - Explicit mora-map inklusive け/ケ, inte teckenräkning. **34 provisoriska bildglypher**, ingen child/rights-acceptans.
 - V8-JS: **298 faktiskt utförda källassertioner**, noll fel. Fem Vitest-fall skapade men inte körda. Ingen Node/npm/full TSC/build, verklig ja-JP TTS/native, barnbild, webbläsare eller fysisk iPad.
 - Historiska Ja382/3382 räknas inte om utan runtimebevis. Ko nästa, japansk slutgranskning öppen. xx:16/23:30 orörda; ingen manuell Cloudflare-dubblering.
+
+## KoChallenge01 – koreanska första-ljud-trior och delborttagning, 2026-11-14
+- **24 individuellt författade ordtrior** med två lika begynnelsekonsonanter och ett avvikande; **23 naturligt bedömda sammansättningar** med borttagen första del och självständigt återstående ord. **47 nya muntliga grunduppgifter**, 0 katalogord, 0 katalogledtrådspar. Svarsalternativens permutationer är inga nya grunduppgifter.
+- Nya koreanska val **첫소리가 다른 낱말 찾기** och **말의 한 부분 빼기**. Tre bilder, begärd Hör-uppläsning, förklaring, omförsök och Nästa. Båda ingår i fristående, blandad och stegvis träning, men inte i separat lyssningsminne.
+- **307 faktiskt genomförda V8-JavaScript-käll-/initial-/bildkontroller, noll strukturfel**. Hangul-initialjamo är en säkerhetskontroll av källtext, inte native-ko-KR-fonologi. **5 Vitest-testfall författade men ej exekverade**; TSC, produktion, verklig TTS/modersmål, webbläsare och fysisk iPad kvar. Tre bildglypher är provisoriska, inga ljudfiler aktiverade.
+- `soundPlayKoChallenge01GameIntegrationQA` är xx:46-kontrollpunkt; äldre ko 442/3442 är historiska och inte ny runtime-inventering. Vidare arbete med isländska källutkast får inte räknas som spelklart utan verklig integration/verifiering. Ingen dubbelpublicering, xx:16 och 23:30 orörda; Bornholmsleken ej slutklar.

@@ -61,7 +61,7 @@ export const japaneseModes = [
   {value:"middle",label:"まんなかにきいたことば"},
   {value:"last",label:"さいごにきいたことば"},
 ] as const;
-const koreanModes = [
+export const koreanModes = [
   {value:"course",label:"차근차근 연습"},
   {value:"all",label:"소리 놀이 모두"},
   {value:"listen",label:"물건 소리 듣기"},
@@ -70,6 +70,8 @@ const koreanModes = [
   {value:"syllables",label:"음절 박수치기"},
   {value:"blend",label:"음절 이어 말하기"},
   {value:"onset",label:"첫 자음 찾기"},
+  {value:"oddOnset",label:"첫소리가 다른 낱말 찾기"},
+  {value:"removePart",label:"말의 한 부분 빼기"},
   {value:"ending",label:"끝 받침 소리 찾기"},
   {value:"memory",label:"따로 하는 듣기 기억"},
   {value:"first",label:"첫 번째 말 기억"},

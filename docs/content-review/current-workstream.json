@@ -11900,8 +11900,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "ja",
-    "latestCheckpoint": "soundPlayJaChallenge01GameIntegrationQA",
+    "activeLocale": "ko",
+    "latestCheckpoint": "soundPlayKoChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11919,7 +11919,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-ja-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-ko-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12977,7 +12977,7 @@
         }
       },
       "ko": {
-        "status": "Ko03: 22 källgranskade koreanska slutljudskontraster i sju koda-klasser; ko-KR/röst och enhetsprov öppna.",
+        "status": "KoChallenge01: 24 koreanska första-ljud-trior och 23 sammansättningsborttagningar käll-/kodintegrerade; verklig röst- och enhetsacceptans öppen.",
         "baseTasks": 442,
         "variants": 3442,
         "complete": false,
@@ -13029,16 +13029,47 @@
             "explicitSpokenCoda": true,
             "sevenFinalClasses": true,
             "nativeVoiceVerified": false
+          },
+          "oddOnset": {
+            "baseTasks": 24,
+            "variants": 24,
+            "sourceIntegrated": true,
+            "realVoiceAccepted": false
+          },
+          "removePart": {
+            "baseTasks": 23,
+            "variants": 23,
+            "sourceIntegrated": true,
+            "realVoiceAccepted": false
           }
         },
-        "latestCheckpoint": "soundPlayKo03FinalCodaContrastQA",
-        "latestReport": "docs/content-review/sound-play-ko-03-final-coda-qa.json",
+        "latestCheckpoint": "soundPlayKoChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-ko-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 22,
         "sourceRecordChecks": 22,
         "generatedRhymeOnsetCandidatesChecked": 2020,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
+        "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska. 24 nya första-ljud-trior och 23 delborttagningar kodintegrerade men inte ko-KR TTS/barnbild/rättighetsgodkända; riktad Vitest, TSC, produktionsbygge, webbläsarspel/omförsök/Nästa och iPad öppna. Historiska 442/3442 ej ny runtime-mätning. Nästa is.",
+        "newChallengeBaseTasks": 47,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 24,
+          "removePart": 23
+        },
+        "provisionalPictureOverrides": 3,
+        "sourceAssertionsInLatestBlock": 307,
+        "historicalAllAndCourseTotalsUnchanged": true,
+        "newChallengeAcceptance": {
+          "koKRVoice": false,
+          "nativeLinguistics": false,
+          "childPictures": false,
+          "rights": false,
+          "vitest": false,
+          "fullTypecheck": false,
+          "productionBuild": false,
+          "browser": false,
+          "iPad": false
+        }
       },
       "is": {
         "status": "Is11: isolerad Nästa/omförsök/replay-modell testad för 163 utkast; samtliga oaktiverade.",
