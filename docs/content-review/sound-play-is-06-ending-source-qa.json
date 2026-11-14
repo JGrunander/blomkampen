@@ -1,0 +1,57 @@
+{
+  "id": "soundPlayIs06EndingSourceQA",
+  "date": "2026-11-14T01:46:32.162Z",
+  "workstream": "Bornholmslek – xx:46",
+  "language": "is",
+  "prevCheckpoint": "soundPlayIs05RhymeSourceQA",
+  "baseMain": "aa96b385741ee2c88f51481bba0df22709a69918",
+  "stage": "isolated-final-sound-source-draft",
+  "sourceFiles": [
+    "src/content/soundPlay/is-ending-draft.json",
+    "src/content/icelandicEndingDraft.ts"
+  ],
+  "testsAuthored": [
+    "src/test/icelandicEndingDraft.test.ts"
+  ],
+  "changes": {
+    "newPlayableBaseTasks": 0,
+    "newEndingDraftBaseTasks": 21,
+    "priorDraftBaseTasks": 142,
+    "totalDraftBaseTasks": 163,
+    "priorSentenceDrafts": 36,
+    "priorSyllableDrafts": 47,
+    "priorOnsetDrafts": 25,
+    "priorBlendDrafts": 20,
+    "priorRhymeDrafts": 14,
+    "finalSoundClassCount": 5,
+    "wrongAnswersExplicit": 42,
+    "newAudioFiles": 0,
+    "newImageFiles": 0
+  },
+  "sourceChecks": {
+    "independentJavascriptAssertions": 361,
+    "failures": 0,
+    "distinctDraftTargets": 21,
+    "distinctSemanticPictureKeys": 21,
+    "distinctAnswerTriples": 21,
+    "manuallyAuthoredWrongAnswers": 42,
+    "provisionalEndingClasses": [
+      "ending-l",
+      "ending-s",
+      "ending-k",
+      "ending-a",
+      "ending-r"
+    ]
+  },
+  "verification": {
+    "independentNativeIsIsReview": false,
+    "realIsIsTTS": false,
+    "actualObjectAudioListening": false,
+    "vitestExecuted": false,
+    "typescriptFull": false,
+    "productionBuild": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "remaining": "Isländska: 163 oaktiverade källutkast (36 fraser, 47 stavelser, 25 första ljud, 20 synteser, 14 rim, 21 sista ljud), fortfarande 0 spelbara. Kräver is-IS modersmålsgranskning och verklig TTS/provlyssning (inklusive final devoicing), bildacceptans, licensierade sakljud, isländsk ljudleksspecifik språkregistrering, Vitest/TSC/bygge, webbläsarspel och fysisk iPad."
+}

@@ -1,0 +1,366 @@
+{
+  "language": "is",
+  "status": "source-draft-not-playable",
+  "scope": "Is06 Bornholmslek isolated oral-final-sound authoring draft; no active language registration or audio acceptance",
+  "authoringDecision": "Twenty-one individually selected final-sound QUESTIONS with explicit cues and semantically distinct wrong images; shared lexemes with earlier moments are not recycled tasks of the same skill",
+  "sources": [
+    "https://ylhyra.is/voiceless-at-the-end-of-sentences",
+    "https://ylhyra.is/r",
+    "https://en.wikipedia.org/wiki/Icelandic_phonology",
+    "https://bin.arnastofnun.is/"
+  ],
+  "pedagogicalNotes": [
+    "Ending classes are explicit provisional speech-sound hypotheses, never automatically inferred from spelling at runtime.",
+    "Icelandic /l/ and /r/ may be realized voiceless at sentence/utterance endings; all classes need is-IS phonetic listening and native-speaker acceptance before gameplay.",
+    "A cue and answer share a proposed final spoken class; wrong choices have different final classes and nonoverlapping pictured semantic categories.",
+    "Picture emojis are unapproved semantic placeholders; verify especially ís (ice/ice-cream), tól (plural tools), jól (Christmas), and the people concepts.",
+    "Do not display text answer or cue during actual auditory recognition; spoken cue requires vetted is-IS speech, not a concatenated robot syllable.",
+    "Do not add these rounds to ContentLanguage, ordinary game vocabulary, main sound-play queue, or Cloudflare runtime without native voice, pictures and browser/device acceptance."
+  ],
+  "endingGroups": [
+    {
+      "endingClass": "ending-l",
+      "writtenFinal": "l",
+      "phoneticHypothesis": "final lateral /l/ (may devoice near pauses)",
+      "items": [
+        {
+          "word": "sól",
+          "picture": "☀️",
+          "semanticCategory": "nature"
+        },
+        {
+          "word": "jól",
+          "picture": "🎄",
+          "semanticCategory": "holiday"
+        },
+        {
+          "word": "hjól",
+          "picture": "🚲",
+          "semanticCategory": "transport"
+        },
+        {
+          "word": "kjól",
+          "picture": "👗",
+          "semanticCategory": "clothing"
+        },
+        {
+          "word": "stól",
+          "picture": "🪑",
+          "semanticCategory": "furniture"
+        },
+        {
+          "word": "tól",
+          "picture": "🛠️",
+          "semanticCategory": "tools"
+        }
+      ]
+    },
+    {
+      "endingClass": "ending-s",
+      "writtenFinal": "s",
+      "phoneticHypothesis": "final /s/",
+      "items": [
+        {
+          "word": "hús",
+          "picture": "🏠",
+          "semanticCategory": "building"
+        },
+        {
+          "word": "mús",
+          "picture": "🐭",
+          "semanticCategory": "animal"
+        },
+        {
+          "word": "ís",
+          "picture": "🍦",
+          "semanticCategory": "food"
+        }
+      ]
+    },
+    {
+      "endingClass": "ending-k",
+      "writtenFinal": "k",
+      "phoneticHypothesis": "final /k/ (aspiration and context remain unverified)",
+      "items": [
+        {
+          "word": "bók",
+          "picture": "📖",
+          "semanticCategory": "book"
+        },
+        {
+          "word": "eik",
+          "picture": "🌳",
+          "semanticCategory": "tree"
+        }
+      ]
+    },
+    {
+      "endingClass": "ending-a",
+      "writtenFinal": "a",
+      "phoneticHypothesis": "unstressed final vowel, speech realization to verify",
+      "items": [
+        {
+          "word": "kona",
+          "picture": "👩",
+          "semanticCategory": "people"
+        },
+        {
+          "word": "kaka",
+          "picture": "🎂",
+          "semanticCategory": "food"
+        },
+        {
+          "word": "mamma",
+          "picture": "👩‍👧",
+          "semanticCategory": "people"
+        },
+        {
+          "word": "húfa",
+          "picture": "🧢",
+          "semanticCategory": "clothing"
+        },
+        {
+          "word": "tölva",
+          "picture": "💻",
+          "semanticCategory": "computer"
+        }
+      ]
+    },
+    {
+      "endingClass": "ending-r",
+      "writtenFinal": "r",
+      "phoneticHypothesis": "final tapped /r/ (may devoice near pauses)",
+      "items": [
+        {
+          "word": "matur",
+          "picture": "🍽️",
+          "semanticCategory": "food"
+        },
+        {
+          "word": "fiskur",
+          "picture": "🐟",
+          "semanticCategory": "animal"
+        },
+        {
+          "word": "vinur",
+          "picture": "🧑‍🤝‍🧑",
+          "semanticCategory": "people"
+        },
+        {
+          "word": "hundur",
+          "picture": "🐕",
+          "semanticCategory": "animal"
+        },
+        {
+          "word": "strákur",
+          "picture": "👦",
+          "semanticCategory": "people"
+        }
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "answer": "sól",
+      "cue": "jól",
+      "endingClass": "ending-l",
+      "distractors": [
+        "mús",
+        "kaka"
+      ]
+    },
+    {
+      "answer": "jól",
+      "cue": "hjól",
+      "endingClass": "ending-l",
+      "distractors": [
+        "ís",
+        "hundur"
+      ]
+    },
+    {
+      "answer": "hjól",
+      "cue": "kjól",
+      "endingClass": "ending-l",
+      "distractors": [
+        "hús",
+        "vinur"
+      ]
+    },
+    {
+      "answer": "kjól",
+      "cue": "stól",
+      "endingClass": "ending-l",
+      "distractors": [
+        "bók",
+        "mamma"
+      ]
+    },
+    {
+      "answer": "stól",
+      "cue": "tól",
+      "endingClass": "ending-l",
+      "distractors": [
+        "eik",
+        "hundur"
+      ]
+    },
+    {
+      "answer": "tól",
+      "cue": "sól",
+      "endingClass": "ending-l",
+      "distractors": [
+        "mús",
+        "tölva"
+      ]
+    },
+    {
+      "answer": "hús",
+      "cue": "mús",
+      "endingClass": "ending-s",
+      "distractors": [
+        "stól",
+        "vinur"
+      ]
+    },
+    {
+      "answer": "mús",
+      "cue": "ís",
+      "endingClass": "ending-s",
+      "distractors": [
+        "hjól",
+        "matur"
+      ]
+    },
+    {
+      "answer": "ís",
+      "cue": "hús",
+      "endingClass": "ending-s",
+      "distractors": [
+        "tól",
+        "kona"
+      ]
+    },
+    {
+      "answer": "bók",
+      "cue": "eik",
+      "endingClass": "ending-k",
+      "distractors": [
+        "hús",
+        "strákur"
+      ]
+    },
+    {
+      "answer": "eik",
+      "cue": "bók",
+      "endingClass": "ending-k",
+      "distractors": [
+        "stól",
+        "kaka"
+      ]
+    },
+    {
+      "answer": "kona",
+      "cue": "kaka",
+      "endingClass": "ending-a",
+      "distractors": [
+        "eik",
+        "hundur"
+      ]
+    },
+    {
+      "answer": "kaka",
+      "cue": "mamma",
+      "endingClass": "ending-a",
+      "distractors": [
+        "hjól",
+        "fiskur"
+      ]
+    },
+    {
+      "answer": "mamma",
+      "cue": "húfa",
+      "endingClass": "ending-a",
+      "distractors": [
+        "bók",
+        "mús"
+      ]
+    },
+    {
+      "answer": "húfa",
+      "cue": "tölva",
+      "endingClass": "ending-a",
+      "distractors": [
+        "stól",
+        "matur"
+      ]
+    },
+    {
+      "answer": "tölva",
+      "cue": "kona",
+      "endingClass": "ending-a",
+      "distractors": [
+        "eik",
+        "hús"
+      ]
+    },
+    {
+      "answer": "matur",
+      "cue": "fiskur",
+      "endingClass": "ending-r",
+      "distractors": [
+        "kjól",
+        "hús"
+      ]
+    },
+    {
+      "answer": "fiskur",
+      "cue": "vinur",
+      "endingClass": "ending-r",
+      "distractors": [
+        "stól",
+        "ís"
+      ]
+    },
+    {
+      "answer": "vinur",
+      "cue": "hundur",
+      "endingClass": "ending-r",
+      "distractors": [
+        "hjól",
+        "kaka"
+      ]
+    },
+    {
+      "answer": "hundur",
+      "cue": "strákur",
+      "endingClass": "ending-r",
+      "distractors": [
+        "tól",
+        "ís"
+      ]
+    },
+    {
+      "answer": "strákur",
+      "cue": "matur",
+      "endingClass": "ending-r",
+      "distractors": [
+        "eik",
+        "húfa"
+      ]
+    }
+  ],
+  "openQA": [
+    "independent-native-is-IS-final-sound-review",
+    "real-is-IS-TTS",
+    "utterance-final-devoicing-contrast",
+    "clear-semantic-child-picture-review",
+    "right-cleared-audio",
+    "sound-play-only-locale-registration",
+    "Vitest",
+    "TypeScript",
+    "production-build",
+    "real-browser",
+    "physical-iPad"
+  ]
+}

@@ -11414,7 +11414,7 @@
       "en-AU"
     ],
     "activeLocale": "is",
-    "latestCheckpoint": "soundPlayIs05RhymeSourceQA",
+    "latestCheckpoint": "soundPlayIs06EndingSourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11432,7 +11432,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-is-05-rhyme-source-qa.json",
+    "report": "docs/content-review/sound-play-is-06-ending-source-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12374,29 +12374,31 @@
         "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
-        "status": "Is05: 14 isländska rimkällutkast; totalt 142 oaktiverade grunduppgifter, 0 spelbara.",
+        "status": "Is06: 21 källutkast för sista ljudet; totalt 163 utkast, 0 spelbara.",
         "complete": false,
         "baseTasks": 0,
         "variants": 0,
-        "draftBaseTasks": 142,
+        "draftBaseTasks": 163,
         "draftMoments": {
           "sentence": 36,
           "syllables": 47,
           "onset": 25,
           "blend": 20,
-          "rhyme": 14
+          "rhyme": 14,
+          "ending": 21
         },
         "newPlayableBaseTasks": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayIs05RhymeSourceQA",
-        "report": "docs/content-review/sound-play-is-05-rhyme-source-qa.json",
-        "remaining": "Isländska: 142 oaktiverade källutkast (36 fraser,47 stavelser,25 onset,20 ljudsyntes,14 rim), 0 spelbara. Behöver sista ljudet, oberoende modersmålsgranskning, is-IS TTS/ljudprov, licensierade sakljud, bildacceptans, isländsk språkregistrering, Vitest/TSC/bygge, browser och fysisk iPad.",
+        "latestCheckpoint": "soundPlayIs06EndingSourceQA",
+        "report": "docs/content-review/sound-play-is-06-ending-source-qa.json",
+        "remaining": "Isländska: 163 oaktiverade källutkast (36 fraser, 47 stavelser, 25 första ljud, 20 synteser, 14 rim, 21 sista ljud), fortfarande 0 spelbara. Kräver is-IS modersmålsgranskning och verklig TTS/provlyssning (inklusive final devoicing), bildacceptans, licensierade sakljud, isländsk ljudleksspecifik språkregistrering, Vitest/TSC/bygge, webbläsarspel och fysisk iPad.",
         "newBaseTasksInLatestBlock": 0,
         "sourceAuditAssertions": 460,
         "sourceAuditErrors": 0,
-        "newDraftBaseTasksInLatestBlock": 14,
-        "sourceAuditAssertionsLatestBlock": 173
+        "newDraftBaseTasksInLatestBlock": 21,
+        "sourceAuditAssertionsLatestBlock": 361,
+        "sourceAuditErrorsLatestBlock": 0
       },
       "it": {
         "status": "Väntar på föregående ljudleksspråk",
