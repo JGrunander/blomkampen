@@ -3758,3 +3758,14 @@ Täckning: `docs/content-review/icelandic-coverage-06.json`. 27 Lätt-,96 Medel-
 Fortsätt isländska med individuella ord och par för ännu ej representerade vanliga kategorier,bland annat färger,familj och kläder,samt fler egna grammatikkontexter.72 substantiv-,7 infinitiv- och28 adjektivbekräftelser är öppna.61 primära lemma-/formfakta och12 grammatikstavningar är inte oberoende betydelse-/kontextacceptans. Förbered ordinarie språkgränssnitt,tangentbord och röstval;håll isländska dolt tills införandet är klart.27 Lätt-kandidater är underlag,inte uppnått400-mål. Dansk sång-/Trollmoruppföljning,faktisk TTS/browser/iPad och slutöversyn kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.
 
 Verifiering: 2 617 tester i nio filer,app-TSC,riktad ESLint och produktionsbygge godkända. Första testkörningen hade en dokumenterad inaktuell synlighetsförväntning;slutkörningen är helt godkänd. Faktisk TTS,browser,fysisk iPad ochoberoende språkacceptans återstår. Ingen Cloudflare-prob eller manuell deployment gjord.
+
+
+### Stora arbetslistan – xx:16 · icelandic07 · 2026-11-14T21:22:27.407166Z
+
+24 nya isländska familje- och klädkandidater med egna nivåer och 24 direkt/vagt-par.288 stödpar återanvända från exakta betydelsereferenser. Sju svar är uttrycklig plural. Totalt204 källkandidater och2652 källpar;0 nya spelbara ord och ingen språkaktivering.
+
+Källgranskning med uttryckligt tal för sju pluralord. Fem begränsade primärbelägg;126 vokabulärfakta fortsatt öppna. Rapport:docs/content-review/icelandic-source-07.json. Täckningsmatris:docs/content-review/icelandic-coverage-07.json.
+
+Fortsätt isländsk täckning med färger och andra kvarvarande vanliga kategorier samt fler grammatikkontexter.128 substantiv:37 begränsade primärfakta och91 öppna;7 verb- och28 adjektivbekräftelser kvar.32 Lätt-kandidater är underlag,inte uppnått400-mål. Förbered språkgränssnitt,tangentbord och röstval;håll isländska dolt tills införandet är klart. Oberoende betydelse-/ledtrådsacceptans,TTS,browser ochfysisk iPad återstår;dansk sång-/Trollmoruppföljning bevaras separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
+
+Verifiering: 2 983 riktade tester i11 filer,separat app-TSC,ESLint ochproduktionsbygge godkända. Första körningens enda fel var det dokumenterade förväntade pluralantalet8 i stället för7. Verklig TTS/browser/iPad ochoberoende språkacceptans öppna. Alla180 tidigare kandidater,19450 runtimeposter och8 färska Bornholmslek-filer bevarade.

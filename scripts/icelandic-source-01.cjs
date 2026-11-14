@@ -19,7 +19,7 @@ function compile(source,bank){
   assert([...row.displayWord].every(letter=>source.alphabet.includes(letter)));
   assert(['easy','medium','hard'].includes(row.level)&&row.levelReason.trim());
   assert(['noun','verb','adjective'].includes(row.partOfSpeech));
-  if(row.partOfSpeech==='noun')assert(['masculine','feminine','neuter'].includes(row.grammaticalGender));
+  if(row.partOfSpeech==='noun'){assert(['masculine','feminine','neuter'].includes(row.grammaticalGender));assert(['singular','plural'].includes(row.grammaticalNumber??'singular'));}
   else if(row.partOfSpeech==='verb'){assert.equal(row.verbForm,'infinitive');assert(row.answerFormInstruction?.trim());assert.equal(row.grammaticalGender,undefined);assert.equal(row.grammaticalNumber,undefined);}
   else {
    assert.equal(row.grammaticalGender,'masculine');assert.equal(row.grammaticalNumber,'singular');
@@ -42,7 +42,7 @@ function compile(source,bank){
   // source and adapted bank must agree after that same punctuation formatting.
   for(const locale of locales){const actual=exerciseHint(bank,reference,locale),saved=row.hintTranslations[locale];assert(actual&&saved);assert.equal(formatHintText(actual.hint,locale),formatHintText(saved.hint,locale));assert.equal(formatHintText(actual.vagueHint,locale),formatHintText(saved.vagueHint,locale));assert(saved.hint.trim()&&saved.vagueHint.trim()&&saved.hint!==saved.vagueHint);}
   levels[row.entryId]={word:row.displayWord,level:row.level};
-  const grammar=row.partOfSpeech==='noun'?{grammaticalGender:row.grammaticalGender,grammaticalNumber:'singular'}:row.partOfSpeech==='verb'?{verbForm:'infinitive',answerFormInstruction:row.answerFormInstruction}:{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber,grammaticalCase:row.grammaticalCase,adjectiveDegree:row.adjectiveDegree,adjectiveInflection:row.adjectiveInflection,answerFormInstruction:row.answerFormInstruction};
+  const grammar=row.partOfSpeech==='noun'?{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber??'singular'}:row.partOfSpeech==='verb'?{verbForm:'infinitive',answerFormInstruction:row.answerFormInstruction}:{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber,grammaticalCase:row.grammaticalCase,adjectiveDegree:row.adjectiveDegree,adjectiveInflection:row.adjectiveInflection,answerFormInstruction:row.answerFormInstruction};
   return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:row.partOfSpeech,...grammar,...(row.partOfSpeech==='noun'?{}:{answerFormInstructions:structuredClone(row.answerFormInstructions)}),exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
  });
  assert.equal(entries.length,source.stagedEntries);
