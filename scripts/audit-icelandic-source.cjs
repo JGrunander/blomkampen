@@ -102,9 +102,40 @@ const auditIcelandicSource=function auditIcelandicSource(bank) {
   };
   inspectPhonology(rhyme,rhyme.groups,"rime","rhyme",momentCounts.rhyme);
   inspectPhonology(ending,ending.endingGroups,"endingClass","ending",momentCounts.ending);
+
+  // Is08: Noun forms may share imagery only in explicitly authored alias
+  // families; no two such forms may compete as different image answers.
+  const aliases=oral.pictureAliasFamilies;
+  assert(Array.isArray(aliases)&&aliases.length===3,"missing Icelandic semantic alias policy");
+  const aliasIndex=new Map();
+  for(const [i,family] of aliases.entries()){
+    assert(Array.isArray(family)&&family.length>1,"invalid picture alias family");
+    for(const word of family){
+      assert(!aliasIndex.has(word),"duplicate alias member "+word);
+      assert(allPictures.has(word),"unknown alias "+word);
+      aliasIndex.set(word,i);
+    }
+    assert(new Set(family.map(word=>allPictures.get(word).picture)).size===1,"semantic alias pictures diverged "+family.join("/"));
+  }
+  const iconWords=new Map();let allowedAliasPairs=0;
+  for(const [word,{picture}] of allPictures){
+    const prior=iconWords.get(picture)||[];
+    for(const old of prior){
+      assert(aliasIndex.has(old)&&aliasIndex.get(old)===aliasIndex.get(word),"cross-lexeme pictogram ambiguity "+old+"/"+word+" "+picture);
+      allowedAliasPairs++;
+    }
+    prior.push(word);iconWords.set(picture,prior);
+  }
+  for(const [kind,source] of [["onset",onset],["blend",blend],["rhyme",rhyme],["ending",ending]]){
+    for(const task of source.tasks){
+      const choices=[task.answer,...task.distractors];
+      const keys=choices.map(w=>aliasIndex.has(w)?"alias-"+aliasIndex.get(w):"word-"+w);
+      assert(new Set(keys).size===choices.length,"semantically indistinguishable answer images "+kind+"/"+task.answer);
+    }
+  }
   const draftTotal=Object.values(momentCounts).reduce((a,b)=>a+b,0);
   assert(draftTotal===163,"draft total");
-  return {checks,uniquePicturedWords:allPictures.size,draftTotal,momentCounts,playableBaseTasks:0,failedChecks:0};
+  return {checks,uniquePicturedWords:allPictures.size,draftTotal,momentCounts,playableBaseTasks:0,semanticAliasFamilies:aliases.length,allowedAliasPairs,failedChecks:0};
 };
 module.exports={auditIcelandicSource,load};
 if(require.main===module){try{const result=auditIcelandicSource(load());process.stdout.write(JSON.stringify(result)+"\n");}catch(error){process.stderr.write(String(error)+"\n");process.exitCode=1;}}

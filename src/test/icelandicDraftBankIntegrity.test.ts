@@ -26,4 +26,17 @@ describe("Is07 Icelandic cross-moment source integrity – not playable",()=>{
     expect(meal).toBeDefined();meal!.picture="🍱";
     expect(()=>auditIcelandicSource(bank)).toThrow(/cross-moment image mismatch matur/);
   });
+  it("Is08 rejects sharing a pictogram across unrelated Icelandic lexemes",()=>{
+    const bank=structuredClone(load()) as any[];
+    bank[1].soundGroups.flatMap((g:any)=>g.words).find((x:any)=>x.word==="saga").picture="📖";
+    expect(()=>auditIcelandicSource(bank)).toThrow(/cross-lexeme pictogram ambiguity/);
+  });
+  it("Is08 safeguards three definite/indefinite noun pictogram aliases",()=>{
+    const summary=auditIcelandicSource(load()) as {semanticAliasFamilies:number;allowedAliasPairs:number};
+    expect(summary.semanticAliasFamilies).toBe(3);
+    expect(summary.allowedAliasPairs).toBe(3);
+    const bank=structuredClone(load()) as any[];
+    bank[0].pictureAliasFamilies.pop();
+    expect(()=>auditIcelandicSource(bank)).toThrow(/missing Icelandic semantic alias policy/);
+  });
 });

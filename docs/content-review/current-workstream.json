@@ -11547,7 +11547,7 @@
       "en-AU"
     ],
     "activeLocale": "is",
-    "latestCheckpoint": "soundPlayIs07CrossMomentPictureIntegrityQA",
+    "latestCheckpoint": "soundPlayIs08CrossLexemePictureAndAliasQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11565,7 +11565,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-is-07-cross-moment-picture-integrity-qa.json",
+    "report": "docs/content-review/sound-play-is-08-cross-lexeme-picture-alias-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12507,7 +12507,7 @@
         "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
-        "status": "Is07: två isländska bildbegrepp harmoniserade över fyra källmoment; 163 utkast, 0 spelbara.",
+        "status": "Is08: 4 källbildreferenser korrigerade, 3 semantiska aliasfamiljer spärrade; 163 utkast, 0 spelbara.",
         "complete": false,
         "baseTasks": 0,
         "variants": 0,
@@ -12523,18 +12523,19 @@
         "newPlayableBaseTasks": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayIs07CrossMomentPictureIntegrityQA",
-        "report": "docs/content-review/sound-play-is-07-cross-moment-picture-integrity-qa.json",
-        "remaining": "Isländska: 163 source-only utkast, 0 spelbara. Fortsatt is-IS modersmål/real TTS inklusive final devoicing, barnförståeliga licensierade bilder, riktighets-/avlyssningskontroll av 10 sakljud, sound-play-only språkregistrering, Vitest/TSC/produktionsbygge, verklig browser och fysisk iPad. Ingen fonetisk eller enhetsacceptans här.",
+        "latestCheckpoint": "soundPlayIs08CrossLexemePictureAndAliasQA",
+        "report": "docs/content-review/sound-play-is-08-cross-lexeme-picture-alias-qa.json",
+        "remaining": "Isländska 163 oaktiverade källutkast, 0 spelbara. Tre semantiska bildaliasfamiljer får inte bli konkurrerande svar. Nya ikoner är preliminära och behöver barn-/modersmåls- och rättighetsbedömning. Is-IS TTS, fonologisk QA, 10 aktiva sakljud, sound-play-only språkregistrering, Node/Vitest/TSC/produktionsbygge, webbläsare och fysisk iPad återstår.",
         "newBaseTasksInLatestBlock": 0,
         "sourceAuditAssertions": 460,
         "sourceAuditErrors": 0,
         "newDraftBaseTasksInLatestBlock": 0,
-        "sourceAuditAssertionsLatestBlock": 1232,
+        "sourceAuditAssertionsLatestBlock": 1334,
         "sourceAuditErrorsLatestBlock": 0,
-        "correctedPictureReferencesInLatestBlock": 3,
+        "correctedPictureReferencesInLatestBlock": 4,
         "correctedDistinctPictureConceptsInLatestBlock": 2,
-        "testsExecutedInLatestBlock": false
+        "testsExecutedInLatestBlock": false,
+        "semanticAliasFamilies": 3
       },
       "it": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -12567,8 +12568,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Zh02 source QA saved: 24 Mandarin rhymes,264 onsets,312 source picture mappings reviewed,23 ambiguity rounds fixed; actual voice/tones/audio/browser/iPad remain open. Continue feasible zh, then ja automatically.",
-    "latestVerifiedRun": "Zh02: Mandarin source pinyin audit 24 rhyme/264 onset,312 picture source checks,1000+1000 generated choice rounds tested independently in JS. 23 false 桃–香蕉 distractor rounds corrected, 木马 🐴→🎠, no new base tasks. No Vitest/TSC/build/TTS/browser/iPad acceptance.",
+    "next": "Isländska Is09: fonologiskt källprov och säker separat spelkoppling först efter godkänd is-IS ljud- och bildacceptans. Därefter it; bevara båda separata strömmarna.",
+    "latestVerifiedRun": "Is08: 163 isländska källutkast, 4 källbildreferenser rättade, 3 aliasfamiljer skyddade. 1334 V8-kontroller och 3 negativa tester. Inga verkliga ljud- eller enhetstest.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
@@ -13376,6 +13377,26 @@
         "actualAudioVerified": false,
         "browserVerified": false,
         "physicalIPadVerified": false,
+        "complete": false
+      },
+      "soundPlayIs08CrossLexemePictureAndAliasQA": {
+        "id": "soundPlayIs08CrossLexemePictureAndAliasQA",
+        "date": "2026-11-14T03:52:37.461Z",
+        "language": "is",
+        "baseCommit": "e38c5a54a55a4b9e4027de5cbd4e63a189f4d056",
+        "report": "docs/content-review/sound-play-is-08-cross-lexeme-picture-alias-qa.json",
+        "draftBaseTasks": 163,
+        "baseTasks": 0,
+        "newBaseTasks": 0,
+        "correctedPictureReferences": 4,
+        "sourceV8Assertions": 1334,
+        "negativeRegressionCases": 3,
+        "vitestExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualTTS": false,
+        "browser": false,
+        "physicalIPad": false,
         "complete": false
       }
     },
