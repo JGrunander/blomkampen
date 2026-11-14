@@ -3725,3 +3725,14 @@ Källkompilatorn bevarar tidigare substantiv ochkräver egen infinitivform utan 
 Nästa: Fortsätt isländska med fler individuella nivåer,ordklasser,kategorier/teman och grammatikkontexter.49 primära substantivbekräftelser och7 infinitivbekräftelser kvarstår;detta är inte full språkacceptans. Förbered UI,tangentbord och röstval före språkaktivering;håll språket dolt tills införandet är klart. Danska fem äldre sångsammanhang/Trollmor samt faktisk språk-/röst-/enhetsacceptans följs separat enligt175. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.
 
 Verifieringicelandic03:1 506 tester i6 filer,innehålls-/produktionsbygge ochriktad lint godkända. Första app-TypeScript passerade;ett samtidigt slutomprov avbröts med137 utan typdiagnostik,separat slutomprov passerade. Tidigare72 kandidater ochhela19450-posters runtimebanken exakt oförändrade. Ingen faktisk TTS,webbläsare,modersmåls- eller fysisk iPad-acceptans utförd.
+
+
+## Stora arbetslistan – xx:16: icelandic04 (2026-11-14T18:21:13.074551Z)
+
+32 nya isländska adjektivkandidater med individuella grundformer,nivåer och32 egna direkt/vagt-par;384 befintliga stödpar återanvänds utan ny semantisk acceptans. Totalt136 kandidater:72 substantiv,32 verb,32 adjektiv och1768 källpar.0 nya spelbara poster;isländska förblir dolt.
+
+Adjektivens valda grundform är positiv,stark,maskulin nominativ singular. Kandidaten kräver egen svarsformsinstruktion;övriga former godkänns inte automatiskt. Dessa instruktioner behöver lokaliseras till valt ledtrådsspråk före införande. HUGRAKKUR rättat under författargranskningen innan sparning;ingen publicerad elevregression. Allt är source/draft;tidigare104 kandidater och Bornholmslek bevaras.
+
+Nästa: Fortsätt isländska med kategori-/tematäckning och grammatikkontexter,sedan ordinarie språkgränssnitt,tangentbord och röstval. Översätt de nya svarsformsinstruktionerna till varje valt ledtrådsspråk före aktivering.49 äldre substantivbekräftelser,7 infinitivbekräftelser och30 adjektivformer är öppna;även lästa primärformer ersätter inte betydelse-,ledtråds- eller modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och verkliga språk-/TTS-/enhetsprov kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.
+
+Verifieringicelandic04:1 958 riktade tester i7 filer,riktad lint,innehålls-/produktionsbygge ochseparat app-TypeScript godkända.32 nya individuella nivåmappningar och416 källpar. Tidigare104 kandidater ochhela19450-posters runtimebanken oförändrade;11 nya Bornholmslek-filer verifierade mot färsk bas. Inga faktiska språk-,TTS-,webbläsar- eller fysiska iPad-prov påstås godkända.
