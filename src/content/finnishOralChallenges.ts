@@ -1,0 +1,38 @@
+import {finnishPictures} from "./finnishListeningPath";
+import type {SoundPlayRound} from "./swedishSoundPlayWords";
+// Independently authored oral tasks; fi-FI TTS/native/child-image/browser/iPad approval remains open.
+const onsetRows=[["kissa","kala","talo","k","t"],["koira","kukka","sukka","k","s"],["panda","puu","hiiri","p","h"],["sieni","sukka","juna","s","j"],["tuoli","takki","koira","t","k"],["hiiri","hirvi","kissa","h","k"],["mato","majava","kala","m","k"],["lammas","laiva","pöllö","l","p"],["rapu","rotta","kukka","r","k"],["juna","jää","kala","j","k"],["valas","voi","koira","v","k"],["nalle","nenä","talo","n","t"],["siili","silmä","kala","s","k"],["pöllö","peruna","lammas","p","l"],["vuohi","vuori","koira","v","k"],["susi","sorsa","kala","s","k"]] as const;
+const removalRows=[["paloauto","palo","auto","kissa","kala"],["auringonkukka","auringon","kukka","talo","koira"],["voileipä","voi","leipä","siili","viulu"],["vesimeloni","vesi","meloni","koira","talo"],["jääkarhu","jää","karhu","lammas","kukka"],["sadepilvi","sade","pilvi","hiiri","talo"],["palomies","palo","mies","tuoli","kala"],["opaskoira","opas","koira","kukka","juna"],["pallokala","pallo","kala","talo","lammas"],["silmälasit","lasit","silmä","talo","kissa"],["hammasharja","harja","hammas","koira","talo"],["koulureppu","reppu","koulu","kala","puu"],["kukkakimppu","kimppu","kukka","koira","talo"],["poliisiauto","poliisi","auto","sieni","koira"]] as const;
+const capital=(text:string)=>text[0].toLocaleUpperCase("fi-FI")+text.slice(1);
+export const finnishOddOnsetRounds:SoundPlayRound[]=onsetRows.map(([a,b,odd,same,different],i):SoundPlayRound=>[
+ "Mikä sana alkaa eri äänteellä?",odd,[a,b,odd],
+ {stage:"oddOnset",oralTaskId:`fi-odd-onset-${String(i+1).padStart(3,"0")}`,
+ answerExplanation:`${capital(a)} ja ${b} alkavat ${same}-äänteellä. ${capital(odd)} alkaa ${different}-äänteellä.`}
+]);
+export const finnishRemovePartRounds:SoundPlayRound[]=removalRows.map(([compound,removed,answer,wrong1,wrong2],i):SoundPlayRound=>[
+ "Poista sanan osa",answer,[answer,wrong1,wrong2],
+ {stage:"removePart",oralTaskId:`fi-remove-part-${String(i+1).padStart(3,"0")}`,
+ compoundWord:compound,removedPart:removed,
+ answerExplanation:`Kun sanasta ${compound} poistetaan ${removed}, jäljelle jää ${answer}.`}
+]);
+export function finnishChallengeSpokenPrompt(round:SoundPlayRound):string|undefined{
+ if(round[3]?.stage==="oddOnset")return `Kuuntele sanat: ${round[2].map(capital).join(" … ")}. Mikä sana alkaa eri äänteellä?`;
+ if(round[3]?.stage==="removePart")return `Kuuntele sana ${round[3].compoundWord}. Poista osa ${round[3].removedPart}. Mikä sana jää jäljelle?`;
+ return undefined;
+}
+export function finnishChallengeSourceIntegrity(){
+ const ids=new Set<string>();
+ for(const row of [...finnishOddOnsetRounds,...finnishRemovePartRounds]){
+  const [,answer,options,meta]=row;
+  if(options.length!==3||!options.includes(answer)||new Set(options).size!==3||
+    !options.every(x=>Boolean(finnishPictures[x]))||
+    new Set(options.map(x=>finnishPictures[x])).size!==3||
+    !meta?.oralTaskId||ids.has(meta.oralTaskId)||!meta.answerExplanation||!finnishChallengeSpokenPrompt(row))
+   throw new Error("Invalid Finnish oral challenge");
+  ids.add(meta.oralTaskId);
+  if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||
+      meta.compoundWord.replace(meta.removedPart,"")!==answer))
+   throw new Error("Invalid Finnish compound decomposition");
+ }
+ return {odd:finnishOddOnsetRounds.length,removal:finnishRemovePartRounds.length};
+}

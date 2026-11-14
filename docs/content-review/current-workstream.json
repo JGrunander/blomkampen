@@ -11641,8 +11641,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "en",
-    "latestCheckpoint": "soundPlayEnRouting02TypeGuardQA",
+    "activeLocale": "fi",
+    "latestCheckpoint": "soundPlayFiChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11660,7 +11660,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-routing-02-2026-11-14.json",
+    "report": "docs/content-review/sound-play-fi-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -11902,9 +11902,9 @@
         }
       },
       "fi": {
-        "status": "Käll-/text-QA avstämd för språkbyte; Fi TTS och fysisk iPad ej godkända",
+        "status": "FiChallenge01: 30 finska ljudutmaningar integrerade; verkligt uttal/bilder/browser/iPad fortsatt öppna",
         "baseTasks": 833,
-        "remaining": "Fi 833 grunduppgifter kvar oförändrade. Föregående 508 facit kontrollerade för struktur. 24 rimpar,24 syntesprompter,16 längdfrågor kontrollerade på textnivå;264 onsetkopplingar maskinellt. Individuell fi-FI fonologisk slutgranskning, fulla tester, talprov och iPad kvar.",
+        "remaining": "Fi 833 grunduppgifter kvar oförändrade. Föregående 508 facit kontrollerade för struktur. 24 rimpar,24 syntesprompter,16 längdfrågor kontrollerade på textnivå;264 onsetkopplingar maskinellt. Individuell fi-FI fonologisk slutgranskning, fulla tester, talprov och iPad kvar. FiChallenge01: oddOnset 16, removePart 14 nya, ännu utan fi-FI TTS/modersmål, bildbarnacceptans, full projekt-Vitest/TSC/bygge, browser och iPad. Historiskt baseTasks 833 ej omräknat.",
         "complete": false,
         "moments": {
           "all": {
@@ -12013,8 +12013,8 @@
         "newBaseTasksInLatestBlock": 0,
         "additionalFi03StaticCheckedTasks": 126,
         "newVisualAssetsInLatestBlock": 0,
-        "latestCheckpoint": "soundPlayFi12QA",
-        "latestReport": "docs/content-review/sound-play-fi-12-qa.json",
+        "latestCheckpoint": "soundPlayFiChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-fi-challenge-01-2026-11-14.json",
         "testsExecutedInLatestBlock": false,
         "newSentenceTasksInLatestBlock": 0,
         "newSyllableTasksInLatestBlock": 0,
@@ -12057,7 +12057,19 @@
           "productionBuildExecuted": false,
           "actualAudioListened": false
         },
-        "feasibleQaCheckpoint": "soundPlayNb01QA"
+        "feasibleQaCheckpoint": "soundPlayNb01QA",
+        "newChallengeBaseTasks": 30,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 16,
+          "removePart": 14
+        },
+        "newChallengeAcceptance": {
+          "actualFinnishVoice": false,
+          "nativeReview": false,
+          "childPictures": false,
+          "browser": false,
+          "ipad": false
+        }
       },
       "nb": {
         "status": "Bokmål: genomförbar text-/käll-QA avstämd; språkbyte till danska, verklig TTS/iPad fortfarande öppna.",

@@ -15,7 +15,8 @@ export const finnishModes=[
  {value:'course',label:'Vaiheittain'},{value:'all',label:'Sekoitettu harjoittelu'},
  {value:'listen',label:'Tunnista ääni'},{value:'rhyme',label:'Riimit'},
  {value:'sentence',label:'Laske sanat'},{value:'syllables',label:'Taputa tavut'},{value:'quantity',label:'Äänteen pituus'},
- {value:'compounds',label:'Yhdistä tavuja ja sanoja'},{value:'onset',label:'Alkuäänne'},
+ {value:'compounds',label:'Yhdistä tavuja ja sanoja'},{value:'removePart',label:'Poista sanan osa'},
+ {value:'onset',label:'Alkuäänne'},{value:'oddOnset',label:'Mikä alkaa eri äänteellä?'},
  {value:'memory',label:'Erillinen peli · Kuuntelumuisti'},
  {value:'first',label:'Kuuntele – ensimmäinen'},{value:'middle',label:'Kuuntele – keskimmäinen'},{value:'last',label:'Kuuntele – viimeinen'},
 ] as const;

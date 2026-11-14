@@ -108,6 +108,8 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
   sentence: "Kuuntele lause ja napauta kerran jokaista sanaa kohti.",
   syllables: "Kuuntele sana ja taputa tavut. Pitkä äänne ei ole ylimääräinen tavu.",
   quantity: "Erota lyhyet ja pitkät äänteet toisistaan.",
+  removePart: "Kuuntele yhdyssana. Poista pyydetty osa ja valitse jäljelle jäävä sana.",
+  oddOnset: "Vaikeampi alkuäännetehtävä: kaksi alkaa samalla äänteellä, yksi eri äänteellä.",
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
