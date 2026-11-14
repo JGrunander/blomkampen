@@ -15,6 +15,7 @@ import {objectSoundRounds} from "./objectSoundPlay";
 import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
 import {englishOddOnsetRounds,englishRemovePartRounds} from "./englishOralChallenges";
 import {finnishOddOnsetRounds,finnishRemovePartRounds} from "./finnishOralChallenges";
+import {norwegianOddOnsetRounds,norwegianRemovePartRounds} from "./norwegianOralChallenges";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
 import type { ContentLanguage } from "./validation";
 import { englishPictures, englishRounds, englishMemoryWords } from "./englishSoundPlay";
@@ -121,6 +122,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "en" && mode === "removePart") return englishRemovePartRounds;
   if (language === "fi" && mode === "oddOnset") return finnishOddOnsetRounds;
   if (language === "fi" && mode === "removePart") return finnishRemovePartRounds;
+  if (language === "nb" && mode === "oddOnset") return norwegianOddOnsetRounds;
+  if (language === "nb" && mode === "removePart") return norwegianRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -138,7 +141,7 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       norwegianSentenceRounds(),norwegianSyllableRounds(),
-      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures),
+      buildMode(language,"blend",pictures),norwegianRemovePartRounds,buildMode(language,"onset",pictures),norwegianOddOnsetRounds,
     ].flat();
   }
   if (language === "da") {

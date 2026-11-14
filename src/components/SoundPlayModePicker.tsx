@@ -32,6 +32,8 @@ const norwegianDescriptions: Partial<Record<SoundPlayMode, string>> = {
   sentence: "Lytt og tell ordene du hører. Sammensatte ord teller som ett ord.",
   syllables: "Lytt og klapp stavelsene. Én stavelse kan inneholde flere bokstaver.",
   memory: "Husk rekkefølgen i en egen lyttelek.",
+  oddOnset: "To ord begynner med samme lyd, ett begynner annerledes.",
+  removePart: "Hør et sammensatt ord, ta bort den nevnte delen og finn bildet av ordet som står igjen.",
 };
 const danishDescriptions: Partial<Record<SoundPlayMode, string>> = {
  course:"Følg øvelserne i rækkefølge.",all:"Bland forskellige øvelser.",

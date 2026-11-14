@@ -11641,8 +11641,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "fi",
-    "latestCheckpoint": "soundPlayFiChallenge01GameIntegrationQA",
+    "activeLocale": "nb",
+    "latestCheckpoint": "soundPlayNbChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11660,7 +11660,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-fi-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-nb-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12072,9 +12072,9 @@
         }
       },
       "nb": {
-        "status": "Bokmål: genomförbar text-/käll-QA avstämd; språkbyte till danska, verklig TTS/iPad fortfarande öppna.",
+        "status": "NbChallenge01: 28 norska muntliga utmaningar integrerade med käll-QA; verklig röst/spel/enhetsacceptans öppna",
         "baseTasks": 401,
-        "remaining": "Nb05 spel- och återkopplingsändringar bevarade. 24 rimpar och 264 begynnelseljudskopplingar har källa/text och sex inledande fonemfamiljer bedömda men inte provlyssnade; riktig nb-NO TTS, modersmåls-/dialektgranskning och fysisk iPad kvar separat.",
+        "remaining": "Nb05 spel- och återkopplingsändringar bevarade. 24 rimpar och 264 begynnelseljudskopplingar har källa/text och sex inledande fonemfamiljer bedömda men inte provlyssnade; riktig nb-NO TTS, modersmåls-/dialektgranskning och fysisk iPad kvar separat. NbChallenge01: 16 odd-onset och12 remove-part kodintegrerade, nb-NO faktisk röst, barnbild, projekt-Vitest/TSC/build, browser och iPad ej godkända. Historiska basräknare bevaras.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12117,8 +12117,8 @@
           }
         },
         "variants": 3401,
-        "latestCheckpoint": "soundPlayNb05FeedbackQA",
-        "latestReport": "docs/content-review/sound-play-nb-05-feedback-qa.json",
+        "latestCheckpoint": "soundPlayNbChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-nb-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 0,
         "correctedPictureMappingsInLatestBlock": 6,
         "testsExecutedInLatestBlock": false,
@@ -12146,6 +12146,18 @@
           ],
           "actualTTS": false,
           "physicalIPad": false
+        },
+        "newChallengeBaseTasks": 28,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 16,
+          "removePart": 12
+        },
+        "newChallengeAcceptance": {
+          "nbVoice": false,
+          "nativeDialect": false,
+          "childPictures": false,
+          "browser": false,
+          "ipad": false
         }
       },
       "da": {

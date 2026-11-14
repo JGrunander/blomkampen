@@ -136,3 +136,11 @@ Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och altern
 - **90 isolerade JavaScript-källkontroller faktiskt utförda, 0 fel**: bildbankens facit och svarsbilder har distinkta symboler, uttryckliga förstafonem och giltig sammansättningsborttagning. Riktad Vitest **skriven men ej körd**. Ingen full Node/Vitest/TSC/bygge eller verklig TTS, talar-, bild-, webbläsar- eller iPad-acceptans i denna körning.
 - 30 nya muntliga grunduppgifter, 0 vanliga katalogposter, inga nya ljud/bilder. Finsk tidigare `baseTasks:833` och andra språks historik bevaras som tidigare inventering, ny runtime-total öppen. Full Bornholmslek `complete:false`.
 - Ägarskap och slut: xx:46 förblir separat från ordspelets xx:16 och kvällens 23:30. Slutbesked först efter alla överenskomna språk/regionvarianter och verklig röst-, browser- och enhetskontroll; avsluta då endast xx:46.
+
+
+## NbChallenge01 – två norska muntliga moment (2026-11-14T14:03:47.675Z)
+- **Hvilket ord begynner annerledes?**: 16 individuellt valda norska bokmålsbildtrior med två gemensamma första fonem och ett annat, författade fonemfacit och två semantiskt skilda svarsbilder.
+- **Ta bort en del**: 12 genuina norska sammansättningar med explicit borttagen del, återstående ord och två felbilder. Exempel `snømann − snø = mann`, `brannbil − brann = bil`, `skolebuss − skole = buss`.
+- Norska separatval, mixat och stegvis har egna val, `Hør` läser orden i faktisk bildordning eller sammansättning/borttagen del och frågan på begäran. Gemensamma rättförklaringar, omförsök och Nästa återanvänds.
+- **84 isolerade JS-källassertioner** på aktuell norsk bildbank och explicit text/facemodell passerade utan fel. Ny riktad Vitest-kod **författad men EJ KÖRD**. Ingen full projekt-TSC/bygge, faktiskt nb-NO TTS/dialektprov, modersmåls-/bildacceptans, webbläsare eller iPad kontrollerad. Uttal och barnbildacceptans öppna.
+- 28 nya ljudleksgrunduppgifter, 0 vanliga katalogposter, inga nya ljud eller godkända bilder. Färdigstatus fortsatt false. Endast Bornholmslek xx:46; xx:16/23:30 och automatisk GitHub→Cloudflare-koppling lämnas oändrade. Fullt slutbesked ges först efter hela språk- och enhetsmatrisen.
