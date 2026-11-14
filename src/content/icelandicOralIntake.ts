@@ -1,5 +1,5 @@
 /**
- * Is09 Bornholmslek: isolated preparation of 163 Icelandic oral exercises.
+ * Is09 Bornholmslek: isolated preparation of 204 Icelandic oral exercises.
  * This is an AUTHORING INTAKE, not a ContentLanguage registration or playable
  * bank. Do not import it into playableSoundRounds/localSoundPlay before the
  * independently verified is-IS voice, child-readable picture, browser and
@@ -13,9 +13,11 @@ import onset from "./soundPlay/is-onset-draft.json";
 import blend from "./soundPlay/is-blend-draft.json";
 import rhyme from "./soundPlay/is-rhyme-draft.json";
 import ending from "./soundPlay/is-ending-draft.json";
+import oddOnset from "./soundPlay/is-odd-onset-draft.json";
+import removePart from "./soundPlay/is-remove-part-draft.json";
 
 export type IcelandicDraftMoment =
-  | "sentence" | "syllables" | "onset" | "blend" | "rhyme" | "ending";
+  | "sentence" | "syllables" | "onset" | "blend" | "rhyme" | "ending" | "odd-onset" | "remove-part";
 
 export interface IcelandicOralIntakeCandidate {
   id: string;
@@ -86,7 +88,8 @@ function pictureCandidates(
 /** Source-only integration handoff. Not used by any public game route. */
 export function icelandicOralIntake(): IcelandicOralIntakeCandidate[] {
   for (const [source,name] of [
-    [oral,"oral"],[onset,"onset"],[blend,"blend"],[rhyme,"rhyme"],[ending,"ending"]
+    [oral,"oral"],[onset,"onset"],[blend,"blend"],[rhyme,"rhyme"],[ending,"ending"],
+    [oddOnset,"odd-onset"],[removePart,"remove-part"]
   ] as const) requireDraft(source,name);
   const sentences=oral.sentences.map((row,i)=>{
     if (row.tokens.join(" ")+ "." !== row.text)
@@ -106,9 +109,13 @@ export function icelandicOralIntake(): IcelandicOralIntakeCandidate[] {
     ...pictureCandidates("onset",onset.tasks,onsetRows),
     ...pictureCandidates("blend",blend.tasks,blend.items),
     ...pictureCandidates("rhyme",rhyme.tasks,rhymeRows),
-    ...pictureCandidates("ending",ending.tasks,endingRows)
+    ...pictureCandidates("ending",ending.tasks,endingRows),
+    ...oddOnset.tasks.map((x,j)=>candidate("odd-onset",j,x.spokenReference,x.answer,
+      [...x.spokenWords],x.pictures.map(p=>({word:p.word,picture:p.picture})),null)),
+    ...removePart.tasks.map((x,j)=>candidate("remove-part",j,x.spokenReference,x.answer,
+      [x.compoundWord,x.removedSpokenPart],x.pictures.map(p=>({word:p.word,picture:p.picture})),null))
   ];
-  if (entries.length !== 163 || new Set(entries.map(x=>x.id)).size !== 163 ||
+  if (entries.length !== 204 || new Set(entries.map(x=>x.id)).size !== 204 ||
       entries.some(x=>x.playable || x.voiceAccepted || x.browserAccepted || x.ipadAccepted))
     throw new Error("Icelandic intake was mistakenly enabled or lost source exercises");
   return entries;
