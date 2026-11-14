@@ -1,0 +1,190 @@
+{
+  "id": "danish155",
+  "date": "2026-11-14T05:25:33.216222Z",
+  "label": "Stora arbetslistan – xx:16",
+  "newEntries": 0,
+  "reviewedPairs": 144,
+  "changedPairs": 2,
+  "changedTexts": 4,
+  "reviewLevel": "Individuell modellbedömning av 144 faktiska par på tolv språk; facit känt. Inte oberoende modersmåls-, blind elev-, verklig röst-, browser- eller fysisk iPad-acceptans.",
+  "sourceCorrections": [
+    {
+      "targetEntryId": "danish.beginner.82.31",
+      "answer": "SUGE",
+      "locale": "da",
+      "before": {
+        "hint": "At trække luft eller væske ind i munden, for eksempel gennem et sugerør.",
+        "vagueHint": "Du lukker læberne om sugerøret og får saften til at stige fra glasset til munden."
+      },
+      "after": {
+        "hint": "At trække luft eller væske ind i munden, for eksempel gennem et tyndt rør.",
+        "vagueHint": "Du lukker læberne om det tynde rør og får saften til at stige fra glasset til munden."
+      }
+    }
+  ],
+  "baseCommit": "e78852aee66a0b1f5ca74c7da923e48af5bd6c74",
+  "complete": false,
+  "source": "content/source/danish-155.json",
+  "report": "docs/content-review/danish-clues-155.json",
+  "publishedDanishEntries": 1705,
+  "scope": "144 par på tolv ledtrådsspråk för tolv danska verb. 2 par/4 texter förbättrade; inga nya ord.",
+  "findings": [
+    {
+      "id": "suge-answer-in-compound",
+      "reproduction": "Välj SUGE med danska eller bokmål som ledtrådsspråk. Både direkt och vagt innehåller hela facitets bokstavsföljd i sugerør/sugerøret.",
+      "impact": "Eleven kan kopiera fyra facitbokstäver från båda stöden i stället för att förstå handlingen.",
+      "rootCause": "Ett korrekt vardagligt redskapsnamn innehåller hela verbfacitet som förled.",
+      "fix": "Behåll saft-/rörscenen men skriv tyndt/tynt rør och motsvarande bestämd form. Rätta kanonisk dansk text samt exakta återanvända kopior före deduplicering; bokmål är postens uttryckliga stödtext.",
+      "scope": "Två par/fyra texter i samma danska post; 142 par behålls.",
+      "type": "confirmed-pedagogical-finding",
+      "priority": "P2",
+      "retest": "144 faktiska exerciseHint-/GUI-helperuppslag och tolv exakta svarskontraster; dessa kontrastprov är inte bevis att överlappande betydelser är språkligt omöjliga. Hela runtimebankdiffen kontrolleras."
+    }
+  ],
+  "verification": {
+    "contentBuild": true,
+    "productionBuild": true,
+    "applicationTypecheck": true,
+    "targetedLint": true,
+    "focusedTests": {
+      "passed": 654,
+      "files": 7,
+      "failed": 0,
+      "sharedAcrossCheckpoints": [
+        154,
+        155,
+        156
+      ],
+      "newCasesForThisCheckpoint": 158
+    },
+    "bankDelta": {
+      "changedEntries": [
+        {
+          "entryId": "danish.beginner.82.31",
+          "fields": [
+            "hint",
+            "hintTranslations",
+            "vagueHint"
+          ]
+        }
+      ],
+      "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+      "newRuntimeIds": []
+    },
+    "actualTTS": false,
+    "actualBrowser": false,
+    "physicalIPad": false,
+    "independentNativeSpeaker": false,
+    "nodeSyntaxCheck": true,
+    "wholeDanishClueReachability": {
+      "date": "2026-11-14T05:29:48.223Z",
+      "wordLanguage": "da",
+      "catalogueEntries": 1705,
+      "lookups": 20460,
+      "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+      "byClueLanguage": [
+        {
+          "clueLanguage": "sv",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "en",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "sr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "de",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "es",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "zh-Hans",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ja",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "ko",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fr",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "fi",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "nb",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        },
+        {
+          "clueLanguage": "da",
+          "checked": 1705,
+          "available": 1705,
+          "missingEntryIds": []
+        }
+      ]
+    },
+    "earlierFocusedTests": {
+      "passed": 618,
+      "files": 7,
+      "failed": 0
+    }
+  },
+  "coverage": {
+    "checkpoints": "138–155",
+    "scopedDistinctVerbEntries": 121,
+    "scopedPairs": 1452,
+    "byClueLanguage": {
+      "sr": 121,
+      "zh-Hans": 121,
+      "en": 121,
+      "fi": 121,
+      "ja": 121,
+      "es": 121,
+      "sv": 121,
+      "de": 121,
+      "da": 121,
+      "ko": 121,
+      "fr": 121,
+      "nb": 121
+    },
+    "totalVocabularyVerbs": 133,
+    "outsideScopedGroup": 12,
+    "notWholeDanishBankAcceptance": true,
+    "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas."
+  },
+  "next": "Fortsätt nästa danska verb-/kategori-/temagrupp och fem öppna sångkontexter/Trollmor; faktisk TTS/browser/iPad och oberoende språkbedömning kvarstår."
+}

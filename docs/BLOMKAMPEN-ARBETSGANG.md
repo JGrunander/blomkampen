@@ -3553,3 +3553,20 @@ Produktionsbygge efter båda innehållsblocken och testrättningen: godkänt, ex
 Ytterligare 108 faktiska direkt/vagt-par på nio ledtrådsspråk individuellt modellbedömda. 23 par/26 texter förbättrade, 85 behållna, inga nya ord. STÅ/LEDE/GENTAGE får konkreta tillämpningar i stället för objekt eller enbart återigen; asiatiska definitioner/interpunktion förtydligas. Endast hintTranslations i fyra danska poster ändras; facit, nivåer och övrig bank bevaras. 138–153 täcker 97 olika verb × tolv språk/1164 par, inte hela banken. Fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-153.json. Fem sångkontexter/Trollmor och övrig huvudlista kvarstår. GUI/Bornholmslek/scheman bevaras.
 
 Verifiering 153: 341 tester/6 filer, varav 121 nya, app-TSC, riktad lint, innehålls-/produktionsbygge och 20460 danska ledtrådsuppslag godkända. Kvarvarande 36 verbposter utanför den avgränsade granskningsgruppen listas med aktuella ID:n i rapporten, inte som påstående om saknad äldre granskning. Ingen verklig TTS/browser/iPad- eller oberoende modersmålsacceptans.
+
+
+### Stora arbetslistan – xx:16 · danish154 · 2026-11-14T05:23:48.169549Z
+
+144 par på tolv ledtrådsspråk för tolv danska verb. 7 par/7 texter förbättrade; inga nya ord. Beskriv mun som öppnas och inandning i trötthetsscen; raspigt ljud och finsk halsretning. Enklare franskt fånga och naturlig serbisk två-vänner-scen. Sju par/sju texter i fyra danska poster; 137 par behålls. Källans språkvisa beslut och fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-154.json. Svar, nivåer, kategorier och all övrig bank bevaras enligt separat bankdiff. GUI/Bornholmslek/scheman bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish155 · 2026-11-14T05:25:33.216222Z
+
+144 par på tolv ledtrådsspråk för tolv danska verb. 2 par/4 texter förbättrade; inga nya ord. Behåll saft-/rörscenen men skriv tyndt/tynt rør och motsvarande bestämd form. Rätta kanonisk dansk text samt exakta återanvända kopior före deduplicering; bokmål är postens uttryckliga stödtext. Två par/fyra texter i samma danska post; 142 par behålls. Källans språkvisa beslut och fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-155.json. Svar, nivåer, kategorier och all övrig bank bevaras enligt separat bankdiff. GUI/Bornholmslek/scheman bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish156 · 2026-11-14T05:27:11.766042Z
+
+144 par på tolv ledtrådsspråk för tolv danska verb. 24 par/36 texter förbättrade; inga nya ord. Pedaler driver hjul utan exakt hjulantal. Hem och vistelse på plats samt där man brukar sova ersätter fast adress/eget rum/varje kväll. 24 par/36 texter i två danska poster; 120 par behålls. Källans språkvisa beslut och fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-156.json. Svar, nivåer, kategorier och all övrig bank bevaras enligt separat bankdiff. GUI/Bornholmslek/scheman bevaras.
+
+Gemensam verifiering 154–156: 654 tester/7 filer, 472 nya prov i de tre filerna (157/158/157), app-TSC, riktad lint, Node-syntax, innehålls-/produktionsbygge och 20460 faktiska danska ledtrådsuppslag godkända. Samma gemensamma testurval räknas inte tre gånger. Första 156-körningen hade 653 pass/1 fail mot äldre genererad spansk BO-text; efter regenerering passerade hela urvalet. Totalt 432 individuellt modellgranskade par, 33 par/47 texter rättade, inga nya ord. Endast sju befintliga danska poster ändras i full bankdiff. Alla 133 vanliga verbposter har tolv språk i 138–156 (1596 par), men övrig dansk bank, fem sångkontexter/Trollmor och faktisk röst/browser/iPad-/oberoende språkacceptans kvarstår. Inventering: 1705 danska poster, 42 kategorier, 1310 vokabulär/210 grammatik/96 barnvise-/34 karaktärsbild-/55 byggnadsbildsposter; antal är inte acceptans. Ingen Cloudflare-prob eller manuell deployment.
