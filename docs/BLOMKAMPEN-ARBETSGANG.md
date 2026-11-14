@@ -3591,3 +3591,22 @@ Gemensam verifiering 157–158: 629 tester/7 filer, därefter 154 omtester/3 fil
 Verifiering159:288 tester/5 filer,varav131 nya,app-TSC och riktad lint godkända. Ingen faktisk röst-/browser-/iPad-/oberoende modersmålsacceptans.
 
 Produktionsbygge159 och20460 faktiska danska ledtrådsuppslag godkända. GitHub-sparning verifieras med expected-SHA; ingen produktionsprob/manuell deployment eller schemauppdatering.
+
+
+### Stora arbetslistan – xx:16 · danish160 · 2026-11-14T07:20:36.595540Z
+
+144 par för12 danska adjektiv på12 ledtrådsspråk. 19 par/19 texter förbättrade,125 par behållna;0 nya ord. Fynd/reproduktion/elev-/lärarkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-160.json. Språkvisa beslut i content/source/danish-160.json. Full bankdiff visar endast tillåtna danska ledtrådsfält; oförändrat facit, nivå, kategori och övrig bank. Möjlighetsform är ett pedagogiskt förtydligande, inte säker bedömning av barnets känsla. GUI/Bornholmslek/scheman bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish161 · 2026-11-14T07:23:14.495086Z
+
+144 par för12 danska adjektiv på12 ledtrådsspråk. 20 par/20 texter förbättrade,124 par behållna;0 nya ord. Fynd/reproduktion/elev-/lärarkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-161.json. Språkvisa beslut i content/source/danish-161.json. Full bankdiff visar endast tillåtna danska ledtrådsfält; oförändrat facit, nivå, kategori och övrig bank. Möjlighetsform är ett pedagogiskt förtydligande, inte säker bedömning av barnets känsla. GUI/Bornholmslek/scheman bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish162 · 2026-11-14T07:27:52.479840Z
+
+144 par för12 danska adjektiv på12 ledtrådsspråk. 16 par/16 texter förbättrade,128 par behållna;0 nya ord. Fynd/reproduktion/elev-/lärarkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-162.json. Språkvisa beslut i content/source/danish-162.json. Full bankdiff visar endast tillåtna danska ledtrådsfält; oförändrat facit, nivå, kategori och övrig bank. Möjlighetsform är ett pedagogiskt förtydligande, inte säker bedömning av barnets känsla. GUI/Bornholmslek/scheman bevaras.
+
+Gemensam verifiering160–162:628 tester/7 filer efter sista innehållsändringen,471 nya testfall totalt (157 per block), app-TSC (4GiB), riktad lint, Node-syntax, innehålls-/produktionsbygge och20460 faktiska danska ledtrådsuppslag godkända. Samma gemensamma prov räknas inte tre gånger. Full bankdiff:22 danska poster,55 ändrade faktiska par/55 texter,inga nya ord eller ändrade facit/nivåer/kategorier; all övrig bank bevaras. 36 adjektiv×12 språk=432 individuellt modellbedömda par i160–162; tillsammans med159 täcks46 av122 adjektiv/552 par i detta avgränsade register. Utanför registret betyder inte saknad äldre granskning. Fem sångkontexter/Trollmor och verklig språk-/röst-/browser-/iPad-acceptans kvarstår. Nästa checkpoint162 styr fortsatt dansk kategori-/tematäckning. Ingen Cloudflare-prob/manuell deployment eller schemauppdatering.
+
+Slutligt statusomtest efter checkpoint-/historikuppdatering och regenerering:23 tester/2 filer godkända. Detta gemensamma omtest ger inga nya innehållsräknare. GitHub-sparning sker med jämförelse mot färsk main och expected-SHA.
