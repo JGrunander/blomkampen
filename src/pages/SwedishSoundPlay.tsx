@@ -66,9 +66,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   };
   // One short playback command per language, including the accessible button name.
   const playLabel: Record<ContentLanguage, string> = {
-    sv: "Spela", en: "Play", fi: "Toista", nb: "Spill av", da: "Afspil",
-    de: "Abspielen", es: "Reproducir", fr: "Écouter", sr: "Пусти",
-    "zh-Hans": "播放", ja: "再生", ko: "재생",
+    sv: "Hör Ledtråden", en: "Listen to the clue", fi: "Kuuntele vihje",
+    nb: "Hør ledetråden", da: "Hør ledetråden", de: "Hör dir den Hinweis an",
+    es: "Escucha la pista", fr: "Écoute l’indice", sr: "Послушај траг",
+    "zh-Hans": "听提示", ja: "ヒントを聞く", ko: "힌트 듣기",
   };
   const [cycle, setCycle] = useState(0);
   const sessionKey = language + ":" + trainingMode;
