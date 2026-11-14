@@ -1942,464 +1942,307 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandic04",
+    "latestCheckpoint": "icelandic05",
     "latestVerifiedRun": {
-      "id": "icelandic04",
-      "date": "2026-11-14T18:21:13.074551Z",
+      "id": "icelandic05",
+      "date": "2026-11-14T19:26:49.743478Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "069379edea0baffaa84b98d7c951d970ec636150",
+      "baseCommit": "a0ba829bce9c20b84cae527d74952b25cf2ef755",
       "complete": false,
       "newEntries": 0,
       "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
-      "source": "content/source/icelandic-04.json",
-      "report": "docs/content-review/icelandic-source-04.json",
-      "stage": "ordinary-source-candidate-not-runtime",
-      "scope": "32 nya isländska adjektivkandidater med individuella grundformer,nivåer och32 egna direkt/vagt-par;384 befintliga stödpar återanvänds utan ny semantisk acceptans. Totalt136 kandidater:72 substantiv,32 verb,32 adjektiv och1768 källpar.0 nya spelbara poster;isländska förblir dolt.",
+      "source": "content/source/icelandic-05.json",
+      "report": "docs/content-review/icelandic-source-05.json",
+      "stage": "ordinary-grammar-source-candidate-not-runtime",
+      "scope": "12 nya isländska grammatikkandidater:4 plural,4 dåtid och4 adjektivkongruens.156 individuellt bedömda form-/kontextpar på13 ledtrådsspråk med återanvända betydelseankare.24 nya översättningar av två svarsformsinstruktioner för64 befintliga verb-/adjektivkandidater;två isländska original bevarade. Totalt148 källkandidater och1924 källpar;0 nya spelbara poster ochingen språkaktivering.",
       "sourceReviewCounters": {
-        "newStagedEntries": 32,
-        "stagedEntries": 136,
-        "stagedNouns": 72,
-        "stagedVerbs": 32,
-        "stagedAdjectives": 32,
-        "newNativeModelPairs": 32,
-        "reusedSupportPairs": 384,
-        "newBlockCandidateLookupPairs": 416,
-        "cumulativeCandidateLookupPairs": 1768,
+        "newStagedEntries": 12,
+        "stagedEntries": 148,
+        "vocabularyCandidates": 136,
+        "grammarCandidates": 12,
+        "newNativeModelPairs": 12,
+        "newSupportModelPairs": 144,
+        "newBlockCandidateLookupPairs": 156,
+        "cumulativeCandidateLookupPairs": 1924,
+        "reusedSemanticFragments": 156,
+        "newSharedInstructionTranslations": 24,
+        "preservedNativeInstructionStrings": 2,
+        "instructionLocales": 13,
+        "existingCandidatesWithLocalizedInstructions": 64,
         "newRuntimeEntries": 0,
-        "newRuntimeReviewedPairs": 0
+        "newRuntimeReviewedPairs": 0,
+        "newGrammarAnswerForms": 12,
+        "newVocabularyLemmas": 0
       },
-      "lexicalEvidence": {
-        "primarySelectedAdjectiveFormsRead": 2,
-        "primarySelectedAdjectiveFormConfirmationOpen": 30,
-        "olderNounConfirmationOpen": 49,
-        "olderInfinitiveConfirmationOpen": 7,
-        "fullDictionarySenseReads": 0,
+      "reviewMethod": "12 individuella böjningssvar/nivåer ochegen skriven isländsk luckkontext.156 nya sammansatta direkt/vagt-par använder lokaliserade form-/kontextinstruktioner och156 redan sparade semantiska fragment från rätt grundord. Fragmenten är inte nya oberoende översättningar ochåteranvändningen är inte automatisk modersmålsacceptans.24 nya svarsformsöversättningar är separat modellgranskade;de två isländska strängarna är oförändrade.",
+      "primaryEvidence": {
+        "selectedSpellingEvidenceRead": 12,
+        "independentContextAcceptance": false,
         "independentNativeAcceptance": false,
-        "source": {
-          "source": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-          "section": "1.3 Lýsingarorð,printed pages13–17",
-          "scope": "General adjective agreement,positive degree,strong/weak inflection and selected forms. Not a dictionary acceptance for every row;no tables or definitions copied."
-        },
-        "limitation": "EndastGAMALL/HARÐUR har individuellt lästa primärformer i detta block. Sökning påHUGRAKKUR gav ett primärt automatiskt närordsförslag under en annan ordboksartikel,inte ett läst huvudordsuppslag;det räknas inte som form-/betydelseacceptans. Övriga30 är modellbeslut med öppna primärbelägg."
+        "scope": "Individuella former i primär undervisningsgrammatik samtLÍTIL i indexerat officielltLEXIA-huvudord. Vissa verbtabeller visar första person singular;användningen i de egna tredje-personskontexterna är ett separat modellbeslut. Inga tabeller,definitioner eller källmeningar kopieras.",
+        "rows": [
+          {
+            "entryId": "is.grammar.05.01",
+            "word": "AUGU",
+            "baseEntryId": "is.ordinary.02.03",
+            "parentLemma": "AUGA",
+            "context": "Tvö ___ horfa á mig.",
+            "target": {
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "plural",
+              "definiteness": "indefinite"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page10;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.02",
+            "word": "BÆKUR",
+            "baseEntryId": "is.ordinary.01.13",
+            "parentLemma": "BÓK",
+            "context": "Þrjár ___ liggja á borðinu.",
+            "target": {
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "plural",
+              "definiteness": "indefinite"
+            },
+            "level": "hard",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page10;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.03",
+            "word": "STEINAR",
+            "baseEntryId": "is.ordinary.01.19",
+            "parentLemma": "STEINN",
+            "context": "Margir ___ eru á stígnum.",
+            "target": {
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "plural",
+              "definiteness": "indefinite"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page10;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.04",
+            "word": "BÍLAR",
+            "baseEntryId": "is.ordinary.02.33",
+            "parentLemma": "BÍLL",
+            "context": "Tveir ___ standa við húsið.",
+            "target": {
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "plural",
+              "definiteness": "indefinite"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page10;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.05",
+            "word": "SVAF",
+            "baseEntryId": "is.ordinary.03.03",
+            "parentLemma": "SOFA",
+            "context": "Í gær ___ barnið alla nóttina.",
+            "target": {
+              "tense": "past",
+              "mood": "indicative",
+              "person": 3,
+              "grammaticalNumber": "singular"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page58;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.06",
+            "word": "LÉK",
+            "baseEntryId": "is.ordinary.03.04",
+            "parentLemma": "LEIKA",
+            "context": "Í gær ___ barnið sér í garðinum.",
+            "target": {
+              "tense": "past",
+              "mood": "indicative",
+              "person": 3,
+              "grammaticalNumber": "singular"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page57;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.07",
+            "word": "SÖNG",
+            "baseEntryId": "is.ordinary.03.06",
+            "parentLemma": "SYNGJA",
+            "context": "Í gær ___ hún lag fyrir bekkinn.",
+            "target": {
+              "tense": "past",
+              "mood": "indicative",
+              "person": 3,
+              "grammaticalNumber": "singular"
+            },
+            "level": "hard",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page58;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.08",
+            "word": "LAS",
+            "baseEntryId": "is.ordinary.03.10",
+            "parentLemma": "LESA",
+            "context": "Í gær ___ hann bók.",
+            "target": {
+              "tense": "past",
+              "mood": "indicative",
+              "person": 3,
+              "grammaticalNumber": "singular"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page58;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.09",
+            "word": "HART",
+            "baseEntryId": "is.ordinary.04.23",
+            "parentLemma": "HARÐUR",
+            "context": "Steinninn er harður en glerið er ___.",
+            "target": {
+              "adjectiveDegree": "positive",
+              "adjectiveInflection": "strong",
+              "grammaticalGender": "neuter",
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "singular"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page17;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.10",
+            "word": "GÖMUL",
+            "baseEntryId": "is.ordinary.04.18",
+            "parentLemma": "GAMALL",
+            "context": "Húsið er gamalt og bókin er ___.",
+            "target": {
+              "adjectiveDegree": "positive",
+              "adjectiveInflection": "strong",
+              "grammaticalGender": "feminine",
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "singular"
+            },
+            "level": "hard",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page14;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.11",
+            "word": "STÓRT",
+            "baseEntryId": "is.ordinary.04.01",
+            "parentLemma": "STÓR",
+            "context": "Bíllinn er stór en húsið er ___.",
+            "target": {
+              "adjectiveDegree": "positive",
+              "adjectiveInflection": "strong",
+              "grammaticalGender": "neuter",
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "singular"
+            },
+            "level": "medium",
+            "evidence": {
+              "read": true,
+              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+              "location": "Printed page13;selected form only. No paradigm/definition copied."
+            }
+          },
+          {
+            "entryId": "is.grammar.05.12",
+            "word": "LÍTIL",
+            "baseEntryId": "is.ordinary.04.02",
+            "parentLemma": "LÍTILL",
+            "context": "Barnið er lítið og músin er ___.",
+            "target": {
+              "adjectiveDegree": "positive",
+              "adjectiveInflection": "strong",
+              "grammaticalGender": "feminine",
+              "grammaticalCase": "nominative",
+              "grammaticalNumber": "singular"
+            },
+            "level": "hard",
+            "evidence": {
+              "read": true,
+              "url": "https://lexia.arnastofnun.is/de/leit/litla",
+              "location": "Indexed official LEXIA headword gender forms;not a claim of independent sentence acceptance."
+            }
+          }
+        ]
       },
       "newBlockLevelCounts": {
-        "medium": 16,
-        "hard": 16
+        "medium": 8,
+        "hard": 4
       },
-      "individualReferences": [
-        {
-          "entryId": "is.ordinary.04.01",
-          "word": "STÓR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.big",
-            "answer": "BIG",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.02",
-          "word": "LÍTILL",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.small",
-            "answer": "SMALL",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.03",
-          "word": "LANGUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.long",
-            "answer": "LONG",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.04",
-          "word": "STUTTUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.short",
-            "answer": "SHORT",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.05",
-          "word": "BREIÐUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.wide",
-            "answer": "WIDE",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.06",
-          "word": "ÞYKKUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.thick",
-            "answer": "THICK",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.07",
-          "word": "ÞUNNUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.thin",
-            "answer": "THIN",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.08",
-          "word": "LÉTTUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.light",
-            "answer": "LIGHT",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.09",
-          "word": "LÁGUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.low",
-            "answer": "LOW",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.10",
-          "word": "DJÚPUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.deep",
-            "answer": "DEEP",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.11",
-          "word": "HRAÐUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.fast",
-            "answer": "FAST",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.12",
-          "word": "HÆGUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.slow",
-            "answer": "SLOW",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.13",
-          "word": "HEITUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.hot",
-            "answer": "HOT",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.14",
-          "word": "KALDUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.cold",
-            "answer": "COLD",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.15",
-          "word": "HLÝR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.warm",
-            "answer": "WARM",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.16",
-          "word": "SVALUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.cool",
-            "answer": "COOL",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.17",
-          "word": "NÝR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.new",
-            "answer": "NEW",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.18",
-          "word": "GAMALL",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.old",
-            "answer": "OLD",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.19",
-          "word": "ÓHREINN",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.dirty",
-            "answer": "DIRTY",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.20",
-          "word": "BLAUTUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.wet",
-            "answer": "WET",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.21",
-          "word": "ÞURR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.dry",
-            "answer": "DRY",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.22",
-          "word": "MJÚKUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.soft",
-            "answer": "SOFT",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.23",
-          "word": "HARÐUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.hard",
-            "answer": "HARD",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.24",
-          "word": "TÓMUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.empty",
-            "answer": "EMPTY",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.25",
-          "word": "OPINN",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.open",
-            "answer": "OPEN",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.26",
-          "word": "STERKUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.strong",
-            "answer": "STRONG",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.27",
-          "word": "VEIKUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.weak",
-            "answer": "WEAK",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.28",
-          "word": "ÖRUGGUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "beginner.en.20261104.adjective.safe",
-            "answer": "SAFE",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.29",
-          "word": "HUGRAKKUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "legacy.en.0548",
-            "answer": "BRAVE",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.30",
-          "word": "RÓLEGUR",
-          "level": "medium",
-          "reference": {
-            "entryId": "legacy.en.0549",
-            "answer": "CALM",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.31",
-          "word": "GLAÐUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "legacy.en.0541",
-            "answer": "HAPPY",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        },
-        {
-          "entryId": "is.ordinary.04.32",
-          "word": "LEIÐUR",
-          "level": "hard",
-          "reference": {
-            "entryId": "legacy.en.0542",
-            "answer": "SAD",
-            "language": "en",
-            "pairs": 12,
-            "bankBaseCommit": "069379edea0baffaa84b98d7c951d970ec636150"
-          }
-        }
-      ],
       "findings": [
         {
-          "id": "is04-adjective-agreement",
-          "reproduction": "Kandidatkompilatorn stödde endast substantiv ochinfinitivverb,ochkunde därför inte förbereda adjektivens valda kongruensform.",
-          "studentTeacherImpact": "Framtida övningar behöver tala om vilken form som efterfrågas,annars kan ett naturligt böjt svar bli felmarkerat. Ingen elevregression observerad;hela nya språket ligger i källstadium.",
-          "scope": "Fristående isländsk källkompilator,32 adjektivrader ochtester. Ingen språkregistrering,runtimebank,manuell UI eller Bornholmslek ändras.",
-          "rootCause": "Tidigare källblock hade inga adjektiv ochsaknade grad,kasus ochstark/svag form.",
-          "fix": "Kräv positiv,stark,maskulin nominativ singular ochuttrycklig svarsformsinstruktion. Bevara noun-/verbgrenar. Acceptera inte andra genus,komparationer eller adverbformer som tysta alias.",
-          "retest": "416 individuella ledtrådsuppslag,32 egna svar ochnivåer,samt negativprov för genus,tal,kasus,grad,böjning,verbmetadata,instruktionslucka ochfelaktiga alias.104 tidigare kandidater bevaras exakt."
+          "id": "is05-context-meaning",
+          "reproduction": "Ett osparat första grammatikutkast hade enbart grammatisk målform ochluckmening i vaga ledtrådar. I exempelvis«Í gær ___ hann bók.» kan fler verb änläsa passa.",
+          "studentTeacherImpact": "Ett meningsmässigt möjligt svar skulle annars kunna bli felmarkerat. Ingen publicerad elevregression;nytt språk är dolt.",
+          "scope": "12 nya kandidater/156 vaga formkontexter;inga tidigare ledtrådspar ändras.",
+          "rootCause": "Målform ochsyntax räcker inte för att avgränsa den avsedda lexikala betydelsen.",
+          "fix": "Varje vag ledtråd får rätt grundords tidigare semantiska ledtråd,samt formmål ochegen luckkontext. Direkt ledtråd anger dessutom grundordet. Spara explicit referens ochexakt semantiskt fragment per språk.",
+          "retest": "156 verkliga shared exerciseHint-uppslag jämförs med både kontext,grundordsreferens ochbetydelseankare;ändrat ankare eller saknad kontext avvisas."
         },
         {
-          "id": "is04-brave-draft",
-          "reproduction": "Osparad författarrad användeHRAKKUR förBRAVE innan individuell genomgång.",
-          "studentTeacherImpact": "Fel huvudord skulle kunna lära ut en felaktig motsvarighet. Raden hade aldrig sparats iGitHub eller blivit spelbar.",
-          "scope": "En av32 nya källkandidater;inte tidigare innehåll.",
-          "rootCause": "Författarens isländska lemmaval var felaktigt.",
-          "fix": "Byt tillHUGRAKKUR ochmotsvarande exakt svar/nivåskäl. Oberoende primär-/betydelseacceptans lämnas öppen.",
-          "retest": "Explicit källprov kräverHUGRAKKUR ochavvisarHRAKKUR;samtliga13 ledtrådsspråk provas för sammaBRAVE-referens."
+          "id": "is05-localized-form-instructions",
+          "reproduction": "De64 verb-/adjektivkandidaterna hade enbart isländsk svarsformsinstruktion även när annat ledtrådsspråk valdes i kandidatmodellen.",
+          "studentTeacherImpact": "Framtida elever behöver kunna förstå vilken isländsk svarstyp som efterfrågas på valt ledtrådsspråk. Ingen runtimeaktivering har gjorts.",
+          "scope": "Nya instruktionskartor för64 befintliga källrader,26 delade strängar varav24 nya översättningar. Alla äldre svar,nivåer ochledtrådar bevaras.",
+          "rootCause": "Källstadiets första formmetadata var endast native.",
+          "fix": "Kräv alla13 språknycklar med oförändrat isländskt original. Kandidatuppslag väljer instruktion frånvalt ledtrådsspråk ochavvisar saknad/okänd nyckel;ingen tyst fallback.",
+          "retest": "26 språk-/formkombinationer kontrollerar samtliga64 rader,plus negativa prov för saknad,feltolkad native eller otillgänglig instruktion."
         },
         {
-          "id": "is04-safe-draft",
-          "reproduction": "Osparad skyddsledtråd blandade böjningen i frasen om annan skyddsutrustning.",
-          "studentTeacherImpact": "En framtida elev ska få en begriplig,naturlig ledtråd. Ingen publicerad regression.",
-          "scope": "En ny isländsk vag ledtråd,ingen ändring av befintliga stödpar.",
-          "rootCause": "Fel kongruens i den författade formuleringen.",
-          "fix": "Använd en konkret formulering om hjälm ochskydd när cyklisten faller.",
-          "retest": "Isländskt par och12 återanvända par kontrollerade i kandidaten;modersmålsacceptans fortsatt öppen."
+          "id": "is05-grammar-candidate-contract",
+          "reproduction": "Den befintliga källkompilatorn avsåg vokabulär ochkunde inte representera en avsiktligt böjd grammar-completion med egen prompt.",
+          "studentTeacherImpact": "Grammatikkontext,exakt böjningssvar ochnivå behöver hållas ihop före framtida runtimeinförande.",
+          "scope": "Ny isolerad grammatikkandidatkompilator;befintlig shared resolver ochspelbank ändras inte.",
+          "rootCause": "Vokabulärens lemma-/grundformsregler är inte rätt kontrakt för böjda grammatikövningar.",
+          "fix": "Separat grammar-kompilator kräver existerande isländsk föräldrakandidat,exakt lemma,entydigtID,ett luckställe,explicit formmål,egna nivåer ochalla13 kontextpar. Resultatet förblir draft med0 publicerade poster. Substantivens genus ärvs från den validerade föräldern medan tal ochkasus följer det nya formmålet.",
+          "retest": "12 exakta svar inklusiveNFD/gemener,avvisade grundformer/diakritbortfall,156 riktiga ledtrådsuppslag ochnegativprov för förälder,formmål,lucka,språk,källräknare ochför tidig synlighet/publicering. De fyra pluralövningarna kontrollerar dessutom att förälderns genus behålls."
         }
       ],
       "verification": {
@@ -2408,23 +2251,34 @@
         "applicationTypecheck": true,
         "targetedLint": true,
         "focusedTests": {
-          "passed": 1958,
-          "files": 7,
+          "passed": 2155,
+          "files": 8,
           "failed": 0,
-          "source04Cases": 452,
-          "previousSourceAndPublishedPolicyCases": 1506
+          "previousSourceAndPolicyCases": 1958,
+          "newGrammarAndInstructionCases": 197
         },
         "actualTTS": false,
         "actualBrowser": false,
         "physicalIPad": false,
         "independentNativeSpeaker": false,
         "wholeRuntimeBankStructurallyIdentical": true,
-        "visibleIcelandicLanguageOptions": 0
+        "visibleIcelandicLanguageOptions": 0,
+        "serialVerification": "2 155 unika tester i8 filer,separat build/TSC/lint godkända efter de dokumenterade tidiga resurs-/VM-harnessfelen.",
+        "finalGrammarRetest": {
+          "passed": 197,
+          "files": 1,
+          "failed": 0,
+          "reason": "Extra ärvt genus på pluralövningar;bygge,TSC ochlint omkörda efter sista kodändringen. Testerna ingår redan i2155,inte ytterligare197 unika."
+        }
       },
-      "next": "Fortsätt isländska med kategori-/tematäckning och grammatikkontexter,sedan ordinarie språkgränssnitt,tangentbord och röstval. Översätt de nya svarsformsinstruktionerna till varje valt ledtrådsspråk före aktivering.49 äldre substantivbekräftelser,7 infinitivbekräftelser och30 adjektivformer är öppna;även lästa primärformer ersätter inte betydelse-,ledtråds- eller modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och verkliga språk-/TTS-/enhetsprov kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
-      "preservation": "Alla104 tidigare källkandidater oförändrade. Hela19450-posters runtimebanken strukturellt identisk. Tidigare ord-/GUI-/ljudrötter,historikrader ochmatrisrader bevarade;11 färska Bornholmslek-filer kontrollerade mot Git-blob-SHA."
+      "qaHarnessNotes": [
+        "Första samtidiga tester/typkontroll avbröts med137 utan innehållsdiagnostik. Slutverifieringen körs i separata steg ochmed en Vitest-worker.",
+        "Det första seriella provet hittade en testverktygsbrist:Node assert.deepEqual jämförde resolverns VM-objekt med ett objekt frånannan realm. Textfälten hade samma innehåll. Jämförelsen kontrollerar nu de två exakta strängarna;inga produkttexter ändrades för att dölja felet."
+      ],
+      "next": "Fortsätt isländsk kategori-/tematäckning och fler individuellt granskade grammatikkontexter;förbered sedan ordinarie språkgränssnitt,tangentbord och röstval. Svarsformsinstruktionerna finns nu på13 källspråk,men faktisk gränssnittsintegration och oberoende språkacceptans återstår.49 äldre substantiv-,7 infinitiv- och30 adjektivbekräftelser är fortsatt öppna;de12 nya grammatikformernas primära stavningsbelägg är inte kontext-/modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS/browser/iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
+      "preservation": "136 äldre kandidaters svar,ledtrådar,nivåer ochbetydelselänkar bevarade.64 rader får endast en ny instruktionskarta;nativeinstruktionen är oförändrad. Alla tidigare ord-/GUI-/ljudrötter,historik/matrisrader och8 färska Bornholmslek-filer bevarade. Hela19450-posters runtimebanken strukturellt identisk."
     },
-    "next": "Fortsätt isländska med kategori-/tematäckning och grammatikkontexter,sedan ordinarie språkgränssnitt,tangentbord och röstval. Översätt de nya svarsformsinstruktionerna till varje valt ledtrådsspråk före aktivering.49 äldre substantivbekräftelser,7 infinitivbekräftelser och30 adjektivformer är öppna;även lästa primärformer ersätter inte betydelse-,ledtråds- eller modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och verkliga språk-/TTS-/enhetsprov kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
+    "next": "Fortsätt isländsk kategori-/tematäckning och fler individuellt granskade grammatikkontexter;förbered sedan ordinarie språkgränssnitt,tangentbord och röstval. Svarsformsinstruktionerna finns nu på13 källspråk,men faktisk gränssnittsintegration och oberoende språkacceptans återstår.49 äldre substantiv-,7 infinitiv- och30 adjektivbekräftelser är fortsatt öppna;de12 nya grammatikformernas primära stavningsbelägg är inte kontext-/modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS/browser/iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2738,6 +2592,15 @@
         "newEntries": 0,
         "reviewedPairs": 0,
         "stage": "ordinary-source-candidate-not-runtime"
+      },
+      "icelandic05": {
+        "date": "2026-11-14T19:26:49.743478Z",
+        "baseCommit": "a0ba829bce9c20b84cae527d74952b25cf2ef755",
+        "source": "content/source/icelandic-05.json",
+        "report": "docs/content-review/icelandic-source-05.json",
+        "newEntries": 0,
+        "reviewedPairs": 0,
+        "stage": "ordinary-grammar-source-candidate-not-runtime"
       }
     }
   },
@@ -41359,5 +41222,340 @@
     },
     "next": "Fortsätt isländska med kategori-/tematäckning och grammatikkontexter,sedan ordinarie språkgränssnitt,tangentbord och röstval. Översätt de nya svarsformsinstruktionerna till varje valt ledtrådsspråk före aktivering.49 äldre substantivbekräftelser,7 infinitivbekräftelser och30 adjektivformer är öppna;även lästa primärformer ersätter inte betydelse-,ledtråds- eller modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och verkliga språk-/TTS-/enhetsprov kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
     "preservation": "Alla104 tidigare källkandidater oförändrade. Hela19450-posters runtimebanken strukturellt identisk. Tidigare ord-/GUI-/ljudrötter,historikrader ochmatrisrader bevarade;11 färska Bornholmslek-filer kontrollerade mot Git-blob-SHA."
+  },
+  "icelandic05": {
+    "id": "icelandic05",
+    "date": "2026-11-14T19:26:49.743478Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "a0ba829bce9c20b84cae527d74952b25cf2ef755",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedIcelandicEntries": 0,
+    "source": "content/source/icelandic-05.json",
+    "report": "docs/content-review/icelandic-source-05.json",
+    "stage": "ordinary-grammar-source-candidate-not-runtime",
+    "scope": "12 nya isländska grammatikkandidater:4 plural,4 dåtid och4 adjektivkongruens.156 individuellt bedömda form-/kontextpar på13 ledtrådsspråk med återanvända betydelseankare.24 nya översättningar av två svarsformsinstruktioner för64 befintliga verb-/adjektivkandidater;två isländska original bevarade. Totalt148 källkandidater och1924 källpar;0 nya spelbara poster ochingen språkaktivering.",
+    "sourceReviewCounters": {
+      "newStagedEntries": 12,
+      "stagedEntries": 148,
+      "vocabularyCandidates": 136,
+      "grammarCandidates": 12,
+      "newNativeModelPairs": 12,
+      "newSupportModelPairs": 144,
+      "newBlockCandidateLookupPairs": 156,
+      "cumulativeCandidateLookupPairs": 1924,
+      "reusedSemanticFragments": 156,
+      "newSharedInstructionTranslations": 24,
+      "preservedNativeInstructionStrings": 2,
+      "instructionLocales": 13,
+      "existingCandidatesWithLocalizedInstructions": 64,
+      "newRuntimeEntries": 0,
+      "newRuntimeReviewedPairs": 0,
+      "newGrammarAnswerForms": 12,
+      "newVocabularyLemmas": 0
+    },
+    "reviewMethod": "12 individuella böjningssvar/nivåer ochegen skriven isländsk luckkontext.156 nya sammansatta direkt/vagt-par använder lokaliserade form-/kontextinstruktioner och156 redan sparade semantiska fragment från rätt grundord. Fragmenten är inte nya oberoende översättningar ochåteranvändningen är inte automatisk modersmålsacceptans.24 nya svarsformsöversättningar är separat modellgranskade;de två isländska strängarna är oförändrade.",
+    "primaryEvidence": {
+      "selectedSpellingEvidenceRead": 12,
+      "independentContextAcceptance": false,
+      "independentNativeAcceptance": false,
+      "scope": "Individuella former i primär undervisningsgrammatik samtLÍTIL i indexerat officielltLEXIA-huvudord. Vissa verbtabeller visar första person singular;användningen i de egna tredje-personskontexterna är ett separat modellbeslut. Inga tabeller,definitioner eller källmeningar kopieras.",
+      "rows": [
+        {
+          "entryId": "is.grammar.05.01",
+          "word": "AUGU",
+          "baseEntryId": "is.ordinary.02.03",
+          "parentLemma": "AUGA",
+          "context": "Tvö ___ horfa á mig.",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page10;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.02",
+          "word": "BÆKUR",
+          "baseEntryId": "is.ordinary.01.13",
+          "parentLemma": "BÓK",
+          "context": "Þrjár ___ liggja á borðinu.",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "level": "hard",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page10;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.03",
+          "word": "STEINAR",
+          "baseEntryId": "is.ordinary.01.19",
+          "parentLemma": "STEINN",
+          "context": "Margir ___ eru á stígnum.",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page10;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.04",
+          "word": "BÍLAR",
+          "baseEntryId": "is.ordinary.02.33",
+          "parentLemma": "BÍLL",
+          "context": "Tveir ___ standa við húsið.",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page10;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.05",
+          "word": "SVAF",
+          "baseEntryId": "is.ordinary.03.03",
+          "parentLemma": "SOFA",
+          "context": "Í gær ___ barnið alla nóttina.",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page58;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.06",
+          "word": "LÉK",
+          "baseEntryId": "is.ordinary.03.04",
+          "parentLemma": "LEIKA",
+          "context": "Í gær ___ barnið sér í garðinum.",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page57;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.07",
+          "word": "SÖNG",
+          "baseEntryId": "is.ordinary.03.06",
+          "parentLemma": "SYNGJA",
+          "context": "Í gær ___ hún lag fyrir bekkinn.",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "level": "hard",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page58;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.08",
+          "word": "LAS",
+          "baseEntryId": "is.ordinary.03.10",
+          "parentLemma": "LESA",
+          "context": "Í gær ___ hann bók.",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page58;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.09",
+          "word": "HART",
+          "baseEntryId": "is.ordinary.04.23",
+          "parentLemma": "HARÐUR",
+          "context": "Steinninn er harður en glerið er ___.",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "neuter",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page17;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.10",
+          "word": "GÖMUL",
+          "baseEntryId": "is.ordinary.04.18",
+          "parentLemma": "GAMALL",
+          "context": "Húsið er gamalt og bókin er ___.",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "feminine",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "level": "hard",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page14;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.11",
+          "word": "STÓRT",
+          "baseEntryId": "is.ordinary.04.01",
+          "parentLemma": "STÓR",
+          "context": "Bíllinn er stór en húsið er ___.",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "neuter",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "level": "medium",
+          "evidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page13;selected form only. No paradigm/definition copied."
+          }
+        },
+        {
+          "entryId": "is.grammar.05.12",
+          "word": "LÍTIL",
+          "baseEntryId": "is.ordinary.04.02",
+          "parentLemma": "LÍTILL",
+          "context": "Barnið er lítið og músin er ___.",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "feminine",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "level": "hard",
+          "evidence": {
+            "read": true,
+            "url": "https://lexia.arnastofnun.is/de/leit/litla",
+            "location": "Indexed official LEXIA headword gender forms;not a claim of independent sentence acceptance."
+          }
+        }
+      ]
+    },
+    "newBlockLevelCounts": {
+      "medium": 8,
+      "hard": 4
+    },
+    "findings": [
+      {
+        "id": "is05-context-meaning",
+        "reproduction": "Ett osparat första grammatikutkast hade enbart grammatisk målform ochluckmening i vaga ledtrådar. I exempelvis«Í gær ___ hann bók.» kan fler verb änläsa passa.",
+        "studentTeacherImpact": "Ett meningsmässigt möjligt svar skulle annars kunna bli felmarkerat. Ingen publicerad elevregression;nytt språk är dolt.",
+        "scope": "12 nya kandidater/156 vaga formkontexter;inga tidigare ledtrådspar ändras.",
+        "rootCause": "Målform ochsyntax räcker inte för att avgränsa den avsedda lexikala betydelsen.",
+        "fix": "Varje vag ledtråd får rätt grundords tidigare semantiska ledtråd,samt formmål ochegen luckkontext. Direkt ledtråd anger dessutom grundordet. Spara explicit referens ochexakt semantiskt fragment per språk.",
+        "retest": "156 verkliga shared exerciseHint-uppslag jämförs med både kontext,grundordsreferens ochbetydelseankare;ändrat ankare eller saknad kontext avvisas."
+      },
+      {
+        "id": "is05-localized-form-instructions",
+        "reproduction": "De64 verb-/adjektivkandidaterna hade enbart isländsk svarsformsinstruktion även när annat ledtrådsspråk valdes i kandidatmodellen.",
+        "studentTeacherImpact": "Framtida elever behöver kunna förstå vilken isländsk svarstyp som efterfrågas på valt ledtrådsspråk. Ingen runtimeaktivering har gjorts.",
+        "scope": "Nya instruktionskartor för64 befintliga källrader,26 delade strängar varav24 nya översättningar. Alla äldre svar,nivåer ochledtrådar bevaras.",
+        "rootCause": "Källstadiets första formmetadata var endast native.",
+        "fix": "Kräv alla13 språknycklar med oförändrat isländskt original. Kandidatuppslag väljer instruktion frånvalt ledtrådsspråk ochavvisar saknad/okänd nyckel;ingen tyst fallback.",
+        "retest": "26 språk-/formkombinationer kontrollerar samtliga64 rader,plus negativa prov för saknad,feltolkad native eller otillgänglig instruktion."
+      },
+      {
+        "id": "is05-grammar-candidate-contract",
+        "reproduction": "Den befintliga källkompilatorn avsåg vokabulär ochkunde inte representera en avsiktligt böjd grammar-completion med egen prompt.",
+        "studentTeacherImpact": "Grammatikkontext,exakt böjningssvar ochnivå behöver hållas ihop före framtida runtimeinförande.",
+        "scope": "Ny isolerad grammatikkandidatkompilator;befintlig shared resolver ochspelbank ändras inte.",
+        "rootCause": "Vokabulärens lemma-/grundformsregler är inte rätt kontrakt för böjda grammatikövningar.",
+        "fix": "Separat grammar-kompilator kräver existerande isländsk föräldrakandidat,exakt lemma,entydigtID,ett luckställe,explicit formmål,egna nivåer ochalla13 kontextpar. Resultatet förblir draft med0 publicerade poster. Substantivens genus ärvs från den validerade föräldern medan tal ochkasus följer det nya formmålet.",
+        "retest": "12 exakta svar inklusiveNFD/gemener,avvisade grundformer/diakritbortfall,156 riktiga ledtrådsuppslag ochnegativprov för förälder,formmål,lucka,språk,källräknare ochför tidig synlighet/publicering. De fyra pluralövningarna kontrollerar dessutom att förälderns genus behålls."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "focusedTests": {
+        "passed": 2155,
+        "files": 8,
+        "failed": 0,
+        "previousSourceAndPolicyCases": 1958,
+        "newGrammarAndInstructionCases": 197
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "visibleIcelandicLanguageOptions": 0,
+      "serialVerification": "2 155 unika tester i8 filer,separat build/TSC/lint godkända efter de dokumenterade tidiga resurs-/VM-harnessfelen.",
+      "finalGrammarRetest": {
+        "passed": 197,
+        "files": 1,
+        "failed": 0,
+        "reason": "Extra ärvt genus på pluralövningar;bygge,TSC ochlint omkörda efter sista kodändringen. Testerna ingår redan i2155,inte ytterligare197 unika."
+      }
+    },
+    "qaHarnessNotes": [
+      "Första samtidiga tester/typkontroll avbröts med137 utan innehållsdiagnostik. Slutverifieringen körs i separata steg ochmed en Vitest-worker.",
+      "Det första seriella provet hittade en testverktygsbrist:Node assert.deepEqual jämförde resolverns VM-objekt med ett objekt frånannan realm. Textfälten hade samma innehåll. Jämförelsen kontrollerar nu de två exakta strängarna;inga produkttexter ändrades för att dölja felet."
+    ],
+    "next": "Fortsätt isländsk kategori-/tematäckning och fler individuellt granskade grammatikkontexter;förbered sedan ordinarie språkgränssnitt,tangentbord och röstval. Svarsformsinstruktionerna finns nu på13 källspråk,men faktisk gränssnittsintegration och oberoende språkacceptans återstår.49 äldre substantiv-,7 infinitiv- och30 adjektivbekräftelser är fortsatt öppna;de12 nya grammatikformernas primära stavningsbelägg är inte kontext-/modersmålsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS/browser/iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna och helspelsgranskning.",
+    "preservation": "136 äldre kandidaters svar,ledtrådar,nivåer ochbetydelselänkar bevarade.64 rader får endast en ny instruktionskarta;nativeinstruktionen är oförändrad. Alla tidigare ord-/GUI-/ljudrötter,historik/matrisrader och8 färska Bornholmslek-filer bevarade. Hela19450-posters runtimebanken strukturellt identisk."
   }
 }

@@ -26,6 +26,11 @@ function compile(source,bank){
    assert.equal(row.grammaticalCase,'nominative');assert.equal(row.adjectiveDegree,'positive');assert.equal(row.adjectiveInflection,'strong');
    assert(row.answerFormInstruction?.trim());assert.equal(row.verbForm,undefined);
   }
+  if(row.partOfSpeech!=='noun'){
+   assert.deepEqual(Object.keys(row.answerFormInstructions),source.clueLocales);
+   assert(Object.values(row.answerFormInstructions).every(text=>text.trim()));
+   assert.equal(row.answerFormInstructions.is,row.answerFormInstruction);
+  }
   assert.deepEqual(row.acceptedAnswers,[row.displayWord]);
   assert(row.hint.trim()&&row.vagueHint.trim()&&row.hint!==row.vagueHint);
   const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
@@ -38,7 +43,7 @@ function compile(source,bank){
   for(const locale of locales){const actual=exerciseHint(bank,reference,locale),saved=row.hintTranslations[locale];assert(actual&&saved);assert.equal(formatHintText(actual.hint,locale),formatHintText(saved.hint,locale));assert.equal(formatHintText(actual.vagueHint,locale),formatHintText(saved.vagueHint,locale));assert(saved.hint.trim()&&saved.vagueHint.trim()&&saved.hint!==saved.vagueHint);}
   levels[row.entryId]={word:row.displayWord,level:row.level};
   const grammar=row.partOfSpeech==='noun'?{grammaticalGender:row.grammaticalGender,grammaticalNumber:'singular'}:row.partOfSpeech==='verb'?{verbForm:'infinitive',answerFormInstruction:row.answerFormInstruction}:{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber,grammaticalCase:row.grammaticalCase,adjectiveDegree:row.adjectiveDegree,adjectiveInflection:row.adjectiveInflection,answerFormInstruction:row.answerFormInstruction};
-  return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:row.partOfSpeech,...grammar,exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
+  return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:row.partOfSpeech,...grammar,...(row.partOfSpeech==='noun'?{}:{answerFormInstructions:structuredClone(row.answerFormInstructions)}),exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
  });
  assert.equal(entries.length,source.stagedEntries);
  assert.equal(source.newNativePairs,entries.length);assert.equal(source.reusedSupportPairs,entries.length*locales.length);
@@ -64,5 +69,11 @@ function candidatePair(candidate,entryId,locale){
  assert(candidate.clueLocales.includes(locale),'Unavailable clue locale');const pair=entry.hintTranslations[locale];assert(pair);return pair;
 }
 function candidateAnswerMatches(candidate,entryId,value){const entry=candidate.entries.find(e=>e.entryId===entryId);assert(entry,'Unknown Icelandic candidate');const normalize=text=>normalizeAnswer(text,'is',candidate.languageDefinition.locale);return entry.acceptedAnswers.some(answer=>normalize(answer)===normalize(value));}
-module.exports={compile,compileSources,candidatePair,candidateAnswerMatches};
+function candidateAnswerInstruction(candidate,entryId,locale){
+ const entry=candidate.entries.find(e=>e.entryId===entryId);assert(entry,'Unknown Icelandic candidate');
+ assert(candidate.clueLocales.includes(locale),'Unavailable instruction locale');
+ assert(['verb','adjective'].includes(entry.partOfSpeech),'No special answer-form instruction');
+ const text=entry.answerFormInstructions?.[locale];assert(text?.trim(),'Missing localized answer instruction');return text;
+}
+module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction};
 if(require.main===module){const s=JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-01.json'),'utf8'));const b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));const c=compile(s,b);console.log(JSON.stringify({stagedEntries:c.entries.length,publishedEntries:0,sourcePairs:c.entries.length*c.clueLocales.length,visible:false,explicitLevelMappings:Object.keys(c.levels.is).length}));}
