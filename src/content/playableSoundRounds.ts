@@ -4,6 +4,7 @@ import {danishSentenceRounds,danishSyllableRounds} from "./danishListeningPath";
 import {spanishSentenceRounds,spanishSyllableRounds} from "./spanishListeningPath";
 import {spanishOddOnsetRounds,spanishRemovePartRounds} from "./spanishOralChallenges";
 import {frenchSentenceRounds,frenchSyllableRounds} from "./frenchListeningPath";
+import {frenchOddOnsetRounds,frenchRemovePartRounds} from "./frenchOralChallenges";
 import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
 import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPath";
@@ -130,6 +131,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "da" && mode === "removePart") return danishRemovePartRounds;
   if (language === "es" && mode === "oddOnset") return spanishOddOnsetRounds;
   if (language === "es" && mode === "removePart") return spanishRemovePartRounds;
+  if (language === "fr" && mode === "oddOnset") return frenchOddOnsetRounds;
+  if (language === "fr" && mode === "removePart") return frenchRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -179,7 +182,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       frenchSentenceRounds(),frenchSyllableRounds(),
-      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+      buildMode(language,"blend",pictures),frenchRemovePartRounds,
+      buildMode(language,"onset",pictures),frenchOddOnsetRounds
     ].flat();
   }
   if (language === "de") {

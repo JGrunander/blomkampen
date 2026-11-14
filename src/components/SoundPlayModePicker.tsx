@@ -50,7 +50,7 @@ const frenchDescriptions: Partial<Record<SoundPlayMode,string>> = {
  listen:"Écoute un son et choisis l’image.",rhyme:"Trouve les mots qui riment.",
  sentence:"Écoute et compte les mots prononcés.",
  syllables:"Écoute et frappe les syllabes entendues.",
- blend:"Recompose le mot à partir des syllabes.",onset:"Trouve le même premier son.",
+ blend:"Recompose le mot à partir des syllabes.",removePart:"Écoute le mot composé, enlève la partie indiquée et trouve le mot qui reste.",onset:"Trouve le même premier son.",oddOnset:"Deux mots commencent par le même son. Trouve celui qui commence autrement.",
  memory:"Retiens les mots dans l’ordre dans un jeu séparé."
 };
 const chineseDescriptions: Partial<Record<SoundPlayMode,string>> = {

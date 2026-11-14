@@ -98,7 +98,8 @@ export const frenchModes=[
  {value:"course",label:"Pas à pas"},{value:"all",label:"Jeux variés"},
  {value:"listen",label:"Reconnaître les sons"},{value:"rhyme",label:"Les rimes"},
  {value:"sentence",label:"Compter les mots"},{value:"syllables",label:"Frapper les syllabes"},
- {value:"blend",label:"Assembler les syllabes"},{value:"onset",label:"Premier son"},
+ {value:"blend",label:"Assembler les syllabes"},{value:"removePart",label:"Enlève une partie"},
+ {value:"onset",label:"Premier son"},{value:"oddOnset",label:"Quel mot commence autrement ?"},
  {value:"memory",label:"Jeu à part · Mémoire auditive"},
  {value:"first",label:"Écouter : en premier"},{value:"middle",label:"Écouter : au milieu"},
  {value:"last",label:"Écouter : en dernier"}

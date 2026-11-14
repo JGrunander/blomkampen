@@ -12244,8 +12244,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "es",
-    "latestCheckpoint": "soundPlayEsChallenge01GameIntegrationQA",
+    "activeLocale": "fr",
+    "latestCheckpoint": "soundPlayFrChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12263,7 +12263,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-es-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-fr-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12922,7 +12922,7 @@
         }
       },
       "fr": {
-        "status": "Fr02: felaktigt /s/-alternativ borttaget; 3000 franska genererade varianter källgranskade med JS och 3 ljudfeltexter lokaliserade.",
+        "status": "FrChallenge01: 22 förstaljudstrior och 18 sammansättningsborttagningar författade och kodintegrerade; verklig ljud-/bild-/enhetsacceptans öppen.",
         "baseTasks": 406,
         "sourceAuthoredBaseTasks": 406,
         "variants": 3406,
@@ -12970,15 +12970,28 @@
             "variants": 3406
           }
         },
-        "latestCheckpoint": "soundPlayFr02PhoneticDistractorsAndAudioCopyQA",
-        "latestReport": "docs/content-review/sound-play-fr-02-phonetic-distractors-qa.json",
+        "latestCheckpoint": "soundPlayFrChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-fr-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 0,
         "correctedBaseTasksInLatestBlock": 0,
         "removedDistractorCandidatesInLatestBlock": 1,
         "testsExecutedInLatestBlock": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "Fr-FR-ljud och individuell stavelse-/rimgranskning, tio sakljud provlyssning, riktad Vitest/TSC/bygge och faktisk browser-/iPad-acceptans. Därefter de. Ordinarie katalog och övriga språk oförändrade."
+        "remaining": "Verklig fr-FR TTS och fonologi, modersmåls-/barnbilder, klipprättigheter, Vitest/full TypeScript/bygge, webbläsarspel och fysisk iPad. Tidigare 406/3406 är historisk fr-bank, ej ny runtime-total. Nästa språk de.",
+        "newChallengeBaseTasks": 40,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 22,
+          "removePart": 18
+        },
+        "challengeAcceptance": {
+          "realFrenchTts": false,
+          "nativeSpeaker": false,
+          "childImageAndRights": false,
+          "projectVitest": false,
+          "browser": false,
+          "physicalIPad": false
+        }
       },
       "de": {
         "status": "De03: 96 German spoken count/clap base tasks integrated; source QA only, real audio/device still OPEN.",
