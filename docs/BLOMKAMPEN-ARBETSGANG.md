@@ -3495,3 +3495,10 @@ Verifiering144:178 tester/4filer,varav37 nya,riktad lint,node-syntaxkontroll,inn
 108 par för12 danska verb på9 ledtrådsspråk,30 par/34 texter förbättrade och78 behållna. LØBE skiljs från snabb gång,SPISE från enbart tuggning;LEGe får egen fantasileksscen och SKRIVE konkreta meddelandescener. Begränsningar till penna/papper och sedda teckningsmotiv förtydligas individuellt. Bara hintTranslations i6 danska poster ändras;0 nya ord,1705 danska/19450 totalt.144+145 täcker144 par för12 verb,138–145 totalt49 olika verb på12 språk/588par;ingen fullbanksacceptans. Fem sångkontexter/Trollmor kvarstår. Rapport:docs/content-review/danish-clues-145.json. Bornholmslekbanker/fonologi,GUI-status och scheman bevaras.
 
 Verifiering145:675 tester/10filer,varav121nya,riktad lint,app-typkontroll4GiB och produktionsbygge godkända.20460 danska ledtrådsuppslag har två icke-tomma ledtrådar. Gemensamt statusprov anpassat från historiskt83 till avstämning av aktuell utkastsumma mot historik;ingen ändring i ljudbank/fonologi eller dess acceptanser. Första breda provet hade662pass/1fail och räknas inte som godkänt.
+
+
+### Stora arbetslistan – xx:16 · danish146 · 2026-11-14T00:21:44.149660Z
+
+Nästa12 verb påda/fi/nb:36 par individuellt modellbedömda och behållna. Tydlig direkt betydelse och konkret eget stöd;villkorliga exempel bedöms inte som universella fakta.0 ändrade texter/nya ord. Övriga9 språk för denna grupp återstår;49 andra verb har12 språk. Rapport:docs/content-review/danish-clues-146.json. Runtimebanken,GUI och Bornholmslek är oförändrade.
+
+Verifiering146:336 tester/6filer(varav37nya),riktad lint och innehålls-/produktionsbygge godkända. Runtimebanken är byte-identisk med145. Appens TypeScript är oförändrad efter145:s godkända typkontroll;ingen ny full typkontroll påstås för146. Ett första nytt prov använde fel källschema(300pass/36fail);testet korrigerades till källans faktiska hint/vagueHint och hela urvalet kördes rent.
