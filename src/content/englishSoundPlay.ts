@@ -10,17 +10,19 @@ export const englishModes = [
   { value: "sentence", label: "Count spoken words" },
   { value: "syllables", label: "Clap syllables" },
   { value: "compounds", label: "Put words together" },
+  { value: "removePart", label: "Take away a part" },
   { value: "ending", label: "Last sounds" },
   { value: "memory", label: "Separate game · Listening memory" },
   { value: "rhyme", label: "Rhyming words" },
   { value: "onset", label: "First sounds" },
+  { value: "oddOnset", label: "Which word begins differently?" },
   { value: "first", label: "Listen – first" },
   { value: "middle", label: "Listen – middle" },
   { value: "last", label: "Listen – last" },
 ] as const;
 
 export const englishMemoryWords = Object.keys(pictureBank).filter(word => !englishMemoryExcludedWords.has(word));
-export const englishPictures: Record<string, string> = {...pictureBank, rain: "🌧️", clock: "🕰️", piano: "🎹"};
+export const englishPictures: Record<string, string> = {...pictureBank, rain: "🌧️", clock: "🕰️", piano: "🎹", cup: "☕", pan: "🍳", snow: "❄️"};
 
 const prompts = {
   rhyme: [["hat", "cat"], ["tree", "bee"], ["goat", "boat"], ["car", "star"], ["chair", "bear"], ["fog", "frog"],

@@ -13,6 +13,7 @@ import {koreanEndingRounds} from "./koreanFinalSounds";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
+import {englishOddOnsetRounds,englishRemovePartRounds} from "./englishOralChallenges";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
 import type { ContentLanguage } from "./validation";
 import { englishPictures, englishRounds, englishMemoryWords } from "./englishSoundPlay";
@@ -108,6 +109,8 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
   if (language === "sv" && mode === "oddOnset") return swedishOddOnsetRounds;
   if (language === "sv" && mode === "removePart") return swedishRemovePartRounds;
+  if (language === "en" && mode === "oddOnset") return englishOddOnsetRounds;
+  if (language === "en" && mode === "removePart") return englishRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -227,7 +230,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
       // Positional listening memory is a separate game. Phoneme synthesis needs English recordings.
       const banks = [objectSoundRounds(language), buildMode(language, "rhyme", pictures),
         englishTapRounds("sentence"), englishTapRounds("syllables"), englishGuidedRounds("compounds"),
-        buildMode(language, "onset", pictures), englishGuidedRounds("ending")];
+        englishRemovePartRounds, buildMode(language, "onset", pictures), englishOddOnsetRounds,
+        englishGuidedRounds("ending")];
       return banks.flat();
     }
   }

@@ -13373,8 +13373,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "sv",
-    "latestCheckpoint": "soundPlaySvChallenge01GameIntegrationQA",
+    "activeLocale": "en",
+    "latestCheckpoint": "soundPlayEnChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -13490,7 +13490,7 @@
         }
       },
       "en": {
-        "status": "Utökat med120 nya muntliga facit:132 meningar/140 stavelseord. Kod- och datakontroll genomförd,men bygg-/TTS-/iPad-acceptans kvar.",
+        "status": "EnChallenge01: 34 English oral challenge source tasks integrated; real speech/browser/iPad acceptance remains open",
         "complete": false,
         "baseTasks": 716,
         "newBaseTasks": 404,
@@ -13598,7 +13598,7 @@
         "memorySequencesMachineChecked": 5306,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "remaining": "120 nya engelska grunduppgifter källstrukturellt kontrollerade. Alla nya vokal/stavelseindelningar kräver fortfarande vald engelsk röst och faktisk iPad-acceptans; npm/Vitest/TypeScript/produktionsbygge ej körda i detta block. Befintliga13 sakljud,fonemklipp,svarskortsvisning och regionala engelska varianter kvar. Nytt språk endast efter uttryckligt användarbesked.",
+        "remaining": "120 nya engelska grunduppgifter källstrukturellt kontrollerade. Alla nya vokal/stavelseindelningar kräver fortfarande vald engelsk röst och faktisk iPad-acceptans; npm/Vitest/TypeScript/produktionsbygge ej körda i detta block. Befintliga13 sakljud,fonemklipp,svarskortsvisning och regionala engelska varianter kvar. Nytt språk endast efter uttryckligt användarbesked. Two new English oral challenges integrated (16+18); actual TTS, picture understanding, browser/iPad and separate en-US/en-CA/en-AU region QA remain open.",
         "reviewedRhymeTasks": 24,
         "reviewedOnsetTasks": 263,
         "pictureMeaningSourceReviewed": 1303,
@@ -13606,7 +13606,21 @@
         "changedPictureNames": 65,
         "nativeGlyphChecksDeferred": 1303,
         "memoryExcludedPictureConcepts": 4,
-        "playableMemoryPictureWords": 1296
+        "playableMemoryPictureWords": 1296,
+        "latestCheckpoint": "soundPlayEnChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-en-challenges-2026-11-14.json",
+        "newChallengeBaseTasks": 34,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 16,
+          "removePart": 18
+        },
+        "newChallengeAcceptance": {
+          "actualEnglishVoice": false,
+          "regionalVoices": false,
+          "browser": false,
+          "ipad": false,
+          "childPictures": false
+        }
       },
       "fi": {
         "status": "Käll-/text-QA avstämd för språkbyte; Fi TTS och fysisk iPad ej godkända",
