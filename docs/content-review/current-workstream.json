@@ -12038,7 +12038,7 @@
       "en-AU"
     ],
     "activeLocale": "it",
-    "latestCheckpoint": "soundPlayIt01OralSourceDraftQA",
+    "latestCheckpoint": "soundPlayIt02FirstSoundRhymeDraftQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12056,7 +12056,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-it-01-oral-source-qa.json",
+    "report": "docs/content-review/sound-play-it-02-first-sound-rhyme-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13040,27 +13040,30 @@
         "sourceRehearsalRoundIds": 163
       },
       "it": {
-        "status": "It01: 94 individuellt författade källutkast för muntlig ord- och stavelseigenkänning; ännu inte spelbara.",
+        "status": "It02: 132 oaktiverade italienska muntliga källutkast med 20 första-ljud och 18 rimutkast.",
         "baseTasks": 0,
-        "remaining": "Italienska 94 källutkast och 376 uppgiftsbundna kontroller öppna; 0 spelbara. Verklig it-IT TTS, modersmålsbedömning av dubbelkonsonanter/diftonger, bild-/sakljud, fonem/rim/ljudsyntes, integration, Vitest/TSC/bygge, browser och fysisk iPad återstår. Isländska 163 källutkast och 975 verkliga QA-kontroller kvarstår separat.",
+        "remaining": "It02: 132 italienska källutkast, 0 spelbara, varav 38 bildsatta rim-/initialfrågor med icke godkända ikonplatshållare. Verklig it-IT fonologi/TTS, särskilt betonade rim och konsonantlängd, samt bildförståelse, bildrättigheter, övriga moment, sakljudslyssning, projekt-Vitest/TSC/bygge, webbläsare och fysisk iPad återstår. Isländskans 163 källutkast och 975 öppna acceptanskontroller ligger separat kvar.",
         "complete": false,
         "variants": 0,
-        "draftBaseTasks": 94,
+        "draftBaseTasks": 132,
         "draftMoments": {
           "sentence": 36,
-          "syllables": 58
+          "syllables": 58,
+          "onset": 20,
+          "rhyme": 18
         },
         "newPlayableBaseTasks": 0,
-        "newDraftBaseTasksInLatestBlock": 94,
+        "newDraftBaseTasksInLatestBlock": 38,
         "openPerTaskChecks": 376,
         "acceptedPerTaskChecks": 0,
-        "sourceAuditAssertions": 615,
+        "sourceAuditAssertions": 433,
         "sourceAuditNegativeCases": 6,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayIt01OralSourceDraftQA",
-        "report": "docs/content-review/sound-play-it-01-oral-source-qa.json"
+        "latestCheckpoint": "soundPlayIt02FirstSoundRhymeDraftQA",
+        "report": "docs/content-review/sound-play-it-02-first-sound-rhyme-qa.json",
+        "distinctDraftPictureConcepts": 35
       },
       "en-US": {
         "status": "Väntar på föregående ljudleksspråk",
@@ -13087,8 +13090,8 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "It02: granskat italienskt rim, första/sista talade ljudet och språkegen ljudsyntes; rättighetsklarerade ljud och it-IT TTS/browser/iPad behövs före aktivering. Isländska väntar på verklig ljud-/bild-/enhetsacceptans; håll xx:16 helt separat.",
-    "latestVerifiedRun": "It01: 94 individuellt författade italienska källuppgifter, 36 talade meningsordantal och 58 stavelseord; 615 V8-JS-strukturassertioner och 6 negativa kontrollfall. 0 spelbara, ingen TTS/browser/iPad.",
+    "next": "It03: individuella italienska ljudsynteser, slutljudskontraster och språkspecifik uttals-/bildgranskning. Inga ljud/ikoner aktiveras utan rättigheter och verklig it-IT röstacceptans; isländsk acceptans öppet separat.",
+    "latestVerifiedRun": "It02: 20 första-ljud + 18 rimkälluppgifter, 433 V8-assertioner, 6 negativa kontrollfall, 0 spelbara. Italienska totalt 132 utkast, isländska 163 utkast / 975 öppna krav.",
     "checkpoints": {
       "soundPlaySv01": {
         "id": "soundPlaySv01",
