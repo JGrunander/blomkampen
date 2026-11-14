@@ -11772,8 +11772,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "nb",
-    "latestCheckpoint": "soundPlayNbChallenge01GameIntegrationQA",
+    "activeLocale": "da",
+    "latestCheckpoint": "soundPlayDaChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11791,7 +11791,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-nb-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-da-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12292,9 +12292,9 @@
         }
       },
       "da": {
-        "status": "Da05: Käll-QA 384 befintliga danska muntliga uppgifter, 312 bildreferenser, 1 belagd rimkorrigering; fonologiska röster/device ej godkända.",
+        "status": "DaChallenge01 – 28 nya danska ljudutmaningar inkopplade, isolerad käll-JS-QA godkänd men verklig språk-, TTS-, bild- och enhetsacceptans fortsatt öppen.",
         "baseTasks": 397,
-        "remaining": "Danska: 36 stavelseord behöver verklig da-DK schwa-/stød-provlyssning; 24 rim, 264 första ljud behöver fonetisk acceptans i tal; 13 sakljud, verkliga browser-/iPad-prov, Vitest/TSC/build i komplett repo. Fortsätt språkegen QA, sedan spanska utan nytt godkännande.",
+        "remaining": "Danska: 36 stavelseord behöver verklig da-DK schwa-/stød-provlyssning; 24 rim, 264 första ljud behöver fonetisk acceptans i tal; 13 sakljud, verkliga browser-/iPad-prov, Vitest/TSC/build i komplett repo. Fortsätt språkegen QA, sedan spanska utan nytt godkännande. DaChallenge01: 16 förstaljudstrior och 12 sammansättningsborttagningar införda; da-DK röst/stød, barnbilder, fulla tester, browser och iPad kvar. Historisk baseTasks 397 ej omräknad.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12337,8 +12337,8 @@
           }
         },
         "variants": 3397,
-        "latestCheckpoint": "soundPlayDa05OralSourceQA",
-        "latestReport": "docs/content-review/sound-play-da-05-oral-source-qa.json",
+        "latestCheckpoint": "soundPlayDaChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-da-challenge-01-2026-11-14.json",
         "correctedPictureMappingsInLatestBlock": 1,
         "newBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
@@ -12358,7 +12358,20 @@
         "pictureReferencesCheckedInLatestBlock": 312,
         "dictionaryVerifiedRhymeCorrectionsInLatestBlock": 1,
         "actualAudioVerified": false,
-        "physicalIPadVerified": false
+        "physicalIPadVerified": false,
+        "newChallengeBaseTasks": 28,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 16,
+          "removePart": 12
+        },
+        "newChallengeAcceptance": {
+          "actualDaDKVoice": false,
+          "nativeStod": false,
+          "childPictures": false,
+          "browser": false,
+          "ipad": false,
+          "projectVitestTypeBuild": false
+        }
       },
       "es": {
         "status": "Es02: spanska muntliga räknare och återkoppling justerad; delade sakljudsval saknar telefon-/larm-/sirenkollisioner på källnivå.",

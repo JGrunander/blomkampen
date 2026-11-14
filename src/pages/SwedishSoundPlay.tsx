@@ -17,6 +17,7 @@ import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
 import {englishChallengeSpokenPrompt} from "@/content/englishOralChallenges";
 import {finnishChallengeSpokenPrompt} from "@/content/finnishOralChallenges";
 import {norwegianChallengeSpokenPrompt} from "@/content/norwegianOralChallenges";
+import {danishChallengeSpokenPrompt} from "@/content/danishOralChallenges";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
@@ -169,7 +170,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         : "";
       const generation = playbackGeneration.current;
       // In every staged compound-synthesis exercise, speak the parts with a pause instead of a literal plus sign.
-      const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
+      const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : danish ? danishChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
       void Promise.resolve(speakText(instruction + spokenQuestion, language)).then(result => {

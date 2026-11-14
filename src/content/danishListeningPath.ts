@@ -85,7 +85,8 @@ export const danishModes=[
  {value:"course",label:"Øv trin for trin"},{value:"all",label:"Blandede øvelser"},
  {value:"listen",label:"Genkend lyden"},{value:"rhyme",label:"Rim"},
  {value:"sentence",label:"Tæl ordene"},{value:"syllables",label:"Klap stavelser"},
- {value:"blend",label:"Sæt ord sammen"},{value:"onset",label:"Første lyd"},
+ {value:"blend",label:"Sæt ord sammen"},{value:"removePart",label:"Fjern en del"},
+ {value:"onset",label:"Første lyd"},{value:"oddOnset",label:"Hvilket ord begynder anderledes?"},
  {value:"memory",label:"Særskilt leg · Lyttehukommelse"},
  {value:"first",label:"Lyt – først"},{value:"middle",label:"Lyt – i midten"},{value:"last",label:"Lyt – sidst"},
 ] as const;

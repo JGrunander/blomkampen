@@ -40,7 +40,9 @@ const danishDescriptions: Partial<Record<SoundPlayMode, string>> = {
  listen:"Lyt til en lyd, og vælg billedet.",rhyme:"Find ord, der rimer.",
  sentence:"Lyt og tæl ordene. Sammensatte ord tæller som ét ord.",
  syllables:"Lyt og klap de stavelser, du hører.",blend:"Sæt to orddele sammen.",
- onset:"Find ord med samme første lyd.",memory:"Husk ordenes rækkefølge i en separat lytteleg.",
+ onset:"Find ord med samme første lyd.",
+ oddOnset:"To ord begynder med samme lyd. Find det tredje ord, som begynder anderledes.",
+ removePart:"Hør et sammensat ord, fjern den nævnte del, og vælg billedet af det ord, der er tilbage.",memory:"Husk ordenes rækkefølge i en separat lytteleg.",
  first:"Hvilket ord hørte du først?",middle:"Hvilket ord hørte du i midten?",last:"Hvilket ord hørte du sidst.",
 };
 const frenchDescriptions: Partial<Record<SoundPlayMode,string>> = {
