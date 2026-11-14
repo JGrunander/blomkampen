@@ -1,0 +1,45 @@
+{
+  "id": "soundPlayIs12OddOnsetRemovePartSourceQA",
+  "date": "2026-11-14T21:48:57.920Z",
+  "label": "Bornholmslek – xx:46",
+  "language": "is",
+  "locale": "is-IS",
+  "parentCommit": "4646a94ee15e60f74bd0072496e738223854874d",
+  "scope": "Two new Icelandic oral skill drafts only; no public language activation",
+  "newDraftBaseTasks": 41,
+  "oddOnsetDrafts": 25,
+  "removePartDrafts": 16,
+  "previousDraftBaseTasks": 163,
+  "totalDraftBaseTasks": 204,
+  "newPlayableBaseTasks": 0,
+  "totalPlayableBaseTasks": 0,
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "publishedEntries": null,
+  "draftVerification": {
+    "v8AssertionsExecuted": 373,
+    "structureErrors": 0,
+    "vitestWritten": 4,
+    "vitestExecuted": false,
+    "nodeScriptWritten": true,
+    "nodeScriptExecuted": false,
+    "typescriptExecuted": false,
+    "productionBuildExecuted": false
+  },
+  "sources": [
+    "https://elon.io/grammar/icelandic/word-formation/compounds-overview",
+    "https://islex.arnastofnun.is/",
+    "https://enska.arnastofnun.is/en/"
+  ],
+  "editorialNotes": [
+    "All 25 odd answers come from the existing Icelandic onset source bank; a distinct audible first-sound class is explicitly tagged, not inferred from first letter at runtime.",
+    "Sixteen separate candidate compounds carry the full spoken compound, exact removed constituent and remaining picture word. Linking/genitive forms are not treated as standalone nominatives.",
+    "All three picture choices are distinct per source round. Emoji and word sense remain provisional, not child-tested or licensed.",
+    "The new sources are isolated from active localSoundPlay, playableSoundRounds and ContentLanguage; no real TTS, browser, or iPad tests have passed."
+  ],
+  "remaining": "41 new draft rounds need independent Icelandic native pronunciation/compound approval, actual is-IS TTS, unambiguous rights-cleared child images, game integration, full Vitest/TSC/build, browser replay/retry/Next and physical iPad; the original 163 drafts remain unplayable. Do not call Bornholmslek finished.",
+  "changedOrdinaryCatalogEntries": 0,
+  "changedOrdinaryCluePairs": 0,
+  "cloudflareManualDeploy": false,
+  "complete": false
+}

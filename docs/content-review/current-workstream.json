@@ -11770,8 +11770,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "ko",
-    "latestCheckpoint": "soundPlayKoChallenge01GameIntegrationQA",
+    "activeLocale": "is",
+    "latestCheckpoint": "soundPlayIs12OddOnsetRemovePartSourceQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11789,7 +11789,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-ko-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-is-12-challenges-source-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12942,29 +12942,31 @@
         }
       },
       "is": {
-        "status": "Is11: isolerad Nästa/omförsök/replay-modell testad för 163 utkast; samtliga oaktiverade.",
+        "status": "Is12: 25 avvikande förstaljudstrior och 16 sammansättningsborttagningar framtagna som separat isländskt källutkast; ingen spelaktivering.",
         "complete": false,
         "baseTasks": 0,
         "variants": 0,
-        "draftBaseTasks": 163,
+        "draftBaseTasks": 204,
         "draftMoments": {
           "sentence": 36,
           "syllables": 47,
           "onset": 25,
           "blend": 20,
           "rhyme": 14,
-          "ending": 21
+          "ending": 21,
+          "oddOnset": 25,
+          "removePart": 16
         },
         "newPlayableBaseTasks": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayIs11DryRunNextReplaySafetyQA",
-        "report": "docs/content-review/sound-play-is-11-dry-run-next-replay-qa.json",
-        "remaining": "163 isländska källutkast och 975 individuella verkliga granskningskrav kvarstår; 0 spelbara. Verklig is-IS TTS/modersmålsgranskning, sakljudslyssning, bildrättigheter, Node/Vitest/TypeScript/bygge, webbläsare och fysisk iPad är ej godkända.",
+        "latestCheckpoint": "soundPlayIs12OddOnsetRemovePartSourceQA",
+        "report": "docs/content-review/sound-play-is-12-challenges-source-qa.json",
+        "remaining": "204 isländska källutkast (163 tidigare + 41 nya), fortfarande 0 spelbara. Tidigare 975 öppna originalkontroller är oförändrade; nya 41 uppgifter kräver modersmåls-/fonem- och sammansättningsgranskning, is-IS TTS, barnbegripliga rättighetsklara bilder, spelintegration, Vitest/TSC/build, webbläsare och fysisk iPad. Sakljudslyssning fortfarande öppen.",
         "newBaseTasksInLatestBlock": 0,
         "sourceAuditAssertions": 460,
         "sourceAuditErrors": 0,
-        "newDraftBaseTasksInLatestBlock": 0,
+        "newDraftBaseTasksInLatestBlock": 41,
         "sourceAuditAssertionsLatestBlock": 1383,
         "sourceAuditErrorsLatestBlock": 0,
         "correctedPictureReferencesInLatestBlock": 4,
@@ -12981,7 +12983,24 @@
         "sourceReviewLedgerAcceptedChecks": 0,
         "negativeRegressionProbesLatestBlock": 4,
         "sourceRehearsalChecksLatestBlock": 1472,
-        "sourceRehearsalRoundIds": 163
+        "sourceRehearsalRoundIds": 163,
+        "challengeDraftBaseTasks": 41,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 25,
+          "removePart": 16
+        },
+        "draftSourceChecksExecuted": 373,
+        "draftSourceErrors": 0,
+        "challengeAcceptance": {
+          "nativePhonology": false,
+          "compoundMorphology": false,
+          "actualIsISVoice": false,
+          "childPictures": false,
+          "pictureRights": false,
+          "browser": false,
+          "iPad": false,
+          "build": false
+        }
       },
       "it": {
         "status": "It04: 211 italienska muntliga källutkast; 18 sammansättningar och 10 konsonantlängdspar tillkom, allt oaktiverat.",

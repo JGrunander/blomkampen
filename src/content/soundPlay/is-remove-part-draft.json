@@ -1,0 +1,527 @@
+{
+  "language": "is",
+  "locale": "is-IS",
+  "status": "source-draft-not-playable",
+  "activeInGame": false,
+  "soundPlayOnly": true,
+  "sourceApproval": "not-reviewed-by-native-speaker",
+  "visualApproval": "provisional-emoji-only",
+  "playableBaseTasks": 0,
+  "sources": [
+    "https://elon.io/grammar/icelandic/word-formation/compounds-overview",
+    "https://islex.arnastofnun.is/",
+    "https://enska.arnastofnun.is/en/"
+  ],
+  "instructions": "Use the Hör-equivalent only on request after native is-IS voice validation; shuffle three pictures at future integration, maintain stable options on retry, explain after answer and keep Next always visible. No public locale registration, no live sound files.",
+  "qualityGates": {
+    "nativePronunciation": false,
+    "realIsISTTS": false,
+    "childPictureMeaning": false,
+    "pictureRights": false,
+    "realBrowser": false,
+    "physicalIPad": false
+  },
+  "moment": "removePart",
+  "localName": "Taktu burt orðhluta",
+  "primarySkill": "remove the spoken initial constituent of an Icelandic compound and select the picture of the standalone remainder",
+  "baseTasks": 16,
+  "methodologicalLimit": "Explicit human-authored compound split; verify idiom, genitive link, TTS and clear standalone picture before gameplay. These are candidates, not native-accepted entries.",
+  "tasks": [
+    {
+      "id": "is-remove-part-001",
+      "compoundWord": "snjóbolti",
+      "removedSpokenPart": "snjó",
+      "remainingWord": "bolti",
+      "answer": "bolti",
+      "pictures": [
+        {
+          "word": "bolti",
+          "picture": "⚽"
+        },
+        {
+          "word": "mús",
+          "picture": "🐭"
+        },
+        {
+          "word": "hattur",
+          "picture": "🎩"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: snjóbolti. Taktu burt „snjó“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „snjóbolti“ er fyrri hlutinn „snjó“. Eftir stendur „bolti“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-002",
+      "compoundWord": "snjókarl",
+      "removedSpokenPart": "snjó",
+      "remainingWord": "karl",
+      "answer": "karl",
+      "pictures": [
+        {
+          "word": "karl",
+          "picture": "👨"
+        },
+        {
+          "word": "sól",
+          "picture": "☀️"
+        },
+        {
+          "word": "pakki",
+          "picture": "📦"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: snjókarl. Taktu burt „snjó“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „snjókarl“ er fyrri hlutinn „snjó“. Eftir stendur „karl“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-003",
+      "compoundWord": "fótbolti",
+      "removedSpokenPart": "fót",
+      "remainingWord": "bolti",
+      "answer": "bolti",
+      "pictures": [
+        {
+          "word": "bolti",
+          "picture": "⚽"
+        },
+        {
+          "word": "hús",
+          "picture": "🏠"
+        },
+        {
+          "word": "fiskur",
+          "picture": "🐟"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: fótbolti. Taktu burt „fót“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „fótbolti“ er fyrri hlutinn „fót“. Eftir stendur „bolti“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-004",
+      "compoundWord": "sólblóm",
+      "removedSpokenPart": "sól",
+      "remainingWord": "blóm",
+      "answer": "blóm",
+      "pictures": [
+        {
+          "word": "blóm",
+          "picture": "🌼"
+        },
+        {
+          "word": "mappa",
+          "picture": "📁"
+        },
+        {
+          "word": "hurð",
+          "picture": "🚪"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: sólblóm. Taktu burt „sól“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „sólblóm“ er fyrri hlutinn „sól“. Eftir stendur „blóm“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-005",
+      "compoundWord": "skólabók",
+      "removedSpokenPart": "skóla",
+      "remainingWord": "bók",
+      "answer": "bók",
+      "pictures": [
+        {
+          "word": "bók",
+          "picture": "📖"
+        },
+        {
+          "word": "hestur",
+          "picture": "🐎"
+        },
+        {
+          "word": "sápa",
+          "picture": "🧼"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: skólabók. Taktu burt „skóla“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „skólabók“ er fyrri hlutinn „skóla“. Eftir stendur „bók“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-006",
+      "compoundWord": "skólataska",
+      "removedSpokenPart": "skóla",
+      "remainingWord": "taska",
+      "answer": "taska",
+      "pictures": [
+        {
+          "word": "taska",
+          "picture": "👜"
+        },
+        {
+          "word": "fiskur",
+          "picture": "🐟"
+        },
+        {
+          "word": "pera",
+          "picture": "🍐"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: skólataska. Taktu burt „skóla“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „skólataska“ er fyrri hlutinn „skóla“. Eftir stendur „taska“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-007",
+      "compoundWord": "barnabók",
+      "removedSpokenPart": "barna",
+      "remainingWord": "bók",
+      "answer": "bók",
+      "pictures": [
+        {
+          "word": "bók",
+          "picture": "📖"
+        },
+        {
+          "word": "pottur",
+          "picture": "🍲"
+        },
+        {
+          "word": "fjall",
+          "picture": "🏔️"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: barnabók. Taktu burt „barna“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „barnabók“ er fyrri hlutinn „barna“. Eftir stendur „bók“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-008",
+      "compoundWord": "hundahús",
+      "removedSpokenPart": "hunda",
+      "remainingWord": "hús",
+      "answer": "hús",
+      "pictures": [
+        {
+          "word": "hús",
+          "picture": "🏠"
+        },
+        {
+          "word": "mús",
+          "picture": "🐭"
+        },
+        {
+          "word": "penni",
+          "picture": "🖊️"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: hundahús. Taktu burt „hunda“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „hundahús“ er fyrri hlutinn „hunda“. Eftir stendur „hús“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-009",
+      "compoundWord": "fiskibátur",
+      "removedSpokenPart": "fiski",
+      "remainingWord": "bátur",
+      "answer": "bátur",
+      "pictures": [
+        {
+          "word": "bátur",
+          "picture": "⛵"
+        },
+        {
+          "word": "sól",
+          "picture": "☀️"
+        },
+        {
+          "word": "pakki",
+          "picture": "📦"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: fiskibátur. Taktu burt „fiski“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „fiskibátur“ er fyrri hlutinn „fiski“. Eftir stendur „bátur“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-010",
+      "compoundWord": "súkkulaðikaka",
+      "removedSpokenPart": "súkkulaði",
+      "remainingWord": "kaka",
+      "answer": "kaka",
+      "pictures": [
+        {
+          "word": "kaka",
+          "picture": "🍰"
+        },
+        {
+          "word": "hurð",
+          "picture": "🚪"
+        },
+        {
+          "word": "hundur",
+          "picture": "🐕"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: súkkulaðikaka. Taktu burt „súkkulaði“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „súkkulaðikaka“ er fyrri hlutinn „súkkulaði“. Eftir stendur „kaka“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-011",
+      "compoundWord": "appelsínusafi",
+      "removedSpokenPart": "appelsínu",
+      "remainingWord": "safi",
+      "answer": "safi",
+      "pictures": [
+        {
+          "word": "safi",
+          "picture": "🧃"
+        },
+        {
+          "word": "hestur",
+          "picture": "🐎"
+        },
+        {
+          "word": "mappa",
+          "picture": "📁"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: appelsínusafi. Taktu burt „appelsínu“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „appelsínusafi“ er fyrri hlutinn „appelsínu“. Eftir stendur „safi“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-012",
+      "compoundWord": "fiskisúpa",
+      "removedSpokenPart": "fiski",
+      "remainingWord": "súpa",
+      "answer": "súpa",
+      "pictures": [
+        {
+          "word": "súpa",
+          "picture": "🍲"
+        },
+        {
+          "word": "mús",
+          "picture": "🐭"
+        },
+        {
+          "word": "sokkur",
+          "picture": "🧦"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: fiskisúpa. Taktu burt „fiski“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „fiskisúpa“ er fyrri hlutinn „fiski“. Eftir stendur „súpa“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-013",
+      "compoundWord": "bílhurð",
+      "removedSpokenPart": "bíl",
+      "remainingWord": "hurð",
+      "answer": "hurð",
+      "pictures": [
+        {
+          "word": "hurð",
+          "picture": "🚪"
+        },
+        {
+          "word": "matur",
+          "picture": "🍱"
+        },
+        {
+          "word": "fugl",
+          "picture": "🐦"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: bílhurð. Taktu burt „bíl“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „bílhurð“ er fyrri hlutinn „bíl“. Eftir stendur „hurð“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-014",
+      "compoundWord": "skólabjalla",
+      "removedSpokenPart": "skóla",
+      "remainingWord": "bjalla",
+      "answer": "bjalla",
+      "pictures": [
+        {
+          "word": "bjalla",
+          "picture": "🔔"
+        },
+        {
+          "word": "fiskur",
+          "picture": "🐟"
+        },
+        {
+          "word": "föt",
+          "picture": "👕"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: skólabjalla. Taktu burt „skóla“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „skólabjalla“ er fyrri hlutinn „skóla“. Eftir stendur „bjalla“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-015",
+      "compoundWord": "barnastóll",
+      "removedSpokenPart": "barna",
+      "remainingWord": "stóll",
+      "answer": "stóll",
+      "pictures": [
+        {
+          "word": "stóll",
+          "picture": "🪑"
+        },
+        {
+          "word": "pottur",
+          "picture": "🍲"
+        },
+        {
+          "word": "sími",
+          "picture": "📱"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: barnastóll. Taktu burt „barna“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „barnastóll“ er fyrri hlutinn „barna“. Eftir stendur „stóll“.",
+      "morphologyNote": "Compound linking/genitive form: do not present the removed part as an independent nominative word.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    },
+    {
+      "id": "is-remove-part-016",
+      "compoundWord": "fjallvegur",
+      "removedSpokenPart": "fjall",
+      "remainingWord": "vegur",
+      "answer": "vegur",
+      "pictures": [
+        {
+          "word": "vegur",
+          "picture": "🛣️"
+        },
+        {
+          "word": "sápa",
+          "picture": "🧼"
+        },
+        {
+          "word": "pera",
+          "picture": "🍐"
+        }
+      ],
+      "question": "Hvaða orð er eftir ef við tökum fyrri hlutann burt?",
+      "spokenReference": "Hlustaðu: fjallvegur. Taktu burt „fjall“. Hvaða orð er eftir?",
+      "answerExplanation": "Í „fjallvegur“ er fyrri hlutinn „fjall“. Eftir stendur „vegur“.",
+      "morphologyNote": "First spoken constituent as written; native phonology still unverified.",
+      "voiceAccepted": false,
+      "pictureAccepted": false,
+      "rightsAccepted": false,
+      "browserAccepted": false,
+      "ipadAccepted": false,
+      "playable": false
+    }
+  ]
+}
