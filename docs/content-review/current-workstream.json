@@ -1942,74 +1942,93 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish152",
+    "latestCheckpoint": "danish153",
     "latestVerifiedRun": {
-      "id": "danish152",
-      "date": "2026-11-14T04:16:50.925379Z",
+      "id": "danish153",
+      "date": "2026-11-14T04:20:37.619911Z",
       "label": "Stora arbetslistan – xx:16",
       "newEntries": 0,
-      "reviewedPairs": 36,
-      "changedPairs": 1,
-      "changedTexts": 1,
-      "reviewLevel": "36 faktiska da/fi/nb-par individuellt modellbedömda med känt facit. 35 par behålls; inte oberoende språk-, röst- eller enhetsacceptans.",
-      "sourceCorrections": [
-        {
-          "targetEntryId": "sync.nb.49.064",
-          "answer": "PLANTE",
-          "locale": "nb",
-          "before": {
-            "hint": "Sette en plante eller frø i jord for at det skal vokse.",
-            "vagueHint": "Den nye veksten i hagen får plass i molda."
-          },
-          "after": {
-            "hint": "Sette en ung vekst eller et frø i jorden så det kan vokse.",
-            "vagueHint": "Den nye veksten i hagen får plass i molda."
-          }
-        }
-      ],
-      "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
+      "reviewedPairs": 108,
+      "changedPairs": 23,
+      "changedTexts": 26,
+      "reviewLevel": "Individuell modellbedömning av 108 faktiska par på nio ledtrådsspråk, facit känt. Inte blind elev-, oberoende modersmåls-, verklig röst-, browser- eller fysisk iPad-acceptans.",
+      "baseCommit": "7c209c95c3c7825411d5d183fd398ae8ebe9450d",
       "complete": false,
-      "source": "content/source/danish-152.json",
-      "report": "docs/content-review/danish-clues-152.json",
+      "source": "content/source/danish-153.json",
+      "report": "docs/content-review/danish-clues-153.json",
       "publishedDanishEntries": 1705,
-      "scope": "36 par för tolv ytterligare danska verb på danska, finska och bokmål. En norsk direkttext rättad i kanoniskt original; 35 par behållna, inga nya ord.",
+      "scope": "108 par för 152:s tolv danska verb på nio ledtrådsspråk. 23 par/26 texter förbättrade, 85 par behållna. Inga nya ord.",
       "findings": [
         {
-          "id": "plante-answer-in-norwegian-definition",
-          "type": "confirmed-answer-leak",
+          "id": "remaining-object-only-and-repeat-clues",
+          "type": "confirmed-pedagogical-weakness",
           "priority": "P2",
-          "reproduction": "Välj danska PLANTE och norsk direkt ledtråd: Set­te en plante eller frø i jord for at det skal vokse. Substantivet plante skriver ut samma bokstäver som verbfacitet.",
-          "impact": "Eleven kan kopiera hela svaret i stället för att tolka betydelsen. Felet följer också den norska originalposten.",
-          "scope": "sync.nb.49.064/hint är kanoniskt original för danska danish.action.094:s norska uppslag. Inga nya norska ord eller full norsk acceptans räknas.",
-          "rootCause": "Substantivet för växt och verbets infinitiv har samma stavning i den norska definitionen.",
-          "fix": "Använd ung vekst eller et frø och behåll jord/tillväxtbetydelsen. Rätta exakta använda kopior före deduplicering.",
-          "retest": "Alla 36 faktiska runtime-/GUI-helperuppslag, explicit frånvaro av plante i norskt original, PLANTE rätt/GRAVE fel och full bankdiff. Endast originalets hint ändras."
+          "reproduction": "STÅ med engelsk vag ledtråd A queue, LEDE med A lost mitten och GENTAGE med One more time. Samma sorts korta associationer finns i flera andra språk.",
+          "impact": "Kön kan vara sittande och vanten kan exempelvis bäras; substantivet anger inte handling. Ännu en gång saknar egen tillämpning av upprepning.",
+          "scope": "Sex STÅ-par, sex LEDE-par och nio GENTAGE-par får egna scener. Två PLANTE-direkttexter förtydligas i kinesiska/japanska. Övriga 85 par behålls efter faktisk individuell bedömning.",
+          "rootCause": "Äldre vaga stöd beskrev objekt eller upprepade bara definitionens återigen utan en egen situation.",
+          "fix": "Full buss med upptagna säten, aktiv kontroll av försvunnen vantes möjliga platser och lyssnare som behöver samma mening en gång till. Asiatiska GENTAGE-definitioner omfattar både göra och säga och får naturlig interpunktion.",
+          "retest": "108 verkliga exerciseHint- och GUI-helperuppslag samt tolv jämförelser med felaktiga svar. Hela bankdiffen begränsas till fyra danska posters hintTranslations; alla andra data bevaras."
         }
       ],
       "verification": {
         "contentBuild": true,
         "focusedTests": {
-          "passed": 542,
-          "files": 10,
+          "passed": 341,
+          "files": 6,
           "failed": 0,
-          "sharedAcrossCheckpoints": [
-            151,
-            152
-          ],
-          "newCasesForThisCheckpoint": 38
+          "newCases": 121
         },
-        "productionBuild": true,
         "applicationTypecheck": true,
         "targetedLint": true,
+        "productionBuild": true,
         "bankDelta": {
           "changedEntries": [
             {
-              "entryId": "sync.nb.49.064",
-              "fields": [
-                "hint"
+              "entryId": "danish.action.071",
+              "locales": [
+                "en",
+                "sr",
+                "de",
+                "es",
+                "ko",
+                "fr"
+              ]
+            },
+            {
+              "entryId": "danish.action.072",
+              "locales": [
+                "en",
+                "sr",
+                "de",
+                "es",
+                "ko",
+                "fr"
+              ]
+            },
+            {
+              "entryId": "danish.action.083",
+              "locales": [
+                "sv",
+                "en",
+                "sr",
+                "de",
+                "es",
+                "zh-Hans",
+                "ja",
+                "ko",
+                "fr"
+              ]
+            },
+            {
+              "entryId": "danish.action.094",
+              "locales": [
+                "zh-Hans",
+                "ja"
               ]
             }
           ],
+          "changedPairs": 23,
           "allOtherBankFieldsEntriesAndMetadataPreserved": true,
           "newRuntimeIds": []
         },
@@ -2018,7 +2037,7 @@
         "physicalIPad": false,
         "independentNativeSpeaker": false,
         "wholeDanishClueReachability": {
-          "date": "2026-11-14T04:17:28.848Z",
+          "date": "2026-11-14T04:22:14.681Z",
           "wordLanguage": "da",
           "catalogueEntries": 1705,
           "lookups": 20460,
@@ -2099,32 +2118,288 @@
           ]
         }
       },
-      "next": "Granska återstående nio ledtrådsspråk för 152:s tolv verb och fortsätt dansk kategori-/tematäckning samt fem sångkontexter/Trollmor. 85 andra verb har avgränsad tolvspråksgranskning i 138–151. Därefter isländska enligt huvudkön; faktisk röst/browser/iPad och oberoende språkgranskning kvarstår.",
+      "next": "Fortsätt nästa ännu inte avgränsat granskade danska verb-/kategori-/temagrupp, fem äldre sångkontexter och Trollmor. 138–153 omfattar 97 olika verb på tolv ledtrådsspråk, inte hela danska banken. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende modersmålsacceptans kvarstår.",
       "coverage": {
-        "checkpoints": "138–152",
-        "distinctVerbsWithAnyScopedReview": 97,
-        "fullyTwelveLanguageReviewedVerbs": 85,
-        "threeLanguageReviewedVerbs": 12,
-        "scopedPairs": 1056,
+        "checkpoints": "138–153",
+        "distinctVerbs": 97,
+        "scopedPairs": 1164,
         "byClueLanguage": {
-          "sr": 85,
-          "es": 85,
-          "ja": 85,
-          "ko": 85,
-          "sv": 85,
+          "ko": 97,
+          "fr": 97,
+          "en": 97,
           "da": 97,
           "nb": 97,
+          "sr": 97,
+          "ja": 97,
+          "de": 97,
           "fi": 97,
-          "en": 85,
-          "fr": 85,
-          "zh-Hans": 85,
-          "de": 85
+          "es": 97,
+          "zh-Hans": 97,
+          "sv": 97
         },
         "vocabularyVerbEntries": 133,
-        "notWholeDanishBankAcceptance": true
+        "outsideThisScopedGroup": 36,
+        "notWholeDanishBankAcceptance": true,
+        "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas.",
+        "remainingOutsideScopedReview": [
+          {
+            "entryId": "danish.beginner.82.19",
+            "answer": "FANGE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.20",
+            "answer": "SÅ",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.21",
+            "answer": "RO",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.22",
+            "answer": "GRO",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.23",
+            "answer": "GABE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.24",
+            "answer": "NYSE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.25",
+            "answer": "HOSTE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.26",
+            "answer": "KYSSE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.27",
+            "answer": "KRAMME",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.28",
+            "answer": "VINKE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.29",
+            "answer": "NIKKE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.30",
+            "answer": "RYSTE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.31",
+            "answer": "SUGE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.82.32",
+            "answer": "SUKKE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.01",
+            "answer": "BADE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.02",
+            "answer": "VÆVE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.03",
+            "answer": "REGNE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.04",
+            "answer": "SPILLE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.05",
+            "answer": "HØRE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.06",
+            "answer": "SNAKKE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.07",
+            "answer": "SIGE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.08",
+            "answer": "LE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.09",
+            "answer": "TIE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.10",
+            "answer": "FALDE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.11",
+            "answer": "CYKLE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.12",
+            "answer": "SKØJTE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.13",
+            "answer": "FÅ",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.14",
+            "answer": "BLIVE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.15",
+            "answer": "KOMME",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.16",
+            "answer": "KØRE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.30",
+            "answer": "BO",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.31",
+            "answer": "LYSE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.32",
+            "answer": "RIDE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.35",
+            "answer": "BIDE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.39",
+            "answer": "SEJLE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          },
+          {
+            "entryId": "danish.semantic.91.04",
+            "answer": "KLIPPE",
+            "categoryIds": [
+              "legacy-48616e646c696e676172"
+            ]
+          }
+        ],
+        "uniqueAnswerSpellingsInScopedVerbs": 97,
+        "inventoryMeaning": "Katalogposter utanför 138–153:s avgränsade granskning, inte bevis på helt ogranskat äldre innehåll."
       }
     },
-    "next": "Granska återstående nio ledtrådsspråk för 152:s tolv verb och fortsätt dansk kategori-/tematäckning samt fem sångkontexter/Trollmor. 85 andra verb har avgränsad tolvspråksgranskning i 138–151. Därefter isländska enligt huvudkön; faktisk röst/browser/iPad och oberoende språkgranskning kvarstår.",
+    "next": "Fortsätt nästa ännu inte avgränsat granskade danska verb-/kategori-/temagrupp, fem äldre sångkontexter och Trollmor. 138–153 omfattar 97 olika verb på tolv ledtrådsspråk, inte hela danska banken. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende modersmålsacceptans kvarstår.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2219,6 +2494,14 @@
         "report": "docs/content-review/danish-clues-152.json",
         "newEntries": 0,
         "reviewedPairs": 36
+      },
+      "danish153": {
+        "date": "2026-11-14T04:20:37.619911Z",
+        "baseCommit": "7c209c95c3c7825411d5d183fd398ae8ebe9450d",
+        "source": "content/source/danish-153.json",
+        "report": "docs/content-review/danish-clues-153.json",
+        "newEntries": 0,
+        "reviewedPairs": 108
       }
     }
   },
@@ -22834,6 +23117,462 @@
       },
       "vocabularyVerbEntries": 133,
       "notWholeDanishBankAcceptance": true
+    }
+  },
+  "danish153": {
+    "id": "danish153",
+    "date": "2026-11-14T04:20:37.619911Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 108,
+    "changedPairs": 23,
+    "changedTexts": 26,
+    "reviewLevel": "Individuell modellbedömning av 108 faktiska par på nio ledtrådsspråk, facit känt. Inte blind elev-, oberoende modersmåls-, verklig röst-, browser- eller fysisk iPad-acceptans.",
+    "baseCommit": "7c209c95c3c7825411d5d183fd398ae8ebe9450d",
+    "complete": false,
+    "source": "content/source/danish-153.json",
+    "report": "docs/content-review/danish-clues-153.json",
+    "publishedDanishEntries": 1705,
+    "scope": "108 par för 152:s tolv danska verb på nio ledtrådsspråk. 23 par/26 texter förbättrade, 85 par behållna. Inga nya ord.",
+    "findings": [
+      {
+        "id": "remaining-object-only-and-repeat-clues",
+        "type": "confirmed-pedagogical-weakness",
+        "priority": "P2",
+        "reproduction": "STÅ med engelsk vag ledtråd A queue, LEDE med A lost mitten och GENTAGE med One more time. Samma sorts korta associationer finns i flera andra språk.",
+        "impact": "Kön kan vara sittande och vanten kan exempelvis bäras; substantivet anger inte handling. Ännu en gång saknar egen tillämpning av upprepning.",
+        "scope": "Sex STÅ-par, sex LEDE-par och nio GENTAGE-par får egna scener. Två PLANTE-direkttexter förtydligas i kinesiska/japanska. Övriga 85 par behålls efter faktisk individuell bedömning.",
+        "rootCause": "Äldre vaga stöd beskrev objekt eller upprepade bara definitionens återigen utan en egen situation.",
+        "fix": "Full buss med upptagna säten, aktiv kontroll av försvunnen vantes möjliga platser och lyssnare som behöver samma mening en gång till. Asiatiska GENTAGE-definitioner omfattar både göra och säga och får naturlig interpunktion.",
+        "retest": "108 verkliga exerciseHint- och GUI-helperuppslag samt tolv jämförelser med felaktiga svar. Hela bankdiffen begränsas till fyra danska posters hintTranslations; alla andra data bevaras."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 341,
+        "files": 6,
+        "failed": 0,
+        "newCases": 121
+      },
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "productionBuild": true,
+      "bankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.action.071",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.072",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.083",
+            "locales": [
+              "sv",
+              "en",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.094",
+            "locales": [
+              "zh-Hans",
+              "ja"
+            ]
+          }
+        ],
+        "changedPairs": 23,
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+        "newRuntimeIds": []
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T04:22:14.681Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "next": "Fortsätt nästa ännu inte avgränsat granskade danska verb-/kategori-/temagrupp, fem äldre sångkontexter och Trollmor. 138–153 omfattar 97 olika verb på tolv ledtrådsspråk, inte hela danska banken. Isländska följer genomförbar dansk täckning. Verklig TTS/browser/iPad och oberoende modersmålsacceptans kvarstår.",
+    "coverage": {
+      "checkpoints": "138–153",
+      "distinctVerbs": 97,
+      "scopedPairs": 1164,
+      "byClueLanguage": {
+        "ko": 97,
+        "fr": 97,
+        "en": 97,
+        "da": 97,
+        "nb": 97,
+        "sr": 97,
+        "ja": 97,
+        "de": 97,
+        "fi": 97,
+        "es": 97,
+        "zh-Hans": 97,
+        "sv": 97
+      },
+      "vocabularyVerbEntries": 133,
+      "outsideThisScopedGroup": 36,
+      "notWholeDanishBankAcceptance": true,
+      "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas.",
+      "remainingOutsideScopedReview": [
+        {
+          "entryId": "danish.beginner.82.19",
+          "answer": "FANGE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.20",
+          "answer": "SÅ",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.21",
+          "answer": "RO",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.22",
+          "answer": "GRO",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.23",
+          "answer": "GABE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.24",
+          "answer": "NYSE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.25",
+          "answer": "HOSTE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.26",
+          "answer": "KYSSE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.27",
+          "answer": "KRAMME",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.28",
+          "answer": "VINKE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.29",
+          "answer": "NIKKE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.30",
+          "answer": "RYSTE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.31",
+          "answer": "SUGE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.82.32",
+          "answer": "SUKKE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.01",
+          "answer": "BADE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.02",
+          "answer": "VÆVE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.03",
+          "answer": "REGNE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.04",
+          "answer": "SPILLE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.05",
+          "answer": "HØRE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.06",
+          "answer": "SNAKKE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.07",
+          "answer": "SIGE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.08",
+          "answer": "LE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.09",
+          "answer": "TIE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.10",
+          "answer": "FALDE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.11",
+          "answer": "CYKLE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.12",
+          "answer": "SKØJTE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.13",
+          "answer": "FÅ",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.14",
+          "answer": "BLIVE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.15",
+          "answer": "KOMME",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.16",
+          "answer": "KØRE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.30",
+          "answer": "BO",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.31",
+          "answer": "LYSE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.32",
+          "answer": "RIDE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.35",
+          "answer": "BIDE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.beginner.89.39",
+          "answer": "SEJLE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        },
+        {
+          "entryId": "danish.semantic.91.04",
+          "answer": "KLIPPE",
+          "categoryIds": [
+            "legacy-48616e646c696e676172"
+          ]
+        }
+      ],
+      "uniqueAnswerSpellingsInScopedVerbs": 97,
+      "inventoryMeaning": "Katalogposter utanför 138–153:s avgränsade granskning, inte bevis på helt ogranskat äldre innehåll."
     }
   }
 }

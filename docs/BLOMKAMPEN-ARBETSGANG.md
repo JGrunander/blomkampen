@@ -3546,3 +3546,10 @@ Ytterligare 36 da/fi/nb-par individuellt modellbedömda: 35 behållna. PLANTE st
 Gemensam verifiering 151–152: 542 tester/10 filer passerar, varav 121 nya i 151 och 38 i 152; detta är samma provurval och räknas inte dubbelt. Full app-TSC och riktad lint godkända. 20460 faktiska danska uppslag ger två icke-tomma ledtrådar. Föregående kontroll hade 145 pass/1 fail på en inaktuell isländsk negativ testfixture och TSC hade TS2352; de räknas inte som godkända. Testets deklarerade returtyp kompletteras och motsägelsebilden skiljs explicit från källan. Inga ljudbank-/fonologi-/bilddata ändras och ingen ljudacceptans övertas. Fynd/reproduktion/konsekvens/grundorsak/omtest i danish-clues-151.json.
 
 Produktionsbygge efter båda innehållsblocken och testrättningen: godkänt, exit 0. Ingen Cloudflare-prob eller manuell deployment; GitHub-sparning verifieras separat. Verklig TTS/browser/iPad och oberoende modersmålsacceptans kvarstår.
+
+
+### Stora arbetslistan – xx:16 · danish153 · 2026-11-14T04:20:37.619911Z
+
+Ytterligare 108 faktiska direkt/vagt-par på nio ledtrådsspråk individuellt modellbedömda. 23 par/26 texter förbättrade, 85 behållna, inga nya ord. STÅ/LEDE/GENTAGE får konkreta tillämpningar i stället för objekt eller enbart återigen; asiatiska definitioner/interpunktion förtydligas. Endast hintTranslations i fyra danska poster ändras; facit, nivåer och övrig bank bevaras. 138–153 täcker 97 olika verb × tolv språk/1164 par, inte hela banken. Fynd/reproduktion/elevkonsekvens/grundorsak/omtest: docs/content-review/danish-clues-153.json. Fem sångkontexter/Trollmor och övrig huvudlista kvarstår. GUI/Bornholmslek/scheman bevaras.
+
+Verifiering 153: 341 tester/6 filer, varav 121 nya, app-TSC, riktad lint, innehålls-/produktionsbygge och 20460 danska ledtrådsuppslag godkända. Kvarvarande 36 verbposter utanför den avgränsade granskningsgruppen listas med aktuella ID:n i rapporten, inte som påstående om saknad äldre granskning. Ingen verklig TTS/browser/iPad- eller oberoende modersmålsacceptans.
