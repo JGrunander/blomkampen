@@ -1942,52 +1942,52 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish165",
+    "latestCheckpoint": "danish168",
     "latestVerifiedRun": {
-      "id": "danish165",
-      "date": "2026-11-14T08:18:55.382072Z",
+      "id": "danish168",
+      "date": "2026-11-14T10:15:50.171688Z",
       "label": "Stora arbetslistan – xx:16",
       "newEntries": 0,
-      "reviewedPairs": 144,
-      "changedPairs": 53,
-      "changedTexts": 59,
-      "reviewLevel": "144 par individuellt modellbedömda med känt facit i valda kraft-/beteende-/pris-/smak-/form-/livsbetydelser. Ingen blind elev-/modersmåls-/TTS-/browser-/iPad-acceptans.",
-      "baseCommit": "9f388daa242fcd9f3145f493154e8d1df863261f",
+      "reviewedPairs": 192,
+      "changedPairs": 38,
+      "changedTexts": 40,
+      "reviewLevel": "192 faktiska par individuellt modellbedömda med känt facit i valda betydelser. Ingen blind elev-/modersmåls-/TTS-/browser-/iPad-acceptans.",
+      "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
       "complete": false,
-      "source": "content/source/danish-165.json",
-      "report": "docs/content-review/danish-clues-165.json",
+      "source": "content/source/danish-168.json",
+      "report": "docs/content-review/danish-clues-168.json",
       "publishedDanishEntries": 1705,
-      "scope": "144 par för12 danska egenskapsadjektiv på12 ledtrådsspråk.53 par/59 texter förbättrade,91 par behållna;0 nya ord.",
+      "scope": "192 par för16 danska adjektiv på12 ledtrådsspråk.38 par/40 texter förbättrade,154 par behållna;0 nya ord.",
       "findings": [
         {
-          "id": "taste-properties-and-precise-context",
+          "id": "adjective-context-168",
           "type": "confirmed-pedagogical-improvement",
           "priority": "P2",
-          "reproduction": "SØD/SUR definieras som motsatser på6 språk; SALT fem gånger som motsats till osaltad. OND anges som motsats till snäll. Flera vaga scener jämför personers styrka eller uppgifter som alla klarar. RIG/DYR beskriver förmögenhet/pris snarare än ägare/vara.",
-          "impact": "Sött och surt kan förekomma samtidigt; osaltat kan innehålla naturligt salt. Mindre hjälpsam är inte automatiskt ond. Barn kan läsa en tillfällig förmåga som personomdöme eller som krav att alla andra klarar uppgiften.",
-          "rootCause": "Generiska motsats-/jämförelsemallar saknade vald betydelse,grammatisk referent och hänsyn till relativa egenskaper.",
-          "scope": "53 faktiska par/59 texter. Innehåller23 preciserade smak-/OND-direkttexter,8 koreanska direkttexter,23 konkreta kraft-/ägande-/pris-/uppgiftsscener,3 DØD-scener och2 kinesiska LILLE-texter.",
-          "fix": "Smakdefinitioner via socker/citron/koksalt,avsiktligt skada i vald OND-betydelse. Svag vind,förmögen ägare,relativt dyr cykel och uppgift med kvarvarande hjälpbehov. Naturliga koreanska egenskaper. Redan livlös växt ersätter enbart osynlig andning som dödstecken; kinesiskt storleksstöd förtydligas.",
-          "retest": "144 faktiska exerciseHint-/GUI-helperpar och12 exakta skrivna svarskontraster. Kontraster anger inte att smaker eller egenskaper är oförenliga. Gemensam före/efter-helbanksdiff för164–165 bevarar svar,nivåer,kategorier,Bornholmslek och övrig bank."
+          "reproduction": "BESKIDT direkt kräver tvätt för alla föremål. SJOV anger att alla skrattar;en/ko direkt gör skratt nödvändigt. RASK kopplar feberfrihet till att återvända till skolan. MÆT de/nb saknar mellanrum efter komma.",
+          "impact": "Eleven kan uppfatta exempel som hygien-/känslo-/skolnärvaroregler. Barn som inte skrattar åt samma sak får onödigt snäv betydelse.",
+          "rootCause": "Vanliga associationer uttrycktes som nödvändiga krav eller som allas reaktion,och återhämtningsscenen blandades med skolnärvarobeslut.",
+          "scope": "38 par/40 texter:12 smutsdefinitioner,12 skrattmöjligheter,2 skrattdefinitioner,12 återhämtningsscener och2 mellanrum.154 övriga par behållna.",
+          "fix": "Smuts utan tvättkrav,några kan skratta,återvunnen energi/lekvilja som möjlig scen utan närvarobesked samt korrekt interpunktion.",
+          "retest": "Alla källans faktiska exerciseHint-/GUI-helperpar och exakta svarskontraster. Gemensam full bankdiff166–168 med individuella före/efter-rader. Ingen faktisk språk-/röst-/enhetsacceptans."
         }
       ],
       "coverage": {
-        "scopedAdjectiveEntries": 82,
+        "scopedAdjectiveEntries": 122,
         "totalVocabularyAdjectiveEntries": 122,
-        "scopedPairs": 984,
+        "scopedPairs": 1464,
         "byClueLanguage": {
-          "sv": 82,
-          "en": 82,
-          "sr": 82,
-          "de": 82,
-          "es": 82,
-          "fr": 82,
-          "zh-Hans": 82,
-          "ja": 82,
-          "ko": 82,
-          "fi": 82,
-          "nb": 82,
-          "da": 82
+          "sv": 122,
+          "en": 122,
+          "sr": 122,
+          "de": 122,
+          "es": 122,
+          "fr": 122,
+          "zh-Hans": 122,
+          "ja": 122,
+          "ko": 122,
+          "fi": 122,
+          "nb": 122,
+          "da": 122
         },
         "cumulativeEntryIds": [
           "danish.color.legacy.sv.0060",
@@ -2071,170 +2071,49 @@
           "danish.property.more.12",
           "danish.property.more.13",
           "danish.property.more.14",
-          "danish.property.more.15"
+          "danish.property.more.15",
+          "danish.property.more.16",
+          "danish.property.more.17",
+          "danish.property.more.18",
+          "danish.property.more.19",
+          "danish.property.more.20",
+          "danish.property.more.21",
+          "danish.property.more.22",
+          "danish.property.more.23",
+          "danish.property.more.24",
+          "danish.property.more.25",
+          "danish.property.more.26",
+          "danish.property.more.27",
+          "danish.property.more.28",
+          "danish.property.more.29",
+          "danish.property.more.30",
+          "danish.property.more.31",
+          "danish.property.more.32",
+          "danish.property.more.33",
+          "danish.property.more.34",
+          "danish.property.more.35",
+          "danish.expression.5",
+          "danish.expression.6",
+          "danish.expression.7",
+          "danish.expression.9",
+          "danish.beginner.76.sikker",
+          "danish.beginner.78.full",
+          "danish.beginner.81.33",
+          "danish.beginner.81.34",
+          "danish.beginner.82.09",
+          "danish.beginner.82.10",
+          "danish.beginner.82.11",
+          "danish.beginner.82.12",
+          "danish.beginner.82.13",
+          "danish.beginner.82.14",
+          "danish.beginner.82.15",
+          "danish.beginner.82.16",
+          "danish.beginner.89.24",
+          "danish.beginner.89.25",
+          "danish.beginner.89.26",
+          "danish.beginner.89.27"
         ],
-        "outsideCurrentScopedAdjectiveReview": [
-          {
-            "entryId": "danish.property.more.16",
-            "answer": "TYK"
-          },
-          {
-            "entryId": "danish.property.more.17",
-            "answer": "DYB"
-          },
-          {
-            "entryId": "danish.property.more.18",
-            "answer": "HURTIG"
-          },
-          {
-            "entryId": "danish.property.more.19",
-            "answer": "LANGSOM"
-          },
-          {
-            "entryId": "danish.property.more.20",
-            "answer": "KØLIG"
-          },
-          {
-            "entryId": "danish.property.more.21",
-            "answer": "GAMMEL"
-          },
-          {
-            "entryId": "danish.property.more.22",
-            "answer": "SNAVSET"
-          },
-          {
-            "entryId": "danish.property.more.23",
-            "answer": "ÅBEN"
-          },
-          {
-            "entryId": "danish.property.more.24",
-            "answer": "STÆRK"
-          },
-          {
-            "entryId": "danish.property.more.25",
-            "answer": "SYG"
-          },
-          {
-            "entryId": "danish.property.more.26",
-            "answer": "TRYG"
-          },
-          {
-            "entryId": "danish.property.more.27",
-            "answer": "VENLIG"
-          },
-          {
-            "entryId": "danish.property.more.28",
-            "answer": "UHØFLIG"
-          },
-          {
-            "entryId": "danish.property.more.29",
-            "answer": "ORDENTLIG"
-          },
-          {
-            "entryId": "danish.property.more.30",
-            "answer": "RODET"
-          },
-          {
-            "entryId": "danish.property.more.31",
-            "answer": "FATTIG"
-          },
-          {
-            "entryId": "danish.property.more.32",
-            "answer": "NEM"
-          },
-          {
-            "entryId": "danish.property.more.33",
-            "answer": "FRISK"
-          },
-          {
-            "entryId": "danish.property.more.34",
-            "answer": "MODEN"
-          },
-          {
-            "entryId": "danish.property.more.35",
-            "answer": "LUNKEN"
-          },
-          {
-            "entryId": "danish.expression.5",
-            "answer": "ISKOLD"
-          },
-          {
-            "entryId": "danish.expression.6",
-            "answer": "KUNSTIG"
-          },
-          {
-            "entryId": "danish.expression.7",
-            "answer": "VELKENDT"
-          },
-          {
-            "entryId": "danish.expression.9",
-            "answer": "LANGSIGTET"
-          },
-          {
-            "entryId": "danish.beginner.76.sikker",
-            "answer": "SIKKER"
-          },
-          {
-            "entryId": "danish.beginner.78.full",
-            "answer": "FULD"
-          },
-          {
-            "entryId": "danish.beginner.81.33",
-            "answer": "MÆT"
-          },
-          {
-            "entryId": "danish.beginner.81.34",
-            "answer": "BESKIDT"
-          },
-          {
-            "entryId": "danish.beginner.82.09",
-            "answer": "PÆN"
-          },
-          {
-            "entryId": "danish.beginner.82.10",
-            "answer": "RAR"
-          },
-          {
-            "entryId": "danish.beginner.82.11",
-            "answer": "KLOG"
-          },
-          {
-            "entryId": "danish.beginner.82.12",
-            "answer": "VÅGEN"
-          },
-          {
-            "entryId": "danish.beginner.82.13",
-            "answer": "HALV"
-          },
-          {
-            "entryId": "danish.beginner.82.14",
-            "answer": "VILD"
-          },
-          {
-            "entryId": "danish.beginner.82.15",
-            "answer": "GOD"
-          },
-          {
-            "entryId": "danish.beginner.82.16",
-            "answer": "ENS"
-          },
-          {
-            "entryId": "danish.beginner.89.24",
-            "answer": "DÅRLIG"
-          },
-          {
-            "entryId": "danish.beginner.89.25",
-            "answer": "LUN"
-          },
-          {
-            "entryId": "danish.beginner.89.26",
-            "answer": "SJOV"
-          },
-          {
-            "entryId": "danish.beginner.89.27",
-            "answer": "RASK"
-          }
-        ],
+        "outsideCurrentScopedAdjectiveReview": [],
         "notWholeAdjectiveOrDanishBankAcceptance": true,
         "note": "Utanför detta avgränsade register innebär inte att äldre individuell granskning saknas. Återanvänd157:s belägg per kategori; maskinella åtkomsttal är inte språkacceptans."
       },
@@ -2248,173 +2127,179 @@
         "physicalIPad": false,
         "independentNativeSpeaker": false,
         "focusedTests": {
-          "passed": 497,
+          "passed": 550,
           "files": 6,
           "failed": 0,
-          "newCases": 157,
           "sharedAcross": [
-            "danish164",
-            "danish165"
+            "danish166",
+            "danish167",
+            "danish168"
           ],
-          "uniqueNewCasesAcrossBothBlocks": 314,
-          "note": "Samma gemensamma testurval räknas inte två gånger."
+          "sourceCasesFirstIntegrated": 210,
+          "newlyAuthoredCasesThisRun": 0,
+          "note": "Nya faktiska integrationsprov på färsk bas b1441a88,inte återanvända körningsresultat från run102. Samma prov räknas inte tre gånger."
         },
-        "coherentTwoBlockBankDelta": {
+        "coherentThreeBlockBankDelta": {
           "changedEntries": [
             {
-              "entryId": "danish.property.12",
+              "entryId": "danish.property.more.16",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.17",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.18",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.19",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.20",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.21",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.22",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.23",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.24",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.25",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.26",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.27",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.28",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.29",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.30",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.31",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.32",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.33",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.34",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.expression.5",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.81.33",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.81.34",
               "fields": [
                 "hint",
                 "hintTranslations"
               ]
             },
             {
-              "entryId": "danish.property.13",
+              "entryId": "danish.beginner.89.26",
               "fields": [
+                "vagueHint",
                 "hintTranslations"
               ]
             },
             {
-              "entryId": "danish.property.14",
+              "entryId": "danish.beginner.89.27",
               "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.15",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.16",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.17",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.18",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.19",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.0",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.1",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.2",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.3",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.4",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.5",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.6",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.7",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.8",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.9",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.10",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.11",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.12",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.13",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.14",
-              "fields": [
-                "hintTranslations"
-              ]
-            },
-            {
-              "entryId": "danish.property.more.15",
-              "fields": [
+                "vagueHint",
                 "hintTranslations"
               ]
             }
           ],
-          "effectiveChangedPairs": 92,
-          "effectiveChangedTexts": 105,
-          "newExplicitSupportPairs": 0,
+          "effectiveChangedPairs": 122,
+          "effectiveChangedTexts": 131,
+          "newExplicitSupportPairs": 13,
           "newRuntimeIds": [],
           "allOtherBankFieldsEntriesAndMetadataPreserved": true
         },
         "wholeDanishClueReachability": {
-          "date": "2026-11-14T08:21:42.047Z",
+          "date": "2026-11-14T10:17:16.144Z",
           "wordLanguage": "da",
           "catalogueEntries": 1705,
           "lookups": 20460,
@@ -2494,25 +2379,317 @@
             }
           ]
         },
-        "finalStatusAndContentRetest": {
-          "passed": 497,
-          "files": 6,
+        "finalStatusTests": {
+          "passed": 23,
+          "files": 2,
           "failed": 0,
-          "note": "Efter båda checkpoint-/historikuppdateringarna,slutlig testtypning och regenerering. Samma omtest för två block,inga extra par/ord."
+          "note": "Efter återtagningens verifieringsmetadata,checkpoint/historik och regenerering. Samma slutomtest för alla tre block."
         }
       },
-      "next": "Fortsätt dansk kategori-/tematäckning från165 med nästa adjektiv-/annan ordklassgrupp och individuella belägg157.82 av122 vanliga adjektiv har avgränsade modellbedömningar på12 ledtrådsspråk (984 par);40 ligger utanför detta register,vilket inte bevisar saknad äldre granskning. Återräkna inte granskade grupper,tio verbförbindelser eller133 verb. Fem exakta sångkontexter/Trollmor samt verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Bornholmslek fortsätter självständigt.",
-      "sharedTestingRegression": {
-        "id": "shared-progress-test-language-checkpoint",
-        "reproduction": "workProgress.test.ts för isländsk käll-QA krävde att global activeLocale fortfarande var is och använde global latestCheckpoint för isländska drafttal. Färsk main hade legitimt gått till it.",
-        "impact": "Den oberoende ljudströmmens framsteg gav ett falskt testfel i ordinarie statusverifiering.",
-        "rootCause": "Språkspecifik historik kopplades till en rörlig global pekare.",
-        "scope": "Endast src/test/workProgress.test.ts; fyra befintliga explicit-any-markeringar i samma fil ersätts också av HistoryIdentity för riktad lint. Ingen ljudbank,fonologi,acceptans eller GUI-layout ändras.",
-        "fix": "Verifiera aktuell projektion mot faktiskt aktivt språk,men välj isländsk historik via sound.languages.is.latestCheckpoint. Behåll kontroller av0 spelbara och öppna fysiska/ljudprov.",
-        "retest": "Första körningen496 pass/1 fail vid gammal språkpekare. Efter rättning497/497. Riktad lint avslöjade4 tidigare explicit-any-fel i den nu ändrade gemensamma testfilen; ersatta med begränsad ID/workstream-typ och omtestade. Inga nya innehållsräknare för testrättningen."
+      "next": "Fortsätt dansk kategori-/tematäckning och övriga ordklasser med individuella belägg157. Samtliga122 nuvarande vanliga adjektiv har avgränsade modellbedömningar på12 ledtrådsspråk i159–168 (1464 par),men detta är inte full språklig/modersmåls-/elevacceptans. Återräkna inte dessa,tio verbförbindelser eller133 verb. Fem exakta sångkontexter/Trollmor,övrig bank och verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Ingen väntespärr från Bornholmslek.",
+      "integrationStatus": "reviewed-tested-integration-checkpoint",
+      "remainingVocabularyWordClassesMachineInventory": {
+        "noun": 739,
+        "adjective": 122,
+        "verb": 133,
+        "verbal-expression": 10,
+        "numeral": 45,
+        "proper-noun": 224,
+        "adverbial-expression": 2,
+        "adverb": 26,
+        "interjection": 8,
+        "preposition": 1
+      },
+      "machineInventoryIsNotLinguisticAcceptance": true,
+      "sourceReviewBaseCommit": "5ad9e3643cfc2251d240dad3f0aa30d2609921f4",
+      "sourceReviewDate": "2026-11-14T09:17:06.831695Z",
+      "previousIsolatedVerification": {
+        "contentBuild": true,
+        "productionBuild": true,
+        "applicationTypecheck": true,
+        "targetedLint": true,
+        "actualTTS": false,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "independentNativeSpeaker": false,
+        "focusedTests": {
+          "passed": 550,
+          "files": 6,
+          "failed": 0,
+          "newCases": 210,
+          "sharedAcross": [
+            "danish166",
+            "danish167",
+            "danish168"
+          ],
+          "uniqueNewCasesAcrossThreeBlocks": 524,
+          "note": "549/6 före extra registerkontroll;550/6 efter den. Samma omtest räknas inte tre gånger. Endast isolerad startversion,inte konkurrerande main."
+        },
+        "coherentThreeBlockBankDelta": {
+          "changedEntries": [
+            {
+              "entryId": "danish.property.more.16",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.17",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.18",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.19",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.20",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.21",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.22",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.23",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.24",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.25",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.26",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.27",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.28",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.29",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.30",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.31",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.32",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.33",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.property.more.34",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.expression.5",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.81.33",
+              "fields": [
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.81.34",
+              "fields": [
+                "hint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.89.26",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            },
+            {
+              "entryId": "danish.beginner.89.27",
+              "fields": [
+                "vagueHint",
+                "hintTranslations"
+              ]
+            }
+          ],
+          "effectiveChangedPairs": 122,
+          "effectiveChangedTexts": 131,
+          "newExplicitSupportPairs": 13,
+          "newRuntimeIds": [],
+          "allOtherBankFieldsEntriesAndMetadataPreserved": true
+        },
+        "wholeDanishClueReachability": {
+          "date": "2026-11-14T09:20:44.198Z",
+          "wordLanguage": "da",
+          "catalogueEntries": 1705,
+          "lookups": 20460,
+          "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+          "byClueLanguage": [
+            {
+              "clueLanguage": "sv",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "en",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "sr",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "de",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "es",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "zh-Hans",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "ja",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "ko",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "fr",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "fi",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "nb",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            },
+            {
+              "clueLanguage": "da",
+              "checked": 1705,
+              "available": 1705,
+              "missingEntryIds": []
+            }
+          ]
+        }
+      },
+      "recovery": {
+        "run": 103,
+        "sourceRun": 102,
+        "sourceDraft": "Blomkampen-danish166-168-run102-verifierat-osparat-utkast.zip",
+        "competingCommitInPreviousRun": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+        "newSemanticReviewPairsThisRun": 0,
+        "previouslyReviewedPairsFirstIntegratedHere": 192,
+        "comparison": "Alla12 nya käll-/script-/test-/rapportfiler saknas på färsk main. Bytejämförda med bevarat ZIP. Byggkedjan skiljer endast i tre godkända apply-rader. Färsk status,historik och matris bevaras och kompletteras,inte ersatta av utkastets snapshots."
+      },
+      "previousConcurrentMain": {
+        "head": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+        "files": [
+          "src/components/HintCard.tsx"
+        ],
+        "commits": [
+          {
+            "sha": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+            "message": "Show a compact localized clue label and lightbulb in the word game",
+            "date": "2026-11-14T09:17:37Z"
+          }
+        ]
       }
     },
-    "next": "Fortsätt dansk kategori-/tematäckning från165 med nästa adjektiv-/annan ordklassgrupp och individuella belägg157.82 av122 vanliga adjektiv har avgränsade modellbedömningar på12 ledtrådsspråk (984 par);40 ligger utanför detta register,vilket inte bevisar saknad äldre granskning. Återräkna inte granskade grupper,tio verbförbindelser eller133 verb. Fem exakta sångkontexter/Trollmor samt verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Bornholmslek fortsätter självständigt.",
+    "next": "Fortsätt dansk kategori-/tematäckning och övriga ordklasser med individuella belägg157. Samtliga122 nuvarande vanliga adjektiv har avgränsade modellbedömningar på12 ledtrådsspråk i159–168 (1464 par),men detta är inte full språklig/modersmåls-/elevacceptans. Återräkna inte dessa,tio verbförbindelser eller133 verb. Fem exakta sångkontexter/Trollmor,övrig bank och verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Ingen väntespärr från Bornholmslek.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2711,6 +2888,30 @@
         "report": "docs/content-review/danish-clues-165.json",
         "newEntries": 0,
         "reviewedPairs": 144
+      },
+      "danish166": {
+        "date": "2026-11-14T10:15:50.164120Z",
+        "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
+        "source": "content/source/danish-166.json",
+        "report": "docs/content-review/danish-clues-166.json",
+        "newEntries": 0,
+        "reviewedPairs": 144
+      },
+      "danish167": {
+        "date": "2026-11-14T10:15:50.168464Z",
+        "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
+        "source": "content/source/danish-167.json",
+        "report": "docs/content-review/danish-clues-167.json",
+        "newEntries": 0,
+        "reviewedPairs": 144
+      },
+      "danish168": {
+        "date": "2026-11-14T10:15:50.171688Z",
+        "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
+        "source": "content/source/danish-168.json",
+        "report": "docs/content-review/danish-clues-168.json",
+        "newEntries": 0,
+        "reviewedPairs": 192
       }
     }
   },
@@ -29184,6 +29385,2378 @@
       "scope": "Endast src/test/workProgress.test.ts; fyra befintliga explicit-any-markeringar i samma fil ersätts också av HistoryIdentity för riktad lint. Ingen ljudbank,fonologi,acceptans eller GUI-layout ändras.",
       "fix": "Verifiera aktuell projektion mot faktiskt aktivt språk,men välj isländsk historik via sound.languages.is.latestCheckpoint. Behåll kontroller av0 spelbara och öppna fysiska/ljudprov.",
       "retest": "Första körningen496 pass/1 fail vid gammal språkpekare. Efter rättning497/497. Riktad lint avslöjade4 tidigare explicit-any-fel i den nu ändrade gemensamma testfilen; ersatta med begränsad ID/workstream-typ och omtestade. Inga nya innehållsräknare för testrättningen."
+    }
+  },
+  "danish166": {
+    "id": "danish166",
+    "date": "2026-11-14T10:15:50.164120Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 144,
+    "changedPairs": 40,
+    "changedTexts": 42,
+    "reviewLevel": "144 faktiska par individuellt modellbedömda med känt facit i valda betydelser. Ingen blind elev-/modersmåls-/TTS-/browser-/iPad-acceptans.",
+    "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
+    "complete": false,
+    "source": "content/source/danish-166.json",
+    "report": "docs/content-review/danish-clues-166.json",
+    "publishedDanishEntries": 1705,
+    "scope": "144 par för12 danska adjektiv på12 ledtrådsspråk.40 par/42 texter förbättrade,104 par behållna;0 nya ord.",
+    "findings": [
+      {
+        "id": "adjective-context-166",
+        "type": "confirmed-pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "DYB es/fr direkt är ofullständiga meningar och finska vague säger på botten men når inte marken. Koreanska direkttexter har mallfragment. KØLIG en kräver behag. TRYG beskriver säkert insomnande och STÆRK jämför personers lyftförmåga.",
+        "impact": "Eleven kan missförstå djup,artighetsbetydelse eller tro att trygghet måste ge sömn. Generella personjämförelser kan bli förmågeomdömen.",
+        "rootCause": "Översatta motsats-/objektmallar saknade fullständig syntax,dimensionsriktning och åtskillnad mellan känsla och möjlig följd.",
+        "scope": "24 direkttexter och18 vaga texter,40 par/42 texter.",
+        "fix": "Fullständiga dimension-/beteendebeskrivningar,finsk bottenräckvidd,kyla utan krav på behag,kan-form för insomnande och kraftig vind som kraftscen.",
+        "retest": "Alla källans faktiska exerciseHint-/GUI-helperpar och exakta svarskontraster. Gemensam full bankdiff166–168 med individuella före/efter-rader. Ingen faktisk språk-/röst-/enhetsacceptans."
+      }
+    ],
+    "coverage": {
+      "scopedAdjectiveEntries": 94,
+      "totalVocabularyAdjectiveEntries": 122,
+      "scopedPairs": 1128,
+      "byClueLanguage": {
+        "sv": 94,
+        "en": 94,
+        "sr": 94,
+        "de": 94,
+        "es": 94,
+        "fr": 94,
+        "zh-Hans": 94,
+        "ja": 94,
+        "ko": 94,
+        "fi": 94,
+        "nb": 94,
+        "da": 94
+      },
+      "cumulativeEntryIds": [
+        "danish.color.legacy.sv.0060",
+        "danish.color.legacy.sv.0061",
+        "danish.color.legacy.sv.0062",
+        "danish.color.legacy.sv.0063",
+        "danish.color.legacy.sv.0064",
+        "danish.color.legacy.sv.0065",
+        "danish.color.legacy.sv.0066",
+        "danish.color.legacy.sv.0067",
+        "danish.color.legacy.sv.0068",
+        "danish.color.legacy.sv.0069",
+        "danish.color.legacy.sv.0070",
+        "danish.color.legacy.sv.0071",
+        "danish.color.legacy.sv.0072",
+        "danish.color.legacy.sv.0073",
+        "danish.color.legacy.sv.0074",
+        "danish.color.legacy.sv.0075",
+        "danish.color.legacy.sv.0076",
+        "danish.color.legacy.sv.0077",
+        "danish.color.legacy.sv.0078",
+        "danish.color.legacy.sv.0079",
+        "danish.color.legacy.sv.0080",
+        "danish.color.legacy.sv.0081",
+        "danish.color.legacy.sv.0082",
+        "danish.color.legacy.sv.0083",
+        "danish.color.legacy.sv.0084",
+        "danish.color.legacy.sv.0086",
+        "danish.feelings.00",
+        "danish.feelings.01",
+        "danish.feelings.02",
+        "danish.feelings.03",
+        "danish.feelings.04",
+        "danish.feelings.05",
+        "danish.feelings.06",
+        "danish.feelings.07",
+        "danish.feelings.08",
+        "danish.feelings.09",
+        "danish.feelings.10",
+        "danish.feelings.11",
+        "danish.feelings.12",
+        "danish.feelings.13",
+        "danish.feelings.14",
+        "danish.feelings.15",
+        "danish.feelings.16",
+        "danish.feelings.17",
+        "danish.feelings.18",
+        "danish.feelings.19",
+        "danish.property.0",
+        "danish.property.1",
+        "danish.property.2",
+        "danish.property.3",
+        "danish.property.4",
+        "danish.property.5",
+        "danish.property.6",
+        "danish.property.7",
+        "danish.property.8",
+        "danish.property.9",
+        "danish.property.10",
+        "danish.property.11",
+        "danish.property.12",
+        "danish.property.13",
+        "danish.property.14",
+        "danish.property.15",
+        "danish.property.16",
+        "danish.property.17",
+        "danish.property.18",
+        "danish.property.19",
+        "danish.property.more.0",
+        "danish.property.more.1",
+        "danish.property.more.2",
+        "danish.property.more.3",
+        "danish.property.more.4",
+        "danish.property.more.5",
+        "danish.property.more.6",
+        "danish.property.more.7",
+        "danish.property.more.8",
+        "danish.property.more.9",
+        "danish.property.more.10",
+        "danish.property.more.11",
+        "danish.property.more.12",
+        "danish.property.more.13",
+        "danish.property.more.14",
+        "danish.property.more.15",
+        "danish.property.more.16",
+        "danish.property.more.17",
+        "danish.property.more.18",
+        "danish.property.more.19",
+        "danish.property.more.20",
+        "danish.property.more.21",
+        "danish.property.more.22",
+        "danish.property.more.23",
+        "danish.property.more.24",
+        "danish.property.more.25",
+        "danish.property.more.26",
+        "danish.property.more.27"
+      ],
+      "outsideCurrentScopedAdjectiveReview": [
+        {
+          "entryId": "danish.property.more.28",
+          "answer": "UHØFLIG"
+        },
+        {
+          "entryId": "danish.property.more.29",
+          "answer": "ORDENTLIG"
+        },
+        {
+          "entryId": "danish.property.more.30",
+          "answer": "RODET"
+        },
+        {
+          "entryId": "danish.property.more.31",
+          "answer": "FATTIG"
+        },
+        {
+          "entryId": "danish.property.more.32",
+          "answer": "NEM"
+        },
+        {
+          "entryId": "danish.property.more.33",
+          "answer": "FRISK"
+        },
+        {
+          "entryId": "danish.property.more.34",
+          "answer": "MODEN"
+        },
+        {
+          "entryId": "danish.property.more.35",
+          "answer": "LUNKEN"
+        },
+        {
+          "entryId": "danish.expression.5",
+          "answer": "ISKOLD"
+        },
+        {
+          "entryId": "danish.expression.6",
+          "answer": "KUNSTIG"
+        },
+        {
+          "entryId": "danish.expression.7",
+          "answer": "VELKENDT"
+        },
+        {
+          "entryId": "danish.expression.9",
+          "answer": "LANGSIGTET"
+        },
+        {
+          "entryId": "danish.beginner.76.sikker",
+          "answer": "SIKKER"
+        },
+        {
+          "entryId": "danish.beginner.78.full",
+          "answer": "FULD"
+        },
+        {
+          "entryId": "danish.beginner.81.33",
+          "answer": "MÆT"
+        },
+        {
+          "entryId": "danish.beginner.81.34",
+          "answer": "BESKIDT"
+        },
+        {
+          "entryId": "danish.beginner.82.09",
+          "answer": "PÆN"
+        },
+        {
+          "entryId": "danish.beginner.82.10",
+          "answer": "RAR"
+        },
+        {
+          "entryId": "danish.beginner.82.11",
+          "answer": "KLOG"
+        },
+        {
+          "entryId": "danish.beginner.82.12",
+          "answer": "VÅGEN"
+        },
+        {
+          "entryId": "danish.beginner.82.13",
+          "answer": "HALV"
+        },
+        {
+          "entryId": "danish.beginner.82.14",
+          "answer": "VILD"
+        },
+        {
+          "entryId": "danish.beginner.82.15",
+          "answer": "GOD"
+        },
+        {
+          "entryId": "danish.beginner.82.16",
+          "answer": "ENS"
+        },
+        {
+          "entryId": "danish.beginner.89.24",
+          "answer": "DÅRLIG"
+        },
+        {
+          "entryId": "danish.beginner.89.25",
+          "answer": "LUN"
+        },
+        {
+          "entryId": "danish.beginner.89.26",
+          "answer": "SJOV"
+        },
+        {
+          "entryId": "danish.beginner.89.27",
+          "answer": "RASK"
+        }
+      ],
+      "notWholeAdjectiveOrDanishBankAcceptance": true,
+      "note": "Utanför detta avgränsade register innebär inte att äldre individuell granskning saknas. Återanvänd157:s belägg per kategori; maskinella åtkomsttal är inte språkacceptans."
+    },
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 550,
+        "files": 6,
+        "failed": 0,
+        "sharedAcross": [
+          "danish166",
+          "danish167",
+          "danish168"
+        ],
+        "sourceCasesFirstIntegrated": 157,
+        "newlyAuthoredCasesThisRun": 0,
+        "note": "Nya faktiska integrationsprov på färsk bas b1441a88,inte återanvända körningsresultat från run102. Samma prov räknas inte tre gånger."
+      },
+      "coherentThreeBlockBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.property.more.16",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.17",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.18",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.19",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.20",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.21",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.22",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.23",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.24",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.25",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.27",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.28",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.29",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.30",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.31",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.32",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.34",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.expression.5",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.34",
+            "fields": [
+              "hint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.27",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 122,
+        "effectiveChangedTexts": 131,
+        "newExplicitSupportPairs": 13,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T10:17:16.144Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      },
+      "finalStatusTests": {
+        "passed": 23,
+        "files": 2,
+        "failed": 0,
+        "note": "Efter återtagningens verifieringsmetadata,checkpoint/historik och regenerering. Samma slutomtest för alla tre block."
+      }
+    },
+    "next": "Fortsätt nästa avgränsade grupp efter166;se168 för samlad fortsatt ordning. Ingen helbanksacceptans.",
+    "integrationStatus": "reviewed-tested-integration-checkpoint",
+    "remainingVocabularyWordClassesMachineInventory": {
+      "noun": 739,
+      "adjective": 122,
+      "verb": 133,
+      "verbal-expression": 10,
+      "numeral": 45,
+      "proper-noun": 224,
+      "adverbial-expression": 2,
+      "adverb": 26,
+      "interjection": 8,
+      "preposition": 1
+    },
+    "machineInventoryIsNotLinguisticAcceptance": true,
+    "sourceReviewBaseCommit": "5ad9e3643cfc2251d240dad3f0aa30d2609921f4",
+    "sourceReviewDate": "2026-11-14T09:13:35.270486Z",
+    "previousIsolatedVerification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 550,
+        "files": 6,
+        "failed": 0,
+        "newCases": 157,
+        "sharedAcross": [
+          "danish166",
+          "danish167",
+          "danish168"
+        ],
+        "uniqueNewCasesAcrossThreeBlocks": 524,
+        "note": "549/6 före extra registerkontroll;550/6 efter den. Samma omtest räknas inte tre gånger. Endast isolerad startversion,inte konkurrerande main."
+      },
+      "coherentThreeBlockBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.property.more.16",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.17",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.18",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.19",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.20",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.21",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.22",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.23",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.24",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.25",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.27",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.28",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.29",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.30",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.31",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.32",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.34",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.expression.5",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.34",
+            "fields": [
+              "hint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.27",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 122,
+        "effectiveChangedTexts": 131,
+        "newExplicitSupportPairs": 13,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T09:20:44.198Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "run": 103,
+      "sourceRun": 102,
+      "sourceDraft": "Blomkampen-danish166-168-run102-verifierat-osparat-utkast.zip",
+      "competingCommitInPreviousRun": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+      "newSemanticReviewPairsThisRun": 0,
+      "previouslyReviewedPairsFirstIntegratedHere": 144,
+      "comparison": "Alla12 nya käll-/script-/test-/rapportfiler saknas på färsk main. Bytejämförda med bevarat ZIP. Byggkedjan skiljer endast i tre godkända apply-rader. Färsk status,historik och matris bevaras och kompletteras,inte ersatta av utkastets snapshots."
+    },
+    "previousConcurrentMain": {
+      "head": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+      "files": [
+        "src/components/HintCard.tsx"
+      ],
+      "commits": [
+        {
+          "sha": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+          "message": "Show a compact localized clue label and lightbulb in the word game",
+          "date": "2026-11-14T09:17:37Z"
+        }
+      ]
+    }
+  },
+  "danish167": {
+    "id": "danish167",
+    "date": "2026-11-14T10:15:50.168464Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 144,
+    "changedPairs": 44,
+    "changedTexts": 49,
+    "reviewLevel": "144 faktiska par individuellt modellbedömda med känt facit i valda betydelser;ingen blind elev-/modersmåls-/TTS-/browser-/iPad-acceptans.",
+    "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
+    "complete": false,
+    "source": "content/source/danish-167.json",
+    "report": "docs/content-review/danish-clues-167.json",
+    "publishedDanishEntries": 1705,
+    "scope": "144 par för12 danska adjektiv på12 ledtrådsspråk.44 par/49 texter förbättrade,100 par behållna;0 nya ord.",
+    "findings": [
+      {
+        "id": "adjective-context-167",
+        "type": "confirmed-pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "NEM jämför med ett tal alla klarar. MODEN-banan kräver att växa mer. FATTIG vague anger pengar i stället för familjs resurser. ISKOLD beskriver smärtande fingrar vid fruset glas; de/ja direkt är svagare än iskall.",
+        "impact": "Svårighet och ekonomiska resurser riskerar att bli fasta elevomdömen. Mognad förväxlas med storlek och köldexempel förutsätter obehag vid beröring.",
+        "rootCause": "Generiska motsats-/jämförelsemallar och kroppsscener preciserade inte relativa förutsättningar eller vald egenskap.",
+        "scope": "44 par/49 texter;se individuella före/efter-rader för varje språk.",
+        "fix": "Relativ lätthet,mognad snarare än tillväxt,beskriven familjs nödvändiga inköp,naturlig asiatisk direkttext och vatten i flaska som blivit till is.",
+        "retest": "Alla källans faktiska exerciseHint-/GUI-helperpar och exakta svarskontraster. Gemensam full bankdiff166–168 med individuella före/efter-rader. Ingen faktisk språk-/röst-/enhetsacceptans."
+      }
+    ],
+    "coverage": {
+      "scopedAdjectiveEntries": 106,
+      "totalVocabularyAdjectiveEntries": 122,
+      "scopedPairs": 1272,
+      "byClueLanguage": {
+        "sv": 106,
+        "en": 106,
+        "sr": 106,
+        "de": 106,
+        "es": 106,
+        "fr": 106,
+        "zh-Hans": 106,
+        "ja": 106,
+        "ko": 106,
+        "fi": 106,
+        "nb": 106,
+        "da": 106
+      },
+      "cumulativeEntryIds": [
+        "danish.color.legacy.sv.0060",
+        "danish.color.legacy.sv.0061",
+        "danish.color.legacy.sv.0062",
+        "danish.color.legacy.sv.0063",
+        "danish.color.legacy.sv.0064",
+        "danish.color.legacy.sv.0065",
+        "danish.color.legacy.sv.0066",
+        "danish.color.legacy.sv.0067",
+        "danish.color.legacy.sv.0068",
+        "danish.color.legacy.sv.0069",
+        "danish.color.legacy.sv.0070",
+        "danish.color.legacy.sv.0071",
+        "danish.color.legacy.sv.0072",
+        "danish.color.legacy.sv.0073",
+        "danish.color.legacy.sv.0074",
+        "danish.color.legacy.sv.0075",
+        "danish.color.legacy.sv.0076",
+        "danish.color.legacy.sv.0077",
+        "danish.color.legacy.sv.0078",
+        "danish.color.legacy.sv.0079",
+        "danish.color.legacy.sv.0080",
+        "danish.color.legacy.sv.0081",
+        "danish.color.legacy.sv.0082",
+        "danish.color.legacy.sv.0083",
+        "danish.color.legacy.sv.0084",
+        "danish.color.legacy.sv.0086",
+        "danish.feelings.00",
+        "danish.feelings.01",
+        "danish.feelings.02",
+        "danish.feelings.03",
+        "danish.feelings.04",
+        "danish.feelings.05",
+        "danish.feelings.06",
+        "danish.feelings.07",
+        "danish.feelings.08",
+        "danish.feelings.09",
+        "danish.feelings.10",
+        "danish.feelings.11",
+        "danish.feelings.12",
+        "danish.feelings.13",
+        "danish.feelings.14",
+        "danish.feelings.15",
+        "danish.feelings.16",
+        "danish.feelings.17",
+        "danish.feelings.18",
+        "danish.feelings.19",
+        "danish.property.0",
+        "danish.property.1",
+        "danish.property.2",
+        "danish.property.3",
+        "danish.property.4",
+        "danish.property.5",
+        "danish.property.6",
+        "danish.property.7",
+        "danish.property.8",
+        "danish.property.9",
+        "danish.property.10",
+        "danish.property.11",
+        "danish.property.12",
+        "danish.property.13",
+        "danish.property.14",
+        "danish.property.15",
+        "danish.property.16",
+        "danish.property.17",
+        "danish.property.18",
+        "danish.property.19",
+        "danish.property.more.0",
+        "danish.property.more.1",
+        "danish.property.more.2",
+        "danish.property.more.3",
+        "danish.property.more.4",
+        "danish.property.more.5",
+        "danish.property.more.6",
+        "danish.property.more.7",
+        "danish.property.more.8",
+        "danish.property.more.9",
+        "danish.property.more.10",
+        "danish.property.more.11",
+        "danish.property.more.12",
+        "danish.property.more.13",
+        "danish.property.more.14",
+        "danish.property.more.15",
+        "danish.property.more.16",
+        "danish.property.more.17",
+        "danish.property.more.18",
+        "danish.property.more.19",
+        "danish.property.more.20",
+        "danish.property.more.21",
+        "danish.property.more.22",
+        "danish.property.more.23",
+        "danish.property.more.24",
+        "danish.property.more.25",
+        "danish.property.more.26",
+        "danish.property.more.27",
+        "danish.property.more.28",
+        "danish.property.more.29",
+        "danish.property.more.30",
+        "danish.property.more.31",
+        "danish.property.more.32",
+        "danish.property.more.33",
+        "danish.property.more.34",
+        "danish.property.more.35",
+        "danish.expression.5",
+        "danish.expression.6",
+        "danish.expression.7",
+        "danish.expression.9"
+      ],
+      "outsideCurrentScopedAdjectiveReview": [
+        {
+          "entryId": "danish.beginner.76.sikker",
+          "answer": "SIKKER"
+        },
+        {
+          "entryId": "danish.beginner.78.full",
+          "answer": "FULD"
+        },
+        {
+          "entryId": "danish.beginner.81.33",
+          "answer": "MÆT"
+        },
+        {
+          "entryId": "danish.beginner.81.34",
+          "answer": "BESKIDT"
+        },
+        {
+          "entryId": "danish.beginner.82.09",
+          "answer": "PÆN"
+        },
+        {
+          "entryId": "danish.beginner.82.10",
+          "answer": "RAR"
+        },
+        {
+          "entryId": "danish.beginner.82.11",
+          "answer": "KLOG"
+        },
+        {
+          "entryId": "danish.beginner.82.12",
+          "answer": "VÅGEN"
+        },
+        {
+          "entryId": "danish.beginner.82.13",
+          "answer": "HALV"
+        },
+        {
+          "entryId": "danish.beginner.82.14",
+          "answer": "VILD"
+        },
+        {
+          "entryId": "danish.beginner.82.15",
+          "answer": "GOD"
+        },
+        {
+          "entryId": "danish.beginner.82.16",
+          "answer": "ENS"
+        },
+        {
+          "entryId": "danish.beginner.89.24",
+          "answer": "DÅRLIG"
+        },
+        {
+          "entryId": "danish.beginner.89.25",
+          "answer": "LUN"
+        },
+        {
+          "entryId": "danish.beginner.89.26",
+          "answer": "SJOV"
+        },
+        {
+          "entryId": "danish.beginner.89.27",
+          "answer": "RASK"
+        }
+      ],
+      "notWholeAdjectiveOrDanishBankAcceptance": true,
+      "note": "Utanför detta avgränsade register innebär inte att äldre individuell granskning saknas. Återanvänd157:s belägg per kategori; maskinella åtkomsttal är inte språkacceptans."
+    },
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 550,
+        "files": 6,
+        "failed": 0,
+        "sharedAcross": [
+          "danish166",
+          "danish167",
+          "danish168"
+        ],
+        "sourceCasesFirstIntegrated": 157,
+        "newlyAuthoredCasesThisRun": 0,
+        "note": "Nya faktiska integrationsprov på färsk bas b1441a88,inte återanvända körningsresultat från run102. Samma prov räknas inte tre gånger."
+      },
+      "coherentThreeBlockBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.property.more.16",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.17",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.18",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.19",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.20",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.21",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.22",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.23",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.24",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.25",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.27",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.28",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.29",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.30",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.31",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.32",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.34",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.expression.5",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.34",
+            "fields": [
+              "hint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.27",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 122,
+        "effectiveChangedTexts": 131,
+        "newExplicitSupportPairs": 13,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T10:17:16.144Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      },
+      "finalStatusTests": {
+        "passed": 23,
+        "files": 2,
+        "failed": 0,
+        "note": "Efter återtagningens verifieringsmetadata,checkpoint/historik och regenerering. Samma slutomtest för alla tre block."
+      }
+    },
+    "next": "Fortsätt nästa avgränsade grupp efter167;se168 för samlad fortsatt ordning. Ingen helbanksacceptans.",
+    "integrationStatus": "reviewed-tested-integration-checkpoint",
+    "remainingVocabularyWordClassesMachineInventory": {
+      "noun": 739,
+      "adjective": 122,
+      "verb": 133,
+      "verbal-expression": 10,
+      "numeral": 45,
+      "proper-noun": 224,
+      "adverbial-expression": 2,
+      "adverb": 26,
+      "interjection": 8,
+      "preposition": 1
+    },
+    "machineInventoryIsNotLinguisticAcceptance": true,
+    "sourceReviewBaseCommit": "5ad9e3643cfc2251d240dad3f0aa30d2609921f4",
+    "sourceReviewDate": "2026-11-14T09:15:35.800720Z",
+    "previousIsolatedVerification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 550,
+        "files": 6,
+        "failed": 0,
+        "newCases": 157,
+        "sharedAcross": [
+          "danish166",
+          "danish167",
+          "danish168"
+        ],
+        "uniqueNewCasesAcrossThreeBlocks": 524,
+        "note": "549/6 före extra registerkontroll;550/6 efter den. Samma omtest räknas inte tre gånger. Endast isolerad startversion,inte konkurrerande main."
+      },
+      "coherentThreeBlockBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.property.more.16",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.17",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.18",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.19",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.20",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.21",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.22",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.23",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.24",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.25",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.27",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.28",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.29",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.30",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.31",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.32",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.34",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.expression.5",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.34",
+            "fields": [
+              "hint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.27",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 122,
+        "effectiveChangedTexts": 131,
+        "newExplicitSupportPairs": 13,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T09:20:44.198Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "run": 103,
+      "sourceRun": 102,
+      "sourceDraft": "Blomkampen-danish166-168-run102-verifierat-osparat-utkast.zip",
+      "competingCommitInPreviousRun": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+      "newSemanticReviewPairsThisRun": 0,
+      "previouslyReviewedPairsFirstIntegratedHere": 144,
+      "comparison": "Alla12 nya käll-/script-/test-/rapportfiler saknas på färsk main. Bytejämförda med bevarat ZIP. Byggkedjan skiljer endast i tre godkända apply-rader. Färsk status,historik och matris bevaras och kompletteras,inte ersatta av utkastets snapshots."
+    },
+    "previousConcurrentMain": {
+      "head": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+      "files": [
+        "src/components/HintCard.tsx"
+      ],
+      "commits": [
+        {
+          "sha": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+          "message": "Show a compact localized clue label and lightbulb in the word game",
+          "date": "2026-11-14T09:17:37Z"
+        }
+      ]
+    }
+  },
+  "danish168": {
+    "id": "danish168",
+    "date": "2026-11-14T10:15:50.171688Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 192,
+    "changedPairs": 38,
+    "changedTexts": 40,
+    "reviewLevel": "192 faktiska par individuellt modellbedömda med känt facit i valda betydelser. Ingen blind elev-/modersmåls-/TTS-/browser-/iPad-acceptans.",
+    "baseCommit": "b1441a88973e16bd819b18fe86be1014b86f40a5",
+    "complete": false,
+    "source": "content/source/danish-168.json",
+    "report": "docs/content-review/danish-clues-168.json",
+    "publishedDanishEntries": 1705,
+    "scope": "192 par för16 danska adjektiv på12 ledtrådsspråk.38 par/40 texter förbättrade,154 par behållna;0 nya ord.",
+    "findings": [
+      {
+        "id": "adjective-context-168",
+        "type": "confirmed-pedagogical-improvement",
+        "priority": "P2",
+        "reproduction": "BESKIDT direkt kräver tvätt för alla föremål. SJOV anger att alla skrattar;en/ko direkt gör skratt nödvändigt. RASK kopplar feberfrihet till att återvända till skolan. MÆT de/nb saknar mellanrum efter komma.",
+        "impact": "Eleven kan uppfatta exempel som hygien-/känslo-/skolnärvaroregler. Barn som inte skrattar åt samma sak får onödigt snäv betydelse.",
+        "rootCause": "Vanliga associationer uttrycktes som nödvändiga krav eller som allas reaktion,och återhämtningsscenen blandades med skolnärvarobeslut.",
+        "scope": "38 par/40 texter:12 smutsdefinitioner,12 skrattmöjligheter,2 skrattdefinitioner,12 återhämtningsscener och2 mellanrum.154 övriga par behållna.",
+        "fix": "Smuts utan tvättkrav,några kan skratta,återvunnen energi/lekvilja som möjlig scen utan närvarobesked samt korrekt interpunktion.",
+        "retest": "Alla källans faktiska exerciseHint-/GUI-helperpar och exakta svarskontraster. Gemensam full bankdiff166–168 med individuella före/efter-rader. Ingen faktisk språk-/röst-/enhetsacceptans."
+      }
+    ],
+    "coverage": {
+      "scopedAdjectiveEntries": 122,
+      "totalVocabularyAdjectiveEntries": 122,
+      "scopedPairs": 1464,
+      "byClueLanguage": {
+        "sv": 122,
+        "en": 122,
+        "sr": 122,
+        "de": 122,
+        "es": 122,
+        "fr": 122,
+        "zh-Hans": 122,
+        "ja": 122,
+        "ko": 122,
+        "fi": 122,
+        "nb": 122,
+        "da": 122
+      },
+      "cumulativeEntryIds": [
+        "danish.color.legacy.sv.0060",
+        "danish.color.legacy.sv.0061",
+        "danish.color.legacy.sv.0062",
+        "danish.color.legacy.sv.0063",
+        "danish.color.legacy.sv.0064",
+        "danish.color.legacy.sv.0065",
+        "danish.color.legacy.sv.0066",
+        "danish.color.legacy.sv.0067",
+        "danish.color.legacy.sv.0068",
+        "danish.color.legacy.sv.0069",
+        "danish.color.legacy.sv.0070",
+        "danish.color.legacy.sv.0071",
+        "danish.color.legacy.sv.0072",
+        "danish.color.legacy.sv.0073",
+        "danish.color.legacy.sv.0074",
+        "danish.color.legacy.sv.0075",
+        "danish.color.legacy.sv.0076",
+        "danish.color.legacy.sv.0077",
+        "danish.color.legacy.sv.0078",
+        "danish.color.legacy.sv.0079",
+        "danish.color.legacy.sv.0080",
+        "danish.color.legacy.sv.0081",
+        "danish.color.legacy.sv.0082",
+        "danish.color.legacy.sv.0083",
+        "danish.color.legacy.sv.0084",
+        "danish.color.legacy.sv.0086",
+        "danish.feelings.00",
+        "danish.feelings.01",
+        "danish.feelings.02",
+        "danish.feelings.03",
+        "danish.feelings.04",
+        "danish.feelings.05",
+        "danish.feelings.06",
+        "danish.feelings.07",
+        "danish.feelings.08",
+        "danish.feelings.09",
+        "danish.feelings.10",
+        "danish.feelings.11",
+        "danish.feelings.12",
+        "danish.feelings.13",
+        "danish.feelings.14",
+        "danish.feelings.15",
+        "danish.feelings.16",
+        "danish.feelings.17",
+        "danish.feelings.18",
+        "danish.feelings.19",
+        "danish.property.0",
+        "danish.property.1",
+        "danish.property.2",
+        "danish.property.3",
+        "danish.property.4",
+        "danish.property.5",
+        "danish.property.6",
+        "danish.property.7",
+        "danish.property.8",
+        "danish.property.9",
+        "danish.property.10",
+        "danish.property.11",
+        "danish.property.12",
+        "danish.property.13",
+        "danish.property.14",
+        "danish.property.15",
+        "danish.property.16",
+        "danish.property.17",
+        "danish.property.18",
+        "danish.property.19",
+        "danish.property.more.0",
+        "danish.property.more.1",
+        "danish.property.more.2",
+        "danish.property.more.3",
+        "danish.property.more.4",
+        "danish.property.more.5",
+        "danish.property.more.6",
+        "danish.property.more.7",
+        "danish.property.more.8",
+        "danish.property.more.9",
+        "danish.property.more.10",
+        "danish.property.more.11",
+        "danish.property.more.12",
+        "danish.property.more.13",
+        "danish.property.more.14",
+        "danish.property.more.15",
+        "danish.property.more.16",
+        "danish.property.more.17",
+        "danish.property.more.18",
+        "danish.property.more.19",
+        "danish.property.more.20",
+        "danish.property.more.21",
+        "danish.property.more.22",
+        "danish.property.more.23",
+        "danish.property.more.24",
+        "danish.property.more.25",
+        "danish.property.more.26",
+        "danish.property.more.27",
+        "danish.property.more.28",
+        "danish.property.more.29",
+        "danish.property.more.30",
+        "danish.property.more.31",
+        "danish.property.more.32",
+        "danish.property.more.33",
+        "danish.property.more.34",
+        "danish.property.more.35",
+        "danish.expression.5",
+        "danish.expression.6",
+        "danish.expression.7",
+        "danish.expression.9",
+        "danish.beginner.76.sikker",
+        "danish.beginner.78.full",
+        "danish.beginner.81.33",
+        "danish.beginner.81.34",
+        "danish.beginner.82.09",
+        "danish.beginner.82.10",
+        "danish.beginner.82.11",
+        "danish.beginner.82.12",
+        "danish.beginner.82.13",
+        "danish.beginner.82.14",
+        "danish.beginner.82.15",
+        "danish.beginner.82.16",
+        "danish.beginner.89.24",
+        "danish.beginner.89.25",
+        "danish.beginner.89.26",
+        "danish.beginner.89.27"
+      ],
+      "outsideCurrentScopedAdjectiveReview": [],
+      "notWholeAdjectiveOrDanishBankAcceptance": true,
+      "note": "Utanför detta avgränsade register innebär inte att äldre individuell granskning saknas. Återanvänd157:s belägg per kategori; maskinella åtkomsttal är inte språkacceptans."
+    },
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 550,
+        "files": 6,
+        "failed": 0,
+        "sharedAcross": [
+          "danish166",
+          "danish167",
+          "danish168"
+        ],
+        "sourceCasesFirstIntegrated": 210,
+        "newlyAuthoredCasesThisRun": 0,
+        "note": "Nya faktiska integrationsprov på färsk bas b1441a88,inte återanvända körningsresultat från run102. Samma prov räknas inte tre gånger."
+      },
+      "coherentThreeBlockBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.property.more.16",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.17",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.18",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.19",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.20",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.21",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.22",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.23",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.24",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.25",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.27",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.28",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.29",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.30",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.31",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.32",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.34",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.expression.5",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.34",
+            "fields": [
+              "hint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.27",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 122,
+        "effectiveChangedTexts": 131,
+        "newExplicitSupportPairs": 13,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T10:17:16.144Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      },
+      "finalStatusTests": {
+        "passed": 23,
+        "files": 2,
+        "failed": 0,
+        "note": "Efter återtagningens verifieringsmetadata,checkpoint/historik och regenerering. Samma slutomtest för alla tre block."
+      }
+    },
+    "next": "Fortsätt dansk kategori-/tematäckning och övriga ordklasser med individuella belägg157. Samtliga122 nuvarande vanliga adjektiv har avgränsade modellbedömningar på12 ledtrådsspråk i159–168 (1464 par),men detta är inte full språklig/modersmåls-/elevacceptans. Återräkna inte dessa,tio verbförbindelser eller133 verb. Fem exakta sångkontexter/Trollmor,övrig bank och verklig språk-/röst-/enhetsacceptans kvarstår;därefter isländska→italienska→en-US→en-CA→en-AU. Ingen väntespärr från Bornholmslek.",
+    "integrationStatus": "reviewed-tested-integration-checkpoint",
+    "remainingVocabularyWordClassesMachineInventory": {
+      "noun": 739,
+      "adjective": 122,
+      "verb": 133,
+      "verbal-expression": 10,
+      "numeral": 45,
+      "proper-noun": 224,
+      "adverbial-expression": 2,
+      "adverb": 26,
+      "interjection": 8,
+      "preposition": 1
+    },
+    "machineInventoryIsNotLinguisticAcceptance": true,
+    "sourceReviewBaseCommit": "5ad9e3643cfc2251d240dad3f0aa30d2609921f4",
+    "sourceReviewDate": "2026-11-14T09:17:06.831695Z",
+    "previousIsolatedVerification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 550,
+        "files": 6,
+        "failed": 0,
+        "newCases": 210,
+        "sharedAcross": [
+          "danish166",
+          "danish167",
+          "danish168"
+        ],
+        "uniqueNewCasesAcrossThreeBlocks": 524,
+        "note": "549/6 före extra registerkontroll;550/6 efter den. Samma omtest räknas inte tre gånger. Endast isolerad startversion,inte konkurrerande main."
+      },
+      "coherentThreeBlockBankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.property.more.16",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.17",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.18",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.19",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.20",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.21",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.22",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.23",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.24",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.25",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.27",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.28",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.29",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.30",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.31",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.32",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.property.more.34",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.expression.5",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.33",
+            "fields": [
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.81.34",
+            "fields": [
+              "hint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.26",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          },
+          {
+            "entryId": "danish.beginner.89.27",
+            "fields": [
+              "vagueHint",
+              "hintTranslations"
+            ]
+          }
+        ],
+        "effectiveChangedPairs": 122,
+        "effectiveChangedTexts": 131,
+        "newExplicitSupportPairs": 13,
+        "newRuntimeIds": [],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true
+      },
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T09:20:44.198Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "recovery": {
+      "run": 103,
+      "sourceRun": 102,
+      "sourceDraft": "Blomkampen-danish166-168-run102-verifierat-osparat-utkast.zip",
+      "competingCommitInPreviousRun": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+      "newSemanticReviewPairsThisRun": 0,
+      "previouslyReviewedPairsFirstIntegratedHere": 192,
+      "comparison": "Alla12 nya käll-/script-/test-/rapportfiler saknas på färsk main. Bytejämförda med bevarat ZIP. Byggkedjan skiljer endast i tre godkända apply-rader. Färsk status,historik och matris bevaras och kompletteras,inte ersatta av utkastets snapshots."
+    },
+    "previousConcurrentMain": {
+      "head": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+      "files": [
+        "src/components/HintCard.tsx"
+      ],
+      "commits": [
+        {
+          "sha": "6834ca2aaaaa1aa306e932676bb3e0e5a0762d07",
+          "message": "Show a compact localized clue label and lightbulb in the word game",
+          "date": "2026-11-14T09:17:37Z"
+        }
+      ]
     }
   }
 }

@@ -3635,3 +3635,24 @@ Gemensam verifiering164–165:497 tester/6 filer godkända,314 nya testfall i tv
 Separat gemensam testrättning: första körningen496 pass/1 fail eftersom isländskt käll-QA-test låste global aktiv ljudlokal till is. Färsk main hade gått till it. Testet följer nu språkets egen checkpoint för historik och global aktuell projektion oberoende av språkval. Fyra äldre explicit-any-fel i samma testfil rättades med en ID/workstream-typ efter riktad lint. Efter rättning497/497 samt riktad lint och app-TSC godkända. Ingen ljudbank eller ljud-/GUI-checkpoint ändrad och inga extra ord/par räknas för testrättningen. Faktisk TTS/browser/iPad och oberoende språkacceptans kvarstår. Ingen Cloudflare-prob,manuell deployment eller schemauppdatering.
 
 Slutligt omtest efter checkpoint165,historik,gemensam testtypning och regenerering:497/497 i6 filer godkända. Sparning med färsk main och expected-SHA; ingen separat deployment.
+
+
+### Stora arbetslistan – xx:16 · återtagning danish166 · 2026-11-14T10:15:50.164120Z
+
+144 par för12 danska adjektiv på12 ledtrådsspråk.40 par/42 texter förbättrade,104 par behållna;0 nya ord. Tidigare individuellt modellbedömda par återtas från run102 efter bytejämförelse med bevarat ZIP och inventering mot färsk main.0 ytterligare semantiska granskningar räknas här. Källans datum är ursprunglig granskning;checkpointens datum är återtagningen. Fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest:docs/content-review/danish-clues-166.json.
+
+
+### Stora arbetslistan – xx:16 · återtagning danish167 · 2026-11-14T10:15:50.168464Z
+
+144 par för12 danska adjektiv på12 ledtrådsspråk.44 par/49 texter förbättrade,100 par behållna;0 nya ord. Tidigare individuellt modellbedömda par återtas från run102 efter bytejämförelse med bevarat ZIP och inventering mot färsk main.0 ytterligare semantiska granskningar räknas här. Källans datum är ursprunglig granskning;checkpointens datum är återtagningen. Fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest:docs/content-review/danish-clues-167.json.
+
+
+### Stora arbetslistan – xx:16 · återtagning danish168 · 2026-11-14T10:15:50.171688Z
+
+192 par för16 danska adjektiv på12 ledtrådsspråk.38 par/40 texter förbättrade,154 par behållna;0 nya ord. Tidigare individuellt modellbedömda par återtas från run102 efter bytejämförelse med bevarat ZIP och inventering mot färsk main.0 ytterligare semantiska granskningar räknas här. Källans datum är ursprunglig granskning;checkpointens datum är återtagningen. Fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest:docs/content-review/danish-clues-168.json.
+
+Historisk avbruten run102:main ändrades till6834ca2 (HintCard.tsx) under arbetet;ingen GitHub-sparning eller automatisk överlagring gjordes. Utkastet bevarades med550 tester och bygge mot dåvarande startbas. Denna återtagning utgår i stället från b1441a88 och bevarar senare HintCard,storleks-/ljudknapps-UI samt italienska Bornholmslek-utkast,status och historik. Nya integrationsresultat krävs före sparning.
+
+Återtagningens nya integrationsverifiering166–168 mot b1441a88:550 tester/6 filer,app-TSC (4GiB),riktad lint,Node-syntax,innehålls-/produktionsbygge och20460 faktiska danska ledtrådsuppslag godkända. Helbankdiff bevarar alla data utom tillåtna ledtrådsfält i24 danska poster:122 par/131 texter.480 tidigare individuellt modellbedömda par införs för första gången;0 ytterligare semantiska granskningar och0 nya ord räknas för återtagningen.13 tidigare fallbackpar materialiseras utan extra texträknare.1464 unika par för122 nuvarande vokabuläradjektiv i159–168 avstäms,inte modersmåls-/elev-/röst-/enhetsacceptans. Verklig TTS/browser/iPad och full dansk kategori-/tematäckning,fem sångkontexter/Trollmor samt övrig huvudlista kvarstår. Ingen GUI-/ljudcheckpoint flyttad,Cloudflare-prob,manuell deployment eller schemauppdatering.
+
+Slutligt statusomtest efter återtagen checkpoint168 och regenerering:23/23 i2 filer godkända. Tidigare status-/historik-/matrisposter och14 övriga färska GUI-/ljudfiler bevarade exakt där inga ordinarie rapporttillägg gjorts. GitHub-sparning skyddas av färsk main och expected-SHA.
