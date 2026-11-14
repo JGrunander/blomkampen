@@ -2860,5 +2860,32 @@
     "reviewedPairs": 144,
     "publishedEntries": 1705,
     "report": "docs/content-review/danish-clues-156.json"
+  },
+  {
+    "id": "soundPlayIs10PerTaskReviewLedgerQA",
+    "date": "2026-11-14T05:49:31.428Z",
+    "language": "is",
+    "workstream": "sound-play",
+    "outcome": "163 isländska källutkast fick individuell revisionskö med 975 öppna evidenskrav; 0 spelbara.",
+    "summary": "Is10: 36 meningar, 47 stavelseord, 25 första-ljud-, 20 syntes-, 14 rim- och 21 slutljudsutkast kopplade till stabila käll-ID. 975 separata krav på verkligt språk-/ljud-, bild-/rättighets-, browser- och iPad-prov. 1383 V8-källassertioner, 0 fel, fyra negativa kontrollfall fångades. Node-validator och fem Vitest-fall skrivna men inte exekverade. Inga nya grunduppgifter/ljud/bilder.",
+    "remaining": "Isländska: 163 separata oaktiverade källutkast, 0 spelbara. Individuellt revisionsregister docs/content-review/is-acceptance-queue-2026-11-14.json har 975 öppna och 0 godkända språk-/ljud-/bild-/browser-/iPad-kontroller. Kör Node-ledgervalidering, Vitest, TypeScript, fulla byggen; inhämta verklig is-IS TTS, modersmålsbedömning och sakljudslyssning. Ingen ContentLanguage-registrering.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "newBaseTasks": 0,
+    "baseTasks": 0,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "draftBaseTasks": 163,
+    "reviewRows": 163,
+    "openReviewGates": 975,
+    "acceptedReviewGates": 0,
+    "sourceJavascriptAssertions": 1383,
+    "sourceErrors": 0,
+    "negativeRegressionProbesExecuted": 4,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "report": "docs/content-review/sound-play-is-10-per-task-review-ledger-qa.json"
   }
 ]
