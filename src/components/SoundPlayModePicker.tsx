@@ -85,6 +85,8 @@ const japaneseDescriptions: Partial<Record<SoundPlayMode,string>> = {
   syllables:"文字の数ではなく、聞こえる拍を数えます。っ・ん・長い母音も一拍。",
   blend:"音をゆっくりつなげて、ことばをつくります。",
   onset:"はじめに聞こえる音をえらびます。",
+  oddOnset:"三つのことばをきいてね。二つは同じ拍ではじまるよ。ちがうのはどれ？",
+  removePart:"くっついたことばから、言われた部分をとって、のこったことばの絵をえらぼう。",
   memory:"聞こえた三つのことばの順番をおぼえる、べつのあそびです。",
   first:"さいしょに聞こえたことばは？",
   middle:"まんなかに聞こえたことばは？",

@@ -11946,8 +11946,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "zh-Hans",
-    "latestCheckpoint": "soundPlayZhChallenge01GameIntegrationQA",
+    "activeLocale": "ja",
+    "latestCheckpoint": "soundPlayJaChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11965,7 +11965,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-zh-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-ja-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12945,9 +12945,9 @@
         "historicalAllAndCourseTotalsUnchanged": true
       },
       "ja": {
-        "status": "Ja01: 60 uttryckligen segmenterade japanska mora-facit i huvudleken; minnet separerat. Källkontroll klar, ljud-/enhetstest öppna.",
+        "status": "JaChallenge01:31 japanska första-mora-trior och20 delborttagningar käll-/kodintegrerade, ljud- och enhetstester öppna.",
         "baseTasks": 382,
-        "remaining": "Japanese natural sentence word boundaries not yet individually approved; no new sentence-count exercises. Ja-JP listening for all 60 new mora words, 10 existing object sound clips/pictures, independent human phonology, full Vitest/TypeScript/build, browser/playback/skip/retry and physical iPad QA. Next Korean after feasible Japanese source QA.",
+        "remaining": "Japanese natural sentence word boundaries not yet individually approved; no new sentence-count exercises. Ja-JP listening for all 60 new mora words, 10 existing object sound clips/pictures, independent human phonology, full Vitest/TypeScript/build, browser/playback/skip/retry and physical iPad QA. Next Korean after feasible Japanese source QA. 51 nya ljudövningar källintegrerade; ja-JP TTS/native, barnbild/rättigheter, Vitest/TSC/build, browser och iPad öppna. Nästa ko. Äldre382/3382 historiska.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12984,10 +12984,43 @@
             "baseTasks": 5306,
             "variants": 5306,
             "separateFromAll": true
+          },
+          "oddOnset": {
+            "baseTasks": 31,
+            "variants": 31,
+            "sourceIntegrated": true,
+            "realVoiceAccepted": false
+          },
+          "removePart": {
+            "baseTasks": 20,
+            "variants": 20,
+            "sourceIntegrated": true,
+            "realVoiceAccepted": false
           }
         },
         "variants": 3382,
-        "separateMemoryVariants": 5306
+        "separateMemoryVariants": 5306,
+        "latestCheckpoint": "soundPlayJaChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-ja-challenge-01-2026-11-14.json",
+        "newChallengeBaseTasks": 51,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 31,
+          "removePart": 20
+        },
+        "provisionalPictureOverrides": 34,
+        "sourceAssertionsInLatestBlock": 298,
+        "historicalAllAndCourseTotalsUnchanged": true,
+        "newChallengeAcceptance": {
+          "jaJpVoice": false,
+          "nativeLinguistics": false,
+          "childPictures": false,
+          "rights": false,
+          "vitest": false,
+          "fullTypecheck": false,
+          "productionBuild": false,
+          "browser": false,
+          "iPad": false
+        }
       },
       "ko": {
         "status": "Ko03: 22 källgranskade koreanska slutljudskontraster i sju koda-klasser; ko-KR/röst och enhetsprov öppna.",

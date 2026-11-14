@@ -46,7 +46,7 @@ export const chineseModes = [
   {value:"last",label:"听一听：最后一个"}
 ] as const;
 
-const japaneseModes = [
+export const japaneseModes = [
   {value:"course",label:"じゅんばんにれんしゅう"},
   {value:"all",label:"いろいろな音あそび"},
   {value:"listen",label:"音をききわける"},
@@ -54,6 +54,8 @@ const japaneseModes = [
   {value:"syllables",label:"拍（モーラ）をたたく"},
   {value:"blend",label:"音をつなげる"},
   {value:"onset",label:"はじめの音をきく"},
+  {value:"oddOnset",label:"はじめの音がちがうのは？"},
+  {value:"removePart",label:"ことばの一部をとろう"},
   {value:"memory",label:"べつのあそび・きくきおく"},
   {value:"first",label:"さいしょにきいたことば"},
   {value:"middle",label:"まんなかにきいたことば"},
