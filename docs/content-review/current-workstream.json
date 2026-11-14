@@ -11645,7 +11645,7 @@
       "en-AU"
     ],
     "activeLocale": "is",
-    "latestCheckpoint": "soundPlayIs10PerTaskReviewLedgerQA",
+    "latestCheckpoint": "soundPlayIs11DryRunNextReplaySafetyQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11663,7 +11663,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-is-10-per-task-review-ledger-qa.json",
+    "report": "docs/content-review/sound-play-is-11-dry-run-next-replay-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12605,7 +12605,7 @@
         "remaining": "22 ko slutljud (sju coda-klasser), 48 eojeol-fraser och 50 stavelseord behöver faktisk ko-KR uttals-/TTS-acceptans; 10 sakljud/klipprättigheter, full Vitest/TypeScript/bygge, webbläsare/omförsök/Nästa och fysisk iPad står öppna. Därefter isländska."
       },
       "is": {
-        "status": "Is10: Individuell evidensbaserad revisionskö för 163 isländska källuppgifter, 975 öppna kontroller, fortfarande 0 spelbara.",
+        "status": "Is11: isolerad Nästa/omförsök/replay-modell testad för 163 utkast; samtliga oaktiverade.",
         "complete": false,
         "baseTasks": 0,
         "variants": 0,
@@ -12621,9 +12621,9 @@
         "newPlayableBaseTasks": 0,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayIs10PerTaskReviewLedgerQA",
-        "report": "docs/content-review/sound-play-is-10-per-task-review-ledger-qa.json",
-        "remaining": "Isländska: 163 separata oaktiverade källutkast, 0 spelbara. Individuellt revisionsregister docs/content-review/is-acceptance-queue-2026-11-14.json har 975 öppna och 0 godkända språk-/ljud-/bild-/browser-/iPad-kontroller. Kör Node-ledgervalidering, Vitest, TypeScript, fulla byggen; inhämta verklig is-IS TTS, modersmålsbedömning och sakljudslyssning. Ingen ContentLanguage-registrering.",
+        "latestCheckpoint": "soundPlayIs11DryRunNextReplaySafetyQA",
+        "report": "docs/content-review/sound-play-is-11-dry-run-next-replay-qa.json",
+        "remaining": "163 isländska källutkast och 975 individuella verkliga granskningskrav kvarstår; 0 spelbara. Verklig is-IS TTS/modersmålsgranskning, sakljudslyssning, bildrättigheter, Node/Vitest/TypeScript/bygge, webbläsare och fysisk iPad är ej godkända.",
         "newBaseTasksInLatestBlock": 0,
         "sourceAuditAssertions": 460,
         "sourceAuditErrors": 0,
@@ -12642,7 +12642,9 @@
         "sourceReviewLedgerOralCountTasks": 83,
         "sourceReviewLedgerOpenChecks": 975,
         "sourceReviewLedgerAcceptedChecks": 0,
-        "negativeRegressionProbesLatestBlock": 4
+        "negativeRegressionProbesLatestBlock": 4,
+        "sourceRehearsalChecksLatestBlock": 1472,
+        "sourceRehearsalRoundIds": 163
       },
       "it": {
         "status": "Väntar på föregående ljudleksspråk",
