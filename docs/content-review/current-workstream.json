@@ -12083,8 +12083,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "sr",
-    "latestCheckpoint": "soundPlaySrChallenge01GameIntegrationQA",
+    "activeLocale": "zh-Hans",
+    "latestCheckpoint": "soundPlayZhChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12102,7 +12102,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-sr-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-zh-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12976,9 +12976,9 @@
         }
       },
       "zh-Hans": {
-        "status": "Zh03: 36 lexical-token Chinese sentences + 42 pinyin syllable tasks integrated in oral game; source JS audit only, actual voice/browser/iPad open.",
+        "status": "ZhChallenge01:38 nya trebilds-uppgifter med explicit talad startkonsonant och26 tvådelade borttagningsuppgifter integrerade på kod-/källnivå; verklig ljud- och enhetsacceptans saknas.",
         "baseTasks": 400,
-        "remaining": "36 lexical word boundary judgments plus 42 Mandarin tone/neutral-tone syllabifications need native zh-CN voice listening. Object clips/images, Vitest, TSC, production build, browser and iPad still open. Then Japanese.",
+        "remaining": "64 nya mandarinkinesiska grunduppgifter kodintegrerade men full runtime-total ej omräknad. Verklig zh-CN TTS, oberoende modersmålsgranskning av pinyin och toner, tretton provisoriska bildsymboler och barns bildtolkning, sakljud, riktad Vitest/full TypeScript/produktionsbygge, normal browser och fysisk iPad saknas. Följande språk ja; förhindra slutbesked till alla språk och verkliga tester godkända.",
         "complete": false,
         "moments": {
           "listen": {
@@ -13031,12 +13031,24 @@
             "baseTasks": 42,
             "variants": 42,
             "explicitPinyin": true
+          },
+          "oddOnset": {
+            "baseTasks": 38,
+            "variants": 38,
+            "sourceIntegrated": true,
+            "realVoiceAccepted": false
+          },
+          "removePart": {
+            "baseTasks": 26,
+            "variants": 26,
+            "sourceIntegrated": true,
+            "realVoiceAccepted": false
           }
         },
         "variants": 3400,
         "separateMemoryVariants": 5306,
-        "latestCheckpoint": "soundPlayZh03ExplicitOralUnitsQA",
-        "latestReport": "docs/content-review/sound-play-zh-03-explicit-oral-units-qa.json",
+        "latestCheckpoint": "soundPlayZhChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-zh-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 78,
         "correctedBaseTasksInLatestBlock": 0,
         "reviewedSourceSeedTasksInLatestBlock": 312,
@@ -13048,7 +13060,26 @@
         "correctedPictureMappingsInLatestBlock": 1,
         "removedFalseRhymeAlternativesInLatestBlock": 1,
         "newSentenceTasksInLatestBlock": 36,
-        "newSyllableTasksInLatestBlock": 42
+        "newSyllableTasksInLatestBlock": 42,
+        "newChallengeBaseTasks": 64,
+        "challengeBaseTaskCounts": {
+          "oddOnset": 38,
+          "removePart": 26
+        },
+        "newChallengeAcceptance": {
+          "actualZhCnVoice": false,
+          "nativeLinguisticReview": false,
+          "childPictures": false,
+          "rights": false,
+          "vitest": false,
+          "fullProjectTypecheck": false,
+          "productionBuild": false,
+          "browser": false,
+          "ipad": false
+        },
+        "provisionalPictureOverrides": 13,
+        "independentJavascriptChecksInLatestBlock": 463,
+        "historicalAllAndCourseTotalsUnchanged": true
       },
       "ja": {
         "status": "Ja01: 60 uttryckligen segmenterade japanska mora-facit i huvudleken; minnet separerat. Källkontroll klar, ljud-/enhetstest öppna.",

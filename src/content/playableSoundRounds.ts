@@ -10,6 +10,7 @@ import {germanOddOnsetRounds,germanRemovePartRounds} from "./germanOralChallenge
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
 import {serbianOddOnsetRounds,serbianRemovePartRounds} from "./serbianOralChallenges";
 import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPath";
+import {chineseOddOnsetRounds,chineseRemovePartRounds} from "./chineseOralChallenges";
 import {japaneseMoraRounds} from "./japaneseListeningPath";
 import {koreanSyllableRounds} from "./koreanListeningPath";
 import {koreanSentenceRounds} from "./koreanSentenceListening";
@@ -139,6 +140,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "de" && mode === "removePart") return germanRemovePartRounds;
   if (language === "sr" && mode === "oddOnset") return serbianOddOnsetRounds;
   if (language === "sr" && mode === "removePart") return serbianRemovePartRounds;
+  if (language === "zh-Hans" && mode === "oddOnset") return chineseOddOnsetRounds;
+  if (language === "zh-Hans" && mode === "removePart") return chineseRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -225,7 +228,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language), buildMode(language,"rhyme",pictures),
       chineseSentenceRounds(), chineseSyllableRounds(),
-      buildMode(language,"blend",pictures), buildMode(language,"onset",pictures),
+      buildMode(language,"blend",pictures), chineseRemovePartRounds,
+      buildMode(language,"onset",pictures), chineseOddOnsetRounds,
     ].flat();
   }
   // Japanese morae are not kanji, kana or syllable counts.

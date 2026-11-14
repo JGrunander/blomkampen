@@ -1,0 +1,48 @@
+{
+  "id": "soundPlayZhChallenge01GameIntegrationQA",
+  "date": "2026-11-14T18:59:38.530Z",
+  "workstream": "sound-play",
+  "language": "zh-Hans",
+  "scope": "Bornholmslek – xx:46; no ordinary vocabulary or grammar work",
+  "checkpoint": "soundPlayZhChallenge01GameIntegrationQA",
+  "sourceBaseTasks": {
+    "oddOnset": 38,
+    "removePart": 26,
+    "total": 64
+  },
+  "newSoundBaseTasks": 64,
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "publishedEntries": null,
+  "existingZhRuntimeTotals": "Historiska (400 basuppgifter/3400 varianter före de nya övningarna); ej omräknade i denna körning",
+  "newAudioFiles": 0,
+  "provisionalLocalPictureOverrides": 13,
+  "changes": [
+    "38 egna mandarinkinesiska trebildstrior: samma uttalade pinyin-shengmu för två ord, ett tredje med annan begynnelse; toner är inte facit",
+    "26 separat skrivna naturliga tvådelade kinesiska ord. Barnet hör hela ordet och borttagen del och väljer bild av återstående ord.",
+    "Mandarin övningsnamn och knappstyrt tal, lokalized Hear/aria labels och tre individuellt valda svarsbilder integrerade",
+    "Direktval för båda lägena och inkludering i all/course; ingen omräkning av vanlig katalog"
+  ],
+  "structureChecks": {
+    "sourceAndRoutingIndependentJsAssertions": 463,
+    "failures": 0,
+    "executed": true,
+    "pictureBank": "src/content/soundPlay/zh-Hans.json",
+    "onsetGroups": 18
+  },
+  "tests": {
+    "vitestWritten": 5,
+    "vitestExecuted": false,
+    "typescriptProjectExecuted": false,
+    "productionBuildExecuted": false,
+    "actualZhCnVoiceListening": false,
+    "nativePhonologyReview": false,
+    "realBrowserGameplay": false,
+    "physicalIPad": false,
+    "childPictureAndRightsReview": false
+  },
+  "limitations": "Källassertioner validerar pinyin-startkonsonanter enligt explicit källmappning, tre distinkta bildglypher, exakta sammanfogade ord och statiska integrationsvägar; de verifierar inte talsyntes, mänsklig fonologi, bundlat spel, verkliga bilder eller enhet.",
+  "existingObjectSounds": "Gemensam exkludering av rain/snowstorm/ticking bevarad; inga nya eller provlyssnade sakljud. Telefon/alarm/siren och rättighetsklarering hör till senare audit.",
+  "next": "ja: japansk mora-anpassning av samma två nya utmaningar; 64 Mandarin-källuppgifter kvar i öppen zh-CN TTS/modersmål/webbläsare/iPad/bildacceptans och fulla projekttester.",
+  "status": "Kodsparning planerad i samma atomiska GitHub-checkpoint; verklig main-commit kontrolleras efter skrivning. complete:false."
+}
