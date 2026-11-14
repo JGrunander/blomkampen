@@ -3769,3 +3769,16 @@ Källgranskning med uttryckligt tal för sju pluralord. Fem begränsade primärb
 Fortsätt isländsk täckning med färger och andra kvarvarande vanliga kategorier samt fler grammatikkontexter.128 substantiv:37 begränsade primärfakta och91 öppna;7 verb- och28 adjektivbekräftelser kvar.32 Lätt-kandidater är underlag,inte uppnått400-mål. Förbered språkgränssnitt,tangentbord och röstval;håll isländska dolt tills införandet är klart. Oberoende betydelse-/ledtrådsacceptans,TTS,browser ochfysisk iPad återstår;dansk sång-/Trollmoruppföljning bevaras separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
 
 Verifiering: 2 983 riktade tester i11 filer,separat app-TSC,ESLint ochproduktionsbygge godkända. Första körningens enda fel var det dokumenterade förväntade pluralantalet8 i stället för7. Verklig TTS/browser/iPad ochoberoende språkacceptans öppna. Alla180 tidigare kandidater,19450 runtimeposter och8 färska Bornholmslek-filer bevarade.
+
+
+### Stora arbetslistan – xx:16 · icelandic08 · 2026-11-14T22:21:28.537Z
+
+24 nya isländska färg- och känsloadjektiv med individuella maskulina grundformer,nivåer och24 egna direkt/vagt-par;288 stödpar och13 befintliga svarsformsinstruktioner återanvända. Totalt228 källkandidater och2964 källpar;0 nya spelbara ord ochingen språkaktivering.
+
+Gemensam metadatareparation: workstream:sound-play ochde två saknade false-flaggorna tillagda påsoundPlayIs12OddOnsetRemovePartSourceQA efter reproducerat basbyggfel. Inga andra ljudfält/banker ändras. Rapport:docs/content-review/icelandic-source-08.json.
+
+Fortsätt isländsk kategori-/tematäckning och fler egna grammatikkontexter;förbered sedan språkgränssnitt,tangentbord och röstval.33 Lätt-kandidater är underlag,inte uppnått400-mål.91 substantiv-,7 infinitiv- och36 adjektivbekräftelser är öppna. Primära stavningsfakta är inte oberoende betydelse-/ledtrådsacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS/browser/fysisk iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
+
+Fokuserat statusprov hittade även två saknade false-flaggor på samma historikrad. actualAudioVerified:false ochphysicalIPadVerified:false återförs från befintlig soundPlayContinuation.languages.is;ingen ny ljud-/enhetsacceptans. Första3334/3335-testresultatet bevaras i rapporten.
+
+Verifiering:3 335 riktade tester i12 filer,app-TSC,ESLint ochproduktionsbygge godkända.204 äldre isländska kandidater och19450 runtimeposter bevarade. Sex färska Bornholmslek-filer bytebevarade;inga bank-/fonologiändringar. Tre saknade historikfält kompletterade utan räknar-/acceptansändring. Ingen Cloudflare-prob/manuell deployment.
