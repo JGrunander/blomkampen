@@ -12109,8 +12109,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "de",
-    "latestCheckpoint": "soundPlayDeChallenge01GameIntegrationQA",
+    "activeLocale": "sr",
+    "latestCheckpoint": "soundPlaySrChallenge01GameIntegrationQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12128,7 +12128,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-de-challenge-01-2026-11-14.json",
+    "report": "docs/content-review/sound-play-sr-challenge-01-2026-11-14.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -12929,9 +12929,9 @@
         }
       },
       "sr": {
-        "status": "Sr03: 28 språkegna syllabic-р-övningar införda i Sr02; nu även 1 blandad Latin/Cyrillic etikett rättad (патлиџан), 5306 minnesrundors bildtrior oberoende JS-granskade utan fel. Verkligt ljud, Vitest/TSC/bygge/browser/iPad öppna.",
+        "status": "SrChallenge01: 26 förstaljudstrior och12 ordledsborttagningar på käll-/kodnivå, verkligt ljud/spel öppet",
         "baseTasks": 434,
-        "remaining": "Bekräfta serbisk fonologi/intonation och syllabic-р med modersmålstalare/TTS, provlyssna 10 sakljud och rättigheter, full Vitest/TSC/bygge samt riktiga spel- och iPad-prov. Därefter zh-Hans; språkbyte utan nytt godkännande.",
+        "remaining": "Sr-RS röst-/modersmålsfonem, barnbilds-/licensgranskning, Vitest/projekt-TSC/bygge, browser och fysisk iPad saknas; sedan zh-Hans.",
         "complete": false,
         "moments": {
           "listen": {
@@ -12980,8 +12980,8 @@
         },
         "variants": 3434,
         "separateMemoryVariants": 5306,
-        "latestCheckpoint": "soundPlaySr03MemoryPictureQA",
-        "latestReport": "docs/content-review/sound-play-sr-03-memory-picture-qa.json",
+        "latestCheckpoint": "soundPlaySrChallenge01GameIntegrationQA",
+        "latestReport": "docs/content-review/sound-play-sr-challenge-01-2026-11-14.json",
         "newBaseTasksInLatestBlock": 0,
         "correctedBaseTasksInLatestBlock": 0,
         "testsExecutedInLatestBlock": false,
@@ -12990,7 +12990,16 @@
         "independentJavascriptChecksLatestBlock": 10618,
         "fonologicalSyllabicRExamplesAdded": 28,
         "correctedPictureLabelsInLatestBlock": 1,
-        "checkedMemoryPictureRoundsInLatestBlock": 5306
+        "checkedMemoryPictureRoundsInLatestBlock": 5306,
+        "newChallengeBaseTasks": 38,
+        "newChallengeAcceptance": {
+          "oddOnset": 26,
+          "removePart": 12,
+          "tts": false,
+          "browser": false,
+          "ipad": false,
+          "childPictures": false
+        }
       },
       "zh-Hans": {
         "status": "Zh03: 36 lexical-token Chinese sentences + 42 pinyin syllable tasks integrated in oral game; source JS audit only, actual voice/browser/iPad open.",

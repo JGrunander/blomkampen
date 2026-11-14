@@ -42,7 +42,8 @@ export const serbianModes=[
  {value:"course",label:"Вежбај корак по корак"},{value:"all",label:"Мешане игре"},
  {value:"listen",label:"Препознај звук"},{value:"rhyme",label:"Пронађи риму"},
  {value:"sentence",label:"Преброј речи"},{value:"syllables",label:"Пљесни слогове"},
- {value:"blend",label:"Споји слогове"},{value:"onset",label:"Први глас"},
+ {value:"blend",label:"Споји слогове"},{value:"removePart",label:"Уклони део речи"},
+ {value:"onset",label:"Први глас"},{value:"oddOnset",label:"Која реч почиње другачије?"},
  {value:"memory",label:"Посебна игра · Слушно памћење"},
  {value:"first",label:"Слушај: прво"},{value:"middle",label:"Слушај: у средини"},
  {value:"last",label:"Слушај: последње"}

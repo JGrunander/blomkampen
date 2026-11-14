@@ -8,6 +8,7 @@ import {frenchOddOnsetRounds,frenchRemovePartRounds} from "./frenchOralChallenge
 import {germanSentenceRounds,germanSyllableRounds} from "./germanListeningPath";
 import {germanOddOnsetRounds,germanRemovePartRounds} from "./germanOralChallenges";
 import {serbianSentenceRounds,serbianSyllableRounds} from "./serbianListeningPath";
+import {serbianOddOnsetRounds,serbianRemovePartRounds} from "./serbianOralChallenges";
 import {chineseSentenceRounds,chineseSyllableRounds} from "./chineseListeningPath";
 import {japaneseMoraRounds} from "./japaneseListeningPath";
 import {koreanSyllableRounds} from "./koreanListeningPath";
@@ -136,6 +137,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "fr" && mode === "removePart") return frenchRemovePartRounds;
   if (language === "de" && mode === "oddOnset") return germanOddOnsetRounds;
   if (language === "de" && mode === "removePart") return germanRemovePartRounds;
+  if (language === "sr" && mode === "oddOnset") return serbianOddOnsetRounds;
+  if (language === "sr" && mode === "removePart") return serbianRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -207,7 +210,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     if (mode === "all" || mode === "course") return [
       objectSoundRounds(language),buildMode(language,"rhyme",pictures),
       serbianSentenceRounds(),serbianSyllableRounds(),
-      buildMode(language,"blend",pictures),buildMode(language,"onset",pictures)
+      buildMode(language,"blend",pictures),serbianRemovePartRounds,
+      buildMode(language,"onset",pictures),serbianOddOnsetRounds
     ].flat();
   }
   // Mandarin keeps its positional listening memory separate from the
