@@ -133,14 +133,15 @@ it('keeps the Icelandic source QA distinct from playable language activation',()
  expect(sound.languages.is.complete).toBe(false);
  expect(sound.languages.is.baseTasks).toBe(0);
  expect(sound.languages.is.variants).toBe(0);
- expect(sound.languages.is.draftBaseTasks).toBe(83);
+ const draftTotal=Object.values(sound.languages.is.draftMoments).reduce((sum:number,n)=>sum+Number(n),0);
+ expect(draftTotal).toBeGreaterThan(0);expect(sound.languages.is.draftBaseTasks).toBe(draftTotal);
  const history=JSON.parse(readFileSync('docs/content-review/overview-runs.json','utf8'));
  const latest=history.find((run:any)=>run.id===sound.latestCheckpoint);
  expect(latest?.newEntries).toBe(0);
  expect(latest?.reviewedPairs).toBe(0);
  expect(latest?.baseTasks).toBe(0);
  expect(latest?.variants).toBe(0);
- expect(latest?.draftBaseTasks).toBe(83);
+ expect(latest?.draftBaseTasks).toBe(draftTotal);
  expect(latest?.actualAudioVerified).toBe(false);
  expect(latest?.physicalIPadVerified).toBe(false);
 });

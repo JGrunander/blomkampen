@@ -3488,3 +3488,10 @@ Verifiering143:1083 tester/18filer följt av141 fokuserade omtester/3filer efter
 36 da/fi/nb-par för12 andra danska vardagsverb modellbedömda.35 behålls. LEGE:s danska definition ersätter legetøj med konkreta exempel utan målordets stam. Grundorsaken och exakta återanvända kopior hanteras före deduplicering;slutlig bankdiff ändrar bara den danska ordpostens hint,allt annat bevaras.0 nya ord. Övriga9 ledtrådsspråk för dessa12 verb kvarstår. Rapport:docs/content-review/danish-native-clues-144.json. Ingen faktisk TTS/browser/iPad-/oberoende modersmålsacceptans.
 
 Verifiering144:178 tester/4filer,varav37 nya,riktad lint,node-syntaxkontroll,innehålls-/produktionsbygge och20460 ledtrådsuppslag godkända. Appens TypeScript ändrades inte efter143:s godkända typkontroll;inget nytt fullständigt typkontrollresultat påstås för144.
+
+
+### Stora arbetslistan – xx:16 · danish145 · 2026-11-14T00:14:49.856661Z
+
+108 par för12 danska verb på9 ledtrådsspråk,30 par/34 texter förbättrade och78 behållna. LØBE skiljs från snabb gång,SPISE från enbart tuggning;LEGe får egen fantasileksscen och SKRIVE konkreta meddelandescener. Begränsningar till penna/papper och sedda teckningsmotiv förtydligas individuellt. Bara hintTranslations i6 danska poster ändras;0 nya ord,1705 danska/19450 totalt.144+145 täcker144 par för12 verb,138–145 totalt49 olika verb på12 språk/588par;ingen fullbanksacceptans. Fem sångkontexter/Trollmor kvarstår. Rapport:docs/content-review/danish-clues-145.json. Bornholmslekbanker/fonologi,GUI-status och scheman bevaras.
+
+Verifiering145:675 tester/10filer,varav121nya,riktad lint,app-typkontroll4GiB och produktionsbygge godkända.20460 danska ledtrådsuppslag har två icke-tomma ledtrådar. Gemensamt statusprov anpassat från historiskt83 till avstämning av aktuell utkastsumma mot historik;ingen ändring i ljudbank/fonologi eller dess acceptanser. Första breda provet hade662pass/1fail och räknas inte som godkänt.
