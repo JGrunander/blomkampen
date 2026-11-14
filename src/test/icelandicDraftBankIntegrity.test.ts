@@ -4,7 +4,7 @@ import {createRequire} from "node:module";
 const require=createRequire(import.meta.url);
 const {load,auditIcelandicSource}=require("../../scripts/audit-icelandic-source.cjs") as {
   load:()=>unknown[];
-  auditIcelandicSource:(data:unknown[])=>{checks:number;draftTotal:number;uniquePicturedWords:number;playableBaseTasks:number};
+  auditIcelandicSource:(data:unknown[])=>{checks:number;draftTotal:number;uniquePicturedWords:number;playableBaseTasks:number;semanticAliasFamilies:number;allowedAliasPairs:number};
 };
 describe("Is07 Icelandic cross-moment source integrity – not playable",()=>{
   it("audits all 163 authoring-only tasks across six moments",()=>{
@@ -19,11 +19,11 @@ describe("Is07 Icelandic cross-moment source integrity – not playable",()=>{
     expect(result.failedChecks).toBe(0);
     expect(result.draftTotal).toBe(163);
   });
-  it("rejects the former contradictory Matur photo before any locale activation",()=>{
+  it("rejects a contradictory Matur photo before any locale activation",()=>{
     const bank=structuredClone(load());
     const blend=(bank[2] as {items:{word:string;picture:string}[]});
     const meal=blend.items.find(x=>x.word==="matur");
-    expect(meal).toBeDefined();meal!.picture="🍱";
+    expect(meal).toBeDefined();expect(meal!.picture).not.toBe("🚗");meal!.picture="🚗";
     expect(()=>auditIcelandicSource(bank)).toThrow(/cross-moment image mismatch matur/);
   });
   it("Is08 rejects sharing a pictogram across unrelated Icelandic lexemes",()=>{
@@ -32,7 +32,7 @@ describe("Is07 Icelandic cross-moment source integrity – not playable",()=>{
     expect(()=>auditIcelandicSource(bank)).toThrow(/cross-lexeme pictogram ambiguity/);
   });
   it("Is08 safeguards three definite/indefinite noun pictogram aliases",()=>{
-    const summary=auditIcelandicSource(load()) as {semanticAliasFamilies:number;allowedAliasPairs:number};
+    const summary=auditIcelandicSource(load());
     expect(summary.semanticAliasFamilies).toBe(3);
     expect(summary.allowedAliasPairs).toBe(3);
     const bank=structuredClone(load()) as any[];

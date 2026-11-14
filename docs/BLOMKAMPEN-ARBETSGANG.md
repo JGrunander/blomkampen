@@ -3532,3 +3532,17 @@ Verifiering149:992 tester/14filer,varav121nya prov;app-typkontroll4GiB,riktad li
 Verifiering 150: 654 tester/10 filer, varav 38 nya; riktad lint, Node-syntax, innehållsbygge och 20460 faktiska ledtrådsuppslag godkända. Appens TypeScript är oförändrad efter 149:s godkända typkontroll; ingen ny full typkontroll påstås för 150. Verklig browser/TTS/iPad och oberoende modersmålsgranskning återstår.
 
 Produktionsbygge 150: godkänt, exit 0. Ingen Cloudflare-prob eller manuell deployment.
+
+
+### Stora arbetslistan – xx:16 · danish151 · 2026-11-14T04:14:13.711736Z
+
+108 faktiska par för tolv danska verb på nio ledtrådsspråk individuellt modellbedömda: 86 par/96 texter förbättrade, 22 behållna, inga nya ord. Föremålsassociationer ersätts av handlingar; LUKKE:s dörr-/fönsterbetydelse och RIVE:s sönderdelning förtydligas. Bara hintTranslations i tolv danska poster ändras. 1705 danska/19450 totalt. 138–151 täcker 85 olika verb på tolv språk/1020 par, inte full språkacceptans. Källans språkvisa beslut, fynd och omtest: docs/content-review/danish-clues-151.json. Fem sångkontexter/Trollmor och övrig huvudlista kvarstår. GUI, Bornholmslek och scheman bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish152 · 2026-11-14T04:16:50.925379Z
+
+Ytterligare 36 da/fi/nb-par individuellt modellbedömda: 35 behållna. PLANTE stod utskrivet som substantiv i norska direkttexten. Det kanoniska originalet sync.nb.49.064 får ung vekst eller et frø, vilket även reparerar danska uppslaget. Slutlig bankdiff ändrar bara originalets hint, alla andra data bevaras. Inga nya ord eller extra norska granskningsräknare. 85 verb har tolv språk, nästa tolv har tre språk; inte helbanksacceptans. Källa/fynd/omtest: docs/content-review/danish-clues-152.json. GUI/Bornholmslek/scheman bevaras.
+
+Gemensam verifiering 151–152: 542 tester/10 filer passerar, varav 121 nya i 151 och 38 i 152; detta är samma provurval och räknas inte dubbelt. Full app-TSC och riktad lint godkända. 20460 faktiska danska uppslag ger två icke-tomma ledtrådar. Föregående kontroll hade 145 pass/1 fail på en inaktuell isländsk negativ testfixture och TSC hade TS2352; de räknas inte som godkända. Testets deklarerade returtyp kompletteras och motsägelsebilden skiljs explicit från källan. Inga ljudbank-/fonologi-/bilddata ändras och ingen ljudacceptans övertas. Fynd/reproduktion/konsekvens/grundorsak/omtest i danish-clues-151.json.
+
+Produktionsbygge efter båda innehållsblocken och testrättningen: godkänt, exit 0. Ingen Cloudflare-prob eller manuell deployment; GitHub-sparning verifieras separat. Verklig TTS/browser/iPad och oberoende modersmålsacceptans kvarstår.

@@ -1942,100 +1942,83 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish150",
+    "latestCheckpoint": "danish152",
     "latestVerifiedRun": {
-      "id": "danish150",
-      "date": "2026-11-14T03:33:42.702010Z",
+      "id": "danish152",
+      "date": "2026-11-14T04:16:50.925379Z",
       "label": "Stora arbetslistan – xx:16",
       "newEntries": 0,
       "reviewedPairs": 36,
       "changedPairs": 1,
       "changedTexts": 1,
+      "reviewLevel": "36 faktiska da/fi/nb-par individuellt modellbedömda med känt facit. 35 par behålls; inte oberoende språk-, röst- eller enhetsacceptans.",
       "sourceCorrections": [
         {
-          "targetEntryId": "danish.action.066",
-          "locale": "da",
-          "answer": "FEJE",
+          "targetEntryId": "sync.nb.49.064",
+          "answer": "PLANTE",
+          "locale": "nb",
           "before": {
-            "hint": "At samle støv og snavs med en kost.",
-            "vagueHint": "Krummerne på gulvet ender i en lille bunke foran fejebladet."
+            "hint": "Sette en plante eller frø i jord for at det skal vokse.",
+            "vagueHint": "Den nye veksten i hagen får plass i molda."
           },
           "after": {
-            "hint": "At samle støv og snavs med en kost.",
-            "vagueHint": "Krummerne på gulvet ender i en lille bunke, som du samler op bagefter."
+            "hint": "Sette en ung vekst eller et frø i jorden så det kan vokse.",
+            "vagueHint": "Den nye veksten i hagen får plass i molda."
           }
         }
       ],
-      "reviewLevel": "36 faktiska par för12 danska verb påda/fi/nb individuellt modellbedömda.35 par behålls. Facit känt;ingen blind elev-,modersmåls-,TTS-,browser- eller fysisk iPad-acceptans.",
-      "baseCommit": "c83bcc9de3118a82053fb734fed143299193d257",
+      "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
       "complete": false,
-      "source": "content/source/danish-150.json",
-      "report": "docs/content-review/danish-clues-150.json",
+      "source": "content/source/danish-152.json",
+      "report": "docs/content-review/danish-clues-152.json",
       "publishedDanishEntries": 1705,
-      "scope": "36 par för 12 danska verb på danska, finska och bokmål. Ett par/en text rättad, 35 par behållna. Inga nya ord.",
+      "scope": "36 par för tolv ytterligare danska verb på danska, finska och bokmål. En norsk direkttext rättad i kanoniskt original; 35 par behållna, inga nya ord.",
       "findings": [
         {
-          "id": "feje-answer-stem-in-indirect-clue",
+          "id": "plante-answer-in-norwegian-definition",
           "type": "confirmed-answer-leak",
           "priority": "P2",
-          "reproduction": "Välj FEJE med dansk vag ledtråd. Tidigare text innehåller fejebladet, där hela facitets bokstavsföljd feje finns i början.",
-          "impact": "Eleven kan kopiera facitets fyra bokstäver från ledtråden i stället för att tolka handlingen. Lärarens skillnad mellan direkt och vagt stöd försvagas.",
-          "scope": "En dansk källtext för danish.action.066. Exakta återanvända kopior för samma begrepp rättas före deduplicering; slutlig runtimebankdiff ändrar endast den kanoniska postens vagueHint.",
-          "rootCause": "Den indirekta vardagsscenen använde en naturlig sammansättning som samtidigt innehöll hela det danska målordet.",
-          "fix": "Behåll smulor, golv och liten hög men beskriv efterföljande uppsamling utan fejebladet. Facit, direkttext och nivå bevaras.",
-          "retest": "36 faktiska runtime-/GUI-helperuppslag, explicit facitstamskontroll, FEJE rätt/GRAVE fel samt full bankdiff. Endast ett vagueHint-fält ändras; inga nya ID:n."
+          "reproduction": "Välj danska PLANTE och norsk direkt ledtråd: Set­te en plante eller frø i jord for at det skal vokse. Substantivet plante skriver ut samma bokstäver som verbfacitet.",
+          "impact": "Eleven kan kopiera hela svaret i stället för att tolka betydelsen. Felet följer också den norska originalposten.",
+          "scope": "sync.nb.49.064/hint är kanoniskt original för danska danish.action.094:s norska uppslag. Inga nya norska ord eller full norsk acceptans räknas.",
+          "rootCause": "Substantivet för växt och verbets infinitiv har samma stavning i den norska definitionen.",
+          "fix": "Använd ung vekst eller et frø och behåll jord/tillväxtbetydelsen. Rätta exakta använda kopior före deduplicering.",
+          "retest": "Alla 36 faktiska runtime-/GUI-helperuppslag, explicit frånvaro av plante i norskt original, PLANTE rätt/GRAVE fel och full bankdiff. Endast originalets hint ändras."
         }
       ],
-      "coverage": {
-        "checkpoints": "138–150",
-        "distinctVerbsWithAnyScopedReview": 85,
-        "totalScopedPairs": 912,
-        "fullyTwelveLanguageReviewedVerbs": 73,
-        "threeLanguageReviewedVerbs": 12,
-        "byClueLanguage": {
-          "da": 85,
-          "de": 73,
-          "en": 73,
-          "es": 73,
-          "fi": 85,
-          "fr": 73,
-          "ja": 73,
-          "ko": 73,
-          "nb": 85,
-          "sr": 73,
-          "sv": 73,
-          "zh-Hans": 73
-        },
-        "vocabularyVerbEntries": 133,
-        "notWholeDanishBankAcceptance": true,
-        "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas."
-      },
       "verification": {
         "contentBuild": true,
         "focusedTests": {
-          "passed": 654,
+          "passed": 542,
           "files": 10,
           "failed": 0,
-          "newCases": 38
+          "sharedAcrossCheckpoints": [
+            151,
+            152
+          ],
+          "newCasesForThisCheckpoint": 38
         },
-        "applicationTypecheck": "Ingen ny full typkontroll i 150. Appens TypeScript är oförändrad efter 149:s godkända kontroll i samma körning. Den nya testfilen har Vitest- och lintkontroll.",
         "productionBuild": true,
+        "applicationTypecheck": true,
         "targetedLint": true,
-        "nodeSyntaxCheck": true,
         "bankDelta": {
           "changedEntries": [
             {
-              "entryId": "danish.action.066",
+              "entryId": "sync.nb.49.064",
               "fields": [
-                "vagueHint"
+                "hint"
               ]
             }
           ],
-          "newRuntimeIds": [],
-          "allOtherBankFieldsEntriesAndMetadataPreserved": true
+          "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+          "newRuntimeIds": []
         },
+        "actualTTS": false,
+        "actualBrowser": false,
+        "physicalIPad": false,
+        "independentNativeSpeaker": false,
         "wholeDanishClueReachability": {
-          "date": "2026-11-14T03:37:07.971Z",
+          "date": "2026-11-14T04:17:28.848Z",
           "wordLanguage": "da",
           "catalogueEntries": 1705,
           "lookups": 20460,
@@ -2114,15 +2097,34 @@
               "missingEntryIds": []
             }
           ]
-        },
-        "actualBrowser": false,
-        "actualTTS": false,
-        "physicalIPad": false,
-        "independentNativeSpeaker": false
+        }
       },
-      "next": "Granska återstående nio ledtrådsspråk för 150:s tolv verb. Fortsätt dansk kategori-/tematäckning och fem öppna sångkontexter/Trollmor; därefter isländska enligt huvudkön. 73 andra verb har avgränsad tolvspråksgranskning, inte hela banken. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår."
+      "next": "Granska återstående nio ledtrådsspråk för 152:s tolv verb och fortsätt dansk kategori-/tematäckning samt fem sångkontexter/Trollmor. 85 andra verb har avgränsad tolvspråksgranskning i 138–151. Därefter isländska enligt huvudkön; faktisk röst/browser/iPad och oberoende språkgranskning kvarstår.",
+      "coverage": {
+        "checkpoints": "138–152",
+        "distinctVerbsWithAnyScopedReview": 97,
+        "fullyTwelveLanguageReviewedVerbs": 85,
+        "threeLanguageReviewedVerbs": 12,
+        "scopedPairs": 1056,
+        "byClueLanguage": {
+          "sr": 85,
+          "es": 85,
+          "ja": 85,
+          "ko": 85,
+          "sv": 85,
+          "da": 97,
+          "nb": 97,
+          "fi": 97,
+          "en": 85,
+          "fr": 85,
+          "zh-Hans": 85,
+          "de": 85
+        },
+        "vocabularyVerbEntries": 133,
+        "notWholeDanishBankAcceptance": true
+      }
     },
-    "next": "Granska återstående nio ledtrådsspråk för 150:s tolv verb. Fortsätt dansk kategori-/tematäckning och fem öppna sångkontexter/Trollmor; därefter isländska enligt huvudkön. 73 andra verb har avgränsad tolvspråksgranskning, inte hela banken. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår.",
+    "next": "Granska återstående nio ledtrådsspråk för 152:s tolv verb och fortsätt dansk kategori-/tematäckning samt fem sångkontexter/Trollmor. 85 andra verb har avgränsad tolvspråksgranskning i 138–151. Därefter isländska enligt huvudkön; faktisk röst/browser/iPad och oberoende språkgranskning kvarstår.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2199,6 +2201,22 @@
         "baseCommit": "c83bcc9de3118a82053fb734fed143299193d257",
         "source": "content/source/danish-150.json",
         "report": "docs/content-review/danish-clues-150.json",
+        "newEntries": 0,
+        "reviewedPairs": 36
+      },
+      "danish151": {
+        "date": "2026-11-14T04:14:13.711736Z",
+        "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
+        "source": "content/source/danish-151.json",
+        "report": "docs/content-review/danish-clues-151.json",
+        "newEntries": 0,
+        "reviewedPairs": 108
+      },
+      "danish152": {
+        "date": "2026-11-14T04:16:50.925379Z",
+        "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
+        "source": "content/source/danish-152.json",
+        "report": "docs/content-review/danish-clues-152.json",
         "newEntries": 0,
         "reviewedPairs": 36
       }
@@ -22311,5 +22329,511 @@
       "independentNativeSpeaker": false
     },
     "next": "Granska återstående nio ledtrådsspråk för 150:s tolv verb. Fortsätt dansk kategori-/tematäckning och fem öppna sångkontexter/Trollmor; därefter isländska enligt huvudkön. 73 andra verb har avgränsad tolvspråksgranskning, inte hela banken. Verklig TTS/browser/iPad och oberoende språkbedömning kvarstår."
+  },
+  "danish151": {
+    "id": "danish151",
+    "date": "2026-11-14T04:14:13.711736Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 108,
+    "changedPairs": 86,
+    "changedTexts": 96,
+    "reviewLevel": "Individuell modellbedömning av 108 faktiska direkt/vagt-par; facit känt under författandet. Ingen blind elev-, oberoende modersmåls-, verklig TTS-, browser- eller fysisk iPad-acceptans.",
+    "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
+    "complete": false,
+    "source": "content/source/danish-151.json",
+    "report": "docs/content-review/danish-clues-151.json",
+    "publishedDanishEntries": 1705,
+    "scope": "108 par för tolv danska verb på nio ledtrådsspråk. 86 par/96 texter förbättrade och 22 par behållna. Inga nya ord.",
+    "findings": [
+      {
+        "id": "object-associations-instead-of-actions",
+        "type": "confirmed-pedagogical-weakness",
+        "priority": "P2",
+        "reproduction": "Välj RULLE, LUKKE, FEJE eller SY med till exempel svensk, engelsk eller tysk vag ledtråd. Äldre stöd nämner bara kula/fönster/smulor/hål.",
+        "impact": "Flera andra handlingar passar samma föremål. Eleven får svagt stöd och kan välja fel betydelse trots korrekt föremålsassociation.",
+        "scope": "86 förbättrade par bland 108 individuellt bedömda språkriktningar; fungerande 22 par behålls.",
+        "rootCause": "Äldre tvärspråkliga verbstöd hade substantivassociationer och ibland bredare definition än vald handling.",
+        "fix": "Egna vardagsscener med handling, material, riktning eller resultat. DREJE får vägkorsning i stället för bokblad; LUKKE avgränsas till dörr/fönster och RIVE till sönderdelning. SIDDE får naturlig asiatisk interpunktion och stöd för kroppsställningen.",
+        "retest": "Alla 108 verkliga exerciseHint-/GUI-helperuppslag samt tolv alternativa felaktiga svar. Hela runtimebankens diff ändrar endast hintTranslations i tolv danska poster; nivåer, facit och övriga data bevaras."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 542,
+        "files": 10,
+        "failed": 0,
+        "sharedAcrossCheckpoints": [
+          151,
+          152
+        ],
+        "newCasesForThisCheckpoint": 121
+      },
+      "applicationTypecheck": true,
+      "productionBuild": true,
+      "targetedLint": true,
+      "bankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "danish.action.045",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.046",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.047",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.049",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.051",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.054",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.055",
+            "locales": [
+              "sv",
+              "sr",
+              "de",
+              "es",
+              "zh-Hans",
+              "ja",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.057",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.065",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.066",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.067",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          },
+          {
+            "entryId": "danish.action.069",
+            "locales": [
+              "en",
+              "sr",
+              "de",
+              "es",
+              "ko",
+              "fr"
+            ]
+          }
+        ],
+        "changedDirections": 86,
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+        "newRuntimeIds": []
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T04:17:28.848Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      },
+      "earlierFocusedTests": {
+        "passed": 499,
+        "files": 8,
+        "failed": 0
+      }
+    },
+    "next": "Fortsätt nästa danska verb-/kategori-/temagrupp och fem öppna sångkontexter/Trollmor. 138–151 täcker 85 olika verb på tolv ledtrådsspråk, inte hela banken. Isländska följer genomförbar dansk täckning. Faktisk TTS/browser/iPad och oberoende språkgranskning kvarstår.",
+    "coverage": {
+      "checkpoints": "138–151",
+      "distinctVerbs": 85,
+      "scopedPairs": 1020,
+      "byClueLanguage": {
+        "nb": 85,
+        "sv": 85,
+        "ko": 85,
+        "fr": 85,
+        "en": 85,
+        "fi": 85,
+        "es": 85,
+        "zh-Hans": 85,
+        "ja": 85,
+        "sr": 85,
+        "de": 85,
+        "da": 85
+      },
+      "vocabularyVerbEntries": 133,
+      "outsideThisScopedGroup": 48,
+      "notWholeDanishBankAcceptance": true,
+      "outsideScopeMeaning": "Inte ett påstående att äldre källgranskning saknas."
+    },
+    "sharedTestCompatibilityRepair": {
+      "scope": "Endast testfilens typdeklaration och negativa fixture; inga isländska bank-, bild-, fonologi- eller skriptändringar. Ingen Bornholmslekacceptans övertas.",
+      "reproduction": "App-TSC på färsk main ger TS2352 vid testets returtypskonvertering. Den därefter körda femfallsfilen har 4 pass/1 fail eftersom Matur-testet skriver samma bild som aktuell källa.",
+      "impact": "Typkontrollen blockeras och negativt test kan inte längre verifiera motsägelsekontrollen. Detta är ett verifieringsfel, inte belagd spelregression.",
+      "rootCause": "Is08 lade till returvärden som saknas i testets deklaration och uppdaterade Matur-bilden till samma som den gamla hårdkodade felbilden.",
+      "fix": "Deklarera de två faktiskt returnerade heltalsfälten och använd dem utan osäker typkonvertering. Kontrollera att testbilden skiljer sig från källan och injicera sedan bilsymbolen som motsägelse.",
+      "retest": "Fem källintegritetstester passerar i gemensamma 542/10-körningen. Full app-TSC exit 0. Historiska ljudgranskningars acceptans ändras inte.",
+      "priorFailure": {
+        "testsPassed": 145,
+        "testsFailed": 1,
+        "files": 3
+      }
+    }
+  },
+  "danish152": {
+    "id": "danish152",
+    "date": "2026-11-14T04:16:50.925379Z",
+    "label": "Stora arbetslistan – xx:16",
+    "newEntries": 0,
+    "reviewedPairs": 36,
+    "changedPairs": 1,
+    "changedTexts": 1,
+    "reviewLevel": "36 faktiska da/fi/nb-par individuellt modellbedömda med känt facit. 35 par behålls; inte oberoende språk-, röst- eller enhetsacceptans.",
+    "sourceCorrections": [
+      {
+        "targetEntryId": "sync.nb.49.064",
+        "answer": "PLANTE",
+        "locale": "nb",
+        "before": {
+          "hint": "Sette en plante eller frø i jord for at det skal vokse.",
+          "vagueHint": "Den nye veksten i hagen får plass i molda."
+        },
+        "after": {
+          "hint": "Sette en ung vekst eller et frø i jorden så det kan vokse.",
+          "vagueHint": "Den nye veksten i hagen får plass i molda."
+        }
+      }
+    ],
+    "baseCommit": "0bfae49e9d5b4215327954b0ec036d2daedc8ac3",
+    "complete": false,
+    "source": "content/source/danish-152.json",
+    "report": "docs/content-review/danish-clues-152.json",
+    "publishedDanishEntries": 1705,
+    "scope": "36 par för tolv ytterligare danska verb på danska, finska och bokmål. En norsk direkttext rättad i kanoniskt original; 35 par behållna, inga nya ord.",
+    "findings": [
+      {
+        "id": "plante-answer-in-norwegian-definition",
+        "type": "confirmed-answer-leak",
+        "priority": "P2",
+        "reproduction": "Välj danska PLANTE och norsk direkt ledtråd: Set­te en plante eller frø i jord for at det skal vokse. Substantivet plante skriver ut samma bokstäver som verbfacitet.",
+        "impact": "Eleven kan kopiera hela svaret i stället för att tolka betydelsen. Felet följer också den norska originalposten.",
+        "scope": "sync.nb.49.064/hint är kanoniskt original för danska danish.action.094:s norska uppslag. Inga nya norska ord eller full norsk acceptans räknas.",
+        "rootCause": "Substantivet för växt och verbets infinitiv har samma stavning i den norska definitionen.",
+        "fix": "Använd ung vekst eller et frø och behåll jord/tillväxtbetydelsen. Rätta exakta använda kopior före deduplicering.",
+        "retest": "Alla 36 faktiska runtime-/GUI-helperuppslag, explicit frånvaro av plante i norskt original, PLANTE rätt/GRAVE fel och full bankdiff. Endast originalets hint ändras."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "focusedTests": {
+        "passed": 542,
+        "files": 10,
+        "failed": 0,
+        "sharedAcrossCheckpoints": [
+          151,
+          152
+        ],
+        "newCasesForThisCheckpoint": 38
+      },
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "bankDelta": {
+        "changedEntries": [
+          {
+            "entryId": "sync.nb.49.064",
+            "fields": [
+              "hint"
+            ]
+          }
+        ],
+        "allOtherBankFieldsEntriesAndMetadataPreserved": true,
+        "newRuntimeIds": []
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeDanishClueReachability": {
+        "date": "2026-11-14T04:17:28.848Z",
+        "wordLanguage": "da",
+        "catalogueEntries": 1705,
+        "lookups": 20460,
+        "verification": "Maskinell åtkomst till två icke-tomma ledtrådar. Ingen språk-/pedagogik-/TTS-acceptans.",
+        "byClueLanguage": [
+          {
+            "clueLanguage": "sv",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "en",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "sr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "de",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "es",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "zh-Hans",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ja",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "ko",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fr",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "fi",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "nb",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          },
+          {
+            "clueLanguage": "da",
+            "checked": 1705,
+            "available": 1705,
+            "missingEntryIds": []
+          }
+        ]
+      }
+    },
+    "next": "Granska återstående nio ledtrådsspråk för 152:s tolv verb och fortsätt dansk kategori-/tematäckning samt fem sångkontexter/Trollmor. 85 andra verb har avgränsad tolvspråksgranskning i 138–151. Därefter isländska enligt huvudkön; faktisk röst/browser/iPad och oberoende språkgranskning kvarstår.",
+    "coverage": {
+      "checkpoints": "138–152",
+      "distinctVerbsWithAnyScopedReview": 97,
+      "fullyTwelveLanguageReviewedVerbs": 85,
+      "threeLanguageReviewedVerbs": 12,
+      "scopedPairs": 1056,
+      "byClueLanguage": {
+        "sr": 85,
+        "es": 85,
+        "ja": 85,
+        "ko": 85,
+        "sv": 85,
+        "da": 97,
+        "nb": 97,
+        "fi": 97,
+        "en": 85,
+        "fr": 85,
+        "zh-Hans": 85,
+        "de": 85
+      },
+      "vocabularyVerbEntries": 133,
+      "notWholeDanishBankAcceptance": true
+    }
   }
 }
