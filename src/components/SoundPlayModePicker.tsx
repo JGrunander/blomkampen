@@ -14,7 +14,9 @@ const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> 
   sentence: ["Räkna ord", "Hur många ord hör du i meningen?", "Count words", "How many words can you hear in the sentence?"],
   syllables: ["Klappa stavelser", "Hur många klappar blir det i banan?", "Clap syllables", "How many syllables can you hear?"],
   compounds: ["Sätt ihop ord", "Vad blir sol + ros?", "Put words together", "What do sun and flower make?"],
+  removePart: ["Ta bort en del", "Lyssna, ta bort en uttalad del och välj ordet som blir kvar.", "Remove a part", "Remove a spoken part."],
   onset: ["Första ljudet", "Vilka ord börjar med samma ljud?", "First sounds", "Which words start with the same sound?"],
+  oddOnset: ["Vilket ord börjar annorlunda?", "Svårare första-ljud-övning: två ord börjar lika, ett annorlunda.", "Find the different first sound", "Find the different initial sound."],
   ending: ["Sista ljudet", "Vilka ord slutar med samma ljud?", "Last sounds", "Which words end with the same sound?"],
   phonemes: ["Ljuda ihop", "Lyssna på ljuden och sätt ihop dem till ett ord.", "Blend sounds", "Listen to the sounds and make a word."],
   memory: ["Lyssningsminne", "Kom ihåg det du hör. En separat minneslek.", "Listening memory", "Remember what you hear. A separate memory game."],
@@ -24,7 +26,7 @@ const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> 
 };
 const icons: Partial<Record<SoundPlayMode, string>> = {
   course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "🔢", syllables: "👏", quantity: "⏱️",
-  compounds: "🧩", onset: "🔊", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
+  compounds: "🧩", removePart: "✂️", onset: "🔊", oddOnset: "🔍", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
 };
 const norwegianDescriptions: Partial<Record<SoundPlayMode, string>> = {
   sentence: "Lytt og tell ordene du hører. Sammensatte ord teller som ett ord.",

@@ -13,6 +13,7 @@ import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPa
 import { soundPracticeLabel } from "@/components/SoundPlayModePicker";
 import { createSoundPlayDeck, soundRoundStage } from "@/content/soundRoundQueue";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
+import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
@@ -165,9 +166,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         : "";
       const generation = playbackGeneration.current;
       // In every staged compound-synthesis exercise, speak the parts with a pause instead of a literal plus sign.
-      const spokenQuestion = activity?.stage === "compounds"
+      const spokenQuestion = swedishChallengeSpokenPrompt(item) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
-        : item[0];
+        : item[0]);
       void Promise.resolve(speakText(instruction + spokenQuestion, language)).then(result => {
         if (generation !== playbackGeneration.current) return;
         if (result === "unavailable" || result === "error") setAudioIssue(danish ? "Spørgsmålet kunne ikke læses højt. Kontrollér dansk stemme, og afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Kontroller norsk stemme og spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Tarkista suomenkielinen ääni ja kuuntele uudelleen." : english ? "The question could not be spoken. Check the English voice and press Listen again." : spanish ? "No se pudo leer la pregunta. Comprueba la voz en español y pulsa Reproducir." : french ? "La question n’a pas pu être lue. Vérifie la voix française." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Prüfe die deutsche Stimme und höre noch einmal zu." : chinese ? "无法朗读问题。请检查普通话语音，然后重新按播放。" : korean ? "한국어 음성을 확인하고 다시 재생해 주세요." : japanese ? "日本語の音声を確認して、もう一度再生してください。" : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
@@ -207,9 +208,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   useEffect(() => { if (muted) stopPlayback(); }, [muted]);
   const activity = round[3];
   const environmental = activity?.stage === "listen";
+  const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const taskLabel = activity?.taps
     ? (danish ? (activity.unit === "words" ? "Tryk én gang pr. ord" : "Klap én gang pr. stavelse") : norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : spanish ? (activity.unit === "words" ? "Cuenta las palabras que escuchas" : "Da una palmada por cada sílaba") : french ? (activity.unit === "words" ? "Compte les mots entendus" : "Frappe pour chaque syllabe") : german ? (activity.unit === "words" ? "Zähle die gesprochenen Wörter" : "Klatsche die Silben") : serbian ? (activity.unit === "words" ? "Преброј изговорене речи" : "Пљесни за сваки слог") : chinese ? (activity.unit === "words" ? "听句子，数一数词语" : "听词语，拍拍音节") : korean ? (activity.unit === "words" ? "문장을 듣고 말 덩어리마다 한 번씩 눌러요" : "들리는 음절 수만큼 박수 쳐요") : japanese ? "拍（モーラ）の数だけたたこう" : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
-    : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : serbian ? "Слушај и изабери слику" : chinese ? "听一听，选出对应的图片" : korean ? "잘 듣고 그림을 골라요" : japanese ? "音を聞いて絵をえらぼう" : "Lyssna och välj en bild";
+    : challenge ? (activity?.stage === "oddOnset" ? "Vilket ord börjar annorlunda?" : "Ta bort en del") : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : serbian ? "Слушај и изабери слику" : chinese ? "听一听，选出对应的图片" : korean ? "잘 듣고 그림을 골라요" : japanese ? "音を聞いて絵をえらぼう" : "Lyssna och välj en bild";
 
   function checkTaps() {
     if (!activity?.taps) return;
@@ -225,7 +227,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const correct = word === round[1];
     const comparison = swedish && correct ? round[0].match(/^(Vad rimmar på|Vilket ord börjar med samma ljud som|Vilket ord slutar med samma ljud som) (.+)\?$/u) : null;
     const compound = swedish && correct ? round[0].match(/^Vilket ord får du av (.+) och (.+)\?$/u) : null;
-    const explanation = compound ? `${compound[1]} och ${compound[2]} blir ${word}.` : comparison ? (comparison[1] === "Vad rimmar på"
+    const explanation = correct && activity?.answerExplanation ? activity.answerExplanation : compound ? `${compound[1]} och ${compound[2]} blir ${word}.` : comparison ? (comparison[1] === "Vad rimmar på"
       ? `${word} rimmar på ${comparison[2]}.`
       : `${word} och ${comparison[2]} ${comparison[1].includes("börjar") ? "börjar" : "slutar"} med samma ljud.`) : word + ".";
     const englishCompound = english && correct ? round[0].match(/^What word do you get when you put (.+) and (.+) together\?$/) : null;
@@ -281,10 +283,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </header>
-        <button type="button" aria-label={playLabel[language]} title={playLabel[language]} onClick={() => playRound(round)}
+        <button type="button" aria-label={challenge ? "Hör orden och frågan" : playLabel[language]} title={challenge ? "Hör orden och frågan" : playLabel[language]} onClick={() => playRound(round)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span>{playLabel[language]}</span>
+          <span>{challenge ? "Hör" : playLabel[language]}</span>
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 w-full">
@@ -295,7 +297,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div> : <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
           <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
           <button disabled={solved} onClick={() => choose(word)} className="flex min-h-32 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/85 p-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl sm:p-3"
-            aria-label={solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
+            aria-label={challenge && !solved ? `Bild ${round[2].indexOf(word)+1}` : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
               background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
@@ -303,9 +305,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="block text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
-            <span className="mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]">{soundPlayText(word)}</span>
+            <span className={challenge && !solved ? "sr-only" : "mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]"}>{soundPlayText(word)}</span>
           </button>
-          <button type="button" aria-label={`${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          <button type="button" aria-label={challenge && !solved ? `Spela upp bild ${round[2].indexOf(word)+1}` : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>
           </div>)}</div>}

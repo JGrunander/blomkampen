@@ -12,6 +12,7 @@ import {koreanSentenceRounds} from "./koreanSentenceListening";
 import {koreanEndingRounds} from "./koreanFinalSounds";
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
+import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
 import {englishGuidedRounds, englishTapRounds} from "./englishListeningPath";
 import type { ContentLanguage } from "./validation";
 import { englishPictures, englishRounds, englishMemoryWords } from "./englishSoundPlay";
@@ -105,6 +106,8 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
 }
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
+  if (language === "sv" && mode === "oddOnset") return swedishOddOnsetRounds;
+  if (language === "sv" && mode === "removePart") return swedishRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
   if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
@@ -244,7 +247,8 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
   if (language === "sv" && (mode === "all" || mode === "course")) {
     const banks = [objectSoundRounds(language), buildMode(language, "rhyme", pictures),
       tapRounds("sentence"), tapRounds("syllables"), guidedRounds("compounds"),
-      buildMode(language, "onset", pictures), guidedRounds("ending"), guidedRounds("phonemes")];
+      swedishRemovePartRounds, buildMode(language, "onset", pictures), swedishOddOnsetRounds,
+      guidedRounds("ending"), guidedRounds("phonemes")];
     const block = mode === "course" ? 3 : 1;
     const rounds: SoundPlayRound[] = [];
     for (let start = 0; start < Math.max(...banks.map(bank => bank.length)); start += block) {
