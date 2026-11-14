@@ -3665,3 +3665,16 @@ Slutligt statusomtest efter återtagen checkpoint168 och regenerering:23/23 i2 f
 Verifiering169:237 tester/5 filer,varav1 nytt beläggstest,app-TSC,riktad lint,Node-syntax och innehålls-/produktionsbygge godkända. Hela runtimebanken är byteidentisk före/efter avstämningen;0 nya ord,0 ändrade ledtrådstexter och0 nya semantiska granskningar. Faktisk röst-/browser-/iPad- och oberoende språkacceptans kvarstår. Inga GUI-/ljudbank-/checkpoint-/schemaändringar,Cloudflare-prober eller manuella deploymenter.
 
 Slutligt statusomtest169:23/23 i2 filer efter metadata och regenerering. Runtimebanken fortsatt byteidentisk. Sparning skyddas av färsk main och expected-SHA.
+
+
+### Stora arbetslistan – xx:16 · danish170 · 2026-11-14T11:19:48.028638Z
+
+156 par för13 danska adverb på12 ledtrådsspråk.41 par/41 texter förbättrade,115 par behållna;0 nya ord. Individuella språkbeslut i content/source/danish-170.json;fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest:docs/content-review/danish-clues-170.json. Primärkällans DDO-betydelser används där rumsadverb preciseras;ingen röst avlyssnad. Svar/nivåer/kategorier,GUI och ljudbanker bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish171 · 2026-11-14T11:21:40.630369Z
+
+156 par för13 danska adverb på12 ledtrådsspråk.49 par/49 texter förbättrade,107 par behållna;0 nya ord. Individuella språkbeslut i content/source/danish-171.json;fynd,reproduktion,elev-/lärarkonsekvens,grundorsak och omtest:docs/content-review/danish-clues-171.json. Primärkällans DDO-betydelser används där rumsadverb preciseras;ingen röst avlyssnad. Svar/nivåer/kategorier,GUI och ljudbanker bevaras.
+
+
+Run104: Produktionsbygge och 575 riktade prov i sex filer passerade. Full app-typkontroll är inte godkänd: TS2345 i src/content/playableSoundRounds.ts:262, oförändrad färsk huvudversionskod för de nya separat ägda ljudlägena. Fyndet överlämnas till xx:46; ingen ljudbank, fonologi eller lägesroutning ändras här. Endast en ljudhistorikrads obligatoriska referensfält kompletteras med uttrycklig avgränsning från nya moment och acceptans.
