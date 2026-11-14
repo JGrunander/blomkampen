@@ -12057,7 +12057,7 @@
       "en-AU"
     ],
     "activeLocale": "it",
-    "latestCheckpoint": "soundPlayIt03BlendEndingSourceQA",
+    "latestCheckpoint": "soundPlayIt04CompoundsLengthContrastsDraftQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12075,7 +12075,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-it-03-blend-ending-qa.json",
+    "report": "docs/content-review/sound-play-it-04-compounds-length-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13059,32 +13059,35 @@
         "sourceRehearsalRoundIds": 163
       },
       "it": {
-        "status": "It03: 183 individuella italienska muntliga källutkast (inklusive 24 slutvokal och 27 stavelsesyntes); 0 spelbara.",
+        "status": "It04: 211 italienska muntliga källutkast; 18 sammansättningar och 10 konsonantlängdspar tillkom, allt oaktiverat.",
         "baseTasks": 0,
-        "remaining": "It03: italienska 183 individuella källutkast (36 ordantal,58 stavelser,20 första ljud,18 rim,24 slutvokal,27 stavelsesynteser), 0 spelbara. Slutvokal /a o e i/ och stavelsesyntes kräver verklig it-IT TTS/modersmålsbedömning, barn-/bildrättighetsacceptans och kontrollerad ljudstart/replay/Nästa i webbläsare samt fysisk iPad. Node/Vitest/TSC/produktionsbygge saknas. Isländska 163 oaktiverade och 975 öppna verkliga kontroller kvarstår separat.",
+        "remaining": "Italienska 211 oaktiverade individuella källutkast; 18 sammansättningar och 10 geminatkontrastpar med 20 riktningsvarianter är inte ljud-/bildgodkända. Ingen it-IT TTS, modersmåls-/betoningskontroll, licensierad barnbild, Vitest/TSC/bygge, webbläsarspel eller fysisk iPad verifierad. Granska även alla aktiva sakljud och deras rättigheter. Isländska 163 källutkast och 975 öppna evidenskrav bevaras.",
         "complete": false,
         "variants": 0,
-        "draftBaseTasks": 183,
+        "draftBaseTasks": 211,
         "draftMoments": {
           "sentence": 36,
           "syllables": 58,
           "onset": 20,
           "rhyme": 18,
           "ending": 24,
-          "blend": 27
+          "blend": 27,
+          "compounds": 18,
+          "lengthContrastPairs": 10
         },
         "newPlayableBaseTasks": 0,
-        "newDraftBaseTasksInLatestBlock": 51,
+        "newDraftBaseTasksInLatestBlock": 28,
         "openPerTaskChecks": 376,
         "acceptedPerTaskChecks": 0,
-        "sourceAuditAssertions": 825,
-        "sourceAuditNegativeCases": 8,
+        "sourceAuditAssertions": 214,
+        "sourceAuditNegativeCases": 7,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayIt03BlendEndingSourceQA",
-        "report": "docs/content-review/sound-play-it-03-blend-ending-qa.json",
-        "distinctDraftPictureConcepts": 35
+        "latestCheckpoint": "soundPlayIt04CompoundsLengthContrastsDraftQA",
+        "report": "docs/content-review/sound-play-it-04-compounds-length-qa.json",
+        "distinctDraftPictureConcepts": 35,
+        "draftLengthDirectionVariants": 20
       },
       "en-US": {
         "status": "Väntar på föregående ljudleksspråk",
