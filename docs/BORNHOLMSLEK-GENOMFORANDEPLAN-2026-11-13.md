@@ -44,5 +44,5 @@ Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och altern
 
 ## Is05 – isländska rim, fortfarande enbart källutkast
 - 14 individuellt utvalda målord i fem föreslagna rimklasser (-ól 6, -ók 2, -ús 2, -aka 2, -iskur 2), med unik ledtråd per fråga och 28 uttryckligt valda, icke-rimmande felalternativ. Källa `src/content/soundPlay/is-rhyme-draft.json`, ej aktiverad adapter `src/content/icelandicRhymeDraft.ts`.
-- Källkontroller: 183 faktiska fristående JavaScript-assertioner, noll strukturfel. `src/test/icelandicRhymeDraft.test.ts` är författad men **inte exekverad i Vitest**. Rimförslagen, särskilt -ús/-aka/-iskur, kräver modersmålsgranskning och faktisk is-IS TTS innan användning; bilderna är provisoriska, inga nya ljud aktiverades.
+- Källkontroller: 173 faktiska fristående JavaScript-assertioner, noll strukturfel. `src/test/icelandicRhymeDraft.test.ts` är författad men **inte exekverad i Vitest**. Rimförslagen, särskilt -ús/-aka/-iskur, kräver modersmålsgranskning och faktisk is-IS TTS innan användning; bilderna är provisoriska, inga nya ljud aktiverades.
 - Isländska nu 142 källutkast (36 ordantal,47 stavelser,25 första ljud,20 syntes,14 rim), fortfarande **0 spelbara**. Sista ljud, ljudrättigheter, sakljud, språkregistrering, TSC/bygge, browser och fysisk iPad är öppna. Vanlig ordkatalog och xx:16 orörda.
