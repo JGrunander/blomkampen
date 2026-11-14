@@ -11,8 +11,10 @@ function assertSoundRunCounters(history) {
   if (run.newEntries !== 0 || run.reviewedPairs !== 0) {
    throw new Error('Ljudleksrad ' + run.id + ' måste ange newEntries:0 och reviewedPairs:0.');
   }
-  if (!Number.isInteger(run.baseTasks) || run.baseTasks < 0 ||
-      !Number.isInteger(run.variants) || run.variants < 0) {
+  const measuredOrDocumentedUnknown = key => Object.hasOwn(run,key) &&
+   (Number.isInteger(run[key]) && run[key] >= 0 ||
+    run[key] === null && typeof run.counterScope === 'string' && run.counterScope.trim().length > 0);
+  if (!measuredOrDocumentedUnknown('baseTasks') || !measuredOrDocumentedUnknown('variants')) {
    throw new Error('Ljudleksrad ' + run.id + ' saknar giltiga spelbara grunduppgifter/varianter.');
   }
  }
@@ -124,7 +126,9 @@ function assertRunMatches(work, history, published) {
   const sound = work.soundPlayContinuation;
   const row = history.find(run => run.id === sound.latestCheckpoint && run.workstream === 'sound-play');
   if (!row || row.language !== sound.activeLocale) throw new Error('Ljudleksöversikten saknar aktuell språk-kontrollpunkt.');
-  if (row.baseTasks !== sound.languages[row.language]?.baseTasks) throw new Error('Ljudlekens antal grunduppgifter stämmer inte med arbetsstatus.');
+  // A documented null explicitly means the new runtime total is unmeasured;
+  // an older reference count in language status must not turn it into a claim.
+  if (row.baseTasks !== null && row.baseTasks !== sound.languages[row.language]?.baseTasks) throw new Error('Ljudlekens antal grunduppgifter stämmer inte med arbetsstatus.');
   if (row.newEntries !== 0 || row.reviewedPairs !== 0) throw new Error('Ljudlekar får inte räknas som katalogposter eller ledtrådspar.');
   // A null sound-play catalogue total means unmeasured: do not invent a number.
   // Whenever it is measured, require equality with the actual built catalogue.

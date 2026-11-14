@@ -1942,32 +1942,34 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "danish174",
+    "latestCheckpoint": "danish175",
     "latestVerifiedRun": {
-      "id": "danish174",
-      "date": "2026-11-14T13:17:08.065Z",
+      "id": "danish175",
+      "date": "2026-11-14T14:19:28.859Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "3ff4c4f5b701170b18beb75bec83a29845dd20a1",
+      "baseCommit": "ae65432cb474d15dbe5e8a2a3a689446a2be1a9b",
       "complete": false,
       "newEntries": 0,
       "reviewedPairs": 0,
-      "source": "scripts/audit-danish-nouns-174.cjs",
-      "report": "docs/content-review/danish-noun-coverage-174.json",
+      "source": "scripts/audit-danish-contexts-175.cjs",
+      "report": "docs/content-review/danish-context-coverage-175.json",
       "publishedDanishEntries": 1705,
-      "scope": "963 befintliga danska vokabulärposter:739 substantiv och224 egennamn med11556 direkta/vaga par på12 ledtrådsspråk, i32 kategorier. Exakt historisk källspårning, ingen ny semantisk granskning eller innehållsändring.",
+      "scope": "Samlad dansk matris för1705 katalogposter i42 kategorier. Tidigare15720 vokabulärpar refereras till sina individuella belägg. Ytterligare4740 befintliga grammatik-,sång- och bildpar källspåras. Ingen ny semantisk granskning eller innehållsändring.",
       "coverage": {
-        "date": "2026-11-14T13:17:08.065Z",
+        "date": "2026-11-14T14:19:28.859Z",
         "verification": "Exact current runtime text matched to historical Danish source records by entry ID, clue locale and both text fields. This is an evidence inventory, not new semantic, native-speaker, pupil, voice or device acceptance. Unmatched means source resolution is required, not missing playable content.",
         "publishedDanishEntries": 1705,
-        "scopedEntries": 963,
-        "byPartOfSpeech": {
-          "noun": 739,
-          "proper-noun": 224
+        "scopedEntries": 395,
+        "byExerciseType": {
+          "character-image": 34,
+          "building-image": 55,
+          "grammar-completion": 210,
+          "nursery-lyric": 96
         },
-        "scopedPairs": 11556,
-        "historicalPairMatches": 11556,
+        "scopedPairs": 4740,
+        "historicalPairMatches": 4740,
         "unresolvedPairs": 0,
-        "fullySourceMatchedEntries": 963,
+        "fullySourceMatchedEntries": 395,
         "clueLanguages": [
           "sv",
           "en",
@@ -1986,19 +1988,113 @@
         "newEntries": 0,
         "newSemanticReviewedPairs": 0,
         "wholeDanishAccepted": false,
-        "categoryCount": 32,
-        "reportContainsIndividualEvidence": true
+        "combinedCoverage": {
+          "publishedEntries": 1705,
+          "vocabularyEntries": 1310,
+          "vocabularyPairsReferenced": 15720,
+          "contextEntries": 395,
+          "contextPairs": 4740,
+          "totalCluePairs": 20460,
+          "wholeDanishAccepted": false
+        },
+        "categoryCount": 42
+      },
+      "danish130Recovery": {
+        "entryIds": [
+          "da.grammar.130.home",
+          "da.grammar.130.room",
+          "da.grammar.130.table",
+          "da.grammar.130.window",
+          "da.grammar.130.floor",
+          "da.grammar.130.ceiling",
+          "da.grammar.130.cupboard",
+          "da.grammar.130.rug",
+          "da.grammar.130.letter",
+          "da.grammar.130.picture",
+          "da.grammar.130.mirror",
+          "da.grammar.130.toy"
+        ],
+        "all12AlreadyPublished": true,
+        "rebuilt": false
+      },
+      "openExactSongContexts": [
+        {
+          "entryId": "nursery.lyric.sv-lamm.1.sv",
+          "answer": "ULL",
+          "sourceLanguage": "sv",
+          "danishExactSongContextVerified": false,
+          "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+        },
+        {
+          "entryId": "nursery.lyric.sv-lamm.3.sv",
+          "answer": "FULL",
+          "sourceLanguage": "sv",
+          "danishExactSongContextVerified": false,
+          "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+        },
+        {
+          "entryId": "nursery.lyric.en-sheep.1.en",
+          "answer": "WOOL",
+          "sourceLanguage": "en",
+          "danishExactSongContextVerified": false,
+          "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+        },
+        {
+          "entryId": "nursery.lyric.en-sheep.3.en",
+          "answer": "FULL",
+          "sourceLanguage": "en",
+          "danishExactSongContextVerified": false,
+          "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+        },
+        {
+          "entryId": "nursery.lyric.sr-jez.1.sr",
+          "answer": "ДОМ",
+          "sourceLanguage": "sr",
+          "danishExactSongContextVerified": false,
+          "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+        }
+      ],
+      "trollmor": {
+        "ordinaryEntryId": "danish.context.119.troll-mother",
+        "ordinaryNounPresent": true,
+        "danishSongVersionVerified": false,
+        "status": "Ordinarie substantiv är inte belägg för en etablerad lokal sångversion. Sångtext,källversion och eventuella rättigheter behöver fortsatt separat verifiering."
+      },
+      "handoff": {
+        "nextOrdinaryLocale": "is",
+        "nextAction": "Börja isländsk implementering enligt huvudkön. Behåll språkvalet dolt tills det vanliga språkbygget är färdigt för införande.",
+        "danishImplementationEvidenceAssembled": true,
+        "fullDanishLanguageAcceptance": false,
+        "newSemanticAcceptance": false,
+        "pendingDanishFollowUpRemainsTracked": true,
+        "soundWorkstreamIsNotAGate": true,
+        "activeLocaleRemainsDaUntilAtomicIcelandicCheckpoint": true,
+        "rationale": "Den genomförda danska koden och de befintliga innehållsbeläggen är nu sammanförda utan att återbygga godkända block. De exakta äldre sångversionerna och faktisk språk-/röst-/enhetsacceptans fortsätter som uttryckliga öppna uppföljningar; de markeras inte klara och får inte förväxlas med att isländska redan är byggt.",
+        "icelandicBaselineInventory": {
+          "runtimeEntries": 0,
+          "runtimeLanguageDefinitionPresent": false,
+          "visibleInLanguageOptions": false,
+          "localFlagExists": true,
+          "requiredIntegrationFiles": [
+            "src/content/validation.ts",
+            "src/content/languages.ts",
+            "src/content/exercises.ts",
+            "src/utils/wordLevels.ts"
+          ],
+          "sharedBoundary": "Ny typ/registrering kan påverka båda lägena. Inför inte ett synligt ofärdigt språk eller svensk reservbank under isländsk etikett. Planera separat beredskap/synlighet för vanliga spelet och Bornholmslek; ljudbanker och fonologi ägs fortsatt av xx:46.",
+          "newIcelandicContentAuthored": 0
+        }
       },
       "findings": [
         {
-          "id": "noun-source-resolution",
+          "id": "context-evidence-composition",
           "type": "coverage-evidence",
-          "reproduction": "En första avstämning mot enkla källposter gav35 omatchade men spelbara par.",
-          "impact": "Redan sparade rättningar kan misstolkas som saknat innehåll och återbyggas i onödan.",
-          "rootCause": "Historiska revisionsformat använder language i stället för locale, ibland ärver ändringsrader post-ID från föräldern. Tre nativeOverride-poster kräver sammansättning med uttryckligt tidigare grundpar, och SKY har ett separat pair-format.",
-          "scope": "Endast reproducerbart register och status. Före-/baselinefält utesluts; språk, post-ID och båda aktuella texterna måste matcha.",
-          "fix": "Spåra varje par till exakt källa och JSON-position. Sammansatta nativeOverride-belägg visar även grundkällan. Inga texter justeras för att få matchning.",
-          "retest": "11556 verkliga exerciseHint-uppslag mot historiska parsignaturer; inga olösta källmatchningar. Exakt helbanksjämförelse och bevarandekontroll av färsk ljud-/GUI-kod."
+          "reproduction": "En enkel textmatchning missade grammatikpar som sammansätts av en språkvis instruktion och en explicit dansk luckmening.",
+          "impact": "Redan sparade grammatikposter riskerar att räknas som luckor eller återbyggas.",
+          "rootCause": "Sex fristående grammar-expansion-källor, stödgrupper, explicit kodade radbrytningar och senare danska instruktioner kräver spårbar sammansättning.",
+          "scope": "Endast register och rapportering; inga produkttexter,banker eller accepterade svar ändras.",
+          "fix": "Spåra båda partexterna till instruktionens och luckmeningens exakta JSON-positioner. Bevara skillnaden mellan källbelägg, maskintest och språkacceptans.",
+          "retest": "4740 faktiska exerciseHint-uppslag. Individuella sammanhang i rapporten,42-kategorimatris med postvisa referenser och helbanksjämförelse."
         }
       ],
       "verification": {
@@ -2011,21 +2107,48 @@
         "physicalIPad": false,
         "independentNativeSpeaker": false,
         "focusedTests": {
-          "passed": 74,
-          "files": 6,
+          "passed": 78,
+          "files": 8,
           "failed": 0,
-          "newCases": 1
+          "newCases": 4,
+          "testTimeoutMs": 15000
+        },
+        "finalStatusTests": {
+          "passed": 26,
+          "files": 3,
+          "failed": 0
         },
         "wholeRuntimeBankStructurallyIdentical": true,
-        "freshSoundAndGuiSourcePreserved": true,
-        "sharedTypecheckEvidence": {
-          "baseCommit": "3ff4c4f5b701170b18beb75bec83a29845dd20a1",
-          "note": "Tidigare typfel är rättat i färsk main av ägande ljudström. Inga ljudkodsrättningar i denna checkpoint; historiska underkända typkontroller förblir historik."
-        }
+        "freshSoundAndGuiSourcePreserved": true
       },
-      "next": "Sammanväg den danska genomförbara täckningen mot kategori-/temamatrisen och följ upp konkreta kvarstående språk-/ledtrådsfynd. Återbygg inte de nu källspårade substantiven/egennamnen. Fem äldre exakta sångkontexter och Trollmor kräver separata belägg; verklig språk-,röst- och enhetsacceptans kvarstår. Fortsätt därefter isländska→italienska→en-US→en-CA→en-AU utan generell paus för oförändrade fysiska begränsningar."
+      "next": "Börja isländsk implementering från denna samlade danska överlämning, utan att visa ett ofärdigt språkval. Bevara de fem exakta äldre sångkontexterna,Trollmor och faktisk språk-/röst-/enhetsacceptans som separat dansk uppföljning. Återbygg inte130 eller de nu källspårade danska blocken. Därefter italienska→en-US→en-CA→en-AU; Babblarnas bildledtrådar och full helspelsgranskning ligger efter språkbygget.",
+      "sharedReportingRepair": {
+        "scope": "Endast scripts/build-progress.cjs samt separat kontraktstest. Inga ljudrader,räknare,banker,fonologi eller ägarstatus ändras.",
+        "reproduction": "Färsk huvudversions ljudhistorik har baseTasks:null och variants:null med uttrycklig förklaring för soundPlayFiChallenge01GameIntegrationQA och soundPlayNbChallenge01GameIntegrationQA. Produktionsbygget och ett befintligt statusprov avvisar dessa rader.",
+        "impact": "Gemensam statusgenerering blockerar även oberoende vanliga innehållsbyggen.",
+        "rootCause": "Validatorn krävde heltal där instruktionerna tillåter uttryckligt omätta ljudtotaler.",
+        "fix": "Tillåt explicit null endast när fältet finns och counterScope har en icke-tom förklaring. Behåll krav på icke-negativa heltal för mätta värden och explicit noll för vanliga katalogräknare. Saknade fält är fortsatt fel. Senaste ljudradens null jämförs inte som en mätt totalsiffra mot ett äldre referensvärde i arbetsstatus; mätta skillnader avvisas fortsatt.",
+        "retest": "Nya kontraktstest för dokumenterat null och noll samt avvisning av saknade, negativa, decimala, text-/undefined-värden, saknad förklaring och blandade ord-/ljudräknare. Separat test av den senaste raden visar att dokumenterat null bevaras medan en mätt totalsiffra som avviker från arbetsstatus avvisas.",
+        "newOrdinaryEntries": 0,
+        "newSemanticReviewedPairs": 0,
+        "changedSoundCounters": 0,
+        "initialBuildExitCode": 1,
+        "initialFocusedTests": {
+          "passed": 74,
+          "failed": 1,
+          "files": 7
+        },
+        "newAcceptance": false,
+        "intermediateTestFailures": {
+          "failed": 2,
+          "reason": "Ett äldre stort registerprov överskred5 sekunder under samtidig verifiering; slutkörning använder15 sekunder. Ett nytt kontraktstest krävde felmeddelandet från den senare validatorn trots att den tidigare sifferkontrollen redan avvisade felvärdet; testet kontrollerar nu att värdet avvisas oavsett korrekt valideringslager."
+        },
+        "initialLatestRowEqualityFailureAlsoResolved": true,
+        "finalBuildPassed": true,
+        "finalContractTestsPassed": true
+      }
     },
-    "next": "Sammanväg den danska genomförbara täckningen mot kategori-/temamatrisen och följ upp konkreta kvarstående språk-/ledtrådsfynd. Återbygg inte de nu källspårade substantiven/egennamnen. Fem äldre exakta sångkontexter och Trollmor kräver separata belägg; verklig språk-,röst- och enhetsacceptans kvarstår. Fortsätt därefter isländska→italienska→en-US→en-CA→en-AU utan generell paus för oförändrade fysiska begränsningar.",
+    "next": "Börja isländsk implementering från denna samlade danska överlämning, utan att visa ett ofärdigt språkval. Bevara de fem exakta äldre sångkontexterna,Trollmor och faktisk språk-/röst-/enhetsacceptans som separat dansk uppföljning. Återbygg inte130 eller de nu källspårade danska blocken. Därefter italienska→en-US→en-CA→en-AU; Babblarnas bildledtrådar och full helspelsgranskning ligger efter språkbygget.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2294,6 +2417,14 @@
         "baseCommit": "3ff4c4f5b701170b18beb75bec83a29845dd20a1",
         "source": "scripts/audit-danish-nouns-174.cjs",
         "report": "docs/content-review/danish-noun-coverage-174.json",
+        "newEntries": 0,
+        "reviewedPairs": 0
+      },
+      "danish175": {
+        "date": "2026-11-14T14:19:28.859Z",
+        "baseCommit": "ae65432cb474d15dbe5e8a2a3a689446a2be1a9b",
+        "source": "scripts/audit-danish-contexts-175.cjs",
+        "report": "docs/content-review/danish-context-coverage-175.json",
         "newEntries": 0,
         "reviewedPairs": 0
       }
@@ -38894,5 +39025,210 @@
       }
     },
     "next": "Sammanväg den danska genomförbara täckningen mot kategori-/temamatrisen och följ upp konkreta kvarstående språk-/ledtrådsfynd. Återbygg inte de nu källspårade substantiven/egennamnen. Fem äldre exakta sångkontexter och Trollmor kräver separata belägg; verklig språk-,röst- och enhetsacceptans kvarstår. Fortsätt därefter isländska→italienska→en-US→en-CA→en-AU utan generell paus för oförändrade fysiska begränsningar."
+  },
+  "danish175": {
+    "id": "danish175",
+    "date": "2026-11-14T14:19:28.859Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "ae65432cb474d15dbe5e8a2a3a689446a2be1a9b",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "source": "scripts/audit-danish-contexts-175.cjs",
+    "report": "docs/content-review/danish-context-coverage-175.json",
+    "publishedDanishEntries": 1705,
+    "scope": "Samlad dansk matris för1705 katalogposter i42 kategorier. Tidigare15720 vokabulärpar refereras till sina individuella belägg. Ytterligare4740 befintliga grammatik-,sång- och bildpar källspåras. Ingen ny semantisk granskning eller innehållsändring.",
+    "coverage": {
+      "date": "2026-11-14T14:19:28.859Z",
+      "verification": "Exact current runtime text matched to historical Danish source records by entry ID, clue locale and both text fields. This is an evidence inventory, not new semantic, native-speaker, pupil, voice or device acceptance. Unmatched means source resolution is required, not missing playable content.",
+      "publishedDanishEntries": 1705,
+      "scopedEntries": 395,
+      "byExerciseType": {
+        "character-image": 34,
+        "building-image": 55,
+        "grammar-completion": 210,
+        "nursery-lyric": 96
+      },
+      "scopedPairs": 4740,
+      "historicalPairMatches": 4740,
+      "unresolvedPairs": 0,
+      "fullySourceMatchedEntries": 395,
+      "clueLanguages": [
+        "sv",
+        "en",
+        "sr",
+        "de",
+        "es",
+        "zh-Hans",
+        "ja",
+        "ko",
+        "fr",
+        "fi",
+        "nb",
+        "da"
+      ],
+      "categoryMembershipCountsAreNotAdditive": true,
+      "newEntries": 0,
+      "newSemanticReviewedPairs": 0,
+      "wholeDanishAccepted": false,
+      "combinedCoverage": {
+        "publishedEntries": 1705,
+        "vocabularyEntries": 1310,
+        "vocabularyPairsReferenced": 15720,
+        "contextEntries": 395,
+        "contextPairs": 4740,
+        "totalCluePairs": 20460,
+        "wholeDanishAccepted": false
+      },
+      "categoryCount": 42
+    },
+    "danish130Recovery": {
+      "entryIds": [
+        "da.grammar.130.home",
+        "da.grammar.130.room",
+        "da.grammar.130.table",
+        "da.grammar.130.window",
+        "da.grammar.130.floor",
+        "da.grammar.130.ceiling",
+        "da.grammar.130.cupboard",
+        "da.grammar.130.rug",
+        "da.grammar.130.letter",
+        "da.grammar.130.picture",
+        "da.grammar.130.mirror",
+        "da.grammar.130.toy"
+      ],
+      "all12AlreadyPublished": true,
+      "rebuilt": false
+    },
+    "openExactSongContexts": [
+      {
+        "entryId": "nursery.lyric.sv-lamm.1.sv",
+        "answer": "ULL",
+        "sourceLanguage": "sv",
+        "danishExactSongContextVerified": false,
+        "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+      },
+      {
+        "entryId": "nursery.lyric.sv-lamm.3.sv",
+        "answer": "FULL",
+        "sourceLanguage": "sv",
+        "danishExactSongContextVerified": false,
+        "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+      },
+      {
+        "entryId": "nursery.lyric.en-sheep.1.en",
+        "answer": "WOOL",
+        "sourceLanguage": "en",
+        "danishExactSongContextVerified": false,
+        "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+      },
+      {
+        "entryId": "nursery.lyric.en-sheep.3.en",
+        "answer": "FULL",
+        "sourceLanguage": "en",
+        "danishExactSongContextVerified": false,
+        "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+      },
+      {
+        "entryId": "nursery.lyric.sr-jez.1.sr",
+        "answer": "ДОМ",
+        "sourceLanguage": "sr",
+        "danishExactSongContextVerified": false,
+        "status": "Öppet separat sångsammanhang. En vanlig dansk synonym eller ny annan sånglucka ersätter inte denna exakta kontext."
+      }
+    ],
+    "trollmor": {
+      "ordinaryEntryId": "danish.context.119.troll-mother",
+      "ordinaryNounPresent": true,
+      "danishSongVersionVerified": false,
+      "status": "Ordinarie substantiv är inte belägg för en etablerad lokal sångversion. Sångtext,källversion och eventuella rättigheter behöver fortsatt separat verifiering."
+    },
+    "handoff": {
+      "nextOrdinaryLocale": "is",
+      "nextAction": "Börja isländsk implementering enligt huvudkön. Behåll språkvalet dolt tills det vanliga språkbygget är färdigt för införande.",
+      "danishImplementationEvidenceAssembled": true,
+      "fullDanishLanguageAcceptance": false,
+      "newSemanticAcceptance": false,
+      "pendingDanishFollowUpRemainsTracked": true,
+      "soundWorkstreamIsNotAGate": true,
+      "activeLocaleRemainsDaUntilAtomicIcelandicCheckpoint": true,
+      "rationale": "Den genomförda danska koden och de befintliga innehållsbeläggen är nu sammanförda utan att återbygga godkända block. De exakta äldre sångversionerna och faktisk språk-/röst-/enhetsacceptans fortsätter som uttryckliga öppna uppföljningar; de markeras inte klara och får inte förväxlas med att isländska redan är byggt.",
+      "icelandicBaselineInventory": {
+        "runtimeEntries": 0,
+        "runtimeLanguageDefinitionPresent": false,
+        "visibleInLanguageOptions": false,
+        "localFlagExists": true,
+        "requiredIntegrationFiles": [
+          "src/content/validation.ts",
+          "src/content/languages.ts",
+          "src/content/exercises.ts",
+          "src/utils/wordLevels.ts"
+        ],
+        "sharedBoundary": "Ny typ/registrering kan påverka båda lägena. Inför inte ett synligt ofärdigt språk eller svensk reservbank under isländsk etikett. Planera separat beredskap/synlighet för vanliga spelet och Bornholmslek; ljudbanker och fonologi ägs fortsatt av xx:46.",
+        "newIcelandicContentAuthored": 0
+      }
+    },
+    "findings": [
+      {
+        "id": "context-evidence-composition",
+        "type": "coverage-evidence",
+        "reproduction": "En enkel textmatchning missade grammatikpar som sammansätts av en språkvis instruktion och en explicit dansk luckmening.",
+        "impact": "Redan sparade grammatikposter riskerar att räknas som luckor eller återbyggas.",
+        "rootCause": "Sex fristående grammar-expansion-källor, stödgrupper, explicit kodade radbrytningar och senare danska instruktioner kräver spårbar sammansättning.",
+        "scope": "Endast register och rapportering; inga produkttexter,banker eller accepterade svar ändras.",
+        "fix": "Spåra båda partexterna till instruktionens och luckmeningens exakta JSON-positioner. Bevara skillnaden mellan källbelägg, maskintest och språkacceptans.",
+        "retest": "4740 faktiska exerciseHint-uppslag. Individuella sammanhang i rapporten,42-kategorimatris med postvisa referenser och helbanksjämförelse."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "productionBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "focusedTests": {
+        "passed": 78,
+        "files": 8,
+        "failed": 0,
+        "newCases": 4,
+        "testTimeoutMs": 15000
+      },
+      "finalStatusTests": {
+        "passed": 26,
+        "files": 3,
+        "failed": 0
+      },
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "freshSoundAndGuiSourcePreserved": true
+    },
+    "next": "Börja isländsk implementering från denna samlade danska överlämning, utan att visa ett ofärdigt språkval. Bevara de fem exakta äldre sångkontexterna,Trollmor och faktisk språk-/röst-/enhetsacceptans som separat dansk uppföljning. Återbygg inte130 eller de nu källspårade danska blocken. Därefter italienska→en-US→en-CA→en-AU; Babblarnas bildledtrådar och full helspelsgranskning ligger efter språkbygget.",
+    "sharedReportingRepair": {
+      "scope": "Endast scripts/build-progress.cjs samt separat kontraktstest. Inga ljudrader,räknare,banker,fonologi eller ägarstatus ändras.",
+      "reproduction": "Färsk huvudversions ljudhistorik har baseTasks:null och variants:null med uttrycklig förklaring för soundPlayFiChallenge01GameIntegrationQA och soundPlayNbChallenge01GameIntegrationQA. Produktionsbygget och ett befintligt statusprov avvisar dessa rader.",
+      "impact": "Gemensam statusgenerering blockerar även oberoende vanliga innehållsbyggen.",
+      "rootCause": "Validatorn krävde heltal där instruktionerna tillåter uttryckligt omätta ljudtotaler.",
+      "fix": "Tillåt explicit null endast när fältet finns och counterScope har en icke-tom förklaring. Behåll krav på icke-negativa heltal för mätta värden och explicit noll för vanliga katalogräknare. Saknade fält är fortsatt fel. Senaste ljudradens null jämförs inte som en mätt totalsiffra mot ett äldre referensvärde i arbetsstatus; mätta skillnader avvisas fortsatt.",
+      "retest": "Nya kontraktstest för dokumenterat null och noll samt avvisning av saknade, negativa, decimala, text-/undefined-värden, saknad förklaring och blandade ord-/ljudräknare. Separat test av den senaste raden visar att dokumenterat null bevaras medan en mätt totalsiffra som avviker från arbetsstatus avvisas.",
+      "newOrdinaryEntries": 0,
+      "newSemanticReviewedPairs": 0,
+      "changedSoundCounters": 0,
+      "initialBuildExitCode": 1,
+      "initialFocusedTests": {
+        "passed": 74,
+        "failed": 1,
+        "files": 7
+      },
+      "newAcceptance": false,
+      "intermediateTestFailures": {
+        "failed": 2,
+        "reason": "Ett äldre stort registerprov överskred5 sekunder under samtidig verifiering; slutkörning använder15 sekunder. Ett nytt kontraktstest krävde felmeddelandet från den senare validatorn trots att den tidigare sifferkontrollen redan avvisade felvärdet; testet kontrollerar nu att värdet avvisas oavsett korrekt valideringslager."
+      },
+      "initialLatestRowEqualityFailureAlsoResolved": true,
+      "finalBuildPassed": true,
+      "finalContractTestsPassed": true
+    }
   }
 }

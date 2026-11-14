@@ -3693,3 +3693,8 @@ Avstämning av132 tidigare författade par för11 befintliga danska poster:8 int
 ### Stora arbetslistan – xx:16 · danish174 · 2026-11-14T13:17:08.065Z
 
 963 befintliga danska vokabulärposter:739 substantiv och224 egennamn med11556 direkta/vaga par på12 ledtrådsspråk, i32 kategorier. Exakt historisk källspårning, ingen ny semantisk granskning eller innehållsändring. Individuella källor, JSON-positioner och båda texternas signatur finns i docs/content-review/danish-noun-coverage-174.json.35 initiala källavvikelser löstes utan produktändring. Varken källmatchning eller maskintest innebär blind språklig, verklig röst- eller fysisk enhetsacceptans. Bank,nivåer,GUI och ljudägarskap bevaras.
+
+
+### Stora arbetslistan – xx:16 · danish175 · 2026-11-14T14:19:28.859Z
+
+Samlad dansk matris för1705 katalogposter i42 kategorier. Tidigare15720 vokabulärpar refereras till sina individuella belägg. Ytterligare4740 befintliga grammatik-,sång- och bildpar källspåras. Ingen ny semantisk granskning eller innehållsändring. Exakta sångkontexter och Trollmor är separat öppna enligt docs/content-review/danish-context-coverage-175.json. Nästa oberoende implementation är isländska; ingen full dansk språkacceptans påstås,och ett ofärdigt språkval ska inte visas. ActiveLocale behålls till nästa atomiska isländska checkpoint. Bornholmslekens banker,fonologi och status bevaras.
