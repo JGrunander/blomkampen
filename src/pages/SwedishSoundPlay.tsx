@@ -1,7 +1,7 @@
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
-import { soundChallengeVoiceCopy } from "@/content/soundChallengeVoiceCopy";
+import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Volume2 } from "lucide-react";
@@ -310,7 +310,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div> : <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
           <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
           <button disabled={solved} onClick={() => choose(word)} className="flex min-h-32 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/85 p-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl sm:p-3"
-            aria-label={challenge && !solved ? `${english ? "Picture" : spanish ? "Imagen" : chinese ? "图片" : japanese ? "え" : "Bild"} ${round[2].indexOf(word)+1}` : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
+            aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
               background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
@@ -320,12 +320,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="block text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
             <span className={challenge && !solved ? "sr-only" : "mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]"}>{soundPlayText(word)}</span>
           </button>
-          <button type="button" aria-label={challenge && !solved ? `${english ? "Play picture" : spanish ? "Escuchar imagen" : chinese ? "播放图片" : japanese ? "えをきく" : "Spela upp bild"} ${round[2].indexOf(word)+1}` : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          <button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>
           </div>)}</div>}
         {solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
-        {!solved && <p role="status">{oral && feedback ? (danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : "Försök igen") : feedback}</p>}
+        {!solved && <p role="status">{oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback}</p>}
       </>
   </section>;
 }

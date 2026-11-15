@@ -1,0 +1,49 @@
+{
+  "id": "soundPlayCrossLocaleChallengeAccessibility02QA",
+  "date": "2026-11-15T04:51:34.177Z",
+  "label": "Bornholmslek – xx:46",
+  "language": "en-AU",
+  "baseMainSha": "2c5c0dab879e2a71afabe01254108fdd4eaed9e5",
+  "scope": "Tvärspråklig accessibility och omförsök inom Bornholmslek; 12 kodintegrerade språk, båda nya muntliga ljudutmaningarna",
+  "issuesFound": [
+    "Numrerade bildval använde svenska Bild N för fi, nb, da, de, fr, sr och ko.",
+    "Numrerade enskilda bildljudknappar använde svenska Spela upp bild N i samma språk.",
+    "Koreansk felåterkoppling föll tillbaka till svensk Försök igen."
+  ],
+  "correctedUI": "Numrerade lokala, svarneutrala ARIA-namn för varje bild och motsvarande ljudknapp i tolv språk; koreanska visar 다시 해 보세요 efter fel.",
+  "correctedText": "Koreanska använder 다시 해 보세요. Rätt facit exponeras inte i etiketten före rätt svar.",
+  "unchangedFlow": [
+    "Tre bildsvar och samma ordning vid omförsök",
+    "Hör startar uppläsning bara på begäran",
+    "Nästa är alltid tillgänglig",
+    "Förklaring efter rätt svar"
+  ],
+  "counts": {
+    "languageCodes": 12,
+    "newBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "reviewedBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "activatedClips": 0,
+    "icelandicDraftBaseTasks": 204,
+    "italianDraftBaseTasks": 245,
+    "icelandicPlayable": 0,
+    "italianPlayable": 0
+  },
+  "verification": {
+    "sourceV8Assertions": 134,
+    "sourceFailures": 0,
+    "vitestCasesUpdated": true,
+    "vitestExecuted": false,
+    "typescriptExecuted": false,
+    "productionBuildExecuted": false,
+    "actualTTSListeningVerified": false,
+    "nativePhonologyVerified": false,
+    "realBrowserVerified": false,
+    "physicalIPadVerified": false,
+    "screenReaderVerified": false
+  },
+  "remaining": "Kör riktig projekt-Vitest, TypeScript och produktionsbygge; därefter prova skärmläsare, faktisk TTS, bild/uttalsacceptans samt browser och iPad för alla språk och tre regionvarianter. Inga regionala engelskor accepterade.",
+  "cloudflare": "Enbart standardkoppling GitHub main→Cloudflare, ingen extra manuell distribution eller produktionstest i xx:46.",
+  "owner": "Endast Bornholmslek xx:46. Vanliga xx:16 och kvällsavstämningen 23:30 ska fortsätta oberoende."
+}

@@ -12150,7 +12150,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayCrossLocaleChallengeVoice01QA",
+    "latestCheckpoint": "soundPlayCrossLocaleChallengeAccessibility02QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12168,7 +12168,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-cross-locale-voice-01-2026-11-15.json",
+    "report": "docs/content-review/sound-play-cross-locale-accessibility-02-2026-11-15.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13499,7 +13499,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt italienska språkblock. Isländsk riktig röst-, bild- och enhetsacceptans fortsatt öppen; inga godkännanden från enbart källtest.",
+    "next": "Fortsätt verklig ljud-, tillgänglighets-, bild- och enhetsacceptans. Utvärdera projekt-Vitest/TypeScript/bygge och alla språk/regioner. Isländska204/italienska245 oaktiverade, engelska regioner ännu ej godkända.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14328,6 +14328,26 @@
         "actualTTS": false,
         "browser": false,
         "physicalIPad": false,
+        "complete": false
+      },
+      "soundPlayCrossLocaleChallengeAccessibility02QA": {
+        "id": "soundPlayCrossLocaleChallengeAccessibility02QA",
+        "date": "2026-11-15T04:51:34.177Z",
+        "language": "en-AU",
+        "baseCommit": "2c5c0dab879e2a71afabe01254108fdd4eaed9e5",
+        "report": "docs/content-review/sound-play-cross-locale-accessibility-02-2026-11-15.json",
+        "newBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "reviewedBaseTasks": 0,
+        "newVariants": 0,
+        "sourceAssertionsExecuted": 134,
+        "testsExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "realBrowserVerified": false,
+        "screenReaderVerified": false,
         "complete": false
       }
     },
