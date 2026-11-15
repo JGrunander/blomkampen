@@ -1,0 +1,33 @@
+{
+  "id": "soundPlayEnUS01RegionalChallengeReviewQueueQA",
+  "date": "2026-11-15T01:56:40.555Z",
+  "label": "Bornholmslek – xx:46",
+  "language": "en-US",
+  "workstream": "sound-play",
+  "sourceEnglishCommit": "f58623423df2de2086c09e5f0a250007c98babf6",
+  "enUSInheritedTasks": 34,
+  "oddOnsetTasks": 16,
+  "removePartTasks": 18,
+  "newAuthoredBaseTasks": 0,
+  "regionApprovedTasks": 0,
+  "evidenceRequirementsPerTask": 6,
+  "totalOpenEvidenceRequirements": 204,
+  "acceptedEvidenceRequirements": 0,
+  "sourceV8AssertionsExecuted": 204,
+  "sourceV8Errors": 0,
+  "accentRiskCoverage": "task-by-task: /w/ wh variation, US rhotic initial /ɹ/, /ʃ/ versus /tʃ/ where applicable, natural compound segmentation.",
+  "checks": {
+    "sourceRegexAndLogic": true,
+    "auditScriptWrittenNotRunInNode": true,
+    "vitest": false,
+    "projectTypecheck": false,
+    "productionBuild": false,
+    "realEnUSTTS": false,
+    "nativeReviewed": false,
+    "browser": false,
+    "physicalIPad": false
+  },
+  "limitation": "Source QA and planning only. No new regional app route, no new sound file or image, no child-visible activation; never count inherited questions as new exercises.",
+  "remaining": "Execute Node script on fresh project checkout, then actual en-US voice/native and picture rights acceptance, browser play + physical iPad. Continue en-CA/en-AU independently; preserve Italian and Icelandic open work.",
+  "otherWorkstreams": "xx:16 and 23:30 unchanged; no duplicate Cloudflare deployment"
+}
