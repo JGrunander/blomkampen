@@ -4307,5 +4307,29 @@
     "complete": false,
     "report": "docs/content-review/sound-play-object-action-errors-10-2026-11-15.json",
     "counterScope": "0 nya/granskade/korrigerade sakljudsgrunduppgifter; 12 språk × 10 befintliga ljud. Ljudklipp, svarsalternativ och alla språkbanker oförändrade."
+  },
+  {
+    "id": "soundPlayObjectClipFeedback11QA",
+    "date": "2026-11-15T11:52:30.297Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Sakljudens huvudknapp använder nu rätt språkegen mute- och klippfelstext från samma källa som själva knappnamnet.",
+    "summary": "46 källassertioner utan strukturfynd. 12 språks mute-fall och ett avvisat ljudklippstest författade som Vitest men ej exekverade. 0 nya/ändrade grunduppgifter.",
+    "remaining": "Kör de 12 mute-komponentfallen och ett avvisat Audio.play-fall samt övriga riktade Vitest, full TSC/bygge. Verklig röst, sakljudsklipp, browser, skärmläsare, bildlicenser, modersmål och fysisk iPad återstår; Is 204/0, It 245/0 och en-US/en-CA/en-AU utan regional acceptans.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 46,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-object-clip-feedback-11-2026-11-15.json",
+    "counterScope": "Ingen ny, ändrad eller granskad grunduppgift; 12×10 redan integrerade sakljud, endast knapp/felflöde."
   }
 ]

@@ -52,6 +52,24 @@ describe("picture buttons play object sounds", () => {
     }
   });
   for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
+    it(language + ": shows the matching primary playback action when muted", () => {
+      render(<SwedishSoundPlay language={language} trainingMode="listen" muted/>);
+      fireEvent.click(screen.getByRole("button",{name:objectSoundCopy[language].play}));
+      expect(screen.getByText(objectSoundCopy[language].muted)).toBeTruthy();
+      expect(sources).toHaveLength(0);
+    });
+  }
+  it("shows the same localized clip error for main playback after a failed audio promise", async () => {
+    vi.stubGlobal("Audio",class {
+      onerror:((event?:unknown)=>void)|null=null;
+      pause=vi.fn();
+      play=vi.fn().mockRejectedValue(new Error("clip failed"));
+    });
+    render(<SwedishSoundPlay language="fi" trainingMode="listen"/>);
+    fireEvent.click(screen.getByRole("button",{name:"Toista"}));
+    await waitFor(()=>expect(screen.getByText(objectSoundCopy.fi.error)).toBeTruthy());
+  });
+  for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
     it(language + ": plays the selected picture's clip without reading its name", async () => {
       render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
       expect(sources).toHaveLength(0);

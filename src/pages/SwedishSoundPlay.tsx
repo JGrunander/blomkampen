@@ -141,7 +141,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     stopPlayback();
     setAudioIssue("");
     if (muted || isAudioMuted()) {
-      if (oral) setAudioIssue(oralChallenge ? challengeVoice.muted : danish ? "Slå lyden til, og tryk på Afspil igen." : norwegian ? "Slå på lyden og trykk Spill av igjen." : finnish ? "Laita ääni päälle ja paina Kuuntele uudelleen." : english ? "Turn on sound, then press Listen again." : spanish ? "Activa el sonido y pulsa Reproducir otra vez." : french ? "Active le son et appuie sur Écouter." : german ? "Schalte den Ton ein und drücke erneut auf Abspielen." : serbian ? "Укључи звук и поново притисни Пусти." : chinese ? "请打开声音，然后再按播放。" : korean ? "소리를 켜고 재생을 다시 눌러 주세요." : japanese ? "音をオンにして、もう一度再生してください。" : "Slå på ljudet och tryck på Spela igen.");
+      if (oral) setAudioIssue(oralChallenge ? challengeVoice.muted : item[3]?.clip ? objectSoundCopy[language].muted : danish ? "Slå lyden til, og tryk på Afspil igen." : norwegian ? "Slå på lyden og trykk Spill av igjen." : finnish ? "Laita ääni päälle ja paina Kuuntele uudelleen." : english ? "Turn on sound, then press Listen again." : spanish ? "Activa el sonido y pulsa Reproducir otra vez." : french ? "Active le son et appuie sur Écouter." : german ? "Schalte den Ton ein und drücke erneut auf Abspielen." : serbian ? "Укључи звук и поново притисни Пусти." : chinese ? "请打开声音，然后再按播放。" : korean ? "소리를 켜고 재생을 다시 눌러 주세요." : japanese ? "音をオンにして、もう一度再生してください。" : "Slå på ljudet och tryck på Spela igen.");
       return;
     }
     const activity = item[3];
@@ -155,7 +155,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         const clip = new Audio(url);
         audio.current = clip;
         const onError = () => {
-          if (audio.current === clip) setAudioIssue(danish ? "Tryk på Afspil igen for at høre lyden." : norwegian ? "Trykk Spill av igjen for å høre lyden." : finnish ? "Paina Kuuntele uudelleen kuullaksesi äänen." : english ? "Press Listen again to hear the sound." : spanish ? "Pulsa Reproducir otra vez para escuchar." : french ? "Appuie sur Écouter à nouveau pour entendre le son." : german ? "Drücke erneut auf Abspielen, um das Geräusch zu hören." : serbian ? "Поново притисни Пусти да чујеш звук." : chinese ? "请再次按播放，听一听这个声音。" : korean ? "다시 재생을 눌러 소리를 들어 보세요." : japanese ? "もう一度再生して、音を聞いてください。" : "Tryck på Spela igen för att höra ljudet.");
+          if (audio.current === clip) setAudioIssue(objectSoundCopy[language].error);
         };
         clip.onerror = onError;
         void clip.play().catch(onError);
