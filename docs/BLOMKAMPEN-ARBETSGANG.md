@@ -3861,3 +3861,14 @@ Aktivitetsnamnen HLAUP,DANS,KLIFUR skiljs från tidigare infinitiver. Två plura
 Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 62 enkla vokabulärkandidater är inte uppnått 400-mål. 188 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.
 
 Verifiering:5674 riktade tester i19 filer,app-typkontroll,fokuserad ESLint samt innehålls- ochproduktionsbygge godkända. Hela spelbara banken ochalla tidigare källblock bevarade. Verklig TTS,webbläsare,fysisk iPad ochoberoende språkacceptans kvarstår öppna.
+
+
+### Stora arbetslistan – xx:16 · icelandic16 · 2026-11-15T05:34:50.456Z
+
+12 nya isländska grammatikkandidater:sex adjektivformer ochsex verbformer i dåtid,med egna luckmeningar,nivåer och156 sammansatta direkt/vagt-par på13 språk. Befintliga formramar ochbetydelseankare återanvänds. Totalt392 källkandidater:344 vokabulär och48 grammatik,5096 källpar.0 nya spelbara ord;isländska förblir dolt.
+
+Synkretisk feminin STÓR bevarar rätt stavning;BROSTI ersätts inte av en generell -aði-regel. Tolv egna kontexter med separata formbelägg ochåteranvända betydelseankare. 12 uppgifter motsvarar11 nya svarsstavningar mot tidigare underlag,inte nya spelbara ord. Alla380 tidigare kandidater ochhela spelbanken bevaras.
+
+Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 62 enkla vokabulärkandidater är inte uppnått 400-mål. 188 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.
+
+Verifiering:5847 riktade tester i20 filer,app-typkontroll,fokuserad ESLint samt innehålls- ochproduktionsbygge godkända. Hela spelbara banken ochalla tidigare källblock bevarade. Verklig TTS,webbläsare,fysisk iPad ochoberoende språkacceptans kvarstår öppna.

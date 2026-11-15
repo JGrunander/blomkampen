@@ -1942,488 +1942,343 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandic15",
+    "latestCheckpoint": "icelandic16",
     "latestVerifiedRun": {
-      "id": "icelandic15",
-      "date": "2026-11-15T05:25:22.953Z",
+      "id": "icelandic16",
+      "date": "2026-11-15T05:34:50.456Z",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "0f1e3ee000fa534535c994c331ccd32e9cf9d606",
+      "baseCommit": "9133a43daa3887802e89cef5c9a603a9acf659fe",
       "complete": false,
       "newEntries": 0,
       "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
-      "source": "content/source/icelandic-15.json",
-      "report": "docs/content-review/icelandic-source-15.json",
-      "stage": "ordinary-source-candidate-not-runtime",
-      "scope": "32 nya isländska källkandidater:16 sport och16 yrken,med individuella lemma/genus/tal/nivåbeslut och32 egna direkt/vagt-par.384 befintliga stödpar återanvänds från exakta betydelsereferenser. Totalt380 källkandidater:344 vokabulär och36 grammatik,4940 källpar.0 nya spelbara ord;isländska förblir dolt.",
+      "source": "content/source/icelandic-16.json",
+      "report": "docs/content-review/icelandic-source-16.json",
+      "stage": "ordinary-grammar-source-candidate-not-runtime",
+      "scope": "12 nya isländska grammatikkandidater:sex adjektivformer ochsex verbformer i dåtid,med egna luckmeningar,nivåer och156 sammansatta direkt/vagt-par på13 språk. Befintliga formramar ochbetydelseankare återanvänds. Totalt392 källkandidater:344 vokabulär och48 grammatik,5096 källpar.0 nya spelbara ord;isländska förblir dolt.",
       "sourceReviewCounters": {
-        "newStagedEntries": 32,
-        "stagedEntries": 380,
+        "newStagedEntries": 12,
+        "stagedEntries": 392,
         "vocabularyCandidates": 344,
-        "grammarCandidates": 36,
-        "newNativeModelPairs": 32,
-        "reusedSupportPairs": 384,
-        "newCandidateLookupPairs": 416,
-        "cumulativeCandidateLookupPairs": 4940,
+        "grammarCandidates": 48,
+        "newNativeModelPairs": 12,
+        "assembledSupportPairs": 144,
+        "reusedSemanticFragments": 156,
+        "newCandidateLookupPairs": 156,
+        "cumulativeCandidateLookupPairs": 5096,
+        "newUniqueStagedAnswerSpellings": 11,
         "newRuntimeEntries": 0,
         "newRuntimeReviewedPairs": 0
       },
-      "reviewMethod": "32 individuella modellerade svar,genus,tal,nivåer ochegna isländska par. Sportreferenserna gäller aktiviteter,inte utrustning eller verb. HLAUP,DANS,KLIFUR är uttryckliga substantiv med egna referenser,inte automatiska alternativ till HLAUPA,DANSA,KLIFRA. FIMLEIKAR ochSIGLINGAR står i plural. Alla16 yrkesledtrådar beskriver en person utan att dra biologiskt kön från grammatiskt maskulinum. Befintliga12 stödpar per rad återanvänds;de är inte384 nya oberoende översättningar. Ingen primär definition,exempelmening eller paradigm kopieras.",
+      "reviewMethod": "Varje form har uttryckligt föräldra-ID,grammatiskt mål,ett luckställe,egen kontext ochindividuell nivå. GLAÐUR ochMJÚKUR får separata feminin- ochneutrumformer;GAMALL får neutrum GAMALT. Feminin STÓR är identisk i stavning med maskulint lemma men har egen uppgift. Sex verb står uttryckligen i tredje person singular preteritum indikativ.13 tidigare lokaliserade formramar och156 betydelsefragment återanvänds utan ny oberoende översättningsacceptans. Inga primära paradigm eller exempelmeningar kopieras.",
       "newBlockLevelCounts": {
-        "hard": 21,
-        "medium": 6,
-        "easy": 5
+        "medium": 7,
+        "hard": 5
       },
-      "primaryEvidence": {
-        "newLimitedFacts": 5,
-        "newConfirmationsOpen": 27,
-        "cumulativeLimitedVocabularyFacts": 118,
-        "cumulativeOpenVocabularyFacts": 226,
-        "scope": "SUND ochTANNLÆKNIR:explicit lemma/genus i officiell ordbokstext. LÆKNIR:officiell skrivregel15.3.3. DANS ochBÓNDI:endast uttryckliga indexerade primärfält;direktöppning gav fel/JavaScript-skal. Inga fullständiga ordboks-/paradigm-/ljud- eller oberoende betydelse-/ledtrådsacceptanser påstås. Äldre supplement13 tillämpas separat.",
-        "rows": [
-          {
-            "entryId": "is.ordinary.15.05",
-            "word": "SUND",
-            "externalEntryRead": false,
-            "primaryLemmaGenderEvidenceRead": true,
-            "primaryLemmaGenderEvidenceSource": "https://kata.arnastofnun.is/islob?ord=40288",
-            "scope": "Official dictionary text explicitly sund no hk and selected swimming sense. Limited lemma/gender/sense observation;paradigm/audio not read.",
-            "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
-          },
-          {
-            "entryId": "is.ordinary.15.10",
-            "word": "DANS",
-            "externalEntryRead": false,
-            "primaryLemmaGenderEvidenceRead": true,
-            "primaryLemmaGenderEvidenceSource": "https://enska.arnastofnun.is/is/leit/dans?vefir_valmynd_onnur_sofn=bin.arnastofnun.is",
-            "scope": "Official indexed dans no kk, dance/dancing. Limited indexed lemma/gender only; direct opens returned an error or JavaScript shell.",
-            "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
-          },
-          {
-            "entryId": "is.ordinary.15.17",
-            "word": "LÆKNIR",
-            "externalEntryRead": false,
-            "primaryLemmaGenderEvidenceRead": true,
-            "primaryLemmaGenderEvidenceSource": "https://ritreglur.arnastofnun.is/",
-            "scope": "Official spelling rules section15.3.3 explicitly names læknir as masculine and prints nominative singular. Limited lemma/gender observation.",
-            "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
-          },
-          {
-            "entryId": "is.ordinary.15.21",
-            "word": "BÓNDI",
-            "externalEntryRead": false,
-            "primaryLemmaGenderEvidenceRead": true,
-            "primaryLemmaGenderEvidenceSource": "https://bin.arnastofnun.is/gogn/storasnid/",
-            "scope": "Official indexed data schema sample bóndi;10162;kk. Indexed lemma/gender only;open endpoint returned JavaScript shell.",
-            "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
-          },
-          {
-            "entryId": "is.ordinary.15.25",
-            "word": "TANNLÆKNIR",
-            "externalEntryRead": false,
-            "primaryLemmaGenderEvidenceRead": true,
-            "primaryLemmaGenderEvidenceSource": "https://kata.arnastofnun.is/islob?ord=41233",
-            "scope": "Official dictionary text explicitly tannlæknir no kk and role independent of person sex. Limited lemma/gender fact;paradigm/audio not read.",
-            "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
-          }
-        ],
-        "failedOrIncompleteReads": [
-          "Direct enska lemma URLs for sund,dans,keila,tennis inaccessible;query-bearing dans URL returned JavaScript shell.",
-          "Direct spelling-dictionary URLs for tennis,keila,bakari,fimleikar,hjúkrunarfræðingur inaccessible. Not counted as dictionary or gender evidence.",
-          "Official health-profession page direct read returned403;indexed usage not counted as gender evidence."
-        ],
-        "usageSourcesNotGenderEvidence": [
-          "https://www.arnastofnun.is/is/utgafa-og-gagnasofn/pistlar/ithrottir-og-sport-0",
-          "https://mms.is/sites/mms.is/files/atoms/files/ordalisti_an_aldursvidmida.pdf"
-        ]
+      "primaryFormEvidence": {
+        "newSelectedSpellings": 12,
+        "independentContextAcceptance": false,
+        "fullDictionaryAndAudioRead": false,
+        "scope": "Lästa valda former i Litli málfræðingurinn:tryckta sidor18–20 för adjektiv,50/55/57/58 för verb. Verblistorna anger första person singular;separat sida53 visar motsvarande första/tredje singularmönster. BROSTI visas även direkt i tredje person påsida50. Detta är valda stavnings-/formbelägg,inte modersmålsacceptans av de egna kontexterna.",
+        "cumulativeVocabularyLimitedFacts": 118,
+        "cumulativeVocabularyConfirmationsOpen": 226,
+        "vocabularyFactsUnchanged": true
       },
       "individualReview": [
         {
-          "entryId": "is.ordinary.15.01",
-          "word": "FÓTBOLTI",
-          "referenceId": "legacy.en.0461",
-          "referenceAnswer": "SOCCER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Åtta bokstäver, ó och sammansättning; idrott, inte själva bollen.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.02",
-          "word": "ÍSHOKKÍ",
-          "referenceId": "legacy.en.0462",
-          "referenceAnswer": "ICE HOCKEY",
-          "gender": "neuter",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Två í och dubbel-k i idrottsnamn.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.03",
-          "word": "KÖRFUBOLTI",
-          "referenceId": "legacy.en.0463",
-          "referenceAnswer": "BASKETBALL",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Ö och lång sammansättning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.04",
-          "word": "TENNIS",
-          "referenceId": "legacy.en.0464",
-          "referenceAnswer": "TENNIS",
-          "gender": "neuter",
-          "number": "singular",
+          "entryId": "is.grammar.16.01",
+          "parentId": "is.ordinary.04.31",
+          "lemma": "GLAÐUR",
+          "answer": "GLÖÐ",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "feminine",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "context": "Stúlkan er ___ því að hún fékk góða frétt.",
           "level": "medium",
-          "levelReason": "Sex bokstäver och dubbel-n i lånat idrottsnamn.",
-          "independentNativeAcceptance": false
+          "levelReason": "A växlar till ö, -ur försvinner och ð bevaras i femininformen.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page18: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.05",
-          "word": "SUND",
-          "referenceId": "legacy.en.0465",
-          "referenceAnswer": "SWIMMING",
-          "gender": "neuter",
-          "number": "singular",
-          "level": "easy",
-          "levelReason": "Fyra bokstäver och konkret aktivitet i vatten; substantiv skilt från SYNDA.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.06",
-          "word": "FIMLEIKAR",
-          "referenceId": "legacy.en.0466",
-          "referenceAnswer": "GYMNASTICS",
-          "gender": "masculine",
-          "number": "plural",
+          "entryId": "is.grammar.16.02",
+          "parentId": "is.ordinary.04.31",
+          "lemma": "GLAÐUR",
+          "answer": "GLATT",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "neuter",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "context": "Barnið er ___ þegar vinurinn kemur í heimsókn.",
           "level": "hard",
-          "levelReason": "Nio bokstäver, ei och uttrycklig pluralbeteckning för idrott.",
-          "independentNativeAcceptance": false
+          "levelReason": "Ð i grundformen motsvaras av dubbel-t i vald neutrumform; a bevaras.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page18: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.07",
-          "word": "HLAUP",
-          "referenceId": "legacy.en.0469",
-          "referenceAnswer": "RUNNING",
-          "gender": "neuter",
-          "number": "singular",
+          "entryId": "is.grammar.16.03",
+          "parentId": "is.ordinary.04.22",
+          "lemma": "MJÚKUR",
+          "answer": "MJÚK",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "feminine",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "context": "Peysan er ___ viðkomu.",
           "level": "medium",
-          "levelReason": "Kort substantiv med hl-kluster och au; inte infinitiven HLAUPA.",
-          "independentNativeAcceptance": false
+          "levelReason": "Ú bevaras och maskulinändelsen -ur tas bort i vald femininform.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page20: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.08",
-          "word": "KARATE",
-          "referenceId": "legacy.en.0470",
-          "referenceAnswer": "KARATE",
-          "gender": "neuter",
-          "number": "singular",
+          "entryId": "is.grammar.16.04",
+          "parentId": "is.ordinary.04.22",
+          "lemma": "MJÚKUR",
+          "answer": "MJÚKT",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "neuter",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "context": "Teppið er ___ viðkomu.",
+          "level": "hard",
+          "levelReason": "Ú och slutklustret -kt i vald neutrumform.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page20: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
+        },
+        {
+          "entryId": "is.grammar.16.05",
+          "parentId": "is.ordinary.04.18",
+          "lemma": "GAMALL",
+          "answer": "GAMALT",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "neuter",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "context": "Húsið er ___ en það stendur enn.",
+          "level": "hard",
+          "levelReason": "Dubbel-l i grundformen motsvaras av -lt; inte femininformen GÖMUL.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page19: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
+        },
+        {
+          "entryId": "is.grammar.16.06",
+          "parentId": "is.ordinary.04.01",
+          "lemma": "STÓR",
+          "answer": "STÓR",
+          "target": {
+            "adjectiveDegree": "positive",
+            "adjectiveInflection": "strong",
+            "grammaticalGender": "feminine",
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "singular"
+          },
+          "context": "Taskan er ___ og rúmar mörg leikföng.",
           "level": "medium",
-          "levelReason": "Sex bokstäver i etablerat men mindre vardagligt låneord.",
-          "independentNativeAcceptance": false
+          "levelReason": "Femininformen har samma stavning som valt maskulint lemma; ingen suffixregel får påhittas.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page19: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.09",
-          "word": "HANDBOLTI",
-          "referenceId": "legacy.en.0471",
-          "referenceAnswer": "HANDBALL",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Nio bokstäver och nd i sammansatt idrottsnamn.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.10",
-          "word": "DANS",
-          "referenceId": "legacy.en.0472",
-          "referenceAnswer": "DANCING",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "easy",
-          "levelReason": "Fyra bokstäver och välbekant rytmisk aktivitet; substantiv skilt från DANSA.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.11",
-          "word": "HESTAMENNSKA",
-          "referenceId": "legacy.en.0473",
-          "referenceAnswer": "HORSE RIDING",
-          "gender": "feminine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Lång sammansättning med st, nn och sk.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.12",
-          "word": "KEILA",
-          "referenceId": "legacy.en.0475",
-          "referenceAnswer": "BOWLING",
-          "gender": "feminine",
-          "number": "singular",
+          "entryId": "is.grammar.16.07",
+          "parentId": "is.ordinary.03.28",
+          "lemma": "BROSA",
+          "answer": "BROSTI",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ amma þegar hún sá myndina.",
           "level": "medium",
-          "levelReason": "Fem bokstäver med ei; vald sportbetydelse skiljs från kägla och fisk.",
-          "independentNativeAcceptance": false
+          "levelReason": "Svag dåtid med -ti efter s; inte mekanisk -aði.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page50: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.13",
-          "word": "BADMINTON",
-          "referenceId": "legacy.en.0476",
-          "referenceAnswer": "BADMINTON",
-          "gender": "neuter",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Nio bokstäver och dm/nt i internationellt idrottsnamn.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.14",
-          "word": "KLIFUR",
-          "referenceId": "legacy.en.0478",
-          "referenceAnswer": "CLIMBING",
-          "gender": "neuter",
-          "number": "singular",
+          "entryId": "is.grammar.16.08",
+          "parentId": "is.ordinary.03.18",
+          "lemma": "MÁLA",
+          "answer": "MÁLAÐI",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ listakonan mynd af fjalli.",
           "level": "medium",
-          "levelReason": "Sex bokstäver och kl-kluster; aktivitet, inte infinitiven KLIFRA.",
-          "independentNativeAcceptance": false
+          "levelReason": "Á bevaras och dåtidsändelsen -aði ger form med ð.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page55: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.15",
-          "word": "SIGLINGAR",
-          "referenceId": "legacy.en.0480",
-          "referenceAnswer": "SAILING",
-          "gender": "feminine",
-          "number": "plural",
-          "level": "hard",
-          "levelReason": "Nio bokstäver, gl/ng och uttrycklig plural som aktivitetsbeteckning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.16",
-          "word": "BORÐTENNIS",
-          "referenceId": "legacy.en.0481",
-          "referenceAnswer": "TABLE TENNIS",
-          "gender": "neuter",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Tio bokstäver, ð och dubbel-n i sammansättning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.17",
-          "word": "LÆKNIR",
-          "referenceId": "legacy.en.0516",
-          "referenceAnswer": "DOCTOR",
-          "gender": "masculine",
-          "number": "singular",
+          "entryId": "is.grammar.16.09",
+          "parentId": "is.ordinary.03.27",
+          "lemma": "TALA",
+          "answer": "TALAÐI",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ strákurinn við vin sinn.",
           "level": "medium",
-          "levelReason": "Sex bokstäver, æ och kn-kluster i välbekant yrke.",
-          "independentNativeAcceptance": false
+          "levelReason": "Sex bokstäver och uttrycklig svag dåtidsändelse med ð.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page55: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.18",
-          "word": "SLÖKKVILIÐSMAÐUR",
-          "referenceId": "legacy.en.0517",
-          "referenceAnswer": "FIREFIGHTER",
-          "gender": "masculine",
-          "number": "singular",
+          "entryId": "is.grammar.16.10",
+          "parentId": "is.ordinary.03.30",
+          "lemma": "TELJA",
+          "answer": "TALDI",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ kennarinn kubbana í kassanum.",
           "level": "hard",
-          "levelReason": "Lång sammansättning med ö, dubbel-k och två ð.",
-          "independentNativeAcceptance": false
+          "levelReason": "Stamväxling e till a och separat dåtidsform med ld.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page58: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         },
         {
-          "entryId": "is.ordinary.15.19",
-          "word": "LÖGREGLUÞJÓNN",
-          "referenceId": "legacy.en.0518",
-          "referenceAnswer": "POLICE OFFICER",
-          "gender": "masculine",
-          "number": "singular",
+          "entryId": "is.grammar.16.11",
+          "parentId": "is.ordinary.03.32",
+          "lemma": "GEFA",
+          "answer": "GAF",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ stúlkan vini sínum bók.",
+          "level": "medium",
+          "levelReason": "Kort men oregelbunden stark dåtid med e till a.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page57: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
+        },
+        {
+          "entryId": "is.grammar.16.12",
+          "parentId": "is.ordinary.03.29",
+          "lemma": "GRÁTA",
+          "answer": "GRÉT",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ barnið þegar blaðran sprakk.",
           "level": "hard",
-          "levelReason": "Långt yrkesnamn med ö, þ, ó och dubbel-n.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.20",
-          "word": "BAKARI",
-          "referenceId": "legacy.en.0519",
-          "referenceAnswer": "BAKER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "easy",
-          "levelReason": "Sex bokstäver med enkel följd och konkret vardagsyrke.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.21",
-          "word": "BÓNDI",
-          "referenceId": "legacy.en.0520",
-          "referenceAnswer": "FARMER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "easy",
-          "levelReason": "Fem bokstäver med ó och välbekant konkret yrkesroll.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.22",
-          "word": "FLUGMAÐUR",
-          "referenceId": "legacy.en.0521",
-          "referenceAnswer": "PILOT",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Nio bokstäver, fl/gm och ð i sammansättning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.23",
-          "word": "MATREIÐSLUMAÐUR",
-          "referenceId": "legacy.en.0522",
-          "referenceAnswer": "CHEF",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Lång sammansättning med ei, ð och sl.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.24",
-          "word": "HÁRGREIÐSLUMAÐUR",
-          "referenceId": "legacy.en.0523",
-          "referenceAnswer": "HAIRDRESSER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Lång sammansättning med á, ei, ð och flera kluster.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.25",
-          "word": "TANNLÆKNIR",
-          "referenceId": "legacy.en.0524",
-          "referenceAnswer": "DENTIST",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Tio bokstäver med nn, æ och kn i sammansättning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.26",
-          "word": "HJÚKRUNARFRÆÐINGUR",
-          "referenceId": "legacy.en.0525",
-          "referenceAnswer": "NURSE",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Långt yrkesnamn med hj, ú, fr, æ och ð.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.27",
-          "word": "STRÆTISVAGNSSTJÓRI",
-          "referenceId": "legacy.en.0526",
-          "referenceAnswer": "BUS DRIVER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Lång sammansättning med str, æ, gn, ss och stj.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.28",
-          "word": "MÁLARI",
-          "referenceId": "legacy.en.0527",
-          "referenceAnswer": "HOUSE PAINTER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "easy",
-          "levelReason": "Sex bokstäver med á; konkret yrke som målar byggnadsytor.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.29",
-          "word": "TRÉSMIÐUR",
-          "referenceId": "legacy.en.0528",
-          "referenceAnswer": "CARPENTER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Nio bokstäver med tr, é, sm och ð i sammansättning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.30",
-          "word": "BRÉFBERI",
-          "referenceId": "legacy.en.0529",
-          "referenceAnswer": "MAIL CARRIER",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Åtta bokstäver med br, é och sammansättning.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.31",
-          "word": "DÝRALÆKNIR",
-          "referenceId": "legacy.en.0530",
-          "referenceAnswer": "VET",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Tio bokstäver med ý, æ och kn; djurpatienter.",
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.ordinary.15.32",
-          "word": "GEIMFARI",
-          "referenceId": "legacy.en.0531",
-          "referenceAnswer": "ASTRONAUT",
-          "gender": "masculine",
-          "number": "singular",
-          "level": "hard",
-          "levelReason": "Åtta bokstäver med ei och mf i sammansättning.",
-          "independentNativeAcceptance": false
+          "levelReason": "Á blir é i separat stark dåtidsform.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page57: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+          },
+          "independentContextAcceptance": false
         }
       ],
-      "coverageReport": "docs/content-review/icelandic-coverage-15.json",
-      "categoryScope": {
-        "newlyRepresentedOrdinaryCategories": {
-          "legacy-53706f7274": 16,
-          "legacy-59726b656e": 16
-        },
-        "registeredCategoriesNotYetRepresented": 50,
-        "fullCategoryAcceptance": false
-      },
+      "coverageReport": "docs/content-review/icelandic-coverage-16.json",
       "findings": [
         {
-          "id": "is15-activity-noun-reference",
-          "reproduction": "Sportreferenserna legacy.en.0469/0472/0478 är substantiven RUNNING,DANCING,CLIMBING. Tidigare isländska HLAUPA,DANSA,KLIFRA är infinitiver med egna instruktioner.",
-          "studentTeacherImpact": "Om ordklassen ärvs från närliggande isländskt verb får eleven fel svarsform och fel ordklass trots samma aktivitet. Detta är ett källgranskningsfynd inför dolda kandidater,ingen konstaterad publicerad regression.",
-          "scope": "Nya sportkandidater;ingen ändring av befintliga verb eller publicerade uppgifter.",
-          "rootCause": "Samma aktivitet kan ha substantiv- och verbform,och isolerade översättningar kan förväxlas.",
-          "fix": "Separata substantivsreferenser och uttryckliga HLAUP,DANS,KLIFUR;ingen automatisk aliasregel. FIMLEIKAR/SIGLINGAR markeras plural. KEILA begränsas till bowlingaktiviteten.",
-          "retest": "Exakta referenser och416 nya källuppslag kontrolleras;test avvisar infinitiv som svar på substantivuppgift ochbehåller tidigare verb."
+          "id": "is16-syncretic-adjective",
+          "reproduction": "Föräldraord STÓR står i maskulin grundform. Den nya meningen Taskan er ___ kräver feminin positiv stark nominativ singular.",
+          "studentTeacherImpact": "En mekanisk regel som alltid ändrar suffix skulle avvisa den riktiga oförändrade stavningen eller kräva fel svag form. Källgranskningsfynd inför dolda kandidater;ingen konstaterad publicerad regression.",
+          "scope": "En ny grammatikkandidat. Befintligt vokabulärord STÓR ochtidigare STÓRT bevaras.",
+          "rootCause": "Grammatisk funktion och exakt svarsstavning är skilda;två former kan vara synkretiska.",
+          "fix": "Explicit STÓR som valt feminint svar,egen målmetadata ochkontext;ingen påhittad ändelse.",
+          "retest": "Nytt test godtar exakt STÓR ochavvisar STÓRA;hela fyrblocksgrammatiken auditeras."
+        },
+        {
+          "id": "is16-past-not-universal-adi",
+          "reproduction": "BROSA är infinitiv. Vald tredje person dåtid är BROSTI,inte en generellt tillagd -aði.",
+          "studentTeacherImpact": "Mekanisk tempusbildning skulle lära ut ett felaktigt svar. Endast författargranskning av ny dold uppgift,ingen publicerad regression.",
+          "scope": "De sex nya dåtidskandidaterna ochderas individuella formbeslut.",
+          "rootCause": "Isländska verb har skilda svaga ochstarka dåtidsmönster.",
+          "fix": "Separat primär stavningskontroll för BROSTI,MÁLAÐI,TALAÐI,TALDI,GAF,GRÉT ochegna singulara kontexter.",
+          "retest": "Explicit avvisning av BROSAÐI ochkontroll av alla13 verkliga ledtrådsuppslag per form."
         }
       ],
       "verification": {
         "initialFreshMainContentBuild": true,
+        "baseCheckpoint": "9133a43daa3887802e89cef5c9a603a9acf659fe",
         "contentBuild": true,
         "applicationTypecheck": true,
         "targetedLint": true,
         "productionBuild": true,
         "focusedTests": {
-          "passed": 5674,
-          "files": 19,
+          "passed": 5847,
+          "files": 20,
           "failed": 0,
-          "newSourceCases": 485
+          "newSourceCases": 173
         },
-        "preliminaryInvocation": "A preliminary Vitest command was started in parent scratch rather than project. Project alias could not resolve and no test cases ran. Project-directory focused rerun passed485, then full selected suite passed5674. No source change was needed for invocation error.",
+        "preliminaryInvocation": "A preliminary Vitest command was started in parent scratch rather than project. Project alias could not resolve and no test cases ran. Project-directory focused rerun passed173, then full selected suite passed5847. No source change was needed for invocation error.",
         "actualTTS": false,
         "actualBrowser": false,
         "physicalIPad": false,
@@ -2433,7 +2288,7 @@
         "scope": "Serial project Vitest, app TSC, targeted ESLint and production build passed. Only observed reporting results finalized afterwards; final progress regenerated. Existing Browserslist/chunk/PWA warnings are not performance acceptance."
       },
       "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 62 enkla vokabulärkandidater är inte uppnått 400-mål. 188 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
-      "preservation": "Alla348 äldre kandidater,svar/par/nivåer ochdaterade belägg bevaras. Färska Bornholmslek-filer bytebevaras;alla gamla historikrader ochljud-/GUI-statusrötter oförändrade. Ingen layout-/knapp-,bank-/fonologiändring. Runtime19450,danska1705,isländska0. Ingen Cloudflare-prob/manuell deployment."
+      "preservation": "Alla380 tidigare kandidater,svar/par/nivåer ochdaterade belägg bevaras bytevis. Tidigare historikrader,GUI-/ljudstatus ochBornholmslekens filer oförändrade. Hela19450-posters spelbanken bevaras,danska1705 ochisländska0. Ingen språkaktivering,layoutändring,Cloudflare-prob eller manuell deployment."
     },
     "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 62 enkla vokabulärkandidater är inte uppnått 400-mål. 188 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "checkpoints": {
@@ -2846,6 +2701,15 @@
         "source": "content/source/icelandic-15.json",
         "report": "docs/content-review/icelandic-source-15.json",
         "stage": "ordinary-source-candidate-not-runtime",
+        "newEntries": 0,
+        "reviewedPairs": 0
+      },
+      "icelandic16": {
+        "date": "2026-11-15T05:34:50.456Z",
+        "baseCommit": "9133a43daa3887802e89cef5c9a603a9acf659fe",
+        "source": "content/source/icelandic-16.json",
+        "report": "docs/content-review/icelandic-source-16.json",
+        "stage": "ordinary-grammar-source-candidate-not-runtime",
         "newEntries": 0,
         "reviewedPairs": 0
       }
@@ -45308,5 +45172,352 @@
     },
     "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 62 enkla vokabulärkandidater är inte uppnått 400-mål. 188 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "preservation": "Alla348 äldre kandidater,svar/par/nivåer ochdaterade belägg bevaras. Färska Bornholmslek-filer bytebevaras;alla gamla historikrader ochljud-/GUI-statusrötter oförändrade. Ingen layout-/knapp-,bank-/fonologiändring. Runtime19450,danska1705,isländska0. Ingen Cloudflare-prob/manuell deployment."
+  },
+  "icelandic16": {
+    "id": "icelandic16",
+    "date": "2026-11-15T05:34:50.456Z",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "9133a43daa3887802e89cef5c9a603a9acf659fe",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedIcelandicEntries": 0,
+    "source": "content/source/icelandic-16.json",
+    "report": "docs/content-review/icelandic-source-16.json",
+    "stage": "ordinary-grammar-source-candidate-not-runtime",
+    "scope": "12 nya isländska grammatikkandidater:sex adjektivformer ochsex verbformer i dåtid,med egna luckmeningar,nivåer och156 sammansatta direkt/vagt-par på13 språk. Befintliga formramar ochbetydelseankare återanvänds. Totalt392 källkandidater:344 vokabulär och48 grammatik,5096 källpar.0 nya spelbara ord;isländska förblir dolt.",
+    "sourceReviewCounters": {
+      "newStagedEntries": 12,
+      "stagedEntries": 392,
+      "vocabularyCandidates": 344,
+      "grammarCandidates": 48,
+      "newNativeModelPairs": 12,
+      "assembledSupportPairs": 144,
+      "reusedSemanticFragments": 156,
+      "newCandidateLookupPairs": 156,
+      "cumulativeCandidateLookupPairs": 5096,
+      "newUniqueStagedAnswerSpellings": 11,
+      "newRuntimeEntries": 0,
+      "newRuntimeReviewedPairs": 0
+    },
+    "reviewMethod": "Varje form har uttryckligt föräldra-ID,grammatiskt mål,ett luckställe,egen kontext ochindividuell nivå. GLAÐUR ochMJÚKUR får separata feminin- ochneutrumformer;GAMALL får neutrum GAMALT. Feminin STÓR är identisk i stavning med maskulint lemma men har egen uppgift. Sex verb står uttryckligen i tredje person singular preteritum indikativ.13 tidigare lokaliserade formramar och156 betydelsefragment återanvänds utan ny oberoende översättningsacceptans. Inga primära paradigm eller exempelmeningar kopieras.",
+    "newBlockLevelCounts": {
+      "medium": 7,
+      "hard": 5
+    },
+    "primaryFormEvidence": {
+      "newSelectedSpellings": 12,
+      "independentContextAcceptance": false,
+      "fullDictionaryAndAudioRead": false,
+      "scope": "Lästa valda former i Litli málfræðingurinn:tryckta sidor18–20 för adjektiv,50/55/57/58 för verb. Verblistorna anger första person singular;separat sida53 visar motsvarande första/tredje singularmönster. BROSTI visas även direkt i tredje person påsida50. Detta är valda stavnings-/formbelägg,inte modersmålsacceptans av de egna kontexterna.",
+      "cumulativeVocabularyLimitedFacts": 118,
+      "cumulativeVocabularyConfirmationsOpen": 226,
+      "vocabularyFactsUnchanged": true
+    },
+    "individualReview": [
+      {
+        "entryId": "is.grammar.16.01",
+        "parentId": "is.ordinary.04.31",
+        "lemma": "GLAÐUR",
+        "answer": "GLÖÐ",
+        "target": {
+          "adjectiveDegree": "positive",
+          "adjectiveInflection": "strong",
+          "grammaticalGender": "feminine",
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "singular"
+        },
+        "context": "Stúlkan er ___ því að hún fékk góða frétt.",
+        "level": "medium",
+        "levelReason": "A växlar till ö, -ur försvinner och ð bevaras i femininformen.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page18: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.02",
+        "parentId": "is.ordinary.04.31",
+        "lemma": "GLAÐUR",
+        "answer": "GLATT",
+        "target": {
+          "adjectiveDegree": "positive",
+          "adjectiveInflection": "strong",
+          "grammaticalGender": "neuter",
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "singular"
+        },
+        "context": "Barnið er ___ þegar vinurinn kemur í heimsókn.",
+        "level": "hard",
+        "levelReason": "Ð i grundformen motsvaras av dubbel-t i vald neutrumform; a bevaras.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page18: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.03",
+        "parentId": "is.ordinary.04.22",
+        "lemma": "MJÚKUR",
+        "answer": "MJÚK",
+        "target": {
+          "adjectiveDegree": "positive",
+          "adjectiveInflection": "strong",
+          "grammaticalGender": "feminine",
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "singular"
+        },
+        "context": "Peysan er ___ viðkomu.",
+        "level": "medium",
+        "levelReason": "Ú bevaras och maskulinändelsen -ur tas bort i vald femininform.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page20: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.04",
+        "parentId": "is.ordinary.04.22",
+        "lemma": "MJÚKUR",
+        "answer": "MJÚKT",
+        "target": {
+          "adjectiveDegree": "positive",
+          "adjectiveInflection": "strong",
+          "grammaticalGender": "neuter",
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "singular"
+        },
+        "context": "Teppið er ___ viðkomu.",
+        "level": "hard",
+        "levelReason": "Ú och slutklustret -kt i vald neutrumform.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page20: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.05",
+        "parentId": "is.ordinary.04.18",
+        "lemma": "GAMALL",
+        "answer": "GAMALT",
+        "target": {
+          "adjectiveDegree": "positive",
+          "adjectiveInflection": "strong",
+          "grammaticalGender": "neuter",
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "singular"
+        },
+        "context": "Húsið er ___ en það stendur enn.",
+        "level": "hard",
+        "levelReason": "Dubbel-l i grundformen motsvaras av -lt; inte femininformen GÖMUL.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page19: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.06",
+        "parentId": "is.ordinary.04.01",
+        "lemma": "STÓR",
+        "answer": "STÓR",
+        "target": {
+          "adjectiveDegree": "positive",
+          "adjectiveInflection": "strong",
+          "grammaticalGender": "feminine",
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "singular"
+        },
+        "context": "Taskan er ___ og rúmar mörg leikföng.",
+        "level": "medium",
+        "levelReason": "Femininformen har samma stavning som valt maskulint lemma; ingen suffixregel får påhittas.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page19: selected strong positive feminine/neuter nominative singular spelling. STÓR syncretic spelling explicit. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.07",
+        "parentId": "is.ordinary.03.28",
+        "lemma": "BROSA",
+        "answer": "BROSTI",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ amma þegar hún sá myndina.",
+        "level": "medium",
+        "levelReason": "Svag dåtid med -ti efter s; inte mekanisk -aði.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page50: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.08",
+        "parentId": "is.ordinary.03.18",
+        "lemma": "MÁLA",
+        "answer": "MÁLAÐI",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ listakonan mynd af fjalli.",
+        "level": "medium",
+        "levelReason": "Á bevaras och dåtidsändelsen -aði ger form med ð.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page55: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.09",
+        "parentId": "is.ordinary.03.27",
+        "lemma": "TALA",
+        "answer": "TALAÐI",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ strákurinn við vin sinn.",
+        "level": "medium",
+        "levelReason": "Sex bokstäver och uttrycklig svag dåtidsändelse med ð.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page55: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.10",
+        "parentId": "is.ordinary.03.30",
+        "lemma": "TELJA",
+        "answer": "TALDI",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ kennarinn kubbana í kassanum.",
+        "level": "hard",
+        "levelReason": "Stamväxling e till a och separat dåtidsform med ld.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page58: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.11",
+        "parentId": "is.ordinary.03.32",
+        "lemma": "GEFA",
+        "answer": "GAF",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ stúlkan vini sínum bók.",
+        "level": "medium",
+        "levelReason": "Kort men oregelbunden stark dåtid med e till a.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page57: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.16.12",
+        "parentId": "is.ordinary.03.29",
+        "lemma": "GRÁTA",
+        "answer": "GRÉT",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ barnið þegar blaðran sprakk.",
+        "level": "hard",
+        "levelReason": "Á blir é i separat stark dåtidsform.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page57: selected singular past spelling;page53 distinguishes matching first/third singular patterns. BROSTI also explicitly third person on page50. Own context independently unaccepted."
+        },
+        "independentContextAcceptance": false
+      }
+    ],
+    "coverageReport": "docs/content-review/icelandic-coverage-16.json",
+    "findings": [
+      {
+        "id": "is16-syncretic-adjective",
+        "reproduction": "Föräldraord STÓR står i maskulin grundform. Den nya meningen Taskan er ___ kräver feminin positiv stark nominativ singular.",
+        "studentTeacherImpact": "En mekanisk regel som alltid ändrar suffix skulle avvisa den riktiga oförändrade stavningen eller kräva fel svag form. Källgranskningsfynd inför dolda kandidater;ingen konstaterad publicerad regression.",
+        "scope": "En ny grammatikkandidat. Befintligt vokabulärord STÓR ochtidigare STÓRT bevaras.",
+        "rootCause": "Grammatisk funktion och exakt svarsstavning är skilda;två former kan vara synkretiska.",
+        "fix": "Explicit STÓR som valt feminint svar,egen målmetadata ochkontext;ingen påhittad ändelse.",
+        "retest": "Nytt test godtar exakt STÓR ochavvisar STÓRA;hela fyrblocksgrammatiken auditeras."
+      },
+      {
+        "id": "is16-past-not-universal-adi",
+        "reproduction": "BROSA är infinitiv. Vald tredje person dåtid är BROSTI,inte en generellt tillagd -aði.",
+        "studentTeacherImpact": "Mekanisk tempusbildning skulle lära ut ett felaktigt svar. Endast författargranskning av ny dold uppgift,ingen publicerad regression.",
+        "scope": "De sex nya dåtidskandidaterna ochderas individuella formbeslut.",
+        "rootCause": "Isländska verb har skilda svaga ochstarka dåtidsmönster.",
+        "fix": "Separat primär stavningskontroll för BROSTI,MÁLAÐI,TALAÐI,TALDI,GAF,GRÉT ochegna singulara kontexter.",
+        "retest": "Explicit avvisning av BROSAÐI ochkontroll av alla13 verkliga ledtrådsuppslag per form."
+      }
+    ],
+    "verification": {
+      "initialFreshMainContentBuild": true,
+      "baseCheckpoint": "9133a43daa3887802e89cef5c9a603a9acf659fe",
+      "contentBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "productionBuild": true,
+      "focusedTests": {
+        "passed": 5847,
+        "files": 20,
+        "failed": 0,
+        "newSourceCases": 173
+      },
+      "preliminaryInvocation": "A preliminary Vitest command was started in parent scratch rather than project. Project alias could not resolve and no test cases ran. Project-directory focused rerun passed173, then full selected suite passed5847. No source change was needed for invocation error.",
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "visibleIcelandicLanguageOptions": 0,
+      "scope": "Serial project Vitest, app TSC, targeted ESLint and production build passed. Only observed reporting results finalized afterwards; final progress regenerated. Existing Browserslist/chunk/PWA warnings are not performance acceptance."
+    },
+    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 62 enkla vokabulärkandidater är inte uppnått 400-mål. 188 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+    "preservation": "Alla380 tidigare kandidater,svar/par/nivåer ochdaterade belägg bevaras bytevis. Tidigare historikrader,GUI-/ljudstatus ochBornholmslekens filer oförändrade. Hela19450-posters spelbanken bevaras,danska1705 ochisländska0. Ingen språkaktivering,layoutändring,Cloudflare-prob eller manuell deployment."
   }
 }
