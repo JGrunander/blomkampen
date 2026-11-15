@@ -12272,7 +12272,7 @@
       "en-AU"
     ],
     "activeLocale": "it",
-    "latestCheckpoint": "soundPlayIt06IntakeAndEvidenceQueueQA",
+    "latestCheckpoint": "soundPlayIt07OfflineFlowRehearsalQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12290,7 +12290,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-it-06-intake-qa.json",
+    "report": "docs/content-review/sound-play-it-07-flow-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13504,9 +13504,9 @@
         }
       },
       "it": {
-        "status": "It06: 245 källutkast i separat italienskt källintag med 1282 öppna kontroller; 0 spelbara.",
+        "status": "It07: 245 italienska källutkast kontrollerade mot isolerat offline-omförsök/Nästa/audio-gate; 0 spelbara och verklig acceptans öppen.",
         "baseTasks": 0,
-        "remaining": "245 italienska källutkast, 0 spelbara och 1 282 öppna individuella acceptanskrav. Verklig it-IT TTS/modersmål, barns bildförståelse och bildrättigheter, säker spelintegration, Node/Vitest, TypeScript/bygge, webbläsare och fysisk iPad kvar. Isländska 204 källutkast med 0 spelbara bevaras.",
+        "remaining": "245 italienska källutkast, 0 spelbara och 1 282 öppna individuella acceptanskrav. Ny offline-simuleringslogik är inte aktiv spelintegration. Fullt projekt-Vitest/TS/bygge, verklig it-IT TTS/modersmål, bild/licensacceptans, webbläsare och fysisk iPad kvarstår. Isländska 204 oaktiverade utkast bevarade.",
         "complete": false,
         "variants": 0,
         "draftBaseTasks": 245,
@@ -13526,16 +13526,30 @@
         "newDraftBaseTasksInLatestBlock": 0,
         "openPerTaskChecks": 1282,
         "acceptedPerTaskChecks": 0,
-        "sourceAuditAssertions": 1227,
+        "sourceAuditAssertions": 1702,
         "sourceAuditNegativeCases": null,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayIt06IntakeAndEvidenceQueueQA",
-        "report": "docs/content-review/sound-play-it-06-intake-qa.json",
+        "latestCheckpoint": "soundPlayIt07OfflineFlowRehearsalQA",
+        "report": "docs/content-review/sound-play-it-07-flow-qa.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20,
-        "reviewedSourceDraftsInLatestBlock": 245
+        "reviewedSourceDraftsInLatestBlock": 245,
+        "latestFlowRehearsal": {
+          "date": "2026-11-15T01:53:16.147Z",
+          "sourceTasksValidated": 245,
+          "sourceChecks": 1702,
+          "sourceIssues": 0,
+          "isolatedNodeFixtureTestsPassed": 4,
+          "fullSourceNodeRun": false,
+          "appIntegrated": false,
+          "actualAudioVerified": false,
+          "browserVerified": false,
+          "physicalIPadVerified": false,
+          "unchangedPlayableTasks": 0,
+          "unchangedOpenAcceptances": 1282
+        }
       },
       "en-US": {
         "status": "Väntar på föregående ljudleksspråk",
