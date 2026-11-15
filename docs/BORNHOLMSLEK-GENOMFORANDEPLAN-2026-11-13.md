@@ -323,3 +323,10 @@ Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och altern
 ## ObjectSoundClipFeedback11 – primärknappens felvägar använder samma lokala källa (2026-11-15T11:52:30.297Z)
 - Den stora Spela/Play/Toista-knappens `playRound` hade separata hårdkodade feltexter för ljudklipp som fortfarande sade bland annat Listen och Kuuntele. Sakljudens mute-väg använder nu `objectSoundCopy[language].muted` och misslyckat `Audio.play` använder `objectSoundCopy[language].error`. Övriga spellägen/övningar behåller sina respektive återkopplingar.
 - 46 statiska JS-källassertioner genomförda utan fynd; 12 nya React/Vitest-fall för mute och ett för avvisad klippuppspelning **skrivna, inte körda**. Ingen ljudfil, fråga eller facit ändrat; 0 nya/granskade/korrigerade grunduppgifter. Fortfarande ingen verklig TTS/browser/iPad eller full Vitest/TSC/bygge. Historik och språkmatris bevaras; Is204/0, It245/0 och tre engelska regioner fortsatt öppna.
+
+
+## ObjectSoundPromiseAndVitest12 – säkra försenade ljudfel och teststruktur (2026-11-15T12:55:57.037Z)
+- Sakljudets instruktionstal kontrollerar nu uppspelningsgeneration och lokal/global mute också i Promise-catch; ett sent spanskt röstfel visas inte om ljudet redan är avstängt, även före global mute-event.
+- `src/test/objectSoundPlayRuntime.test.tsx` innehöll felaktigt nästlade `it`-block. Yttre blocket är `describe` och befintliga språkassertioner ett separat test. Nytt asynkront regressionstest för mute utan event har skrivits. 
+- **29 körda JS-struktur-/källassertioner, 0 fel**. Verklig Vitest, TypeScript, produktion, TTS, sakljudsklipp, webbläsare, skärmläsare och iPad har inte körts eller godkänts i denna omgång. 0 nya, 0 korrigerade ljudleksgrunduppgifter; 204 isländska och 245 italienska källutkast = 0 spelbara; regionslutacceptans för en-US/en-CA/en-AU saknas.
+- Fortsatt `complete:false`; endast xx:46-ägarskap. xx:16 och 23:30 orörda. GitHub main utlöser befintlig Cloudflare-koppling utan manuell dubbeldeployment.
