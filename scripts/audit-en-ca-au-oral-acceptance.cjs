@@ -4,14 +4,21 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 function rows(src,name){
- const m=src.match(new RegExp('const '+name+' = \\[([\\s\\S]*?)\\] as const;'));
- if(!m)throw Error('Source '+name+' missing');
- return [...m[1].matchAll(/\\[((?:"[^"]*"(?:,\\s*)?)+)\\]/g)]
-  .map(x=>[...x[1].matchAll(/"([^"]*)"/g)].map(y=>y[1]));
+ if(!['onsetRows','removalRows'].includes(name))throw Error('Unexpected array');
+ const marker='const '+name+' = ',from=src.indexOf(marker);
+ if(from<0)throw Error('Missing '+name);
+ const to=src.indexOf(' as const;',from+marker.length);
+ if(to<0)throw Error('Invalid '+name);
+ return JSON.parse(src.slice(from+marker.length,to));
 }
 function audit(ledger,source){
  let count=0;const ok=(v,s)=>{count++;if(!v)throw Error(ledger.locale+': '+s)};
  const onset=rows(source,'onsetRows'),removal=rows(source,'removalRows'),locales=['en-CA','en-AU'];
+ const pictures={...JSON.parse(read('src/content/englishSoundPlayPictures.json')),rain:'🌧️',clock:'🕰️',piano:'🎹',cup:'☕',pan:'🍳',snow:'❄️'};
+ const allowedAU={
+  'en-AU-remove-part-008':['sandcastle','sand','castle',['castle','key','ring'],'football','ball','foot',['foot','key','ring']],
+  'en-AU-remove-part-012':['ladybird','lady','bird',['bird','bed','fish'],'ladybug','lady','bug',['bug','bed','fish']]
+ };
  ok(locales.includes(ledger.locale),'regional locale');
  ok(onset.length===16&&removal.length===18,'source lengths');
  ok(ledger.tasks.length===34&&ledger.inheritedBaseTasks===34,'candidate count');
@@ -24,6 +31,8 @@ function audit(ledger,source){
   ok(t.sourceOnly===true&&t.regionOnlyDraft===true&&t.playable===false,'activation');
   ok(Object.keys(t.assessment).length===6&&Object.values(t.assessment).every(v=>v===false),'acceptance without observed evidence');
   ok(t.pictures.length===3&&new Set(t.pictures).size===3&&t.pictures.includes(t.answer),'three distinct picture words');
+  const icons=t.pictures.map(x=>pictures[x]);
+  ok(icons.every(Boolean)&&new Set(icons).size===3,'three real distinct pictures');
   ok(t.accentReview.length>0&&t.accentReview.some(x=>x.includes('UNVERIFIED')),'risk note');
   if(i<16){
    const [a,b,c,s,d]=onset[i];
@@ -33,12 +42,28 @@ function audit(ledger,source){
   }else{
    const j=i-16,[compound,part,answer,wrong1,wrong2]=removal[j];
    ok(t.sourceId==='en-remove-part-'+String(j+1).padStart(3,'0'),'source ID');
-   ok(t.compoundWord===compound&&t.removedPart===part&&t.answer===answer,'part removal');
-   ok(JSON.stringify(t.pictures)===JSON.stringify([answer,wrong1,wrong2]),'picture mapping');
-   ok(compound.replace(part,'')===answer,'source compound boundary');
+   const au=ledger.locale==='en-AU'?allowedAU[t.id]:undefined;
+   if(au){
+    const [newCompound,newPart,newAnswer,newImages,oldCompound,oldPart,oldAnswer,oldImages]=au;
+    ok(JSON.stringify([compound,part,answer,[answer,wrong1,wrong2]])===JSON.stringify([oldCompound,oldPart,oldAnswer,oldImages]),'unchanged original source');
+    ok(t.regionalProposal?.status==='unapproved-source-alternative','unapproved region candidate only');
+    ok(JSON.stringify([t.regionalProposal.englishSourceCompound,t.regionalProposal.englishSourceRemoved,t.regionalProposal.englishSourceAnswer,t.regionalProposal.englishSourcePictures])===JSON.stringify([oldCompound,oldPart,oldAnswer,oldImages]),'explicit source provenance');
+    ok(JSON.stringify([t.compoundWord,t.removedPart,t.answer,t.pictures])===JSON.stringify([newCompound,newPart,newAnswer,newImages]),'exact region-specific candidate');
+    ok(t.regionalProposal.reason?.length>75,'local reason');
+   }else{
+    ok(!t.regionalProposal,'no other region substitute');
+    ok(t.compoundWord===compound&&t.removedPart===part&&t.answer===answer,'part removal');
+    ok(JSON.stringify(t.pictures)===JSON.stringify([answer,wrong1,wrong2]),'picture mapping');
+   }
+   ok(t.compoundWord.replace(t.removedPart,'')===t.answer,'source compound boundary');
   }
  });
  ok(seen.size===34,'stable IDs');
+ if(ledger.locale==='en-AU'){
+  const ids=Object.keys(allowedAU).sort();
+  ok(JSON.stringify(ledger.tasks.filter(t=>t.regionalProposal).map(t=>t.id).sort())===JSON.stringify(ids),'exactly two regional replacements');
+  ok(ledger.unapprovedRegionalCorrections===2&&JSON.stringify(ledger.unapprovedRegionalCorrectionIds)===JSON.stringify(ids),'replacements counted only as unapproved drafts');
+ }
  return {locale:ledger.locale,checks:count,sourceBaseTasks:34,accepted:0};
 }
 if(require.main===module){

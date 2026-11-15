@@ -13,3 +13,23 @@ describe("English Canadian/Australian oral challenge source-only review",()=>{
   it(`${loc}: rejects an incorrect visual answer`,()=>{const m=load(loc);m.tasks[16].pictures[0]="not-a-real-source-word";expect(()=>audit(m,source)).toThrow()});
  }
 });
+
+describe("Australian oral proposals are source-only and not activated",()=>{
+ it("preserves 34 inherited identities with exactly two locally corrected drafts",()=>{
+  const m=load("en-au"),r=m.tasks.filter((t:{regionalProposal?:unknown})=>!!t.regionalProposal);
+  expect(r.map((t:{id:string})=>t.id)).toEqual(["en-AU-remove-part-008","en-AU-remove-part-012"]);
+  expect(r.map((t:{compoundWord:string})=>t.compoundWord)).toEqual(["sandcastle","ladybird"]);
+  expect(r.every((t:{assessment:Record<string,boolean>,playable:boolean})=>!t.playable&&Object.values(t.assessment).every(x=>x===false))).toBe(true);
+  expect(audit(m,source).accepted).toBe(0);
+ });
+ it("rejects changes to the reviewed Australian mapping",()=>{
+  const m=load("en-au");m.tasks.find((t:{id:string})=>t.id==="en-AU-remove-part-008").compoundWord="football";
+  expect(()=>audit(m,source)).toThrow();
+ });
+ it("rejects fake acceptance and undefined image",()=>{
+  const m=load("en-au");m.tasks.find((t:{id:string})=>t.id==="en-AU-remove-part-012").regionalProposal.status="accepted";
+  expect(()=>audit(m,source)).toThrow();
+  const x=load("en-au");x.tasks.find((t:{id:string})=>t.id==="en-AU-remove-part-008").pictures[0]="no-icon";
+  expect(()=>audit(x,source)).toThrow();
+ });
+});

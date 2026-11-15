@@ -5,7 +5,7 @@
   "language": "en",
   "locale": "en-AU",
   "status": "review-queue-not-playable",
-  "basis": "34 inherited generic English base tasks; regional voice and imagery unapproved; zero newly authored or playable questions.",
+  "basis": "34 inherited English question identities, with two local unapproved Australian removal-source substitutions; zero accepted or playable.",
   "englishSourcePath": "src/content/englishOralChallenges.ts",
   "englishSourceSha": "f58623423df2de2086c09e5f0a250007c98babf6",
   "inheritedBaseTasks": 34,
@@ -784,20 +784,33 @@
         "physicalIPadAccepted": false
       },
       "playable": false,
-      "compoundWord": "football",
-      "removedPart": "ball",
-      "answer": "foot",
+      "compoundWord": "sandcastle",
+      "removedPart": "sand",
+      "answer": "castle",
       "pictures": [
-        "foot",
+        "castle",
         "key",
         "ring"
       ],
       "spokenOrderPolicy": "Read compound and the part being removed on request",
       "accentReview": [
         "en-AU local pronunciation and child-understandable object image are UNVERIFIED; validate actual local TTS and independent native judgement.",
-        "HIGH SEMANTIC RISK: football may evoke AFL, rugby or soccer in Australia; do not accept generic image without local child testing."
+        "HIGH SEMANTIC RISK: football may evoke AFL, rugby or soccer in Australia; do not accept generic image without local child testing.",
+        "UNVERIFIED Australian alternative: sandcastle minus sand = castle. Real speech, native segmentation and child picture assessment required."
       ],
-      "regionOnlyDraft": true
+      "regionOnlyDraft": true,
+      "regionalProposal": {
+        "status": "unapproved-source-alternative",
+        "englishSourceCompound": "football",
+        "englishSourceRemoved": "ball",
+        "englishSourceAnswer": "foot",
+        "englishSourcePictures": [
+          "foot",
+          "key",
+          "ring"
+        ],
+        "reason": "Australian football can refer to different games. Sandcastle has a concrete segmented word and a pictured castle remainder but remains subject to native and child verification."
+      }
     },
     {
       "id": "en-AU-remove-part-009",
@@ -902,20 +915,33 @@
         "physicalIPadAccepted": false
       },
       "playable": false,
-      "compoundWord": "ladybug",
+      "compoundWord": "ladybird",
       "removedPart": "lady",
-      "answer": "bug",
+      "answer": "bird",
       "pictures": [
-        "bug",
+        "bird",
         "bed",
         "fish"
       ],
       "spokenOrderPolicy": "Read compound and the part being removed on request",
       "accentReview": [
         "en-AU local pronunciation and child-understandable object image are UNVERIFIED; validate actual local TTS and independent native judgement.",
-        "HIGH LEXICAL RISK: ladybird is more usual in Australian English; retain source wording as an unapproved draft only."
+        "HIGH LEXICAL RISK: ladybird is more usual in Australian English; retain source wording as an unapproved draft only.",
+        "UNVERIFIED Australian alternative: ladybird minus lady = bird. Real speech, native segmentation and child picture assessment required."
       ],
-      "regionOnlyDraft": true
+      "regionOnlyDraft": true,
+      "regionalProposal": {
+        "status": "unapproved-source-alternative",
+        "englishSourceCompound": "ladybug",
+        "englishSourceRemoved": "lady",
+        "englishSourceAnswer": "bug",
+        "englishSourcePictures": [
+          "bug",
+          "bed",
+          "fish"
+        ],
+        "reason": "Ladybird is Australian usage, but children must confirm that removing lady leaves a recognisable spoken bird even though a ladybird is an insect."
+      }
     },
     {
       "id": "en-AU-remove-part-013",
@@ -1093,5 +1119,10 @@
       ],
       "regionOnlyDraft": true
     }
+  ],
+  "unapprovedRegionalCorrections": 2,
+  "unapprovedRegionalCorrectionIds": [
+    "en-AU-remove-part-008",
+    "en-AU-remove-part-012"
   ]
 }
