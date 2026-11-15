@@ -12147,10 +12147,14 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlaySvAdaptiveBlend01QA",
+    "latestCheckpoint": "soundPlaySvTapClarity02QA",
     "adaptiveSwedishBlend20261115": {
       "date": "2026-11-15T19:35:14.371Z",
-      "levels": ["easy", "medium", "hard"],
+      "levels": [
+        "easy",
+        "medium",
+        "hard"
+      ],
       "newBaseTasks": 18,
       "medium": 9,
       "hard": 9,
@@ -12181,7 +12185,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-italian-remove-part-semantics-18-2026-11-15.json",
+    "report": "docs/BORNHOLMSLEK-GENOMFORANDEPLAN-2026-11-13.md",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -14690,7 +14694,37 @@
       "physicalIPadVerified": false,
       "newPlayableBaseTasks": 0
     },
-    "lastRunAt": "2026-11-15T17:51:42.512Z"
+    "lastRunAt": "2026-11-15T17:51:42.512Z",
+    "tapControlClarity20261115": {
+      "date": "2026-11-15T19:56:39.006Z",
+      "fromCheckpoint": "soundPlaySvAdaptiveBlend01QA",
+      "sourceCommit": "1f84c16438ce572b4bba5971732f933297ac2709",
+      "scope": "Bara Bornholmslek Räkna ord/stavelser: barnbegripliga tryck-, räknar-, återställnings- och svarskontroller.",
+      "languagesWithCopy": [
+        "sv",
+        "en",
+        "fi",
+        "nb",
+        "da",
+        "es",
+        "fr",
+        "de",
+        "sr",
+        "zh-Hans",
+        "ja",
+        "ko"
+      ],
+      "newBaseTasks": 0,
+      "correctedBaseTasks": 0,
+      "sourceAssertionsExecuted": 10,
+      "vitestExecuted": false,
+      "fullTypecheckExecuted": false,
+      "productionBuildExecuted": false,
+      "realBrowserVerified": false,
+      "realTTSVerified": false,
+      "physicalIPadVerified": false,
+      "complete": false
+    }
   },
   "recoveryRun43": {
     "date": "2026-11-11T23:28:57.612509Z",
