@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayGentleCorrectTone01QA",
+    "latestCheckpoint": "soundPlayItalianCrossBankPicture19QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13430,9 +13430,9 @@
         }
       },
       "it": {
-        "status": "It07: 245 italienska källutkast kontrollerade mot isolerat offline-omförsök/Nästa/audio-gate; 0 spelbara och verklig acceptans öppen.",
+        "status": "It19: 82 italienska källutkast i fyra bild-/ljudfamiljebanker korskontrollerade; sex fiore-symboler mer generiska; fortsatt 245 utkast/0 spelbara.",
         "baseTasks": 0,
-        "remaining": "245 italienska individuella källutkast synkroniserade mot evidensjournalen, men fortsatt 0 spelbara och 1 282 evidenskrav öppna. 34 av dessa (20 oddOnset och 14 removePart) är befintliga och ännu inte slutgodkända. Kör Node/Vitest/TSC/bygge samt verifiera verklig it-IT TTS, modersmål, bilder/rättigheter, browser/skärmläsare och fysisk iPad. Is204 oaktiverade bevaras.",
+        "remaining": "245 italienska utkast, 1 282 öppna individuella evidenskrav; 82 gamla källuppgifter korskontrollerade (20 onset, 20 oddOnset, 18 rim, 24 slutvokal), sex bildreferenser rättade. Verklig it-IT röst, bildförståelse/rättigheter, fonologi, browser/iPad och fulla repo-/byggtester återstår. Island 204/0 och engelska regionvarianter öppna.",
         "complete": false,
         "variants": 0,
         "draftBaseTasks": 245,
@@ -13457,7 +13457,7 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayItalianRemovePartSemantics18QA",
+        "latestCheckpoint": "soundPlayItalianCrossBankPicture19QA",
         "report": "docs/content-review/sound-play-italian-remove-part-semantics-18-2026-11-15.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20,
@@ -13605,7 +13605,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "It17: picture semantic source correction saved, still unaccepted. Continue Italian source linguistic and child-picture review, 1 282 evidence checks, actual it-IT TTS and Node/Vitest/TSC/build/browser/iPad; do not activate 245 drafts. Is204 and en-US/en-CA/en-AU still open; xx:16 and 23:30 independent.",
+    "next": "It20: individuell italiensk fonologi och bild-/rättighetsevidens; verklig it-IT TTS, Node/Vitest/TSC/bygge, browser och fysisk iPad. It245 och Is204 fortsatt oaktiverade/0 spelbara; en-US/en-CA/en-AU regional QA öppet. Ingen xx:16-överlappning.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14725,7 +14725,7 @@
       "physicalIPadVerified": false,
       "newPlayableBaseTasks": 0
     },
-    "lastRunAt": "2026-11-15T17:51:42.512Z",
+    "lastRunAt": "2026-11-15T20:54:11.943Z",
     "tapControlClarity20261115": {
       "date": "2026-11-15T19:56:39.006Z",
       "fromCheckpoint": "soundPlaySvAdaptiveBlend01QA",
@@ -14781,6 +14781,38 @@
       "testsExecuted": false,
       "actualAudioVerified": false,
       "physicalIPadVerified": false,
+      "complete": false
+    },
+    "italianCrossBankPictures20261115": {
+      "date": "2026-11-15T20:54:11.943Z",
+      "checkpoint": "soundPlayItalianCrossBankPicture19QA",
+      "scope": "Italienska 4 isolerade ljudlekbanker",
+      "sourceDraftTasksInspected": 82,
+      "byMoment": {
+        "onset": 20,
+        "oddOnset": 20,
+        "rhyme": 18,
+        "ending": 24
+      },
+      "distinctEditorialPictureConcepts": 47,
+      "fiorePictureBefore": "🌻",
+      "fiorePictureAfter": "🌼",
+      "pictureOccurrencesCorrected": 6,
+      "sourceAssertionsExecuted": 322,
+      "negativeMutationsRejected": 6,
+      "vitestCasesWritten": 7,
+      "testsExecuted": false,
+      "nodeCjsExecuted": false,
+      "nativeSpeakerReviewed": false,
+      "actualItITTTSVerified": false,
+      "childPicturesVerified": false,
+      "rightsVerified": false,
+      "realBrowserVerified": false,
+      "physicalIPadVerified": false,
+      "newPlayableBaseTasks": 0,
+      "italianDraftBaseTasks": 245,
+      "italianPlayableBaseTasks": 0,
+      "openEvidenceChecks": 1282,
       "complete": false
     }
   },
