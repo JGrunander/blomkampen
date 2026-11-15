@@ -12147,11 +12147,29 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayTapAllLocales03QA",
+    "latestCheckpoint": "soundPlayGentleCorrectTone01QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
-      "languages": ["sv", "en", "fi", "nb", "da", "es", "fr", "de", "sr", "zh-Hans", "ja", "ko"],
-      "modes": ["sentence", "syllables", "all", "course"],
+      "languages": [
+        "sv",
+        "en",
+        "fi",
+        "nb",
+        "da",
+        "es",
+        "fr",
+        "de",
+        "sr",
+        "zh-Hans",
+        "ja",
+        "ko"
+      ],
+      "modes": [
+        "sentence",
+        "syllables",
+        "all",
+        "course"
+      ],
       "tapCountBaseTasksChanged": 0,
       "newEntries": 0,
       "sourceAssertionsExecuted": 12,
@@ -14735,6 +14753,33 @@
       "productionBuildExecuted": false,
       "realBrowserVerified": false,
       "realTTSVerified": false,
+      "physicalIPadVerified": false,
+      "complete": false
+    },
+    "gentleCorrectTone20261115": {
+      "date": "2026-11-15T20:26:50.826Z",
+      "scope": "Bornholmslek across the 12 integrated locales",
+      "twoNotesHz": [
+        523.25,
+        659.25
+      ],
+      "peakGain": 0.025,
+      "durationSeconds": 0.31,
+      "triggers": [
+        "correct-image-choice",
+        "correct-tap-check"
+      ],
+      "forbiddenTriggers": [
+        "wrong-answer",
+        "skip",
+        "already-solved",
+        "muted"
+      ],
+      "newBaseTasks": 0,
+      "sourceChecksExecuted": 8,
+      "vitestCasesWritten": 3,
+      "testsExecuted": false,
+      "actualAudioVerified": false,
       "physicalIPadVerified": false,
       "complete": false
     }

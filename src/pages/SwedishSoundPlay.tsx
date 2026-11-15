@@ -31,6 +31,7 @@ import {koreanChallengeSpokenPrompt,koreanChallengePictureOverrides} from "@/con
 import listeningPictures from "@/content/swedishListeningPictures.json";
 
 import { isAudioMuted } from "@/utils/audioMute";
+import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
 
@@ -110,6 +111,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
   function stopPlayback() {
+    stopBornholmslekSuccessTone();
     playbackGeneration.current++;
     if (audio.current) {
       audio.current.onerror = null;
@@ -298,6 +300,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   function checkTaps() {
     if (!activity?.taps) return;
     const correct = taps === activity.taps;
+    if (correct && !solved) playBornholmslekSuccessTone({correct, alreadySolved:solved, muted: Boolean(muted)});
     const unit = danish ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : norwegian ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : finnish ? (activity.unit === "words" ? (taps === 1 ? "sana" : "sanaa") : (taps === 1 ? "tavu" : "tavua")) : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : spanish ? (activity.unit === "words" ? (taps === 1 ? "palabra" : "palabras") : (taps === 1 ? "sílaba" : "sílabas")) : french ? (activity.unit === "words" ? (taps === 1 ? "mot" : "mots") : (taps === 1 ? "syllabe" : "syllabes")) : german ? (activity.unit === "words" ? (taps === 1 ? "Wort" : "Wörter") : (taps === 1 ? "Silbe" : "Silben")) : serbian ? (activity.unit === "words" ? (taps === 1 ? "реч" : "речи") : taps === 1 ? "слог" : "слога") : chinese ? (activity.unit === "words" ? "个词" : "个音节") : korean ? (activity.unit === "words" ? "어절" : "음절") : japanese ? "拍" : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
     const reply = correct ? (danish ? `${correctLabel} ${activity.unit === "words" ? "Sætningen" : "Ordet"} har ${taps} ${unit}.` : norwegian ? `${correctLabel} ${activity.unit === "words" ? "Setningen" : "Ordet"} har ${taps} ${unit}.` : finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0].replace(/\.$/, "")} on ${taps} ${unit}.` : spanish ? `${correctLabel} ${activity.unit === "words" ? "La frase" : "La palabra"} tiene ${taps} ${unit}.` : french ? `${correctLabel} ${activity.unit === "words" ? "La phrase" : "Le mot"} contient ${taps} ${unit}.` : german ? `${correctLabel} ${activity.unit === "words" ? "Der Satz" : "Das Wort"} hat ${taps} ${unit}.` : serbian ? `${correctLabel} ${activity.unit === "words" ? "Реченица" : "Реч"} има ${taps} ${unit}.` : chinese ? `${correctLabel} ${activity.unit === "words" ? "这句话" : "这个词"}有${taps}${unit}。` : korean ? `${correctLabel} 「${round[0]}」에는 ${taps}개의 ${unit}이 있어요.` : japanese ? `${correctLabel} 「${round[0]}」は${taps}${unit}です。` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : danish ? "Lyt, og prøv igen." : norwegian ? "Lytt og prøv igjen." : finnish ? "Kuuntele ja yritä uudelleen." : spanish ? "Escucha y vuelve a intentarlo." : french ? "Écoute et réessaie." : german ? "Hör noch einmal zu und versuche es erneut." : serbian ? "Слушај поново и покушај још једном." : chinese ? "再听一遍，然后重试。" : korean ? "다시 듣고 한 번 더 해 보세요." : japanese ? "もう一度聞いて、ためしてみよう。" : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
@@ -307,6 +310,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }
   function choose(word: Word) {
     const correct = word === round[1];
+    if (correct && !solved) playBornholmslekSuccessTone({correct, alreadySolved:solved, muted: Boolean(muted)});
     if(adaptiveBlend&&!attemptedThisRound.current){
       attemptedThisRound.current=true;
       blendProgress.current=advanceBlendProgress(blendProgress.current,correct?"right":"wrong");
