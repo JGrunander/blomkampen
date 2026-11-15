@@ -3795,3 +3795,14 @@ Fortsätt isländsk kategori-/tematäckning ochfler egna grammatikkontexter;för
 Första3818/3819-testkörningen hittade saknat draftBaseTasks påsamma ljudhistorikrad. Ägarens uttryckliga204 kompletteras utan ny uppgifts-/acceptansräkning. JÓGÚRT har dokumenterat genusvariant kvk/hk;vald neutrumvariant bevaras utan full artikel-/nativeacceptans.
 
 Verifiering:3819 riktade tester i13 filer,app-TSC,ESLint ochproduktionsbygge godkända. GUI-kontrollpunkt separat;inga layout-/bankändringar.228 äldre kandidater och19450 runtimeposter bevarade. Sju färska Bornholmslek-filer bytebevarade. Inga faktiska TTS/browser/iPad-prov ellerCloudflare-prober utförda.
+
+
+### Stora arbetslistan – xx:16 · icelandic10 · 2026-11-15T00:21:33.441Z
+
+12 nya isländska grammatikkandidater:6 plural och6 adjektivkongruens.156 sammansatta direkt/vagt-par på13 språk använder befintliga formförklaringar ochgrundordens betydelseankare. Totalt272 källkandidater:248 vokabulär och24 grammatik,3536 källpar.0 nya spelbara ord;isländska förblir dolt.
+
+Sammanförd grammatikledger ochdubblettskydd:docs/content-review/icelandic-coverage-10.json. EPLI oförändrad pluralstavning behandlas korrekt. Alla gamla ord-/GUI-/ljudkontrollpunkter bevarade.
+
+Fortsätt isländsk kategori-/tematäckning ochfler grammatikkontexter;förbered språkgränssnitt,tangentbord ochröstval.44 enkla vokabulärkandidater är inte uppnått400-mål.122 substantiv-,7 infinitiv- och36 adjektivbekräftelser är öppna. Primära formfakta är inte oberoende betydelse-/kontext-/språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning ochfaktisk TTS/browser/fysisk iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
+
+Verifiering:4017 riktade tester i14 filer,app-TSC,ESLint ochproduktionsbygge godkända.260 äldre kandidater och19450 runtimeposter bevarade. Sex färska Bornholmslek-filer bytebevarade. GUI-/ljudstatus ochhistorikrader orörda. Ingen faktisk TTS/browser/iPad ellerCloudflare-prob.
