@@ -1,0 +1,45 @@
+{
+  "id": "soundPlayCrossLocalePickerLocalization05QA",
+  "date": "2026-11-15T06:50:45.955Z",
+  "label": "Bornholmslek – xx:46",
+  "language": "en-AU",
+  "workstream": "sound-play",
+  "scope": "Språkegna övningsbeskrivningar i Bornholmslekens ljudleksväljare, särskilt de två nya muntliga utmaningarna. Spanska/danska/tyska/serbiska och kinesisk stängknapp kontrollerade på källnivå.",
+  "sourceBaseMain": "efa1f7556d845315a5215ddb9c1bd11bb6b079e5",
+  "branch": "automation/bornholmslek-picker-20261115-0746",
+  "changes": [
+    "Spanska får egna övningsbeskrivningar och egna rubrik-, instruktion-, stäng- och grupprubriktexter.",
+    "Tyska och serbiska får förklarande beskrivningar för Vilket ord börjar annorlunda? respektive Ta bort en del.",
+    "Kinesiskt stängnamn använder kinesiska i stället för svensk fallback.",
+    "En gemensam språkstyrd beskrivningsfunktion ersätter fallbacks i menykorten utan att ändra speldata."
+  ],
+  "verification": {
+    "sourceAssertionsExecuted": 40,
+    "sourceAssertionsFailed": 0,
+    "localizedModeListsInspected": [
+      "es",
+      "de",
+      "sr"
+    ],
+    "descriptionLocalesInspected": 12,
+    "vitestCasesAuthored": 14,
+    "vitestExecuted": false,
+    "fullProjectTypecheck": false,
+    "productionBuild": false,
+    "actualTTS": false,
+    "independentNativeReview": false,
+    "browserGame": false,
+    "physicalIPad": false,
+    "cloudflarePublicationVerified": false
+  },
+  "counts": {
+    "newBaseTasks": 0,
+    "reviewedBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "ordinaryNewEntries": 0,
+    "ordinaryReviewedPairs": 0
+  },
+  "remaining": "Kör riktig projekt-Vitest/typkontroll/bygge och verklig webbläsar-, röst- och iPad-kontroll. Granska naturligt språk med modersmålstalare och barns bildsvar. Isländska 204 och italienska 245 oaktiverade utkast är 0 spelbara, en-US/en-CA/en-AU saknar regional slutacceptans. Slutbesked och avaktivering öppna.",
+  "separation": "Enbart Bornholmslek xx:46. xx:16 och 23:30 berörs inte. Ingen manuell extra Cloudflare-deployment."
+}
