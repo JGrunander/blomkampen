@@ -3806,3 +3806,14 @@ Sammanförd grammatikledger ochdubblettskydd:docs/content-review/icelandic-cover
 Fortsätt isländsk kategori-/tematäckning ochfler grammatikkontexter;förbered språkgränssnitt,tangentbord ochröstval.44 enkla vokabulärkandidater är inte uppnått400-mål.122 substantiv-,7 infinitiv- och36 adjektivbekräftelser är öppna. Primära formfakta är inte oberoende betydelse-/kontext-/språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning ochfaktisk TTS/browser/fysisk iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
 
 Verifiering:4017 riktade tester i14 filer,app-TSC,ESLint ochproduktionsbygge godkända.260 äldre kandidater och19450 runtimeposter bevarade. Sex färska Bornholmslek-filer bytebevarade. GUI-/ljudstatus ochhistorikrader orörda. Ingen faktisk TTS/browser/iPad ellerCloudflare-prob.
+
+
+## Stora arbetslistan – xx:16: icelandic11 (2026-11-15T01:20:56.358Z)
+
+32 nya isländska djurkandidater med individuella lemma-, genus-, tal- och nivåbeslut samt 32 egna direkt/vagt-par. 384 befintliga stödpar återanvänds från exakta betydelsereferenser. Totalt 304 källkandidater: 280 vokabulär och 24 grammatik, med 3952 källpar. 0 nya spelbara ord; isländska förblir dolt.
+
+9 nya avgränsade primära lemma-/genusfakta; 23 nya bekräftelser återstår. Kumulativ individuell inventering finns i `docs/content-review/icelandic-coverage-11.json`, inklusive båda grammatikblocken. 52 enkla vokabulärkandidater är inte 400 accepterade Lätt-svar. Språket visas ännu inte.
+
+Verifiering: 4500 tester i 15 filer, separat app-typkontroll, fokuserad ESLint, innehållsbygge och produktionsbygge godkända. Hela den spelbara banken är strukturellt oförändrad. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans återstår. Inga Bornholmslek-bank-, fonologi-, GUI- eller layoutändringar. Historik och separata kontrollpunkter bevaras.
+
+Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 145 substantiv-, 7 infinitiv- och 36 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning.
