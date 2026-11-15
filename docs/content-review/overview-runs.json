@@ -4259,5 +4259,29 @@
     "newNativeModelPairs": 12,
     "newSupportPairs": 144,
     "report": "docs/content-review/icelandic-source-21.json"
+  },
+  {
+    "id": "soundPlayObjectPrimaryAction09QA",
+    "date": "2026-11-15T10:54:42.103Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Miljöljudens huvudknapp visar nu riktig lokal uppspelningsåtgärd på 12 språk, inte ledtråd.",
+    "summary": "12 lokaliserade uppspelningsnamn kopplade till huvudknappens text, aria-label och title; 85 genomförda källassertioner utan fynd. Befintlig React-testuppslagning synkas till samma etiketter, ett extra regressionstest skrivet. Ingen ny uppgift eller ljudfil.",
+    "remaining": "Riktad Vitest och full TSC/bygge ej körda; verkligt ljud, språklig/visuell acceptans, browser/skärmläsare/iPad kvar. Isländska 204 och italienska 245 källutkast fortfarande 0 spelbara; engelska regioner inte godkända.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 85,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-object-primary-action-09-2026-11-15.json",
+    "counterScope": "12 befintliga språk × primär sakljudsknapp, endast text/ARIA/test. 0 nya/granskade/korrigerade ljudleksgrunduppgifter, 0 aktiverade ljud/bilder."
   }
 ]
