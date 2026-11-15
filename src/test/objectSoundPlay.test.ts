@@ -21,6 +21,14 @@ describe("environmental sound tasks", () => {
       for (const round of rounds) expect(round[2].filter(choice => similar.has(objectSound(language, choice)?.clip ?? "")).length).toBeLessThanOrEqual(1);
     });
   }
+
+  it("provides a distinct localized mute instruction for every active language", () => {
+    for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
+      expect(objectSoundCopy[language].muted).toBeTruthy();
+      expect(objectSoundCopy[language].muted).not.toBe(objectSoundCopy[language].error);
+      if (language !== "sv") expect(objectSoundCopy[language].muted).not.toMatch(/^Ljudet är avstängt/);
+    }
+  });
   it("keeps ordinary snow and unrelated vocabulary outside the environmental bank", () => {
     expect(objectSound("sv", "Snö")).toBeUndefined();
     expect(objectSound("sv", "Regn")).toBeUndefined();
