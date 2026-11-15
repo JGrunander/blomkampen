@@ -18,8 +18,11 @@ export function soundRoundStage(round: SoundPlayRound) {
   if (round[3]?.stage) return round[3].stage;
   if (round[0].startsWith('What rhymes')) return 'rhyme';
   if (round[0].startsWith('Which word starts')) return 'onset';
-  if (round[3]?.unit === 'ord') return 'sentence';
-  if (round[3]?.unit === 'stavelser') return 'syllables';
+  // Localized spoken-count units must be grouped correctly in Course mode.
+  if (round[3]?.unit === 'ord' || round[3]?.unit === 'words') return 'sentence';
+  // Japanese mora is phonologically distinct from a syllable; the stage name
+  // here is only the internal tap-count practice group, not an audio facit.
+  if (round[3]?.unit === 'stavelser' || round[3]?.unit === 'syllables' || round[3]?.unit === 'mora') return 'syllables';
   if (round[3]?.clip) return round[0] === 'Vad hör du?' ? 'listen' : 'phonemes';
   if (round[0].startsWith('Vad rimmar')) return 'rhyme';
   if (round[0].startsWith('Vilket ord får du')) return 'compounds';

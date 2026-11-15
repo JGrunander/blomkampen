@@ -2,6 +2,7 @@ import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
+import {tapControlsFor} from "@/content/soundTapControlCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, Volume2 } from "lucide-react";
@@ -286,6 +287,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     }
   }, [muted]);
   const activity = round[3];
+  const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
@@ -375,19 +377,19 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
-          <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="flex min-h-24 min-w-0 flex-col items-center justify-center gap-1 rounded-3xl border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-3 text-base font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-28 sm:text-lg">
+          <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="flex min-h-[88px] min-w-0 flex-col items-center justify-center gap-1 rounded-3xl border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-3 text-base font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-24 sm:text-lg">
             <span aria-hidden="true" className="text-3xl">👏</span>
-            <span>{danish ? "Tryk her" : norwegian ? "Trykk her" : finnish ? "Napauta" : english ? "Tap here" : spanish ? "Da una palmada" : french ? "Frappe ici" : german ? "Hier klatschen" : serbian ? "Пљесни овде" : chinese ? "拍一下" : korean ? "박수 치기" : japanese ? "たたく" : "Tryck här"}</span>
+            <span>{tapControls?.action}</span>
           </Button>
-          <output aria-live="polite" aria-atomic="true" className="flex min-h-24 min-w-0 flex-col items-center justify-center gap-1 rounded-3xl border-2 border-purple-100 bg-purple-100 px-2 py-3 text-sm font-bold leading-tight text-purple-950 shadow-sm sm:min-h-28 sm:text-base">
-            <span>{danish ? "Du har trykket" : norwegian ? "Du har trykket" : finnish ? "Napautit" : english ? "You tapped" : spanish ? "Has pulsado" : french ? "Tu as frappé" : german ? "Du hast geklatscht" : serbian ? "Притиснуто" : chinese ? "已拍" : korean ? "눌렀어요" : japanese ? "たたいた回数" : "Du har tryckt"}</span>
+          <output aria-live="polite" aria-atomic="true" className="flex min-h-[88px] min-w-0 flex-col items-center justify-center gap-1 rounded-3xl border-2 border-purple-100 bg-purple-100 px-2 py-3 text-sm font-bold leading-tight text-purple-950 shadow-sm sm:min-h-24 sm:text-base">
+            <span>{tapControls?.progress}</span>
             <span className="text-2xl font-black tabular-nums sm:text-3xl">{taps} {danish ? (taps === 1 ? "gang" : "gange") : norwegian ? (taps === 1 ? "gang" : "ganger") : finnish ? "kertaa" : english ? (taps === 1 ? "time" : "times") : spanish ? (taps === 1 ? "vez" : "veces") : french ? "fois" : german ? "Mal" : serbian ? "пута" : chinese ? "次" : korean ? "번" : japanese ? "回" : taps === 1 ? "gång" : "gånger"}</span>
           </output>
-          <Button type="button" variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="col-span-2 flex min-h-16 min-w-0 items-center justify-center gap-2 rounded-3xl border-2 border-purple-100 bg-white px-3 py-3 text-base font-extrabold text-purple-950 shadow-sm hover:border-purple-200 hover:bg-purple-50 sm:col-span-1 sm:min-h-28 sm:flex-col sm:text-lg">
+          <Button type="button" variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="col-span-2 flex min-h-[76px] min-w-0 items-center justify-center gap-2 rounded-3xl border-2 border-purple-100 bg-white px-3 py-3 text-base font-extrabold text-purple-950 shadow-sm hover:border-purple-200 hover:bg-purple-50 sm:col-span-1 sm:min-h-24 sm:flex-col sm:text-lg">
             <RotateCcw aria-hidden="true" className="h-7 w-7 text-blue-500" />
             <span>{danish ? "Start forfra" : norwegian ? "Start på nytt" : finnish ? "Aloita alusta" : english ? "Start over" : spanish ? "Empezar de nuevo" : french ? "Recommencer" : german ? "Zurücksetzen" : serbian ? "Почни испочетка" : chinese ? "重新开始" : korean ? "다시 시작" : japanese ? "はじめから" : "Börja om"}</span>
           </Button>
-          <Button type="button" disabled={solved || !taps} onClick={checkTaps} className="col-span-2 flex min-h-16 items-center justify-center gap-3 rounded-3xl border-2 border-white bg-gradient-to-b from-green-500 to-green-600 px-4 py-3 text-lg font-black text-white shadow-md hover:from-green-400 hover:to-green-600 sm:col-span-3 sm:min-h-20 sm:text-xl">
+          <Button type="button" disabled={solved || !taps} onClick={checkTaps} className="col-span-2 flex min-h-[76px] items-center justify-center gap-3 rounded-3xl border-2 border-white bg-gradient-to-b from-green-500 to-green-600 px-4 py-3 text-lg font-black text-white shadow-md hover:from-green-400 hover:to-green-600 sm:col-span-3 sm:min-h-20 sm:text-xl">
             <Check aria-hidden="true" className="h-7 w-7 stroke-[3]" />
             <span>{danish ? "Tjek svaret" : norwegian ? "Sjekk svaret" : finnish ? "Tarkista vastaus" : english ? "Check answer" : spanish ? "Comprobar respuesta" : french ? "Vérifier" : german ? "Antwort prüfen" : serbian ? "Провери одговор" : chinese ? "检查答案" : korean ? "정답 확인" : japanese ? "こたえあわせ" : "Kolla svaret"}</span>
           </Button>
