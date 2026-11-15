@@ -3839,3 +3839,14 @@ Kumulativ beläggsstatus förs via `content/source/icelandic-primary-evidence-13
 Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 131 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.
 
 Verifiering: 4704 riktade tester i 17 filer, app-typkontroll, fokuserad ESLint samt innehålls- och produktionsbygge godkända. Hela spelbara banken är strukturellt oförändrad. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans kvarstår öppna.
+
+
+### Stora arbetslistan – xx:16 · icelandic14 · 2026-11-15T04:27:35.809Z
+
+32 nya natur- och skolkandidater med individuella lemma/genus/tal/nivåbeslut och32 egna isländska direkt/vagt-par.384 befintliga stödpar återanvänds från exakta referensbetydelser. Totalt348 källkandidater:312 vokabulär och36 grammatik,4524 källpar.0 nya spelbara ord;isländska förblir dolt.
+
+UPPSPRETTA är vattenkälla,inte årstiden vår. Två pluralformer bevaras explicit. Tidigare evidenssupplement13 används i kumulativ audit. Gemensamt byggstopp rättas endast genom obligatorisk counterScope-förklaring i senaste ljudhistorikraden;inga ljudräknare elleracceptansflaggor ändras.
+
+Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 57 enkla vokabulärkandidater är inte uppnått 400-mål. 161 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.
+
+Verifiering: 5189 riktade tester i 18 filer, app-typkontroll, fokuserad ESLint samt innehålls- och produktionsbygge godkända. Hela spelbara banken är strukturellt oförändrad. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans kvarstår öppna.
