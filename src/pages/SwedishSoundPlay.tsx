@@ -120,7 +120,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   function playObjectSound(name: string) {
     stopPlayback();
     setAudioIssue("");
-    if (muted || isAudioMuted()) return;
+    if (muted || isAudioMuted()) {
+      setAudioIssue(objectSoundCopy[language].muted);
+      return;
+    }
     const url = audioClips[`/src/assets/bornholmslek/ljud/${name}.mp3`]
       ?? stormClips[`/src/assets/bornholmslek/ljud/${name}.wav`];
     if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
