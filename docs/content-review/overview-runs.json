@@ -3812,7 +3812,7 @@
     "newEntries": 0,
     "reviewedPairs": 0,
     "publishedEntries": null,
-    "baseTasks": 0,
+    "baseTasks": null,
     "variants": 0,
     "inheritedEnglishBaseTasks": 34,
     "reviewedRegionCandidates": 34,
@@ -3828,6 +3828,24 @@
     "complete": false,
     "summary": "34 ärvda en-utmaningar (16 avvikande begynnelseljud, 18 ordledsborttagningar) jämfördes strukturellt mot senaste GitHub-källa i 204 V8-kontroller utan fynd. Individuell en-US ljud- och bildgranskning är planerad, men inte godkänd. Regionvarianter skapar inga nya grunduppgifter i denna körning.",
     "remaining": "Verklig en-US TTS/native, fonetisk variation, bildsemantik/licenser, Node-körning av nya QA-skriptet, full Vitest/TSC/bygge, browser och fysisk iPad. Inga regionrutter eller ljud aktiverades. En-CA/en-AU senare; It245/0 och Is204/0 öppna.",
-    "report": "docs/content-review/sound-play-en-us-01-regional-qa.json"
+    "report": "docs/content-review/sound-play-en-us-01-regional-qa.json",
+    "counterScope": "Total playable baseTasks was not measured for the regional route. The34 inherited review candidates and0 regionAcceptedBaseTasks are separate measures,not this total. Existing variants:0 andall acceptance flags preserved."
+  },
+  {
+    "id": "icelandic12",
+    "date": "2026-11-15T02:20:18.838Z",
+    "language": "is",
+    "workstream": "ordinary-source",
+    "outcome": "12 nya grammatikkandidater;0 nya spelbara ord.",
+    "summary": "12 nya isländska verbövningar i dåtid som källkandidater, med egna luckmeningar, 12 individuella svar/nivåer och 156 sammansatta direkt/vagt-par på 13 språk. Befintliga formramar och betydelseankare återanvänds. Totalt 316 källkandidater: 280 vokabulär och 36 grammatik, 4108 källpar. 0 nya spelbara ord; isländska förblir dolt.",
+    "remaining": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 145 substantiv-, 7 infinitiv- och 36 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": 0,
+    "newStagedEntries": 12,
+    "stagedEntries": 316,
+    "newNativeModelPairs": 12,
+    "newSupportModelPairs": 144,
+    "report": "docs/content-review/icelandic-source-12.json"
   }
 ]

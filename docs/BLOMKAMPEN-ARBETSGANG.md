@@ -3817,3 +3817,14 @@ Verifiering:4017 riktade tester i14 filer,app-TSC,ESLint ochproduktionsbygge god
 Verifiering: 4500 tester i 15 filer, separat app-typkontroll, fokuserad ESLint, innehållsbygge och produktionsbygge godkända. Hela den spelbara banken är strukturellt oförändrad. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans återstår. Inga Bornholmslek-bank-, fonologi-, GUI- eller layoutändringar. Historik och separata kontrollpunkter bevaras.
 
 Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 145 substantiv-, 7 infinitiv- och 36 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning.
+
+
+### Stora arbetslistan – xx:16 · icelandic12 · 2026-11-15T02:20:18.838Z
+
+12 nya isländska verbövningar i dåtid som källkandidater, med egna luckmeningar, 12 individuella svar/nivåer och 156 sammansatta direkt/vagt-par på 13 språk. Befintliga formramar och betydelseankare återanvänds. Totalt 316 källkandidater: 280 vokabulär och 36 grammatik, 4108 källpar. 0 nya spelbara ord; isländska förblir dolt.
+
+Sammanförd grammatikledger och dubblettskydd:docs/content-review/icelandic-coverage-12.json. 12 nya dåtidskontexter med separat primär stavningskontroll. Gemensamt basbyggfel återställs genom att markera en-US baseTasks som ouppmätt (null), utan ljudbanks- eller acceptansändring. Alla gamla ord-/GUI-/ljudkontrollpunkter bevarade.
+
+Fortsätt isländsk kategori-/tematäckning ochfler grammatikkontexter;förbered språkgränssnitt,tangentbord ochröstval.52 enkla vokabulärkandidater är inte uppnått400-mål.145 substantiv-,7 infinitiv- och36 adjektivbekräftelser är öppna. Primära formfakta är inte oberoende betydelse-/kontext-/språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning ochfaktisk TTS/browser/fysisk iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
+
+Verifiering: 4672 tester i 16 filer, app-typkontroll, fokuserad ESLint samt innehålls- och produktionsbygge godkända efter dokumenterad rapporteringsrättning. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans kvarstår öppna.
