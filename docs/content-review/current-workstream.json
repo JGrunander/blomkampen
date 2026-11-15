@@ -11934,7 +11934,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayCrossLocalePictureReplay07QA",
+    "latestCheckpoint": "soundPlayObjectSoundMuteFeedback08QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11952,7 +11952,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-picker-localization-05-2026-11-15.json",
+    "report": "docs/content-review/sound-play-object-mute-08-2026-11-15.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13283,7 +13283,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Kör de 50 nya riktade komponenttestfallen och tidigare öppna Vitest-fall i full projektmiljö; gör TSC/bygge och verkligt ljud-/webbläsar-/skärmläsar-/iPad-prov. Efterfråga naturlig lokal fonologi och bild-/rättighetsacceptans. 204 isländska och 245 italienska utkast är fortsatt 0 spelbara; en-US/en-CA/en-AU saknar regional slutacceptans. Fortsätt endast xx:46-innehåll oberoende av xx:16.",
+    "next": "Kör fokuserade och tidigare icke körda Vitest-fall i verklig projektmiljö, typkontroll och bygge. Fortsätt Bornholmslekens ljudklipps-, fonologi-, bild-, rättighets-, webbläsar- och iPad-acceptans. 204 isländska/245 italienska utkast inte spelbara och alla tre engelska regionvarianter ännu inte slutgodkända. Håll xx:16 och 23:30 oförändrade.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14153,6 +14153,26 @@
         "realBrowserVerified": false,
         "screenReaderVerified": false,
         "complete": false
+      },
+      "soundPlayObjectSoundMuteFeedback08QA": {
+        "id": "soundPlayObjectSoundMuteFeedback08QA",
+        "date": "2026-11-15T09:50:09.828Z",
+        "language": "en-AU",
+        "baseCommit": "18ce7f71f7e3df3910cfe78cca0d49a5d6e9ae1f",
+        "report": "docs/content-review/sound-play-object-mute-08-2026-11-15.json",
+        "newBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "reviewedBaseTasks": 0,
+        "newVariants": 0,
+        "sourceAssertionsExecuted": 396,
+        "testsExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "realBrowserVerified": false,
+        "screenReaderVerified": false,
+        "complete": false
       }
     },
     "objectSoundFix": {
@@ -14334,6 +14354,16 @@
       "changedBaseTasks": 0,
       "playableBaseTasksDelta": 0,
       "complete": false
+    },
+    "objectSoundMuteQA": {
+      "id": "soundPlayObjectSoundMuteFeedback08QA",
+      "date": "2026-11-15T09:50:09.828Z",
+      "locales": 12,
+      "activeClipsPerLocale": 10,
+      "newBaseTasks": 0,
+      "playableNewTasks": 0,
+      "testsExecuted": false,
+      "actualAudioVerified": false
     }
   },
   "recoveryRun43": {
