@@ -4133,5 +4133,29 @@
     "reusedSupportPairs": 384,
     "newPrimaryFacts": 4,
     "report": "docs/content-review/icelandic-source-18.json"
+  },
+  {
+    "id": "soundPlayCrossLocaleAnswerPrivacy06QA",
+    "date": "2026-11-15T08:00:31.742Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Förebyggt svarsläckage i tillgänglighetsträdet före lösning i båda nya ljudmomenten.",
+    "summary": "Ett gemensamt JSX-spann i Bornholmslek växlar nu hidden/aria-hidden för obesvarade bildalternativ i 12 språk. Efter rätt svar visas ordnamnen igen. 144 statiska kodkontroller genomfördes utan avvikelse; 24 komponenttestfall är författade men ännu inte körda. Inga övningsbanker eller ljud ändrade.",
+    "remaining": "Kör riktade komponent-Vitest, TSC/bygge och verklig skärmläsare/browser/TTS/iPad. Isländska204 och italienska245 källutkast är fortsatt0 spelbara; en-US/en-CA/en-AU saknar slutlig regional acceptans.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 144,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-answer-privacy-06-2026-11-15.json",
+    "counterScope": "Endast gemensam UI-tillgänglighetsrättning, inga nya/granskade/korrigerade muntliga grunduppgifter, inga nya ord eller ledtrådar, ljud- och banktotaler ej ommätta."
   }
 ]
