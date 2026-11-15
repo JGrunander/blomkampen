@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayItalianDraftGate15QA",
+    "latestCheckpoint": "soundPlayItalianEvidenceConsistency16QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12165,7 +12165,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-italian-draft-gates-15-2026-11-15.json",
+    "report": "docs/content-review/sound-play-italian-evidence-sync-16-2026-11-15.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13381,7 +13381,7 @@
       "it": {
         "status": "It07: 245 italienska källutkast kontrollerade mot isolerat offline-omförsök/Nästa/audio-gate; 0 spelbara och verklig acceptans öppen.",
         "baseTasks": 0,
-        "remaining": "245 italienska källutkast, 0 spelbara och 1 282 öppna individuella acceptanskrav. Ny offline-simuleringslogik är inte aktiv spelintegration. Fullt projekt-Vitest/TS/bygge, verklig it-IT TTS/modersmål, bild/licensacceptans, webbläsare och fysisk iPad kvarstår. Isländska 204 oaktiverade utkast bevarade.",
+        "remaining": "245 italienska individuella källutkast synkroniserade mot evidensjournalen, men fortsatt 0 spelbara och 1 282 evidenskrav öppna. 34 av dessa (20 oddOnset och 14 removePart) är befintliga och ännu inte slutgodkända. Kör Node/Vitest/TSC/bygge samt verifiera verklig it-IT TTS, modersmål, bilder/rättigheter, browser/skärmläsare och fysisk iPad. Is204 oaktiverade bevaras.",
         "complete": false,
         "variants": 0,
         "draftBaseTasks": 245,
@@ -13406,8 +13406,8 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayIt07OfflineFlowRehearsalQA",
-        "report": "docs/content-review/sound-play-it-07-flow-qa.json",
+        "latestCheckpoint": "soundPlayItalianEvidenceConsistency16QA",
+        "report": "docs/content-review/sound-play-italian-evidence-sync-16-2026-11-15.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20,
         "reviewedSourceDraftsInLatestBlock": 245,
@@ -13424,6 +13424,28 @@
           "physicalIPadVerified": false,
           "unchangedPlayableTasks": 0,
           "unchangedOpenAcceptances": 1282
+        },
+        "lastSourceEvidenceSync": {
+          "date": "2026-11-15T16:55:40.447Z",
+          "sourceRows": 245,
+          "pictureRows": 151,
+          "countOnlyRows": 94,
+          "oddOnsetDrafts": 20,
+          "removePartDrafts": 14,
+          "openChecks": 1282,
+          "acceptedChecks": 0,
+          "playable": 0,
+          "v8AssertionsExecuted": 5335,
+          "negativeCasesRejected": 9,
+          "reviewNature": "source-to-ledger machine-only; not native phonology or child-picture acceptance",
+          "nodeExecuted": false,
+          "vitestExecuted": false,
+          "typescriptExecuted": false,
+          "buildExecuted": false,
+          "actualAudioVerified": false,
+          "browserVerified": false,
+          "physicalIPadVerified": false,
+          "complete": false
         }
       },
       "en-US": {
@@ -13496,7 +13518,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Kör fokuserade och tidigare icke körda Vitest-fall i verklig projektmiljö, typkontroll och bygge. Fortsätt Bornholmslekens ljudklipps-, fonologi-, bild-, rättighets-, webbläsar- och iPad-acceptans. 204 isländska/245 italienska utkast inte spelbara och alla tre engelska regionvarianter ännu inte slutgodkända. Håll xx:16 och 23:30 oförändrade.",
+    "next": "Fortsätt Bornholmslek separat språkvis. Kör CJS via Node i verklig projektmiljö, 10 riktade Vitest-fall, full TypeScript och bygge. Granska och provlyssna individuellt it-IT-modersmålsuttal, 1 282 öppna evidenskrav, verkliga bilder/rättigheter samt webbläsare och iPad innan någon av 245 italienska uppgifter aktiveras. Is204/0 och en-US/en-CA/en-AU fortsatt öppna; huvudlista xx:16 och 23:30 orörda.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14616,7 +14638,7 @@
       "physicalIPadVerified": false,
       "newPlayableBaseTasks": 0
     },
-    "lastRunAt": "2026-11-15T13:56:45.430Z"
+    "lastRunAt": "2026-11-15T16:55:40.447Z"
   },
   "recoveryRun43": {
     "date": "2026-11-11T23:28:57.612509Z",
