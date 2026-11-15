@@ -8,7 +8,9 @@ describe("Bornholmslek voice controls in the two oral challenges", () => {
   it("has a brief button and a descriptive accessible label in every language", () => {
     expect(Object.keys(soundChallengeVoiceCopy).sort()).toEqual([...locales].sort());
     for (const locale of locales) {
-      const { button, prompt, picture, playPicture, retry } = soundChallengeVoiceCopy[locale];
+      const { button, prompt, picture, playPicture, retry, muted, failed } = soundChallengeVoiceCopy[locale];
+      expect(muted).toContain(button);
+      expect(failed).toContain(button);
       expect(picture).toBeTruthy();
       expect(playPicture).toBeTruthy();
       expect(retry).toBeTruthy();

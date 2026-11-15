@@ -12058,7 +12058,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayCrossLocalePlayback03QA",
+    "latestCheckpoint": "soundPlayCrossLocaleAudioErrors04QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -13407,7 +13407,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Kör projektets riktade Vitest och TypeScript/produktionsbygge i en full checkout. Verifiera verkligt hör- och Next-avbrott och serbiska röstfel i webbläsare, tillgänglighet, röstval, fonologi, godkända bilder/licenser och fysisk iPad. Italienska245 och isländska204 källutkast fortsatt0 spelbara, regionala en-US/en-CA/en-AU utan slutacceptans.",
+    "next": "Kör riktad projekt-Vitest, TypeScript och produktionsbygge. Genomför verkligt browser-/röst-/tillgänglighets-/iPad-test, granska feltexter med modersmålstalare, granska barnbilder/licenser. Isländska204 och italienska245 utkast är0 spelbara och de tre engelska regionerna saknar slutacceptans.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14368,6 +14368,21 @@
       "newBaseTasks": 0,
       "nextImmediateCancel": true,
       "serbianVoiceErrorsLocalized": true
+    },
+    "crossLocaleAudioErrorsQA": {
+      "checkpoint": "soundPlayCrossLocaleAudioErrors04QA",
+      "date": "2026-11-15T05:58:38.801Z",
+      "locales": 12,
+      "newLocalizedFields": 24,
+      "sourceAssertionsExecuted": 31,
+      "vitestCasesAdded": 24,
+      "vitestExecuted": false,
+      "typescriptExecuted": false,
+      "buildExecuted": false,
+      "actualSpeechVerified": false,
+      "realBrowserVerified": false,
+      "physicalIPadVerified": false,
+      "newBaseTasks": 0
     }
   },
   "recoveryRun43": {

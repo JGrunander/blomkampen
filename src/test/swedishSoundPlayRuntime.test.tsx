@@ -2,6 +2,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { speakText, cancelSpeech } from "../utils/speechHelper";
+import { soundChallengeVoiceCopy } from "../content/soundChallengeVoiceCopy";
 
 vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div /> }));
 vi.mock("@/utils/speechHelper", () => ({ speakText: vi.fn(), cancelSpeech: vi.fn() }));
@@ -78,4 +79,18 @@ it.each(["unavailable", "error"] as const)("shows Serbian TTS failures in Serbia
   fireEvent.click(screen.getByRole("button", { name: "Послушај речи и питање" }));
   await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Питање није могло да се прочита наглас"));
   expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
+});
+
+const challengeLanguages = ["sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"] as const;
+it.each(challengeLanguages)("shows the local oral mute hint for %s", language => {
+  render(<SwedishSoundPlay language={language} trainingMode="oddOnset" muted />);
+  fireEvent.click(screen.getByRole("button", { name: soundChallengeVoiceCopy[language].prompt }));
+  expect(screen.getByText(soundChallengeVoiceCopy[language].muted)).toBeTruthy();
+  expect(speakText).not.toHaveBeenCalled();
+});
+it.each(challengeLanguages)("shows the local oral voice failure for %s", async language => {
+  vi.mocked(speakText).mockResolvedValue("unavailable");
+  render(<SwedishSoundPlay language={language} trainingMode="removePart" />);
+  fireEvent.click(screen.getByRole("button", { name: soundChallengeVoiceCopy[language].prompt }));
+  await waitFor(() => expect(screen.getByText(soundChallengeVoiceCopy[language].failed)).toBeTruthy());
 });

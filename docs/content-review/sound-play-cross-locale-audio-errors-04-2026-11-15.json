@@ -1,0 +1,39 @@
+{
+  "id": "soundPlayCrossLocaleAudioErrors04QA",
+  "date": "2026-11-15T05:58:38.801Z",
+  "label": "Bornholmslek – xx:46",
+  "language": "en-AU",
+  "baseMainSha": "179b86a41dc50e3d335dd5603ebbc75765e3ec35",
+  "scope": "Ljudfel för de två nya muntliga utmaningarna i 12 integrerade språk.",
+  "issuesFound": [
+    "Felmeddelanden hänvisade till andra knappnamn än den synliga Hör-knappen i flera språk.",
+    "Serbisk generisk röstfelrättning gav inte enhetlig lokal feltext i samtliga utmaningar."
+  ],
+  "changes": [
+    "24 lokaliserade fält, muted/failed, med samma knappnamn som visas för barnet.",
+    "Båda utmaningarna använder lokala texter vid avstängt ljud, unavailable/error och avvisad röst-Promise. Övriga Bornholmslek-lägen orörda.",
+    "24 nya parameteriserade riktade Vitest-fall skrivna, men ej exekverade."
+  ],
+  "newBaseTasks": 0,
+  "correctedBaseTasks": 0,
+  "reviewedBaseTasks": 0,
+  "newPlayableBaseTasks": 0,
+  "activatedClips": 0,
+  "verification": {
+    "sourceAssertionsExecuted": 31,
+    "sourceFailures": 0,
+    "vitestCasesAdded": 24,
+    "vitestExecuted": false,
+    "typescriptExecuted": false,
+    "productionBuildExecuted": false,
+    "actualTTSVerified": false,
+    "nativeCopyVerified": false,
+    "realBrowserVerified": false,
+    "screenReaderVerified": false,
+    "physicalIPadVerified": false
+  },
+  "remaining": "Kör riktad projekt-Vitest, TypeScript och produktionsbygge. Genomför verkligt browser-/röst-/tillgänglighets-/iPad-test, granska feltexter med modersmålstalare, granska barnbilder/licenser. Isländska204 och italienska245 utkast är0 spelbara och de tre engelska regionerna saknar slutacceptans.",
+  "complete": false,
+  "owner": "Endast Bornholmslek xx:46. xx:16 och 23:30 oberoende.",
+  "cloudflare": "Endast GitHub main → befintlig Cloudflare; ingen extra deployment eller Cloudflare-prob."
+}
