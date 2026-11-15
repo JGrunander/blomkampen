@@ -1942,285 +1942,307 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandic12",
+    "latestCheckpoint": "icelandic13",
     "latestVerifiedRun": {
-      "id": "icelandic12",
-      "date": "2026-11-15T02:20:18.838Z",
+      "id": "icelandic13",
+      "date": "2026-11-15T03:25:09.014082+00:00",
       "label": "Stora arbetslistan – xx:16",
-      "baseCommit": "ea1fe3f1aa3d2b4f1acc1f90749eef219933f963",
+      "baseCommit": "fdff4873a2b008cb26f92c0ae17228f54144726d",
       "complete": false,
       "newEntries": 0,
       "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
-      "source": "content/source/icelandic-12.json",
-      "report": "docs/content-review/icelandic-source-12.json",
-      "stage": "ordinary-grammar-source-candidate-not-runtime",
-      "scope": "12 nya isländska verbövningar i dåtid som källkandidater, med egna luckmeningar, 12 individuella svar/nivåer och 156 sammansatta direkt/vagt-par på 13 språk. Befintliga formramar och betydelseankare återanvänds. Totalt 316 källkandidater: 280 vokabulär och 36 grammatik, 4108 källpar. 0 nya spelbara ord; isländska förblir dolt.",
+      "source": "content/source/icelandic-primary-evidence-13.json",
+      "report": "docs/content-review/icelandic-source-13.json",
+      "stage": "ordinary-primary-evidence-supplement-not-runtime",
+      "scope": "19 tidigare öppna primära språkfakta kompletterade för befintliga isländska kandidater:14 substantivs lemma/genus och5 utvalda maskulina adjektivformer. 316 källkandidater och4108 källpar bevaras;0 nya kandidater,0 nya eller omgranskade ledtrådspar och0 spelbara tillägg.",
       "sourceReviewCounters": {
-        "newStagedEntries": 12,
+        "newStagedEntries": 0,
         "stagedEntries": 316,
         "vocabularyCandidates": 280,
         "grammarCandidates": 36,
-        "newNativeModelPairs": 12,
-        "newSupportModelPairs": 144,
-        "newBlockCandidateLookupPairs": 156,
+        "newCandidateLookupPairs": 0,
         "cumulativeCandidateLookupPairs": 4108,
-        "reusedSemanticFragments": 156,
+        "newPrimaryFacts": 19,
+        "nounFactsSupplemented": 14,
+        "adjectiveFactsSupplemented": 5,
+        "limitedVocabularyFacts": 111,
+        "openVocabularyFacts": 169,
         "newRuntimeEntries": 0,
-        "newRuntimeReviewedPairs": 0,
-        "newGrammarAnswerForms": 12,
-        "unchangedSpellingPluralContexts": 0
+        "newRuntimeReviewedPairs": 0
       },
-      "reviewMethod": "12 egna isländska luckmeningar efterfrågar indikativ dåtid i tredje person singular. Individuella nivåer och exakta svar har granskats som modellkandidater. Primär undervisningsgrammatik bekräftar de valda singularstavningarna; generell första/tredje-personlikhet stöds separat på tryckt sida53. Ingen källmening eller paradigm kopieras. 156 gamla betydelsefragment och befintliga formramar återanvänds; detta är inte 156 nya oberoende översättningar eller modersmålsacceptans.",
-      "primaryEvidence": {
-        "scope": "12 utvalda stavningsfakta i primär undervisningsgrammatik ellerprimär morfologiartikel. Full kontext-/modersmålsacceptans är separat ochöppen.",
-        "rows": [
-          {
-            "entryId": "is.grammar.12.01",
-            "word": "HLJÓP",
-            "parent": "HLAUPA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ strákurinn hratt eftir stígnum.",
-            "level": "hard",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page57: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.02",
-            "word": "BORÐAÐI",
-            "parent": "BORÐA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ barnið súpu í eldhúsinu.",
-            "level": "medium",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.03",
-            "word": "TEIKNAÐI",
-            "parent": "TEIKNA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ stúlkan mynd af báti.",
-            "level": "hard",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.04",
-            "word": "DANSAÐI",
-            "parent": "DANSA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ drengurinn við tónlistina.",
-            "level": "medium",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.05",
-            "word": "HOPPAÐI",
-            "parent": "HOPPA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ kanínan yfir litla grein.",
-            "level": "medium",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.06",
-            "word": "SYNTI",
-            "parent": "SYNDA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ drengurinn í lauginni.",
-            "level": "medium",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page56: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.07",
-            "word": "SKRIFAÐI",
-            "parent": "SKRIFA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ kennarinn bréf á blað.",
-            "level": "hard",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.08",
-            "word": "BAKAÐI",
-            "parent": "BAKA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ amma köku fyrir fjölskylduna.",
-            "level": "medium",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.09",
-            "word": "ELDAÐI",
-            "parent": "ELDA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ pabbi mat handa börnunum.",
-            "level": "medium",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page55: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.10",
-            "word": "HLÓ",
-            "parent": "HLÆJA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ barnið að fyndinni sögu.",
-            "level": "hard",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page58: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.11",
-            "word": "DRAKK",
-            "parent": "DREKKA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ strákurinn vatn úr glasi.",
-            "level": "hard",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page57: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          },
-          {
-            "entryId": "is.grammar.12.12",
-            "word": "GEKK",
-            "parent": "GANGA",
-            "target": {
-              "tense": "past",
-              "mood": "indicative",
-              "person": 3,
-              "grammaticalNumber": "singular"
-            },
-            "context": "Í gær ___ konan hægt eftir gangstéttinni.",
-            "level": "hard",
-            "evidence": {
-              "read": true,
-              "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-              "location": "Printed page57: selected singular past spelling only. Page53 shows matching first/third singular past patterns. Own third-person context remains independently unaccepted. No paradigms or sentences copied."
-            }
-          }
-        ]
-      },
-      "newBlockLevelCounts": {
-        "hard": 6,
-        "medium": 6
-      },
-      "coverageReport": "docs/content-review/icelandic-coverage-12.json",
+      "reviewMethod": "Individuell läsning av uttryckligt angivna uppslagsord/genus eller utvalda adjektivstavningar i primär universitetsgrammatik, myndighetsanknuten morfologiartikel och primärt undervisningsblad. Endast fakta extraheras; inga definitioner, exempelmeningar eller paradigmer kopieras. Genus gissas inte från ändelse. SYKUR behåller vald maskulin form; källans neutrumvariant dokumenteras också. 404-bilder hos AIT, kodningsproblem/403 hos BRAGI och en misslyckad PDF-rendering används inte som belägg. Textbeläggen och deras platser finns individuellt i supplementet. Ingen oberoende betydelse-, ledtråds-, röst- eller enhetsacceptans.",
+      "coverageReport": "docs/content-review/icelandic-coverage-13.json",
+      "primaryEvidence": [
+        {
+          "entryId": "is.ordinary.02.21",
+          "word": "PENNI",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://tungumalatorg.is/katla/files/2012/11/NAFNORDAREGLUR.pdf",
+          "location": "PDF page1 masculine example; page2 explicit masculine penni/penna.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.02.14",
+          "word": "STÓLL",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page52 section6.2.1 masculine examples and nominative stól-l; also page44 explicit gender statement.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.06.23",
+          "word": "HIMINN",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page52 section6.2.1 masculine nominative himin-n.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.06.05",
+          "word": "BLAÐ",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "neuter",
+          "read": true,
+          "sourceUrl": "https://tungumalatorg.is/katla/files/2012/11/NAFNORDAREGLUR.pdf",
+          "location": "PDF page1 neuter named example blað,not inference from the ending.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.02.46",
+          "word": "TÖLVA",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "feminine",
+          "read": true,
+          "sourceUrl": "https://tungumalatorg.is/katla/files/2012/11/NAFNORDAREGLUR.pdf",
+          "location": "PDF page2 explicitly feminine tölva/tölvu example.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.02.29",
+          "word": "SYKUR",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page51 section6.1.1 explicitly lists both masculine and neuter variants. Selected masculine is supported,not exclusive.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.06.10",
+          "word": "HELLIR",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page53 section6.2.1 masculine nominative helli-r.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.02.45",
+          "word": "SÍMI",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page53 section6.2.1 masculine nominative sím-i.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.07.05",
+          "word": "BRÓÐIR",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page53 under masculine examples explicitly groups bróðir with faðir.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.11.01",
+          "word": "HANI",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page54 section6.2.2 explicitly illustrates weak masculine noun han-i.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.02.09",
+          "word": "HÖND",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "feminine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page58 section6.3.1 feminine nominative hönd; literal table text only.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.06.04",
+          "word": "Á",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "feminine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page58 section6.3.1 feminine nominative á. Only lemma/gender,not full sense acceptance.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.07.06",
+          "word": "SYSTIR",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "feminine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page58 section6.3.1 feminine discussion explicitly groups systir with móðir/dóttir.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.02.01",
+          "word": "HÖFUÐ",
+          "partOfSpeech": "noun",
+          "fact": "lemma-gender",
+          "grammaticalGender": "neuter",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page60 section6.3.3 explicitly lists höfuð among neuter nouns with vowel loss.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.04.01",
+          "word": "STÓR",
+          "partOfSpeech": "adjective",
+          "fact": "selected-form",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page62 paragraph on adjective umlaut explicitly lists masculine stór;not the separate feminine comparison table.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.04.03",
+          "word": "LANGUR",
+          "partOfSpeech": "adjective",
+          "fact": "selected-form",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page75 adjective comparison discussion explicitly lists masculine langur.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.04.07",
+          "word": "ÞUNNUR",
+          "partOfSpeech": "adjective",
+          "fact": "selected-form",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page75 adjective comparison discussion explicitly lists masculine þunnur.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.04.17",
+          "word": "NÝR",
+          "partOfSpeech": "adjective",
+          "fact": "selected-form",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF page62 adjective examples explicitly contrast nýr with nýjan.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        },
+        {
+          "entryId": "is.ordinary.04.31",
+          "word": "GLAÐUR",
+          "partOfSpeech": "adjective",
+          "fact": "selected-form",
+          "grammaticalGender": "masculine",
+          "read": true,
+          "sourceUrl": "https://ait.arnastofnun.is/grein.php?id=101",
+          "location": "Section2.2 explicit masculine/feminine/neuter adjective example names glaður as masculine.",
+          "fullDictionaryEntryRead": false,
+          "fullMeaningAndNativeAcceptance": false,
+          "actualTTS": false
+        }
+      ],
       "findings": [
         {
-          "id": "is12-shared-enus-report-total",
-          "reproduction": "Färsk main stoppar content:build i assertRunMatches: en-US-historikraden anger baseTasks:0, medan ägarstatus inte redovisar denna total.",
-          "studentTeacherImpact": "Gemensam översiktsgenerering och beroende produktionsbygge stoppas även för vanliga ordspelet.",
-          "scope": "En rapporteringscell i senaste en-US-historikraden; inga ljudbanker, fonologi, regional acceptans eller statusrötter ändras.",
-          "rootCause": "0 nya eller regiongodkända uppgifter hade använts som totalfält trots att ägarstatus skiljer 34 ärvda kandidater från 0 accepterade regionala uppgifter.",
-          "fix": "baseTasks ändras till null, det befintliga uttryckliga formatet för ouppmätt total. 34 ärvda kandidater, 0 nya och 0 regiongodkända samt samtliga verkliga acceptansflaggor bevaras.",
-          "retest": "Nytt test kontrollerar verklig aktuell status/historik mot assertRunMatches och att inheritedEnglishBaseTasks/regionAcceptedBaseTasks fortfarande är34/0. Fullt innehållsbygge och beroende kontroller körs om."
+          "id": "is13-dated-versus-cumulative-evidence",
+          "reproduction": "De gamla källfilerna innehåller daterade öppna belägg. Nytillkomna primärfakta måste kunna läggas till utan att omskriva gamla observationer eller dubblera kandidater.",
+          "studentTeacherImpact": "Korrekt kvarlista behövs före framtida språkaktivering; ett läst genusbelägg får inte presenteras som godkänd betydelse, ledtråd eller verkligt uttal.",
+          "scope": "Isolerat evidenssupplement och kumulativ källaudit, ingen runtime- eller ljudbanksändring.",
+          "rootCause": "Tidigare audit räknade bara observationerna direkt i de ursprungliga källraderna.",
+          "fix": "Ny audit utgår från befintlig treblocksgrammatik, tillämpar individuella belägg på rätt ID/ord/ordklass/genus och sparar både ursprunglig och aktuell beläggsräkning. Dubbletter och redan räknade fakta avvisas.",
+          "retest": "Samtliga19 rader och negativprov för fel identitet, genus, källa, läsning och falsk acceptans; oförändrade316 kandidater,4108 par och52 enkla vokabulärsvar kontrolleras tillsammans med äldre källtester."
         }
       ],
       "verification": {
-        "initialFreshMainContentBuild": false,
-        "initialBlocker": "Latest en-US history baseTasks:0 disagreed with absent owner total; repaired as documented null. Initial repair additionally required counterScope; corrected before final suite.",
         "contentBuild": true,
         "applicationTypecheck": true,
         "targetedLint": true,
         "productionBuild": true,
         "focusedTests": {
-          "passed": 4672,
-          "files": 16,
+          "passed": 4704,
+          "files": 17,
           "failed": 0,
-          "newGrammarAndReportingCases": 172
+          "newEvidenceCases": 32
         },
         "actualTTS": false,
         "actualBrowser": false,
@@ -2228,12 +2250,12 @@
         "independentNativeSpeaker": false,
         "wholeRuntimeBankStructurallyIdentical": true,
         "visibleIcelandicLanguageOptions": 0,
-        "scope": "Final serial automated suite passed after documented reporting repair; only final reporting results changed afterwards. Existing large-chunk/Browserslist-age warnings are not performance acceptance."
+        "scope": "Focused serial Vitest suite, app TSC, targeted test ESLint and production build passed. Only reporting results finalized afterwards; final progress regenerated. Existing chunk-size/Browserslist warnings are not performance acceptance."
       },
-      "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 145 substantiv-, 7 infinitiv- och 36 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning.",
-      "preservation": "Alla304 äldre kandidater,svar/par/nivåer ochmetadata bevarade. Runtime19450,danska1705,isländska0. Alla färska Bornholmslek-källfiler bytebevaras. Endast dokumenterad historikcell för ouppmätt total ändras; GUI-/ljudkontrollpunkter och layout-/knappregler bevaras. Ingen Cloudflare-prob/manuell deployment."
+      "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 131 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+      "preservation": "Samtliga äldre isländska källfiler, svar, nivåer, ledtrådar och daterade belägg bevaras. Alla färska Bornholmslek-filer och samtliga tidigare historikrader bevaras. Runtime19450/danska1705/isländska0. GUI, fonologi, språkbanker, knappar och separata kontrollpunkter bevaras. Ingen Cloudflare-prob eller manuell deployment."
     },
-    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 145 substantiv-, 7 infinitiv- och 36 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning.",
+    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 131 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2617,6 +2639,15 @@
         "source": "content/source/icelandic-12.json",
         "report": "docs/content-review/icelandic-source-12.json",
         "stage": "ordinary-grammar-source-candidate-not-runtime",
+        "newEntries": 0,
+        "reviewedPairs": 0
+      },
+      "icelandic13": {
+        "date": "2026-11-15T03:25:09.014082+00:00",
+        "baseCommit": "fdff4873a2b008cb26f92c0ae17228f54144726d",
+        "source": "content/source/icelandic-primary-evidence-13.json",
+        "report": "docs/content-review/icelandic-source-13.json",
+        "stage": "ordinary-primary-evidence-supplement-not-runtime",
         "newEntries": 0,
         "reviewedPairs": 0
       }
@@ -43757,5 +43788,317 @@
     },
     "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 145 substantiv-, 7 infinitiv- och 36 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning.",
     "preservation": "Alla304 äldre kandidater,svar/par/nivåer ochmetadata bevarade. Runtime19450,danska1705,isländska0. Alla färska Bornholmslek-källfiler bytebevaras. Endast dokumenterad historikcell för ouppmätt total ändras; GUI-/ljudkontrollpunkter och layout-/knappregler bevaras. Ingen Cloudflare-prob/manuell deployment."
+  },
+  "icelandic13": {
+    "id": "icelandic13",
+    "date": "2026-11-15T03:25:09.014082+00:00",
+    "label": "Stora arbetslistan – xx:16",
+    "baseCommit": "fdff4873a2b008cb26f92c0ae17228f54144726d",
+    "complete": false,
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedIcelandicEntries": 0,
+    "source": "content/source/icelandic-primary-evidence-13.json",
+    "report": "docs/content-review/icelandic-source-13.json",
+    "stage": "ordinary-primary-evidence-supplement-not-runtime",
+    "scope": "19 tidigare öppna primära språkfakta kompletterade för befintliga isländska kandidater:14 substantivs lemma/genus och5 utvalda maskulina adjektivformer. 316 källkandidater och4108 källpar bevaras;0 nya kandidater,0 nya eller omgranskade ledtrådspar och0 spelbara tillägg.",
+    "sourceReviewCounters": {
+      "newStagedEntries": 0,
+      "stagedEntries": 316,
+      "vocabularyCandidates": 280,
+      "grammarCandidates": 36,
+      "newCandidateLookupPairs": 0,
+      "cumulativeCandidateLookupPairs": 4108,
+      "newPrimaryFacts": 19,
+      "nounFactsSupplemented": 14,
+      "adjectiveFactsSupplemented": 5,
+      "limitedVocabularyFacts": 111,
+      "openVocabularyFacts": 169,
+      "newRuntimeEntries": 0,
+      "newRuntimeReviewedPairs": 0
+    },
+    "reviewMethod": "Individuell läsning av uttryckligt angivna uppslagsord/genus eller utvalda adjektivstavningar i primär universitetsgrammatik, myndighetsanknuten morfologiartikel och primärt undervisningsblad. Endast fakta extraheras; inga definitioner, exempelmeningar eller paradigmer kopieras. Genus gissas inte från ändelse. SYKUR behåller vald maskulin form; källans neutrumvariant dokumenteras också. 404-bilder hos AIT, kodningsproblem/403 hos BRAGI och en misslyckad PDF-rendering används inte som belägg. Textbeläggen och deras platser finns individuellt i supplementet. Ingen oberoende betydelse-, ledtråds-, röst- eller enhetsacceptans.",
+    "coverageReport": "docs/content-review/icelandic-coverage-13.json",
+    "primaryEvidence": [
+      {
+        "entryId": "is.ordinary.02.21",
+        "word": "PENNI",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://tungumalatorg.is/katla/files/2012/11/NAFNORDAREGLUR.pdf",
+        "location": "PDF page1 masculine example; page2 explicit masculine penni/penna.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.02.14",
+        "word": "STÓLL",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page52 section6.2.1 masculine examples and nominative stól-l; also page44 explicit gender statement.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.06.23",
+        "word": "HIMINN",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page52 section6.2.1 masculine nominative himin-n.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.06.05",
+        "word": "BLAÐ",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "neuter",
+        "read": true,
+        "sourceUrl": "https://tungumalatorg.is/katla/files/2012/11/NAFNORDAREGLUR.pdf",
+        "location": "PDF page1 neuter named example blað,not inference from the ending.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.02.46",
+        "word": "TÖLVA",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "feminine",
+        "read": true,
+        "sourceUrl": "https://tungumalatorg.is/katla/files/2012/11/NAFNORDAREGLUR.pdf",
+        "location": "PDF page2 explicitly feminine tölva/tölvu example.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.02.29",
+        "word": "SYKUR",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page51 section6.1.1 explicitly lists both masculine and neuter variants. Selected masculine is supported,not exclusive.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.06.10",
+        "word": "HELLIR",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page53 section6.2.1 masculine nominative helli-r.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.02.45",
+        "word": "SÍMI",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page53 section6.2.1 masculine nominative sím-i.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.07.05",
+        "word": "BRÓÐIR",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page53 under masculine examples explicitly groups bróðir with faðir.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.11.01",
+        "word": "HANI",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page54 section6.2.2 explicitly illustrates weak masculine noun han-i.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.02.09",
+        "word": "HÖND",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "feminine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page58 section6.3.1 feminine nominative hönd; literal table text only.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.06.04",
+        "word": "Á",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "feminine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page58 section6.3.1 feminine nominative á. Only lemma/gender,not full sense acceptance.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.07.06",
+        "word": "SYSTIR",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "feminine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page58 section6.3.1 feminine discussion explicitly groups systir with móðir/dóttir.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.02.01",
+        "word": "HÖFUÐ",
+        "partOfSpeech": "noun",
+        "fact": "lemma-gender",
+        "grammaticalGender": "neuter",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page60 section6.3.3 explicitly lists höfuð among neuter nouns with vowel loss.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.04.01",
+        "word": "STÓR",
+        "partOfSpeech": "adjective",
+        "fact": "selected-form",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page62 paragraph on adjective umlaut explicitly lists masculine stór;not the separate feminine comparison table.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.04.03",
+        "word": "LANGUR",
+        "partOfSpeech": "adjective",
+        "fact": "selected-form",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page75 adjective comparison discussion explicitly lists masculine langur.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.04.07",
+        "word": "ÞUNNUR",
+        "partOfSpeech": "adjective",
+        "fact": "selected-form",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page75 adjective comparison discussion explicitly lists masculine þunnur.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.04.17",
+        "word": "NÝR",
+        "partOfSpeech": "adjective",
+        "fact": "selected-form",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
+        "location": "PDF page62 adjective examples explicitly contrast nýr with nýjan.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      },
+      {
+        "entryId": "is.ordinary.04.31",
+        "word": "GLAÐUR",
+        "partOfSpeech": "adjective",
+        "fact": "selected-form",
+        "grammaticalGender": "masculine",
+        "read": true,
+        "sourceUrl": "https://ait.arnastofnun.is/grein.php?id=101",
+        "location": "Section2.2 explicit masculine/feminine/neuter adjective example names glaður as masculine.",
+        "fullDictionaryEntryRead": false,
+        "fullMeaningAndNativeAcceptance": false,
+        "actualTTS": false
+      }
+    ],
+    "findings": [
+      {
+        "id": "is13-dated-versus-cumulative-evidence",
+        "reproduction": "De gamla källfilerna innehåller daterade öppna belägg. Nytillkomna primärfakta måste kunna läggas till utan att omskriva gamla observationer eller dubblera kandidater.",
+        "studentTeacherImpact": "Korrekt kvarlista behövs före framtida språkaktivering; ett läst genusbelägg får inte presenteras som godkänd betydelse, ledtråd eller verkligt uttal.",
+        "scope": "Isolerat evidenssupplement och kumulativ källaudit, ingen runtime- eller ljudbanksändring.",
+        "rootCause": "Tidigare audit räknade bara observationerna direkt i de ursprungliga källraderna.",
+        "fix": "Ny audit utgår från befintlig treblocksgrammatik, tillämpar individuella belägg på rätt ID/ord/ordklass/genus och sparar både ursprunglig och aktuell beläggsräkning. Dubbletter och redan räknade fakta avvisas.",
+        "retest": "Samtliga19 rader och negativprov för fel identitet, genus, källa, läsning och falsk acceptans; oförändrade316 kandidater,4108 par och52 enkla vokabulärsvar kontrolleras tillsammans med äldre källtester."
+      }
+    ],
+    "verification": {
+      "contentBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "productionBuild": true,
+      "focusedTests": {
+        "passed": 4704,
+        "files": 17,
+        "failed": 0,
+        "newEvidenceCases": 32
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "visibleIcelandicLanguageOptions": 0,
+      "scope": "Focused serial Vitest suite, app TSC, targeted test ESLint and production build passed. Only reporting results finalized afterwards; final progress regenerated. Existing chunk-size/Browserslist warnings are not performance acceptance."
+    },
+    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 131 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+    "preservation": "Samtliga äldre isländska källfiler, svar, nivåer, ledtrådar och daterade belägg bevaras. Alla färska Bornholmslek-filer och samtliga tidigare historikrader bevaras. Runtime19450/danska1705/isländska0. GUI, fonologi, språkbanker, knappar och separata kontrollpunkter bevaras. Ingen Cloudflare-prob eller manuell deployment."
   }
 }

@@ -3828,3 +3828,14 @@ Sammanförd grammatikledger och dubblettskydd:docs/content-review/icelandic-cove
 Fortsätt isländsk kategori-/tematäckning ochfler grammatikkontexter;förbered språkgränssnitt,tangentbord ochröstval.52 enkla vokabulärkandidater är inte uppnått400-mål.145 substantiv-,7 infinitiv- och36 adjektivbekräftelser är öppna. Primära formfakta är inte oberoende betydelse-/kontext-/språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning ochfaktisk TTS/browser/fysisk iPad kvarstår separat. Därefter italienska→en-US→en-CA→en-AU,sedan Babblarna ochfull helspelsgranskning.
 
 Verifiering: 4672 tester i 16 filer, app-typkontroll, fokuserad ESLint samt innehålls- och produktionsbygge godkända efter dokumenterad rapporteringsrättning. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans kvarstår öppna.
+
+
+### Stora arbetslistan – xx:16 · icelandic13 · 2026-11-15T03:25:09.014082+00:00
+
+19 tidigare öppna primära språkfakta kompletterade för befintliga isländska kandidater:14 substantivs lemma/genus och5 utvalda maskulina adjektivformer. 316 källkandidater och4108 källpar bevaras;0 nya kandidater,0 nya eller omgranskade ledtrådspar och0 spelbara tillägg.
+
+Kumulativ beläggsstatus förs via `content/source/icelandic-primary-evidence-13.json` och `scripts/audit-icelandic-source-13.cjs`. Alla tidigare källobservationer bevaras; räknas inte som nya ord eller nya ledtrådar.
+
+Nästa: Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 52 enkla vokabulärkandidater är inte uppnått 400-mål. 131 substantiv-, 7 infinitiv- och 31 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.
+
+Verifiering: 4704 riktade tester i 17 filer, app-typkontroll, fokuserad ESLint samt innehålls- och produktionsbygge godkända. Hela spelbara banken är strukturellt oförändrad. Verklig TTS, webbläsare, fysisk iPad och oberoende språkacceptans kvarstår öppna.
