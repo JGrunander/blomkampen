@@ -11964,8 +11964,8 @@
       "en-CA",
       "en-AU"
     ],
-    "activeLocale": "en-US",
-    "latestCheckpoint": "soundPlayEnUS01RegionalChallengeReviewQueueQA",
+    "activeLocale": "en-AU",
+    "latestCheckpoint": "soundPlayEnCAAndAU01RegionalSourceReviewQA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -11983,7 +11983,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-us-01-regional-qa.json",
+    "report": "docs/content-review/sound-play-en-ca-au-01-regional-qa.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13266,16 +13266,46 @@
         "remaining": "34 ärvda huvudengelska utmaningar kräver en-US faktisk TTS, modersmåls-/fonemkontroll, barn-/licensbilder, verklig browser och fysisk iPad. Separat en-US-rutt/voice-funktion ej integrerad; 0 nya grunduppgifter. Därefter en-CA och en-AU med oberoende lokal bedömning. Italienska 245 utkast/0 spelbara och Isländska 204/0 kvar i öppna slutgranskningen."
       },
       "en-CA": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Delad granskad bas; separat Kanada-röst, bildord, rim och ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "status": "EnCA01: 34 ärvda engelska ljudutmaningar inventerade, regionens röst-/bildacceptans öppen",
+        "sourceLanguage": "en",
+        "locale": "en-CA",
+        "inheritedBaseTasks": 34,
+        "newAuthoredBaseTasks": 0,
+        "challengeMoments": {
+          "oddOnset": 16,
+          "removePart": 18
+        },
+        "regionAcceptedBaseTasks": 0,
+        "regionPlayables": 0,
+        "openEvidenceChecks": 204,
+        "acceptedEvidenceChecks": 0,
+        "complete": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "latestCheckpoint": "soundPlayEnCA01RegionalChallengeReviewQueueQA",
+        "report": "docs/content-review/sound-play-en-ca-au-01-regional-qa.json",
+        "remaining": "34 ärvda och 0 nya grunduppgifter: en-CA verklig TTS, inhemsk fonologi, barns bildförståelse, bildlicens, Node/Vitest/TSC/bygge, browser och fysisk iPad återstår. Ingen regionrutt eller röst aktiverad. Särskild riskgranskning i docs/content-review/en-ca-oral-review-2026-11-15.json. Is 204/0 och It 245/0 öppna."
       },
       "en-AU": {
-        "status": "Väntar på föregående ljudleksspråk",
-        "baseTasks": null,
-        "remaining": "Delad granskad bas; separat Australien-röst, bildord, rim och ljudpar. Inventering, språkgranskning, faktisk uppläsning och enhetsacceptans återstår.",
-        "complete": false
+        "status": "EnAU01: 34 ärvda engelska ljudutmaningar inventerade, regionens röst-/bildacceptans öppen",
+        "sourceLanguage": "en",
+        "locale": "en-AU",
+        "inheritedBaseTasks": 34,
+        "newAuthoredBaseTasks": 0,
+        "challengeMoments": {
+          "oddOnset": 16,
+          "removePart": 18
+        },
+        "regionAcceptedBaseTasks": 0,
+        "regionPlayables": 0,
+        "openEvidenceChecks": 204,
+        "acceptedEvidenceChecks": 0,
+        "complete": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "latestCheckpoint": "soundPlayEnAU01RegionalChallengeReviewQueueQA",
+        "report": "docs/content-review/sound-play-en-ca-au-01-regional-qa.json",
+        "remaining": "34 ärvda och 0 nya grunduppgifter: en-AU verklig TTS, inhemsk fonologi, barns bildförståelse, bildlicens, Node/Vitest/TSC/bygge, browser och fysisk iPad återstår. Ingen regionrutt eller röst aktiverad. Särskild riskgranskning i docs/content-review/en-au-oral-review-2026-11-15.json. Is 204/0 och It 245/0 öppna."
       }
     },
     "preservedDraft": {
