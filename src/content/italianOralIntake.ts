@@ -10,6 +10,11 @@ import odd from "./soundPlay/it-odd-onset-draft.json";
 import remove from "./soundPlay/it-remove-part-draft.json";
 
 export type ItalianMoment = "sentence"|"syllables"|"onset"|"rhyme"|"ending"|"blend"|"compounds"|"length"|"oddOnset"|"removePart";
+export interface ItalianDirectionTrial {
+  heardWord:string;spokenReference:string;correctAnswer:string;wrongAnswer:string;
+  options:{word:string;visualReference?:string}[];
+  voiceAccepted:false;playable:false;
+}
 export interface ItalianCandidate {
   id:string;locale:"it-IT";moment:ItalianMoment;spokenReference:string;
   referenceUnits:string[];answers:string[];
@@ -17,6 +22,8 @@ export interface ItalianCandidate {
   options:{word:string;visualReference?:string}[];
   count:number|null;
   voiceAccepted:false;pictureAccepted:false;browserAccepted:false;ipadAccepted:false;playable:false;
+  /** Two individually addressed listening directions; NOT two correct choices in one trial. */
+  trialVariants?:ItalianDirectionTrial[];
 }
 type Option=ItalianCandidate["options"][number];
 function row(moment:ItalianMoment,id:string,spokenReference:string,referenceUnits:string[],
@@ -73,9 +80,24 @@ export function italianOralIntake():ItalianCandidate[] {
   ...compounds.tasks.map(x=>row("compounds",x.id,x.spokenParts.join(" … "),[...x.spokenParts],
    [x.answer],[{word:x.answer,visualReference:x.pictureDescription},
     ...x.distractors.map(word=>({word}))],null)),
-  ...length.pairs.map(x=>row("length",x.id,x.short+" / "+x.long,[x.short,x.long],
-    [x.short,x.long],[{word:x.short,visualReference:x.shortPictureDescription},
-     {word:x.long,visualReference:x.longPictureDescription}],null)),
+  ...length.pairs.map(x=>{
+   const options=[{word:x.short,visualReference:x.shortPictureDescription},
+    {word:x.long,visualReference:x.longPictureDescription}];
+   const trialVariants:ItalianDirectionTrial[]=x.variants.map(v=>({
+    heardWord:v.heardWord,
+    spokenReference:`Ascolta: ${v.heardWord}. Quale immagine corrisponde alla parola che hai sentito?`,
+    correctAnswer:v.correctAnswer,wrongAnswer:v.wrongAnswer,options,
+    voiceAccepted:false,playable:false
+   }));
+   if(trialVariants.length!==2||trialVariants[0].correctAnswer!==x.short||
+      trialVariants[1].correctAnswer!==x.long||trialVariants.some(v=>
+        v.heardWord!==v.correctAnswer||v.correctAnswer===v.wrongAnswer||
+        !options.some(o=>o.word===v.correctAnswer)||!options.some(o=>o.word===v.wrongAnswer)))
+    throw Error(`Italian contrast direction mismatch: ${x.id}`);
+   const first=trialVariants[0];
+   return {...row("length",x.id,first.spokenReference,[first.heardWord],
+      [first.correctAnswer],options,null),trialVariants};
+  }),
   ...odd.tasks.map(x=>row("oddOnset",x.id,x.spokenReference,[...x.spokenWords],[x.answer],
    x.pictures.map(p=>({word:p.word,visualReference:p.picture})),null)),
   ...remove.tasks.map(x=>row("removePart",x.id,x.spokenReference,
@@ -83,7 +105,8 @@ export function italianOralIntake():ItalianCandidate[] {
     x.pictures.map(p=>({word:p.word,visualReference:p.visualBrief})),null))
  ];
  if(r.length!==245||new Set(r.map(x=>x.id)).size!==245||r.some(x=>x.playable||
-   x.voiceAccepted||x.pictureAccepted||x.browserAccepted||x.ipadAccepted))
+   x.voiceAccepted||x.pictureAccepted||x.browserAccepted||x.ipadAccepted||
+   x.trialVariants?.some(v=>v.playable||v.voiceAccepted)))
   throw Error("Italian source intake cannot be marked playable");
  return r;
 }

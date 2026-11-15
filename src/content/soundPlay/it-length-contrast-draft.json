@@ -9,7 +9,8 @@
     "En verklig it-IT-röst måste producera korrekt lång/kort konsonant. TTS som neutraliserar geminater får inte godkännas.",
     "Vokalöppenhet, betoning och dialekt kan också skilja medlemmar i flera par. Kalla dem inte rent akustiskt minimalpar utan modersmåls- och ljudgranskning.",
     "Illustrationsbeskrivningarna är för redaktörer och får inte visas som facit i barnets lyssningsfråga.",
-    "Båda uppspelningsriktningarna prövas först efter godkända separata ljudfiler och distinkta godkända bilder; inget nytt ljud importeras eller aktiveras."
+    "Båda uppspelningsriktningarna prövas först efter godkända separata ljudfiler och distinkta godkända bilder; inget nytt ljud importeras eller aktiveras.",
+    "It20: den tidigare provisoriska paret polo/pollo byttes eftersom pòlo och póllo kan skilja även i betonad vokalkvalitet; faro/farro isolerar /r/ vs /rː/ som källhypotes. Farro-bilden och verkligt tal måste barn-/modersmåls- och TTS-testas före spelbarhet."
   ],
   "pairs": [
     {
@@ -89,21 +90,21 @@
     },
     {
       "id": "it-length-004",
-      "short": "polo",
-      "long": "pollo",
-      "acousticHypothesis": "/l/ jämfört med /lː/",
-      "shortPictureDescription": "Polo geografico su un globo",
-      "longPictureDescription": "Un pollo domestico",
+      "short": "faro",
+      "long": "farro",
+      "acousticHypothesis": "/r/ jämfört med /rː/ (källhypotes, behöver faktiskt it-IT-uttal)",
+      "shortPictureDescription": "Un faro alto sul promontorio che manda un fascio di luce sopra il mare",
+      "longPictureDescription": "Una ciotola colma di chicchi di farro crudi, con alcune spighe di cereale accanto",
       "variants": [
         {
-          "heardWord": "polo",
-          "correctAnswer": "polo",
-          "wrongAnswer": "pollo"
+          "heardWord": "faro",
+          "correctAnswer": "faro",
+          "wrongAnswer": "farro"
         },
         {
-          "heardWord": "pollo",
-          "correctAnswer": "pollo",
-          "wrongAnswer": "polo"
+          "heardWord": "farro",
+          "correctAnswer": "farro",
+          "wrongAnswer": "faro"
         }
       ],
       "nativeAccepted": false,

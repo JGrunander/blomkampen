@@ -1,7 +1,8 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
-const {rehearsal}=require('./rehearse-italian-oral-flow.cjs');
+const {rehearsal,lengthTrialRounds}=require('./rehearse-italian-oral-flow.cjs');
+const {load}=require('./audit-italian-intake.cjs');
 const odd={id:'test-odd',moment:'oddOnset',answer:'mela',options:['mela','pane','pera'],
  spokenUnits:['mela','pane','pera'],explanation:'La mela inizia con un suono diverso.',sourcePlayable:false};
 const deletion={id:'test-remove',moment:'removePart',answer:'tappi',options:['tappi','cane','sole'],
@@ -33,4 +34,27 @@ test('two reverse length directions remain one authored pair',()=>{
  const b={...a,answer:'palla',spokenUnits:['palla'],explanation:'Palla.'};
  assert.equal(rehearsal(a).choose('pala').correct,true);
  assert.equal(rehearsal(b).choose('palla').correct,true);
+});
+test('twenty direction-specific lengths from ten original Italian bases',()=>{
+ const rounds=lengthTrialRounds(load());
+ assert.equal(rounds.length,20);
+ assert.equal(new Set(rounds.map(x=>x.baseId)).size,10);
+ for(const r of rounds){
+  assert.equal(r.spokenUnits.length,1);
+  assert.equal(r.answer,r.spokenUnits[0]);
+  assert.equal(r.options.length,2);
+  assert.equal(rehearsal(r).choose(r.answer).correct,true);
+ }
+});
+test('faro/farro replaces the vowel-confounded polo/pollo source pair',()=>{
+ const pairs=load()['length-contrast'].pairs;
+ const pair=pairs.find(x=>x.id==='it-length-004');
+ assert.equal(pair.short,'faro');
+ assert.equal(pair.long,'farro');
+ assert.deepEqual(pair.variants.map(x=>x.correctAnswer),['faro','farro']);
+ assert.equal(pairs.some(x=>x.short==='polo'||x.long==='pollo'),false);
+});
+test('reject reversed or invented direction mapping before source-only rehearsal',()=>{
+ const d=load();d['length-contrast'].pairs[0].variants[1].correctAnswer='pala';
+ assert.throws(()=>lengthTrialRounds(d),/reversed\/invalid direction/);
 });

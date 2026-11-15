@@ -21,6 +21,25 @@ function sourceRounds(d) {
     ...wrap('removePart',d['remove-part'].tasks,x=>({answer:x.answer,options:x.pictures.map(p=>p.word),spokenUnits:[x.compoundWord,x.removedSpokenPart],explanation:x.answerExplanation,sourcePlayable:x.playable===true})),
   ];
 }
+/** Directional length trials are 20 practice variants from 10 existing bases. */
+function lengthTrialRounds(d){
+  const pairs=d['length-contrast'].pairs;
+  const result=[];
+  for(const p of pairs){
+    ensure(p.variants?.length===2,p.id+' must have two trial directions');
+    for(let i=0;i<p.variants.length;i++){
+      const v=p.variants[i];
+      const target=i===0?p.short:p.long;
+      const other=i===0?p.long:p.short;
+      ensure(v.heardWord===target&&v.correctAnswer===target&&v.wrongAnswer===other,
+        p.id+' reversed/invalid direction');
+      result.push({id:p.id+'-direction-'+(i+1),baseId:p.id,moment:'lengthTrial',
+        answer:v.correctAnswer,options:[p.short,p.long],spokenUnits:[v.heardWord],
+        explanation:'Hai sentito «'+v.heardWord+'».',sourcePlayable:p.playable===true});
+    }
+  }
+  return result;
+}
 function ensure(condition,message){if(!condition)throw Error('It07: '+message)}
 function rotate(items,offset){const n=items.length;return [...items.slice(offset%n),...items.slice(0,offset%n)];}
 function rehearsal(round,offset=0){
@@ -72,11 +91,24 @@ function verifyAll(d){
       ok(round.alternateAnswer&&round.options.includes(round.alternateAnswer),round.id+' reverse variant');
     }
   }
+  const directionTrials=lengthTrialRounds(d);
+  ok(directionTrials.length===20,'20 individual length listening variants');
+  ok(new Set(directionTrials.map(x=>x.baseId)).size===10,'length variants still 10 bases');
+  for(const t of directionTrials){
+    const f=rehearsal(t,1);
+    const before=f.view().options;
+    ok(f.listen().played===false,t.id+' must not play unaccepted TTS');
+    ok(f.choose(t.options.find(x=>x!==t.answer)).canTryAgain,t.id+' wrong retry');
+    ok(JSON.stringify(f.view().options)===JSON.stringify(before),t.id+' unchanged choices');
+    ok(f.choose(t.answer).correct&&f.view().explanation.includes(t.answer),t.id+' specific correct word');
+    ok(f.next().advanced,t.id+' next after answer');
+    ok(rehearsal(t,0).next().withoutAnswer,t.id+' next before answer');
+  }
   const expected={sentence:36,syllables:58,onset:20,rhyme:18,ending:24,blend:27,
     compounds:18,length:10,oddOnset:20,removePart:14};
   for(const [kind,n] of Object.entries(expected))ok(counts[kind]===n,kind+' count');
   return {baseTasks:rounds.length,counts,checks,wrongRetries,unansweredNext:skips,
-    playable:0,acceptedVoices:0,distinctLengthPairs:10,language:'it-IT'};
+    playable:0,acceptedVoices:0,distinctLengthPairs:10,lengthDirectionTrialsRehearsed:20,language:'it-IT'};
 }
 if(require.main===module)process.stdout.write(JSON.stringify(verifyAll(load()))+'\n');
-module.exports={sourceRounds,rehearsal,verifyAll};
+module.exports={sourceRounds,lengthTrialRounds,rehearsal,verifyAll};

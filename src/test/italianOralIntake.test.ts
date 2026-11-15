@@ -29,6 +29,23 @@ describe("It06: isolated Italian oral intake",()=>{
   for(const x of c.filter(x=>x.moment==="oddOnset"))
    expect(x.referenceUnits).toEqual(x.options.map(p=>p.word));
  });
+ it("keeps 10 base contrast tasks and exactly 20 single-answer oral directions",()=>{
+  const trials=c.filter(x=>x.moment==="length");
+  expect(trials).toHaveLength(10);
+  expect(trials.flatMap(x=>x.trialVariants??[])).toHaveLength(20);
+  for(const candidate of trials){
+   expect(candidate.answers).toHaveLength(1);
+   expect(candidate.referenceUnits).toHaveLength(1);
+   expect(candidate.trialVariants?.map(t=>t.correctAnswer)).toEqual(candidate.options.map(x=>x.word));
+   for(const t of candidate.trialVariants??[]){
+    expect(t.heardWord).toBe(t.correctAnswer);
+    expect(t.wrongAnswer).not.toBe(t.correctAnswer);
+    expect(t.spokenReference).toContain(t.heardWord);
+    expect(t.playable).toBe(false);
+    expect(t.voiceAccepted).toBe(false);
+   }
+  }
+ });
  it("keeps all true voice, picture and game acceptance open",()=>{
   for(const x of c){
    expect(x.voiceAccepted).toBe(false);expect(x.pictureAccepted).toBe(false);

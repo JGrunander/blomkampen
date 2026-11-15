@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayItalianCrossBankPicture19QA",
+    "latestCheckpoint": "soundPlayItalianLengthDirection20QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13430,9 +13430,9 @@
         }
       },
       "it": {
-        "status": "It19: 82 italienska källutkast i fyra bild-/ljudfamiljebanker korskontrollerade; sex fiore-symboler mer generiska; fortsatt 245 utkast/0 spelbara.",
+        "status": "It20: italiensk konsonantlängd: 1 oaktiverat par korrigerat (polo/pollo → faro/farro), 20 explicit entydiga hör-/svarsriktningar för 10 källpar; fortfarande 245 utkast/0 spelbara.",
         "baseTasks": 0,
-        "remaining": "245 italienska utkast, 1 282 öppna individuella evidenskrav; 82 gamla källuppgifter korskontrollerade (20 onset, 20 oddOnset, 18 rim, 24 slutvokal), sex bildreferenser rättade. Verklig it-IT röst, bildförståelse/rättigheter, fonologi, browser/iPad och fulla repo-/byggtester återstår. Island 204/0 och engelska regionvarianter öppna.",
+        "remaining": "Italienska 245 källutkast/0 spelbara och 1 282 öppna evidenskrav; 1 befintligt length-kontrastpar preliminärt förbättrat men farro-bilden och båda orden kräver modersmål/barn/TTS. 20 riktade lyssningsvarianter har isolerat simulerats som enkorrektsvar (10 grundpar); Node/Vitest/TS/bygge, riktiga ljud, browser/iPad återstår. Island 204/0 och en-US/CA/AU regionacceptans fortsatt öppna.",
         "complete": false,
         "variants": 0,
         "draftBaseTasks": 245,
@@ -13457,7 +13457,7 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayItalianCrossBankPicture19QA",
+        "latestCheckpoint": "soundPlayItalianLengthDirection20QA",
         "report": "docs/content-review/sound-play-italian-remove-part-semantics-18-2026-11-15.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20,
@@ -13533,7 +13533,11 @@
           "browserVerified": false,
           "physicalIPadVerified": false,
           "complete": false
-        }
+        },
+        "correctedContrastPairLatestBlock": 1,
+        "lengthDirectionVariantSimulationsLatestBlock": 20,
+        "sourceAssertionsExecutedLatestBlock": 843,
+        "sourceNegativeMutationsRejectedLatestBlock": 7
       },
       "en-US": {
         "status": "34 ärvda engelska muntliga utmaningar inventerade för separat en-US-acceptans; 0 nya grunduppgifter, 0 regiongodkända.",
@@ -14813,6 +14817,40 @@
       "italianDraftBaseTasks": 245,
       "italianPlayableBaseTasks": 0,
       "openEvidenceChecks": 1282,
+      "complete": false
+    },
+    "italianLengthDirection20261115": {
+      "id": "soundPlayItalianLengthDirection20QA",
+      "date": "2026-11-15T21:50:42.525Z",
+      "language": "it",
+      "sourceOnly": true,
+      "correctedExistingBaseTasks": 1,
+      "correctedPair": "it-length-004",
+      "before": [
+        "polo",
+        "pollo"
+      ],
+      "after": [
+        "faro",
+        "farro"
+      ],
+      "draftBaseTasks": 245,
+      "playableBaseTasks": 0,
+      "lengthBasePairs": 10,
+      "lengthPracticeDirections": 20,
+      "isolatedAssertionsExecuted": 843,
+      "negativeMutationsRejected": 7,
+      "simulatedWrongRetry": 20,
+      "simulatedUnansweredNext": 20,
+      "nodeCLITestsWritten": 3,
+      "vitestTestsWritten": 1,
+      "nodeCLITestsExecuted": false,
+      "vitestExecuted": false,
+      "typescriptExecuted": false,
+      "productionBuildExecuted": false,
+      "realTTSVerified": false,
+      "realBrowserVerified": false,
+      "physicalIPadVerified": false,
       "complete": false
     }
   },
