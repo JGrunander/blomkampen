@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayItalianPictureConsistency17QA",
+    "latestCheckpoint": "soundPlayItalianRemovePartSemantics18QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12165,7 +12165,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-italian-picture-consistency-17-2026-11-15.json",
+    "report": "docs/content-review/sound-play-italian-remove-part-semantics-18-2026-11-15.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13406,8 +13406,8 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayItalianPictureConsistency17QA",
-        "report": "docs/content-review/sound-play-italian-picture-consistency-17-2026-11-15.json",
+        "latestCheckpoint": "soundPlayItalianRemovePartSemantics18QA",
+        "report": "docs/content-review/sound-play-italian-remove-part-semantics-18-2026-11-15.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20,
         "reviewedSourceDraftsInLatestBlock": 0,
@@ -13462,6 +13462,25 @@
           "pictureRights": false,
           "vitest": false,
           "ipad": false,
+          "complete": false
+        },
+        "correctedRemovePartDraftsInLatestBlock": 5,
+        "correctedRemovePartVisualConceptsInLatestBlock": 2,
+        "lastRemovePartSemanticsQA": {
+          "date": "2026-11-15T18:52:11.525Z",
+          "sourceAssertionsExecuted": 5738,
+          "negativeCasesRejected": 5,
+          "removePartBaseTasks": 14,
+          "correctedDraftTasks": 5,
+          "correctedConcepts": 2,
+          "openEvidenceChecks": 1282,
+          "playable": 0,
+          "vitestExecuted": false,
+          "typescriptExecuted": false,
+          "productionBuildExecuted": false,
+          "actualAudioVerified": false,
+          "browserVerified": false,
+          "physicalIPadVerified": false,
           "complete": false
         }
       },

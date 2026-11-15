@@ -52,4 +52,21 @@ describe("It16 Bornholmslek: Italian source↔review evidence synchronization",(
   it("rejects incorrect two-versus-one initial families",()=>expect(()=>run(d=>{
     d.banks["odd-onset"].tasks[0].sharedSpokenInitial="m";
   })).toThrow(/two shared initial families/));
+
+  it("keeps all 14 remove-part image meanings cross-task stable",()=>{
+    expect(run().byMoment.removePart).toBe(14);
+  });
+  it("rejects cardboard boxes in the apriscatole source image",()=>expect(()=>run(d=>{
+    d.banks["remove-part"].tasks[0].pictures[0].visualBrief="Tre scatole di cartone chiuse";
+  })).toThrow(/removePart visual brief drift|removePart scatole tin semantics/));
+  it("rejects metal bottle caps rather than corks in cavatappi",()=>expect(()=>run(d=>{
+    for(const t of d.banks["remove-part"].tasks)for(const p of t.pictures)
+      if(p.word==="tappi")p.visualBrief="Tre capsule metalliche per bottiglia";
+  })).toThrow(/removePart tappi cork semantics/));
+  it("rejects repeated-answer image brief drift",()=>expect(()=>run(d=>{
+    d.banks["remove-part"].tasks[11].pictures[1].visualBrief="Tre scatole diverse";
+  })).toThrow(/removePart visual brief drift/));
+  it("rejects removal that does not leave the asserted answer",()=>expect(()=>run(d=>{
+    d.banks["remove-part"].tasks[0].remainingWord="sapone";
+  })).toThrow(/removePart component decomposition/));
 });

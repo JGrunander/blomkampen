@@ -72,6 +72,35 @@ function auditItalianEvidenceSource(queue,banks){
       "one odd initial family "+task.id);
   }
 
+
+  // It18: Consistent editorial briefs for repeated remove-part answers.
+  // These descriptions are not approved images or native pronunciation QA.
+  const removePartBriefs=new Map(), removePartUses=new Map();
+  for(const task of banks["remove-part"].tasks){
+    check(task.compoundWord===task.removedSpokenPart+task.remainingWord,
+      "removePart component decomposition "+task.id);
+    check(task.answer===task.remainingWord,"removePart remainder "+task.id);
+    check(task.pictures.length===3&&task.pictures.filter(p=>p.word===task.answer).length===1,
+      "removePart unique picture answer "+task.id);
+    for(const picture of task.pictures){
+      check(typeof picture.visualBrief==="string"&&picture.visualBrief.trim().length>=24,
+        "removePart missing visual brief "+task.id+"/"+picture.word);
+      if(removePartBriefs.has(picture.word))
+        check(removePartBriefs.get(picture.word)===picture.visualBrief,
+          "removePart visual brief drift "+picture.word);
+      else removePartBriefs.set(picture.word,picture.visualBrief);
+      removePartUses.set(picture.word,(removePartUses.get(picture.word)||0)+1);
+    }
+  }
+  check(removePartBriefs.size===14,"removePart visual concept inventory");
+  check(removePartUses.get("scatole")===2&&removePartUses.get("tappi")===3,
+    "removePart tin/cork usage inventory");
+  check(removePartBriefs.get("scatole").includes("latta")&&
+    !removePartBriefs.get("scatole").includes("cartone"),
+    "removePart scatole tin semantics");
+  check(removePartBriefs.get("tappi").includes("sughero"),
+    "removePart tappi cork semantics");
+
   const source=sourceRows(banks);
   const ids=new Set(),perMoment={};
   for(const s of source){
