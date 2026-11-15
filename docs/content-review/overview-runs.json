@@ -4025,5 +4025,29 @@
     "newNativeModelPairs": 12,
     "assembledSupportPairs": 144,
     "report": "docs/content-review/icelandic-source-16.json"
+  },
+  {
+    "id": "soundPlayCrossLocalePlayback03QA",
+    "date": "2026-11-15T05:55:07.657Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Säkrat omedelbart ljudavbrott vid Nästa och korrigerat serbiska TTS-feltexter.",
+    "summary": "Befintlig Bornholmslek-kod ändrad: Nästa avbryter nu tidigare ljud synkront; två serbiska röstfelsvar använder serbiska. 12 exekverade statiska källassertioner,0 fynd;3 nya Vitest-fall skrivna men inte körda.0 ändrade grunduppgifter.",
+    "remaining": "Kör projektets riktade Vitest och TypeScript/produktionsbygge i en full checkout. Verifiera verkligt hör- och Next-avbrott och serbiska röstfel i webbläsare, tillgänglighet, röstval, fonologi, godkända bilder/licenser och fysisk iPad. Italienska245 och isländska204 källutkast fortsatt0 spelbara, regionala en-US/en-CA/en-AU utan slutacceptans.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 12,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-cross-locale-playback-03-2026-11-15.json",
+    "counterScope": "Befintlig spel-/röstlogik ändrad, inga nya eller ändrade muntliga grunduppgifter; total runtimebank ej inventerad."
   }
 ]

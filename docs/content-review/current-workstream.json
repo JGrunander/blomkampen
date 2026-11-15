@@ -12058,7 +12058,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayCrossLocaleChallengeAccessibility02QA",
+    "latestCheckpoint": "soundPlayCrossLocalePlayback03QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -13407,7 +13407,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt verklig ljud-, tillgänglighets-, bild- och enhetsacceptans. Utvärdera projekt-Vitest/TypeScript/bygge och alla språk/regioner. Isländska204/italienska245 oaktiverade, engelska regioner ännu ej godkända.",
+    "next": "Kör projektets riktade Vitest och TypeScript/produktionsbygge i en full checkout. Verifiera verkligt hör- och Next-avbrott och serbiska röstfel i webbläsare, tillgänglighet, röstval, fonologi, godkända bilder/licenser och fysisk iPad. Italienska245 och isländska204 källutkast fortsatt0 spelbara, regionala en-US/en-CA/en-AU utan slutacceptans.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14353,6 +14353,21 @@
         "oralTaskStructure": 2064,
         "objectSoundLabelsAndDistractors": 492
       }
+    },
+    "crossLocalePlaybackQA": {
+      "checkpoint": "soundPlayCrossLocalePlayback03QA",
+      "date": "2026-11-15T05:55:07.657Z",
+      "sourceAssertionsExecuted": 12,
+      "unitTestsAdded": 3,
+      "vitestExecuted": false,
+      "typescriptExecuted": false,
+      "productionBuildExecuted": false,
+      "actualAudioVerified": false,
+      "realBrowserVerified": false,
+      "physicalIPadVerified": false,
+      "newBaseTasks": 0,
+      "nextImmediateCancel": true,
+      "serbianVoiceErrorsLocalized": true
     }
   },
   "recoveryRun43": {

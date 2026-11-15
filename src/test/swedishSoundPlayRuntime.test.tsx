@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
-import { speakText } from "../utils/speechHelper";
+import { speakText, cancelSpeech } from "../utils/speechHelper";
 
 vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div /> }));
 vi.mock("@/utils/speechHelper", () => ({ speakText: vi.fn(), cancelSpeech: vi.fn() }));
@@ -60,3 +60,22 @@ it("keeps a muted listening round silent and shows how to enable playback", () =
 });
 
 vi.mock("@/content/soundRoundQueue",()=>({createSoundPlayDeck:(rounds:unknown[])=>rounds}));
+
+
+// Oral games must stop the old utterance before Next changes the round.
+it("cancels oral playback synchronously when the child presses Next", () => {
+  render(<SwedishSoundPlay trainingMode="oddOnset" />);
+  fireEvent.click(screen.getByRole("button", { name: "Hör orden och frågan" }));
+  expect(speakText).toHaveBeenCalled();
+  const priorCalls = vi.mocked(cancelSpeech).mock.calls.length;
+  fireEvent.click(screen.getByRole("button", { name: "Nästa lek" }));
+  expect(vi.mocked(cancelSpeech).mock.calls.length).toBeGreaterThan(priorCalls);
+});
+
+it.each(["unavailable", "error"] as const)("shows Serbian TTS failures in Serbian (%s)", async result => {
+  vi.mocked(speakText).mockResolvedValue(result);
+  render(<SwedishSoundPlay language="sr" trainingMode="oddOnset" />);
+  fireEvent.click(screen.getByRole("button", { name: "Послушај речи и питање" }));
+  await waitFor(() => expect(screen.getByRole("status").textContent).toContain("Питање није могло да се прочита наглас"));
+  expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
+});
