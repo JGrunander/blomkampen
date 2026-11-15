@@ -1,0 +1,48 @@
+{
+  "id": "soundPlayCrossLocaleChallengeVoice01QA",
+  "date": "2026-11-15T03:52:28.870Z",
+  "label": "Bornholmslek – xx:46",
+  "workstream": "sound-play",
+  "language": "en-AU",
+  "scope": "Tvärspråklig Bornholmslek-kvalitetskontroll för 12 befintligt integrerade språk, aktiv en-AU-region oförändrad.",
+  "baseHead": "0b039d8fd08df442d3e5486508b296c01bb13540",
+  "changes": {
+    "onDemandVoiceLabels": 12,
+    "swedishFallbackFixed": [
+      "da",
+      "de",
+      "sr",
+      "ko"
+    ],
+    "staleFinnishTestFixed": true,
+    "challengeLocales": [
+      "sv",
+      "en",
+      "fi",
+      "nb",
+      "da",
+      "es",
+      "fr",
+      "de",
+      "sr",
+      "zh-Hans",
+      "ja",
+      "ko"
+    ],
+    "addedBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "newPlayableBaseTasks": 0
+  },
+  "verification": {
+    "performed": "Käll- och kontraktskontroll i V8 på färsk GitHub main",
+    "sourceAssertions": 56,
+    "sourceFailures": 0,
+    "vitestExecuted": false,
+    "typescriptExecuted": false,
+    "buildExecuted": false,
+    "realVoiceListened": false,
+    "realBrowserGame": false,
+    "physicalIPad": false
+  },
+  "open": "Riktad Vitest, full TSC/bygge, riktig tal-/språkacceptans för alla 12 språk och en-US/en-CA/en-AU, barns bildförståelse och rättigheter, webbläsarflöde och iPad. Isländska 204 och italienska 245 källutkast fortsatt 0 spelbara; tre regionala engelskor fortsatt 0 regionalt accepterade. Ingen manuell Cloudflare-deployment."
+}

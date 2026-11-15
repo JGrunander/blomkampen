@@ -11996,7 +11996,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayEnAU01RegionalChallengeReviewQueueQA",
+    "latestCheckpoint": "soundPlayCrossLocaleChallengeVoice01QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12014,7 +12014,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-en-ca-au-01-regional-qa.json",
+    "report": "docs/content-review/sound-play-cross-locale-voice-01-2026-11-15.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -14230,6 +14230,40 @@
       "browserAccepted": false,
       "ipadAccepted": false,
       "allOtherLocalesPending": true
+    },
+    "crossLocaleChallengeVoiceQA": {
+      "checkpoint": "soundPlayCrossLocaleChallengeVoice01QA",
+      "date": "2026-11-15T03:52:28.870Z",
+      "languages": [
+        "sv",
+        "en",
+        "fi",
+        "nb",
+        "da",
+        "es",
+        "fr",
+        "de",
+        "sr",
+        "zh-Hans",
+        "ja",
+        "ko"
+      ],
+      "localizedVoiceControls": 12,
+      "correctedSwedishFallbacks": [
+        "da",
+        "de",
+        "sr",
+        "ko"
+      ],
+      "newBaseTasks": 0,
+      "sourceAssertions": 56,
+      "vitestExecuted": false,
+      "tscExecuted": false,
+      "buildExecuted": false,
+      "actualSpeechVerified": false,
+      "realBrowserVerified": false,
+      "physicalIPadVerified": false,
+      "remaining": "Riktad Vitest, full TSC/bygge, riktig tal-/språkacceptans för alla 12 språk och en-US/en-CA/en-AU, barns bildförståelse och rättigheter, webbläsarflöde och iPad. Isländska 204 och italienska 245 källutkast fortsatt 0 spelbara; tre regionala engelskor fortsatt 0 regionalt accepterade. Ingen manuell Cloudflare-deployment."
     }
   },
   "recoveryRun43": {
