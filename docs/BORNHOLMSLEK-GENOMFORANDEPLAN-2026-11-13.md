@@ -330,3 +330,9 @@ Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och altern
 - `src/test/objectSoundPlayRuntime.test.tsx` innehöll felaktigt nästlade `it`-block. Yttre blocket är `describe` och befintliga språkassertioner ett separat test. Nytt asynkront regressionstest för mute utan event har skrivits. 
 - **29 körda JS-struktur-/källassertioner, 0 fel**. Verklig Vitest, TypeScript, produktion, TTS, sakljudsklipp, webbläsare, skärmläsare och iPad har inte körts eller godkänts i denna omgång. 0 nya, 0 korrigerade ljudleksgrunduppgifter; 204 isländska och 245 italienska källutkast = 0 spelbara; regionslutacceptans för en-US/en-CA/en-AU saknas.
 - Fortsatt `complete:false`; endast xx:46-ägarskap. xx:16 och 23:30 orörda. GitHub main utlöser befintlig Cloudflare-koppling utan manuell dubbeldeployment.
+
+
+## ChallengeMuteRace13 – sena röstfel i de två nya övningarna (2026-11-15T13:56:45.430Z)
+- Frågans `Hör`-uppspelning i `oddOnset` och `removePart` skyddas nu i båda Promise-utfallen mot mute efter start, även om det globala mute-eventet ännu inte nått komponenten. Samma kod används av alla 12 integrerade språk; gamla röstfel rensas vid mute-event.
+- 50 riktade React/Vitest-regressionsfall för båda övningarna och 12 språk samt mute-event har **författats men inte körts** i faktisk projektmiljö. Kontroller av källsträngar/kontrakt är inte Vitest, TSC, bygg, TTS, browser eller iPad och får inte räknas som sådana.
+- Inga nya, granskade eller korrigerade grunduppgifter. Alla ljud-/bild-/rättighets-/fonologikontroller är fortsatt öppna. Isländska 204 utkast och italienska 245 utkast är ännu 0 spelbara; en-US/en-CA/en-AU ej slutaccepterade. Endast xx:46, inte xx:16 eller 23:30. GitHub main utlöser befintligt Cloudflare-bygge; ingen manuell dubbeldeployment.

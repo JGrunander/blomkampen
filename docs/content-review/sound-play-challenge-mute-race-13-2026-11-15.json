@@ -1,0 +1,62 @@
+{
+  "id": "soundPlayChallengeMuteRace13QA",
+  "date": "2026-11-15T13:56:45.430Z",
+  "label": "Bornholmslek – xx:46",
+  "language": "en-AU",
+  "workstream": "sound-play",
+  "baseMainSha": "a6a71312a7c7d322c18a39192f09dede8b26c440",
+  "scope": "Gemensam React-spelgång för de två nya muntliga övningarna i 12 redan integrerade språk. Inga ändringar i huvudordlistan.",
+  "findings": [
+    {
+      "id": "voice-result-after-mute",
+      "cause": "Frågans voice-only Promise.then kontrollerade generation men inte lokal/global mute. Ett sent TTS-fel kunde visas när ljudet redan var avstängt.",
+      "fix": "Kontrollera generation och båda mute-källorna i både then och catch innan fel visas."
+    },
+    {
+      "id": "obsolete-error-on-mute",
+      "cause": "Globalt ljudavstängningsevent stoppade tal men lämnade ett gammalt TTS-fel synligt.",
+      "fix": "Rensa det gamla ljudfelet vid mute-event; visa tydlig mute-instruktion först vid nästa medvetna uppspelning."
+    }
+  ],
+  "affectedModes": [
+    "oddOnset",
+    "removePart"
+  ],
+  "integratedLanguages": [
+    "sv",
+    "en",
+    "fi",
+    "nb",
+    "da",
+    "de",
+    "es",
+    "fr",
+    "sr",
+    "zh-Hans",
+    "ja",
+    "ko"
+  ],
+  "sourceAssertionsExecuted": 28,
+  "sourceAssertionFailures": 0,
+  "newRegressionTestsAuthored": 50,
+  "projectVitestExecuted": false,
+  "projectTypecheckExecuted": false,
+  "productionBuildExecuted": false,
+  "actualAudioVerified": false,
+  "realBrowserVerified": false,
+  "screenReaderVerified": false,
+  "physicalIPadVerified": false,
+  "newEntries": 0,
+  "reviewedPairs": 0,
+  "publishedEntries": null,
+  "baseTasks": null,
+  "variants": 0,
+  "newDraftBaseTasks": 0,
+  "newPlayableBaseTasks": 0,
+  "baseTasksAdded": 0,
+  "baseTasksReviewed": 0,
+  "baseTasksCorrected": 0,
+  "counterScope": "0 nya, 0 manuellt språkgranskade och 0 korrigerade grunduppgifter. Koddelen gäller endast tystnad/mute för två redan införda moment.",
+  "complete": false,
+  "remaining": "Kör 50 nya Vitest-fall i projektmiljön samt TypeScript och produktionsbygge. Verklig TTS på alla språk, modersmåls-/barnbild-/rättighetsgranskning, browser/skärmläsare och fysisk iPad återstår. Is204 och It245 utkast fortfarande 0 spelbara. en-US/en-CA/en-AU ej regionalt slutgodkända."
+}

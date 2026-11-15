@@ -4374,5 +4374,29 @@
     "complete": false,
     "report": "docs/content-review/sound-play-object-promise-and-vitest-12-2026-11-15.json",
     "counterScope": "0 nya, 0 granskade, 0 korrigerade grunduppgifter; bara sakljuds-async och Vitest-struktur."
+  },
+  {
+    "id": "soundPlayChallengeMuteRace13QA",
+    "date": "2026-11-15T13:56:45.430Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Rättad race condition för sen fråguppläsning vid global mute i två Bornholmslek-övningar.",
+    "summary": "Alla 12 integrerade språk: voice-only Promise.then/catch avvisar sena röstfel efter mute. Gammal ljudfeltext rensas vid mute-event. 50 riktade React/Vitest-fall tillagda men ännu inte körda.",
+    "remaining": "Kör 50 nya Vitest-fall i projektmiljön samt TypeScript och produktionsbygge. Verklig TTS på alla språk, modersmåls-/barnbild-/rättighetsgranskning, browser/skärmläsare och fysisk iPad återstår. Is204 och It245 utkast fortfarande 0 spelbara. en-US/en-CA/en-AU ej regionalt slutgodkända.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 28,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-challenge-mute-race-13-2026-11-15.json",
+    "counterScope": "0 nya, 0 manuellt språkgranskade och 0 korrigerade grunduppgifter. Koddelen gäller endast tystnad/mute för två redan införda moment."
   }
 ]
