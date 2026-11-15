@@ -129,8 +129,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     if (!url) { setAudioIssue(objectSoundCopy[language].error); return; }
     const clip = new Audio(url);
     audio.current = clip;
+    const generation = playbackGeneration.current;
     const failed = () => {
-      if (audio.current === clip) setAudioIssue(objectSoundCopy[language].error);
+      // A late recording error must not outlive mute, Next or another replay.
+      if (generation !== playbackGeneration.current || muted || isAudioMuted() || audio.current !== clip) return;
+      setAudioIssue(objectSoundCopy[language].error);
     };
     clip.onerror = failed;
     void clip.play().catch(failed);
@@ -155,7 +158,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         const clip = new Audio(url);
         audio.current = clip;
         const onError = () => {
-          if (audio.current === clip) setAudioIssue(objectSoundCopy[language].error);
+          // Audio.play() may reject after global mute, before its event arrives.
+          if (generation !== playbackGeneration.current || muted || isAudioMuted() || audio.current !== clip) return;
+          setAudioIssue(objectSoundCopy[language].error);
         };
         clip.onerror = onError;
         void clip.play().catch(onError);
@@ -197,7 +202,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   useEffect(() => {
     if (previousMode.current === sessionKey) return;
     previousMode.current = sessionKey;
-    cancelSpeech();
+    // Stop old clips and invalidate pending errors when a mode/locale changes.
+    stopPlayback();
+    setAudioIssue("");
     setIndex(0);
     setFeedback("");
     setSolved(false);
@@ -245,7 +252,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const round = previousMode.current !== sessionKey ? rounds[0] : rounds[index];
   // New exercises stay silent until the learner presses the play button.
   useEffect(() => { stopPlayback(); setAudioIssue(""); }, [round, language]);
-  useEffect(() => { if (muted) stopPlayback(); }, [muted]);
+  useEffect(() => {
+    if (muted) {
+      stopPlayback();
+      setAudioIssue("");
+    }
+  }, [muted]);
   const activity = round[3];
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";

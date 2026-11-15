@@ -4398,5 +4398,29 @@
     "complete": false,
     "report": "docs/content-review/sound-play-challenge-mute-race-13-2026-11-15.json",
     "counterScope": "0 nya, 0 manuellt språkgranskade och 0 korrigerade grunduppgifter. Koddelen gäller endast tystnad/mute för två redan införda moment."
+  },
+  {
+    "id": "soundPlayObjectClipRace14QA",
+    "date": "2026-11-15T14:54:52.954Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Sakljudens två uppspelningsvägar skyddas mot försenade fel efter ljudavstängning och lägesbyte.",
+    "summary": "Huvudklipp och enskilda bildklipp kontrollerar generation, global/komponent-mute och aktuell clip-referens. Felstatus rensas vid läges- och mute-byte. 27 React/Vitest-fall författade, inte körda.",
+    "remaining": "Riktig Vitest, TSC/bygge, sakljuds- och TTS-lyssning, modersmål, bildrättigheter, browser/skärmläsare och iPad kvar. Is204/0, It245/0, en-US/en-CA/en-AU saknar slutacceptans.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 25,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-object-clip-race-14-2026-11-15.json",
+    "counterScope": "12 språk × 10 befintliga sakljud, 0 nya/granskade/korrigerade grunduppgifter i något Bornholmslek-moment."
   }
 ]
