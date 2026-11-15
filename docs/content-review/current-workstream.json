@@ -1942,310 +1942,355 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandic21",
+    "latestCheckpoint": "icelandic22",
     "latestVerifiedRun": {
-      "id": "icelandic21",
+      "id": "icelandic22",
       "label": "Stora arbetslistan – xx:16",
-      "date": "2026-11-15T10:41:24.971Z",
-      "baseCommit": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
+      "date": "2026-11-15T12:30:04.093917+00:00",
+      "baseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
       "complete": false,
-      "stage": "ordinary-grammar-source-candidate-not-runtime",
-      "source": "content/source/icelandic-21.json",
-      "report": "docs/content-review/icelandic-source-21.json",
-      "coverageReport": "docs/content-review/icelandic-coverage-21.json",
-      "scope": "Tolv nya dolda isländska grammatikkandidater: tio nominativpluraler och två starka dåtidsformer i egna meningskontexter. Varje svar har individuellt nivåbeslut och 13 direkta/vaga uppslag. Totalt 460 kandidater: 400 vokabulär och 60 grammatik, 5980 källpar. 77 enkla vokabulärsvar är inte uppnått 400-mål. 0 spelbara tillägg.",
+      "stage": "ordinary-source-candidate-not-runtime",
+      "source": "content/source/icelandic-22.json",
+      "report": "docs/content-review/icelandic-source-22.json",
+      "coverageReport": "docs/content-review/icelandic-coverage-22.json",
+      "scope": "24 nya dolda isländska vokabulärkandidater: 4 djurnamn, 2 frukter och 18 vardagssaker. Individuella lemma-, genus-, tal- och nivåbeslut med 24 egna direkta/vaga par. 288 befintliga stödpar återanvänds, 312 nya källuppslag. Totalt 484 kandidater: 424 vokabulär och 60 grammatik, 6292 källpar. 80 enkla vokabulärsvar är inte uppnått 400-mål. 0 nya spelbara poster.",
       "newEntries": 0,
       "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
       "sourceReviewCounters": {
-        "newStagedEntries": 12,
-        "stagedEntries": 460,
-        "vocabularyCandidates": 400,
+        "newStagedEntries": 24,
+        "stagedEntries": 484,
+        "vocabularyCandidates": 424,
         "grammarCandidates": 60,
-        "newNativeModelPairs": 12,
-        "newSupportPairs": 144,
-        "newCandidateLookupPairs": 156,
-        "cumulativeCandidateLookupPairs": 5980,
-        "cumulativeLimitedVocabularyFacts": 139,
-        "cumulativeOpenVocabularyFacts": 261
+        "newNativeModelPairs": 24,
+        "reusedSupportPairs": 288,
+        "newCandidateLookupPairs": 312,
+        "cumulativeCandidateLookupPairs": 6292,
+        "newPrimaryFacts": 1,
+        "cumulativeLimitedVocabularyFacts": 140,
+        "cumulativeOpenVocabularyFacts": 284
       },
+      "reviewMethod": "Varje nytt svar modellgranskas individuellt mot exakt referensbetydelse, ordklass, genus, explicit singular, nivå och eget direkt/vagt-par. 12 stödpar per rad återanvänds från färsk bank; de är inte nya oberoende översättningar. Evidenssupplement13,17 och20 tillämpas i kumulativ audit. Ingen primär definition eller exempelmening kopieras.",
       "individualReview": [
         {
-          "entryId": "is.grammar.21.01",
-          "baseEntryId": "is.ordinary.06.16",
-          "lemma": "HJARTA",
-          "word": "HJÖRTU",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Á teikningunni eru tvö ___ úr ólíkum dýrum.",
+          "entryId": "is.ordinary.22.01",
+          "word": "SMÁHESTUR",
+          "referenceId": "legacy.en.0024",
+          "referenceAnswer": "PONY",
+          "gender": "masculine",
+          "number": "singular",
           "level": "hard",
-          "levelReason": "A växlar till ö i vald pluralform.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
+          "levelReason": "Nio bokstäver med á och sm/st; konkret liten häst.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.02",
-          "baseEntryId": "is.ordinary.01.17",
-          "lemma": "TRÉ",
-          "word": "TRÉ",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Þrjú ___ standa saman við stíginn.",
+          "entryId": "is.ordinary.22.02",
+          "word": "KANARÍFUGL",
+          "referenceId": "legacy.en.0027",
+          "referenceAnswer": "CANARY",
+          "gender": "masculine",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Tio bokstäver, í och gl i sammansatt fågelnamn.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.03",
+          "word": "HAMSTUR",
+          "referenceId": "legacy.en.0028",
+          "referenceAnswer": "HAMSTER",
+          "gender": "masculine",
+          "number": "singular",
           "level": "medium",
-          "levelReason": "Plural har samma tre bokstäver som singular; é bevaras.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
+          "levelReason": "Sju bokstäver med mst; valt gnagarnamn.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.03",
-          "baseEntryId": "is.ordinary.06.13",
-          "lemma": "HNÉ",
-          "word": "HNÉ",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Bæði ___ eru bogin þegar barnið situr.",
+          "entryId": "is.ordinary.22.04",
+          "word": "STORKUR",
+          "referenceId": "legacy.en.0029",
+          "referenceAnswer": "STORK",
+          "gender": "masculine",
+          "number": "singular",
           "level": "medium",
-          "levelReason": "Oförändrad pluralform med hn och é.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
+          "levelReason": "Sju bokstäver med st/rk; specifik långbent fågel.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.04",
-          "baseEntryId": "is.ordinary.02.09",
-          "lemma": "HÖND",
-          "word": "HENDUR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Báðar ___ eru hreinar eftir þvottinn.",
+          "entryId": "is.ordinary.22.05",
+          "word": "APRÍKÓSA",
+          "referenceId": "legacy.en.0137",
+          "referenceAnswer": "APRICOT",
+          "gender": "feminine",
+          "number": "singular",
           "level": "hard",
-          "levelReason": "Ö växlar till e och pluralen har ändelsen -ur.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index58: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
+          "levelReason": "Åtta bokstäver med í och ó i valt fruktnamn.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.05",
-          "baseEntryId": "is.ordinary.02.07",
-          "lemma": "TÖNN",
-          "word": "TENNUR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Börnin sýna hvítar ___ þegar þau brosa.",
-          "level": "hard",
-          "levelReason": "Ö växlar till e; dubbel-n och -ur bevaras i plural.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index62: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.grammar.21.06",
-          "baseEntryId": "is.ordinary.02.10",
-          "lemma": "FÓTUR",
-          "word": "FÆTUR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Báðir ___ eru í hlýjum sokkum.",
-          "level": "hard",
-          "levelReason": "Ó växlar till æ i oregelbunden plural.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.grammar.21.07",
-          "baseEntryId": "is.ordinary.19.04",
-          "lemma": "LIFUR",
-          "word": "LIFRAR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Á myndinni eru tvær ___ úr tveimur dýrum.",
-          "level": "hard",
-          "levelReason": "Stamvokalen u faller bort före pluraländelsen -ar.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index57: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.grammar.21.08",
-          "baseEntryId": "is.ordinary.01.01",
-          "lemma": "KÖTTUR",
-          "word": "KETTIR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Tveir ___ sofa saman á mjúku teppi.",
-          "level": "hard",
-          "levelReason": "Ö växlar till e och pluralen slutar på -ir.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
-          "independentNativeAcceptance": false
-        },
-        {
-          "entryId": "is.grammar.21.09",
-          "baseEntryId": "is.ordinary.06.18",
-          "lemma": "FINGUR",
-          "word": "FINGUR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Allir ___ á hendinni eru hreinir eftir handþvottinn.",
+          "entryId": "is.ordinary.22.06",
+          "word": "MELÓNA",
+          "referenceId": "legacy.en.0138",
+          "referenceAnswer": "MELON",
+          "gender": "feminine",
+          "number": "singular",
           "level": "medium",
-          "levelReason": "Sex bokstäver; vald plural har samma stavning som singular.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
+          "levelReason": "Sex bokstäver med ó; bred fruktsort avgränsad från vattenmelon.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.10",
-          "baseEntryId": "is.ordinary.02.45",
-          "lemma": "SÍMI",
-          "word": "SÍMAR",
-          "target": {
-            "grammaticalCase": "nominative",
-            "grammaticalNumber": "plural",
-            "definiteness": "indefinite"
-          },
-          "context": "Tveir ___ liggja hlið við hlið á borðinu.",
+          "entryId": "is.ordinary.22.07",
+          "word": "STRÆTÓ",
+          "referenceId": "legacy.en.0199",
+          "referenceAnswer": "BUS",
+          "gender": "masculine",
+          "number": "singular",
           "level": "medium",
-          "levelReason": "Í bevaras när singularens -i ersätts av -ar.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://eirikur.hi.is/ordhlfr.pdf",
-            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
-          },
+          "levelReason": "Sex bokstäver med str, æ och ó; valt informellt bussord.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.11",
-          "baseEntryId": "is.ordinary.03.23",
-          "lemma": "GRAFA",
-          "word": "GRÓF",
-          "target": {
-            "tense": "past",
-            "mood": "indicative",
-            "person": 3,
-            "grammaticalNumber": "singular"
-          },
-          "context": "Í gær ___ hundurinn litla holu í garðinum.",
+          "entryId": "is.ordinary.22.08",
+          "word": "HLAUPAHJÓL",
+          "referenceId": "legacy.en.0201",
+          "referenceAnswer": "SCOOTER",
+          "gender": "neuter",
+          "number": "singular",
           "level": "hard",
-          "levelReason": "Stark dåtid med vokalväxling a till ó; inget generellt -aði.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-            "location": "Printed page60: explicit selected strong singular past form; printed page53 distinguishes first/third singular endings. Only the selected form recorded;own context independently unaccepted."
-          },
+          "levelReason": "Tio bokstäver med hl, au och hj/ó; sparkcykel, inte motorfordon.",
           "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.grammar.21.12",
-          "baseEntryId": "is.ordinary.03.21",
-          "lemma": "ÞRÍFA",
-          "word": "ÞREIF",
-          "target": {
-            "tense": "past",
-            "mood": "indicative",
-            "person": 3,
-            "grammaticalNumber": "singular"
-          },
-          "context": "Í gær ___ konan borðið eftir matinn.",
+          "entryId": "is.ordinary.22.09",
+          "word": "ÞYRLA",
+          "referenceId": "legacy.en.0208",
+          "referenceAnswer": "HELICOPTER",
+          "gender": "feminine",
+          "number": "singular",
+          "level": "medium",
+          "levelReason": "Fem bokstäver med þ och yr/rl; exakt luftfarkost.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.10",
+          "word": "KÍKIR",
+          "referenceId": "legacy.en.0214",
+          "referenceAnswer": "BINOCULARS",
+          "gender": "masculine",
+          "number": "singular",
+          "level": "medium",
+          "levelReason": "Fem bokstäver med í; valt optiskt instrument i singular.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.11",
+          "word": "ÁTTAVITI",
+          "referenceId": "legacy.en.0215",
+          "referenceAnswer": "COMPASS",
+          "gender": "masculine",
+          "number": "singular",
           "level": "hard",
-          "levelReason": "Stark dåtid med í till ei; inte mekanisk -aði.",
-          "primaryFormEvidence": {
-            "read": true,
-            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
-            "location": "Printed page59: explicit selected strong singular past form; printed page53 distinguishes first/third singular endings. Only the selected form recorded;own context independently unaccepted."
-          },
+          "levelReason": "Åtta bokstäver med á och dubbel-t i sammansättning.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.12",
+          "word": "VASALJÓS",
+          "referenceId": "legacy.en.0216",
+          "referenceAnswer": "FLASHLIGHT",
+          "gender": "neuter",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Åtta bokstäver med lj och ó; bärbar ljuskälla.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.13",
+          "word": "HJÓLABRETTI",
+          "referenceId": "legacy.en.0219",
+          "referenceAnswer": "SKATEBOARD",
+          "gender": "neuter",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Elva bokstäver med hj, ó och dubbel-t i sammansättning.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.14",
+          "word": "TROMMA",
+          "referenceId": "legacy.en.0221",
+          "referenceAnswer": "DRUM",
+          "gender": "feminine",
+          "number": "singular",
+          "level": "medium",
+          "levelReason": "Sex bokstäver med tr och dubbel-m; slaginstrument.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.15",
+          "word": "GÍTAR",
+          "referenceId": "legacy.en.0222",
+          "referenceAnswer": "GUITAR",
+          "gender": "masculine",
+          "number": "singular",
+          "level": "easy",
+          "levelReason": "Fem bokstäver med í; välbekant konkret musikinstrument.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.16",
+          "word": "FIÐLA",
+          "referenceId": "legacy.en.0223",
+          "referenceAnswer": "VIOLIN",
+          "gender": "feminine",
+          "number": "singular",
+          "level": "medium",
+          "levelReason": "Fem bokstäver med ðl-kluster; valt stråkinstrument.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.17",
+          "word": "PÍANÓ",
+          "referenceId": "legacy.en.0224",
+          "referenceAnswer": "PIANO",
+          "gender": "neuter",
+          "number": "singular",
+          "level": "easy",
+          "levelReason": "Fem bokstäver med í och ó i välbekant musikord.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.18",
+          "word": "SMÁSJÁ",
+          "referenceId": "legacy.en.0226",
+          "referenceAnswer": "MICROSCOPE",
+          "gender": "feminine",
+          "number": "singular",
+          "level": "medium",
+          "levelReason": "Sex bokstäver med sm, sj och två á.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.19",
+          "word": "GANGUR",
+          "referenceId": "legacy.en.0585",
+          "referenceAnswer": "HALLWAY",
+          "gender": "masculine",
+          "number": "singular",
+          "level": "medium",
+          "levelReason": "Sex bokstäver med ng; korridorbetydelsen avgränsad.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.20",
+          "word": "TANNBURSTI",
+          "referenceId": "legacy.en.0603",
+          "referenceAnswer": "TOOTHBRUSH",
+          "gender": "masculine",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Tio bokstäver med dubbel-n, nb och rst i sammansättning.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.21",
+          "word": "SÓLARVÖRN",
+          "referenceId": "legacy.en.0609",
+          "referenceAnswer": "SUNSCREEN",
+          "gender": "feminine",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Nio bokstäver med ó, ö och rv/rn; specifikt hudskydd.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.22",
+          "word": "FINGRAFAR",
+          "referenceId": "legacy.en.0612",
+          "referenceAnswer": "FINGERPRINT",
+          "gender": "neuter",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Nio bokstäver med ng/gr i konkret sammansättning.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.23",
+          "word": "VITI",
+          "referenceId": "legacy.en.0611",
+          "referenceAnswer": "LIGHTHOUSE",
+          "gender": "masculine",
+          "number": "singular",
+          "level": "easy",
+          "levelReason": "Fyra enkla bokstäver; byggnadens ljusfunktion avgränsad.",
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.ordinary.22.24",
+          "word": "SJÚKRAHÚS",
+          "referenceId": "legacy.en.0613",
+          "referenceAnswer": "HOSPITAL",
+          "gender": "neuter",
+          "number": "singular",
+          "level": "hard",
+          "levelReason": "Nio bokstäver med sj, kr och två ú i sammansättning.",
           "independentNativeAcceptance": false
         }
       ],
-      "reviewMethod": "Tolv egna isländska meningskontexter med explicit målform, eget nivåbeslut och valt exakt svar. Befintliga lokaliserade böjningsinstruktioner och 156 tidigare betydelseankare återanvänds i nya par; det är inte 156 nya oberoende betydelseöversättningar. Bara individuellt lästa valda former tas som primärbelägg. Inga paradigmer eller exempelmeningar kopieras. Vokabulärens begränsade belägg räknas separat och förändras inte av grammatikformerna.",
       "newBlockLevelCounts": {
-        "hard": 8,
-        "medium": 4
+        "hard": 11,
+        "medium": 10,
+        "easy": 3
+      },
+      "primaryEvidence": {
+        "newLimitedFacts": 1,
+        "newConfirmationsOpen": 23,
+        "rows": [
+          {
+            "entryId": "is.ordinary.22.07",
+            "word": "STRÆTÓ",
+            "externalEntryRead": false,
+            "primaryLemmaGenderEvidenceRead": true,
+            "primaryLemmaGenderEvidenceSource": "https://kata.arnastofnun.is/islob?ord=39929",
+            "scope": "Direct official HTML headword strætó,no kk read;marked informal. Limited lemma/gender/register evidence,not full paradigm/audio/native acceptance.",
+            "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
+          }
+        ],
+        "limits": "STRÆTÓ har direkt lästa explicita huvudordsfält i officiell HTML: substantiv, maskulinum, informellt register. Ingen full paradigm-/ljud-/modersmålsacceptans påstås. Övriga23 primära bekräftelser är öppna. Misslyckade BÍN-öppningar för mangó/kíví/píanó ger inga belägg. Mangó/kíví införs inte i detta block.",
+        "cumulativeLimitedVocabularyFacts": 140,
+        "cumulativeOpenVocabularyFacts": 284
       },
       "findings": [
         {
-          "id": "is21-number-and-strong-past",
-          "reproduction": "TRÉ, HNÉ och FINGUR har samma valda stavning i singular och plural. GRAFA och ÞRÍFA har starka dåtidsformer GRÓF respektive ÞREIF.",
-          "studentTeacherImpact": "En automatisk suffixregel skulle kunna ge fel svar eller fel grammatisk talmarkering vid framtida införande. Kandidaterna är dolda; ingen publicerad regression påstås.",
-          "scope": "Tolv nya grammatikkandidater med befintliga vokabulärföräldrar.",
-          "rootCause": "Isländsk böjning kan behålla stavningen eller byta stamvokal; ordets form kan inte härledas genom ett generellt påhängt suffix.",
-          "fix": "Explicit pluralmål i tio frågor, explicit indikativ tredje person singular dåtid i två. Varje svar kopplas till befintligt lemma-ID. TRÉ/HNÉ/FINGUR bevarar stavningen men får pluralmål. FÆTUR behåller det valda maskulina föräldragenuset; variation behandlas inte som automatiskt alias.",
-          "retest": "173 nya tester kontrollerar svar, Unicode, samtliga 156 faktiska ledtrådsuppslag, målform, nivåer, felaktig kontext/identitet och dubblering samt avvisar GRAFAÐI/ÞRÍFAÐI."
+          "id": "is22-duplicate-source-inventory",
+          "reproduction": "Första urvalet innehöll FLAUTA som redan finns som verb. Ersättaren BÓKAHILLA fanns också i tidigare substantivblock och stoppades av kumulativ audit.",
+          "studentTeacherImpact": "Dubblerade svar skulle blåsa upp källräknare och göra framtida språkbygge svåröverskådligt. Detta är fångade utkastfynd; ingen publicerad regression.",
+          "scope": "Nytt källurval; äldre frågor bevaras.",
+          "rootCause": "Kontroll enbart av använda engelska referens-ID:n eller ett tidigare föreslaget svarsurval räcker inte; svarsstavningar över alla källblock måste jämföras.",
+          "fix": "Ta inte in FLAUTA eller BÓKAHILLA igen. Välj den distinkta FINGRAFAR-kandidaten och jämför samtliga nya svar mot hela kumulativa mängden.",
+          "retest": "Kumulativ audit och ny testfil avvisar dubblering, bevarar äldre poster och kontrollerar varje nytt uppslag."
+        },
+        {
+          "id": "is22-sense-register-number",
+          "reproduction": "SCOOTER avser sparkcykel i referensens två ledtrådar. BINOCULARS är engelsk plural men det valda KÍKIR är isländsk singular. STRÆTÓ markeras informellt i primärordboken. VITI och GANGUR har flera betydelser.",
+          "studentTeacherImpact": "Överförd ordform eller isolerat huvudord kan ge fel betydelse, tal eller register vid framtida införande. Kandidaterna är fortsatt dolda.",
+          "scope": "24 modellgranskade svar och egna par; 23 nya primära genusbekräftelser kvarstår öppna.",
+          "rootCause": "Översättning bevarar inte automatiskt ordets grammatiska tal eller samtliga betydelser.",
+          "fix": "HLAUPAHJÓL avser fotdriven sparkcykel, KÍKIR väljs singular, STRÆTÓ dokumenteras som valt informellt bussord. VITI avser sjöfartens ljustorn och GANGUR korridoren.",
+          "retest": "Alla312 nya källuppslag och24 individuella svar/nivåer/tal kontrolleras; specifika tester bevarar referenserna och avvisar blandning med andra betydelser."
         }
       ],
-      "readLimits": [
-        "GRAFA och ÞRÍFA lästes i den primära listan över starka singulara dåtidsformer. Personmålet jämfördes med den explicita första/tredje-personstabellen.",
-        "TRÉ och HNÉ anges uttryckligen tillsammans i neutrumavsnittet; övriga nominalformer lästes i namngivna tabeller/diskussioner.",
-        "Sökningen efter BYGGJA gav ingen träff i den valda PDF:n. DREYMA visas som opersonligt och läggs inte in som vanlig nominativstyrd dåtidsfråga.",
-        "Vald form, modellgranskad egen mening och språk-/ljud-/enhetsacceptans är separata bevisnivåer. Inga fullständiga ordboksartiklar, faktisk TTS eller oberoende modersmålsacceptans påstås."
-      ],
       "verification": {
-        "baseCheckpoint": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
+        "baseCheckpoint": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
         "contentBuild": true,
         "applicationTypecheck": true,
         "targetedLint": true,
         "productionBuild": true,
         "focusedTests": {
-          "passed": 6912,
-          "files": 25,
+          "passed": 7277,
+          "files": 26,
           "failed": 0,
-          "newGrammarCases": 173
+          "newSourceCases": 365
         },
         "actualTTS": false,
         "actualBrowser": false,
@@ -2253,13 +2298,34 @@
         "independentNativeSpeaker": false,
         "wholeRuntimeBankStructurallyIdentical": true,
         "visibleIcelandicLanguageOptions": 0,
-        "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all173 new grammar cases. Previous answers,levels and clue text preserved. Actual TTS/browser/iPad/native acceptance remain open.",
-        "typecheckEnvironment": "NODE_OPTIONS=--max-old-space-size=4096; serial app tsc, no source/test exclusions."
+        "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all new cases after final clue edits. Actual TTS/browser/iPad/native acceptance remain open.",
+        "typecheckEnvironment": "NODE_OPTIONS=--max-old-space-size=4096; serial app tsc, no source/test exclusions.",
+        "initialSourceAudit": {
+          "exitCode": 1,
+          "reason": "Duplicate candidate answer BÓKAHILLA was already in source09. New draft row replaced by FINGRAFAR;all old sources preserved. Final cumulative audit and full selected tests passed."
+        },
+        "recoveredDraftBaseCommit": "0d0972fc251fb92a7cec839100483cc6f9588d41",
+        "finalFreshBaseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc"
       },
-      "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
-      "preservation": "Alla 448 äldre kandidater och 5824 äldre källpar bevaras, liksom färska Bornholmslek-filer och tidigare historik/GUI-/ljudstatus. Runtime 19450, danska 1705, isländska 0. Ingen språkaktivering, Cloudflare-prob, manuell deployment eller schemaändring."
+      "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 80 enkla vokabulärkandidater är inte uppnått 400-mål. 248 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+      "preservation": "Alla460 äldre kandidater och5980 äldre källpar bevaras, inklusive tidigare grammatik och belägg. Ordinarie runtime19450,danska1705,isländska0. Bornholmslek, GUI-/ljudstatus och tidigare historikrader oförändrade. Ingen språkaktivering, Cloudflare-prob, extra deployment eller schemaändring.",
+      "originalDraftDate": "2026-11-15T10:53:57.745Z",
+      "recovery": {
+        "originalRun": "run128",
+        "originalBaseCommit": "0d0972fc251fb92a7cec839100483cc6f9588d41",
+        "originalSaved": false,
+        "originalVerification": "Content build and 365 new-source cases passed; selected suite interrupted, exit130, on competing main. TSC/lint/production build not completed.",
+        "freshBaseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
+        "inventory": "Eight changed main files fetched by current blob SHA and Git-hash checked. Source22 and its checkpoint absent on fresh main. New source/test retained; shared status rebuilt from fresh main originals. All prior sound/GUI roots and history preserved.",
+        "coordination": "Run130 acquired its own lifetime-bound OS flock on verified shared host 51b5d07656a4; fresh main and expected-SHA required at save. Only this owned lock may be released.",
+        "run129": {
+          "baseCommit": "6db77e7c7b4f91a4ce22e31be24e0f27c135fdae",
+          "savedToGitHub": false,
+          "verification": "7277 selected tests/26 files, app TSC, lint, content and production build passed. Own lock could not be verified; draft preserved."
+        }
+      }
     },
-    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 80 enkla vokabulärkandidater är inte uppnått 400-mål. 248 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "checkpoints": {
       "danish129": {
         "date": "2026-11-11T21:50:06.075Z",
@@ -2724,6 +2790,15 @@
         "source": "content/source/icelandic-21.json",
         "report": "docs/content-review/icelandic-source-21.json",
         "stage": "ordinary-grammar-source-candidate-not-runtime",
+        "newEntries": 0,
+        "reviewedPairs": 0
+      },
+      "icelandic22": {
+        "date": "2026-11-15T12:30:04.093917+00:00",
+        "baseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
+        "source": "content/source/icelandic-22.json",
+        "report": "docs/content-review/icelandic-source-22.json",
+        "stage": "ordinary-source-candidate-not-runtime",
         "newEntries": 0,
         "reviewedPairs": 0
       }
@@ -47231,5 +47306,387 @@
     },
     "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "preservation": "Alla 448 äldre kandidater och 5824 äldre källpar bevaras, liksom färska Bornholmslek-filer och tidigare historik/GUI-/ljudstatus. Runtime 19450, danska 1705, isländska 0. Ingen språkaktivering, Cloudflare-prob, manuell deployment eller schemaändring."
+  },
+  "icelandic22": {
+    "id": "icelandic22",
+    "label": "Stora arbetslistan – xx:16",
+    "date": "2026-11-15T12:30:04.093917+00:00",
+    "baseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
+    "complete": false,
+    "stage": "ordinary-source-candidate-not-runtime",
+    "source": "content/source/icelandic-22.json",
+    "report": "docs/content-review/icelandic-source-22.json",
+    "coverageReport": "docs/content-review/icelandic-coverage-22.json",
+    "scope": "24 nya dolda isländska vokabulärkandidater: 4 djurnamn, 2 frukter och 18 vardagssaker. Individuella lemma-, genus-, tal- och nivåbeslut med 24 egna direkta/vaga par. 288 befintliga stödpar återanvänds, 312 nya källuppslag. Totalt 484 kandidater: 424 vokabulär och 60 grammatik, 6292 källpar. 80 enkla vokabulärsvar är inte uppnått 400-mål. 0 nya spelbara poster.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedIcelandicEntries": 0,
+    "sourceReviewCounters": {
+      "newStagedEntries": 24,
+      "stagedEntries": 484,
+      "vocabularyCandidates": 424,
+      "grammarCandidates": 60,
+      "newNativeModelPairs": 24,
+      "reusedSupportPairs": 288,
+      "newCandidateLookupPairs": 312,
+      "cumulativeCandidateLookupPairs": 6292,
+      "newPrimaryFacts": 1,
+      "cumulativeLimitedVocabularyFacts": 140,
+      "cumulativeOpenVocabularyFacts": 284
+    },
+    "reviewMethod": "Varje nytt svar modellgranskas individuellt mot exakt referensbetydelse, ordklass, genus, explicit singular, nivå och eget direkt/vagt-par. 12 stödpar per rad återanvänds från färsk bank; de är inte nya oberoende översättningar. Evidenssupplement13,17 och20 tillämpas i kumulativ audit. Ingen primär definition eller exempelmening kopieras.",
+    "individualReview": [
+      {
+        "entryId": "is.ordinary.22.01",
+        "word": "SMÁHESTUR",
+        "referenceId": "legacy.en.0024",
+        "referenceAnswer": "PONY",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Nio bokstäver med á och sm/st; konkret liten häst.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.02",
+        "word": "KANARÍFUGL",
+        "referenceId": "legacy.en.0027",
+        "referenceAnswer": "CANARY",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Tio bokstäver, í och gl i sammansatt fågelnamn.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.03",
+        "word": "HAMSTUR",
+        "referenceId": "legacy.en.0028",
+        "referenceAnswer": "HAMSTER",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sju bokstäver med mst; valt gnagarnamn.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.04",
+        "word": "STORKUR",
+        "referenceId": "legacy.en.0029",
+        "referenceAnswer": "STORK",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sju bokstäver med st/rk; specifik långbent fågel.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.05",
+        "word": "APRÍKÓSA",
+        "referenceId": "legacy.en.0137",
+        "referenceAnswer": "APRICOT",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Åtta bokstäver med í och ó i valt fruktnamn.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.06",
+        "word": "MELÓNA",
+        "referenceId": "legacy.en.0138",
+        "referenceAnswer": "MELON",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sex bokstäver med ó; bred fruktsort avgränsad från vattenmelon.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.07",
+        "word": "STRÆTÓ",
+        "referenceId": "legacy.en.0199",
+        "referenceAnswer": "BUS",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sex bokstäver med str, æ och ó; valt informellt bussord.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.08",
+        "word": "HLAUPAHJÓL",
+        "referenceId": "legacy.en.0201",
+        "referenceAnswer": "SCOOTER",
+        "gender": "neuter",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Tio bokstäver med hl, au och hj/ó; sparkcykel, inte motorfordon.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.09",
+        "word": "ÞYRLA",
+        "referenceId": "legacy.en.0208",
+        "referenceAnswer": "HELICOPTER",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Fem bokstäver med þ och yr/rl; exakt luftfarkost.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.10",
+        "word": "KÍKIR",
+        "referenceId": "legacy.en.0214",
+        "referenceAnswer": "BINOCULARS",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Fem bokstäver med í; valt optiskt instrument i singular.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.11",
+        "word": "ÁTTAVITI",
+        "referenceId": "legacy.en.0215",
+        "referenceAnswer": "COMPASS",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Åtta bokstäver med á och dubbel-t i sammansättning.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.12",
+        "word": "VASALJÓS",
+        "referenceId": "legacy.en.0216",
+        "referenceAnswer": "FLASHLIGHT",
+        "gender": "neuter",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Åtta bokstäver med lj och ó; bärbar ljuskälla.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.13",
+        "word": "HJÓLABRETTI",
+        "referenceId": "legacy.en.0219",
+        "referenceAnswer": "SKATEBOARD",
+        "gender": "neuter",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Elva bokstäver med hj, ó och dubbel-t i sammansättning.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.14",
+        "word": "TROMMA",
+        "referenceId": "legacy.en.0221",
+        "referenceAnswer": "DRUM",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sex bokstäver med tr och dubbel-m; slaginstrument.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.15",
+        "word": "GÍTAR",
+        "referenceId": "legacy.en.0222",
+        "referenceAnswer": "GUITAR",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "easy",
+        "levelReason": "Fem bokstäver med í; välbekant konkret musikinstrument.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.16",
+        "word": "FIÐLA",
+        "referenceId": "legacy.en.0223",
+        "referenceAnswer": "VIOLIN",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Fem bokstäver med ðl-kluster; valt stråkinstrument.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.17",
+        "word": "PÍANÓ",
+        "referenceId": "legacy.en.0224",
+        "referenceAnswer": "PIANO",
+        "gender": "neuter",
+        "number": "singular",
+        "level": "easy",
+        "levelReason": "Fem bokstäver med í och ó i välbekant musikord.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.18",
+        "word": "SMÁSJÁ",
+        "referenceId": "legacy.en.0226",
+        "referenceAnswer": "MICROSCOPE",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sex bokstäver med sm, sj och två á.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.19",
+        "word": "GANGUR",
+        "referenceId": "legacy.en.0585",
+        "referenceAnswer": "HALLWAY",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "medium",
+        "levelReason": "Sex bokstäver med ng; korridorbetydelsen avgränsad.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.20",
+        "word": "TANNBURSTI",
+        "referenceId": "legacy.en.0603",
+        "referenceAnswer": "TOOTHBRUSH",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Tio bokstäver med dubbel-n, nb och rst i sammansättning.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.21",
+        "word": "SÓLARVÖRN",
+        "referenceId": "legacy.en.0609",
+        "referenceAnswer": "SUNSCREEN",
+        "gender": "feminine",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Nio bokstäver med ó, ö och rv/rn; specifikt hudskydd.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.22",
+        "word": "FINGRAFAR",
+        "referenceId": "legacy.en.0612",
+        "referenceAnswer": "FINGERPRINT",
+        "gender": "neuter",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Nio bokstäver med ng/gr i konkret sammansättning.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.23",
+        "word": "VITI",
+        "referenceId": "legacy.en.0611",
+        "referenceAnswer": "LIGHTHOUSE",
+        "gender": "masculine",
+        "number": "singular",
+        "level": "easy",
+        "levelReason": "Fyra enkla bokstäver; byggnadens ljusfunktion avgränsad.",
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.ordinary.22.24",
+        "word": "SJÚKRAHÚS",
+        "referenceId": "legacy.en.0613",
+        "referenceAnswer": "HOSPITAL",
+        "gender": "neuter",
+        "number": "singular",
+        "level": "hard",
+        "levelReason": "Nio bokstäver med sj, kr och två ú i sammansättning.",
+        "independentNativeAcceptance": false
+      }
+    ],
+    "newBlockLevelCounts": {
+      "hard": 11,
+      "medium": 10,
+      "easy": 3
+    },
+    "primaryEvidence": {
+      "newLimitedFacts": 1,
+      "newConfirmationsOpen": 23,
+      "rows": [
+        {
+          "entryId": "is.ordinary.22.07",
+          "word": "STRÆTÓ",
+          "externalEntryRead": false,
+          "primaryLemmaGenderEvidenceRead": true,
+          "primaryLemmaGenderEvidenceSource": "https://kata.arnastofnun.is/islob?ord=39929",
+          "scope": "Direct official HTML headword strætó,no kk read;marked informal. Limited lemma/gender/register evidence,not full paradigm/audio/native acceptance.",
+          "verification": "Only individual observed primary facts where listed;other lemma/gender confirmations remain open. No independent meaning/clue/TTS acceptance."
+        }
+      ],
+      "limits": "STRÆTÓ har direkt lästa explicita huvudordsfält i officiell HTML: substantiv, maskulinum, informellt register. Ingen full paradigm-/ljud-/modersmålsacceptans påstås. Övriga23 primära bekräftelser är öppna. Misslyckade BÍN-öppningar för mangó/kíví/píanó ger inga belägg. Mangó/kíví införs inte i detta block.",
+      "cumulativeLimitedVocabularyFacts": 140,
+      "cumulativeOpenVocabularyFacts": 284
+    },
+    "findings": [
+      {
+        "id": "is22-duplicate-source-inventory",
+        "reproduction": "Första urvalet innehöll FLAUTA som redan finns som verb. Ersättaren BÓKAHILLA fanns också i tidigare substantivblock och stoppades av kumulativ audit.",
+        "studentTeacherImpact": "Dubblerade svar skulle blåsa upp källräknare och göra framtida språkbygge svåröverskådligt. Detta är fångade utkastfynd; ingen publicerad regression.",
+        "scope": "Nytt källurval; äldre frågor bevaras.",
+        "rootCause": "Kontroll enbart av använda engelska referens-ID:n eller ett tidigare föreslaget svarsurval räcker inte; svarsstavningar över alla källblock måste jämföras.",
+        "fix": "Ta inte in FLAUTA eller BÓKAHILLA igen. Välj den distinkta FINGRAFAR-kandidaten och jämför samtliga nya svar mot hela kumulativa mängden.",
+        "retest": "Kumulativ audit och ny testfil avvisar dubblering, bevarar äldre poster och kontrollerar varje nytt uppslag."
+      },
+      {
+        "id": "is22-sense-register-number",
+        "reproduction": "SCOOTER avser sparkcykel i referensens två ledtrådar. BINOCULARS är engelsk plural men det valda KÍKIR är isländsk singular. STRÆTÓ markeras informellt i primärordboken. VITI och GANGUR har flera betydelser.",
+        "studentTeacherImpact": "Överförd ordform eller isolerat huvudord kan ge fel betydelse, tal eller register vid framtida införande. Kandidaterna är fortsatt dolda.",
+        "scope": "24 modellgranskade svar och egna par; 23 nya primära genusbekräftelser kvarstår öppna.",
+        "rootCause": "Översättning bevarar inte automatiskt ordets grammatiska tal eller samtliga betydelser.",
+        "fix": "HLAUPAHJÓL avser fotdriven sparkcykel, KÍKIR väljs singular, STRÆTÓ dokumenteras som valt informellt bussord. VITI avser sjöfartens ljustorn och GANGUR korridoren.",
+        "retest": "Alla312 nya källuppslag och24 individuella svar/nivåer/tal kontrolleras; specifika tester bevarar referenserna och avvisar blandning med andra betydelser."
+      }
+    ],
+    "verification": {
+      "baseCheckpoint": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
+      "contentBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "productionBuild": true,
+      "focusedTests": {
+        "passed": 7277,
+        "files": 26,
+        "failed": 0,
+        "newSourceCases": 365
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "visibleIcelandicLanguageOptions": 0,
+      "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all new cases after final clue edits. Actual TTS/browser/iPad/native acceptance remain open.",
+      "typecheckEnvironment": "NODE_OPTIONS=--max-old-space-size=4096; serial app tsc, no source/test exclusions.",
+      "initialSourceAudit": {
+        "exitCode": 1,
+        "reason": "Duplicate candidate answer BÓKAHILLA was already in source09. New draft row replaced by FINGRAFAR;all old sources preserved. Final cumulative audit and full selected tests passed."
+      },
+      "recoveredDraftBaseCommit": "0d0972fc251fb92a7cec839100483cc6f9588d41",
+      "finalFreshBaseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc"
+    },
+    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 80 enkla vokabulärkandidater är inte uppnått 400-mål. 248 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+    "preservation": "Alla460 äldre kandidater och5980 äldre källpar bevaras, inklusive tidigare grammatik och belägg. Ordinarie runtime19450,danska1705,isländska0. Bornholmslek, GUI-/ljudstatus och tidigare historikrader oförändrade. Ingen språkaktivering, Cloudflare-prob, extra deployment eller schemaändring.",
+    "originalDraftDate": "2026-11-15T10:53:57.745Z",
+    "recovery": {
+      "originalRun": "run128",
+      "originalBaseCommit": "0d0972fc251fb92a7cec839100483cc6f9588d41",
+      "originalSaved": false,
+      "originalVerification": "Content build and 365 new-source cases passed; selected suite interrupted, exit130, on competing main. TSC/lint/production build not completed.",
+      "freshBaseCommit": "7fd19d6f9d1f14b8bffcd23bc3de549e578777fc",
+      "inventory": "Eight changed main files fetched by current blob SHA and Git-hash checked. Source22 and its checkpoint absent on fresh main. New source/test retained; shared status rebuilt from fresh main originals. All prior sound/GUI roots and history preserved.",
+      "coordination": "Run130 acquired its own lifetime-bound OS flock on verified shared host 51b5d07656a4; fresh main and expected-SHA required at save. Only this owned lock may be released.",
+      "run129": {
+        "baseCommit": "6db77e7c7b4f91a4ce22e31be24e0f27c135fdae",
+        "savedToGitHub": false,
+        "verification": "7277 selected tests/26 files, app TSC, lint, content and production build passed. Own lock could not be verified; draft preserved."
+      }
+    }
   }
 }
