@@ -12230,7 +12230,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayCrossLocalePickerLocalization05QA",
+    "latestCheckpoint": "soundPlayCrossLocaleAnswerPrivacy06QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -13579,7 +13579,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Kör riktad projekt-Vitest, TypeScript och produktionsbygge. Genomför verkligt browser-/röst-/tillgänglighets-/iPad-test, granska feltexter med modersmålstalare, granska barnbilder/licenser. Isländska204 och italienska245 utkast är0 spelbara och de tre engelska regionerna saknar slutacceptans.",
+    "next": "Kör faktisk komponent-Vitest för de 24 svarsintegritetsfallen samt TSC/bygge och verklig webbläsar-/skärmläsar-/TTS-/iPad-verifiering. 204 isländska och 245 italienska utkast är 0 spelbara. en-US/en-CA/en-AU saknar regional acceptans. Fortsätt övrig Bornholmslek-plan utan att röra xx:16.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14429,6 +14429,26 @@
         "realBrowserVerified": false,
         "screenReaderVerified": false,
         "complete": false
+      },
+      "soundPlayCrossLocaleAnswerPrivacy06QA": {
+        "id": "soundPlayCrossLocaleAnswerPrivacy06QA",
+        "date": "2026-11-15T08:00:31.742Z",
+        "language": "en-AU",
+        "baseCommit": "e3ad7cf27b011b5e40de17f9554f05a0cde4ea33",
+        "report": "docs/content-review/sound-play-answer-privacy-06-2026-11-15.json",
+        "newBaseTasks": 0,
+        "correctedBaseTasks": 0,
+        "reviewedBaseTasks": 0,
+        "newVariants": 0,
+        "sourceAssertionsExecuted": 144,
+        "testsExecuted": false,
+        "typescriptExecuted": false,
+        "productionBuildExecuted": false,
+        "actualAudioVerified": false,
+        "physicalIPadVerified": false,
+        "realBrowserVerified": false,
+        "screenReaderVerified": false,
+        "complete": false
       }
     },
     "objectSoundFix": {
@@ -14564,6 +14584,25 @@
       "vitestExecuted": false,
       "fullTypecheck": false,
       "actualAudioVerified": false,
+      "browserVerified": false,
+      "physicalIPadVerified": false,
+      "newBaseTasks": 0,
+      "complete": false
+    },
+    "answerPrivacyQA": {
+      "date": "2026-11-15T08:00:31.742Z",
+      "locales": 12,
+      "modes": [
+        "oddOnset",
+        "removePart"
+      ],
+      "sourceAssertionsExecuted": 144,
+      "componentTestsAuthored": 24,
+      "vitestExecuted": false,
+      "fullTypecheck": false,
+      "productionBuild": false,
+      "actualAudioVerified": false,
+      "screenReaderVerified": false,
       "browserVerified": false,
       "physicalIPadVerified": false,
       "newBaseTasks": 0,
