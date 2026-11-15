@@ -3930,7 +3930,7 @@
     "language": "en-AU",
     "workstream": "sound-play",
     "outcome": "Lokaliserade Hör-knappen i 12 språk och rättade svensk fallback i da/de/sr/ko; ersatte föråldrad finsk routingförväntan.",
-    "summary": "Tvärspråklig kontroll inom Bornholmslek: samma explicita lokala röstknappstext och tillgängliga talprompt för båda nya övningarna. Testmatris beskriver kodintegrerade uppgifter och bortfiltrering av rain, snowstorm och ticking. Källassertioner har körts, men full projekt-Vitest/TSC/bygge, TTS, browser och iPad har inte körts.",
+    "summary": "Tvärspråklig kontroll inom Bornholmslek: samma explicita lokala röstknappstext och tillgängliga talprompt för båda nya övningarna. Testmatris beskriver kodintegrerade uppgifter och bortfiltrering av rain, snowstorm och ticking. Källassertioner har körts, men full projekt-Vitest/TSC/bygge, TTS, browser och iPad har inte körts. Extra ad-hoc V8-granskning efter första commit: 2 064 strukturella assertioner mot 465 befintliga källutmaningar och 492 sakljudskontroller i 12 språk, 0 strukturfynd. Inte språk-, TTS- eller enhetstest.",
     "remaining": "Riktad Vitest, full TSC/bygge, riktig tal-/språkacceptans för alla 12 språk och en-US/en-CA/en-AU, barns bildförståelse och rättigheter, webbläsarflöde och iPad. Isländska 204 och italienska 245 källutkast fortsatt 0 spelbara; tre regionala engelskor fortsatt 0 regionalt accepterade. Ingen manuell Cloudflare-deployment.",
     "newEntries": 0,
     "reviewedPairs": 0,
@@ -3939,11 +3939,12 @@
     "variants": 0,
     "newDraftBaseTasks": 0,
     "newPlayableBaseTasks": 0,
-    "sourceAssertionsExecuted": 56,
+    "sourceAssertionsExecuted": 2612,
     "testsExecuted": false,
     "actualAudioVerified": false,
     "physicalIPadVerified": false,
     "complete": false,
-    "report": "docs/content-review/sound-play-cross-locale-voice-01-2026-11-15.json"
+    "report": "docs/content-review/sound-play-cross-locale-voice-01-2026-11-15.json",
+    "machineStructureAuditedExistingChallengeBaseTasks": 465
   }
 ]

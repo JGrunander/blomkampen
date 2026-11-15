@@ -31,18 +31,26 @@
     ],
     "addedBaseTasks": 0,
     "correctedBaseTasks": 0,
-    "newPlayableBaseTasks": 0
+    "newPlayableBaseTasks": 0,
+    "machineStructureAuditedExistingChallengeBaseTasks": 465
   },
   "verification": {
     "performed": "Käll- och kontraktskontroll i V8 på färsk GitHub main",
-    "sourceAssertions": 56,
+    "sourceAssertions": 2612,
     "sourceFailures": 0,
     "vitestExecuted": false,
     "typescriptExecuted": false,
     "buildExecuted": false,
     "realVoiceListened": false,
     "realBrowserGame": false,
-    "physicalIPad": false
+    "physicalIPad": false,
+    "breakdown": {
+      "beforeCommitSourceContract": 56,
+      "afterCommitTwelveLanguageTaskSource": 2064,
+      "afterCommitTenObjectSoundMappingsPerLanguage": 492,
+      "allSourceFailures": 0,
+      "methods": "Source-level V8 checks, NOT Vitest/TS/real-audio or native assessment"
+    }
   },
   "open": "Riktad Vitest, full TSC/bygge, riktig tal-/språkacceptans för alla 12 språk och en-US/en-CA/en-AU, barns bildförståelse och rättigheter, webbläsarflöde och iPad. Isländska 204 och italienska 245 källutkast fortsatt 0 spelbara; tre regionala engelskor fortsatt 0 regionalt accepterade. Ingen manuell Cloudflare-deployment."
 }
