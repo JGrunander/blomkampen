@@ -1942,181 +1942,310 @@
     "complete": false,
     "blockSize": "2026-11-09 decision:aim for roughly double the previous comparable run when capacity and quality allow;reference80 authored pairs,targetaround160,neither a minimum nor ceiling. Continue coherent subblocks;share expensive checks safely,verify before saving;hourly schedule and language order unchanged.",
     "verificationPolicy": "Continue independent reviewed implementation while environment/device/audio checks remain explicitly open for fullReviewAfterControls. Actual build/code failures still block unsafe dependent work.",
-    "latestCheckpoint": "icelandic20",
+    "latestCheckpoint": "icelandic21",
     "latestVerifiedRun": {
-      "id": "icelandic20",
+      "id": "icelandic21",
       "label": "Stora arbetslistan – xx:16",
-      "date": "2026-11-15T09:33:30.335146+00:00",
-      "baseCommit": "84772602f513e3172bb4a29cb941de20f909c56b",
+      "date": "2026-11-15T10:41:24.971Z",
+      "baseCommit": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
       "complete": false,
-      "stage": "ordinary-primary-evidence-supplement-not-runtime",
-      "source": "content/source/icelandic-primary-evidence-20.json",
-      "report": "docs/content-review/icelandic-source-20.json",
-      "coverageReport": "docs/content-review/icelandic-coverage-20.json",
-      "scope": "Nio tidigare öppna primära lemma-/genusfakta för befintliga isländska substantiv kompletterade. 448 källkandidater och 5824 källpar bevaras; 0 nya kandidater, 0 nya eller omgranskade ledtrådspar och 0 spelbara tillägg.",
+      "stage": "ordinary-grammar-source-candidate-not-runtime",
+      "source": "content/source/icelandic-21.json",
+      "report": "docs/content-review/icelandic-source-21.json",
+      "coverageReport": "docs/content-review/icelandic-coverage-21.json",
+      "scope": "Tolv nya dolda isländska grammatikkandidater: tio nominativpluraler och två starka dåtidsformer i egna meningskontexter. Varje svar har individuellt nivåbeslut och 13 direkta/vaga uppslag. Totalt 460 kandidater: 400 vokabulär och 60 grammatik, 5980 källpar. 77 enkla vokabulärsvar är inte uppnått 400-mål. 0 spelbara tillägg.",
       "newEntries": 0,
       "reviewedPairs": 0,
       "publishedIcelandicEntries": 0,
       "sourceReviewCounters": {
-        "newStagedEntries": 0,
-        "stagedEntries": 448,
+        "newStagedEntries": 12,
+        "stagedEntries": 460,
         "vocabularyCandidates": 400,
-        "grammarCandidates": 48,
-        "newCandidateLookupPairs": 0,
-        "cumulativeCandidateLookupPairs": 5824,
-        "newPrimaryFacts": 9,
+        "grammarCandidates": 60,
+        "newNativeModelPairs": 12,
+        "newSupportPairs": 144,
+        "newCandidateLookupPairs": 156,
+        "cumulativeCandidateLookupPairs": 5980,
         "cumulativeLimitedVocabularyFacts": 139,
         "cumulativeOpenVocabularyFacts": 261
       },
-      "individualPrimaryFacts": [
+      "individualReview": [
         {
-          "entryId": "is.ordinary.19.03",
-          "word": "LUNGA",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "neuter",
-          "read": true,
-          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
-          "location": "PDF indices60–61, section6.3.3: lunga explicitly among weak neuter nouns; only lemma/gender recorded.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.01",
+          "baseEntryId": "is.ordinary.06.16",
+          "lemma": "HJARTA",
+          "word": "HJÖRTU",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Á teikningunni eru tvö ___ úr ólíkum dýrum.",
+          "level": "hard",
+          "levelReason": "A växlar till ö i vald pluralform.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.19.05",
-          "word": "NÝRA",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "neuter",
-          "read": true,
-          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
-          "location": "PDF indices60–61, section6.3.3: nýra explicitly among weak neuter nouns; only lemma/gender recorded.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.02",
+          "baseEntryId": "is.ordinary.01.17",
+          "lemma": "TRÉ",
+          "word": "TRÉ",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Þrjú ___ standa saman við stíginn.",
+          "level": "medium",
+          "levelReason": "Plural har samma tre bokstäver som singular; é bevaras.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.19.13",
-          "word": "BELTI",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "neuter",
-          "read": true,
-          "sourceUrl": "https://eirikur.hi.is/ordhlfr.pdf",
-          "location": "PDF index60, section6.3.3: belti explicitly in neuter discussion with kvæði; only lemma/gender recorded.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.03",
+          "baseEntryId": "is.ordinary.06.13",
+          "lemma": "HNÉ",
+          "word": "HNÉ",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Bæði ___ eru bogin þegar barnið situr.",
+          "level": "medium",
+          "levelReason": "Oförändrad pluralform med hn och é.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.19.04",
-          "word": "LIFUR",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "feminine",
-          "read": true,
-          "sourceUrl": "https://ait.arnastofnun.is/grein.php?id=703Two",
-          "location": "Section11.1.6: lifur explicitly under feminine noun classes with continuing modern inflection; limited contextual lemma/gender evidence.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.04",
+          "baseEntryId": "is.ordinary.02.09",
+          "lemma": "HÖND",
+          "word": "HENDUR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Báðar ___ eru hreinar eftir þvottinn.",
+          "level": "hard",
+          "levelReason": "Ö växlar till e och pluralen har ändelsen -ur.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index58: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.19.06",
-          "word": "VÖÐVI",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "masculine",
-          "read": true,
-          "sourceUrl": "https://ait.arnastofnun.is/grein.php?id=703Two",
-          "location": "Section11.1.4: vöðvi explicitly in masculine weak-noun discussion, including modern retention and insertion of v. Limited contextual gender evidence;not ending inference.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.05",
+          "baseEntryId": "is.ordinary.02.07",
+          "lemma": "TÖNN",
+          "word": "TENNUR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Börnin sýna hvítar ___ þegar þau brosa.",
+          "level": "hard",
+          "levelReason": "Ö växlar till e; dubbel-n och -ur bevaras i plural.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index62: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.02.28",
-          "word": "SMJÖR",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "neuter",
-          "read": true,
-          "sourceUrl": "https://ait.arnastofnun.is/grein.php?id=703Two",
-          "location": "Section11.1.4: smjör explicitly in neuter class list and discussion of present forms. Limited contextual lemma/gender evidence.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.06",
+          "baseEntryId": "is.ordinary.02.10",
+          "lemma": "FÓTUR",
+          "word": "FÆTUR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Báðir ___ eru í hlýjum sokkum.",
+          "level": "hard",
+          "levelReason": "Ó växlar till æ i oregelbunden plural.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.02.05",
-          "word": "NEF",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "neuter",
-          "read": true,
-          "sourceUrl": "https://enska.arnastofnun.is/is/ord/29641/tungumal/EN",
-          "location": "Official indexed headword nef,no hk. Direct open returned JavaScript shell;limited explicit headword fields only.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.07",
+          "baseEntryId": "is.ordinary.19.04",
+          "lemma": "LIFUR",
+          "word": "LIFRAR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Á myndinni eru tvær ___ úr tveimur dýrum.",
+          "level": "hard",
+          "levelReason": "Stamvokalen u faller bort före pluraländelsen -ar.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index57: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.02.39",
-          "word": "GLAS",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "neuter",
-          "read": true,
-          "sourceUrl": "https://islenskordabok.arnastofnun.is/ord/15714",
-          "location": "Official indexed headword glas,no hk. Direct open returned JavaScript shell;limited explicit headword fields only.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.08",
+          "baseEntryId": "is.ordinary.01.01",
+          "lemma": "KÖTTUR",
+          "word": "KETTIR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Tveir ___ sofa saman á mjúku teppi.",
+          "level": "hard",
+          "levelReason": "Ö växlar till e och pluralen slutar på -ir.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         },
         {
-          "entryId": "is.ordinary.02.40",
-          "word": "DISKUR",
-          "partOfSpeech": "noun",
-          "fact": "lemma-gender",
-          "grammaticalGender": "masculine",
-          "read": true,
-          "sourceUrl": "https://enska.arnastofnun.is/is/ord/8180/tungumal/EN",
-          "location": "Official indexed headword diskur,no kk. Direct open returned JavaScript shell;limited explicit headword fields only.",
-          "fullDictionaryEntryRead": false,
-          "fullMeaningAndNativeAcceptance": false,
-          "actualTTS": false
+          "entryId": "is.grammar.21.09",
+          "baseEntryId": "is.ordinary.06.18",
+          "lemma": "FINGUR",
+          "word": "FINGUR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Allir ___ á hendinni eru hreinir eftir handþvottinn.",
+          "level": "medium",
+          "levelReason": "Sex bokstäver; vald plural har samma stavning som singular.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.grammar.21.10",
+          "baseEntryId": "is.ordinary.02.45",
+          "lemma": "SÍMI",
+          "word": "SÍMAR",
+          "target": {
+            "grammaticalCase": "nominative",
+            "grammaticalNumber": "plural",
+            "definiteness": "indefinite"
+          },
+          "context": "Tveir ___ liggja hlið við hlið á borðinu.",
+          "level": "medium",
+          "levelReason": "Í bevaras när singularens -i ersätts av -ar.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://eirikur.hi.is/ordhlfr.pdf",
+            "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+          },
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.grammar.21.11",
+          "baseEntryId": "is.ordinary.03.23",
+          "lemma": "GRAFA",
+          "word": "GRÓF",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ hundurinn litla holu í garðinum.",
+          "level": "hard",
+          "levelReason": "Stark dåtid med vokalväxling a till ó; inget generellt -aði.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page60: explicit selected strong singular past form; printed page53 distinguishes first/third singular endings. Only the selected form recorded;own context independently unaccepted."
+          },
+          "independentNativeAcceptance": false
+        },
+        {
+          "entryId": "is.grammar.21.12",
+          "baseEntryId": "is.ordinary.03.21",
+          "lemma": "ÞRÍFA",
+          "word": "ÞREIF",
+          "target": {
+            "tense": "past",
+            "mood": "indicative",
+            "person": 3,
+            "grammaticalNumber": "singular"
+          },
+          "context": "Í gær ___ konan borðið eftir matinn.",
+          "level": "hard",
+          "levelReason": "Stark dåtid med í till ei; inte mekanisk -aði.",
+          "primaryFormEvidence": {
+            "read": true,
+            "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+            "location": "Printed page59: explicit selected strong singular past form; printed page53 distinguishes first/third singular endings. Only the selected form recorded;own context independently unaccepted."
+          },
+          "independentNativeAcceptance": false
         }
       ],
-      "reviewMethod": "Varje läst primärposition kopplas till exakt befintligt ID, valt lemma, ordklass och genus. Tidigare daterade källobservationer bevaras; supplement13,17 och20 tillämpas tillsammans. Inga definitioner, exempelmeningar eller paradigmer kopieras.",
+      "reviewMethod": "Tolv egna isländska meningskontexter med explicit målform, eget nivåbeslut och valt exakt svar. Befintliga lokaliserade böjningsinstruktioner och 156 tidigare betydelseankare återanvänds i nya par; det är inte 156 nya oberoende betydelseöversättningar. Bara individuellt lästa valda former tas som primärbelägg. Inga paradigmer eller exempelmeningar kopieras. Vokabulärens begränsade belägg räknas separat och förändras inte av grammatikformerna.",
+      "newBlockLevelCounts": {
+        "hard": 8,
+        "medium": 4
+      },
       "findings": [
         {
-          "id": "is20-open-noun-primary-facts",
-          "reproduction": "Kumulativ ledger efter19 markerar LUNGA, NÝRA, BELTI, LIFUR, VÖÐVI, SMJÖR, NEF, GLAS och DISKUR som öppna primära lemma/genusbekräftelser.",
-          "studentTeacherImpact": "Kandidaterna är dolda. Beläggen minskar kvarvarande källkontroll inför införandet; ingen publicerad elevregression eller ny språkacceptans påstås.",
-          "scope": "Nio metadatafakta för befintliga substantiv. Alla svar, nivåer, grammatiska tal och ledtrådar bevaras.",
-          "rootCause": "Tidigare block skilde modellbedömning från lästa individuella primärfakta; dessa belägg var inte registrerade.",
-          "fix": "Separat daterat evidenssupplement. LUNGA/NÝRA/BELTI namnges i neutrumavsnittet; LIFUR/VÖÐVI/SMJÖR har uttryckligt genus i språkvetenskaplig kontext med nutida former. NEF/GLAS/DISKUR stöds endast av explicita indexerade huvudordsfält.",
-          "retest": "Audit och ny testfil kontrollerar identitet, genus, dubbelräkning, oförändrat innehåll och avvisar falsk fullacceptans."
+          "id": "is21-number-and-strong-past",
+          "reproduction": "TRÉ, HNÉ och FINGUR har samma valda stavning i singular och plural. GRAFA och ÞRÍFA har starka dåtidsformer GRÓF respektive ÞREIF.",
+          "studentTeacherImpact": "En automatisk suffixregel skulle kunna ge fel svar eller fel grammatisk talmarkering vid framtida införande. Kandidaterna är dolda; ingen publicerad regression påstås.",
+          "scope": "Tolv nya grammatikkandidater med befintliga vokabulärföräldrar.",
+          "rootCause": "Isländsk böjning kan behålla stavningen eller byta stamvokal; ordets form kan inte härledas genom ett generellt påhängt suffix.",
+          "fix": "Explicit pluralmål i tio frågor, explicit indikativ tredje person singular dåtid i två. Varje svar kopplas till befintligt lemma-ID. TRÉ/HNÉ/FINGUR bevarar stavningen men får pluralmål. FÆTUR behåller det valda maskulina föräldragenuset; variation behandlas inte som automatiskt alias.",
+          "retest": "173 nya tester kontrollerar svar, Unicode, samtliga 156 faktiska ledtrådsuppslag, målform, nivåer, felaktig kontext/identitet och dubblering samt avvisar GRAFAÐI/ÞRÍFAÐI."
         }
       ],
       "readLimits": [
-        "NEF/GLAS/DISKUR-direktöppningar gav JavaScript-skal. Endast explicita indexerade huvudordsfält räknas; inte fullständig artikel eller ljud.",
-        "En automatiskt föreslagen relaterad SMJÖR-träff används inte som belägg; den explicita neutrumdiskussionen i primärartikeln används i stället.",
-        "PDF-sökningar utan match för gluggi, lampar, léttur, sterkur, kaldur, þurr och breiður ger inga nya belägg.",
-        "Screenshot-anrop gav endast textreferenser i tillgängligt svar; ingen visuell PDF-kontroll tillgodoräknas. Läsbara PDF-rader och avsnitt är beläggen.",
-        "Inget allmänt ändelsemönster, historiskt paradigm ensamt, faktiskt ordboksljud eller oberoende modersmålsacceptans tillgodoräknas."
+        "GRAFA och ÞRÍFA lästes i den primära listan över starka singulara dåtidsformer. Personmålet jämfördes med den explicita första/tredje-personstabellen.",
+        "TRÉ och HNÉ anges uttryckligen tillsammans i neutrumavsnittet; övriga nominalformer lästes i namngivna tabeller/diskussioner.",
+        "Sökningen efter BYGGJA gav ingen träff i den valda PDF:n. DREYMA visas som opersonligt och läggs inte in som vanlig nominativstyrd dåtidsfråga.",
+        "Vald form, modellgranskad egen mening och språk-/ljud-/enhetsacceptans är separata bevisnivåer. Inga fullständiga ordboksartiklar, faktisk TTS eller oberoende modersmålsacceptans påstås."
       ],
       "verification": {
-        "baseCheckpoint": "84772602f513e3172bb4a29cb941de20f909c56b",
+        "baseCheckpoint": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
         "contentBuild": true,
         "applicationTypecheck": true,
         "targetedLint": true,
         "productionBuild": true,
         "focusedTests": {
-          "passed": 6739,
-          "files": 24,
+          "passed": 6912,
+          "files": 25,
           "failed": 0,
-          "newEvidenceCases": 22
+          "newGrammarCases": 173
         },
         "actualTTS": false,
         "actualBrowser": false,
@@ -2124,11 +2253,11 @@
         "independentNativeSpeaker": false,
         "wholeRuntimeBankStructurallyIdentical": true,
         "visibleIcelandicLanguageOptions": 0,
-        "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all new evidence-identity and false-acceptance cases. Previous answers, levels and clue text preserved. Actual TTS/browser/iPad/native acceptance remain open.",
-        "typecheckRetestEnvironment": "NODE_OPTIONS=--max-old-space-size=4096; serial app tsc, no source/test exclusions."
+        "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all173 new grammar cases. Previous answers,levels and clue text preserved. Actual TTS/browser/iPad/native acceptance remain open.",
+        "typecheckEnvironment": "NODE_OPTIONS=--max-old-space-size=4096; serial app tsc, no source/test exclusions."
       },
       "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
-      "preservation": "Alla 448 kandidater och 5824 par bevaras. Färska Bornholmslek-filer, GUI-/ljudstatus och tidigare historikrader bevaras. Runtime 19450, danska 1705, isländska 0. Ingen språkaktivering, Cloudflare-prob, extra deployment eller schemaändring."
+      "preservation": "Alla 448 äldre kandidater och 5824 äldre källpar bevaras, liksom färska Bornholmslek-filer och tidigare historik/GUI-/ljudstatus. Runtime 19450, danska 1705, isländska 0. Ingen språkaktivering, Cloudflare-prob, manuell deployment eller schemaändring."
     },
     "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "checkpoints": {
@@ -2586,6 +2715,15 @@
         "source": "content/source/icelandic-primary-evidence-20.json",
         "report": "docs/content-review/icelandic-source-20.json",
         "stage": "ordinary-primary-evidence-supplement-not-runtime",
+        "newEntries": 0,
+        "reviewedPairs": 0
+      },
+      "icelandic21": {
+        "date": "2026-11-15T10:41:24.971Z",
+        "baseCommit": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
+        "source": "content/source/icelandic-21.json",
+        "report": "docs/content-review/icelandic-source-21.json",
+        "stage": "ordinary-grammar-source-candidate-not-runtime",
         "newEntries": 0,
         "reviewedPairs": 0
       }
@@ -46749,5 +46887,321 @@
     },
     "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
     "preservation": "Alla 448 kandidater och 5824 par bevaras. Färska Bornholmslek-filer, GUI-/ljudstatus och tidigare historikrader bevaras. Runtime 19450, danska 1705, isländska 0. Ingen språkaktivering, Cloudflare-prob, extra deployment eller schemaändring."
+  },
+  "icelandic21": {
+    "id": "icelandic21",
+    "label": "Stora arbetslistan – xx:16",
+    "date": "2026-11-15T10:41:24.971Z",
+    "baseCommit": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
+    "complete": false,
+    "stage": "ordinary-grammar-source-candidate-not-runtime",
+    "source": "content/source/icelandic-21.json",
+    "report": "docs/content-review/icelandic-source-21.json",
+    "coverageReport": "docs/content-review/icelandic-coverage-21.json",
+    "scope": "Tolv nya dolda isländska grammatikkandidater: tio nominativpluraler och två starka dåtidsformer i egna meningskontexter. Varje svar har individuellt nivåbeslut och 13 direkta/vaga uppslag. Totalt 460 kandidater: 400 vokabulär och 60 grammatik, 5980 källpar. 77 enkla vokabulärsvar är inte uppnått 400-mål. 0 spelbara tillägg.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedIcelandicEntries": 0,
+    "sourceReviewCounters": {
+      "newStagedEntries": 12,
+      "stagedEntries": 460,
+      "vocabularyCandidates": 400,
+      "grammarCandidates": 60,
+      "newNativeModelPairs": 12,
+      "newSupportPairs": 144,
+      "newCandidateLookupPairs": 156,
+      "cumulativeCandidateLookupPairs": 5980,
+      "cumulativeLimitedVocabularyFacts": 139,
+      "cumulativeOpenVocabularyFacts": 261
+    },
+    "individualReview": [
+      {
+        "entryId": "is.grammar.21.01",
+        "baseEntryId": "is.ordinary.06.16",
+        "lemma": "HJARTA",
+        "word": "HJÖRTU",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Á teikningunni eru tvö ___ úr ólíkum dýrum.",
+        "level": "hard",
+        "levelReason": "A växlar till ö i vald pluralform.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.02",
+        "baseEntryId": "is.ordinary.01.17",
+        "lemma": "TRÉ",
+        "word": "TRÉ",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Þrjú ___ standa saman við stíginn.",
+        "level": "medium",
+        "levelReason": "Plural har samma tre bokstäver som singular; é bevaras.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.03",
+        "baseEntryId": "is.ordinary.06.13",
+        "lemma": "HNÉ",
+        "word": "HNÉ",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Bæði ___ eru bogin þegar barnið situr.",
+        "level": "medium",
+        "levelReason": "Oförändrad pluralform med hn och é.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index60: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.04",
+        "baseEntryId": "is.ordinary.02.09",
+        "lemma": "HÖND",
+        "word": "HENDUR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Báðar ___ eru hreinar eftir þvottinn.",
+        "level": "hard",
+        "levelReason": "Ö växlar till e och pluralen har ändelsen -ur.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index58: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.05",
+        "baseEntryId": "is.ordinary.02.07",
+        "lemma": "TÖNN",
+        "word": "TENNUR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Börnin sýna hvítar ___ þegar þau brosa.",
+        "level": "hard",
+        "levelReason": "Ö växlar till e; dubbel-n och -ur bevaras i plural.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index62: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.06",
+        "baseEntryId": "is.ordinary.02.10",
+        "lemma": "FÓTUR",
+        "word": "FÆTUR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Báðir ___ eru í hlýjum sokkum.",
+        "level": "hard",
+        "levelReason": "Ó växlar till æ i oregelbunden plural.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.07",
+        "baseEntryId": "is.ordinary.19.04",
+        "lemma": "LIFUR",
+        "word": "LIFRAR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Á myndinni eru tvær ___ úr tveimur dýrum.",
+        "level": "hard",
+        "levelReason": "Stamvokalen u faller bort före pluraländelsen -ar.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index57: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.08",
+        "baseEntryId": "is.ordinary.01.01",
+        "lemma": "KÖTTUR",
+        "word": "KETTIR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Tveir ___ sofa saman á mjúku teppi.",
+        "level": "hard",
+        "levelReason": "Ö växlar till e och pluralen slutar på -ir.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.09",
+        "baseEntryId": "is.ordinary.06.18",
+        "lemma": "FINGUR",
+        "word": "FINGUR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Allir ___ á hendinni eru hreinir eftir handþvottinn.",
+        "level": "medium",
+        "levelReason": "Sex bokstäver; vald plural har samma stavning som singular.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.10",
+        "baseEntryId": "is.ordinary.02.45",
+        "lemma": "SÍMI",
+        "word": "SÍMAR",
+        "target": {
+          "grammaticalCase": "nominative",
+          "grammaticalNumber": "plural",
+          "definiteness": "indefinite"
+        },
+        "context": "Tveir ___ liggja hlið við hlið á borðinu.",
+        "level": "medium",
+        "levelReason": "Í bevaras när singularens -i ersätts av -ar.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://eirikur.hi.is/ordhlfr.pdf",
+          "location": "PDF index53: explicit selected nominative plural form in noun table/discussion. Only the selected mapping recorded. Own sentence independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.11",
+        "baseEntryId": "is.ordinary.03.23",
+        "lemma": "GRAFA",
+        "word": "GRÓF",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ hundurinn litla holu í garðinum.",
+        "level": "hard",
+        "levelReason": "Stark dåtid med vokalväxling a till ó; inget generellt -aði.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page60: explicit selected strong singular past form; printed page53 distinguishes first/third singular endings. Only the selected form recorded;own context independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      },
+      {
+        "entryId": "is.grammar.21.12",
+        "baseEntryId": "is.ordinary.03.21",
+        "lemma": "ÞRÍFA",
+        "word": "ÞREIF",
+        "target": {
+          "tense": "past",
+          "mood": "indicative",
+          "person": 3,
+          "grammaticalNumber": "singular"
+        },
+        "context": "Í gær ___ konan borðið eftir matinn.",
+        "level": "hard",
+        "levelReason": "Stark dåtid med í till ei; inte mekanisk -aði.",
+        "primaryFormEvidence": {
+          "read": true,
+          "url": "https://tungumalatorg.is/ifu/files/2011/08/Litli-m%C3%A1lfr%C3%A6%C3%B0ingurinn-%C3%AD-heild1.pdf",
+          "location": "Printed page59: explicit selected strong singular past form; printed page53 distinguishes first/third singular endings. Only the selected form recorded;own context independently unaccepted."
+        },
+        "independentNativeAcceptance": false
+      }
+    ],
+    "reviewMethod": "Tolv egna isländska meningskontexter med explicit målform, eget nivåbeslut och valt exakt svar. Befintliga lokaliserade böjningsinstruktioner och 156 tidigare betydelseankare återanvänds i nya par; det är inte 156 nya oberoende betydelseöversättningar. Bara individuellt lästa valda former tas som primärbelägg. Inga paradigmer eller exempelmeningar kopieras. Vokabulärens begränsade belägg räknas separat och förändras inte av grammatikformerna.",
+    "newBlockLevelCounts": {
+      "hard": 8,
+      "medium": 4
+    },
+    "findings": [
+      {
+        "id": "is21-number-and-strong-past",
+        "reproduction": "TRÉ, HNÉ och FINGUR har samma valda stavning i singular och plural. GRAFA och ÞRÍFA har starka dåtidsformer GRÓF respektive ÞREIF.",
+        "studentTeacherImpact": "En automatisk suffixregel skulle kunna ge fel svar eller fel grammatisk talmarkering vid framtida införande. Kandidaterna är dolda; ingen publicerad regression påstås.",
+        "scope": "Tolv nya grammatikkandidater med befintliga vokabulärföräldrar.",
+        "rootCause": "Isländsk böjning kan behålla stavningen eller byta stamvokal; ordets form kan inte härledas genom ett generellt påhängt suffix.",
+        "fix": "Explicit pluralmål i tio frågor, explicit indikativ tredje person singular dåtid i två. Varje svar kopplas till befintligt lemma-ID. TRÉ/HNÉ/FINGUR bevarar stavningen men får pluralmål. FÆTUR behåller det valda maskulina föräldragenuset; variation behandlas inte som automatiskt alias.",
+        "retest": "173 nya tester kontrollerar svar, Unicode, samtliga 156 faktiska ledtrådsuppslag, målform, nivåer, felaktig kontext/identitet och dubblering samt avvisar GRAFAÐI/ÞRÍFAÐI."
+      }
+    ],
+    "readLimits": [
+      "GRAFA och ÞRÍFA lästes i den primära listan över starka singulara dåtidsformer. Personmålet jämfördes med den explicita första/tredje-personstabellen.",
+      "TRÉ och HNÉ anges uttryckligen tillsammans i neutrumavsnittet; övriga nominalformer lästes i namngivna tabeller/diskussioner.",
+      "Sökningen efter BYGGJA gav ingen träff i den valda PDF:n. DREYMA visas som opersonligt och läggs inte in som vanlig nominativstyrd dåtidsfråga.",
+      "Vald form, modellgranskad egen mening och språk-/ljud-/enhetsacceptans är separata bevisnivåer. Inga fullständiga ordboksartiklar, faktisk TTS eller oberoende modersmålsacceptans påstås."
+    ],
+    "verification": {
+      "baseCheckpoint": "b25d44bd111d483cdae9faa9648e14af3d726b8c",
+      "contentBuild": true,
+      "applicationTypecheck": true,
+      "targetedLint": true,
+      "productionBuild": true,
+      "focusedTests": {
+        "passed": 6912,
+        "files": 25,
+        "failed": 0,
+        "newGrammarCases": 173
+      },
+      "actualTTS": false,
+      "actualBrowser": false,
+      "physicalIPad": false,
+      "independentNativeSpeaker": false,
+      "wholeRuntimeBankStructurallyIdentical": true,
+      "visibleIcelandicLanguageOptions": 0,
+      "scope": "Final serial Vitest suite with explicit 15-second per-test budget, app TSC, targeted ESLint and production build passed. Full selected suite includes all173 new grammar cases. Previous answers,levels and clue text preserved. Actual TTS/browser/iPad/native acceptance remain open.",
+      "typecheckEnvironment": "NODE_OPTIONS=--max-old-space-size=4096; serial app tsc, no source/test exclusions."
+    },
+    "next": "Fortsätt isländsk kategori- och tematäckning samt fler grammatikkontexter; förbered språkgränssnitt, tangentbord och röstval. 77 enkla vokabulärkandidater är inte uppnått 400-mål. 225 substantiv-, 7 infinitiv- och 29 adjektivbekräftelser återstår. Begränsade primära metadatafakta innebär inte oberoende betydelse-, ledtråds- eller språkacceptans. Håll isländska dolt tills införandet är klart. Dansk sång-/Trollmoruppföljning och faktisk TTS, webbläsare och fysisk iPad kvarstår separat. Därefter italienska → en-US → en-CA → en-AU, sedan Babblarna och full helspelsgranskning. Använd audit-icelandic-source-13.cjs med evidenssupplement13,17 och20 för aktuell kumulativ beläggsstatus; tidigare källfiler behåller sina daterade observationer.",
+    "preservation": "Alla 448 äldre kandidater och 5824 äldre källpar bevaras, liksom färska Bornholmslek-filer och tidigare historik/GUI-/ljudstatus. Runtime 19450, danska 1705, isländska 0. Ingen språkaktivering, Cloudflare-prob, manuell deployment eller schemaändring."
   }
 }
