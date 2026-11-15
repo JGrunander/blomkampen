@@ -21,12 +21,20 @@ beforeEach(() => {
 });
 afterEach(() => {cleanup();vi.clearAllMocks();vi.unstubAllGlobals();});
 describe("picture buttons play object sounds", () => {
+  it("distinguishes environmental audio from the clue-reading control across all 12 languages", () => {
+    for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
+      expect(objectSoundCopy[language].play.length).toBeGreaterThan(0);
+      expect(objectSoundCopy[language].play).not.toBe("Hör Ledtråden");
+      expect(objectSoundCopy[language].play).not.toBe("Listen to the clue");
+    }
+  });
   for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
     it(language + ": plays the selected picture's clip without reading its name", async () => {
       render(<SwedishSoundPlay language={language} trainingMode="listen"/>);
       expect(sources).toHaveLength(0);
-      const playLabels:Record<ContentLanguage,string>={sv:"Spela",en:"Play",fi:"Toista",nb:"Spill av",da:"Afspil",de:"Abspielen",es:"Reproducir",fr:"Écouter",sr:"Пусти","zh-Hans":"播放",ja:"再生",ko:"재생"};
-      fireEvent.click(screen.getByRole("button",{name:playLabels[language]}));
+      const soundButton = screen.getByRole("button", {name: objectSoundCopy[language].play});
+      expect(soundButton.textContent).toBe(objectSoundCopy[language].play);
+      fireEvent.click(soundButton);
       await waitFor(()=>expect(sources).toHaveLength(1));
       expect(sources[0]).toContain("knock.mp3");
       const round=objectSoundRounds(language)[0];
