@@ -204,7 +204,27 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
   function say(text: string) {
     stopPlayback();
-    if (!muted) void speakText(text, language);
+    // In the two oral challenges, picture-by-picture replay needs the same
+    // visible voice-error feedback as the main Hör/Listen control.
+    if (!challenge) {
+      if (!muted && !isAudioMuted()) void speakText(text, language);
+      return;
+    }
+    setAudioIssue("");
+    if (muted || isAudioMuted()) {
+      setAudioIssue(challengeVoice.muted);
+      return;
+    }
+    const generation = playbackGeneration.current;
+    void Promise.resolve(speakText(text, language)).then(result => {
+      // A later picture, Hör, mute or Nästa must never revive an old error.
+      if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
+      if (result === "unavailable" || result === "error") setAudioIssue(challengeVoice.failed);
+    }).catch(() => {
+      if (generation === playbackGeneration.current && !muted && !isAudioMuted()) {
+        setAudioIssue(challengeVoice.failed);
+      }
+    });
   }
 
   function next() {
