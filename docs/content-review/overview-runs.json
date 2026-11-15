@@ -4283,5 +4283,29 @@
     "complete": false,
     "report": "docs/content-review/sound-play-object-primary-action-09-2026-11-15.json",
     "counterScope": "12 befintliga språk × primär sakljudsknapp, endast text/ARIA/test. 0 nya/granskade/korrigerade ljudleksgrunduppgifter, 0 aktiverade ljud/bilder."
+  },
+  {
+    "id": "soundPlayObjectActionErrors10QA",
+    "date": "2026-11-15T11:49:55.244Z",
+    "label": "Bornholmslek – xx:46",
+    "language": "en-AU",
+    "workstream": "sound-play",
+    "outcome": "Sakljudens fel-/mute-instruktioner matchar nu synlig uppspelningsknapp i 12 språk; spansk TTS-fallback lokaliserad.",
+    "summary": "69 riktade JavaScript-källassertioner utan fynd. 12 språktexter granskade och korrigerade där tidigare namn var felaktigt; två spanska asynkrona felvägar korrigerade. 3 Vitest-fall skrivna men inte körda.",
+    "remaining": "Riktad Vitest, full TypeScript och produktionsbygge, verklig TTS/ljud, browser/skärmläsare, bildrättigheter/modersmål samt fysisk iPad återstår. Isländska 204 och italienska 245 källutkast fortsatt 0 spelbara; en-US/en-CA/en-AU inte regionalt godkända.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "sourceAssertionsExecuted": 69,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "report": "docs/content-review/sound-play-object-action-errors-10-2026-11-15.json",
+    "counterScope": "0 nya/granskade/korrigerade sakljudsgrunduppgifter; 12 språk × 10 befintliga ljud. Ljudklipp, svarsalternativ och alla språkbanker oförändrade."
   }
 ]

@@ -23,18 +23,18 @@ const labels: Record<ContentLanguage, string[]> = {
   ko: ["문","전화기","피아노","북","알람 시계","플루트","구급차","오토바이","비","기타","시계","카메라","눈보라"],
 };
 export const objectSoundCopy: Record<ContentLanguage, {mode: string; play: string; question: string; error: string; muted: string}> = {
-  sv: {mode:"Lyssna på ljud",play:"Spela",question:"Vad hör du?",error:"Ljudet kunde inte spelas. Tryck på Spela igen.",muted:"Ljudet är avstängt. Slå på ljudet och tryck på Spela upp igen."},
-  en: {mode:"Recognise sounds",play:"Play",question:"What can you hear?",error:"The sound could not play. Press Listen again.",muted:"Sound is off. Turn it on and press Play again."},
-  fi: {mode:"Tunnista ääni",play:"Toista",question:"Mitä kuulet?",error:"Ääntä ei voitu toistaa. Yritä uudelleen.",muted:"Ääni on pois päältä. Laita ääni päälle ja paina Kuuntele uudelleen."},
-  nb: {mode:"Kjenn igjen lyden",play:"Spill av",question:"Hva hører du?",error:"Lyden kunne ikke spilles av. Prøv igjen.",muted:"Lyden er slått av. Slå den på og trykk Spill av igjen."},
-  da: {mode:"Genkend lyden",play:"Afspil",question:"Hvad hører du?",error:"Lyden kunne ikke afspilles. Prøv igen.",muted:"Lyden er slået fra. Slå den til, og tryk Afspil igen."},
-  de: {mode:"Geräusche erkennen",play:"Abspielen",question:"Was hörst du?",error:"Der Ton konnte nicht abgespielt werden. Versuche es erneut.",muted:"Der Ton ist ausgeschaltet. Schalte ihn ein und drücke erneut auf Anhören."},
-  es: {mode:"Reconoce el sonido",play:"Reproducir",question:"¿Qué oyes?",error:"No se pudo reproducir el sonido. Inténtalo de nuevo.",muted:"El sonido está desactivado. Actívalo y pulsa Escuchar de nuevo."},
-  fr: {mode:"Reconnaître les sons",play:"Écouter",question:"Qu’entends-tu ?",error:"Le son n’a pas pu être lu. Réessaie.",muted:"Le son est coupé. Active-le et appuie à nouveau sur Écouter."},
-  sr: {mode:"Препознај звук",play:"Пусти",question:"Шта чујеш?",error:"Звук није могао да се пусти. Покушај поново.",muted:"Звук је искључен. Укључи звук и поново притисни Послушај."},
-  "zh-Hans": {mode:"辨认声音",play:"播放",question:"你听到了什么？",error:"无法播放声音。请重试。",muted:"声音已关闭。请打开声音，再按播放。"},
-  ja: {mode:"音を聞き分けよう",play:"再生",question:"何の音が聞こえる？",error:"音を再生できませんでした。もう一度試してください。",muted:"音がオフです。音をオンにして、もう一度再生してください。"},
-  ko: {mode:"소리 알아맞히기",play:"재생",question:"무슨 소리가 들리나요?",error:"소리를 재생할 수 없습니다. 다시 시도해 주세요.",muted:"소리가 꺼져 있어요. 소리를 켜고 다시 듣기를 눌러 주세요."},
+  sv: {mode:"Lyssna på ljud",play:"Spela",question:"Vad hör du?",error:"Ljudet kunde inte spelas. Tryck på Spela igen.",muted:"Ljudet är avstängt. Slå på ljudet och tryck på Spela igen."},
+  en: {mode:"Recognise sounds",play:"Play",question:"What can you hear?",error:"The sound could not play. Press Play again.",muted:"Sound is off. Turn it on and press Play again."},
+  fi: {mode:"Tunnista ääni",play:"Toista",question:"Mitä kuulet?",error:"Ääntä ei voitu toistaa. Paina Toista uudelleen.",muted:"Ääni on pois päältä. Laita ääni päälle ja paina Toista uudelleen."},
+  nb: {mode:"Kjenn igjen lyden",play:"Spill av",question:"Hva hører du?",error:"Lyden kunne ikke spilles av. Trykk Spill av igjen.",muted:"Lyden er slått av. Slå den på og trykk Spill av igjen."},
+  da: {mode:"Genkend lyden",play:"Afspil",question:"Hvad hører du?",error:"Lyden kunne ikke afspilles. Tryk Afspil igen.",muted:"Lyden er slået fra. Slå den til, og tryk Afspil igen."},
+  de: {mode:"Geräusche erkennen",play:"Abspielen",question:"Was hörst du?",error:"Das Geräusch konnte nicht abgespielt werden. Drücke erneut auf Abspielen.",muted:"Der Ton ist ausgeschaltet. Schalte ihn ein und drücke erneut auf Abspielen."},
+  es: {mode:"Reconoce el sonido",play:"Reproducir",question:"¿Qué oyes?",error:"No se pudo reproducir el sonido. Pulsa Reproducir otra vez.",muted:"El sonido está desactivado. Actívalo y pulsa Reproducir otra vez."},
+  fr: {mode:"Reconnaître les sons",play:"Écouter",question:"Qu’entends-tu ?",error:"Le son n’a pas pu être lu. Appuie à nouveau sur Écouter.",muted:"Le son est coupé. Active-le et appuie à nouveau sur Écouter."},
+  sr: {mode:"Препознај звук",play:"Пусти",question:"Шта чујеш?",error:"Звук није могао да се пусти. Поново притисни Пусти.",muted:"Звук је искључен. Укључи звук и поново притисни Пусти."},
+  "zh-Hans": {mode:"辨认声音",play:"播放",question:"你听到了什么？",error:"无法播放声音。请再次按播放。",muted:"声音已关闭。请打开声音，再按播放。"},
+  ja: {mode:"音を聞き分けよう",play:"再生",question:"何の音が聞こえる？",error:"音を再生できませんでした。もう一度「再生」を押してください。",muted:"音がオフです。音をオンにして、もう一度「再生」を押してください。"},
+  ko: {mode:"소리 알아맞히기",play:"재생",question:"무슨 소리가 들리나요?",error:"소리를 재생할 수 없어요. 다시 재생을 눌러 주세요.",muted:"소리가 꺼져 있어요. 소리를 켜고 재생을 다시 눌러 주세요."},
 };
 // Natural sounds lack a reliably recognisable source for young children.
 // Keep only one clock task; ticking and alarm-clock pictures are too easy to confuse.

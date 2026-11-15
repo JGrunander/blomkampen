@@ -22,7 +22,30 @@ beforeEach(() => {
 afterEach(() => {cleanup();vi.clearAllMocks();vi.unstubAllGlobals();});
 describe("picture buttons play object sounds", () => {
   it("distinguishes environmental audio from the clue-reading control across all 12 languages", () => {
-    for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
+    it("mentions the actual visible Play action in every locale's sound-error and mute guidance", () => {
+    const locales=Object.keys(objectSoundCopy) as ContentLanguage[];
+    expect(locales).toHaveLength(12);
+    for (const language of locales) {
+      const copy=objectSoundCopy[language];
+      expect(copy.error).toContain(copy.play);
+      expect(copy.muted).toContain(copy.play);
+    }
+  });
+  it("keeps Spanish when instruction speech is unavailable but the recorded sound can play", async () => {
+    vi.mocked(speakText).mockResolvedValueOnce("unavailable");
+    render(<SwedishSoundPlay language="es" trainingMode="listen"/>);
+    fireEvent.click(screen.getByRole("button",{name:"Reproducir"}));
+    await waitFor(()=>expect(screen.getByText(/No se pudo leer la instrucción en voz alta/).textContent).toContain("No se pudo leer la instrucción"));
+    expect(sources).toHaveLength(1);
+  });
+  it("keeps Spanish on a rejected instruction-voice promise and still starts the recorded sound", async () => {
+    vi.mocked(speakText).mockRejectedValueOnce(new Error("speech unavailable"));
+    render(<SwedishSoundPlay language="es" trainingMode="listen"/>);
+    fireEvent.click(screen.getByRole("button",{name:"Reproducir"}));
+    await waitFor(()=>expect(screen.getByText(/No se pudo leer la instrucción en voz alta/)).toBeTruthy());
+    expect(sources).toHaveLength(1);
+  });
+  for (const language of Object.keys(objectSoundCopy) as ContentLanguage[]) {
       expect(objectSoundCopy[language].play.length).toBeGreaterThan(0);
       expect(objectSoundCopy[language].play).not.toBe("Hör Ledtråden");
       expect(objectSoundCopy[language].play).not.toBe("Listen to the clue");
