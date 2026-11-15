@@ -13,6 +13,7 @@ import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } fro
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import { soundPracticeLabel } from "@/components/SoundPlayModePicker";
 import { createSoundPlayDeck, soundRoundStage } from "@/content/soundRoundQueue";
+import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
 import {englishChallengeSpokenPrompt} from "@/content/englishOralChallenges";
@@ -85,12 +86,20 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     "zh-Hans": "听提示", ja: "ヒントを聞く", ko: "힌트 듣기",
   };
   const challengeVoice = soundChallengeVoiceCopy[language];
-  const [cycle, setCycle] = useState(0);
-  const sessionKey = language + ":" + trainingMode;
-  const rounds = useMemo(() => {
-    const bank = playableSoundRounds(language, trainingMode);
-    return language === 'sv' || language === 'en' || language === 'fi' || language === 'nb' || language === 'da' || language === 'es' || language === 'fr' || language === 'de' || language === 'sr' || language === 'zh-Hans' || language === 'ja' || language === 'ko' ? createSoundPlayDeck(bank, trainingMode) : bank;
-  }, [language, trainingMode, cycle]);
+  const [cycle,setCycle]=useState(0);
+  const sessionKey=language+":"+trainingMode;
+  const adaptiveBlend=language==="sv"&&trainingMode==="compounds";
+  const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
+  const blendProgress=useRef({...initialBlendProgress});
+  const attemptedThisRound=useRef(false);
+  const introducedCategories=useRef(new Set<string>());
+  const bankRounds=useMemo(()=>{
+    const bank=playableSoundRounds(language,trainingMode);
+    return createSoundPlayDeck(bank,trainingMode);
+  },[language,trainingMode,cycle]);
+  const rounds=useMemo(()=>adaptiveBlend
+    ?bankRounds.filter(item=>blendLevelForRound(item)===blendLevel)
+    :bankRounds,[adaptiveBlend,bankRounds,blendLevel]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
@@ -148,6 +157,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       return;
     }
     const activity = item[3];
+    const categoryKey=[language,trainingMode,soundRoundStage(item),adaptiveBlend?blendLevel:""].join(":");
+    const firstInstruction=!introducedCategories.current.has(categoryKey);
     if (activity?.clip) {
       const generation = playbackGeneration.current;
       const startClip = () => {
@@ -165,9 +176,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         clip.onerror = onError;
         void clip.play().catch(onError);
       };
+      if(!firstInstruction){startClip();return;}
       void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : german ? " Hör zu und wähle ein Bild." : serbian ? " Слушај и изабери слику." : chinese ? " 请听声音，选择对应的图片。" : korean ? " 소리를 듣고 그림을 골라요." : japanese ? " 音を聞いて、絵を選ぼう。" : ""), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
+        if(result==="spoken")introducedCategories.current.add(categoryKey);
         if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
@@ -191,8 +204,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : danish ? danishChallengeSpokenPrompt(item) : spanish ? spanishChallengeSpokenPrompt(item) : french ? frenchChallengeSpokenPrompt(item) : german ? germanChallengeSpokenPrompt(item) : serbian ? serbianChallengeSpokenPrompt(item) : chinese ? chineseChallengeSpokenPrompt(item) : japanese ? japaneseChallengeSpokenPrompt(item) : korean ? koreanChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
-      void Promise.resolve(speakText(instruction + spokenQuestion, language)).then(result => {
+      const brief=!firstInstruction?shortSoundPrompt(item,language):undefined;
+      const syllableParts=activity?.spokenSegments?.join(" … ");
+      const firstSyllableIntro=adaptiveBlend&&syllableParts&&firstInstruction?"Sätt ihop stavelserna och välj rätt bild. … ":"";
+      const spoken=(firstInstruction?instruction+firstSyllableIntro:"")+(syllableParts??brief??spokenQuestion);
+      void Promise.resolve(speakText(spoken,language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
+        if(result==="spoken")introducedCategories.current.add(categoryKey);
         if (result === "unavailable" || result === "error") setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Kontrollér dansk stemme, og afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Kontroller norsk stemme og spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Tarkista suomenkielinen ääni ja kuuntele uudelleen." : english ? "The question could not be spoken. Check the English voice and press Listen again." : spanish ? "No se pudo leer la pregunta. Comprueba la voz en español y pulsa Reproducir." : french ? "La question n’a pas pu être lue. Vérifie la voix française." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Prüfe die deutsche Stimme und höre noch einmal zu." : serbian ? "Питање није могло да се прочита наглас. Проверите српски глас и покушајте поново." : chinese ? "无法朗读问题。请检查普通话语音，然后重新按播放。" : korean ? "한국어 음성을 확인하고 다시 재생해 주세요." : japanese ? "日本語の音声を確認して、もう一度再生してください。" : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
       }).catch(() => {
         if (generation === playbackGeneration.current && !muted && !isAudioMuted()) setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Kuuntele uudelleen." : english ? "The question could not be spoken. Press Listen again." : spanish ? "No se pudo leer la pregunta. Pulsa Reproducir otra vez." : french ? "La question n’a pas pu être lue. Réessaie." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Versuche es erneut." : serbian ? "Питање није могло да се прочита наглас. Покушајте поново." : chinese ? "无法朗读问题。请再按一次播放。" : korean ? "한국어 음성을 재생할 수 없어요. 다시 시도해 주세요." : japanese ? "音声を再生できませんでした。もう一度ためしてください。" : "Frågan kunde inte läsas upp. Tryck på Spela igen.");
@@ -209,6 +227,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setFeedback("");
     setSolved(false);
     setTaps(0);
+    introducedCategories.current.clear();
+    attemptedThisRound.current=false;
+    blendProgress.current={...initialBlendProgress};
+    setBlendLevel("easy");
   }, [sessionKey]);
 
 
@@ -241,7 +263,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     // Cancel the previous voice/clip synchronously before navigating.
     stopPlayback();
     setAudioIssue("");
-    const nextIndex = (index + 1) % rounds.length;
+    if(adaptiveBlend&&!attemptedThisRound.current)blendProgress.current=advanceBlendProgress(blendProgress.current,"skip");
+    attemptedThisRound.current=false;
+    const nextLevel=adaptiveBlend?blendProgress.current.level:blendLevel;
+    const levelChanged=nextLevel!==blendLevel;
+    const nextIndex=levelChanged?0:(index+1)%rounds.length;
+    if(levelChanged)setBlendLevel(nextLevel);
     setIndex(nextIndex);
     setFeedback("");
     setSolved(false);
@@ -261,6 +288,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const activity = round[3];
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
+  const concealAnswers=challenge||adaptiveBlend;
   const taskLabel = activity?.taps
     ? (danish ? (activity.unit === "words" ? "Tryk én gang pr. ord" : "Klap én gang pr. stavelse") : norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : spanish ? (activity.unit === "words" ? "Cuenta las palabras que escuchas" : "Da una palmada por cada sílaba") : french ? (activity.unit === "words" ? "Compte les mots entendus" : "Frappe pour chaque syllabe") : german ? (activity.unit === "words" ? "Zähle die gesprochenen Wörter" : "Klatsche die Silben") : serbian ? (activity.unit === "words" ? "Преброј изговорене речи" : "Пљесни за сваки слог") : chinese ? (activity.unit === "words" ? "听句子，数一数词语" : "听词语，拍拍音节") : korean ? (activity.unit === "words" ? "문장을 듣고 말 덩어리마다 한 번씩 눌러요" : "들리는 음절 수만큼 박수 쳐요") : japanese ? "拍（モーラ）の数だけたたこう" : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
     : challenge ? soundPracticeLabel(language, activity!.stage!) : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : serbian ? "Слушај и изабери слику" : chinese ? "听一听，选出对应的图片" : korean ? "잘 듣고 그림을 골라요" : japanese ? "音を聞いて絵をえらぼう" : "Lyssna och välj en bild";
@@ -277,6 +305,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }
   function choose(word: Word) {
     const correct = word === round[1];
+    if(adaptiveBlend&&!attemptedThisRound.current){
+      attemptedThisRound.current=true;
+      blendProgress.current=advanceBlendProgress(blendProgress.current,correct?"right":"wrong");
+    }
     const comparison = swedish && correct ? round[0].match(/^(Vad rimmar på|Vilket ord börjar med samma ljud som|Vilket ord slutar med samma ljud som) (.+)\?$/u) : null;
     const compound = swedish && correct ? round[0].match(/^Vilket ord får du av (.+) och (.+)\?$/u) : null;
     const explanation = correct && activity?.answerExplanation ? activity.answerExplanation : compound ? `${compound[1]} och ${compound[2]} blir ${word}.` : comparison ? (comparison[1] === "Vad rimmar på"
@@ -309,7 +341,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const serbianExplanation = serbianRhyme ? `${word} се римује са ${serbianRhyme[1]}.` : serbianOnset ? `${word} и ${serbianOnset[1]} почињу истим гласом.` : `${word}.`;
     const reply = soundPlayText(correct ? correctLabel + " " + (activity?.answerExplanation ?? (serbian ? serbianExplanation : german ? germanExplanation : danish ? danishExplanation : norwegian ? norwegianExplanation : english ? englishExplanation : explanation)) : local ? word + ". " + local.ui[1] : english ? "That is " + word + ". Try again." : "Det är " + word + ". Försök igen.");
     setSolved(correct);
-    setFeedback(reply);
+    setFeedback(adaptiveBlend&&!correct?"Försök igen.":reply);
     // Feedback is visual only; never start speech automatically after an answer.
   }
 
@@ -318,6 +350,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <div className="flex w-full justify-center sm:-mt-12">
       <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
       </div>
+      {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">Sätt ihop ord · {blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
       {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
         {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : chinese ? "循序练习" : korean ? "차근차근 연습" : japanese ? "じゅんばんにれんしゅう" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
       </p>}
@@ -349,7 +382,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div> : <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
           <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
           <button disabled={solved} onClick={() => choose(word)} className="flex min-h-32 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/85 p-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl sm:p-3"
-            aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
+            aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
               background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
@@ -357,11 +390,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
             {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="block text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
-            <span aria-hidden={challenge && !solved} className={challenge && !solved ? "hidden" : "mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]"}>{soundPlayText(word)}</span>
+            <span aria-hidden={concealAnswers && !solved} className={concealAnswers && !solved ? "hidden" : "mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]"}>{soundPlayText(word)}</span>
           </button>
-          <button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
+          {(!adaptiveBlend||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
-          </button>
+          </button>}
           </div>)}</div>}
         {solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
         {!solved && <p role="status">{oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback}</p>}
