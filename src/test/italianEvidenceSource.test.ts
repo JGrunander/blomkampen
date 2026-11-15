@@ -40,4 +40,16 @@ describe("It16 Bornholmslek: Italian source↔review evidence synchronization",(
   it("rejects duplicate ledger IDs",()=>expect(()=>run(d=>{
     d.queue.candidates[1].id=d.queue.candidates[0].id;
   })).toThrow(/duplicate ledger ID/));
+  it("keeps 20 Italian onset picture words aligned across both challenge banks",()=>{
+    expect(run().byMoment.oddOnset).toBe(20);
+  });
+  it("rejects a rooster icon for pollo in the source group",()=>expect(()=>run(d=>{
+    d.banks.onset.soundGroups.find((g:any)=>g.initial==="p").words.find((w:any)=>w.word==="pollo").picture="🐓";
+  })).toThrow(/pollo shown as rooster/));
+  it("rejects picture drift between Italian onset sources",()=>expect(()=>run(d=>{
+    d.banks["odd-onset"].tasks.find((x:any)=>x.id==="it-odd-onset-007").pictures[0].picture="🐓";
+  })).toThrow(/cross-bank picture drift/));
+  it("rejects incorrect two-versus-one initial families",()=>expect(()=>run(d=>{
+    d.banks["odd-onset"].tasks[0].sharedSpokenInitial="m";
+  })).toThrow(/two shared initial families/));
 });

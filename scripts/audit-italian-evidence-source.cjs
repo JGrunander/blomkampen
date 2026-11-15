@@ -39,6 +39,39 @@ function auditItalianEvidenceSource(queue,banks){
     check(b.status==="source-draft-not-playable"&&b.activeInGame===false,"source activated "+name);
     if("playableBaseTasks" in b)check(b.playableBaseTasks===0,"bank playable "+name);
   }
+  // It17: Italian onset/oddOnset source pictures must use one stable
+  // semantic key. This is source consistency, NOT native/child picture approval.
+  const onsetPictureByWord=new Map(),onsetFamilyByWord=new Map();
+  for(const group of banks.onset.soundGroups){
+    check(["m","p","f","s","l"].includes(group.initial),"unknown onset family");
+    for(const item of group.words){
+      check(!onsetPictureByWord.has(item.word),"duplicate onset word "+item.word);
+      check(typeof item.picture==="string"&&item.picture.length>0,
+        "blank onset picture "+item.word);
+      onsetPictureByWord.set(item.word,item.picture);
+      onsetFamilyByWord.set(item.word,group.initial);
+    }
+  }
+  check(onsetPictureByWord.size===20,"onset picture inventory");
+  // A rooster (gallo) is not the generic Italian pollo/chicken answer.
+  check(onsetPictureByWord.get("pollo")==="🐔","pollo shown as rooster");
+  for(const task of banks["odd-onset"].tasks){
+    check(task.spokenWords.length===3&&task.pictures.length===3,
+      "oddOnset picture count "+task.id);
+    for(let i=0;i<3;i++){
+      const picture=task.pictures[i];
+      check(picture.word===task.spokenWords[i],"spoken/picture order "+task.id);
+      check(onsetPictureByWord.has(picture.word),
+        "unknown oddOnset picture word "+task.id+"/"+picture.word);
+      check(picture.picture===onsetPictureByWord.get(picture.word),
+        "cross-bank picture drift "+task.id+"/"+picture.word);
+    }
+    check(task.spokenWords.filter(w=>onsetFamilyByWord.get(w)===task.sharedSpokenInitial).length===2,
+      "two shared initial families "+task.id);
+    check(task.spokenWords.filter(w=>onsetFamilyByWord.get(w)===task.oddSpokenInitial).length===1,
+      "one odd initial family "+task.id);
+  }
+
   const source=sourceRows(banks);
   const ids=new Set(),perMoment={};
   for(const s of source){

@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayItalianEvidenceConsistency16QA",
+    "latestCheckpoint": "soundPlayItalianPictureConsistency17QA",
     "complete": false,
     "resumeVocabularyAfter": "Prioriterade ljudlekar genomförda språk för språk; därefter återuppta språkordningen fi→nb→da→is→it→en-US→en-CA→en-AU från verifierat läge.",
     "planBeforeEachLanguage": [
@@ -12165,7 +12165,7 @@
     ],
     "countingPolicy": "Facit per talat exempel; aldrig universell regel baserad på blanksteg, tecken eller bokstäver. Öppet tills valt uttal är provlyssnat.",
     "widthGoal": "Jämförbar pedagogisk bredd med svensk referens344;1000 användbara varianter per tillämpligt moment är riktmärke, inte utfyllnadskrav.",
-    "report": "docs/content-review/sound-play-italian-evidence-sync-16-2026-11-15.json",
+    "report": "docs/content-review/sound-play-italian-picture-consistency-17-2026-11-15.json",
     "languages": {
       "sv": {
         "status": "Käll-/kodblock granskade;öppna slutkontroller",
@@ -13406,11 +13406,11 @@
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
         "testsExecutedInLatestBlock": false,
-        "latestCheckpoint": "soundPlayItalianEvidenceConsistency16QA",
-        "report": "docs/content-review/sound-play-italian-evidence-sync-16-2026-11-15.json",
+        "latestCheckpoint": "soundPlayItalianPictureConsistency17QA",
+        "report": "docs/content-review/sound-play-italian-picture-consistency-17-2026-11-15.json",
         "distinctDraftPictureConcepts": 35,
         "draftLengthDirectionVariants": 20,
-        "reviewedSourceDraftsInLatestBlock": 245,
+        "reviewedSourceDraftsInLatestBlock": 0,
         "latestFlowRehearsal": {
           "date": "2026-11-15T01:53:16.147Z",
           "sourceTasksValidated": 245,
@@ -13445,6 +13445,23 @@
           "actualAudioVerified": false,
           "browserVerified": false,
           "physicalIPadVerified": false,
+          "complete": false
+        },
+        "correctedOddOnsetPicturesInLatestBlock": 4,
+        "correctedOnsetSourcePictureKeysInLatestBlock": 1,
+        "lastPictureConsistencyQA": {
+          "date": "2026-11-15T17:51:42.512Z",
+          "v8AssertionsExecuted": 5622,
+          "negativeCasesRejected": 3,
+          "onsetReferenceWords": 20,
+          "oddOnsetTasksChecked": 20,
+          "correctedSemanticConcepts": 1,
+          "correctedQuestionPictures": 4,
+          "realItalianTTS": false,
+          "childPictureAcceptance": false,
+          "pictureRights": false,
+          "vitest": false,
+          "ipad": false,
           "complete": false
         }
       },
@@ -13518,7 +13535,7 @@
       "libraryFileId": "libfile_19675ca85a988191a8f917f578d1f15c",
       "status": "Bevarat; ej integrerat. Jämför färsk main före återanvändning."
     },
-    "next": "Fortsätt Bornholmslek separat språkvis. Kör CJS via Node i verklig projektmiljö, 10 riktade Vitest-fall, full TypeScript och bygge. Granska och provlyssna individuellt it-IT-modersmålsuttal, 1 282 öppna evidenskrav, verkliga bilder/rättigheter samt webbläsare och iPad innan någon av 245 italienska uppgifter aktiveras. Is204/0 och en-US/en-CA/en-AU fortsatt öppna; huvudlista xx:16 och 23:30 orörda.",
+    "next": "It17: picture semantic source correction saved, still unaccepted. Continue Italian source linguistic and child-picture review, 1 282 evidence checks, actual it-IT TTS and Node/Vitest/TSC/build/browser/iPad; do not activate 245 drafts. Is204 and en-US/en-CA/en-AU still open; xx:16 and 23:30 independent.",
     "latestVerifiedRun": "Is13: 204 isolerade källutkast, 1262 öppna evidenskrav, 3221 V8-kontroller, 0 spelbara.",
     "checkpoints": {
       "soundPlaySv01": {
@@ -14638,7 +14655,7 @@
       "physicalIPadVerified": false,
       "newPlayableBaseTasks": 0
     },
-    "lastRunAt": "2026-11-15T16:55:40.447Z"
+    "lastRunAt": "2026-11-15T17:51:42.512Z"
   },
   "recoveryRun43": {
     "date": "2026-11-11T23:28:57.612509Z",
