@@ -1,3 +1,4 @@
+import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import {soundPlayPictures, type SoundPlayRound} from "./swedishSoundPlayWords";
 // Individually authored oral contrasts; actual Swedish TTS listening remains open.
 const oddRows = [["katt","ko","bil","k","b"],["sol","sko","mus","s","m"],["fisk","får","hatt","f","h"],["bil","boll","ros","b","r"],["mus","måne","ko","m","k"],["hus","hund","sol","h","s"],["tåg","tiger","val","t","v"],["lampa","lejon","sko","l","s"],["räv","ros","bil","r","b"],["piano","päron","katt","p","k"],["hatt","häst","mus","h","m"],["gran","gris","båt","g","b"],["bok","buss","sol","b","s"],["trumma","tårta","ko","t","k"],["löv","lamm","boll","l","b"],["val","vattenmelon","räv","v","r"]] as const;
@@ -29,7 +30,7 @@ export function swedishChallengeSourceIntegrity(){
      !meta?.oralTaskId||ids.has(meta.oralTaskId)||!meta.answerExplanation||!swedishChallengeSpokenPrompt(r))
     throw new Error("Invalid Swedish oral source");
   ids.add(meta.oralTaskId);
-  if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||meta.compoundWord.replace(meta.removedPart,"")!==answer))
+  if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||!hasExactPartRemovalBoundary(meta.compoundWord,meta.removedPart,answer)))
     throw new Error("Invalid part removal");
  }
  return {odd:swedishOddOnsetRounds.length,removal:swedishRemovePartRounds.length};
