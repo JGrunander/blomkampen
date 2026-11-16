@@ -47,3 +47,21 @@ describe("Australian oral proposals are source-only and not activated",()=>{
   expect(()=>audit(x,source)).toThrow();
  });
 });
+
+describe("Written first-sound groups and source picture alignment",()=>{
+ const {rows,assertReviewedOnsetSounds}=require("../../scripts/audit-en-ca-au-oral-acceptance.cjs");
+ it("cross-checks 16 oral contrasts against a separate lexical onset inventory",()=>{
+  expect(assertReviewedOnsetSounds(rows(source,"onsetRows"))).toBe(80);
+ });
+ it("rejects a jointly falsified source/ledger sound-group label",()=>{
+  const wrong=source.replace('["cat","cow","dog","/k/","/d/"]','["cat","cow","dog","/d/","/k/"]');
+  const m=load("en-au");
+  m.tasks[0].sharedInitial="/d/";m.tasks[0].oddInitial="/k/";
+  expect(()=>audit(m,wrong)).toThrow(/English oral onset group/);
+ });
+ it("rejects valid but mismatched sound-picture candidates",()=>{
+  const m=load("en-au");
+  m.tasks[0].pictures[0]="wolf"; // real image, but spoken word remains cat
+  expect(()=>audit(m,source)).toThrow(/matching image/);
+ });
+});

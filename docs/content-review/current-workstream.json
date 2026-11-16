@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayEnAUWordPartBoundary25QA",
+    "latestCheckpoint": "soundPlayEnAUIndependentOnset26QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13582,7 +13582,7 @@
         "remaining": "34 ärvda och 0 nya grunduppgifter: en-CA verklig TTS, inhemsk fonologi, barns bildförståelse, bildlicens, Node/Vitest/TSC/bygge, browser och fysisk iPad återstår. Ingen regionrutt eller röst aktiverad. Särskild riskgranskning i docs/content-review/en-ca-oral-review-2026-11-15.json. Is 204/0 och It 245/0 öppna."
       },
       "en-AU": {
-        "status": "EnAU25: strikt gränskontroll för 74 befintliga delborttagningsuppgifter på sv/en/fi/nb/da; en-AU fortfarande 34 utkast, 0 spelbara.",
+        "status": "EnAU26: 16 ärvda förstaljudsgrupper oberoende källkontrollerade och källbild/läsord verifierade i en-CA och en-AU; 34 oaktiverade, 204 öppna regionala kontroller.",
         "sourceLanguage": "en",
         "locale": "en-AU",
         "inheritedBaseTasks": 34,
@@ -13598,9 +13598,9 @@
         "complete": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayEnAUWordPartBoundary25QA",
-        "report": "docs/content-review/sound-play-en-au-25-2026-11-16.json",
-        "remaining": "204/204 acceptansgrindar öppna: australiskt TTS/uttal, modersmålsbedömning, barns bildförståelse/rättigheter, verklig browser/iPad och full Node/Vitest/TSC/bygge. Inga regionala källutkast aktiverade.",
+        "latestCheckpoint": "soundPlayEnAUIndependentOnset26QA",
+        "report": "docs/content-review/sound-play-en-au-26-2026-11-16.json",
+        "remaining": "204/204 en-AU-acceptanskontroller öppna: lokal verklig röst/TTS, modersmål, barns bildsemantik/rättigheter, riktig browser och fysisk iPad; Node, Vitest, TSC, bygge ej verifierade. 0 regionalt spelbara.",
         "regionalSemanticCorrection20261116": {
           "date": "2026-11-16T01:54:30.082Z",
           "reviewedSourceBaseTasks": 34,
@@ -13611,6 +13611,23 @@
           "regionAcceptedBaseTasks": 0,
           "sourceV8Assertions": 770,
           "negativeCasesRejected": 12,
+          "actualTTS": false,
+          "physicalIPad": false
+        },
+        "independentOnsetSourceReview20261116": {
+          "date": "2026-11-16T03:51:56.549Z",
+          "sourceOnsetTasks": 16,
+          "uniqueWrittenWordsAnnotated": 34,
+          "sourceRemovalTasksRetained": 18,
+          "regions": [
+            "en-CA",
+            "en-AU"
+          ],
+          "isolatedV8Checks": 962,
+          "negativeMutationsRejected": 4,
+          "vitestWrittenNotExecuted": 3,
+          "newPlayableBaseTasks": 0,
+          "acceptedRegionTasks": 0,
           "actualTTS": false,
           "physicalIPad": false
         }

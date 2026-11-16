@@ -11,9 +11,33 @@ function rows(src,name){
  if(to<0)throw Error('Invalid '+name);
  return JSON.parse(src.slice(from+marker.length,to));
 }
+
+// Independently annotated written initial sounds for inherited English tasks.
+// Prevents jointly corrupted source + regional ledger. Not a real accent/TTS approval.
+const reviewedEnglishFirstSounds=Object.freeze({
+ cat:'/k/',cow:'/k/',dog:'/d/',sun:'/s/',sock:'/s/',bear:'/b/',
+ fish:'/f/',fox:'/f/',bus:'/b/',bed:'/b/',moon:'/m/',mouse:'/m/',
+ house:'/h/',horse:'/h/',tiger:'/t/',train:'/t/',wolf:'/w/',
+ lion:'/l/',leaf:'/l/',boat:'/b/',rabbit:'/r/',ring:'/r/',duck:'/d/',
+ pen:'/p/',pig:'/p/',goat:'/g/',grapes:'/g/',shell:'/ʃ/',ship:'/ʃ/',
+ chair:'/tʃ/',child:'/tʃ/',wheel:'/w/',key:'/k/',kite:'/k/'
+});
+function assertReviewedOnsetSounds(onset){
+ let checks=0;
+ const check=(v,s)=>{checks++;if(!v)throw Error('English oral onset group: '+s)};
+ onset.forEach(([first,second,odd,same,different],i)=>{
+  check(new Set([first,second,odd]).size===3,'three different words #'+(i+1));
+  check(same!==different,'two different initial sounds #'+(i+1));
+  check(reviewedEnglishFirstSounds[first]===same,'first '+first+' #'+(i+1));
+  check(reviewedEnglishFirstSounds[second]===same,'second '+second+' #'+(i+1));
+  check(reviewedEnglishFirstSounds[odd]===different,'odd '+odd+' #'+(i+1));
+ });
+ return checks;
+}
 function audit(ledger,source){
  let count=0;const ok=(v,s)=>{count++;if(!v)throw Error(ledger.locale+': '+s)};
  const onset=rows(source,'onsetRows'),removal=rows(source,'removalRows'),locales=['en-CA','en-AU'];
+ count+=assertReviewedOnsetSounds(onset);
  const pictures={...JSON.parse(read('src/content/englishSoundPlayPictures.json')),rain:'🌧️',clock:'🕰️',piano:'🎹',cup:'☕',pan:'🍳',snow:'❄️'};
  const allowedAU={
   'en-AU-remove-part-008':['sandcastle','sand','castle',['castle','key','ring'],'football','ball','foot',['foot','key','ring']],
@@ -38,6 +62,7 @@ function audit(ledger,source){
    const [a,b,c,s,d]=onset[i];
    ok(t.sourceId==='en-odd-onset-'+String(i+1).padStart(3,'0'),'source ID');
    ok(JSON.stringify(t.spokenWords)===JSON.stringify([a,b,c]),'spoken choices');
+   ok(JSON.stringify(t.pictures)===JSON.stringify(t.spokenWords),'each spoken word has its matching image in source order');
    ok(t.answer===c&&t.sharedInitial===s&&t.oddInitial===d,'phoneme grouping');
   }else{
    const j=i-16,[compound,part,answer,wrong1,wrong2]=removal[j];
@@ -73,4 +98,4 @@ if(require.main===module){
   console.log(JSON.stringify(audit(m,src)));
  }
 }
-module.exports={audit,rows};
+module.exports={audit,rows,assertReviewedOnsetSounds};
