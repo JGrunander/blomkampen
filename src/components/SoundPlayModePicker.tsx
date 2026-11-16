@@ -173,6 +173,8 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const japanese = language === "ja";
   const korean = language === "ko";
   const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
+  // Keep the advanced initial-sound challenge directly under the basic one.
+  const harderOnset = modes.find(mode => mode.value === "oddOnset");
   const title = korean ? "연습을 골라요" : japanese ? "れんしゅうをえらぶ" : chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : spanish ? "Elige un ejercicio" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const description = soundPracticeDescription(language, mode.value as SoundPlayMode);
@@ -208,7 +210,17 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
         <div className="overflow-y-auto overscroll-contain px-1 pb-1">
           <div className="grid gap-3 sm:grid-cols-2">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
           <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{korean ? "한 가지 놀이 고르기" : japanese ? "ひとつえらぼう" : serbian ? "Изабери једну вежбу" : german ? "Eine Übung wählen" : french ? "Choisir un exercice" : spanish ? "Elige una actividad" : danish ? "Vælg én øvelse" : norwegian ? "Velg én øvelse" : finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{modes.filter(mode => mode.value !== "course" && mode.value !== "all").map(card)}</div>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {modes.filter(mode => mode.value !== "course" && mode.value !== "all" && mode.value !== "oddOnset").map(mode =>
+              mode.value === "onset" && harderOnset
+                ? <div key="first-sound-family" className="flex min-w-0 flex-col gap-2">
+                    {card(mode)}
+                    <div role="group" aria-label={soundPracticeLabel(language, "onset") + " – " + soundPracticeLabel(language, "oddOnset")} className="ml-3 border-l-4 border-purple-200 pl-3">
+                      {card(harderOnset)}
+                    </div>
+                  </div>
+                : card(mode))}
+          </div>
         </div>
       </Dialog.Content>
     </Dialog.Portal>
