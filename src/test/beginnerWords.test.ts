@@ -41,4 +41,14 @@ describe("Blomkampen nybörjare – Swedish source integrity", () => {
     expect(() => beginnerChoices("APA", alphabet)).toThrow();
     expect(() => beginnerChoices("HU", alphabet)).toThrow();
   });
+  it("uses individual clues and rotates the two non-answer keys across rounds", () => {
+    expect(new Set(beginnerSwedishWords.map(item => item.clue))).toHaveProperty("size", 50);
+    for (const { word } of beginnerSwedishWords) {
+      const wrongKeys = [0, 1, 2, 3, 4].map(index =>
+        [...beginnerChoices(word, alphabet, index)].filter(letter => !word.includes(letter)).sort().join("")
+      );
+      expect(new Set(wrongKeys).size).toBeGreaterThan(1);
+    }
+  });
+
 });

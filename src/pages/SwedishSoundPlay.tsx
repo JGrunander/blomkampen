@@ -1,6 +1,7 @@
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
+import { beginnerWords } from "@/content/beginnerWords";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
 import {tapControlsFor} from "@/content/soundTapControlCopy";
 import {questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
@@ -60,7 +61,7 @@ export function Picture({ word }: { word: string }) {
 }
 type Word = string;
 
-export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all" }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode }) {
+export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
   const finnish = language === "fi";
@@ -271,6 +272,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setAudioIssue("");
     if(adaptiveBlend&&!attemptedThisRound.current)blendProgress.current=advanceBlendProgress(blendProgress.current,"skip");
     attemptedThisRound.current=false;
+    if (trainingMode === "course" && onCourseComplete && beginnerWords[language]?.length === 50 && index === rounds.length - 1) {
+      onCourseComplete();
+      return;
+    }
     const nextLevel=adaptiveBlend?blendProgress.current.level:blendLevel;
     const levelChanged=nextLevel!==blendLevel;
     const nextIndex=levelChanged?0:(index+1)%rounds.length;

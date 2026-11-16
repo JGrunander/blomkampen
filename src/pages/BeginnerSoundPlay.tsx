@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
@@ -29,6 +29,8 @@ export default function BeginnerSoundPlay({
   const [roundIndex, setRoundIndex] = useState(0);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
+  const [guessHistory, setGuessHistory] = useState<string[]>([]);
+  const playbackToken = useRef(0);
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const current = bank.length ? bank[roundIndex % bank.length] : undefined;
@@ -47,39 +49,66 @@ export default function BeginnerSoundPlay({
     setRoundIndex(0);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    setGuessHistory([]);
     setAudioIssue("");
+    playbackToken.current++;
     cancelSpeech();
     return () => cancelSpeech();
   }, [language]);
 
   const next = () => {
+    playbackToken.current++;
     cancelSpeech();
     setAudioIssue("");
     setRoundIndex(index => index + 1);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
+    setGuessHistory([]);
   };
 
   const guess = (letter: string) => {
     if (!answer || won || guessedLetters.has(letter) || !choices.has(letter)) return;
     setGuessedLetters(old => new Set(old).add(letter));
+    setGuessHistory(old => [...old, letter]);
     if (!answer.includes(letter)) setWrongGuesses(count => count + 1);
   };
 
-  const hear = () => {
+  const undo = () => {
+    if (won || guessHistory.length === 0) return;
+    const last = guessHistory[guessHistory.length - 1];
+    setGuessHistory(old => old.slice(0, -1));
+    setGuessedLetters(old => { const updated = new Set(old); updated.delete(last); return updated; });
+    if (!answer.includes(last)) setWrongGuesses(count => Math.max(0, count - 1));
+  };
+
+  const hear = useCallback(() => {
     if (!current) return;
+    const token = ++playbackToken.current;
     if (muted || isAudioMuted()) {
+      cancelSpeech();
       setAudioIssue("Ljudet är avstängt. Slå på ljudet och tryck på Hör igen.");
       return;
     }
     setAudioIssue("");
     cancelSpeech();
     void Promise.resolve(speakText(current.clue, language)).then(result => {
+      if (token !== playbackToken.current || isAudioMuted()) return;
       if (result === "unavailable" || result === "error") {
         setAudioIssue("Ledtråden kunde inte läsas upp. Läs texten och försök igen.");
       }
-    }).catch(() => setAudioIssue("Ledtråden kunde inte läsas upp."));
-  };
+    }).catch(() => {
+      if (token === playbackToken.current && !isAudioMuted()) {
+        setAudioIssue("Ledtråden kunde inte läsas upp.");
+      }
+    });
+  }, [current, language, muted]);
+
+  // Automatically read each new clue; Hör remains available for replay.
+  useEffect(() => {
+    if (!current) return;
+    hear();
+    return () => { playbackToken.current++; cancelSpeech(); };
+  }, [current, hear]);
 
   // Do not expose unreviewed or machine-translated content for a new language.
   if (!current) {
@@ -94,10 +123,17 @@ export default function BeginnerSoundPlay({
     <div className="hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-bold text-foreground">💡 Superlätt ledtråd</span>
-        <button type="button" onClick={next}
-          className="rounded-full bg-teal-500 px-4 py-2 font-extrabold text-white shadow-md hover:bg-teal-600">
-          Nytt ord
-        </button>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onClick={undo} disabled={won || guessHistory.length === 0}
+            aria-label="Ångra senaste bokstaven"
+            className="rounded-full border-2 border-purple-200 bg-white px-4 py-2 font-extrabold text-purple-950 disabled:opacity-40">
+            ↶ Ångra
+          </button>
+          <button type="button" onClick={next}
+            className="rounded-full bg-teal-500 px-4 py-2 font-extrabold text-white shadow-md hover:bg-teal-600">
+            Nytt ord
+          </button>
+        </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         <p className="flex-1 text-lg sm:text-xl text-foreground">{current.clue}</p>

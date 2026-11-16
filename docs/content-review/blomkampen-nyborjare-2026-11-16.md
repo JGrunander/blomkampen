@@ -25,3 +25,10 @@ Kontrollerade före sparning: 50 unika svenska ord; alla exakt tre olika bokstä
 6. Inga osäkra skrivningar direkt till main. Säkerställ exklusivt ägarskap och färsk main/expected SHA före integration; inga force pushes och ingen dubbel Cloudflare-deploy. Håll PR #50 som arbetsutkast tills kvalitetssäkrat. Markera test, sparad main, build och verifierad publicering separat.
 
 Övriga Bornholmslek-prioriteringar återupptas efter denna högst prioriterade uppgift.
+
+## Uppföljning i isolerad PR – 2026-11-17
+- Nybörjarläget spelar automatiskt upp varje ny ledtråd, med fortsatt Hör-knapp. Ljudavstängning och sena fel från tidigare uppläsningar hanteras separat, men faktisk svensk TTS har ännu inte provlyssnats.
+- Ångra senaste gissning återställer ordlucka eller felmarkering utan att återställa hela frågan. Nästa/Nytt ord återställer historiken.
+- I Öva stegvis leder Nästa efter sista övningen till Blomkampen nybörjare **endast** på språk som har en faktisk 50-ordsbank; övriga språk behåller sitt tidigare flöde.
+- Riktad källgranskning har kontrollerat svenskans 50 uppgifter och de nya kodvägarna. Den gamla onåbara `mode === "listen"`-jämförelsen efter tidig return är borttagen för att avlägsna TS2367-risk.
+- Endast draft-gren. Ingen full Vitest, tsc, lint, app-/innehållsbyggning, verklig TTS, webbläsare eller iPad kan ännu anges som godkänd. Samordning med GUI Version 4 och färsk main krävs före merge/publicering.

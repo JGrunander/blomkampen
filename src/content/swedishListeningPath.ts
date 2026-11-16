@@ -317,7 +317,7 @@ export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
   // The shared object-sound source keeps 10 distinct, allowed clips.
   if (mode === "listen") return objectSoundRounds("sv");
   const rows = examples[mode];
-  const activity = (answer: string) => mode === "listen" || mode === "phonemes" ? { clip: clips[answer] } : undefined;
+  const activity = (answer: string) => mode === "phonemes" ? { clip: clips[answer] } : undefined;
   const rounds: SoundPlayRound[] = rows.map(([question, answer, other, third], index) => {
     const choices = [other, third];
     choices.splice(index % 3, 0, answer);
