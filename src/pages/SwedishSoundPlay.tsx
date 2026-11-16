@@ -380,9 +380,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <>
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
         <div className="sound-play-sign-slot w-full">
-          {solved && <p role="status" className="sound-play-correct">
-            <Check size={28} strokeWidth={4} aria-hidden="true" /><span>{correctLabel}</span><span className="sr-only"> {soundPlayText(round[1])}.</span>
-          </p>}
+          <div role="status" aria-live="polite" aria-atomic="true">
+            {feedback && <p className="sound-play-correct" style={{ background: solved ? "#bbf7d0" : "#fef3c7", color: solved ? "#14532d" : "#78350f", borderColor: solved ? "#68b876" : "#d97706", fontSize: "clamp(1rem, 2.8vw, 1.6rem)", minHeight: "3.5rem" }}>
+              {solved && <Check size={28} strokeWidth={4} aria-hidden="true" />}
+              <span>{solved ? correctLabel : (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen")}</span>
+              <span className="sr-only"> {feedback}</span>
+            </p>}
+          </div>
         </div>
         <h2 className="sound-play-task min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
         <div className="sound-play-sign-slot w-full">
@@ -420,7 +424,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
-              background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
+              backgroundColor: "#bbf7d0",
+              backgroundImage: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
               borderColor: "#68b876",
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
@@ -434,8 +439,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>}
           </div>)}</div>}
-        {solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
-        {!solved && <p role="status">{oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback}</p>}
       </>
   </section>;
 }
