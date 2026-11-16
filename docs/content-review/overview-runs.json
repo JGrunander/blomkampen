@@ -4818,5 +4818,40 @@
     "physicalIPadVerified": false,
     "complete": false,
     "counterScope": "34 ärvda, 0 nya, 1 äldre oaktiverat en-AU-utkast korrigerat, 0 spelbara och 0 vanliga ord/ledtrådspar."
+  },
+  {
+    "id": "soundPlayEnAUWordPartBoundary25QA",
+    "date": "2026-11-16T02:55:16.044Z",
+    "label": "Bornholmslek – xx:46",
+    "workstream": "sound-play",
+    "language": "en-AU",
+    "outcome": "Fem befintliga borttagningsvalidatorer skärpta mot felaktig inre delborttagning; källprov godkänt, full tester och enheter öppna.",
+    "summary": "Ett gemensamt strikt gränsvillkor infördes för 74 befintliga Ta bort en del-uppgifter i sv18/en18/fi14/nb12/da12. Ingen grunduppgift, felbild eller facit ändrades; 4 otillåtna och 2 giltiga syntetiska exempel prövade. Tidigare .replace kunde felaktigt acceptera borttagning mitt i sammansatt ord. Ändringen gäller enbart Bornholmslek. Vitest-testkod (6 fall) tillagd, inte exekverad.",
+    "remaining": "en-AU fortfarande 34 oaktiverade utkast/204 öppna acceptanskontroller; full Node/Vitest/TSC/bygge, verklig TTS/modersmål, barns bildtolkning/rättigheter, browser/iPad kvar. Island204/0 och Italien245/0 orörda.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "checkedExistingByLanguage": {
+      "sv": 18,
+      "en": 18,
+      "fi": 14,
+      "nb": 12,
+      "da": 12
+    },
+    "sourceTasksChecked": 74,
+    "correctedDraftBaseTasks": 0,
+    "newDraftBaseTasks": 0,
+    "newPlayableBaseTasks": 0,
+    "regionAcceptedBaseTasks": 0,
+    "intentionalInvalidExamplesRejected": 4,
+    "validExamplesAccepted": 2,
+    "vitestCasesWritten": 6,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "counterScope": "74 befintliga grunduppgifter gränsvaliderade, 0 nya eller rättade ord/facit, 0 spelbara tillkom. Ljud/regionacceptans helt öppen."
   }
 ]
