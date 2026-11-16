@@ -5135,5 +5135,32 @@
     "physicalIPadVerified": false,
     "complete": false,
     "counterScope": "142 redan befintliga svenska/engelska/koreanska källledord (24+96+22); inga nya grunduppgifter, aktiveringar eller godkända regionala prov."
+  },
+  {
+    "id": "soundPlayEnAU36SourceProvenanceQA",
+    "date": "2026-11-16T12:09:25.508Z",
+    "language": "en-AU",
+    "label": "Bornholmslek – xx:46",
+    "workstream": "sound-play",
+    "outcome": "Kopplade regionala granskningsköer till aktuell faktisk engelsk käll-SHA och skärpte källintegritet utan att aktivera fler uppgifter.",
+    "summary": "Jämförde 16 första ljud + 18 sammansatta borttagningar mellan gammal och ny engelsk källbank (identiska grunduppgifter); båda en-AU/en-CA-ledgers uppdaterade till faktiskt SHA. 964 strukturella JS-kontroller utförda via isolerad koppling till 34+34 regionala källrader. Gammal SHA avvisades. 2 Vitest-fall skrivna, inte körda.",
+    "remaining": "En-AU 34 oaktiverade utkast/204 öppna prov. Verklig TTS, native/bilder/rättigheter, full Vitest/TSC/build, browser och iPad återstår; Cloudflare Workers Builds tidigare failure, ingen verifierad ny publicering.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "sourceBaseIdentitiesReviewed": 34,
+    "regionalLedgerRecordsChecked": 68,
+    "sourceAssertionsExecuted": 964,
+    "staleSourceRejected": true,
+    "vitestCasesWritten": 2,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "newPlayableBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "regionAcceptedBaseTasks": 0,
+    "complete": false
   }
 ]

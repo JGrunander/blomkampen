@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayEndingShortReplay35QA",
+    "latestCheckpoint": "soundPlayEnAU36SourceProvenanceQA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13598,7 +13598,7 @@
         "complete": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayEndingShortReplay35QA",
+        "latestCheckpoint": "soundPlayEnAU36SourceProvenanceQA",
         "report": "docs/content-review/sound-play-en-au-26-2026-11-16.json",
         "remaining": "en-AU fortsatt 34 oaktiverade utkast/204 öppna acceptanser, ingen spelbar eller regionalt godkänd. Fullständig projekt-Vitest, TypeScript och produktionsbygge samt faktisk TTS, native, bildrättigheter, webbläsare/iPad återstår. GH Workers Builds är rött redan före nya kortfrågor; verklig CF-fellogg krävs.",
         "regionalSemanticCorrection20261116": {
@@ -13629,6 +13629,26 @@
           "newPlayableBaseTasks": 0,
           "acceptedRegionTasks": 0,
           "actualTTS": false,
+          "physicalIPad": false
+        },
+        "regionalSourceProvenanceQA": {
+          "date": "2026-11-16T12:09:25.508Z",
+          "sourceBlobSha": "ee8c7b4e5efda7c72e8c017131150d03935cee74",
+          "oldBlobSha": "f58623423df2de2086c09e5f0a250007c98babf6",
+          "inheritedSourceBaseIdentities": 34,
+          "onsetSourceTasks": 16,
+          "removePartSourceTasks": 18,
+          "regionalLedgers": [
+            "en-CA",
+            "en-AU"
+          ],
+          "isolatedSourceAssertions": 964,
+          "staleHashRejected": true,
+          "vitestCasesWrittenNotRun": 2,
+          "newPlayableBaseTasks": 0,
+          "acceptedRegionalTasks": 0,
+          "actualTTS": false,
+          "realBrowser": false,
           "physicalIPad": false
         }
       }

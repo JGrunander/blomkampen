@@ -1,8 +1,10 @@
 'use strict';
 const fs=require('node:fs');
+const {createHash}=require('node:crypto');
 const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function sourceBlobSha(src){return createHash('sha1').update('blob '+Buffer.byteLength(src)+'\0').update(src).digest('hex');}
 function rows(src,name){
  if(!['onsetRows','removalRows'].includes(name))throw Error('Unexpected array');
  const marker='const '+name+' = ',from=src.indexOf(marker);
@@ -36,6 +38,7 @@ function assertReviewedOnsetSounds(onset){
 }
 function audit(ledger,source){
  let count=0;const ok=(v,s)=>{count++;if(!v)throw Error(ledger.locale+': '+s)};
+ ok(ledger.englishSourcePath==='src/content/englishOralChallenges.ts'&&ledger.englishSourceSha===sourceBlobSha(source),'source blob SHA mismatch; re-review changed English source');
  const onset=rows(source,'onsetRows'),removal=rows(source,'removalRows'),locales=['en-CA','en-AU'];
  count+=assertReviewedOnsetSounds(onset);
  const pictures={...JSON.parse(read('src/content/englishSoundPlayPictures.json')),rain:'🌧️',clock:'🕰️',piano:'🎹',cup:'☕',pan:'🍳',snow:'❄️'};
@@ -98,4 +101,4 @@ if(require.main===module){
   console.log(JSON.stringify(audit(m,src)));
  }
 }
-module.exports={audit,rows,assertReviewedOnsetSounds};
+module.exports={audit,rows,assertReviewedOnsetSounds,sourceBlobSha};

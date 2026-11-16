@@ -3,7 +3,7 @@ import {createRequire} from "node:module";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 const require=createRequire(import.meta.url);
-const {audit}=require("../../scripts/audit-en-ca-au-oral-acceptance.cjs");
+const {audit,sourceBlobSha}=require("../../scripts/audit-en-ca-au-oral-acceptance.cjs");
 const source=readFileSync(resolve(process.cwd(),"src/content/englishOralChallenges.ts"),"utf8");
 const load=(loc:string)=>JSON.parse(readFileSync(resolve(process.cwd(),`docs/content-review/${loc}-oral-review-2026-11-15.json`),"utf8"));
 describe("English Canadian/Australian oral challenge source-only review",()=>{
@@ -57,11 +57,23 @@ describe("Written first-sound groups and source picture alignment",()=>{
   const wrong=source.replace('["cat","cow","dog","/k/","/d/"]','["cat","cow","dog","/d/","/k/"]');
   const m=load("en-au");
   m.tasks[0].sharedInitial="/d/";m.tasks[0].oddInitial="/k/";
+  m.englishSourceSha=sourceBlobSha(wrong);
   expect(()=>audit(m,wrong)).toThrow(/English oral onset group/);
  });
  it("rejects valid but mismatched sound-picture candidates",()=>{
   const m=load("en-au");
   m.tasks[0].pictures[0]="wolf"; // real image, but spoken word remains cat
   expect(()=>audit(m,source)).toThrow(/matching image/);
+ });
+});
+
+
+describe("Regional oral source provenance",()=>{
+ it("accepts the current Git-blob SHA in both review queues",()=>{
+  for(const loc of ["en-ca","en-au"])expect(load(loc).englishSourceSha).toBe(sourceBlobSha(source));
+ });
+ it("refuses silently stale source provenance before any acceptances",()=>{
+  const m=load("en-au");m.englishSourceSha="f58623423df2de2086c09e5f0a250007c98babf6";
+  expect(()=>audit(m,source)).toThrow(/source blob SHA mismatch/);
  });
 });
