@@ -2,11 +2,13 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, ChevronDown, X } from "lucide-react";
 import { localSoundPlay } from "@/content/localSoundPlay";
+import { beginnerWords } from "@/content/beginnerWords";
 import type { ContentLanguage } from "@/content/validation";
 import { swedishPracticeModes, type PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import { englishModes } from "@/content/englishSoundPlay";
 
 const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> = {
+  beginner: ["Blomkampen nybörjare", "Tre bokstäver, fem val. Den sista övningen.", "Blomkampen beginner", "Three letters and five choices."],
   course: ["Träna steg för steg", "Följ övningarna i en bestämd ordning.", "Step by step", "Follow the activities in a set order."],
   all: ["Blanda övningar", "Få olika sorters övningar i slumpad ordning.", "Mixed practice", "Try different activities in random order."],
   listen: ["Lyssna på ljud", "Vad är det som låter?", "Recognise sounds", "What can you hear?"],
@@ -25,7 +27,7 @@ const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> 
   last: ["Lyssna – sist", "Vilket ord hörde du sist?", "Listen – last", "Which word did you hear last?"],
 };
 const icons: Partial<Record<SoundPlayMode, string>> = {
-  course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "🔢", syllables: "👏", quantity: "⏱️",
+  beginner: "🌸", course: "👣", all: "🔀", listen: "👂", rhyme: "💬", sentence: "🔢", syllables: "👏", quantity: "⏱️",
   compounds: "🧩", removePart: "✂️", onset: "🔊", oddOnset: "🔍", ending: "🔊", phonemes: "👂", memory: "🧠", first: "👂", middle: "👂", last: "👂",
 };
 const norwegianDescriptions: Partial<Record<SoundPlayMode, string>> = {
@@ -138,6 +140,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
   oddOnset: "Vaikeampi alkuäännetehtävä: kaksi alkaa samalla äänteellä, yksi eri äänteellä.",
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
+  if (mode === "beginner") return "Blomkampen nybörjare";
   const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
   // Local compound tasks use the "compounds" stage, while their selector uses "blend".
   const pickerMode = language !== "sv" && language !== "en" && mode === "compounds" ? "blend" : mode;
@@ -221,6 +224,15 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
                   </div>
                 : card(mode))}
           </div>
+          {beginnerWords[language]?.length === 50 && <div className="mt-5 border-t-2 border-purple-200 pt-4">
+            <h3 className="mb-2 font-extrabold text-purple-950">Sista övningen</h3>
+            <button type="button" aria-pressed={value === "beginner"}
+              onClick={() => { onChange("beginner"); setOpen(false); }}
+              className={`flex min-h-20 w-full items-center gap-3 rounded-2xl border-2 p-4 text-left font-extrabold text-purple-950 ${value === "beginner" ? "border-purple-500 bg-purple-100" : "border-purple-100 bg-white/80 hover:border-purple-300"}`}>
+              <span aria-hidden="true" className="text-3xl">🌸</span>
+              <span>Blomkampen nybörjare<span className="mt-1 block text-sm font-normal">50 superlätta ord · 3 bokstäver · 2 extra bokstavsval</span></span>
+            </button>
+          </div>}
         </div>
       </Dialog.Content>
     </Dialog.Portal>
