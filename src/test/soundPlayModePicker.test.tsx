@@ -27,3 +27,33 @@ test('English mode names and descriptions stay in English and closing preserves 
   expect(screen.queryByRole('dialog')).toBeNull();
   cleanup();
 });
+
+test('nests the harder Swedish first-sound activity and keeps Ta bort en del separate', () => {
+  const changed = vi.fn();
+  render(<SoundPlayModePicker language="sv" value="onset" onChange={changed}/>);
+  fireEvent.click(screen.getByRole('button', {name:'Välj träning'}));
+  const group=screen.getByRole('group', {name:'Första ljudet – Vilket ord börjar annorlunda?'});
+  const hard=screen.getByRole('button', {name:/Vilket ord börjar annorlunda\?/});
+  const remove=screen.getByRole('button', {name:/Ta bort en del/});
+  expect(group.contains(hard)).toBe(true);
+  expect(group.contains(remove)).toBe(false);
+  expect(screen.getAllByRole('button', {name:/Vilket ord börjar annorlunda\?/})).toHaveLength(1);
+  fireEvent.click(hard);
+  expect(changed).toHaveBeenCalledWith('oddOnset');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  cleanup();
+});
+test('keeps the English initial-sound levels in one accessible group', () => {
+  const changed=vi.fn();
+  render(<SoundPlayModePicker language="en" value="oddOnset" onChange={changed}/>);
+  fireEvent.click(screen.getByRole('button', {name:'Choose your practice'}));
+  const group=screen.getByRole('group', {name:'First sounds – Find the different first sound'});
+  const hard=screen.getByRole('button', {name:/Find the different first sound/});
+  expect(group.contains(hard)).toBe(true);
+  expect(hard.getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getAllByRole('button', {name:/Find the different first sound/})).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', {name:/First sounds Which words/}));
+  expect(changed).toHaveBeenCalledWith('onset');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  cleanup();
+});
