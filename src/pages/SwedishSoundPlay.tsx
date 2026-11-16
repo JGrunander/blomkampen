@@ -380,9 +380,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <>
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
         <div className="sound-play-sign-slot w-full">
-          {solved && <p role="status" className="sound-play-correct">
-            <Check size={28} strokeWidth={4} aria-hidden="true" /><span>{correctLabel}</span><span className="sr-only"> {soundPlayText(round[1])}.</span>
-          </p>}
+          <div role="status" aria-live="polite" aria-atomic="true">
+            {feedback && <p className="sound-play-correct" style={{ background: solved ? "#bbf7d0" : "#fef3c7", color: solved ? "#14532d" : "#78350f", borderColor: solved ? "#68b876" : "#d97706", fontSize: "clamp(1rem, 2.8vw, 1.6rem)", minHeight: "3.5rem" }}>
+              {solved && <Check size={28} strokeWidth={4} aria-hidden="true" />}
+              <span>{solved ? correctLabel : (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen")}</span>
+              <span className="sr-only"> {feedback}</span>
+            </p>}
+          </div>
         </div>
         <h2 className="sound-play-task min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
         <div className="sound-play-sign-slot w-full">
@@ -416,23 +420,25 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div> : <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
           <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
-          <button disabled={solved} onClick={() => choose(word)} className="flex min-h-32 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-purple-100 bg-white/85 p-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl sm:p-3"
+          <button disabled={solved} onClick={() => choose(word)} className="relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-teal-800 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
             aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
               color: "#14532d",
-              background: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
+              backgroundColor: "#bbf7d0",
+              backgroundImage: "linear-gradient(155deg, #ecfccb, #bbf7d0)",
               borderColor: "#68b876",
               boxShadow: "0 3px 0 #68b876, 0 5px 10px #16653422",
             } : undefined}>
+            {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
+            <span className="grid aspect-square w-[85%] max-w-36 shrink-0 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
             {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="block text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
+            </span>
             <span aria-hidden={concealAnswers && !solved} className={concealAnswers && !solved ? "hidden" : "mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]"}>{soundPlayText(word)}</span>
           </button>
           {(!adaptiveBlend||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>
           </button>}
           </div>)}</div>}
-        {solved && feedback && <p role="status" className="text-base font-semibold text-green-900">{feedback}</p>}
-        {!solved && <p role="status">{oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback}</p>}
       </>
   </section>;
 }
