@@ -60,11 +60,12 @@ export function swedishProgressiveBlendRounds():SoundPlayRound[]{
   }];
  });
 }
-/** Obtain a spoken rhyme cue only from the original local source template. */
-function rhymeCueFromQuestion(question:string,language:ContentLanguage):string|undefined{
- const template=language==="sv"?"Vad rimmar på %?"
-  :language==="en"?"What rhymes with %?"
-  :localizedActivities[language].questions[0];
+/** Extract the audible word using the exact source-language question template.
+ * Preserve initial-sound contrasts in each language; do not guess from spelling. */
+function oralCueFromQuestion(question:string,language:ContentLanguage,kind:"rhyme"|"onset"):string|undefined{
+ const template=language==="sv"?(kind==="rhyme"?"Vad rimmar på %?":"Vilket ord börjar med samma ljud som %?")
+  :language==="en"?(kind==="rhyme"?"What rhymes with %?":"Which word starts with the same sound as %?")
+  :localizedActivities[language].questions[kind==="rhyme"?0:1];
  const marker=template.indexOf("%");
  if(marker<0||template.indexOf("%",marker+1)!==-1)return undefined;
  const prefix=template.slice(0,marker),suffix=template.slice(marker+1);
@@ -83,8 +84,9 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
   if(choices.length!==3||new Set(choices).size!==3)return undefined;
   return choices.join(" … ");
  }
- if(!activity?.stage||activity.stage==="rhyme"){
-  const cue=rhymeCueFromQuestion(question,language);
+ if(!activity?.stage||activity.stage==="rhyme"||activity.stage==="onset"){
+  const cue=oralCueFromQuestion(question,language,"rhyme")
+   ??oralCueFromQuestion(question,language,"onset");
   if(cue!==undefined)return cue;
  }
  if(activity?.stage==="removePart"&&activity.compoundWord&&activity.removedPart){

@@ -1,5 +1,7 @@
 import {describe,it,expect} from "vitest";
 import type {ContentLanguage} from "../content/validation";
+import {localRounds} from "../content/localSoundPlay";
+import activities from "../content/soundPlay/activities.json";
 import type {SoundPlayRound} from "../content/swedishSoundPlayWords";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 import {swedishOddOnsetRounds} from "../content/swedishOralChallenges";
@@ -49,5 +51,26 @@ describe("Bornholmslek: short listening cues and visible picture order",()=>{
   expect(shortSoundPrompt(withStaleSequence,"sv")).toBe(visible.join(" … "));
   const invalid:SoundPlayRound=[source[0],source[1],[source[2][0],source[2][0],source[2][2]],source[3]];
   expect(shortSoundPrompt(invalid,"sv")).toBeUndefined();
+ });
+
+ it.each(["fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"] as const)
+ ("onset source-word replay is short in %s",language=>{
+   const rounds=localRounds(language,"onset");
+   const source=activities[language].exercise[1];
+   expect(rounds).toHaveLength(264);
+   for(let i=0;i<rounds.length;i++){
+     const round=rounds[i];
+     expect(shortSoundPrompt(round,language)).toBe(source[i][0]);
+     const staged:SoundPlayRound=[round[0],round[1],round[2],{...round[3],stage:"onset"}];
+     expect(shortSoundPrompt(staged,language)).toBe(source[i][0]);
+     const malformed:SoundPlayRound=[round[0]+" EXTRA",round[1],round[2],{stage:"onset"}];
+     expect(shortSoundPrompt(malformed,language)).toBeUndefined();
+   }
+ });
+ it("retains only the spoken source in Swedish and English onset prompts",()=>{
+   const sv:SoundPlayRound=["Vilket ord börjar med samma ljud som katt?","ko",["ko","sol","fisk"],{stage:"onset"}];
+   const en:SoundPlayRound=["Which word starts with the same sound as cat?","cow",["cow","sun","fish"],{stage:"onset"}];
+   expect(shortSoundPrompt(sv,"sv")).toBe("katt");
+   expect(shortSoundPrompt(en,"en")).toBe("cat");
  });
 });
