@@ -45,4 +45,13 @@ describe("Bornholmslek – short rhyme cue after introduction",()=>{
   const unknown:SoundPlayRound=["Mikä rimmaa?","kissa",["kissa","talo","pallo"],{stage:"rhyme"}];
   expect(shortSoundPrompt(unknown,"fi")).toBeUndefined();
  });
+  it("rejects all malformed localized rhyme instructions rather than inferring their spoken words",()=>{
+    for(const language of locales){
+      const rounds=localRounds(language,"rhyme");
+      for(const round of rounds){
+        const invalid:SoundPlayRound=[round[0]+" EXTRA",round[1],round[2],{...round[3],stage:"rhyme"}];
+        expect(shortSoundPrompt(invalid,language)).toBeUndefined();
+      }
+    }
+  });
 });

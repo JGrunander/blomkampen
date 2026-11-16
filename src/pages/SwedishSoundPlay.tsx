@@ -203,6 +203,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
       const brief=(!firstInstruction||replayOnly)?shortSoundPrompt(item,language):undefined;
+      // Never repeat a full rhyme instruction as a supposed word-only replay.
+      // If the original spoken template cannot be recognized, keep the exercise
+      // unanswered and report the audio issue instead of guessing the cue.
+      if (soundRoundStage(item) === "rhyme" && (!firstInstruction || replayOnly) && !brief) {
+        setAudioIssue(challengeVoice.failed);
+        return;
+      }
       const syllableParts=activity?.spokenSegments?.join(" … ");
       const firstSyllableIntro=adaptiveBlend&&syllableParts&&firstInstruction?"Sätt ihop stavelserna och välj rätt bild. … ":"";
       const spoken=(firstInstruction&&!replayOnly?instruction+firstSyllableIntro:"")+(syllableParts??brief??spokenQuestion);
