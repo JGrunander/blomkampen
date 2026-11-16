@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayEnAURepeatCue23QA",
+    "latestCheckpoint": "soundPlayEnAUTreehouseSemantics24QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13582,7 +13582,7 @@
         "remaining": "34 ärvda och 0 nya grunduppgifter: en-CA verklig TTS, inhemsk fonologi, barns bildförståelse, bildlicens, Node/Vitest/TSC/bygge, browser och fysisk iPad återstår. Ingen regionrutt eller röst aktiverad. Särskild riskgranskning i docs/content-review/en-ca-oral-review-2026-11-15.json. Is 204/0 och It 245/0 öppna."
       },
       "en-AU": {
-        "status": "EnAU23: delad kortare repris för oddOnset i 12 integrerade språk; 34 regionala en-AU-utkast fortfarande oaktiverade.",
+        "status": "EnAU24: 34 regionala källutkast korskontrollerade; ladybird→treehouse rättad till entydig delborttagning; 0 spelbara.",
         "sourceLanguage": "en",
         "locale": "en-AU",
         "inheritedBaseTasks": 34,
@@ -13598,9 +13598,22 @@
         "complete": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayEnAURepeatCue23QA",
-        "report": "docs/content-review/sound-play-en-ca-au-01-regional-qa.json",
-        "remaining": "204 öppna en-AU-acceptansgrindar; faktiskt australiskt uttal/TTS, modersmål, barnbilder/rättigheter, browser/iPad samt full Node/Vitest/typ/produktionsbygge. Inga regionala utkast har aktiverats."
+        "latestCheckpoint": "soundPlayEnAUTreehouseSemantics24QA",
+        "report": "docs/content-review/sound-play-en-au-24-2026-11-16.json",
+        "remaining": "204/204 acceptansgrindar öppna: australiskt TTS/uttal, modersmålsbedömning, barns bildförståelse/rättigheter, verklig browser/iPad och full Node/Vitest/TSC/bygge. Inga regionala källutkast aktiverade.",
+        "regionalSemanticCorrection20261116": {
+          "date": "2026-11-16T01:54:30.082Z",
+          "reviewedSourceBaseTasks": 34,
+          "oddOnset": 16,
+          "removePart": 18,
+          "correctedRemovePartBaseTasks": 1,
+          "newPlayableBaseTasks": 0,
+          "regionAcceptedBaseTasks": 0,
+          "sourceV8Assertions": 770,
+          "negativeCasesRejected": 12,
+          "actualTTS": false,
+          "physicalIPad": false
+        }
       }
     },
     "preservedDraft": {

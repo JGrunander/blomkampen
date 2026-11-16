@@ -17,7 +17,7 @@ function audit(ledger,source){
  const pictures={...JSON.parse(read('src/content/englishSoundPlayPictures.json')),rain:'🌧️',clock:'🕰️',piano:'🎹',cup:'☕',pan:'🍳',snow:'❄️'};
  const allowedAU={
   'en-AU-remove-part-008':['sandcastle','sand','castle',['castle','key','ring'],'football','ball','foot',['foot','key','ring']],
-  'en-AU-remove-part-012':['ladybird','lady','bird',['bird','bed','fish'],'ladybug','lady','bug',['bug','bed','fish']]
+  'en-AU-remove-part-012':['treehouse','tree','house',['house','bed','fish'],'ladybug','lady','bug',['bug','bed','fish']]
  };
  ok(locales.includes(ledger.locale),'regional locale');
  ok(onset.length===16&&removal.length===18,'source lengths');
@@ -55,7 +55,7 @@ function audit(ledger,source){
     ok(t.compoundWord===compound&&t.removedPart===part&&t.answer===answer,'part removal');
     ok(JSON.stringify(t.pictures)===JSON.stringify([answer,wrong1,wrong2]),'picture mapping');
    }
-   ok(t.compoundWord.replace(t.removedPart,'')===t.answer,'source compound boundary');
+   ok(t.compoundWord===t.removedPart+t.answer||t.compoundWord===t.answer+t.removedPart,'whole word-edge deletion; not an interior substring');
   }
  });
  ok(seen.size===34,'stable IDs');

@@ -1,0 +1,57 @@
+{
+  "id": "soundPlayEnAUTreehouseSemantics24QA",
+  "date": "2026-11-16T01:54:30.082Z",
+  "label": "Bornholmslek – xx:46",
+  "workstream": "sound-play",
+  "language": "en-AU",
+  "source": "fresh GitHub main",
+  "reviewed": {
+    "oddOnset": 16,
+    "removePart": 18,
+    "totalBaseTasks": 34
+  },
+  "corrections": [
+    {
+      "id": "en-AU-remove-part-012",
+      "before": {
+        "compound": "ladybird",
+        "removed": "lady",
+        "answer": "bird"
+      },
+      "after": {
+        "compound": "treehouse",
+        "removed": "tree",
+        "answer": "house",
+        "distractors": [
+          "bed",
+          "fish"
+        ]
+      },
+      "reason": "Ladybird är en skalbagge. En fågelbild blir pedagogiskt missvisande. Treehouse har genomskinlig segmentering till house."
+    }
+  ],
+  "verification": {
+    "sourceAudit": "Actual CJS source evaluated in isolated V8 with mocked fs/path; not real Node execution",
+    "auSourceAssertions": 388,
+    "caSourceAssertions": 382,
+    "negativeMutationsRejected": 12,
+    "vitestCasesAuthored": 2,
+    "vitestExecuted": false,
+    "fullTypecheckExecuted": false,
+    "productionBuildExecuted": false,
+    "realSpeechTested": false,
+    "nativePhonologyAccepted": false,
+    "childPictureAccepted": false,
+    "pictureRightsAccepted": false,
+    "browserTested": false,
+    "physicalIPadTested": false
+  },
+  "acceptance": {
+    "approvedBaseTasks": 0,
+    "playableBaseTasks": 0,
+    "openChecks": 204,
+    "complete": false
+  },
+  "othersPreserved": true,
+  "noManualCloudflareDeployment": true
+}

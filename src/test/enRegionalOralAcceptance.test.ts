@@ -18,12 +18,26 @@ describe("Australian oral proposals are source-only and not activated",()=>{
  it("preserves 34 inherited identities with exactly two locally corrected drafts",()=>{
   const m=load("en-au"),r=m.tasks.filter((t:{regionalProposal?:unknown})=>!!t.regionalProposal);
   expect(r.map((t:{id:string})=>t.id)).toEqual(["en-AU-remove-part-008","en-AU-remove-part-012"]);
-  expect(r.map((t:{compoundWord:string})=>t.compoundWord)).toEqual(["sandcastle","ladybird"]);
+  expect(r.map((t:{compoundWord:string})=>t.compoundWord)).toEqual(["sandcastle","treehouse"]);
   expect(r.every((t:{assessment:Record<string,boolean>,playable:boolean})=>!t.playable&&Object.values(t.assessment).every(x=>x===false))).toBe(true);
   expect(audit(m,source).accepted).toBe(0);
  });
  it("rejects changes to the reviewed Australian mapping",()=>{
   const m=load("en-au");m.tasks.find((t:{id:string})=>t.id==="en-AU-remove-part-008").compoundWord="football";
+  expect(()=>audit(m,source)).toThrow();
+ });
+ it("validates transparent Australian treehouse with three distinct picture words",()=>{
+  const m=load("en-au");
+  const candidate=m.tasks.find((t:{id:string})=>t.id==="en-AU-remove-part-012");
+  expect(candidate.removedPart+candidate.answer).toBe("treehouse");
+  expect(candidate.pictures).toEqual(["house","bed","fish"]);
+  expect(candidate.assessment.phonologyAccepted).toBe(false);
+  expect(candidate.assessment.childPictureAccepted).toBe(false);
+  expect(audit(m,source).accepted).toBe(0);
+ });
+ it("rejects a changed interior rather than whole-edge word deletion",()=>{
+  const m=load("en-au");
+  m.tasks.find((t:{id:string})=>t.id==="en-AU-remove-part-012").compoundWord="treeXhouse";
   expect(()=>audit(m,source)).toThrow();
  });
  it("rejects fake acceptance and undefined image",()=>{
