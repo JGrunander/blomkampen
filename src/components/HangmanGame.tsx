@@ -35,6 +35,7 @@ import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
+import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import SoundPlayModePicker from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import GameCategorySelector from "./GameCategorySelector";
@@ -1268,7 +1269,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
         </div>
 
-        {soundPlay ? <SwedishSoundPlay key={language} language={language} muted={muted} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} /> : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={language} language={language} muted={muted} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={language} language={language} muted={muted} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
