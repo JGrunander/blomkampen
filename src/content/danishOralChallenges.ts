@@ -1,3 +1,4 @@
+import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import pictureBank from "./soundPlay/da.json";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
 // Individually selected da-DK sound games; spoken, native, image, browser and iPad acceptance remain open.
@@ -30,7 +31,7 @@ export function danishChallengeSourceIntegrity() {
    !meta?.oralTaskId||ids.has(meta.oralTaskId)||!meta.answerExplanation||!danishChallengeSpokenPrompt(row))
    throw Error("Invalid Danish oral challenge source");
   ids.add(meta.oralTaskId);
-  if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||meta.compoundWord.replace(meta.removedPart,"")!==answer))
+  if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||!hasExactPartRemovalBoundary(meta.compoundWord,meta.removedPart,answer)))
    throw Error("Invalid Danish removal answer");
  }
  return {odd:danishOddOnsetRounds.length,removal:danishRemovePartRounds.length};
