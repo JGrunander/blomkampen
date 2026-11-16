@@ -1,3 +1,4 @@
+import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import {englishPictures} from "./englishSoundPlay";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
 // Authored contrasts and deletions; TTS, picture, browser and device acceptance OPEN.
@@ -31,7 +32,7 @@ export function englishChallengeSourceIntegrity(){
    throw new Error("Invalid English oral challenge");
   ids.add(meta.oralTaskId);
   if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||
-   meta.compoundWord.replace(meta.removedPart,"")!==answer))throw new Error("Invalid English compound deletion");
+   !hasExactPartRemovalBoundary(meta.compoundWord,meta.removedPart,answer)))throw new Error("Invalid English compound deletion");
  }
  return {odd:englishOddOnsetRounds.length,removal:englishRemovePartRounds.length};
 }
