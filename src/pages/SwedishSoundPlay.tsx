@@ -146,7 +146,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     void clip.play().catch(failed);
   }
 
-  function playRound(item: SoundPlayRound) {
+  function playRound(item: SoundPlayRound, replayOnly = false) {
     const oralChallenge = item[3]?.stage === "oddOnset" || item[3]?.stage === "removePart";
     stopPlayback();
     setAudioIssue("");
@@ -202,10 +202,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : danish ? danishChallengeSpokenPrompt(item) : spanish ? spanishChallengeSpokenPrompt(item) : french ? frenchChallengeSpokenPrompt(item) : german ? germanChallengeSpokenPrompt(item) : serbian ? serbianChallengeSpokenPrompt(item) : chinese ? chineseChallengeSpokenPrompt(item) : japanese ? japaneseChallengeSpokenPrompt(item) : korean ? koreanChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
-      const brief=!firstInstruction?shortSoundPrompt(item,language):undefined;
+      const brief=(!firstInstruction||replayOnly)?shortSoundPrompt(item,language):undefined;
       const syllableParts=activity?.spokenSegments?.join(" … ");
       const firstSyllableIntro=adaptiveBlend&&syllableParts&&firstInstruction?"Sätt ihop stavelserna och välj rätt bild. … ":"";
-      const spoken=(firstInstruction?instruction+firstSyllableIntro:"")+(syllableParts??brief??spokenQuestion);
+      const spoken=(firstInstruction&&!replayOnly?instruction+firstSyllableIntro:"")+(syllableParts??brief??spokenQuestion);
       void Promise.resolve(speakText(spoken,language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if(result==="spoken")introducedCategories.current.add(categoryKey);
@@ -275,8 +275,16 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }
 
   const round = previousMode.current !== sessionKey ? rounds[0] : rounds[index];
-  // New exercises stay silent until the learner presses the play button.
+  // Stop previous audio before entering the new learning task.
   useEffect(() => { stopPlayback(); setAudioIssue(""); }, [round, language]);
+  // Rhyme plays its audible source when the child enters each new round.
+  // Other modes remain silent until their play button is pressed.
+  useEffect(() => {
+    if (muted || isAudioMuted() || soundRoundStage(round) !== "rhyme") return;
+    playRound(round);
+    // The new cue follows the task rather than unrelated feedback state.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [round, language, muted]);
   useEffect(() => {
     if (muted) {
       stopPlayback();
@@ -376,7 +384,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </header>
-        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
+        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, soundRoundStage(round) === "rhyme")}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span>{replayLabel}</span>

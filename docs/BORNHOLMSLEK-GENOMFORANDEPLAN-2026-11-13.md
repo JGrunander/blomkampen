@@ -472,3 +472,8 @@ Gemensam generator filtrerar rain,snowstorm,ticking före både mål- och altern
 - **Källprov:** 240 lokala individuella grunduppgifter (24 × 10 språk) och sv/en-exempel; 482 isolerade V8-assertioner inklusive felaktiga mallvarianter, 0 strukturfel. 13 Vitest-fall skrivna men inte körda. Full Node/Vitest/TSC/build, verklig TTS/native, bild- och rättighetsbedömning, browser/iPad återstår. 0 nya grunduppgifter, 0 ändrade facit eller regionalt godkända.
 - **Bygge:** GitHubs Workers Builds-kontroller för 9a994 och föregående commits från EnAU23 visar `failure`; senaste belagda gröna checkpoint EnAU22. Github-check ger bygg-ID men ingen felrad, varför orsak ännu inte bevisats. Ingen manuell Cloudflare-deployment eller blind retry.
 - **Fortsatt:** en-AU 34 oaktiverade/204 öppna krav; is204/0, it245/0 oaktiverade. Separat xx:46, xx:16 och 23:30 oförändrade, inget slutbesked.
+
+## EnAU31 – första rimuppläsning och kort ordrepris (2026-11-16T09:34:03.886Z)
+- En ny uppgift i Hitta rim läses nu upp automatiskt: första gången uppgiftens muntliga fråga, därefter bara målordet. På Hör ordet läses alltid enbart målordet. Den synliga korta rubriken förblir ”Vad rimmar på?” utan målord.
+- Andra ljudlekar förblir knappstartade. Källfrågor, svarsbilder, facit, alternativ och naturljudsfilter är oförändrade. Om ljud är avstängt spelas inget automatiskt upp.
+- Verkligt genomförd källgranskning: 240 tidigare grunduppgifter i tio lokaliserade språk och deras mallutvinning, 0 fel. Tre nya riktade React/Vitest-fall skrivna men ej körda. Ingen fullständig TS-/bygg-/browser-/iPad-verifiering eller faktisk TTS-/fonologiacceptans. Cloudflare har misslyckade byggen från tidigare commits, faktisk fellogg saknas. Inga nya spelbara grunduppgifter och inga regionala acceptanser.

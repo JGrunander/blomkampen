@@ -119,3 +119,27 @@ it.each(["sentence","syllables"] as const)("stops the spoken %s task when the an
   fireEvent.click(screen.getByRole("button", {name: "Kolla svaret"}));
   expect(vi.mocked(cancelSpeech).mock.calls.length).toBeGreaterThan(prior);
 });
+
+it("announces a new rhyme while keeping its target word out of the heading", async () => {
+  render(<SwedishSoundPlay trainingMode="rhyme" />);
+  expect(screen.getByRole("heading", { name: "Vad rimmar på?" })).toBeTruthy();
+  await waitFor(() => expect(speakText).toHaveBeenCalled());
+  expect(vi.mocked(speakText).mock.calls[0][0]).toMatch(/^Vad rimmar på /);
+  fireEvent.click(screen.getByRole("button", { name: "Hör ordet" }));
+  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på /);
+  const calls = vi.mocked(speakText).mock.calls.length;
+  fireEvent.click(screen.getByRole("button", { name: "Nästa lek" }));
+  await waitFor(() => expect(vi.mocked(speakText).mock.calls.length).toBeGreaterThan(calls));
+  expect(vi.mocked(speakText).mock.lastCall?.[0]).not.toMatch(/^Vad rimmar på /);
+  expect(screen.getByRole("heading", { name: "Vad rimmar på?" })).toBeTruthy();
+});
+
+it("does not automatically speak a counting exercise", () => {
+  render(<SwedishSoundPlay trainingMode="sentence" />);
+  expect(speakText).not.toHaveBeenCalled();
+});
+
+it("does not speak an automatically introduced rhyme while muted", () => {
+  render(<SwedishSoundPlay muted trainingMode="rhyme" />);
+  expect(speakText).not.toHaveBeenCalled();
+});
