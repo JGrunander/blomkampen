@@ -1,0 +1,48 @@
+{
+  "id": "soundPlayEnAUWordPartBoundary25QA",
+  "date": "2026-11-16T02:55:16.044Z",
+  "label": "Bornholmslek – xx:46",
+  "workstream": "sound-play",
+  "language": "en-AU",
+  "scope": "Delad Bornholmslek-källvalidator för fem redan integrerade språk (sv/en/fi/nb/da); aktiv regional kö en-AU oförändrad",
+  "reviewedByLanguage": {
+    "sv": 18,
+    "en": 18,
+    "fi": 14,
+    "nb": 12,
+    "da": 12
+  },
+  "reviewedExistingRemovePartBaseTasks": 74,
+  "newBaseTasks": 0,
+  "correctedBaseTasks": 0,
+  "newPlayableBaseTasks": 0,
+  "regionAcceptedBaseTasks": 0,
+  "sourceOnlyReason": "Tidigare String.replace accepterade otillåten inre delborttagning, exempel sunCATflower minus CAT; kräver nu exakt ordbegynnelse eller ordslut.",
+  "verification": {
+    "sourceRowsParsedFromFreshMain": 74,
+    "validEdgeSubtractions": 74,
+    "intentionalInvalidBoundaryCasesRejected": 4,
+    "intentionalValidBoundaryCasesAccepted": 2,
+    "method": "V8-källkontroll, exekverade rena JS-villkor på exakt befintliga 74 ordpar; Vitest-testkod skapad men inte körd.",
+    "vitestCasesWritten": 6,
+    "vitestExecuted": false,
+    "typecheckExecuted": false,
+    "buildExecuted": false,
+    "realTTSVerified": false,
+    "phonologyNativeAccepted": false,
+    "browserVerified": false,
+    "physicalIPadVerified": false
+  },
+  "openAcceptance": {
+    "enAU": 204,
+    "accepted": 0,
+    "playable": 0,
+    "complete": false
+  },
+  "unchanged": [
+    "Alla 34 en-AU-källutkast",
+    "Övriga språks ord/facit/bilder",
+    "Naturljudens exkludering",
+    "xx:16, 23:30, publiceringsschema"
+  ]
+}
