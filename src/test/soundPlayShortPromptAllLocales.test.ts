@@ -73,4 +73,16 @@ describe("Bornholmslek: short listening cues and visible picture order",()=>{
    expect(shortSoundPrompt(sv,"sv")).toBe("katt");
    expect(shortSoundPrompt(en,"en")).toBe("cat");
  });
+
+ it.each(["sv","en","fi","nb","da","de","es","fr","sr","zh-Hans","ja","ko"] as const)
+ ("replays memory words in original spoken order for %s", language=>{
+   const sequence=["hund","katt","ko"];
+   for (const position of [0,1,2] as const) {
+     const answer=sequence[position];
+     const round:SoundPlayRound=["Remember the sequence",answer,["ko","hund","katt"],{stage:"memory",sequence,position}];
+     expect(shortSoundPrompt(round,language)).toBe(sequence.join(" … "));
+     const invalid:SoundPlayRound=[round[0],answer,round[2],{stage:"memory",sequence,position:((position+1)%3) as 0|1|2}];
+     expect(shortSoundPrompt(invalid,language)).toBeUndefined();
+   }
+ });
 });

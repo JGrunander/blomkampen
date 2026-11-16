@@ -76,13 +76,21 @@ function oralCueFromQuestion(question:string,language:ContentLanguage,kind:"rhym
 /** A category is introduced once; on later replays say only a safe, short cue.
  * When a language-specific cue is uncertain, retain the complete question. */
 export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):string|undefined{
- const [question,,choices,activity]=round;
+ const [question,answer,choices,activity]=round;
  if(activity?.spokenSegments?.length)return activity.spokenSegments.join(" … ");
  if(activity?.stage==="oddOnset"){
   // Always use the actual shuffled picture order, not a stale source sequence.
   // If choices are malformed, the caller falls back to its full spoken prompt.
   if(choices.length!==3||new Set(choices).size!==3)return undefined;
   return choices.join(" … ");
+ }
+ // Remember the three spoken words in their original order, independent of
+ // shuffled picture buttons. Inconsistent target/position must not be guessed.
+ if(activity?.sequence){
+  const sequence=activity.sequence;
+  if(sequence.length!==3||activity.position===undefined||
+    sequence[activity.position]!==answer||new Set(sequence).size!==3)return undefined;
+  return sequence.join(" … ");
  }
  if(!activity?.stage||activity.stage==="rhyme"||activity.stage==="onset"){
   const cue=oralCueFromQuestion(question,language,"rhyme")
