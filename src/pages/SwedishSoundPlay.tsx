@@ -75,6 +75,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const korean = language === "ko";
   const oral = swedish || english || finnish || norwegian || danish || spanish || french || german || serbian || chinese || japanese || korean;
   const local = localSoundPlay(language);
+  const nextLabel = swedish ? "Nästa" : local?.ui[3] ?? (english ? "Next game" : "Nästa");
   const correctLabel = local?.ui[0] ?? (english ? "Correct!" : "Rätt!");
   const picturePlayLabel: Record<ContentLanguage, string> = {
     sv: "Spela upp", en: "Play", fi: "Kuuntele", nb: "Spill av", da: "Afspil",
@@ -390,8 +391,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
         <h2 className="sound-play-task min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
         <div className="sound-play-sign-slot w-full">
-          <Button onClick={next} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}>
-            <span className="sound-play-next-label">{local?.ui[3] ?? (english ? "Next game" : "Nästa lek")}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
+          <Button onClick={next} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={nextLabel}>
+            <span className="sound-play-next-label">{nextLabel}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
           </Button>
         </div>
       </header>
