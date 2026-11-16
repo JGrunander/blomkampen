@@ -15,6 +15,8 @@ export type RowCount = 3 | 4 | 5 | 6;
 export type LetterSize = 1 | 2 | 3 | 4 | 5;
 
 interface KeyboardProps {
+  /** Beginner mode: preserve alphabetic key positions, but show only these five keys. */
+  visibleLetters?: ReadonlySet<string>;
   extraScriptLetters?: string[];
   guessedLetters: Set<string>;
   correctLetters: Set<string>;
@@ -33,7 +35,7 @@ interface KeyboardProps {
   onBackToModePicker?: () => void;
 }
 
-const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -293,7 +295,11 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
   const currentSize = sizeClasses[letterSize];
 
   const renderButton = (letter: string, index: number) =>
-  <div key={letter} className={!isQwerty || language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
+  visibleLetters && !visibleLetters.has(letter)
+    ? <div key={letter} aria-hidden="true" className={!isQwerty || language !== 'sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
+        <span className={`${isQwerty && hasLongRows ? currentSize.buttonQwerty : currentSize.button} ${!isQwerty || language !== 'sv' ? "!w-full min-w-0" : ""} block rounded-lg sm:rounded-xl md:rounded-2xl border border-primary/10 bg-white/25`} />
+      </div>
+    : <div key={letter} className={!isQwerty || language!=='sv' ? "relative min-w-0 flex-1" : "relative shrink-0"}>
   <motion.button
     ref={button => { if (button) letterButtons.current.set(letter, button); else letterButtons.current.delete(letter); }}
     type="button"
