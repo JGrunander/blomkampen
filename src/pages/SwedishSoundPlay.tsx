@@ -299,6 +299,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
   function checkTaps() {
     if (!activity?.taps) return;
+    // End the spoken task before checking so the gentle correct tone cannot
+    // overlap an unfinished sentence or syllable reading. Taps remain intact.
+    stopPlayback();
+    setAudioIssue("");
     const correct = taps === activity.taps;
     if (correct && !solved) playBornholmslekSuccessTone({correct, alreadySolved:solved, muted: Boolean(muted)});
     const unit = danish ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : norwegian ? (activity.unit === "words" ? "ord" : taps === 1 ? "stavelse" : "stavelser") : finnish ? (activity.unit === "words" ? (taps === 1 ? "sana" : "sanaa") : (taps === 1 ? "tavu" : "tavua")) : english ? (activity.unit === "words" ? (taps === 1 ? "word" : "words") : taps === 1 ? "syllable" : "syllables") : spanish ? (activity.unit === "words" ? (taps === 1 ? "palabra" : "palabras") : (taps === 1 ? "sílaba" : "sílabas")) : french ? (activity.unit === "words" ? (taps === 1 ? "mot" : "mots") : (taps === 1 ? "syllabe" : "syllabes")) : german ? (activity.unit === "words" ? (taps === 1 ? "Wort" : "Wörter") : (taps === 1 ? "Silbe" : "Silben")) : serbian ? (activity.unit === "words" ? (taps === 1 ? "реч" : "речи") : taps === 1 ? "слог" : "слога") : chinese ? (activity.unit === "words" ? "个词" : "个音节") : korean ? (activity.unit === "words" ? "어절" : "음절") : japanese ? "拍" : taps === 1 && activity.unit === "stavelser" ? "stavelse" : activity.unit;
@@ -309,6 +313,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     // Feedback is visual only; sound starts exclusively via an explicit playback button.
   }
   function choose(word: Word) {
+    // The child's answer ends the current spoken question or object clip.
+    // Stop first, THEN play a success tone; wrong answers remain retryable.
+    stopPlayback();
+    setAudioIssue("");
     const correct = word === round[1];
     if (correct && !solved) playBornholmslekSuccessTone({correct, alreadySolved:solved, muted: Boolean(muted)});
     if(adaptiveBlend&&!attemptedThisRound.current){

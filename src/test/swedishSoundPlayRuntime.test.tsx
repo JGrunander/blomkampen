@@ -94,3 +94,28 @@ it.each(challengeLanguages)("shows the local oral voice failure for %s", async l
   fireEvent.click(screen.getByRole("button", { name: soundChallengeVoiceCopy[language].prompt }));
   await waitFor(() => expect(screen.getByText(soundChallengeVoiceCopy[language].failed)).toBeTruthy());
 });
+
+  
+// Answering must stop ongoing speech BEFORE the subtle right-answer sound.
+// These are component-level regression cases; real-device acceptance is separate.
+it.each(["oddOnset","removePart"] as const)("cuts off pending Hör speech on wrong and right answers in %s", mode => {
+  render(<SwedishSoundPlay trainingMode={mode} />);
+  fireEvent.click(screen.getByRole("button", {name: soundChallengeVoiceCopy.sv.prompt}));
+  const prior = vi.mocked(cancelSpeech).mock.calls.length;
+  const wrong = mode === "oddOnset" ? 0 : 1;
+  const right = mode === "oddOnset" ? 2 : 0;
+  fireEvent.click(screen.getByRole("button", {name: `Bild ${wrong + 1}`}));
+  expect(vi.mocked(cancelSpeech).mock.calls.length).toBeGreaterThan(prior);
+  const afterWrong = vi.mocked(cancelSpeech).mock.calls.length;
+  fireEvent.click(screen.getByRole("button", {name: `Bild ${right + 1}`}));
+  expect(vi.mocked(cancelSpeech).mock.calls.length).toBeGreaterThan(afterWrong);
+  expect(screen.getByText("Rätt!")).toBeTruthy();
+});
+it.each(["sentence","syllables"] as const)("stops the spoken %s task when the answer is checked", mode => {
+  render(<SwedishSoundPlay trainingMode={mode} />);
+  fireEvent.click(screen.getByRole("button", {name: "Spela"}));
+  const prior = vi.mocked(cancelSpeech).mock.calls.length;
+  fireEvent.click(screen.getByRole("button", {name: mode === "sentence" ? "Tryck här" : "Klappa här"}));
+  fireEvent.click(screen.getByRole("button", {name: "Kolla svaret"}));
+  expect(vi.mocked(cancelSpeech).mock.calls.length).toBeGreaterThan(prior);
+});
