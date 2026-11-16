@@ -1,3 +1,4 @@
+import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import {finnishPictures} from "./finnishListeningPath";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
 // Independently authored oral tasks; fi-FI TTS/native/child-image/browser/iPad approval remains open.
@@ -31,7 +32,7 @@ export function finnishChallengeSourceIntegrity(){
    throw new Error("Invalid Finnish oral challenge");
   ids.add(meta.oralTaskId);
   if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||
-      meta.compoundWord.replace(meta.removedPart,"")!==answer))
+      !hasExactPartRemovalBoundary(meta.compoundWord,meta.removedPart,answer)))
    throw new Error("Invalid Finnish compound decomposition");
  }
  return {odd:finnishOddOnsetRounds.length,removal:finnishRemovePartRounds.length};
