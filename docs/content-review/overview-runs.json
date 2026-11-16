@@ -5109,5 +5109,31 @@
     "regionalAcceptedBaseTasks": 0,
     "complete": false,
     "counterScope": "20754 befintliga minnessekvenser i isolerad källsimulering; inga nya spelbara grunduppgifter"
+  },
+  {
+    "id": "soundPlayEndingShortReplay35QA",
+    "date": "2026-11-16T11:00:06.666Z",
+    "language": "en-AU",
+    "label": "Bornholmslek – xx:46",
+    "workstream": "sound-play",
+    "outcome": "Sista ljudet läser efter introduktion bara det talade ledordet, inte hela frågan.",
+    "summary": "Källbaserad korrigering av kort repris på svenska 24, engelska 96 och koreanska 22 redan befintliga sista-ljudsgrunduppgifter. 284 isolerade V8-kontroller utförda (142 exakta källord och 142 ogiltiga mallar), 0 fel. Sex Vitest-fall skrivna, ännu inte körda. Förändrar inte bild, facit eller aktiveringsstatus.",
+    "remaining": "Verklig TTS/uttals- och modersmålsbedömning, full Vitest/TSC/produktionsbygge, webbläsare, bildrättigheter och iPad återstår. Workers Builds är röd sedan före de nya kortfrågorna; faktisk Cloudflare-fellogg saknas. en-AU har 34 oaktiverade utkast och 204 öppna acceptanskrav.",
+    "newEntries": 0,
+    "reviewedPairs": 0,
+    "publishedEntries": null,
+    "baseTasks": null,
+    "variants": 0,
+    "newPlayableBaseTasks": 0,
+    "correctedBaseTasks": 0,
+    "regionalAcceptedBaseTasks": 0,
+    "endingSourceBaseTasksReviewed": 142,
+    "sourceAssertionsExecuted": 284,
+    "vitestCasesWritten": 6,
+    "testsExecuted": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "complete": false,
+    "counterScope": "142 redan befintliga svenska/engelska/koreanska källledord (24+96+22); inga nya grunduppgifter, aktiveringar eller godkända regionala prov."
   }
 ]

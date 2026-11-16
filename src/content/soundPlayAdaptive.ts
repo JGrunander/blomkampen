@@ -73,6 +73,20 @@ function oralCueFromQuestion(question:string,language:ContentLanguage,kind:"rhym
  return question.slice(prefix.length,question.length-suffix.length).trim()||undefined;
 }
 
+/** Only the actual final-sound cue is replayed. Never derive it from an
+ * answer, a distractor, written ending letters, or an unrecognised template.
+ * The three supported public ending modes have individually authored sources. */
+function endingCueFromQuestion(question: string, language: ContentLanguage): string | undefined {
+  const match = language === "sv"
+    ? question.match(/^Vilket ord slutar med samma ljud som (.+)\?$/u)
+    : language === "en"
+      ? question.match(/^Which word ends with the same sound as (.+)\?$/u)
+      : language === "ko"
+        ? question.match(/^‘([^’]+)’와 끝 받침 소리가 같은 낱말은 무엇일까요\?$/u)
+        : null;
+  return match?.[1]?.trim() || undefined;
+}
+
 /** A category is introduced once; on later replays say only a safe, short cue.
  * When a language-specific cue is uncertain, retain the complete question. */
 export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):string|undefined{
@@ -97,6 +111,10 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
    ??oralCueFromQuestion(question,language,"onset");
   if(cue!==undefined)return cue;
  }
+ // Last-sound exercises must also be genuine listening tasks: repeat only
+ // the spoken source word, never the whole question or the printed answer.
+ const endingCue = endingCueFromQuestion(question, language);
+ if (endingCue !== undefined) return endingCue;
  if(activity?.stage==="removePart"&&activity.compoundWord&&activity.removedPart){
   const without:Record<ContentLanguage,string>={sv:"utan",en:"without",fi:"ilman",nb:"uten",da:"uden",de:"ohne",es:"sin",fr:"sans",sr:"без","zh-Hans":"去掉",ja:"から",ko:"빼고"};
   return activity.compoundWord+" … "+without[language]+" … "+activity.removedPart;

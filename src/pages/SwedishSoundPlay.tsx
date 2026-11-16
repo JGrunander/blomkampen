@@ -206,7 +206,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       // Never repeat a full rhyme instruction as a supposed word-only replay.
       // If the original spoken template cannot be recognized, keep the exercise
       // unanswered and report the audio issue instead of guessing the cue.
-      if ((soundRoundStage(item) === "rhyme" || activity?.stage === "memory" || activity?.sequence) && (!firstInstruction || replayOnly) && !brief) {
+      if ((soundRoundStage(item) === "rhyme" || soundRoundStage(item) === "ending" || activity?.stage === "memory" || activity?.sequence) && (!firstInstruction || replayOnly) && !brief) {
         setAudioIssue(challengeVoice.failed);
         return;
       }
