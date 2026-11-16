@@ -3,6 +3,7 @@ import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
 import {tapControlsFor} from "@/content/soundTapControlCopy";
+import {questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, RotateCcw, Volume2 } from "lucide-react";
@@ -81,12 +82,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     "zh-Hans": "播放", ja: "再生", ko: "듣기",
   };
   // One short playback command per language, including the accessible button name.
-  const playLabel: Record<ContentLanguage, string> = {
-    sv: "Hör Ledtråden", en: "Listen to the clue", fi: "Kuuntele vihje",
-    nb: "Hør ledetråden", da: "Hør ledetråden", de: "Hör dir den Hinweis an",
-    es: "Escucha la pista", fr: "Écoute l’indice", sr: "Послушај траг",
-    "zh-Hans": "听提示", ja: "ヒントを聞く", ko: "힌트 듣기",
-  };
   const challengeVoice = soundChallengeVoiceCopy[language];
   const [cycle,setCycle]=useState(0);
   const sessionKey=language+":"+trainingMode;
@@ -293,9 +288,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
-  const taskLabel = activity?.taps
-    ? (danish ? (activity.unit === "words" ? "Tryk én gang pr. ord" : "Klap én gang pr. stavelse") : norwegian ? (activity.unit === "words" ? "Trykk én gang per ord" : "Klapp én gang per stavelse") : finnish ? (activity.unit === "words" ? "Napauta kerran sanaa kohti" : "Napauta kerran tavua kohti") : english ? (activity.unit === "words" ? "Tap once per word" : "Tap once per syllable") : spanish ? (activity.unit === "words" ? "Cuenta las palabras que escuchas" : "Da una palmada por cada sílaba") : french ? (activity.unit === "words" ? "Compte les mots entendus" : "Frappe pour chaque syllabe") : german ? (activity.unit === "words" ? "Zähle die gesprochenen Wörter" : "Klatsche die Silben") : serbian ? (activity.unit === "words" ? "Преброј изговорене речи" : "Пљесни за сваки слог") : chinese ? (activity.unit === "words" ? "听句子，数一数词语" : "听词语，拍拍音节") : korean ? (activity.unit === "words" ? "문장을 듣고 말 덩어리마다 한 번씩 눌러요" : "들리는 음절 수만큼 박수 쳐요") : japanese ? "拍（モーラ）の数だけたたこう" : activity.unit === "ord" ? "Tryck en gång per ord" : "Tryck en gång per stavelse")
-    : challenge ? soundPracticeLabel(language, activity!.stage!) : activity?.clip ? round[0] : danish ? "Lyt og vælg billedet" : norwegian ? "Lytt og velg bildet" : finnish ? "Kuuntele ja valitse kuva" : english ? "Listen and choose a picture" : french ? "Écoute et choisis une image" : german ? "Hör zu und wähle ein Bild" : serbian ? "Слушај и изабери слику" : chinese ? "听一听，选出对应的图片" : korean ? "잘 듣고 그림을 골라요" : japanese ? "音を聞いて絵をえらぼう" : "Lyssna och välj en bild";
+  const taskLabel = questionForSoundRound(language, round, trainingMode);
+  const replayLabel = replayLabelForSoundRound(language, round, trainingMode);
 
   function checkTaps() {
     if (!activity?.taps) return;
@@ -382,10 +376,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </header>
-        <button type="button" aria-label={challenge ? challengeVoice.prompt : environmental ? objectSoundCopy[language].play : playLabel[language]} title={challenge ? challengeVoice.prompt : environmental ? objectSoundCopy[language].play : playLabel[language]} onClick={() => playRound(round)}
+        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span>{challenge ? challengeVoice.button : environmental ? objectSoundCopy[language].play : playLabel[language]}</span>
+          <span>{replayLabel}</span>
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">

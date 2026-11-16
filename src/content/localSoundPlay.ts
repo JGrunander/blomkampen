@@ -122,7 +122,8 @@ export function localRounds(language: ContentLanguage, mode: SoundPlayMode): Sou
     const options = others.reverse();
     options.splice(Math.floor(i / 3) % 3, 0, answer);
     const round:SoundPlayRound=[pack.questions[position + 3] + " " + sequence.join(separator), answer, options];
-    if(language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja" || language === "ko") round[3]={sequence,position:position as 0|1|2,stage:"memory"};
+    // Preserve the heard order for answer-neutral, accurate memory questions on every locale.
+    round[3]={sequence,position:position as 0|1|2,stage:"memory"};
     lessons.push(round);
   }
   return lessons;

@@ -104,7 +104,7 @@ function orderVariants(base: SoundPlayRound[], language: ContentLanguage, positi
     const question = language === "sv" ? soundPlayText(text) : text;
     if (seen.has(question)) continue;
     seen.add(question);
-    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), language === "sv" || language === "en" || language === "fi" || language === "da" || language === "es" || language === "fr" || language === "sr" || language === "ja" || language === "ko" ? {sequence, position: position as 0 | 1 | 2} : undefined]);
+    added.push([question, answer, withAnswer(others.reverse(), answer, Math.floor(i / 2)), {sequence, position: position as 0 | 1 | 2, stage:"memory"}]);
   }
   return added;
 }
