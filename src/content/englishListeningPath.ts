@@ -1,4 +1,5 @@
 import {englishPictureContrastKey} from "./englishPictureContrast";
+import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalEnglishSentences, additionalEnglishSyllables} from "./englishListeningExpansion20261112";
 import source from './englishListeningPath.json';
 import {englishPictures} from './englishSoundPlay';
@@ -22,10 +23,9 @@ export function englishTapRounds(mode: 'sentence' | 'syllables'): SoundPlayRound
 }
 
 export function englishGuidedRounds(mode: 'listen' | 'compounds' | 'ending'): SoundPlayRound[] {
-  if (mode === 'listen') return source.listening.map(([answer, clip, ...others], i) => {
-    const choices = [...others]; choices.splice(i % 3, 0, answer);
-    return ['What can you hear?', answer, choices, {clip, stage: mode}];
-  });
+  // The historical JSON examples still include excluded rain/ticking sounds.
+  // Route every public listening entry point through the same approved-source filter.
+  if (mode === 'listen') return objectSoundRounds('en');
   const rows = mode === 'compounds' ? source.compounds.map(row => ({
     question: `What word do you get when you put ${row.parts.join(' and ')} together?`,
     answer: row.answer, distractors: row.distractors,

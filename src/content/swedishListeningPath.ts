@@ -1,4 +1,5 @@
 import {swedishFinalSound} from "./swedishFinalSounds";
+import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
 
@@ -312,6 +313,9 @@ export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
 }
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
+  // Never serve historical regn/klocka examples or their distractors.
+  // The shared object-sound source keeps 10 distinct, allowed clips.
+  if (mode === "listen") return objectSoundRounds("sv");
   const rows = examples[mode];
   const activity = (answer: string) => mode === "listen" || mode === "phonemes" ? { clip: clips[answer] } : undefined;
   const rounds: SoundPlayRound[] = rows.map(([question, answer, other, third], index) => {
