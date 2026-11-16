@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayAnswerPlaybackCutoff29QA",
+    "latestCheckpoint": "soundPlayRhymeReplay30QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13582,7 +13582,7 @@
         "remaining": "34 ärvda och 0 nya grunduppgifter: en-CA verklig TTS, inhemsk fonologi, barns bildförståelse, bildlicens, Node/Vitest/TSC/bygge, browser och fysisk iPad återstår. Ingen regionrutt eller röst aktiverad. Särskild riskgranskning i docs/content-review/en-ca-oral-review-2026-11-15.json. Is 204/0 och It 245/0 öppna."
       },
       "en-AU": {
-        "status": "EnAU26: 16 ärvda förstaljudsgrupper oberoende källkontrollerade och källbild/läsord verifierade i en-CA och en-AU; 34 oaktiverade, 204 öppna regionala kontroller.",
+        "status": "EnAU30: ljudrepris för rim kortad efter första frågan i alla 12 integrerade språk, en-AU 34 inaktiva/204 öppna.",
         "sourceLanguage": "en",
         "locale": "en-AU",
         "inheritedBaseTasks": 34,
@@ -13598,9 +13598,9 @@
         "complete": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayAnswerPlaybackCutoff29QA",
+        "latestCheckpoint": "soundPlayRhymeReplay30QA",
         "report": "docs/content-review/sound-play-en-au-26-2026-11-16.json",
-        "remaining": "204/204 en-AU-acceptanskontroller öppna: lokal verklig röst/TTS, modersmål, barns bildsemantik/rättigheter, riktig browser och fysisk iPad; Node, Vitest, TSC, bygge ej verifierade. 0 regionalt spelbara.",
+        "remaining": "en-AU fortsatt 34 oaktiverade utkast/204 öppna acceptanser, ingen spelbar eller regionalt godkänd. Fullständig projekt-Vitest, TypeScript och produktionsbygge samt faktisk TTS, native, bildrättigheter, webbläsare/iPad återstår. GH Workers Builds är rött redan före nya kortfrågor; verklig CF-fellogg krävs.",
         "regionalSemanticCorrection20261116": {
           "date": "2026-11-16T01:54:30.082Z",
           "reviewedSourceBaseTasks": 34,
@@ -14974,6 +14974,18 @@
       "sourceOnlyCheck": true,
       "actualAudioVerified": false,
       "actualBrowserVerified": false,
+      "physicalIPadVerified": false,
+      "complete": false
+    },
+    "sharedRhymeShortCue20261116": {
+      "date": "2026-11-16T08:17:25.457Z",
+      "checkpoint": "soundPlayRhymeReplay30QA",
+      "localizedRhymeBaseTasksChecked": 240,
+      "sourceAssertionsExecuted": 482,
+      "newBaseTasks": 0,
+      "changedAnswers": 0,
+      "vitestWrittenNotExecuted": 13,
+      "actualAudioVerified": false,
       "physicalIPadVerified": false,
       "complete": false
     }

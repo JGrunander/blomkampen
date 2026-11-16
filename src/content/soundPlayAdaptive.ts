@@ -1,5 +1,6 @@
 import {soundPictureContrastKey,soundPlayPictures,soundPlayWords,type SoundPlayRound} from "./swedishSoundPlayWords";
 import type {ContentLanguage} from "./validation";
+import localizedActivities from "./soundPlay/activities.json";
 
 export type BlendLevel="easy"|"medium"|"hard";
 export type BlendProgress={level:BlendLevel;streak:number;misses:number};
@@ -59,6 +60,18 @@ export function swedishProgressiveBlendRounds():SoundPlayRound[]{
   }];
  });
 }
+/** Obtain a spoken rhyme cue only from the original local source template. */
+function rhymeCueFromQuestion(question:string,language:ContentLanguage):string|undefined{
+ const template=language==="sv"?"Vad rimmar på %?"
+  :language==="en"?"What rhymes with %?"
+  :localizedActivities[language].questions[0];
+ const marker=template.indexOf("%");
+ if(marker<0||template.indexOf("%",marker+1)!==-1)return undefined;
+ const prefix=template.slice(0,marker),suffix=template.slice(marker+1);
+ if(!question.startsWith(prefix)||!question.endsWith(suffix))return undefined;
+ return question.slice(prefix.length,question.length-suffix.length).trim()||undefined;
+}
+
 /** A category is introduced once; on later replays say only a safe, short cue.
  * When a language-specific cue is uncertain, retain the complete question. */
 export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):string|undefined{
@@ -69,6 +82,10 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
   // If choices are malformed, the caller falls back to its full spoken prompt.
   if(choices.length!==3||new Set(choices).size!==3)return undefined;
   return choices.join(" … ");
+ }
+ if(!activity?.stage||activity.stage==="rhyme"){
+  const cue=rhymeCueFromQuestion(question,language);
+  if(cue!==undefined)return cue;
  }
  if(activity?.stage==="removePart"&&activity.compoundWord&&activity.removedPart){
   const without:Record<ContentLanguage,string>={sv:"utan",en:"without",fi:"ilman",nb:"uten",da:"uden",de:"ohne",es:"sin",fr:"sans",sr:"без","zh-Hans":"去掉",ja:"から",ko:"빼고"};
