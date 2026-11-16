@@ -1,3 +1,4 @@
+import {hasExactPartRemovalBoundary} from "./soundPartRemoval";
 import pictureBank from "./soundPlay/nb.json";
 import type {SoundPlayRound} from "./swedishSoundPlayWords";
 // JSON imports have finite-key types: index through an explicit word-to-picture map.
@@ -33,7 +34,7 @@ export function norwegianChallengeSourceIntegrity(){
       throw new Error("Invalid Norwegian oral challenge source");
   ids.add(meta.oralTaskId);
   if(meta.stage==="removePart"&&(!meta.compoundWord||!meta.removedPart||
-      meta.compoundWord.replace(meta.removedPart,"")!==answer))
+      !hasExactPartRemovalBoundary(meta.compoundWord,meta.removedPart,answer)))
     throw new Error("Invalid Norwegian compound-removal answer");
  }
  return {odd:norwegianOddOnsetRounds.length,removal:norwegianRemovePartRounds.length};
