@@ -62,9 +62,14 @@ export function swedishProgressiveBlendRounds():SoundPlayRound[]{
 /** A category is introduced once; on later replays say only a safe, short cue.
  * When a language-specific cue is uncertain, retain the complete question. */
 export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):string|undefined{
- const [question,,,activity]=round;
+ const [question,,choices,activity]=round;
  if(activity?.spokenSegments?.length)return activity.spokenSegments.join(" … ");
- if(activity?.stage==="oddOnset"&&activity.sequence?.length)return activity.sequence.join(" … ");
+ if(activity?.stage==="oddOnset"){
+  // Always use the actual shuffled picture order, not a stale source sequence.
+  // If choices are malformed, the caller falls back to its full spoken prompt.
+  if(choices.length!==3||new Set(choices).size!==3)return undefined;
+  return choices.join(" … ");
+ }
  if(activity?.stage==="removePart"&&activity.compoundWord&&activity.removedPart){
   const without:Record<ContentLanguage,string>={sv:"utan",en:"without",fi:"ilman",nb:"uten",da:"uden",de:"ohne",es:"sin",fr:"sans",sr:"без","zh-Hans":"去掉",ja:"から",ko:"빼고"};
   return activity.compoundWord+" … "+without[language]+" … "+activity.removedPart;

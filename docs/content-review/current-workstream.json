@@ -12147,7 +12147,7 @@
       "en-AU"
     ],
     "activeLocale": "en-AU",
-    "latestCheckpoint": "soundPlayEnAUSourceAlternatives22QA",
+    "latestCheckpoint": "soundPlayEnAURepeatCue23QA",
     "tapControlsAllLocales20261115": {
       "date": "2026-11-15T20:05:02.449Z",
       "languages": [
@@ -13582,7 +13582,7 @@
         "remaining": "34 ärvda och 0 nya grunduppgifter: en-CA verklig TTS, inhemsk fonologi, barns bildförståelse, bildlicens, Node/Vitest/TSC/bygge, browser och fysisk iPad återstår. Ingen regionrutt eller röst aktiverad. Särskild riskgranskning i docs/content-review/en-ca-oral-review-2026-11-15.json. Is 204/0 och It 245/0 öppna."
       },
       "en-AU": {
-        "status": "EnAU22: 34 ärvda regionala ljudutkast, två omarbetade men ännu 0 godkända och 0 spelbara.",
+        "status": "EnAU23: delad kortare repris för oddOnset i 12 integrerade språk; 34 regionala en-AU-utkast fortfarande oaktiverade.",
         "sourceLanguage": "en",
         "locale": "en-AU",
         "inheritedBaseTasks": 34,
@@ -13598,9 +13598,9 @@
         "complete": false,
         "actualAudioVerified": false,
         "physicalIPadVerified": false,
-        "latestCheckpoint": "soundPlayEnAUSourceAlternatives22QA",
+        "latestCheckpoint": "soundPlayEnAURepeatCue23QA",
         "report": "docs/content-review/sound-play-en-ca-au-01-regional-qa.json",
-        "remaining": "204 öppna lokala acceptansgrindar, faktisk australisk uppläsning, modersmålsuttal, bild/rättigheter, webbläsare och iPad, samt riktig Node/Vitest/typ/bygge. Is 204/0 och It 245/0 öppna separat."
+        "remaining": "204 öppna en-AU-acceptansgrindar; faktiskt australiskt uttal/TTS, modersmål, barnbilder/rättigheter, browser/iPad samt full Node/Vitest/typ/produktionsbygge. Inga regionala utkast har aktiverats."
       }
     },
     "preservedDraft": {
@@ -14896,6 +14896,33 @@
       "negativeMutationsRejected": 8,
       "actualAudioVerified": false,
       "physicalIPadVerified": false
+    },
+    "sharedOddOnsetRepeatCue20261116": {
+      "date": "2026-11-16T00:52:52.309Z",
+      "checkpoint": "soundPlayEnAURepeatCue23QA",
+      "languages": {
+        "sv": 16,
+        "en": 16,
+        "fi": 16,
+        "nb": 16,
+        "da": 16,
+        "es": 16,
+        "fr": 22,
+        "de": 24,
+        "sr": 26,
+        "zh-Hans": 38,
+        "ja": 31,
+        "ko": 24
+      },
+      "existingBaseTasksAudited": 261,
+      "sourceV8AssertionsExecuted": 1604,
+      "oldBehaviorRegressionsObserved": 783,
+      "newBaseTasks": 0,
+      "actualAudioVerified": false,
+      "realBrowserVerified": false,
+      "physicalIPadVerified": false,
+      "vitestExecuted": false,
+      "complete": false
     }
   },
   "recoveryRun43": {
