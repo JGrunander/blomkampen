@@ -1505,3 +1505,14 @@
     width: 100%; max-width: 72rem; min-width: 0;
   }
 }
+
+/* Clue card stays inside the title, including both title flowers. */
+@media (min-width: 768px) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .hint-shell.hint-shell {
+    max-width: min(100%, var(--clue-title-width, 56rem)) !important;
+  }
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
+    max-width: min(100%, var(--clue-title-width, 56rem));
+  }
+}
+

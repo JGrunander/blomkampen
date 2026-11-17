@@ -91,7 +91,7 @@
   display: flex; flex-wrap: nowrap; align-items: center; gap: .75rem; padding: 0;
 }
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p {
-  flex: 1 1 0%; min-width: 0; font-size: 1.375rem; line-height: 1.4;
+  flex: 1 1 0%; min-width: 0; font-size: 1.25rem; line-height: 1.4;
   font-weight: 500; text-align: start; text-wrap: pretty; overflow-wrap: anywhere;
 }
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-read-aloud.hint-read-aloud {
@@ -102,10 +102,10 @@
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-read-aloud > svg { width: 1.4rem; height: 1.4rem; }
 @media (min-width: 768px) {
   .word-game-shell .game-hint-card.game-hint-card[data-clue-design="3c"] { padding: .8rem 1rem; }
-  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-category-label > span { font-size: 1.25rem; }
+  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-category-label > span { font-size: 1.125rem; }
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-word-class > span { font-size: 1.1rem; }
   .word-game-shell .game-hint-card[data-clue-design="3c"] .clue-language-label { font-size: 1.125rem; }
-  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p { font-size: clamp(1.5rem, 1.8vw, 1.8rem); }
+  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p { font-size: clamp(1.35rem, 1.6vw, 1.6rem); }
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-new-word button > span,
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-read-aloud > span { font-size: 1.125rem; }
 }
@@ -119,6 +119,7 @@
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p { font-size: 1.25rem; }
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-new-word button > div { width: 1.5rem; height: 1.5rem; }
 }
+
 
 
 

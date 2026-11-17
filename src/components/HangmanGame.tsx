@@ -1,6 +1,7 @@
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { cancelSpeech } from "@/utils/speechHelper";
 import GameStartChoice from './GameStartChoice';
+import {useClueTitleWidth} from '@/hooks/useClueTitleWidth';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia } from '@/content/media';
@@ -367,6 +368,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const reduceMotion = useSystemReducedMotion();
   const gameContentRef = useRef<HTMLDivElement>(null);
   const gameFrameRef = useRef<HTMLDivElement>(null);
+  useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
   const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`, soundPlay ? "sound" : "word");
   const activeViewScale = autoView && screenFit.large ? screenFit.autoScale : manualViewScale;
   activeScaleRef.current = activeViewScale;
@@ -1944,6 +1946,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   );
 };
 export default HangmanGame;
+
 
 
 
