@@ -1577,16 +1577,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             Use the same language-specific labels as the clue card, without guessing
             a class from the category; long labels wrap instead of being clipped. */}
         {!soundPlay && !(isGeographyQuestion && !isCityQuestion && geographyViewMode === null) && (() => {
-          const geoKind = currentWord.geoEntityId?.startsWith('country:') ? 'country' : currentWord.geoEntityId?.startsWith('capital:') || currentWord.geoEntityId?.startsWith('city:') ? 'city' : null;
-          const geoNames: Record<string, [string, string]> = {
-            sv: ['Land','Stad'], en: ['Country','City'], sr: ['Држава','Град'],
-            de: ['Land','Stadt'], es: ['País','Ciudad'], fr: ['Pays','Ville'],
-            fi: ['Maa','Kaupunki'], nb: ['Land','By'], da: ['Land','By'],
-            'zh-Hans': ['国家','城市'], ja: ['国','都市'], ko: ['나라','도시'],
-          };
-          const wordClass = geoKind ? geoNames[language]?.[geoKind === 'country' ? 0 : 1]
-            : currentWord.partOfSpeech === 'proper-noun' && language === 'sv' ? 'Namn'
-            : partOfSpeechLabel(currentWord.partOfSpeech, language);
+          // Geography keeps its category (country/city) in the clue card.
+          // Under the flower, show the grammatical main class instead of
+          // the narrower 'proper noun' label, localized to the word language.
+          const isGeographicName = currentWord.geoEntityId?.startsWith('country:')
+            || currentWord.geoEntityId?.startsWith('capital:')
+            || currentWord.geoEntityId?.startsWith('city:');
+          const displayedPartOfSpeech = isGeographicName || currentWord.partOfSpeech === 'proper-noun'
+            ? 'noun'
+            : currentWord.partOfSpeech;
+          const wordClass = partOfSpeechLabel(displayedPartOfSpeech, language);
           return wordClass ? (
             <div data-testid="flower-word-class" className="relative z-10 mx-auto mt-0 mb-0 max-w-[min(90vw,36rem)] px-2 text-center"
                  lang={language} aria-label={wordClass}>
