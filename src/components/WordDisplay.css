@@ -1,16 +1,17 @@
-/* Shallow letter wells: open above, with an inset shadow and a golden front lip. */
+/* Approved concept 1: softly recessed letter wells with a fine golden rim. */
 .word-letter-well.word-letter-well {
   position: relative;
-  border-radius: .3rem .3rem .6rem .6rem;
-  border-bottom-color: #efb324;
-  background: linear-gradient(to bottom, transparent 40%, #f4dfaa22 65%, #e8cf962e 88%, #fff8ddaa 100%);
-  box-shadow: inset 0 -8px 8px -9px #77502eaa, 0 2px 0 #d5a12b, 0 4px 5px #80522616;
+  border-radius: .65rem;
+  border-bottom-width: 2px;
+  border-bottom-color: #f2cb63;
+  background: linear-gradient(150deg, #f3e7d0 0%, #fff8e8 55%, #fffbee 100%);
+  box-shadow: inset 2px 4px 6px #77502e35, inset -2px -2px 4px #fffef5e6, 0 1px 0 #fffdf4;
   filter: none;
 }
 .word-letter-well.word-letter-well::before {
   content: ''; position: absolute; pointer-events: none;
-  inset-inline: 8%; bottom: .2rem; height: .45rem;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #72532c2b 0%, transparent 72%);
+  inset: 1px 2px 3px;
+  border-radius: .55rem;
+  box-shadow: inset 0 1px 2px #76522b14;
 }
 .word-letter-well.word-letter-well > span { position: relative; z-index: 1; }
