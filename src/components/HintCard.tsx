@@ -170,8 +170,6 @@ const HintCard = ({
           )}
         </div>
 
-        {/* Center: category, centered between word class and right controls */}
-        {categoryControl}
 
         </div>
 
@@ -205,6 +203,7 @@ const HintCard = ({
           {audioControl}
         </div>
       )}
+      {category && <div className="hint-clue-category">{categoryControl}</div>}
       {lyricPrompt && (
         <section data-testid="nursery-lyric-context" lang={lyricLanguage??language}
           className="mb-2 rounded-xl border border-amber-300/40 bg-amber-50/90 px-3 py-2 text-center text-foreground">
@@ -234,6 +233,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 
