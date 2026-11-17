@@ -11,7 +11,7 @@ test('shows grouped activities and descriptions, preserves selection and closes 
   const selected = screen.getByRole('button', {name:/Träna steg för steg Följ/});
   expect(selected.getAttribute('aria-pressed')).toBe('true');
   expect(screen.getByRole('button', {name:/Blanda övningar Få olika/})).toBeTruthy();
-  fireEvent.click(screen.getByRole('button', {name:/Hitta rim Vilket ord/}));
+  fireEvent.click(screen.getByRole('button', {name:/Hitta rim Vad rimmar/}));
   expect(changed).toHaveBeenCalledWith('rhyme');
   expect(screen.queryByRole('dialog')).toBeNull();
   cleanup();
@@ -28,32 +28,45 @@ test('English mode names and descriptions stay in English and closing preserves 
   cleanup();
 });
 
-test('nests the harder Swedish first-sound activity and keeps Ta bort en del separate', () => {
+test('shows Swedish first-sound activities as adjacent independent cards', () => {
   const changed = vi.fn();
   render(<SoundPlayModePicker language="sv" value="onset" onChange={changed}/>);
   fireEvent.click(screen.getByRole('button', {name:'Välj träning'}));
-  const group=screen.getByRole('group', {name:'Första ljudet – Vilket ord börjar annorlunda?'});
-  const hard=screen.getByRole('button', {name:/Vilket ord börjar annorlunda\?/});
-  const remove=screen.getByRole('button', {name:/Ta bort en del/});
-  expect(group.contains(hard)).toBe(true);
-  expect(group.contains(remove)).toBe(false);
-  expect(screen.getAllByRole('button', {name:/Vilket ord börjar annorlunda\?/})).toHaveLength(1);
+  const basic=screen.getByRole('button', {name:/Första ljudet Vilket/});
+  const hard=screen.getByRole('button', {name:/Börjar annorlunda Vilket/});
+  expect(basic.parentElement).toBe(hard.parentElement);
+  expect(basic.nextElementSibling).toBe(hard);
+  expect(screen.getAllByRole('button', {name:/Börjar annorlunda Vilket/})).toHaveLength(1);
   fireEvent.click(hard);
   expect(changed).toHaveBeenCalledWith('oddOnset');
   expect(screen.queryByRole('dialog')).toBeNull();
   cleanup();
 });
-test('keeps the English initial-sound levels in one accessible group', () => {
+test('keeps the English challenge selected as its own card and allows returning to basic sounds', () => {
   const changed=vi.fn();
   render(<SoundPlayModePicker language="en" value="oddOnset" onChange={changed}/>);
   fireEvent.click(screen.getByRole('button', {name:'Choose your practice'}));
-  const group=screen.getByRole('group', {name:'First sounds – Find the different first sound'});
   const hard=screen.getByRole('button', {name:/Find the different first sound/});
-  expect(group.contains(hard)).toBe(true);
+  const basic=screen.getByRole('button', {name:/First sounds Which/});
+  expect(basic.nextElementSibling).toBe(hard);
   expect(hard.getAttribute('aria-pressed')).toBe('true');
   expect(screen.getAllByRole('button', {name:/Find the different first sound/})).toHaveLength(1);
-  fireEvent.click(screen.getByRole('button', {name:/First sounds Which words/}));
+  fireEvent.click(basic);
   expect(changed).toHaveBeenCalledWith('onset');
+  expect(screen.queryByRole('dialog')).toBeNull();
+  cleanup();
+});
+test('keeps the beginner exercise last, marks it selected and preserves the fixed header outside scrolling', () => {
+  const changed=vi.fn();
+  render(<SoundPlayModePicker language="sv" value="beginner" onChange={changed}/>);
+  fireEvent.click(screen.getByRole('button', {name:'Välj träning'}));
+  const dialog=screen.getByRole('dialog');
+  const cards=dialog.querySelectorAll('[data-practice-mode]');
+  expect(cards[cards.length-1]).toHaveAttribute('data-practice-mode','beginner');
+  expect(cards[cards.length-1]).toHaveAttribute('aria-pressed','true');
+  expect(dialog.querySelector('.sound-mode-scroll')?.contains(screen.getByRole('heading',{name:'Välj träning'}))).toBe(false);
+  fireEvent.click(cards[cards.length-1]);
+  expect(changed).toHaveBeenCalledWith('beginner');
   expect(screen.queryByRole('dialog')).toBeNull();
   cleanup();
 });

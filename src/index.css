@@ -1405,3 +1405,66 @@
   [data-beginner-play] > .beginner-next { grid-column: 2; grid-row: 4; justify-self: center; }
   [data-beginner-play] > p[role="status"] { grid-column: 1 / -1; }
 }
+
+
+/* Bornholmslek: give the question/flower more weight than the answer area.
+   Every override is scoped to sound play; the ordinary game is unchanged. */
+.word-game-shell[data-game-mode="sound"] .title-size-trigger-right {
+  display: grid; place-items: center; vertical-align: middle;
+}
+.word-game-shell[data-game-mode="sound"] .title-size-trigger-right > svg {
+  display: block; width: 100%; height: 100%;
+}
+.word-game-shell[data-game-mode="sound"] .teacher-flower-letter {
+  inset: 0; transform: none; line-height: 1;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .title-size-trigger {
+  width: 62px; height: 62px;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .title-size-trigger > svg {
+  width: 100%; height: 100%;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .game-about-trigger.parklek-title span {
+  font-size: clamp(33px, 4.62vw, 63.8px);
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] [data-sound-play] {
+  gap: clamp(8px, 1vh, 12px);
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-flower {
+  width: 173.184px; height: 165.968px;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-flower > div {
+  top: -64.944px; transform: scale(1.1); transform-origin: top left;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-task {
+  font-size: clamp(1.32rem, 3.3vw, 1.925rem);
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-answer-area {
+  width: 85%; margin-inline: auto; justify-self: center;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-card {
+  min-height: 136px; padding-block: 7px;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-art {
+  max-width: 7.65rem;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-picture-replay {
+  min-height: 56px;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-count-row {
+  width: 100%; gap: 10px;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-count-row > * {
+  min-height: 69.36px; padding-block: 8px;
+}
+.word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-count-check {
+  min-height: 68px; padding-block: 10px; font-size: 1.125rem;
+}
+@media (max-height: 740px) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-flower {
+    width: 137.28px; height: 131.56px;
+  }
+  .word-game-shell[data-screen-layout="large"][data-game-mode="sound"] .sound-play-flower > div {
+    top: -51.48px; transform: scale(.871951223);
+  }
+}

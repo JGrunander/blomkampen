@@ -1,3 +1,4 @@
+import "./SoundPlayModePicker.css";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Check, ChevronDown, X } from "lucide-react";
@@ -175,20 +176,20 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
   const chinese = language === "zh-Hans";
   const japanese = language === "ja";
   const korean = language === "ko";
-  const modes = local?.modes ?? (english ? englishModes : swedishPracticeModes);
-  // Keep the advanced initial-sound challenge directly under the basic one.
+  const modes: readonly { value: SoundPlayMode; label: string }[] = local?.modes ?? (english ? englishModes : swedishPracticeModes);
+  // Keep related skills adjacent, with each activity in its own grid cell.
   const harderOnset = modes.find(mode => mode.value === "oddOnset");
   const title = korean ? "연습을 골라요" : japanese ? "れんしゅうをえらぶ" : chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : spanish ? "Elige un ejercicio" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
   const card = (mode: typeof modes[number]) => {
     const description = soundPracticeDescription(language, mode.value as SoundPlayMode);
     const selected = value === mode.value;
-    return <button key={mode.value} type="button" aria-pressed={selected}
+    return <button key={mode.value} type="button" data-practice-mode={mode.value} aria-pressed={selected}
       onClick={() => { onChange(mode.value); setOpen(false); }}
-      className={`flex min-h-20 w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 ${selected ? "border-purple-500 bg-purple-100 text-purple-950" : "border-purple-100 bg-white/80 text-purple-950 hover:border-purple-300 hover:bg-purple-50"}`}>
+      className={`sound-mode-card flex min-h-20 w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-700 ${selected ? "border-purple-500 bg-purple-100 text-purple-950" : "border-purple-100 bg-white/80 text-purple-950 hover:border-purple-300 hover:bg-purple-50"}`}>
       <span aria-hidden="true" className="text-2xl shrink-0">{icons[mode.value] ?? "👂"}</span>
-      <span className="min-w-0 flex-1"><span className="block font-extrabold">{soundPracticeLabel(language, mode.value)}</span>
+      <span className="min-w-0 flex-1"><span className="block font-extrabold">{language === "sv" && mode.value === "oddOnset" ? "Börjar annorlunda" : soundPracticeLabel(language, mode.value)}</span>
         {description && <span className="mt-1 block text-sm font-normal leading-snug">{description}</span>}</span>
-      {selected && <Check aria-hidden="true" className="h-5 w-5 shrink-0" />}
+      <Check aria-hidden="true" className={`h-5 w-5 shrink-0 ${selected ? "" : "invisible"}`} />
     </button>;
   };
   return <Dialog.Root open={open} onOpenChange={setOpen}>
@@ -202,35 +203,31 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange }
     </Dialog.Trigger>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-[10000] bg-black/25 backdrop-blur-sm" />
-      <Dialog.Content className="fixed left-1/2 top-1/2 z-[10001] flex max-h-[90dvh] w-[calc(100%-1.5rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border-2 border-purple-200 bg-[#fffaf0] p-4 shadow-xl sm:p-6">
+      <Dialog.Content className="sound-mode-dialog fixed left-1/2 top-1/2 z-[10001] flex -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-3xl border-2 border-purple-200 bg-[#fffaf0] shadow-xl">
+        <header className="sound-mode-header">
         <div className="flex items-center justify-between gap-3">
           <Dialog.Title className="text-xl font-extrabold text-purple-950">{title}</Dialog.Title>
           <Dialog.Close aria-label={korean ? "닫기" : japanese ? "とじる" : serbian ? "Затвори" : german ? "Schließen" : french ? "Fermer" : spanish ? "Cerrar" : chinese ? "关闭" : danish ? "Luk" : norwegian ? "Lukk" : finnish ? "Sulje" : english ? "Close" : "Stäng"} className="grid min-h-11 min-w-11 place-items-center rounded-full border bg-white text-purple-950"><X aria-hidden="true" /></Dialog.Close>
         </div>
-        <Dialog.Description className="mb-4 text-sm text-purple-950">
+        <Dialog.Description className="mt-1 text-sm text-purple-950">
           {korean ? "차례로 연습하거나 한 가지 놀이를 골라 보세요." : japanese ? "じゅんばんに練習したり、ひとつの音あそびを選んだりできます。" : serbian ? "Вежбај корак по корак, помешај игре или изабери једну вежбу." : german ? "Übe Schritt für Schritt, mische die Spiele oder wähle eine Übung." : french ? "Avance pas à pas, mélange les jeux ou choisis un exercice." : spanish ? "Practica paso a paso, mezcla los juegos o elige una actividad." : danish ? "Øv trin for trin, bland opgaverne eller vælg én øvelse." : norwegian ? "Øv trinnvis, bland oppgavene eller velg én øvelse." : finnish ? "Harjoittele vaiheittain, sekoita tehtäviä tai valitse harjoitus." : english ? "Follow the steps, mix activities or choose one activity below." : language === "sv" ? "Följ stegen, blanda övningar eller välj ett moment nedan." : title}
         </Dialog.Description>
-        <div className="overflow-y-auto overscroll-contain px-1 pb-1">
-          <div className="grid gap-3 sm:grid-cols-2">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
+        </header>
+        <div className="sound-mode-scroll">
+          <div className="sound-mode-primary">{modes.filter(mode => mode.value === "course" || mode.value === "all").map(card)}</div>
           <h3 className="mb-2 mt-5 font-extrabold text-purple-950">{korean ? "한 가지 놀이 고르기" : japanese ? "ひとつえらぼう" : serbian ? "Изабери једну вежбу" : german ? "Eine Übung wählen" : french ? "Choisir un exercice" : spanish ? "Elige una actividad" : danish ? "Vælg én øvelse" : norwegian ? "Velg én øvelse" : finnish ? "Valitse yksi harjoitus" : english ? "Choose one activity" : language === "sv" ? "Välj en övning" : title}</h3>
-          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {modes.filter(mode => mode.value !== "course" && mode.value !== "all" && mode.value !== "oddOnset").map(mode =>
-              mode.value === "onset" && harderOnset
-                ? <div key="first-sound-family" className="flex min-w-0 flex-col gap-2">
-                    {card(mode)}
-                    <div role="group" aria-label={soundPracticeLabel(language, "onset") + " – " + soundPracticeLabel(language, "oddOnset")} className="ml-3 border-l-4 border-purple-200 pl-3">
-                      {card(harderOnset)}
-                    </div>
-                  </div>
-                : card(mode))}
+          <div className="sound-mode-exercises">
+            {modes.filter(mode => mode.value !== "course" && mode.value !== "all" && mode.value !== "beginner" && mode.value !== "oddOnset")
+              .flatMap(mode => mode.value === "onset" && harderOnset ? [mode, harderOnset] : [mode]).map(card)}
           </div>
-          {beginnerWords[language]?.length === 50 && <div className="mt-5 border-t-2 border-purple-200 pt-4">
+          {beginnerWords[language]?.length === 50 && <div className="sound-mode-beginner mt-5 border-t-2 border-purple-200 pt-4">
             <h3 className="mb-2 font-extrabold text-purple-950">Sista övningen</h3>
-            <button type="button" aria-pressed={value === "beginner"}
+            <button type="button" data-practice-mode="beginner" aria-pressed={value === "beginner"}
               onClick={() => { onChange("beginner"); setOpen(false); }}
-              className={`flex min-h-20 w-full items-center gap-3 rounded-2xl border-2 p-4 text-left font-extrabold text-purple-950 ${value === "beginner" ? "border-purple-500 bg-purple-100" : "border-purple-100 bg-white/80 hover:border-purple-300"}`}>
+              className={`sound-mode-card flex min-h-20 w-full items-center gap-3 rounded-2xl border-2 p-4 text-left font-extrabold text-purple-950 ${value === "beginner" ? "border-purple-500 bg-purple-100" : "border-purple-100 bg-white/80 hover:border-purple-300"}`}>
               <span aria-hidden="true" className="text-3xl">🌸</span>
-              <span>Blomkampen nybörjare<span className="mt-1 block text-sm font-normal">50 superlätta ord · 3 bokstäver · 2 extra bokstavsval</span></span>
+              <span className="min-w-0 flex-1">Blomkampen nybörjare<span className="mt-1 block text-sm font-normal">50 superlätta ord · 3 bokstäver · 2 extra bokstavsval</span></span>
+              <Check aria-hidden="true" className={`h-5 w-5 shrink-0 ${value === "beginner" ? "" : "invisible"}`} />
             </button>
           </div>}
         </div>

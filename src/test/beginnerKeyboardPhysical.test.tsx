@@ -29,6 +29,29 @@ vi.mock("@/components/Keyboard", () => ({
 }));
 
 describe("Blomkampen nybörjare – actual beginner page keyboard routing", () => {
+  it("shows the solved answer above the keyboard and replays the word rather than the clue", () => {
+    render(<BeginnerSoundPlay language="sv" />);
+    expect(screen.queryByRole("button", { name: "Läs upp igen" })).toBeNull();
+    for (const key of ["S", "O", "L"]) fireEvent.keyDown(window, { key });
+    expect(screen.queryByText("Rätt! SOL 🌸")).toBeNull();
+    const replay = screen.getByRole("button", { name: "Läs upp igen" });
+    expect(replay.compareDocumentPosition(screen.getByTestId("beginner-keys")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    vi.mocked(speakText).mockClear();
+    fireEvent.click(replay);
+    expect(speakText).toHaveBeenCalledWith("SOL", "sv");
+    fireEvent.click(screen.getByRole("button", { name: "Nytt ord" }));
+    expect(screen.queryByRole("button", { name: "Läs upp igen" })).toBeNull();
+  });
+
+  it("honors mute when replaying a solved answer", () => {
+    render(<BeginnerSoundPlay language="sv" muted />);
+    for (const key of ["S", "O", "L"]) fireEvent.keyDown(window, { key });
+    vi.mocked(speakText).mockClear();
+    fireEvent.click(screen.getByRole("button", { name: "Läs upp igen" }));
+    expect(speakText).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert").textContent).toContain("Ljudet är avstängt");
+  });
+
   it("keeps three empty slots and exactly five visible keyboard choices", () => {
     render(<BeginnerSoundPlay language="sv" />);
     expect(screen.getByTestId("beginner-slots").textContent).toBe("___");

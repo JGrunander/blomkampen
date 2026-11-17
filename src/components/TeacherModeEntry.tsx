@@ -1,3 +1,4 @@
+import "./TeacherModeEntry.css";
 import { useRef, useState } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -22,7 +23,7 @@ export function TeacherModeEntry({ language, colors, onInfoOpenChange }: {
  return <>
   <Popover.Root open={expanded} onOpenChange={setExpanded}>
    <Popover.Trigger asChild>
-    <button ref={triggerRef} type="button" className="title-size-trigger title-size-trigger-right relative pointer-events-auto" aria-label={label}>
+    <button ref={triggerRef} type="button" className="teacher-flower-trigger title-size-trigger title-size-trigger-right relative pointer-events-auto" aria-label={label}>
      <TitleFlower colors={colors} />
      <span aria-hidden="true" className="teacher-flower-letter">{Array.from(label)[0]}</span>
     </button>

@@ -10,6 +10,7 @@ import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/util
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import WordDisplay from "@/components/WordDisplay";
 import Keyboard, { type RowCount } from "@/components/Keyboard";
+import { Button } from "@/components/ui/button";
 
 /**
  * The final exercise inside Bornholmslek is visually a standard Blomkampen
@@ -136,7 +137,7 @@ export default function BeginnerSoundPlay({
     return () => window.removeEventListener("keydown", onPhysicalKey);
   }, [choices, guessedLetters, guessHistory, won, guess, undo]);
 
-  const hear = useCallback(() => {
+  const playText = useCallback((text: string, failure: string) => {
     if (!current) return;
     const token = ++playbackToken.current;
     if (muted || isAudioMuted()) {
@@ -147,17 +148,22 @@ export default function BeginnerSoundPlay({
     setAudioIssue("");
     stopBornholmslekSuccessTone();
     cancelSpeech();
-    void Promise.resolve(speakText(current.clue, language)).then(result => {
+    void Promise.resolve(speakText(text, language)).then(result => {
       if (token !== playbackToken.current || isAudioMuted()) return;
       if (result === "unavailable" || result === "error") {
-        setAudioIssue("Ledtråden kunde inte läsas upp. Läs texten och försök igen.");
+        setAudioIssue(failure);
       }
     }).catch(() => {
       if (token === playbackToken.current && !isAudioMuted()) {
-        setAudioIssue("Ledtråden kunde inte läsas upp.");
+        setAudioIssue(failure);
       }
     });
   }, [current, language, muted]);
+
+  const hear = useCallback(() => playText(current?.clue ?? "", "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText]);
+  const hearAnswer = () => {
+    if (won) playText(answer, "Ordet kunde inte läsas upp. Försök igen.");
+  };
 
   // A new word should speak automatically. Changing mute preferences must
   // NEVER replay the existing clue unexpectedly; Hör is the explicit replay.
@@ -198,13 +204,13 @@ export default function BeginnerSoundPlay({
             className="rounded-full border-2 border-purple-200 bg-white px-4 py-2 font-extrabold text-purple-950 disabled:opacity-40">
             ↶ Ångra
           </button>
-          <button type="button" onClick={handleNewWord}
-            className="rounded-full border border-teal-400/50 px-4 py-2 font-extrabold text-white shadow-md transition-all duration-200"
-            style={{ background: 'linear-gradient(to right, #5BC0BE, #3A9E9B)' }}
-            onMouseEnter={e => e.currentTarget.style.background = 'linear-gradient(to right, #4aafad, #2f8d8a)'}
-            onMouseLeave={e => e.currentTarget.style.background = 'linear-gradient(to right, #5BC0BE, #3A9E9B)'}>
-            {newWordUndo.canUndo ? "↶ Ångra" : "Nytt ord"}
-          </button>
+          <div className="sound-play-signs">
+            <Button type="button" onClick={handleNewWord} aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
+              className="sound-play-forward h-auto min-h-12 max-w-full whitespace-normal">
+              <span className="sound-play-next-label">{newWordUndo.canUndo ? "↶ Ångra" : "Nytt ord"}</span>
+              {!newWordUndo.canUndo && <span className="sound-play-next-hand" aria-hidden="true">👉</span>}
+            </Button>
+          </div>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
@@ -230,15 +236,21 @@ export default function BeginnerSoundPlay({
       </div>
     </div>
 
+    {won && <div className="flex w-full max-w-sm flex-col items-center gap-3 rounded-3xl bg-white/90 p-5 shadow-md">
+      <p role="status" className="text-xl font-extrabold text-foreground">Bra jobbat!</p>
+      <p className="rounded-2xl bg-violet-100/80 px-5 py-2 text-2xl font-extrabold text-foreground">{answer}</p>
+      <button type="button" onClick={hearAnswer}
+        className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-sky-500 bg-sky-100 px-4 py-2 text-lg font-extrabold text-sky-950 hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+        <Volume2 size={28} aria-hidden="true" /> Läs upp igen
+      </button>
+    </div>}
+
     <div className="beginner-keyboard w-full">
       <Keyboard language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />
     </div>
 
-    {won && <p role="status" className="rounded-full bg-green-100 px-5 py-2 text-lg font-extrabold text-green-900">
-      Rätt! {answer} 🌸
-    </p>}
   </section>;
 }
 

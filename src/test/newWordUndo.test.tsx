@@ -1,0 +1,96 @@
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import HangmanGame from '@/components/HangmanGame';
+import BeginnerSoundPlay from '@/pages/BeginnerSoundPlay';
+import { beginnerChoices } from '@/content/beginnerWords';
+
+vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+vi.mock('@/content/runtime', () => ({ publishedCatalog: { categories: [], entries: [], languageVariants: { sv: { locale: 'sv-SE' }, en: { locale: 'en-GB' } } }, publishedWords: () => [{ word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' }, { word: 'HUS', hint: 'Här bor man.', category: 'Natur', difficulty: 'easy' }] }));
+vi.mock('@/hooks/useLetterSounds', () => ({ useLetterSounds: () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }) }));
+vi.mock('@/utils/speechHelper', () => ({ speakText: vi.fn(async () => 'spoken'), cancelSpeech: vi.fn() }));
+vi.mock('@/utils/bornholmslekSuccessTone', () => ({ playBornholmslekSuccessTone: vi.fn(), stopBornholmslekSuccessTone: vi.fn() }));
+vi.mock('@/components/WordDisplay', () => ({ default: ({ word, guessedLetters }: { word: string; guessedLetters: Set<string> }) =>
+  <output data-testid="round" data-word={word}>{[...guessedLetters].sort().join('')}</output> }));
+vi.mock('@/components/FlowerDisplay', () => ({ default: ({ wrongGuesses }: { wrongGuesses: number }) =>
+  <output data-testid="errors">{wrongGuesses}</output>, getFlowerColors: () => ['red'] }));
+vi.mock('@/components/GameStatus', () => ({ default: ({ gameWon, gameLost, onNewGame }: { gameWon: boolean; gameLost: boolean; onNewGame: () => void }) =>
+  <><output data-testid="outcome">{String(gameWon)}:{String(gameLost)}</output><button onClick={onNewGame}>Fortsätt efter resultat</button></> }));
+vi.mock('@/components/LanguageSelector', () => ({ default: ({ onLanguageChange }: { onLanguageChange: (language: string) => void }) =>
+  <button onClick={() => onLanguageChange('en')}>Byt språk</button> }));
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  localStorage.setItem('blomkampen.audioIntroSeen', '1');
+  window.history.replaceState({}, '', '/?preview=1');
+});
+afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); localStorage.clear(); });
+const mainWords = [
+  { word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' as const },
+  { word: 'HUS', hint: 'Här bor man.', category: 'Natur', difficulty: 'easy' as const },
+];
+const word = () => screen.getByTestId('round').getAttribute('data-word')!;
+const press = (key: string) => fireEvent.keyDown(window, { key });
+const next = () => fireEvent.click(screen.getByRole('button', { name: 'Nytt ord' }));
+const undo = () => fireEvent.click(screen.getByRole('button', { name: '↶ Ångra' }));
+
+describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
+  function mount() {
+    return mode === 'main'
+      ? render(<MemoryRouter><HangmanGame forcedLanguage="sv" customWords={mainWords} /></MemoryRouter>)
+      : render(<BeginnerSoundPlay language="sv" />);
+  }
+  it('starts immediately and restores the exact old word, guesses and mistakes within 2 seconds', () => {
+    mount();
+    const old = word();
+    press(old[0]);
+    // Use a genuinely visible beginner distractor; main accepts all alphabet keys.
+    press(mode === 'beginner' ? [...beginnerChoices(old, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'])].find(letter => !old.includes(letter))! : 'Z');
+    const letters = screen.getByTestId('round').textContent;
+    const errors = screen.getByTestId('errors').textContent;
+    expect(errors).toBe('1');
+    next();
+    expect(word()).not.toBe(old);
+    expect(screen.getByTestId('round').textContent).toBe('');
+    act(() => vi.advanceTimersByTime(1999));
+    undo();
+    expect(word()).toBe(old);
+    expect(screen.getByTestId('round').textContent).toBe(letters);
+    expect(screen.getByTestId('errors').textContent).toBe(errors);
+    expect(screen.getByRole('button', { name: 'Nytt ord' })).toBeInTheDocument();
+    if (mode === 'beginner') {
+      press('Backspace');
+      expect(screen.getByTestId('errors')).toHaveTextContent('0');
+    }
+  });
+  it('reverts the same button to New word at exactly 2 seconds and starts another round', () => {
+    mount(); next(); const second = word();
+    act(() => vi.advanceTimersByTime(2000));
+    expect(screen.queryByRole('button', { name: '↶ Ångra' })).not.toBeInTheDocument();
+    next(); expect(word()).not.toBe(second);
+  });
+  it('can undo another accidental change after an undo without using an older snapshot', () => {
+    mount(); const old = word(); next(); undo();
+    press(old[0]); next(); undo();
+    expect(word()).toBe(old);
+    expect(screen.getByTestId('round')).toHaveTextContent(old[0]);
+  });
+});
+
+it('clears main undo when changing language and when advancing from the result action', () => {
+  render(<MemoryRouter><HangmanGame forcedLanguage="sv" /></MemoryRouter>);
+  next(); fireEvent.click(screen.getByRole('button', { name: 'Byt språk' }));
+  expect(screen.queryByRole('button', { name: /Ångra/ })).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'New word' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Fortsätt efter resultat' }));
+  expect(screen.queryByRole('button', { name: /Undo/ })).not.toBeInTheDocument();
+});
+
+it('clears beginner undo on a language switch and cannot restore a Swedish round in another language', () => {
+  const { rerender } = render(<BeginnerSoundPlay language="sv" />);
+  next(); rerender(<BeginnerSoundPlay language="en" />);
+  expect(screen.queryByRole('button', { name: '↶ Ångra' })).not.toBeInTheDocument();
+  rerender(<BeginnerSoundPlay language="sv" />);
+  expect(word()).toBe('SOL');
+  expect(screen.getByTestId('round').textContent).toBe('');
+});
