@@ -136,12 +136,15 @@ export default function BeginnerSoundPlay({
     });
   }, [current, language, muted]);
 
-  // Automatically read each new clue; Hör remains available for replay.
+  // A new word should speak automatically. Changing mute preferences must
+  // NEVER replay the existing clue unexpectedly; Hör is the explicit replay.
+  const latestHear = useRef(hear);
+  latestHear.current = hear;
   useEffect(() => {
     if (!current) return;
-    hear();
+    latestHear.current();
     return () => { playbackToken.current++; cancelSpeech(); stopBornholmslekSuccessTone(); };
-  }, [current, hear]);
+  }, [current]);
 
   // Shared mute controls also stop any success chime already playing.
   useEffect(() => { if (muted || isAudioMuted()) stopBornholmslekSuccessTone(); }, [muted]);
