@@ -66,20 +66,20 @@ export default function BeginnerSoundPlay({
     setGuessHistory([]);
   };
 
-  const guess = (letter: string) => {
+  const guess = useCallback((letter: string) => {
     if (!answer || won || guessedLetters.has(letter) || !choices.has(letter)) return;
     setGuessedLetters(old => new Set(old).add(letter));
     setGuessHistory(old => [...old, letter]);
     if (!answer.includes(letter)) setWrongGuesses(count => count + 1);
-  };
+  }, [answer, won, guessedLetters, choices]);
 
-  const undo = () => {
+  const undo = useCallback(() => {
     if (won || guessHistory.length === 0) return;
     const last = guessHistory[guessHistory.length - 1];
     setGuessHistory(old => old.slice(0, -1));
     setGuessedLetters(old => { const updated = new Set(old); updated.delete(last); return updated; });
     if (!answer.includes(last)) setWrongGuesses(count => Math.max(0, count - 1));
-  };
+  }, [won, guessHistory, answer]);
 
   // The ordinary HangmanGame hardware listener intentionally ignores Bornholmslek.
   // Restore the same physical ABC guessing behavior for this beginner activity,
@@ -103,7 +103,7 @@ export default function BeginnerSoundPlay({
     };
     window.addEventListener("keydown", onPhysicalKey);
     return () => window.removeEventListener("keydown", onPhysicalKey);
-  }, [choices, guessedLetters, guessHistory, won, answer]);
+  }, [choices, guessedLetters, guessHistory, won, guess, undo]);
 
   const hear = useCallback(() => {
     if (!current) return;
