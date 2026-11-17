@@ -26,7 +26,7 @@ export const beginnerEnglishDraft: readonly BeginnerWord[] = [
   },
   {
     "word": "HEN",
-    "clue": "A grown-up female chicken that lays eggs."
+    "clue": "A chicken that lays eggs."
   },
   {
     "word": "FOX",
@@ -41,28 +41,28 @@ export const beginnerEnglishDraft: readonly BeginnerWord[] = [
     "clue": "A tiny insect that can carry crumbs."
   },
   {
-    "word": "BUG",
-    "clue": "A small crawling insect."
+    "word": "BUN",
+    "clue": "A small, soft, round piece of bread."
   },
   {
     "word": "BAT",
-    "clue": "An animal with wings that flies at night."
+    "clue": "A flying animal that sleeps hanging upside down."
   },
   {
     "word": "RAT",
     "clue": "A small animal with a long tail, like a large mouse."
   },
   {
-    "word": "APE",
-    "clue": "An animal like a monkey but without a tail."
+    "word": "ARM",
+    "clue": "The body part between your shoulder and your hand."
   },
   {
-    "word": "FIN",
-    "clue": "A part of a fish that helps it swim."
+    "word": "LEG",
+    "clue": "The body part you stand, walk, and run on."
   },
   {
-    "word": "LOG",
-    "clue": "A thick piece cut from a tree trunk."
+    "word": "LID",
+    "clue": "The top you put on a jar to close it."
   },
   {
     "word": "MAP",
@@ -82,7 +82,7 @@ export const beginnerEnglishDraft: readonly BeginnerWord[] = [
   },
   {
     "word": "CUP",
-    "clue": "A small thing you drink from."
+    "clue": "A small drinking container, often without a handle."
   },
   {
     "word": "MUG",
@@ -134,11 +134,11 @@ export const beginnerEnglishDraft: readonly BeginnerWord[] = [
   },
   {
     "word": "VAN",
-    "clue": "A road vehicle often used to carry parcels."
+    "clue": "A vehicle with room to carry lots of boxes."
   },
   {
-    "word": "JET",
-    "clue": "A very fast airplane powered by engines."
+    "word": "DAY",
+    "clue": "The time when the sun is up and it is light outside."
   },
   {
     "word": "SKI",

@@ -191,7 +191,7 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
   },
   {
     "word": "KEX",
-    "clue": "En liten, hård kaka som knaprar."
+    "clue": "En liten knaprig kaka som du kan äta."
   },
   {
     "word": "PAJ",
