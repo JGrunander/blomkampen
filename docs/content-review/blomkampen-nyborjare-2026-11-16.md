@@ -32,3 +32,14 @@ Kontrollerade före sparning: 50 unika svenska ord; alla exakt tre olika bokstä
 - I Öva stegvis leder Nästa efter sista övningen till Blomkampen nybörjare **endast** på språk som har en faktisk 50-ordsbank; övriga språk behåller sitt tidigare flöde.
 - Riktad källgranskning har kontrollerat svenskans 50 uppgifter och de nya kodvägarna. Den gamla onåbara `mode === "listen"`-jämförelsen efter tidig return är borttagen för att avlägsna TS2367-risk.
 - Endast draft-gren. Ingen full Vitest, tsc, lint, app-/innehållsbyggning, verklig TTS, webbläsare eller iPad kan ännu anges som godkänd. Samordning med GUI Version 4 och färsk main krävs före merge/publicering.
+
+## English source draft – 2026-11-17, separate branch only
+
+- Added `src/content/beginnerEnglishDraft.ts`: 50 different English three-letter words with 50 individually written, concrete starter clues. This source is **not imported into the playable `beginnerWords` registry**. All 50 remain **source drafts, zero new playable exercises**.
+- Validated the authored rows before GitHub saving using 400 isolated JavaScript field/choice assertions: three different A–Z answer letters, no duplicate words or clues, no literal answer in the clue, and five-key (3+2) feasibility under four index rotations.
+- Fetched the committed branch file back from GitHub and checked an additional 300 source field invariants. Both code steps completed without validation failures. These assertions are **not Vitest**, a full TypeScript build or linguistic/TTS acceptance.
+- Added `src/test/beginnerEnglishDraft.test.ts` as an additional Vitest source test; **written but not executed**. The original Swedish 50-word bank remains the only enabled bank.
+- New branch commits: `b2adf650619de29ab54e6f0edb834c5410e28ea5` (English draft data), `356b9e0bb130f65682f7b26658a543f15a4905dc` (test source).
+- Source audit notes: the beginner page does not yet have the ordinary game's physical keyboard listener; the original Hangman listener deliberately ignores key presses while sound-play is active. The beginner hint shell also still needs real visual comparison with the ordinary game. Neither issue is certified by browser testing here.
+- Next quality gate: run actual Vitest, application TypeScript/lint/content/Vite checks, then test native English pronunciation, the five visible keys, clue replay, blank slots, incorrect guesses, undo and course handoff in a real browser/mobile/iPad. Only after language/audio review may the English bank be enabled.
+- The branch stays a Draft PR, not main, not Cloudflare production. No changes to :16, schedules, prior Swedish data, Version 4 or the Ukrainian drafts.
