@@ -1,3 +1,9 @@
+# Byggstopp och statushistorik – 2026-11-17
+
+- Före varje sparning som ändrar `docs/content-review/overview-runs.json`, `current-workstream.json` eller deras validering: kör `node scripts/check-progress-history.cjs` och `node --test scripts/check-progress-history.test.cjs` på hela den aktuella historiken. Saknade räknare får inte sparas som en klar kontrollpunkt.
+- Varje `workstream: sound-play`-rad måste ange `newEntries: 0`, `reviewedPairs: 0`, `baseTasks` och `variants`. Okända spelbara totaler anges som `null` med en tydlig `counterScope`; granskade källuppgifter eller utkast är inte uppmätta runtime-totaler. Bevara äldre fakta och öppna acceptansgrindar.
+- Förkontrollen körs också före innehållsbygge och i GitHub QA vid statusändringar. Ett misslyckat CI-/Cloudflare-bygge är inte en publicering. Behåll strikt validering; ersätt inte felaktig historik med påhittade nollor eller stäng av kontroller.
+
 # Aktuella beslut och företräde – 2026-11-13
 
 Denna sektion samlar användarens senaste beslut och ersätter motstridiga äldre instruktioner nedan och i daterade arbetsloggar. Historiska beskrivningar är inte nya uppdrag.
@@ -107,3 +113,4 @@ The ordinary workstream owns the full agreed main backlog, including remaining o
 ## Latest ordinary ownership and controls decision – 2026-11-13
 
 Label ordinary reports “Stora arbetslistan – xx:16”. Ordinary work continues independently during and after Bornholmslek completion; never re-add that completed module as an ordinary queue. Sound/fullscreen button implementation was manually completed by the user and is removed from remaining implementation. Do not reapply older percentage/design requests. Existing GitHub-triggered Cloudflare builds deliver checkpoints immediately; nightly work reconciles both lists and publication, without duplicate deployment. Shared catalogue metadata repairs must document their scope separately and must not claim sound-language acceptance.
+

@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-17",
+  "baseCommit": "4b1ddb7384947a1e558f8dfecfabd5c1176f5d46",
+  "scope": "Repair two malformed historical sound-play report rows and add strict early validation. No word, hint, sound, layout, schedule or acceptance changes.",
+  "historyRows": 281,
+  "soundRows": 133,
+  "repairedRows": [
+    "soundPlayEnAURepeatCue23QA",
+    "soundPlayEnAU36SourceProvenanceQA"
+  ],
+  "counterPolicy": "Unknown full runtime totals use explicit null with counterScope; reviewed source identities are not runtime totals. Existing source-review counts, zero ordinary-catalogue counters and acceptance flags preserved.",
+  "verification": {
+    "baselineErrorReproduced": true,
+    "completeHistoryProjection": true,
+    "nodeRegressionTestsPassed": 18,
+    "existingProgressTestsPassed": 21,
+    "workflowAndScriptWiringChecked": true,
+    "fullApplicationBuild": null,
+    "cloudflarePublication": null
+  },
+  "prevention": [
+    "Strict preflight before dev/content/test/production build",
+    "QA triggers include report files on push and pull request",
+    "QA validates metadata before npm installation",
+    "All malformed sound rows are reported together",
+    "AGENTS.md requires preflight and regression tests before future report checkpoints"
+  ],
+  "pending": "Verify the existing Cloudflare build and public version for the saved commit. GitHub Actions startup failures are a separate unresolved CI issue."
+}

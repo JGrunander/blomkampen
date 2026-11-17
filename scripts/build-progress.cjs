@@ -4,30 +4,32 @@ const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 function assertSoundRunCounters(history) {
+ const errors = [];
  // Validate EVERY saved sound-play checkpoint, not just the currently active one.
  // Normal catalogue/clue counts must be explicit zero; isolated drafts stay at zero playable tasks.
  for (const run of history) {
   if (run.workstream !== 'sound-play') continue;
   if (run.newEntries !== 0 || run.reviewedPairs !== 0) {
-   throw new Error('Ljudleksrad ' + run.id + ' måste ange newEntries:0 och reviewedPairs:0.');
+   errors.push('Ljudleksrad ' + run.id + ' måste ange newEntries:0 och reviewedPairs:0.');
   }
   const measuredOrDocumentedUnknown = key => Object.hasOwn(run,key) &&
    (Number.isInteger(run[key]) && run[key] >= 0 ||
     run[key] === null && typeof run.counterScope === 'string' && run.counterScope.trim().length > 0);
   if (!measuredOrDocumentedUnknown('baseTasks') || !measuredOrDocumentedUnknown('variants')) {
-   throw new Error('Ljudleksrad ' + run.id + ' saknar giltiga spelbara grunduppgifter/varianter.');
+   errors.push('Ljudleksrad ' + run.id + ' saknar giltiga spelbara grunduppgifter/varianter. Ange ett icke-negativt heltal eller null med en uttrycklig counterScope; saknade fält är inte okända totaler.');
   }
  }
+ if (errors.length) throw new Error(errors.join('\n'));
 }
 function progressFor(work, history = []) {
  const runs = [...history];
+ assertSoundRunCounters(runs);
  const ids = new Set();
  for (const run of runs) {
   if (!run.id || ids.has(run.id) || !run.language || !run.outcome || !run.summary || !run.remaining || !Number.isFinite(Date.parse(run.date))) throw new Error("Invalid or duplicate overview run: " + run.id);
   ids.add(run.id);
   for (const key of ["newEntries", "reviewedPairs", "publishedEntries", "baseTasks", "newBaseTasks", "replacedBaseTasks", "correctedBaseTasks", "newAudioFiles", "reviewedCountTasks", "reviewedFinalSoundTasks", "reviewedCompoundTasks", "reviewedPhonologyTasks", "reviewedPictureNames", "changedPictureNames", "newMemoryVariantIdentities", "removedMemoryVariantIdentities", "variants"]) if (run[key] != null && (!Number.isInteger(run[key]) || run[key] < 0)) throw new Error("Invalid run counter: " + key);
  }
- assertSoundRunCounters(runs);
  runs.sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
  const sequence = work.activeLanguageSequence?.orderedLocales ?? work.languageContinuation?.order ?? [];
  const active = work.activeLanguageSequence?.activeLocale ?? work.languageContinuation?.current;
@@ -140,3 +142,4 @@ function assertRunMatches(work, history, published) {
  }
 }
 module.exports = {progressFor, writeProgress, assertRunMatches};
+

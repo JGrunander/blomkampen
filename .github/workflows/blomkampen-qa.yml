@@ -7,11 +7,20 @@ on:
       - 'src/**'
       - 'content/**'
       - 'scripts/**'
+      - 'docs/content-review/overview-runs.json'
+      - 'docs/content-review/current-workstream.json'
       - 'e2e/**'
       - 'package.json'
       - 'package-lock.json'
       - 'playwright.config.ts'
       - 'vite.config.ts'
+      - '.github/workflows/blomkampen-qa.yml'
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'docs/content-review/overview-runs.json'
+      - 'docs/content-review/current-workstream.json'
+      - 'package.json'
       - '.github/workflows/blomkampen-qa.yml'
   workflow_dispatch:
 
@@ -31,6 +40,12 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+
+      - name: Validate progress history before dependency installation
+        run: node scripts/check-progress-history.cjs
+
+      - name: Test progress-history guard
+        run: node --test scripts/check-progress-history.test.cjs
 
       - name: Install dependencies
         run: npm ci
@@ -68,3 +83,4 @@ jobs:
             playwright-report/
             test-results/
           if-no-files-found: ignore
+
