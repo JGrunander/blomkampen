@@ -213,7 +213,12 @@ export const beginnerWords: Partial<Record<ContentLanguage,readonly BeginnerWord
 export function beginnerChoices(word:string, alphabet:readonly string[], variant=0):ReadonlySet<string> {
  const correct=Array.from(word.normalize("NFC").toUpperCase());
  if(correct.length!==3 || new Set(correct).size!==3) throw new Error("Beginner answer requires three different letters");
- const available=Array.from(new Set(alphabet.filter(c=>!correct.includes(c))));
+ // Never offer an unsolvable round when a locale uses signs not present on
+ // its current keyboard. Hanzi/kana/hangul need their reviewed three-unit input
+ // implementation before being enabled in the playable beginner registry.
+ const normalizedAlphabet=Array.from(new Set(alphabet.map(c=>c.normalize("NFC").toUpperCase())));
+ if(correct.some(c=>!normalizedAlphabet.includes(c)))throw new Error("Beginner answer has a character absent from the keyboard");
+ const available=normalizedAlphabet.filter(c=>!correct.includes(c));
  if(available.length<2)throw new Error("Two distinct distractors required");
  const offset=(Array.from(word).reduce((n,c)=>n+(c.codePointAt(0)??0),0)+variant*7)%available.length;
  const first=available[offset];
