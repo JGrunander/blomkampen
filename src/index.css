@@ -1484,3 +1484,25 @@
     margin-inline: 0;
   }
 }
+
+
+/* Approved first step: wider landscape canvas, same vertical game order.
+   Phones (including short landscape viewports) and sound play keep their rules. */
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-content.game-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--fit-gap);
+  }
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .hint-flower-group.hint-flower-group,
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .word-game-play-area.word-game-play-area {
+    width: 100%; max-width: 75rem; min-width: 0;
+    align-self: center;
+  }
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] [data-game-keyboard],
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] [data-testid="character-input"] {
+    width: 100%; max-width: 72rem; min-width: 0;
+  }
+}

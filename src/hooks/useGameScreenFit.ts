@@ -19,6 +19,13 @@ export function gameFitScale(metrics: GameFitMetrics): number {
   )) * 100);
 }
 
+/** Widen only the ordinary landscape canvas; phones and portrait retain their profile. */
+export function gameCanvasWidth(width: number, height: number, profile: "word" | "sound" = "word"): number {
+  if (width < 768 || height < 500) return width;
+  const limit = profile === "word" && width > height ? 1440 : 1100;
+  return Math.min(limit, width - 24);
+}
+
 interface ScreenFit {
   availableWidth: number;
   logicalWidth: number;
@@ -37,7 +44,7 @@ export function useGameScreenFit(
   const [fit, setFit] = useState<ScreenFit>(() => {
     const width = document.documentElement.clientWidth || window.innerWidth;
     const large = width >= 768 && window.innerHeight >= 500;
-    return { availableWidth: width, logicalWidth: large ? Math.min(1100, width - 24) : width,
+    return { availableWidth: width, logicalWidth: gameCanvasWidth(width, window.innerHeight, profile),
       contentHeight: 0, availableHeight: window.innerHeight - 16, large, autoScale: 100 };
   });
 
@@ -54,7 +61,7 @@ export function useGameScreenFit(
       const width = host.clientWidth;
       const availableHeight = Math.max(1, window.innerHeight - 16);
       const large = width >= 768 && window.innerHeight >= 500;
-      const logicalWidth = large ? Math.min(1100, width - 24) : width;
+      const logicalWidth = gameCanvasWidth(width, window.innerHeight, profile);
       const contentHeight = element.offsetHeight;
       const key = `${logicalWidth}:${availableHeight}`;
       if (key !== viewportKey) { viewportKey = key; envelopeHeight = 0; }
@@ -93,3 +100,4 @@ export function useGameScreenFit(
 
   return fit;
 }
+

@@ -1,11 +1,25 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useState } from 'react';
-import { gameFitScale, useGameScreenFit } from '../hooks/useGameScreenFit';
+import { gameCanvasWidth, gameFitScale, useGameScreenFit } from '../hooks/useGameScreenFit';
 
 const metrics = { width: 1500, logicalWidth: 1100, availableHeight: 900, contentHeight: 700, large: true };
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
+
+describe('landscape canvas width', () => {
+  it.each([[1024,768,1000],[1180,820,1156],[1366,768,1342],[1920,1080,1440],[2560,1440,1440]])('widens the ordinary landscape canvas at %s × %s', (width,height,expected) => {
+    expect(gameCanvasWidth(width,height,'word')).toBe(expected);
+    expect(expected).toBeLessThanOrEqual(width-24);
+  });
+  it.each([[390,844],[844,390],[740,600]])('preserves the phone canvas at %s × %s', (width,height) => {
+    expect(gameCanvasWidth(width,height,'word')).toBe(width);
+  });
+  it('retains portrait and Bornholmslek width limits', () => {
+    expect(gameCanvasWidth(1200,1600,'word')).toBe(1100);
+    expect(gameCanvasWidth(1920,1080,'sound')).toBe(1100);
+  });
+});
 
 describe('screen-fit bounds', () => {
   it('uses available height without exceeding it', () => {
@@ -57,8 +71,8 @@ describe('live layout measurement', () => {
     const fixture = setup();
     const { result } = renderHook(() => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'word:sv'));
     expect(result.current.contentHeight).toBe(650);
-    expect(result.current.logicalWidth).toBe(1100);
-    expect(result.current.autoScale).toBeGreaterThan(100);
+    expect(result.current.logicalWidth).toBe(1342);
+    expect(result.current.autoScale).toBe(100);
   });
   it('recalculates on fullscreen changes and preserves game state', () => {
     const fixture = setup();
@@ -72,7 +86,8 @@ describe('live layout measurement', () => {
       fixture.geometry.width = 1920; fixture.geometry.height = 1080;
       document.dispatchEvent(new Event('fullscreenchange'));
     });
-    expect(result.current.fit.autoScale).toBe(135);
+    expect(result.current.fit.logicalWidth).toBe(1440);
+    expect(result.current.fit.autoScale).toBe(131);
     expect(result.current.answer).toBe('AB');
   });
   it('does not grow controls again when the next clue is shorter', () => {
@@ -151,3 +166,4 @@ describe('Bornholmslek fit profile', () => {
     expect(result.current.count).toBe(3);
   });
 });
+
