@@ -200,10 +200,8 @@ const HintCard = ({
       {portraitLayout && (
         <div className="hint-portrait-toolbar">
           {showHint && hint && languageControl}
-          {audioControl}
         </div>
       )}
-      {category && <div className="hint-clue-category">{categoryControl}</div>}
       {lyricPrompt && (
         <section data-testid="nursery-lyric-context" lang={lyricLanguage??language}
           className="mb-2 rounded-xl border border-amber-300/40 bg-amber-50/90 px-3 py-2 text-center text-foreground">
@@ -217,15 +215,18 @@ const HintCard = ({
           <CharacterPortrait characterId={characterId} className="h-auto max-h-[132px] w-full max-w-[170px] rounded-xl shadow-sm sm:max-h-[158px]" />
         </div>
       )}
-      {showHint && hint && (
+      {(category || (showHint && hint)) && (
         <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
-          <p
+          {showHint && hint && <p
             className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}
           >
             {hint}
-          </p>
-          {!portraitLayout && audioControl}
+          </p>}
+          <div className="hint-clue-tools">
+            {category && <div className="hint-clue-category">{categoryControl}</div>}
+            {audioControl}
+          </div>
         </div>
       )}
     </motion.div>
@@ -233,6 +234,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 

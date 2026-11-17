@@ -3,7 +3,7 @@ import {afterEach, expect, it, vi} from 'vitest';
 import HintCard from '../components/HintCard';
 
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
-it('keeps one category chip above the clue across content and orientation changes without resize measurement', () => {
+it('keeps one category chip above the replay button across content and orientation changes without resize measurement', () => {
   let listener: () => void = () => {};
   const media = {matches:true,addEventListener:vi.fn((_:string, fn:()=>void)=>{listener=fn;}),removeEventListener:vi.fn()};
   vi.stubGlobal('matchMedia',vi.fn(()=>media));
@@ -19,9 +19,12 @@ it('keeps one category chip above the clue across content and orientation change
   expect(container.querySelector('.hint-card-header .hint-category-label')).toBeNull();
   expect(container.querySelectorAll('.hint-category-label')).toHaveLength(1);
   const chip=container.querySelector('.hint-clue-category')!;
-  const body=container.querySelector('.hint-card-body')!;
-  expect(chip.compareDocumentPosition(body) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  const replay=container.querySelector('.hint-clue-tools .hint-read-aloud')!;
+  expect(replay).not.toBeNull();
+  expect(chip.compareDocumentPosition(replay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(container.querySelectorAll('.hint-read-aloud')).toHaveLength(1);
   unmount();
   expect(media.removeEventListener).toHaveBeenCalledWith('change',listener);
 });
+
 
