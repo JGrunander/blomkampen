@@ -13,10 +13,13 @@ describe('independent word and clue flag styles',()=>{
   expect(hint).toContain(`/flags/${language.countryCode.toLowerCase()}.svg`);
   expect(hint).toContain(language.name);
   expect(word).not.toContain('fractalNoise');
-  expect(word).toContain('<img');
+  expect(word).toContain('data-word-flag="pole"');
+  expect(word).toContain(`/flags/${language.countryCode.toLowerCase()}.svg`);
+  expect(hint).not.toContain('data-word-flag="pole"');
  });
  it('supports queued country flags without adding selectable languages',()=>{
   for(const countryCode of ['IS','IT','UA','US','CA','AU'])expect(renderToStaticMarkup(<CrayonFlag countryCode={countryCode}/>)).toContain(`/flags/${countryCode.toLowerCase()}.svg`);
   expect(languageOptions).toHaveLength(12);
  });
 });
+
