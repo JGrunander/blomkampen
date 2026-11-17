@@ -12,6 +12,7 @@ import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
+import {partOfSpeechLabel} from '@/content/grammar';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
@@ -1571,6 +1572,30 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           </div>
           </div>
         </div>
+
+        {/* The grammatical word class belongs between the flower and answer slots.
+            Use the same language-specific labels as the clue card, without guessing
+            a class from the category; long labels wrap instead of being clipped. */}
+        {!soundPlay && !(isGeographyQuestion && !isCityQuestion && geographyViewMode === null) && (() => {
+          const geoKind = currentWord.geoEntityId?.startsWith('country:') ? 'country' : currentWord.geoEntityId?.startsWith('capital:') || currentWord.geoEntityId?.startsWith('city:') ? 'city' : null;
+          const geoNames: Record<string, [string, string]> = {
+            sv: ['Land','Stad'], en: ['Country','City'], sr: ['Држава','Град'],
+            de: ['Land','Stadt'], es: ['País','Ciudad'], fr: ['Pays','Ville'],
+            fi: ['Maa','Kaupunki'], nb: ['Land','By'], da: ['Land','By'],
+            'zh-Hans': ['国家','城市'], ja: ['国','都市'], ko: ['나라','도시'],
+          };
+          const wordClass = geoKind ? geoNames[language]?.[geoKind === 'country' ? 0 : 1]
+            : currentWord.partOfSpeech === 'proper-noun' && language === 'sv' ? 'Namn'
+            : partOfSpeechLabel(currentWord.partOfSpeech, language);
+          return wordClass ? (
+            <div data-testid="flower-word-class" className="relative z-10 mx-auto mt-0 mb-0 max-w-[min(90vw,36rem)] px-2 text-center"
+                 lang={language} aria-label={wordClass}>
+              <span className="inline-block max-w-full whitespace-normal break-words border-b-2 border-[#9775a8] pb-0.5 text-base font-semibold leading-snug text-[#735284] sm:text-lg md:text-xl">
+                {wordClass}
+              </span>
+            </div>
+          ) : null;
+        })()}
 
         {/* Game Area */}
         <div className="word-game-play-area flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
