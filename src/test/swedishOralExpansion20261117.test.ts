@@ -10,7 +10,7 @@ describe("Swedish oral expansion November 17", () => {
  it("adds 28 independently phrased sentences with explicit spoken counts",()=>{
   const existing = new Map(additionalSwedishSentences);
   expect(new Set(sentences).size).toBe(28);
-  for(const text of sentences){expect(existing.get(text)).toBe(text.trim().split(/\\s+/).length);}
+  for(const text of sentences){expect(existing.get(text)).toBe(text.trim().split(/\s+/).length);}
   const rounds=tapRounds("sentence");
   for(const text of sentences)expect(rounds.filter(r=>r[0]===text+".")).toHaveLength(1);
  });
@@ -19,7 +19,7 @@ describe("Swedish oral expansion November 17", () => {
   for(const [word,parts] of syllables){
    expect(existing.get(word)?.split).toBe(parts);
    expect(existing.get(word)?.count).toBe(parts.split("|").length);
-   expect(parts.replace(/\\|/g,"")).toBe(word);
+   expect(parts.replace(/\|/g,"")).toBe(word);
   }
   expect(tapRounds("syllables").length).toBeGreaterThan(syllables.length);
  });
