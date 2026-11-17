@@ -18719,371 +18719,384 @@
         "next": "Fortsätt nästa ännu ej avstämd danska verb-/kategori-/temagrupp och fem öppna utländska sångkontexter/Trollmor.138–142 omfattar28 danska verb på12 ledtrådsspråk,inte hela banken. Isländska följer när genomförbar dansk täckning är klar;faktisk TTS/browser/iPad och oberoende språkbedömning kvar i slutöversynen."
       }
     ],
-    "latestGuiCheckpoint": "uiJoinedClueLanguageControl20261117",
+    "latestGuiCheckpoint": "uiLetterWellsDepth20261117",
     "latestGuiRun": {
-      "id": "uiJoinedClueLanguageControl20261117",
-      "date": "2026-11-17T17:27:38.630Z",
-      "baseCommit": "32d07e26cfa2217c456e6f20642749731287d1c6",
-      "scope": "Bygger ihop Ledtråd på-text, lampsymbol, kritritad flagga och pil till en enda turkos språkknapp med gemensam ram. Hela kontrollen öppnar språkvalet. Ord på och flaggornas mått bevaras.",
-      "next": "Visuell bedömning av sammanbyggd ledtrådsspråkknapp.",
-      "previousGuiCheckpoint": "uiTitleBoundClueText20261117",
+      "id": "uiLetterWellsDepth20261117",
+      "date": "2026-11-17T17:33:38.292Z",
+      "baseCommit": "77871badcc59468e8bedd340e3529275846c38cd",
+      "scope": "Ger bokstavsplatserna diskret tredimensionellt djup med nedsänkt skugga, mjuk bottenyta och gul framkant. Behåller öppna bokstavsplatser, nuvarande mått, separatorer och bokstavsavslöjning i WordDisplay för alla språk och nybörjarlägets återanvändning.",
+      "next": "Visuell bedömning av bokstavsplatsernas djup på användarens skärmar.",
+      "previousGuiCheckpoint": "uiJoinedClueLanguageControl20261117",
       "previousGuiRun": {
-        "id": "uiTitleBoundClueText20261117",
-        "date": "2026-11-17T17:20:45.554Z",
-        "baseCommit": "35617594fec795b813ec8eabc4079ff99add91de",
-        "scope": "Ledtrådsrutans maxbredd kopplas till rubrikens uppmätta oskalade bredd inklusive båda blommorna på större skärmar. Kort ledtråd behåller kompakt ruta. Ledtrådstexten minskas cirka tio procent och radbryts naturligt; Hör följer texten. Ledtrådsflaggans knapp får samma turkosa bakgrund och kantfärg som Ledtråd på.",
-        "next": "Visuell bedömning av rubrikbegränsad ledtrådsruta och mindre text på användarens skärmar.",
-        "previousGuiCheckpoint": "uiReplayAfterClue20261117",
+        "id": "uiJoinedClueLanguageControl20261117",
+        "date": "2026-11-17T17:27:38.630Z",
+        "baseCommit": "32d07e26cfa2217c456e6f20642749731287d1c6",
+        "scope": "Bygger ihop Ledtråd på-text, lampsymbol, kritritad flagga och pil till en enda turkos språkknapp med gemensam ram. Hela kontrollen öppnar språkvalet. Ord på och flaggornas mått bevaras.",
+        "next": "Visuell bedömning av sammanbyggd ledtrådsspråkknapp.",
+        "previousGuiCheckpoint": "uiTitleBoundClueText20261117",
         "previousGuiRun": {
-          "id": "uiReplayAfterClue20261117",
-          "date": "2026-11-17T17:17:30.762Z",
-          "baseCommit": "281e726ec209840e08480c55965b4cad953be8fb",
-          "scope": "Godkänd skiss: Hör-knappen följer direkt efter ledtrådens sista ord i samma textflöde, även efter radbrytning. Bevarar kategori först i meningen, blå knappstil, uppläsningsspråk och mobil/större skärm.",
-          "next": "Visuell kontroll av korta och flerradiga ledtrådar i publicerad version.",
-          "previousGuiCheckpoint": "uiClueContentWidth20261117",
+          "id": "uiTitleBoundClueText20261117",
+          "date": "2026-11-17T17:20:45.554Z",
+          "baseCommit": "35617594fec795b813ec8eabc4079ff99add91de",
+          "scope": "Ledtrådsrutans maxbredd kopplas till rubrikens uppmätta oskalade bredd inklusive båda blommorna på större skärmar. Kort ledtråd behåller kompakt ruta. Ledtrådstexten minskas cirka tio procent och radbryts naturligt; Hör följer texten. Ledtrådsflaggans knapp får samma turkosa bakgrund och kantfärg som Ledtråd på.",
+          "next": "Visuell bedömning av rubrikbegränsad ledtrådsruta och mindre text på användarens skärmar.",
+          "previousGuiCheckpoint": "uiReplayAfterClue20261117",
           "previousGuiRun": {
-            "id": "uiClueContentWidth20261117",
-            "date": "2026-11-17T17:13:01.349Z",
-            "baseCommit": "132b170764b1cf63ae3035902778f463760e9e73",
-            "scope": "Låter ledtråd och kontroller styra rutans bredd på större skärmar i stället för fullbredd. Behåll maximalt 56rem och tillgänglig behållarbredd för långa ledtrådar; korta ledtrådar får kompakt centrerad ruta. Mobilregler och bredare övrig spelbild bevaras.",
-            "next": "Bedöm korta och långa ledtrådar på publicerad större skärm.",
-            "previousGuiCheckpoint": "uiWordFlags25AndClueTint20261117",
+            "id": "uiReplayAfterClue20261117",
+            "date": "2026-11-17T17:17:30.762Z",
+            "baseCommit": "281e726ec209840e08480c55965b4cad953be8fb",
+            "scope": "Godkänd skiss: Hör-knappen följer direkt efter ledtrådens sista ord i samma textflöde, även efter radbrytning. Bevarar kategori först i meningen, blå knappstil, uppläsningsspråk och mobil/större skärm.",
+            "next": "Visuell kontroll av korta och flerradiga ledtrådar i publicerad version.",
+            "previousGuiCheckpoint": "uiClueContentWidth20261117",
             "previousGuiRun": {
-              "id": "uiWordFlags25AndClueTint20261117",
-              "date": "2026-11-17T17:09:49.133Z",
-              "baseCommit": "549e6df39905a8598b57fbd765381e454fdae4b3",
-              "scope": "Höjer Ord på-flaggans mått från 20 till 25 procent över ledtrådsflaggan i knapp och lista på samtliga språk. Ledtråd på får mjuk turkos bakgrund, tunn kant och bevarad grön kursiv text.",
-              "next": "Användaren bedömer flaggornas 25 procents måttskillnad och ledtrådsetikettens färg.",
-              "previousGuiCheckpoint": "uiCategoryInlineClue20261117",
+              "id": "uiClueContentWidth20261117",
+              "date": "2026-11-17T17:13:01.349Z",
+              "baseCommit": "132b170764b1cf63ae3035902778f463760e9e73",
+              "scope": "Låter ledtråd och kontroller styra rutans bredd på större skärmar i stället för fullbredd. Behåll maximalt 56rem och tillgänglig behållarbredd för långa ledtrådar; korta ledtrådar får kompakt centrerad ruta. Mobilregler och bredare övrig spelbild bevaras.",
+              "next": "Bedöm korta och långa ledtrådar på publicerad större skärm.",
+              "previousGuiCheckpoint": "uiWordFlags25AndClueTint20261117",
               "previousGuiRun": {
-                "id": "uiCategoryInlineClue20261117",
-                "date": "2026-11-17T17:08:04.481Z",
-                "baseCommit": "c187f54971c7c57f65501b243b283fe75ae5fd93",
-                "scope": "Kategori infogas först i ledtrådstexten: Kläder – En … . Kategorin står i samma löpande textrad före ledtråden och tas bort från sidokolumnen ovanför Hör. Bevarar lokalt ledtrådsspråk och samma placering genom mobil/orienteringsbyte.",
-                "next": "Användaren bedömer kategorin först i ledtrådsraden.",
-                "previousGuiCheckpoint": "uiCategoryAboveHear20261117",
+                "id": "uiWordFlags25AndClueTint20261117",
+                "date": "2026-11-17T17:09:49.133Z",
+                "baseCommit": "549e6df39905a8598b57fbd765381e454fdae4b3",
+                "scope": "Höjer Ord på-flaggans mått från 20 till 25 procent över ledtrådsflaggan i knapp och lista på samtliga språk. Ledtråd på får mjuk turkos bakgrund, tunn kant och bevarad grön kursiv text.",
+                "next": "Användaren bedömer flaggornas 25 procents måttskillnad och ledtrådsetikettens färg.",
+                "previousGuiCheckpoint": "uiCategoryInlineClue20261117",
                 "previousGuiRun": {
-                  "id": "uiCategoryAboveHear20261117",
-                  "date": "2026-11-17T17:06:06.913Z",
-                  "baseCommit": "a6808a361b9527db2551e13bc66388324edd21ef",
-                  "scope": "Flyttar kategorietiketten ovanför Hör i en gemensam sidokolumn till höger om ledtrådstexten. Samma relation på mobil och större skärmar, en enda kategorietikett och uppläsningsknapp.",
-                  "next": "Bedöm kategorins placering ovanför Hör på publicerad mobil och större skärm.",
-                  "previousGuiCheckpoint": "uiClueCategoryChip20261117",
+                  "id": "uiCategoryInlineClue20261117",
+                  "date": "2026-11-17T17:08:04.481Z",
+                  "baseCommit": "c187f54971c7c57f65501b243b283fe75ae5fd93",
+                  "scope": "Kategori infogas först i ledtrådstexten: Kläder – En … . Kategorin står i samma löpande textrad före ledtråden och tas bort från sidokolumnen ovanför Hör. Bevarar lokalt ledtrådsspråk och samma placering genom mobil/orienteringsbyte.",
+                  "next": "Användaren bedömer kategorin först i ledtrådsraden.",
+                  "previousGuiCheckpoint": "uiCategoryAboveHear20261117",
                   "previousGuiRun": {
-                    "id": "uiClueCategoryChip20261117",
-                    "date": "2026-11-17T17:02:42.920Z",
-                    "baseCommit": "6128d69ad8352c653cc1a454640cadf55f8a5a9a",
-                    "scope": "Godkänd kategorietikett integrerad i ledtrådsdelen: liten ljusgrön etikett med kategorisymbol och namn ovanför ledtråden, bortflyttad från språk-/Nytt ord-raden. Kompakt mobilstil och större ledtrådstext bevaras.",
-                    "next": "Användaren bedömer kategorietikettens utseende på mobil och större skärm.",
-                    "previousGuiCheckpoint": "uiLandscapeWidthStageOne20261117",
+                    "id": "uiCategoryAboveHear20261117",
+                    "date": "2026-11-17T17:06:06.913Z",
+                    "baseCommit": "a6808a361b9527db2551e13bc66388324edd21ef",
+                    "scope": "Flyttar kategorietiketten ovanför Hör i en gemensam sidokolumn till höger om ledtrådstexten. Samma relation på mobil och större skärmar, en enda kategorietikett och uppläsningsknapp.",
+                    "next": "Bedöm kategorins placering ovanför Hör på publicerad mobil och större skärm.",
+                    "previousGuiCheckpoint": "uiClueCategoryChip20261117",
                     "previousGuiRun": {
-                      "id": "uiLandscapeWidthStageOne20261117",
-                      "date": "2026-11-17T16:38:29.716Z",
-                      "baseCommit": "3d062548899d8428a59f9094006591aa6afbb3c2",
-                      "scope": "Godkänd plan steg 1: bredda befintlig vertikalt staplad spelbild endast på större liggande skärmar. Ordspelets logiska bredd upp till 1440px, spelgrupper upp till 75rem och tangentbord upp till 72rem. Äldre ordspelsregel för två kolumner överskrivs med kolumnstapling. Mobil i båda riktningar, större stående profil, Bornholmslek och manuella skalval behålls. Inga nya blom-/text-/knappstorlekar eller omritning av ledtrådsrutan.",
-                      "next": "Bedöm bredare publicerad spelbild vid 1024×768,1180×820,1366×768,1920×1080,2560×1440. Därefter proportioner och sist ledtrådsrutans detaljer enligt godkänd handlingsplan.",
-                      "previousGuiCheckpoint": "uiRevertSpaceDistribution20261117",
+                      "id": "uiClueCategoryChip20261117",
+                      "date": "2026-11-17T17:02:42.920Z",
+                      "baseCommit": "6128d69ad8352c653cc1a454640cadf55f8a5a9a",
+                      "scope": "Godkänd kategorietikett integrerad i ledtrådsdelen: liten ljusgrön etikett med kategorisymbol och namn ovanför ledtråden, bortflyttad från språk-/Nytt ord-raden. Kompakt mobilstil och större ledtrådstext bevaras.",
+                      "next": "Användaren bedömer kategorietikettens utseende på mobil och större skärm.",
+                      "previousGuiCheckpoint": "uiLandscapeWidthStageOne20261117",
                       "previousGuiRun": {
-                        "id": "uiRevertSpaceDistribution20261117",
-                        "date": "2026-11-17T16:34:35.075Z",
-                        "baseCommit": "faa0edfb323feca58933967991cc28913458bf18",
-                        "scope": "Användaren avvisade senaste storleksfördelningen. Återställer exakt src/index.css, useGameScreenFit och dess tester till före faa0edfb: ingen ny tvåkolumnsregel, ingen utökad 1440px-canvas eller ny blom-/tangentstorlek. Bevarar tidigare godkända flaggor, 3C-design och ledtrådsbredd. Nästa steg endast konkret handlingsplan för bredare befintligt upplägg på större liggande skärmar, mobilens egna regler bevaras.",
-                        "next": "Handlingsplan: behåll vertikalt upplägg, bredda först större liggande skärmar och arbeta därefter med proportioner. Inga nya layoutändringar i återställningen.",
-                        "previousGuiCheckpoint": "uiResponsiveSpaceDistribution20261117",
+                        "id": "uiLandscapeWidthStageOne20261117",
+                        "date": "2026-11-17T16:38:29.716Z",
+                        "baseCommit": "3d062548899d8428a59f9094006591aa6afbb3c2",
+                        "scope": "Godkänd plan steg 1: bredda befintlig vertikalt staplad spelbild endast på större liggande skärmar. Ordspelets logiska bredd upp till 1440px, spelgrupper upp till 75rem och tangentbord upp till 72rem. Äldre ordspelsregel för två kolumner överskrivs med kolumnstapling. Mobil i båda riktningar, större stående profil, Bornholmslek och manuella skalval behålls. Inga nya blom-/text-/knappstorlekar eller omritning av ledtrådsrutan.",
+                        "next": "Bedöm bredare publicerad spelbild vid 1024×768,1180×820,1366×768,1920×1080,2560×1440. Därefter proportioner och sist ledtrådsrutans detaljer enligt godkänd handlingsplan.",
+                        "previousGuiCheckpoint": "uiRevertSpaceDistribution20261117",
                         "previousGuiRun": {
-                          "id": "uiResponsiveSpaceDistribution20261117",
-                          "date": "2026-11-17T16:31:06.556Z",
-                          "baseCommit": "96cedfad81002d8fcc66a195d3f37b79cc35757b",
-                          "scope": "Omfördelar ordspelets yta: logisk datorbredd upp till 1440px i stället för 1100px; två kolumner på breda skärmar med 42% ledtråd/blomma och 58% ord/tangentbord; större blomma och standardtangenter på höga breda skärmar. Smala och stående skärmar staplas. Mobil, Bornholmslekens egna breddprofil och manuella zoomval bevaras. Ledtrådsrutans innehåll/design ändras inte i detta steg.",
-                          "next": "Användaren bedömer sidans helhetsproportioner på olika skärmar, därefter granskas rutan ovanför blomman.",
-                          "previousGuiCheckpoint": "uiWideClueContainer20261117",
+                          "id": "uiRevertSpaceDistribution20261117",
+                          "date": "2026-11-17T16:34:35.075Z",
+                          "baseCommit": "faa0edfb323feca58933967991cc28913458bf18",
+                          "scope": "Användaren avvisade senaste storleksfördelningen. Återställer exakt src/index.css, useGameScreenFit och dess tester till före faa0edfb: ingen ny tvåkolumnsregel, ingen utökad 1440px-canvas eller ny blom-/tangentstorlek. Bevarar tidigare godkända flaggor, 3C-design och ledtrådsbredd. Nästa steg endast konkret handlingsplan för bredare befintligt upplägg på större liggande skärmar, mobilens egna regler bevaras.",
+                          "next": "Handlingsplan: behåll vertikalt upplägg, bredda först större liggande skärmar och arbeta därefter med proportioner. Inga nya layoutändringar i återställningen.",
+                          "previousGuiCheckpoint": "uiResponsiveSpaceDistribution20261117",
                           "previousGuiRun": {
-                            "id": "uiWideClueContainer20261117",
-                            "date": "2026-11-17T16:24:18.610Z",
-                            "baseCommit": "c1490f872510aab4d9823b88e36357cf49ed2952",
-                            "scope": "Stora skärmars ledtrådsbehållare använder hela tillgängliga bredden i sin befintliga kolumn. Ersätter fit-content och 44rem-taket med full bredd upp till 56rem; mobil och befintlig tvåkolumnsindelning bevaras.",
-                            "next": "Bedöm radbrytning och ledtrådsbredd på användarens stora skärm.",
-                            "previousGuiCheckpoint": "uiWordFlags20Percent20261117",
+                            "id": "uiResponsiveSpaceDistribution20261117",
+                            "date": "2026-11-17T16:31:06.556Z",
+                            "baseCommit": "96cedfad81002d8fcc66a195d3f37b79cc35757b",
+                            "scope": "Omfördelar ordspelets yta: logisk datorbredd upp till 1440px i stället för 1100px; två kolumner på breda skärmar med 42% ledtråd/blomma och 58% ord/tangentbord; större blomma och standardtangenter på höga breda skärmar. Smala och stående skärmar staplas. Mobil, Bornholmslekens egna breddprofil och manuella zoomval bevaras. Ledtrådsrutans innehåll/design ändras inte i detta steg.",
+                            "next": "Användaren bedömer sidans helhetsproportioner på olika skärmar, därefter granskas rutan ovanför blomman.",
+                            "previousGuiCheckpoint": "uiWideClueContainer20261117",
                             "previousGuiRun": {
-                              "id": "uiWordFlags20Percent20261117",
-                              "date": "2026-11-17T16:22:23.857Z",
-                              "baseCommit": "833279430556fe3880e884f2891dd8aff3efae08",
-                              "scope": "Användarkorrigering: Ord på-flaggans mått exakt 20 procent större än ledtrådsflaggans, både i knapp (2,4×1,8em) och lista (2,04×1,56em).",
-                              "next": "Visuell bedömning av 20 procents storleksskillnad.",
-                              "previousGuiCheckpoint": "uiLargerWordFlags20261117",
+                              "id": "uiWideClueContainer20261117",
+                              "date": "2026-11-17T16:24:18.610Z",
+                              "baseCommit": "c1490f872510aab4d9823b88e36357cf49ed2952",
+                              "scope": "Stora skärmars ledtrådsbehållare använder hela tillgängliga bredden i sin befintliga kolumn. Ersätter fit-content och 44rem-taket med full bredd upp till 56rem; mobil och befintlig tvåkolumnsindelning bevaras.",
+                              "next": "Bedöm radbrytning och ledtrådsbredd på användarens stora skärm.",
+                              "previousGuiCheckpoint": "uiWordFlags20Percent20261117",
                               "previousGuiRun": {
-                                "id": "uiLargerWordFlags20261117",
-                                "date": "2026-11-17T16:21:17.414Z",
-                                "baseCommit": "ef28afb7a5bfb7c7728d5a4191524bce4566b1e5",
-                                "scope": "Ord på-flaggor större än ledtrådsflaggor för alla språk, i språkknapp och lista. Ordflaggor 3×2,3em i knapp och 2,5×1,95em i lista; ledtrådsflaggornas mått bevaras.",
-                                "next": "Visuell kontroll av flaggstorlek på mobil och större skärm.",
-                                "previousGuiCheckpoint": "uiWordPoleFlags20261117",
+                                "id": "uiWordFlags20Percent20261117",
+                                "date": "2026-11-17T16:22:23.857Z",
+                                "baseCommit": "833279430556fe3880e884f2891dd8aff3efae08",
+                                "scope": "Användarkorrigering: Ord på-flaggans mått exakt 20 procent större än ledtrådsflaggans, både i knapp (2,4×1,8em) och lista (2,04×1,56em).",
+                                "next": "Visuell bedömning av 20 procents storleksskillnad.",
+                                "previousGuiCheckpoint": "uiLargerWordFlags20261117",
                                 "previousGuiRun": {
-                                  "id": "uiWordPoleFlags20261117",
-                                  "date": "2026-11-17T14:23:11.534Z",
-                                  "baseCommit": "069c4a5d03ec99ccc8103f5a1c170fbd262b33de",
-                                  "scope": "Alla Ord på-flaggor i valt språk och språklistan använder förslag 3, ren landsflagga på stång. Kritritade ledtrådsflaggor bevaras.",
-                                  "next": "Visuell bedömning på användarens mobil och större skärm.",
-                                  "previousGuiCheckpoint": "uiClueCard3c20261117",
+                                  "id": "uiLargerWordFlags20261117",
+                                  "date": "2026-11-17T16:21:17.414Z",
+                                  "baseCommit": "ef28afb7a5bfb7c7728d5a4191524bce4566b1e5",
+                                  "scope": "Ord på-flaggor större än ledtrådsflaggor för alla språk, i språkknapp och lista. Ordflaggor 3×2,3em i knapp och 2,5×1,95em i lista; ledtrådsflaggornas mått bevaras.",
+                                  "next": "Visuell kontroll av flaggstorlek på mobil och större skärm.",
+                                  "previousGuiCheckpoint": "uiWordPoleFlags20261117",
                                   "previousGuiRun": {
-                                    "id": "uiClueCard3c20261117",
-                                    "date": "2026-11-17T13:22:50.088Z",
-                                    "baseCommit": "4afe876d5988b52266afe04b610bc348d290e669",
-                                    "scope": "Godkänd 3C-ledtrådsruta med varmvit bakgrund, turkos kant, större text och ledtråden störst. Ord på och spelval ligger kvar separat. Ledtråd på har grön kursiv stil, lampsymbol och kritritad flagga. Separata mobil- och större-skärmsregler.",
-                                    "next": "Användaren bedömer utseendet på mobil och större skärm senare idag. Fysisk iPad och visuell publicerad kontroll återstår.",
-                                    "previousGuiCheckpoint": "uiBeginnerNewWordMatch20261117",
+                                    "id": "uiWordPoleFlags20261117",
+                                    "date": "2026-11-17T14:23:11.534Z",
+                                    "baseCommit": "069c4a5d03ec99ccc8103f5a1c170fbd262b33de",
+                                    "scope": "Alla Ord på-flaggor i valt språk och språklistan använder förslag 3, ren landsflagga på stång. Kritritade ledtrådsflaggor bevaras.",
+                                    "next": "Visuell bedömning på användarens mobil och större skärm.",
+                                    "previousGuiCheckpoint": "uiClueCard3c20261117",
                                     "previousGuiRun": {
-                                      "id": "uiBeginnerNewWordMatch20261117",
-                                      "date": "2026-11-17T13:05:33.007Z",
-                                      "baseCommit": "73304a712671cb8b40620de9b263a61b92dd1392",
-                                      "scope": "Nytt ord i Blomkampen nybörjare får huvudspelets turkosa gradient, orange pilsymbol och kompakta form.",
-                                      "next": "Välj utseendevariant av förslag 3 innan hela ledtrådsrutan ändras.",
-                                      "previousGuiCheckpoint": "uiCrayonHintFlags20261117",
+                                      "id": "uiClueCard3c20261117",
+                                      "date": "2026-11-17T13:22:50.088Z",
+                                      "baseCommit": "4afe876d5988b52266afe04b610bc348d290e669",
+                                      "scope": "Godkänd 3C-ledtrådsruta med varmvit bakgrund, turkos kant, större text och ledtråden störst. Ord på och spelval ligger kvar separat. Ledtråd på har grön kursiv stil, lampsymbol och kritritad flagga. Separata mobil- och större-skärmsregler.",
+                                      "next": "Användaren bedömer utseendet på mobil och större skärm senare idag. Fysisk iPad och visuell publicerad kontroll återstår.",
+                                      "previousGuiCheckpoint": "uiBeginnerNewWordMatch20261117",
                                       "previousGuiRun": {
-                                        "id": "uiCrayonHintFlags20261117",
-                                        "date": "2026-11-17T12:47:42.779Z",
-                                        "baseCommit": "48d5d8cdde398e8695b8b5f15f6658bcf46801af",
-                                        "scope": "Kritritade ledtrådsflaggor för alla tolv aktiva språk i valt språk och språklistan. Ord på behåller originalflaggor. Stöd för planerade landsflaggor utan språkaktivering.",
-                                        "overview": {
-                                          "summary": "Kritritade ledtrådsflaggor för alla tolv aktiva språk i valt språk och språklistan. Ord på behåller originalflaggor. Stöd för planerade landsflaggor utan språkaktivering.",
-                                          "remaining": "Visuell kontroll i publicerad version och fysisk iPad återstår."
-                                        },
-                                        "next": "Kontrollera utseendet i publicerad version och på fysisk iPad.",
-                                        "previousGuiCheckpoint": "uiBeginnerAnswerReplay20261117",
+                                        "id": "uiBeginnerNewWordMatch20261117",
+                                        "date": "2026-11-17T13:05:33.007Z",
+                                        "baseCommit": "73304a712671cb8b40620de9b263a61b92dd1392",
+                                        "scope": "Nytt ord i Blomkampen nybörjare får huvudspelets turkosa gradient, orange pilsymbol och kompakta form.",
+                                        "next": "Välj utseendevariant av förslag 3 innan hela ledtrådsrutan ändras.",
+                                        "previousGuiCheckpoint": "uiCrayonHintFlags20261117",
                                         "previousGuiRun": {
-                                          "id": "uiBeginnerAnswerReplay20261117",
-                                          "date": "2026-11-17T12:26:16.599Z",
-                                          "baseCommit": "d60ffbea070c670c571cfba44a12ad84865b0efe",
-                                          "scope": "Nybörjarlägets Nytt ord återanvänder Bornholmslekens knappstil och hand. Den gamla Rätt-raden under tangentbordet ersätts av resultatruta ovanför tangentbordet med svaret och Läs upp igen.",
+                                          "id": "uiCrayonHintFlags20261117",
+                                          "date": "2026-11-17T12:47:42.779Z",
+                                          "baseCommit": "48d5d8cdde398e8695b8b5f15f6658bcf46801af",
+                                          "scope": "Kritritade ledtrådsflaggor för alla tolv aktiva språk i valt språk och språklistan. Ord på behåller originalflaggor. Stöd för planerade landsflaggor utan språkaktivering.",
                                           "overview": {
-                                            "summary": "Nybörjarlägets Nytt ord återanvänder Bornholmslekens knappstil och hand. Den gamla Rätt-raden under tangentbordet ersätts av resultatruta ovanför tangentbordet med svaret och Läs upp igen.",
-                                            "remaining": "Verklig svensk talsyntes och fysisk iPad kvarstår. GitHub-sparning är separat från verifierad Cloudflare-publicering."
+                                            "summary": "Kritritade ledtrådsflaggor för alla tolv aktiva språk i valt språk och språklistan. Ord på behåller originalflaggor. Stöd för planerade landsflaggor utan språkaktivering.",
+                                            "remaining": "Visuell kontroll i publicerad version och fysisk iPad återstår."
                                           },
-                                          "next": "Kontrollera verklig svensk uppläsning och fysisk iPad.",
-                                          "previousGuiCheckpoint": "uiStartChoiceScreenFit20261117",
+                                          "next": "Kontrollera utseendet i publicerad version och på fysisk iPad.",
+                                          "previousGuiCheckpoint": "uiBeginnerAnswerReplay20261117",
                                           "previousGuiRun": {
-                                            "id": "uiStartChoiceScreenFit20261117",
-                                            "date": "2026-11-17T09:34:32.076Z",
-                                            "label": "Manuell användarbeställd integration",
-                                            "baseCommit": "a2b3b1e0cb1eb2492382c6389eb724c9c0850f91",
-                                            "scope": "Frivilligt åldersval med två spelstarter på tolv språk; yngre föreslås Bornholmslek och äldre Blomkampen Lätt. Skärmanpassning för större skärmar, svensk nybörjarbank med 50 trebokstavsord och fem synliga tangentval, kortare återkommande uppläsning, räkneknappar med ångra samt hund-/lammbildrättningar integrerade.",
+                                            "id": "uiBeginnerAnswerReplay20261117",
+                                            "date": "2026-11-17T12:26:16.599Z",
+                                            "baseCommit": "d60ffbea070c670c571cfba44a12ad84865b0efe",
+                                            "scope": "Nybörjarlägets Nytt ord återanvänder Bornholmslekens knappstil och hand. Den gamla Rätt-raden under tangentbordet ersätts av resultatruta ovanför tangentbordet med svaret och Läs upp igen.",
                                             "overview": {
-                                              "summary": "Frivilligt åldersval med två spelstarter på tolv språk; yngre föreslås Bornholmslek och äldre Blomkampen Lätt. Skärmanpassning för större skärmar, svensk nybörjarbank med 50 trebokstavsord och fem synliga tangentval, kortare återkommande uppläsning, räkneknappar med ångra samt hund-/lammbildrättningar integrerade.",
-                                              "remaining": "Fysisk iPad/Safari, verklig svensk talsyntes och full browsermatris kvarstår. Testwebbläsaren saknar svensk röst. Nybörjarbanker för andra språk är inte aktiverade; engelska 50 ord är endast källutkast. Publicering ska verifieras separat mot Cloudflare."
+                                              "summary": "Nybörjarlägets Nytt ord återanvänder Bornholmslekens knappstil och hand. Den gamla Rätt-raden under tangentbordet ersätts av resultatruta ovanför tangentbordet med svaret och Läs upp igen.",
+                                              "remaining": "Verklig svensk talsyntes och fysisk iPad kvarstår. GitHub-sparning är separat från verifierad Cloudflare-publicering."
                                             },
-                                            "next": "Fysisk iPad/Safari, verklig svensk talsyntes och full browsermatris kvarstår. Testwebbläsaren saknar svensk röst. Nybörjarbanker för andra språk är inte aktiverade; engelska 50 ord är endast källutkast. Publicering ska verifieras separat mot Cloudflare.",
-                                            "previousGuiCheckpoint": "uiHistoricalGuiNext01",
+                                            "next": "Kontrollera verklig svensk uppläsning och fysisk iPad.",
+                                            "previousGuiCheckpoint": "uiStartChoiceScreenFit20261117",
                                             "previousGuiRun": {
-                                              "id": "uiHistoricalGuiNext01",
-                                              "date": "2026-11-14T23:17:37.457Z",
-                                              "label": "Stora arbetslistan – xx:16",
-                                              "baseCommit": "96b21b751be2b5c05624937b7daf8fc0ac6c7420",
-                                              "scope": "Förtydligad separat GUI-status. Äldre GUI-kontrollens danska nästa-text bevaras som historik;senaste ordinarie språkcheckpoint styr språkbygget. Inga layout-/knapp-/bankändringar.",
+                                              "id": "uiStartChoiceScreenFit20261117",
+                                              "date": "2026-11-17T09:34:32.076Z",
+                                              "label": "Manuell användarbeställd integration",
+                                              "baseCommit": "a2b3b1e0cb1eb2492382c6389eb724c9c0850f91",
+                                              "scope": "Frivilligt åldersval med två spelstarter på tolv språk; yngre föreslås Bornholmslek och äldre Blomkampen Lätt. Skärmanpassning för större skärmar, svensk nybörjarbank med 50 trebokstavsord och fem synliga tangentval, kortare återkommande uppläsning, räkneknappar med ångra samt hund-/lammbildrättningar integrerade.",
                                               "overview": {
-                                                "summary": "GUI-kontroller redovisas separat. Äldre GUI-rapporter beskriver läget vid sitt datum;aktuell språkordning ochnästa innehållsblock följer senaste ordinarie språkcheckpoint. Ljud-/helskärmsknappar är manuellt klara.",
-                                                "remaining": "Faktisk browserkontroll ochfysisk iPad stående/liggande återstår. Följ senaste ordinarie språkcheckpoint för språkbyggets nästa steg;denna GUI-rad är ingen väntespärr."
+                                                "summary": "Frivilligt åldersval med två spelstarter på tolv språk; yngre föreslås Bornholmslek och äldre Blomkampen Lätt. Skärmanpassning för större skärmar, svensk nybörjarbank med 50 trebokstavsord och fem synliga tangentval, kortare återkommande uppläsning, räkneknappar med ångra samt hund-/lammbildrättningar integrerade.",
+                                                "remaining": "Fysisk iPad/Safari, verklig svensk talsyntes och full browsermatris kvarstår. Testwebbläsaren saknar svensk röst. Nybörjarbanker för andra språk är inte aktiverade; engelska 50 ord är endast källutkast. Publicering ska verifieras separat mot Cloudflare."
                                               },
-                                              "next": "Verifiera GUI-flöden påverklig browser ochfysisk iPad i slutöversynen. Inget nytt knappblock ellerBornholmslek-bankarbete.",
-                                              "previousGuiCheckpoint": "uiIndependentWorkstreams01",
+                                              "next": "Fysisk iPad/Safari, verklig svensk talsyntes och full browsermatris kvarstår. Testwebbläsaren saknar svensk röst. Nybörjarbanker för andra språk är inte aktiverade; engelska 50 ord är endast källutkast. Publicering ska verifieras separat mot Cloudflare.",
+                                              "previousGuiCheckpoint": "uiHistoricalGuiNext01",
                                               "previousGuiRun": {
-                                                "id": "uiIndependentWorkstreams01",
-                                                "date": "2026-11-13T23:27:05Z",
-                                                "baseCommit": "f172396bde5ada87e63434094add523329db7752",
+                                                "id": "uiHistoricalGuiNext01",
+                                                "date": "2026-11-14T23:17:37.457Z",
                                                 "label": "Stora arbetslistan – xx:16",
-                                                "scope": "Rättad väntespärr i översiktens presentation och inaktuell prioritetssammanfattning. Vanliga ord-/grammatikbygget fortsätter oberoende av Bornholmslek; inga språkbanker, räknare, ljud-/helskärmsknappar eller layoutregler ändras.",
+                                                "baseCommit": "96b21b751be2b5c05624937b7daf8fc0ac6c7420",
+                                                "scope": "Förtydligad separat GUI-status. Äldre GUI-kontrollens danska nästa-text bevaras som historik;senaste ordinarie språkcheckpoint styr språkbygget. Inga layout-/knapp-/bankändringar.",
                                                 "overview": {
-                                                  "summary": "Vanliga ordspelets arbetslista och Bornholmslek fortsätter självständigt med separata kontrollpunkter. Ljud- och helskärmsknapparna är manuellt klara.",
-                                                  "remaining": "Danskt språkbygge fortsätter före isländska, italienska, engelska regionvarianter och Babblarnas bildledtrådar. Helspelsgranskning, verklig uppläsning och fysisk enhetskontroll återstår."
+                                                  "summary": "GUI-kontroller redovisas separat. Äldre GUI-rapporter beskriver läget vid sitt datum;aktuell språkordning ochnästa innehållsblock följer senaste ordinarie språkcheckpoint. Ljud-/helskärmsknappar är manuellt klara.",
+                                                  "remaining": "Faktisk browserkontroll ochfysisk iPad stående/liggande återstår. Följ senaste ordinarie språkcheckpoint för språkbyggets nästa steg;denna GUI-rad är ingen väntespärr."
+                                                },
+                                                "next": "Verifiera GUI-flöden påverklig browser ochfysisk iPad i slutöversynen. Inget nytt knappblock ellerBornholmslek-bankarbete.",
+                                                "previousGuiCheckpoint": "uiIndependentWorkstreams01",
+                                                "previousGuiRun": {
+                                                  "id": "uiIndependentWorkstreams01",
+                                                  "date": "2026-11-13T23:27:05Z",
+                                                  "baseCommit": "f172396bde5ada87e63434094add523329db7752",
+                                                  "label": "Stora arbetslistan – xx:16",
+                                                  "scope": "Rättad väntespärr i översiktens presentation och inaktuell prioritetssammanfattning. Vanliga ord-/grammatikbygget fortsätter oberoende av Bornholmslek; inga språkbanker, räknare, ljud-/helskärmsknappar eller layoutregler ändras.",
+                                                  "overview": {
+                                                    "summary": "Vanliga ordspelets arbetslista och Bornholmslek fortsätter självständigt med separata kontrollpunkter. Ljud- och helskärmsknapparna är manuellt klara.",
+                                                    "remaining": "Danskt språkbygge fortsätter före isländska, italienska, engelska regionvarianter och Babblarnas bildledtrådar. Helspelsgranskning, verklig uppläsning och fysisk enhetskontroll återstår."
+                                                  },
+                                                  "findings": [
+                                                    {
+                                                      "id": "overview-implied-sound-wait-gate",
+                                                      "type": "confirmed-presentation-error",
+                                                      "priority": "P2",
+                                                      "reproduction": "Öppna /oversikt och läs meningen efter ljudlekarnas kontrollpunkt. Den anger att ord-/grammatikcheckpoint bevaras tills ljudblocket är genomfört.",
+                                                      "impact": "Läraren eller nästa körning kan tolka huvudlistan som pausad trots att danskt innehåll fortsätter.",
+                                                      "scope": "En gemensam informationsmening i översikten.",
+                                                      "rootCause": "Äldre prioriteringsformulering överlevde uppdelningen i två självständiga listor.",
+                                                      "fix": "Beskriv självständig fortsatt drift och separata kontrollpunkter.",
+                                                      "retest": "Källgranskning och befintlig statusprojektion kontrollerar självständiga GUI-, ord- och ljudkontrollpunkter."
+                                                    },
+                                                    {
+                                                      "id": "priority-implied-remaining-controls",
+                                                      "type": "confirmed-status-error",
+                                                      "priority": "P2",
+                                                      "reproduction": "Läs ordinaryWorkstream20261112.priority och jämför med controlsSizeAfterBabblarna.status.",
+                                                      "impact": "Det manuellt färdiga knappblocket kan återaktiveras av en sammanfattning.",
+                                                      "scope": "En prioritetssammanfattning.",
+                                                      "rootCause": "Detaljstatus uppdaterades, men dess korta sammanfattning behöll remaining controls.",
+                                                      "fix": "Ange språk, Babblarna och slutgranskning samt att knappimplementationen är manuellt klar.",
+                                                      "retest": "Befintlig statuskontroll för manuellt klart och bevarad dansk arbetsstatus."
+                                                    },
+                                                    {
+                                                      "id": "status-test-stale-error-expectation",
+                                                      "type": "confirmed-test-regression",
+                                                      "priority": "P2",
+                                                      "reproduction": "Kör workProgress.test.ts på pinnad main: 19 passerar, ett äldre test kräver katalogposter medan den nyare gemensamma valideringen stoppar samma fel tidigare med newEntries:0.",
+                                                      "impact": "En giltig statusrättning får röd testsvit trots att skyddet mot uppblåsta räknare fungerar.",
+                                                      "scope": "En gammal felmeddelandeförväntan i gemensamt statusprov; ingen ljudbank eller fonologi.",
+                                                      "rootCause": "Den senare historikvalideringen körs före den ursprungliga katalogjämförelsen.",
+                                                      "fix": "Behåll det avsiktligt felaktiga newEntries:344-fallet och kravet på avvisning; matcha aktuell newEntries:0-diagnos.",
+                                                      "retest": "Hela befintliga statussviten körs om, inklusive historiska räknare, GUI-separation och användarklara kontroller."
+                                                    }
+                                                  ],
+                                                  "preserved": {
+                                                    "vocabularyCheckpoint": "danish142",
+                                                    "soundCheckpoint": "soundPlayIs02StructuralSourceAndHistoryQA",
+                                                    "legacyCatalogueAlias": "nbLegacyClues02",
+                                                    "previousGuiCheckpoint": "uiBornholmPeachButton01",
+                                                    "manualPortraitDecisions": [
+                                                      "05d8c49",
+                                                      "0ba2c344"
+                                                    ],
+                                                    "layoutSourceUnchanged": true,
+                                                    "ordinaryBankUnchanged": true,
+                                                    "soundBanksUnchanged": true
+                                                  },
+                                                  "verification": {
+                                                    "baselineProductionBuild": true,
+                                                    "sourceReview": true,
+                                                    "focusedTests": {
+                                                      "passed": 20,
+                                                      "files": 1,
+                                                      "initialFailure": "Stale expected error text; 19 passed/1 failed before assertion correction."
+                                                    },
+                                                    "typecheck": true,
+                                                    "productionBuild": true,
+                                                    "actualBrowser": false,
+                                                    "actualTTS": false,
+                                                    "physicalIPad": false,
+                                                    "contentBuild": true,
+                                                    "targetedLint": {
+                                                      "exitCode": 0,
+                                                      "errors": 0
+                                                    },
+                                                    "ordinaryRuntimeSha256": "5e1497125f8dd1e82d481f78e63a9bfeadc591d5b82fdc569355891a63daa4fe"
+                                                  },
+                                                  "next": "Fortsätt nästa ännu ej avstämd dansk verb-/kategori-/temagrupp och fem öppna utländska sångkontexter/Trollmor. Inget nytt knapp- eller Bornholmslekblock.",
+                                                  "cloudflare": "Ingen prob eller manuell deployment; befintlig GitHub-koppling hanterar push."
                                                 },
                                                 "findings": [
                                                   {
-                                                    "id": "overview-implied-sound-wait-gate",
-                                                    "type": "confirmed-presentation-error",
-                                                    "priority": "P2",
-                                                    "reproduction": "Öppna /oversikt och läs meningen efter ljudlekarnas kontrollpunkt. Den anger att ord-/grammatikcheckpoint bevaras tills ljudblocket är genomfört.",
-                                                    "impact": "Läraren eller nästa körning kan tolka huvudlistan som pausad trots att danskt innehåll fortsätter.",
-                                                    "scope": "En gemensam informationsmening i översikten.",
-                                                    "rootCause": "Äldre prioriteringsformulering överlevde uppdelningen i två självständiga listor.",
-                                                    "fix": "Beskriv självständig fortsatt drift och separata kontrollpunkter.",
-                                                    "retest": "Källgranskning och befintlig statusprojektion kontrollerar självständiga GUI-, ord- och ljudkontrollpunkter."
-                                                  },
-                                                  {
-                                                    "id": "priority-implied-remaining-controls",
-                                                    "type": "confirmed-status-error",
-                                                    "priority": "P2",
-                                                    "reproduction": "Läs ordinaryWorkstream20261112.priority och jämför med controlsSizeAfterBabblarna.status.",
-                                                    "impact": "Det manuellt färdiga knappblocket kan återaktiveras av en sammanfattning.",
-                                                    "scope": "En prioritetssammanfattning.",
-                                                    "rootCause": "Detaljstatus uppdaterades, men dess korta sammanfattning behöll remaining controls.",
-                                                    "fix": "Ange språk, Babblarna och slutgranskning samt att knappimplementationen är manuellt klar.",
-                                                    "retest": "Befintlig statuskontroll för manuellt klart och bevarad dansk arbetsstatus."
-                                                  },
-                                                  {
-                                                    "id": "status-test-stale-error-expectation",
-                                                    "type": "confirmed-test-regression",
-                                                    "priority": "P2",
-                                                    "reproduction": "Kör workProgress.test.ts på pinnad main: 19 passerar, ett äldre test kräver katalogposter medan den nyare gemensamma valideringen stoppar samma fel tidigare med newEntries:0.",
-                                                    "impact": "En giltig statusrättning får röd testsvit trots att skyddet mot uppblåsta räknare fungerar.",
-                                                    "scope": "En gammal felmeddelandeförväntan i gemensamt statusprov; ingen ljudbank eller fonologi.",
-                                                    "rootCause": "Den senare historikvalideringen körs före den ursprungliga katalogjämförelsen.",
-                                                    "fix": "Behåll det avsiktligt felaktiga newEntries:344-fallet och kravet på avvisning; matcha aktuell newEntries:0-diagnos.",
-                                                    "retest": "Hela befintliga statussviten körs om, inklusive historiska räknare, GUI-separation och användarklara kontroller."
+                                                    "id": "gui-stale-danish-next",
+                                                    "reproduction": "Läs uiIndependentWorkstreams01.overview.remaining på/oversikt:Danskt språkbygge anges som nästa före isländska,medan språkcheckpoint äricelandic08.",
+                                                    "studentTeacherImpact": "Lärare eller nästa körning kan tolka historik som aktuell arbetsordning ochåterstarta avstämt arbete.",
+                                                    "scope": "Endast senasteGUI-status/översiktstext,ingen layoutändring.",
+                                                    "rootCause": "DateradGUI-text innehöll en språkordning som senare avancerade.",
+                                                    "fix": "Behåll äldre rapport oförändrad som historik ochregistrera fristående GUI-checkpoint med verifieringspunkter utan egen språkordning.",
+                                                    "retest": "Statusprojektion ochbefintliga GUI-/ord-/ljudseparationstester;faktisk browser/iPad fortsatt öppna."
                                                   }
                                                 ],
-                                                "preserved": {
-                                                  "vocabularyCheckpoint": "danish142",
-                                                  "soundCheckpoint": "soundPlayIs02StructuralSourceAndHistoryQA",
-                                                  "legacyCatalogueAlias": "nbLegacyClues02",
-                                                  "previousGuiCheckpoint": "uiBornholmPeachButton01",
-                                                  "manualPortraitDecisions": [
-                                                    "05d8c49",
-                                                    "0ba2c344"
-                                                  ],
-                                                  "layoutSourceUnchanged": true,
-                                                  "ordinaryBankUnchanged": true,
-                                                  "soundBanksUnchanged": true
-                                                },
                                                 "verification": {
-                                                  "baselineProductionBuild": true,
                                                   "sourceReview": true,
-                                                  "focusedTests": {
-                                                    "passed": 20,
-                                                    "files": 1,
-                                                    "initialFailure": "Stale expected error text; 19 passed/1 failed before assertion correction."
-                                                  },
-                                                  "typecheck": true,
-                                                  "productionBuild": true,
                                                   "actualBrowser": false,
                                                   "actualTTS": false,
                                                   "physicalIPad": false,
+                                                  "pendingMachineChecks": false,
                                                   "contentBuild": true,
-                                                  "targetedLint": {
-                                                    "exitCode": 0,
-                                                    "errors": 0
-                                                  },
-                                                  "ordinaryRuntimeSha256": "5e1497125f8dd1e82d481f78e63a9bfeadc591d5b82fdc569355891a63daa4fe"
-                                                },
-                                                "next": "Fortsätt nästa ännu ej avstämd dansk verb-/kategori-/temagrupp och fem öppna utländska sångkontexter/Trollmor. Inget nytt knapp- eller Bornholmslekblock.",
-                                                "cloudflare": "Ingen prob eller manuell deployment; befintlig GitHub-koppling hanterar push."
-                                              },
-                                              "findings": [
-                                                {
-                                                  "id": "gui-stale-danish-next",
-                                                  "reproduction": "Läs uiIndependentWorkstreams01.overview.remaining på/oversikt:Danskt språkbygge anges som nästa före isländska,medan språkcheckpoint äricelandic08.",
-                                                  "studentTeacherImpact": "Lärare eller nästa körning kan tolka historik som aktuell arbetsordning ochåterstarta avstämt arbete.",
-                                                  "scope": "Endast senasteGUI-status/översiktstext,ingen layoutändring.",
-                                                  "rootCause": "DateradGUI-text innehöll en språkordning som senare avancerade.",
-                                                  "fix": "Behåll äldre rapport oförändrad som historik ochregistrera fristående GUI-checkpoint med verifieringspunkter utan egen språkordning.",
-                                                  "retest": "Statusprojektion ochbefintliga GUI-/ord-/ljudseparationstester;faktisk browser/iPad fortsatt öppna."
+                                                  "productionBuild": true,
+                                                  "applicationTypecheck": true,
+                                                  "targetedLint": true,
+                                                  "focusedTests": {
+                                                    "passed": 3819,
+                                                    "files": 13,
+                                                    "scope": "Shared ordinary/GUI checks,not additional unique tests."
+                                                  }
                                                 }
-                                              ],
-                                              "verification": {
-                                                "sourceReview": true,
-                                                "actualBrowser": false,
-                                                "actualTTS": false,
-                                                "physicalIPad": false,
-                                                "pendingMachineChecks": false,
-                                                "contentBuild": true,
+                                              },
+                                              "validation": {
                                                 "productionBuild": true,
                                                 "applicationTypecheck": true,
-                                                "targetedLint": true,
-                                                "focusedTests": {
-                                                  "passed": 3819,
-                                                  "files": 13,
-                                                  "scope": "Shared ordinary/GUI checks,not additional unique tests."
+                                                "focusedVitest": 333,
+                                                "historyGuardNodeTests": 18,
+                                                "fullSuite": {
+                                                  "passed": false,
+                                                  "exitCode": 137,
+                                                  "reason": "Resource limit during broad parallel run; focused suites rerun with one worker."
+                                                },
+                                                "browser": {
+                                                  "startChoice": true,
+                                                  "beginnerFiveKeys": true,
+                                                  "beginnerUndoAndPhysicalKey": true,
+                                                  "countUndo": true,
+                                                  "ordinaryLandscapeMeasurements": [
+                                                    [
+                                                      1024,
+                                                      650
+                                                    ],
+                                                    [
+                                                      1180,
+                                                      720
+                                                    ],
+                                                    [
+                                                      1366,
+                                                      680
+                                                    ],
+                                                    [
+                                                      1920,
+                                                      1080
+                                                    ]
+                                                  ],
+                                                  "actualSwedishVoice": false,
+                                                  "physicalIPad": false,
+                                                  "fullAuthoredMatrixExecuted": false
                                                 }
-                                              }
-                                            },
-                                            "validation": {
-                                              "productionBuild": true,
-                                              "applicationTypecheck": true,
-                                              "focusedVitest": 333,
-                                              "historyGuardNodeTests": 18,
-                                              "fullSuite": {
-                                                "passed": false,
-                                                "exitCode": 137,
-                                                "reason": "Resource limit during broad parallel run; focused suites rerun with one worker."
                                               },
-                                              "browser": {
-                                                "startChoice": true,
-                                                "beginnerFiveKeys": true,
-                                                "beginnerUndoAndPhysicalKey": true,
-                                                "countUndo": true,
-                                                "ordinaryLandscapeMeasurements": [
-                                                  [
-                                                    1024,
-                                                    650
-                                                  ],
-                                                  [
-                                                    1180,
-                                                    720
-                                                  ],
-                                                  [
-                                                    1366,
-                                                    680
-                                                  ],
-                                                  [
-                                                    1920,
-                                                    1080
-                                                  ]
+                                              "catalogue": {
+                                                "newEntries": 0,
+                                                "reviewedPairs": 0
+                                              },
+                                              "beginner": {
+                                                "activeLocales": [
+                                                  "sv"
                                                 ],
-                                                "actualSwedishVoice": false,
-                                                "physicalIPad": false,
-                                                "fullAuthoredMatrixExecuted": false
-                                              }
+                                                "swedishWords": 50,
+                                                "englishDraftWords": 50,
+                                                "otherLocalesActivated": false
+                                              },
+                                              "schedulesChanged": false
                                             },
-                                            "catalogue": {
-                                              "newEntries": 0,
-                                              "reviewedPairs": 0
-                                            },
-                                            "beginner": {
-                                              "activeLocales": [
-                                                "sv"
-                                              ],
-                                              "swedishWords": 50,
-                                              "englishDraftWords": 50,
-                                              "otherLocalesActivated": false
-                                            },
-                                            "schedulesChanged": false
+                                            "verification": {
+                                              "focusedTests": 9,
+                                              "historyTests": 18,
+                                              "actualTTS": false,
+                                              "physicalIPad": false
+                                            }
                                           },
                                           "verification": {
-                                            "focusedTests": 9,
+                                            "focusedTests": 13,
                                             "historyTests": 18,
-                                            "actualTTS": false,
-                                            "physicalIPad": false
+                                            "productionBuild": true,
+                                            "targetedLint": true,
+                                            "actualBrowser": false,
+                                            "physicalIPad": false,
+                                            "browserLimitation": "Chromium Unix socket blocked in test environment."
                                           }
                                         },
                                         "verification": {
-                                          "focusedTests": 13,
-                                          "historyTests": 18,
-                                          "productionBuild": true,
-                                          "targetedLint": true,
+                                          "focusedTests": 7,
                                           "actualBrowser": false,
-                                          "physicalIPad": false,
-                                          "browserLimitation": "Chromium Unix socket blocked in test environment."
+                                          "physicalIPad": false
                                         }
                                       },
                                       "verification": {
-                                        "focusedTests": 7,
+                                        "focusedTests": 53,
+                                        "files": 6,
+                                        "componentPreviewBuild": true,
                                         "actualBrowser": false,
-                                        "physicalIPad": false
+                                        "physicalIPad": false,
+                                        "browserLimitation": "Chromium start blocked by Unix socket permissions.",
+                                        "scope": "Current changed components tested against local runtime; preview bundle built. Full content build not rerun for styling-only change."
                                       }
                                     },
                                     "verification": {
-                                      "focusedTests": 53,
-                                      "files": 6,
-                                      "componentPreviewBuild": true,
+                                      "focusedTests": 13,
                                       "actualBrowser": false,
                                       "physicalIPad": false,
-                                      "browserLimitation": "Chromium start blocked by Unix socket permissions.",
-                                      "scope": "Current changed components tested against local runtime; preview bundle built. Full content build not rerun for styling-only change."
+                                      "scope": "Gemensamt flaggval på alla tolv aktiva språk; inga språk eller ord ändras."
                                     }
                                   },
                                   "verification": {
-                                    "focusedTests": 13,
+                                    "sourceReview": true,
                                     "actualBrowser": false,
-                                    "physicalIPad": false,
-                                    "scope": "Gemensamt flaggval på alla tolv aktiva språk; inga språk eller ord ändras."
+                                    "physicalIPad": false
                                   }
                                 },
                                 "verification": {
@@ -19099,42 +19112,43 @@
                               }
                             },
                             "verification": {
-                              "sourceReview": true,
+                              "focusedTests": 25,
+                              "files": 2,
+                              "componentPreviewBuild": true,
                               "actualBrowser": false,
-                              "physicalIPad": false
+                              "physicalIPad": false,
+                              "scope": "Mätt hook-geometri vid mobil, tablet och dator, rotation/fullskärm och bevarat spelläge. CSS bundlad i förhandsbygge. Ingen faktisk browser-/iPad-acceptans påstås."
                             }
                           },
                           "verification": {
-                            "focusedTests": 25,
-                            "files": 2,
-                            "componentPreviewBuild": true,
+                            "exactSourceRestore": true,
                             "actualBrowser": false,
-                            "physicalIPad": false,
-                            "scope": "Mätt hook-geometri vid mobil, tablet och dator, rotation/fullskärm och bevarat spelläge. CSS bundlad i förhandsbygge. Ingen faktisk browser-/iPad-acceptans påstås."
+                            "physicalIPad": false
                           }
                         },
                         "verification": {
-                          "exactSourceRestore": true,
+                          "focusedTests": 30,
+                          "files": 2,
+                          "componentPreviewBuild": true,
                           "actualBrowser": false,
-                          "physicalIPad": false
+                          "physicalIPad": false,
+                          "scope": "Hook-/integrationsprov av skärmbredd, mobil/porträtt/Bornholmslek, rotation/fullskärm, manuellt zoomval och bevarat spelstate. Förhandsbygge godkänt; visuell enhetskontroll återstår."
                         }
                       },
                       "verification": {
-                        "focusedTests": 30,
-                        "files": 2,
+                        "focusedTests": 33,
+                        "files": 4,
                         "componentPreviewBuild": true,
                         "actualBrowser": false,
                         "physicalIPad": false,
-                        "scope": "Hook-/integrationsprov av skärmbredd, mobil/porträtt/Bornholmslek, rotation/fullskärm, manuellt zoomval och bevarat spelstate. Förhandsbygge godkänt; visuell enhetskontroll återstår."
+                        "scope": "Kategori en gång, placering före ledtråd genom innehålls-/orienteringsbyte, geografietiketter, reducerad rörelse och Nytt ord/Ångra."
                       }
                     },
                     "verification": {
                       "focusedTests": 33,
                       "files": 4,
-                      "componentPreviewBuild": true,
                       "actualBrowser": false,
-                      "physicalIPad": false,
-                      "scope": "Kategori en gång, placering före ledtråd genom innehålls-/orienteringsbyte, geografietiketter, reducerad rörelse och Nytt ord/Ångra."
+                      "physicalIPad": false
                     }
                   },
                   "verification": {
@@ -19145,8 +19159,7 @@
                   }
                 },
                 "verification": {
-                  "focusedTests": 33,
-                  "files": 4,
+                  "sourceReview": true,
                   "actualBrowser": false,
                   "physicalIPad": false
                 }
@@ -19158,32 +19171,33 @@
               }
             },
             "verification": {
-              "sourceReview": true,
+              "focusedTests": 33,
+              "files": 4,
+              "componentPreviewBuild": true,
               "actualBrowser": false,
               "physicalIPad": false
             }
           },
           "verification": {
-            "focusedTests": 33,
-            "files": 4,
-            "componentPreviewBuild": true,
+            "focusedTests": 6,
+            "files": 3,
             "actualBrowser": false,
-            "physicalIPad": false
+            "physicalIPad": false,
+            "initialTestAttempt": "Timeout under load at default 5s; rerun serial with 30s budget passed.",
+            "productionBuild": false,
+            "buildLimitation": "Preview build interrupted during slow concurrent run; no full build success claimed."
           }
         },
         "verification": {
-          "focusedTests": 6,
-          "files": 3,
+          "focusedTests": 14,
+          "files": 2,
           "actualBrowser": false,
-          "physicalIPad": false,
-          "initialTestAttempt": "Timeout under load at default 5s; rerun serial with 30s budget passed.",
-          "productionBuild": false,
-          "buildLimitation": "Preview build interrupted during slow concurrent run; no full build success claimed."
+          "physicalIPad": false
         }
       },
       "verification": {
-        "focusedTests": 14,
-        "files": 2,
+        "focusedTests": 22,
+        "files": 1,
         "actualBrowser": false,
         "physicalIPad": false
       }

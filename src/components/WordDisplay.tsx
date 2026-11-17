@@ -1,3 +1,4 @@
+import './WordDisplay.css';
 import {isWordSeparator} from '@/utils/letterInput';
 import type { CSSProperties } from "react";
 import { motion } from "framer-motion";
@@ -34,7 +35,7 @@ const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, lan
           <motion.div
             key={index}
             className={`w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 lg:w-14 lg:h-16 flex items-center justify-center ${
-              isNonLetter ? "" : "border-b-[3px] sm:border-b-4 rounded-b-sm border-amber-400 drop-shadow-[0_0_4px_rgba(251,191,36,0.5)]"
+              isNonLetter ? "" : "word-letter-well border-b-[3px] sm:border-b-4 border-amber-400"
             }`}
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
