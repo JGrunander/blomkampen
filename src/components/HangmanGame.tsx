@@ -366,7 +366,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const reduceMotion = useSystemReducedMotion();
   const gameContentRef = useRef<HTMLDivElement>(null);
   const gameFrameRef = useRef<HTMLDivElement>(null);
-  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`);
+  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`, soundPlay ? "sound" : "word");
   const activeViewScale = autoView && screenFit.large ? screenFit.autoScale : manualViewScale;
   activeScaleRef.current = activeViewScale;
   const previousSoundPlay = useRef(soundPlay);
@@ -416,6 +416,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   useEffect(() => {
     const handleFullscreenChange = () => {
       setIsFullscreen(fullscreenActive());
+      // Refit Bornholmslek on entry AND exit, even after a manual zoom choice.
+      // Keep the ordinary game and stored manual scale untouched.
+      if (soundPlay && window.innerWidth >= 768 && window.innerHeight >= 500) setSoundAuto(true);
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -427,7 +430,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       document.removeEventListener('MSFullscreenChange', handleFullscreenChange);
     };
-  }, []);
+  }, [soundPlay]);
   
   // Temporary indicator state for size controls
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);

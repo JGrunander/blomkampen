@@ -6,12 +6,13 @@ export interface GameFitMetrics {
   availableHeight: number;
   contentHeight: number;
   large: boolean;
+  profile?: "word" | "sound";
 }
 
 /** Keep native text/touch sizes on short screens; overflow remains reachable. */
 export function gameFitScale(metrics: GameFitMetrics): number {
   if (!metrics.large || metrics.contentHeight <= 0) return 100;
-  return Math.floor(Math.max(1, Math.min(
+  return Math.floor(Math.max(metrics.profile === "sound" ? .8 : 1, Math.min(
     1.35,
     metrics.width / Math.max(1, metrics.logicalWidth),
     metrics.availableHeight / metrics.contentHeight,
@@ -31,6 +32,7 @@ export function useGameScreenFit(
   frame: RefObject<HTMLDivElement>,
   content: RefObject<HTMLDivElement>,
   layoutKey: string,
+  profile: "word" | "sound" = "word",
 ): ScreenFit {
   const [fit, setFit] = useState<ScreenFit>(() => {
     const width = document.documentElement.clientWidth || window.innerWidth;
@@ -60,7 +62,7 @@ export function useGameScreenFit(
       // the largest observed round until viewport or exercise profile changes.
       envelopeHeight = Math.max(envelopeHeight, contentHeight);
       const autoScale = gameFitScale({ width: Math.max(1, width - 24), logicalWidth,
-        availableHeight, contentHeight: envelopeHeight, large });
+        availableHeight, contentHeight: envelopeHeight, large, profile });
       const next = { availableWidth: width, logicalWidth, contentHeight, availableHeight, large, autoScale };
       setFit(previous => Object.keys(next).every(key =>
         previous[key as keyof ScreenFit] === next[key as keyof ScreenFit]) ? previous : next);
@@ -72,6 +74,7 @@ export function useGameScreenFit(
     window.addEventListener("resize", schedule);
     document.addEventListener("fullscreenchange", schedule);
     document.addEventListener("webkitfullscreenchange", schedule);
+    document.addEventListener("MSFullscreenChange", schedule);
     // Font/image loading changes layout without changing the viewport.
     element.addEventListener("load", schedule, true);
     document.fonts?.ready.then(schedule);
@@ -83,9 +86,10 @@ export function useGameScreenFit(
       window.removeEventListener("resize", schedule);
       document.removeEventListener("fullscreenchange", schedule);
       document.removeEventListener("webkitfullscreenchange", schedule);
+      document.removeEventListener("MSFullscreenChange", schedule);
       element.removeEventListener("load", schedule, true);
     };
-  }, [content, frame, layoutKey]);
+  }, [content, frame, layoutKey, profile]);
 
   return fit;
 }

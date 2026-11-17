@@ -117,3 +117,37 @@ describe('live layout measurement', () => {
     expect(remove).toHaveBeenCalledWith('resize', expect.any(Function));
   });
 });
+
+
+describe('Bornholmslek fit profile', () => {
+  it('fits a tall exercise by reducing scale while leaving the ordinary game unchanged', () => {
+    const tall = { ...metrics, availableHeight: 720, contentHeight: 850 };
+    expect(gameFitScale({ ...tall, profile: 'sound' })).toBe(84);
+    expect(gameFitScale({ ...tall, profile: 'word' })).toBe(100);
+    expect(850 * .84).toBeLessThanOrEqual(720);
+  });
+  it('keeps the sound profile within its readable lower bound', () => {
+    expect(gameFitScale({ ...metrics, availableHeight: 400, contentHeight: 900, profile: 'sound' })).toBe(80);
+  });
+  it('refits on fullscreen entry and exit without changing exercise state', () => {
+    const fixture = setup(1366, 768, 850);
+    const { result } = renderHook(() => {
+      const [count, setCount] = useState(2);
+      return { fit: useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'syllables:sv', 'sound'), count, setCount };
+    });
+    const normalScale = result.current.fit.autoScale;
+    act(() => result.current.setCount(3));
+    act(() => {
+      fixture.geometry.width = 1920; fixture.geometry.height = 1080;
+      document.dispatchEvent(new Event('fullscreenchange'));
+    });
+    expect(result.current.fit.autoScale).toBeGreaterThan(normalScale);
+    expect(result.current.count).toBe(3);
+    act(() => {
+      fixture.geometry.width = 1366; fixture.geometry.height = 768;
+      document.dispatchEvent(new Event('fullscreenchange'));
+    });
+    expect(result.current.fit.autoScale).toBe(normalScale);
+    expect(result.current.count).toBe(3);
+  });
+});
