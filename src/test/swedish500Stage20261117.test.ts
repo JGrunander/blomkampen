@@ -14,4 +14,16 @@ const found=new Map(additionalSwedishSyllables.map(([w,n,split])=>[w,{n,split}])
 expect(new Set(syllables.map(r=>r[0])).size).toBe(26);
 for(const [word,split] of syllables){expect(found.get(word)?.split).toBe(split);expect(found.get(word)?.n).toBe(split.split("|").length);expect(split.replace(/\|/g,"")).toBe(word);expect(tapRounds("syllables").filter(r=>r[0]===word+".")).toHaveLength(1);}
 });
+  it("prevents sparse oral-bank slots that break Map and runtime iteration", () => {
+    for (const bank of [additionalSwedishSentences, additionalSwedishSyllables]) {
+      expect(Object.keys(bank)).toHaveLength(bank.length);
+      expect(Array.from(bank).every(Boolean)).toBe(true);
+    }
+    expect(() => new Map(additionalSwedishSentences)).not.toThrow();
+    expect(new Set(additionalSwedishSentences.map(([text]) => text.toLocaleLowerCase("sv"))).size)
+      .toBe(additionalSwedishSentences.length);
+    expect(new Set(additionalSwedishSyllables.map(([word]) => word.toLocaleLowerCase("sv"))).size)
+      .toBe(additionalSwedishSyllables.length);
+  });
+
 });
