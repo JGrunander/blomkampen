@@ -53,12 +53,23 @@ function setup(width = 1366, height = 900, contentHeight = 650) {
 }
 
 describe('live layout measurement', () => {
+  it.each([[768, 744], [1180, 1156], [1920, 1440]])('uses more ordinary-game width at %s px without crossing the viewport', (width, logicalWidth) => {
+    const fixture = setup(width, 1000);
+    const { result } = renderHook(() => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'word:sv', 'word'));
+    expect(result.current.logicalWidth).toBe(logicalWidth);
+    expect(result.current.logicalWidth * result.current.autoScale / 100).toBeLessThanOrEqual(width - 24);
+  });
+  it('keeps the existing Bornholmslek canvas width on a wide display', () => {
+    const fixture = setup(1920, 1080);
+    const { result } = renderHook(() => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'rhyme:sv', 'sound'));
+    expect(result.current.logicalWidth).toBe(1100);
+  });
   it('measures native height rather than transformed geometry', () => {
     const fixture = setup();
     const { result } = renderHook(() => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'word:sv'));
     expect(result.current.contentHeight).toBe(650);
-    expect(result.current.logicalWidth).toBe(1100);
-    expect(result.current.autoScale).toBeGreaterThan(100);
+    expect(result.current.logicalWidth).toBe(1342);
+    expect(result.current.autoScale).toBe(100);
   });
   it('recalculates on fullscreen changes and preserves game state', () => {
     const fixture = setup();
@@ -72,7 +83,8 @@ describe('live layout measurement', () => {
       fixture.geometry.width = 1920; fixture.geometry.height = 1080;
       document.dispatchEvent(new Event('fullscreenchange'));
     });
-    expect(result.current.fit.autoScale).toBe(135);
+    expect(result.current.fit.logicalWidth).toBe(1440);
+    expect(result.current.fit.autoScale).toBe(131);
     expect(result.current.answer).toBe('AB');
   });
   it('does not grow controls again when the next clue is shorter', () => {
@@ -151,3 +163,4 @@ describe('Bornholmslek fit profile', () => {
     expect(result.current.count).toBe(3);
   });
 });
+
