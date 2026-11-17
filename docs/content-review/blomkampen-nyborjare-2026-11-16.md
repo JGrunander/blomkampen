@@ -89,3 +89,10 @@ Kontrollerade före sparning: 50 unika svenska ord; alla exakt tre olika bokstä
 - Två riktade DOM-regressionstester har **skrivits men INTE körts** i `beginnerKeyboardPhysical.test.tsx`: ton endast på tredje korrekta bokstaven och mute-parametern till tonspärren. Existing mockade Flower/WordDisplay/Keyboard bevaras; dessa tester är inte verklig webbläsare, TTS eller fysisk ljudacceptans.
 - Faktiska branch-commits: `908a79b487ee4c43a34b5c6613c4001bfd66985a` (runtime) och `dd4b4d240679c7ff82445c775fd0cf72cf0f25d6` (regressionstester). **Nya/korrigerade grunduppgifter 0**; svensk bank 50 endast på Draft-grenen, engelska 50 fortsatt oaktiverade källutkast.
 - **Testläget**: inget nytt godkänt fullprojekt-Vitest, TSC, lint, content-/Vite-bygge, native ljudprov, browser, mobil eller iPad. Uppföljning kräver dessa verkliga tester, jämförelse med original-Blomkampen och korrekt samordning mot GUI Version 4 innan eventuell säker main-integration. Ukrainska 27 utkast och övriga scheman/arbetsströmmar orörda.
+
+## EnAU50 – 2026-11-17, skydd vid avslutat stegvis flöde
+
+- Inventerat samma Draft PR #50 mot aktuell `main` och källorna på den isolerade grenen. Fynd: `onCourseComplete` i `HangmanGame` gick alltid till `beginner`, även när aktuellt språk inte har en aktiverad 50-ordsbank. Direkt språkbyte hade redan ett separat skydd men täckte inte denna väg.
+- Ändringen dirigerar nu till `beginner` endast vid exakt 50 aktiverade språkegna uppgifter; annars till befintligt blandläge `all`. Den ordinarie spelvyn och svenska kursavslut påverkas inte. Ingen engelsk/asiatisk bank aktiveras.
+- Nytt Vitest-fall i `beginnerWords.test.ts` för svenska kontra samtliga 11 övriga registrerade språk: testkälla sparad, **inte fullprojekt-Vitest-körd**. Källkods- och logikkontroll måste skiljas från verklig GUI-/TTS-/mobilacceptans.
+- Arbetsblock sparat enbart på isolerad gren med expected-head-CAS, inte på main eller Cloudflare. Ingen ändring i ljud-/språkinnehåll, statusöversikt, xx:16, Version 4 eller ukrainska 27 utkast. Fullständiga tester och publiceringskontroll kvarstår.

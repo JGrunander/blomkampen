@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { beginnerChoices, beginnerSwedishWords } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerSwedishWords, beginnerCourseDestination } from "@/content/beginnerWords";
 
 const alphabet = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ");
 
@@ -55,5 +55,15 @@ describe("Blomkampen nybörjare – Swedish source integrity", () => {
     expect(() => beginnerChoices("SOL", Array.from("ABCDE"))).toThrow(/absent from the keyboard/);
     expect(() => beginnerChoices("猫犬鳥", Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))).toThrow(/absent from the keyboard/);
     expect(() => beginnerChoices("SOL", alphabet)).not.toThrow();
+  });
+});
+
+
+describe("Bornholmslek – final guided course destination", () => {
+  it("goes to Blomkampen nybörjare only when a reviewed language bank is enabled", () => {
+    expect(beginnerCourseDestination("sv")).toBe("beginner");
+    for (const locale of ["en","fi","nb","da","es","fr","de","sr","zh-Hans","ja","ko"] as const) {
+      expect(beginnerCourseDestination(locale)).toBe("all");
+    }
   });
 });
