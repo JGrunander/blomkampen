@@ -1,5 +1,6 @@
 import {gameText} from '@/content/gameLocale';
 import GeographyChoiceIcon from './GeographyChoiceIcon';
+import NewWordButton from './NewWordButton';
 import CharacterInput from './CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
 import { useState, useEffect, useLayoutEffect, useRef, useId } from "react";
@@ -33,9 +34,13 @@ interface KeyboardProps {
   geographyModePicker?: boolean;
   geographyViewMode?: "flag" | "map" | null;
   onBackToModePicker?: () => void;
+  /** Shared action row beside ABCD / Keyboard in the main word game. */
+  onNewWord?: () => void;
+  canUndoNewWord?: boolean;
+  newWordLanguage?: Language;
 }
 
-const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode }: KeyboardProps) => {
+const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctLetters, onGuess, disabled, language, letterSize, rowCount, onRowCountChange, userSetRowCount, showSignToggle, onSignToggle, onBackToModePicker, geographyModePicker = false, geographyViewMode, onNewWord, canUndoNewWord=false, newWordLanguage }: KeyboardProps) => {
   const geographyChoiceLabel = {fi:'Valitse lippu tai kartta',nb:'Velg flagg eller kart',da:'Vælg flag eller kort',sv:'Välj flagga eller karta',en:'Choose flag or map',sr:'Изабери заставу или карту',de:'Flagge oder Karte wählen',es:'Elegir bandera o mapa',fr:'Choisir le drapeau ou la carte','zh-Hans':'选择国旗或地图',ja:'国旗か地図を選ぶ',ko:'국기 또는 지도 선택'}[language];
   const [layout, setLayout] = useState<KeyboardLayout>("alphabetical");
   const reduceMotion = useSystemReducedMotion();
@@ -391,10 +396,10 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
         transition={{ duration: reduceMotion ? 0 : 0.4 }}>
 
         {/* Layout toggle + Sign toggle */}
-        <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+        <div data-testid="game-action-row" className={`game-action-row flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2 ${onNewWord ? 'game-action-row--paired' : ''}`}>
           <motion.button
             onClick={toggleLayout}
-            className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+            className="game-layout-toggle flex items-center justify-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-full border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
             whileHover={reduceMotion ? undefined : { scale: 1.05 }}
             whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
 
@@ -407,6 +412,9 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
               {getToggleText()}
             </motion.span>
           </motion.button>
+          {onNewWord && (
+            <NewWordButton language={newWordLanguage ?? language} onClick={onNewWord} canUndo={canUndoNewWord}/>
+          )}
           {onBackToModePicker && (
             <motion.button
               type="button"

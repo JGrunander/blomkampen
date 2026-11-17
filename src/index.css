@@ -1609,3 +1609,66 @@
     display: none;
   }
 }
+
+/* Approved game action row: ABCD/Keyboard to the left, New word to the right.
+   Both controls sit between answer slots and the letter keys at every viewport.
+   A single layout works in normal, automatically fitted and fullscreen views. */
+.word-game-shell[data-game-mode="word"] .game-action-row--paired.game-action-row--paired {
+  box-sizing: border-box;
+  width: min(100%, 44rem);
+  max-width: 100%;
+  margin: 0 auto .25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+  gap: clamp(.35rem, 1.5vw, .85rem);
+}
+.word-game-shell[data-game-mode="word"] .game-action-row--paired > .game-layout-toggle,
+.word-game-shell[data-game-mode="word"] .game-action-row--paired > .game-new-word-button {
+  box-sizing: border-box;
+  flex: 1 1 calc((100% - .85rem) / 2);
+  width: 0;
+  min-width: 0;
+  min-height: 48px;
+  height: auto;
+  padding-block: .35rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.word-game-shell[data-game-mode="word"] .game-action-row--paired > .game-new-word-button {
+  font-size: 1rem;
+  padding-inline: clamp(.25rem, 1.4vw, 1rem);
+}
+.word-game-shell[data-game-mode="word"] .game-action-row--paired .game-new-word-label {
+  text-overflow: clip;
+  overflow: visible;
+  font-size: clamp(.75rem, 1.55vw, 1.125rem);
+  line-height: 1.15;
+}
+.word-game-shell[data-game-mode="word"] .game-action-row--paired .game-layout-toggle {
+  padding-inline: clamp(.15rem, 1.2vw, .9rem);
+}
+@media (max-width: 600px) {
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired > .game-layout-toggle,
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired > .game-new-word-button {
+    flex-basis: calc((100% - .5rem) / 2);
+    min-height: 44px;
+  }
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired .game-layout-toggle,
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired .game-layout-toggle > span {
+    gap: 1px;
+    letter-spacing: -.025em;
+  }
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired .game-layout-toggle > span > span {
+    font-size: clamp(.61rem, 2.8vw, .83rem);
+    padding-inline: .14rem;
+  }
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired .game-new-word-icon {
+    width: clamp(1.3rem, 5.3vw, 1.7rem);
+    height: clamp(1.3rem, 5.3vw, 1.7rem);
+  }
+  .word-game-shell[data-game-mode="word"] .game-action-row--paired .game-new-word-label {
+    font-size: clamp(.68rem, 3.2vw, .9rem);
+  }
+}
