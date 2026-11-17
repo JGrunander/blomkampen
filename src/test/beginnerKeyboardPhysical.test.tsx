@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerChoices } from "@/content/beginnerWords";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
-import { speakText } from "@/utils/speechHelper";
+import { cancelSpeech, speakText } from "@/utils/speechHelper";
 
 vi.mock("@/utils/speechHelper", () => ({
   speakText: vi.fn(async () => "spoken"),
@@ -98,7 +98,10 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     vi.mocked(speakText).mockClear();
     const { rerender } = render(<BeginnerSoundPlay language="sv" muted={false} />);
     expect(speakText).toHaveBeenCalledTimes(1);
+    vi.mocked(cancelSpeech).mockClear();
     rerender(<BeginnerSoundPlay language="sv" muted />);
+    // Muting cancels speech currently in progress.
+    expect(cancelSpeech).toHaveBeenCalled();
     rerender(<BeginnerSoundPlay language="sv" muted={false} />);
     // Unmuting must not trigger the same clue a second time.
     expect(speakText).toHaveBeenCalledTimes(1);
