@@ -64,7 +64,12 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
     es: { A:'Á', E:'É', I:'Í', O:'Ó', U:'ÚÜ' },
     de: { S:'ẞ' },
   };
-  const alternatives = (letter:string) => layout==='qwerty' ? accents[language]?.[letter] ?? '' : '';
+  // In beginner mode the five-key whitelist also applies to QWERTY accent popovers.
+  // Without this filter a visible base key could reveal extra selectable letters.
+  const alternatives = (letter:string) => {
+    const choices = layout === 'qwerty' ? accents[language]?.[letter] ?? '' : '';
+    return visibleLetters ? Array.from(choices).filter(choice => visibleLetters.has(choice)).join('') : choices;
+  };
   const keyboardRef = useRef<HTMLDivElement>(null);
 
   // Auto-adjust rows if keyboard overflows (only if user hasn't manually set it)
