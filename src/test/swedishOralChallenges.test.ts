@@ -4,9 +4,9 @@ import {playableSoundRounds} from "../content/playableSoundRounds";
 import {createSoundPlayDeck,soundRoundStage} from "../content/soundRoundQueue";
 import {swedishPracticeModes} from "../content/swedishListeningPath";
 describe("svenska nya muntliga moment",()=>{
- it("has 16 odd-sound trios and reads the shuffled words in displayed order",()=>{
-  expect(swedishChallengeSourceIntegrity()).toEqual({odd:16,removal:18});
-  expect(new Set(swedishOddOnsetRounds.map(r=>r[3]?.oralTaskId)).size).toBe(16);
+ it("has 50 independent odd-sound trios and reads the shuffled words in displayed order",()=>{
+  expect(swedishChallengeSourceIntegrity()).toEqual({odd:50,removal:50});
+  expect(new Set(swedishOddOnsetRounds.map(r=>r[3]?.oralTaskId)).size).toBe(50);
   for(const r of swedishOddOnsetRounds){
    const choices=[r[2][2],r[2][0],r[2][1]];
    const text=swedishChallengeSpokenPrompt([r[0],r[1],choices,r[3]])!;
@@ -14,8 +14,9 @@ describe("svenska nya muntliga moment",()=>{
    expect(text.toLocaleLowerCase("sv").indexOf(choices[0])).toBeLessThan(text.toLocaleLowerCase("sv").indexOf(choices[1]));
   }
  });
- it("has 18 explicit deletions and explanatory correct answers",()=>{
-  expect(swedishRemovePartRounds).toHaveLength(18);
+ it("has 50 distinct explicit deletions and explanatory correct answers",()=>{
+  expect(swedishRemovePartRounds).toHaveLength(50);
+  expect(new Set(swedishRemovePartRounds.map(r=>[r[3]?.compoundWord,r[3]?.removedPart,r[1]].join("|"))).size).toBe(50);
   for(const r of swedishRemovePartRounds){
    expect(r[3]?.compoundWord?.replace(r[3]?.removedPart??"","")).toBe(r[1]);
    expect(r[3]?.answerExplanation).toContain(r[1]);
@@ -28,8 +29,8 @@ describe("svenska nya muntliga moment",()=>{
   expect(playableSoundRounds("sv","oddOnset")).toEqual(swedishOddOnsetRounds);
   expect(playableSoundRounds("sv","removePart")).toEqual(swedishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("sv","all"),"all",()=>0.4);
-  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(16);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(18);
+  expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(50);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(50);
   const course=createSoundPlayDeck(playableSoundRounds("sv","course"),"course",()=>0.4);
   const order=[...new Set(course.map(soundRoundStage))];
   expect(order.indexOf("oddOnset")).toBeGreaterThan(order.indexOf("onset"));

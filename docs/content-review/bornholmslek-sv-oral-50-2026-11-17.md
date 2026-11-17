@@ -1,0 +1,7 @@
+# Bornholmslek – svensk muntlig 50-etapp, källblock 2026-11-17
+
+34 nya författade uppgifter i ”Vilket ord börjar annorlunda?” och 32 i ”Ta bort en del”. Tillsammans 66 nya självständiga grunduppgifter (inga permuterade alternativ), respektive 16+34 = 50/500 och 18+32 = 50/500 **om källblocket integreras och funktionsprovas**. 0 nya bilder, 0 nya ljudkällor/klipp, 0 extra kombinationer. Bildnycklarna återanvänds utan att öka antalet unika motiv. GitHub-grenen är ett isolerat utkast, inte main eller bekräftad Cloudflare-publicering.
+
+Källkontroller: 100 individuella uppgiftsidentiteter är unika per läge, alla har exakt tre skilda bildval och ett korrekt etikettfacit, bilden finns i den befintliga banken och borttagningsordet lämnar exakt det bildsatta återstående ordet. Fonetiska ljudklasser har författats manuellt på svenska. Exempel: banan/bil/mus (/b/ kontra /m/), ko/kanin/fisk (/k/ kontra /f/), sol/svan/räv (/s/ kontra /r/); fladdermus utan fladder → mus, tennisboll utan tennis → boll, guldfisk utan guld → fisk.
+
+Ej verifierat: individuell faktisk TTS-avlyssning och uttal, native/editorial acceptans, riktig Vitest/TSC/produktionsbyggnad, fulla slumpade svarskombinationer, återförsök, browser/iPad. Ingen status-/kataloghistorik eller runtime-total sätts utifrån utkast. Den redan aktiva dörr-/knackningskällan behöver ersättas med ett **faktiskt provlyssnat och licensierat** vardagsljud före byte; inte endast etikettändring. Fortsätt de tunnaste återstående svenska varianterna mot 50, sedan 100/250/500 och språkvis eget muntligt facit.
