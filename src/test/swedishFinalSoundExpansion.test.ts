@@ -25,6 +25,24 @@ describe("Swedish Bornholmslek final-sound 50 milestone", () => {
       expect(new Set([answer, wrong1, wrong2].map(word => soundPlayPictures[word])).size).toBe(3);
     }
   });
+  it("checks phoneme and picture uniqueness across all 1050 authored and variant rounds", () => {
+    const rounds = guidedRounds("ending");
+    expect(rounds).toHaveLength(1050);
+    const spokenCues = new Set<string>();
+    for (const [question, answer, choices] of rounds) {
+      const cue = question.match(/som (.+)\\?$/u)?.[1];
+      expect(cue, question).toBeTruthy();
+      spokenCues.add(cue!);
+      expect(choices).toHaveLength(3);
+      expect(new Set(choices).size, question).toBe(3);
+      expect(choices.filter(word => word === answer), question).toEqual([answer]);
+      expect(swedishFinalSound(answer), question).toBe(swedishFinalSound(cue!));
+      expect(choices.filter(word => swedishFinalSound(word) === swedishFinalSound(cue!)), question).toEqual([answer]);
+      expect(new Set(choices.map(word => soundPlayPictures[word])).size, question).toBe(3);
+      expect(choices.every(word => Boolean(soundPlayPictures[word])), question).toBe(true);
+    }
+    expect(spokenCues.size).toBe(50);
+  });
   it("integrates 50 distinct base cues, separately from 1000 distractor combinations", () => {
     const rounds = guidedRounds("ending");
     expect(rounds).toHaveLength(1050);
