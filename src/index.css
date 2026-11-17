@@ -1469,22 +1469,21 @@
   }
 }
 
-/* Wide clue text on larger screens; keep the phone composition intact. */
+/* Let the clue size its card; keep a readable upper bound on large screens. */
 @media (min-width: 768px) {
   .word-game-shell[data-screen-layout="large"] .hint-shell.hint-shell {
-    width: 100%;
+    width: fit-content;
     min-width: 0;
     max-width: 100% !important;
   }
   .word-game-shell[data-screen-layout="large"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
-    flex: 1 1 auto;
-    width: 100%;
-    max-width: 56rem;
+    flex: 0 1 auto;
+    width: max-content;
+    max-width: min(56rem, 100%);
     min-width: 0;
-    margin-inline: 0;
+    margin-inline: auto;
   }
 }
-
 
 /* Approved first step: wider landscape canvas, same vertical game order.
    Phones (including short landscape viewports) and sound play keep their rules. */
