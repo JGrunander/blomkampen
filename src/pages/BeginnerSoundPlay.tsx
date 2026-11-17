@@ -146,8 +146,15 @@ export default function BeginnerSoundPlay({
     return () => { playbackToken.current++; cancelSpeech(); stopBornholmslekSuccessTone(); };
   }, [current]);
 
-  // Shared mute controls also stop any success chime already playing.
-  useEffect(() => { if (muted || isAudioMuted()) stopBornholmslekSuccessTone(); }, [muted]);
+  // Muting during speech must stop the current clue immediately. Unmuting
+  // must not restart it: the child can explicitly press Hör when ready.
+  useEffect(() => {
+    if (muted || isAudioMuted()) {
+      playbackToken.current++;
+      cancelSpeech();
+      stopBornholmslekSuccessTone();
+    }
+  }, [muted]);
 
   // Do not expose unreviewed or machine-translated content for a new language.
   if (!current) {
