@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerChoices } from "@/content/beginnerWords";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
+import { speakText } from "@/utils/speechHelper";
 
 vi.mock("@/utils/speechHelper", () => ({
   speakText: vi.fn(async () => "spoken"),
@@ -91,6 +92,20 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(playBornholmslekSuccessTone).toHaveBeenCalledWith({
       correct: true, alreadySolved: false, muted: true,
     });
+  });
+
+  it("never automatically replays an existing clue when the mute setting changes", () => {
+    vi.mocked(speakText).mockClear();
+    const { rerender } = render(<BeginnerSoundPlay language="sv" muted={false} />);
+    expect(speakText).toHaveBeenCalledTimes(1);
+    rerender(<BeginnerSoundPlay language="sv" muted />);
+    rerender(<BeginnerSoundPlay language="sv" muted={false} />);
+    // Unmuting must not trigger the same clue a second time.
+    expect(speakText).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Hör ledtråden" }));
+    expect(speakText).toHaveBeenCalledTimes(2);
+    fireEvent.click(screen.getByRole("button", { name: "Nytt ord" }));
+    expect(speakText).toHaveBeenCalledTimes(3);
   });
 
 });
