@@ -100,7 +100,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
     'zh-Hans': "新词", ja: "新しい単語", ko: "새 단어",
     fi: "Seuraava sana", nb: "Nytt ord", da: "Nyt ord",
   };
-  const actionButtonClass = "w-full h-14 min-h-14 gap-3 rounded-2xl border-2 px-4 py-2 text-lg font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
+  const actionButtonClass = "w-full h-14 min-h-14 lg:h-16 lg:min-h-16 gap-3 rounded-2xl border-2 px-4 py-2 text-lg lg:text-xl font-extrabold text-sky-950 shadow-sm transition-all hover:-translate-y-0.5 active:translate-y-0 motion-reduce:!transform-none motion-reduce:!transition-none focus-visible:ring-offset-2 [&_svg]:size-7";
 
 
   return (
@@ -131,14 +131,14 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             onPointerDownOutside={event => event.preventDefault()}
           >
           <motion.div
-            className="bg-card rounded-[2rem] p-6 sm:p-8 shadow-card max-w-sm w-full text-center"
+            className="bg-card rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-card max-w-sm lg:max-w-[32rem] w-full max-h-[calc(100dvh-2rem)] overflow-y-auto text-center"
             initial={reduceMotion ? false : { scale: 0, rotate: -10 }}
             animate={{ scale: 1, rotate: 0 }}
             exit={{ scale: 0, rotate: 10 }}
             transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 200, damping: 20 }}
           >
             <motion.div
-              className="text-5xl sm:text-6xl mb-4"
+              className="text-5xl sm:text-6xl lg:text-7xl mb-4 lg:mb-5"
               initial={false}
               animate={reduceMotion ? { scale: 1, rotate: 0 } : {
                 scale: [1, 1.2, 1],
@@ -153,13 +153,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
               {gameWon ? "🎊" : "🌸"}
             </motion.div>
             
-            <Dialog.Title asChild><h2 className="text-2xl sm:text-3xl font-extrabold text-foreground mb-3">
+            <Dialog.Title asChild><h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground mb-3 lg:mb-4">
               {getMessage()}
             </h2></Dialog.Title>
             
-            <Dialog.Description asChild><div className="flex flex-col items-center gap-2 mb-5">
-              <p className="text-muted-foreground">{getWordLabel()}</p>
-              <p lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 text-2xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
+            <Dialog.Description asChild><div className="flex flex-col items-center gap-2 lg:gap-3 mb-5 lg:mb-7">
+              <p className="text-muted-foreground lg:text-lg">{getWordLabel()}</p>
+              <p lang={speechLanguage} className="max-w-full rounded-2xl bg-violet-100/80 px-5 py-2 lg:px-7 lg:py-3 text-2xl lg:text-3xl font-extrabold text-foreground [overflow-wrap:anywhere]">{word}</p>
             </div></Dialog.Description>
             <Button
               variant="outline"

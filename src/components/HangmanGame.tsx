@@ -12,6 +12,7 @@ import { TeacherModeEntry } from './TeacherModeEntry';
 import { GameAbout } from './GameAbout';
 import {isWordSeparator,isWordSolved} from '@/utils/letterInput';
 import {gameTitles,isLegacyLanguage,gameText} from '@/content/gameLocale';
+import {partOfSpeechLabel} from '@/content/grammar';
 import {lazy,Suspense} from "react";
 const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
@@ -1399,7 +1400,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 ? translatedHint.translationAvailable ? transformHintData(translatedHint.hint, translatedHint.category, currentWord.word, activeHintDifficulty, hintLanguage, translatedHint.vagueHint) : translatedHint
                 : null;
               return (
-                <HintCard partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
+                <HintCard hideWordClass partOfSpeech={currentWord.partOfSpeech} geoEntityId={currentWord.geoEntityId}
                   lyricPrompt={currentWord.exerciseType==='nursery-lyric'?renderLyricGap(currentWord.lyricPrompt,currentWord.word,guessedLetters,gameOver):undefined}
                   lyricSongTitle={currentWord.exerciseType==='nursery-lyric'?currentWord.lyricSongTitle:undefined}
                   lyricLanguage={inputLanguage}
@@ -1571,6 +1572,30 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           </div>
           </div>
         </div>
+
+        {/* The grammatical word class belongs between the flower and answer slots.
+            Use the same language-specific labels as the clue card, without guessing
+            a class from the category; long labels wrap instead of being clipped. */}
+        {!soundPlay && !(isGeographyQuestion && !isCityQuestion && geographyViewMode === null) && (() => {
+          // Geography keeps its category (country/city) in the clue card.
+          // Under the flower, show the grammatical main class instead of
+          // the narrower 'proper noun' label, localized to the word language.
+          const isGeographicName = currentWord.geoEntityId?.startsWith('country:')
+            || currentWord.geoEntityId?.startsWith('capital:')
+            || currentWord.geoEntityId?.startsWith('city:');
+          const displayedPartOfSpeech = isGeographicName || currentWord.partOfSpeech === 'proper-noun'
+            ? 'noun'
+            : currentWord.partOfSpeech;
+          const wordClass = partOfSpeechLabel(displayedPartOfSpeech, language);
+          return wordClass ? (
+            <div data-testid="flower-word-class" className="relative z-10 mx-auto mt-0 mb-0 max-w-[min(90vw,36rem)] px-2 text-center"
+                 lang={language} aria-label={wordClass}>
+              <span className="inline-block max-w-full whitespace-normal break-words border-b-2 border-[#9775a8] pb-0.5 text-base font-semibold leading-snug text-[#735284] sm:text-lg md:text-xl">
+                {wordClass}
+              </span>
+            </div>
+          ) : null;
+        })()}
 
         {/* Game Area */}
         <div className="word-game-play-area flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
