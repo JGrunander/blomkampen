@@ -1517,3 +1517,95 @@
   }
 }
 
+/* Portrait phones: keep the three ordinary game selectors on one compact row.
+   Shared/teacher and special-category menus keep their existing layout.
+   Each trigger retains a 44px tap target; popover panels are not resized. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .word-game-shell[data-game-mode="word"] .menu-row.menu-row:has(> .language-flag-selector):not(:has(a)):not(:has([data-testid="mistake-mode-toggle"])) {
+    width: 100%;
+    max-width: 100%;
+    zoom: 1 !important;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: clamp(2px, .7vw, 4px);
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector {
+    flex-wrap: nowrap;
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 2px;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > span {
+    white-space: nowrap;
+    font-size: clamp(9px, 2.5vw, 11px);
+    line-height: 1.1;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > button {
+    min-height: 44px;
+    min-width: 0;
+    padding-inline: 4px;
+    gap: 2px;
+    font-size: 12px;
+    flex-shrink: 1;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .language-flag-selector > button svg {
+    width: 12px;
+    height: 12px;
+    margin-left: 0;
+    flex-shrink: 0;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .category-picker-trigger.category-picker-trigger {
+    min-width: 0;
+    max-width: 26vw;
+    min-height: 44px;
+    padding: 6px;
+    gap: 3px;
+    font-size: clamp(10px, 2.8vw, 13px);
+    flex: 0 1 auto;
+    white-space: nowrap;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .category-picker-trigger > span {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .category-picker-trigger svg {
+    width: 12px;
+    height: 12px;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger.difficulty-settings-trigger {
+    height: 44px;
+    min-height: 44px;
+    min-width: 0;
+    max-width: 100%;
+    flex-shrink: 1;
+    gap: 2px;
+    padding-inline: 4px;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span {
+    font-size: clamp(10px, 2.5vw, 12px);
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex {
+    max-width: 16vw;
+    overflow: hidden;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex > span {
+    min-width: 0;
+    min-height: 0;
+    padding-inline: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger svg {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  /* On the very narrowest phones the full difficulty remains in its accessible label. */
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span:nth-of-type(1) {
+    display: none;
+  }
+}
