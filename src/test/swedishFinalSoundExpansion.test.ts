@@ -7,6 +7,12 @@ import {playableSoundRounds} from "../content/playableSoundRounds";
 import {createSoundPlayDeck, soundRoundStage} from "../content/soundRoundQueue";
 
 describe("Swedish Bornholmslek final-sound 50 milestone", () => {
+  it("keeps kiwi short /ɪ/ distinct from the long final /iː/ of bi", () => {
+    expect(swedishFinalSound("kiwi")).not.toBe(swedishFinalSound("bi"));
+    expect(swedishFinalSoundExpansion.some(([question, answer]) =>
+      (question.endsWith("bi?") && answer === "kiwi") ||
+      (question.endsWith("kiwi?") && answer === "bi"))).toBe(false);
+  });
   it("includes 26 independent new spoken cue words rather than permutations", () => {
     expect(swedishFinalSoundExpansion).toHaveLength(26);
     expect(new Set(swedishFinalSoundExpansion.map(([question]) => question)).size).toBe(26);

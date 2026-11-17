@@ -1,6 +1,7 @@
 /** Swedish Bornholmslek – 26 further individual last-sound listening tasks.
  * The prompt word is heard, and each answer is shown with its own picture.
  * Correct phoneme classes have been manually matched against swedishFinalSounds.
+ * Do not equate final short /ɪ/ in kiwi with the long /iː/ in bi.
  * This source review does not substitute for listening to real Swedish voices.
  */
 export const swedishFinalSoundExpansion: [string, string, string, string][] = [
@@ -28,6 +29,6 @@ export const swedishFinalSoundExpansion: [string, string, string, string][] = [
   ["Vilket ord slutar med samma ljud som myra?", "duva", "bil", "fisk"],
   ["Vilket ord slutar med samma ljud som panda?", "apa", "katt", "hund"],
   ["Vilket ord slutar med samma ljud som sko?", "ko", "bil", "mus"],
-  ["Vilket ord slutar med samma ljud som bi?", "kiwi", "katt", "lamm"],
-  ["Vilket ord slutar med samma ljud som kiwi?", "bi", "bil", "hund"],
+  ["Vilket ord slutar med samma ljud som svan?", "ren", "katt", "mus"],
+  ["Vilket ord slutar med samma ljud som banan?", "päron", "mus", "bil"],
 ];
