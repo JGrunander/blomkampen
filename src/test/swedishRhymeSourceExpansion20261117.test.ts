@@ -1,0 +1,49 @@
+import { describe, expect, it } from "vitest";
+import {
+  additionalSwedishRhymeSourceRounds,
+  soundPlayPictures,
+  soundPlayRoundMode,
+  soundPlayRounds,
+} from "../content/swedishSoundPlayWords";
+
+const expected: readonly (readonly [string, string])[] = [
+  ["luva", "duva"], ["stuga", "fluga"], ["sand", "hand"],
+  ["landa", "panda"], ["sång", "ballong"], ["is", "gris"],
+  ["hus", "ljus"], ["torg", "korg"], ["form", "orm"],
+  ["horn", "torn"], ["hand", "strand"], ["plan", "svan"],
+  ["kärna", "stjärna"], ["tåg", "våg"], ["köra", "öra"],
+  ["läsa", "näsa"], ["hoppa", "soppa"], ["baka", "kaka"],
+  ["Kalle", "nalle"], ["känna", "penna"], ["bred", "sked"],
+  ["vink", "hink"], ["rund", "hund"], ["hörn", "björn"],
+];
+
+describe("Swedish independent rhyme source expansion – November 17", () => {
+  it("contains 24 different targets with individually chosen spoken cues", () => {
+    expect(additionalSwedishRhymeSourceRounds).toHaveLength(24);
+    expect(new Set(expected.map(([cue, word]) => cue + "|" + word)).size).toBe(24);
+    expect(new Set(expected.map(([, word]) => word)).size).toBe(24);
+    for (const [index, [cue, word]] of expected.entries()) {
+      const [question, answer] = additionalSwedishRhymeSourceRounds[index];
+      expect(question).toBe(`Vad rimmar på ${cue}?`);
+      expect(answer).toBe(word);
+      expect(soundPlayRoundMode(question)).toBe("rhyme");
+    }
+  });
+
+  it("retains one unambiguous answer and three distinct existing pictures", () => {
+    for (const [question, answer, choices] of additionalSwedishRhymeSourceRounds) {
+      expect(question).toMatch(/^Vad rimmar på /);
+      expect(choices).toHaveLength(3);
+      expect(new Set(choices).size).toBe(3);
+      expect(choices.filter(word => word === answer)).toHaveLength(1);
+      expect(choices.every(word => Boolean(soundPlayPictures[word]))).toBe(true);
+      expect(new Set(choices.map(word => soundPlayPictures[word])).size).toBe(3);
+    }
+  });
+
+  it("makes each new rhyme available exactly once in the original playable bank", () => {
+    for (const [question, answer] of additionalSwedishRhymeSourceRounds) {
+      expect(soundPlayRounds.filter(([q, a]) => q === question && a === answer)).toHaveLength(1);
+    }
+  });
+});
