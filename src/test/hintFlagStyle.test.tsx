@@ -14,6 +14,10 @@ describe('independent word and clue flag styles',()=>{
   expect(hint).toContain(language.name);
   expect(word).not.toContain('fractalNoise');
   expect(word).toContain('data-word-flag="pole"');
+  expect(word).toContain('data-flag-design="waving-cartoon"');
+  // The word flag's SVG box is exactly 20% larger than the clue flag's.
+  expect(word).toContain('width:2.4em;height:1.8em');
+  expect(hint).toContain('width:2em;height:1.5em');
   expect(word).toContain(`/flags/${language.countryCode.toLowerCase()}.svg`);
   expect(hint).not.toContain('data-word-flag="pole"');
  });
