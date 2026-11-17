@@ -254,6 +254,21 @@ export const additionalSwedishRhymeSourceRounds: SoundPlayRound[] = [
   ["Vad rimmar på vink?", "hink", ["hink","sol","fisk"]],
   ["Vad rimmar på rund?", "hund", ["katt","hund","båt"]],
   ["Vad rimmar på hörn?", "björn", ["fisk","sol","björn"]],
+  // November 17, cohort 2: fourteen independent targets; no answer-order permutations.
+  ["Vad rimmar på mönster?", "fönster", ["fönster","boll","häst"]],
+  ["Vad rimmar på rampa?", "lampa", ["hund","lampa","fisk"]],
+  ["Vad rimmar på rocka?", "klocka", ["klocka","morot","sol"]],
+  ["Vad rimmar på äng?", "säng", ["båt","säng","tomat"]],
+  ["Vad rimmar på paket?", "raket", ["raket","sko","häst"]],
+  ["Vad rimmar på kant?", "elefant", ["mus","elefant","ägg"]],
+  ["Vad rimmar på fin?", "kanin", ["kanin","hatt","bil"]],
+  ["Vad rimmar på mat?", "tomat", ["tomat","varg","skola"]],
+  ["Vad rimmar på tango?", "mango", ["glass","mango","bil"]],
+  ["Vad rimmar på bäst?", "häst", ["häst","katt","sko"]],
+  ["Vad rimmar på svan?", "banan", ["banan","hund","äpple"]],
+  ["Vad rimmar på summa?", "trumma", ["trumma","stol","tomat"]],
+  ["Vad rimmar på snabba?", "krabba", ["sko","krabba","lejon"]],
+  ["Vad rimmar på toffla?", "våffla", ["våffla","stol","fisk"]],
 ];
 
 // One new round per unique picture word. Keep the nine original rounds intact.
