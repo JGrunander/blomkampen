@@ -1,3 +1,4 @@
+import './KeyboardLayoutToggle.css';
 import {gameText} from '@/content/gameLocale';
 import GeographyChoiceIcon from './GeographyChoiceIcon';
 import CharacterInput from './CharacterInput';
@@ -366,17 +367,44 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
     setLayout((prev) => prev === "alphabetical" ? "qwerty" : "alphabetical");
   };
 
-  const getToggleText = () => {
-    const kbLabel = gameText(language, "Tangentbord", "Keyboard", "Тастатура");
-    const abcLabel = language === 'sr'?'АБВГ':'ABCD';
-    const activeAbcClass = "px-2 py-0.5 text-white font-extrabold text-[13px] sm:text-base rounded-lg bg-[#00a651]";
-    const activeKbClass = "ml-0.5 px-2 py-0.5 border border-solid border-[#00a651]/70 rounded-lg text-white font-extrabold text-[13px] sm:text-base bg-[#00a651]";
-    const inactiveAbcClass = "px-1.5 py-0.5 text-[11px] sm:text-sm font-normal text-foreground/50";
-    const inactiveKbClass = "ml-0.5 px-1.5 py-0.5 border border-dashed border-foreground/30 rounded text-[11px] sm:text-sm font-normal text-foreground/50";
-    return layout === "alphabetical" ?
-    <><span className={activeAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={inactiveKbClass}>{kbLabel}</span></> :
-    <><span className={inactiveAbcClass}>{abcLabel}</span><span className="text-foreground/40 text-lg sm:text-xl leading-none flex items-center -mx-0.5" style={{ fontWeight: 900, marginTop: '-4.65px', WebkitTextStroke: '1px currentColor' }}>⟷</span><span className={activeKbClass}>{kbLabel}</span></>;
-  };
+
+  const kbLabel = gameText(language, "Tangentbord", "Keyboard", "Тастатура");
+  const abcLabel = language === 'sr' ? 'АБВГ' : 'ABCD';
+  const isAlphabetical = layout === 'alphabetical';
+
+  // The approved two-way switch: a green ABCD pill, violet swap arrow, and
+  // a keyboard-shaped outlined label with real miniature keycaps.
+  // All decorative keys are non-interactive; the entire selector toggles layout.
+  const getToggleText = () => (
+    <>
+      <span aria-hidden="true"
+        className={`keyboard-layout-switch__abc ${isAlphabetical ? 'is-selected' : ''}`}>
+        {abcLabel}
+      </span>
+      <span aria-hidden="true" className="keyboard-layout-switch__arrows">
+        <svg viewBox="0 0 32 24" fill="none" focusable="false">
+          <path d="M3.5 12H28.5M3.5 12L10 5.5M3.5 12L10 18.5M28.5 12L22 5.5M28.5 12L22 18.5"
+            stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </span>
+      <span aria-hidden="true"
+        className={`keyboard-layout-switch__keyboard ${!isAlphabetical ? 'is-selected' : ''}`}>
+        <span className="keyboard-layout-switch__keys keyboard-layout-switch__keys--top">
+          {Array.from({length: 10},(_,index)=><span data-decorative-keycap="" key={index}/>)}
+        </span>
+        <span className="keyboard-layout-switch__middle">
+          <span className="keyboard-layout-switch__side-key"/>
+          <span className="keyboard-layout-switch__word">{kbLabel}</span>
+          <span className="keyboard-layout-switch__side-key"/>
+        </span>
+        <span className="keyboard-layout-switch__keys keyboard-layout-switch__keys--bottom">
+          {Array.from({length: 4},(_,index)=><span data-decorative-keycap="" key={index}/>)}
+          <span data-decorative-keycap="" className="keyboard-layout-switch__space"/>
+          {Array.from({length: 4},(_,index)=><span data-decorative-keycap="" key={index}/>)}
+        </span>
+      </span>
+    </>
+  );
 
   let cumulativeIndex = 0;
 
@@ -393,19 +421,18 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
         {/* Layout toggle + Sign toggle */}
         <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
           <motion.button
+            type="button"
             onClick={toggleLayout}
-            className="flex items-center gap-0.5 sm:gap-1 px-2.5 sm:px-4 py-1 sm:py-2 text-[11px] sm:text-sm font-semibold text-foreground bg-white/80 hover:bg-white rounded-lg sm:rounded-xl border-2 border-primary/30 hover:border-primary shadow-md hover:shadow-lg transition-all"
+            aria-label={`${abcLabel} ↔ ${kbLabel}`}
+            aria-pressed={layout === 'qwerty'}
+            data-keyboard-layout={layout}
+            className="keyboard-layout-switch"
             whileHover={reduceMotion ? undefined : { scale: 1.05 }}
             whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
 
-            <motion.span
-              className="flex items-center gap-0.5 sm:gap-1"
-              initial={false}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.15 }}
-            >
+            <span className="keyboard-layout-switch__inner">
               {getToggleText()}
-            </motion.span>
+            </span>
           </motion.button>
           {onBackToModePicker && (
             <motion.button
