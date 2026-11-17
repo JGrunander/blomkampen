@@ -1,0 +1,5 @@
+# Ångra Nytt ord i två sekunder
+
+Användarbeställd ändring i huvudspelets ledtrådskort och Blomkampen nybörjare. Nytt ord visar nästa ord direkt; samma knapp visar ↶ Ångra i 2 000 ms. Ångra återställer ord, gissade bokstäver och fel. Huvudspelet återställer även kart-/flaggval, siluetthjälp, ledtrådshjälp och vinstsvit utan dubbelräkning. Nybörjarläget återställer även bokstavshistoriken. Språk-/kategori-/spellägesbyten gör tidigare ögonblicksbild ogiltig. Timern rensas vid avmontering och tidsgränsen kontrolleras även om en timer fördröjs.
+
+Verifiering före sparning: 28 riktade Vitest-tester i fyra filer godkända (nya återställnings-/tidsgräns-/språkbytestester samt befintliga tangentbords- och resultatdialogtester), full app-TypeScript godkänd med utökad Node-heap, innehållsvalidering och produktionsbygge godkända. Första typkontrollförsöket hade standardheap som tog slut; omkörningen med större heap passerade. Fysisk iPad och visuell webbläsarprovning har inte genomförts. Cloudflare-publicering kontrolleras separat efter sparning. Inga språkbanker eller tidigare arbetslistor ändras.

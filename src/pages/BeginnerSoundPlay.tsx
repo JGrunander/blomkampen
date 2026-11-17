@@ -1,3 +1,4 @@
+import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
@@ -34,6 +35,10 @@ export default function BeginnerSoundPlay({
   const playbackToken = useRef(0);
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
+  const newWordUndo = useNewWordUndo<{
+    roundIndex: number; guessedLetters: Set<string>; wrongGuesses: number;
+    guessHistory: string[]; audioIssue: string;
+  }>(language);
   const current = bank.length ? bank[roundIndex % bank.length] : undefined;
   const answer = current?.word ?? "";
   const correctLetters = useMemo(
@@ -67,6 +72,24 @@ export default function BeginnerSoundPlay({
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
+  };
+
+  const handleNewWord = () => {
+    const previous = newWordUndo.take();
+    if (previous) {
+      playbackToken.current++;
+      cancelSpeech();
+      stopBornholmslekSuccessTone();
+      setRoundIndex(previous.roundIndex);
+      setGuessedLetters(previous.guessedLetters);
+      setWrongGuesses(previous.wrongGuesses);
+      setGuessHistory(previous.guessHistory);
+      setAudioIssue(previous.audioIssue);
+      return;
+    }
+    newWordUndo.remember({ roundIndex, guessedLetters: new Set(guessedLetters),
+      wrongGuesses, guessHistory: [...guessHistory], audioIssue });
+    next();
   };
 
   const guess = useCallback((letter: string) => {
@@ -175,12 +198,12 @@ export default function BeginnerSoundPlay({
             className="rounded-full border-2 border-purple-200 bg-white px-4 py-2 font-extrabold text-purple-950 disabled:opacity-40">
             ↶ Ångra
           </button>
-          <button type="button" onClick={next}
+          <button type="button" onClick={handleNewWord}
             className="rounded-full border border-teal-400/50 px-4 py-2 font-extrabold text-white shadow-md transition-all duration-200"
             style={{ background: 'linear-gradient(to right, #5BC0BE, #3A9E9B)' }}
             onMouseEnter={e => e.currentTarget.style.background = 'linear-gradient(to right, #4aafad, #2f8d8a)'}
             onMouseLeave={e => e.currentTarget.style.background = 'linear-gradient(to right, #5BC0BE, #3A9E9B)'}>
-            Nytt ord
+            {newWordUndo.canUndo ? "↶ Ångra" : "Nytt ord"}
           </button>
         </div>
       </div>

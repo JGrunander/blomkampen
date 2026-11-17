@@ -37,6 +37,7 @@ interface HintCardProps {
   availableHintLanguages?: HintLanguage[];
   onHintLanguageChange?: (lang: HintLanguage) => void;
   onNewGame?: () => void;
+  canUndoNewWord?: boolean;
   showHint?: boolean;
 }
 
@@ -46,7 +47,7 @@ const HintCard = ({
   language = "sv", 
   hintLanguage, availableHintLanguages,
   onHintLanguageChange,
-  onNewGame, 
+  onNewGame, canUndoNewWord = false, 
   showHint = true,
 }: HintCardProps) => {
   const reduceMotion = useSystemReducedMotion();
@@ -102,6 +103,7 @@ const HintCard = ({
     speakText(textToRead, speechLanguage);
   };
   const getNewWordLabel = () => {
+    if (canUndoNewWord) return "↶ " + gameText(language, "Ångra", "Undo", "Поништи");
     if (language === "sv") return "Nytt ord";
     if (language === "en") return "New word";
     return gameText(language,"Nytt ord","New word","Нова реч");

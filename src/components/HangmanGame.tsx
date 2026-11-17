@@ -1,3 +1,5 @@
+import { useNewWordUndo } from "@/hooks/useNewWordUndo";
+import { cancelSpeech } from "@/utils/speechHelper";
 import GameStartChoice from './GameStartChoice';
 import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
@@ -552,7 +554,22 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       setWrongGuesses(prev => prev + 1);
     }
   }, [gameOver, toddlerMode, toddlerInputMode, guessedLetters, currentWord.word, inputLanguage, playCorrectSound, playWrongSound, withoutFailure, isSignCategory, isSignAlphabet, dragEligible, showHintOffer, showSilhouetteOffer, currentWord]);
+  const captureRound = () => ({
+    currentWord, guessedLetters: new Set(guessedLetters), wrongGuesses,
+    countryViewMode, countryVisible, showFlagEnlarged, silhouetteDecision,
+    hintOfferShown, showHintOffer, showHint, hintDifficulty, activeHintDifficulty,
+    originalShowHint, originalHintDifficulty, usedExtraHelp, winStreak,
+    showChallengeSuggestion, showBraJobbat, gameWon, gameLost,
+  });
+  const newWordUndo = useNewWordUndo<ReturnType<typeof captureRound>>(JSON.stringify([
+    language, difficulty, wordFilter, soundPlay, soundPlayMode, hintLanguage,
+    maxWrongGuesses, toddlerMode, toddlerInputMode, signAlphabetDragMode,
+    signWithoutFailure, babblarnaMistakes, isSuperHard, customWords,
+  ]));
+  const skipRestoredOutcome = useRef(false);
   const startNewGame = useCallback(() => {
+    newWordUndo.clear();
+    cancelSpeech();
     const nextHintDifficulty = originalHintDifficulty !== null ? originalHintDifficulty : hintDifficulty;
 
     // Restore original settings if they were changed by help offer
@@ -578,8 +595,38 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setUsedExtraHelp(false);
 
     // Keep the chosen input mode (drag/keyboard) – user changes it manually via back arrow
-  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord]);
+  }, [language, difficulty, wordFilter, originalShowHint, originalHintDifficulty, hintDifficulty, currentWord.word, pickWord, newWordUndo.clear]);
   
+  const handleNewWord = () => {
+    const previous = newWordUndo.take();
+    if (previous) {
+      cancelSpeech();
+      skipRestoredOutcome.current = gameWon !== previous.gameWon || gameLost !== previous.gameLost;
+      setCurrentWord(previous.currentWord);
+      setGuessedLetters(previous.guessedLetters);
+      setWrongGuesses(previous.wrongGuesses);
+      setCountryViewMode(previous.countryViewMode);
+      setCountryVisible(previous.countryVisible);
+      setShowFlagEnlarged(previous.showFlagEnlarged);
+      setSilhouetteDecision(previous.silhouetteDecision);
+      setHintOfferShown(previous.hintOfferShown);
+      setShowHintOffer(previous.showHintOffer);
+      setShowHint(previous.showHint);
+      setHintDifficulty(previous.hintDifficulty);
+      setActiveHintDifficulty(previous.activeHintDifficulty);
+      setOriginalShowHint(previous.originalShowHint);
+      setOriginalHintDifficulty(previous.originalHintDifficulty);
+      setUsedExtraHelp(previous.usedExtraHelp);
+      setWinStreak(previous.winStreak);
+      setShowChallengeSuggestion(previous.showChallengeSuggestion);
+      setShowBraJobbat(previous.showBraJobbat);
+      return;
+    }
+    const previousRound = captureRound();
+    startNewGame();
+    newWordUndo.remember(previousRound);
+  };
+
   // Check if we should show hint offer (when 2 guesses remaining)
   const shouldOfferHelp = !hasCustomWords && remainingGuesses === 2 && !hintOfferShown && !gameOver;
   
@@ -604,8 +651,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     }
   }, [shouldShowOffer, showHintOffer]);
 
+  // Restoring a completed round must not count its win or loss a second time.
   // Track win streak without extra help
   useEffect(() => {
+    if (skipRestoredOutcome.current) { skipRestoredOutcome.current = false; return; }
     if (gameWon) {
       if (!usedExtraHelp) {
         setWinStreak(prev => {
@@ -1358,7 +1407,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
                   hintLanguage={hintLanguage}
                   onHintLanguageChange={setHintLanguage}
-                  onNewGame={startNewGame}
+                  onNewGame={handleNewWord}
+                  canUndoNewWord={newWordUndo.canUndo}
                   showHint={showHint}
                 />
               );
