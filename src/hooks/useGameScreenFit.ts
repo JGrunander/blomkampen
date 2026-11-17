@@ -37,7 +37,7 @@ export function useGameScreenFit(
   const [fit, setFit] = useState<ScreenFit>(() => {
     const width = document.documentElement.clientWidth || window.innerWidth;
     const large = width >= 768 && window.innerHeight >= 500;
-    return { availableWidth: width, logicalWidth: large ? Math.min(profile === "word" ? 1440 : 1100, width - 24) : width,
+    return { availableWidth: width, logicalWidth: large ? Math.min(1100, width - 24) : width,
       contentHeight: 0, availableHeight: window.innerHeight - 16, large, autoScale: 100 };
   });
 
@@ -54,7 +54,7 @@ export function useGameScreenFit(
       const width = host.clientWidth;
       const availableHeight = Math.max(1, window.innerHeight - 16);
       const large = width >= 768 && window.innerHeight >= 500;
-      const logicalWidth = large ? Math.min(profile === "word" ? 1440 : 1100, width - 24) : width;
+      const logicalWidth = large ? Math.min(1100, width - 24) : width;
       const contentHeight = element.offsetHeight;
       const key = `${logicalWidth}:${availableHeight}`;
       if (key !== viewportKey) { viewportKey = key; envelopeHeight = 0; }
@@ -93,4 +93,3 @@ export function useGameScreenFit(
 
   return fit;
 }
-
