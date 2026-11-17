@@ -1,6 +1,6 @@
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Volume2 } from "lucide-react";
+import { RotateCcw, Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 import { alphabetFor } from "@/utils/gameLanguageRules";
@@ -204,13 +204,22 @@ export default function BeginnerSoundPlay({
             className="rounded-full border-2 border-purple-200 bg-white px-4 py-2 font-extrabold text-purple-950 disabled:opacity-40">
             ↶ Ångra
           </button>
-          <div className="sound-play-signs">
-            <Button type="button" onClick={handleNewWord} aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
-              className="sound-play-forward h-auto min-h-12 max-w-full whitespace-normal">
-              <span className="sound-play-next-label">{newWordUndo.canUndo ? "↶ Ångra" : "Nytt ord"}</span>
-              {!newWordUndo.canUndo && <span className="sound-play-next-hand" aria-hidden="true">👉</span>}
-            </Button>
-          </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                type="button"
+                onClick={handleNewWord}
+                aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
+                className="h-10 sm:h-11 px-3.5 rounded-full border border-teal-400/50 gap-1.5 transition-all duration-200"
+                style={{ background: 'linear-gradient(to right, #5BC0BE, #3A9E9B)' }}
+                onMouseEnter={e => e.currentTarget.style.background = 'linear-gradient(to right, #4aafad, #2f8d8a)'}
+                onMouseLeave={e => e.currentTarget.style.background = 'linear-gradient(to right, #5BC0BE, #3A9E9B)'}
+              >
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
+                </div>
+                <span className="font-extrabold text-white text-xs sm:text-sm">{newWordUndo.canUndo ? "↶ Ångra" : "Nytt ord"}</span>
+              </Button>
         </div>
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
