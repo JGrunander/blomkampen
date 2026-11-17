@@ -176,7 +176,10 @@ export default function BeginnerSoundPlay({
             ↶ Ångra
           </button>
           <button type="button" onClick={next}
-            className="rounded-full bg-teal-500 px-4 py-2 font-extrabold text-white shadow-md hover:bg-teal-600">
+            className="rounded-full border border-teal-400/50 px-4 py-2 font-extrabold text-white shadow-md transition-all duration-200"
+            style={{ background: 'linear-gradient(to right, #5BC0BE, #3A9E9B)' }}
+            onMouseEnter={e => e.currentTarget.style.background = 'linear-gradient(to right, #4aafad, #2f8d8a)'}
+            onMouseLeave={e => e.currentTarget.style.background = 'linear-gradient(to right, #5BC0BE, #3A9E9B)'}>
             Nytt ord
           </button>
         </div>
@@ -213,9 +216,6 @@ export default function BeginnerSoundPlay({
     {won && <p role="status" className="rounded-full bg-green-100 px-5 py-2 text-lg font-extrabold text-green-900">
       Rätt! {answer} 🌸
     </p>}
-    <button type="button" onClick={next} className="beginner-next rounded-full bg-amber-400 px-8 py-3 text-lg font-black text-purple-950 shadow-md hover:bg-amber-300">
-      Nästa 👉
-    </button>
   </section>;
 }
 
