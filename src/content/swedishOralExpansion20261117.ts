@@ -466,5 +466,10 @@ export const swedishPartRemovalExpansion = [
     "fisk",
     "hund",
     "bil"
-  ]
+  ],
+  ["trädhus","träd","hus","bil","katt"],
+  ["regnjacka","regn","jacka","fisk","ko"],
+  ["barnbok","barn","bok","hund","äpple"],
+  ["badanka","bad","anka","bil","ros"],
+  ["fiskebåt","fiske","båt","katt","mus"]
 ] as const;
