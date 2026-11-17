@@ -20,8 +20,9 @@ for (const viewport of [{width:320,height:568},{width:390,height:844},{width:430
   await page.screenshot({path:`test-results/mobile-word-${viewport.width}.png`,fullPage:true});
  });
 }
-test('portrait-only corrections do not change the landscape hint scale', async ({page}) => {
+test('landscape uses the unified hint scale while portrait retains its composition', async ({page}) => {
  await page.setViewportSize({width:1280,height:720});
  await page.goto('/?lang=sv&entry=legacy.sv.0000');
- await expect(page.locator('.hint-shell')).toHaveCSS('zoom','1.1');
+ await expect(page.locator('.hint-shell')).toHaveCSS('zoom','1');
 });
+

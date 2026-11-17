@@ -36,7 +36,7 @@ export const soundPlayWords: [word: string, picture: string, parts?: string][] =
   ["fisk", "🐟"], ["får", "🐑"], ["banan", "🍌", "ba|nan"],
   ["raket", "🚀", "ra|ket"], ["apa", "🐒", "a|pa"],
   ["hund", "🐕"], ["häst", "🐎"], ["ko", "🐄"], ["gris", "🐖"],
-  ["get", "🐐"], ["lamm", "🐑🌱"], ["räv", "🦊"], ["varg", "🐺"],
+  ["get", "🐐"], ["lamm", "🐑"], ["räv", "🦊"], ["varg", "🐺"],
   ["björn", "🐻"], ["lejon", "🦁", "le|jon"], ["tiger", "🐅", "ti|ger"],
   ["zebra", "🦓", "ze|bra"], ["giraff", "🦒", "gi|raff"],
   ["elefant", "🐘", "e|le|fant"], ["kanin", "🐇", "ka|nin"],

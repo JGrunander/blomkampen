@@ -25,10 +25,25 @@ export const tapControlPhrases: Record<ContentLanguage, LocalePhrases> = {
   ko: {words: ["여기를 눌러요", "누른 횟수"], syllables: ["박수 치기", "박수 친 횟수"]},
 };
 
-export function tapControlsFor(language: ContentLanguage, unit: Unit): {action: string; progress: string} {
+const undoPhrases: Record<ContentLanguage, readonly [words: string, syllables: string]> = {
+ sv:["Ångra ett tryck","Ångra en klappning"],
+ en:["Undo one tap","Undo one clap"],
+ fi:["Peru yksi napautus","Peru yksi taputus"],
+ nb:["Angre ett trykk","Angre ett klapp"],
+ da:["Fortryd ét tryk","Fortryd ét klap"],
+ de:["Ein Tippen rückgängig machen","Ein Klatschen rückgängig machen"],
+ es:["Deshacer una pulsación","Deshacer una palmada"],
+ fr:["Annuler un appui","Annuler un claquement de mains"],
+ sr:["Поништи један притисак","Поништи један пљесак"],
+ "zh-Hans":["撤销一次点击","撤销一次拍手"],
+ ja:["1回分のタップを戻す","1回分の拍手を戻す"],
+ ko:["누르기 한 번 취소","박수 한 번 취소"],
+};
+
+export function tapControlsFor(language: ContentLanguage, unit: Unit): {action: string; progress: string; undo: string} {
   const copy = tapControlPhrases[language];
   const wording = unit === "ord" || unit === "words" ? copy.words
     : unit === "mora" ? (copy.mora ?? copy.syllables)
     : copy.syllables;
-  return {action: wording[0], progress: wording[1]};
+  return {action: wording[0], progress: wording[1], undo: undoPhrases[language][unit === "ord" || unit === "words" ? 0 : 1]};
 }

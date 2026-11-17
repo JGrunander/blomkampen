@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.clearAllTimers(); vi.useRealTimers(); localStorage.clear(); });
 
 describe('actual game size settings', () => {
-  it('toggles from the reminder without an outside press closing and reopening the panel', () => {
+  it('toggles from the flower without an outside press closing and reopening the panel', () => {
     game();
     const reminder = openers()[0];
     fireEvent.click(reminder);
@@ -34,7 +34,7 @@ describe('actual game size settings', () => {
     expect(panel()).toHaveAttribute('data-visible', 'false');
   });
 
-  it('returns focus to the reminder opener on Escape and exposes the controlled panel', () => {
+  it('returns focus to the flower opener on Escape and exposes the controlled panel', () => {
     game();
     const reminder = openers()[0];
     reminder.focus();
@@ -53,7 +53,7 @@ describe('actual game size settings', () => {
   it('gives a newly opened panel its full idle period and extends it after a size change', () => {
     game();
     act(() => { vi.advanceTimersByTime(29000); });
-    fireEvent.click(openers()[1]);
+    fireEvent.click(openers()[0]);
     fireEvent.click(pageButton()!);
     act(() => { vi.advanceTimersByTime(2000); });
     expect(panel()).toHaveAttribute('data-visible', 'true');
@@ -67,7 +67,7 @@ describe('actual game size settings', () => {
 
   it('keeps the flower opener usable after hiding the reminder', () => {
     game();
-    fireEvent.click(screen.getByRole('button', { name: 'Visa inte denna ruta igen' }));
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Visa inte denna text igen' }));
     expect(openers()).toHaveLength(1);
     fireEvent.click(openers()[0]);
     expect(panel()).toHaveAttribute('data-visible', 'true');
@@ -76,7 +76,7 @@ describe('actual game size settings', () => {
 
   it.each(['pointer', 'keyboard', 'focus'])('extends the idle period after %s activity on row controls', interaction => {
     game();
-    fireEvent.click(openers()[1]);
+    fireEvent.click(openers()[0]);
     fireEvent.click(screen.getByRole('button', { name: 'Rader' }));
     act(() => { vi.advanceTimersByTime(28000); });
     const row = screen.getByRole('button', { name: '4' });
@@ -91,7 +91,7 @@ describe('actual game size settings', () => {
 
   it('does not turn typing in size controls into a guess, and resumes normal guesses outside', () => {
     game();
-    fireEvent.click(openers()[1]);
+    fireEvent.click(openers()[0]);
     const rows = screen.getByRole('button', { name: 'Rader' });
     rows.focus();
     const letter = screen.getByRole('button', { name: 'S' });

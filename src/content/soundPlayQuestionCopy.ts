@@ -1,6 +1,7 @@
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayRound } from "./swedishSoundPlayWords";
 import { soundRoundStage } from "./soundRoundQueue";
+import {soundPlayHelp} from './soundPlayHelpCopy';
 
 // Only display the exercise question; the source prompt remains intact for speech and scoring.
 const stages = ["listen","rhyme","sentence","syllables","quantity","compounds","removePart","onset","oddOnset","ending","phonemes","first","middle","last"] as const;
@@ -303,6 +304,10 @@ function visibleStage(round: SoundPlayRound, trainingMode: string): Stage {
 
 export function questionForSoundRound(language: ContentLanguage, round: SoundPlayRound, trainingMode: string): string {
   return questions[language][stages.indexOf(visibleStage(round, trainingMode))];
+}
+
+export function helpForSoundRound(language: ContentLanguage, round: SoundPlayRound, trainingMode: string): string {
+  return soundPlayHelp[language][stages.indexOf(visibleStage(round, trainingMode))];
 }
 
 export function replayLabelForSoundRound(language: ContentLanguage, round: SoundPlayRound, trainingMode: string): string {

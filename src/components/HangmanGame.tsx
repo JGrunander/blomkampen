@@ -1,3 +1,5 @@
+import GameStartChoice from './GameStartChoice';
+import { useGameScreenFit } from '@/hooks/useGameScreenFit';
 import {renderLyricGap} from '@/utils/lyricGap';
 import { buildingMedia } from '@/content/media';
 import { WORD_LEVELS, selectedWordLevels, type WordLevelSelection } from '@/utils/wordLevels';
@@ -35,6 +37,8 @@ import HintOffer from "./HintOffer";
 import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
+import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
+import { beginnerWords, beginnerCourseDestination } from "@/content/beginnerWords";
 import SoundPlayModePicker from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import GameCategorySelector from "./GameCategorySelector";
@@ -200,6 +204,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   // Mute state for the game UI (shared via localStorage + postMessage)
   const [aboutOpen, setAboutOpen] = useState(false);
+  const [startDialogOpen, setStartDialogOpen] = useState(false);
   const [teacherInfoOpen, setTeacherInfoOpen] = useState(false);
   const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
   const firstAudioVisit = useAudioFirstVisit();
@@ -314,6 +319,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Zoom/scale control for the entire game view
   const [viewScale, setViewScale] = useState(90);
+  const [viewAuto, setViewAuto] = useState(true);
+  const [soundAuto, setSoundAuto] = useState(true);
   const [zoomInput, setZoomInput] = useState<string | null>(null);
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
@@ -338,12 +345,28 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   }, [portraitQuery]);
   const panelBesideFlower = phonePortrait && !soundPlay;
   const separateSoundScale = soundPlay && soundPlayLargeScreen;
-  const activeViewScale = separateSoundScale ? soundPlayScale : viewScale;
-  const setActiveViewScale = separateSoundScale ? setSoundPlayScale : setViewScale;
+  const manualViewScale = separateSoundScale ? soundPlayScale : viewScale;
+  const autoView = separateSoundScale ? soundAuto : viewAuto;
+  const activeScaleRef = useRef(manualViewScale);
+  const setActiveViewScale = useCallback((value: number | ((previous: number) => number)) => {
+    const next = typeof value === 'function' ? value(activeScaleRef.current) : value;
+    activeScaleRef.current = next;
+    if (separateSoundScale) { setSoundAuto(false); setSoundPlayScale(next); }
+    else { setViewAuto(false); setViewScale(next); }
+  }, [separateSoundScale]);
+  const enableAutoView = () => {
+    setZoomInput(null);
+    if (separateSoundScale) setSoundAuto(true);
+    else setViewAuto(true);
+  };
 
   // Keep gameplay mounted normally: fade the new view without delaying audio cleanup.
   const reduceMotion = useSystemReducedMotion();
   const gameContentRef = useRef<HTMLDivElement>(null);
+  const gameFrameRef = useRef<HTMLDivElement>(null);
+  const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`);
+  const activeViewScale = autoView && screenFit.large ? screenFit.autoScale : manualViewScale;
+  activeScaleRef.current = activeViewScale;
   const previousSoundPlay = useRef(soundPlay);
   useEffect(() => {
     if (previousSoundPlay.current === soundPlay) return;
@@ -703,6 +726,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     manualLanguageChoice.current = true;
     setLanguage(newLanguage);
+    // A language with no reviewed beginner bank must not inherit an unplayable mode.
+    setSoundPlayMode(mode => mode === "beginner" && beginnerWords[newLanguage]?.length !== 50 ? "all" : mode);
     // Hints follow the words language ("Ord på") by default
     setHintLanguage(newLanguage);
     // A language selection starts a fresh round. Preserve filters only when playable.
@@ -794,7 +819,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   // Keyboard support
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (soundPlay || aboutOpen || teacherInfoOpen) return;
+      if (soundPlay || aboutOpen || teacherInfoOpen || startDialogOpen) return;
       // Settings own their keyboard input; adjusting them must not spend guesses.
       if (event.target instanceof Node && sizePanelRef.current?.contains(event.target)) return;
       if(event.isComposing || event.ctrlKey || event.metaKey || event.altKey || (event.target instanceof HTMLElement && (event.target.closest('input,textarea,[contenteditable="true"],[role="dialog"]'))))return;
@@ -806,7 +831,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleGuess, inputLanguage, aboutOpen, teacherInfoOpen, soundPlay]);
+  }, [handleGuess, inputLanguage, aboutOpen, teacherInfoOpen, startDialogOpen, soundPlay]);
   // Keyboard control states (lifted up from Keyboard component)
   const [keyboardLetterSize, setKeyboardLetterSize] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [keyboardRowCount, setKeyboardRowCount] = useState<3 | 4 | 5 | 6>(3);
@@ -842,7 +867,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     lastStepTimeRef.current = 0;
     lastWheelEventRef.current = 0;
     const handleWheel = (e: WheelEvent) => {
-      if (aboutOpen || teacherInfoOpen || e.ctrlKey || !e.deltaY) return;
+      if (aboutOpen || teacherInfoOpen || startDialogOpen || e.ctrlKey || !e.deltaY) return;
       if (e.target instanceof HTMLInputElement && e.target.type === 'number') { e.preventDefault(); return; }
       e.preventDefault();
       const now = performance.now();
@@ -879,7 +904,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     };
     panel.addEventListener('wheel', handleWheel, { passive: false });
     return () => panel.removeEventListener('wheel', handleWheel);
-  }, [activeIndicator, sizeMenuOpen, aboutOpen, teacherInfoOpen, setActiveViewScale]);
+  }, [activeIndicator, sizeMenuOpen, aboutOpen, teacherInfoOpen, startDialogOpen, setActiveViewScale]);
 
   if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
@@ -899,6 +924,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             className="max-w-full"
           >
             <div className="flex flex-wrap justify-center items-center gap-1.5 bg-background/80 dark:bg-background/80 backdrop-blur-sm rounded-full px-2 py-1 shadow-sm border border-border">
+              <button
+                type="button"
+                aria-pressed={autoView}
+                onClick={() => { resetSizeMenuTimeout(); enableAutoView(); }}
+                className="screen-fit-auto min-h-11 rounded-full border-2 border-blue-300 px-3 py-2 text-sm font-bold text-blue-800 bg-blue-50"
+              >
+                {{ sv: "Anpassa till skärmen", en: "Fit to screen", fi: "Sovita näyttöön", nb: "Tilpass til skjermen", da: "Tilpas til skærmen", es: "Ajustar a la pantalla", fr: "Adapter à l’écran", de: "An Bildschirm anpassen", sr: "Прилагоди екрану", "zh-Hans": "适应屏幕", ja: "画面に合わせる", ko: "화면에 맞추기" }[language] ?? "Fit to screen"}
+              </button>
               <button
                 onClick={() => showIndicator('page')}
                 className="px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full font-bold transition-all flex items-center justify-center gap-1.5 text-white text-[10px] sm:text-xs bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 shadow-sm"
@@ -1060,7 +1093,27 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   );
 
   return (
-    <div className="word-game-shell min-h-screen min-h-[100dvh] flex items-start justify-center relative overflow-x-hidden select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+      {!hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
+        language={language}
+        onOpenChange={setStartDialogOpen}
+        onChoose={game => {
+          setSoundPlaySelected(game === 'sound');
+          if (game === 'sound') {
+            setSoundPlayMode(language === 'sv' || language === 'en' || language === 'fi' ? 'course' : 'all');
+          } else {
+            setWordFilter({ type: 'all' });
+            setDifficulty('easy');
+            setMaxWrongGuesses(DEFAULT_MAX_WRONG);
+            setIsSuperHard(false);
+            setHintDifficulty('easy');
+            setActiveHintDifficulty('easy');
+            setCurrentWord(pickWord(language, 'easy', undefined, { type: 'all' }));
+            setGuessedLetters(new Set());
+            setWrongGuesses(0);
+          }
+        }}
+      />}
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
       {!soundPlay && <div className={`game-audio-corner fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
         <button
@@ -1102,14 +1155,28 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           <Maximize2 className="w-3.5 h-3.5 text-foreground" />
         )}
       </button>
-      {/* Main content with scale transform */}
+      {/* A measured frame reserves the transformed height, avoiding phantom scrolling. */}
+      <div ref={gameFrameRef} className="game-scale-frame" style={{
+        minWidth: Math.ceil(screenFit.logicalWidth * activeViewScale / 100),
+        height: screenFit.contentHeight ? Math.ceil(screenFit.contentHeight * activeViewScale / 100) : undefined,
+      }}>
       <div 
         ref={gameContentRef}
         className="game-content flex flex-col items-center pt-1 sm:pt-2 md:pt-3 pb-0 px-2 sm:px-4 w-full max-w-6xl origin-top"
         style={{ 
+          width: screenFit.logicalWidth,
+          maxWidth: 'none',
+          position: 'absolute',
+          left: 0,
+          right: 0,
+          marginInline: 'auto',
+          top: 0,
           transform: `scale(${activeViewScale / 100})`,
-          transition: reduceMotion || (sizeMenuOpen && activeIndicator === 'page') ? 'none' : 'transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1)',
-          willChange: 'transform'
+          transformOrigin: 'top center',
+          // Frame and visual geometry update together during resizing/manual zoom.
+          transition: 'none',
+          willChange: 'auto'
+
         }}
       >
         {/* Header + menu grouped so global spacing never inflates this gap */}
@@ -1183,7 +1250,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={soundPlayEligible ? () => { setSoundPlayScale(100); setSoundPlayMode(language === "sv" || language === "en" || language === "fi" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
+                onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode(language === "sv" || language === "en" || language === "fi" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
                 onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
@@ -1268,7 +1335,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
         </div>
 
-        {soundPlay ? <SwedishSoundPlay key={language} language={language} muted={muted} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} /> : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={language} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={language} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
@@ -1453,7 +1520,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </div>
 
         {/* Game Area */}
-        <div className="flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
+        <div className="word-game-play-area flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
@@ -1794,10 +1861,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           )}
         </AnimatePresence>
       </div>
+      </div>
     </div>
   );
 };
 export default HangmanGame;
+
 
 
 

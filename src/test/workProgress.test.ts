@@ -157,10 +157,14 @@ it('keeps the Icelandic source QA distinct from playable language activation',()
 
 it('keeps historical GUI language order separate from the current ordinary queue',()=>{
  const p=progressFor(currentWork);
- expect(p.gui.checkpoint).toBe('uiHistoricalGuiNext01');
- expect(p.gui.remaining).toContain('senaste ordinarie språkcheckpoint');
- expect(p.gui.remaining).not.toContain('Danskt språkbygge fortsätter');
- expect(currentWork.ordinaryWorkstream20261112.latestGuiRun.previousGuiRun.id).toBe('uiIndependentWorkstreams01');
- expect(currentWork.ordinaryWorkstream20261112.latestGuiRun.previousGuiRun.overview.remaining).toContain('Danskt språkbygge');
+ expect(p.gui.checkpoint).toBe(currentWork.ordinaryWorkstream20261112.latestGuiCheckpoint);
+ let historical=currentWork.ordinaryWorkstream20261112.latestGuiRun;
+ while(historical && historical.id!=='uiHistoricalGuiNext01') historical=historical.previousGuiRun;
+ expect(historical.id).toBe('uiHistoricalGuiNext01');
+ expect(historical.overview.remaining).toContain('senaste ordinarie språkcheckpoint');
+ expect(historical.overview.remaining).not.toContain('Danskt språkbygge fortsätter');
+ expect(historical.previousGuiRun.id).toBe('uiIndependentWorkstreams01');
+ expect(historical.previousGuiRun.overview.remaining).toContain('Danskt språkbygge');
  expect(p.checkpoint).toBe(currentWork.languageContinuation.latestCheckpoint);
 });
+
