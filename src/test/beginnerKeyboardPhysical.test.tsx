@@ -2,12 +2,17 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerChoices } from "@/content/beginnerWords";
+import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 
 vi.mock("@/utils/speechHelper", () => ({
   speakText: vi.fn(async () => "spoken"),
   cancelSpeech: vi.fn(),
 }));
 vi.mock("@/utils/audioMute", () => ({ isAudioMuted: () => false }));
+vi.mock("@/utils/bornholmslekSuccessTone", () => ({
+  playBornholmslekSuccessTone: vi.fn(() => true),
+  stopBornholmslekSuccessTone: vi.fn(),
+}));
 vi.mock("@/components/FlowerDisplay", () => ({
   default: () => <div data-testid="beginner-flower" />,
 }));
@@ -63,4 +68,29 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(screen.getByLabelText("0 fel av två möjliga")).toBeTruthy();
     expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
   });
+  it("plays one gentle success tone only when the final correct letter is entered", () => {
+    vi.mocked(playBornholmslekSuccessTone).mockClear();
+    render(<BeginnerSoundPlay language="sv" />);
+    fireEvent.keyDown(window, { key: "S" });
+    fireEvent.keyDown(window, { key: "O" });
+    expect(playBornholmslekSuccessTone).not.toHaveBeenCalled();
+    fireEvent.keyDown(window, { key: "L" });
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("SOL");
+    expect(playBornholmslekSuccessTone).toHaveBeenCalledTimes(1);
+    expect(playBornholmslekSuccessTone).toHaveBeenCalledWith({
+      correct: true, alreadySolved: false, muted: false,
+    });
+    fireEvent.keyDown(window, { key: "L" });
+    expect(playBornholmslekSuccessTone).toHaveBeenCalledTimes(1);
+  });
+
+  it("passes mute state to the shared tone gate instead of bypassing audio preferences", () => {
+    vi.mocked(playBornholmslekSuccessTone).mockClear();
+    render(<BeginnerSoundPlay language="sv" muted />);
+    for (const key of ["S", "O", "L"]) fireEvent.keyDown(window, { key });
+    expect(playBornholmslekSuccessTone).toHaveBeenCalledWith({
+      correct: true, alreadySolved: false, muted: true,
+    });
+  });
+
 });
