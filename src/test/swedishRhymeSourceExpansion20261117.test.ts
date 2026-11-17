@@ -15,13 +15,28 @@ const expected: readonly (readonly [string, string])[] = [
   ["läsa", "näsa"], ["hoppa", "soppa"], ["baka", "kaka"],
   ["Kalle", "nalle"], ["känna", "penna"], ["bred", "sked"],
   ["vink", "hink"], ["rund", "hund"], ["hörn", "björn"],
+  // Second individually authored source cohort (14 new targets).
+  ["mönster", "fönster"],
+  ["rampa", "lampa"],
+  ["rocka", "klocka"],
+  ["äng", "säng"],
+  ["paket", "raket"],
+  ["kant", "elefant"],
+  ["fin", "kanin"],
+  ["mat", "tomat"],
+  ["tango", "mango"],
+  ["bäst", "häst"],
+  ["svan", "banan"],
+  ["summa", "trumma"],
+  ["snabba", "krabba"],
+  ["toffla", "våffla"],
 ];
 
 describe("Swedish independent rhyme source expansion – November 17", () => {
-  it("contains 24 different targets with individually chosen spoken cues", () => {
-    expect(additionalSwedishRhymeSourceRounds).toHaveLength(24);
-    expect(new Set(expected.map(([cue, word]) => cue + "|" + word)).size).toBe(24);
-    expect(new Set(expected.map(([, word]) => word)).size).toBe(24);
+  it("contains 38 different targets with individually chosen spoken cues", () => {
+    expect(additionalSwedishRhymeSourceRounds).toHaveLength(38);
+    expect(new Set(expected.map(([cue, word]) => cue + "|" + word)).size).toBe(38);
+    expect(new Set(expected.map(([, word]) => word)).size).toBe(38);
     for (const [index, [cue, word]] of expected.entries()) {
       const [question, answer] = additionalSwedishRhymeSourceRounds[index];
       expect(question).toBe(`Vad rimmar på ${cue}?`);
