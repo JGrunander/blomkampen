@@ -227,9 +227,39 @@ const rhymePrompts: Record<string, string> = {
   snö: "frö", ö: "snö", ring: "spring", fot: "rot", tand: "sand", mun: "tunn",
 };
 
+// 24 separately authored Swedish rhyme tasks. Only source/picture consistency
+// is checked here; actual spoken Swedish, browser and child acceptance remain open.
+export const additionalSwedishRhymeSourceRounds: SoundPlayRound[] = [
+  ["Vad rimmar på luva?", "duva", ["duva","fisk","stol"]],
+  ["Vad rimmar på stuga?", "fluga", ["bil","fluga","hatt"]],
+  ["Vad rimmar på sand?", "hand", ["katt","båt","hand"]],
+  ["Vad rimmar på landa?", "panda", ["panda","skola","hund"]],
+  ["Vad rimmar på sång?", "ballong", ["sko","ballong","elefant"]],
+  ["Vad rimmar på is?", "gris", ["hus","räv","gris"]],
+  ["Vad rimmar på hus?", "ljus", ["ljus","katt","morot"]],
+  ["Vad rimmar på torg?", "korg", ["fisk","korg","sol"]],
+  ["Vad rimmar på form?", "orm", ["hund","båt","orm"]],
+  ["Vad rimmar på horn?", "torn", ["torn","katt","banan"]],
+  ["Vad rimmar på hand?", "strand", ["bil","strand","fluga"]],
+  ["Vad rimmar på plan?", "svan", ["hund","sol","svan"]],
+  ["Vad rimmar på kärna?", "stjärna", ["stjärna","banan","tåg"]],
+  ["Vad rimmar på tåg?", "våg", ["fisk","våg","katt"]],
+  ["Vad rimmar på köra?", "öra", ["hund","sol","öra"]],
+  ["Vad rimmar på läsa?", "näsa", ["näsa","bil","korg"]],
+  ["Vad rimmar på hoppa?", "soppa", ["fisk","soppa","hatt"]],
+  ["Vad rimmar på baka?", "kaka", ["hund","sol","kaka"]],
+  ["Vad rimmar på Kalle?", "nalle", ["nalle","bil","fisk"]],
+  ["Vad rimmar på känna?", "penna", ["ko","penna","äpple"]],
+  ["Vad rimmar på bred?", "sked", ["katt","elefant","sked"]],
+  ["Vad rimmar på vink?", "hink", ["hink","sol","fisk"]],
+  ["Vad rimmar på rund?", "hund", ["katt","hund","båt"]],
+  ["Vad rimmar på hörn?", "björn", ["fisk","sol","björn"]],
+];
+
 // One new round per unique picture word. Keep the nine original rounds intact.
 const originalSoundPlayRounds: SoundPlayRound[] = [
   ...originalRounds,
+  ...additionalSwedishRhymeSourceRounds,
   ...soundPlayWords.map(([word, picture, parts], index): SoundPlayRound => {
     const rhyme = rhymePrompts[word];
     const anchor = onsetAnchors[word] ?? onsetAnchors[word[0]];
