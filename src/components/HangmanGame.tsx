@@ -1701,7 +1701,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   {/* Wrong guesses counter - hidden for special categories */}
                   {(isSignCategory ? !withoutFailure : !isCurrentWordSpecial) && (
                   <motion.div 
-                    className="flex flex-col items-center gap-1 sm:gap-1.5 translate-y-1 sm:translate-y-2 -translate-x-2 sm:-translate-x-6"
+                    className="flex shrink-0 flex-col items-center gap-1 sm:gap-1.5 sm:-translate-x-4"
                     role="img"
                     aria-label={`${gameText(language, "Fel", "Wrong", "Грешке")}: ${wrongGuesses} / ${maxWrongGuesses}`}
                     lang={language}
