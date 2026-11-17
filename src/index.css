@@ -828,33 +828,33 @@
    together on tablets/desktops instead of distributing empty viewport space.
    Phone widths retain their existing presentation. */
 @media (min-width: 640px) {
-  .word-game-shell .game-content.game-content:has([aria-label="Bornholmslek"]) {
+  .word-game-shell .game-content.game-content:has([data-sound-play]) {
     min-height: 0;
     justify-content: flex-start;
     row-gap: clamp(12px, 2vh, 24px);
     padding-bottom: max(20px, env(safe-area-inset-bottom));
   }
-  .game-content [aria-label="Bornholmslek"] {
+  .game-content [data-sound-play] {
     max-width: 42rem;
     flex: 0 0 auto;
     gap: clamp(12px, 1.8vh, 20px);
     padding-inline: 16px;
   }
   /* The flower's canvas includes unused space above its petals. */
-  .game-content [aria-label="Bornholmslek"] > div:first-child {
+  .game-content [data-sound-play] > div:first-child {
     margin-top: -48px;
     flex-shrink: 0;
   }
-  .game-content [aria-label="Bornholmslek"] > h2 {
+  .game-content [data-sound-play] > h2 {
     max-width: 100%;
     font-size: clamp(1.5rem, 2.4vw, 2rem);
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
-  .game-content [aria-label="Bornholmslek"] > .grid {
+  .game-content [data-sound-play] > .grid {
     gap: clamp(12px, 2vw, 24px);
   }
-  .game-content [aria-label="Bornholmslek"] > .grid > button {
+  .game-content [data-sound-play] > .grid > button {
     min-width: 0;
     min-height: 112px;
     padding: 16px 8px;
@@ -862,17 +862,17 @@
     line-height: 1.4;
     overflow-wrap: anywhere;
   }
-  .game-content [aria-label="Bornholmslek"] > .grid > button > span:first-child {
+  .game-content [data-sound-play] > .grid > button > span:first-child {
     font-size: clamp(2.75rem, 4vw, 3.5rem);
     margin-bottom: 8px;
   }
 }
 @media (min-width: 640px) and (orientation: landscape) and (max-height: 700px) {
-  .word-game-shell .game-content.game-content:has([aria-label="Bornholmslek"]) {
+  .word-game-shell .game-content.game-content:has([data-sound-play]) {
     row-gap: 8px;
   }
-  .game-content [aria-label="Bornholmslek"] { gap: 8px; }
-  .game-content [aria-label="Bornholmslek"] > .grid > button {
+  .game-content [data-sound-play] { gap: 8px; }
+  .game-content [data-sound-play] > .grid > button {
     min-height: 88px;
     padding-block: 8px;
   }
@@ -1186,4 +1186,140 @@
   .flower-panel-layout:has(.size-panel > div > div > div) .flower-canvas-wrap {
     translate: 30cqw 0;
   }
+}
+
+
+/* Screen fit: the transformed canvas is out of normal flow; its measured frame
+   reserves exactly the visible height. Phone composition/90% scale is retained. */
+.game-scale-frame { position: relative; width: 100%; margin-inline: auto; }
+.screen-fit-auto[aria-pressed="true"] { background: #dbeafe; border-color: #2563eb; }
+
+/* One explicit larger-screen profile wins over historical breakpoint patches.
+   Only >=768 x 500 CSS px use it, leaving both phone orientations unchanged. */
+.word-game-shell[data-screen-layout="large"] {
+  --fit-flower-scale: .95;
+  --fit-gap: clamp(8px, 1.25vh, 16px);
+}
+.word-game-shell[data-screen-layout="large"] .game-content.game-content {
+  min-height: 0;
+  justify-content: flex-start;
+  row-gap: var(--fit-gap);
+  padding: 18px 16px 16px;
+}
+.word-game-shell[data-screen-layout="large"] .title-menu-group { row-gap: 6px; }
+.word-game-shell[data-screen-layout="large"] .title-block { top: 0; max-width: 100%; }
+.word-game-shell[data-screen-layout="large"] .game-title-row { gap: 8px; max-width: 100%; }
+.word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title { margin-top: 4px; }
+.word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title span {
+  font-size: clamp(30px, 4.2vw, 58px);
+}
+.word-game-shell[data-screen-layout="large"] .title-size-trigger,
+.word-game-shell[data-screen-layout="large"] .game-title-row > svg {
+  width: 56px; height: 56px; flex-shrink: 0;
+}
+.word-game-shell[data-screen-layout="large"] .menu-row.menu-row { zoom: 1 !important; margin-bottom: 0; gap: 8px 12px; }
+.word-game-shell[data-screen-layout="large"] .hint-flower-group { gap: var(--fit-gap); margin-bottom: 0; }
+.word-game-shell[data-screen-layout="large"] .hint-shell.hint-shell {
+  zoom: 1 !important; transform: none; max-width: 100% !important;
+}
+.word-game-shell[data-screen-layout="large"] .game-hint-card.game-hint-card {
+  max-width: min(44rem, 100%); padding: 10px 14px;
+}
+.word-game-shell[data-screen-layout="large"] .hint-card-header.hint-card-header { flex-wrap: wrap; gap: 6px 12px; }
+.word-game-shell[data-screen-layout="large"] .hint-card-body p { font-size: 18px; line-height: 1.4; overflow-wrap: anywhere; }
+.word-game-shell[data-screen-layout="large"] .flower-row.flower-row {
+  --geography-flower-scale: var(--fit-flower-scale);
+  margin-block: 0;
+  min-height: 0;
+  column-gap: 16px;
+}
+.word-game-shell[data-screen-layout="large"] .flower-canvas-wrap.flower-canvas-wrap {
+  width: calc(192px * var(--fit-flower-scale));
+  height: calc(184px * var(--fit-flower-scale));
+  flex: 0 0 auto;
+  margin: 0;
+}
+.word-game-shell[data-screen-layout="large"] .game-flower-scale.game-flower-scale {
+  position: absolute;
+  left: 0;
+  top: calc(-72px * var(--fit-flower-scale));
+  transform: scale(var(--fit-flower-scale));
+  transform-origin: top left !important;
+}
+.word-game-shell[data-screen-layout="large"] .game-area.game-area {
+  margin-top: 0;
+  gap: var(--fit-gap);
+}
+.word-game-shell[data-screen-layout="large"] .answer-and-mistakes { max-width: 100%; min-width: 0; }
+.word-game-shell[data-screen-layout="large"] [data-game-keyboard] { max-width: 52rem; }
+.word-game-shell[data-screen-layout="large"] [data-game-keyboard] > div {
+  margin-top: 0; padding: 8px 12px 12px;
+}
+.word-game-shell[data-screen-layout="large"] [data-testid="letter-row"] { gap: 8px; }
+.word-game-shell[data-screen-layout="large"] [data-testid="letter-row"] button {
+  min-height: 48px;
+}
+.word-game-shell[data-screen-layout="large"] [data-testid="character-input"] {
+  max-width: 52rem;
+}
+.word-game-shell[data-screen-layout="large"] [data-testid="character-input"] button { min-height: 44px; }
+.word-game-shell[data-screen-layout="large"] .size-panel[data-visible="true"] { max-height: calc(100dvh - 100px); overflow-y: auto; }
+.word-game-shell[data-screen-layout="large"] .size-panel .screen-fit-auto { min-height: 44px; }
+.word-game-shell[data-screen-layout="large"] .size-help-note {
+  font-size: 12px; padding: 8px 24px 8px 10px;
+}
+
+/* Bornholmslek uses a stable structural marker across every language.
+   Cards and count controls keep their own layout; only surrounding slack changes. */
+.word-game-shell[data-screen-layout="large"] [data-sound-play] {
+  max-width: 46rem; gap: var(--fit-gap); padding-inline: 12px;
+}
+.word-game-shell[data-screen-layout="large"] [data-sound-play] > div:first-child { margin-top: 0; }
+.word-game-shell[data-screen-layout="large"] .sound-play-flower {
+  width: 157.44px; height: 150.88px; position: relative;
+}
+.word-game-shell[data-screen-layout="large"] .sound-play-flower > div {
+  position: absolute; left: 0; top: -59.04px; transform: none;
+}
+
+/* Height, not device name, selects the compact profile. Keep text and input
+   targets readable; genuinely long content remains scrollable. */
+@media (max-height: 740px) {
+  .word-game-shell[data-screen-layout="large"] { --fit-flower-scale: .75; --fit-gap: 6px; }
+  .word-game-shell[data-screen-layout="large"] .game-content.game-content { padding-block: 12px; }
+  .word-game-shell[data-screen-layout="large"] .game-about-trigger.parklek-title span { font-size: clamp(28px, 3.6vw, 42px); }
+  .word-game-shell[data-screen-layout="large"] .title-size-trigger,
+  .word-game-shell[data-screen-layout="large"] .game-title-row > svg { width: 44px; height: 44px; }
+  .word-game-shell[data-screen-layout="large"] .game-hint-card.game-hint-card { padding-block: 6px; }
+  .word-game-shell[data-screen-layout="large"] .game-area.game-area { gap: 6px; }
+  .word-game-shell[data-screen-layout="large"] .sound-play-flower { width: 124.8px; height: 119.6px; }
+  .word-game-shell[data-screen-layout="large"] .sound-play-flower > div {
+    top: -46.8px; transform: scale(.79268293); transform-origin: top left;
+  }
+}
+
+/* Short, wide screens need less vertical stacking. Keep clue + flower together
+   on the left and answer + keyboard together on the right. Reading/DOM order
+   stays title, clue, flower, answer, keyboard. No phone uses this profile. */
+@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-content.game-content {
+    display: grid;
+    grid-template-columns: minmax(0, .36fr) minmax(0, .64fr);
+    align-items: center;
+    column-gap: 18px;
+    row-gap: 14px;
+  }
+  .word-game-shell[data-screen-layout="large"] .title-menu-group { grid-column: 1 / -1; }
+  .word-game-shell[data-screen-layout="large"] .hint-flower-group {
+    grid-column: 1; align-self: center; min-width: 0;
+  }
+  .word-game-shell[data-screen-layout="large"] .word-game-play-area {
+    grid-column: 2; align-self: center; min-width: 0;
+  }
+  .word-game-shell[data-screen-layout="large"] .game-area.game-area { gap: 16px; }
+  .word-game-shell[data-screen-layout="large"] .hint-card-body p { font-size: 17px; }
+  .word-game-shell[data-screen-layout="large"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] button {
+    height: 48px; min-height: 48px; font-size: 22px;
+  }
+  .word-game-shell[data-screen-layout="large"] .game-flower-scale .flower-side-art { width: 10rem; }
 }

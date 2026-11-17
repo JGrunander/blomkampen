@@ -370,7 +370,7 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
   let cumulativeIndex = 0;
 
   return (
-    <div className="relative w-full">
+    <div data-game-keyboard="" data-letter-size={letterSize} className="relative w-full">
       {feedback.descriptions}
 
       <motion.div
@@ -462,4 +462,5 @@ const Keyboard = ({ extraScriptLetters, guessedLetters, correctLetters, onGuess,
 };
 
 export default Keyboard;
+
 
