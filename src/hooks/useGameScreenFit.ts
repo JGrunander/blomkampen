@@ -65,7 +65,7 @@ export function useGameScreenFit(
       setFit(previous => Object.keys(next).every(key =>
         previous[key as keyof ScreenFit] === next[key as keyof ScreenFit]) ? previous : next);
     };
-    const schedule = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
+    const schedule = () => { if (disposed) return; cancelAnimationFrame(raf); raf = requestAnimationFrame(measure); };
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(schedule);
     observer?.observe(host);
     observer?.observe(element);

@@ -1,5 +1,7 @@
 name: Responsive layout QA
-on:
+"on":
+  push:
+    branches: [feat/responsive-screen-fit-20261117]
   pull_request:
     paths:
       - 'src/hooks/useGameScreenFit.ts'

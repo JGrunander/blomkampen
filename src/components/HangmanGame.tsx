@@ -343,9 +343,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const separateSoundScale = soundPlay && soundPlayLargeScreen;
   const manualViewScale = separateSoundScale ? soundPlayScale : viewScale;
   const autoView = separateSoundScale ? soundAuto : viewAuto;
-  const setActiveViewScale = useCallback((value: number) => {
-    if (separateSoundScale) { setSoundAuto(false); setSoundPlayScale(value); }
-    else { setViewAuto(false); setViewScale(value); }
+  const activeScaleRef = useRef(manualViewScale);
+  const setActiveViewScale = useCallback((value: number | ((previous: number) => number)) => {
+    const next = typeof value === 'function' ? value(activeScaleRef.current) : value;
+    activeScaleRef.current = next;
+    if (separateSoundScale) { setSoundAuto(false); setSoundPlayScale(next); }
+    else { setViewAuto(false); setViewScale(next); }
   }, [separateSoundScale]);
   const enableAutoView = () => {
     setZoomInput(null);
@@ -359,6 +362,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const gameFrameRef = useRef<HTMLDivElement>(null);
   const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`);
   const activeViewScale = autoView && screenFit.large ? screenFit.autoScale : manualViewScale;
+  activeScaleRef.current = activeViewScale;
   const previousSoundPlay = useRef(soundPlay);
   useEffect(() => {
     if (previousSoundPlay.current === soundPlay) return;
