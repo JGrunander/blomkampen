@@ -240,7 +240,7 @@ export const additionalSwedishSentences: readonly (readonly [string, number])[] 
   [
     "En liten spindel väver nät",
     5
-  ]
+  ],
   ["Fågeln kvittrar", 2],
   ["Morfar skrattar", 2],
   ["Kaninen hoppar", 2],
@@ -560,7 +560,7 @@ export const additionalSwedishSyllables: readonly (readonly [string, number, str
     "lokomotivet",
     5,
     "lo|ko|mo|ti|vet"
-  ]
+  ],
   ["mamma", 2, "mam|ma"],
   ["pappa", 2, "pap|pa"],
   ["melon", 2, "me|lon"],
