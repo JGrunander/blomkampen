@@ -130,6 +130,7 @@ const HintCard = ({
               whileHover={reduceMotion ? undefined : { scale: 1.05 }}
               whileTap={reduceMotion ? undefined : { scale: 0.95 }}
               onClick={handleSpeak}
+              lang={language}
               style={{ width: "auto", flexBasis: "auto", paddingInline: ".55rem", gap: ".25rem" }}
               className="hint-read-aloud group flex-shrink-0 h-8 sm:h-9 pl-1.5 pr-1.5 sm:pl-2 sm:pr-2 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1 border border-white/30 overflow-hidden"
               title={clueLabels[language][1]}
@@ -223,10 +224,8 @@ const HintCard = ({
           >
             {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
             {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
+            {audioControl && <> {audioControl}</>}
           </p>
-          <div className="hint-clue-tools">
-            {audioControl}
-          </div>
         </div>
       )}
     </motion.div>
@@ -234,6 +233,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 

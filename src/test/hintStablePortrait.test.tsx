@@ -20,13 +20,15 @@ it('keeps one category prefix before the clue across content and orientation cha
   expect(container.querySelectorAll('.hint-category-label')).toHaveLength(1);
   const chip=container.querySelector('.hint-category-prefix')!;
   expect(container.querySelector('.hint-card-body > p')?.textContent).toMatch(/Mat\s*–\s*Kort ledtråd\./);
-  const replay=container.querySelector('.hint-clue-tools .hint-read-aloud')!;
+  const replay=container.querySelector('.hint-card-body > p > .hint-read-aloud')!;
   expect(replay).not.toBeNull();
+  expect(replay.previousElementSibling?.className).toBe('hint-clue-text');
   expect(chip.compareDocumentPosition(replay) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   expect(container.querySelectorAll('.hint-read-aloud')).toHaveLength(1);
   unmount();
   expect(media.removeEventListener).toHaveBeenCalledWith('change',listener);
 });
+
 
 
 

@@ -20,6 +20,14 @@
   border-radius: .6rem; background: #e0f3ef;
 }
 .clue-language-symbol { font-style: normal; font-size: .95em; }
+/* Replay flows directly after the sentence, including its final wrapped line. */
+.word-game-shell .game-hint-card.game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body {
+  display: block;
+}
+.word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body > p > .hint-read-aloud.hint-read-aloud {
+  display: inline-flex; vertical-align: middle;
+  margin-inline-start: .4em; margin-block: .1em;
+}
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-category-prefix .hint-category-label {
   display: inline; min-width: 0;
 }
@@ -111,6 +119,7 @@
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p { font-size: 1.25rem; }
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-new-word button > div { width: 1.5rem; height: 1.5rem; }
 }
+
 
 
 
