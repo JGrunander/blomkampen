@@ -1,4 +1,5 @@
 import {swedishFinalSound} from "./swedishFinalSounds";
+import {swedishFinalSoundExpansion} from "./swedishFinalSoundExpansion20261117";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
@@ -131,6 +132,7 @@ const examples: Record<GuidedMode, Example[]> = {
     ["Vilket ord slutar med samma ljud som brev?", "löv", "bi", "ö"],
     ["Vilket ord slutar med samma ljud som jacka?", "apa", "bi", "ö"],
     ["Vilket ord slutar med samma ljud som mössa?", "groda", "bi", "ö"],
+    ...swedishFinalSoundExpansion,
   ],
 };
 
