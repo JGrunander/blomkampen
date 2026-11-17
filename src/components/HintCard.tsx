@@ -174,7 +174,7 @@ const HintCard = ({
 
         </div>
 
-        {!portraitLayout && showHint && hint && languageControl}
+
 
         {/* New word stays separate from the clue replay. */}
         <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
@@ -197,6 +197,7 @@ const HintCard = ({
             </motion.div>
           )}
         </div>
+        {!portraitLayout && showHint && hint && languageControl}
       </div>
       {portraitLayout && (
         <div className="hint-portrait-toolbar">

@@ -129,3 +129,16 @@
 .language-flag-selector[data-flag-style="crayon"] .clue-language-trigger .clue-language-label {
   padding: 0; border: 0; border-radius: 0; background: transparent;
 }
+
+/* New word on the left, clue-language selection on the right. */
+.word-game-shell .game-hint-card[data-clue-design="3c"] .hint-new-word.hint-new-word {
+  order: 0; margin-inline-start: 0;
+}
+.word-game-shell .game-hint-card[data-clue-design="3c"] .hint-language-control.hint-language-control {
+  order: 3; margin-inline-start: auto;
+}
+@media (max-width: 767px) {
+  .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-portrait-toolbar .hint-language-control.hint-language-control {
+    flex: 0 1 auto; margin-inline-start: auto;
+  }
+}
