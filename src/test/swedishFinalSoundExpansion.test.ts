@@ -30,7 +30,7 @@ describe("Swedish Bornholmslek final-sound 50 milestone", () => {
     expect(rounds).toHaveLength(1050);
     const spokenCues = new Set<string>();
     for (const [question, answer, choices] of rounds) {
-      const cue = question.match(/som (.+)\\?$/u)?.[1];
+      const cue = question.match(/som (.+)\?$/u)?.[1];
       expect(cue, question).toBeTruthy();
       spokenCues.add(cue!);
       expect(choices).toHaveLength(3);
