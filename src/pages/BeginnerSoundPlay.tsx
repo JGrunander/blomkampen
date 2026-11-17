@@ -5,6 +5,7 @@ import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 import { alphabetFor } from "@/utils/gameLanguageRules";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
+import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import WordDisplay from "@/components/WordDisplay";
 import Keyboard, { type RowCount } from "@/components/Keyboard";
@@ -53,12 +54,14 @@ export default function BeginnerSoundPlay({
     setAudioIssue("");
     playbackToken.current++;
     cancelSpeech();
-    return () => cancelSpeech();
+    stopBornholmslekSuccessTone();
+    return () => { cancelSpeech(); stopBornholmslekSuccessTone(); };
   }, [language]);
 
   const next = () => {
     playbackToken.current++;
     cancelSpeech();
+    stopBornholmslekSuccessTone();
     setAudioIssue("");
     setRoundIndex(index => index + 1);
     setGuessedLetters(new Set());
@@ -68,10 +71,15 @@ export default function BeginnerSoundPlay({
 
   const guess = useCallback((letter: string) => {
     if (!answer || won || guessedLetters.has(letter) || !choices.has(letter)) return;
+    // Play the shared gentle Bornholmslek success chime only for the final
+    // correct letter, directly inside the child’s key/click gesture.
+    if (answer.includes(letter) && [...answer].every(key => key === letter || guessedLetters.has(key))) {
+      playBornholmslekSuccessTone({ correct: true, alreadySolved: won, muted: Boolean(muted) });
+    }
     setGuessedLetters(old => new Set(old).add(letter));
     setGuessHistory(old => [...old, letter]);
     if (!answer.includes(letter)) setWrongGuesses(count => count + 1);
-  }, [answer, won, guessedLetters, choices]);
+  }, [answer, won, guessedLetters, choices, muted]);
 
   const undo = useCallback(() => {
     if (won || guessHistory.length === 0) return;
@@ -114,6 +122,7 @@ export default function BeginnerSoundPlay({
       return;
     }
     setAudioIssue("");
+    stopBornholmslekSuccessTone();
     cancelSpeech();
     void Promise.resolve(speakText(current.clue, language)).then(result => {
       if (token !== playbackToken.current || isAudioMuted()) return;
@@ -131,8 +140,11 @@ export default function BeginnerSoundPlay({
   useEffect(() => {
     if (!current) return;
     hear();
-    return () => { playbackToken.current++; cancelSpeech(); };
+    return () => { playbackToken.current++; cancelSpeech(); stopBornholmslekSuccessTone(); };
   }, [current, hear]);
+
+  // Shared mute controls also stop any success chime already playing.
+  useEffect(() => { if (muted || isAudioMuted()) stopBornholmslekSuccessTone(); }, [muted]);
 
   // Do not expose unreviewed or machine-translated content for a new language.
   if (!current) {
