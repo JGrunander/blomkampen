@@ -24,7 +24,7 @@ beforeEach(() => {
 afterEach(() => { cleanup(); vi.restoreAllMocks(); localStorage.clear(); });
 function manualScale() {
   fireEvent.click(screen.getByRole('button', { name: 'Ändra storlek på spelet' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Helsida', exact: true }));
+  fireEvent.click(screen.getByRole('button', { name: /^Helsida$/ }));
   fireEvent.change(screen.getByRole('slider', { name: 'Helsidans storlek' }), { target: { value: '95' } });
 }
 it.each(['fullscreenchange', 'webkitfullscreenchange', 'MSFullscreenChange'])('refits Bornholmslek after manual zoom on %s, retaining exercise state', event => {

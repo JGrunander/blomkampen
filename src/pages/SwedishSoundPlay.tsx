@@ -177,14 +177,18 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         void clip.play().catch(onError);
       };
       if(!firstInstruction){startClip();return;}
+      // The introduction belongs to the first task even if the child moves on
+      // before speech finishes. A stale completion must not schedule it again.
+      introducedCategories.current.add(categoryKey);
       void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : german ? " Hör zu und wähle ein Bild." : serbian ? " Слушај и изабери слику." : chinese ? " 请听声音，选择对应的图片。" : korean ? " 소리를 듣고 그림을 골라요." : japanese ? " 音を聞いて、絵を選ぼう。" : ""), language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if(result==="spoken")introducedCategories.current.add(categoryKey);
+        if(result === "unavailable" || result === "error") introducedCategories.current.delete(categoryKey);
         if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
+        introducedCategories.current.delete(categoryKey);
         setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
@@ -215,11 +219,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const syllableParts=activity?.spokenSegments?.join(" … ");
       const firstSyllableIntro=adaptiveBlend&&syllableParts&&firstInstruction?"Sätt ihop stavelserna och välj rätt bild. … ":"";
       const spoken=(firstInstruction&&!replayOnly?instruction+firstSyllableIntro:"")+(syllableParts??brief??spokenQuestion);
+      if (firstInstruction && !replayOnly) introducedCategories.current.add(categoryKey);
       void Promise.resolve(speakText(spoken,language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        if(result==="spoken"&&firstInstruction&&!replayOnly)introducedCategories.current.add(categoryKey);
+        if (firstInstruction && !replayOnly && (result === "unavailable" || result === "error")) introducedCategories.current.delete(categoryKey);
         if (result === "unavailable" || result === "error") setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Kontrollér dansk stemme, og afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Kontroller norsk stemme og spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Tarkista suomenkielinen ääni ja kuuntele uudelleen." : english ? "The question could not be spoken. Check the English voice and press Listen again." : spanish ? "No se pudo leer la pregunta. Comprueba la voz en español y pulsa Reproducir." : french ? "La question n’a pas pu être lue. Vérifie la voix française." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Prüfe die deutsche Stimme und höre noch einmal zu." : serbian ? "Питање није могло да се прочита наглас. Проверите српски глас и покушајте поново." : chinese ? "无法朗读问题。请检查普通话语音，然后重新按播放。" : korean ? "한국어 음성을 확인하고 다시 재생해 주세요." : japanese ? "日本語の音声を確認して、もう一度再生してください。" : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
       }).catch(() => {
+        if (generation === playbackGeneration.current && !muted && !isAudioMuted() && firstInstruction && !replayOnly) introducedCategories.current.delete(categoryKey);
         if (generation === playbackGeneration.current && !muted && !isAudioMuted()) setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Kuuntele uudelleen." : english ? "The question could not be spoken. Press Listen again." : spanish ? "No se pudo leer la pregunta. Pulsa Reproducir otra vez." : french ? "La question n’a pas pu être lue. Réessaie." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Versuche es erneut." : serbian ? "Питање није могло да се прочита наглас. Покушајте поново." : chinese ? "无法朗读问题。请再按一次播放。" : korean ? "한국어 음성을 재생할 수 없어요. 다시 시도해 주세요." : japanese ? "音声を再生できませんでした。もう一度ためしてください。" : "Frågan kunde inte läsas upp. Tryck på Spela igen.");
       });
     }

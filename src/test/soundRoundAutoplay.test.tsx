@@ -51,3 +51,33 @@ it('shows retry feedback on unavailable autoplay and retries the introduction',a
 it('renders one lamb drawing with no plant or extra symbol',()=>{
  const {container}=render(<Picture word="lamm"/>);expect(container.querySelector('img')?.getAttribute('src')).toBe('/sound-play/lamb.svg');expect(container.textContent).toBe('');
 });
+
+
+for (const mode of ['rhyme','syllables','sentence'] as const) it(mode+': does not repeat an introduction interrupted by a quick Next',async()=>{
+ vi.mocked(speakText).mockImplementationOnce(()=>new Promise(()=>{}));
+ const rounds=playableSoundRounds('sv',mode);
+ render(<SwedishSoundPlay language="sv" trainingMode={mode}/>);
+ expect(speakText).toHaveBeenCalledTimes(1);
+ next();
+ await waitFor(()=>expect(speakText).toHaveBeenCalledTimes(2));
+ expect(vi.mocked(speakText).mock.calls[1]).toEqual([shortSoundPrompt(rounds[1],'sv')??rounds[1][0],'sv']);
+});
+it('does not repeat a recorded-sound instruction or start an old clip after quick Next',async()=>{
+ let finish:(result:'spoken')=>void=()=>{};
+ vi.mocked(speakText).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}));
+ render(<SwedishSoundPlay language="sv" trainingMode="listen"/>);
+ expect(speakText).toHaveBeenCalledTimes(1);
+ expect(clips).toHaveLength(0);
+ next();
+ await waitFor(()=>expect(clips).toHaveLength(1));
+ expect(speakText).toHaveBeenCalledTimes(1);
+ await act(async()=>finish('spoken'));
+ expect(clips).toHaveLength(1);
+});
+it('remembers an interrupted introduction when returning to that category',async()=>{
+ vi.mocked(speakText).mockImplementationOnce(()=>new Promise(()=>{}));
+ const view=render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);
+ view.rerender(<SwedishSoundPlay language="sv" trainingMode="onset"/>);await act(async()=>{});
+ view.rerender(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
+ expect(vi.mocked(speakText).mock.calls.at(-1)?.[0]).toBe(shortSoundPrompt(playableSoundRounds('sv','rhyme')[0],'sv'));
+});

@@ -9,7 +9,10 @@ describe("Bornholmslek oral challenge picker descriptions", () => {
     const different = soundPracticeDescription(language, "oddOnset");
     const remaining = soundPracticeDescription(language, "removePart");
     expect(different.length).toBeGreaterThan(15);
-    expect(remaining.length).toBeGreaterThan(15);
+    // Swedish/English intentionally use the short question already shown in play.
+    if (language === "sv") expect(remaining).toBe("Vad blir kvar?");
+    else if (language === "en") expect(remaining).toBe("What is left?");
+    else expect(remaining.length).toBeGreaterThan(15);
     if (language !== "sv") {
       expect(different).not.toContain("Svårare första-ljud");
       expect(remaining).not.toContain("Lyssna, ta bort");
