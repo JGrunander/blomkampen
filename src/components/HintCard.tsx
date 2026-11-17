@@ -40,6 +40,7 @@ interface HintCardProps {
   onNewGame?: () => void;
   canUndoNewWord?: boolean;
   showHint?: boolean;
+  hideWordClass?: boolean;
 }
 
 const HintCard = ({ 
@@ -50,6 +51,7 @@ const HintCard = ({
   onHintLanguageChange,
   onNewGame, canUndoNewWord = false, 
   showHint = true,
+  hideWordClass = false,
 }: HintCardProps) => {
   const reduceMotion = useSystemReducedMotion();
   const [portraitLayout, setPortraitLayout] = useState(() =>
@@ -161,7 +163,7 @@ const HintCard = ({
         <div className="hint-card-meta contents">
         {/* Left: word class */}
         <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
-          {showHint && classLabel && (
+          {showHint && !hideWordClass && classLabel && (
             <span className="text-xs sm:text-sm font-bold text-foreground whitespace-nowrap">
               {classLabel}
             </span>
