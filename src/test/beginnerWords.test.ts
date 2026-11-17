@@ -51,4 +51,9 @@ describe("Blomkampen nybörjare – Swedish source integrity", () => {
     }
   });
 
+  it("fails closed if a future language needs symbols not on the original keyboard", () => {
+    expect(() => beginnerChoices("SOL", Array.from("ABCDE"))).toThrow(/absent from the keyboard/);
+    expect(() => beginnerChoices("猫犬鳥", Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))).toThrow(/absent from the keyboard/);
+    expect(() => beginnerChoices("SOL", alphabet)).not.toThrow();
+  });
 });
