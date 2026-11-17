@@ -81,6 +81,30 @@ export default function BeginnerSoundPlay({
     if (!answer.includes(last)) setWrongGuesses(count => Math.max(0, count - 1));
   };
 
+  // The ordinary HangmanGame hardware listener intentionally ignores Bornholmslek.
+  // Restore the same physical ABC guessing behavior for this beginner activity,
+  // but NEVER accept an invisible key or intercept typing in another control.
+  useEffect(() => {
+    const onPhysicalKey = (event: KeyboardEvent) => {
+      if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (event.target instanceof Element &&
+          event.target.closest('input, textarea, [contenteditable="true"], [role="dialog"]')) return;
+      if (event.key === "Backspace") {
+        if (guessHistory.length > 0 && !won) {
+          event.preventDefault();
+          undo();
+        }
+        return;
+      }
+      const letter = event.key.normalize("NFC").toUpperCase();
+      if (letter.length !== 1 || !choices.has(letter) || guessedLetters.has(letter) || won) return;
+      event.preventDefault();
+      guess(letter);
+    };
+    window.addEventListener("keydown", onPhysicalKey);
+    return () => window.removeEventListener("keydown", onPhysicalKey);
+  }, [choices, guessedLetters, guessHistory, won, answer]);
+
   const hear = useCallback(() => {
     if (!current) return;
     const token = ++playbackToken.current;
