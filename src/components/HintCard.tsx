@@ -114,7 +114,7 @@ const HintCard = ({
 
 
   const categoryControl = (
-        <div className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
+        <span className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
           {category && (
             <span className={geoKind ? "text-sm sm:text-base font-semibold text-foreground/80 text-center break-words" : "text-sm sm:text-base font-semibold text-foreground/80 truncate"}>
               {(() => {
@@ -123,7 +123,7 @@ const HintCard = ({
               })()}
             </span>
           )}
-        </div>
+        </span>
   );
   const audioControl = (!muted && showHint && hint && (
             <motion.button
@@ -217,14 +217,14 @@ const HintCard = ({
       )}
       {(category || (showHint && hint)) && (
         <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
-          {showHint && hint && <p
+          <p
             className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}
           >
-            {hint}
-          </p>}
+            {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
+            {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
+          </p>
           <div className="hint-clue-tools">
-            {category && <div className="hint-clue-category">{categoryControl}</div>}
             {audioControl}
           </div>
         </div>
@@ -234,6 +234,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 

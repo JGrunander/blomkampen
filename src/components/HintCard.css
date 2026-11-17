@@ -18,6 +18,12 @@
   font-size: 1rem; line-height: 1.25; text-decoration: none;
 }
 .clue-language-symbol { font-style: normal; font-size: .95em; }
+.word-game-shell .game-hint-card[data-clue-design="3c"] .hint-category-prefix .hint-category-label {
+  display: inline; min-width: 0;
+}
+.word-game-shell .game-hint-card[data-clue-design="3c"] .hint-category-prefix .hint-category-label > span {
+  font-size: inherit; line-height: inherit; font-weight: 700;
+}
 .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-clue-tools {
   display: flex; flex-direction: column; align-items: center;
   gap: .4rem; flex: 0 1 auto; min-width: 0; max-width: 42%;
@@ -103,5 +109,6 @@
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-card-body.hint-card-body > p { font-size: 1.25rem; }
   .word-game-shell .game-hint-card[data-clue-design="3c"] .hint-new-word button > div { width: 1.5rem; height: 1.5rem; }
 }
+
 
 
