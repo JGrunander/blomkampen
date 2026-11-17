@@ -1468,3 +1468,19 @@
     top: -51.48px; transform: scale(.871951223);
   }
 }
+
+/* Wide clue text on larger screens; keep the phone composition intact. */
+@media (min-width: 768px) {
+  .word-game-shell[data-screen-layout="large"] .hint-shell.hint-shell {
+    width: 100%;
+    min-width: 0;
+    max-width: 100% !important;
+  }
+  .word-game-shell[data-screen-layout="large"] .game-hint-card.game-hint-card[data-clue-design="3c"] {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 56rem;
+    min-width: 0;
+    margin-inline: 0;
+  }
+}
