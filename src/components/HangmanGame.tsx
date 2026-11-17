@@ -36,6 +36,7 @@ import SilhouetteHelp from "./SilhouetteHelp";
 import TitleFlower from "./TitleFlower";
 import SwedishSoundPlay from "@/pages/SwedishSoundPlay";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
+import { beginnerWords } from "@/content/beginnerWords";
 import SoundPlayModePicker from "./SoundPlayModePicker";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
 import GameCategorySelector from "./GameCategorySelector";
@@ -704,6 +705,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const handleLanguageChange = useCallback((newLanguage: Language) => {
     manualLanguageChoice.current = true;
     setLanguage(newLanguage);
+    // A language with no reviewed beginner bank must not inherit an unplayable mode.
+    setSoundPlayMode(mode => mode === "beginner" && beginnerWords[newLanguage]?.length !== 50 ? "all" : mode);
     // Hints follow the words language ("Ord på") by default
     setHintLanguage(newLanguage);
     // A language selection starts a fresh round. Preserve filters only when playable.
