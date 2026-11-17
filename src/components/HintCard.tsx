@@ -1,3 +1,4 @@
+import './HintCard.css';
 import CategoryLabel from './CategoryLabel';
 import {characterQuestionLabels} from '@/content/characterQuestionLabels';
 import {gameText} from '@/content/gameLocale';
@@ -151,7 +152,7 @@ const HintCard = ({
 
   return (
     <motion.div
-      className="game-hint-card bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 max-w-2xl mx-2 shadow-sm"
+      data-clue-design="3c" className="game-hint-card bg-info/15 border-2 border-info/40 rounded-xl py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 max-w-2xl mx-2 shadow-sm"
       initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
@@ -161,8 +162,8 @@ const HintCard = ({
         {/* Left: word class */}
         <div className="hint-word-class flex items-center justify-start min-w-0 pl-1 sm:pl-1.5">
           {showHint && classLabel && (
-            <span className="text-xs sm:text-sm font-bold text-foreground uppercase tracking-wide whitespace-nowrap">
-              ({classLabel})
+            <span className="text-xs sm:text-sm font-bold text-foreground whitespace-nowrap">
+              {classLabel}
             </span>
           )}
         </div>
@@ -172,9 +173,10 @@ const HintCard = ({
 
         </div>
 
-        {/* Right: Audio read-aloud + Nytt ord button */}
+        {!portraitLayout && showHint && hint && languageControl}
+
+        {/* New word stays separate from the clue replay. */}
         <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
-          {!portraitLayout && audioControl}
           {onNewGame && (
             <motion.div className="hint-new-word" whileHover={reduceMotion ? undefined : { scale: 1.05 }} whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
               <Button
@@ -216,13 +218,13 @@ const HintCard = ({
       )}
       {showHint && hint && (
         <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
-          {!portraitLayout && languageControl}
           <p
             className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}
           >
             {hint}
           </p>
+          {!portraitLayout && audioControl}
         </div>
       )}
     </motion.div>
@@ -230,6 +232,7 @@ const HintCard = ({
 };
 
 export default HintCard;
+
 
 
 

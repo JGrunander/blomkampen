@@ -40,7 +40,7 @@ describe('hint card reduced motion', () => {
   it.each([false, true])('preserves content and actions with reduced=%s', value => {
     reduced = value; const next = vi.fn(); const { container } = render(card(next));
     const wrapper = container.querySelector('.game-hint-card')!;
-    const audio = screen.getByRole('button', { name: 'Read category and hint aloud' });
+    const audio = screen.getByRole('button', { name: 'Listen to the clue' });
     const nextButton = screen.getByRole('button', { name: 'New word' });
     const actionWrapper = nextButton.closest('.hint-new-word')!;
     if (value) {
@@ -63,7 +63,7 @@ describe('hint card reduced motion', () => {
   it('updates the mounted card in both directions without remounting or invoking an action', () => {
     const next = vi.fn(); const { container } = render(card(next));
     const wrapper = container.querySelector('.game-hint-card')!;
-    const audio = screen.getByRole('button', { name: 'Read category and hint aloud' });
+    const audio = screen.getByRole('button', { name: 'Listen to the clue' });
     audio.focus(); changePreference(true);
     expect(container.querySelector('.game-hint-card')).toBe(wrapper); expect(audio).toHaveFocus();
     expect(motionOf(wrapper).initial).toBe(false); expect(motionOf(audio).whileTap).toBeUndefined();
@@ -74,7 +74,7 @@ describe('hint card reduced motion', () => {
   it('does not create hidden hint actions when showHint is false', () => {
     reduced = true; render(<HintCard language="en" hintLanguage="fr" hint="Le soleil brille." showHint={false} />);
     expect(screen.queryByText('Le soleil brille.')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Read category and hint aloud' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Listen to the clue' })).not.toBeInTheDocument();
   });
 });
 
