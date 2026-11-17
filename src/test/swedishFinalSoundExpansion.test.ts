@@ -3,6 +3,8 @@ import {swedishFinalSoundExpansion} from "../content/swedishFinalSoundExpansion2
 import {swedishFinalSound} from "../content/swedishFinalSounds";
 import {soundPlayPictures} from "../content/swedishSoundPlayWords";
 import {guidedRounds} from "../content/swedishListeningPath";
+import {playableSoundRounds} from "../content/playableSoundRounds";
+import {createSoundPlayDeck, soundRoundStage} from "../content/soundRoundQueue";
 
 describe("Swedish Bornholmslek final-sound 50 milestone", () => {
   it("includes 26 independent new spoken cue words rather than permutations", () => {
@@ -21,5 +23,12 @@ describe("Swedish Bornholmslek final-sound 50 milestone", () => {
     const rounds = guidedRounds("ending");
     expect(rounds).toHaveLength(1050);
     expect(new Set(rounds.map(([question]) => question)).size).toBe(50);
+  });
+  it("is available as 50 distinct tasks in mixed and staged training", () => {
+    for (const mode of ["all", "course"] as const) {
+      const rounds = playableSoundRounds("sv", mode);
+      const deck = createSoundPlayDeck(rounds, mode, () => 0.4);
+      expect(deck.filter(round => soundRoundStage(round) === "ending")).toHaveLength(50);
+    }
   });
 });
