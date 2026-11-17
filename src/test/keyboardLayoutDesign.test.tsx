@@ -5,9 +5,9 @@ import {languageOptions} from '@/content/languages';
 
 afterEach(cleanup);
 
-describe('approved illustrated keyboard layout selector',()=>{
+describe('approved restrained keyboard layout selector',()=>{
   for(const locale of languageOptions){
-    it(`has the same decorative keyboard in ${locale.code}, without spending a guess`,()=>{
+    it(`uses one simple keyboard pictogram and toggles without guessing in ${locale.code}`,()=>{
       const guess=vi.fn();
       const {container}=render(
         <Keyboard language={locale.code} letterSize={1} rowCount={3}
@@ -21,7 +21,9 @@ describe('approved illustrated keyboard layout selector',()=>{
       expect(toggle).toHaveAttribute('aria-pressed','false');
       expect(toggle.querySelector('.keyboard-layout-switch__abc.is-selected')).not.toBeNull();
       expect(toggle.querySelector('.keyboard-layout-switch__keyboard.is-selected')).toBeNull();
-      expect(toggle.querySelectorAll('[data-decorative-keycap]')).toHaveLength(19);
+      expect(toggle.querySelectorAll('[data-decorative-keycap]')).toHaveLength(0);
+      expect(toggle.querySelectorAll('.keyboard-layout-switch__icon')).toHaveLength(1);
+      expect(toggle.querySelectorAll('.keyboard-layout-switch__separator')).toHaveLength(1);
       expect(toggle.querySelector('.keyboard-layout-switch__arrows svg')).not.toBeNull();
       fireEvent.click(toggle);
       expect(toggle).toHaveAttribute('data-keyboard-layout','qwerty');
@@ -32,7 +34,7 @@ describe('approved illustrated keyboard layout selector',()=>{
       expect(toggle).toHaveAttribute('data-keyboard-layout','alphabetical');
     });
   }
-  it('keeps the original Swedish labels available to screen readers',()=>{
+  it('retains the accessible switch label',()=>{
     render(<Keyboard language="sv" letterSize={1} rowCount={3}
       guessedLetters={new Set()} correctLetters={new Set()}
       onGuess={()=>{}} disabled={false} onRowCountChange={()=>{}}

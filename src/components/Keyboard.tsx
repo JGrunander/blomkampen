@@ -372,9 +372,9 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
   const abcLabel = language === 'sr' ? 'АБВГ' : 'ABCD';
   const isAlphabetical = layout === 'alphabetical';
 
-  // The approved two-way switch: a green ABCD pill, violet swap arrow, and
-  // a keyboard-shaped outlined label with real miniature keycaps.
-  // All decorative keys are non-interactive; the entire selector toggles layout.
+  // Approved reference: no ornamental keycap border. The QWERTY choice
+  // uses a simple purple keyboard pictogram and a fine divider.
+  // Both labels remain readable and the entire pill is one accessible button.
   const getToggleText = () => (
     <>
       <span aria-hidden="true"
@@ -382,26 +382,30 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
         {abcLabel}
       </span>
       <span aria-hidden="true" className="keyboard-layout-switch__arrows">
-        <svg viewBox="0 0 32 24" fill="none" focusable="false">
-          <path d="M3.5 12H28.5M3.5 12L10 5.5M3.5 12L10 18.5M28.5 12L22 5.5M28.5 12L22 18.5"
-            stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <svg viewBox="0 0 36 24" fill="none" focusable="false">
+          <path d="M4 12H32 M4 12L11 5 M4 12L11 19 M32 12L25 5 M32 12L25 19"
+            stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </span>
       <span aria-hidden="true"
         className={`keyboard-layout-switch__keyboard ${!isAlphabetical ? 'is-selected' : ''}`}>
-        <span className="keyboard-layout-switch__keys keyboard-layout-switch__keys--top">
-          {Array.from({length: 10},(_,index)=><span data-decorative-keycap="" key={index}/>)}
-        </span>
-        <span className="keyboard-layout-switch__middle">
-          <span className="keyboard-layout-switch__side-key"/>
-          <span className="keyboard-layout-switch__word">{kbLabel}</span>
-          <span className="keyboard-layout-switch__side-key"/>
-        </span>
-        <span className="keyboard-layout-switch__keys keyboard-layout-switch__keys--bottom">
-          {Array.from({length: 4},(_,index)=><span data-decorative-keycap="" key={index}/>)}
-          <span data-decorative-keycap="" className="keyboard-layout-switch__space"/>
-          {Array.from({length: 4},(_,index)=><span data-decorative-keycap="" key={index}/>)}
-        </span>
+        <svg className="keyboard-layout-switch__icon" viewBox="0 0 38 32" fill="none" focusable="false">
+          <rect x="2.5" y="2.5" width="33" height="27" rx="4.5"
+            stroke="currentColor" strokeWidth="2.7"/>
+          <g fill="currentColor">
+            <rect x="7" y="8" width="4.5" height="4" rx="1"/>
+            <rect x="14" y="8" width="4.5" height="4" rx="1"/>
+            <rect x="21" y="8" width="4.5" height="4" rx="1"/>
+            <rect x="28" y="8" width="3" height="4" rx="1"/>
+            <rect x="7" y="15" width="4.5" height="4" rx="1"/>
+            <rect x="14" y="15" width="4.5" height="4" rx="1"/>
+            <rect x="21" y="15" width="4.5" height="4" rx="1"/>
+            <rect x="28" y="15" width="3" height="4" rx="1"/>
+            <rect x="10" y="22.5" width="20" height="3" rx="1.5"/>
+          </g>
+        </svg>
+        <span className="keyboard-layout-switch__separator"/>
+        <span className="keyboard-layout-switch__word">{kbLabel}</span>
       </span>
     </>
   );
@@ -427,8 +431,8 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
             aria-pressed={layout === 'qwerty'}
             data-keyboard-layout={layout}
             className="keyboard-layout-switch"
-            whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-            whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
+            whileHover={undefined}
+            whileTap={reduceMotion ? undefined : { scale: 0.985 }}>
 
             <span className="keyboard-layout-switch__inner">
               {getToggleText()}
