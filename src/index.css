@@ -418,6 +418,7 @@
 .game-about-trigger:focus-visible, .title-size-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 5px; }
 .game-about-trigger:hover { text-decoration: underline; text-decoration-color: #46734d; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .game-info-badge { position: absolute; width: clamp(18px, 2.25vw, 28.8px); height: clamp(18px, 2.25vw, 28.8px); top: -12px; right: -5px; color: #0669df; border-radius: 50%; box-shadow: 0 0 6px 2px rgb(35 158 255 / .5), 0 0 14px 4px rgb(35 158 255 / .25); pointer-events: none; }
+.word-game-shell[data-game-mode="sound"] .game-info-badge { scale: 0.8; }
 /* Desktop title: a smaller info badge just beyond the final letter. */
 @media (min-width: 1024px) and (orientation: landscape) {
   .game-info-badge { width: 23.4px; height: 23.4px; right: -12px; }
