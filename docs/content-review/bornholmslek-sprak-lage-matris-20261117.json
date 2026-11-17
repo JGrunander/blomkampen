@@ -6,8 +6,9 @@
   "newSwedishBranchDelta": {
     "sentences": 28,
     "syllables": 18,
-    "oddOnset": 14,
-    "totalIndependentBaseTasks": 60,
+    "oddOnset": 34,
+    "removePart": 32,
+    "totalIndependentBaseTasks": 112,
     "activeInMain": false
   },
   "doorReplacement": {
@@ -3575,5 +3576,13 @@
       "independentAudioAcceptance": false,
       "physicalIpadAcceptance": false
     }
-  ]
+  ],
+  "targetIndependentBaseTasksPerLanguageAndVariant": 500,
+  "stageMilestones": [
+    50,
+    100,
+    250,
+    500
+  ],
+  "targetCountingNote": "Different answer orders/distractor permutations are not new tasks. Real runtime totals remain unmeasured in this matrix; retain nulls."
 }
