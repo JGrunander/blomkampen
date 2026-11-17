@@ -1,26 +1,35 @@
 {
   "date": "2026-11-17",
   "baseSha": "39f30448311c0734c6f26153b588f83645dd0b53",
-  "newSentenceBaseTasks": 28,
+  "newSentenceBaseTasks": 60,
   "sentenceByWordCount": {
-    "2": 7,
-    "3": 7,
-    "4": 6,
-    "5": 8
+    "2": 15,
+    "3": 15,
+    "4": 14,
+    "5": 16
   },
-  "newSyllableBaseTasks": 18,
+  "newSyllableBaseTasks": 44,
   "syllableByCount": {
-    "2": 11,
-    "3": 6,
-    "4": 1
+    "2": 23,
+    "3": 16,
+    "4": 5
   },
   "newOddOnsetBaseTasks": 14,
-  "totalNewBaseTasks": 60,
+  "totalNewBaseTasks": 118,
   "extraPermutationsCountedAsNew": 0,
   "independentChecks": 226,
   "actualSwedishTTSListened": false,
   "nativeSpeakerAcceptance": false,
   "browserVerified": false,
   "physicalIpadVerified": false,
-  "note": "All new tasks are isolated draft branch code, NOT main or published. Existing tapRounds and swedishOddOnsetRounds include them only when this branch is built. Audition speech and visually inspect pictures before main merge. No door clip changed: knock.mp3 exists; cat.mp3 does not."
+  "note": "118 independently authored Swedish source drafts on PR53 (60 sentence, 44 syllable, 14 odd onset). A separate 52-source-task branch exists for odd onset and part removal and has not been merged here. No unverified runtime/publication counts. Door sound unchanged until auditioned and licensed cat clip.",
+  "nov17StageC": {
+    "sourceNewSentences": 32,
+    "sourceNewSyllables": 26,
+    "extraPermutations": 0,
+    "actualTtsVerified": false,
+    "physicalIpadVerified": false,
+    "fullVitestExecuted": false,
+    "productionBuildVerified": false
+  }
 }
