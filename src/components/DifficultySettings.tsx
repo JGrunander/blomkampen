@@ -159,9 +159,9 @@ const DifficultySettings = ({
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
   const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
   const levelBadgeClasses = {
-    easy: "bg-green-100 text-green-900",
-    medium: "bg-amber-100 text-amber-900",
-    hard: "bg-rose-100 text-rose-900",
+    easy: "bg-transparent text-foreground",
+    medium: "bg-transparent text-foreground",
+    hard: "bg-transparent text-foreground",
   };
   const wordEmoji = toddlerMode && showToddlerAge ? "👶" : difficulty === "hard" ? "🔥" : "🌟";
 
@@ -191,9 +191,9 @@ const DifficultySettings = ({
         data-testid="teacher-locked-difficulty"
         role="status"
         aria-label={teacherLockedLabel}
-        className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full border-2 border-warning/40 bg-background/95 px-3 py-1.5 shadow-sm"
+        className="flex min-h-11 min-w-0 max-w-full items-center gap-2 rounded-full border-2 border-border bg-background/95 px-3 py-1.5 shadow-sm"
       >
-        <Sparkles className="h-5 w-5 shrink-0 text-warning" aria-hidden="true" />
+        <Sparkles className="h-5 w-5 shrink-0 text-foreground" aria-hidden="true" />
         <div className="min-w-0 text-left leading-tight">
           <span className="block text-sm font-semibold">{teacherLockedLabel}</span>
           <span className="block text-xs text-muted-foreground">
@@ -207,10 +207,10 @@ const DifficultySettings = ({
 
   if (hintsOnly) {
     const label = gameTextForHints[language] ?? gameTextForHints.en;
-    return <Button variant="outline" className="difficulty-settings-trigger rounded-full border-2 border-warning/40 h-10 sm:h-12 px-3 sm:px-4 gap-2"
+    return <Button variant="outline" className="difficulty-settings-trigger rounded-full border-2 border-border h-10 sm:h-12 px-3 sm:px-4 gap-2"
       onClick={() => onHintDifficultyChange(hintDifficulty === "easy" ? "hard" : "easy")}
       aria-label={label + ": " + (hintDifficulty === "hard" ? t.vague : t.clear)}>
-      <Lightbulb className="w-5 h-5 text-warning" />
+      <Lightbulb className="w-5 h-5 text-foreground" />
       <span>{label}: {hintDifficulty === "hard" ? t.vague : t.clear}</span>
     </Button>;
   }
@@ -221,17 +221,17 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
-          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-11 sm:h-12 min-h-11 shrink-0 max-w-full py-0 px-2 sm:px-3 gap-1.5 sm:gap-2 whitespace-nowrap ${maxWrongGuesses <= 2 ? "border-destructive/40 hover:border-destructive hover:bg-destructive/10" : "border-warning/40 hover:border-warning hover:bg-warning/10"}`}
+          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-11 sm:h-12 min-h-11 shrink-0 max-w-full py-0 px-2 sm:px-3 gap-1.5 sm:gap-2 whitespace-nowrap border-border hover:border-foreground/40 hover:bg-background`}
           title={t.changeDifficulty}
           aria-label={t.changeDifficulty + ' ' + selectedLevelLabel}
         >
-          <Sparkles className="w-4 h-4 text-warning shrink-0" aria-hidden="true" />
+          <Sparkles className="w-4 h-4 text-foreground shrink-0" aria-hidden="true" />
           <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
             {language === 'sv' ? 'Svårighet:' : t.title + ':'}
           </span>
           <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">
             {wordLevelDisabled || (toddlerMode && showToddlerAge) ? (
-              <span className="inline-flex min-h-7 items-center justify-center rounded-full bg-muted px-2 text-xs sm:text-sm font-bold text-foreground">{selectedLevelLabel}</span>
+              <span className="inline-flex min-h-7 items-center justify-center rounded-full bg-transparent px-2 text-xs sm:text-sm font-bold text-foreground">{selectedLevelLabel}</span>
             ) : selected.map(level => (
               <span key={level} className={`inline-flex min-h-7 min-w-[3.25rem] sm:min-w-[3.75rem] items-center justify-center rounded-full px-1.5 text-xs sm:text-sm font-bold leading-none ${levelBadgeClasses[level]}`}>
                 {levelLabels[level]}
@@ -244,7 +244,7 @@ const DifficultySettings = ({
       <PopoverContent className="w-[26rem] max-w-[calc(100vw-1rem)] p-3 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
           <h3 className="font-bold text-base text-foreground flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-warning" />
+            <Sparkles className="w-3.5 h-3.5 text-foreground" />
             {t.title}
           </h3>
 
@@ -259,16 +259,16 @@ const DifficultySettings = ({
                 {WORD_LEVELS.map(level => <Button key={level} size="sm"
                   disabled={wordLevelDisabled || !available[level]}
                   aria-pressed={!wordLevelDisabled && selected.includes(level)}
-                  variant={!wordLevelDisabled && selected.includes(level) ? 'default' : 'outline'}
+                  variant="outline"
                   onClick={() => onDifficultyChange(toggleWordLevel(difficulty, level))}
-                  className={`rounded-xl disabled:opacity-40 ${!wordLevelDisabled && selected.includes(level) ? `${levelBadgeClasses[level]} hover:brightness-95` : ""}`}>
+                  className={`rounded-xl disabled:opacity-40 ${!wordLevelDisabled && selected.includes(level) ? `${levelBadgeClasses[level]} border-foreground/60 ring-1 ring-foreground/30` : ""}`}>
                   {levelLabels[level]}
                 </Button>)}
               </div>
               <Button size="sm" disabled={wordLevelDisabled || !Object.values(available).some(Boolean)}
                 aria-pressed={!wordLevelDisabled && selected.length === 3}
-                variant={!wordLevelDisabled && selected.length === 3 ? 'default' : 'outline'}
-                onClick={() => onDifficultyChange([...WORD_LEVELS])} className="w-full rounded-xl">
+                variant="outline"
+                onClick={() => onDifficultyChange([...WORD_LEVELS])} className={`w-full rounded-xl bg-transparent ${!wordLevelDisabled && selected.length === 3 ? "border-foreground/60 ring-1 ring-foreground/30" : ""}`}>
                 {levelLabels.all}
               </Button>
             </div>}
