@@ -1147,12 +1147,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     </div>
   );
 
-  // Keep exactly one New word action: beside the keyboard in letter modes,
-  // or in the hint card while a drag/picker screen has no alphabet keyboard.
-  const wordKeyboardVisible = !(isGeographyQuestion && !isCityQuestion && geographyViewMode === null)
-    && !(dragEligible && toddlerInputMode !== 'keyboard')
-    && !(!dragEligible && currentWord.category.includes("Teckenspråk Alfabet") && signAlphabetDragMode);
-
   return (
     <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
@@ -1419,7 +1413,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
                   hintLanguage={hintLanguage}
                   onHintLanguageChange={setHintLanguage}
-                  onNewGame={wordKeyboardVisible ? undefined : handleNewWord}
+                  onNewGame={handleNewWord}
                   canUndoNewWord={newWordUndo.canUndo}
                   showHint={showHint}
                 />
@@ -1683,7 +1677,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               <>
                 <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
                 <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
-                  onNewWord={handleNewWord} canUndoNewWord={newWordUndo.canUndo} newWordLanguage={language}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
                   correctLetters={correctLetters} 
@@ -1807,7 +1800,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   </>
                 ) : (
                   <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
-                  onNewWord={handleNewWord} canUndoNewWord={newWordUndo.canUndo} newWordLanguage={language}
                     extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                     guessedLetters={guessedLetters} 
                     correctLetters={correctLetters} 

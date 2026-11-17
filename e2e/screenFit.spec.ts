@@ -103,32 +103,3 @@ test('actual fullscreen transition preserves the round when supported', async ({
   await expect.poll(() => page.evaluate(() => Boolean(document.fullscreenElement))).toBe(false);
   await expect(page.getByRole('button', { name: 'A', exact: true })).toBeDisabled();
 });
-
-// The approved controls stay alongside each other between the answer and alphabet
-// on mobile, tablet, large desktop and at the same logical scale in fullscreen.
-for (const viewport of [
-  {width:320,height:640}, {width:390,height:844},
-  {width:768,height:1024}, {width:1180,height:720},
-  {width:1920,height:1080}
-]) {
-  test(`new word and ABCD controls share one row at ${viewport.width}x${viewport.height}`,async({page})=>{
-    await page.setViewportSize(viewport);
-    await prepare(page);
-    const actions=page.getByTestId('game-action-row');
-    await expect(actions).toBeVisible();
-    await expect(actions.getByRole('button',{name:'Nytt ord'})).toHaveCount(1);
-    await expect(page.getByRole('button',{name:'Nytt ord'})).toHaveCount(1);
-    const geometry=await page.evaluate(()=>{
-      const row=document.querySelector('[data-testid="game-action-row"]')!.getBoundingClientRect();
-      const switchButton=document.querySelector('.game-action-row .game-layout-toggle')!.getBoundingClientRect();
-      const newWordButton=document.querySelector('.game-action-row .game-new-word-button')!.getBoundingClientRect();
-      const answer=document.querySelector('.answer-and-mistakes')!.getBoundingClientRect();
-      const letters=document.querySelector('[data-testid="letter-row"]')!.getBoundingClientRect();
-      return {sameRow:Math.abs(switchButton.top-newWordButton.top)<3,
-        equalHeight:Math.abs(switchButton.height-newWordButton.height)<3,
-        order:switchButton.right<=newWordButton.left+2 && answer.bottom<=row.top+2 && row.bottom<=letters.top+2,
-        inside:document.documentElement.scrollWidth<=innerWidth+2};
-    });
-    expect(geometry).toEqual({sameRow:true,equalHeight:true,order:true,inside:true});
-  });
-}

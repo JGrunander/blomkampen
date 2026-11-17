@@ -5,9 +5,9 @@ import {gameText} from '@/content/gameLocale';
 import { partOfSpeechLabel } from "@/content/grammar";
 import { motion } from "framer-motion";
 import CharacterPortrait, {type PortraitId} from "./CharacterPortrait";
-import { Volume2 } from "lucide-react";
+import { RotateCcw, Volume2 } from "lucide-react";
 import { useEffect, useState } from "react";
-import NewWordButton from "./NewWordButton";
+import { Button } from "./ui/button";
 import HintLanguageSelector from "./HintLanguageSelector";
 import type { HintLanguage } from "@/utils/hintLanguageHelper";
 import { isAudioMuted } from "@/utils/audioMute";
@@ -105,6 +105,14 @@ const HintCard = ({
     const textToRead = categoryLabel ? `${categoryLabel}. ${hint}` : hint;
     speakText(textToRead, speechLanguage);
   };
+  const getNewWordLabel = () => {
+    if (canUndoNewWord) return "↶ " + gameText(language, "Ångra", "Undo", "Поништи");
+    if (language === "sv") return "Nytt ord";
+    if (language === "en") return "New word";
+    return gameText(language,"Nytt ord","New word","Нова реч");
+  };
+
+
   const categoryControl = (
         <span className={geoKind ? "hint-category-label flex items-center justify-center min-w-[min(8rem,100%)] flex-1" : "hint-category-label flex items-center justify-center min-w-0"}>
           {category && (
@@ -152,7 +160,6 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
     >
-      {(onNewGame || (!hideWordClass && showHint && classLabel) || (!portraitLayout && showHint && hint && languageControl)) && (
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
@@ -173,13 +180,25 @@ const HintCard = ({
         <div className="hint-card-actions flex items-center justify-end gap-1.5 sm:gap-2">
           {onNewGame && (
             <motion.div className="hint-new-word" whileHover={reduceMotion ? undefined : { scale: 1.05 }} whileTap={reduceMotion ? undefined : { scale: 0.95 }}>
-              <NewWordButton language={language} onClick={onNewGame} canUndo={canUndoNewWord} />
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onNewGame}
+                className="h-10 sm:h-11 px-3.5 rounded-full border border-teal-400/50 gap-1.5 transition-all duration-200"
+                style={{ background: 'linear-gradient(to right, #5BC0BE, #3A9E9B)' }}
+                onMouseEnter={e => e.currentTarget.style.background = 'linear-gradient(to right, #4aafad, #2f8d8a)'}
+                onMouseLeave={e => e.currentTarget.style.background = 'linear-gradient(to right, #5BC0BE, #3A9E9B)'}
+              >
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                  <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
+                </div>
+                <span className="font-extrabold text-white text-xs sm:text-sm">{getNewWordLabel()}</span>
+              </Button>
             </motion.div>
           )}
         </div>
         {!portraitLayout && showHint && hint && languageControl}
       </div>
-      )}
       {portraitLayout && (
         <div className="hint-portrait-toolbar">
           {showHint && hint && languageControl}
