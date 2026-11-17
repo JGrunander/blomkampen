@@ -9,7 +9,7 @@ describe("Swedish Bornholmslek final-sound 50 milestone", () => {
     expect(swedishFinalSoundExpansion).toHaveLength(26);
     expect(new Set(swedishFinalSoundExpansion.map(([question]) => question)).size).toBe(26);
     for (const [question, answer, wrong1, wrong2] of swedishFinalSoundExpansion) {
-      const cue = question.match(/som (.+)\\?$/u)?.[1];
+      const cue = question.match(/som (.+)\?$/u)?.[1];
       expect(cue).toBeTruthy();
       expect(swedishFinalSound(cue!)).toBe(swedishFinalSound(answer));
       expect(swedishFinalSound(wrong1)).not.toBe(swedishFinalSound(answer));
