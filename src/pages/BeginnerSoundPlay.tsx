@@ -166,7 +166,7 @@ export default function BeginnerSoundPlay({
   return <section data-beginner-play="" lang={language} aria-label="Blomkampen nybörjare" className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
     <h2 className="text-xl sm:text-2xl font-black text-foreground">Blomkampen nybörjare</h2>
 
-    <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
+    <div className="beginner-hint game-hint-card relative w-full max-w-2xl mx-2 rounded-xl border-2 border-info/40 bg-info/15 py-1 sm:py-1.5 pl-2 pr-1 sm:pl-3 sm:pr-1.5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-bold text-foreground">💡 Superlätt ledtråd</span>
         <div className="flex flex-wrap items-center justify-center gap-2">
