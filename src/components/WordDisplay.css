@@ -67,3 +67,12 @@
     transition: none;
   }
 }
+
+/* Approved 2026-11-18: soft hollow question marks over the existing spotlights.
+   Keep the dot outlined too; actual revealed letters stay solid. */
+.word-letter-well.word-letter-well--empty > span {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.15px #c8a052;
+  paint-order: stroke fill;
+}
