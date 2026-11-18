@@ -15,7 +15,7 @@
   filter: none;
 }
 
-/* The beam starts at the ring and widens toward the top of the well. */
+/* The beam widens downward toward the pool of light. */
 .word-letter-well.word-letter-well--empty::before {
   content: '';
   position: absolute;
@@ -23,7 +23,7 @@
   pointer-events: none;
   inset: 0 0 16.5%;
   background: conic-gradient(
-    from 0deg at 50% 110%,
+    from 180deg at 50% -10%,
     #fff6c4f2 0deg,
     #fff2b8d9 10deg,
     #ffe18d8c 22deg,
@@ -34,7 +34,7 @@
   );
 }
 
-/* A thin translucent rim surrounds the light source. */
+/* A thin translucent rim outlines the pool of light. */
 .word-letter-well.word-letter-well--empty::after {
   content: '';
   position: absolute;
