@@ -17,16 +17,23 @@
   filter: none;
 }
 
-/* Soft overlapping glows fill the well from the top to the pool of light. */
+/* The beam widens downward toward the pool of light. */
 .word-letter-well.word-letter-well--empty::before {
   content: '';
   position: absolute;
   z-index: 0;
   pointer-events: none;
   inset: 0 0 16.5%;
-  background:
-    radial-gradient(ellipse 82% 110% at 50% 3%, #fff7cae6 0%, #ffeb9f80 38%, #ffe18d26 68%, transparent 100%),
-    radial-gradient(ellipse 85% 75% at 50% 100%, #ffebad99 0%, #ffebad33 56%, transparent 100%);
+  background: conic-gradient(
+    from 180deg at 50% -10%,
+    #fff6c4f2 0deg,
+    #fff2b8d9 10deg,
+    #ffe18d8c 22deg,
+    #ffe18d00 37deg 323deg,
+    #ffe18d8c 338deg,
+    #fff2b8d9 350deg,
+    #fff6c4f2 360deg
+  );
 }
 
 /* A thin translucent rim outlines the pool of light. */
