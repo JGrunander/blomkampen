@@ -292,6 +292,8 @@ function visibleStage(round: SoundPlayRound, trainingMode: string): Stage {
   if (stage === "memory" || stage === "first" || stage === "middle" || stage === "last") {
     const position = round[3]?.position ?? (trainingMode === "first" ? 0 : trainingMode === "middle" ? 1 : trainingMode === "last" ? 2 : undefined);
     if (position === 0) return "first";
+    // With two heard words, index 1 is last, not middle.
+    if (position === 1 && round[3]?.sequence?.length === 2) return "last";
     if (position === 1) return "middle";
     if (position === 2) return "last";
     // Legacy tasks lacking position metadata get a neutral question, never the sequence.
