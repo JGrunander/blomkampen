@@ -1,6 +1,6 @@
 /* Blomkampen — approved ABCD ↔ Tangentbord, reference 54925.png.
-   Low-contrast cream/yellow outer shell, green ABCD, purple double arrow,
-   pale violet inactive keyboard pill with icon / divider / text.
+   Low-contrast cream/yellow outer shell, green selected layout, gray double arrow,
+   and an outlined keyboard icon when ABCD is selected.
    The active layout uses the same soft green gradient on either side.
    The single real button continues to switch layouts in all languages. */
 .keyboard-layout-switch {
@@ -61,7 +61,7 @@
   flex: 0 0 clamp(17px, 5.5vw, 25px);
   align-items: center;
   justify-content: center;
-  color: #633692;
+  color: #716b62;
 }
 .keyboard-layout-switch__arrows svg {
   display: block;
@@ -80,11 +80,13 @@
   gap: clamp(3px, .9vw, 5px);
   border: 1.25px solid #a38cc8;
   border-radius: 999px;
-  background: linear-gradient(180deg, #faf8ff 0%, #f3f0fa 100%);
-  color: #6b4496;
-  box-shadow: 0 1px 2px rgba(75, 48, 105, .13);
+  background: transparent;
 }
-/* Both choices use the same green active treatment; purple is inactive. */
+.keyboard-layout-switch__keyboard:not(.is-selected) .keyboard-layout-switch__separator,
+.keyboard-layout-switch__keyboard:not(.is-selected) .keyboard-layout-switch__word {
+  display: none;
+}
+
 .keyboard-layout-switch__keyboard.is-selected {
   border-color: #438f53;
   background: linear-gradient(180deg, #4caa60 0%, #37904e 100%);
