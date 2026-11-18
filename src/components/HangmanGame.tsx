@@ -1696,7 +1696,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     animate={{ opacity: 1 }}
                     transition={reduceMotion ? { duration: 0 } : undefined}
                   >
-                    <span className="text-[10px] sm:text-xs md:text-sm font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gradient-to-r from-red-500 to-red-600 text-white shadow-md shadow-red-200/50" style={{ fontFamily: "'Baloo 2', cursive" }}>
+                    <span className="text-[10px] sm:text-xs md:text-sm font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-red-600 text-white" style={{ fontFamily: "'Baloo 2', cursive" }}>
                       {gameText(language, "Fel", "Wrong", "Грешке")}
                     </span>
                     <div className="flex flex-col gap-1 sm:gap-1.5 items-center">
@@ -1711,14 +1711,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                               {Array.from({ length: firstRowCount }).map((_, i) => (
                                 <motion.div 
                                   key={i} 
-                                  className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                                  className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full grid place-items-center transition-all duration-300 ${
                                     i < wrongGuesses 
-                                      ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                                      : "bg-white border-2 border-red-300 shadow-sm"
+                                      ? "bg-red-600 text-white" 
+                                      : "border border-red-400"
                                   }`} 
                                   animate={reduceMotion ? { scale: 1 } : i === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                                   transition={{ duration: reduceMotion ? 0 : 0.3 }} 
-                                />
+                                >
+                                  {i < wrongGuesses && <X aria-hidden="true" className="h-[70%] w-[70%]" strokeWidth={3} />}
+                                </motion.div>
                               ))}
                             </div>
                             {secondRowCount > 0 && (
@@ -1728,14 +1730,16 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                                   return (
                                     <motion.div 
                                       key={dotIndex} 
-                                      className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-all duration-300 ${
+                                      className={`w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full grid place-items-center transition-all duration-300 ${
                                         dotIndex < wrongGuesses 
-                                          ? "bg-gradient-to-br from-red-600 to-red-700 shadow-md shadow-red-400/50" 
-                                          : "bg-white border-2 border-red-300 shadow-sm"
+                                          ? "bg-red-600 text-white" 
+                                          : "border border-red-400"
                                       }`} 
                                       animate={reduceMotion ? { scale: 1 } : dotIndex === wrongGuesses - 1 ? { scale: [1, 1.4, 1] } : {}} 
                                       transition={{ duration: reduceMotion ? 0 : 0.3 }} 
-                                    />
+                                    >
+                                      {dotIndex < wrongGuesses && <X aria-hidden="true" className="h-[70%] w-[70%]" strokeWidth={3} />}
+                                    </motion.div>
                                   );
                                 })}
                               </div>
