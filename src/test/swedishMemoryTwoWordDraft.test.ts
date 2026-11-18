@@ -6,10 +6,10 @@ import {soundPlayPictures, type SoundPlayRound} from "../content/swedishSoundPla
 describe("Swedish memory draft, 50 independent base tasks", () => {
   it("keeps 20 two-word, 20 three-word medium and 10 three-word harder source tasks unactivated", () => {
     expect(source.entries).toHaveLength(50);
-    const counts = {easy:0, medium:0, hard:0};
+    const counts: Record<"easy"|"medium"|"hard",number> = {easy:0, medium:0, hard:0};
     const independentSets = new Set<string>();
     for (const item of source.entries) {
-      counts[item.difficulty]++;
+      counts[item.difficulty as "easy"|"medium"|"hard"]++;
       expect(item.playable).toBe(false);
       expect(item.spokenSequence).toHaveLength(item.difficulty==="easy" ? 2 : 3);
       expect(item.choices).toHaveLength(3);
@@ -21,6 +21,7 @@ describe("Swedish memory draft, 50 independent base tasks", () => {
         expect(soundPlayPictures[choice.word]).toBe(choice.picture);
       }
       expect(item.visibleQuestion).not.toContain(item.correctAnswer);
+      expect(item.spokenPrompt).toContain(item.spokenSequence.join(". "));
       const contentIdentity=[...item.spokenSequence].sort().join("|");
       expect(independentSets.has(contentIdentity)).toBe(false);
       independentSets.add(contentIdentity);
@@ -32,7 +33,7 @@ describe("Swedish memory draft, 50 independent base tasks", () => {
   it("replays exactly what was heard, even if the visual answer options are shuffled", () => {
     for (const item of source.entries) {
       const round: SoundPlayRound=[
-        item.visibleQuestion,item.correctAnswer,[...item.choices],
+        item.spokenPrompt,item.correctAnswer,[...item.choices],
         {stage:"memory",sequence:[...item.spokenSequence],position:item.correctPosition as 0|1|2}
       ];
       expect(shortSoundPrompt(round,"sv")).toBe(item.spokenSequence.join(" … "));
