@@ -42,14 +42,17 @@ const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, lan
             transition={reduceMotion ? { duration: 0 } : { delay: index * 0.08 }}
           >
             <motion.span
+              aria-hidden={showLetter ? undefined : true}
               className={`text-lg sm:text-2xl md:text-3xl lg:text-4xl font-bold ${
-                !isGuessed && !isNonLetter && gameOver ? "text-destructive" : "text-foreground"
+                showLetter
+                  ? !isGuessed && !isNonLetter && gameOver ? "text-destructive" : "text-foreground"
+                  : "text-[#946414]"
               }`}
               initial={reduceMotion ? false : showLetter ? { scale: 0 } : {}}
               animate={showLetter ? { scale: 1 } : {}}
               transition={reduceMotion ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 15 }}
             >
-              {showLetter ? letter : ""}
+              {showLetter ? letter : "?"}
             </motion.span>
           </motion.div>
         );
