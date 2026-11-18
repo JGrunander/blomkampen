@@ -798,6 +798,24 @@
   .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
 }
 
+/* Swap the desktop word game's title badge and corner control diameters. */
+@media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="word"] {
+    --game-corner-diameter: 24px;
+    --game-corner-desktop-scale: 1.32;
+  }
+
+  .word-game-shell[data-game-mode="word"] .game-info-badge {
+    width: calc(var(--game-corner-diameter) * var(--game-corner-desktop-scale));
+    height: calc(var(--game-corner-diameter) * var(--game-corner-desktop-scale));
+  }
+
+  .word-game-shell[data-game-mode="word"] .game-audio-corner,
+  .word-game-shell[data-game-mode="word"] .game-fullscreen-corner {
+    scale: 0.975; /* 24px × 0.975 = 23.4px */
+  }
+}
+
 /* Keep the pot on the centerline when hints appear in portrait rounds. */
 @media (max-width: 767px) and (orientation: portrait) {
   .word-game-shell .text-word-layout .flower-row.flower-row:has(> .flower-canvas-wrap:first-child) {
