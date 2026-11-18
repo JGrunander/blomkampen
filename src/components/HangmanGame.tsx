@@ -1175,22 +1175,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 active:w-10 active:h-10"} relative rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)] active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60`}
+          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 active:w-10 active:h-10"} relative rounded-full border-[3px] border-white flex items-center justify-center transition-all duration-300 ease-out bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)] active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60`}
           title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
           aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <>
-              <VolumeOff aria-hidden="true" className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
-              <span aria-hidden="true" className={`audio-off-badge-original pointer-events-none absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-white bg-[#005557] text-white ${audioIntroActive ? "h-5 w-5" : "h-2.5 w-2.5"}`}>
-                <X className={audioIntroActive ? "h-3 w-3" : "h-1.5 w-1.5"} strokeWidth={3} />
-              </span>
-              <span aria-hidden="true" className={`audio-off-badge-desktop pointer-events-none absolute -bottom-1 -right-1 items-center justify-center rounded-full border border-white bg-white text-black shadow-sm ${audioIntroActive ? "h-6 w-6" : "h-3 w-3"}`}>
-                <VolumeOff className={audioIntroActive ? "h-4 w-4" : "h-2 w-2"} strokeWidth={2.7} />
-              </span>
-            </>
+            <VolumeOff aria-hidden="true" className={`${audioIntroActive ? "w-8 h-8 sm:w-9 sm:h-9" : "w-4 h-4 sm:w-3.5 sm:h-3.5 group-active:w-6 group-active:h-6"} text-white transition-all duration-300`} strokeWidth={3.4} />
           ) : (
-            <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <Volume2 aria-hidden="true" className={`${audioIntroActive ? "w-8 h-8 sm:w-9 sm:h-9" : "w-4 h-4 sm:w-3.5 sm:h-3.5 group-active:w-6 group-active:h-6"} text-black transition-all duration-300`} strokeWidth={3.4} />
           )}
         </button>
         {audioIntroActive && <span className={`text-sm sm:text-base font-extrabold leading-tight tracking-wide text-center drop-shadow-sm transition-all duration-300 ${audioIntroMuted ? "text-[#FF9F68]/70" : "text-[#FF9F68]"}`}>
