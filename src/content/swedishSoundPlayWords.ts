@@ -240,6 +240,23 @@ const rhymePrompts: Record<string, string> = {
   korg: "torg",
 };
 
+// Source-reviewed, familiar image contrasts for the 12 added Swedish rhyme answers.
+// These choices await actual Swedish TTS/child listening and responsive device checks.
+const reviewedRhymeDistractors: Record<string, readonly [string, string]> = {
+  fisk: ["bil", "sol"],
+  strand: ["katt", "sol"],
+  trumma: ["bil", "häst"],
+  penna: ["sol", "hund"],
+  lampa: ["ko", "fisk"],
+  cykel: ["hus", "katt"],
+  gås: ["bil", "sol"],
+  kanin: ["katt", "hus"],
+  raket: ["ko", "mus"],
+  panda: ["stol", "mus"],
+  tiger: ["bil", "hus"],
+  korg: ["ko", "hus"],
+};
+
 // One new round per unique picture word. Keep the nine original rounds intact.
 const originalSoundPlayRounds: SoundPlayRound[] = [
   ...originalRounds,
@@ -261,8 +278,14 @@ const originalSoundPlayRounds: SoundPlayRound[] = [
       other !== word && icon !== picture && onsetGroup(other) !== onsetGroup(word)
       && (!rhyme || rhymeTail(other) !== rhymeTail(word)),
     );
-    const first = candidates[(index * 7) % candidates.length][0];
-    const second = candidates[(index * 7 + 17) % candidates.length][0];
+    const reviewed = rhyme ? reviewedRhymeDistractors[word] : undefined;
+    const first = reviewed?.[0] ?? candidates[(index * 7) % candidates.length][0];
+    const second = reviewed?.[1] ?? candidates[(index * 7 + 17) % candidates.length][0];
+    if (reviewed && (first === word || second === word || first === second ||
+      !soundPlayPictures[first] || !soundPlayPictures[second] ||
+      new Set([picture, soundPlayPictures[first], soundPlayPictures[second]]).size !== 3)) {
+      throw new Error(`Ambiguous reviewed rhyme pictures: ${word}`);
+    }
     const options = [first, second];
     options.splice(index % 3, 0, word);
     return [question, word, options];

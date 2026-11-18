@@ -22,3 +22,6 @@ Förebilder: fisk/disk med kort /ɪsk/, penna/känna med /ɛnːa/, cykel/nyckel 
 Nya bilder **0**; nya ljudklipp **0**; den separata 1 000-kombinationslogiken har inte ändrats. Kombinationer räknas aldrig mot 500.
 
 Utkastet hör enbart till befintlig PR #57, inte main eller Cloudflare. Ingen status-/historikfil, annan automation eller schema har ändrats. Nästa säkra steg: riktade tester i projektmiljö, kontroller av alla distraktorkombinationer, uttalsprov, därefter integrering endast med verifierat gemensamt lås, färsk main och expected-SHA. PR #56 bevaras. Dörrljudets ersättning är fortsatt öppen.
+
+## Kontrollerade felbilder
+I de tolv nya svenska rimuppgifterna används nu uttryckligt valda, välbekanta svarsbilder i stället för indexvalda distraktorer. Till exempel *disk → fisk* med bil/sol, *känna → penna* med sol/hund och *nyckel → cykel* med hus/katt. Varje trio har tre skilda bildsymboler och skiljer rätt svar från två tydligt annorlunda ord. Käll-/bildkontroll utförd för alla tolv par; extra regressionstest är sparat men ännu inte kört i Vitest. Inga nya självständiga grunduppgifter, nya bilder eller ljud. Verklig TTS, barn-, mobil- och iPad-provning återstår. Ingen main-publicering från detta utkast.

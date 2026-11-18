@@ -25,6 +25,31 @@ describe("Bornholmslek sv Hitta rim – first 50 individual answer targets", () 
     expect(new Set(newPairs.map(([answer]) => answer)).size).toBe(12);
     expect(new Set(newPairs.map(([, cue]) => cue)).size).toBe(12);
   });
+  const reviewedOptions: Record<string, readonly [string,string]> = {
+    fisk: ["bil", "sol"],
+    strand: ["katt", "sol"],
+    trumma: ["bil", "häst"],
+    penna: ["sol", "hund"],
+    lampa: ["ko", "fisk"],
+    cykel: ["hus", "katt"],
+    gås: ["bil", "sol"],
+    kanin: ["katt", "hus"],
+    raket: ["ko", "mus"],
+    panda: ["stol", "mus"],
+    tiger: ["bil", "hus"],
+    korg: ["ko", "hus"],
+  };
+  it("retains twelve explicit, distinct, familiar picture distractor pairs", () => {
+    for (const [answer,cue] of newPairs) {
+      const round=base.find(([q,w])=>q===`Vad rimmar på ${cue}?`&&w===answer);
+      expect(round,answer).toBeTruthy();
+      const others=round![2].filter(word=>word!==answer);
+      expect(new Set(others),answer).toEqual(new Set(reviewedOptions[answer]));
+      const illustrations=[answer,...others].map(word=>soundPlayPictures[word]);
+      expect(illustrations.every(Boolean),answer).toBe(true);
+      expect(new Set(illustrations).size,answer).toBe(3);
+    }
+  });
   it("keeps the spoken clue separate and all three pictures distinct", () => {
     for (const [answer,cue] of newPairs) {
       const matches=base.filter(([question,word]) => word===answer && question===`Vad rimmar på ${cue}?`);
