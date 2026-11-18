@@ -19,7 +19,7 @@ const CountryMap=lazy(()=>import("./CountryMap"));
 import { useState, useCallback, useEffect, useRef, useId } from "react";
 import * as ChallengeDialog from "@radix-ui/react-dialog";
 import { createPortal } from "react-dom";
-import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { Search, ArrowLeft, Maximize2, Minimize2, ZoomIn, Rows3, Type, X, RotateCcw, Volume2, VolumeOff } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ReactCountryFlag from "@/components/LocalFlag";
@@ -1175,16 +1175,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 active:w-10 active:h-10"} rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out ${
-            (audioIntroActive ? audioIntroMuted : muted)
-              ? "bg-[#FF9F68]/30 opacity-60 shadow-sm active:opacity-100 active:shadow-md"
-              : "bg-[#FF9F68] shadow-sm active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60"
-          }`}
+          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 active:w-10 active:h-10"} relative rounded-full text-white border-2 border-white flex items-center justify-center transition-all duration-300 ease-out bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)] active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60`}
           title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
           aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <VolumeX className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+            <>
+              <VolumeOff aria-hidden="true" className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
+              <span aria-hidden="true" className={`pointer-events-none absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-white bg-[#005557] text-white ${audioIntroActive ? "h-5 w-5" : "h-2.5 w-2.5"}`}>
+                <X className={audioIntroActive ? "h-3 w-3" : "h-1.5 w-1.5"} strokeWidth={3} />
+              </span>
+            </>
           ) : (
             <Volume2 className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
           )}
