@@ -423,14 +423,14 @@ const Keyboard = ({ visibleLetters, extraScriptLetters, guessedLetters, correctL
         transition={{ duration: reduceMotion ? 0 : 0.4 }}>
 
         {/* Layout toggle + Sign toggle */}
-        <div className="flex items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+        <div className="flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
           <motion.button
             type="button"
             onClick={toggleLayout}
             aria-label={`${abcLabel} ↔ ${kbLabel}`}
             aria-pressed={layout === 'qwerty'}
             data-keyboard-layout={layout}
-            className="keyboard-layout-switch"
+            className={`keyboard-layout-switch ${currentSize.text}`}
             whileHover={undefined}
             whileTap={reduceMotion ? undefined : { scale: 0.985 }}>
 

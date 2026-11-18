@@ -8,11 +8,11 @@
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  flex-shrink: 0;
-  width: min(100%, 202.66125px);
+  width: fit-content;
+  max-width: 100%;
   min-width: 0;
-  min-height: 53px;
-  padding: 5px 4px;
+  min-height: 44px;
+  padding: 3px;
   border: 1.5px solid #f5e3a2;
   border-radius: 999px;
   background: #fffdfa;
@@ -26,10 +26,9 @@
 .keyboard-layout-switch__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  width: 100%;
   min-width: 0;
   gap: 3px;
+  font-size: 0.75em;
 }
 .keyboard-layout-switch__abc {
   box-sizing: border-box;
@@ -37,13 +36,13 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 35px;
-  padding: 4px 2px;
+  min-height: 30px;
+  padding: 2px 3px;
+  white-space: nowrap;
   border-radius: 999px;
   border: 1px solid #d0c8bb;
   background: #f8f5ed;
   color: #6b6256;
-  font-size: clamp(13px, 3.8vw, 20px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.02em;
@@ -74,8 +73,8 @@
   justify-content: center;
   flex: 1 1 auto;
   min-width: 0;
-  min-height: 35px;
-  padding: 4px 3px;
+  min-height: 30px;
+  padding: 2px 3px;
   gap: 3px;
   border: 1.25px solid #d0c8bb;
   border-radius: 999px;
@@ -113,18 +112,16 @@
   flex: 1 1 auto;
   min-width: 0;
   text-align: center;
-  white-space: nowrap;
-  font-size: clamp(10px, 3.1vw, 13px);
+  overflow-wrap: anywhere;
   font-weight: 800;
   letter-spacing: -.025em;
   line-height: 1.05;
   color: #6b6256;
 }
 @media (max-width: 359px) {
-  .keyboard-layout-switch__abc { font-size: 12px; }
   .keyboard-layout-switch__icon { flex-basis: 20px; width: 20px; }
   .keyboard-layout-switch__separator { height: 21px; }
-  .keyboard-layout-switch__word { font-size: 10px; letter-spacing: -.045em; }
+  .keyboard-layout-switch__word { letter-spacing: -.045em; }
 }
 @media (prefers-reduced-motion: reduce) {
   .keyboard-layout-switch { transition: none; }
