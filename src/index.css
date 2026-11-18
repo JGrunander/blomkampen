@@ -773,6 +773,14 @@
   }
 }
 
+/* Keep the original mute indicator on mobile/tablet; variant 9 is desktop-only. */
+.game-audio-corner .audio-off-badge-original { display: flex; }
+.game-audio-corner .audio-off-badge-desktop { display: none; }
+@media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
+  .game-audio-corner .audio-off-badge-original { display: none; }
+  .game-audio-corner .audio-off-badge-desktop { display: flex; }
+}
+
 /* Matching corner controls on tablets in either orientation and computers.
    Both dimensions grow 10% from the previous size in each orientation. */
 @media (min-width: 768px) and (min-height: 600px) {
