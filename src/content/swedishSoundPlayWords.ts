@@ -226,12 +226,13 @@ const rhymePrompts: Record<string, string> = {
   tält: "fält", slott: "blått", gran: "svan", ros: "mos", sten: "ren",
   snö: "frö", ö: "snö", ring: "spring", fot: "rot", tand: "sand", mun: "tunn",
   // Independent pictured Swedish rhyme answers; the spoken cue is not the answer.
+  // Pumpa and strumpa share the stressed rhyme; cykel/nyckel do not.
   fisk: "disk",
   strand: "brand",
   trumma: "summa",
   penna: "känna",
   lampa: "trampa",
-  cykel: "nyckel",
+  strumpa: "pumpa",
   gås: "lås",
   kanin: "fin",
   raket: "paket",
@@ -248,7 +249,7 @@ const reviewedRhymeDistractors: Record<string, readonly [string, string]> = {
   trumma: ["bil", "häst"],
   penna: ["sol", "hund"],
   lampa: ["ko", "fisk"],
-  cykel: ["hus", "katt"],
+  strumpa: ["hus", "katt"],
   gås: ["bil", "sol"],
   kanin: ["katt", "hus"],
   raket: ["ko", "mus"],

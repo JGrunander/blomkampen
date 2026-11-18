@@ -10,7 +10,7 @@ const newPairs = [
   ["trumma", "summa"],
   ["penna", "känna"],
   ["lampa", "trampa"],
-  ["cykel", "nyckel"],
+  ["strumpa", "pumpa"],
   ["gås", "lås"],
   ["kanin", "fin"],
   ["raket", "paket"],
@@ -31,7 +31,7 @@ describe("Bornholmslek sv Hitta rim – first 50 individual answer targets", () 
     trumma: ["bil", "häst"],
     penna: ["sol", "hund"],
     lampa: ["ko", "fisk"],
-    cykel: ["hus", "katt"],
+    strumpa: ["hus", "katt"],
     gås: ["bil", "sol"],
     kanin: ["katt", "hus"],
     raket: ["ko", "mus"],
@@ -49,6 +49,10 @@ describe("Bornholmslek sv Hitta rim – first 50 individual answer targets", () 
       expect(illustrations.every(Boolean),answer).toBe(true);
       expect(new Set(illustrations).size,answer).toBe(3);
     }
+  });
+  it("rejects the false cykel/nyckel rhyme and uses strumpa/pumpa", () => {
+    expect(base.some(([question,answer])=>question==="Vad rimmar på nyckel?" && answer==="cykel")).toBe(false);
+    expect(base.some(([question,answer])=>question==="Vad rimmar på pumpa?" && answer==="strumpa")).toBe(true);
   });
   it("keeps the spoken clue separate and all three pictures distinct", () => {
     for (const [answer,cue] of newPairs) {
