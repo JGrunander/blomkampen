@@ -22,7 +22,7 @@ const phonemeBlock = listening.split("  phonemes: [")[1]?.split("\n  ],\n  compo
 assert.ok(phonemeBlock, "Missing active phoneme bank");
 const recorded = [...phonemeBlock.matchAll(/\["Vilket ord bildar ljuden\?",\s*"([^"]+)"/g)].map(match => match[1]);
 
-let assertions = 3;
+let assertions = 5;
 assert.equal(recorded.length, candidates.existingRecordedTargets.length);
 assert.equal(candidates.tasks.length, candidates.newUnrecordedSourceCandidates);
 const targets = new Set(recorded), ids = new Set();
