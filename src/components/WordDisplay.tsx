@@ -35,7 +35,7 @@ const WordDisplay = ({ word, guessedLetters, gameOver, keepTogether = false, lan
           <motion.div
             key={index}
             className={`w-7 h-9 sm:w-10 sm:h-12 md:w-12 md:h-14 lg:w-14 lg:h-16 flex items-center justify-center ${
-              isNonLetter ? "" : "word-letter-well border-b-[3px] sm:border-b-4 border-amber-400"
+              isNonLetter ? "" : `word-letter-well ${showLetter ? "word-letter-well--filled" : "word-letter-well--empty"} border-b-[3px] sm:border-b-4 border-amber-400`
             }`}
             initial={reduceMotion ? false : { opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
