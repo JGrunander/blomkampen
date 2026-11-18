@@ -1,6 +1,7 @@
 import {describe, it, expect} from "vitest";
 import source from "../content/soundPlay/sv-memory-next50-draft.json";
 import {shortSoundPrompt} from "../content/soundPlayAdaptive";
+import {questionForSoundRound} from "../content/soundPlayQuestionCopy";
 import {soundPlayPictures, type SoundPlayRound} from "../content/swedishSoundPlayWords";
 
 describe("Swedish memory draft, 50 independent base tasks", () => {
@@ -37,6 +38,7 @@ describe("Swedish memory draft, 50 independent base tasks", () => {
         {stage:"memory",sequence:[...item.spokenSequence],position:item.correctPosition as 0|1|2}
       ];
       expect(shortSoundPrompt(round,"sv")).toBe(item.spokenSequence.join(" … "));
+      expect(questionForSoundRound("sv",round,"memory")).toBe(item.visibleQuestion);
       const incorrectPosition=(item.correctPosition+1)%item.spokenSequence.length as 0|1|2;
       expect(shortSoundPrompt([round[0],round[1],round[2],{stage:"memory",sequence:[...item.spokenSequence],position:incorrectPosition}],"sv")).toBeUndefined();
     }
