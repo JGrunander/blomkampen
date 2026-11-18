@@ -1182,8 +1182,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           {(audioIntroActive ? audioIntroMuted : muted) ? (
             <>
               <VolumeOff aria-hidden="true" className={`${audioIntroActive ? "w-7 h-7 sm:w-8 sm:h-8" : "w-3.5 h-3.5 sm:w-3 sm:h-3 group-active:w-5 group-active:h-5"} transition-all duration-300`} strokeWidth={2.5} />
-              <span aria-hidden="true" className={`pointer-events-none absolute -bottom-0.5 -right-0.5 flex items-center justify-center rounded-full border border-white bg-[#005557] text-white ${audioIntroActive ? "h-5 w-5" : "h-2.5 w-2.5"}`}>
-                <X className={audioIntroActive ? "h-3 w-3" : "h-1.5 w-1.5"} strokeWidth={3} />
+              <span aria-hidden="true" className={`pointer-events-none absolute -bottom-1 -right-1 flex items-center justify-center rounded-full border border-white bg-white text-black shadow-sm ${audioIntroActive ? "h-6 w-6" : "h-3 w-3"}`}>
+                <VolumeOff className={audioIntroActive ? "h-4 w-4" : "h-2 w-2"} strokeWidth={2.7} />
               </span>
             </>
           ) : (
