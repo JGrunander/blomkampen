@@ -157,7 +157,7 @@ const DifficultySettings = ({
   const selected = selectedWordLevels(difficulty);
   const levelLabels = wordLevelLabels[language];
   const available = { easy: hasEasyWords, medium: hasMediumWords, hard: hasHardWords };
-  const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? levelLabels.all : selected.map(level => levelLabels[level]).join(' + ');
+  const selectedLevelLabel = wordLevelDisabled ? t.wordDifficulty : toddlerMode && showToddlerAge ? t.toddlerActive : selected.length === 3 ? (language === 'sv' ? 'Alla' : levelLabels.all) : selected.map(level => levelLabels[level]).join(' + ');
   const levelBadgeClasses = {
     easy: "bg-transparent text-foreground",
     medium: "bg-transparent text-foreground",
@@ -232,6 +232,10 @@ const DifficultySettings = ({
           <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">
             {wordLevelDisabled || (toddlerMode && showToddlerAge) ? (
               <span className="inline-flex min-h-7 items-center justify-center rounded-full bg-transparent px-2 text-xs sm:text-sm font-bold text-foreground">{selectedLevelLabel}</span>
+            ) : selected.length === 3 ? (
+              <span className="inline-flex min-h-7 items-center justify-center rounded-full px-2 text-xs sm:text-sm font-bold text-foreground">
+                {selectedLevelLabel}
+              </span>
             ) : selected.map(level => (
               <span key={level} className={`inline-flex min-h-7 min-w-[3.25rem] sm:min-w-[3.75rem] items-center justify-center rounded-full px-1.5 text-xs sm:text-sm font-bold leading-none ${levelBadgeClasses[level]}`}>
                 {levelLabels[level]}
