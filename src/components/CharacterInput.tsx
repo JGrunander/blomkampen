@@ -12,7 +12,11 @@ const palettes=Object.fromEntries(['zh-Hans','ko'].map(l=>[l,Array.from(new Set(
 const kanaKeyboard=Array.from('ぬふあうえおやゆよわほへたていすかんなにらせちとしはきくまのりれけむつさそひこみもねるめろを');
 const koreanInitialOrder=[7,8,12,13,3,4,0,1,9,10,6,2,11,5,18,15,16,14,17];
 export function scriptKeys(language:ContentLanguage,layout:'alphabetical'|'keyboard',extraLetters:string[]=[]){
- const letters=language==='ja'?Array.from(alphabetFor('ja')):Array.from(new Set([...(palettes[language]??[]),...extraLetters.filter(c=>language==='ko'?/^[가-힣]$/u.test(c):/^[\u3400-\u9fff]$/u.test(c))]));
+ const letters=language==='ja'
+  ? Array.from(alphabetFor('ja'))
+  : Array.from(new Set([...(palettes[language]??[]),...extraLetters])).filter(character =>
+    language==='ko' ? /^[가-힣]$/u.test(character) : /^[\u3400-\u9fff]$/u.test(character)
+  );
  if(language==='ja')return layout==='alphabetical'?letters:[...kanaKeyboard.filter(c=>letters.includes(c)),...letters.filter(c=>!kanaKeyboard.includes(c))];
  if(language==='ko')return letters.sort((a,b)=>layout==='alphabetical'?a.localeCompare(b,'ko'):
  koreanInitialOrder.indexOf(Math.floor((a.charCodeAt(0)-0xAC00)/588))-koreanInitialOrder.indexOf(Math.floor((b.charCodeAt(0)-0xAC00)/588))||a.localeCompare(b,'ko'));
