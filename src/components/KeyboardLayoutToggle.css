@@ -41,14 +41,14 @@
   min-height: 35px;
   padding: 4px 6px;
   border-radius: 999px;
-  border: 1px solid #a3beab;
-  background: #f8f7f4;
-  color: #64806a;
+  border: 1px solid #d0c8bb;
+  background: #f8f5ed;
+  color: #6b6256;
   font-size: clamp(13px, 3.8vw, 20px);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -.02em;
-  box-shadow: 0 1px 2px rgba(51, 61, 50, .1);
+  box-shadow: none;
 }
 .keyboard-layout-switch__abc.is-selected {
   border-color: #438f53;
@@ -78,9 +78,9 @@
   min-height: 35px;
   padding: 4px clamp(4px, 1vw, 7px);
   gap: clamp(3px, .9vw, 5px);
-  border: 1.25px solid #a38cc8;
+  border: 1.25px solid #d0c8bb;
   border-radius: 999px;
-  background: transparent;
+  background: #f8f5ed;
 }
 .keyboard-layout-switch__keyboard.is-selected {
   border-color: #438f53;
@@ -100,14 +100,14 @@
   flex: 0 0 clamp(20px, 6vw, 25px);
   width: clamp(20px, 6vw, 25px);
   height: auto;
-  color: #694098;
+  color: #6b6256;
 }
 .keyboard-layout-switch__separator {
   display: block;
   flex: 0 0 1px;
   width: 1px;
   height: 24px;
-  background: #a78ec9;
+  background: #d0c8bb;
 }
 .keyboard-layout-switch__word {
   display: block;
@@ -119,7 +119,7 @@
   font-weight: 800;
   letter-spacing: -.025em;
   line-height: 1.05;
-  color: #6d4497;
+  color: #6b6256;
 }
 @media (max-width: 359px) {
   .keyboard-layout-switch { padding: 5px 6px; }
