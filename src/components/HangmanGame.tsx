@@ -54,7 +54,6 @@ import { getHintInLanguage, HintLanguage } from "@/utils/hintLanguageHelper";
 import { setAudioMuted, isAudioMuted } from "@/utils/audioMute";
 import {canUseDragDrop} from "@/utils/dragModePolicy";
 import { useAudioFirstVisit } from "@/hooks/useAudioFirstVisit";
-import { useSizeTextPreference } from "@/hooks/useSizeTextPreference";
 import { useSizeSettingsDismiss } from "@/hooks/useSizeSettingsDismiss";
 import {publishedWords} from '@/content/runtime';
 import {languageOptions,isContentLanguage} from '@/content/languages';
@@ -439,8 +438,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);
   const indicatorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeMenuOpen, setSizeMenuOpen] = useState(false);
-  const { hidden: sizeHelpHidden, hide: hideSizeHelp } = useSizeTextPreference();
-  const [sizeHelpClosed, setSizeHelpClosed] = useState(false);
   const sizePanelId = useId();
   const sizeMenuTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const [sizeButtonVisible, setSizeButtonVisible] = useState(true);
@@ -1253,16 +1250,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           opacity: 1,
           y: 0
         }}>
-          {!sizeHelpHidden && !sizeHelpClosed && (
-            <aside className="size-help-note" aria-label={sizeSettingsLabel}>
-              <button type="button" className="size-help-close" aria-label={gameText(language, "Stäng information", "Close information", "Затвори информације")} onClick={() => setSizeHelpClosed(true)}>×</button>
-              <p>{gameText(language, "Ändra spelets storlek med förstoringsglaset i blomman.", "Change the game size using the magnifying glass in the flower.", "Промени величину игре помоћу лупе у цвету.")}</p>
-              <label className="size-help-preference">
-                <input type="checkbox" onChange={(event) => { if (event.target.checked) hideSizeHelp(); }} />
-                <span>{gameText(language, "Visa inte denna text igen", "Do not show this text again", "Не приказуј овај текст поново")}</span>
-              </label>
-            </aside>
-          )}
           <h1 aria-label={gameTitles[language]} className="game-title-row mb-0 flex items-center justify-center">
             <span className="header-size-control">
               {/* The flower magnifier is the only entry point for size settings. */}
