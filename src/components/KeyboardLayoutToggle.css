@@ -9,10 +9,10 @@
   justify-content: center;
   align-items: center;
   flex-shrink: 0;
-  width: min(100%, 238.425px);
+  width: min(100%, 202.66125px);
   min-width: 0;
   min-height: 53px;
-  padding: 5px 8px;
+  padding: 5px 4px;
   border: 1.5px solid #f5e3a2;
   border-radius: 999px;
   background: #fffdfa;
@@ -29,17 +29,16 @@
   justify-content: space-between;
   width: 100%;
   min-width: 0;
-  gap: clamp(3px, 1vw, 6px);
+  gap: 3px;
 }
 .keyboard-layout-switch__abc {
   box-sizing: border-box;
-  flex: 0 0 27%;
-  min-width: 0;
+  flex: 0 0 auto;
   display: flex;
   justify-content: center;
   align-items: center;
   min-height: 35px;
-  padding: 4px 6px;
+  padding: 4px 2px;
   border-radius: 999px;
   border: 1px solid #d0c8bb;
   background: #f8f5ed;
@@ -58,7 +57,7 @@
 }
 .keyboard-layout-switch__arrows {
   display: inline-flex;
-  flex: 0 0 clamp(17px, 5.5vw, 25px);
+  flex: 0 0 clamp(15px, 4.5vw, 18px);
   align-items: center;
   justify-content: center;
   color: #716b62;
@@ -76,8 +75,8 @@
   flex: 1 1 auto;
   min-width: 0;
   min-height: 35px;
-  padding: 4px clamp(4px, 1vw, 7px);
-  gap: clamp(3px, .9vw, 5px);
+  padding: 4px 3px;
+  gap: 3px;
   border: 1.25px solid #d0c8bb;
   border-radius: 999px;
   background: #f8f5ed;
@@ -97,8 +96,8 @@
 }
 .keyboard-layout-switch__icon {
   display: block;
-  flex: 0 0 clamp(20px, 6vw, 25px);
-  width: clamp(20px, 6vw, 25px);
+  flex: 0 0 clamp(18px, 5vw, 21px);
+  width: clamp(18px, 5vw, 21px);
   height: auto;
   color: #6b6256;
 }
@@ -122,10 +121,7 @@
   color: #6b6256;
 }
 @media (max-width: 359px) {
-  .keyboard-layout-switch { padding: 5px 6px; }
-  .keyboard-layout-switch__inner { gap: 3px; }
-  .keyboard-layout-switch__abc { flex-basis: 26%; padding-inline: 4px; font-size: 12px; }
-  .keyboard-layout-switch__keyboard { padding-inline: 4px; gap: 3px; }
+  .keyboard-layout-switch__abc { font-size: 12px; }
   .keyboard-layout-switch__icon { flex-basis: 20px; width: 20px; }
   .keyboard-layout-switch__separator { height: 21px; }
   .keyboard-layout-switch__word { font-size: 10px; letter-spacing: -.045em; }
