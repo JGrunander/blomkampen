@@ -131,7 +131,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             onPointerDownOutside={event => event.preventDefault()}
           >
           <motion.div
-            className="bg-card rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-card max-w-sm lg:max-w-[32rem] w-full max-h-[calc(100dvh-2rem)] overflow-y-auto text-center"
+            className="bg-card rounded-[2rem] p-6 sm:p-8 lg:p-10 shadow-card max-w-sm lg:max-w-[32rem] w-full max-h-[calc(100dvh-2rem)] overflow-y-auto text-center [@media(min-width:768px)_and_(min-height:500px)]:[zoom:1.2] [@media(min-width:768px)_and_(min-height:500px)]:max-h-[calc((100dvh-2rem)/1.2)]"
             initial={reduceMotion ? false : { scale: 0, rotate: -10 }}
             animate={{ scale: 1, rotate: 0 }}
             exit={{ scale: 0, rotate: 10 }}
