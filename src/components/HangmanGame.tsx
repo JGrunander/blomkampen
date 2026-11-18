@@ -1175,14 +1175,14 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-14 h-14 sm:w-16 sm:h-16" : "w-7 h-7 sm:w-6 sm:h-6 active:w-10 active:h-10"} relative rounded-full border-[3px] border-black flex items-center justify-center transition-all duration-300 ease-out bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)] active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60`}
+          className={`${audioIntroActive ? "w-6 h-6" : "w-6 h-6"} relative rounded-full border-[3px] border-black flex items-center justify-center transition-all duration-300 ease-out bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)] active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60`}
           title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
           aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
           {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <VolumeOff aria-hidden="true" className={`${audioIntroActive ? "w-8 h-8 sm:w-9 sm:h-9" : "w-4 h-4 sm:w-3.5 sm:h-3.5 group-active:w-6 group-active:h-6"} text-white transition-all duration-300`} strokeWidth={3.4} />
+            <VolumeOff aria-hidden="true" className={`${"w-3.5 h-3.5"} text-white transition-all duration-300`} strokeWidth={3.4} />
           ) : (
-            <Volume2 aria-hidden="true" className={`${audioIntroActive ? "w-8 h-8 sm:w-9 sm:h-9" : "w-4 h-4 sm:w-3.5 sm:h-3.5 group-active:w-6 group-active:h-6"} text-black transition-all duration-300`} strokeWidth={2.6} />
+            <Volume2 aria-hidden="true" className={`${"w-3.5 h-3.5"} text-black transition-all duration-300`} strokeWidth={2.6} />
           )}
         </button>
       </div>}
