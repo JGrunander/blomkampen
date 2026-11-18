@@ -6,7 +6,7 @@ import {shortSoundPrompt} from "../content/soundPlayAdaptive";
 // combinations are never counted as new base exercises.
 const newPairs = [
   ["fisk", "disk"],
-  ["hand", "sand"],
+  ["strand", "brand"],
   ["trumma", "summa"],
   ["penna", "känna"],
   ["lampa", "trampa"],

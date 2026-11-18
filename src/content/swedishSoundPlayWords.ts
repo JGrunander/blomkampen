@@ -227,7 +227,7 @@ const rhymePrompts: Record<string, string> = {
   snö: "frö", ö: "snö", ring: "spring", fot: "rot", tand: "sand", mun: "tunn",
   // Independent pictured Swedish rhyme answers; the spoken cue is not the answer.
   fisk: "disk",
-  hand: "sand",
+  strand: "brand",
   trumma: "summa",
   penna: "känna",
   lampa: "trampa",

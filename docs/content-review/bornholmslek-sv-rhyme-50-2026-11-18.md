@@ -3,7 +3,7 @@
 38 befintliga avbildade svarsmål + **12 nya** = **50 skilda grundsvar i källbanken**; detta bevisar inte 50 verifierat spelbara produktionsövningar. Samtliga tidigare mål behålls.
 
 - **fisk** (bildsvar) – hör **disk**
-- **hand** (bildsvar) – hör **sand**
+- **strand** (bildsvar) – hör **brand**
 - **trumma** (bildsvar) – hör **summa**
 - **penna** (bildsvar) – hör **känna**
 - **lampa** (bildsvar) – hör **trampa**
