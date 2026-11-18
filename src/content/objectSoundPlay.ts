@@ -38,7 +38,7 @@ export const objectSoundCopy: Record<ContentLanguage, {mode: string; play: strin
 };
 // Natural sounds lack a reliably recognisable source for young children.
 // Keep only one clock task; ticking and alarm-clock pictures are too easy to confuse.
-const excludedListeningClips = new Set<string>(["rain", "snowstorm", "ticking"]);
+const excludedListeningClips = new Set<string>(["rain", "snowstorm", "ticking", "knock"]);
 
 export function objectSound(language: ContentLanguage, word: string) {
   const index = labels[language].indexOf(word);
@@ -50,15 +50,14 @@ export function objectSound(language: ContentLanguage, word: string) {
 // and avoid both ambiguous clock/phone choices and similar percussive sources.
 // Audio acceptance is separate; these are source-level semantic safeguards.
 const distractorClips: Record<string, readonly [string, string]> = {
-  knock: ["guitar", "engine"],
   phone: ["drum", "engine"],
-  piano: ["knock", "engine"],
+  piano: ["dog", "engine"],
   drum: ["flute", "guitar"],
   clock: ["guitar", "engine"],
   flute: ["engine", "dog"],
   siren: ["piano", "drum"],
   engine: ["flute", "dog"],
-  guitar: ["knock", "engine"],
+  guitar: ["dog", "engine"],
   dog: ["piano", "engine"],
 };
 export function objectSoundRounds(language: ContentLanguage): SoundPlayRound[] {

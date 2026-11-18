@@ -140,7 +140,7 @@ export const soundPlayWords: [word: string, picture: string, parts?: string][] =
   ["kyrka", "⛪", "kyr|ka"], ["skola", "🏫", "sko|la"],
   ["sjukhus", "🏥", "sjuk|hus"], ["fabrik", "🏭", "fa|brik"],
   ["torn", "🗼"], ["berg", "⛰️"], ["vulkan", "🌋", "vul|kan"],
-  ["strand", "🏖️"], ["ö", "🏝️", "ö"], ["skog", "🌲🌲"],
+  ["strand", "🏖️"], ["ö", "🏝️", "ö"], ["skog", "🌲"],
   ["träd", "🌳"], ["gran", "🌲"], ["palm", "🌴"],
   ["kaktus", "🌵", "kak|tus"], ["blomma", "🌼", "blom|ma"],
   ["ros", "🌹"], ["tulpan", "🌷", "tul|pan"],

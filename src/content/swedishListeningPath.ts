@@ -314,7 +314,7 @@ export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {
   // Never serve historical regn/klocka examples or their distractors.
-  // The shared object-sound source keeps 10 distinct, allowed clips.
+  // The shared object-sound source keeps 9 distinct, allowed clips.
   if (mode === "listen") return objectSoundRounds("sv");
   const rows = examples[mode];
   const activity = (answer: string) => mode === "phonemes" ? { clip: clips[answer] } : undefined;

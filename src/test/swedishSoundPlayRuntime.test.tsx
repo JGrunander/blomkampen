@@ -27,8 +27,8 @@ it("plays a sound file, replays it and stops it before feedback or a mode change
   hear();
   await waitFor(() => expect(clips).toHaveLength(2));
   expect(clips[0]).toBe(clips[1]);
-  expect(clips[0]).toContain("knock.mp3");
-  fireEvent.click(screen.getByRole("button", { name: "Dörr" }));
+  expect(clips[0]).toContain("phone.mp3");
+  fireEvent.click(screen.getByRole("button", { name: "Telefon" }));
   expect(screen.getByText("Rätt!")).toBeTruthy();
   view.rerender(<SwedishSoundPlay trainingMode="phonemes" />);
   expect(clips).toHaveLength(2);

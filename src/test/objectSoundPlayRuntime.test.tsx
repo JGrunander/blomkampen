@@ -92,9 +92,9 @@ describe("picture buttons play object sounds", () => {
       expect(soundButton.textContent).toBe(objectSoundCopy[language].play);
       fireEvent.click(soundButton);
       await waitFor(()=>expect(sources).toHaveLength(1));
-      expect(sources[0]).toContain("knock.mp3");
+      expect(sources[0]).toContain("phone.mp3");
       const round=objectSoundRounds(language)[0];
-      const expected=["knock","guitar","engine"];
+      const expected=["phone","drum","engine"];
       for (const [index,word] of round[2].entries()) {
         vi.mocked(speakText).mockClear();
         const button=screen.getAllByRole("button").find(button=>button.getAttribute("aria-label")?.endsWith(": "+word));
@@ -108,7 +108,7 @@ describe("picture buttons play object sounds", () => {
   }
   it("keeps every sound silent when muted", () => {
     render(<SwedishSoundPlay language="sv" trainingMode="listen" muted/>);
-    fireEvent.click(screen.getByRole("button",{name:"Spela upp: Dörr"}));
+    fireEvent.click(screen.getByRole("button",{name:"Spela upp: Telefon"}));
     expect(sources).toHaveLength(0);
     expect(speakText).not.toHaveBeenCalled();
   });
