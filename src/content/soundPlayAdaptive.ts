@@ -98,12 +98,13 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
   if(choices.length!==3||new Set(choices).size!==3)return undefined;
   return choices.join(" … ");
  }
- // Remember the three spoken words in their original order, independent of
+ // Remember two or three spoken words in their original order, independent of
  // shuffled picture buttons. Inconsistent target/position must not be guessed.
  if(activity?.sequence){
   const sequence=activity.sequence;
-  if(sequence.length!==3||activity.position===undefined||
-    sequence[activity.position]!==answer||new Set(sequence).size!==3)return undefined;
+  if((sequence.length!==2&&sequence.length!==3)||activity.position===undefined||
+    activity.position<0||activity.position>=sequence.length||
+    sequence[activity.position]!==answer||new Set(sequence).size!==sequence.length)return undefined;
   return sequence.join(" … ");
  }
  if(!activity?.stage||activity.stage==="rhyme"||activity.stage==="onset"){
