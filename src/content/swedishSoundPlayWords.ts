@@ -225,6 +225,19 @@ const rhymePrompts: Record<string, string> = {
   boll: "troll", buss: "puss", tåg: "såg", båt: "låt", bro: "bo",
   tält: "fält", slott: "blått", gran: "svan", ros: "mos", sten: "ren",
   snö: "frö", ö: "snö", ring: "spring", fot: "rot", tand: "sand", mun: "tunn",
+  // Independent pictured Swedish rhyme answers; the spoken cue is not the answer.
+  fisk: "disk",
+  hand: "sand",
+  trumma: "summa",
+  penna: "känna",
+  lampa: "trampa",
+  cykel: "nyckel",
+  gås: "lås",
+  kanin: "fin",
+  raket: "paket",
+  panda: "landa",
+  tiger: "stiger",
+  korg: "torg",
 };
 
 // One new round per unique picture word. Keep the nine original rounds intact.
