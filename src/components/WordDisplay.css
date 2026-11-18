@@ -1,16 +1,61 @@
-/* Shallow letter wells: open above, with an inset shadow and a golden front lip. */
+/* Letter wells with a gentle empty-stage spotlight. Geometry stays responsive
+   to the existing WordDisplay sizing and answer-fit layout. */
 .word-letter-well.word-letter-well {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   border-radius: .3rem .3rem .6rem .6rem;
   border-bottom-color: #efb324;
-  background: linear-gradient(to bottom, transparent 40%, #f4dfaa22 65%, #e8cf962e 88%, #fff8ddaa 100%);
-  box-shadow: inset 0 -8px 8px -9px #77502eaa, 0 2px 0 #d5a12b, 0 4px 5px #80522616;
+  background:
+    radial-gradient(ellipse 64% 30% at 50% 86%, #fff9dcba 0%, #ffecad55 55%, transparent 100%),
+    linear-gradient(to bottom, #fff7e326 0%, #f4dfaa28 65%, #e8cf9642 88%, #fff8ddbf 100%);
+  box-shadow:
+    inset 0 1px 2px #fff9e8bf,
+    inset 0 -8px 8px -9px #77502eaa,
+    0 2px 0 #d5a12b,
+    0 4px 5px #80522616;
   filter: none;
 }
+
+/* Soft triangular light cone and tiny recessed lamp at the top of each well. */
 .word-letter-well.word-letter-well::before {
-  content: ''; position: absolute; pointer-events: none;
-  inset-inline: 8%; bottom: .2rem; height: .45rem;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #72532c2b 0%, transparent 72%);
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 19% 5% at 50% 8%, #fffef9 0%, #fff8ce 55%, #eebd4e 78%, transparent 94%),
+    conic-gradient(from 160deg at 50% 8%, transparent 0deg, #fff6d000 8deg, #fffbe58a 19deg, #fffbe58a 21deg, #fff6d000 32deg, transparent 40deg);
+  opacity: .8;
 }
-.word-letter-well.word-letter-well > span { position: relative; z-index: 1; }
+
+/* A little illuminated platform at the base, below the letter glyph. */
+.word-letter-well.word-letter-well::after {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  width: 76%;
+  height: 14%;
+  left: 12%;
+  bottom: 9%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fffef1cf 0%, #ffebaa85 58%, transparent 79%);
+  box-shadow: 0 1px 1px #e5bb6d4d;
+}
+
+.word-letter-well.word-letter-well > span {
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 1px 1px #fff9e28a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-letter-well.word-letter-well,
+  .word-letter-well.word-letter-well::before,
+  .word-letter-well.word-letter-well::after {
+    animation: none;
+    transition: none;
+  }
+}
