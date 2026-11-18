@@ -1,4 +1,4 @@
-/* Letter wells retain their gentle inset depth, with a bright stage ring only
+/* Letter wells retain their gentle inset depth, with stage lighting only
    while the corresponding answer position is still empty. */
 .word-letter-well.word-letter-well {
   position: relative;
@@ -15,7 +15,26 @@
   filter: none;
 }
 
-/* Clear luminous oval ring at the floor; no spotlight or light source at top. */
+/* The beam starts at the ring and widens toward the top of the well. */
+.word-letter-well.word-letter-well--empty::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  inset: 0 0 16.5%;
+  background: conic-gradient(
+    from 0deg at 50% 110%,
+    #fff6c4f2 0deg,
+    #fff2b8d9 10deg,
+    #ffe18d8c 22deg,
+    #ffe18d00 37deg 323deg,
+    #ffe18d8c 338deg,
+    #fff2b8d9 350deg,
+    #fff6c4f2 360deg
+  );
+}
+
+/* A thin translucent rim surrounds the light source. */
 .word-letter-well.word-letter-well--empty::after {
   content: '';
   position: absolute;
@@ -26,7 +45,7 @@
   left: 12%;
   bottom: 9%;
   border-radius: 50%;
-  border: 1.5px solid #efbf52b8;
+  border: 1px solid #efbf529e;
   background: radial-gradient(ellipse at center, #fffef4f2 0%, #fff4c3d9 47%, #ffe49f70 66%, transparent 82%);
   box-shadow: 0 0 7px 2px #ffe7a6d9, inset 0 0 5px 1px #fffef4c9;
 }
