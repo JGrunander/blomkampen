@@ -1,12 +1,13 @@
 import {describe,expect,it} from "vitest";
 import {swedishOddOnsetSecond50} from "../content/swedishOddOnsetSecond50";
+import {swedishRemovePartSecond50} from "../content/swedishRemovePartSecond50";
 import {swedishOddOnsetRounds,swedishRemovePartRounds,swedishChallengeSourceIntegrity,swedishChallengeSpokenPrompt} from "../content/swedishOralChallenges";
 import {playableSoundRounds} from "../content/playableSoundRounds";
 import {createSoundPlayDeck,soundRoundStage} from "../content/soundRoundQueue";
 import {swedishPracticeModes} from "../content/swedishListeningPath";
 describe("svenska nya muntliga moment",()=>{
  it("has 100 independent odd-sound trios and reads the shuffled words in displayed order",()=>{
-  expect(swedishChallengeSourceIntegrity()).toEqual({odd:100,removal:55});
+  expect(swedishChallengeSourceIntegrity()).toEqual({odd:100,removal:105});
   expect(new Set(swedishOddOnsetRounds.map(r=>r[3]?.oralTaskId)).size).toBe(100);
   for(const r of swedishOddOnsetRounds){
    const choices=[r[2][2],r[2][0],r[2][1]];
@@ -15,10 +16,10 @@ describe("svenska nya muntliga moment",()=>{
    expect(text.toLocaleLowerCase("sv").indexOf(choices[0])).toBeLessThan(text.toLocaleLowerCase("sv").indexOf(choices[1]));
   }
  });
- it("has 50 independent compounds and 5 reverse-direction variations",()=>{
-  expect(swedishRemovePartRounds).toHaveLength(55);
-  expect(new Set(swedishRemovePartRounds.map(r=>r[3]?.compoundWord)).size).toBe(50);
-  expect(new Set(swedishRemovePartRounds.map(r=>[r[3]?.compoundWord,r[3]?.removedPart,r[1]].join("|"))).size).toBe(55);
+ it("has 100 independent compounds and 5 reverse-direction variations",()=>{
+  expect(swedishRemovePartRounds).toHaveLength(105);
+  expect(new Set(swedishRemovePartRounds.map(r=>r[3]?.compoundWord)).size).toBe(100);
+  expect(new Set(swedishRemovePartRounds.map(r=>[r[3]?.compoundWord,r[3]?.removedPart,r[1]].join("|"))).size).toBe(105);
   for(const r of swedishRemovePartRounds){
    expect(r[3]?.compoundWord?.replace(r[3]?.removedPart??"","")).toBe(r[1]);
    expect(r[3]?.answerExplanation).toContain(r[1]);
@@ -32,7 +33,7 @@ describe("svenska nya muntliga moment",()=>{
   expect(playableSoundRounds("sv","removePart")).toEqual(swedishRemovePartRounds);
   const mixed=createSoundPlayDeck(playableSoundRounds("sv","all"),"all",()=>0.4);
   expect(mixed.filter(r=>soundRoundStage(r)==="oddOnset")).toHaveLength(100);
-  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(55);
+  expect(mixed.filter(r=>soundRoundStage(r)==="removePart")).toHaveLength(105);
   const course=createSoundPlayDeck(playableSoundRounds("sv","course"),"course",()=>0.4);
   const order=[...new Set(course.map(soundRoundStage))];
   expect(order.indexOf("oddOnset")).toBeGreaterThan(order.indexOf("onset"));
@@ -51,5 +52,21 @@ describe("sv 100 distinct onset-picture trios",()=>{
    expect(sameSound).not.toBe(oddSound);
    expect(new Set([a,b,odd]).size).toBe(3);
   }
+ });
+});
+
+// Second 50: new compounds are independent sources, never a shuffled answer order.
+describe("sv remove-part second 50 source milestone",()=>{
+ it("contains 50 distinct compounds with exact natural component boundaries",()=>{
+  expect(swedishRemovePartSecond50).toHaveLength(50);
+  const previous=new Set(swedishRemovePartRounds.slice(0,55).map(r=>r[3]?.compoundWord));
+  const seen=new Set<string>();
+  for(const [compound,removed,remaining,wrong1,wrong2] of swedishRemovePartSecond50){
+   expect(seen.has(compound)||previous.has(compound)).toBe(false);
+   seen.add(compound);
+   expect(compound===removed+remaining||compound===remaining+removed).toBe(true);
+   expect(new Set([remaining,wrong1,wrong2]).size).toBe(3);
+  }
+  expect(seen.size).toBe(50);
  });
 });
