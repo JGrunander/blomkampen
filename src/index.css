@@ -798,21 +798,17 @@
   .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
 }
 
-/* Swap the desktop word game's title badge and corner control diameters. */
+/* Keep the title badge compact and give the corner controls more room on desktop. */
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
-  .word-game-shell[data-game-mode="word"] {
-    --game-corner-diameter: 24px;
-    --game-corner-desktop-scale: 1.32;
-  }
-
   .word-game-shell[data-game-mode="word"] .game-info-badge {
-    width: calc(var(--game-corner-diameter) * var(--game-corner-desktop-scale));
-    height: calc(var(--game-corner-diameter) * var(--game-corner-desktop-scale));
+    width: 23.4px;
+    height: 23.4px;
+    box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
   }
 
   .word-game-shell[data-game-mode="word"] .game-audio-corner,
   .word-game-shell[data-game-mode="word"] .game-fullscreen-corner {
-    scale: 0.975; /* 24px × 0.975 = 23.4px */
+    scale: 1.55;
   }
 }
 
