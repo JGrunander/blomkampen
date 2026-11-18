@@ -1182,7 +1182,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           {(audioIntroActive ? audioIntroMuted : muted) ? (
             <VolumeOff aria-hidden="true" className={`${"w-3.5 h-3.5"} text-white transition-all duration-300`} strokeWidth={3.4} />
           ) : (
-            <Volume2 aria-hidden="true" className={`${"w-3.5 h-3.5"} text-black transition-all duration-300`} strokeWidth={2.6} />
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="w-3.5 h-3.5 text-black transition-all duration-300" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M11 4.6 7.2 8.5H4.6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.6l3.8 3.9V4.6Z" />
+              <path d="M15 9.2a4 4 0 0 1 0 5.6" />
+              <path d="M18 6.3a8 8 0 0 1 0 11.4" />
+            </svg>
           )}
         </button>
       </div>}
