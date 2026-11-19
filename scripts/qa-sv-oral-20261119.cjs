@@ -3,12 +3,14 @@ const assert=require("node:assert/strict");
 const test=require("node:test");
 const data=require("../src/content/soundPlay/sv-oral-20261119-111-draft.json");
 const extra=require("../src/content/soundPlay/sv-oral-sentences-next40-20261119-draft.json");
-const rows=[...data.sentence,...extra.sentence,...data.syllables];
+const newSyllables=require("../src/content/soundPlay/sv-oral-syllables-next49-20261119-draft.json");
+const rows=[...data.sentence,...extra.sentence,...data.syllables,...newSyllables.syllables];
 test("explicit draft-only counts, no changes to the playable bank",()=>{
  assert.equal(data.status,"draft-not-integrated");
  assert.equal(data.sentence.length,60);assert.equal(extra.status,"draft-not-integrated");
  assert.equal(extra.sentence.length,40);assert.equal(data.syllables.length,51);
- assert.equal(new Set(rows.map(x=>x.id)).size,151);
+ assert.equal(newSyllables.status,"draft-not-integrated");assert.equal(newSyllables.syllables.length,49);
+ assert.equal(new Set(rows.map(x=>x.id)).size,200);
  assert.equal(new Set(rows.map(x=>x.spokenText.normalize("NFC").toLocaleLowerCase("sv"))).size,151);
 });
 test("exact reversible authored oral boundaries and answer counts",()=>{
@@ -39,4 +41,14 @@ test("the additional 40 sentences reach 100 separate candidate phrases without p
  for(const n of [2,3,4,5])assert.equal(distribution.get(n),10,"additional count "+n);
  assert.equal(data.sentence.length+extra.sentence.length,100);
  assert.equal(rows.filter(row=>row.variant==="sentence").length,100);
+});
+
+test("49 additional candidate clap words reach 100 without duplicating any target",()=>{
+ const distribution=new Map();
+ for(const row of newSyllables.syllables){
+  distribution.set(row.correctCount,(distribution.get(row.correctCount)??0)+1);
+  assert.equal(row.spokenUnits.join(""),row.spokenText,row.id);
+ }
+ for(const [count,number] of [[2,20],[3,19],[4,10]])assert.equal(distribution.get(count),number,"additional syllable count "+count);
+ assert.equal(rows.filter(row=>row.variant==="syllables").length,100);
 });
