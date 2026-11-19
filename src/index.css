@@ -806,6 +806,11 @@
   .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
 }
 
+.word-game-shell[data-game-mode="sound"] .game-fullscreen-corner {
+  transform: scale(1.25);
+  transform-origin: top right;
+}
+
 /* Keep the title badge compact and give the corner controls more room on desktop. */
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .word-game-shell[data-game-mode="word"] .game-info-badge {
