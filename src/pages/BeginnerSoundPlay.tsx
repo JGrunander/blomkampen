@@ -3,7 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
-import { swedishBeginnerDraftBanks } from "@/content/beginnerSwedishThreeLevelDraft";
+import { swedishBeginnerDraftBanks, swedishMediumCandidates, swedishHardCandidates } from "@/content/beginnerSwedishThreeLevelDraft";
+import { beginnerDraftReleaseReady, swedishThreeLevelReleaseReview } from "@/content/beginnerDraftReleaseGate";
 import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
 import { newBeginnerSession, beginnerAdvance, beginnerCurrent, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
 import { alphabetFor } from "@/utils/gameLanguageRules";
@@ -35,7 +36,12 @@ export default function BeginnerSoundPlay({
   muted?: boolean;
 }) {
   const bank = beginnerWords[language] ?? [];
-  const banks = language === "sv" ? swedishBeginnerDraftBanks : null;
+  // Drafts are present in GitHub, but must not become selectable game rounds
+  // until all 100 new candidates AND the reviewed project build are approved.
+  const threeLevelsApproved = beginnerDraftReleaseReady(
+    swedishMediumCandidates, swedishHardCandidates, swedishThreeLevelReleaseReview,
+  );
+  const banks = language === "sv" && threeLevelsApproved ? swedishBeginnerDraftBanks : null;
   const [roundIndex, setRoundIndex] = useState(0);
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
   const level:BeginnerLevel = session?.level ?? "easy";
