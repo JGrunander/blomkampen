@@ -3,7 +3,7 @@
  */
 import type {BeginnerLevel,BeginnerRound} from "./beginnerThreeLevelPolicy";
 export type BeginnerBanks = Record<BeginnerLevel,readonly BeginnerRound[]>;
-export type BeginnerBag = Readonly<{order:readonly number[];next:number}>;
+export type BeginnerBag = Readonly<{order:readonly number[];next:number;deferred?:readonly number[]}>;
 export type BeginnerSession = Readonly<{
  level:BeginnerLevel;
  bags:Readonly<Record<BeginnerLevel,BeginnerBag>>;
@@ -23,22 +23,37 @@ function shuffle(length:number,random:()=>number):number[] {
  return indices;
 }
 function take(bag:BeginnerBag,bank:readonly BeginnerRound[],last:string|null,random:()=>number) {
- let order=[...bag.order],next=bag.next,skipped=0;
- for(let attempts=0;attempts<3;attempts++){
-  if(next===order.length){order=shuffle(bank.length,random);next=0;}
-  if(!order.length)throw new Error("Empty beginner level");
-  if(last!==null&&norm(bank[order[next]].word)===norm(last)){
-   const alternative=order.findIndex((index,pos)=>pos>next&&norm(bank[index].word)!==norm(last));
+ let order=[...bag.order],next=bag.next,deferred=[...(bag.deferred??[])],postponed=0;
+ const clashes=(index:number)=>last!==null&&norm(bank[index].word)===norm(last);
+ for(let attempts=0;attempts<Math.max(4,bank.length+1);attempts++){
+  // Previously postponed words still belong to their original bag.
+  // Play one as soon as it no longer repeats the prior target.
+  const ready=deferred.findIndex(index=>!clashes(index));
+  if(ready>=0){
+   const [index]=deferred.splice(ready,1);
+   return {bag:{order,next,deferred} as BeginnerBag,index,skipped:postponed};
+  }
+  if(next===order.length){
+   order=shuffle(bank.length,random).filter(index=>!deferred.includes(index));
+   next=0;
+  }
+  if(!order.length)throw new Error("Cannot select a distinct beginner target");
+  if(clashes(order[next])){
+   const alternative=order.findIndex((index,pos)=>pos>next&&!clashes(index));
    if(alternative>next)[order[next],order[alternative]]=[order[alternative],order[next]];
-   else {
-    // The sole remaining target collides with the preceding level's last word.
-    // Consume it without displaying; a new bag takes priority over immediate repeat.
-    next++;skipped++;continue;
+   else{
+    // The last word of this bag is the previous level's displayed word.
+    // Defer it to the next safe turn. Never silently consume/drop it.
+    deferred.push(order[next]);
+    order=shuffle(bank.length,random).filter(index=>!deferred.includes(index));
+    next=0;
+    postponed++;
+    continue;
    }
   }
-  return {bag:{order,next:next+1} as BeginnerBag,index:order[next],skipped};
+  return {bag:{order,next:next+1,deferred} as BeginnerBag,index:order[next],skipped:postponed};
  }
- throw new Error("No non-repeating beginner candidate found");
+ throw new Error("Insufficient distinct beginner targets to avoid immediate repetition");
 }
 export function newBeginnerSession(banks:BeginnerBanks,random:()=>number=Math.random):BeginnerSession {
  for(const level of levels)if(banks[level].length!==50)throw new Error(level+" must have 50 exercises");
