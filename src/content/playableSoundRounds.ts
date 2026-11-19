@@ -298,7 +298,13 @@ export function playableSoundRounds(language: ContentLanguage, mode: PracticeMod
     const banks = [objectSoundRounds(language), buildMode(language, "rhyme", pictures),
       tapRounds("sentence"), tapRounds("syllables"), [...guidedRounds("compounds"),...swedishProgressiveBlendRounds()],
       swedishRemovePartRounds, buildMode(language, "onset", pictures), swedishOddOnsetRounds,
-      guidedRounds("ending"), guidedRounds("phonemes")];
+      guidedRounds("ending"), guidedRounds("phonemes"),
+      // The approved Bornholmslek listening-memory exercise is included in
+      // All modes and Course; the separate paused Memory game stays untouched.
+      // Additional shuffled answer choices are not counted as base tasks.
+      buildMode(language, "first", pictures),
+      buildMode(language, "middle", pictures),
+      buildMode(language, "last", pictures)];
     const block = mode === "course" ? 3 : 1;
     const rounds: SoundPlayRound[] = [];
     for (let start = 0; start < Math.max(...banks.map(bank => bank.length)); start += block) {
