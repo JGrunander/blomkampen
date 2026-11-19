@@ -1,6 +1,8 @@
 import {swedishFinalSound} from "./swedishFinalSounds";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
+import {additionalSwedishSentencesNext50} from "./swedishSentenceNext50";
+import {swedishSyllablesNext50} from "./swedishSyllablesNext50";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
 
 export const swedishPracticeModes = [
@@ -300,7 +302,9 @@ export const swedishSyllableCounts: readonly [string, number][] = [
 
 export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
   const existing = mode === "sentence" ? swedishSentenceCounts : swedishSyllableCounts;
-  const expansion = mode === "sentence" ? additionalSwedishSentences : additionalSwedishSyllables;
+  const expansion = mode === "sentence"
+    ? [...additionalSwedishSentences, ...additionalSwedishSentencesNext50]
+    : [...additionalSwedishSyllables, ...swedishSyllablesNext50];
   // Preserve all original rounds, then append genuinely new base questions only.
   const seen = new Set(existing.map(([word]) => word.toLocaleLowerCase("sv")));
   const extra = expansion.filter(([word]) => {
