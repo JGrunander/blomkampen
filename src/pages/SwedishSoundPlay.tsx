@@ -316,7 +316,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }, [muted]);
   const activity = round[3];
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
-  const revealedAnswer = activity?.taps && (solved || wrongChecks >= 3) ? soundTapReveal(round, language) : null;
+  const revealedAnswer = activity?.taps && (solved || wrongChecks >= 2) ? soundTapReveal(round, language) : null;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
@@ -389,33 +389,33 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
   return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={local?.name ?? (english ? "Sound Games" : "Bornholmslek")} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
-      <div className="flex w-full justify-center sm:-mt-12" data-testid="sound-play-reveal-place">
-        {revealedAnswer ? (
-          <div data-testid="sound-play-revealed-answer" className="sound-play-answer-reveal flex w-full min-h-[166px] flex-col items-center justify-center gap-3 rounded-[2rem] border-4 border-white bg-gradient-to-br from-purple-100 via-fuchsia-100 to-purple-200 p-4 text-purple-950 shadow-md sm:min-h-[210px] sm:p-5">
-            <span className="rounded-full border-2 border-white bg-yellow-100 px-5 py-2 text-base font-black shadow-sm sm:text-lg">
-              {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
-            </span>
-            <div aria-label={revealedAnswer.spokenText} className="flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-2 rounded-3xl bg-white/85 px-3 py-3 text-lg font-black leading-snug sm:px-5 sm:text-2xl">
-              {revealedAnswer.parts.map((part, partIndex) => (
-                <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
-                  {partIndex > 0 && <span aria-hidden="true" className="font-bold text-purple-800">|</span>}
-                  <span className={"min-w-0 max-w-full break-words rounded-xl px-1.5 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex % 4]}>
-                    {part}
-                  </span>
-                </span>
-              ))}
-            </div>
-            <strong className="rounded-full bg-white/80 px-4 py-1 text-base font-black tabular-nums sm:text-lg">{revealedAnswer.countLabel}</strong>
-          </div>
-        ) : (
-          <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
-        )}
+      <div className="flex w-full justify-center sm:-mt-12">
+        <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
       </div>
       {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">Sätt ihop ord · {blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
       {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
         {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : chinese ? "循序练习" : korean ? "차근차근 연습" : japanese ? "じゅんばんにれんしゅう" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
       </p>}
       <>
+      {revealedAnswer && (
+        <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
+          className="sound-play-answer-reveal mb-1 w-full max-w-full rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-purple-950 shadow-md sm:px-4 sm:py-4">
+          <div className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
+            {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
+          </div>
+          <div className="flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+            {revealedAnswer.parts.map((part,partIndex) => (
+              <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
+                {partIndex>0 && <span aria-hidden="true" className="shrink-0 font-black text-purple-950">|</span>}
+                <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
+                  {part}
+                </span>
+              </span>
+            ))}
+          </div>
+          <strong className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+        </div>
+      )}
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
         <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
           <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
