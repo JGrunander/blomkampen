@@ -100,16 +100,14 @@ describe("Bornholmslek beginner – randomized three-level physical keyboard",()
   complete();
   expect(playBornholmslekSuccessTone).toHaveBeenCalledWith({correct:true,alreadySolved:false,muted:true});
  });
- it("Medium and Hard begin with all slots empty; Hard uses authored incorrect letters",()=>{
+ it("shows the reviewed Easy bank without exposing unreleased Medium/Hard candidates",()=>{
   render(<BeginnerSoundPlay language="sv" />);
-  fireEvent.click(screen.getByRole("button",{name:"Medel"}));
-  expect(slots()).toBe("___");expect(visible()).toHaveLength(5);
-  fireEvent.click(screen.getByRole("button",{name:"Svår"}));
-  expect(slots()).toBe("___");expect(visible()).toHaveLength(5);
-  const candidate=swedishBeginnerDraftBanks.hard.find(x=>x.word===word());
-  expect(candidate).toBeTruthy();
-  expect(visible()).toContain(candidate!.incorrectKeys[0]);
-  expect(visible()).toContain(candidate!.incorrectKeys[1]);
+  expect(slots()).toBe(word()[0]+"__");
+  expect(visible()).toHaveLength(5);
+  expect(screen.queryByRole("button",{name:"Medel"})).toBeNull();
+  expect(screen.queryByRole("button",{name:"Svår"})).toBeNull();
+  expect(swedishBeginnerDraftBanks.medium.every(row=>row.playable===false)).toBe(true);
+  expect(swedishBeginnerDraftBanks.hard.every(row=>row.nativeSpeechApproved===false)).toBe(true);
  });
  it("muting never replays the clue until the child clicks Hör",()=>{
   vi.mocked(speakText).mockClear();
