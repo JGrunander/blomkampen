@@ -46,6 +46,21 @@ describe("Beginner three-level queue",()=>{
    expect(beginnerCurrent(state,banks).word).not.toEqual(last);
   }
  });
+ it("defers rather than drops the final overlapping word after a level change",()=>{
+  const banks=mockBanks(true);
+  const initial=newBeginnerSession(banks,()=>0.17);
+  const word=banks.easy[0].word;
+  const overlap=banks.medium.findIndex(row=>row.word===word);
+  const order=[...banks.medium.keys()].filter(index=>index!==overlap).concat(overlap);
+  const forced={...initial,level:"easy" as const,current:0,
+    bags:{...initial.bags,medium:{order,next:49}}};
+  const next=beginnerAdvance(forced,banks,"medium",()=>0.17);
+  expect(beginnerCurrent(next,banks).word).not.toBe(word);
+  expect(next.bags.medium.deferred).toEqual([overlap]);
+  const after=beginnerAdvance(next,banks,"medium",()=>0.17);
+  expect(beginnerCurrent(after,banks).word).toBe(word);
+  expect(after.bags.medium.deferred).toEqual([]);
+ });
  it("each bag consumes targets without replacement during an uninterrupted cycle",()=>{
   const banks=mockBanks(true);
   let state=newBeginnerSession(banks,()=>0.17);
