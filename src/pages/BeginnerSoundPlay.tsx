@@ -221,6 +221,7 @@ export default function BeginnerSoundPlay({
           className={"min-h-11 rounded-xl border-2 px-4 py-2 font-extrabold " + (level===value?"border-emerald-700 bg-emerald-100":"border-slate-300 bg-white")}
           onClick={()=>{
             if(level===value)return;
+            newWordUndo.clear();
             playbackToken.current++;cancelSpeech();stopBornholmslekSuccessTone();
             setSession(old=>old && banks?beginnerAdvance(old,banks,value):old);
             setGuessedLetters(new Set());setWrongGuesses(0);setGuessHistory([]);setAudioIssue("");
