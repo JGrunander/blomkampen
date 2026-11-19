@@ -6,6 +6,14 @@ import type { ContentLanguage } from "@/content/validation";
 
 it.each<[ContentLanguage, string, string[]]>([
   ["sv", "Motorcykel", ["Mo", "tor", "cy", "kel"]],
+  ["sv", "Telefon", ["Te", "le", "fon"]],
+  ["sv", "Ambulans", ["Am", "bu", "lans"]],
+  ["sv", "Trumma", ["Trum", "ma"]],
+  ["sv", "Elefant", ["E", "le", "fant"]],
+  ["sv", "Gitarr", ["Gi", "tarr"]],
+  ["sv", "Banan", ["Ba", "nan"]],
+  ["sv", "Blomma", ["Blom", "ma"]],
+  ["sv", "Flöjt", ["Flöjt"]],
   ["sv", "Krokodil", ["Kro", "ko", "dil"]],
   ["en", "Motorcycle", ["Mo", "tor", "cy", "cle"]],
   ["fi", "Kukka", ["Kuk", "ka"]],
