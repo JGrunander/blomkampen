@@ -399,7 +399,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               {revealedAnswer.parts.map((part, partIndex) => (
                 <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
                   {partIndex > 0 && <span aria-hidden="true" className="font-bold text-purple-800">|</span>}
-                  <span className={["break-words rounded-xl px-1.5 py-1", "bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][1 + partIndex % 4]}>
+                  <span className={"min-w-0 max-w-full break-words rounded-xl px-1.5 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex % 4]}>
                     {part}
                   </span>
                 </span>
