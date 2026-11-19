@@ -11,7 +11,7 @@ test("explicit draft-only counts, no changes to the playable bank",()=>{
  assert.equal(extra.sentence.length,40);assert.equal(data.syllables.length,51);
  assert.equal(newSyllables.status,"draft-not-integrated");assert.equal(newSyllables.syllables.length,49);
  assert.equal(new Set(rows.map(x=>x.id)).size,200);
- assert.equal(new Set(rows.map(x=>x.spokenText.normalize("NFC").toLocaleLowerCase("sv"))).size,151);
+ assert.equal(new Set(rows.map(x=>x.spokenText.normalize("NFC").toLocaleLowerCase("sv"))).size,200);
 });
 test("exact reversible authored oral boundaries and answer counts",()=>{
  for(const row of rows){
@@ -36,7 +36,7 @@ test("the additional 40 sentences reach 100 separate candidate phrases without p
  const distribution=new Map();
  for(const row of extra.sentence){
   distribution.set(row.correctCount,(distribution.get(row.correctCount)??0)+1);
-  assert.equal(row.spokenText.split(/\\s+/u).length,row.correctCount,row.id);
+  assert.equal(row.spokenText.split(/\s+/u).length,row.correctCount,row.id);
  }
  for(const n of [2,3,4,5])assert.equal(distribution.get(n),10,"additional count "+n);
  assert.equal(data.sentence.length+extra.sentence.length,100);
@@ -62,7 +62,7 @@ test("new oral candidates do not duplicate the actual 132 sentence / 138 syllabl
  const extract=(text,name)=>{
   const block=text.split("export const "+name+":")[1]?.split("];")[0];
   assert.ok(block,"missing source bank "+name);
-  const words=[...block.matchAll(/\\[\\s*"([^"]+)"\\s*,\\s*\\d+(?:\\s*,\\s*"[^"]+")?\\s*\\]/gu)].map(match=>match[1]);
+  const words=[...block.matchAll(/\[\s*"([^"]+)"\s*,\s*\d+(?:\s*,\s*"[^"]+")?\s*\]/gu)].map(match=>match[1]);
   assert.ok(words.length>0,"unreadable source bank "+name);
   return words;
  };
