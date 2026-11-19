@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
 import { beginnerChoices } from "@/content/beginnerWords";
@@ -29,18 +29,20 @@ vi.mock("@/components/Keyboard", () => ({
 }));
 
 describe("Blomkampen nybörjare – actual beginner page keyboard routing", () => {
-  it("shows the solved answer above the keyboard and replays the word rather than the clue", () => {
+  it("shows a separate result, replays the answer and starts the next round", () => {
     render(<BeginnerSoundPlay language="sv" />);
     expect(screen.queryByRole("button", { name: "Läs upp igen" })).toBeNull();
     for (const key of ["S", "O", "L"]) fireEvent.keyDown(window, { key });
-    expect(screen.queryByText("Rätt! SOL 🌸")).toBeNull();
-    const replay = screen.getByRole("button", { name: "Läs upp igen" });
-    expect(replay.compareDocumentPosition(screen.getByTestId("beginner-keys")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const result = within(screen.getByRole("dialog", { name: /BRA JOBBAT!/ }));
+    expect(result.getByText("SOL")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Nytt ord" })).toBeNull();
+    const replay = result.getByRole("button", { name: "Läs upp igen" });
     vi.mocked(speakText).mockClear();
     fireEvent.click(replay);
     expect(speakText).toHaveBeenCalledWith("SOL", "sv");
-    fireEvent.click(screen.getByRole("button", { name: "Nytt ord" }));
-    expect(screen.queryByRole("button", { name: "Läs upp igen" })).toBeNull();
+    fireEvent.click(result.getByRole("button", { name: "Nästa" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByTestId("beginner-slots").textContent).toBe("___");
   });
 
   it("honors mute when replaying a solved answer", () => {
