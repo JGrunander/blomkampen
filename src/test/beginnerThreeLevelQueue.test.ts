@@ -13,9 +13,9 @@ function source(prefix:string):Candidate[] {
  });
 }
 function mockBanks(reuseAcrossLevels=false) {
- const easy=source("K");
- const medium=reuseAcrossLevels?easy:source("L");
- const hard=reuseAcrossLevels?easy:source("M");
+ const easy=source("X");
+ const medium=reuseAcrossLevels?easy:source("Y");
+ const hard=reuseAcrossLevels?easy:source("Z");
  return makeBeginnerLevelBanks(easy,medium,hard);
 }
 describe("Beginner three-level queue",()=>{
