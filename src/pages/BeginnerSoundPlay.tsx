@@ -71,7 +71,10 @@ export default function BeginnerSoundPlay({
     [current, language, roundIndex, banks, session],
   );
   // The drafted 100 new Swedish words have not been translated into other clue languages.
-  const clueAvailable = !banks || hintLanguage === "sv";
+  // A clue authored for the training language must never be pronounced as if
+  // it were a translated clue in another language. Enable mixed pairs only
+  // after a reviewed clue-by-clue mapping actually exists.
+  const clueAvailable = hintLanguage === language;
 
   useEffect(() => {
     setRoundIndex(0);
