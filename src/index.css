@@ -1544,6 +1544,11 @@
   }
 }
 
+.word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span,
+.word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex > span {
+  font-size: clamp(0.75rem, 2.4vw, 1.00625rem);
+}
+
 /* Portrait phones: keep the three ordinary game selectors on one compact row.
    Shared/teacher and special-category menus keep their existing layout.
    Each trigger retains a 44px tap target; popover panels are not resized. */
@@ -1610,8 +1615,9 @@
     gap: 2px;
     padding-inline: 4px;
   }
-  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span {
-    font-size: clamp(10px, 2.5vw, 12px);
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span,
+  .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex > span {
+    font-size: clamp(10px, 2.8vw, 13px);
   }
   .word-game-shell[data-game-mode="word"] .menu-row .difficulty-settings-trigger > span.flex {
     max-width: 16vw;
