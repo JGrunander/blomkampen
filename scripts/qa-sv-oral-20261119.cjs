@@ -52,3 +52,26 @@ test("49 additional candidate clap words reach 100 without duplicating any targe
  for(const [count,number] of [[2,20],[3,19],[4,10]])assert.equal(distribution.get(count),number,"additional syllable count "+count);
  assert.equal(rows.filter(row=>row.variant==="syllables").length,100);
 });
+
+test("new oral candidates do not duplicate the actual 132 sentence / 138 syllable source targets",()=>{
+ const fs=require("node:fs");
+ const path=require("node:path");
+ const source=(file)=>fs.readFileSync(path.join(__dirname,"../src/content",file),"utf8");
+ const core=source("swedishListeningPath.ts");
+ const extension=source("swedishListeningExpansion20261112.ts");
+ const extract=(text,name)=>{
+  const block=text.split("export const "+name+":")[1]?.split("];")[0];
+  assert.ok(block,"missing source bank "+name);
+  const words=[...block.matchAll(/\\[\\s*"([^"]+)"\\s*,\\s*\\d+(?:\\s*,\\s*"[^"]+")?\\s*\\]/gu)].map(match=>match[1]);
+  assert.ok(words.length>0,"unreadable source bank "+name);
+  return words;
+ };
+ const sentences=[...extract(core,"swedishSentenceCounts"),...extract(extension,"additionalSwedishSentences")];
+ const syllables=[...extract(core,"swedishSyllableCounts"),...extract(extension,"additionalSwedishSyllables")];
+ const knownSentences=new Set(sentences.map(s=>s.toLocaleLowerCase("sv")));
+ const knownSyllables=new Set(syllables.map(s=>s.toLocaleLowerCase("sv")));
+ for(const row of rows){
+  const known=row.variant==="sentence"?knownSentences:knownSyllables;
+  assert.equal(known.has(row.spokenText.toLocaleLowerCase("sv")),false,"active duplicate: "+row.id+" "+row.spokenText);
+ }
+});
