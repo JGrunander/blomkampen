@@ -34,6 +34,13 @@ it("keeps the answer hidden after one mistake, then shows it above Rätt after t
   expect(reveal.textContent).toContain("2 ord");
   // The answer card is the row immediately preceding the unchanged status/Next header.
   expect(reveal.nextElementSibling).toBe(screen.getByRole("heading",{name:/Hur många ord/i}).closest("header"));
+  // The reveal panel starts in the same left column as Rätt instead of
+  // appearing centred above the whole question/Next row.
+  expect(reveal.className).toContain("self-start");
+  expect(reveal.className).toContain("text-left");
+  expect(reveal.className).toContain("max-w-[23rem]");
+  expect(reveal.querySelector(".justify-start")).toBeTruthy();
+  expect(reveal.nextElementSibling?.querySelector(".sound-play-feedback-slot")).toBeTruthy();
   fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByTestId("flower")).toBeTruthy();
