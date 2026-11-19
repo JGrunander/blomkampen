@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
 import BeginnerSoundPlay from '@/pages/BeginnerSoundPlay';
-import { swedishBeginnerDraftBanks } from '@/content/beginnerSwedishThreeLevelDraft';
+import { beginnerChoices, beginnerSwedishWords } from '@/content/beginnerWords';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/content/runtime', () => ({ publishedCatalog: { categories: [], entries: [], languageVariants: { sv: { locale: 'sv-SE' }, en: { locale: 'en-GB' } } }, publishedWords: () => [{ word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' }, { word: 'HUS', hint: 'Här bor man.', category: 'Natur', difficulty: 'easy' }] }));
@@ -44,9 +44,11 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     mount();
     const old = word();
     press(mode === 'beginner' ? old[1] : old[0]);
-    // Beginner's two wrong keys come from the authored 50-word Easy source.
-    const candidate = swedishBeginnerDraftBanks.easy.find(row=>row.word===old);
-    press(mode === 'beginner' ? candidate!.incorrectKeys[0] : 'Z');
+    // The approved Easy bank uses the original keyboard's five visible
+    // letters. An unapproved source candidate must not determine this test.
+    const beginnerIncorrect = [...beginnerChoices(old, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'], 0)]
+      .find(letter => !old.includes(letter))!;
+    press(mode === 'beginner' ? beginnerIncorrect : 'Z');
     const letters = screen.getByTestId('round').textContent;
     const errors = screen.getByTestId('errors').textContent;
     expect(errors).toBe('1');
@@ -92,6 +94,6 @@ it('clears beginner undo on a language switch and cannot restore a Swedish round
   next(); rerender(<BeginnerSoundPlay language="en" />);
   expect(screen.queryByRole('button', { name: /^(↶ Ångra|Ångra nytt ord)$/ })).not.toBeInTheDocument();
   rerender(<BeginnerSoundPlay language="sv" />);
-  expect(swedishBeginnerDraftBanks.easy.some(row=>row.word===word())).toBe(true);
+  expect(beginnerSwedishWords.some(row=>row.word===word())).toBe(true);
   expect(screen.getByTestId('round').textContent).toBe(word()[0]);
 });
