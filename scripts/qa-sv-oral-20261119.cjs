@@ -2,12 +2,14 @@
 const assert=require("node:assert/strict");
 const test=require("node:test");
 const data=require("../src/content/soundPlay/sv-oral-20261119-111-draft.json");
-const rows=[...data.sentence,...data.syllables];
+const extra=require("../src/content/soundPlay/sv-oral-sentences-next40-20261119-draft.json");
+const rows=[...data.sentence,...extra.sentence,...data.syllables];
 test("explicit draft-only counts, no changes to the playable bank",()=>{
  assert.equal(data.status,"draft-not-integrated");
- assert.equal(data.sentence.length,60);assert.equal(data.syllables.length,51);
- assert.equal(new Set(rows.map(x=>x.id)).size,111);
- assert.equal(new Set(rows.map(x=>x.spokenText.normalize("NFC").toLocaleLowerCase("sv"))).size,111);
+ assert.equal(data.sentence.length,60);assert.equal(extra.status,"draft-not-integrated");
+ assert.equal(extra.sentence.length,40);assert.equal(data.syllables.length,51);
+ assert.equal(new Set(rows.map(x=>x.id)).size,151);
+ assert.equal(new Set(rows.map(x=>x.spokenText.normalize("NFC").toLocaleLowerCase("sv"))).size,151);
 });
 test("exact reversible authored oral boundaries and answer counts",()=>{
  for(const row of rows){
@@ -26,4 +28,15 @@ test("different task lengths and no claimed new media",()=>{
   for(const number of [2,3,4]) assert.ok(matches.some(r=>r.correctCount===number),mode+" count "+number);
  }
  for(const row of rows){assert.equal(row.newAudioClips,0);assert.equal(row.newPictureAssets,0);}
+});
+
+test("the additional 40 sentences reach 100 separate candidate phrases without padding",()=>{
+ const distribution=new Map();
+ for(const row of extra.sentence){
+  distribution.set(row.correctCount,(distribution.get(row.correctCount)??0)+1);
+  assert.equal(row.spokenText.split(/\\s+/u).length,row.correctCount,row.id);
+ }
+ for(const n of [2,3,4,5])assert.equal(distribution.get(n),10,"additional count "+n);
+ assert.equal(data.sentence.length+extra.sentence.length,100);
+ assert.equal(rows.filter(row=>row.variant==="sentence").length,100);
 });
