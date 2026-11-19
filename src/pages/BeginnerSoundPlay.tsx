@@ -46,6 +46,9 @@ export default function BeginnerSoundPlay({
   // The approved Easy-only 50-word bank still needs its own shuffled bag while
   // the 100 Medium/Hard draft words remain explicitly blocked from release.
   const [fallbackDeck, setFallbackDeck] = useState<BeginnerEasyDeck>(() => initialBeginnerEasyDeck(bank.length));
+  // Avoid a second initial shuffle: that would change the first word after
+  // React mounts and could trigger a second automatic clue playback.
+  const fallbackDeckLanguage = useRef(language);
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
   const level:BeginnerLevel = session?.level ?? "easy";
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
@@ -85,7 +88,10 @@ export default function BeginnerSoundPlay({
 
   useEffect(() => {
     setRoundIndex(0);
-    setFallbackDeck(initialBeginnerEasyDeck(bank.length));
+    if (fallbackDeckLanguage.current !== language) {
+      fallbackDeckLanguage.current = language;
+      setFallbackDeck(initialBeginnerEasyDeck(bank.length));
+    }
     setSession(banks ? newBeginnerSession(banks) : null);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
