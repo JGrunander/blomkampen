@@ -5,6 +5,10 @@
 import type { ContentLanguage } from "./validation";
 import type { SoundPlayRound } from "./swedishSoundPlayWords";
 import { norwegianSentenceSource, norwegianSyllableSource } from "./norwegianListeningPath";
+import { frenchSentenceSource, frenchSyllableSource } from "./frenchListeningPath";
+import { germanSentenceSource, germanSyllableSource } from "./germanListeningPath";
+import englishSource from "./englishListeningPath.json";
+import { additionalEnglishSentences, additionalEnglishSyllables } from "./englishListeningExpansion20261112";
 import { danishSentenceSource, danishSyllableSource } from "./danishListeningPath";
 import { spanishSentenceSource, spanishSyllableSource } from "./spanishListeningPath";
 import { serbianSentenceSource, serbianSyllableSource } from "./serbianListeningPath";
@@ -20,8 +24,30 @@ const normalized = (s: string) => s.normalize("NFC").trim().replace(/[.!?。！�
 type SourceEntry = { text: string; parts: readonly string[] };
 const mapOf = (source: readonly SourceEntry[]) =>
   new Map(source.map(row => [normalized(row.text), row.parts]));
+// The English JSON bank contains [spoken text, count, authored segments] tuples.
+// Inspect unknown JSON tuples rather than assuming every row has a valid source split.
+function fromEnglishJson(rows: unknown): SourceEntry[] {
+ if(!Array.isArray(rows))return [];
+ return rows.flatMap((row: unknown)=>{
+   if(!Array.isArray(row) || typeof row[0]!=="string" || !Array.isArray(row[2])
+      || !row[2].every((part: unknown)=>typeof part==="string"))return [];
+   return [{text:row[0] as string,parts:row[2] as string[]}];
+ });
+}
 type Segments = { words: Map<string, readonly string[]>; beats: Map<string, readonly string[]> };
 const banks: Partial<Record<ContentLanguage, Segments>> = {
+  en: {
+    words:mapOf([...fromEnglishJson(englishSource.sentences),...additionalEnglishSentences.map(([text, , parts])=>({text,parts}))]),
+    beats:mapOf([...fromEnglishJson(englishSource.syllables),...additionalEnglishSyllables.map(([text, , parts])=>({text,parts}))]),
+  },
+  fr: {
+    words:mapOf(frenchSentenceSource.map(r=>({text:r.text,parts:r.words}))),
+    beats:mapOf(frenchSyllableSource.map(r=>({text:r.word,parts:r.segments}))),
+  },
+  de: {
+    words:mapOf(germanSentenceSource.map(r=>({text:r.text,parts:r.words}))),
+    beats:mapOf(germanSyllableSource.map(r=>({text:r.word,parts:r.segments}))),
+  },
   nb: {
     words: mapOf(norwegianSentenceSource.map(r => ({text:r.text,parts:r.words}))),
     beats: mapOf(norwegianSyllableSource.map(r => ({text:r.word,parts:r.segments}))),
