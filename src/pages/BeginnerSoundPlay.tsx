@@ -6,7 +6,7 @@ import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
 import { swedishBeginnerDraftBanks, swedishMediumCandidates, swedishHardCandidates } from "@/content/beginnerSwedishThreeLevelDraft";
 import { beginnerDraftReleaseReady, swedishThreeLevelReleaseReview } from "@/content/beginnerDraftReleaseGate";
 import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
-import { newBeginnerSession, beginnerAdvance, beginnerCurrent, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
+import { newBeginnerSession, beginnerAdvance, beginnerCurrent, beginnerPreFilled, initialBeginnerEasyDeck, advanceBeginnerEasyDeck, type BeginnerSession, type BeginnerEasyDeck } from "@/content/beginnerSession";
 import { alphabetFor } from "@/utils/gameLanguageRules";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -43,6 +43,9 @@ export default function BeginnerSoundPlay({
   );
   const banks = language === "sv" && threeLevelsApproved ? swedishBeginnerDraftBanks : null;
   const [roundIndex, setRoundIndex] = useState(0);
+  // The approved Easy-only 50-word bank still needs its own shuffled bag while
+  // the 100 Medium/Hard draft words remain explicitly blocked from release.
+  const [fallbackDeck, setFallbackDeck] = useState<BeginnerEasyDeck>(() => initialBeginnerEasyDeck(bank.length));
   const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
   const level:BeginnerLevel = session?.level ?? "easy";
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
@@ -52,10 +55,10 @@ export default function BeginnerSoundPlay({
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    roundIndex: number; session:BeginnerSession | null; guessedLetters: Set<string>; wrongGuesses: number;
+    roundIndex: number; session:BeginnerSession | null; fallbackDeck:BeginnerEasyDeck; guessedLetters: Set<string>; wrongGuesses: number;
     guessHistory: string[]; audioIssue: string;
   }>(language);
-  const current = banks && session ? beginnerCurrent(session, banks) : bank.length ? bank[roundIndex % bank.length] : undefined;
+  const current = banks && session ? beginnerCurrent(session, banks) : bank.length ? bank[fallbackDeck.order[fallbackDeck.next] ?? 0] : undefined;
   const answer = current?.word ?? "";
   // Lätt can safely prefill the first letter in the existing reviewed
   // Swedish 50-word bank even while new Medel/Svår source drafts are blocked.
@@ -82,6 +85,7 @@ export default function BeginnerSoundPlay({
 
   useEffect(() => {
     setRoundIndex(0);
+    setFallbackDeck(initialBeginnerEasyDeck(bank.length));
     setSession(banks ? newBeginnerSession(banks) : null);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -99,6 +103,7 @@ export default function BeginnerSoundPlay({
     stopBornholmslekSuccessTone();
     setAudioIssue("");
     setRoundIndex(index => index + 1);
+    setFallbackDeck(previous => banks ? previous : advanceBeginnerEasyDeck(previous));
     setSession(previous => previous && banks ? beginnerAdvance(previous,banks) : previous);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
@@ -112,6 +117,7 @@ export default function BeginnerSoundPlay({
       cancelSpeech();
       stopBornholmslekSuccessTone();
       setRoundIndex(previous.roundIndex);
+      setFallbackDeck(previous.fallbackDeck);
       setSession(previous.session);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
@@ -119,7 +125,7 @@ export default function BeginnerSoundPlay({
       setAudioIssue(previous.audioIssue);
       return;
     }
-    newWordUndo.remember({ roundIndex, session, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ roundIndex, session, fallbackDeck: {order:[...fallbackDeck.order],next:fallbackDeck.next}, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
   };
