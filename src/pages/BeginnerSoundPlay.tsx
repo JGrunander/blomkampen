@@ -57,9 +57,13 @@ export default function BeginnerSoundPlay({
   }>(language);
   const current = banks && session ? beginnerCurrent(session, banks) : bank.length ? bank[roundIndex % bank.length] : undefined;
   const answer = current?.word ?? "";
+  // Lätt can safely prefill the first letter in the existing reviewed
+  // Swedish 50-word bank even while new Medel/Svår source drafts are blocked.
+  const fallbackFirst = !banks && language === "sv" && current?.word
+    ? Array.from(current.word.normalize("NFC"))[0].toLocaleUpperCase("sv") : null;
   const displayGuesses = useMemo(() => new Set([
-    ...guessedLetters, ...(banks && session ? beginnerPreFilled(session,banks) : []),
-  ]), [guessedLetters,banks,session]);
+    ...guessedLetters, ...(banks && session ? beginnerPreFilled(session,banks) : fallbackFirst ? [fallbackFirst] : []),
+  ]), [guessedLetters,banks,session,fallbackFirst]);
   const correctLetters = useMemo(
     () => new Set([...displayGuesses].filter(letter => answer.includes(letter))),
     [displayGuesses, answer],
