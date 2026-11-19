@@ -31,9 +31,7 @@ describe("Bornholmslek: no challenge answers exposed before a choice", () => {
         expect(button.getAttribute("aria-label")).toBe(
           soundChallengePictureLabel(language, index, "picture")
         );
-        // sr-only is insufficient here: the text must be out of the
-        // accessibility tree as well as invisible to sighted learners.
-        expect(button.querySelector('span.hidden[aria-hidden="true"]')).not.toBeNull();
+        expect(button.querySelector(".sound-picture-label")).toBeNull();
       }
       // Wrong answers may be retried. After the right one, the labels can
       // become visible and buttons stop accepting guesses.
@@ -42,8 +40,9 @@ describe("Bornholmslek: no challenge answers exposed before a choice", () => {
       }
       for (const button of buttons) {
         expect(button.disabled).toBe(true);
-        expect(button.querySelector('span.hidden[aria-hidden="true"]')).toBeNull();
-        expect(button.querySelector('span[aria-hidden="false"]')).not.toBeNull();
+        const label = button.querySelector(".sound-picture-label");
+        expect(label?.textContent).toBeTruthy();
+        expect(button.getAttribute("aria-label")).toContain(label!.textContent);
       }
     });
   }
