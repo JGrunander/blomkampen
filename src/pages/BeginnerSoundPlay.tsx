@@ -3,6 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
+import { swedishBeginnerDraftBanks } from "@/content/beginnerSwedishThreeLevelDraft";
+import { beginnerVisibleKeys, type BeginnerLevel } from "@/content/beginnerThreeLevelPolicy";
+import { newBeginnerSession, beginnerAdvance, beginnerCurrent, beginnerPreFilled, type BeginnerSession } from "@/content/beginnerSession";
 import { alphabetFor } from "@/utils/gameLanguageRules";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -20,17 +23,22 @@ import { Button } from "@/components/ui/button";
  */
 export default function BeginnerSoundPlay({
   language,
+  hintLanguage = language,
   flowerType,
   potType,
   muted,
 }: {
   language: ContentLanguage;
+  hintLanguage?: ContentLanguage;
   flowerType?: FlowerType;
   potType?: PotType;
   muted?: boolean;
 }) {
   const bank = beginnerWords[language] ?? [];
+  const banks = language === "sv" ? swedishBeginnerDraftBanks : null;
   const [roundIndex, setRoundIndex] = useState(0);
+  const [session, setSession] = useState<BeginnerSession | null>(() => banks ? newBeginnerSession(banks) : null);
+  const level:BeginnerLevel = session?.level ?? "easy";
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);
   const [guessHistory, setGuessHistory] = useState<string[]>([]);
@@ -38,23 +46,30 @@ export default function BeginnerSoundPlay({
   const [rowCount, setRowCount] = useState<RowCount>(3);
   const [audioIssue, setAudioIssue] = useState("");
   const newWordUndo = useNewWordUndo<{
-    roundIndex: number; guessedLetters: Set<string>; wrongGuesses: number;
+    roundIndex: number; session:BeginnerSession | null; guessedLetters: Set<string>; wrongGuesses: number;
     guessHistory: string[]; audioIssue: string;
   }>(language);
-  const current = bank.length ? bank[roundIndex % bank.length] : undefined;
+  const current = banks && session ? beginnerCurrent(session, banks) : bank.length ? bank[roundIndex % bank.length] : undefined;
   const answer = current?.word ?? "";
+  const displayGuesses = useMemo(() => new Set([
+    ...guessedLetters, ...(banks && session ? beginnerPreFilled(session,banks) : []),
+  ]), [guessedLetters,banks,session]);
   const correctLetters = useMemo(
-    () => new Set([...guessedLetters].filter(letter => answer.includes(letter))),
-    [guessedLetters, answer],
+    () => new Set([...displayGuesses].filter(letter => answer.includes(letter))),
+    [displayGuesses, answer],
   );
-  const won = Boolean(answer) && [...answer].every(letter => guessedLetters.has(letter));
+  const won = Boolean(answer) && [...answer].every(letter => displayGuesses.has(letter));
   const choices = useMemo(
-    () => current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
-    [current, language, roundIndex],
+    () => banks && session ? beginnerVisibleKeys(beginnerCurrent(session,banks)) :
+       current ? beginnerChoices(current.word, Array.from(language === 'sv' ? 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ' : alphabetFor(language)), roundIndex) : new Set<string>(),
+    [current, language, roundIndex, banks, session],
   );
+  // The drafted 100 new Swedish words have not been translated into other clue languages.
+  const clueAvailable = !banks || hintLanguage === "sv";
 
   useEffect(() => {
     setRoundIndex(0);
+    setSession(banks ? newBeginnerSession(banks) : null);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -71,6 +86,7 @@ export default function BeginnerSoundPlay({
     stopBornholmslekSuccessTone();
     setAudioIssue("");
     setRoundIndex(index => index + 1);
+    setSession(previous => previous && banks ? beginnerAdvance(previous,banks) : previous);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
@@ -83,22 +99,23 @@ export default function BeginnerSoundPlay({
       cancelSpeech();
       stopBornholmslekSuccessTone();
       setRoundIndex(previous.roundIndex);
+      setSession(previous.session);
       setGuessedLetters(previous.guessedLetters);
       setWrongGuesses(previous.wrongGuesses);
       setGuessHistory(previous.guessHistory);
       setAudioIssue(previous.audioIssue);
       return;
     }
-    newWordUndo.remember({ roundIndex, guessedLetters: new Set(guessedLetters),
+    newWordUndo.remember({ roundIndex, session, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
   };
 
   const guess = useCallback((letter: string) => {
-    if (!answer || won || guessedLetters.has(letter) || !choices.has(letter)) return;
+    if (!answer || won || displayGuesses.has(letter) || !choices.has(letter)) return;
     // Play the shared gentle Bornholmslek success chime only for the final
     // correct letter, directly inside the child’s key/click gesture.
-    if (answer.includes(letter) && [...answer].every(key => key === letter || guessedLetters.has(key))) {
+    if (answer.includes(letter) && [...answer].every(key => key === letter || displayGuesses.has(key))) {
       playbackToken.current++;
       cancelSpeech();
       setAudioIssue("");
@@ -107,7 +124,7 @@ export default function BeginnerSoundPlay({
     setGuessedLetters(old => new Set(old).add(letter));
     setGuessHistory(old => [...old, letter]);
     if (!answer.includes(letter)) setWrongGuesses(count => count + 1);
-  }, [answer, won, guessedLetters, choices, muted]);
+  }, [answer, won, displayGuesses, choices, muted]);
 
   const undo = useCallback(() => {
     if (won || guessHistory.length === 0) return;
@@ -133,15 +150,15 @@ export default function BeginnerSoundPlay({
         return;
       }
       const letter = event.key.normalize("NFC").toUpperCase();
-      if (letter.length !== 1 || !choices.has(letter) || guessedLetters.has(letter) || won) return;
+      if (letter.length !== 1 || !choices.has(letter) || displayGuesses.has(letter) || won) return;
       event.preventDefault();
       guess(letter);
     };
     window.addEventListener("keydown", onPhysicalKey);
     return () => window.removeEventListener("keydown", onPhysicalKey);
-  }, [choices, guessedLetters, guessHistory, won, guess, undo]);
+  }, [choices, displayGuesses, guessHistory, won, guess, undo]);
 
-  const playText = useCallback((text: string, failure: string) => {
+  const playText = useCallback((text: string, failure: string, voiceLanguage:ContentLanguage) => {
     if (!current) return;
     const token = ++playbackToken.current;
     if (muted || isAudioMuted()) {
@@ -152,7 +169,7 @@ export default function BeginnerSoundPlay({
     setAudioIssue("");
     stopBornholmslekSuccessTone();
     cancelSpeech();
-    void Promise.resolve(speakText(text, language)).then(result => {
+    void Promise.resolve(speakText(text, voiceLanguage)).then(result => {
       if (token !== playbackToken.current || isAudioMuted()) return;
       if (result === "unavailable" || result === "error") {
         setAudioIssue(failure);
@@ -164,9 +181,9 @@ export default function BeginnerSoundPlay({
     });
   }, [current, language, muted]);
 
-  const hear = useCallback(() => playText(current?.clue ?? "", "Ledtråden kunde inte läsas upp. Läs texten och försök igen."), [current, playText]);
+  const hear = useCallback(() => { if (clueAvailable) playText(current?.clue ?? "", "Ledtråden kunde inte läsas upp. Läs texten och försök igen.",hintLanguage); }, [current,playText,hintLanguage,clueAvailable]);
   const hearAnswer = () => {
-    if (won) playText(answer, "Ordet kunde inte läsas upp. Försök igen.");
+    if (won) playText(answer, "Ordet kunde inte läsas upp. Försök igen.",language);
   };
 
   // A new word should speak automatically. Changing mute preferences must
@@ -190,7 +207,7 @@ export default function BeginnerSoundPlay({
   }, [muted]);
 
   // Do not expose unreviewed or machine-translated content for a new language.
-  if (!current) {
+  if (!current || !clueAvailable) {
     return <div role="status" lang={language} className="mx-auto max-w-lg rounded-3xl border-2 bg-white/90 p-6 text-center font-semibold">
       Blomkampen nybörjare – ord och ledtrådar för detta språk granskas fortfarande.
     </div>;
@@ -198,6 +215,18 @@ export default function BeginnerSoundPlay({
 
   return <section data-beginner-play="" lang={language} aria-label="Blomkampen nybörjare" className="mx-auto w-full max-w-4xl flex flex-col items-center gap-3 px-2 text-center">
     <h2 className="text-xl sm:text-2xl font-black text-foreground">Blomkampen nybörjare</h2>
+    {banks && <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Välj nivå">
+      {([["easy","Lätt"],["medium","Medel"],["hard","Svår"]] as const).map(([value,label])=>(
+        <button key={value} type="button" aria-pressed={level===value}
+          className={"min-h-11 rounded-xl border-2 px-4 py-2 font-extrabold " + (level===value?"border-emerald-700 bg-emerald-100":"border-slate-300 bg-white")}
+          onClick={()=>{
+            if(level===value)return;
+            playbackToken.current++;cancelSpeech();stopBornholmslekSuccessTone();
+            setSession(old=>old && banks?beginnerAdvance(old,banks,value):old);
+            setGuessedLetters(new Set());setWrongGuesses(0);setGuessHistory([]);setAudioIssue("");
+          }}>{label}</button>
+      ))}
+    </div>}
 
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -242,7 +271,7 @@ export default function BeginnerSoundPlay({
     </div></div>
 
     <div className="beginner-answer answer-and-mistakes flex flex-wrap items-end justify-center gap-4">
-      <WordDisplay language={language} word={answer} guessedLetters={guessedLetters} gameOver={won} />
+      <WordDisplay language={language} word={answer} guessedLetters={displayGuesses} gameOver={won} />
       <div className="flex flex-col items-center gap-1 text-xs font-bold text-red-500">
         <span className="rounded-full bg-red-500 px-3 py-1 text-white">FEL</span>
         <span aria-label={wrongGuesses + " fel av två möjliga"}>{Array.from({length:2}, (_,i) => i < wrongGuesses ? "🔴" : "◯").join(" ")}</span>
@@ -263,7 +292,7 @@ export default function BeginnerSoundPlay({
     )}
 
     <div className="beginner-keyboard w-full">
-      <Keyboard language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
+      <Keyboard language={language} guessedLetters={displayGuesses} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />
     </div>
