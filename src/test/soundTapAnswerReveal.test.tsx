@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import SwedishSoundPlay from "../pages/SwedishSoundPlay";
 import { soundTapReveal } from "../content/soundTapReveal";
 import { chineseSentenceSource } from "../content/chineseListeningPath";
+import { norwegianSyllableSource } from "../content/norwegianListeningPath";
+import { swedishSyllableCounts } from "../content/swedishListeningPath";
 import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
 
 vi.mock("@/components/FlowerDisplay", () => ({ default: () => <div data-testid="flower" /> }));
@@ -14,50 +16,75 @@ vi.mock("@/content/soundRoundQueue", async (original) => ({
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
-it("does not reveal the sentence after one or two errors, but replaces the flower after the third", () => {
+it("keeps the answer hidden after one mistake, then shows it above Rätt after two", () => {
   render(<SwedishSoundPlay language="sv" trainingMode="sentence" muted />);
-  const tap = screen.getByRole("button", {name:"Tryck här"});
-  const check = screen.getByRole("button", {name:"Kolla svaret"});
+  const tap=screen.getByRole("button",{name:"Tryck här"});
+  const check=screen.getByRole("button",{name:"Kolla svaret"});
   expect(screen.getByTestId("flower")).toBeTruthy();
-  fireEvent.click(tap); // first sentence has two spoken words, so one tap is wrong
-  for (let i=1; i<=3; i++) {
-    fireEvent.click(check);
-    if (i<3) {
-      expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
-      expect(screen.getByTestId("flower")).toBeTruthy();
-    }
-  }
-  const reveal = screen.getByTestId("sound-play-revealed-answer");
-  expect(screen.queryByTestId("flower")).toBeNull();
-  expect(reveal.textContent).toContain("Efter 3 fel");
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  fireEvent.click(tap); // Hunden sover has two spoken words.
+  fireEvent.click(check);
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  fireEvent.click(check);
+  const reveal=screen.getByTestId("sound-play-revealed-answer");
+  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(reveal.textContent).toContain("Efter 2 fel");
   expect(reveal.textContent).toContain("Hunden");
   expect(reveal.textContent).toContain("sover");
   expect(reveal.textContent).toContain("2 ord");
-  fireEvent.click(screen.getByRole("button", {name:"Nästa"}));
+  // The answer card is the row immediately preceding the unchanged status/Next header.
+  expect(reveal.nextElementSibling).toBe(screen.getByRole("heading",{name:/Hur många ord/i}).closest("header"));
+  fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByTestId("flower")).toBeTruthy();
 });
 
-it("shows the answer when the child checks the correct number", () => {
+it("reveals the answer on the first correct response without an earlier mistake", () => {
   render(<SwedishSoundPlay language="sv" trainingMode="sentence" muted />);
   const tap=screen.getByRole("button",{name:"Tryck här"});
-  fireEvent.click(tap); fireEvent.click(tap);
+  fireEvent.click(tap);fireEvent.click(tap);
   fireEvent.click(screen.getByRole("button",{name:"Kolla svaret"}));
-  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("Rätt svar");
-  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("2 ord");
+  const reveal=screen.getByTestId("sound-play-revealed-answer");
+  expect(reveal.textContent).toContain("Rätt svar");
+  expect(reveal.textContent).toContain("2 ord");
+  expect(screen.getByTestId("flower")).toBeTruthy();
 });
 
-it("uses authored Mandarin word boundaries without inventing spaces", () => {
-  const source = chineseSentenceSource[0];
-  const round: SoundPlayRound = [source.text+"。",String(source.count),[],{taps:source.count,unit:"words",stage:"sentence"}];
-  const reveal = soundTapReveal(round,"zh-Hans");
+it("shows syllable clap count after two wrong checks and resets on Next", () => {
+  const first=swedishSyllableCounts[0];
+  expect(first).toEqual(["sol",1]);
+  render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
+  const tap=screen.getByRole("button",{name:"Klappa här"});
+  const check=screen.getByRole("button",{name:"Kolla svaret"});
+  fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(check);
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  fireEvent.click(check);
+  const card=screen.getByTestId("sound-play-revealed-answer");
+  expect(card.textContent).toContain("1 stavelse");
+  expect(card.textContent).toContain("sol");
+  fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+});
+
+it("uses explicit Mandarin word tokens instead of invented Hanzi splits", () => {
+  const source=chineseSentenceSource[0];
+  const round:SoundPlayRound=[source.text+"。",String(source.count),[],{taps:source.count,unit:"words",stage:"sentence"}];
+  const reveal=soundTapReveal(round,"zh-Hans");
   expect(reveal?.exactBreaks).toBe(true);
   expect(reveal?.parts).toEqual(source.words);
 });
 
-it("refuses to guess boundaries when the source has no reviewed split", () => {
-  const round: SoundPlayRound = ["helikopter","4",[],{taps:4,unit:"syllables",stage:"syllables"}];
-  const reveal = soundTapReveal(round,"en");
+it("uses exact source syllable segments rather than arbitrary letter positions", () => {
+  const source=norwegianSyllableSource.find(r=>r.count>1)!;
+  const round:SoundPlayRound=[source.word,String(source.count),[],{taps:source.count,unit:"syllables",stage:"syllables"}];
+  const reveal=soundTapReveal(round,"nb");
+  expect(reveal?.exactBreaks).toBe(true);
+  expect(reveal?.parts).toEqual(source.segments);
+});
+
+it("keeps the whole word together if the source has no verified breaks", () => {
+  const round:SoundPlayRound=["helikopter","4",[],{taps:4,unit:"syllables",stage:"syllables"}];
+  const reveal=soundTapReveal(round,"en");
   expect(reveal?.exactBreaks).toBe(false);
   expect(reveal?.parts).toEqual(["helikopter"]);
 });
