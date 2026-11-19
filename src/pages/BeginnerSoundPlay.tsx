@@ -8,6 +8,7 @@ import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
+import GameStatus from "@/components/GameStatus";
 import WordDisplay from "@/components/WordDisplay";
 import Keyboard, { type RowCount } from "@/components/Keyboard";
 import { Button } from "@/components/ui/button";
@@ -98,6 +99,9 @@ export default function BeginnerSoundPlay({
     // Play the shared gentle Bornholmslek success chime only for the final
     // correct letter, directly inside the child’s key/click gesture.
     if (answer.includes(letter) && [...answer].every(key => key === letter || guessedLetters.has(key))) {
+      playbackToken.current++;
+      cancelSpeech();
+      setAudioIssue("");
       playBornholmslekSuccessTone({ correct: true, alreadySolved: won, muted: Boolean(muted) });
     }
     setGuessedLetters(old => new Set(old).add(letter));
@@ -245,14 +249,18 @@ export default function BeginnerSoundPlay({
       </div>
     </div>
 
-    {won && <div className="flex w-full max-w-sm flex-col items-center gap-3 rounded-3xl bg-white/90 p-5 shadow-md">
-      <p role="status" className="text-xl font-extrabold text-foreground">Bra jobbat!</p>
-      <p className="rounded-2xl bg-violet-100/80 px-5 py-2 text-2xl font-extrabold text-foreground">{answer}</p>
-      <button type="button" onClick={hearAnswer}
-        className="flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-sky-500 bg-sky-100 px-4 py-2 text-lg font-extrabold text-sky-950 hover:bg-sky-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-        <Volume2 size={28} aria-hidden="true" /> Läs upp igen
-      </button>
-    </div>}
+    {won && (
+      <GameStatus
+        gameWon={won}
+        gameLost={false}
+        word={answer}
+        language={language}
+        onNewGame={next}
+        fullPage
+        onReplayWord={hearAnswer}
+        replayIssue={audioIssue}
+      />
+    )}
 
     <div className="beginner-keyboard w-full">
       <Keyboard language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
