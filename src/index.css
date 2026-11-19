@@ -1642,3 +1642,85 @@
     display: none;
   }
 }
+
+
+/* Keep picture choices aligned even when one label uses both lines. */
+[data-sound-play] {
+  container: sound-play / inline-size;
+}
+[data-sound-play] > .sound-play-picture-grid {
+  width: 100%;
+  max-width: 36rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sound-play-picture-option {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+}
+.sound-play-picture-option > .sound-play-picture-card {
+  width: 100%;
+}
+.sound-play-picture-option > .sound-play-picture-replay {
+  align-self: stretch;
+}
+.sound-picture-label {
+  --sound-label-size: 1rem;
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 100%;
+  min-height: calc(var(--sound-label-size) * 2.4);
+  margin-top: .375rem;
+  font-size: var(--sound-label-size);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #43205d;
+}
+.sound-picture-label-text {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sound-picture-label[data-compact="true"] .sound-picture-label-text {
+  font-size: calc(var(--sound-label-size) - 1px);
+}
+.sound-picture-label-measure {
+  position: absolute;
+  visibility: hidden;
+  width: max-content;
+  white-space: nowrap;
+}
+.sound-picture-label-measure::before {
+  content: attr(data-text);
+}
+.sound-picture-syllable {
+  display: inline-block;
+  max-width: 100%;
+}
+.sound-picture-syllable:nth-child(even) {
+  color: #12605c;
+}
+@container sound-play (min-width: 25rem) {
+  .sound-picture-label {
+    --sound-label-size: 1.125rem;
+  }
+}
+@container sound-play (max-width: 16rem) {
+  [data-sound-play] > .sound-play-picture-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .sound-play-picture-option > .sound-play-picture-card {
+    min-height: 0;
+  }
+  .sound-play-picture-option .sound-play-picture-art {
+    max-width: 4.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  [data-sound-play][data-answer-kind="pictures"] {
+    max-width: 36rem;
+  }
+}

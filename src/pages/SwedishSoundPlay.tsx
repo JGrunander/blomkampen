@@ -10,6 +10,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
+import { SoundPictureLabel } from "@/components/SoundPictureLabel";
 import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
@@ -436,8 +437,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <Check aria-hidden="true" className="h-7 w-7 stroke-[3]" />
             <span style={{fontSize:"115%"}}>{danish ? "Tjek svaret" : norwegian ? "Sjekk svaret" : finnish ? "Tarkista vastaus" : english ? "Check answer" : spanish ? "Comprobar respuesta" : french ? "Vérifier" : german ? "Antwort prüfen" : serbian ? "Провери одговор" : chinese ? "检查答案" : korean ? "정답 확인" : japanese ? "こたえあわせ" : "Kolla svaret"}</span>
           </Button>
-        </div> : <div className="sound-play-answer-area grid grid-cols-3 gap-2 sm:gap-3 w-full">{round[2].map(word =>
-          <div key={word} className="min-w-0 flex flex-col items-stretch gap-2">
+        </div> : <div className="sound-play-answer-area sound-play-picture-grid grid gap-2 sm:gap-3 w-full">{round[2].map(word =>
+          <div key={word} className="sound-play-picture-option min-w-0">
           <button disabled={solved} onClick={() => choose(word)} className="sound-play-picture-card relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-teal-800 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
             aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
             style={solved && word === round[1] ? {
@@ -451,7 +452,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <span className="sound-play-picture-art grid aspect-square w-[85%] max-w-36 shrink-0 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
             {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="block text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
             </span>
-            <span aria-hidden={concealAnswers && !solved} className={concealAnswers && !solved ? "hidden" : "mt-2 block max-w-full text-sm sm:text-base font-bold leading-snug [overflow-wrap:anywhere]"}>{soundPlayText(word)}</span>
+            {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>
           {(!adaptiveBlend||solved)&&<button type="button" aria-label={challenge && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "playPicture") : `${picturePlayLabel[language]}: ${soundPlayText(word)}`} onClick={() => { if (environmental) { const sound = objectSound(language, word); if (sound) playObjectSound(sound.clip); } else say(soundPlayText(word)); }} className="sound-play-picture-replay mx-auto flex min-h-12 sm:min-h-14 max-w-full items-center justify-center gap-1.5 rounded-full border-2 border-purple-100 bg-white/90 px-3 sm:px-4 py-2 text-xs sm:text-sm font-extrabold text-purple-950 shadow-sm hover:border-purple-300 hover:shadow-md">
             <Volume2 aria-hidden="true" size={18} className="shrink-0" /><span className="[overflow-wrap:anywhere]">{picturePlayLabel[language]}</span>

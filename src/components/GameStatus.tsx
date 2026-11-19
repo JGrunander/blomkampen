@@ -15,17 +15,20 @@ interface GameStatusProps {
   word: string;
   onNewGame: () => void;
   speechLanguage?: import('@/content/validation').ContentLanguage;
+  fullPage?: boolean;
+  onReplayWord?: () => void;
+  replayIssue?: string;
   language?: import('@/content/validation').ContentLanguage;
 }
 
-const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language }: GameStatusProps) => {
+const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speechLanguage = language, fullPage = false, onReplayWord, replayIssue }: GameStatusProps) => {
   const { playWinSound, playLoseSound, resetSoundState } = useGameSounds();
   const nextActionRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useSystemReducedMotion();
 
   useEffect(() => {
-    if ((!gameWon && !gameLost) || !word.trim()) return;
+    if (onReplayWord || (!gameWon && !gameLost) || !word.trim()) return;
     let active = true;
     // Let the final key sound finish, then pronounce the answer before feedback.
     const timer = window.setTimeout(() => {
@@ -43,7 +46,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
       cancelSpeech();
       resetSoundState();
     };
-  }, [gameWon, gameLost, word, speechLanguage, playWinSound, playLoseSound, resetSoundState]);
+  }, [gameWon, gameLost, word, speechLanguage, onReplayWord, playWinSound, playLoseSound, resetSoundState]);
 
   const handleNewGame = () => {
     cancelSpeech();
@@ -109,7 +112,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
       {(gameWon || gameLost) && (
         <Dialog.Overlay asChild>
         <motion.div
-          className="fixed inset-0 bg-foreground/20 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+          className={`fixed inset-0 flex items-center justify-center z-50 p-4 ${fullPage ? "bg-background" : "bg-foreground/20 backdrop-blur-sm"}`}
           initial={reduceMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -163,12 +166,13 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             </div></Dialog.Description>
             <Button
               variant="outline"
-              onClick={() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); }}
+              onClick={onReplayWord ?? (() => { resetSoundState(); void speakText(word, speechLanguage, { rate: 0.8, pitch: 1, volume: 1 }); })}
               className={`${actionButtonClass} border-sky-500 bg-sky-100 hover:bg-sky-200 hover:text-sky-950 focus-visible:ring-sky-600`}
             >
               <Volume2 aria-hidden="true" className="shrink-0" strokeWidth={3} />
               <span className="min-w-0">{gameText(language, "Läs upp igen", "Listen", "Слушај")}</span>
             </Button>
+            {replayIssue && <p role="alert" className="mt-2 text-sm">{replayIssue}</p>}
             <Button
               ref={nextActionRef}
               onClick={handleNewGame}
