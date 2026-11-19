@@ -73,6 +73,25 @@ export function beginnerAdvance(session:BeginnerSession,banks:BeginnerBanks,leve
  const chosen=take(session.bags[level],banks[level],previous,random);
  return {level,bags:{...session.bags,[level]:chosen.bag},current:chosen.index,priorWord:previous,suppressedBoundaryCollisions:session.suppressedBoundaryCollisions+chosen.skipped};
 }
+/** Reviewed Easy-only fallback must still use a non-replacing shuffled bag,
+ * even while Medium/Hard candidates are blocked from release.
+ * Store the whole deck in the existing New word / Undo snapshot.
+ */
+export type BeginnerEasyDeck = Readonly<{order:readonly number[];next:number}>;
+export function initialBeginnerEasyDeck(length:number,random:()=>number=Math.random):BeginnerEasyDeck {
+ return {order:shuffle(length,random),next:0};
+}
+export function advanceBeginnerEasyDeck(deck:BeginnerEasyDeck,random:()=>number=Math.random):BeginnerEasyDeck {
+ if(deck.order.length===0)return deck;
+ if(deck.next+1<deck.order.length)return {...deck,next:deck.next+1};
+ const prior=deck.order[deck.next];
+ const order=shuffle(deck.order.length,random);
+ // Every full cycle must contain every word exactly once; change only order,
+ // never remove or skip a candidate to avoid a boundary repetition.
+ if(order.length>1 && order[0]===prior)[order[0],order[1]]=[order[1],order[0]];
+ return {order,next:0};
+}
+
 /** Saved sessions can be restored by the existing two-second new-word undo. */
 export function beginnerPreFilled(session:BeginnerSession,banks:BeginnerBanks):ReadonlySet<string> {
  const round=beginnerCurrent(session,banks);
