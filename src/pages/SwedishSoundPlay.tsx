@@ -4,6 +4,7 @@ import { localSoundPlay } from "@/content/localSoundPlay";
 import { beginnerWords } from "@/content/beginnerWords";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
 import {tapControlsFor} from "@/content/soundTapControlCopy";
+import {soundTapReveal} from "@/content/soundTapReveal";
 import {questionForSoundRound, replayLabelForSoundRound, helpForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -106,6 +107,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const [solved, setSolved] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
+  const [wrongChecks, setWrongChecks] = useState(0);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
   function stopPlayback() {
@@ -241,6 +243,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setFeedback("");
     setSolved(false);
     setTaps(0);
+    setWrongChecks(0);
     attemptedThisRound.current=false;
     blendProgress.current={...initialBlendProgress};
     setBlendLevel("easy");
@@ -290,6 +293,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setFeedback("");
     setSolved(false);
     setTaps(0);
+    setWrongChecks(0);
     if (nextIndex === 0) setCycle(n => n + 1);
   }
 
@@ -312,6 +316,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }, [muted]);
   const activity = round[3];
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
+  const revealedAnswer = activity?.taps && (solved || wrongChecks >= 2) ? soundTapReveal(round, language) : null;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
@@ -331,6 +336,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const reply = correct ? (danish ? `${correctLabel} ${activity.unit === "words" ? "Sætningen" : "Ordet"} har ${taps} ${unit}.` : norwegian ? `${correctLabel} ${activity.unit === "words" ? "Setningen" : "Ordet"} har ${taps} ${unit}.` : finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0].replace(/\.$/, "")} on ${taps} ${unit}.` : spanish ? `${correctLabel} ${activity.unit === "words" ? "La frase" : "La palabra"} tiene ${taps} ${unit}.` : french ? `${correctLabel} ${activity.unit === "words" ? "La phrase" : "Le mot"} contient ${taps} ${unit}.` : german ? `${correctLabel} ${activity.unit === "words" ? "Der Satz" : "Das Wort"} hat ${taps} ${unit}.` : serbian ? `${correctLabel} ${activity.unit === "words" ? "Реченица" : "Реч"} има ${taps} ${unit}.` : chinese ? `${correctLabel} ${activity.unit === "words" ? "这句话" : "这个词"}有${taps}${unit}。` : korean ? `${correctLabel} 「${round[0]}」에는 ${taps}개의 ${unit}이 있어요.` : japanese ? `${correctLabel} 「${round[0]}」は${taps}${unit}です。` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : danish ? "Lyt, og prøv igen." : norwegian ? "Lytt og prøv igjen." : finnish ? "Kuuntele ja yritä uudelleen." : spanish ? "Escucha y vuelve a intentarlo." : french ? "Écoute et réessaie." : german ? "Hör noch einmal zu und versuche es erneut." : serbian ? "Слушај поново и покушај још једном." : chinese ? "再听一遍，然后重试。" : korean ? "다시 듣고 한 번 더 해 보세요." : japanese ? "もう一度聞いて、ためしてみよう。" : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
+    if (!correct) setWrongChecks(n => n + 1);
     // Keep the count after a wrong answer so the child can adjust it or reset manually.
     // Answer feedback never starts speech; new-task cues are handled separately.
   }
@@ -384,13 +390,32 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
   return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={local?.name ?? (english ? "Sound Games" : "Bornholmslek")} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
       <div className="flex w-full justify-center sm:-mt-12">
-      <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
+        <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
       </div>
       {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">Sätt ihop ord · {blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
       {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
         {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : chinese ? "循序练习" : korean ? "차근차근 연습" : japanese ? "じゅんばんにれんしゅう" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
       </p>}
       <>
+      {revealedAnswer && (
+        <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
+          className="sound-play-answer-reveal mb-1 w-full max-w-[23rem] self-start rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-left text-purple-950 shadow-md sm:px-4 sm:py-4">
+          <div className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
+            {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
+          </div>
+          <div className="flex max-w-full flex-wrap items-center justify-start gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+            {revealedAnswer.parts.map((part,partIndex) => (
+              <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
+                {partIndex>0 && <span aria-hidden="true" className="shrink-0 font-black text-purple-950">|</span>}
+                <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
+                  {part}
+                </span>
+              </span>
+            ))}
+          </div>
+          <strong className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+        </div>
+      )}
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
         <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
           <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
