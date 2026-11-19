@@ -399,11 +399,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <>
       {revealedAnswer && (
         <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
-          className="sound-play-answer-reveal mb-1 w-full max-w-full rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-purple-950 shadow-md sm:px-4 sm:py-4">
+          className="sound-play-answer-reveal mb-1 w-full max-w-[23rem] self-start rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-left text-purple-950 shadow-md sm:px-4 sm:py-4">
           <div className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
             {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
           </div>
-          <div className="flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+          <div className="flex max-w-full flex-wrap items-center justify-start gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
             {revealedAnswer.parts.map((part,partIndex) => (
               <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
                 {partIndex>0 && <span aria-hidden="true" className="shrink-0 font-black text-purple-950">|</span>}
