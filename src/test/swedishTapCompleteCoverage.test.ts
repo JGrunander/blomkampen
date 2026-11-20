@@ -47,6 +47,12 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     expect(shown?.exactBreaks).toBe(true);
   });
 
+  it("keeps the ck together across the four visible parts of nyckelpiga", () => {
+    const shown = soundTapReveal(makeRound("nyckelpiga", 4, "syllables"), "sv");
+    expect(shown?.parts).toEqual(["nyck", "el", "pi", "ga"]);
+    expect(shown?.exactBreaks).toBe(true);
+  });
+
   it("does not invent visually misleading clap boundaries for an unknown source", () => {
     const shown = soundTapReveal(makeRound("främmandestavelseord", 4, "syllables"), "sv");
     expect(shown?.parts).toEqual(["främmandestavelseord"]);
