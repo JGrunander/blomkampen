@@ -418,6 +418,7 @@
 .game-about-trigger:focus-visible, .title-size-trigger:focus-visible { outline: 3px solid #27613a; outline-offset: 5px; }
 .game-about-trigger:hover { text-decoration: underline; text-decoration-color: #46734d; text-decoration-thickness: 2px; text-underline-offset: 8px; }
 .game-info-badge { position: absolute; width: clamp(18px, 2.25vw, 28.8px); height: clamp(18px, 2.25vw, 28.8px); top: -12px; right: -5px; color: #0669df; border-radius: 50%; box-shadow: 0 0 6px 2px rgb(35 158 255 / .5), 0 0 14px 4px rgb(35 158 255 / .25); pointer-events: none; }
+.word-game-shell[data-game-mode="sound"] .game-about-trigger { margin-inline: 0; }
 .word-game-shell[data-game-mode="sound"] .game-info-badge { scale: 0.8; }
 /* Desktop title: a smaller info badge just beyond the final letter. */
 @media (min-width: 1024px) and (orientation: landscape) {
@@ -1353,7 +1354,7 @@
 }
 
 @media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] {
+  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] {
     display: grid;
     grid-template-columns: minmax(0, .3fr) minmax(0, .7fr);
     max-width: 62rem;
@@ -1361,18 +1362,18 @@
     column-gap: 20px;
     row-gap: 12px;
   }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > .sound-play-signs {
+  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > .sound-play-signs {
     grid-column: 1 / -1;
     grid-row: 1;
   }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > div:first-child { grid-column: 1; grid-row: 2; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > button { grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > .sound-play-answer-area {
+  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > div:first-child { grid-column: 1; grid-row: 2; }
+  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > button { grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%; }
+  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > .sound-play-answer-area {
     grid-column: 2;
     grid-row: 2 / span 3;
     min-width: 0;
   }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play] > p { grid-column: 1 / -1; }
+  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > p { grid-column: 1 / -1; }
 }
 
 /* One stable, readable status slot for both retry and correct feedback. */
