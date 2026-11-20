@@ -447,14 +447,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <span>{tapControls?.action}</span>
           </Button>
           <Button type="button" variant="outline" aria-label={tapControls?.undo} title={tapControls?.undo} disabled={solved || taps === 0} onClick={() => { setTaps(n => Math.max(0, n - 1)); setFeedback(""); }} className="sound-play-count-undo flex min-h-[74.8px] min-w-0 self-stretch items-center justify-center rounded-[20.4px] border-2 border-purple-100 bg-purple-50 px-0 text-purple-950 shadow-sm hover:border-purple-300 hover:bg-purple-100 sm:min-h-[81.6px]">
-            <ArrowLeft aria-hidden="true" className="h-6 w-6 shrink-0" strokeWidth={3} />
+            <ArrowLeft aria-hidden="true" className="h-6 w-6 shrink-0" strokeWidth={4} />
           </Button>
           <output aria-live="polite" aria-atomic="true" className="sound-play-count-value flex min-h-[74.8px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20.4px] border-2 border-purple-100 bg-purple-100 px-2 py-[10.2px] text-[0.74375rem] font-bold leading-tight text-purple-950 shadow-sm sm:min-h-[81.6px] sm:text-[0.85rem]">
             <span>{tapControls?.progress}</span>
             <span className="text-[1.275rem] font-black tabular-nums sm:text-[1.59375rem]">{taps} {danish ? (taps === 1 ? "gang" : "gange") : norwegian ? (taps === 1 ? "gang" : "ganger") : finnish ? "kertaa" : english ? (taps === 1 ? "time" : "times") : spanish ? (taps === 1 ? "vez" : "veces") : french ? "fois" : german ? "Mal" : serbian ? "пута" : chinese ? "次" : korean ? "번" : japanese ? "回" : taps === 1 ? "gång" : "gånger"}</span>
           </output>
           <Button type="button" variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="sound-play-count-reset col-span-3 flex min-h-[64.6px] min-w-0 items-center justify-center gap-2 rounded-[20.4px] border-2 border-purple-100 bg-white px-3 py-[10.2px] text-[0.85rem] font-extrabold text-purple-950 shadow-sm hover:border-purple-200 hover:bg-purple-50 sm:col-span-1 sm:min-h-[81.6px] sm:flex-col sm:text-[0.95625rem]">
-            <RotateCcw aria-hidden="true" className="h-[30.8px] w-[30.8px] text-blue-500" />
+            <RotateCcw aria-hidden="true" className="h-[30.8px] w-[30.8px] scale-[1.2] text-blue-500" />
             <span>{danish ? "Start forfra" : norwegian ? "Start på nytt" : finnish ? "Aloita alusta" : english ? "Start over" : spanish ? "Empezar de nuevo" : french ? "Recommencer" : german ? "Zurücksetzen" : serbian ? "Почни испочетка" : chinese ? "重新开始" : korean ? "다시 시작" : japanese ? "はじめから" : "Börja om"}</span>
           </Button>
           </div>
