@@ -69,5 +69,19 @@ for (const type of Object.keys(banks)) {
  const sequence = [...ids].map(id => Number(id.split(".").at(-1))).sort((a,b) => a - b);
  verify(sequence.every((x,i) => x === i+1), type + ": missing candidate index");
 }
+// Editorial rechecks are source-level only; never imply TTS/native acceptance.
+for (const [id, expected] of [
+ ["soundplay.sv.sentence.candidate.076","Kaninen äter morot"],
+ ["soundplay.sv.sentence.candidate.107","Snöret fastnar"],
+ ["soundplay.sv.sentence.candidate.109","Barnet klipper"],
+ ["soundplay.sv.sentence.candidate.175","Pojken viker sitt papper"],
+]) {
+ const candidate=banks.sentence.find(item=>item.row.id===id)?.row;
+ verify(Boolean(candidate), "Missing editorially revised phrase: "+id);
+ verify(candidate?.spokenText===expected && candidate?.spokenUnits.join(" ")===expected,
+   "Oral text/segments diverged for "+id);
+ verify(candidate?.nativeSpeechApproved===false && candidate?.playable===false,
+   "Editorial source change must not activate "+id);
+}
 console.log("Source QA: 400 independent Swedish draft targets, " + checks + " checks, no structural failures.");
 console.log("Only source structure verified. Native pronunciation, actual TTS, React/Vitest, build and devices remain OPEN.");
