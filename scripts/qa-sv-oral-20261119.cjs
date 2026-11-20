@@ -130,3 +130,19 @@ test("main Swedish visual facit has explicit reversible clap parts and safe word
  assert.equal(unique([...oldSyllables,...moreSyllables]),oldSyllables.length+moreSyllables.length,
   "main contains duplicate Swedish clap targets");
 });
+
+
+test("double-consonant inflections use proposed spoken clap cuts, not word-morpheme cuts",()=>{
+ // Editorial proposal only: human sv-SE TTS/native speech review remains open.
+ for(const [word,expected] of [
+  ["mössorna",["mös","sor","na"]],
+  ["pussarna",["pus","sar","na"]],
+ ]){
+  const row=data.syllables.find(item=>item.spokenText===word);
+  assert.ok(row,"missing "+word);
+  assert.deepEqual(row.spokenUnits,expected,word);
+  assert.equal(row.correctCount,3,word);
+  assert.equal(row.playable,false,word);
+  assert.equal(row.nativeSpeechApproved,false,word);
+ }
+});
