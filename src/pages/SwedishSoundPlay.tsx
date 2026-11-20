@@ -5,7 +5,7 @@ import { beginnerWords } from "@/content/beginnerWords";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
 import {tapControlsFor} from "@/content/soundTapControlCopy";
 import {soundTapReveal} from "@/content/soundTapReveal";
-import {questionForSoundRound, replayLabelForSoundRound, helpForSoundRound} from "@/content/soundPlayQuestionCopy";
+import {questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
@@ -320,8 +320,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
   const taskLabel = questionForSoundRound(language, round, trainingMode);
-  const roundStage = soundRoundStage(round);
-  const showTaskHelp = roundStage !== "sentence" && roundStage !== "syllables" && roundStage !== "listen";
   const replayLabel = replayLabelForSoundRound(language, round, trainingMode);
   const retryLabel = oral && feedback ? (challenge ? challengeVoice.retry : danish ? "Prøv igen" : norwegian ? "Prøv igjen" : finnish ? "Yritä uudelleen" : english ? "Try again" : spanish ? "Inténtalo otra vez" : french ? "Réessaie" : german ? "Versuch es noch einmal" : serbian ? "Покушај поново" : chinese ? "再试一次" : japanese ? "もう一度ためそう" : korean ? "다시 해 보세요" : "Försök igen") : feedback;
 
@@ -393,7 +391,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <div className="flex w-full justify-center sm:-mt-12">
         <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
       </div>
-      {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">{blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
       <>
       {revealedAnswer && (
         <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
@@ -431,7 +428,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </header>
-        {showTaskHelp && <p className="max-w-sm px-2 text-base font-semibold leading-relaxed text-purple-950">{helpForSoundRound(language,round,trainingMode)}</p>}
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
