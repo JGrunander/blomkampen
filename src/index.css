@@ -1750,9 +1750,13 @@
 /* Large-screen sound switch with high-contrast on and off states. */
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .game-audio-corner .desktop-audio-control.desktop-audio-on {
-    background-color: #111111;
-    border-color: #111111;
+    background-color: #000000;
+    border-color: #000000;
     box-shadow: none;
+  }
+  .game-audio-corner .desktop-audio-control.desktop-audio-on:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
   }
   .game-audio-corner .desktop-audio-control.desktop-audio-on > svg {
     color: #ffffff;
