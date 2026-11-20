@@ -1,3 +1,12 @@
+# Framtida utvecklingssynk för /oversikt – beslut 2026-11-20
+
+- Rapportera utvecklingsframsteg på två **separata** sätt: (1) Git-commits som kodändringar med spårbar SHA, och (2) verifierade arbetsrapporter med mått för publicerade ord, granskade ledtrådar, Bornholmslek-grunduppgifter, ljudfiler och tester. Att kod har sparats är inte bevis för att den testats eller publicerats.
+- Varje xx:16-/xx:46-arbetsblock ska vid avslut dokumentera om resultatet finns i GitHub, vad som faktiskt ändrades, vilka mätbara antal som är verifierade, nästa steg samt tydlig separat test-/enhetsacceptans. Skriv en sann, schemagiltig rad till `docs/content-review/overview-runs.json` när blocket faktiskt har en sparad och verifierad arbetskontrollpunkt. Bevara ursprunglig arbetsström (`sound-play` för Bornholmslek, `ui` för UI) och skapa aldrig påhittade antal, dubbletter, datum eller retroaktiva accepteranden.
+- När nytt språk, nya övningslägen eller ny funktion införs: se till att de täcks av framtida rapportering; använd byggd språkbank som källa för spelbara språk och arbetslistan för planerade språk. Planerat eller lokalt utkast är inte elevpublicerat.
+- Historiken och dess grindar får inte kringgås för att undvika stopp: före ändring av arbets-/historikfiler kör `node scripts/check-progress-history.cjs` och `node --test scripts/check-progress-history.test.cjs`. Den nya kodhistorikinsamlingen kan kontrolleras med `node --test scripts/commit-activity.test.cjs`.
+- /oversikt läser numera byggd Git-versionshistorik som separat, *eventuellt begränsad*, kodlogg. En historik som saknas i grunddatat får inte fyllas ut med gissningar. Vid ofullständig Git-historik eller ej verifierad Cloudflare-version ska UI uttryckligen visa detta.
+- Befintliga xx:16- och xx:46-arbetsströmmar och scheman är oförändrade. Skriv aldrig över parallell main; avbryt vid oväntad konkurrerande ändring. Publicering av en push måste verifieras separat.
+
 # Byggstopp och statushistorik – 2026-11-17
 
 - Före varje sparning som ändrar `docs/content-review/overview-runs.json`, `current-workstream.json` eller deras validering: kör `node scripts/check-progress-history.cjs` och `node --test scripts/check-progress-history.test.cjs` på hela den aktuella historiken. Saknade räknare får inte sparas som en klar kontrollpunkt.
