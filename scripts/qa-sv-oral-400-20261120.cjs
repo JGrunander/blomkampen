@@ -1,0 +1,73 @@
+#!/usr/bin/env node
+"use strict";
+// Bornholmslek: reproducible source-only QA. Does NOT approve phonology/TTS,
+// actual browser or device layouts, or make any draft exercise playable.
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const rd = p => fs.readFileSync(path.join(root, p), "utf8");
+const draftFiles = [
+ "sv-oral-20261119-111-draft.json",
+ "sv-oral-sentences-next40-20261119-draft.json",
+ "sv-oral-syllables-next49-20261119-draft.json",
+ "sv-oral-next100-20261120-draft.json",
+ "sv-oral-next100b-20261120-draft.json",
+];
+const banks = {sentence: [], syllables: []};
+const normalized = s => s.normalize("NFC").trim().toLocaleLowerCase("sv");
+for (const file of draftFiles) {
+ const data = JSON.parse(rd("src/content/soundPlay/" + file));
+ if (data.status !== "draft-not-integrated") throw Error(file + ": unsafe status");
+ for (const type of Object.keys(banks))
+  for (const row of data[type] || []) banks[type].push({row, file});
+}
+function sourceRows(text, symbol) {
+ const at = text.indexOf("export const " + symbol);
+ if (at < 0) throw Error("Cannot locate " + symbol);
+ const tail = text.slice(at);
+ const stop = tail.indexOf("];");
+ if (stop < 0) throw Error("Unclosed " + symbol);
+ return [...tail.slice(0, stop).matchAll(/\[\s*"([^"]+)"\s*,\s*\d+\s*[,|\]]/gu)]
+   .map(m => normalized(m[1]));
+}
+const base = rd("src/content/swedishListeningPath.ts");
+const extra = rd("src/content/swedishListeningExpansion20261112.ts");
+const active = {
+ sentence: [
+  ...sourceRows(base, "swedishSentenceCounts"),
+  ...sourceRows(extra, "additionalSwedishSentences")
+ ],
+ syllables: [
+  ...sourceRows(base, "swedishSyllableCounts"),
+  ...sourceRows(extra, "additionalSwedishSyllables")
+ ],
+};
+let checks = 0;
+const verify = (ok, msg) => { checks++; if (!ok) throw Error(msg); };
+verify(active.sentence.length === 132, "Sentence baseline changed; re-inventory actual main");
+verify(active.syllables.length === 138, "Syllable baseline changed; re-inventory actual main");
+for (const type of Object.keys(banks)) {
+ const ids = new Set(), words = new Set(), activeTexts = new Set(active[type]);
+ verify(banks[type].length === 200, type + ": expected 200 independent drafts");
+ for (const {row, file} of banks[type]) {
+  verify(row.id.startsWith("soundplay.sv." + type + ".candidate."), file + ": bad ID " + row.id);
+  verify(!ids.has(row.id), type + ": duplicate ID " + row.id);
+  ids.add(row.id);
+  const word = normalized(row.spokenText);
+  verify(!words.has(word), type + ": duplicate candidate " + word);
+  verify(!activeTexts.has(word), type + ": already active " + word);
+  words.add(word);
+  verify(row.language === "sv" && row.variant === type, row.id + ": wrong locale/type");
+  verify(row.nativeSpeechApproved === false && row.playable === false, row.id + ": unsafe release status");
+  verify(row.newAudioClips === 0 && row.newPictureAssets === 0, row.id + ": unverified media count");
+  verify(Array.isArray(row.spokenUnits) && row.spokenUnits.length === row.correctCount, row.id + ": count mismatch");
+  verify(row.spokenUnits.every(s => typeof s === "string" && s.trim().length && !/\s/u.test(s)), row.id + ": invalid segment");
+  verify(normalized(row.spokenUnits.join(type === "sentence" ? " " : "")) === word, row.id + ": cannot reconstruct target");
+  verify(Number.isInteger(row.correctCount) && row.correctCount >= 1 && row.correctCount <= 6, row.id + ": invalid count");
+ }
+ verify(ids.size === 200 && words.size === 200, type + ": missing unique IDs/targets");
+ const sequence = [...ids].map(id => Number(id.split(".").at(-1))).sort((a,b) => a - b);
+ verify(sequence.every((x,i) => x === i+1), type + ": missing candidate index");
+}
+console.log("Source QA: 400 independent Swedish draft targets, " + checks + " checks, no structural failures.");
+console.log("Only source structure verified. Native pronunciation, actual TTS, React/Vitest, build and devices remain OPEN.");
