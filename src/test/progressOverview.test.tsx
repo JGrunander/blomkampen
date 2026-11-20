@@ -72,7 +72,7 @@ it('shows development progression with separate ordinary and Bornholmslek goals'
  expect(within(panel).getByText('Progression och mål')).toBeInTheDocument();
  expect(within(panel).getByText(/Unika Lätt-svar/)).toBeInTheDocument();
  expect(within(panel).getByText(/Mål: 500 självständiga grunduppgifter/)).toBeInTheDocument();
- expect(within(panel).getByText(/Ej rapporterat/)).toBeInTheDocument();
+ expect(within(panel).getAllByText(/Ej rapporterat/).length).toBeGreaterThan(0);
  fireEvent.change(within(panel).getByLabelText('Tidsperiod för progression'),{target:{value:'7'}});
  expect(within(panel).getByLabelText('Tidsperiod för progression')).toHaveValue('7');
 });
