@@ -21,7 +21,7 @@ function parseGitLog(output) {
       current.files.push(line.trim());
     }
   }
-  return out.filter(x=>Number.isFinite(Date.parse(x.date))).map(x=>({...x,area:classifyFiles(x.files),filesChanged:x.files.length}));
+  return out.filter(x=>Number.isFinite(Date.parse(x.date))).map(({files,...x})=>({...x,area:classifyFiles(files),filesChanged:files.length}));
 }
 function readGitActivity(root, limit = 100) {
   function git(args) {
