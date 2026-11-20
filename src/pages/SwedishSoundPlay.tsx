@@ -150,7 +150,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     void clip.play().catch(failed);
   }
 
-  function playRound(item: SoundPlayRound, replayOnly = false) {
+  function playRound(item: SoundPlayRound) {
     const oralChallenge = item[3]?.stage === "oddOnset" || item[3]?.stage === "removePart";
     stopPlayback();
     setAudioIssue("");
@@ -161,6 +161,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const activity = item[3];
     const categoryKey=[language,soundRoundStage(item),activity?.unit??"",adaptiveBlend?(activity?.spokenSegments?.length?"syllable-blend":"compound-blend"):""].join(":");
     const firstInstruction=!introducedCategories.current.has(categoryKey);
+    const question = oral ? questionForSoundRound(language, item, trainingMode) : item[0];
     if (activity?.clip) {
       const generation = playbackGeneration.current;
       const startClip = () => {
@@ -179,13 +180,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         void clip.play().catch(onError);
       };
       if(!firstInstruction){startClip();return;}
-      // The introduction belongs to the first task even if the child moves on
-      // before speech finishes. A stale completion must not schedule it again.
-      introducedCategories.current.add(categoryKey);
-      void Promise.resolve(speakText(item[0] + (english ? " Listen and choose a picture." : swedish ? " Lyssna och välj en bild." : finnish ? " Kuuntele ja valitse kuva." : danish ? " Lyt og vælg billedet." : german ? " Hör zu und wähle ein Bild." : serbian ? " Слушај и изабери слику." : chinese ? " 请听声音，选择对应的图片。" : korean ? " 소리를 듣고 그림을 골라요." : japanese ? " 音を聞いて、絵を選ぼう。" : ""), language)).then(result => {
+      void Promise.resolve(speakText(question, language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if(result === "unavailable" || result === "error") introducedCategories.current.delete(categoryKey);
+        if (result === "spoken") introducedCategories.current.add(categoryKey);
         if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
@@ -195,39 +193,27 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         startClip();
       });
     } else {
-      const instruction = activity?.taps
-        ? (danish ? (activity.unit === "words" ? "Lyt til sætningen efter pausen. Tryk én gang for hvert ord. Tjek derefter svaret. … " : "Lyt til ordet efter pausen. Klap én gang for hver stavelse. Tjek derefter svaret. … ") : norwegian ? (activity.unit === "words" ? "Lytt til setningen etter pausen. Trykk én gang for hvert ord. Sjekk så svaret. … " : "Lytt til ordet etter pausen. Klapp én gang for hver stavelse. Sjekk så svaret. … ") : finnish ? (activity.unit === "words" ? "Kuuntele lause tauon jälkeen. Napauta kerran jokaista kuulemaasi sanaa kohti. Tarkista sitten vastaus. … " : "Kuuntele sana tauon jälkeen. Napauta kerran jokaista kuulemaasi tavua kohti. Tarkista sitten vastaus. … ") : english ? (activity.unit === "words" ? "After the pause, tap once for each word you hear. Then press the tick. … " : "After the pause, tap once for each syllable you hear. Then press the tick. … ")
-          : spanish ? (activity.unit === "words" ? "Escucha la frase después de la pausa. Da una palmada por cada palabra. Comprueba tu respuesta. … " : "Escucha la palabra después de la pausa. Da una palmada por cada sílaba. Comprueba tu respuesta. … ")
-          : french ? (activity.unit === "words" ? "Écoute la phrase après la pause. Compte chaque mot. Vérifie ta réponse. … " : "Écoute le mot après la pause. Frappe pour chaque syllabe. Vérifie ta réponse. … ")
-          : german ? (activity.unit === "words" ? "Hör nach der Pause den Satz. Tippe für jedes gesprochene Wort einmal. Prüfe dann deine Antwort. … " : "Hör nach der Pause das Wort. Klatsche für jede gesprochene Silbe einmal. Prüfe dann deine Antwort. … ")
-          : serbian ? (activity.unit === "words" ? "После паузе слушај реченицу. Пљесни једном за сваку изговорену реч. Провери одговор. … " : "После паузе слушај реч. Пљесни једном за сваки изговорени слог. Провери одговор. … ")
-          : chinese ? (activity.unit === "words" ? "请听下面的句子，听见一个词就拍一下，然后检查答案。…… " : "请听下面的词语，每听到一个音节就拍一下，然后检查答案。…… ")
-          : korean ? (activity.unit === "words" ? "문장을 듣고 어절마다 한 번씩 눌러 보세요. 조사는 앞말과 함께 세요. …… " : "낱말을 듣고, 들리는 음절마다 한 번씩 박수를 쳐 보세요. …… ") : japanese ? "ことばを聞いて、拍（モーラ）の数だけたたこう。…… "
-          : activity.unit === "ord" ? "Räkna bara orden i meningen efter pausen. … " : "Räkna bara stavelserna i ordet efter pausen. … ")
-        : "";
       const generation = playbackGeneration.current;
       // In every staged compound-synthesis exercise, speak the parts with a pause instead of a literal plus sign.
       const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : danish ? danishChallengeSpokenPrompt(item) : spanish ? spanishChallengeSpokenPrompt(item) : french ? frenchChallengeSpokenPrompt(item) : german ? germanChallengeSpokenPrompt(item) : serbian ? serbianChallengeSpokenPrompt(item) : chinese ? chineseChallengeSpokenPrompt(item) : japanese ? japaneseChallengeSpokenPrompt(item) : korean ? koreanChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
-      const brief=(!firstInstruction||replayOnly)?shortSoundPrompt(item,language):undefined;
+      const brief = shortSoundPrompt(item, language);
       // Never repeat a full rhyme instruction as a supposed word-only replay.
       // If the original spoken template cannot be recognized, keep the exercise
       // unanswered and report the audio issue instead of guessing the cue.
-      if ((soundRoundStage(item) === "rhyme" || soundRoundStage(item) === "ending" || activity?.stage === "memory" || activity?.sequence) && (!firstInstruction || replayOnly) && !brief) {
+      if ((soundRoundStage(item) === "rhyme" || soundRoundStage(item) === "ending" || activity?.stage === "memory" || activity?.sequence) && !firstInstruction && !brief) {
         setAudioIssue(challengeVoice.failed);
         return;
       }
       const syllableParts=activity?.spokenSegments?.join(" … ");
-      const firstSyllableIntro=adaptiveBlend&&syllableParts&&firstInstruction?"Sätt ihop stavelserna och välj rätt bild. … ":"";
-      const spoken=(firstInstruction&&!replayOnly?instruction+firstSyllableIntro:"")+(syllableParts??brief??spokenQuestion);
-      if (firstInstruction && !replayOnly) introducedCategories.current.add(categoryKey);
+      const cue = syllableParts ?? brief ?? spokenQuestion;
+      const spoken = firstInstruction && question !== cue ? question + " … " + cue : cue;
       void Promise.resolve(speakText(spoken,language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        if (firstInstruction && !replayOnly && (result === "unavailable" || result === "error")) introducedCategories.current.delete(categoryKey);
+        if (firstInstruction && result === "spoken") introducedCategories.current.add(categoryKey);
         if (result === "unavailable" || result === "error") setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Kontrollér dansk stemme, og afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Kontroller norsk stemme og spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Tarkista suomenkielinen ääni ja kuuntele uudelleen." : english ? "The question could not be spoken. Check the English voice and press Listen again." : spanish ? "No se pudo leer la pregunta. Comprueba la voz en español y pulsa Reproducir." : french ? "La question n’a pas pu être lue. Vérifie la voix française." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Prüfe die deutsche Stimme und höre noch einmal zu." : serbian ? "Питање није могло да се прочита наглас. Проверите српски глас и покушајте поново." : chinese ? "无法朗读问题。请检查普通话语音，然后重新按播放。" : korean ? "한국어 음성을 확인하고 다시 재생해 주세요." : japanese ? "日本語の音声を確認して、もう一度再生してください。" : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
       }).catch(() => {
-        if (generation === playbackGeneration.current && !muted && !isAudioMuted() && firstInstruction && !replayOnly) introducedCategories.current.delete(categoryKey);
         if (generation === playbackGeneration.current && !muted && !isAudioMuted()) setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Kuuntele uudelleen." : english ? "The question could not be spoken. Press Listen again." : spanish ? "No se pudo leer la pregunta. Pulsa Reproducir otra vez." : french ? "La question n’a pas pu être lue. Réessaie." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Versuche es erneut." : serbian ? "Питање није могло да се прочита наглас. Покушајте поново." : chinese ? "无法朗读问题。请再按一次播放。" : korean ? "한국어 음성을 재생할 수 없어요. 다시 시도해 주세요." : japanese ? "音声を再生できませんでした。もう一度ためしてください。" : "Frågan kunde inte läsas upp. Tryck på Spela igen.");
       });
     }
@@ -235,6 +221,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   useEffect(() => {
     if (previousMode.current === sessionKey) return;
     previousMode.current = sessionKey;
+    introducedCategories.current.clear();
     // Stop old clips and invalidate pending errors when a mode/locale changes.
     stopPlayback();
     setAudioIssue("");
