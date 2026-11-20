@@ -75,3 +75,12 @@ test("new oral candidates do not duplicate the actual 132 sentence / 138 syllabl
   assert.equal(known.has(row.spokenText.toLocaleLowerCase("sv")),false,"active duplicate: "+row.id+" "+row.spokenText);
  }
 });
+
+
+test("Swedish school dining room uses natural spelling without an extra s",()=>{
+ const row=newSyllables.syllables.find(x=>x.id==="soundplay.sv.syllables.candidate.092");
+ assert.ok(row,"missing reviewed candidate 092");
+ assert.equal(row.spokenText,"skolmatsalen");
+ assert.deepEqual(row.spokenUnits,["skol","mat","sa","len"]);
+ assert.equal(row.playable,false,"spoken boundary/TTS review is still pending");
+});
