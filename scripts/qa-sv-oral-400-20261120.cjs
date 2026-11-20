@@ -14,6 +14,7 @@ const draftFiles = [
  "sv-oral-next100b-20261120-draft.json",
  "sv-oral-next100c-20261120-draft.json",
  "sv-oral-next100d-20261120-draft.json",
+ "sv-oral-next100e-20261120-draft.json",
 ];
 const banks = {sentence: [], syllables: []};
 const normalized = s => s.normalize("NFC").trim().toLocaleLowerCase("sv");
@@ -50,7 +51,7 @@ verify(active.sentence.length === 132, "Sentence baseline changed; re-inventory 
 verify(active.syllables.length === 138, "Syllable baseline changed; re-inventory actual main");
 for (const type of Object.keys(banks)) {
  const ids = new Set(), words = new Set(), activeTexts = new Set(active[type]);
- verify(banks[type].length === 300, type + ": expected 300 independent drafts");
+ verify(banks[type].length === 400, type + ": expected 300 independent drafts");
  for (const {row, file} of banks[type]) {
   verify(row.id.startsWith("soundplay.sv." + type + ".candidate."), file + ": bad ID " + row.id);
   verify(!ids.has(row.id), type + ": duplicate ID " + row.id);
@@ -67,7 +68,7 @@ for (const type of Object.keys(banks)) {
   verify(normalized(row.spokenUnits.join(type === "sentence" ? " " : "")) === word, row.id + ": cannot reconstruct target");
   verify(Number.isInteger(row.correctCount) && row.correctCount >= 1 && row.correctCount <= 6, row.id + ": invalid count");
  }
- verify(ids.size === 300 && words.size === 300, type + ": missing unique IDs/targets");
+ verify(ids.size === 400 && words.size === 400, type + ": missing unique IDs/targets");
  const sequence = [...ids].map(id => Number(id.split(".").at(-1))).sort((a,b) => a - b);
  verify(sequence.every((x,i) => x === i+1), type + ": missing candidate index");
 }
@@ -85,5 +86,5 @@ for (const [id, expected] of [
  verify(candidate?.nativeSpeechApproved===false && candidate?.playable===false,
    "Editorial source change must not activate "+id);
 }
-console.log("Source QA: 600 independent Swedish draft targets, " + checks + " checks, no structural failures.");
+console.log("Source QA: 800 independent Swedish draft targets, " + checks + " checks, no structural failures.");
 console.log("Only source structure verified. Native pronunciation, actual TTS, React/Vitest, build and devices remain OPEN.");
