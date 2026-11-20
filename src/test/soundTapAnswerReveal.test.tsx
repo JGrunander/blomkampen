@@ -57,20 +57,34 @@ it("reveals the answer on the first correct response without an earlier mistake"
   expect(screen.getByTestId("flower")).toBeTruthy();
 });
 
-it("shows syllable clap count after two wrong checks and resets on Next", () => {
-  const first=swedishSyllableCounts[0];
-  expect(first).toEqual(["sol",1]);
+it("offers a syllable hint after three wrong checks and replaces it with the answer on success", () => {
+  expect(swedishSyllableCounts[0]).toEqual(["sol", 1]);
   render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
-  const tap=screen.getByRole("button",{name:"Klappa här"});
-  const check=screen.getByRole("button",{name:"Kolla svaret"});
-  fireEvent.click(tap);fireEvent.click(tap);fireEvent.click(check);
-  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  const tap = screen.getByRole("button", {name: "Klappa här"});
+  const check = screen.getByRole("button", {name: "Kolla svaret"});
+  fireEvent.click(tap);
+  fireEvent.click(tap);
   fireEvent.click(check);
-  const card=screen.getByTestId("sound-play-revealed-answer");
-  expect(card.textContent).toContain("1 stavelse");
-  expect(card.textContent).toContain("sol");
-  fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
+  fireEvent.click(check);
+  expect(screen.queryByRole("button", {name: "Visa ledtråd"})).toBeNull();
+  fireEvent.click(check);
+  expect(screen.getByTestId("flower")).toBeTruthy();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", {name: "Visa ledtråd"}));
+  expect(screen.queryByTestId("flower")).toBeNull();
+  expect(screen.getByTestId("sound-play-revealed-answer").textContent?.trim()).toBe("sol");
+
+  fireEvent.click(screen.getByRole("button", {name: "Börja om"}));
+  fireEvent.click(tap);
+  fireEvent.click(check);
+  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("1 stavelse");
+  expect(screen.queryByTestId("flower")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", {name: "Nästa"}));
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  expect(screen.queryByRole("button", {name: "Visa ledtråd"})).toBeNull();
+  expect(screen.getByTestId("flower")).toBeTruthy();
 });
 
 it("uses explicit Mandarin word tokens instead of invented Hanzi splits", () => {
