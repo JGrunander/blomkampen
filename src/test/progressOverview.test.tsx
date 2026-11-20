@@ -40,6 +40,7 @@ it('separates design reports from code commits and does not claim a UI fix added
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
  render(<ProgressOverview/>);
  const feed=screen.getByRole('region',{name:'Senaste utvecklingsarbetet'});
+ fireEvent.change(within(feed).getByLabelText('Aktivitetsperiod'),{target:{value:'all'}});
  expect(within(feed).getByText('Fixa mobilens knappar')).toBeInTheDocument();
  expect(within(feed).getByText('Knapparna fick större träffytor.')).toBeInTheDocument();
  expect(within(feed).getByText(/Rapporteringsglapp/)).toBeInTheDocument();
