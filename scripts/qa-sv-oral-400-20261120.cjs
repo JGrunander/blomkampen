@@ -12,6 +12,7 @@ const draftFiles = [
  "sv-oral-syllables-next49-20261119-draft.json",
  "sv-oral-next100-20261120-draft.json",
  "sv-oral-next100b-20261120-draft.json",
+ "sv-oral-next100c-20261120-draft.json",
 ];
 const banks = {sentence: [], syllables: []};
 const normalized = s => s.normalize("NFC").trim().toLocaleLowerCase("sv");
@@ -48,7 +49,7 @@ verify(active.sentence.length === 132, "Sentence baseline changed; re-inventory 
 verify(active.syllables.length === 138, "Syllable baseline changed; re-inventory actual main");
 for (const type of Object.keys(banks)) {
  const ids = new Set(), words = new Set(), activeTexts = new Set(active[type]);
- verify(banks[type].length === 200, type + ": expected 200 independent drafts");
+ verify(banks[type].length === 250, type + ": expected 200 independent drafts");
  for (const {row, file} of banks[type]) {
   verify(row.id.startsWith("soundplay.sv." + type + ".candidate."), file + ": bad ID " + row.id);
   verify(!ids.has(row.id), type + ": duplicate ID " + row.id);
@@ -83,5 +84,5 @@ for (const [id, expected] of [
  verify(candidate?.nativeSpeechApproved===false && candidate?.playable===false,
    "Editorial source change must not activate "+id);
 }
-console.log("Source QA: 400 independent Swedish draft targets, " + checks + " checks, no structural failures.");
+console.log("Source QA: 500 independent Swedish draft targets, " + checks + " checks, no structural failures.");
 console.log("Only source structure verified. Native pronunciation, actual TTS, React/Vitest, build and devices remain OPEN.");
