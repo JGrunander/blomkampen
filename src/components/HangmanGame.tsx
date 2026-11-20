@@ -209,7 +209,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const [aboutOpen, setAboutOpen] = useState(false);
   const [startDialogOpen, setStartDialogOpen] = useState(false);
   const [teacherInfoOpen, setTeacherInfoOpen] = useState(false);
-  const [muted, setMuted] = useState<boolean>(() => isAudioMuted());
+  const [muted, setMuted] = useState<boolean>(false);
+  // Every new app opening starts with sound enabled; the player can still mute it.
+  useEffect(() => { setAudioMuted(false); setMuted(false); }, []);
   const firstAudioVisit = useAudioFirstVisit();
   const [audioIntroActive, setAudioIntroActive] = useState(firstAudioVisit);
   const [audioIntroMuted, setAudioIntroMuted] = useState(false);
@@ -223,9 +225,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     }, 900);
     const finishTimeout = window.setTimeout(() => {
       window.clearInterval(blinkInterval);
-      setAudioMuted(true);
-      setMuted(true);
-      setAudioIntroMuted(true);
+      setAudioIntroMuted(false);
       setAudioIntroActive(false);
     }, 5000);
 
@@ -1167,7 +1167,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}
       />}
       {/* Mute toggle button - prominent during the opening size controls, then compact */}
-      {!soundPlay && <div className={`game-audio-corner fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"}`}>
+      {!soundPlay && <div className={`game-audio-corner fixed z-[9999] flex flex-col items-center gap-1 group pointer-events-auto transition-all duration-300 ${audioIntroActive ? "top-3 left-3" : "top-1 left-1"} ${!audioIntroActive ? "audio-intro-finished" : ""}`}>
         <button
           onClick={() => {
             setAudioIntroActive(false);
@@ -1175,12 +1175,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`${audioIntroActive ? "w-6 h-6" : "w-6 h-6"} relative rounded-full border-[3px] border-black flex items-center justify-center transition-all duration-300 ease-out bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)] active:shadow-[0_0_16px_rgba(255,159,104,0.55)] active:ring-4 active:ring-[#FF9F68]/60`}
+          className={`w-6 h-6 relative rounded-full border-[3px] border-black flex items-center justify-center transition-all duration-300 ease-out ${muted ? "bg-white shadow-sm" : "bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)]"} active:ring-4 active:ring-[#FF9F68]/60`}
           title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
           aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
-          {(audioIntroActive ? audioIntroMuted : muted) ? (
-            <VolumeOff aria-hidden="true" className={`${"w-3.5 h-3.5"} text-white transition-all duration-300`} strokeWidth={3.4} />
+          {muted ? (
+            <VolumeOff aria-hidden="true" className="w-3.5 h-3.5 text-black transition-all duration-300" strokeWidth={2.2} />
           ) : (
             <svg aria-hidden="true" viewBox="0 0 24 24" className="w-3.5 h-3.5 text-black transition-all duration-300" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
               <path d="M11 4.6 7.2 8.5H4.6a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2.6l3.8 3.9V4.6Z" />
