@@ -1747,16 +1747,15 @@
   }
 }
 
-/* Approved large-screen sound switch: black active disc with orange outer ring,
-   white muted disc. Small-screen appearance and sizing remain unchanged. */
+/* Large-screen sound switch with high-contrast on and off states. */
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .game-audio-corner .desktop-audio-control.desktop-audio-on {
     background-color: #111111;
     border-color: #111111;
-    box-shadow: 0 0 0 3px #FF9F68, 0 0 8px rgb(255 159 104 / 45%);
+    box-shadow: none;
   }
   .game-audio-corner .desktop-audio-control.desktop-audio-on > svg {
-    color: #FF9F68;
+    color: #ffffff;
   }
   .game-audio-corner .desktop-audio-control.desktop-audio-muted {
     background-color: #ffffff;
