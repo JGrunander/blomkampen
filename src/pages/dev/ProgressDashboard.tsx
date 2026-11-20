@@ -88,7 +88,7 @@ export default function ProgressDashboard() {
   ? Object.entries(selectedSoundInfo.moments).filter(([key,value])=>!aggregates.has(key)&&typeof value.baseTasks==='number'&&Number.isFinite(value.baseTasks))
      .map(([key,value])=>({key,base:value.baseTasks as number})).sort((a,b)=>a.base-b.base)
   : [];
- const lastMain=progress.runs?.filter(row=>row.workstream!=='ui'&&row.workstream!=='ordinary-source'&&row.workstream!=='recovery-blocked').map(row=>row.date).sort().at(-1);
+ const lastMain=progress.runs?.filter(row=>row.workstream!=='ui'&&row.workstream!=='ordinary-source'&&row.workstream!=='recovery-blocked').map(row=>row.date).sort().slice(-1)[0];
  const lastSound=progress.soundPlay?.runs?.map(row=>row.date).sort().at(-1);
  return <section aria-label="Progression mot utvecklingsmål" className="space-y-5 rounded-xl border p-4">
   <div className="space-y-1">
