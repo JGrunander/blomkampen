@@ -28,44 +28,77 @@ const rows = languageCodes.map(code=>{
 const date = (value:string)=>new Date(value.length===10 ? value+'T12:00:00Z' : value).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',...(value.length===10 ? {dateStyle:'medium' as const} : {dateStyle:'medium' as const,timeStyle:'short' as const})});
 
 
-type ActivityItem = {id:string; date:string; stream:'Huvudspelet'|'Bornholmslek'|'Design och gränssnitt'; title:string; detail:string; remaining:string; commit?:string|null; metrics?:string};
+type Stream = 'Huvudspelet'|'Bornholmslek'|'Design och gränssnitt'|'Rapportering'|'Övrig kod';
+type ActivityItem = {id:string; date:string; stream:Stream; title:string; detail:string; kind:'Kodändring'|'Arbetsrapport'; remaining?:string; commit?:string|null; metrics?:string};
 function ActivityFeed() {
- const [period,setPeriod]=useState<'7'|'30'|'all'>('7');
- const [stream,setStream]=useState<'all'|ActivityItem['stream']>('all');
- const activities:ActivityItem[] = [
+ const [period,setPeriod]=useState<'1'|'7'|'30'|'all'>('7');
+ const [stream,setStream]=useState<'all'|Stream>('all');
+ const [source,setSource]=useState<'all'|'Kodändring'|'Arbetsrapport'>('all');
+ const reportRows:ActivityItem[] = [
   ...(progress.runs ?? []).map(run=>({
-   id:'ordinary-'+run.id,date:run.date,stream:'Huvudspelet' as const,
+   id:'report-'+run.id, date:run.date,
+   stream:(run.workstream === 'ui' ? 'Design och gränssnitt' : 'Huvudspelet') as Stream,
    title:run.language+' · '+run.outcome, detail:run.summary, remaining:run.remaining,
-   commit:run.commit,metrics:[
-    run.newEntries == null ? 'Nya poster: ej redovisat' : run.newEntries+' nya poster',
-    run.reviewedPairs == null ? 'Ledtrådsgranskning: ej redovisad' : run.reviewedPairs+' granskade ledtrådspar'
+   kind:'Arbetsrapport' as const, commit:run.commit,
+   metrics:run.workstream === 'ui' ? undefined : [
+    run.newEntries == null ? 'Nya poster: ej uppmätt' : run.newEntries+' nya poster',
+    run.reviewedPairs == null ? 'Granskade ledtrådspar: ej uppmätt' : run.reviewedPairs+' granskade ledtrådspar'
    ].join(' · ')
   })),
   ...(progress.soundPlay?.runs ?? []).map(run=>({
-   id:'sound-'+run.id,date:run.date,stream:'Bornholmslek' as const,
+   id:'sound-'+run.id,date:run.date,stream:'Bornholmslek' as Stream,
    title:run.language+' · '+run.outcome,detail:run.summary,remaining:run.remaining,
-   commit:run.commit,metrics:[
-    run.newBaseTasks == null ? 'Nya grunduppgifter: ej redovisat' : run.newBaseTasks+' nya grunduppgifter',
-    run.newAudioFiles == null ? 'Nya ljudfiler: ej redovisat' : run.newAudioFiles+' nya ljudfiler'
+   kind:'Arbetsrapport' as const,commit:run.commit,metrics:[
+    run.newBaseTasks == null ? 'Nya grunduppgifter: ej uppmätt' : run.newBaseTasks+' nya grunduppgifter',
+    run.newAudioFiles == null ? 'Nya ljudfiler: ej uppmätt' : run.newAudioFiles+' nya ljudfiler'
    ].join(' · ')
   })),
-  ...(progress.gui ? [{
-   id:'gui-'+progress.gui.checkpoint,date:progress.gui.date,stream:'Design och gränssnitt' as const,
-   title:'GUI-kontroll '+progress.gui.checkpoint,detail:progress.gui.summary,remaining:progress.gui.remaining
+  ...(progress.gui && !(progress.runs ?? []).some(run=>run.id===progress.gui?.checkpoint) ? [{
+   id:'gui-'+progress.gui.checkpoint,date:progress.gui.date,stream:'Design och gränssnitt' as Stream,
+   title:'GUI-kontroll '+progress.gui.checkpoint,detail:progress.gui.summary,
+   remaining:progress.gui.remaining,kind:'Arbetsrapport' as const
   }] : [])
- ].filter(item=>Number.isFinite(Date.parse(item.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
- const newest=activities[0] ? Date.parse(activities[0].date) : 0;
- // Use the latest saved checkpoint as the reference when a build has not been updated recently.
- // The heading explicitly states this; it does not imply that the public site is live-current.
- const anchor=Date.now();
- const cutoff=period==='all' ? -Infinity : anchor-Number(period)*86400000;
- const shown=activities.filter(item=>Date.parse(item.date)>=cutoff && (stream==='all'||item.stream===stream));
- return <section aria-label="Senaste utvecklingsarbetet" className="space-y-3 rounded-xl border p-4">
-  <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">Senaste utvecklingsarbetet</h2><p className="text-sm text-muted-foreground">Verifierade, sparade kontrollpunkter från huvudspel, ljudlekar och GUI. De är inte automatiskt bevis på publicering eller fysisk enhetstest.</p></div><p className="text-xs text-muted-foreground">Senaste sparade händelse: {newest ? date(new Date(newest).toISOString()) : 'saknas'}</p></div>
-  <div className="flex flex-wrap gap-2"><label className="text-sm">Period <select aria-label="Aktivitetsperiod" className="ml-2 rounded border bg-background p-2" value={period} onChange={e=>setPeriod(e.target.value as '7'|'30'|'all')}><option value="7">7 dagar</option><option value="30">30 dagar</option><option value="all">Hela registrerade historiken</option></select></label><label className="text-sm">Arbetsområde <select aria-label="Arbetsområde" className="ml-2 rounded border bg-background p-2" value={stream} onChange={e=>setStream(e.target.value as typeof stream)}><option value="all">Alla</option><option value="Huvudspelet">Huvudspelet</option><option value="Bornholmslek">Bornholmslek</option><option value="Design och gränssnitt">Design och gränssnitt</option></select></label></div>
-  <p className="text-sm">{shown.length} registrerade händelser i urvalet. En förbättring utan ny övning kan ändå vara viktig. Saknad händelsehistorik betyder inte att arbete inte har utförts.</p>
-  {shown.length===0 ? <p className="rounded-md bg-muted p-3 text-sm">Inga verifierade händelser finns för detta urval. Välj en längre period eller ett annat arbetsområde.</p> : <ol className="space-y-3">{shown.slice(0,30).map(item=><li key={item.id} className="rounded-lg border p-3 text-sm"><div className="flex flex-wrap justify-between gap-2"><strong>{item.stream} · {item.title}</strong><span className="text-muted-foreground">{date(item.date)}</span></div><p className="mt-1">{item.detail}</p>{item.metrics&&<p className="mt-1 font-medium">{item.metrics}</p>}<p className="mt-1 text-muted-foreground">Återstår: {item.remaining}</p>{item.commit&&<a className="mt-1 inline-block underline" href={'https://github.com/JGrunander/blomkampen/commit/'+item.commit} target="_blank" rel="noreferrer">GitHub-ändring {item.commit.slice(0,8)}</a>}</li>)}</ol>}
-  {shown.length>30&&<p className="text-sm text-muted-foreground">Visar de 30 senaste av {shown.length} i urvalet. Detaljhistoriken finns längre ned på sidan.</p>}
+ ];
+ // Git history is a separately labelled code audit. A commit is not counted as a new word,
+ // accepted sound exercise, passed device test, or a verified Cloudflare deployment.
+ const codeRows:ActivityItem[] = (progress.gitActivity?.commits ?? []).map(commit=>({
+  id:'commit-'+commit.sha,date:commit.date,
+  stream:(commit.area==='Huvudspelet och innehåll'?'Huvudspelet':commit.area) as Stream,
+  title:commit.subject, kind:'Kodändring' as const, commit:commit.sha,
+  detail:commit.filesChanged+' ändrade filer i GitHub. Kodändring – innehållsgranskning, enhetstest och publicering måste verifieras separat.'
+ }));
+ const activities=[...reportRows,...codeRows].filter(item=>Number.isFinite(Date.parse(item.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ const latestReport=reportRows.filter(x=>Number.isFinite(Date.parse(x.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+ const latestCode=codeRows.filter(x=>Number.isFinite(Date.parse(x.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date))[0];
+ const reportingLag=!!(latestCode&&(!latestReport||Date.parse(latestCode.date)-Date.parse(latestReport.date)>12*60*60*1000));
+ const cutoff=period==='all'?-Infinity:Date.now()-Number(period)*86400000;
+ const shown=activities.filter(item=>Date.parse(item.date)>=cutoff && (stream==='all'||item.stream===stream) && (source==='all'||item.kind===source));
+ const coverage=progress.gitActivity?.coverage ?? 'unavailable';
+ return <section aria-label="Senaste utvecklingsarbetet" className="space-y-4 rounded-xl border p-4">
+  <div><h2 className="text-xl font-bold">Senaste utvecklingsarbetet</h2><p className="text-sm text-muted-foreground">Gemensam historik från arbetsrapporter och kodändringar. Visar vad som har registrerats, inte en obekräftad procentsats för vad som är färdigt.</p></div>
+  <div className="grid gap-2 sm:grid-cols-3">
+   <div className="rounded-lg bg-muted p-3"><p className="text-xs text-muted-foreground">Senaste rapporterade arbete</p><p className="font-semibold">{latestReport?date(latestReport.date):'Ej registrerat'}</p></div>
+   <div className="rounded-lg bg-muted p-3"><p className="text-xs text-muted-foreground">Senaste sparade kodändring</p><p className="font-semibold">{latestCode?date(latestCode.date):'Ej tillgänglig'}</p></div>
+   <div className="rounded-lg bg-muted p-3"><p className="text-xs text-muted-foreground">Byggd version</p><p className="font-semibold">{progress.commit?.slice(0,8)??'Okänd'}</p><p className="text-xs text-muted-foreground">Byggd {date(progress.builtAt)}</p></div>
+  </div>
+  {reportingLag&&<p role="status" className="rounded-lg border border-amber-500 p-3 text-sm">Rapporteringsglapp: kodhistoriken innehåller nyare ändringar än den senast registrerade arbetsrapporten. Kodändringarna visas, men nya ord/övningar kan inte räknas utan separat verifiering.</p>}
+  {coverage==='unavailable' ? <p className="rounded-lg border p-3 text-sm">Git-historiken kunde inte läsas i byggmiljön. Kodändringar kan saknas i tidslinjen.</p> : <p className="text-xs text-muted-foreground">Kodhistorik: {coverage==='shallow'?'begränsad av ett ytligt Git-arkiv':'upp till 100 senaste commits från byggmiljön'}. Äldre kodändringar kan saknas. Arbetsrapporter och kodhistorik är separata källor och kan beskriva samma förändring.</p>}
+  <div className="flex flex-wrap items-end gap-3">
+   <label className="text-sm">Period <select aria-label="Aktivitetsperiod" className="ml-1 rounded border bg-background p-2" value={period} onChange={e=>setPeriod(e.target.value as '1'|'7'|'30'|'all')}><option value="1">Senaste 24 timmarna</option><option value="7">7 dagar</option><option value="30">30 dagar</option><option value="all">Hela tillgängliga historiken</option></select></label>
+   <label className="text-sm">Arbetsområde <select aria-label="Arbetsområde" className="ml-1 rounded border bg-background p-2" value={stream} onChange={e=>setStream(e.target.value as 'all'|Stream)}><option value="all">Alla</option><option value="Huvudspelet">Huvudspelet</option><option value="Bornholmslek">Bornholmslek</option><option value="Design och gränssnitt">Design och gränssnitt</option><option value="Rapportering">Rapportering</option><option value="Övrig kod">Övrig kod</option></select></label>
+   <label className="text-sm">Källa <select aria-label="Händelsekälla" className="ml-1 rounded border bg-background p-2" value={source} onChange={e=>setSource(e.target.value as typeof source)}><option value="all">Alla</option><option value="Arbetsrapport">Arbetsrapporter</option><option value="Kodändring">GitHub-kod</option></select></label>
+  </div>
+  <p className="text-sm">{shown.length} händelser i urvalet. Godkända spelposter, övningsvarianter, designändringar och commits räknas aldrig samman till ett gemensamt antal.</p>
+  {shown.length===0?<p className="rounded-md bg-muted p-3 text-sm">Inga registrerade händelser i urvalet. Välj längre period eller en annan källa. Detta betyder inte att inget arbete har utförts.</p>:
+   <ol className="space-y-3">{shown.slice(0,40).map(item=><li key={item.id} className="rounded-lg border p-3 text-sm">
+    <div className="flex flex-wrap items-center justify-between gap-2"><span className="font-semibold">{item.stream} · {item.kind}</span><span className="text-muted-foreground">{date(item.date)}</span></div>
+    <p className="mt-1 font-medium">{item.title}</p>
+    <p className="mt-1">{item.detail}</p>
+    {item.metrics&&<p className="mt-1 font-medium">{item.metrics}</p>}
+    {item.remaining&&<p className="mt-1 text-muted-foreground">Nästa steg: {item.remaining}</p>}
+    {item.commit&&<a className="mt-1 inline-block underline" href={'https://github.com/JGrunander/blomkampen/commit/'+item.commit} target="_blank" rel="noreferrer">Visa GitHub-commit {item.commit.slice(0,8)}</a>}
+   </li>)}</ol>}
+  {shown.length>40&&<p className="text-sm text-muted-foreground">Visar de senaste 40 av {shown.length} händelser. Välj källfilter eller arbetsområde för att begränsa urvalet.</p>}
  </section>;
 }
 
@@ -103,6 +136,11 @@ export default function ProgressOverview(){
    <p className="text-xs text-muted-foreground">Redovisas separat från ordkatalogens och ljudlekarnas antal. En GUI-kontroll godkänner inte språk, uppläsning eller fysisk enhetskontroll.</p>
   </aside>}
   <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="p-3 text-left font-semibold">Språk: innehåll och återstående arbete</caption><thead className="bg-muted"><tr>{['Språk','Arbetsstatus','Godkända poster','Bornholmsleken · unika ord','Unika ord totalt','Lätt','Medel','Svår','Kategorier','Återstår / senast kontrollerat'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{rows.map(row=><tr key={row.code} className="border-t align-top"><th className="p-3">{row.name}</th><td className="p-3 font-semibold">{row.status}</td><td className="p-3 tabular-nums">{row.entries || '—'}</td><td className="p-3 tabular-nums">{row.soundWords}</td><td className="p-3 tabular-nums font-semibold">{row.allWords}</td>{WORD_LEVELS.map(level=><td key={level} className="p-3 tabular-nums">{row.entries ? row.levels[level] : '—'}</td>)}<td className="p-3">{row.entries ? row.categories : '—'}</td><td className="min-w-64 p-3">{row.remaining}{row.date&&<span className="mt-1 block text-xs text-muted-foreground">Kontrollerat {date(row.date)}</span>}</td></tr>)}</tbody></table></div>
+  <div className="rounded-xl border p-4 space-y-2"><h3 className="font-bold">Kommande språk i arbetslistan</h3>
+   <p className="text-sm text-muted-foreground">Dessa språk saknas ännu i den byggda spelbankens språklista. De visas som planerade eller pågående utvecklingsarbeten, inte som valbara elevspråk.</p>
+   {Object.entries(progress.languages as Record<string,{status:string;remaining:string;date:string|null}>).filter(([code])=>!languageCodes.includes(code as ContentLanguage)).length===0 ? <p className="text-sm">Inga ytterligare språk registrerade i arbetslistan.</p> :
+    <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th className="p-2">Språk</th><th className="p-2">Arbetsstatus</th><th className="p-2">Återstår</th></tr></thead><tbody>{Object.entries(progress.languages as Record<string,{status:string;remaining:string;date:string|null}>).filter(([code])=>!languageCodes.includes(code as ContentLanguage)).map(([code,row])=><tr className="border-t" key={code}><th className="p-2">{plannedNames[code]??code}</th><td className="p-2">{row.status}</td><td className="p-2">{row.remaining}</td></tr>)}</tbody></table></div>}
+  </div>
   <p className="text-sm text-muted-foreground">Bornholmsleken räknar orden i språkets bildbank. Unika ord totalt räknar varje ord en gång per språk i Bornholmsleken och de godkända listorna tillsammans. Lätt, Medel och Svår räknar unika spelbara svar per nivå, inklusive Barnvisor. Prov, Babblarna och teckenspråk ingår inte. Antal poster eller kategorier innebär inte att ett språk är färdiggranskat. ”Klart för överenskommen omfattning” gäller språkarbetet; den gemensamma slutöversynen redovisas separat.</p>
   {progress.counters.length>0&&<div className="rounded-xl border p-4"><h3 className="font-bold">Pågående språk: avgränsad återstående granskning</h3><ul className="list-disc pl-5 text-sm">{progress.counters.map(text=><li key={text}>{text}</li>)}</ul><p className="mt-2 text-sm text-muted-foreground">Detta är ett kontrollurval, inte ett totalmått eller en procent för hela språkets färdigställande.</p></div>}
   <div className="overflow-x-auto rounded-xl border"><table className="w-full text-left text-sm"><caption className="p-3 text-left font-bold">Prioriterade ljudlekar · separat från ordkatalogen</caption><thead className="bg-muted"><tr>{['Språk','Status','Grunduppgifter','Kvarvarande kontroller'].map(label=><th key={label} className="p-3">{label}</th>)}</tr></thead><tbody>{(progress.soundPlay?.languages ?? []).filter(row=>languageCodes.includes(row.code as ContentLanguage)).map(row=><tr key={row.code} className="border-t align-top"><th className="p-3">{publishedCatalog.languageVariants[row.code as ContentLanguage]?.name ?? plannedNames[row.code] ?? row.code}</th><td className="p-3">{row.status}</td><td className="p-3">{row.baseTasks ?? 'Ej inventerat'}</td><td className="p-3 min-w-64">{row.remaining}</td></tr>)}</tbody></table><p className="p-3 text-sm">Grunduppgifter, bildvarianter och katalogposter är olika mått. En bildbank eller ett godkänt datatest innebär inte att uttal, språk och fysisk iPad är verifierade.</p></div>
