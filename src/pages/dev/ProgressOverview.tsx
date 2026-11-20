@@ -27,6 +27,48 @@ const rows = languageCodes.map(code=>{
 });
 const date = (value:string)=>new Date(value.length===10 ? value+'T12:00:00Z' : value).toLocaleString('sv-SE',{timeZone:'Europe/Stockholm',...(value.length===10 ? {dateStyle:'medium' as const} : {dateStyle:'medium' as const,timeStyle:'short' as const})});
 
+
+type ActivityItem = {id:string; date:string; stream:'Huvudspelet'|'Bornholmslek'|'Design och gränssnitt'; title:string; detail:string; remaining:string; commit?:string|null; metrics?:string};
+function ActivityFeed() {
+ const [period,setPeriod]=useState<'7'|'30'|'all'>('7');
+ const [stream,setStream]=useState<'all'|ActivityItem['stream']>('all');
+ const activities:ActivityItem[] = [
+  ...(progress.runs ?? []).map(run=>({
+   id:'ordinary-'+run.id,date:run.date,stream:'Huvudspelet' as const,
+   title:run.language+' · '+run.outcome, detail:run.summary, remaining:run.remaining,
+   commit:run.commit,metrics:[
+    run.newEntries == null ? 'Nya poster: ej redovisat' : run.newEntries+' nya poster',
+    run.reviewedPairs == null ? 'Ledtrådsgranskning: ej redovisad' : run.reviewedPairs+' granskade ledtrådspar'
+   ].join(' · ')
+  })),
+  ...(progress.soundPlay?.runs ?? []).map(run=>({
+   id:'sound-'+run.id,date:run.date,stream:'Bornholmslek' as const,
+   title:run.language+' · '+run.outcome,detail:run.summary,remaining:run.remaining,
+   commit:run.commit,metrics:[
+    run.newBaseTasks == null ? 'Nya grunduppgifter: ej redovisat' : run.newBaseTasks+' nya grunduppgifter',
+    run.newAudioFiles == null ? 'Nya ljudfiler: ej redovisat' : run.newAudioFiles+' nya ljudfiler'
+   ].join(' · ')
+  })),
+  ...(progress.gui ? [{
+   id:'gui-'+progress.gui.checkpoint,date:progress.gui.date,stream:'Design och gränssnitt' as const,
+   title:'GUI-kontroll '+progress.gui.checkpoint,detail:progress.gui.summary,remaining:progress.gui.remaining
+  }] : [])
+ ].filter(item=>Number.isFinite(Date.parse(item.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));
+ const newest=activities[0] ? Date.parse(activities[0].date) : 0;
+ // Use the latest saved checkpoint as the reference when a build has not been updated recently.
+ // The heading explicitly states this; it does not imply that the public site is live-current.
+ const anchor=Date.now();
+ const cutoff=period==='all' ? -Infinity : anchor-Number(period)*86400000;
+ const shown=activities.filter(item=>Date.parse(item.date)>=cutoff && (stream==='all'||item.stream===stream));
+ return <section aria-label="Senaste utvecklingsarbetet" className="space-y-3 rounded-xl border p-4">
+  <div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-lg font-bold">Senaste utvecklingsarbetet</h2><p className="text-sm text-muted-foreground">Verifierade, sparade kontrollpunkter från huvudspel, ljudlekar och GUI. De är inte automatiskt bevis på publicering eller fysisk enhetstest.</p></div><p className="text-xs text-muted-foreground">Senaste sparade händelse: {newest ? date(new Date(newest).toISOString()) : 'saknas'}</p></div>
+  <div className="flex flex-wrap gap-2"><label className="text-sm">Period <select aria-label="Aktivitetsperiod" className="ml-2 rounded border bg-background p-2" value={period} onChange={e=>setPeriod(e.target.value as '7'|'30'|'all')}><option value="7">7 dagar</option><option value="30">30 dagar</option><option value="all">Hela registrerade historiken</option></select></label><label className="text-sm">Arbetsområde <select aria-label="Arbetsområde" className="ml-2 rounded border bg-background p-2" value={stream} onChange={e=>setStream(e.target.value as typeof stream)}><option value="all">Alla</option><option value="Huvudspelet">Huvudspelet</option><option value="Bornholmslek">Bornholmslek</option><option value="Design och gränssnitt">Design och gränssnitt</option></select></label></div>
+  <p className="text-sm">{shown.length} registrerade händelser i urvalet. En förbättring utan ny övning kan ändå vara viktig. Saknad händelsehistorik betyder inte att arbete inte har utförts.</p>
+  {shown.length===0 ? <p className="rounded-md bg-muted p-3 text-sm">Inga verifierade händelser finns för detta urval. Välj en längre period eller ett annat arbetsområde.</p> : <ol className="space-y-3">{shown.slice(0,30).map(item=><li key={item.id} className="rounded-lg border p-3 text-sm"><div className="flex flex-wrap justify-between gap-2"><strong>{item.stream} · {item.title}</strong><span className="text-muted-foreground">{date(item.date)}</span></div><p className="mt-1">{item.detail}</p>{item.metrics&&<p className="mt-1 font-medium">{item.metrics}</p>}<p className="mt-1 text-muted-foreground">Återstår: {item.remaining}</p>{item.commit&&<a className="mt-1 inline-block underline" href={'https://github.com/JGrunander/blomkampen/commit/'+item.commit} target="_blank" rel="noreferrer">GitHub-ändring {item.commit.slice(0,8)}</a>}</li>)}</ol>}
+  {shown.length>30&&<p className="text-sm text-muted-foreground">Visar de 30 senaste av {shown.length} i urvalet. Detaljhistoriken finns längre ned på sidan.</p>}
+ </section>;
+}
+
 export default function ProgressOverview(){
  const [versionCheck,setVersionCheck] = useState('');
  const [newer,setNewer] = useState(false);
@@ -44,6 +86,7 @@ export default function ProgressOverview(){
  }
  useEffect(()=>{void checkVersion();const timer=window.setInterval(()=>void checkVersion(),60000);return ()=>window.clearInterval(timer);},[]);
  return <section aria-label="Arbetsstatus" className="space-y-4">
+  <ActivityFeed />
   <div className="rounded-xl border bg-muted/40 p-4 space-y-2">
    <h2 className="text-lg font-bold">Aktuellt arbetsläge</h2>
    <p className="text-sm">{publishedCatalog.entries.length} godkända övningsposter · {languageCodes.length} inlagda språk.</p>
