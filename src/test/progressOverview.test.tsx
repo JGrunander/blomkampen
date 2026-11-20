@@ -5,11 +5,14 @@ vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
 vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[{id:'ui-sample',date:'2026-11-17T09:00:00Z',workstream:'ui',language:'sv',outcome:'Kodad',summary:'Knapparna fick större träffytor.',remaining:'Testa på iPad',newEntries:0,reviewedPairs:0,commit:null}],stages:[],counters:[],gitActivity:{head:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',coverage:'limited',commits:[{sha:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',date:'2026-11-20T12:00:00Z',subject:'Fixa mobilens knappar',area:'Design och gränssnitt',filesChanged:2}]},gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';
 afterEach(()=>{vi.unstubAllGlobals();localStorage.clear();});
-it('shows built Danish/Norwegian while keeping unfinished Icelandic hidden despite an old local draft',async()=>{
+it('shows built languages while displaying planned Icelandic only outside playable language selector',async()=>{
  localStorage.setItem('blomkampen.content.draft.v1',JSON.stringify({bank:{languageVariants:{sv:{name:'Old'}}}}));
  vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
  render(<ProgressOverview/>);
- expect(screen.getByText('Dansk')).toBeInTheDocument();expect(screen.getByText('Norsk bokmål')).toBeInTheDocument();expect(screen.queryByText('Íslenska')).toBeNull();
+ expect(screen.getAllByText('Dansk').length).toBeGreaterThan(0);expect(screen.getAllByText('Norsk bokmål').length).toBeGreaterThan(0);
+ expect(screen.getByText('Íslenska')).toBeInTheDocument();
+ const playable=screen.getByLabelText('Välj språk för huvudspelet') as HTMLSelectElement;
+ expect([...playable.options].some(option=>option.value==='is')).toBe(false);
  expect(screen.getByText('Klart för överenskommen omfattning')).toBeInTheDocument();expect(screen.getByText('Infört – slutkontroller återstår')).toBeInTheDocument();
  await screen.findByText('Den inlästa versionen matchar serverns version.');
  expect(JSON.parse(localStorage.getItem('blomkampen.content.draft.v1')!).bank.languageVariants.sv.name).toBe('Old');
@@ -60,4 +63,16 @@ it('shows recorded unmerged proposals separately from published playable exercis
  fireEvent.change(within(panel).getByLabelText('Filtrera väntande arbete'),{target:{value:'16'}});
  expect(within(panel).getByText('Ändringar som väntar på avstämning (5)')).toBeInTheDocument();
  expect(within(panel).queryByText('Ändringar som väntar på avstämning (18)')).toBeNull();
+});
+
+it('shows development progression with separate ordinary and Bornholmslek goals',()=>{
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
+ render(<ProgressOverview/>);
+ const panel=screen.getByRole('region',{name:'Progression mot utvecklingsmål'});
+ expect(within(panel).getByText('Progression och mål')).toBeInTheDocument();
+ expect(within(panel).getByText(/Unika Lätt-svar/)).toBeInTheDocument();
+ expect(within(panel).getByText(/Mål: 500 självständiga grunduppgifter/)).toBeInTheDocument();
+ expect(within(panel).getByText(/Ej rapporterat/)).toBeInTheDocument();
+ fireEvent.change(within(panel).getByLabelText('Tidsperiod för progression'),{target:{value:'7'}});
+ expect(within(panel).getByLabelText('Tidsperiod för progression')).toHaveValue('7');
 });
