@@ -1,0 +1,56 @@
+import { describe, expect, it } from "vitest";
+import { soundTapReveal } from "../content/soundTapReveal";
+import { swedishSentenceCounts, swedishSyllableCounts } from "../content/swedishListeningPath";
+import { additionalSwedishSentences, additionalSwedishSyllables } from "../content/swedishListeningExpansion20261112";
+import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
+
+// Source-integrity regression for the two children's counting games.
+// It does not claim independent Swedish phonology, real sv-SE voice playback,
+// browser layout, accessibility or physical device acceptance.
+const sentences = [...swedishSentenceCounts, ...additionalSwedishSentences];
+const syllables = [...swedishSyllableCounts, ...additionalSwedishSyllables];
+
+function makeRound(text: string, taps: number, mode: "sentence" | "syllables"): SoundPlayRound {
+  return [text, String(taps), [], {
+    taps, stage: mode, unit: mode === "sentence" ? "words" : "syllables",
+  }];
+}
+
+describe("Swedish Bornholmslek: exact source segmentation across the entire active bank", () => {
+  it("shows the actual authored 132 word boundaries, never a one-color fallback", () => {
+    expect(sentences).toHaveLength(132);
+    expect(new Set(sentences.map(([text]) => text)).size).toBe(132);
+    for (const [text, count] of sentences) {
+      const shown = soundTapReveal(makeRound(text, count, "sentence"), "sv");
+      expect(shown?.exactBreaks, text).toBe(true);
+      expect(shown?.parts, text).toHaveLength(count);
+      expect(shown?.parts.join(" "), text).toBe(text);
+      expect(shown?.countLabel, text).toBe(`${count} ord`);
+    }
+  });
+
+  it("shows exact authored segments for all 138 active clap words", () => {
+    expect(syllables).toHaveLength(138);
+    expect(new Set(syllables.map(([text]) => text)).size).toBe(138);
+    for (const [text, count] of syllables) {
+      const shown = soundTapReveal(makeRound(text, count, "syllables"), "sv");
+      expect(shown?.exactBreaks, text).toBe(true);
+      expect(shown?.parts, text).toHaveLength(count);
+      expect(shown?.parts.join(""), text).toBe(text);
+      expect(shown?.countLabel, text).toBe(`${count} ${count === 1 ? "stavelse" : "stavelser"}`);
+    }
+  });
+
+  it("colors the two familiar beats of mössa rather than splitting off a lone a", () => {
+    const shown = soundTapReveal(makeRound("mössa", 2, "syllables"), "sv");
+    expect(shown?.parts).toEqual(["mös", "sa"]);
+    expect(shown?.exactBreaks).toBe(true);
+  });
+
+  it("does not invent visually misleading clap boundaries for an unknown source", () => {
+    const shown = soundTapReveal(makeRound("främmandestavelseord", 4, "syllables"), "sv");
+    expect(shown?.parts).toEqual(["främmandestavelseord"]);
+    expect(shown?.exactBreaks).toBe(false);
+    expect(shown?.countLabel).toBe("4 stavelser");
+  });
+});

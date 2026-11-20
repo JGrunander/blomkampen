@@ -97,7 +97,7 @@ const originalSvSplits = [
 "räv","klock|a","nyck|el|ring","lo|ko|mo|tiv",
 "glas","kud|de","ka|me|ra","sa|la|man|der",
 "träd","jack|a","pa|ra|ply","ter|mo|me|ter",
-"snö","möss|a","te|le|fon","po|ta|ti|sen",
+"snö","mös|sa","te|le|fon","po|ta|ti|sen",
 "bro","gur|ka","pap|ri|ka","a|pel|si|ner",
 "moln","mo|rot","pe|li|kan","as|tro|nau|ter",
 "sked","sni|gel","a|na|nas","a|po|te|ket",
