@@ -393,7 +393,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
       </div>
       {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">Sätt ihop ord · {blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
-      {trainingMode === "course" && oral && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
+      {trainingMode === "course" && oral && soundRoundStage(round) !== "sentence" && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
         {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : chinese ? "循序练习" : korean ? "차근차근 연습" : japanese ? "じゅんばんにれんしゅう" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
       </p>}
       <>
