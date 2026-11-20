@@ -1724,3 +1724,15 @@
     max-width: 36rem;
   }
 }
+
+
+/* On phones and other compact displays, the sound toggle quietly recedes
+   after its initial introduction, while remaining available to tap. */
+@media (max-width: 767px), (max-height: 499px) {
+  .game-audio-corner.audio-intro-finished > button {
+    opacity: .62;
+  }
+  .game-audio-corner.audio-intro-finished > button:is(:active, :focus-visible) {
+    opacity: 1;
+  }
+}
