@@ -91,8 +91,8 @@ export default function BeginnerSoundPlay({
     if (fallbackDeckLanguage.current !== language) {
       fallbackDeckLanguage.current = language;
       setFallbackDeck(initialBeginnerEasyDeck(bank.length));
+      setSession(banks ? newBeginnerSession(banks) : null);
     }
-    setSession(banks ? newBeginnerSession(banks) : null);
     setGuessedLetters(new Set());
     setWrongGuesses(0);
     setGuessHistory([]);
