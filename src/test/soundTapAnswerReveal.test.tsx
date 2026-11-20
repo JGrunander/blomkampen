@@ -32,6 +32,10 @@ it("keeps the answer hidden after one mistake, then shows it above Rätt after t
   expect(reveal.textContent).toContain("Hunden");
   expect(reveal.textContent).toContain("sover");
   expect(reveal.textContent).toContain("2 ord");
+  expect(reveal.getAttribute("role")).toBe("status");
+  expect(reveal.getAttribute("aria-live")).toBe("polite");
+  expect(reveal.querySelector(".sr-only")?.textContent).toContain("2 ord. Hunden, sover");
+  expect(reveal.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThanOrEqual(3);
   // The answer card is the row immediately preceding the unchanged status/Next header.
   expect(reveal.nextElementSibling).toBe(screen.getByRole("heading",{name:/Hur många ord/i}).closest("header"));
   // The reveal panel starts in the same left column as Rätt instead of
@@ -72,6 +76,7 @@ it("shows authored syllable facit automatically on the second wrong check and ke
   expect(reveal.textContent).toContain("Efter 2 fel");
   expect(reveal.textContent).toContain("sol");
   expect(reveal.textContent).toContain("1 stavelse");
+  expect(reveal.querySelector(".sr-only")?.textContent).toContain("1 stavelse. sol");
   expect(reveal.nextElementSibling).toBe(screen.getByRole("heading", {name:/Hur många stavelser/i}).closest("header"));
   expect(screen.getByTestId("flower")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", {name: "Nästa"}));
