@@ -57,33 +57,34 @@ it("reveals the answer on the first correct response without an earlier mistake"
   expect(screen.getByTestId("flower")).toBeTruthy();
 });
 
-it("offers a syllable hint after three wrong checks and replaces it with the answer on success", () => {
+it("shows authored syllable facit automatically on the second wrong check and keeps the flower", () => {
   expect(swedishSyllableCounts[0]).toEqual(["sol", 1]);
   render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
   const tap = screen.getByRole("button", {name: "Klappa här"});
   const check = screen.getByRole("button", {name: "Kolla svaret"});
   fireEvent.click(tap);
-  fireEvent.click(tap);
+  fireEvent.click(tap); // sol has one syllable: two claps is wrong
   fireEvent.click(check);
-  fireEvent.click(check);
-  expect(screen.queryByRole("button", {name: "Visa ledtråd"})).toBeNull();
-  fireEvent.click(check);
-  expect(screen.getByTestId("flower")).toBeTruthy();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
-
-  fireEvent.click(screen.getByRole("button", {name: "Visa ledtråd"}));
-  expect(screen.queryByTestId("flower")).toBeNull();
-  expect(screen.getByTestId("sound-play-revealed-answer").textContent?.trim()).toBe("sol");
-
-  fireEvent.click(screen.getByRole("button", {name: "Börja om"}));
-  fireEvent.click(tap);
+  expect(screen.getByTestId("flower")).toBeTruthy();
   fireEvent.click(check);
-  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("1 stavelse");
-  expect(screen.queryByTestId("flower")).toBeNull();
-
+  const reveal = screen.getByTestId("sound-play-revealed-answer");
+  expect(reveal.textContent).toContain("Efter 2 fel");
+  expect(reveal.textContent).toContain("sol");
+  expect(reveal.textContent).toContain("1 stavelse");
+  expect(reveal.nextElementSibling).toBe(screen.getByRole("heading", {name:/Hur många stavelser/i}).closest("header"));
+  expect(screen.getByTestId("flower")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", {name: "Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
-  expect(screen.queryByRole("button", {name: "Visa ledtråd"})).toBeNull();
+  expect(screen.getByTestId("flower")).toBeTruthy();
+});
+
+it("shows the syllable answer on the first correct check", () => {
+  render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
+  fireEvent.click(screen.getByRole("button", {name:"Klappa här"}));
+  fireEvent.click(screen.getByRole("button", {name:"Kolla svaret"}));
+  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("Rätt svar");
+  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("1 stavelse");
   expect(screen.getByTestId("flower")).toBeTruthy();
 });
 
