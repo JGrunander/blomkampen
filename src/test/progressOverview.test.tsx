@@ -1,8 +1,8 @@
-import {render,screen} from '@testing-library/react';
+import {render,screen,within,fireEvent} from '@testing-library/react';
 import {vi,afterEach,it,expect} from 'vitest';
 vi.mock('@/content/runtime',()=>({publishedCatalog:{entries:[{language:'da',displayWord:'HUND',categoryIds:['animals']}],languageVariants:{sv:{name:'Svenska'},fi:{name:'Suomi'},nb:{name:'Norsk bokmål'},da:{name:'Dansk'}}},publishedWords:()=>[]}));
 vi.mock('@/utils/wordSelection',()=>({eligibleGameplayWords:()=>[]}));
-vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[],stages:[],counters:[],gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
+vi.mock('@/content/progress.generated.json',()=>({default:{languages:{fi:{status:'Klart för överenskommen omfattning',remaining:'Slutöversyn',date:'2026-11-06'},nb:{status:'Infört – slutkontroller återstår',remaining:'Uppläsning',date:null},da:{status:'Pågår',remaining:'Betydelser',date:'2026-11-09'},is:{status:'Planerat',remaining:'Väntar',date:null}},runs:[{id:'ui-sample',date:'2026-11-17T09:00:00Z',workstream:'ui',language:'sv',outcome:'Kodad',summary:'Knapparna fick större träffytor.',remaining:'Testa på iPad',newEntries:0,reviewedPairs:0,commit:null}],stages:[],counters:[],gitActivity:{head:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',coverage:'limited',commits:[{sha:'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',date:'2026-11-20T12:00:00Z',subject:'Fixa mobilens knappar',area:'Design och gränssnitt',filesChanged:2}]},,gui:{checkpoint:'gui-sample',date:'2026-11-12T22:00:00Z',summary:'GUI-funktioner kontrollerade.',remaining:'Fysisk iPad återstår.'},fingerprint:'current',builtAt:'2026-11-09T17:00:00Z',reviewedAt:'2026-11-09',checkpoint:'danish75',commit:null}}));
 import ProgressOverview from '@/pages/dev/ProgressOverview';
 afterEach(()=>{vi.unstubAllGlobals();localStorage.clear();});
 it('shows built Danish/Norwegian while keeping unfinished Icelandic hidden despite an old local draft',async()=>{
@@ -34,4 +34,17 @@ it('shows a separately labelled GUI checkpoint without adding catalogue counters
  expect(card).toHaveTextContent('Fysisk iPad återstår.');
  expect(card).not.toHaveTextContent('nya ord');
  await screen.findByText('Den inlästa versionen matchar serverns version.');
+});
+
+it('separates design reports from code commits and does not claim a UI fix added words',()=>{
+ vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,json:async()=>({fingerprint:'current'})}));
+ render(<ProgressOverview/>);
+ const feed=screen.getByRole('region',{name:'Senaste utvecklingsarbetet'});
+ expect(within(feed).getByText('Fixa mobilens knappar')).toBeInTheDocument();
+ expect(within(feed).getByText('Knapparna fick större träffytor.')).toBeInTheDocument();
+ expect(within(feed).getByText(/Rapporteringsglapp/)).toBeInTheDocument();
+ expect(within(feed).queryByText(/0 nya poster/)).toBeNull();
+ fireEvent.change(within(feed).getByLabelText('Händelsekälla'),{target:{value:'Arbetsrapport'}});
+ expect(within(feed).queryByText('Fixa mobilens knappar')).toBeNull();
+ expect(within(feed).getByText('Knapparna fick större träffytor.')).toBeInTheDocument();
 });
