@@ -1697,12 +1697,17 @@
   display: inline-block;
   max-width: 100%;
 }
+.sound-picture-label-text:has(> .sound-picture-syllable + .sound-picture-syllable) {
+  color: #000000;
+  white-space: nowrap;
+}
+
 .sound-picture-syllable:not(:last-child) {
-  margin-inline-end: 0.06em;
+  margin-inline-end: 0.063em;
 }
 
 .sound-picture-syllable:nth-child(even) {
-  color: #12605c;
+  color: #005e5b;
 }
 @container sound-play (min-width: 25rem) {
   .sound-picture-label {
