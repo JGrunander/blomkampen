@@ -5,6 +5,7 @@ import {WORD_LEVELS} from '@/utils/wordLevels';
 import type {ContentLanguage} from '@/content/validation';
 import progress from '@/content/progress.generated.json';
 import pendingIntegration from '@/content/pendingIntegration.json';
+import ProgressDashboard from './ProgressDashboard';
 import {soundPlayPictures} from '@/content/swedishSoundPlayWords';
 import {englishPictures} from '@/content/englishSoundPlay';
 import {localSoundPlay} from '@/content/localSoundPlay';
@@ -160,6 +161,7 @@ export default function ProgressOverview(){
  }
  useEffect(()=>{void checkVersion();const timer=window.setInterval(()=>void checkVersion(),60000);return ()=>window.clearInterval(timer);},[]);
  return <section aria-label="Arbetsstatus" className="space-y-4">
+  <ProgressDashboard />
   <PendingIntegrationPanel />
   <ActivityFeed />
   <div className="rounded-xl border bg-muted/40 p-4 space-y-2">
