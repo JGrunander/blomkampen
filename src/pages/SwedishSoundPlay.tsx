@@ -16,7 +16,6 @@ import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-import { soundPracticeLabel } from "@/components/SoundPlayModePicker";
 import { createSoundPlayDeck, soundRoundStage } from "@/content/soundRoundQueue";
 import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
@@ -392,10 +391,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <div className="flex w-full justify-center sm:-mt-12">
         <div className="sound-play-flower"><div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div></div>
       </div>
-      {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">Sätt ihop ord · {blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
-      {trainingMode === "course" && oral && soundRoundStage(round) !== "sentence" && <p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">
-        {danish ? "Øv trin for trin" : norwegian ? "Øv trinnvis" : finnish ? "Harjoittele vaiheittain" : english ? "Step by step" : spanish ? "Practica paso a paso" : french ? "Pas à pas" : german ? "Schritt für Schritt" : serbian ? "Корак по корак" : chinese ? "循序练习" : korean ? "차근차근 연습" : japanese ? "じゅんばんにれんしゅう" : "Träna steg för steg"} · {soundPracticeLabel(language, soundRoundStage(round))}
-      </p>}
+      {adaptiveBlend&&<p role="status" className="rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm font-bold text-purple-950">{blendLevel==="easy"?"Lätt":blendLevel==="medium"?"Medel":"Svår"}</p>}
       <>
       {revealedAnswer && (
         <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
@@ -433,7 +429,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </header>
-        <p className="max-w-sm px-2 text-base font-semibold leading-relaxed text-purple-950">{helpForSoundRound(language,round,trainingMode)}</p>
+        {soundRoundStage(round) !== "sentence" && <p className="max-w-sm px-2 text-base font-semibold leading-relaxed text-purple-950">{helpForSoundRound(language,round,trainingMode)}</p>}
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
