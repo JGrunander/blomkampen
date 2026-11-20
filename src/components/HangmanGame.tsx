@@ -1292,6 +1292,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
               />
+              {soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
+                if (value === language) return;
+                handleLanguageChange(value);
+                setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
+              }} />}
               {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={setSoundPlayMode} />}
             </>
           )}
