@@ -4,6 +4,7 @@ import {eligibleGameplayWords} from '@/utils/wordSelection';
 import {WORD_LEVELS} from '@/utils/wordLevels';
 import type {ContentLanguage} from '@/content/validation';
 import progress from '@/content/progress.generated.json';
+import pendingIntegration from '@/content/pendingIntegration.json';
 import {soundPlayPictures} from '@/content/swedishSoundPlayWords';
 import {englishPictures} from '@/content/englishSoundPlay';
 import {localSoundPlay} from '@/content/localSoundPlay';
@@ -30,6 +31,46 @@ const date = (value:string)=>new Date(value.length===10 ? value+'T12:00:00Z' : v
 
 type Stream = 'Huvudspelet'|'Bornholmslek'|'Design och gränssnitt'|'Rapportering'|'Övrig kod';
 type ActivityItem = {id:string; date:string; stream:Stream; title:string; detail:string; kind:'Kodändring'|'Arbetsrapport'; remaining?:string; commit?:string|null; metrics?:string};
+
+/** A queue of work that may be completed in a branch but is not verified in main.
+ * The JSON is a dated snapshot. Never infer production acceptance from an open PR or commit.
+ */
+function PendingIntegrationPanel() {
+ const [stream,setStream]=useState<'all'|'16'|'46'>('all');
+ const [showAll,setShowAll]=useState(false);
+ const pending=pendingIntegration.entries.filter(item=>stream==='all'||item.stream===stream);
+ const reports=[...(progress.runs??[]),...(progress.soundPlay?.runs??[])];
+ const linkedCommits=new Set(reports.map(item=>item.commit).filter((sha):sha is string=>typeof sha==='string'&&sha.length===40).map(sha=>sha.toLowerCase()));
+ const codeWithNoDirectReport=(progress.gitActivity?.commits??[]).filter(c=>c.area!=='Rapportering'&&c.area!=='Övrig kod'&&!linkedCommits.has(c.sha.toLowerCase()));
+ const byTrack=(track:'16'|'46')=>pendingIntegration.entries.filter(e=>e.stream===track).length;
+ return <section aria-label="Utfört men inte infört" className="rounded-xl border p-4 space-y-4">
+  <div><h2 className="text-xl font-bold">Utfört men inte infört</h2><p className="text-sm text-muted-foreground">Bevakningskö för arbeten i utkast, öppna GitHub-förslag och kodändringar som saknar direkt rapportkoppling. Inget här räknas automatiskt som en ny spelbar övning eller en publicerad ändring.</p></div>
+  <div className="grid gap-2 sm:grid-cols-3">
+   <div className="rounded-lg bg-muted p-3"><p className="text-xs text-muted-foreground">:16 – öppna förslag vid inventering</p><p className="font-bold text-lg">{byTrack('16')}</p></div>
+   <div className="rounded-lg bg-muted p-3"><p className="text-xs text-muted-foreground">:46 – öppna förslag vid inventering</p><p className="font-bold text-lg">{byTrack('46')}</p></div>
+   <div className="rounded-lg bg-muted p-3"><p className="text-xs text-muted-foreground">Kodändringar utan exakt rapport-commit</p><p className="font-bold text-lg">{progress.gitActivity?.coverage==='unavailable'?'Ej uppmätt':codeWithNoDirectReport.length}</p></div>
+  </div>
+  <p className="text-xs text-muted-foreground">PR-inventeringen gjordes {pendingIntegration.observedAt} och är inte en realtidskontroll av öppna PR. Varje rad behöver omprövas mot aktuell main innan integrering. En arbetskörnings lokala utkast syns först när körningen uttryckligen rapporterar dem hit.</p>
+  <div className="flex flex-wrap items-center gap-2"><label className="text-sm">Arbetslista <select aria-label="Filtrera väntande arbete" className="ml-1 rounded border bg-background p-2" value={stream} onChange={e=>{setStream(e.target.value as typeof stream);setShowAll(false);}}><option value="all">Båda arbetslistorna</option><option value="16">:16 – huvudspelet</option><option value="46">:46 – Bornholmslek</option></select></label></div>
+  {pending.length===0?<p className="text-sm">Inga förslag i den registrerade bevakningskön för denna arbetslista. Detta bevisar inte att inga lokala utkast finns.</p>:
+   <div className="space-y-2"><h3 className="font-semibold">Ändringar som väntar på avstämning ({pending.length})</h3>
+    <ol className="space-y-2">{pending.slice(0,showAll?pending.length:6).map(item=><li key={item.id} className="rounded-lg border p-3 text-sm">
+     <div className="flex flex-wrap items-center justify-between gap-2"><strong>{item.title}</strong><span className="text-xs text-muted-foreground">:{item.stream} · status senast kontrollerad {pendingIntegration.observedAt}</span></div>
+     <p className="mt-1">{item.detail}</p>
+     <a href={item.url} target="_blank" rel="noreferrer" className="mt-1 inline-block underline">Granska GitHub-förslag #{item.number}</a>
+    </li>)}</ol>
+    {pending.length>6&&<Button size="sm" variant="outline" onClick={()=>setShowAll(value=>!value)}>{showAll?'Visa färre':'Visa alla '+pending.length+' förslag'}</Button>}
+   </div>}
+  <div className="space-y-2">
+   <h3 className="font-semibold">Kod som saknar direkt koppling till en verifierad arbetsrapport</h3>
+   <p className="text-xs text-muted-foreground">Detta är möjliga rapporteringsluckor, inte bevis på att koden är ofärdig: en större rapport kan omfatta flera commits. Git-historiken kan dessutom vara begränsad av byggmiljön.</p>
+   {progress.gitActivity?.coverage==='unavailable'?<p className="text-sm">Går inte att kontrollera: Git-historik saknas i den här byggmiljön.</p>:
+    codeWithNoDirectReport.length===0?<p className="text-sm">Inga commits utan exakt rapportkoppling hittades i den tillgängliga kodhistoriken.</p>:
+    <ol className="space-y-2">{codeWithNoDirectReport.slice(0,8).map(item=><li key={item.sha} className="flex flex-wrap items-center justify-between gap-2 text-sm"><span>{item.subject} <span className="text-muted-foreground">({item.area})</span></span><a href={'https://github.com/JGrunander/blomkampen/commit/'+item.sha} target="_blank" rel="noreferrer" className="underline">{item.sha.slice(0,8)}</a></li>)}</ol>}
+  </div>
+ </section>;
+}
+
 function ActivityFeed() {
  const [period,setPeriod]=useState<'1'|'7'|'30'|'all'>('7');
  const [stream,setStream]=useState<'all'|Stream>('all');
@@ -119,6 +160,7 @@ export default function ProgressOverview(){
  }
  useEffect(()=>{void checkVersion();const timer=window.setInterval(()=>void checkVersion(),60000);return ()=>window.clearInterval(timer);},[]);
  return <section aria-label="Arbetsstatus" className="space-y-4">
+  <PendingIntegrationPanel />
   <ActivityFeed />
   <div className="rounded-xl border bg-muted/40 p-4 space-y-2">
    <h2 className="text-lg font-bold">Aktuellt arbetsläge</h2>
