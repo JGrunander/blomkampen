@@ -86,6 +86,12 @@ for (const [id, expected] of [
  ["soundplay.sv.sentence.candidate.175","Pojken viker sitt papper"],
  ["soundplay.sv.sentence.candidate.305","Myran klättrar"],
  ["soundplay.sv.sentence.candidate.317","Gräset svajar"],
+ ["soundplay.sv.sentence.candidate.343","Flickan sparkar bollen försiktigt"],
+ ["soundplay.sv.sentence.candidate.379","Hundvalpen dricker vatten efter promenaden"],
+ ["soundplay.sv.sentence.candidate.427","Mormor skalar äpplen"],
+ ["soundplay.sv.sentence.candidate.431","Hunden skakar pälsen"],
+ ["soundplay.sv.sentence.candidate.435","Pappa planterar potatis"],
+ ["soundplay.sv.sentence.candidate.474","Pojken knyter skorna före skolan"],
 ]) {
  const candidate=banks.sentence.find(item=>item.row.id===id)?.row;
  verify(Boolean(candidate), "Missing editorially revised phrase: "+id);
