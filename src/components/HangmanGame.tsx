@@ -1175,7 +1175,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             setAudioMuted(v);
             setMuted(v);
           }}
-          className={`w-6 h-6 relative rounded-full border-[3px] border-black flex items-center justify-center transition-all duration-300 ease-out ${muted ? "bg-white shadow-sm" : "bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)]"} active:ring-4 active:ring-[#FF9F68]/60`}
+          className={`desktop-audio-control w-6 h-6 relative rounded-full border-[3px] border-black flex items-center justify-center transition-all duration-300 ease-out ${muted ? "desktop-audio-muted bg-white shadow-sm" : "desktop-audio-on bg-[#FF9F68] shadow-[0_0_8px_rgba(255,159,104,0.45)]"} active:ring-4 active:ring-[#FF9F68]/60`}
           title={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
           aria-label={muted ? (gameText(language, "Sätt på ljud", "Unmute", "Укључи звук")) : (gameText(language, "Stäng av ljud", "Mute", "Искључи звук"))}
         >
