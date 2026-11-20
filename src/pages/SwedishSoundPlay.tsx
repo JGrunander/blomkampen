@@ -385,12 +385,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       </div>
       <>
       {revealedAnswer && (
-        <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
+        <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
           className="sound-play-answer-reveal mb-1 w-full max-w-[23rem] self-start rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-left text-purple-950 shadow-md sm:px-4 sm:py-4">
-          <div className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
+          <span className="sr-only">{solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
+          <div aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
             {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
           </div>
-          <div className="flex max-w-full flex-wrap items-center justify-start gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+          <div aria-hidden="true" className="flex max-w-full flex-wrap items-center justify-start gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
             {revealedAnswer.parts.map((part,partIndex) => (
               <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
                 {partIndex>0 && <span aria-hidden="true" className="shrink-0 font-black text-purple-950">|</span>}
@@ -400,7 +401,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
               </span>
             ))}
           </div>
-          <strong className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+          <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
         </div>
       )}
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
