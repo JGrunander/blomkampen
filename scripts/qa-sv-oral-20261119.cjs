@@ -84,3 +84,49 @@ test("Swedish school dining room uses natural spelling without an extra s",()=>{
  assert.deepEqual(row.spokenUnits,["skol","mat","sa","len"]);
  assert.equal(row.playable,false,"spoken boundary/TTS review is still pending");
 });
+
+
+test("main Swedish visual facit has explicit reversible clap parts and safe word counts",()=>{
+ // This is a SOURCE/ORTHOGRAPHY gate, not an actual sv-SE voice acceptance.
+ const fs=require("node:fs");
+ const path=require("node:path");
+ const get=(name)=>fs.readFileSync(path.join(__dirname,"../src/content",name),"utf8");
+ const core=get("swedishListeningPath.ts");
+ const more=get("swedishListeningExpansion20261112.ts");
+ const boundaries=get("soundTapSegments.ts");
+ const tuples=(src,name)=>{
+  const block=src.split("export const "+name+":")[1]?.split("];")[0];
+  assert.ok(block,"missing or unreadable active bank: "+name);
+  const entries=[...block.matchAll(/\[\s*"([^"]+)"\s*,\s*(\d+)(?:\s*,\s*"([^"]+)")?\s*\]/gu)]
+   .map(m=>({text:m[1],count:Number(m[2]),split:m[3]}));
+  assert.ok(entries.length>0,"empty source bank: "+name);
+  return entries;
+ };
+ const oldSyllables=tuples(core,"swedishSyllableCounts");
+ const moreSyllables=tuples(more,"additionalSwedishSyllables");
+ const oldSentences=tuples(core,"swedishSentenceCounts");
+ const moreSentences=tuples(more,"additionalSwedishSentences");
+ const splitBlock=boundaries.match(/const originalSvSplits\s*=\s*\[([\s\S]*?)\]\s*as const/u)?.[1];
+ assert.ok(splitBlock,"missing source-ordered original clap divisions");
+ const oldSplits=[...splitBlock.matchAll(/"([^"]+)"/gu)].map(m=>m[1].split("|"));
+ assert.equal(oldSplits.length,oldSyllables.length,"every old clap word must have authored parts");
+ for(const [index,row] of oldSyllables.entries()){
+  assert.equal(oldSplits[index].length,row.count,"incorrect original clap count: "+row.text);
+  assert.equal(oldSplits[index].join(""),row.text,"incorrect original clap text: "+row.text);
+ }
+ for(const row of moreSyllables){
+  assert.ok(row.split,"missing authored source split: "+row.text);
+  const parts=row.split.split("|");
+  assert.equal(parts.length,row.count,"incorrect additional clap count: "+row.text);
+  assert.equal(parts.join(""),row.text,"incorrect additional clap text: "+row.text);
+ }
+ for(const row of [...oldSentences,...moreSentences]){
+  const writtenUnits=row.text.trim().split(/\s+/u);
+  assert.equal(writtenUnits.length,row.count,"written word count mismatch: "+row.text);
+ }
+ const unique=(items)=>new Set(items.map(x=>x.text.normalize("NFC").toLocaleLowerCase("sv"))).size;
+ assert.equal(unique([...oldSentences,...moreSentences]),oldSentences.length+moreSentences.length,
+  "main contains duplicate Swedish spoken-phrase targets");
+ assert.equal(unique([...oldSyllables,...moreSyllables]),oldSyllables.length+moreSyllables.length,
+  "main contains duplicate Swedish clap targets");
+});
