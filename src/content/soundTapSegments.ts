@@ -16,8 +16,8 @@ import { chineseSentenceSource, chineseSyllableSource } from "./chineseListening
 import { japaneseMoraSource } from "./japaneseListeningPath";
 import { koreanEojeolSource } from "./koreanSentenceListening";
 import { koreanSyllableSource } from "./koreanListeningPath";
-import { swedishSyllableCounts } from "./swedishListeningPath";
-import { additionalSwedishSyllables } from "./swedishListeningExpansion20261112";
+import { swedishSentenceCounts, swedishSyllableCounts } from "./swedishListeningPath";
+import { additionalSwedishSentences, additionalSwedishSyllables } from "./swedishListeningExpansion20261112";
 import finnishSource from "./finnishListeningPath.json";
 
 const normalized = (s: string) => s.normalize("NFC").trim().replace(/[.!?。！？]+\s*$/u, "").replace(/\s+/gu, " ");
@@ -115,7 +115,14 @@ for (const [text,count,syllables] of additionalSwedishSyllables) {
  const parts=syllables.split("|");
  if (parts.length===count && parts.join("")===text) svBeats.set(normalized(text),parts);
 }
-banks.sv={words:new Map(),beats:svBeats};
+// Preserve the 132 individually authored Swedish spoken-count source rounds.
+ // A space boundary is accepted only when its complete phrase is in the
+ // source bank AND its authored oral count matches; this is not TTS approval.
+const svWords=mapOf([...swedishSentenceCounts,...additionalSwedishSentences].flatMap(([text,count])=>{
+ const parts=text.trim().split(/\s+/u);
+ return parts.length===count && parts.every(Boolean) ? [{text,parts}] : [];
+}));
+banks.sv={words:svWords,beats:svBeats};
 
 /** Only returns boundaries when the authored parts reproduce the actual
  * spoken string and the exercise's explicitly authored expected count.
