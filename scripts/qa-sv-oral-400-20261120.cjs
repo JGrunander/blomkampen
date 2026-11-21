@@ -116,6 +116,21 @@ for (const [id, expected] of [
  ["soundplay.sv.sentence.candidate.431","Hunden skakar pälsen"],
  ["soundplay.sv.sentence.candidate.435","Pappa planterar potatis"],
  ["soundplay.sv.sentence.candidate.474","Pojken knyter skorna före skolan"],
+ ["soundplay.sv.sentence.candidate.111","Jag matar guldfisken"],
+ ["soundplay.sv.sentence.candidate.130","Vi sjunger glada sånger"],
+ ["soundplay.sv.sentence.candidate.174","Barnet letar efter skatten"],
+ ["soundplay.sv.sentence.candidate.177","Läraren sjunger med barnen"],
+ ["soundplay.sv.sentence.candidate.181","Jag stoppar nyckeln i fickan"],
+ ["soundplay.sv.sentence.candidate.211","Vi gräddar våfflor"],
+ ["soundplay.sv.sentence.candidate.228","En igelkott letar maskar"],
+ ["soundplay.sv.sentence.candidate.261","Jag vässar pennan"],
+ ["soundplay.sv.sentence.candidate.332","Skolbussen kör iväg"],
+ ["soundplay.sv.sentence.candidate.337","Fågeln kvittrar glatt"],
+ ["soundplay.sv.sentence.candidate.338","Barnet staplar böcker"],
+ ["soundplay.sv.sentence.candidate.428","Farfar rensar ogräs"],
+ ["soundplay.sv.sentence.candidate.433","Jag ritar cirklar"],
+ ["soundplay.sv.sentence.candidate.458","Jag fiskar med morfar"],
+ ["soundplay.sv.sentence.candidate.020","Ugglan jagar möss"],
 ]) {
  const candidate=banks.sentence.find(item=>item.row.id===id)?.row;
  verify(Boolean(candidate), "Missing editorially revised phrase: "+id);
