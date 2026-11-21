@@ -40,7 +40,14 @@ export function soundTapReveal(round: SoundPlayRound, language: ContentLanguage)
   }
   const exactBreaks=parts.length===count;
   if(!exactBreaks)parts=[text];
-  const noun=words?(count===1?locale.word:locale.words):(count===1?locale.part:locale.parts);
+  // Serbian counts inflect: 1 слог, 2–4 слога, 5+ слогова;
+  // 11–14 always use слогова, 21/22 use the final digit.
+  const lastTwo=count%100, lastOne=count%10;
+  const serbianSyllables=lastTwo>=11 && lastTwo<=14 ? "слогова"
+    : lastOne===1 ? "слог"
+    : lastOne>=2 && lastOne<=4 ? "слога" : "слогова";
+  const noun=!words && language==="sr" ? serbianSyllables
+    : words?(count===1?locale.word:locale.words):(count===1?locale.part:locale.parts);
   const countLabel=language==="zh-Hans" || language==="ja"
     ? String(count)+noun : String(count)+" "+noun;
   return {
