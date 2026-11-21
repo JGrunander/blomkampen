@@ -117,5 +117,14 @@ for (const [id, expected] of [
  verify(candidate?.nativeSpeechApproved===false && candidate?.playable===false,
    "Editorial source change must not activate "+id);
 }
+// Regression: the word "kikärtor" is kik + ärtor. The visual beat line
+// must not move the final k of "kik" into the next syllable ("ki|kär").
+// This checks an authored display boundary, NOT native TTS acceptance.
+const chickpeas=banks.syllables.find(({row})=>row.id==="soundplay.sv.syllables.candidate.274")?.row;
+verify(chickpeas?.spokenText==="kikärtor", "Kikärtor target changed");
+verify(chickpeas?.spokenUnits.join("|")==="kik|är|tor", "Wrong kikärtor clap boundary");
+verify(chickpeas?.playable===false && chickpeas?.nativeSpeechApproved===false,
+  "Source-only correction must not activate gameplay");
+
 console.log("Source QA: 1000 independent Swedish draft targets, " + checks + " checks, no structural failures.");
 console.log("Only source structure verified. Native pronunciation, actual TTS, React/Vitest, build and devices remain OPEN.");
