@@ -68,6 +68,11 @@ for (const type of Object.keys(banks)) {
   verify(row.spokenUnits.every(s => typeof s === "string" && s.trim().length && !/\s/u.test(s)), row.id + ": invalid segment");
   verify(normalized(row.spokenUnits.join(type === "sentence" ? " " : "")) === word, row.id + ": cannot reconstruct target");
   if (type === "syllables") {
+   // A visual clap piece with no Swedish vowel cannot represent a normal
+   // standalone Swedish syllable. This is a negative source-structure guard,
+   // NOT approval of the actual phoneme boundary or sv-SE TTS.
+   verify(row.spokenUnits.every(unit => /[aeiouyåäö]/iu.test(unit)),
+     row.id + ": proposed clap piece without a vowel");
    // Guard against visually splitting Swedish ck (one /k/ grapheme), as in nyc|kel.
    // This is orthographic QA only; genuine phonology and TTS require separate review.
    verify(!row.spokenUnits.some((unit,i,parts) => i+1 < parts.length && /c$/iu.test(unit) && /^k/iu.test(parts[i+1])), row.id + ": splits ck grapheme");
