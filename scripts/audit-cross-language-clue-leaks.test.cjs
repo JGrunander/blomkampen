@@ -53,3 +53,30 @@ test('supports alternative answers and ignores case; never edits the input', () 
 test('rejects malformed bank input', () => {
   assert.throws(() => auditExplicitCrossLanguageClues({}), TypeError);
 });
+
+
+test('French punctuation variants are equivalent in accepted answers and translated clues', () => {
+  for (const apostrophe of ["'", '’', '‘', 'ʼ', '＇']) {
+    assert.equal(exactAnswerInText('The sign says l' + apostrophe + 'avion.', "L'AVION"), true);
+    assert.equal(exactAnswerInText("L'AVION", 'l' + apostrophe + 'avion'), true);
+  }
+});
+
+test('apostrophe normalization preserves word boundaries and existing accent checks', () => {
+  assert.equal(exactAnswerInText("Sur-l’avionneur", "L'AVION"), false);
+  assert.equal(exactAnswerInText("C'est l'avionnette", "L'AVION"), false);
+  assert.equal(exactAnswerInText("La réponse est ÉCRIT.", 'E\u0301CRIT'), true);
+  assert.equal(exactAnswerInText('Le texte est déjà réécrit.', 'écrit'), false);
+});
+
+test('finds alternative accepted answers with curly quotes without mutating the bank', () => {
+  const e = entry('french-apostrophe', 'fr', "L'AVION", {
+    en: { hint: 'An aircraft.', vagueHint: 'The sign says l’avion.' }
+  });
+  e.acceptedAnswers.push('AÉRONEF');
+  const before = JSON.stringify(e);
+  const report = auditExplicitCrossLanguageClues({ entries: [e] });
+  assert.deepEqual(report.hits.map(h => [h.entryId, h.answer, h.kind]),
+    [['french-apostrophe', "L'AVION", 'vagueHint']]);
+  assert.equal(JSON.stringify(e), before);
+});
