@@ -25,15 +25,19 @@ export function soundTapReveal(round: SoundPlayRound, language: ContentLanguage)
   const text = round[0].normalize("NFC").replace(/[.!?。！？]+\s*$/u, "").trim();
   const locale = copy[language];
   let parts = [...(tapSegmentsFromSource(language,round) ?? [])];
-  if (parts.length === 0 && words && language !== "zh-Hans") {
-    // The count was authored in the exercise. Only show existing word spaces
-    // when the separated pieces reproduce the entire exact phrase and count.
+  // Future rounds can carry individually authored oral boundaries.
+  // Only accept them when the entire spoken text is reconstructed exactly.
+  const ownParts=round[3]?.spokenSegments;
+  const glue=words && language!=="zh-Hans" ? " " : "";
+  if(parts.length===0 && ownParts?.length===count && ownParts.every(Boolean) &&
+     ownParts.join(glue).normalize("NFC")===text) parts=[...ownParts];
+  // Keep existing checked fallback for locales without a full source map.
+  // The 132 Swedish sentences now have an exact source bank: do not color
+  // arbitrary unsourced Swedish phrases by guessing from whitespace alone.
+  if(parts.length===0 && words && language!=="zh-Hans" && language!=="sv") {
     const separated=text.split(/\s+/u).filter(Boolean);
     if (separated.length===count && separated.join(" ")===text.replace(/\s+/gu," ")) parts=separated;
   }
-  const ownParts=round[3]?.spokenSegments;
-  if(parts.length===0 && !words && ownParts?.length===count &&
-     ownParts.join("").replace(/\s/gu,"")===text.replace(/\s/gu,"")) parts=[...ownParts];
   const exactBreaks=parts.length===count;
   if(!exactBreaks)parts=[text];
   const noun=words?(count===1?locale.word:locale.words):(count===1?locale.part:locale.parts);
