@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-import { createSoundPlayDeck, soundRoundStage } from "@/content/soundRoundQueue";
+import { createSoundPlayDeck, soundRoundIdentity, soundRoundStage } from "@/content/soundRoundQueue";
 import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
@@ -93,9 +93,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const blendProgress=useRef({...initialBlendProgress});
   const attemptedThisRound=useRef(false);
   const introducedCategories=useRef(new Set<string>());
+  const lastRoundBeforeShuffle=useRef<string | null>(null);
   const bankRounds=useMemo(()=>{
     const bank=playableSoundRounds(language,trainingMode);
-    return createSoundPlayDeck(bank,trainingMode);
+    return createSoundPlayDeck(bank,trainingMode,Math.random,lastRoundBeforeShuffle.current);
   },[language,trainingMode,cycle]);
   const rounds=useMemo(()=>adaptiveBlend
     ?bankRounds.filter(item=>blendLevelForRound(item)===blendLevel)
@@ -280,7 +281,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    if (nextIndex === 0) setCycle(n => n + 1);
+    if (nextIndex === 0) {
+      lastRoundBeforeShuffle.current = soundRoundIdentity(round);
+      setCycle(n => n + 1);
+    }
   }
 
   const round = previousMode.current !== sessionKey ? rounds[0] : rounds[index];
