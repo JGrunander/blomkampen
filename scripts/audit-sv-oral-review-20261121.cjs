@@ -57,11 +57,24 @@ function audit(documents){
  const singleParts=syllables.filter(row=>row.spokenUnits.length>1&&
   row.spokenUnits.some(unit=>Array.from(unit.normalize('NFC')).length===1))
   .map(row=>({id:number(row),word:row.spokenText,parts:row.spokenUnits.join('|')}));
+
+ // Advisory only: do not infer phonology from a spelling pattern. A visual
+ // color boundary inside ck/ng/sj/tj may mislead a beginning reader. Some
+ // borrowed words pronounce a pair as two sounds, so inspect each individual
+ // word with the selected Swedish TTS before correcting or releasing it.
+ const graphemeBoundaryReviews=syllables.flatMap(row=>
+  row.spokenUnits.slice(0,-1).flatMap((part,index)=>{
+   const pair=(part.slice(-1)+row.spokenUnits[index+1].slice(0,1))
+    .toLocaleLowerCase('sv');
+   if(!['ck','ng','sj','tj'].includes(pair))return [];
+   return [{id:number(row),word:row.spokenText,
+    parts:row.spokenUnits.join('|'),letterPair:pair}];
+  }));
  return {
   files:files.length,candidates:{sentences:sentences.length,syllables:syllables.length},
   uniqueTargets:{sentences:uniqueSentences,syllables:uniqueSyllables},
   newlyVerifiedPlayable:0,errors,
-  advisory:{nearIdenticalOneWordSubstitutionPairs:nearPairs,singleCharacterParts:singleParts},
+  advisory:{nearIdenticalOneWordSubstitutionPairs:nearPairs,singleCharacterParts:singleParts,graphemeBoundaryReviews},
   caveat:'Source check only: review flagged items orally; do not activate candidates or count them as playable.',
  };
 }
