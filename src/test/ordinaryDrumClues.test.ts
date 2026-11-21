@@ -1,9 +1,16 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
-import entries from "../content/catalog/entries-00.json";
+type OrdinaryClueEntry = {
+  entryId: string;
+  acceptedAnswers: string[];
+  reviewStatus: string;
+  vagueHint?: string;
+  hintTranslations?: Record<string, { vagueHint?: string }>;
+};
 
 // The Swedish word and English peer share a Swedish clue used by the ordinary game.
-// Ordinary content and the generated Swedish list must not drift apart.
+// Read the canonical shard without creating a multi-megabyte inferred TS union type.
+const entries = JSON.parse(readFileSync("src/content/catalog/entries-00.json", "utf8")) as OrdinaryClueEntry[];
 const swedish = entries.find(entry => entry.entryId === "legacy.sv.0221");
 const english = entries.find(entry => entry.entryId === "legacy.en.0221");
 
