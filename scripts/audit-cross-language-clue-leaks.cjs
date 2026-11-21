@@ -9,11 +9,13 @@ const path = require('node:path');
 
 const escapeRegex = value => value.replace(/[.*+?^{}$()|[\]\\]/g, '\\$&');
 const lexicalLength = value => [...value].filter(c => /[\p{L}\p{N}]/u.test(c)).length;
+// Match the apostrophe shapes accepted by French answer input without removing accents.
+const normalizeClueOrthography = value => value.normalize('NFC').replace(/[’‘ʼ＇]/gu, "'");
 
 function exactAnswerInText(text, answer) {
   if (typeof text !== 'string' || typeof answer !== 'string' || !answer.trim()) return false;
-  const normalizedAnswer = answer.normalize('NFC').trim();
-  const normalizedText = text.normalize('NFC');
+  const normalizedAnswer = normalizeClueOrthography(answer).trim();
+  const normalizedText = normalizeClueOrthography(text);
   const escaped = escapeRegex(normalizedAnswer).replace(/\s+/g, '\\s+');
   return new RegExp('(?:^|[^\\p{L}\\p{N}])' + escaped + '(?=$|[^\\p{L}\\p{N}])', 'iu').test(normalizedText);
 }
