@@ -16,8 +16,8 @@ import { chineseSentenceSource, chineseSyllableSource } from "./chineseListening
 import { japaneseMoraSource } from "./japaneseListeningPath";
 import { koreanEojeolSource } from "./koreanSentenceListening";
 import { koreanSyllableSource } from "./koreanListeningPath";
-import { swedishSyllableCounts } from "./swedishListeningPath";
-import { additionalSwedishSyllables } from "./swedishListeningExpansion20261112";
+import { swedishSentenceCounts, swedishSyllableCounts } from "./swedishListeningPath";
+import { additionalSwedishSentences, additionalSwedishSyllables } from "./swedishListeningExpansion20261112";
 import finnishSource from "./finnishListeningPath.json";
 
 const normalized = (s: string) => s.normalize("NFC").trim().replace(/[.!?。！？]+\s*$/u, "").replace(/\s+/gu, " ");
@@ -90,14 +90,14 @@ const originalSvSplits = [
 "mus","ka|nin","a|pel|sin","e|le|fan|ter",
 "bil","ra|ket","po|ta|tis","pa|pe|go|ja",
 "sko","a|pa","to|ma|ter","mo|tor|cy|kel",
-"katt","lam|pa","e|kor|re","nyc|kel|pi|ga",
+"katt","lam|pa","e|kor|re","nyck|el|pi|ga",
 "hus","pen|na","kro|ko|dil","he|li|kop|ter",
 "stol","trum|ma","tul|pa|ner","vat|ten|me|lon",
 "fisk","spa|de","bal|long|er","a|vo|ka|do",
 "räv","klock|a","nyck|el|ring","lo|ko|mo|tiv",
 "glas","kud|de","ka|me|ra","sa|la|man|der",
 "träd","jack|a","pa|ra|ply","ter|mo|me|ter",
-"snö","möss|a","te|le|fon","po|ta|ti|sen",
+"snö","mös|sa","te|le|fon","po|ta|ti|sen",
 "bro","gur|ka","pap|ri|ka","a|pel|si|ner",
 "moln","mo|rot","pe|li|kan","as|tro|nau|ter",
 "sked","sni|gel","a|na|nas","a|po|te|ket",
@@ -115,7 +115,14 @@ for (const [text,count,syllables] of additionalSwedishSyllables) {
  const parts=syllables.split("|");
  if (parts.length===count && parts.join("")===text) svBeats.set(normalized(text),parts);
 }
-banks.sv={words:new Map(),beats:svBeats};
+// Preserve the 132 individually authored Swedish spoken-count source rounds.
+ // A space boundary is accepted only when its complete phrase is in the
+ // source bank AND its authored oral count matches; this is not TTS approval.
+const svWords=mapOf([...swedishSentenceCounts,...additionalSwedishSentences].flatMap(([text,count])=>{
+ const parts=text.trim().split(/\s+/u);
+ return parts.length===count && parts.every(Boolean) ? [{text,parts}] : [];
+}));
+banks.sv={words:svWords,beats:svBeats};
 
 /** Only returns boundaries when the authored parts reproduce the actual
  * spoken string and the exercise's explicitly authored expected count.

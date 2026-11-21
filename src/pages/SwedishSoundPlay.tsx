@@ -8,7 +8,7 @@ import {soundTapReveal} from "@/content/soundTapReveal";
 import {questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, Lightbulb, RotateCcw, Volume2 } from "lucide-react";
+import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import { SoundPictureLabel } from "@/components/SoundPictureLabel";
@@ -37,12 +37,6 @@ import { isAudioMuted } from "@/utils/audioMute";
 import { playBornholmslekSuccessTone, stopBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { englishPictures } from "@/content/englishSoundPlay";
 import { swedishPictureOverrides } from "@/content/swedishPictureOverrides";
-
-const syllableHintLabels: Record<ContentLanguage, string> = {
-  sv: "Visa ledtråd", en: "Show hint", fi: "Näytä vihje", nb: "Vis hint",
-  da: "Vis ledetråd", es: "Mostrar pista", fr: "Voir l’indice", de: "Hinweis anzeigen",
-  sr: "Прикажи траг", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
-};
 
 const audioClips = import.meta.glob<string>("/src/assets/bornholmslek/ljud/*.mp3", {
   eager: true, import: "default", query: "?url",
@@ -113,7 +107,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
   const [wrongChecks, setWrongChecks] = useState(0);
-  const [hintVisible, setHintVisible] = useState(false);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
   function stopPlayback() {
@@ -237,7 +230,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    setHintVisible(false);
     attemptedThisRound.current=false;
     blendProgress.current={...initialBlendProgress};
     setBlendLevel("easy");
@@ -288,7 +280,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    setHintVisible(false);
     if (nextIndex === 0) setCycle(n => n + 1);
   }
 
@@ -311,10 +302,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }, [muted]);
   const activity = round[3];
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
-  const syllableRound = activity?.stage === "syllables" && Boolean(activity.taps);
-  const revealedAnswer = activity?.taps && (solved || (syllableRound ? hintVisible : wrongChecks >= 2))
+  // Both counting exercises reveal their source-authored answer on the
+  // first correct check or the second wrong check, regardless of stage metadata.
+  const revealedAnswer = activity?.taps && (solved || wrongChecks >= 2)
     ? soundTapReveal(round, language) : null;
-  const showHintButton = syllableRound && wrongChecks >= 3 && !hintVisible && !solved;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
@@ -387,58 +378,33 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
   return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={local?.name ?? (english ? "Sound Games" : "Bornholmslek")} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
-      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
-        {showHintButton && (
-          <Button type="button" onClick={() => setHintVisible(true)}
-            className="col-start-1 row-start-1 mr-1 h-auto min-h-11 min-w-0 max-w-full justify-self-end whitespace-normal rounded-full border-2 border-white bg-purple-200 px-1.5 py-2 text-xs font-extrabold leading-tight text-purple-950 shadow-md hover:bg-purple-300 sm:mr-3 sm:px-4 sm:text-base">
-            <Lightbulb className="hidden shrink-0 sm:block" aria-hidden="true" />
-            {syllableHintLabels[language]}
-          </Button>
-        )}
-        <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
-          {!(syllableRound && revealedAnswer) && (
-            <div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div>
-          )}
-        </div>
-        {syllableRound && revealedAnswer && (
-          <div data-testid="sound-play-revealed-answer" role="status"
-            aria-label={solved ? revealedAnswer.correctLabel : undefined}
-            className="col-span-3 col-start-1 row-start-1 w-full max-w-[17rem] justify-self-center rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-purple-950 shadow-md sm:px-4 sm:py-4">
-            <div className="flex flex-wrap items-baseline justify-center gap-x-1.5 gap-y-1 text-4xl font-black leading-tight sm:text-5xl">
-              {revealedAnswer.parts.map((part, partIndex) => (
-                <span key={partIndex} className={`min-w-0 max-w-full break-words ${["text-orange-800", "text-blue-700", "text-emerald-800", "text-fuchsia-800"][partIndex % 4]}`}>
-                  {part}
+      <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
+        {revealedAnswer ? (
+          <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
+            className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-[24px] border-[3px] border-white bg-purple-100 px-3 py-3 text-center text-purple-950 shadow-md sm:px-4 sm:py-4">
+            <span className="sr-only">{solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
+            <span aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
+              {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
+            </span>
+            <div aria-hidden="true" className="flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+              {revealedAnswer.parts.map((part,partIndex) => (
+                <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
+                  {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
+                  <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
+                    {part}
+                  </span>
                 </span>
               ))}
             </div>
-            {solved && (
-              <strong className="mt-2 block rounded-full bg-white px-3 py-1 text-xl font-black tabular-nums sm:text-2xl">
-                {revealedAnswer.countLabel}
-              </strong>
-            )}
+            <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+          </div>
+        ) : (
+          <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
+            <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
           </div>
         )}
       </div>
       <>
-      {!syllableRound && revealedAnswer && (
-        <div data-testid="sound-play-revealed-answer" aria-label={revealedAnswer.correctLabel}
-          className="sound-play-answer-reveal mb-1 w-full max-w-[23rem] self-start rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-left text-purple-950 shadow-md sm:px-4 sm:py-4">
-          <div className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
-            {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
-          </div>
-          <div className="flex max-w-full flex-wrap items-center justify-start gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
-            {revealedAnswer.parts.map((part,partIndex) => (
-              <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
-                {partIndex>0 && <span aria-hidden="true" className="shrink-0 font-black text-purple-950">|</span>}
-                <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
-                  {part}
-                </span>
-              </span>
-            ))}
-          </div>
-          <strong className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
-        </div>
-      )}
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
         <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
           <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
