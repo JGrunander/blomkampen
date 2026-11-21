@@ -32,7 +32,7 @@ it('avoids a repeated question at the boundary between two shuffled mixed-practi
     ['Vad rimmar på bil?','pil',['pil','hand','tåg'],{stage:'rhyme'}],
   ];
   const sameOrder=()=>0.99999;
-  const previous=createSoundPlayDeck(bank,'all',sameOrder);
+  const previous=createSoundPlayDeck(bank,'all',()=>0);
   const previousLast=soundRoundIdentity(previous[previous.length-1]);
   expect(soundRoundIdentity(createSoundPlayDeck(bank,'all',sameOrder)[0])).toBe(previousLast);
   const next=createSoundPlayDeck(bank,'all',sameOrder,previousLast);
