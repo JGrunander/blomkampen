@@ -110,6 +110,8 @@ for (const [id, expected] of [
  ["soundplay.sv.sentence.candidate.317","Gräset svajar"],
  ["soundplay.sv.sentence.candidate.343","Flickan sparkar bollen försiktigt"],
  ["soundplay.sv.sentence.candidate.379","Hundvalpen dricker vatten efter promenaden"],
+ ["soundplay.sv.sentence.candidate.393","På morgonen lyser solen genom fönstret"],
+ ["soundplay.sv.sentence.candidate.437","Björnen hittar honung"],
  ["soundplay.sv.sentence.candidate.427","Mormor skalar äpplen"],
  ["soundplay.sv.sentence.candidate.431","Hunden skakar pälsen"],
  ["soundplay.sv.sentence.candidate.435","Pappa planterar potatis"],
