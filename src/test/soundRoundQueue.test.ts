@@ -23,3 +23,47 @@ it('uses the independent noun skola before the compound stem changes to skol-',(
 it('does not offer the ambiguous spoken name drake against flygdrake',()=>{const tasks=playableSoundRounds('sv','compounds').filter(r=>r[1]==='flygdrake');expect(tasks.length).toBeGreaterThan(0);expect(tasks.every(r=>!r[2].includes('drake'))).toBe(true);});
 
 it('keeps the48 compound assessments and each distractor reason aligned with the actual bank',()=>{const review=JSON.parse(readFileSync('docs/content-review/sound-play-sv-02.json','utf8'));const bank=playableSoundRounds('sv','compounds');expect(review.tasks).toHaveLength(48);expect(new Set(review.tasks.map((t:any)=>t.reviewId)).size).toBe(48);for(const task of review.tasks){const rounds=bank.filter(r=>r[0]===task.question&&r[1]===task.answer);expect(rounds.length,task.reviewId).toBeGreaterThan(0);const wrongs=new Set(rounds.flatMap(r=>r[2].filter(w=>w!==r[1])));expect(new Set(Object.keys(task.wrongWhy)),task.reviewId).toEqual(wrongs);for(const reason of Object.values(task.wrongWhy) as string[])expect(reason).toContain(task.answer);}});
+
+
+it('avoids a repeated question at the boundary between two shuffled mixed-practice decks',()=>{
+  const bank: import('@/content/swedishSoundPlayWords').SoundPlayRound[]=[
+    ['Vad rimmar på sol?','stol',['stol','mus','katt'],{stage:'rhyme'}],
+    ['Vad rimmar på katt?','hatt',['hatt','bil','sko'],{stage:'rhyme'}],
+    ['Vad rimmar på bil?','pil',['pil','hand','tåg'],{stage:'rhyme'}],
+  ];
+  const sameOrder=()=>0.99999;
+  const previous=createSoundPlayDeck(bank,'all',sameOrder);
+  const previousLast=soundRoundIdentity(previous[previous.length-1]);
+  expect(soundRoundIdentity(createSoundPlayDeck(bank,'all',sameOrder)[0])).toBe(previousLast);
+  const next=createSoundPlayDeck(bank,'all',sameOrder,previousLast);
+  expect(soundRoundIdentity(next[0])).not.toBe(previousLast);
+  expect(new Set(next.map(soundRoundIdentity))).toEqual(new Set(bank.map(soundRoundIdentity)));
+  expect(next).toHaveLength(bank.length);
+});
+
+it('keeps stepwise counting order while avoiding a previous first-stage round',()=>{
+  const bank: import('@/content/swedishSoundPlayWords').SoundPlayRound[]=[
+    ['Vad hör du?','katt',['katt','hund','fågel'],{stage:'listen',clip:'cat'}],
+    ['Vad hör du?','hund',['hund','katt','fågel'],{stage:'listen',clip:'dog'}],
+    ['Barnet sover.','2',[],{taps:2,unit:'words',stage:'sentence'}],
+    ['Barnet sover lugnt.','3',[],{taps:3,unit:'words',stage:'sentence'}],
+  ];
+  const sameOrder=()=>0.99999;
+  const original=createSoundPlayDeck(bank,'course',sameOrder);
+  const previousLast=soundRoundIdentity(original[0]);
+  const next=createSoundPlayDeck(bank,'course',sameOrder,previousLast);
+  expect(soundRoundIdentity(next[0])).not.toBe(previousLast);
+  expect(next.map(soundRoundStage)).toEqual(['listen','listen','sentence','sentence']);
+  expect(next.slice(2).map(r=>r[3]?.taps)).toEqual([2,3]);
+  expect(new Set(next.map(soundRoundIdentity))).toEqual(new Set(bank.map(soundRoundIdentity)));
+});
+
+it('does not invent a new task when only one distinct identity can be played',()=>{
+  const bank: import('@/content/swedishSoundPlayWords').SoundPlayRound[]=[
+    ['Hunden sover.','2',[],{taps:2,unit:'words',stage:'sentence'}],
+  ];
+  const previous=soundRoundIdentity(bank[0]);
+  const next=createSoundPlayDeck(bank,'sentence',()=>0.5,previous);
+  expect(next).toHaveLength(1);
+  expect(soundRoundIdentity(next[0])).toBe(previous);
+});
