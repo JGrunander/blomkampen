@@ -27,7 +27,8 @@ it("keeps the answer hidden after one mistake, then shows it above Rätt after t
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   fireEvent.click(check);
   const reveal=screen.getByTestId("sound-play-revealed-answer");
-  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(screen.queryByTestId("flower")).toBeNull();
+  expect(screen.getByTestId("sound-play-focus").contains(reveal)).toBe(true);
   expect(reveal.textContent).toContain("Efter 2 fel");
   expect(reveal.textContent).toContain("Hunden");
   expect(reveal.textContent).toContain("sover");
@@ -36,15 +37,12 @@ it("keeps the answer hidden after one mistake, then shows it above Rätt after t
   expect(reveal.getAttribute("aria-live")).toBe("polite");
   expect(reveal.querySelector(".sr-only")?.textContent).toContain("2 ord. Hunden, sover");
   expect(reveal.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThanOrEqual(3);
-  // The answer card is the row immediately preceding the unchanged status/Next header.
-  expect(reveal.nextElementSibling).toBe(screen.getByRole("heading",{name:/Hur många ord/i}).closest("header"));
-  // The reveal panel starts in the same left column as Rätt instead of
-  // appearing centred above the whole question/Next row.
-  expect(reveal.className).toContain("self-start");
-  expect(reveal.className).toContain("text-left");
-  expect(reveal.className).toContain("max-w-[23rem]");
-  expect(reveal.querySelector(".justify-start")).toBeTruthy();
-  expect(reveal.nextElementSibling?.querySelector(".sound-play-feedback-slot")).toBeTruthy();
+  // The colored facit replaces the flower, and the feedback/Next row remains below it.
+  expect(reveal.parentElement?.nextElementSibling).toBe(screen.getByRole("heading",{name:/Hur många ord/i}).closest("header"));
+  expect(reveal.className).toContain("text-center");
+  expect(reveal.className).toContain("max-w-[22rem]");
+  expect(reveal.querySelector(".justify-center")).toBeTruthy();
+  expect(reveal.parentElement?.nextElementSibling?.querySelector(".sound-play-feedback-slot")).toBeTruthy();
   fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByTestId("flower")).toBeTruthy();
@@ -58,10 +56,10 @@ it("reveals the answer on the first correct response without an earlier mistake"
   const reveal=screen.getByTestId("sound-play-revealed-answer");
   expect(reveal.textContent).toContain("Rätt svar");
   expect(reveal.textContent).toContain("2 ord");
-  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(screen.queryByTestId("flower")).toBeNull();
 });
 
-it("shows authored syllable facit automatically on the second wrong check and keeps the flower", () => {
+it("shows authored syllable facit instead of the flower on the second wrong check", () => {
   expect(swedishSyllableCounts[0]).toEqual(["sol", 1]);
   render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
   const tap = screen.getByRole("button", {name: "Klappa här"});
@@ -77,8 +75,9 @@ it("shows authored syllable facit automatically on the second wrong check and ke
   expect(reveal.textContent).toContain("sol");
   expect(reveal.textContent).toContain("1 stavelse");
   expect(reveal.querySelector(".sr-only")?.textContent).toContain("1 stavelse. sol");
-  expect(reveal.nextElementSibling).toBe(screen.getByRole("heading", {name:/Hur många stavelser/i}).closest("header"));
-  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(reveal.parentElement?.nextElementSibling).toBe(screen.getByRole("heading", {name:/Hur många stavelser/i}).closest("header"));
+  expect(screen.queryByTestId("flower")).toBeNull();
+  expect(screen.getByTestId("sound-play-focus").contains(reveal)).toBe(true);
   fireEvent.click(screen.getByRole("button", {name: "Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByTestId("flower")).toBeTruthy();
@@ -90,7 +89,7 @@ it("shows the syllable answer on the first correct check", () => {
   fireEvent.click(screen.getByRole("button", {name:"Kolla svaret"}));
   expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("Rätt svar");
   expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("1 stavelse");
-  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(screen.queryByTestId("flower")).toBeNull();
 });
 
 it("uses explicit Mandarin word tokens instead of invented Hanzi splits", () => {
