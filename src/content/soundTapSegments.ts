@@ -90,7 +90,7 @@ const originalSvSplits = [
 "mus","ka|nin","a|pel|sin","e|le|fan|ter",
 "bil","ra|ket","po|ta|tis","pa|pe|go|ja",
 "sko","a|pa","to|ma|ter","mo|tor|cy|kel",
-"katt","lam|pa","e|kor|re","nyc|kel|pi|ga",
+"katt","lam|pa","e|kor|re","nyck|el|pi|ga",
 "hus","pen|na","kro|ko|dil","he|li|kop|ter",
 "stol","trum|ma","tul|pa|ner","vat|ten|me|lon",
 "fisk","spa|de","bal|long|er","a|vo|ka|do",
