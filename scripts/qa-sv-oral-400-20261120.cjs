@@ -78,6 +78,23 @@ for (const type of Object.keys(banks)) {
  const sequence = [...ids].map(id => Number(id.split(".").at(-1))).sort((a,b) => a - b);
  verify(sequence.every((x,i) => x === i+1), type + ": missing candidate index");
 }
+// Strict-prefix redundancy guard. A shorter complete target followed by
+// extra words is not automatically a separate self-standing exercise; this
+// source-only check prevents seven reviewed near-repetitions from returning.
+// It is NOT a measure of independent pedagogical or phonological acceptance.
+const sentenceTokens = banks.sentence.map(({row}) =>
+  normalized(row.spokenText).split(/\s+/u));
+const prefixOf = (a,b) =>
+  a.length < b.length && a.every((token,index) => token === b[index]);
+const prefixConflicts=[];
+for(let i=0;i<sentenceTokens.length;i++)
+ for(let j=i+1;j<sentenceTokens.length;j++)
+  if(prefixOf(sentenceTokens[i],sentenceTokens[j]) ||
+     prefixOf(sentenceTokens[j],sentenceTokens[i]))
+    prefixConflicts.push([banks.sentence[i].row.id,banks.sentence[j].row.id]);
+verify(prefixConflicts.length===0, "Strict-prefix redundancy guard: "+
+  JSON.stringify(prefixConflicts));
+
 // Editorial rechecks are source-level only; never imply TTS/native acceptance.
 for (const [id, expected] of [
  ["soundplay.sv.sentence.candidate.076","Kaninen äter morot"],
