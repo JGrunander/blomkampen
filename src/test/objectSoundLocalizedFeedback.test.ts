@@ -6,10 +6,12 @@ import { objectSoundCopy } from "../content/objectSoundPlay";
 // checks UI strings only; it does not approve TTS, language phonology,
 // native-speaker phrasing or real device playback.
 describe("localized Bornholmslek object-sound feedback", () => {
-  it.each(["zh-Hans", "ja", "ko"] as const)(
-    "%s names the same playback control in both recoverable states",
-    language => {
-      const labels = objectSoundCopy[language];
+  // Every shipped content language must reference the actual playback action
+  // in both failure states, not only the three locales corrected below.
+  it.each(Object.entries(objectSoundCopy))(
+    "%s names its playback control in both recoverable states",
+    (language, labels) => {
+      expect(language.length).toBeGreaterThan(0);
       expect(labels.play.trim().length).toBeGreaterThan(0);
       expect(labels.error).toContain(labels.play);
       expect(labels.muted).toContain(labels.play);
