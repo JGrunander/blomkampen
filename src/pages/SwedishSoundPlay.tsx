@@ -378,32 +378,33 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
   return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={local?.name ?? (english ? "Sound Games" : "Bornholmslek")} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
-      <div className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
-        <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
-          <div><FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} /></div>
-        </div>
+      <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
+        {revealedAnswer ? (
+          <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
+            className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-[24px] border-[3px] border-white bg-purple-100 px-3 py-3 text-center text-purple-950 shadow-md sm:px-4 sm:py-4">
+            <span className="sr-only">{solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
+            <span aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
+              {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
+            </span>
+            <div aria-hidden="true" className="flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+              {revealedAnswer.parts.map((part,partIndex) => (
+                <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
+                  {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
+                  <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
+                    {part}
+                  </span>
+                </span>
+              ))}
+            </div>
+            <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+          </div>
+        ) : (
+          <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
+            <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
+          </div>
+        )}
       </div>
       <>
-      {revealedAnswer && (
-        <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
-          className="sound-play-answer-reveal mb-1 w-full max-w-[23rem] self-start rounded-[22px] border-[3px] border-white bg-purple-100 px-3 py-3 text-left text-purple-950 shadow-md sm:px-4 sm:py-4">
-          <span className="sr-only">{solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
-          <div aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
-            {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
-          </div>
-          <div aria-hidden="true" className="flex max-w-full flex-wrap items-center justify-start gap-x-2 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
-            {revealedAnswer.parts.map((part,partIndex) => (
-              <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-2">
-                {partIndex>0 && <span aria-hidden="true" className="shrink-0 font-black text-purple-950">|</span>}
-                <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
-                  {part}
-                </span>
-              </span>
-            ))}
-          </div>
-          <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
-        </div>
-      )}
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
         <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
           <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
