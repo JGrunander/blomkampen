@@ -140,7 +140,7 @@ for (const source of reviewSources) {
       if (!translated) continue;
       assert.equal(translated[source.kind], source.expected, row.entryId + ': stale translated clue');
       for (const answer of row.acceptedAnswers || []) {
-        if ([...answer].filter(char => /[\\p{L}\\p{N}]/u.test(char)).length < 5) continue;
+        if ([...answer].filter(char => /[\p{L}\p{N}]/u.test(char)).length < 5) continue;
         assert.equal(containsExactAnswer(translated[source.kind], answer), false,
           row.entryId + ': leaked own answer');
       }
