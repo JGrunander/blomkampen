@@ -125,6 +125,11 @@ for (const source of reviewSources) {
     assert.equal(canonical.length, 1, 'source entry must be unique');
     assert.equal(canonical[0].language, source.language);
     assert.equal(canonical[0][source.kind], source.expected);
+    for (const accepted of canonical[0].acceptedAnswers || []) {
+      if ([...accepted].filter(char => /[\p{L}\p{N}]/u.test(char)).length < 5) continue;
+      assert.equal(containsExactAnswer(canonical[0][source.kind], accepted), false,
+        source.source + ': own clue must not reveal its accepted answer');
+    }
 
     const sourceIsUnambiguous = entries.filter(row =>
       row.conceptId === source.concept && row.language === source.language &&
