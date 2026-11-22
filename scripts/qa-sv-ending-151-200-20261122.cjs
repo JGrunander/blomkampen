@@ -140,7 +140,8 @@ ok(bank.meta.status==="isolated-unplayable-draft","source only");
 ok(bank.meta.newPlayableBaseTasks===0,"zero new playable");
 ok(bank.entries.length===50,"50 individual cues");
 ok(priorCues.size===150,"150 prior cues");
-for(const e of bank.entries){
+for(const [i,e] of bank.entries.entries()){
+ ok(i===0||bank.entries[i-1].answer!==e.answer,"no adjacent repeated picture answer "+e.id);
  ok(!ids.has(e.id),"unique id "+e.id);ids.add(e.id);
  ok(!cues.has(e.cueWord),"unique cue "+e.cueWord);cues.add(e.cueWord);
  ok(!priorCues.has(e.cueWord),"no overlap "+e.cueWord);
