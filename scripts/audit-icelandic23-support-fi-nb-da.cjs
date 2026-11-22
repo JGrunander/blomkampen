@@ -88,7 +88,7 @@ const expected = [
   }
 ];
 const langs=['fi','nb','da'];
-function blobSha(raw) { const b=Buffer.from(raw); return crypto.createHash('sha1').update(Buffer.from('blob '+b.length+'\\0')).update(b).digest('hex'); }
+function blobSha(raw) { const b=Buffer.from(raw); return crypto.createHash('sha1').update(Buffer.from('blob '+b.length)).update(Buffer.from([0])).update(b).digest('hex'); }
 test('source-only metadata and link count',()=>{
   assert.equal(data.basePullRequest,86); assert.equal(data.baseSourceBlobSha,'92ab39f2d78be7baf4b79569890ed4750591825c');
   assert.equal(data.stage,'source-only-draft-not-runtime'); assert.equal(data.publishedEntries,0); assert.equal(data.newWordEntries,0);
