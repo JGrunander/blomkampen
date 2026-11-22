@@ -2,7 +2,7 @@
 2026-11-22. **Endast redaktionella källförslag. Ingen ny spelbar uppgift, ljudfil eller publicering.**
 
 ## Nya verkliga källrader
-- 50 nya självständiga svenska hörord (ID 151–200), fem i varje ljudgrupp: t, s, l, n, m, k, r, v, g och a.
+- 50 nya självständiga svenska hörord (ID 151–200), fem i varje ljudgrupp: t, s, l, n, m, k, r, v, g och a. Källordningen är varvad mellan ljudgrupperna för att inte lägga fem identiska bildsvar i rad. 34 olika rätta bildord; m och g har endast ett befintligt lättbegripligt svarmotiv vardera i detta utkast.
 - Varje uppgift har ett individuellt hörord, föreslaget slutljud, svar med bildsymbol, två ljudmässigt skilda felalternativ, talad fråga, syntesrelevant granskningsnot och explicit oaktiverad status.
 - Bilder och svarstexter återanvänder enbart observerade bildord/emoji från den föregående isolerade [PR #101](https://github.com/JGrunander/blomkampen/pull/101). Inga nya grafiska tillgångar.
 - Källfil `src/content/soundPlay/sv-ending-151-200-20261122-draft.json`. Självständigt Node-test: `scripts/qa-sv-ending-151-200-20261122.cjs`.
