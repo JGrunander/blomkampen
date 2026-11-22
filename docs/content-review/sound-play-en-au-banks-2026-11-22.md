@@ -4,14 +4,14 @@ Base main checked: `d5652f566b2a6f861509e0f0b6055c247cbda8fb`. Own branch: `draf
 
 ## New authored content
 
-- `en-AU-sentence-count-20261122-draft.json`: **100 individually written spoken sentences**, 20 each at counts 3, 4, 5, 6, 7. Count is an explicit reviewed candidate of spoken word units, stored separately for each item; repeated reordering does not count as an exercise. Progression 3/4 easy, 5 medium, 6/7 hard. No images or new audio.
+- `en-AU-sentence-count-20261122-draft.json`: **100 individually written spoken sentences**, 20 each at counts 3, 4, 5, 6, 7. Count is an explicit candidate per row. The stored \`spokenWords\` field is mechanically split from the carefully chosen written sentence, **not** independently confirmed spoken units. A real en-AU voice check and teacher review must verify every boundary before activation; repeated reordering does not count as an exercise. Progression 3/4 easy, 5 medium, 6/7 hard. No images or new audio.
 - `en-AU-rhyme-20261122-draft.json`: **30 picturable rhyme prompts**, each with one named correct answer and two distinct candidate distractors. Contrasts screened for common Australian English; selected examples require actual recording and image-alternative QA.
 
 Both files are **source drafts only**. New verified playable tasks: **0**. New unique pictures: **0**. New audio clips: **0**. No main or Cloudflare deployment is claimed. These data must be checked against existing en source at integration; do not double count duplicates. `soundPlayContinuation` and `overview-runs.json` remain unchanged because there is no verified runtime content checkpoint.
 
 ## This run's tests
 
-Within isolated V8 source validation: 5 groups each exactly 20 sentences; 100 distinct sentences and IDs; exact explicit count against orthographic tokens in this deliberately controlled subset; 30 distinct rhyme prompts; three distinct answer options and distinct prompt for each rhyme; no source rows marked as playable/published. Passed these structural checks before GitHub branch creation. This is **not** Vitest/TS/build or spoken-word acceptance, and written word boundaries are not by themselves proof of what the selected voice pronounces.
+**891 isolated V8 assertions passed after reading back the saved GitHub JSON files**: 100 unique sentences, 20 per count length 3–7; strict segmentation/expectedCount/ID/locale and inactive flags per sentence; 30 distinct rhyme prompts, explicit answer mappings, two different distractors, and inactive flags per rhyme. No failures. Equivalent checks are now saved in \`scripts/check-en-au-auditory-drafts-20261122.test.cjs\`, but **Node's test runner was not executed** in this environment. The V8 checks are **not** Vitest/TypeScript/production builds, and written boundaries cannot prove actual speech. The candidate rhyme pairs were reviewed by model phonological judgement only, not an en-AU speaker or recorded sound.
 
 ## Recovery / next safe step
 
