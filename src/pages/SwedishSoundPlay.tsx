@@ -94,13 +94,16 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const attemptedThisRound=useRef(false);
   const introducedCategories=useRef(new Set<string>());
   const lastRoundBeforeShuffle=useRef<string | null>(null);
-  const bankRounds=useMemo(()=>{
+  const rounds=useMemo(()=>{
     const bank=playableSoundRounds(language,trainingMode);
-    return createSoundPlayDeck(bank,trainingMode,Math.random,lastRoundBeforeShuffle.current);
-  },[language,trainingMode,cycle]);
-  const rounds=useMemo(()=>adaptiveBlend
-    ?bankRounds.filter(item=>blendLevelForRound(item)===blendLevel)
-    :bankRounds,[adaptiveBlend,bankRounds,blendLevel]);
+    // Choose the child's actual level before shuffling, otherwise a different
+    // level may occupy the full deck's first position and bypass repeat protection
+    // for the first *visible* question in the adaptive level.
+    const eligible=adaptiveBlend
+      ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
+      :bank;
+    return createSoundPlayDeck(eligible,trainingMode,Math.random,lastRoundBeforeShuffle.current);
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
