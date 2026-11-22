@@ -58,7 +58,7 @@ function shardRows(name) {
 function containsExactAnswer(clue, answer) {
   const normalizedAnswer = answer.normalize('NFC').replace(/[’‘ʼ＇]/gu, "'").trim();
   const normalizedClue = clue.normalize('NFC').replace(/[’‘ʼ＇]/gu, "'");
-  const quoted = normalizedAnswer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\\s+/g, '\\\\s+');
+  const quoted = normalizedAnswer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
   return new RegExp('(?:^|[^\\p{L}\\p{N}])' + quoted + '(?=$|[^\\p{L}\\p{N}])', 'iu').test(normalizedClue);
 }
 
@@ -75,7 +75,7 @@ for (const row of cases) {
     assert.equal(pair[row.kind], row.text);
     assert.equal(pair[row.kind === 'hint' ? 'vagueHint' : 'hint'], row.other);
     for (const accepted of entry.acceptedAnswers) {
-      if ([...accepted].filter(char => /[\\p{L}\\p{N}]/u.test(char)).length < 5) continue;
+      if ([...accepted].filter(char => /[\p{L}\p{N}]/u.test(char)).length < 5) continue;
       assert.equal(containsExactAnswer(pair[row.kind], accepted), false,
         'translated clue must not disclose an accepted answer');
     }
