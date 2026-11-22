@@ -23,7 +23,7 @@ const cases = [
   {
     shard: '03', id: 'extension.fr.sv.0096', wordLanguage: 'fr', clueLanguage: 'de',
     kind: 'hint', answer: 'BONBONS',
-    text: 'Kleine Süßigkeiten aus Zucker, oft einzeln verpackt.',
+    text: 'Kleine Leckereien aus Zucker, oft einzeln verpackt.',
     other: 'Werden oft in bunten Tüten verkauft und in kleinen Stücken genascht.'
   },
   {
@@ -87,3 +87,65 @@ test('edited shards still contain the original 1,000 exercises each', () => {
     assert.equal(shardRows(name).length, 1000, 'catalog shard ' + name);
   }
 });
+
+const reviewSources = [
+  { source: 'shared.color.olive.de', concept: 'legacy.sv.0084',
+    language: 'de', kind: 'hint', expected: 'Ein gedämpfter gelbgrüner Farbton.' },
+  { source: 'shared.next.0096.de', concept: 'legacy.sv.0096',
+    language: 'de', kind: 'hint', expected: 'Kleine Leckereien aus Zucker, oft einzeln verpackt.' },
+  { source: 'legacy.en.0106', concept: 'legacy.sv.0106',
+    language: 'en', kind: 'vagueHint', expected: 'It can be enjoyed fresh from a bunch or dried into a sweet snack.' },
+  { source: 'legacy.en.0396', concept: 'geo.country.IS',
+    language: 'en', kind: 'vagueHint', expected: 'Here, glacier ice meets heat from deep inside the Earth.' },
+  { source: 'extension.fr.sv.0273', concept: 'legacy.sv.0273',
+    language: 'fr', kind: 'hint', expected: 'Court moment entre deux cours où les élèves peuvent se détendre ou jouer.' }
+];
+
+let allEntries;
+function entireCatalog() {
+  if (!allEntries) {
+    const folder = path.join(__dirname, '..', 'src', 'content', 'catalog');
+    const meta = JSON.parse(fs.readFileSync(path.join(folder, 'meta.json'), 'utf8'));
+    allEntries = meta.entryShards.flatMap(name => JSON.parse(fs.readFileSync(path.join(folder, name), 'utf8')));
+  }
+  return allEntries;
+}
+
+for (const source of reviewSources) {
+  test(source.source + ': review source and linked translations are synchronized', () => {
+    const folder = path.join(__dirname, '..', 'content', 'source', 'existing-review');
+    const review = JSON.parse(fs.readFileSync(path.join(folder, source.language + '.json'), 'utf8'));
+    const correction = review.find(row => row.entryId === source.source);
+    assert.ok(correction, 'canonical review source must exist');
+    assert.equal(correction.conceptId, source.concept);
+    assert.equal(correction[source.kind], source.expected);
+
+    const entries = entireCatalog();
+    const canonical = entries.filter(row => row.entryId === source.source);
+    assert.equal(canonical.length, 1, 'source entry must be unique');
+    assert.equal(canonical[0].language, source.language);
+    assert.equal(canonical[0][source.kind], source.expected);
+
+    const sourceIsUnambiguous = entries.filter(row =>
+      row.conceptId === source.concept && row.language === source.language &&
+      !row.exerciseKey && row.reviewStatus === 'published'
+    ).length === 1;
+    let peers = 0;
+    for (const row of entries) {
+      if (row.entryId === source.source || row.conceptId !== source.concept ||
+          row.reviewStatus !== 'published' || row.exerciseKey) continue;
+      const linkedSource = row.translationEntryIds?.[source.language];
+      if (linkedSource ? linkedSource !== source.source : !sourceIsUnambiguous) continue;
+      const translated = row.hintTranslations?.[source.language];
+      if (!translated) continue;
+      assert.equal(translated[source.kind], source.expected, row.entryId + ': stale translated clue');
+      for (const answer of row.acceptedAnswers || []) {
+        if ([...answer].filter(char => /[\\p{L}\\p{N}]/u.test(char)).length < 5) continue;
+        assert.equal(containsExactAnswer(translated[source.kind], answer), false,
+          row.entryId + ': leaked own answer');
+      }
+      peers++;
+    }
+    assert.ok(peers >= 5, 'review source should reach several published language peers');
+  });
+}
