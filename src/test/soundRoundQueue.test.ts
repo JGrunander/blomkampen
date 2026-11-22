@@ -67,3 +67,22 @@ it('does not invent a new task when only one distinct identity can be played',()
   expect(next).toHaveLength(1);
   expect(soundRoundIdentity(next[0])).toBe(previous);
 });
+
+it('filters an adaptive level BEFORE shuffle so the first visible question cannot repeat',()=>{
+  const bank: import('@/content/swedishSoundPlayWords').SoundPlayRound[]=[
+    ['Sätt ihop stavelserna.','banan',['banan','sol','katt'],{stage:'compounds',blendLevel:'medium',spokenSegments:['ba','nan']}],
+    ['Vilket ord får du av sol och ros?','solros',['solros','bil','ko'],{stage:'compounds',blendLevel:'easy'}],
+    ['Vilket ord får du av sko och snöre?','skosnöre',['skosnöre','fisk','apa'],{stage:'compounds',blendLevel:'easy'}],
+  ];
+  const last=soundRoundIdentity(bank[1]);
+  // Reproducer for the previous component flow: the full deck starts at
+  // medium, so its first entry differs from last; filtering to easy afterwards
+  // exposes last as the first *visible* item despite the avoidance parameter.
+  const unfiltered=createSoundPlayDeck(bank,'compounds',()=>0.99999,last);
+  expect(soundRoundIdentity(unfiltered.filter(r=>r[3]?.blendLevel==='easy')[0])).toBe(last);
+  // The component now filters before constructing the deck.
+  const eligible=bank.filter(r=>(r[3]?.blendLevel??'easy')==='easy');
+  const corrected=createSoundPlayDeck(eligible,'compounds',()=>0.99999,last);
+  expect(soundRoundIdentity(corrected[0])).not.toBe(last);
+  expect(new Set(corrected.map(soundRoundIdentity))).toEqual(new Set(eligible.map(soundRoundIdentity)));
+});
