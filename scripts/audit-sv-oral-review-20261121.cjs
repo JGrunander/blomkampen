@@ -70,11 +70,33 @@ function audit(documents){
    return [{id:number(row),word:row.spokenText,
     parts:row.spokenUnits.join('|'),letterPair:pair}];
   }));
+
+ // Editorial diversity advisory: inflected versions of the same written
+ // stem may still be distinct spoken targets, but should not be mistaken for
+ // broad lexical coverage just because their exact strings differ.
+ // Intentionally avoid compounds (e.g. sommar/sommarhus) in this heuristic.
+ const inflectionSuffixes=new Set(['en','et','ar','er','or','na','arna','erna','orna']);
+ const inflectionFamilyReviews=[];
+ for(let i=0;i<syllables.length;i++){
+  const a=normalize(syllables[i].spokenText);
+  for(let j=i+1;j<syllables.length;j++){
+   const b=normalize(syllables[j].spokenText);
+   const [short,long,first,second]=a.length<=b.length
+    ?[a,b,syllables[i],syllables[j]]:[b,a,syllables[j],syllables[i]];
+   if(long.startsWith(short)&&inflectionSuffixes.has(long.slice(short.length)))
+    inflectionFamilyReviews.push({
+     ids:[number(first),number(second)],
+     targets:[first.spokenText,second.spokenText],
+     note:'Liknande böjningsformer – individuell oral/lexikal granskning krävs',
+    });
+  }
+ }
+
  return {
   files:files.length,candidates:{sentences:sentences.length,syllables:syllables.length},
   uniqueTargets:{sentences:uniqueSentences,syllables:uniqueSyllables},
   newlyVerifiedPlayable:0,errors,
-  advisory:{nearIdenticalOneWordSubstitutionPairs:nearPairs,singleCharacterParts:singleParts,graphemeBoundaryReviews},
+  advisory:{nearIdenticalOneWordSubstitutionPairs:nearPairs,singleCharacterParts:singleParts,graphemeBoundaryReviews,inflectionFamilyReviews},
   caveat:'Source check only: review flagged items orally; do not activate candidates or count them as playable.',
  };
 }
