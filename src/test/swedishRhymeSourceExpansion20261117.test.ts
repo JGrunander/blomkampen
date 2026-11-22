@@ -47,9 +47,10 @@ const expected: readonly (readonly [string, string])[] = [
 
 describe("Swedish independent rhyme source expansion – November 17", () => {
   it("contains 50 different targets with individually chosen spoken cues", () => {
-    expect(additionalSwedishRhymeSourceRounds).toHaveLength(50);
-    expect(new Set(expected.map(([cue, word]) => cue + "|" + word)).size).toBe(38);
-    expect(new Set(expected.map(([, word]) => word)).size).toBe(38);
+    expect(expected).toHaveLength(50);
+    expect(additionalSwedishRhymeSourceRounds).toHaveLength(expected.length);
+    expect(new Set(expected.map(([cue, word]) => cue + "|" + word)).size).toBe(expected.length);
+    expect(new Set(expected.map(([, word]) => word)).size).toBe(expected.length);
     for (const [index, [cue, word]] of expected.entries()) {
       const [question, answer] = additionalSwedishRhymeSourceRounds[index];
       expect(question).toBe(`Vad rimmar på ${cue}?`);
@@ -69,7 +70,7 @@ describe("Swedish independent rhyme source expansion – November 17", () => {
     }
   });
 
-  it("makes each new rhyme available exactly once in the original playable bank", () => {
+  it("keeps each authored rhyme exactly once in the draft branch bank", () => {
     for (const [question, answer] of additionalSwedishRhymeSourceRounds) {
       expect(soundPlayRounds.filter(([q, a]) => q === question && a === answer)).toHaveLength(1);
     }
