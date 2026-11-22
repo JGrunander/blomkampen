@@ -42,7 +42,10 @@ function audit(documents){
  const nearPairs=[];
  for(let i=0;i<sentences.length;i++){
   const left=normalize(sentences[i].spokenText).split(' ');
-  if(left.length<3)continue;
+  // Include two-word sentences: near-identical pairs are advisory only,
+  // and a different subject may be pedagogically legitimate.
+  // Exclude one-word targets, where any different word would trigger a flag.
+  if(left.length<2)continue;
   for(let j=i+1;j<sentences.length;j++){
    const right=normalize(sentences[j].spokenText).split(' ');
    if(left.length!==right.length)continue;
