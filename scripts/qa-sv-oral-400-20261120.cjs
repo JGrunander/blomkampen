@@ -131,6 +131,23 @@ for (const [id, expected] of [
  ["soundplay.sv.sentence.candidate.433","Jag ritar cirklar"],
  ["soundplay.sv.sentence.candidate.458","Jag fiskar med morfar"],
  ["soundplay.sv.sentence.candidate.020","Ugglan jagar möss"],
+ ["soundplay.sv.sentence.candidate.106","Vågen skummar"],
+ ["soundplay.sv.sentence.candidate.108","Geten hoppar"],
+ ["soundplay.sv.sentence.candidate.153","Räkan sprattlar"],
+ ["soundplay.sv.sentence.candidate.157","Fjädern dalar"],
+ ["soundplay.sv.sentence.candidate.159","Isbjörnen dyker"],
+ ["soundplay.sv.sentence.candidate.208","Getingen landar"],
+ ["soundplay.sv.sentence.candidate.257","Pennan rullar"],
+ ["soundplay.sv.sentence.candidate.301","Skatan pickar"],
+ ["soundplay.sv.sentence.candidate.302","Rådjuret skuttar"],
+ ["soundplay.sv.sentence.candidate.307","Spaden glänser"],
+ ["soundplay.sv.sentence.candidate.309","Pojken trummar"],
+ ["soundplay.sv.sentence.candidate.313","Roboten dansar"],
+ ["soundplay.sv.sentence.candidate.403","Hjulet lossnar"],
+ ["soundplay.sv.sentence.candidate.406","Farfar nyser"],
+ ["soundplay.sv.sentence.candidate.410","Spöket viskar"],
+ ["soundplay.sv.sentence.candidate.415","Tomten skyndar"],
+ ["soundplay.sv.sentence.candidate.420","Svanen flyger"],
 ]) {
  const candidate=banks.sentence.find(item=>item.row.id===id)?.row;
  verify(Boolean(candidate), "Missing editorially revised phrase: "+id);
