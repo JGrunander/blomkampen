@@ -1,0 +1,1693 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "sourceStatus": "isolated-unactivated-editorial-draft",
+  "createdDate": "2026-11-22",
+  "baseMainSha": "d5652f566b2a6f861509e0f0b6055c247cbda8fb",
+  "sourceImageFile": "src/content/englishSoundPlayPictures.json",
+  "sourceImageBlobSha": "658193b306c0b690234961d9b123e5994ac80183",
+  "sourceEndingBankFile": "src/content/englishListeningPath.json",
+  "sourceEndingBankBlobSha": "687fdd900f262d31f368119ba7a7b5e02ea54189",
+  "sourceComparison": {
+    "englishMainEndingPairs": 96,
+    "excludedExactEnglishPairs": [
+      "light|kite",
+      "cup|ship",
+      "pool|snail",
+      "roof|leaf",
+      "song|ring"
+    ],
+    "excludedMainPhonemeConflict": [
+      "tall|shell"
+    ]
+  },
+  "countingPolicy": "One unique spoken cue/answer pair = one source candidate; picture-position permutations are not extra tasks.",
+  "acceptance": {
+    "sourceStructure": true,
+    "phoneticEditorialProvisional": true,
+    "AustralianNativeSpeaker": false,
+    "actualTTS": false,
+    "fullNodeProject": false,
+    "ReactRuntime": false,
+    "build": false,
+    "mobileAndIPad": false,
+    "fullyPlayable": false
+  },
+  "reviewedPictureWordFinalSounds": {
+    "cat": "t",
+    "boat": "t",
+    "goat": "t",
+    "rat": "t",
+    "kite": "t",
+    "coat": "t",
+    "bat": "t",
+    "ship": "p",
+    "soap": "p",
+    "duck": "k",
+    "rock": "k",
+    "book": "k",
+    "sock": "k",
+    "dog": "g",
+    "pig": "g",
+    "frog": "g",
+    "bug": "g",
+    "leg": "g",
+    "sun": "n",
+    "moon": "n",
+    "pen": "n",
+    "lion": "n",
+    "ram": "m",
+    "drum": "m",
+    "worm": "m",
+    "bus": "s",
+    "mouse": "s",
+    "ice": "s",
+    "dress": "s",
+    "bell": "l",
+    "shell": "l",
+    "seal": "l",
+    "wheel": "l",
+    "snail": "l",
+    "leaf": "f",
+    "wolf": "f",
+    "scarf": "f",
+    "bed": "d",
+    "cloud": "d",
+    "bread": "d",
+    "wood": "d",
+    "bird": "d",
+    "ring": "ŋ",
+    "wing": "ŋ",
+    "nose": "z",
+    "rose": "z",
+    "eyes": "z",
+    "mouth": "θ",
+    "tooth": "θ",
+    "bee": "iː",
+    "fish": "ʃ"
+  },
+  "counts": {
+    "newCandidates": 51,
+    "newPlayable": 0,
+    "newMedia": 0,
+    "finalSoundGroups": {
+      "t": 7,
+      "p": 3,
+      "k": 4,
+      "g": 5,
+      "n": 4,
+      "m": 3,
+      "s": 4,
+      "l": 5,
+      "f": 3,
+      "d": 5,
+      "ŋ": 3,
+      "z": 3,
+      "θ": 2
+    }
+  },
+  "entries": [
+    {
+      "id": "soundplay.en-AU.ending.source.001",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "foot",
+      "spokenPrompt": "Listen to the last sound in 'foot'. Which picture word ends with the same sound?",
+      "answer": "cat",
+      "finalSound": "t",
+      "options": [
+        "cat",
+        "frog",
+        "moon"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "g",
+        "n"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "cat",
+        "frog",
+        "moon"
+      ],
+      "reviewReason": "The spoken words 'foot' and 'cat' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.002",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "plate",
+      "spokenPrompt": "Listen to the last sound in 'plate'. Which picture word ends with the same sound?",
+      "answer": "boat",
+      "finalSound": "t",
+      "options": [
+        "fish",
+        "boat",
+        "sun"
+      ],
+      "optionFinalSounds": [
+        "ʃ",
+        "t",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "fish",
+        "boat",
+        "sun"
+      ],
+      "reviewReason": "The spoken words 'plate' and 'boat' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.003",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "seat",
+      "spokenPrompt": "Listen to the last sound in 'seat'. Which picture word ends with the same sound?",
+      "answer": "goat",
+      "finalSound": "t",
+      "options": [
+        "dog",
+        "bell",
+        "goat"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "l",
+        "t"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "dog",
+        "bell",
+        "goat"
+      ],
+      "reviewReason": "The spoken words 'seat' and 'goat' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.004",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "late",
+      "spokenPrompt": "Listen to the last sound in 'late'. Which picture word ends with the same sound?",
+      "answer": "rat",
+      "finalSound": "t",
+      "options": [
+        "rat",
+        "bee",
+        "pig"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "iː",
+        "g"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "rat",
+        "bee",
+        "pig"
+      ],
+      "reviewReason": "The spoken words 'late' and 'rat' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.005",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "night",
+      "spokenPrompt": "Listen to the last sound in 'night'. Which picture word ends with the same sound?",
+      "answer": "coat",
+      "finalSound": "t",
+      "options": [
+        "rock",
+        "coat",
+        "lion"
+      ],
+      "optionFinalSounds": [
+        "k",
+        "t",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "rock",
+        "coat",
+        "lion"
+      ],
+      "reviewReason": "The spoken words 'night' and 'coat' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.006",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "flat",
+      "spokenPrompt": "Listen to the last sound in 'flat'. Which picture word ends with the same sound?",
+      "answer": "bat",
+      "finalSound": "t",
+      "options": [
+        "seal",
+        "bug",
+        "bat"
+      ],
+      "optionFinalSounds": [
+        "l",
+        "g",
+        "t"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "seal",
+        "bug",
+        "bat"
+      ],
+      "reviewReason": "The spoken words 'flat' and 'bat' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.007",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "heat",
+      "spokenPrompt": "Listen to the last sound in 'heat'. Which picture word ends with the same sound?",
+      "answer": "kite",
+      "finalSound": "t",
+      "options": [
+        "kite",
+        "sun",
+        "leaf"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "n",
+        "f"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "kite",
+        "sun",
+        "leaf"
+      ],
+      "reviewReason": "The spoken words 'heat' and 'kite' both finish with /t/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.008",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "map",
+      "spokenPrompt": "Listen to the last sound in 'map'. Which picture word ends with the same sound?",
+      "answer": "soap",
+      "finalSound": "p",
+      "options": [
+        "cat",
+        "soap",
+        "leaf"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "p",
+        "f"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "cat",
+        "soap",
+        "leaf"
+      ],
+      "reviewReason": "The spoken words 'map' and 'soap' both finish with /p/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.009",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "scoop",
+      "spokenPrompt": "Listen to the last sound in 'scoop'. Which picture word ends with the same sound?",
+      "answer": "ship",
+      "finalSound": "p",
+      "options": [
+        "moon",
+        "dog",
+        "ship"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "g",
+        "p"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "moon",
+        "dog",
+        "ship"
+      ],
+      "reviewReason": "The spoken words 'scoop' and 'ship' both finish with /p/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.010",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "sleep",
+      "spokenPrompt": "Listen to the last sound in 'sleep'. Which picture word ends with the same sound?",
+      "answer": "soap",
+      "finalSound": "p",
+      "options": [
+        "soap",
+        "cat",
+        "leaf"
+      ],
+      "optionFinalSounds": [
+        "p",
+        "t",
+        "f"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "soap",
+        "cat",
+        "leaf"
+      ],
+      "reviewReason": "The spoken words 'sleep' and 'soap' both finish with /p/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.011",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "bike",
+      "spokenPrompt": "Listen to the last sound in 'bike'. Which picture word ends with the same sound?",
+      "answer": "duck",
+      "finalSound": "k",
+      "options": [
+        "bee",
+        "duck",
+        "ram"
+      ],
+      "optionFinalSounds": [
+        "iː",
+        "k",
+        "m"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "bee",
+        "duck",
+        "ram"
+      ],
+      "reviewReason": "The spoken words 'bike' and 'duck' both finish with /k/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.012",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "cake",
+      "spokenPrompt": "Listen to the last sound in 'cake'. Which picture word ends with the same sound?",
+      "answer": "rock",
+      "finalSound": "k",
+      "options": [
+        "sun",
+        "pig",
+        "rock"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "g",
+        "k"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "sun",
+        "pig",
+        "rock"
+      ],
+      "reviewReason": "The spoken words 'cake' and 'rock' both finish with /k/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.013",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "clock",
+      "spokenPrompt": "Listen to the last sound in 'clock'. Which picture word ends with the same sound?",
+      "answer": "book",
+      "finalSound": "k",
+      "options": [
+        "book",
+        "dog",
+        "bell"
+      ],
+      "optionFinalSounds": [
+        "k",
+        "g",
+        "l"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "book",
+        "dog",
+        "bell"
+      ],
+      "reviewReason": "The spoken words 'clock' and 'book' both finish with /k/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.014",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "tuck",
+      "spokenPrompt": "Listen to the last sound in 'tuck'. Which picture word ends with the same sound?",
+      "answer": "sock",
+      "finalSound": "k",
+      "options": [
+        "moon",
+        "sock",
+        "cat"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "k",
+        "t"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "moon",
+        "sock",
+        "cat"
+      ],
+      "reviewReason": "The spoken words 'tuck' and 'sock' both finish with /k/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.015",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "bag",
+      "spokenPrompt": "Listen to the last sound in 'bag'. Which picture word ends with the same sound?",
+      "answer": "dog",
+      "finalSound": "g",
+      "options": [
+        "bee",
+        "sun",
+        "dog"
+      ],
+      "optionFinalSounds": [
+        "iː",
+        "n",
+        "g"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "bee",
+        "sun",
+        "dog"
+      ],
+      "reviewReason": "The spoken words 'bag' and 'dog' both finish with /g/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.016",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "jug",
+      "spokenPrompt": "Listen to the last sound in 'jug'. Which picture word ends with the same sound?",
+      "answer": "pig",
+      "finalSound": "g",
+      "options": [
+        "pig",
+        "cat",
+        "leaf"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "t",
+        "f"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "pig",
+        "cat",
+        "leaf"
+      ],
+      "reviewReason": "The spoken words 'jug' and 'pig' both finish with /g/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.017",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "flag",
+      "spokenPrompt": "Listen to the last sound in 'flag'. Which picture word ends with the same sound?",
+      "answer": "frog",
+      "finalSound": "g",
+      "options": [
+        "moon",
+        "frog",
+        "book"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "g",
+        "k"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "moon",
+        "frog",
+        "book"
+      ],
+      "reviewReason": "The spoken words 'flag' and 'frog' both finish with /g/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.018",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "log",
+      "spokenPrompt": "Listen to the last sound in 'log'. Which picture word ends with the same sound?",
+      "answer": "bug",
+      "finalSound": "g",
+      "options": [
+        "seal",
+        "fish",
+        "bug"
+      ],
+      "optionFinalSounds": [
+        "l",
+        "ʃ",
+        "g"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "seal",
+        "fish",
+        "bug"
+      ],
+      "reviewReason": "The spoken words 'log' and 'bug' both finish with /g/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.019",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "mug",
+      "spokenPrompt": "Listen to the last sound in 'mug'. Which picture word ends with the same sound?",
+      "answer": "leg",
+      "finalSound": "g",
+      "options": [
+        "leg",
+        "duck",
+        "ram"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "k",
+        "m"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "leg",
+        "duck",
+        "ram"
+      ],
+      "reviewReason": "The spoken words 'mug' and 'leg' both finish with /g/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.020",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "rain",
+      "spokenPrompt": "Listen to the last sound in 'rain'. Which picture word ends with the same sound?",
+      "answer": "sun",
+      "finalSound": "n",
+      "options": [
+        "bee",
+        "sun",
+        "dog"
+      ],
+      "optionFinalSounds": [
+        "iː",
+        "n",
+        "g"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "bee",
+        "sun",
+        "dog"
+      ],
+      "reviewReason": "The spoken words 'rain' and 'sun' both finish with /n/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.021",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "can",
+      "spokenPrompt": "Listen to the last sound in 'can'. Which picture word ends with the same sound?",
+      "answer": "moon",
+      "finalSound": "n",
+      "options": [
+        "cat",
+        "rock",
+        "moon"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "k",
+        "n"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "cat",
+        "rock",
+        "moon"
+      ],
+      "reviewReason": "The spoken words 'can' and 'moon' both finish with /n/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.022",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "hen",
+      "spokenPrompt": "Listen to the last sound in 'hen'. Which picture word ends with the same sound?",
+      "answer": "pen",
+      "finalSound": "n",
+      "options": [
+        "pen",
+        "fish",
+        "ship"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "ʃ",
+        "p"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "pen",
+        "fish",
+        "ship"
+      ],
+      "reviewReason": "The spoken words 'hen' and 'pen' both finish with /n/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.023",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "tin",
+      "spokenPrompt": "Listen to the last sound in 'tin'. Which picture word ends with the same sound?",
+      "answer": "lion",
+      "finalSound": "n",
+      "options": [
+        "pig",
+        "lion",
+        "bell"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "n",
+        "l"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "pig",
+        "lion",
+        "bell"
+      ],
+      "reviewReason": "The spoken words 'tin' and 'lion' both finish with /n/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.024",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "team",
+      "spokenPrompt": "Listen to the last sound in 'team'. Which picture word ends with the same sound?",
+      "answer": "ram",
+      "finalSound": "m",
+      "options": [
+        "cat",
+        "sun",
+        "ram"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "n",
+        "m"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "cat",
+        "sun",
+        "ram"
+      ],
+      "reviewReason": "The spoken words 'team' and 'ram' both finish with /m/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.025",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "lamb",
+      "spokenPrompt": "Listen to the last sound in 'lamb'. Which picture word ends with the same sound?",
+      "answer": "drum",
+      "finalSound": "m",
+      "options": [
+        "drum",
+        "bee",
+        "leaf"
+      ],
+      "optionFinalSounds": [
+        "m",
+        "iː",
+        "f"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "drum",
+        "bee",
+        "leaf"
+      ],
+      "reviewReason": "The spoken words 'lamb' and 'drum' both finish with /m/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.026",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "plum",
+      "spokenPrompt": "Listen to the last sound in 'plum'. Which picture word ends with the same sound?",
+      "answer": "worm",
+      "finalSound": "m",
+      "options": [
+        "fish",
+        "worm",
+        "rock"
+      ],
+      "optionFinalSounds": [
+        "ʃ",
+        "m",
+        "k"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "fish",
+        "worm",
+        "rock"
+      ],
+      "reviewReason": "The spoken words 'plum' and 'worm' both finish with /m/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.027",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "face",
+      "spokenPrompt": "Listen to the last sound in 'face'. Which picture word ends with the same sound?",
+      "answer": "bus",
+      "finalSound": "s",
+      "options": [
+        "cat",
+        "bee",
+        "bus"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "iː",
+        "s"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "cat",
+        "bee",
+        "bus"
+      ],
+      "reviewReason": "The spoken words 'face' and 'bus' both finish with /s/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.028",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "house",
+      "spokenPrompt": "Listen to the last sound in 'house'. Which picture word ends with the same sound?",
+      "answer": "mouse",
+      "finalSound": "s",
+      "options": [
+        "mouse",
+        "dog",
+        "sun"
+      ],
+      "optionFinalSounds": [
+        "s",
+        "g",
+        "n"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "mouse",
+        "dog",
+        "sun"
+      ],
+      "reviewReason": "The spoken words 'house' and 'mouse' both finish with /s/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.029",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "glass",
+      "spokenPrompt": "Listen to the last sound in 'glass'. Which picture word ends with the same sound?",
+      "answer": "ice",
+      "finalSound": "s",
+      "options": [
+        "boat",
+        "ice",
+        "frog"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "s",
+        "g"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "boat",
+        "ice",
+        "frog"
+      ],
+      "reviewReason": "The spoken words 'glass' and 'ice' both finish with /s/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.030",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "kiss",
+      "spokenPrompt": "Listen to the last sound in 'kiss'. Which picture word ends with the same sound?",
+      "answer": "dress",
+      "finalSound": "s",
+      "options": [
+        "moon",
+        "leaf",
+        "dress"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "f",
+        "s"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "moon",
+        "leaf",
+        "dress"
+      ],
+      "reviewReason": "The spoken words 'kiss' and 'dress' both finish with /s/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.031",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "ball",
+      "spokenPrompt": "Listen to the last sound in 'ball'. Which picture word ends with the same sound?",
+      "answer": "bell",
+      "finalSound": "l",
+      "options": [
+        "bell",
+        "cat",
+        "pig"
+      ],
+      "optionFinalSounds": [
+        "l",
+        "t",
+        "g"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "bell",
+        "cat",
+        "pig"
+      ],
+      "reviewReason": "The spoken words 'ball' and 'bell' both finish with /l/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.032",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "pale",
+      "spokenPrompt": "Listen to the last sound in 'pale'. Which picture word ends with the same sound?",
+      "answer": "seal",
+      "finalSound": "l",
+      "options": [
+        "rock",
+        "seal",
+        "moon"
+      ],
+      "optionFinalSounds": [
+        "k",
+        "l",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "rock",
+        "seal",
+        "moon"
+      ],
+      "reviewReason": "The spoken words 'pale' and 'seal' both finish with /l/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.033",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "hill",
+      "spokenPrompt": "Listen to the last sound in 'hill'. Which picture word ends with the same sound?",
+      "answer": "wheel",
+      "finalSound": "l",
+      "options": [
+        "dog",
+        "leaf",
+        "wheel"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "f",
+        "l"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "dog",
+        "leaf",
+        "wheel"
+      ],
+      "reviewReason": "The spoken words 'hill' and 'wheel' both finish with /l/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.034",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "small",
+      "spokenPrompt": "Listen to the last sound in 'small'. Which picture word ends with the same sound?",
+      "answer": "wheel",
+      "finalSound": "l",
+      "options": [
+        "wheel",
+        "cat",
+        "pig"
+      ],
+      "optionFinalSounds": [
+        "l",
+        "t",
+        "g"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "wheel",
+        "cat",
+        "pig"
+      ],
+      "reviewReason": "The spoken words 'small' and 'wheel' both finish with /l/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.035",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "tall",
+      "spokenPrompt": "Listen to the last sound in 'tall'. Which picture word ends with the same sound?",
+      "answer": "snail",
+      "finalSound": "l",
+      "options": [
+        "ship",
+        "snail",
+        "sun"
+      ],
+      "optionFinalSounds": [
+        "p",
+        "l",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "ship",
+        "snail",
+        "sun"
+      ],
+      "reviewReason": "The spoken words 'tall' and 'snail' both finish with /l/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.036",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "cough",
+      "spokenPrompt": "Listen to the last sound in 'cough'. Which picture word ends with the same sound?",
+      "answer": "wolf",
+      "finalSound": "f",
+      "options": [
+        "moon",
+        "rock",
+        "wolf"
+      ],
+      "optionFinalSounds": [
+        "n",
+        "k",
+        "f"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "moon",
+        "rock",
+        "wolf"
+      ],
+      "reviewReason": "The spoken words 'cough' and 'wolf' both finish with /f/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.037",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "stuff",
+      "spokenPrompt": "Listen to the last sound in 'stuff'. Which picture word ends with the same sound?",
+      "answer": "scarf",
+      "finalSound": "f",
+      "options": [
+        "scarf",
+        "fish",
+        "goat"
+      ],
+      "optionFinalSounds": [
+        "f",
+        "ʃ",
+        "t"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "scarf",
+        "fish",
+        "goat"
+      ],
+      "reviewReason": "The spoken words 'stuff' and 'scarf' both finish with /f/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.038",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "laugh",
+      "spokenPrompt": "Listen to the last sound in 'laugh'. Which picture word ends with the same sound?",
+      "answer": "leaf",
+      "finalSound": "f",
+      "options": [
+        "cat",
+        "leaf",
+        "bee"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "f",
+        "iː"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "cat",
+        "leaf",
+        "bee"
+      ],
+      "reviewReason": "The spoken words 'laugh' and 'leaf' both finish with /f/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.039",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "head",
+      "spokenPrompt": "Listen to the last sound in 'head'. Which picture word ends with the same sound?",
+      "answer": "bed",
+      "finalSound": "d",
+      "options": [
+        "cat",
+        "bee",
+        "bed"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "iː",
+        "d"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "cat",
+        "bee",
+        "bed"
+      ],
+      "reviewReason": "The spoken words 'head' and 'bed' both finish with /d/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.040",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "red",
+      "spokenPrompt": "Listen to the last sound in 'red'. Which picture word ends with the same sound?",
+      "answer": "cloud",
+      "finalSound": "d",
+      "options": [
+        "cloud",
+        "moon",
+        "ship"
+      ],
+      "optionFinalSounds": [
+        "d",
+        "n",
+        "p"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "cloud",
+        "moon",
+        "ship"
+      ],
+      "reviewReason": "The spoken words 'red' and 'cloud' both finish with /d/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.041",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "road",
+      "spokenPrompt": "Listen to the last sound in 'road'. Which picture word ends with the same sound?",
+      "answer": "bread",
+      "finalSound": "d",
+      "options": [
+        "pig",
+        "bread",
+        "sun"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "d",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "pig",
+        "bread",
+        "sun"
+      ],
+      "reviewReason": "The spoken words 'road' and 'bread' both finish with /d/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.042",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "seed",
+      "spokenPrompt": "Listen to the last sound in 'seed'. Which picture word ends with the same sound?",
+      "answer": "wood",
+      "finalSound": "d",
+      "options": [
+        "frog",
+        "leaf",
+        "wood"
+      ],
+      "optionFinalSounds": [
+        "g",
+        "f",
+        "d"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "frog",
+        "leaf",
+        "wood"
+      ],
+      "reviewReason": "The spoken words 'seed' and 'wood' both finish with /d/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.043",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "mud",
+      "spokenPrompt": "Listen to the last sound in 'mud'. Which picture word ends with the same sound?",
+      "answer": "bird",
+      "finalSound": "d",
+      "options": [
+        "bird",
+        "rock",
+        "seal"
+      ],
+      "optionFinalSounds": [
+        "d",
+        "k",
+        "l"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "bird",
+        "rock",
+        "seal"
+      ],
+      "reviewReason": "The spoken words 'mud' and 'bird' both finish with /d/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.044",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "swing",
+      "spokenPrompt": "Listen to the last sound in 'swing'. Which picture word ends with the same sound?",
+      "answer": "wing",
+      "finalSound": "ŋ",
+      "options": [
+        "bee",
+        "wing",
+        "moon"
+      ],
+      "optionFinalSounds": [
+        "iː",
+        "ŋ",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "bee",
+        "wing",
+        "moon"
+      ],
+      "reviewReason": "The spoken words 'swing' and 'wing' both finish with /ŋ/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.045",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "long",
+      "spokenPrompt": "Listen to the last sound in 'long'. Which picture word ends with the same sound?",
+      "answer": "ring",
+      "finalSound": "ŋ",
+      "options": [
+        "cat",
+        "dog",
+        "ring"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "g",
+        "ŋ"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "cat",
+        "dog",
+        "ring"
+      ],
+      "reviewReason": "The spoken words 'long' and 'ring' both finish with /ŋ/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.046",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "sang",
+      "spokenPrompt": "Listen to the last sound in 'sang'. Which picture word ends with the same sound?",
+      "answer": "wing",
+      "finalSound": "ŋ",
+      "options": [
+        "wing",
+        "bee",
+        "moon"
+      ],
+      "optionFinalSounds": [
+        "ŋ",
+        "iː",
+        "n"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "wing",
+        "bee",
+        "moon"
+      ],
+      "reviewReason": "The spoken words 'sang' and 'wing' both finish with /ŋ/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.047",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "buzz",
+      "spokenPrompt": "Listen to the last sound in 'buzz'. Which picture word ends with the same sound?",
+      "answer": "nose",
+      "finalSound": "z",
+      "options": [
+        "cat",
+        "nose",
+        "sun"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "z",
+        "n"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "cat",
+        "nose",
+        "sun"
+      ],
+      "reviewReason": "The spoken words 'buzz' and 'nose' both finish with /z/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.048",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "keys",
+      "spokenPrompt": "Listen to the last sound in 'keys'. Which picture word ends with the same sound?",
+      "answer": "rose",
+      "finalSound": "z",
+      "options": [
+        "rock",
+        "ship",
+        "rose"
+      ],
+      "optionFinalSounds": [
+        "k",
+        "p",
+        "z"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "rock",
+        "ship",
+        "rose"
+      ],
+      "reviewReason": "The spoken words 'keys' and 'rose' both finish with /z/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.049",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "fizz",
+      "spokenPrompt": "Listen to the last sound in 'fizz'. Which picture word ends with the same sound?",
+      "answer": "eyes",
+      "finalSound": "z",
+      "options": [
+        "eyes",
+        "moon",
+        "fish"
+      ],
+      "optionFinalSounds": [
+        "z",
+        "n",
+        "ʃ"
+      ],
+      "correctIndex": 0,
+      "pictureKeys": [
+        "eyes",
+        "moon",
+        "fish"
+      ],
+      "reviewReason": "The spoken words 'fizz' and 'eyes' both finish with /z/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.050",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "bath",
+      "spokenPrompt": "Listen to the last sound in 'bath'. Which picture word ends with the same sound?",
+      "answer": "mouth",
+      "finalSound": "θ",
+      "options": [
+        "cat",
+        "mouth",
+        "bee"
+      ],
+      "optionFinalSounds": [
+        "t",
+        "θ",
+        "iː"
+      ],
+      "correctIndex": 1,
+      "pictureKeys": [
+        "cat",
+        "mouth",
+        "bee"
+      ],
+      "reviewReason": "The spoken words 'bath' and 'mouth' both finish with /θ/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.051",
+      "language": "en-AU",
+      "variant": "ending",
+      "spokenCue": "teeth",
+      "spokenPrompt": "Listen to the last sound in 'teeth'. Which picture word ends with the same sound?",
+      "answer": "tooth",
+      "finalSound": "θ",
+      "options": [
+        "rock",
+        "moon",
+        "tooth"
+      ],
+      "optionFinalSounds": [
+        "k",
+        "n",
+        "θ"
+      ],
+      "correctIndex": 2,
+      "pictureKeys": [
+        "rock",
+        "moon",
+        "tooth"
+      ],
+      "reviewReason": "The spoken words 'teeth' and 'tooth' both finish with /θ/. The other choices finish with different speech sounds.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualAudioVerified": false,
+      "deviceBrowserVerified": false
+    }
+  ]
+}
