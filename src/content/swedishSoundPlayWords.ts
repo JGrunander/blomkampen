@@ -227,7 +227,7 @@ const rhymePrompts: Record<string, string> = {
   snö: "frö", ö: "snö", ring: "spring", fot: "rot", tand: "sand", mun: "tunn",
 };
 
-// 24 separately authored Swedish rhyme tasks. Only source/picture consistency
+// Fifty individually authored Swedish rhyme source tasks. Only source/picture consistency
 // is checked here; actual spoken Swedish, browser and child acceptance remain open.
 export const additionalSwedishRhymeSourceRounds: SoundPlayRound[] = [
   ["Vad rimmar på luva?", "duva", ["duva","fisk","stol"]],
@@ -269,6 +269,19 @@ export const additionalSwedishRhymeSourceRounds: SoundPlayRound[] = [
   ["Vad rimmar på summa?", "trumma", ["trumma","stol","tomat"]],
   ["Vad rimmar på snabba?", "krabba", ["sko","krabba","lejon"]],
   ["Vad rimmar på toffla?", "våffla", ["våffla","stol","fisk"]],
+  // November 22: third cohort, independent pictured rhyme targets. Native speech pending.
+  ["Vad rimmar på bo?", "ko", ["ko","katt","trumma"]],
+  ["Vad rimmar på rök?", "lök", ["lök","bil","träd"]],
+  ["Vad rimmar på krok?", "bok", ["bok","hund","sol"]],
+  ["Vad rimmar på nål?", "skål", ["skål","traktor","mus"]],
+  ["Vad rimmar på sil?", "bil", ["kanin","bil","hus"]],
+  ["Vad rimmar på fyra?", "myra", ["hatt","myra","tomat"]],
+  ["Vad rimmar på ratt?", "katt", ["katt","äpple","tåg"]],
+  ["Vad rimmar på kjol?", "sol", ["sol","hatt","fisk"]],
+  ["Vad rimmar på natt?", "hatt", ["hatt","buss","skål"]],
+  ["Vad rimmar på gråt?", "båt", ["båt","nyckel","ko"]],
+  ["Vad rimmar på macka?", "jacka", ["jacka","trumma","orm"]],
+  ["Vad rimmar på planka?", "anka", ["anka","bok","cykel"]],
 ];
 
 // One new round per unique picture word. Keep the nine original rounds intact.

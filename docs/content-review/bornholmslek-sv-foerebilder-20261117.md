@@ -20,3 +20,9 @@ Utgångspunkt `39f30448311c0734c6f26153b588f83645dd0b53` (kontrollerad innan utk
 1. Provlyssna och importera en verklig rättighetsklarerad kattinspelning, med kreditering, entydig kattbild och samtliga lokala benämningar; därefter byt aktiva `knock` och dess distraktor-referenser utan att radera återanvända filer.
 2. Kör verklig Vitest, TypeScript, lint, content-build, upprepade rundor med fel/rätt/Nästa och jämför direkt på mobil och iPad.
 3. Gör 3–5 källförenliga förebilder för de återstående kategorierna, följt av faktiskt provblock per kategori. Ukrainska sist och slutgranskning allra sist.
+
+## Tredje svensk rimkällbatch, 22 november 2026 (isolerat utkast)
+
+Tolv nya individuellt skrivna rimfrågor tillförs på denna befintliga utkastgren: bo → ko; rök → lök; krok → bok; nål → skål; sil → bil; fyra → myra; ratt → katt; kjol → sol; natt → hatt; gråt → båt; macka → jacka; planka → anka. Totalt **50 olika författade rimkällmål**, jämfört med 38 tidigare. Varje ny uppgift har tre val med skilda befintliga bildmotiv, och facit förekommer exakt en gång. Inga nya bild-/ljudfiler, inga omkastningar räknade som grundövningar.
+
+**Verifiering:** isolerad källstruktur- och bildreferensgranskning av alla 50 rader och matchande testförväntningar. **0 nya verifierat spelbara/publicerade uppgifter.** Faktisk sv-SE-TTS, fonetisk modersmålsbedömning, visuella enhetstest, React/Vitest, full TypeScript och produktionsbygge saknas; ändra inte main eller Cloudflare direkt och integrera inte hela äldre branchens runtime-diff.
