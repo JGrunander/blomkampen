@@ -36,7 +36,16 @@ export function soundTapReveal(round: SoundPlayRound, language: ContentLanguage)
      ownParts.join("").replace(/\s/gu,"")===text.replace(/\s/gu,"")) parts=[...ownParts];
   const exactBreaks=parts.length===count;
   if(!exactBreaks)parts=[text];
-  const noun=words?(count===1?locale.word:locale.words):(count===1?locale.part:locale.parts);
+  // Serbian syllable nouns have three count forms. 11–14 are exceptions,
+  // while larger values follow the final digit (e.g. 21 слог, 22 слога).
+  const lastTwo = count % 100;
+  const lastOne = count % 10;
+  const serbianSyllableNoun = lastTwo >= 11 && lastTwo <= 14 ? "слогова"
+    : lastOne === 1 ? "слог"
+    : lastOne >= 2 && lastOne <= 4 ? "слога" : "слогова";
+  const noun = !words && language === "sr" ? serbianSyllableNoun
+    : words ? (count === 1 ? locale.word : locale.words)
+    : (count === 1 ? locale.part : locale.parts);
   const countLabel=language==="zh-Hans" || language==="ja"
     ? String(count)+noun : String(count)+" "+noun;
   return {
