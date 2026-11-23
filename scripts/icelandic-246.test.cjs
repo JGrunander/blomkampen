@@ -114,5 +114,3 @@ for (const [name, mutate] of Object.entries({
     assert.throws(() => checkSource(draft));
   });
 }
-✔ rejects deleted exact profile (0.49274ms)
-✔ only 12 new source IDs and no runtime activation (0.10646ms)
