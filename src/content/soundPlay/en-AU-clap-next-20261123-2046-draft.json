@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "status": "isolated-source-draft-not-playable",
+  "baseMain": "8cd1a6bdc0f2c4bb701572e99b2458e792f45670",
+  "taskId": "en-AU.syllables.source.next-50-unique",
+  "newDraftBaseTasks": 50,
+  "newPlayableTasks": 0,
+  "newImageAssets": 0,
+  "newAudioSources": 0,
+  "activationAllowed": false,
+  "sourceComparison": {
+    "snapshots": [
+      {
+        "pr": 87,
+        "sha": "81d1f0c6629771d98600d85dadee77d8cef6af9e",
+        "path": "src/content/soundPlay/en-AU-oral-count-syllables-20261122-draft.json",
+        "rows": 34
+      },
+      {
+        "pr": 90,
+        "sha": "f9e669180e1d77fc5187bf49c154579678f51a3c",
+        "path": "src/content/soundPlay/en-AU-oral-100-20261122-draft.json",
+        "rows": 50
+      },
+      {
+        "pr": 111,
+        "sha": "d640f8782cf5725e13a9f829674d96c32470e108",
+        "path": "src/content/soundPlay/en-AU-counts-source-draft-20261123.json",
+        "rows": 41
+      },
+      {
+        "pr": 112,
+        "sha": "455ed0aa6626192e77732add5ee6fd5dcc91ab44",
+        "path": "src/content/soundPlay/en-au-count-clap-draft-20261123.json",
+        "rows": 50
+      },
+      {
+        "pr": 116,
+        "sha": "7cfba0c316aa9c8f7106819444f234635df51a3a",
+        "path": "src/content/soundPlay/en-au-oral-20261123-draft.json",
+        "rows": 62
+      }
+    ],
+    "priorRows": 237,
+    "priorUnique": 171,
+    "mainOriginal": 80,
+    "mainExpansion": 60,
+    "combinedUnique": 280,
+    "exactMatches": 0,
+    "offlinePackageCompared": false,
+    "limitation": "Previously referenced 250-word offline ZIP not retrievable via library search; must compare before claiming global net-new or activating. Current-workstream returned empty content. Exact orthography, not semantic synonym matching."
+  },
+  "sourceQA": {
+    "engine": "isolated V8",
+    "assertions": 503,
+    "failures": 0
+  },
+  "acceptance": {
+    "nativeSpeaker": false,
+    "actualTTS": false,
+    "fullVitest": false,
+    "typescript": false,
+    "productionBuild": false,
+    "browser": false,
+    "physicalIPad": false
+  },
+  "editorialNote": "Explicit proposed oral clap counts with readable orthographic display divisions, not exact phonetic syllabification; play whole word first. No answer displayed before feedback. Review actual Australian pronunciation and boundaries before activation.",
+  "syllableTasks": [
+    {
+      "id": "en-AU-clap-20261123-2046-001",
+      "mode": "syllables",
+      "word": "acorn",
+      "proposedParts": [
+        "a",
+        "corn"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "initial long vowel, second vowel in corn",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-002",
+      "mode": "syllables",
+      "word": "apron",
+      "proposedParts": [
+        "a",
+        "pron"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "initial diphthong and weak final vowel",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-003",
+      "mode": "syllables",
+      "word": "ankle",
+      "proposedParts": [
+        "an",
+        "kle"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "weak final vowel or syllabic l",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-004",
+      "mode": "syllables",
+      "word": "attic",
+      "proposedParts": [
+        "at",
+        "tic"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two short vowel nuclei",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-005",
+      "mode": "syllables",
+      "word": "antelope",
+      "proposedParts": [
+        "ant",
+        "e",
+        "lope"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "answerText": "3 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "three nuclei, final diphthong",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-006",
+      "mode": "syllables",
+      "word": "almond",
+      "proposedParts": [
+        "al",
+        "mond"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "silent or variable l does not change count",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-007",
+      "mode": "syllables",
+      "word": "bagel",
+      "proposedParts": [
+        "ba",
+        "gel"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "first diphthong and weak final vowel",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-008",
+      "mode": "syllables",
+      "word": "beaver",
+      "proposedParts": [
+        "bea",
+        "ver"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "long first vowel, weak non-rhotic ending",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-009",
+      "mode": "syllables",
+      "word": "bobcat",
+      "proposedParts": [
+        "bob",
+        "cat"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two compound beats",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-010",
+      "mode": "syllables",
+      "word": "butter",
+      "proposedParts": [
+        "but",
+        "ter"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels even with medial tapping",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-011",
+      "mode": "syllables",
+      "word": "cabin",
+      "proposedParts": [
+        "cab",
+        "in"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two short vowel nuclei",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-012",
+      "mode": "syllables",
+      "word": "cabbage",
+      "proposedParts": [
+        "cab",
+        "bage"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two nuclei, final affricate",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-013",
+      "mode": "syllables",
+      "word": "captain",
+      "proposedParts": [
+        "cap",
+        "tain"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "weak second vowel",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-014",
+      "mode": "syllables",
+      "word": "castle",
+      "proposedParts": [
+        "cas",
+        "tle"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "silent t, final weak vowel or syllabic l",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-015",
+      "mode": "syllables",
+      "word": "cherry",
+      "proposedParts": [
+        "cher",
+        "ry"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two beats despite medial r",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-016",
+      "mode": "syllables",
+      "word": "chicken",
+      "proposedParts": [
+        "chick",
+        "en"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "second weak vowel or syllabic nasal",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-017",
+      "mode": "syllables",
+      "word": "chimney",
+      "proposedParts": [
+        "chim",
+        "ney"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, final ee",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-018",
+      "mode": "syllables",
+      "word": "clover",
+      "proposedParts": [
+        "clov",
+        "er"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "first diphthong and weak non-rhotic ending",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-019",
+      "mode": "syllables",
+      "word": "cobweb",
+      "proposedParts": [
+        "cob",
+        "web"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two clear compound beats",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-020",
+      "mode": "syllables",
+      "word": "compass",
+      "proposedParts": [
+        "com",
+        "pass"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "first stressed and second weak",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-021",
+      "mode": "syllables",
+      "word": "cotton",
+      "proposedParts": [
+        "cot",
+        "ton"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "second reduced vowel or syllabic n",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-022",
+      "mode": "syllables",
+      "word": "crumpet",
+      "proposedParts": [
+        "crum",
+        "pet"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two audible vowels",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-023",
+      "mode": "syllables",
+      "word": "curtain",
+      "proposedParts": [
+        "cur",
+        "tain"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "weak final syllable",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-024",
+      "mode": "syllables",
+      "word": "custard",
+      "proposedParts": [
+        "cus",
+        "tard"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, non-rhotic second",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-025",
+      "mode": "syllables",
+      "word": "daisy",
+      "proposedParts": [
+        "dai",
+        "sy"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowel nuclei, first diphthong",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-026",
+      "mode": "syllables",
+      "word": "dentist",
+      "proposedParts": [
+        "den",
+        "tist"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two clearly audible vowels",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-027",
+      "mode": "syllables",
+      "word": "desert",
+      "proposedParts": [
+        "des",
+        "ert"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two syllables in either noun or verb",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-028",
+      "mode": "syllables",
+      "word": "dizzy",
+      "proposedParts": [
+        "diz",
+        "zy"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two clear vowels",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-029",
+      "mode": "syllables",
+      "word": "doctor",
+      "proposedParts": [
+        "doc",
+        "tor"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "weak non-rhotic final syllable",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-030",
+      "mode": "syllables",
+      "word": "doughnut",
+      "proposedParts": [
+        "dough",
+        "nut"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two compound vowel nuclei",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-031",
+      "mode": "syllables",
+      "word": "earring",
+      "proposedParts": [
+        "ear",
+        "ring"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two distinct beats",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-032",
+      "mode": "syllables",
+      "word": "elbow",
+      "proposedParts": [
+        "el",
+        "bow"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, final diphthong",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-033",
+      "mode": "syllables",
+      "word": "empty",
+      "proposedParts": [
+        "emp",
+        "ty"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels despite consonant cluster",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-034",
+      "mode": "syllables",
+      "word": "engine",
+      "proposedParts": [
+        "en",
+        "gine"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, g pronounced affricate",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-035",
+      "mode": "syllables",
+      "word": "envelope",
+      "proposedParts": [
+        "en",
+        "ve",
+        "lope"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "answerText": "3 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "three beats, initial vowel may vary",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-036",
+      "mode": "syllables",
+      "word": "feather",
+      "proposedParts": [
+        "feath",
+        "er"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two nuclei with weak final syllable",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-037",
+      "mode": "syllables",
+      "word": "finger",
+      "proposedParts": [
+        "fin",
+        "ger"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two nuclei, medial ng plus g",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-038",
+      "mode": "syllables",
+      "word": "forest",
+      "proposedParts": [
+        "for",
+        "est"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, non-rhotic first",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-039",
+      "mode": "syllables",
+      "word": "garlic",
+      "proposedParts": [
+        "gar",
+        "lic"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, non-rhotic first",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-040",
+      "mode": "syllables",
+      "word": "gecko",
+      "proposedParts": [
+        "gec",
+        "ko"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels with final diphthong",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-041",
+      "mode": "syllables",
+      "word": "ginger",
+      "proposedParts": [
+        "gin",
+        "ger"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, affricate",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-042",
+      "mode": "syllables",
+      "word": "hamster",
+      "proposedParts": [
+        "ham",
+        "ster"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, weak final",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-043",
+      "mode": "syllables",
+      "word": "hatchling",
+      "proposedParts": [
+        "hatch",
+        "ling"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two audible vowels",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-044",
+      "mode": "syllables",
+      "word": "hedgehog",
+      "proposedParts": [
+        "hedge",
+        "hog"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two compound beats",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-045",
+      "mode": "syllables",
+      "word": "honey",
+      "proposedParts": [
+        "hon",
+        "ey"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, final ee",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-046",
+      "mode": "syllables",
+      "word": "icing",
+      "proposedParts": [
+        "ic",
+        "ing"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, initial diphthong",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-047",
+      "mode": "syllables",
+      "word": "insect",
+      "proposedParts": [
+        "in",
+        "sect"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels with distinct consonant cluster",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-048",
+      "mode": "syllables",
+      "word": "island",
+      "proposedParts": [
+        "is",
+        "land"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "silent s, two vowels",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-049",
+      "mode": "syllables",
+      "word": "juggle",
+      "proposedParts": [
+        "jug",
+        "gle"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "second syllabic l or weak vowel",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-clap-20261123-2046-050",
+      "mode": "syllables",
+      "word": "ketchup",
+      "proposedParts": [
+        "ket",
+        "chup"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "answerText": "2 syllables",
+      "locale": "en-AU",
+      "pronunciationNote": "two vowels, medial affricate",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    }
+  ]
+}
