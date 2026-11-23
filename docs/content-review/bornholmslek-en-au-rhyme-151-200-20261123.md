@@ -11,7 +11,7 @@ Filer: `src/content/soundPlay/en-au-rhyme-151-200-20261123-draft.json`, `scripts
 
 ### Exakt fortsättning
 1. Sammanför selektivt med #88/#99/#107 på stabilt hörords-ID och semantik. Kör `node scripts/qa-en-au-rhyme-151-200-20261123.cjs` i komplett repo och verifiera att main-/PR-filer inte har förändrats sedan de refererade blobbarna.
-2. Provlyssna varje en-AU-rimpar med vald röst, rätta osäkra uttal. Granska bildmotiven och varje felalternativ och spela verklig svarslogik på mobil/iPad/dator. Vissa ord (t.ex. **nook** och **moat** har inte tagits med där de blir pedagogiskt svåra; ord som **hog**, **wrote** och **bar** ska särskilt granskas). Ingen aktivering före QA-godkännande.
+2. Provlyssna varje en-AU-rimpar med vald röst, rätta osäkra uttal. Granska bildmotiven och varje felalternativ och spela verklig svarslogik på mobil/iPad/dator. Vissa valda ord (bland annat **nook**, **hog**, **wrote** och **bar**) behöver särskilt prövas för barnförståelse och lokal fonologi; **moat** valdes bort. Ingen aktivering före QA-godkännande.
 3. Efter verifierade Node/Vitest/typ-/byggkontroller kan oberoende färdiga delmängder integreras med färsk main/expected-SHA utan blindmerge. Cloudflare-publicering och spelbarhet verifieras separat.
 
 **B:** selektivt sammanförande/Node-/app-test och QA väntar. **C:** en-AU TTS/modersmål, bild-/barnacceptans och riktiga enheter. Ingen belagd användaråtgärd A. Nästa dagutbyggnad väljs efter ny prioriteringsavprickning; inga tidigare utkast skrivs om.
