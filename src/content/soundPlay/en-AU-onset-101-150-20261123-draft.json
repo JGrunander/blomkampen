@@ -1,0 +1,1486 @@
+{
+  "schemaVersion": 1,
+  "sourceStatus": "unactivated-editorial-draft",
+  "branchBase": "d5652f566b2a6f861509e0f0b6055c247cbda8fb",
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "createdDate": "2026-11-23",
+  "sourceImageFile": "src/content/englishSoundPlayPictures.json",
+  "sourceImageBlobSha": "658193b306c0b690234961d9b123e5994ac80183",
+  "knownComparisonSources": [
+    {
+      "source": "main:docs/content-review/sound-play-en-02.json",
+      "blobSha": "433ed7e1167379eb3e62e01a2a034ba7886d19c5",
+      "onsetRows": 263
+    },
+    {
+      "source": "PR #88:en-AU-rhyme-onset-20261122-extra-draft.json",
+      "blobSha": "d0cbc5370490fbe40cfd2ab9c1795fee868c0d46",
+      "onsetRows": 65
+    }
+  ],
+  "countingPolicy": "Each manually selected cue-answer first-phoneme pair is one source candidate. Option order is not a new task. First sound means first phoneme, not first letter.",
+  "acceptance": {
+    "knownSourceDeduplication": true,
+    "sourceStructure": true,
+    "nativeSpeaker": false,
+    "actualTts": false,
+    "childPicture": false,
+    "fullProject": false,
+    "deviceBrowser": false,
+    "physicalIPad": false,
+    "fullyPlayable": false
+  },
+  "items": [
+    {
+      "id": "soundplay.en-AU.onset.source.101",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "apple",
+      "spokenPrompt": "Which word starts with the same sound as apple?",
+      "answer": "ant",
+      "options": [
+        "ant",
+        "fish",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/æ/",
+      "pictureKeys": [
+        "ant",
+        "fish",
+        "moon"
+      ],
+      "answerExplanation": "apple and ant both begin with /æ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the same open front vowel; there is no initial consonant.",
+      "distractorReason": "fish and moon begin with different first sounds from /æ/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.102",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "astronaut",
+      "spokenPrompt": "Which word starts with the same sound as astronaut?",
+      "answer": "axe",
+      "options": [
+        "goat",
+        "axe",
+        "bee"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/æ/",
+      "pictureKeys": [
+        "goat",
+        "axe",
+        "bee"
+      ],
+      "answerExplanation": "astronaut and axe both begin with /æ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both familiar words begin with the same vowel sound, despite different following consonants.",
+      "distractorReason": "goat and bee begin with different first sounds from /æ/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.103",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "banana",
+      "spokenPrompt": "Which word starts with the same sound as banana?",
+      "answer": "bus",
+      "options": [
+        "frog",
+        "key",
+        "bus"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/b/",
+      "pictureKeys": [
+        "frog",
+        "key",
+        "bus"
+      ],
+      "answerExplanation": "banana and bus both begin with /b/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the voiced lip sound /b/.",
+      "distractorReason": "frog and key begin with different first sounds from /b/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.104",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "button",
+      "spokenPrompt": "Which word starts with the same sound as button?",
+      "answer": "bear",
+      "options": [
+        "bear",
+        "leaf",
+        "dog"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/b/",
+      "pictureKeys": [
+        "bear",
+        "leaf",
+        "dog"
+      ],
+      "answerExplanation": "button and bear both begin with /b/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /b/; the following vowel is deliberately different.",
+      "distractorReason": "leaf and dog begin with different first sounds from /b/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.105",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "candle",
+      "spokenPrompt": "Which word starts with the same sound as candle?",
+      "answer": "cow",
+      "options": [
+        "pig",
+        "cow",
+        "fish"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/k/",
+      "pictureKeys": [
+        "pig",
+        "cow",
+        "fish"
+      ],
+      "answerExplanation": "candle and cow both begin with /k/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the hard /k/ sound written with c.",
+      "distractorReason": "pig and fish begin with different first sounds from /k/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.106",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "cookie",
+      "spokenPrompt": "Which word starts with the same sound as cookie?",
+      "answer": "camel",
+      "options": [
+        "moon",
+        "chair",
+        "camel"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/k/",
+      "pictureKeys": [
+        "moon",
+        "chair",
+        "camel"
+      ],
+      "answerExplanation": "cookie and camel both begin with /k/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /k/; the exercise listens to sound rather than the next vowel.",
+      "distractorReason": "moon and chair begin with different first sounds from /k/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.107",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "drum",
+      "spokenPrompt": "Which word starts with the same sound as drum?",
+      "answer": "deer",
+      "options": [
+        "deer",
+        "bee",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/d/",
+      "pictureKeys": [
+        "deer",
+        "bee",
+        "sun"
+      ],
+      "answerExplanation": "drum and deer both begin with /d/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the voiced tongue-tip sound /d/.",
+      "distractorReason": "bee and sun begin with different first sounds from /d/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.108",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "desk",
+      "spokenPrompt": "Which word starts with the same sound as desk?",
+      "answer": "dove",
+      "options": [
+        "bear",
+        "dove",
+        "key"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/d/",
+      "pictureKeys": [
+        "bear",
+        "dove",
+        "key"
+      ],
+      "answerExplanation": "desk and dove both begin with /d/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /d/ and then diverge clearly.",
+      "distractorReason": "bear and key begin with different first sounds from /d/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.109",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "elephant",
+      "spokenPrompt": "Which word starts with the same sound as elephant?",
+      "answer": "egg",
+      "options": [
+        "dog",
+        "cat",
+        "egg"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/e/",
+      "pictureKeys": [
+        "dog",
+        "cat",
+        "egg"
+      ],
+      "answerExplanation": "elephant and egg both begin with /e/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the short vowel /e/ and no initial consonant.",
+      "distractorReason": "dog and cat begin with different first sounds from /e/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.110",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "feather",
+      "spokenPrompt": "Which word starts with the same sound as feather?",
+      "answer": "fly",
+      "options": [
+        "fly",
+        "kite",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/f/",
+      "pictureKeys": [
+        "fly",
+        "kite",
+        "moon"
+      ],
+      "answerExplanation": "feather and fly both begin with /f/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /f/; fly then adds /l/.",
+      "distractorReason": "kite and moon begin with different first sounds from /f/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.111",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "finger",
+      "spokenPrompt": "Which word starts with the same sound as finger?",
+      "answer": "frog",
+      "options": [
+        "chair",
+        "frog",
+        "goat"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/f/",
+      "pictureKeys": [
+        "chair",
+        "frog",
+        "goat"
+      ],
+      "answerExplanation": "finger and frog both begin with /f/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /f/ and have clearly different remaining sounds.",
+      "distractorReason": "chair and goat begin with different first sounds from /f/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.112",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "garden",
+      "spokenPrompt": "Which word starts with the same sound as garden?",
+      "answer": "gear",
+      "options": [
+        "sun",
+        "frog",
+        "gear"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/g/",
+      "pictureKeys": [
+        "sun",
+        "frog",
+        "gear"
+      ],
+      "answerExplanation": "garden and gear both begin with /g/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the hard voiced /g/ sound.",
+      "distractorReason": "sun and frog begin with different first sounds from /g/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.113",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "goose",
+      "spokenPrompt": "Which word starts with the same sound as goose?",
+      "answer": "goat",
+      "options": [
+        "goat",
+        "key",
+        "leaf"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/g/",
+      "pictureKeys": [
+        "goat",
+        "key",
+        "leaf"
+      ],
+      "answerExplanation": "goose and goat both begin with /g/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /g/; the vowel contrast keeps the target focused on first sound.",
+      "distractorReason": "key and leaf begin with different first sounds from /g/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.114",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "hat",
+      "spokenPrompt": "Which word starts with the same sound as hat?",
+      "answer": "horse",
+      "options": [
+        "cat",
+        "horse",
+        "pig"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/h/",
+      "pictureKeys": [
+        "cat",
+        "horse",
+        "pig"
+      ],
+      "answerExplanation": "hat and horse both begin with /h/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the breathy /h/ sound.",
+      "distractorReason": "cat and pig begin with different first sounds from /h/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.115",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "helmet",
+      "spokenPrompt": "Which word starts with the same sound as helmet?",
+      "answer": "harp",
+      "options": [
+        "fish",
+        "moon",
+        "harp"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/h/",
+      "pictureKeys": [
+        "fish",
+        "moon",
+        "harp"
+      ],
+      "answerExplanation": "helmet and harp both begin with /h/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /h/ and are concrete pictureable words.",
+      "distractorReason": "fish and moon begin with different first sounds from /h/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.116",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "jelly",
+      "spokenPrompt": "Which word starts with the same sound as jelly?",
+      "answer": "jar",
+      "options": [
+        "jar",
+        "goat",
+        "bee"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/dʒ/",
+      "pictureKeys": [
+        "jar",
+        "goat",
+        "bee"
+      ],
+      "answerExplanation": "jelly and jar both begin with /dʒ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the affricate /dʒ/ written j.",
+      "distractorReason": "goat and bee begin with different first sounds from /dʒ/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.117",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "jump",
+      "spokenPrompt": "Which word starts with the same sound as jump?",
+      "answer": "jellyfish",
+      "options": [
+        "frog",
+        "jellyfish",
+        "bear"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/dʒ/",
+      "pictureKeys": [
+        "frog",
+        "jellyfish",
+        "bear"
+      ],
+      "answerExplanation": "jump and jellyfish both begin with /dʒ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /dʒ/; the longer answer remains child-familiar.",
+      "distractorReason": "frog and bear begin with different first sounds from /dʒ/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.118",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "king",
+      "spokenPrompt": "Which word starts with the same sound as king?",
+      "answer": "kite",
+      "options": [
+        "leaf",
+        "dog",
+        "kite"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/k/",
+      "pictureKeys": [
+        "leaf",
+        "dog",
+        "kite"
+      ],
+      "answerExplanation": "king and kite both begin with /k/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /k/ written k.",
+      "distractorReason": "leaf and dog begin with different first sounds from /k/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.119",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "koala",
+      "spokenPrompt": "Which word starts with the same sound as koala?",
+      "answer": "key",
+      "options": [
+        "key",
+        "pig",
+        "fish"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/k/",
+      "pictureKeys": [
+        "key",
+        "pig",
+        "fish"
+      ],
+      "answerExplanation": "koala and key both begin with /k/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /k/ even though the following vowel differs.",
+      "distractorReason": "pig and fish begin with different first sounds from /k/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.120",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "lemon",
+      "spokenPrompt": "Which word starts with the same sound as lemon?",
+      "answer": "lion",
+      "options": [
+        "moon",
+        "lion",
+        "chair"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/l/",
+      "pictureKeys": [
+        "moon",
+        "lion",
+        "chair"
+      ],
+      "answerExplanation": "lemon and lion both begin with /l/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the lateral sound /l/.",
+      "distractorReason": "moon and chair begin with different first sounds from /l/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.121",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "ladder",
+      "spokenPrompt": "Which word starts with the same sound as ladder?",
+      "answer": "lime",
+      "options": [
+        "bee",
+        "sun",
+        "lime"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/l/",
+      "pictureKeys": [
+        "bee",
+        "sun",
+        "lime"
+      ],
+      "answerExplanation": "ladder and lime both begin with /l/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /l/ and then separate clearly.",
+      "distractorReason": "bee and sun begin with different first sounds from /l/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.122",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "milk",
+      "spokenPrompt": "Which word starts with the same sound as milk?",
+      "answer": "mango",
+      "options": [
+        "mango",
+        "bear",
+        "key"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/m/",
+      "pictureKeys": [
+        "mango",
+        "bear",
+        "key"
+      ],
+      "answerExplanation": "milk and mango both begin with /m/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the nasal lip sound /m/.",
+      "distractorReason": "bear and key begin with different first sounds from /m/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.123",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "music",
+      "spokenPrompt": "Which word starts with the same sound as music?",
+      "answer": "man",
+      "options": [
+        "dog",
+        "man",
+        "cat"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/m/",
+      "pictureKeys": [
+        "dog",
+        "man",
+        "cat"
+      ],
+      "answerExplanation": "music and man both begin with /m/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /m/; music continues with /j/ after the first sound.",
+      "distractorReason": "dog and cat begin with different first sounds from /m/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.124",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "noodle",
+      "spokenPrompt": "Which word starts with the same sound as noodle?",
+      "answer": "nose",
+      "options": [
+        "kite",
+        "fish",
+        "nose"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/n/",
+      "pictureKeys": [
+        "kite",
+        "fish",
+        "nose"
+      ],
+      "answerExplanation": "noodle and nose both begin with /n/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the tongue-tip nasal /n/.",
+      "distractorReason": "kite and fish begin with different first sounds from /n/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.125",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "napkin",
+      "spokenPrompt": "Which word starts with the same sound as napkin?",
+      "answer": "ninja",
+      "options": [
+        "ninja",
+        "chair",
+        "goat"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/n/",
+      "pictureKeys": [
+        "ninja",
+        "chair",
+        "goat"
+      ],
+      "answerExplanation": "napkin and ninja both begin with /n/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /n/ and use familiar nouns.",
+      "distractorReason": "chair and goat begin with different first sounds from /n/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.126",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "orange",
+      "spokenPrompt": "Which word starts with the same sound as orange?",
+      "answer": "otter",
+      "options": [
+        "sun",
+        "otter",
+        "frog"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/ɒ/",
+      "pictureKeys": [
+        "sun",
+        "otter",
+        "frog"
+      ],
+      "answerExplanation": "orange and otter both begin with /ɒ/ in the intended Australian English reading.",
+      "editorialAssessment": "In Australian English both begin with the LOT vowel and no initial consonant.",
+      "distractorReason": "sun and frog begin with different first sounds from /ɒ/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.127",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "pencil",
+      "spokenPrompt": "Which word starts with the same sound as pencil?",
+      "answer": "pear",
+      "options": [
+        "key",
+        "leaf",
+        "pear"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/p/",
+      "pictureKeys": [
+        "key",
+        "leaf",
+        "pear"
+      ],
+      "answerExplanation": "pencil and pear both begin with /p/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the unvoiced lip sound /p/.",
+      "distractorReason": "key and leaf begin with different first sounds from /p/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.128",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "picnic",
+      "spokenPrompt": "Which word starts with the same sound as picnic?",
+      "answer": "pie",
+      "options": [
+        "pie",
+        "cat",
+        "kite"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/p/",
+      "pictureKeys": [
+        "pie",
+        "cat",
+        "kite"
+      ],
+      "answerExplanation": "picnic and pie both begin with /p/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /p/; their vowels then differ.",
+      "distractorReason": "cat and kite begin with different first sounds from /p/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.129",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "rabbit",
+      "spokenPrompt": "Which word starts with the same sound as rabbit?",
+      "answer": "ram",
+      "options": [
+        "fish",
+        "ram",
+        "moon"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/r/",
+      "pictureKeys": [
+        "fish",
+        "ram",
+        "moon"
+      ],
+      "answerExplanation": "rabbit and ram both begin with /r/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the Australian English approximant /r/.",
+      "distractorReason": "fish and moon begin with different first sounds from /r/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.130",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "rocket",
+      "spokenPrompt": "Which word starts with the same sound as rocket?",
+      "answer": "rose",
+      "options": [
+        "goat",
+        "bee",
+        "rose"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/r/",
+      "pictureKeys": [
+        "goat",
+        "bee",
+        "rose"
+      ],
+      "answerExplanation": "rocket and rose both begin with /r/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /r/ and have clearly different remaining sounds.",
+      "distractorReason": "goat and bee begin with different first sounds from /r/.",
+      "pedagogicalLevel": "easy",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.131",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "snake",
+      "spokenPrompt": "Which word starts with the same sound as snake?",
+      "answer": "soap",
+      "options": [
+        "soap",
+        "frog",
+        "bear"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/s/",
+      "pictureKeys": [
+        "soap",
+        "frog",
+        "bear"
+      ],
+      "answerExplanation": "snake and soap both begin with /s/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /s/; snake then adds /n/.",
+      "distractorReason": "frog and bear begin with different first sounds from /s/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.132",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "sock",
+      "spokenPrompt": "Which word starts with the same sound as sock?",
+      "answer": "seal",
+      "options": [
+        "leaf",
+        "seal",
+        "dog"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/s/",
+      "pictureKeys": [
+        "leaf",
+        "seal",
+        "dog"
+      ],
+      "answerExplanation": "sock and seal both begin with /s/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /s/ and contrast the following vowel.",
+      "distractorReason": "leaf and dog begin with different first sounds from /s/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.133",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "sun",
+      "spokenPrompt": "Which word starts with the same sound as sun?",
+      "answer": "sled",
+      "options": [
+        "pig",
+        "kite",
+        "sled"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/s/",
+      "pictureKeys": [
+        "pig",
+        "kite",
+        "sled"
+      ],
+      "answerExplanation": "sun and sled both begin with /s/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /s/; sled then adds /l/.",
+      "distractorReason": "pig and kite begin with different first sounds from /s/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.134",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "thick",
+      "spokenPrompt": "Which word starts with the same sound as thick?",
+      "answer": "thread",
+      "options": [
+        "thread",
+        "moon",
+        "chair"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/θ/",
+      "pictureKeys": [
+        "thread",
+        "moon",
+        "chair"
+      ],
+      "answerExplanation": "thick and thread both begin with /θ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the voiceless th sound /θ/.",
+      "distractorReason": "moon and chair begin with different first sounds from /θ/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.135",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "ship",
+      "spokenPrompt": "Which word starts with the same sound as ship?",
+      "answer": "shark",
+      "options": [
+        "bee",
+        "shark",
+        "sun"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/ʃ/",
+      "pictureKeys": [
+        "bee",
+        "shark",
+        "sun"
+      ],
+      "answerExplanation": "ship and shark both begin with /ʃ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the sh sound /ʃ/.",
+      "distractorReason": "bee and sun begin with different first sounds from /ʃ/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.136",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "shower",
+      "spokenPrompt": "Which word starts with the same sound as shower?",
+      "answer": "shell",
+      "options": [
+        "bear",
+        "key",
+        "shell"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/ʃ/",
+      "pictureKeys": [
+        "bear",
+        "key",
+        "shell"
+      ],
+      "answerExplanation": "shower and shell both begin with /ʃ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /ʃ/ and then diverge clearly.",
+      "distractorReason": "bear and key begin with different first sounds from /ʃ/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.137",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "chair",
+      "spokenPrompt": "Which word starts with the same sound as chair?",
+      "answer": "chicken",
+      "options": [
+        "chicken",
+        "dog",
+        "cat"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/tʃ/",
+      "pictureKeys": [
+        "chicken",
+        "dog",
+        "cat"
+      ],
+      "answerExplanation": "chair and chicken both begin with /tʃ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the ch sound /tʃ/.",
+      "distractorReason": "dog and cat begin with different first sounds from /tʃ/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.138",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "cheese",
+      "spokenPrompt": "Which word starts with the same sound as cheese?",
+      "answer": "child",
+      "options": [
+        "kite",
+        "child",
+        "fish"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/tʃ/",
+      "pictureKeys": [
+        "kite",
+        "child",
+        "fish"
+      ],
+      "answerExplanation": "cheese and child both begin with /tʃ/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /tʃ/ despite different spellings after ch.",
+      "distractorReason": "kite and fish begin with different first sounds from /tʃ/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.139",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "tulip",
+      "spokenPrompt": "Which word starts with the same sound as tulip?",
+      "answer": "tent",
+      "options": [
+        "chair",
+        "goat",
+        "tent"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/t/",
+      "pictureKeys": [
+        "chair",
+        "goat",
+        "tent"
+      ],
+      "answerExplanation": "tulip and tent both begin with /t/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the unvoiced tongue-tip sound /t/.",
+      "distractorReason": "chair and goat begin with different first sounds from /t/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.140",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "table",
+      "spokenPrompt": "Which word starts with the same sound as table?",
+      "answer": "tooth",
+      "options": [
+        "tooth",
+        "sun",
+        "frog"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/t/",
+      "pictureKeys": [
+        "tooth",
+        "sun",
+        "frog"
+      ],
+      "answerExplanation": "table and tooth both begin with /t/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /t/ and use familiar concrete nouns.",
+      "distractorReason": "sun and frog begin with different first sounds from /t/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.141",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "volcano",
+      "spokenPrompt": "Which word starts with the same sound as volcano?",
+      "answer": "violin",
+      "options": [
+        "key",
+        "violin",
+        "leaf"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/v/",
+      "pictureKeys": [
+        "key",
+        "violin",
+        "leaf"
+      ],
+      "answerExplanation": "volcano and violin both begin with /v/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the voiced lip-teeth sound /v/.",
+      "distractorReason": "key and leaf begin with different first sounds from /v/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.142",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "vest",
+      "spokenPrompt": "Which word starts with the same sound as vest?",
+      "answer": "vampire",
+      "options": [
+        "cat",
+        "pig",
+        "vampire"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/v/",
+      "pictureKeys": [
+        "cat",
+        "pig",
+        "vampire"
+      ],
+      "answerExplanation": "vest and vampire both begin with /v/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /v/ and then have different vowels.",
+      "distractorReason": "cat and pig begin with different first sounds from /v/.",
+      "pedagogicalLevel": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.143",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "window",
+      "spokenPrompt": "Which word starts with the same sound as window?",
+      "answer": "wing",
+      "options": [
+        "wing",
+        "fish",
+        "moon"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/w/",
+      "pictureKeys": [
+        "wing",
+        "fish",
+        "moon"
+      ],
+      "answerExplanation": "window and wing both begin with /w/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the rounded glide /w/.",
+      "distractorReason": "fish and moon begin with different first sounds from /w/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.144",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "water",
+      "spokenPrompt": "Which word starts with the same sound as water?",
+      "answer": "worm",
+      "options": [
+        "goat",
+        "worm",
+        "bee"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/w/",
+      "pictureKeys": [
+        "goat",
+        "worm",
+        "bee"
+      ],
+      "answerExplanation": "water and worm both begin with /w/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /w/ in Australian English.",
+      "distractorReason": "goat and bee begin with different first sounds from /w/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.145",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "yoghurt",
+      "spokenPrompt": "Which word starts with the same sound as yoghurt?",
+      "answer": "yo-yo",
+      "options": [
+        "frog",
+        "bear",
+        "yo-yo"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/j/",
+      "pictureKeys": [
+        "frog",
+        "bear",
+        "yo-yo"
+      ],
+      "answerExplanation": "yoghurt and yo-yo both begin with /j/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the y glide /j/.",
+      "distractorReason": "frog and bear begin with different first sounds from /j/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.146",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "yellow",
+      "spokenPrompt": "Which word starts with the same sound as yellow?",
+      "answer": "yarn",
+      "options": [
+        "yarn",
+        "leaf",
+        "dog"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/j/",
+      "pictureKeys": [
+        "yarn",
+        "leaf",
+        "dog"
+      ],
+      "answerExplanation": "yellow and yarn both begin with /j/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /j/; the spelling y represents the sound.",
+      "distractorReason": "leaf and dog begin with different first sounds from /j/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.147",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "zebra",
+      "spokenPrompt": "Which word starts with the same sound as zebra?",
+      "answer": "zombie",
+      "options": [
+        "pig",
+        "zombie",
+        "kite"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/z/",
+      "pictureKeys": [
+        "pig",
+        "zombie",
+        "kite"
+      ],
+      "answerExplanation": "zebra and zombie both begin with /z/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with the voiced buzzing sound /z/.",
+      "distractorReason": "pig and kite begin with different first sounds from /z/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.148",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "zero",
+      "spokenPrompt": "Which word starts with the same sound as zero?",
+      "answer": "zebra",
+      "options": [
+        "moon",
+        "chair",
+        "zebra"
+      ],
+      "correctIndex": 2,
+      "firstSound": "/z/",
+      "pictureKeys": [
+        "moon",
+        "chair",
+        "zebra"
+      ],
+      "answerExplanation": "zero and zebra both begin with /z/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /z/ in the intended Australian English reading.",
+      "distractorReason": "moon and chair begin with different first sounds from /z/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.149",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "cloud",
+      "spokenPrompt": "Which word starts with the same sound as cloud?",
+      "answer": "crab",
+      "options": [
+        "crab",
+        "bee",
+        "sun"
+      ],
+      "correctIndex": 0,
+      "firstSound": "/k/",
+      "pictureKeys": [
+        "crab",
+        "bee",
+        "sun"
+      ],
+      "answerExplanation": "cloud and crab both begin with /k/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /k/ before different consonant clusters.",
+      "distractorReason": "bee and sun begin with different first sounds from /k/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.150",
+      "language": "en-AU",
+      "variant": "onset",
+      "spokenCue": "grape",
+      "spokenPrompt": "Which word starts with the same sound as grape?",
+      "answer": "gloves",
+      "options": [
+        "bear",
+        "gloves",
+        "key"
+      ],
+      "correctIndex": 1,
+      "firstSound": "/g/",
+      "pictureKeys": [
+        "bear",
+        "gloves",
+        "key"
+      ],
+      "answerExplanation": "grape and gloves both begin with /g/ in the intended Australian English reading.",
+      "editorialAssessment": "Both begin with /g/ before different consonant clusters.",
+      "distractorReason": "bear and key begin with different first sounds from /g/.",
+      "pedagogicalLevel": "hard",
+      "playable": false,
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    }
+  ]
+}
