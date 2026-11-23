@@ -6,7 +6,7 @@ Ledtrådarna granskades redaktionellt rad för rad. Plommon och persika särskil
 
 ## Reproducera kontrollen
 
-Skriptet `scripts/audit-icelandic24-food-hints-zh-ja-ko-20261123.test.cjs` läser de tre källfilerna som anges i tilläggets metadata. I den isolerade grenen kan körningen använda `BLOMKAMPEN_FOOD_BASELINES` med de tre källblobbarna sparade som `100.json`, `104.json` och `106.json`. Kör `node --test scripts/audit-icelandic24-food-hints-zh-ja-ko-20261123.test.cjs`. 29 av 29 fokuserade Node-tester passerade, inklusive sju avsiktliga felmutationer. Testet kontrollerade alla 18 kopplingar och 108 texter. Fullt bygge, BÍN för grundgruppen, TTS och enhetsprov kördes inte.
+Skriptet `scripts/audit-icelandic24-food-hints-zh-ja-ko-20261123.test.cjs` läser de tre källfilerna som anges i tilläggets metadata. I den isolerade grenen kan körningen använda `BLOMKAMPEN_FOOD_BASELINES` med de tre källblobbarna sparade som `100.json`, `104.json` och `106.json`. Kör `node --test scripts/audit-icelandic24-food-hints-zh-ja-ko-20261123.test.cjs`. 29 av 29 fokuserade Node-tester passerade, inklusive sju avsiktliga felmutationer. Testet kontrollerade alla 18 kopplingar och 108 texter. Fullt bygge, TTS och enhetsprov kördes inte. Böjningskontrollen i BÍN rapporteras separat nedan.
 
 ## Två facitläckor i grunduppgifternas frågetext
 
@@ -15,3 +15,9 @@ Reproduktion: läs `prompt` i #100 för `is.ordinary.24.01` och `is.ordinary.24.
 Nästa åtgärd i integrationen är att använda en kontext eller betydelsebeskrivning med en lucka och tydligt pluraltecken för dessa två uppgifter. De sex föreslagna ersättningstexterna finns i `icelandic24-food-invariant-plural-prompt-corrections-20261123.json`. Omtestet kontrollerade att bara de två frågefälten ändras och att avvikande källtext avvisas. De isländska kontexterna är `Tvö ___ lágu í nestisboxinu.` och `Tvö ___ losnuðu úr klasanum.` De behöver språkligt omtest tillsammans med grundformen, facit och varje faktiskt använt textfält i spelet. Tillägget lämnar #100 och dess svar orörda. [Grundutkast #100](https://github.com/JGrunander/blomkampen/pull/100)
 
 Införandet börjar från färsk main och den faktiska spelkatalogen. Kontrollera särskilt befintliga semantiska motsvarigheter, BÍN och de två oförändrade formerna före aktivering. [Synkkö #118](https://github.com/JGrunander/blomkampen/issues/118)
+
+## Böjningsbelägg och överlapp inför integration
+
+I BÍN matchade 16 aktuella nominativavläsningar grundkällans svar exakt. Det tidigare verifierade BÍN-belägget för vitlök matchade också. Den nya hämtningen för vitlök svarade HTTP 503. För svamp visar BÍN både `sveppir` och `sveppar`, medan #100 bara accepterar `sveppir`. Källan och bevisets hash finns på uppgiftsnivå i `icelandic24-food-plural-bin-20261123.json`. Bedöm bruk och acceptera rätt former i avsedd betydelse innan eventuell aktivering. Inga facitsvar har ändrats i utkastet. [BÍN](https://bin.arnastofnun.is/)
+
+14 av 18 stabila ID:n i #100 delar ett normerat exakt pluralsvar med äldre grammatikposter i den isolerade källkedjan. `icelandic24-food-plural-overlap-20261123.json` anger ID, fil och kontext för matcherna. Jämför betydelse, uppgiftstyp och den byggda katalogen för varje träff före nettoavräkning. Samma facitsvar kan förekomma i olika övningskontexter.
