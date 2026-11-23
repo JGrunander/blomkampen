@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 
 import { soundPlayPictures as pictures, soundPlayText, type SoundPlayRound } from "@/content/swedishSoundPlayWords";
 import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-import { createSoundPlayDeck, soundRoundStage } from "@/content/soundRoundQueue";
+import { createSoundPlayDeck, soundRoundIdentity, soundRoundStage } from "@/content/soundRoundQueue";
 import {advanceBlendProgress,blendLevelForRound,initialBlendProgress,shortSoundPrompt,type BlendLevel} from "@/content/soundPlayAdaptive";
 import { playableSoundRounds } from "@/content/playableSoundRounds";
 import {swedishChallengeSpokenPrompt} from "@/content/swedishOralChallenges";
@@ -93,13 +93,17 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const blendProgress=useRef({...initialBlendProgress});
   const attemptedThisRound=useRef(false);
   const introducedCategories=useRef(new Set<string>());
-  const bankRounds=useMemo(()=>{
+  const lastRoundBeforeShuffle=useRef<string | null>(null);
+  const rounds=useMemo(()=>{
     const bank=playableSoundRounds(language,trainingMode);
-    return createSoundPlayDeck(bank,trainingMode);
-  },[language,trainingMode,cycle]);
-  const rounds=useMemo(()=>adaptiveBlend
-    ?bankRounds.filter(item=>blendLevelForRound(item)===blendLevel)
-    :bankRounds,[adaptiveBlend,bankRounds,blendLevel]);
+    // Choose the child's actual level before shuffling, otherwise a different
+    // level may occupy the full deck's first position and bypass repeat protection
+    // for the first *visible* question in the adaptive level.
+    const eligible=adaptiveBlend
+      ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
+      :bank;
+    return createSoundPlayDeck(eligible,trainingMode,Math.random,lastRoundBeforeShuffle.current);
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
@@ -280,7 +284,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    if (nextIndex === 0) setCycle(n => n + 1);
+    if (nextIndex === 0) {
+      lastRoundBeforeShuffle.current = soundRoundIdentity(round);
+      setCycle(n => n + 1);
+    }
   }
 
   const round = previousMode.current !== sessionKey ? rounds[0] : rounds[index];

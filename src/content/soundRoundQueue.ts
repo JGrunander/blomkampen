@@ -34,6 +34,7 @@ export function soundRoundStage(round: SoundPlayRound) {
 /** Select a variant once, then exhaust distinct tasks before building a new deck. */
 export function createSoundPlayDeck(
   rounds: readonly SoundPlayRound[], mode: string, random: () => number = Math.random,
+  avoidFirstIdentity: string | null = null,
 ): SoundPlayRound[] {
   const groups = new Map<string, SoundPlayRound[]>();
   for (const round of rounds) {
@@ -46,9 +47,8 @@ export function createSoundPlayDeck(
     const round = variants[Math.floor(random() * variants.length)];
     return [round[0], round[1], shuffled(round[2], random), round[3]] as SoundPlayRound;
   });
-  if (mode !== 'course') return shuffled(chosen, random);
   const stages = ['listen', 'rhyme', 'sentence', 'syllables', 'quantity', 'compounds', 'removePart', 'onset', 'oddOnset', 'ending', 'phonemes', 'memory'];
-  return stages.flatMap(stage => {
+  const deck = mode !== 'course' ? shuffled(chosen, random) : stages.flatMap(stage => {
     const tasks = shuffled(chosen.filter(round => soundRoundStage(round) === stage), random);
     // In the course, progress from shorter spoken examples to longer ones.
     // Mixed practice deliberately keeps all lengths shuffled together.
@@ -57,4 +57,23 @@ export function createSoundPlayDeck(
     }
     return tasks;
   });
+  // A deck rebuild must not immediately repeat the task the child just played.
+  // Only reorder existing distinct tasks; never count a distractor shuffle as a new task.
+  if (avoidFirstIdentity !== null && deck.length > 1 &&
+      soundRoundIdentity(deck[0]) === avoidFirstIdentity) {
+    const firstStage = soundRoundStage(deck[0]);
+    const countStage = firstStage === 'sentence' || firstStage === 'syllables';
+    const eligible = (round: SoundPlayRound) =>
+      soundRoundIdentity(round) !== avoidFirstIdentity &&
+      (mode !== 'course' || soundRoundStage(round) === firstStage);
+    // In the stepwise course preserve both the current stage and ascending count.
+    let alternative = deck.findIndex((round, i) => i > 0 && eligible(round) &&
+      (!countStage || mode !== 'course' || round[3]?.taps === deck[0][3]?.taps));
+    if (alternative < 0 && (!countStage || mode !== 'course'))
+      alternative = deck.findIndex((round, i) => i > 0 && eligible(round));
+    if (alternative > 0) [deck[0], deck[alternative]] = [deck[alternative], deck[0]];
+    // A singleton stage or a shorter-count first group cannot always be
+    // rearranged without violating stepwise order. Leave those cases explicit.
+  }
+  return deck;
 }
