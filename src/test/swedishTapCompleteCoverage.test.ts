@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { soundTapReveal } from "../content/soundTapReveal";
+import { tapSegmentsFromSource } from "../content/soundTapSegments";
 import { swedishSentenceCounts, swedishSyllableCounts } from "../content/swedishListeningPath";
 import { additionalSwedishSentences, additionalSwedishSyllables } from "../content/swedishListeningExpansion20261112";
 import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
@@ -23,6 +24,8 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     for (const [text, count] of sentences) {
       const shown = soundTapReveal(makeRound(text, count, "sentence"), "sv");
       expect(shown?.exactBreaks, text).toBe(true);
+      expect(tapSegmentsFromSource("sv", makeRound(text, count, "sentence")), text)
+        .toEqual(text.split(" "));
       expect(shown?.parts, text).toHaveLength(count);
       expect(shown?.parts.join(" "), text).toBe(text);
       expect(shown?.countLabel, text).toBe(`${count} ord`);
@@ -59,4 +62,29 @@ describe("Swedish Bornholmslek: exact source segmentation across the entire acti
     expect(shown?.exactBreaks).toBe(false);
     expect(shown?.countLabel).toBe("4 stavelser");
   });
+  it("does not guess word boundaries for an unsourced Swedish sentence", () => {
+    const shown=soundTapReveal(makeRound("Främmande ordpar", 2, "sentence"), "sv");
+    expect(shown?.countLabel).toBe("2 ord");
+    expect(shown?.exactBreaks).toBe(false);
+    expect(shown?.parts).toEqual(["Främmande ordpar"]);
+  });
+
+  it("uses explicitly authored spoken units in new counting rounds", () => {
+    const round:SoundPlayRound=["Främmande ordpar","2",[],{
+      taps:2,unit:"words",stage:"sentence",spokenSegments:["Främmande","ordpar"],
+    }];
+    const shown=soundTapReveal(round,"sv");
+    expect(shown?.parts).toEqual(["Främmande","ordpar"]);
+    expect(shown?.exactBreaks).toBe(true);
+  });
+
+  it("does not accept inaccurate authored units with a superficially correct count", () => {
+    const round:SoundPlayRound=["Främmande ordpar","2",[],{
+      taps:2,unit:"words",stage:"sentence",spokenSegments:["Främmande","ord"],
+    }];
+    const shown=soundTapReveal(round,"sv");
+    expect(shown?.exactBreaks).toBe(false);
+    expect(shown?.parts).toEqual(["Främmande ordpar"]);
+  });
+
 });

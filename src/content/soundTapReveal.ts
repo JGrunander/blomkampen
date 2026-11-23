@@ -25,7 +25,14 @@ export function soundTapReveal(round: SoundPlayRound, language: ContentLanguage)
   const text = round[0].normalize("NFC").replace(/[.!?。！？]+\s*$/u, "").trim();
   const locale = copy[language];
   let parts = [...(tapSegmentsFromSource(language,round) ?? [])];
-  if (parts.length === 0 && words && language !== "zh-Hans") {
+  if (parts.length === 0 && words && language === "sv") {
+    const segments = round[3]?.spokenSegments;
+    if (segments?.length === count && segments.every(part => part.trim()) &&
+        segments.join(" ").normalize("NFC") === text) {
+      parts = [...segments];
+    }
+  }
+  if (parts.length === 0 && words && language !== "zh-Hans" && language !== "sv") {
     // The count was authored in the exercise. Only show existing word spaces
     // when the separated pieces reproduce the entire exact phrase and count.
     const separated=text.split(/\s+/u).filter(Boolean);
