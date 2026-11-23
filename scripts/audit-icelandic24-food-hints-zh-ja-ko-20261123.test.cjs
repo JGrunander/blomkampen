@@ -78,3 +78,50 @@ test('flags unchanged forms already visible in the parent prompt', () => {
     prompt.toLocaleUpperCase('is-IS').match(/[\p{L}\p{M}]+/gu)?.includes(row.displayWord)));
   assert.deepEqual(revealed.map(row => row.entryId), ['is.ordinary.24.01', 'is.ordinary.24.09']);
 });
+
+const corrections = require('../docs/content-review/icelandic24-food-invariant-plural-prompt-corrections-20261123.json');
+function previewPromptCorrections(base, changes) {
+  const repaired = structuredClone(base);
+  for (const { entryId, conceptId, expectedPrompt, replacementPrompt } of changes) {
+    const matchingRows = repaired.rows.filter(row => row.entryId === entryId);
+    assert.equal(matchingRows.length, 1);
+    const [row] = matchingRows;
+    assert.equal(row.conceptId, conceptId);
+    assert.deepEqual(row.prompt, expectedPrompt, 'Parent prompt has changed');
+    assert.deepEqual(Object.keys(replacementPrompt), Object.keys(expectedPrompt));
+    for (const [locale, prompt] of Object.entries(replacementPrompt)) {
+      assert.equal(prompt.match(/___/gu)?.length, 1);
+      assert.match(prompt, new RegExp({ is: 'Tvö ___', sv: 'Två ___', en: 'Two ___' }[locale]));
+      const tokens = prompt.toLocaleUpperCase('is-IS').match(/[\p{L}\p{M}]+/gu) ?? [];
+      assert(!row.acceptedAnswers.some(answer => tokens.includes(answer.toLocaleUpperCase('is-IS'))));
+    }
+    row.prompt = replacementPrompt;
+  }
+  return repaired;
+}
+test('replaces only the six revealing prompts and preserves all answers', () => {
+  assert.equal(corrections.stage, 'draft-not-runtime');
+  assert.equal(corrections.sourceBlobSha, expected[0][2]);
+  const repaired = previewPromptCorrections(root, corrections.changes);
+  const affected = new Set(corrections.changes.map(change => change.entryId));
+  assert.deepEqual([...affected], ['is.ordinary.24.01', 'is.ordinary.24.09']);
+  assert.equal(corrections.changes.flatMap(change => Object.values(change.replacementPrompt)).length, 6);
+  for (const [index, row] of repaired.rows.entries()) {
+    const previous = root.rows[index];
+    if (!affected.has(row.entryId)) assert.deepEqual(row, previous);
+    else {
+      assert.notDeepEqual(row.prompt, previous.prompt);
+      assert.deepEqual({ ...row, prompt: previous.prompt }, previous);
+    }
+  }
+});
+test('refuses to write over a newer prompt', () => {
+  const changed = structuredClone(root);
+  changed.rows[0].prompt.sv = 'Nyare fråga';
+  assert.throws(() => previewPromptCorrections(changed, corrections.changes), /Parent prompt has changed/);
+});
+test('refuses reintroducing a plural answer into a replacement prompt', () => {
+  const changes = structuredClone(corrections.changes);
+  changes[0].replacementPrompt.is += ' EPLI';
+  assert.throws(() => previewPromptCorrections(root, changes));
+});
