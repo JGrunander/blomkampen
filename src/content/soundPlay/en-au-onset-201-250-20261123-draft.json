@@ -1,0 +1,2814 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "mode": "onset",
+  "owner": ":46",
+  "scheduledPass": "2026-11-23T19:46:00+01:00",
+  "baseMainSha": "8cd1a6bdc0f2c4bb701572e99b2458e792f45670",
+  "sourceStatus": "isolated-unactivated-editorial-draft",
+  "sourceComparison": {
+    "mainOnsetReview": {
+      "file": "docs/content-review/sound-play-en-02.json",
+      "blobSha": "433ed7e1167379eb3e62e01a2a034ba7886d19c5",
+      "initialPhonemeKeys": 305
+    },
+    "drafts": [
+      {
+        "pr": 88,
+        "file": "src/content/soundPlay/en-AU-rhyme-onset-20261122-extra-draft.json",
+        "blobSha": "d0cbc5370490fbe40cfd2ab9c1795fee868c0d46"
+      },
+      {
+        "pr": 108,
+        "file": "src/content/soundPlay/en-AU-onset-101-150-20261123-draft.json",
+        "blobSha": "1382b129706bbd11b0947682826f1a9fa965f948"
+      },
+      {
+        "pr": 121,
+        "file": "src/content/soundPlay/en-au-onset-151-200-20261123-draft.json",
+        "blobSha": "4aa62a54b4575bf99817fa4b8298f3b1b0c45f80"
+      }
+    ],
+    "priorCueUnionCount": 446,
+    "identicalCueOverlaps": 0
+  },
+  "counts": {
+    "sourceCandidates": 50,
+    "confirmedPlayableAdded": 0,
+    "mediaAdded": 0,
+    "phonemeGroups": 10,
+    "correctPositions": [
+      17,
+      17,
+      16
+    ]
+  },
+  "acceptance": {
+    "sourceStructure": true,
+    "preliminaryEditorialPhonology": true,
+    "nativeEnAUSpeaker": false,
+    "actualEnAUTTS": false,
+    "visualPictureAssetReview": false,
+    "reactVitest": false,
+    "nodeAuditInRepo": false,
+    "typeCheck": false,
+    "productionBuild": false,
+    "realBrowser": false,
+    "physicalIPad": false,
+    "playable": false
+  },
+  "countingPolicy": "One new spoken cue with an individually defined first-sound comparison counts as one source candidate, not as a verified playable task.",
+  "entries": [
+    {
+      "id": "soundplay.en-AU.onset.source.201",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "barbecue",
+      "spokenPrompt": "Listen to \"barbecue\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "bear",
+      "firstPhoneme": "/b/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "bear",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bear",
+          "emoji": "🐻",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sock",
+          "emoji": "🧦",
+          "pictureApproved": false
+        },
+        {
+          "word": "turtle",
+          "firstPhoneme": "/t/",
+          "pictureKey": "turtle",
+          "emoji": "🐢",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "sock",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sock\" begins with /s/, not /b/ as in \"barbecue\"."
+        },
+        {
+          "word": "turtle",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"turtle\" begins with /t/, not /b/ as in \"barbecue\"."
+        }
+      ],
+      "individualPhonologyNote": "Australian everyday noun; starts with a voiced /b/ before a vowel.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.202",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "bottle",
+      "spokenPrompt": "Listen to \"bottle\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "boat",
+      "firstPhoneme": "/b/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "snake",
+          "firstPhoneme": "/s/",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "firstPhoneme": "/b/",
+          "pictureKey": "boat",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "firstPhoneme": "/t/",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "snake",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"snake\" begins with /s/, not /b/ as in \"bottle\"."
+        },
+        {
+          "word": "train",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"train\" begins with /t/, not /b/ as in \"bottle\"."
+        }
+      ],
+      "individualPhonologyNote": "Initial /b/ comes well before the weaker second syllable.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.203",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "blueberry",
+      "spokenPrompt": "Listen to \"blueberry\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "bat",
+      "firstPhoneme": "/b/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "seal",
+          "firstPhoneme": "/s/",
+          "pictureKey": "seal",
+          "emoji": "🦭",
+          "pictureApproved": false
+        },
+        {
+          "word": "tiger",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tiger",
+          "emoji": "🐅",
+          "pictureApproved": false
+        },
+        {
+          "word": "bat",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bat",
+          "emoji": "🦇",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "seal",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"seal\" begins with /s/, not /b/ as in \"blueberry\"."
+        },
+        {
+          "word": "tiger",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"tiger\" begins with /t/, not /b/ as in \"blueberry\"."
+        }
+      ],
+      "individualPhonologyNote": "The /bl/ cluster begins with /b/, not its following /l/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.204",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "bridge",
+      "spokenPrompt": "Listen to \"bridge\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "bee",
+      "firstPhoneme": "/b/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "bee",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bee",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "star",
+          "firstPhoneme": "/s/",
+          "pictureKey": "star",
+          "emoji": "⭐",
+          "pictureApproved": false
+        },
+        {
+          "word": "tent",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tent",
+          "emoji": "⛺",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "star",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"star\" begins with /s/, not /b/ as in \"bridge\"."
+        },
+        {
+          "word": "tent",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"tent\" begins with /t/, not /b/ as in \"bridge\"."
+        }
+      ],
+      "individualPhonologyNote": "The /br/ cluster begins with /b/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.205",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "beanie",
+      "spokenPrompt": "Listen to \"beanie\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "bread",
+      "firstPhoneme": "/b/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "sun",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        },
+        {
+          "word": "bread",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bread",
+          "emoji": "🍞",
+          "pictureApproved": false
+        },
+        {
+          "word": "tomato",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tomato",
+          "emoji": "🍅",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "sun",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sun\" begins with /s/, not /b/ as in \"beanie\"."
+        },
+        {
+          "word": "tomato",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"tomato\" begins with /t/, not /b/ as in \"beanie\"."
+        }
+      ],
+      "individualPhonologyNote": "The familiar knitted-hat word begins with /b/ before its vowel.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.206",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "parachute",
+      "spokenPrompt": "Listen to \"parachute\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "pig",
+      "firstPhoneme": "/p/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "mouse",
+          "firstPhoneme": "/m/",
+          "pictureKey": "mouse",
+          "emoji": "🐁",
+          "pictureApproved": false
+        },
+        {
+          "word": "feather",
+          "firstPhoneme": "/f/",
+          "pictureKey": "feather",
+          "emoji": "🪶",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mouse",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"mouse\" begins with /m/, not /p/ as in \"parachute\"."
+        },
+        {
+          "word": "feather",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"feather\" begins with /f/, not /p/ as in \"parachute\"."
+        }
+      ],
+      "individualPhonologyNote": "First phoneme /p/ occurs before the following unstressed vowel.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.207",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "pepper",
+      "spokenPrompt": "Listen to \"pepper\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "pen",
+      "firstPhoneme": "/p/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "pen",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        },
+        {
+          "word": "monkey",
+          "firstPhoneme": "/m/",
+          "pictureKey": "monkey",
+          "emoji": "🐒",
+          "pictureApproved": false
+        },
+        {
+          "word": "foot",
+          "firstPhoneme": "/f/",
+          "pictureKey": "foot",
+          "emoji": "🦶",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "monkey",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"monkey\" begins with /m/, not /p/ as in \"pepper\"."
+        },
+        {
+          "word": "foot",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"foot\" begins with /f/, not /p/ as in \"pepper\"."
+        }
+      ],
+      "individualPhonologyNote": "The first /p/ is distinct from the second /p/ later in the word.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.208",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "pocket",
+      "spokenPrompt": "Listen to \"pocket\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "panda",
+      "firstPhoneme": "/p/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "mushroom",
+          "firstPhoneme": "/m/",
+          "pictureKey": "mushroom",
+          "emoji": "🍄",
+          "pictureApproved": false
+        },
+        {
+          "word": "panda",
+          "firstPhoneme": "/p/",
+          "pictureKey": "panda",
+          "emoji": "🐼",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "firstPhoneme": "/f/",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mushroom",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"mushroom\" begins with /m/, not /p/ as in \"pocket\"."
+        },
+        {
+          "word": "fish",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"fish\" begins with /f/, not /p/ as in \"pocket\"."
+        }
+      ],
+      "individualPhonologyNote": "The start is /p/; the later /k/ is not the onset.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.209",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "peacock",
+      "spokenPrompt": "Listen to \"peacock\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "pear",
+      "firstPhoneme": "/p/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "motorcycle",
+          "firstPhoneme": "/m/",
+          "pictureKey": "motorcycle",
+          "emoji": "🏍️",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "firstPhoneme": "/f/",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "pear",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pear",
+          "emoji": "🍐",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "motorcycle",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"motorcycle\" begins with /m/, not /p/ as in \"peacock\"."
+        },
+        {
+          "word": "frog",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"frog\" begins with /f/, not /p/ as in \"peacock\"."
+        }
+      ],
+      "individualPhonologyNote": "The compound begins with /p/, not with the /k/ of cock.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.210",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "pancake",
+      "spokenPrompt": "Listen to \"pancake\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "pizza",
+      "firstPhoneme": "/p/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "pizza",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pizza",
+          "emoji": "🍕",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "firstPhoneme": "/m/",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "firstPhoneme": "/f/",
+          "pictureKey": "fox",
+          "emoji": "🦊",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "moon",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"moon\" begins with /m/, not /p/ as in \"pancake\"."
+        },
+        {
+          "word": "fox",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"fox\" begins with /f/, not /p/ as in \"pancake\"."
+        }
+      ],
+      "individualPhonologyNote": "The first component pan begins with /p/; cake comes later.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.211",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "microwave",
+      "spokenPrompt": "Listen to \"microwave\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "moon",
+      "firstPhoneme": "/m/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "pen",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "firstPhoneme": "/m/",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "seal",
+          "firstPhoneme": "/s/",
+          "pictureKey": "seal",
+          "emoji": "🦭",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pen",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pen\" begins with /p/, not /m/ as in \"microwave\"."
+        },
+        {
+          "word": "seal",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"seal\" begins with /s/, not /m/ as in \"microwave\"."
+        }
+      ],
+      "individualPhonologyNote": "Initial nasal /m/ is before the later /k/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.212",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "moth",
+      "spokenPrompt": "Listen to \"moth\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "mouse",
+      "firstPhoneme": "/m/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "panda",
+          "firstPhoneme": "/p/",
+          "pictureKey": "panda",
+          "emoji": "🐼",
+          "pictureApproved": false
+        },
+        {
+          "word": "star",
+          "firstPhoneme": "/s/",
+          "pictureKey": "star",
+          "emoji": "⭐",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "firstPhoneme": "/m/",
+          "pictureKey": "mouse",
+          "emoji": "🐁",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "panda",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"panda\" begins with /p/, not /m/ as in \"moth\"."
+        },
+        {
+          "word": "star",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"star\" begins with /s/, not /m/ as in \"moth\"."
+        }
+      ],
+      "individualPhonologyNote": "The sound /m/ opens the word; its final sound is different.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.213",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "mule",
+      "spokenPrompt": "Listen to \"mule\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "monkey",
+      "firstPhoneme": "/m/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "monkey",
+          "firstPhoneme": "/m/",
+          "pictureKey": "monkey",
+          "emoji": "🐒",
+          "pictureApproved": false
+        },
+        {
+          "word": "pear",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pear",
+          "emoji": "🍐",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pear",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pear\" begins with /p/, not /m/ as in \"mule\"."
+        },
+        {
+          "word": "sun",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sun\" begins with /s/, not /m/ as in \"mule\"."
+        }
+      ],
+      "individualPhonologyNote": "The initial /m/ precedes a possible /j/ glide in Australian English.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.214",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "muesli",
+      "spokenPrompt": "Listen to \"muesli\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "mushroom",
+      "firstPhoneme": "/m/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "pizza",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pizza",
+          "emoji": "🍕",
+          "pictureApproved": false
+        },
+        {
+          "word": "mushroom",
+          "firstPhoneme": "/m/",
+          "pictureKey": "mushroom",
+          "emoji": "🍄",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sock",
+          "emoji": "🧦",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pizza",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pizza\" begins with /p/, not /m/ as in \"muesli\"."
+        },
+        {
+          "word": "sock",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sock\" begins with /s/, not /m/ as in \"muesli\"."
+        }
+      ],
+      "individualPhonologyNote": "First /m/ precedes a vowel or glide; the following vowel may vary.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.215",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "meerkat",
+      "spokenPrompt": "Listen to \"meerkat\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "motorcycle",
+      "firstPhoneme": "/m/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "pig",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "firstPhoneme": "/s/",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "motorcycle",
+          "firstPhoneme": "/m/",
+          "pictureKey": "motorcycle",
+          "emoji": "🏍️",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pig",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pig\" begins with /p/, not /m/ as in \"meerkat\"."
+        },
+        {
+          "word": "snake",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"snake\" begins with /s/, not /m/ as in \"meerkat\"."
+        }
+      ],
+      "individualPhonologyNote": "The first sound is /m/ regardless of the spelling of the following vowel.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.216",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "satchel",
+      "spokenPrompt": "Listen to \"satchel\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "sun",
+      "firstPhoneme": "/s/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "sun",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "firstPhoneme": "/d/",
+          "pictureKey": "duck",
+          "emoji": "🦆",
+          "pictureApproved": false
+        },
+        {
+          "word": "hotel",
+          "firstPhoneme": "/h/",
+          "pictureKey": "hotel",
+          "emoji": "🏨",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "duck",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"duck\" begins with /d/, not /s/ as in \"satchel\"."
+        },
+        {
+          "word": "hotel",
+          "initialPhoneme": "/h/",
+          "whyWrong": "\"hotel\" begins with /h/, not /s/ as in \"satchel\"."
+        }
+      ],
+      "individualPhonologyNote": "The first sound is /s/, not the /tʃ/ in the second syllable.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.217",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "squirrel",
+      "spokenPrompt": "Listen to \"squirrel\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "sock",
+      "firstPhoneme": "/s/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "drum",
+          "firstPhoneme": "/d/",
+          "pictureKey": "drum",
+          "emoji": "🥁",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sock",
+          "emoji": "🧦",
+          "pictureApproved": false
+        },
+        {
+          "word": "hedgehog",
+          "firstPhoneme": "/h/",
+          "pictureKey": "hedgehog",
+          "emoji": "🦔",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "drum",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"drum\" begins with /d/, not /s/ as in \"squirrel\"."
+        },
+        {
+          "word": "hedgehog",
+          "initialPhoneme": "/h/",
+          "whyWrong": "\"hedgehog\" begins with /h/, not /s/ as in \"squirrel\"."
+        }
+      ],
+      "individualPhonologyNote": "The consonant cluster /skw/ begins with /s/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.218",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "seahorse",
+      "spokenPrompt": "Listen to \"seahorse\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "snake",
+      "firstPhoneme": "/s/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "dolphin",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dolphin",
+          "emoji": "🐬",
+          "pictureApproved": false
+        },
+        {
+          "word": "horse",
+          "firstPhoneme": "/h/",
+          "pictureKey": "horse",
+          "emoji": "🐎",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "firstPhoneme": "/s/",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "dolphin",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"dolphin\" begins with /d/, not /s/ as in \"seahorse\"."
+        },
+        {
+          "word": "horse",
+          "initialPhoneme": "/h/",
+          "whyWrong": "\"horse\" begins with /h/, not /s/ as in \"seahorse\"."
+        }
+      ],
+      "individualPhonologyNote": "The first compound component sea begins with /s/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.219",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sunglasses",
+      "spokenPrompt": "Listen to \"sunglasses\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "seal",
+      "firstPhoneme": "/s/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "seal",
+          "firstPhoneme": "/s/",
+          "pictureKey": "seal",
+          "emoji": "🦭",
+          "pictureApproved": false
+        },
+        {
+          "word": "dress",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dress",
+          "emoji": "👗",
+          "pictureApproved": false
+        },
+        {
+          "word": "hammer",
+          "firstPhoneme": "/h/",
+          "pictureKey": "hammer",
+          "emoji": "🔨",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "dress",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"dress\" begins with /d/, not /s/ as in \"sunglasses\"."
+        },
+        {
+          "word": "hammer",
+          "initialPhoneme": "/h/",
+          "whyWrong": "\"hammer\" begins with /h/, not /s/ as in \"sunglasses\"."
+        }
+      ],
+      "individualPhonologyNote": "The initial /s/ comes before the /g/ in the second component.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.220",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "sticker",
+      "spokenPrompt": "Listen to \"sticker\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "star",
+      "firstPhoneme": "/s/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "dog",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dog",
+          "emoji": "🐕",
+          "pictureApproved": false
+        },
+        {
+          "word": "star",
+          "firstPhoneme": "/s/",
+          "pictureKey": "star",
+          "emoji": "⭐",
+          "pictureApproved": false
+        },
+        {
+          "word": "house",
+          "firstPhoneme": "/h/",
+          "pictureKey": "house",
+          "emoji": "🏠",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "dog",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"dog\" begins with /d/, not /s/ as in \"sticker\"."
+        },
+        {
+          "word": "house",
+          "initialPhoneme": "/h/",
+          "whyWrong": "\"house\" begins with /h/, not /s/ as in \"sticker\"."
+        }
+      ],
+      "individualPhonologyNote": "At the start of /st/, /s/ is earlier than /t/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.221",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fountain",
+      "spokenPrompt": "Listen to \"fountain\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "fish",
+      "firstPhoneme": "/f/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "boat",
+          "firstPhoneme": "/b/",
+          "pictureKey": "boat",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "gloves",
+          "firstPhoneme": "/g/",
+          "pictureKey": "gloves",
+          "emoji": "🧤",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "firstPhoneme": "/f/",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "boat",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"boat\" begins with /b/, not /f/ as in \"fountain\"."
+        },
+        {
+          "word": "gloves",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"gloves\" begins with /g/, not /f/ as in \"fountain\"."
+        }
+      ],
+      "individualPhonologyNote": "Starts with /f/; /t/ occurs only later.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.222",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "flannel",
+      "spokenPrompt": "Listen to \"flannel\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "frog",
+      "firstPhoneme": "/f/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "frog",
+          "firstPhoneme": "/f/",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "bat",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bat",
+          "emoji": "🦇",
+          "pictureApproved": false
+        },
+        {
+          "word": "girl",
+          "firstPhoneme": "/g/",
+          "pictureKey": "girl",
+          "emoji": "👧",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bat",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bat\" begins with /b/, not /f/ as in \"flannel\"."
+        },
+        {
+          "word": "girl",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"girl\" begins with /g/, not /f/ as in \"flannel\"."
+        }
+      ],
+      "individualPhonologyNote": "The /fl/ cluster starts in /f/, before /l/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.223",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "flippers",
+      "spokenPrompt": "Listen to \"flippers\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "fox",
+      "firstPhoneme": "/f/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "bee",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bee",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "firstPhoneme": "/f/",
+          "pictureKey": "fox",
+          "emoji": "🦊",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "firstPhoneme": "/g/",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bee",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bee\" begins with /b/, not /f/ as in \"flippers\"."
+        },
+        {
+          "word": "goat",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"goat\" begins with /g/, not /f/ as in \"flippers\"."
+        }
+      ],
+      "individualPhonologyNote": "The /fl/ cluster starts with /f/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.224",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "fossil",
+      "spokenPrompt": "Listen to \"fossil\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "feather",
+      "firstPhoneme": "/f/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "bread",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bread",
+          "emoji": "🍞",
+          "pictureApproved": false
+        },
+        {
+          "word": "grapes",
+          "firstPhoneme": "/g/",
+          "pictureKey": "grapes",
+          "emoji": "🍇",
+          "pictureApproved": false
+        },
+        {
+          "word": "feather",
+          "firstPhoneme": "/f/",
+          "pictureKey": "feather",
+          "emoji": "🪶",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bread",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bread\" begins with /b/, not /f/ as in \"fossil\"."
+        },
+        {
+          "word": "grapes",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"grapes\" begins with /g/, not /f/ as in \"fossil\"."
+        }
+      ],
+      "individualPhonologyNote": "The first consonant is /f/, not the medial /s/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.225",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "freezer",
+      "spokenPrompt": "Listen to \"freezer\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "foot",
+      "firstPhoneme": "/f/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "foot",
+          "firstPhoneme": "/f/",
+          "pictureKey": "foot",
+          "emoji": "🦶",
+          "pictureApproved": false
+        },
+        {
+          "word": "bear",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bear",
+          "emoji": "🐻",
+          "pictureApproved": false
+        },
+        {
+          "word": "guitar",
+          "firstPhoneme": "/g/",
+          "pictureKey": "guitar",
+          "emoji": "🎸",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bear",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bear\" begins with /b/, not /f/ as in \"freezer\"."
+        },
+        {
+          "word": "guitar",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"guitar\" begins with /g/, not /f/ as in \"freezer\"."
+        }
+      ],
+      "individualPhonologyNote": "The first phoneme of /fr/ is /f/, ahead of /r/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.226",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "doormat",
+      "spokenPrompt": "Listen to \"doormat\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "dog",
+      "firstPhoneme": "/d/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "kite",
+          "firstPhoneme": "/k/",
+          "pictureKey": "kite",
+          "emoji": "🪁",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dog",
+          "emoji": "🐕",
+          "pictureApproved": false
+        },
+        {
+          "word": "seal",
+          "firstPhoneme": "/s/",
+          "pictureKey": "seal",
+          "emoji": "🦭",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "kite",
+          "initialPhoneme": "/k/",
+          "whyWrong": "\"kite\" begins with /k/, not /d/ as in \"doormat\"."
+        },
+        {
+          "word": "seal",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"seal\" begins with /s/, not /d/ as in \"doormat\"."
+        }
+      ],
+      "individualPhonologyNote": "Compound doormat begins with /d/, ahead of mat.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.227",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "doughnut",
+      "spokenPrompt": "Listen to \"doughnut\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "duck",
+      "firstPhoneme": "/d/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "key",
+          "firstPhoneme": "/k/",
+          "pictureKey": "key",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "star",
+          "firstPhoneme": "/s/",
+          "pictureKey": "star",
+          "emoji": "⭐",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "firstPhoneme": "/d/",
+          "pictureKey": "duck",
+          "emoji": "🦆",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "key",
+          "initialPhoneme": "/k/",
+          "whyWrong": "\"key\" begins with /k/, not /d/ as in \"doughnut\"."
+        },
+        {
+          "word": "star",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"star\" begins with /s/, not /d/ as in \"doughnut\"."
+        }
+      ],
+      "individualPhonologyNote": "Spelling ough is irrelevant: the initial sound is /d/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.228",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "doll",
+      "spokenPrompt": "Listen to \"doll\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "drum",
+      "firstPhoneme": "/d/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "drum",
+          "firstPhoneme": "/d/",
+          "pictureKey": "drum",
+          "emoji": "🥁",
+          "pictureApproved": false
+        },
+        {
+          "word": "cow",
+          "firstPhoneme": "/k/",
+          "pictureKey": "cow",
+          "emoji": "🐄",
+          "pictureApproved": false
+        },
+        {
+          "word": "sun",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "cow",
+          "initialPhoneme": "/k/",
+          "whyWrong": "\"cow\" begins with /k/, not /d/ as in \"doll\"."
+        },
+        {
+          "word": "sun",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sun\" begins with /s/, not /d/ as in \"doll\"."
+        }
+      ],
+      "individualPhonologyNote": "The word starts with voiced /d/ before a vowel.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.229",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "dustpan",
+      "spokenPrompt": "Listen to \"dustpan\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "dolphin",
+      "firstPhoneme": "/d/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "carrot",
+          "firstPhoneme": "/k/",
+          "pictureKey": "carrot",
+          "emoji": "🥕",
+          "pictureApproved": false
+        },
+        {
+          "word": "dolphin",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dolphin",
+          "emoji": "🐬",
+          "pictureApproved": false
+        },
+        {
+          "word": "sock",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sock",
+          "emoji": "🧦",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "carrot",
+          "initialPhoneme": "/k/",
+          "whyWrong": "\"carrot\" begins with /k/, not /d/ as in \"dustpan\"."
+        },
+        {
+          "word": "sock",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sock\" begins with /s/, not /d/ as in \"dustpan\"."
+        }
+      ],
+      "individualPhonologyNote": "The first component dust begins in /d/, not the later /p/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.230",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "dragonfly",
+      "spokenPrompt": "Listen to \"dragonfly\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "dress",
+      "firstPhoneme": "/d/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "cat",
+          "firstPhoneme": "/k/",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        },
+        {
+          "word": "snake",
+          "firstPhoneme": "/s/",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "dress",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dress",
+          "emoji": "👗",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "cat",
+          "initialPhoneme": "/k/",
+          "whyWrong": "\"cat\" begins with /k/, not /d/ as in \"dragonfly\"."
+        },
+        {
+          "word": "snake",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"snake\" begins with /s/, not /d/ as in \"dragonfly\"."
+        }
+      ],
+      "individualPhonologyNote": "The /dr/ cluster begins with /d/, not /r/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.231",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "toaster",
+      "spokenPrompt": "Listen to \"toaster\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "tiger",
+      "firstPhoneme": "/t/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "tiger",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tiger",
+          "emoji": "🐅",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "firstPhoneme": "/m/",
+          "pictureKey": "mouse",
+          "emoji": "🐁",
+          "pictureApproved": false
+        },
+        {
+          "word": "gloves",
+          "firstPhoneme": "/g/",
+          "pictureKey": "gloves",
+          "emoji": "🧤",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mouse",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"mouse\" begins with /m/, not /t/ as in \"toaster\"."
+        },
+        {
+          "word": "gloves",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"gloves\" begins with /g/, not /t/ as in \"toaster\"."
+        }
+      ],
+      "individualPhonologyNote": "Starts with /t/; its final r is irrelevant in non-rhotic en-AU.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.232",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "tangerine",
+      "spokenPrompt": "Listen to \"tangerine\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "tent",
+      "firstPhoneme": "/t/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "monkey",
+          "firstPhoneme": "/m/",
+          "pictureKey": "monkey",
+          "emoji": "🐒",
+          "pictureApproved": false
+        },
+        {
+          "word": "tent",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tent",
+          "emoji": "⛺",
+          "pictureApproved": false
+        },
+        {
+          "word": "girl",
+          "firstPhoneme": "/g/",
+          "pictureKey": "girl",
+          "emoji": "👧",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "monkey",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"monkey\" begins with /m/, not /t/ as in \"tangerine\"."
+        },
+        {
+          "word": "girl",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"girl\" begins with /g/, not /t/ as in \"tangerine\"."
+        }
+      ],
+      "individualPhonologyNote": "Initial /t/ is distinct from the later /dʒ/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.233",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "tricycle",
+      "spokenPrompt": "Listen to \"tricycle\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "tomato",
+      "firstPhoneme": "/t/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "mushroom",
+          "firstPhoneme": "/m/",
+          "pictureKey": "mushroom",
+          "emoji": "🍄",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "firstPhoneme": "/g/",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "tomato",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tomato",
+          "emoji": "🍅",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mushroom",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"mushroom\" begins with /m/, not /t/ as in \"tricycle\"."
+        },
+        {
+          "word": "goat",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"goat\" begins with /g/, not /t/ as in \"tricycle\"."
+        }
+      ],
+      "individualPhonologyNote": "The /tr/ cluster starts in /t/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.234",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "trumpet",
+      "spokenPrompt": "Listen to \"trumpet\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "turtle",
+      "firstPhoneme": "/t/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "turtle",
+          "firstPhoneme": "/t/",
+          "pictureKey": "turtle",
+          "emoji": "🐢",
+          "pictureApproved": false
+        },
+        {
+          "word": "motorcycle",
+          "firstPhoneme": "/m/",
+          "pictureKey": "motorcycle",
+          "emoji": "🏍️",
+          "pictureApproved": false
+        },
+        {
+          "word": "grapes",
+          "firstPhoneme": "/g/",
+          "pictureKey": "grapes",
+          "emoji": "🍇",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "motorcycle",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"motorcycle\" begins with /m/, not /t/ as in \"trumpet\"."
+        },
+        {
+          "word": "grapes",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"grapes\" begins with /g/, not /t/ as in \"trumpet\"."
+        }
+      ],
+      "individualPhonologyNote": "The initial /t/ precedes /r/ and later /p/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.235",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "toothpaste",
+      "spokenPrompt": "Listen to \"toothpaste\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "train",
+      "firstPhoneme": "/t/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "moon",
+          "firstPhoneme": "/m/",
+          "pictureKey": "moon",
+          "emoji": "🌙",
+          "pictureApproved": false
+        },
+        {
+          "word": "train",
+          "firstPhoneme": "/t/",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "guitar",
+          "firstPhoneme": "/g/",
+          "pictureKey": "guitar",
+          "emoji": "🎸",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "moon",
+          "initialPhoneme": "/m/",
+          "whyWrong": "\"moon\" begins with /m/, not /t/ as in \"toothpaste\"."
+        },
+        {
+          "word": "guitar",
+          "initialPhoneme": "/g/",
+          "whyWrong": "\"guitar\" begins with /g/, not /t/ as in \"toothpaste\"."
+        }
+      ],
+      "individualPhonologyNote": "The word starts in /t/; paste begins later.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.236",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "kitten",
+      "spokenPrompt": "Listen to \"kitten\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "cat",
+      "firstPhoneme": "/k/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "tent",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tent",
+          "emoji": "⛺",
+          "pictureApproved": false
+        },
+        {
+          "word": "feather",
+          "firstPhoneme": "/f/",
+          "pictureKey": "feather",
+          "emoji": "🪶",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "firstPhoneme": "/k/",
+          "pictureKey": "cat",
+          "emoji": "🐈",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tent",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"tent\" begins with /t/, not /k/ as in \"kitten\"."
+        },
+        {
+          "word": "feather",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"feather\" begins with /f/, not /k/ as in \"kitten\"."
+        }
+      ],
+      "individualPhonologyNote": "First /k/ is distinct from the later /t/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.237",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "cupboard",
+      "spokenPrompt": "Listen to \"cupboard\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "kite",
+      "firstPhoneme": "/k/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "kite",
+          "firstPhoneme": "/k/",
+          "pictureKey": "kite",
+          "emoji": "🪁",
+          "pictureApproved": false
+        },
+        {
+          "word": "tomato",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tomato",
+          "emoji": "🍅",
+          "pictureApproved": false
+        },
+        {
+          "word": "foot",
+          "firstPhoneme": "/f/",
+          "pictureKey": "foot",
+          "emoji": "🦶",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tomato",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"tomato\" begins with /t/, not /k/ as in \"cupboard\"."
+        },
+        {
+          "word": "foot",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"foot\" begins with /f/, not /k/ as in \"cupboard\"."
+        }
+      ],
+      "individualPhonologyNote": "First written c makes /k/; the irregular following spelling is irrelevant.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.238",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "crayon",
+      "spokenPrompt": "Listen to \"crayon\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "key",
+      "firstPhoneme": "/k/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "turtle",
+          "firstPhoneme": "/t/",
+          "pictureKey": "turtle",
+          "emoji": "🐢",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "firstPhoneme": "/k/",
+          "pictureKey": "key",
+          "emoji": "🔑",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "firstPhoneme": "/f/",
+          "pictureKey": "fish",
+          "emoji": "🐟",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "turtle",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"turtle\" begins with /t/, not /k/ as in \"crayon\"."
+        },
+        {
+          "word": "fish",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"fish\" begins with /f/, not /k/ as in \"crayon\"."
+        }
+      ],
+      "individualPhonologyNote": "The /kr/ cluster begins with /k/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.239",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "cabbage",
+      "spokenPrompt": "Listen to \"cabbage\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "cow",
+      "firstPhoneme": "/k/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "train",
+          "firstPhoneme": "/t/",
+          "pictureKey": "train",
+          "emoji": "🚆",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "firstPhoneme": "/f/",
+          "pictureKey": "frog",
+          "emoji": "🐸",
+          "pictureApproved": false
+        },
+        {
+          "word": "cow",
+          "firstPhoneme": "/k/",
+          "pictureKey": "cow",
+          "emoji": "🐄",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "train",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"train\" begins with /t/, not /k/ as in \"cabbage\"."
+        },
+        {
+          "word": "frog",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"frog\" begins with /f/, not /k/ as in \"cabbage\"."
+        }
+      ],
+      "individualPhonologyNote": "The initial c makes /k/ here, unlike the letter in city.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.240",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "kitchen",
+      "spokenPrompt": "Listen to \"kitchen\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "carrot",
+      "firstPhoneme": "/k/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "carrot",
+          "firstPhoneme": "/k/",
+          "pictureKey": "carrot",
+          "emoji": "🥕",
+          "pictureApproved": false
+        },
+        {
+          "word": "tiger",
+          "firstPhoneme": "/t/",
+          "pictureKey": "tiger",
+          "emoji": "🐅",
+          "pictureApproved": false
+        },
+        {
+          "word": "fox",
+          "firstPhoneme": "/f/",
+          "pictureKey": "fox",
+          "emoji": "🦊",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tiger",
+          "initialPhoneme": "/t/",
+          "whyWrong": "\"tiger\" begins with /t/, not /k/ as in \"kitchen\"."
+        },
+        {
+          "word": "fox",
+          "initialPhoneme": "/f/",
+          "whyWrong": "\"fox\" begins with /f/, not /k/ as in \"kitchen\"."
+        }
+      ],
+      "individualPhonologyNote": "Initial /k/ differs from the later /tʃ/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.241",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "galah",
+      "spokenPrompt": "Listen to \"galah\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "goat",
+      "firstPhoneme": "/g/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "sock",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sock",
+          "emoji": "🧦",
+          "pictureApproved": false
+        },
+        {
+          "word": "goat",
+          "firstPhoneme": "/g/",
+          "pictureKey": "goat",
+          "emoji": "🐐",
+          "pictureApproved": false
+        },
+        {
+          "word": "pear",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pear",
+          "emoji": "🍐",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "sock",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sock\" begins with /s/, not /g/ as in \"galah\"."
+        },
+        {
+          "word": "pear",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pear\" begins with /p/, not /g/ as in \"galah\"."
+        }
+      ],
+      "individualPhonologyNote": "Australian bird name galah starts in hard /g/, not /dʒ/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.242",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "grasshopper",
+      "spokenPrompt": "Listen to \"grasshopper\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "grapes",
+      "firstPhoneme": "/g/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "snake",
+          "firstPhoneme": "/s/",
+          "pictureKey": "snake",
+          "emoji": "🐍",
+          "pictureApproved": false
+        },
+        {
+          "word": "pizza",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pizza",
+          "emoji": "🍕",
+          "pictureApproved": false
+        },
+        {
+          "word": "grapes",
+          "firstPhoneme": "/g/",
+          "pictureKey": "grapes",
+          "emoji": "🍇",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "snake",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"snake\" begins with /s/, not /g/ as in \"grasshopper\"."
+        },
+        {
+          "word": "pizza",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pizza\" begins with /p/, not /g/ as in \"grasshopper\"."
+        }
+      ],
+      "individualPhonologyNote": "The /gr/ cluster begins with hard /g/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.243",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "globe",
+      "spokenPrompt": "Listen to \"globe\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "guitar",
+      "firstPhoneme": "/g/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "guitar",
+          "firstPhoneme": "/g/",
+          "pictureKey": "guitar",
+          "emoji": "🎸",
+          "pictureApproved": false
+        },
+        {
+          "word": "seal",
+          "firstPhoneme": "/s/",
+          "pictureKey": "seal",
+          "emoji": "🦭",
+          "pictureApproved": false
+        },
+        {
+          "word": "pig",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pig",
+          "emoji": "🐖",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "seal",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"seal\" begins with /s/, not /g/ as in \"globe\"."
+        },
+        {
+          "word": "pig",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pig\" begins with /p/, not /g/ as in \"globe\"."
+        }
+      ],
+      "individualPhonologyNote": "The /gl/ consonant cluster begins with /g/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.244",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "glasses",
+      "spokenPrompt": "Listen to \"glasses\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "gloves",
+      "firstPhoneme": "/g/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "star",
+          "firstPhoneme": "/s/",
+          "pictureKey": "star",
+          "emoji": "⭐",
+          "pictureApproved": false
+        },
+        {
+          "word": "gloves",
+          "firstPhoneme": "/g/",
+          "pictureKey": "gloves",
+          "emoji": "🧤",
+          "pictureApproved": false
+        },
+        {
+          "word": "pen",
+          "firstPhoneme": "/p/",
+          "pictureKey": "pen",
+          "emoji": "🖊",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "star",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"star\" begins with /s/, not /g/ as in \"glasses\"."
+        },
+        {
+          "word": "pen",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"pen\" begins with /p/, not /g/ as in \"glasses\"."
+        }
+      ],
+      "individualPhonologyNote": "The first phoneme /g/ is before /l/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.245",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "gumboot",
+      "spokenPrompt": "Listen to \"gumboot\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "girl",
+      "firstPhoneme": "/g/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "sun",
+          "firstPhoneme": "/s/",
+          "pictureKey": "sun",
+          "emoji": "☀️",
+          "pictureApproved": false
+        },
+        {
+          "word": "panda",
+          "firstPhoneme": "/p/",
+          "pictureKey": "panda",
+          "emoji": "🐼",
+          "pictureApproved": false
+        },
+        {
+          "word": "girl",
+          "firstPhoneme": "/g/",
+          "pictureKey": "girl",
+          "emoji": "👧",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "sun",
+          "initialPhoneme": "/s/",
+          "whyWrong": "\"sun\" begins with /s/, not /g/ as in \"gumboot\"."
+        },
+        {
+          "word": "panda",
+          "initialPhoneme": "/p/",
+          "whyWrong": "\"panda\" begins with /p/, not /g/ as in \"gumboot\"."
+        }
+      ],
+      "individualPhonologyNote": "Australian everyday word gumboot starts with hard /g/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.246",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "hamburger",
+      "spokenPrompt": "Listen to \"hamburger\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "horse",
+      "firstPhoneme": "/h/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "horse",
+          "firstPhoneme": "/h/",
+          "pictureKey": "horse",
+          "emoji": "🐎",
+          "pictureApproved": false
+        },
+        {
+          "word": "boat",
+          "firstPhoneme": "/b/",
+          "pictureKey": "boat",
+          "emoji": "⛵",
+          "pictureApproved": false
+        },
+        {
+          "word": "dolphin",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dolphin",
+          "emoji": "🐬",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "boat",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"boat\" begins with /b/, not /h/ as in \"hamburger\"."
+        },
+        {
+          "word": "dolphin",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"dolphin\" begins with /d/, not /h/ as in \"hamburger\"."
+        }
+      ],
+      "individualPhonologyNote": "Normal en-AU hamburger begins with /h/, rather than later /b/.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.247",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "hippo",
+      "spokenPrompt": "Listen to \"hippo\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "hammer",
+      "firstPhoneme": "/h/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "bat",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bat",
+          "emoji": "🦇",
+          "pictureApproved": false
+        },
+        {
+          "word": "hammer",
+          "firstPhoneme": "/h/",
+          "pictureKey": "hammer",
+          "emoji": "🔨",
+          "pictureApproved": false
+        },
+        {
+          "word": "dress",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dress",
+          "emoji": "👗",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bat",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bat\" begins with /b/, not /h/ as in \"hippo\"."
+        },
+        {
+          "word": "dress",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"dress\" begins with /d/, not /h/ as in \"hippo\"."
+        }
+      ],
+      "individualPhonologyNote": "Hippo begins with /h/ before its first vowel.",
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.248",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "headband",
+      "spokenPrompt": "Listen to \"headband\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "house",
+      "firstPhoneme": "/h/",
+      "correctIndex": 2,
+      "options": [
+        {
+          "word": "bee",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bee",
+          "emoji": "🐝",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "firstPhoneme": "/d/",
+          "pictureKey": "dog",
+          "emoji": "🐕",
+          "pictureApproved": false
+        },
+        {
+          "word": "house",
+          "firstPhoneme": "/h/",
+          "pictureKey": "house",
+          "emoji": "🏠",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bee",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bee\" begins with /b/, not /h/ as in \"headband\"."
+        },
+        {
+          "word": "dog",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"dog\" begins with /d/, not /h/ as in \"headband\"."
+        }
+      ],
+      "individualPhonologyNote": "Headband begins with /h/; band is its second component.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.249",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "helicopter",
+      "spokenPrompt": "Listen to \"helicopter\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "hotel",
+      "firstPhoneme": "/h/",
+      "correctIndex": 0,
+      "options": [
+        {
+          "word": "hotel",
+          "firstPhoneme": "/h/",
+          "pictureKey": "hotel",
+          "emoji": "🏨",
+          "pictureApproved": false
+        },
+        {
+          "word": "bread",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bread",
+          "emoji": "🍞",
+          "pictureApproved": false
+        },
+        {
+          "word": "duck",
+          "firstPhoneme": "/d/",
+          "pictureKey": "duck",
+          "emoji": "🦆",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bread",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bread\" begins with /b/, not /h/ as in \"helicopter\"."
+        },
+        {
+          "word": "duck",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"duck\" begins with /d/, not /h/ as in \"helicopter\"."
+        }
+      ],
+      "individualPhonologyNote": "Initial /h/ precedes the later /k/.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.onset.source.250",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "variant": "onset",
+      "sourceOnly": true,
+      "playable": false,
+      "spokenCue": "homework",
+      "spokenPrompt": "Listen to \"homework\". Which picture word begins with the same sound?",
+      "visibleQuestion": "Which begins with the same sound?",
+      "answer": "hedgehog",
+      "firstPhoneme": "/h/",
+      "correctIndex": 1,
+      "options": [
+        {
+          "word": "bear",
+          "firstPhoneme": "/b/",
+          "pictureKey": "bear",
+          "emoji": "🐻",
+          "pictureApproved": false
+        },
+        {
+          "word": "hedgehog",
+          "firstPhoneme": "/h/",
+          "pictureKey": "hedgehog",
+          "emoji": "🦔",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "firstPhoneme": "/d/",
+          "pictureKey": "drum",
+          "emoji": "🥁",
+          "pictureApproved": false
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bear",
+          "initialPhoneme": "/b/",
+          "whyWrong": "\"bear\" begins with /b/, not /h/ as in \"homework\"."
+        },
+        {
+          "word": "drum",
+          "initialPhoneme": "/d/",
+          "whyWrong": "\"drum\" begins with /d/, not /h/ as in \"homework\"."
+        }
+      ],
+      "individualPhonologyNote": "The initial /h/ is before the following vowel in en-AU.",
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "actualTtsVerified": false,
+      "childPictureApproved": false,
+      "deviceBrowserVerified": false
+    }
+  ]
+}
