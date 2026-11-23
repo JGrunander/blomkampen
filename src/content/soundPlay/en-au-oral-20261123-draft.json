@@ -49,10 +49,51 @@
     "rejectedAdditionalCandidates": [
       "basketball",
       "notebook"
+    ],
+    "priorOfflinePackage": "bornholmslek-enAU-20261123-1400-kallutkast.zip",
+    "priorOfflinePackageSha256": "c36ca15a96161f8043f2408d73aa9b798bcddd2e393c79d2de0bb07af7e084af",
+    "priorOfflineWordCountTasks": 250,
+    "priorOfflineSyllableTasks": 250,
+    "priorOfflineSentenceExactOverlaps": 0,
+    "priorOfflineSyllableExactOverlapsRemoved": [
+      "backpack",
+      "balloon",
+      "barbecue",
+      "bedroom",
+      "bicycle",
+      "boomerang",
+      "cockatoo",
+      "football",
+      "footpath",
+      "jellyfish",
+      "koala",
+      "kookaburra",
+      "ladybird",
+      "lemonade",
+      "lighthouse",
+      "lorikeet",
+      "lunchbox",
+      "magpie",
+      "picnic",
+      "platypus",
+      "playground",
+      "possum",
+      "raincoat",
+      "sandcastle",
+      "scooter",
+      "seagull",
+      "starfish",
+      "sunhat",
+      "toothpaste",
+      "triangle",
+      "wombat"
+    ],
+    "additionalWordsRejectedAgainstMain": [
+      "carpet"
     ]
   },
   "acceptance": {
-    "sourceStructureAssertions": 774,
+    "sourceStructureAssertions": 550,
     "actualEnAUTTSListened": false,
     "nativePronunciationApproved": false,
     "semanticAndAgeReviewFinalized": false,
@@ -64,7 +105,7 @@
   },
   "counts": {
     "newSentenceDrafts": 60,
-    "newSyllableDrafts": 59,
+    "newSyllableDrafts": 62,
     "newPlayable": 0
   },
   "sentenceTasks": [
@@ -1248,39 +1289,6 @@
     {
       "id": "en-AU-syllables-001",
       "mode": "syllables",
-      "word": "koala",
-      "proposedParts": [
-        "ko",
-        "a",
-        "la"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-002",
-      "mode": "syllables",
-      "word": "wombat",
-      "proposedParts": [
-        "wom",
-        "bat"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-003",
-      "mode": "syllables",
       "word": "bilby",
       "proposedParts": [
         "bil",
@@ -1295,91 +1303,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-004",
-      "mode": "syllables",
-      "word": "kookaburra",
-      "proposedParts": [
-        "koo",
-        "ka",
-        "bur",
-        "ra"
-      ],
-      "count": 4,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-005",
-      "mode": "syllables",
-      "word": "lorikeet",
-      "proposedParts": [
-        "lor",
-        "i",
-        "keet"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-006",
-      "mode": "syllables",
-      "word": "cockatoo",
-      "proposedParts": [
-        "cock",
-        "a",
-        "too"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-007",
-      "mode": "syllables",
-      "word": "magpie",
-      "proposedParts": [
-        "mag",
-        "pie"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-008",
-      "mode": "syllables",
-      "word": "possum",
-      "proposedParts": [
-        "pos",
-        "sum"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-009",
+      "id": "en-AU-syllables-002",
       "mode": "syllables",
       "word": "emu",
       "proposedParts": [
@@ -1395,7 +1319,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-010",
+      "id": "en-AU-syllables-003",
       "mode": "syllables",
       "word": "wallaby",
       "proposedParts": [
@@ -1412,154 +1336,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-011",
-      "mode": "syllables",
-      "word": "platypus",
-      "proposedParts": [
-        "plat",
-        "y",
-        "pus"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-012",
-      "mode": "syllables",
-      "word": "seagull",
-      "proposedParts": [
-        "sea",
-        "gull"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-013",
-      "mode": "syllables",
-      "word": "raincoat",
-      "proposedParts": [
-        "rain",
-        "coat"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-014",
-      "mode": "syllables",
-      "word": "backpack",
-      "proposedParts": [
-        "back",
-        "pack"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-015",
-      "mode": "syllables",
-      "word": "lunchbox",
-      "proposedParts": [
-        "lunch",
-        "box"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-016",
-      "mode": "syllables",
-      "word": "playground",
-      "proposedParts": [
-        "play",
-        "ground"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-017",
-      "mode": "syllables",
-      "word": "football",
-      "proposedParts": [
-        "foot",
-        "ball"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-018",
-      "mode": "syllables",
-      "word": "bicycle",
-      "proposedParts": [
-        "bi",
-        "cy",
-        "cle"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-019",
-      "mode": "syllables",
-      "word": "ladybird",
-      "proposedParts": [
-        "la",
-        "dy",
-        "bird"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-020",
+      "id": "en-AU-syllables-004",
       "mode": "syllables",
       "word": "paddock",
       "proposedParts": [
@@ -1575,7 +1352,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-021",
+      "id": "en-AU-syllables-005",
       "mode": "syllables",
       "word": "biscuit",
       "proposedParts": [
@@ -1591,24 +1368,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-022",
-      "mode": "syllables",
-      "word": "barbecue",
-      "proposedParts": [
-        "bar",
-        "be",
-        "cue"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-023",
+      "id": "en-AU-syllables-006",
       "mode": "syllables",
       "word": "seashell",
       "proposedParts": [
@@ -1624,24 +1384,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-024",
-      "mode": "syllables",
-      "word": "boomerang",
-      "proposedParts": [
-        "boom",
-        "er",
-        "ang"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-025",
+      "id": "en-AU-syllables-007",
       "mode": "syllables",
       "word": "billabong",
       "proposedParts": [
@@ -1658,7 +1401,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-026",
+      "id": "en-AU-syllables-008",
       "mode": "syllables",
       "word": "lifeguard",
       "proposedParts": [
@@ -1674,7 +1417,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-027",
+      "id": "en-AU-syllables-009",
       "mode": "syllables",
       "word": "sunscreen",
       "proposedParts": [
@@ -1690,7 +1433,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-028",
+      "id": "en-AU-syllables-010",
       "mode": "syllables",
       "word": "swimming",
       "proposedParts": [
@@ -1706,40 +1449,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-029",
-      "mode": "syllables",
-      "word": "picnic",
-      "proposedParts": [
-        "pic",
-        "nic"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-030",
-      "mode": "syllables",
-      "word": "lemonade",
-      "proposedParts": [
-        "lem",
-        "on",
-        "ade"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-031",
+      "id": "en-AU-syllables-011",
       "mode": "syllables",
       "word": "tadpole",
       "proposedParts": [
@@ -1755,7 +1465,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-032",
+      "id": "en-AU-syllables-012",
       "mode": "syllables",
       "word": "rainforest",
       "proposedParts": [
@@ -1772,7 +1482,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-033",
+      "id": "en-AU-syllables-013",
       "mode": "syllables",
       "word": "caravan",
       "proposedParts": [
@@ -1789,7 +1499,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-034",
+      "id": "en-AU-syllables-014",
       "mode": "syllables",
       "word": "pumpkin",
       "proposedParts": [
@@ -1805,7 +1515,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-035",
+      "id": "en-AU-syllables-015",
       "mode": "syllables",
       "word": "morning",
       "proposedParts": [
@@ -1821,7 +1531,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-036",
+      "id": "en-AU-syllables-016",
       "mode": "syllables",
       "word": "pancake",
       "proposedParts": [
@@ -1837,40 +1547,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-037",
-      "mode": "syllables",
-      "word": "balloon",
-      "proposedParts": [
-        "bal",
-        "loon"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-038",
-      "mode": "syllables",
-      "word": "triangle",
-      "proposedParts": [
-        "tri",
-        "an",
-        "gle"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-039",
+      "id": "en-AU-syllables-017",
       "mode": "syllables",
       "word": "calendar",
       "proposedParts": [
@@ -1887,7 +1564,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-040",
+      "id": "en-AU-syllables-018",
       "mode": "syllables",
       "word": "rainwater",
       "proposedParts": [
@@ -1904,7 +1581,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-041",
+      "id": "en-AU-syllables-019",
       "mode": "syllables",
       "word": "riverbank",
       "proposedParts": [
@@ -1921,7 +1598,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-042",
+      "id": "en-AU-syllables-020",
       "mode": "syllables",
       "word": "ambulance",
       "proposedParts": [
@@ -1938,7 +1615,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-043",
+      "id": "en-AU-syllables-021",
       "mode": "syllables",
       "word": "seahorse",
       "proposedParts": [
@@ -1954,56 +1631,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-044",
-      "mode": "syllables",
-      "word": "starfish",
-      "proposedParts": [
-        "star",
-        "fish"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-045",
-      "mode": "syllables",
-      "word": "jellyfish",
-      "proposedParts": [
-        "jel",
-        "ly",
-        "fish"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-046",
-      "mode": "syllables",
-      "word": "lighthouse",
-      "proposedParts": [
-        "light",
-        "house"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-047",
+      "id": "en-AU-syllables-022",
       "mode": "syllables",
       "word": "mountain",
       "proposedParts": [
@@ -2019,24 +1647,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-048",
-      "mode": "syllables",
-      "word": "sandcastle",
-      "proposedParts": [
-        "sand",
-        "cas",
-        "tle"
-      ],
-      "count": 3,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-049",
+      "id": "en-AU-syllables-023",
       "mode": "syllables",
       "word": "schoolbag",
       "proposedParts": [
@@ -2052,23 +1663,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-050",
-      "mode": "syllables",
-      "word": "scooter",
-      "proposedParts": [
-        "scoot",
-        "er"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-051",
+      "id": "en-AU-syllables-024",
       "mode": "syllables",
       "word": "skateboard",
       "proposedParts": [
@@ -2084,7 +1679,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-052",
+      "id": "en-AU-syllables-025",
       "mode": "syllables",
       "word": "milkshake",
       "proposedParts": [
@@ -2100,39 +1695,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-053",
-      "mode": "syllables",
-      "word": "toothpaste",
-      "proposedParts": [
-        "tooth",
-        "paste"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-054",
-      "mode": "syllables",
-      "word": "sunhat",
-      "proposedParts": [
-        "sun",
-        "hat"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-055",
+      "id": "en-AU-syllables-026",
       "mode": "syllables",
       "word": "pencilcase",
       "proposedParts": [
@@ -2149,39 +1712,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-056",
-      "mode": "syllables",
-      "word": "bedroom",
-      "proposedParts": [
-        "bed",
-        "room"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-057",
-      "mode": "syllables",
-      "word": "footpath",
-      "proposedParts": [
-        "foot",
-        "path"
-      ],
-      "count": 2,
-      "clue": "How many syllables do you hear?",
-      "locale": "en-AU",
-      "sourceOnly": true,
-      "playable": false,
-      "phonologyApproved": false,
-      "realVoiceApproved": false
-    },
-    {
-      "id": "en-AU-syllables-058",
+      "id": "en-AU-syllables-027",
       "mode": "syllables",
       "word": "classroom",
       "proposedParts": [
@@ -2197,7 +1728,7 @@
       "realVoiceApproved": false
     },
     {
-      "id": "en-AU-syllables-059",
+      "id": "en-AU-syllables-028",
       "mode": "syllables",
       "word": "timetable",
       "proposedParts": [
@@ -2212,11 +1743,566 @@
       "playable": false,
       "phonologyApproved": false,
       "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-029",
+      "mode": "syllables",
+      "word": "doorstep",
+      "proposedParts": [
+        "door",
+        "step"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-030",
+      "mode": "syllables",
+      "word": "doormat",
+      "proposedParts": [
+        "door",
+        "mat"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-031",
+      "mode": "syllables",
+      "word": "beehive",
+      "proposedParts": [
+        "bee",
+        "hive"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-032",
+      "mode": "syllables",
+      "word": "backyard",
+      "proposedParts": [
+        "back",
+        "yard"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-033",
+      "mode": "syllables",
+      "word": "bookcase",
+      "proposedParts": [
+        "book",
+        "case"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-034",
+      "mode": "syllables",
+      "word": "windowpane",
+      "proposedParts": [
+        "win",
+        "dow",
+        "pane"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-035",
+      "mode": "syllables",
+      "word": "doorway",
+      "proposedParts": [
+        "door",
+        "way"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-036",
+      "mode": "syllables",
+      "word": "bedtime",
+      "proposedParts": [
+        "bed",
+        "time"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-037",
+      "mode": "syllables",
+      "word": "workshop",
+      "proposedParts": [
+        "work",
+        "shop"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-038",
+      "mode": "syllables",
+      "word": "crayfish",
+      "proposedParts": [
+        "cray",
+        "fish"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-039",
+      "mode": "syllables",
+      "word": "shellfish",
+      "proposedParts": [
+        "shell",
+        "fish"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-040",
+      "mode": "syllables",
+      "word": "seaweed",
+      "proposedParts": [
+        "sea",
+        "weed"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-041",
+      "mode": "syllables",
+      "word": "paddle",
+      "proposedParts": [
+        "pad",
+        "dle"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-042",
+      "mode": "syllables",
+      "word": "recess",
+      "proposedParts": [
+        "re",
+        "cess"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-043",
+      "mode": "syllables",
+      "word": "roadside",
+      "proposedParts": [
+        "road",
+        "side"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-044",
+      "mode": "syllables",
+      "word": "footsteps",
+      "proposedParts": [
+        "foot",
+        "steps"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-045",
+      "mode": "syllables",
+      "word": "riverside",
+      "proposedParts": [
+        "riv",
+        "er",
+        "side"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-046",
+      "mode": "syllables",
+      "word": "storybook",
+      "proposedParts": [
+        "sto",
+        "ry",
+        "book"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-047",
+      "mode": "syllables",
+      "word": "bandicoot",
+      "proposedParts": [
+        "ban",
+        "di",
+        "coot"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-048",
+      "mode": "syllables",
+      "word": "rosella",
+      "proposedParts": [
+        "ro",
+        "sel",
+        "la"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-049",
+      "mode": "syllables",
+      "word": "galah",
+      "proposedParts": [
+        "ga",
+        "lah"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-050",
+      "mode": "syllables",
+      "word": "bottlebrush",
+      "proposedParts": [
+        "bot",
+        "tle",
+        "brush"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-051",
+      "mode": "syllables",
+      "word": "wattle",
+      "proposedParts": [
+        "wat",
+        "tle"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-052",
+      "mode": "syllables",
+      "word": "footbridge",
+      "proposedParts": [
+        "foot",
+        "bridge"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-053",
+      "mode": "syllables",
+      "word": "schoolyard",
+      "proposedParts": [
+        "school",
+        "yard"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-054",
+      "mode": "syllables",
+      "word": "headphones",
+      "proposedParts": [
+        "head",
+        "phones"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-055",
+      "mode": "syllables",
+      "word": "cupcake",
+      "proposedParts": [
+        "cup",
+        "cake"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-056",
+      "mode": "syllables",
+      "word": "pillowcase",
+      "proposedParts": [
+        "pil",
+        "low",
+        "case"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-057",
+      "mode": "syllables",
+      "word": "motorbike",
+      "proposedParts": [
+        "mo",
+        "tor",
+        "bike"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-058",
+      "mode": "syllables",
+      "word": "spiderweb",
+      "proposedParts": [
+        "spi",
+        "der",
+        "web"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-059",
+      "mode": "syllables",
+      "word": "pinecone",
+      "proposedParts": [
+        "pine",
+        "cone"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-060",
+      "mode": "syllables",
+      "word": "seawater",
+      "proposedParts": [
+        "sea",
+        "wa",
+        "ter"
+      ],
+      "count": 3,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-061",
+      "mode": "syllables",
+      "word": "bedspread",
+      "proposedParts": [
+        "bed",
+        "spread"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
+    },
+    {
+      "id": "en-AU-syllables-062",
+      "mode": "syllables",
+      "word": "sailboat",
+      "proposedParts": [
+        "sail",
+        "boat"
+      ],
+      "count": 2,
+      "clue": "How many syllables do you hear?",
+      "locale": "en-AU",
+      "sourceOnly": true,
+      "playable": false,
+      "phonologyApproved": false,
+      "realVoiceApproved": false
     }
   ],
   "editorialNotes": [
     "Source-only en-AU vocabulary and explicit written syllable-part hypotheses. A readable written split is not proof of the phonetic onset or correct en-AU clapping; do not activate without actual voice/native review.",
     "Avoid unapproved split words beach ball and gum tree; candidate spellings removed prior to the draft milestone.",
-    "No new images or recorded audio. All responses require app integration, TTS verification and real device tests."
+    "No new images or recorded audio. All responses require app integration, TTS verification and real device tests.",
+    "Additional duplicate screening compared current source drafts with the 14:00 local ZIP's 250 sentence and 250 syllable source candidates. Removed 31 overlapping syllable targets; the prior 60 sentences have zero exact matches. New syllabus-only words are still pronunciation hypotheses."
   ]
 }
