@@ -1,0 +1,2766 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "en-AU",
+  "mode": "ending",
+  "createdDate": "2026-11-23",
+  "scheduledPass": "2026-11-23T22:46:00+01:00",
+  "baseMainSha": "8cd1a6bdc0f2c4bb701572e99b2458e792f45670",
+  "sourceStatus": "isolated-inactive-candidate",
+  "sourceComparison": {
+    "mainEndingRows": 96,
+    "mainEndingBlob": "687fdd900f262d31f368119ba7a7b5e02ea54189",
+    "pictureBlob": "658193b306c0b690234961d9b123e5994ac80183",
+    "contrastBlob": "67775b665d704603aca490134ff0f5199c2e0f7d",
+    "previousPRs": [
+      {
+        "number": 91,
+        "head": "d4d9050fd27fe8e5ca5124ea3f6933d7d357a627",
+        "path": "src/content/soundPlay/en-AU-final-sounds-20261122-1603-draft.json",
+        "sha": "423f1f1129192d14b385c471ac7da5541dc3f89e",
+        "rows": 51
+      },
+      {
+        "number": 105,
+        "head": "0f4509c4d655fb59415154d4e18584fda36cc35b",
+        "path": "src/content/soundPlay/en-au-ending-50-20261123-draft.json",
+        "sha": "ce91012931d26418be8bc90b83d80f8876b0fcac",
+        "rows": 50
+      },
+      {
+        "number": 119,
+        "head": "87950e2926eb101c262441d1e8b79c0bd42c80af",
+        "path": "src/content/soundPlay/en-au-ending-101-150-20261123-draft.json",
+        "sha": "7cd055dd77fb171ed3255ab70e346fd7cb054045",
+        "rows": 50
+      },
+      {
+        "number": 123,
+        "head": "37e561ab0cfa4083bb0c99ec54809590ae077feb",
+        "path": "src/content/soundPlay/en-au-ending-151-200-20261123-draft.json",
+        "sha": "691c665ffcffde2083066a5d2f9f523a4e529edb",
+        "rows": 50
+      }
+    ],
+    "previousDistinctDirectionalPairs": 296,
+    "localHistoricalPackagesCompared": false
+  },
+  "counts": {
+    "authored": 50,
+    "newComparedPairs": 50,
+    "playable": 0,
+    "mainAdded": 0,
+    "newImages": 0,
+    "newAudio": 0
+  },
+  "acceptance": {
+    "nativeSpeechApproved": false,
+    "actualAudioVerified": false,
+    "picturesApproved": false,
+    "browserVerified": false,
+    "physicalDeviceVerified": false
+  },
+  "countingPolicy": "Distinct cue–answer pairs; reject reversed prior pairs too. No permutations counted. Existing image keys are not approved assets.",
+  "entries": [
+    {
+      "id": "soundplay.en-AU.ending.source.201",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "boot",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"boot\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "chestnut",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "chestnut",
+          "emoji": "🌰",
+          "finalIPA": "/t/",
+          "imageConcept": "One chestnut, not a generic pile of nuts.",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "boot and chestnut finish with /t/ in the intended isolated Australian English words. One chestnut, not a generic pile of nuts. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /t/."
+        },
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.202",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "root",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"root\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "carrot",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "carrot",
+          "emoji": "🥕",
+          "finalIPA": "/t/",
+          "imageConcept": "One orange carrot.",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "root and carrot finish with /t/ in the intended isolated Australian English words. One orange carrot. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /t/."
+        },
+        {
+          "word": "bell",
+          "finalIPA": "/l/",
+          "reason": "bell finishes with /l/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.203",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "book",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"book\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "joystick",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "joystick",
+          "emoji": "🕹",
+          "finalIPA": "/k/",
+          "imageConcept": "Game controller with a stick, not a gamepad.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "book and joystick finish with /k/ in the intended isolated Australian English words. Game controller with a stick, not a gamepad. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /k/."
+        },
+        {
+          "word": "mouse",
+          "finalIPA": "/s/",
+          "reason": "mouse finishes with /s/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.204",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "milk",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"milk\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "brick",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "brick",
+          "emoji": "🧱",
+          "finalIPA": "/k/",
+          "imageConcept": "One rectangular building brick.",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "milk and brick finish with /k/ in the intended isolated Australian English words. One rectangular building brick. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "bed",
+          "finalIPA": "/d/",
+          "reason": "bed finishes with /d/, not /k/."
+        },
+        {
+          "word": "leaf",
+          "finalIPA": "/f/",
+          "reason": "leaf finishes with /f/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.205",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "beak",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"beak\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "skunk",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        },
+        {
+          "word": "skunk",
+          "emoji": "🦨",
+          "finalIPA": "/k/",
+          "imageConcept": "A black-and-white skunk.",
+          "pictureApproved": false
+        },
+        {
+          "word": "rose",
+          "emoji": "🌹",
+          "finalIPA": "/z/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "beak and skunk finish with /k/ in the intended isolated Australian English words. A black-and-white skunk. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /k/."
+        },
+        {
+          "word": "rose",
+          "finalIPA": "/z/",
+          "reason": "rose finishes with /z/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.206",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "lake",
+      "cueFinalIPA": "/k/",
+      "spokenPrompt": "Listen to \"lake\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "locked padlock",
+      "answerFinalIPA": "/k/",
+      "pictureChoices": [
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "locked padlock",
+          "emoji": "🔒",
+          "finalIPA": "/k/",
+          "imageConcept": "Closed padlock; lock also ends in /k/.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "lake and locked padlock finish with /k/ in the intended isolated Australian English words. Closed padlock; lock also ends in /k/. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /k/."
+        },
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /k/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.207",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bus",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"bus\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "toolbox",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "toolbox",
+          "emoji": "🧰",
+          "finalIPA": "/s/",
+          "imageConcept": "Toolbox, not a tool kit; final cluster /ks/.",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "bus and toolbox finish with /s/ in the intended isolated Australian English words. Toolbox, not a tool kit; final cluster /ks/. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /s/."
+        },
+        {
+          "word": "bell",
+          "finalIPA": "/l/",
+          "reason": "bell finishes with /l/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.208",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "road",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"road\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "child",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "child",
+          "emoji": "🧒",
+          "finalIPA": "/d/",
+          "imageConcept": "One child; kid also ends in /d/.",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "road and child finish with /d/ in the intended isolated Australian English words. One child; kid also ends in /d/. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /d/."
+        },
+        {
+          "word": "mouse",
+          "finalIPA": "/s/",
+          "reason": "mouse finishes with /s/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.209",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "seed",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"seed\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "squid",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        },
+        {
+          "word": "squid",
+          "emoji": "🦑",
+          "finalIPA": "/d/",
+          "imageConcept": "Squid with tentacles, not an octopus.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "seed and squid finish with /d/ in the intended isolated Australian English words. Squid with tentacles, not an octopus. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "leaf",
+          "finalIPA": "/f/",
+          "reason": "leaf finishes with /f/, not /d/."
+        },
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.210",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "mud",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"mud\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "shield",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "shield",
+          "emoji": "🛡",
+          "finalIPA": "/d/",
+          "imageConcept": "One protective shield.",
+          "pictureApproved": false
+        },
+        {
+          "word": "rose",
+          "emoji": "🌹",
+          "finalIPA": "/z/",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "mud and shield finish with /d/ in the intended isolated Australian English words. One protective shield. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "rose",
+          "finalIPA": "/z/",
+          "reason": "rose finishes with /z/, not /d/."
+        },
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.211",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "pond",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"pond\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "thread",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "thread",
+          "emoji": "🧵",
+          "finalIPA": "/d/",
+          "imageConcept": "Spool of thread; distinguish from yarn.",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "pond and thread finish with /d/ in the intended isolated Australian English words. Spool of thread; distinguish from yarn. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /d/."
+        },
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.212",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bed",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"bed\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "lizard",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "lizard",
+          "emoji": "🦎",
+          "finalIPA": "/d/",
+          "imageConcept": "One lizard.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "bed and lizard finish with /d/ in the intended isolated Australian English words. One lizard. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "bell",
+          "finalIPA": "/l/",
+          "reason": "bell finishes with /l/, not /d/."
+        },
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.213",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "log",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"log\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "hedgehog",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "hedgehog",
+          "emoji": "🦔",
+          "finalIPA": "/g/",
+          "imageConcept": "Hedgehog with spines.",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        },
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "log and hedgehog finish with /g/ in the intended isolated Australian English words. Hedgehog with spines. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /g/."
+        },
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.214",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bag",
+      "cueFinalIPA": "/g/",
+      "spokenPrompt": "Listen to \"bag\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "egg",
+      "answerFinalIPA": "/g/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "egg",
+          "emoji": "🥚",
+          "finalIPA": "/g/",
+          "imageConcept": "One whole egg.",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "bag and egg finish with /g/ in the intended isolated Australian English words. One whole egg. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /g/."
+        },
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /g/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.215",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "cap",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"cap\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "harp",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "harp",
+          "emoji": "🪉",
+          "finalIPA": "/p/",
+          "imageConcept": "Harp with strings, not another string instrument.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "cap and harp finish with /p/ in the intended isolated Australian English words. Harp with strings, not another string instrument. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /p/."
+        },
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.216",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "map",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"map\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "tulip",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "tulip",
+          "emoji": "🌷",
+          "finalIPA": "/p/",
+          "imageConcept": "Tulip with a cup-shaped bloom.",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "map and tulip finish with /p/ in the intended isolated Australian English words. Tulip with a cup-shaped bloom. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /p/."
+        },
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.217",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "cup",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"cup\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "envelope",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "envelope",
+          "emoji": "✉",
+          "finalIPA": "/p/",
+          "imageConcept": "One paper envelope, not a letter or mail.",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "cup and envelope finish with /p/ in the intended isolated Australian English words. One paper envelope, not a letter or mail. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /p/."
+        },
+        {
+          "word": "mouse",
+          "finalIPA": "/s/",
+          "reason": "mouse finishes with /s/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.218",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "jam",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"jam\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "tram",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "tram",
+          "emoji": "🚊",
+          "finalIPA": "/m/",
+          "imageConcept": "A tram on rails, not a train.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "jam and tram finish with /m/ in the intended isolated Australian English words. A tram on rails, not a train. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "bed",
+          "finalIPA": "/d/",
+          "reason": "bed finishes with /d/, not /m/."
+        },
+        {
+          "word": "leaf",
+          "finalIPA": "/f/",
+          "reason": "leaf finishes with /f/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.219",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "time",
+      "cueFinalIPA": "/m/",
+      "spokenPrompt": "Listen to \"time\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "lime",
+      "answerFinalIPA": "/m/",
+      "pictureChoices": [
+        {
+          "word": "lime",
+          "emoji": "🍋‍🟩",
+          "finalIPA": "/m/",
+          "imageConcept": "Green lime fruit; confirm the joined emoji.",
+          "pictureApproved": false
+        },
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        },
+        {
+          "word": "rose",
+          "emoji": "🌹",
+          "finalIPA": "/z/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "time and lime finish with /m/ in the intended isolated Australian English words. Green lime fruit; confirm the joined emoji. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /m/."
+        },
+        {
+          "word": "rose",
+          "finalIPA": "/z/",
+          "reason": "rose finishes with /z/, not /m/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.220",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "sun",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"sun\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "penguin",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "penguin",
+          "emoji": "🐧",
+          "finalIPA": "/n/",
+          "imageConcept": "One penguin.",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "sun and penguin finish with /n/ in the intended isolated Australian English words. One penguin. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /n/."
+        },
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.221",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "rain",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"rain\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "ribbon",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "ribbon",
+          "emoji": "🎀",
+          "finalIPA": "/n/",
+          "imageConcept": "Ribbon tied into a bow; replay intended label.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "rain and ribbon finish with /n/ in the intended isolated Australian English words. Ribbon tied into a bow; replay intended label. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "bell",
+          "finalIPA": "/l/",
+          "reason": "bell finishes with /l/, not /n/."
+        },
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.222",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "pen",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"pen\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "melon",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "melon",
+          "emoji": "🍈",
+          "finalIPA": "/n/",
+          "imageConcept": "Melon fruit, not watermelon.",
+          "pictureApproved": false
+        },
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "pen and melon finish with /n/ in the intended isolated Australian English words. Melon fruit, not watermelon. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "mouse",
+          "finalIPA": "/s/",
+          "reason": "mouse finishes with /s/, not /n/."
+        },
+        {
+          "word": "frog",
+          "finalIPA": "/g/",
+          "reason": "frog finishes with /g/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.223",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "green",
+      "cueFinalIPA": "/n/",
+      "spokenPrompt": "Listen to \"green\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "dragon",
+      "answerFinalIPA": "/n/",
+      "pictureChoices": [
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dragon",
+          "emoji": "🐉",
+          "finalIPA": "/n/",
+          "imageConcept": "One dragon.",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "green and dragon finish with /n/ in the intended isolated Australian English words. One dragon. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "leaf",
+          "finalIPA": "/f/",
+          "reason": "leaf finishes with /f/, not /n/."
+        },
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /n/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.224",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "ice",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"ice\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "compass",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "rose",
+          "emoji": "🌹",
+          "finalIPA": "/z/",
+          "pictureApproved": false
+        },
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "compass",
+          "emoji": "🧭",
+          "finalIPA": "/s/",
+          "imageConcept": "Navigation compass, not a clock.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "ice and compass finish with /s/ in the intended isolated Australian English words. Navigation compass, not a clock. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "rose",
+          "finalIPA": "/z/",
+          "reason": "rose finishes with /z/, not /s/."
+        },
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.225",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bus",
+      "cueFinalIPA": "/s/",
+      "spokenPrompt": "Listen to \"bus\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "octopus",
+      "answerFinalIPA": "/s/",
+      "pictureChoices": [
+        {
+          "word": "octopus",
+          "emoji": "🐙",
+          "finalIPA": "/s/",
+          "imageConcept": "Octopus with eight arms.",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "bus and octopus finish with /s/ in the intended isolated Australian English words. Octopus with eight arms. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /s/."
+        },
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /s/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.226",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "buzz",
+      "cueFinalIPA": "/z/",
+      "spokenPrompt": "Listen to \"buzz\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "beans",
+      "answerFinalIPA": "/z/",
+      "pictureChoices": [
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        },
+        {
+          "word": "beans",
+          "emoji": "🫘",
+          "finalIPA": "/z/",
+          "imageConcept": "Several beans; plural label intentional.",
+          "pictureApproved": false
+        },
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "buzz and beans finish with /z/ in the intended isolated Australian English words. Several beans; plural label intentional. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "bell",
+          "finalIPA": "/l/",
+          "reason": "bell finishes with /l/, not /z/."
+        },
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /z/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.227",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "rose",
+      "cueFinalIPA": "/z/",
+      "spokenPrompt": "Listen to \"rose\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "cherries",
+      "answerFinalIPA": "/z/",
+      "pictureChoices": [
+        {
+          "word": "mouse",
+          "emoji": "🐁",
+          "finalIPA": "/s/",
+          "pictureApproved": false
+        },
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "cherries",
+          "emoji": "🍒",
+          "finalIPA": "/z/",
+          "imageConcept": "Cherries; plural label intentional.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "rose and cherries finish with /z/ in the intended isolated Australian English words. Cherries; plural label intentional. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "mouse",
+          "finalIPA": "/s/",
+          "reason": "mouse finishes with /s/, not /z/."
+        },
+        {
+          "word": "frog",
+          "finalIPA": "/g/",
+          "reason": "frog finishes with /g/, not /z/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.228",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "nose",
+      "cueFinalIPA": "/z/",
+      "spokenPrompt": "Listen to \"nose\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "gloves",
+      "answerFinalIPA": "/z/",
+      "pictureChoices": [
+        {
+          "word": "gloves",
+          "emoji": "🧤",
+          "finalIPA": "/z/",
+          "imageConcept": "Pair of gloves; plural label intentional.",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "nose and gloves finish with /z/ in the intended isolated Australian English words. Pair of gloves; plural label intentional. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "leaf",
+          "finalIPA": "/f/",
+          "reason": "leaf finishes with /f/, not /z/."
+        },
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /z/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.229",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bell",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"bell\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "camel",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "camel",
+          "emoji": "🐪",
+          "finalIPA": "/l/",
+          "imageConcept": "One camel.",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "bell and camel finish with /l/ in the intended isolated Australian English words. One camel. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /l/."
+        },
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.230",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "tail",
+      "cueFinalIPA": "/l/",
+      "spokenPrompt": "Listen to \"tail\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "pretzel",
+      "answerFinalIPA": "/l/",
+      "pictureChoices": [
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "pretzel",
+          "emoji": "🥨",
+          "finalIPA": "/l/",
+          "imageConcept": "Twisted pretzel.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "tail and pretzel finish with /l/ in the intended isolated Australian English words. Twisted pretzel. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /l/."
+        },
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /l/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.231",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "roof",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"roof\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "scarf",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "scarf",
+          "emoji": "🧣",
+          "finalIPA": "/f/",
+          "imageConcept": "One neck scarf.",
+          "pictureApproved": false
+        },
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "roof and scarf finish with /f/ in the intended isolated Australian English words. One neck scarf. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /f/."
+        },
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.232",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "off",
+      "cueFinalIPA": "/f/",
+      "spokenPrompt": "Listen to \"off\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "giraffe",
+      "answerFinalIPA": "/f/",
+      "pictureChoices": [
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "giraffe",
+          "emoji": "🦒",
+          "finalIPA": "/f/",
+          "imageConcept": "One giraffe with long neck.",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "off and giraffe finish with /f/ in the intended isolated Australian English words. One giraffe with long neck. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "frog",
+          "finalIPA": "/g/",
+          "reason": "frog finishes with /g/, not /f/."
+        },
+        {
+          "word": "bed",
+          "finalIPA": "/d/",
+          "reason": "bed finishes with /d/, not /f/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.233",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "fish",
+      "cueFinalIPA": "/ʃ/",
+      "spokenPrompt": "Listen to \"fish\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "toothbrush",
+      "answerFinalIPA": "/ʃ/",
+      "pictureChoices": [
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        },
+        {
+          "word": "rose",
+          "emoji": "🌹",
+          "finalIPA": "/z/",
+          "pictureApproved": false
+        },
+        {
+          "word": "toothbrush",
+          "emoji": "🪥",
+          "finalIPA": "/ʃ/",
+          "imageConcept": "One toothbrush.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "fish and toothbrush finish with /ʃ/ in the intended isolated Australian English words. One toothbrush. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /ʃ/."
+        },
+        {
+          "word": "rose",
+          "finalIPA": "/z/",
+          "reason": "rose finishes with /z/, not /ʃ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.234",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "splash",
+      "cueFinalIPA": "/ʃ/",
+      "spokenPrompt": "Listen to \"splash\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "paintbrush",
+      "answerFinalIPA": "/ʃ/",
+      "pictureChoices": [
+        {
+          "word": "paintbrush",
+          "emoji": "🖌",
+          "finalIPA": "/ʃ/",
+          "imageConcept": "Artist's paintbrush, not a toothbrush.",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "splash and paintbrush finish with /ʃ/ in the intended isolated Australian English words. Artist's paintbrush, not a toothbrush. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /ʃ/."
+        },
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /ʃ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.235",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "beach",
+      "cueFinalIPA": "/tʃ/",
+      "spokenPrompt": "Listen to \"beach\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "crutch",
+      "answerFinalIPA": "/tʃ/",
+      "pictureChoices": [
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        },
+        {
+          "word": "crutch",
+          "emoji": "🩼",
+          "finalIPA": "/tʃ/",
+          "imageConcept": "One walking crutch.",
+          "pictureApproved": false
+        },
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "beach and crutch finish with /tʃ/ in the intended isolated Australian English words. One walking crutch. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /tʃ/."
+        },
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /tʃ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.236",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "catch",
+      "cueFinalIPA": "/tʃ/",
+      "spokenPrompt": "Listen to \"catch\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "watch",
+      "answerFinalIPA": "/tʃ/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "watch",
+          "emoji": "⌚",
+          "finalIPA": "/tʃ/",
+          "imageConcept": "A wristwatch.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "catch and watch finish with /tʃ/ in the intended isolated Australian English words. A wristwatch. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /tʃ/."
+        },
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /tʃ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.237",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bridge",
+      "cueFinalIPA": "/dʒ/",
+      "spokenPrompt": "Listen to \"bridge\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "sponge",
+      "answerFinalIPA": "/dʒ/",
+      "pictureChoices": [
+        {
+          "word": "sponge",
+          "emoji": "🧽",
+          "finalIPA": "/dʒ/",
+          "imageConcept": "One cleaning sponge.",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "bridge and sponge finish with /dʒ/ in the intended isolated Australian English words. One cleaning sponge. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /dʒ/."
+        },
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /dʒ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.238",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "page",
+      "cueFinalIPA": "/dʒ/",
+      "spokenPrompt": "Listen to \"page\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "judge",
+      "answerFinalIPA": "/dʒ/",
+      "pictureChoices": [
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "judge",
+          "emoji": "🧑‍⚖️",
+          "finalIPA": "/dʒ/",
+          "imageConcept": "Judge wearing court clothing; check recognition.",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "page and judge finish with /dʒ/ in the intended isolated Australian English words. Judge wearing court clothing; check recognition. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /dʒ/."
+        },
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /dʒ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.239",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "song",
+      "cueFinalIPA": "/ŋ/",
+      "spokenPrompt": "Listen to \"song\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "tongue",
+      "answerFinalIPA": "/ŋ/",
+      "pictureChoices": [
+        {
+          "word": "frog",
+          "emoji": "🐸",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "tongue",
+          "emoji": "👅",
+          "finalIPA": "/ŋ/",
+          "imageConcept": "Tongue, not mouth.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "song and tongue finish with /ŋ/ in the intended isolated Australian English words. Tongue, not mouth. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "frog",
+          "finalIPA": "/g/",
+          "reason": "frog finishes with /g/, not /ŋ/."
+        },
+        {
+          "word": "bed",
+          "finalIPA": "/d/",
+          "reason": "bed finishes with /d/, not /ŋ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.240",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "ring",
+      "cueFinalIPA": "/ŋ/",
+      "spokenPrompt": "Listen to \"ring\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "wing",
+      "answerFinalIPA": "/ŋ/",
+      "pictureChoices": [
+        {
+          "word": "wing",
+          "emoji": "🪽",
+          "finalIPA": "/ŋ/",
+          "imageConcept": "One bird wing, not whole bird.",
+          "pictureApproved": false
+        },
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        },
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "ring and wing finish with /ŋ/ in the intended isolated Australian English words. One bird wing, not whole bird. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /ŋ/."
+        },
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /ŋ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.241",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bath",
+      "cueFinalIPA": "/θ/",
+      "spokenPrompt": "Listen to \"bath\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "sloth",
+      "answerFinalIPA": "/θ/",
+      "pictureChoices": [
+        {
+          "word": "cat",
+          "emoji": "🐈",
+          "finalIPA": "/t/",
+          "pictureApproved": false
+        },
+        {
+          "word": "sloth",
+          "emoji": "🦥",
+          "finalIPA": "/θ/",
+          "imageConcept": "One sloth; local vowel variants retain /θ/.",
+          "pictureApproved": false
+        },
+        {
+          "word": "dog",
+          "emoji": "🐕",
+          "finalIPA": "/g/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "bath and sloth finish with /θ/ in the intended isolated Australian English words. One sloth; local vowel variants retain /θ/. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "cat",
+          "finalIPA": "/t/",
+          "reason": "cat finishes with /t/, not /θ/."
+        },
+        {
+          "word": "dog",
+          "finalIPA": "/g/",
+          "reason": "dog finishes with /g/, not /θ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.242",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "mouth",
+      "cueFinalIPA": "/θ/",
+      "spokenPrompt": "Listen to \"mouth\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "tooth",
+      "answerFinalIPA": "/θ/",
+      "pictureChoices": [
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "tooth",
+          "emoji": "🦷",
+          "finalIPA": "/θ/",
+          "imageConcept": "One tooth.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "mouth and tooth finish with /θ/ in the intended isolated Australian English words. One tooth. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /θ/."
+        },
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /θ/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.243",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "five",
+      "cueFinalIPA": "/v/",
+      "spokenPrompt": "Listen to \"five\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "dove",
+      "answerFinalIPA": "/v/",
+      "pictureChoices": [
+        {
+          "word": "dove",
+          "emoji": "🕊",
+          "finalIPA": "/v/",
+          "imageConcept": "Dove; check alternative label pigeon.",
+          "pictureApproved": false
+        },
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "five and dove finish with /v/ in the intended isolated Australian English words. Dove; check alternative label pigeon. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /v/."
+        },
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /v/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.244",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "cab",
+      "cueFinalIPA": "/b/",
+      "spokenPrompt": "Listen to \"cab\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "crab",
+      "answerFinalIPA": "/b/",
+      "pictureChoices": [
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        },
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "imageConcept": "Crab with claws.",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "cab and crab finish with /b/ in the intended isolated Australian English words. Crab with claws. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /b/."
+        },
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /b/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.245",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "red",
+      "cueFinalIPA": "/d/",
+      "spokenPrompt": "Listen to \"red\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "bread",
+      "answerFinalIPA": "/d/",
+      "pictureChoices": [
+        {
+          "word": "soap",
+          "emoji": "🧼",
+          "finalIPA": "/p/",
+          "pictureApproved": false
+        },
+        {
+          "word": "drum",
+          "emoji": "🥁",
+          "finalIPA": "/m/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bread",
+          "emoji": "🍞",
+          "finalIPA": "/d/",
+          "imageConcept": "Loaf of bread; bread is spoken label.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "red and bread finish with /d/ in the intended isolated Australian English words. Loaf of bread; bread is spoken label. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "soap",
+          "finalIPA": "/p/",
+          "reason": "soap finishes with /p/, not /d/."
+        },
+        {
+          "word": "drum",
+          "finalIPA": "/m/",
+          "reason": "drum finishes with /m/, not /d/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.246",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "lip",
+      "cueFinalIPA": "/p/",
+      "spokenPrompt": "Listen to \"lip\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "clamp",
+      "answerFinalIPA": "/p/",
+      "pictureChoices": [
+        {
+          "word": "clamp",
+          "emoji": "🗜",
+          "finalIPA": "/p/",
+          "imageConcept": "Mechanical clamp; distinguish from vice.",
+          "pictureApproved": false
+        },
+        {
+          "word": "bed",
+          "emoji": "🛏",
+          "finalIPA": "/d/",
+          "pictureApproved": false
+        },
+        {
+          "word": "leaf",
+          "emoji": "🍃",
+          "finalIPA": "/f/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "lip and clamp finish with /p/ in the intended isolated Australian English words. Mechanical clamp; distinguish from vice. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "bed",
+          "finalIPA": "/d/",
+          "reason": "bed finishes with /d/, not /p/."
+        },
+        {
+          "word": "leaf",
+          "finalIPA": "/f/",
+          "reason": "leaf finishes with /f/, not /p/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.247",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "net",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"net\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "magnet",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        },
+        {
+          "word": "magnet",
+          "emoji": "🧲",
+          "finalIPA": "/t/",
+          "imageConcept": "Horseshoe magnet.",
+          "pictureApproved": false
+        },
+        {
+          "word": "rose",
+          "emoji": "🌹",
+          "finalIPA": "/z/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "net and magnet finish with /t/ in the intended isolated Australian English words. Horseshoe magnet. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /t/."
+        },
+        {
+          "word": "rose",
+          "finalIPA": "/z/",
+          "reason": "rose finishes with /z/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.248",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "seat",
+      "cueFinalIPA": "/t/",
+      "spokenPrompt": "Listen to \"seat\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "rocket",
+      "answerFinalIPA": "/t/",
+      "pictureChoices": [
+        {
+          "word": "moon",
+          "emoji": "🌙",
+          "finalIPA": "/n/",
+          "pictureApproved": false
+        },
+        {
+          "word": "fish",
+          "emoji": "🐟",
+          "finalIPA": "/ʃ/",
+          "pictureApproved": false
+        },
+        {
+          "word": "rocket",
+          "emoji": "🚀",
+          "finalIPA": "/t/",
+          "imageConcept": "Space rocket.",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 2,
+      "phonologyEditorialNote": "seat and rocket finish with /t/ in the intended isolated Australian English words. Space rocket. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "moon",
+          "finalIPA": "/n/",
+          "reason": "moon finishes with /n/, not /t/."
+        },
+        {
+          "word": "fish",
+          "finalIPA": "/ʃ/",
+          "reason": "fish finishes with /ʃ/, not /t/."
+        }
+      ],
+      "pedagogicalLevel": "easy",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.249",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "bee",
+      "cueFinalIPA": "/iː/",
+      "spokenPrompt": "Listen to \"bee\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "key",
+      "answerFinalIPA": "/iː/",
+      "pictureChoices": [
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "imageConcept": "One key; FLEECE vowel, not letter name.",
+          "pictureApproved": false
+        },
+        {
+          "word": "book",
+          "emoji": "📕",
+          "finalIPA": "/k/",
+          "pictureApproved": false
+        },
+        {
+          "word": "bell",
+          "emoji": "🔔",
+          "finalIPA": "/l/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 0,
+      "phonologyEditorialNote": "bee and key finish with /iː/ in the intended isolated Australian English words. One key; FLEECE vowel, not letter name. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "book",
+          "finalIPA": "/k/",
+          "reason": "book finishes with /k/, not /iː/."
+        },
+        {
+          "word": "bell",
+          "finalIPA": "/l/",
+          "reason": "bell finishes with /l/, not /iː/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    },
+    {
+      "id": "soundplay.en-AU.ending.source.250",
+      "workstream": "sound-play",
+      "locale": "en-AU",
+      "mode": "ending",
+      "sourceOnly": true,
+      "playable": false,
+      "cueWord": "blue",
+      "cueFinalIPA": "/uː/",
+      "spokenPrompt": "Listen to \"blue\". Which picture word ends with the same sound?",
+      "visibleQuestion": "Which picture word ends with the same sound?",
+      "answer": "kangaroo",
+      "answerFinalIPA": "/uː/",
+      "pictureChoices": [
+        {
+          "word": "key",
+          "emoji": "🔑",
+          "finalIPA": "/iː/",
+          "pictureApproved": false
+        },
+        {
+          "word": "kangaroo",
+          "emoji": "🦘",
+          "finalIPA": "/uː/",
+          "imageConcept": "One kangaroo; GOOSE vowel.",
+          "pictureApproved": false
+        },
+        {
+          "word": "crab",
+          "emoji": "🦀",
+          "finalIPA": "/b/",
+          "pictureApproved": false
+        }
+      ],
+      "correctIndex": 1,
+      "phonologyEditorialNote": "blue and kangaroo finish with /uː/ in the intended isolated Australian English words. One kangaroo; GOOSE vowel. Actual local voice and alternative labels require review.",
+      "incorrectOptions": [
+        {
+          "word": "key",
+          "finalIPA": "/iː/",
+          "reason": "key finishes with /iː/, not /uː/."
+        },
+        {
+          "word": "crab",
+          "finalIPA": "/b/",
+          "reason": "crab finishes with /b/, not /uː/."
+        }
+      ],
+      "pedagogicalLevel": "medium",
+      "nativeSpeechApproved": false,
+      "ttsVerified": false,
+      "actualAudioVerified": false,
+      "physicalDeviceVerified": false
+    }
+  ]
+}
