@@ -43,7 +43,7 @@ describe("French grammar clues never reveal the exact playable answer", () => {
     const source = read("content/source/pronouns-02-2026-11-03.json");
     const exerciseSource = read("content/source/pronouns-03-2026-11-03.json").entries
       .find((e: { entryId: string }) => e.entryId === id);
-    const canonical = read("src/content/catalog/entries-14.json")
+    const canonical = read("src/content/catalog/meta.json").entryShards.flatMap((file: string) => read("src/content/catalog/" + file))
       .find((e: { entryId: string }) => e.entryId === id);
     for (const pair of [foundation.clueSets[key].fr, source.clueSets[key].fr]) {
       expect(hasExactAnswer(pair.hint, "personne")).toBe(false);
