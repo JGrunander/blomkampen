@@ -1,0 +1,5 @@
+# Bornholmslek :46 – en-AU Sätt ihop ord, nästa källetapp
+
+20 nya olika ordmål, 20 befintliga svarsbilder via nycklar (ingen ny bildfil, ej visuellt godkända). Ingen krock mot 48 olika main-mål inklusive 24 överlappande blend-mål, och 50 #132-mål; union 118 källmål. Öppna sammansättningar är naturliga på engelska. Exempel ice + cream, birthday + cake, computer + mouse. 7/7/6 facitpositioner. Traffic light använder explicit bildnyckel vertical traffic light; kontrollera att runtime-adapter stödjer detta före aktivering. Inga genererade omkastningar räknade.
+
+Bas 8cd1a6bdc0f2c4bb701572e99b2458e792f45670, #132 bef48ababa8f2624ca105557230646572d99b9ff. En första kontroll stoppade en rad med för korta bildbeskrivningar; de förtydligades. 265 V8-strukturassertioner före sparning, 8 avvisade mutationer. Node-skript sparat men inte kört i Node; `node scripts/qa-en-au-compounds-20261123-2346.cjs [hämtad #132-JSON]`. Äldre lokala paket ej fullständigt jämförda. Verkligt australiskt uttal, bild- och barnacceptans, app-Vitest, typkontroll, bygge, faktisk spelväg och iPad kvar. 0 nya i main, 0 spelbara, 0 publicerade. Inga runtime-importer.
