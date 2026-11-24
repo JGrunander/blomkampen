@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const {root,loadTS}=require('./content-tools.cjs');
+const {root,loadTS,validation}=require('./content-tools.cjs');
 const {exerciseHint}=loadTS('src/content/exercises.ts');
 const {formatHintText}=loadTS('src/content/hintOrthography.ts');
 const {normalizeAnswer}=loadTS('src/content/validation.ts');
@@ -12,6 +12,7 @@ function compile(source,bank){
  assert.equal(source.alphabet,'AÁBDÐEÉFGHIÍJKLMNOÓPRSTUÚVXYÝÞÆÖ');
  assert.equal(new Set([...source.alphabet]).size,32);
  const locales=Object.keys(bank.languageVariants);assert.deepEqual(source.clueLocales,[...locales,'is']);
+ const original=source.supportPairOrigin==='original-model-authored';
  const ids=new Set(),answers=new Set(),levels={};
  const entries=source.rows.map(row=>{
   assert(!ids.has(row.entryId)&&!answers.has(row.displayWord));ids.add(row.entryId);answers.add(row.displayWord);
@@ -33,20 +34,38 @@ function compile(source,bank){
   }
   assert.deepEqual(row.acceptedAnswers,[row.displayWord]);
   assert(row.hint.trim()&&row.vagueHint.trim()&&row.hint!==row.vagueHint);
-  const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
-  assert(reference&&reference.displayWord===row.reusedSupportEvidence.answer&&reference.language===row.reusedSupportEvidence.language);
-  assert.equal(reference.partOfSpeech,row.partOfSpeech);assert.equal(reference.exerciseType,'vocabulary');
-  assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds,row.categoryIds);
-  assert.deepEqual(Object.keys(row.hintTranslations),locales);
-  // The runtime adapter applies the established hint orthography rules. Raw
-  // source and adapted bank must agree after that same punctuation formatting.
-  for(const locale of locales){const actual=exerciseHint(bank,reference,locale),saved=row.hintTranslations[locale];assert(actual&&saved);assert.equal(formatHintText(actual.hint,locale),formatHintText(saved.hint,locale));assert.equal(formatHintText(actual.vagueHint,locale),formatHintText(saved.vagueHint,locale));assert(saved.hint.trim()&&saved.vagueHint.trim()&&saved.hint!==saved.vagueHint);}
+  if (original) {
+   assert.equal(row.originalPairEvidence?.origin,'original-model-authored');
+   assert.deepEqual(row.originalPairEvidence.reviewedLocales,source.clueLocales);
+   assert.equal(row.originalPairEvidence.independentNativeAcceptance,false);
+   assert.deepEqual(Object.keys(row.hintTranslations),locales);
+   for(const pair of [{hint:row.hint,vagueHint:row.vagueHint},...Object.values(row.hintTranslations)]){
+    assert(pair.hint.trim()&&pair.vagueHint.trim()&&pair.hint!==pair.vagueHint);
+    for(const text of [pair.hint,pair.vagueHint]){
+     const tokens=normalizeAnswer(text,'is',source.locale).match(/[\p{L}\p{M}]+/gu)??[];
+     assert(!tokens.includes(row.displayWord),'Clue reveals the Icelandic answer');
+    }
+   }
+  } else {
+   const reference=bank.entries.find(e=>e.entryId===row.reusedSupportEvidence.entryId);
+   assert(reference&&reference.displayWord===row.reusedSupportEvidence.answer&&reference.language===row.reusedSupportEvidence.language);
+   assert.equal(reference.partOfSpeech,row.partOfSpeech);assert.equal(reference.exerciseType,'vocabulary');
+   assert.equal(reference.conceptId,row.conceptId);assert.deepEqual(reference.categoryIds,row.categoryIds);
+   assert.deepEqual(Object.keys(row.hintTranslations),locales);
+   // The runtime adapter applies the established hint orthography rules. Raw
+   // source and adapted bank must agree after that same punctuation formatting.
+   for(const locale of locales){const actual=exerciseHint(bank,reference,locale),saved=row.hintTranslations[locale];assert(actual&&saved);assert.equal(formatHintText(actual.hint,locale),formatHintText(saved.hint,locale));assert.equal(formatHintText(actual.vagueHint,locale),formatHintText(saved.vagueHint,locale));assert(saved.hint.trim()&&saved.vagueHint.trim()&&saved.hint!==saved.vagueHint);}
+  }
   levels[row.entryId]={word:row.displayWord,level:row.level};
   const grammar=row.partOfSpeech==='noun'?{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber??'singular'}:row.partOfSpeech==='verb'?{verbForm:'infinitive',answerFormInstruction:row.answerFormInstruction}:{grammaticalGender:row.grammaticalGender,grammaticalNumber:row.grammaticalNumber,grammaticalCase:row.grammaticalCase,adjectiveDegree:row.adjectiveDegree,adjectiveInflection:row.adjectiveInflection,answerFormInstruction:row.answerFormInstruction};
   return {entryId:row.entryId,conceptId:row.conceptId,language:'is',categoryIds:[...row.categoryIds],displayWord:row.displayWord,acceptedAnswers:[...row.acceptedAnswers],hint:row.hint,vagueHint:row.vagueHint,hintTranslations:structuredClone(row.hintTranslations),partOfSpeech:row.partOfSpeech,...grammar,...(row.partOfSpeech==='noun'?{}:{answerFormInstructions:structuredClone(row.answerFormInstructions)}),exerciseType:'vocabulary',inputAlphabetId:'is',reviewStatus:'draft',difficulty:row.level,learningGoals:[]};
  });
  assert.equal(entries.length,source.stagedEntries);
- assert.equal(source.newNativePairs,entries.length);assert.equal(source.reusedSupportPairs,entries.length*locales.length);
+ assert.equal(source.newNativePairs,entries.length);
+ if(original){
+  assert.equal(source.reusedSupportPairs,0);
+  assert.equal(source.newAuthoredSupportPairs,entries.length*locales.length);
+ }else assert.equal(source.reusedSupportPairs,entries.length*locales.length);
  assert.equal(source.sourcePairs,entries.length*(locales.length+1));
  return{stage:source.stage,visibleInLanguageOptions:false,publishedEntries:0,entries,levels:{is:levels},languageDefinition:{locale:'is-IS',name:'Íslenska',alphabet:source.alphabet},clueLocales:source.clueLocales};
 }
@@ -75,5 +94,24 @@ function candidateAnswerInstruction(candidate,entryId,locale){
  assert(['verb','adjective'].includes(entry.partOfSpeech),'No special answer-form instruction');
  const text=entry.answerFormInstructions?.[locale];assert(text?.trim(),'Missing localized answer instruction');return text;
 }
-module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction};
+// Validate the existing nature source during the build, outside the runtime bank.
+function validateIcelandicNatureDraft(bank) {
+ const draft=compile(JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-246.json'),'utf8')),bank);
+ const ids=new Set(bank.entries.map(e=>e.entryId));
+ const nature=bank.categories.find(category=>category.id==='nature');
+ assert(nature,'Missing catalog category nature');
+ for(const entry of draft.entries)assert(!ids.has(entry.entryId),'Icelandic draft ID conflicts with the main catalog');
+ const packageData={
+  schemaVersion:1,packageId:'icelandic-nature-draft',status:'draft',
+  languageVariants:{...bank.languageVariants,is:{...draft.languageDefinition,script:'Latn'}},
+  categories:[{...nature,labels:{...nature.labels,is:'Náttúra'}}],
+  // The catalog schema uses two hint difficulties. The three gameplay levels
+  // stay in the compiled draft's level map.
+  entries:draft.entries.map(entry=>({...entry,difficulty:entry.difficulty==='easy'?'easy':'hard'})),
+ };
+ const result=validation.validatePackage(packageData,{allowIcelandicDraft:true});
+ assert(result.valid,JSON.stringify(result.issues));
+ return draft;
+}
+module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,validateIcelandicNatureDraft};
 if(require.main===module){const s=JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-01.json'),'utf8'));const b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));const c=compile(s,b);console.log(JSON.stringify({stagedEntries:c.entries.length,publishedEntries:0,sourcePairs:c.entries.length*c.clueLocales.length,visible:false,explicitLevelMappings:Object.keys(c.levels.is).length}));}

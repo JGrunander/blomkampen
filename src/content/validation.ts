@@ -89,11 +89,18 @@ export const normalizeAnswer = (value: string, language: ContentLanguage, locale
     : (language === "de" ? value.normalize("NFC").replace(/ß/g, "ẞ") : normalizeOrthography(value, language))
       .trim().replace(/\s+/g, " ").toLocaleUpperCase(locale);
 
-export function validatePackage(input: unknown, options: { forPublication?: boolean; availableMediaIds?: string[]; availableInputModes?: string[]; enabledLanguages?: ContentLanguage[] } = {}) {
+type ValidationPackage = Omit<ContentPackage, "entries" | "languageVariants" | "categories" | "clueSets"> & {
+  entries: Array<Omit<ContentEntry, "language" | "inputAlphabetId"> & { language: string; inputAlphabetId: string }>;
+  languageVariants: Record<string, LanguageDefinition>;
+  categories: Array<Omit<ContentPackage["categories"][number], "labels"> & { labels: Record<string, string> }>;
+  clueSets?: Record<string, Partial<Record<string, { hint: string; vagueHint: string }>>>;
+};
+
+export function validatePackage(input: unknown, options: { forPublication?: boolean; availableMediaIds?: string[]; availableInputModes?: string[]; enabledLanguages?: ContentLanguage[]; allowIcelandicDraft?: boolean } = {}) {
   const issues: ValidationIssue[] = [];
   const fail = (field: string, message: string, entryId?: string) => issues.push({ entryId, field, message });
   if (!input || typeof input !== "object") return { valid: false, issues: [{ field: "package", message: "Expected a JSON object" }] };
-  const p = input as Partial<ContentPackage>;
+  const p = input as Partial<ValidationPackage>;
   if (p.schemaVersion !== 1) fail("schemaVersion", "Unsupported schema version");
   if (typeof p.packageId !== "string" || !p.packageId.trim()) fail("packageId", "Missing package ID");
   if (!Array.isArray(p.categories) || !p.languageVariants || typeof p.languageVariants !== "object" || !Array.isArray(p.entries)) {
@@ -102,18 +109,21 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
   }
   if(p.entries.length>20000 || p.categories.length>2000) return {valid:false,issues:[{field:"package",message:"Package exceeds content limits"}]};
   const establishedLanguages: ContentLanguage[] = ["sv", "en", "sr", "de", "es", "zh-Hans", "ja", "ko", "fr"];
-  const languageIds: ContentLanguage[] = [
+  const allowIcelandicDraft = options.allowIcelandicDraft === true && !options.forPublication;
+  const languageIds: string[] = [
     ...establishedLanguages,
-    ...(p.languageVariants.fi ? ["fi" as const] : []),
-    ...(p.languageVariants.nb ? ["nb" as const] : []),
-    ...(p.languageVariants.da ? ["da" as const] : []),
+    ...(p.languageVariants.fi ? ["fi"] : []),
+    ...(p.languageVariants.nb ? ["nb"] : []),
+    ...(p.languageVariants.da ? ["da"] : []),
+    ...(allowIcelandicDraft && p.languageVariants.is ? ["is"] : []),
   ];
-  for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key as ContentLanguage)) fail("languageVariants",`Unsupported language: ${key}`);
+  const optionalLanguages = new Set(["fi", "nb", "da", "is"]);
+  for(const key of Object.keys(p.languageVariants)) if(!languageIds.includes(key)) fail("languageVariants",`Unsupported language: ${key}`);
   if(p.clueSets!==undefined){
     if(!p.clueSets||typeof p.clueSets!=='object'||Array.isArray(p.clueSets))fail('clueSets','Expected shared meaning clues');
     else for(const [key,set]of Object.entries(p.clueSets))for(const l of languageIds){
       const h=set?.[l];
-      if ((l === "fi" || l === "nb" || l === "da") && h === undefined) continue;
+      if (optionalLanguages.has(l) && h === undefined) continue;
       if(!h||typeof h.hint!=='string'||!h.hint.trim()||typeof h.vagueHint!=='string'||!h.vagueHint.trim()||h.hint===h.vagueHint)fail('clueSets',`Missing or identical direct/indirect clue: ${key}.${l}`);
     }
   }
@@ -124,7 +134,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (!c || typeof c.id !== "string" || !c.id || categories.has(c.id)) { fail("categories", "Missing or duplicate category ID"); continue; }
     categories.add(c.id);
     for (const l of languageIds) if (
-      ((l !== "fi" && l !== "nb" && l !== "da") || c.labels?.[l] !== undefined || p.entries.some(e => e?.language === l && e.categoryIds?.includes(c.id))) &&
+      (!optionalLanguages.has(l) || c.labels?.[l] !== undefined || p.entries.some(e => e?.language === l && e.categoryIds?.includes(c.id))) &&
       (!c.labels || typeof c.labels[l] !== "string" || !c.labels[l].trim())
     ) fail("categories", `Missing ${l} label for ${c.id}`);
   }
@@ -160,6 +170,9 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if (typeof e.conceptId !== "string" || !e.conceptId) fail("conceptId", "Missing concept ID", id);
     if (!languageIds.includes(e.language)) fail("language", "Unsupported language", id);
     if (!languageIds.includes(e.inputAlphabetId)) fail("inputAlphabetId", "Unsupported input alphabet", id);
+    if (allowIcelandicDraft && e.language === "is" && e.reviewStatus !== "draft") {
+      fail("reviewStatus", "Icelandic entries are limited to draft validation", id);
+    }
     if (!Array.isArray(e.categoryIds) || !e.categoryIds.length || e.categoryIds.some(c => !categories.has(c))) fail("categoryIds", "Missing or unknown category", id);
     if (typeof e.displayWord !== "string" || !e.displayWord.trim()) fail("displayWord", "Missing displayed word", id);
     if (typeof e.hint !== "string" || !e.hint.trim()) fail("hint", "Missing hint", id);
@@ -169,7 +182,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
       if(!e.translationEntryIds||typeof e.translationEntryIds!=='object'||Array.isArray(e.translationEntryIds))fail('translationEntryIds','Expected reviewed entry links',id);
       else for(const [language,targetId] of Object.entries(e.translationEntryIds)){
         const target=p.entries.find(item=>item?.entryId===targetId);
-        if(!languageIds.includes(language as ContentLanguage)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||!['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary'].includes(e.exerciseType)||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
+        if(!languageIds.includes(language)||typeof targetId!=='string'||!target||target.language!==language||target.reviewStatus!=='published'||e.exerciseKey||target.exerciseKey||!['vocabulary','character-vocabulary','kana-reading','hangul-vocabulary'].includes(e.exerciseType)||target.exerciseType!=='vocabulary')fail('translationEntryIds','Invalid vocabulary translation target',id);
       }
     }
     if(e.supportClueKey!==undefined){
@@ -181,7 +194,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
     if(e.hintTranslations!==undefined){
       if(!e.hintTranslations||typeof e.hintTranslations!=='object'||Array.isArray(e.hintTranslations))fail('hintTranslations','Expected language-specific hints',id);
       else for(const [language,translation] of Object.entries(e.hintTranslations)){
-        if(!languageIds.includes(language as ContentLanguage)||!translation||typeof translation.hint!=='string'||!translation.hint.trim()||(translation.vagueHint!==undefined&&(typeof translation.vagueHint!=='string'||!translation.vagueHint.trim())))fail('hintTranslations','Invalid translated hint',id);
+        if(!languageIds.includes(language)||!translation||typeof translation.hint!=='string'||!translation.hint.trim()||(translation.vagueHint!==undefined&&(typeof translation.vagueHint!=='string'||!translation.vagueHint.trim())))fail('hintTranslations','Invalid translated hint',id);
       }
     }
     if(e.supportCluesFromEntryId!==undefined){
@@ -228,7 +241,7 @@ export function validatePackage(input: unknown, options: { forPublication?: bool
       }
     }
     if (options.forPublication) {
-      if (!(options.enabledLanguages ?? ["sv", "en", "sr"]).includes(e.language)) fail("language", "Language not enabled in the current app", id);
+      if (!(options.enabledLanguages ?? ["sv", "en", "sr"]).some(language => language === e.language)) fail("language", "Language not enabled in the current app", id);
       if (!(options.availableInputModes ?? ["alphabet"]).includes(e.inputMode ?? "alphabet")) fail("inputMode", "Required game input mode is not implemented/enabled", id);
       if (e.reviewStatus === "draft") fail("reviewStatus", "Draft content needs language review", id);
       if (e.requiredMediaId && !media.has(e.requiredMediaId)) fail("requiredMediaId", "Required reviewed media is missing", id);
