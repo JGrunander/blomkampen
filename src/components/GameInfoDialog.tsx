@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ContentLanguage } from '@/content/validation';
 
@@ -11,8 +11,8 @@ export function InfoSymbol({ className = '' }: { className?: string }) {
  </svg>;
 }
 /** Shared full-viewport reading surface; only the article scrolls. */
-export function GameInfoDialog({ copy, language, onCloseAutoFocus }: {
- copy: InfoCopy; language: ContentLanguage; onCloseAutoFocus?: (event: Event) => void;
+export function GameInfoDialog({ copy, language, onCloseAutoFocus, children }: {
+ copy: InfoCopy; language: ContentLanguage; onCloseAutoFocus?: (event: Event) => void; children?: ReactNode;
 }) {
  const headingRef = useRef<HTMLHeadingElement>(null);
  return <Dialog.Portal>
@@ -30,6 +30,7 @@ export function GameInfoDialog({ copy, language, onCloseAutoFocus }: {
     role="region" aria-label={copy.title} tabIndex={0}>
     <div className="game-about-article">
      <Dialog.Description className="game-about-intro">{copy.intro}</Dialog.Description>
+     {children}
      {copy.sections.map(([heading, body]) => <section key={heading}><h3>{heading}</h3><p>{body}</p></section>)}
     </div>
    </div>
