@@ -141,8 +141,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
   const [wrongChecks, setWrongChecks] = useState(0);
-  const [countHintOpen, setCountHintOpen] = useState(false);
-  const countHintRef = useRef<HTMLParagraphElement>(null);
+  const [countHintOpen, setCountHintOpen] = useState<"picture" | "text" | null>(null);
+  const countHintRef = useRef<HTMLDivElement>(null);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
   function stopPlayback() {
@@ -266,7 +266,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    setCountHintOpen(false);
+    setCountHintOpen(null);
     attemptedThisRound.current=false;
     blendProgress.current={...initialBlendProgress};
     setBlendLevel("easy");
@@ -317,7 +317,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    setCountHintOpen(false);
+    setCountHintOpen(null);
     if (nextIndex === 0) {
       lastRoundBeforeShuffle.current = soundRoundIdentity(round);
       setCycle(n => n + 1);
@@ -345,7 +345,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
   const countsWords = activity?.unit === "ord" || activity?.unit === "words";
   const canShowCountHint = Boolean(activity?.taps) && !solved && wrongChecks >= 2;
-  const showCountHint = canShowCountHint && countHintOpen;
+  const showCountHint = canShowCountHint && countHintOpen !== null;
   useEffect(() => {
     if (showCountHint) countHintRef.current?.focus();
   }, [showCountHint]);
@@ -450,9 +450,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
-          <p ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
+          <div ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
             className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-black shadow-md">
-            {hintPicture ? (
+            {hintPicture && countHintOpen === "picture" ? (
               <span role="img" aria-label={countDetails?.spokenText} className="text-5xl">{hintPicture}</span>
             ) : countsWords && countDetails ? (
               <span className="text-xl font-black">{countDetails.spokenText}</span>
@@ -461,7 +461,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
                 {countDetails.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </span>
             ) : helpForSoundRound(language, round, trainingMode)}
-          </p>
+            {hintPicture && (
+              <button type="button" className="mx-auto mt-2 block min-h-11 rounded-lg px-3 text-sm text-purple-950 underline focus-visible:outline focus-visible:outline-2"
+                onClick={() => setCountHintOpen(mode => mode === "picture" ? "text" : "picture")}>
+                {countHintOpen === "picture" ? "Visa text" : "Visa bild"}
+              </button>
+            )}
+          </div>
         ) : (
           <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
@@ -469,7 +475,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         )}
         <div className="col-start-3 row-start-1 min-w-0 justify-self-center">
           <HintOffer show={canShowCountHint && !countHintOpen} type="revealLetter" language={language}
-            buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen(true)} />
+            buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen("picture")} />
         </div>
       </div>
       <>
