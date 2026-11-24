@@ -124,3 +124,26 @@ export const aboutSwedishWordGame: AboutGameCopy = {
   return [heading, body];
  }),
 };
+
+export const aboutBornholmslek: Record<'sv' | 'en', AboutGameCopy> = {
+ sv: {
+  title: 'Om Bornholmslek',
+  back: 'Tillbaka till Bornholmslek',
+  intro: 'I Bornholmslek leker du med hur ord låter. Du kan till exempel hitta rim, räkna ord i en mening, klappa stavelser och lyssna efter första eller sista ljudet i ett ord.',
+  sections: [
+   ['Så leker du', 'Välj en lek i menyn. Tryck på ljudknappen och lyssna. I vissa lekar väljer du en bild. I andra räknar du ord eller stavelser. Tryck på ljudknappen igen om du vill höra en gång till. Tryck på Nästa när du vill gå vidare.'],
+   ['Blomkampen nybörjare', 'När nybörjarleken finns i menyn kan du lyssna på en enkel ledtråd och gissa ett ord med tre bokstäver. Välj bland bokstäverna på skärmen. Tryck på Hör om du vill höra ledtråden igen.'],
+   ['Lek tillsammans', 'En vuxen och ett barn kan turas om att svara, säga orden högt och klappa stavelserna tillsammans.'],
+  ],
+ },
+ en: {
+  title: 'About Bornholmslek',
+  back: 'Back to Bornholmslek',
+  intro: 'Bornholmslek is about playing with the sounds in words. You can find rhymes, count words in a sentence, clap syllables and listen for the first or last sound in a word.',
+  sections: [
+   ['How to play', 'Choose an activity from the menu. Press the audio button and listen. In some activities you choose a picture. In others you count words or syllables. Press the audio button to listen again. Press Next to move on.'],
+   ['Blomkampen beginner', 'If the beginner activity is available in the menu, listen to a simple clue and guess a three-letter word. Choose from the letters on the screen. Press the clue button to hear it again.'],
+   ['Play together', 'A grown-up and a child can take turns answering, saying the words aloud and clapping the syllables together.'],
+  ],
+ },
+};
