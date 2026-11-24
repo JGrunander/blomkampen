@@ -1245,7 +1245,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           opacity: 1,
           y: 0
         }}>
-          <h1 aria-label={gameTitles[language]} className="game-title-row mb-0 flex items-center justify-center">
+          <div className="game-title-row mb-0 flex items-center justify-center">
             <span className="header-size-control">
               {/* The flower magnifier is the only entry point for size settings. */}
 <Button
@@ -1266,7 +1266,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
 
             {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
-          </h1>
+          </div>
         </motion.div>
 
           {!panelBesideFlower && sizePanel}

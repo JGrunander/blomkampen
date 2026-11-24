@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
+import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
 import type { ContentLanguage } from '@/content/validation';
 
 export type StartGame = 'word' | 'sound';
@@ -76,6 +77,11 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
             </button>;
           })}
         </div>
+        <WordGameDemo language={language}>
+          <button type="button" className="mt-4 min-h-11 rounded-xl border border-purple-300 bg-white px-4 py-2 font-bold text-purple-900 hover:bg-purple-50">
+            {wordGameDemoLabel(language)}
+          </button>
+        </WordGameDemo>
         <label className="mt-5 flex min-h-11 cursor-pointer items-center justify-center gap-3 text-sm font-semibold">
           <input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} className="h-5 w-5" />
           {copy.remember}
