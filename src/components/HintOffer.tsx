@@ -8,9 +8,10 @@ interface HintOfferProps {
   type: "showHint" | "easyHint" | "revealLetter";
   language: import('@/content/validation').ContentLanguage;
   onAccept: () => void;
+  buttonLabel?: string;
 }
 
-const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
+const HintOffer = ({ show, type, language, onAccept, buttonLabel }: HintOfferProps) => {
   const reduceMotion = useSystemReducedMotion();
   const getText = () => {
     if(language!=='sv'&&language!=='en'&&language!=='sr')return {title:gameText(language,'','Help?',''),button:gameText(language,'',type==='showHint'?'Show hint':type==='easyHint'?'Easier hint':'Reveal a letter?','')};
@@ -29,7 +30,7 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
     }
   };
   
-  const text = getText();
+  const label = buttonLabel ?? getText().button;
 
   return (
     <AnimatePresence>
@@ -45,7 +46,7 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
             <button
               type="button"
               onClick={onAccept}
-              aria-label={text.button.replace(/\n/g, " ")}
+              aria-label={label.replace(/\n/g, " ")}
               className="flex min-h-[6rem] sm:min-h-[7rem] w-full flex-col items-center justify-center gap-2 rounded-2xl border border-amber-300 bg-gradient-to-br from-white via-amber-50 to-amber-100 px-2 py-3 text-amber-950 shadow-[0_3px_0_#fcd34d,0_6px_12px_#b4530920] transition-shadow hover:border-amber-400 hover:shadow-[0_3px_0_#fbbf24,0_7px_14px_#b4530928] active:shadow-sm focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-amber-600 focus-visible:outline-offset-4 motion-reduce:transition-none"
             >
               <span aria-hidden="true" className="grid h-8 w-8 sm:h-9 sm:w-9 place-items-center rounded-full bg-amber-200/70 text-amber-700">
@@ -54,7 +55,7 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
                   <circle cx="12" cy="12" r="3" fill="currentColor" />
                 </svg>
               </span>
-              <span className="max-w-full whitespace-pre-line break-words text-center text-[.875rem] sm:text-base font-extrabold leading-tight">{text.button}</span>
+              <span className="max-w-full whitespace-pre-line break-words text-center text-[.875rem] sm:text-base font-extrabold leading-tight">{label}</span>
             </button>
           ) : (
           <Button
@@ -62,7 +63,7 @@ const HintOffer = ({ show, type, language, onAccept }: HintOfferProps) => {
             size="sm"
             className="h-auto py-1 px-2.5 text-[9px] leading-tight rounded-full bg-gradient-to-r from-warning to-destructive hover:opacity-90 text-warning-foreground font-bold shadow-sm whitespace-pre-line text-center max-w-[4.5rem]"
           >
-            {text.button}
+            {label}
           </Button>
           )}
         </motion.div>
