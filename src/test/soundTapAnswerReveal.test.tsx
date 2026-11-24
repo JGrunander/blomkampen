@@ -16,33 +16,29 @@ vi.mock("@/content/soundRoundQueue", async (original) => ({
 
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
 
-it("keeps the answer hidden after one mistake, then shows it above Rätt after two", () => {
+it("shows a hint after two word-count mistakes and reveals the count only when solved", () => {
   render(<SwedishSoundPlay language="sv" trainingMode="sentence" muted />);
-  const tap=screen.getByRole("button",{name:"Tryck här"});
-  const check=screen.getByRole("button",{name:"Kolla svaret"});
-  expect(screen.getByTestId("flower")).toBeTruthy();
-  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  const tap = screen.getByRole("button", {name:"Tryck här"});
+  const check = screen.getByRole("button", {name:"Kolla svaret"});
+  const hint = /Tryck en gång för varje ord/;
   fireEvent.click(tap); // Hunden sover has two spoken words.
   fireEvent.click(check);
+  expect(screen.queryByText(hint)).toBeNull();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+
   fireEvent.click(check);
-  const reveal=screen.getByTestId("sound-play-revealed-answer");
-  expect(screen.queryByTestId("flower")).toBeNull();
-  expect(screen.getByTestId("sound-play-focus").contains(reveal)).toBe(true);
-  expect(reveal.textContent).toContain("Efter 2 fel");
-  expect(reveal.textContent).toContain("Hunden");
-  expect(reveal.textContent).toContain("sover");
+  expect(screen.getByText(hint).getAttribute("role")).toBe("status");
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+
+  fireEvent.click(tap);
+  fireEvent.click(check);
+  const reveal = screen.getByTestId("sound-play-revealed-answer");
+  expect(reveal.textContent).toContain("Rätt!");
   expect(reveal.textContent).toContain("2 ord");
-  expect(reveal.getAttribute("role")).toBe("status");
-  expect(reveal.getAttribute("aria-live")).toBe("polite");
-  expect(reveal.querySelector(".sr-only")?.textContent).toContain("2 ord. Hunden, sover");
-  expect(reveal.querySelectorAll('[aria-hidden="true"]').length).toBeGreaterThanOrEqual(3);
-  // The colored facit replaces the flower, and the feedback/Next row remains below it.
-  expect(reveal.parentElement?.nextElementSibling).toBe(screen.getByRole("heading",{name:/Hur många ord/i}).closest("header"));
-  expect(reveal.className).toContain("text-center");
-  expect(reveal.className).toContain("max-w-[22rem]");
-  expect(reveal.querySelector(".justify-center")).toBeTruthy();
-  expect(reveal.parentElement?.nextElementSibling?.querySelector(".sound-play-feedback-slot")).toBeTruthy();
+  expect(reveal.querySelector(".sr-only")?.textContent).toContain("Hunden, sover");
+  expect(reveal.querySelector(".flex-nowrap")?.textContent).toBe("Hunden|sover");
+  expect(screen.queryByText(hint)).toBeNull();
+
   fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByTestId("flower")).toBeTruthy();
@@ -54,7 +50,7 @@ it("reveals the answer on the first correct response without an earlier mistake"
   fireEvent.click(tap);fireEvent.click(tap);
   fireEvent.click(screen.getByRole("button",{name:"Kolla svaret"}));
   const reveal=screen.getByTestId("sound-play-revealed-answer");
-  expect(reveal.textContent).toContain("Rätt svar");
+  expect(reveal.textContent).toContain("Rätt!");
   expect(reveal.textContent).toContain("2 ord");
   expect(screen.queryByTestId("flower")).toBeNull();
 });
