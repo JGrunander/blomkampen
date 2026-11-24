@@ -122,7 +122,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     return DEFAULT_LANGUAGE;
   });
 
-  const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(false);
+  const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(true);
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
@@ -1283,18 +1283,18 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
-              {soundPlay && <button type="button" className="hidden [@media(max-width:767px)_and_(orientation:portrait)]:inline-flex items-center gap-2 rounded-full border-2 border-white bg-purple-100 px-5 py-2.5 font-extrabold text-purple-950 shadow-md" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}>{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <span aria-hidden="true">{mobileGameSettingsOpen ? "⌃" : "⌄"}</span></button>}
-              <div className={`contents ${soundPlay && !mobileGameSettingsOpen ? "[@media(max-width:767px)_and_(orientation:portrait)]:hidden" : ""}`}>
-              {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
+              {<button type="button" className="inline-flex items-center gap-2 rounded-full border-2 border-white bg-purple-100 px-5 py-2.5 font-extrabold text-purple-950 shadow-md" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}>{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <span aria-hidden="true">{mobileGameSettingsOpen ? "⌃" : "⌄"}</span></button>}
+              <div className={mobileGameSettingsOpen ? "contents" : "hidden"}>
+              {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               <GameCategorySelector
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
-                onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode(language === "sv" || language === "en" || language === "fi" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
+                onSoundPlay={soundPlayEligible ? () => { setMobileGameSettingsOpen(false); setSoundPlayMode(language === "sv" || language === "en" || language === "fi" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
                 onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
-                onToddlerInputModeChange={setToddlerInputMode}
+                onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />
               {soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
                 setMobileGameSettingsOpen(false);
@@ -1329,7 +1329,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             </Button>
           )}
           <div className={`flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2 ${hasCustomWords ? "flex-1" : ""}`}>
-          {!soundPlay && <DifficultySettings
+          {!soundPlay && (hasCustomWords || mobileGameSettingsOpen) && <DifficultySettings
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
@@ -1339,7 +1339,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
             currentWordLevel={currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
-            onDifficultyChange={handleDifficultyChange} 
+            onDifficultyChange={value => { handleDifficultyChange(value); setMobileGameSettingsOpen(false); }} 
             onMaxWrongGuessesChange={handleMaxWrongChange} 
             onSuperHardToggle={handleSuperHardToggle} 
             isSuperHard={isSuperHard} 
@@ -1354,7 +1354,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             toddlerInputMode={toddlerInputMode}
             onToddlerInputModeChange={setToddlerInputMode}
           />}
-            {!soundPlay && (isSignCategory || canonicalCategory === "Babblarna") && (
+            {!soundPlay && (hasCustomWords || mobileGameSettingsOpen) && (isSignCategory || canonicalCategory === "Babblarna") && (
               <label
                 data-testid="mistake-mode-toggle"
                 className="flex min-h-11 max-w-[8rem] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-primary/30 bg-background/95 px-2 py-1 shadow-sm sm:min-h-12 sm:max-w-[12rem] sm:gap-2 sm:px-3"
