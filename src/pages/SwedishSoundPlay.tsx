@@ -124,6 +124,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const attemptedThisRound=useRef(false);
   const introducedCategories=useRef(new Set<string>());
   const lastRoundBeforeShuffle=useRef<string | null>(null);
+  const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
   const rounds=useMemo(()=>{
     const bank=playableSoundRounds(language,trainingMode);
     // Choose the child's actual level before shuffling, otherwise a different
@@ -132,8 +133,26 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const eligible=adaptiveBlend
       ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
       :bank;
-    return createSoundPlayDeck(eligible,trainingMode,Math.random,lastRoundBeforeShuffle.current);
-  },[language,trainingMode,cycle,adaptiveBlend,blendLevel]);
+    const deck = createSoundPlayDeck(eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
+    let previousPosition = lastRhymePosition.current?.session === sessionKey
+      ? lastRhymePosition.current.position
+      : -1;
+    return deck.map((round): SoundPlayRound => {
+      if (soundRoundStage(round) !== "rhyme") return round;
+      const position = round[2].indexOf(round[1]);
+      if (position < 0 || round[2].length < 2) return round;
+      if (position !== previousPosition) {
+        previousPosition = position;
+        return round;
+      }
+      const choices = [...round[2]];
+      const offset = 1 + Math.floor(Math.random() * (choices.length - 1));
+      const nextPosition = (position + offset) % choices.length;
+      [choices[position], choices[nextPosition]] = [choices[nextPosition], choices[position]];
+      previousPosition = nextPosition;
+      return [round[0], round[1], choices, round[3]];
+    });
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey]);
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
@@ -258,6 +277,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     if (previousMode.current === sessionKey) return;
     previousMode.current = sessionKey;
     introducedCategories.current.clear();
+    lastRhymePosition.current = null;
     // Stop old clips and invalidate pending errors when a mode/locale changes.
     stopPlayback();
     setAudioIssue("");
@@ -318,6 +338,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setTaps(0);
     setWrongChecks(0);
     setCountHintOpen(null);
+    if (soundRoundStage(round) === "rhyme") {
+      lastRhymePosition.current = { session: sessionKey, position: round[2].indexOf(round[1]) };
+    }
     if (nextIndex === 0) {
       lastRoundBeforeShuffle.current = soundRoundIdentity(round);
       setCycle(n => n + 1);
