@@ -20,10 +20,10 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   render(<SwedishSoundPlay language="sv" trainingMode="sentence" muted />);
   const tap = screen.getByRole("button", {name:"Tryck här"});
   const check = screen.getByRole("button", {name:"Kolla svaret"});
-  const hint = /Tryck en gång för varje ord/;
+  const hint = () => screen.queryByTestId("sound-play-count-hint");
   fireEvent.click(tap); // Hunden sover has two spoken words.
   fireEvent.click(check);
-  expect(screen.queryByText(hint)).toBeNull();
+  expect(hint()).toBeNull();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
 
   fireEvent.click(check);
@@ -32,10 +32,12 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   const focus = screen.getByTestId("sound-play-focus");
   expect(focus.contains(offer)).toBe(true);
   expect(focus.contains(screen.getByTestId("flower"))).toBe(true);
-  expect(screen.queryByText(hint)).toBeNull();
+  expect(hint()).toBeNull();
 
   fireEvent.click(offer);
-  expect(focus.contains(screen.getByText(hint))).toBe(true);
+  expect(focus.contains(hint())).toBe(true);
+  expect(screen.getByRole("img", {name:"Hunden sover"})).toBeTruthy();
+  expect(hint()?.textContent).not.toContain("2 ord");
   expect(screen.queryByTestId("flower")).toBeNull();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
   expect(screen.getByRole("button", {name:"Hör meningen"})).toBe(replay);
@@ -47,7 +49,7 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   expect(reveal.textContent).toContain("2 ord");
   expect(reveal.querySelector(".sr-only")?.textContent).toContain("Hunden, sover");
   expect(reveal.querySelector(".flex-nowrap")?.textContent).toBe("Hunden|sover");
-  expect(screen.queryByText(hint)).toBeNull();
+  expect(hint()).toBeNull();
   expect(focus.contains(reveal)).toBe(true);
   expect(screen.getByRole("button", {name:"Hör meningen"})).toBe(replay);
 
@@ -67,35 +69,35 @@ it("reveals the answer on the first correct response without an earlier mistake"
   expect(screen.queryByTestId("flower")).toBeNull();
 });
 
-it("shows authored syllable facit instead of the flower on the second wrong check", () => {
-  expect(swedishSyllableCounts[0]).toEqual(["sol", 1]);
+it("shows syllable colors on request and adds the count after a correct check", () => {
+  expect(swedishSyllableCounts[1]).toEqual(["banan", 2]);
   render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
-  const tap = screen.getByRole("button", {name: "Klappa här"});
-  const check = screen.getByRole("button", {name: "Kolla svaret"});
+  fireEvent.click(screen.getByRole("button", {name:"Nästa"}));
+  const tap = screen.getByRole("button", {name:"Klappa här"});
+  const check = screen.getByRole("button", {name:"Kolla svaret"});
   fireEvent.click(tap);
-  fireEvent.click(tap); // sol has one syllable: two claps is wrong
   fireEvent.click(check);
-  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  expect(screen.queryByRole("button", {name:"Visa ledtråd"})).toBeNull();
+  fireEvent.click(check);
   expect(screen.getByTestId("flower")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", {name:"Visa ledtråd"}));
+  const hint = screen.getByTestId("sound-play-count-hint");
+  expect(hint.textContent).toBe("banan");
+  expect(Array.from(hint.querySelectorAll(".sound-picture-syllable"), part => part.textContent)).toEqual(["ba", "nan"]);
+  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+
+  fireEvent.click(tap);
   fireEvent.click(check);
   const reveal = screen.getByTestId("sound-play-revealed-answer");
-  expect(reveal.textContent).toContain("Efter 2 fel");
-  expect(reveal.textContent).toContain("sol");
-  expect(reveal.textContent).toContain("1 stavelse");
-  expect(reveal.querySelector(".sr-only")?.textContent).toContain("1 stavelse. sol");
-  expect(reveal.parentElement?.nextElementSibling).toBe(screen.getByRole("heading", {name:/Hur många stavelser/i}).closest("header"));
-  expect(screen.queryByTestId("flower")).toBeNull();
-  expect(screen.getByTestId("sound-play-focus").contains(reveal)).toBe(true);
-  fireEvent.click(screen.getByRole("button", {name: "Nästa"}));
-  expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
-  expect(screen.getByTestId("flower")).toBeTruthy();
+  expect(reveal.textContent).toContain("2 stavelser");
+  expect(Array.from(reveal.querySelectorAll(".sound-picture-syllable"), part => part.textContent)).toEqual(["ba", "nan"]);
 });
 
 it("shows the syllable answer on the first correct check", () => {
   render(<SwedishSoundPlay language="sv" trainingMode="syllables" muted />);
   fireEvent.click(screen.getByRole("button", {name:"Klappa här"}));
   fireEvent.click(screen.getByRole("button", {name:"Kolla svaret"}));
-  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("Rätt svar");
+  expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("Rätt!");
   expect(screen.getByTestId("sound-play-revealed-answer").textContent).toContain("1 stavelse");
   expect(screen.queryByTestId("flower")).toBeNull();
 });
