@@ -62,6 +62,12 @@ export function Picture({ word }: { word: string }) {
 }
 type Word = string;
 
+const wordCountHintButton: Record<ContentLanguage, string> = {
+  sv: "Visa ledtråd", en: "Show hint", fi: "Näytä vihje", nb: "Vis hint",
+  da: "Vis ledetråd", es: "Mostrar pista", fr: "Afficher l’indice", de: "Hinweis anzeigen",
+  sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
+};
+
 export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
@@ -111,6 +117,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
   const [wrongChecks, setWrongChecks] = useState(0);
+  const [wordCountHintOpen, setWordCountHintOpen] = useState(false);
+  const wordCountHintRef = useRef<HTMLParagraphElement>(null);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
   function stopPlayback() {
@@ -234,6 +242,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
+    setWordCountHintOpen(false);
     attemptedThisRound.current=false;
     blendProgress.current={...initialBlendProgress};
     setBlendLevel("easy");
@@ -284,6 +293,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
+    setWordCountHintOpen(false);
     if (nextIndex === 0) {
       lastRoundBeforeShuffle.current = soundRoundIdentity(round);
       setCycle(n => n + 1);
@@ -310,7 +320,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const activity = round[3];
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
   const countsWords = activity?.unit === "ord" || activity?.unit === "words";
-  const showWordCountHint = countsWords && !solved && wrongChecks >= 2;
+  const canShowWordCountHint = countsWords && !solved && wrongChecks >= 2;
+  const showWordCountHint = canShowWordCountHint && wordCountHintOpen;
+  useEffect(() => {
+    if (showWordCountHint) wordCountHintRef.current?.focus();
+  }, [showWordCountHint]);
   const revealedAnswer = activity?.taps && (solved || (!countsWords && wrongChecks >= 2))
     ? soundTapReveal(round, language) : null;
   const revealLabel = solved && countsWords ? correctLabel
@@ -408,13 +422,20 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
           </div>
         ) : showWordCountHint ? (
-          <p role="status" className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-purple-950 shadow-md">
+          <p ref={wordCountHintRef} tabIndex={-1} className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-purple-950 shadow-md">
             {helpForSoundRound(language, round, trainingMode)}
           </p>
         ) : (
           <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
           </div>
+        )}
+        {canShowWordCountHint && !wordCountHintOpen && (
+          <Button type="button" variant="outline"
+            className="col-start-3 row-start-1 h-auto min-h-11 min-w-0 justify-self-center whitespace-normal px-2 py-1 text-xs sm:text-sm"
+            onClick={() => setWordCountHintOpen(true)}>
+            {wordCountHintButton[language]}
+          </Button>
         )}
       </div>
       <>
