@@ -122,6 +122,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     return DEFAULT_LANGUAGE;
   });
 
+  const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(false);
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
@@ -1282,6 +1283,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
+              {soundPlay && <button type="button" className="hidden [@media(max-width:767px)_and_(orientation:portrait)]:inline-flex items-center gap-2 rounded-full border-2 border-white bg-purple-100 px-5 py-2.5 font-extrabold text-purple-950 shadow-md" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}>{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <span aria-hidden="true">{mobileGameSettingsOpen ? "⌃" : "⌄"}</span></button>}
+              <div className={`contents ${soundPlay && !mobileGameSettingsOpen ? "[@media(max-width:767px)_and_(orientation:portrait)]:hidden" : ""}`}>
               {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               <GameCategorySelector
                 language={language}
@@ -1289,19 +1292,22 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 wordFilter={wordFilter}
                 soundPlay={soundPlaySelected && soundPlayEligible}
                 onSoundPlay={soundPlayEligible ? () => { setSoundPlayMode(language === "sv" || language === "en" || language === "fi" ? "course" : "all"); setSoundPlaySelected(true); } : undefined}
-                onWordFilterChange={filter => { setSoundPlaySelected(false); handleWordFilterChange(filter); }}
+                onWordFilterChange={filter => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleWordFilterChange(filter); }}
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={setToddlerInputMode}
               />
               {soundPlay && <LanguageSelector language={language} onLanguageChange={value => {
+                setMobileGameSettingsOpen(false);
                 if (value === language) return;
                 handleLanguageChange(value);
                 setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
               }} />}
               {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={mode => {
+                setMobileGameSettingsOpen(false);
                 setSoundPlayMode(mode);
                 setSoundPlaySelection(selection => selection + 1);
               }} />}
+              </div>
             </>
           )}
 
