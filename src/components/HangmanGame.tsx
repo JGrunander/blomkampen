@@ -122,7 +122,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     return DEFAULT_LANGUAGE;
   });
 
-  const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(true);
+  const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(false);
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
@@ -1283,7 +1283,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}>
           {!hasCustomWords && (
             <>
-              {<button type="button" className="inline-flex items-center gap-2 rounded-full border-2 border-white bg-purple-100 px-5 py-2.5 font-extrabold text-purple-950 shadow-md" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}>{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <span aria-hidden="true">{mobileGameSettingsOpen ? "⌃" : "⌄"}</span></button>}
+              {<button type="button" className="inline-flex items-center gap-2 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><span aria-hidden="true" className="text-2xl leading-none">⚙</span>{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <span aria-hidden="true">{mobileGameSettingsOpen ? "⌃" : "⌄"}</span></button>}
               <div className={mobileGameSettingsOpen ? "contents" : "hidden"}>
               {!soundPlay && <LanguageSelector language={language} onLanguageChange={value => { setMobileGameSettingsOpen(false); setSoundPlaySelected(false); handleLanguageChange(value); }} entryId={currentWord.entryId} supportLanguage={hintLanguage} />}
               <GameCategorySelector
