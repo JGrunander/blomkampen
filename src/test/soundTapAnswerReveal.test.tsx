@@ -27,8 +27,18 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
 
   fireEvent.click(check);
-  expect(screen.getByText(hint).getAttribute("role")).toBe("status");
+  const replay = screen.getByRole("button", {name:"Hör meningen"});
+  const offer = screen.getByRole("button", {name:"Visa ledtråd"});
+  const focus = screen.getByTestId("sound-play-focus");
+  expect(focus.contains(offer)).toBe(true);
+  expect(focus.contains(screen.getByTestId("flower"))).toBe(true);
+  expect(screen.queryByText(hint)).toBeNull();
+
+  fireEvent.click(offer);
+  expect(focus.contains(screen.getByText(hint))).toBe(true);
+  expect(screen.queryByTestId("flower")).toBeNull();
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
+  expect(screen.getByRole("button", {name:"Hör meningen"})).toBe(replay);
 
   fireEvent.click(tap);
   fireEvent.click(check);
@@ -38,6 +48,8 @@ it("shows a hint after two word-count mistakes and reveals the count only when s
   expect(reveal.querySelector(".sr-only")?.textContent).toContain("Hunden, sover");
   expect(reveal.querySelector(".flex-nowrap")?.textContent).toBe("Hunden|sover");
   expect(screen.queryByText(hint)).toBeNull();
+  expect(focus.contains(reveal)).toBe(true);
+  expect(screen.getByRole("button", {name:"Hör meningen"})).toBe(replay);
 
   fireEvent.click(screen.getByRole("button",{name:"Nästa"}));
   expect(screen.queryByTestId("sound-play-revealed-answer")).toBeNull();
