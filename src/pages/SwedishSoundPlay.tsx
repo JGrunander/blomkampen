@@ -454,7 +454,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-black shadow-md">
             {hintPicture ? (
               <span role="img" aria-label={countDetails?.spokenText} className="text-5xl">{hintPicture}</span>
-            ) : !countsWords && countDetails ? (
+            ) : countsWords && countDetails ? (
+              <span className="text-xl font-black">{countDetails.spokenText}</span>
+            ) : countDetails ? (
               <span className="text-xl font-black">
                 {countDetails.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </span>
