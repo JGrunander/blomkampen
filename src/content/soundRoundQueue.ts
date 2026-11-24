@@ -5,7 +5,7 @@ export function soundRoundIdentity(round: SoundPlayRound) {
   return JSON.stringify([round[0], round[1], round[3] ?? null]);
 }
 
-function shuffled<T>(values: readonly T[], random: () => number) {
+export function shuffled<T>(values: readonly T[], random: () => number = Math.random) {
   const out = [...values];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

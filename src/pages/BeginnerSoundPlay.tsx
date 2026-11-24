@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
 import type { ContentLanguage } from "@/content/validation";
 import { beginnerChoices, beginnerWords } from "@/content/beginnerWords";
+import { shuffled } from "@/content/soundRoundQueue";
 import { alphabetFor } from "@/utils/gameLanguageRules";
 import { isAudioMuted } from "@/utils/audioMute";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
@@ -29,7 +30,7 @@ export default function BeginnerSoundPlay({
   potType?: PotType;
   muted?: boolean;
 }) {
-  const bank = beginnerWords[language] ?? [];
+  const bank = useMemo(() => shuffled(beginnerWords[language] ?? []), [language]);
   const [roundIndex, setRoundIndex] = useState(0);
   const [guessedLetters, setGuessedLetters] = useState<Set<string>>(() => new Set());
   const [wrongGuesses, setWrongGuesses] = useState(0);

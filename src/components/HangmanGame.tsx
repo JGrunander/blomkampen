@@ -124,6 +124,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
+  const [soundPlaySelection, setSoundPlaySelection] = useState(0);
 
   const urlLangLocked = (() => {
     if (forcedLanguage) return true;
@@ -1297,7 +1298,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 handleLanguageChange(value);
                 setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
               }} />}
-              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={setSoundPlayMode} />}
+              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={mode => {
+                setSoundPlayMode(mode);
+                setSoundPlaySelection(selection => selection + 1);
+              }} />}
             </>
           )}
 
@@ -1377,7 +1381,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         </motion.div>
         </div>
 
-        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={language} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={language} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
