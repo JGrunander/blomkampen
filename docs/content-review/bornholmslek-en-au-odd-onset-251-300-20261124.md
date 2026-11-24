@@ -1,0 +1,9 @@
+# Bornholmslek :46 – en-AU oddOnset 251–300
+
+24 November 2026, 10:46 Swedish time. **Inactive source draft only.**
+
+50 new separately authored and provisionally reviewed trios, 90 distinct picture labels. Compared 16 main rows and 234 draft rows in #133, #138, #155, #159 and #162 using exact heads and blob SHAs in the JSON. 250 prior distinct trios and 245 distinct shared pairs; this block adds 50 different trios and 50 previously unused shared pairs, yielding 300 trios and 295 shared pairs in the compared source union. No new playable rounds or media. Earlier local packages were not comprehensively available; no global certification. Rejected candidates: dolphin|duck (pair); hedgehog|house (pair).
+
+Individual source notes specify General Australian onset, local naming or picture constraints. Avoided /tr/ and /dr/ as new shared-pair examples because of variable affrication. Initial /r/ is distinct from non-rhotic postvocalic /r/; WH words are provisionally /w/. The 50 notes are editorial, not native-speaker/listening certification. Examples bee+bicycle vs cat; sandwich+scissors vs moon; key+cactus vs bear. Exact existing picture-key and family checks do not prove that children recognise every label; notably taxi/car, compass, wristwatch and instrument aliases need actual visual and speech review. Do not activate ambiguous rounds. Balanced answer positions 17/17/16. All source-only flags retained.
+
+809 structural assertions executed in isolated V8, 10 intentional mutations rejected. A reproducible Node audit is saved at scripts/qa-en-au-odd-onset-251-300-20261124.cjs (not executed in Node CLI). Actual en-AU TTS/native, picture acceptance, app/Vitest/TS/build, browser/iPad, deployment and runtime acceptance remain open. No ordinary catalogue entries or pairs, no main or runtime writing.
