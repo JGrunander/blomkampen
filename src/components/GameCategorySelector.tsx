@@ -7,7 +7,7 @@ import {ArrowRight, Check, ChevronDown, X} from 'lucide-react';
 import type {ContentLanguage} from '@/content/validation';
 import {buildCategoryMenu, categoryMenuText, menuGroupOrder, sameMenuFilter, type MenuOption} from '@/content/categoryMenu';
 import type {WordFilter} from '@/utils/wordClassHelper';
-import {Popover, PopoverContent, PopoverTrigger} from './ui/popover';
+import * as Dialog from '@radix-ui/react-dialog';
 import './GameCategorySelector.css';
 
 type Props={soundPlay?:boolean;onSoundPlay?:()=>void;language:ContentLanguage;hintLanguage?:ContentLanguage;wordFilter:WordFilter;onWordFilterChange:(f:WordFilter)=>void;toddlerInputMode?:'drag'|'keyboard'|null;onToddlerInputModeChange?:(v:'drag'|'keyboard')=>void};
@@ -42,10 +42,11 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
   setDraft(next.length===0?{type:'all'}:next.length===1?next[0]:{type:'multi',selections:next});
  };
  const card=(option:MenuOption)=><button type="button" key={option.id} className="category-choice" aria-pressed={selected(option.filter)} onClick={()=>choose(option.filter)}><span className="category-choice-copy"><span><CategoryLabel label={option.label} categoryKey={option.filter.type==='category'?option.filter.categoryKey:undefined}/></span>{option.example&&<small>{option.example}</small>}</span>{selected(option.filter)&&<Check size={17} aria-hidden="true"/>}</button>;
- return <Popover modal open={open} onOpenChange={changeOpen}>
-  <PopoverTrigger asChild><button type="button" className={soundPlay ? "category-picker-trigger bornholm-picker-pill bornholm-category-trigger" : "category-picker-trigger"}><span>{soundPlay && soundIcon && <span className="bornholm-category-icon" aria-hidden="true">{soundIcon}</span>}<CategoryLabel label={soundPlay ? soundPlayName : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></PopoverTrigger>
-  <PopoverContent align="center" side="bottom" sideOffset={8} collisionPadding={12} className="category-picker-panel" aria-label={text.title}>
-   <div className="category-picker-head"><div><h2>{text.title}</h2><p>{text.subtitle}</p></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
+ return <Dialog.Root open={open} onOpenChange={changeOpen}>
+  <Dialog.Trigger asChild><button type="button" className={soundPlay ? "category-picker-trigger bornholm-picker-pill bornholm-category-trigger" : "category-picker-trigger"}><span>{soundPlay && soundIcon && <span className="bornholm-category-icon" aria-hidden="true">{soundIcon}</span>}<CategoryLabel label={soundPlay ? soundPlayName : label(wordFilter)} categoryKey={wordFilter.type==='category'?wordFilter.categoryKey:undefined}/></span><ChevronDown size={16} aria-hidden="true"/></button></Dialog.Trigger>
+  <Dialog.Portal>
+   <Dialog.Content className="category-picker-panel" style={{position: "fixed", inset: 0, margin: "auto", height: "fit-content"}}>
+   <div className="category-picker-head"><div><Dialog.Title>{text.title}</Dialog.Title><Dialog.Description>{text.subtitle}</Dialog.Description></div><button type="button" className="category-picker-close" aria-label={text.close} onClick={()=>changeOpen(false)}><X size={19}/></button></div>
    <div className="category-picker-scroll">
     <div className="category-picker-all" role="radiogroup" aria-label={text.title}>{[{active:!draftSoundPlay&&!custom&&!shuffle,title:text.all,notice:text.allNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft({type:'all'});}}, ...(onSoundPlay?[{active:draftSoundPlay,title:soundIcon ? soundIcon+' '+soundPlayName : soundPlayName,notice:local?.ui[5] ?? (language==='en'?'Listen and choose the matching picture.':'Lyssna och välj bilden som passar.'),activate:()=>{setDraftSoundPlay(true);setCustom(false);}}]:[]), {active:!draftSoundPlay&&shuffle,title:text.themeMode,notice:text.themeNotice,activate:()=>{setDraftSoundPlay(false);setCustom(false);setDraft(shuffleThemes);}}, {active:!draftSoundPlay&&custom,title:text.multiple,notice:text.trainingNotice,activate:()=>{setDraftSoundPlay(false);if(!custom)setDraft({type:'all'});setCustom(true);}}].map((mode,index)=><Fragment key={index}><button type="button" role="radio" aria-checked={mode.active} onClick={mode.activate} className="category-choice" style={{width:'100%',marginTop:index?10:0,padding:14,borderWidth:2,borderColor:mode.active?'hsl(var(--category-accent))':'hsl(var(--border))',background:mode.active?'hsl(var(--category-accent))':'hsl(var(--card))',color:mode.active?'hsl(var(--category-on-accent))':'hsl(var(--foreground))'}}><span style={{display:'flex',gap:12,alignItems:'center'}}><span aria-hidden="true" style={{width:22,height:22,border:'2px solid currentColor',borderRadius:'50%',display:'grid',placeItems:'center',flexShrink:0}}>{mode.active&&<span style={{width:10,height:10,borderRadius:'50%',background:'currentColor'}}/>}</span><span className="category-choice-copy"><strong>{mode.title}</strong><small style={{color:'inherit',opacity:.9}}>{mode.notice}</small></span></span></button>
      {index===0&&!draftSoundPlay&&!custom&&draft.type==='all'&&<label className="category-picker-include-themes">
@@ -70,8 +71,9 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
     <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(local?.name ?? (language==='en'?'Play Sound Games':'Träna Bornholmslek')):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     {!draftSoundPlay&&<ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}
    </div>
-  </PopoverContent>
- </Popover>;
+   </Dialog.Content>
+  </Dialog.Portal>
+ </Dialog.Root>;
 }
 
 
