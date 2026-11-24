@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
+import HintOffer from "@/components/HintOffer";
 import { SoundPictureLabel } from "@/components/SoundPictureLabel";
 import { Button } from "@/components/ui/button";
 
@@ -62,7 +63,30 @@ export function Picture({ word }: { word: string }) {
 }
 type Word = string;
 
-const wordCountHintButton: Record<ContentLanguage, string> = {
+const sentenceHintPictures: Partial<Record<string, string>> = {
+  "Hunden sover": "🐕💤",
+  "Solen skiner": "☀️",
+  "Fågeln flyger": "🐦🪽",
+  "Snön faller": "🌨️",
+  "Bollen studsar": "🏀↕️",
+  "Isen smälter": "🧊💧",
+  "Ekorren klättrar": "🐿️🌳",
+  "Löven prasslar": "🍃",
+  "Pappa läser": "👨📖",
+  "Lampan lyser": "💡",
+  "Glassen smälter": "🍦💧",
+  "Barnen dansar": "🧒💃",
+  "Fisken simmar": "🐟🌊",
+  "Klockan ringer": "⏰",
+  "Vinden viner": "🌬️",
+  "Ankan dyker": "🦆💦",
+  "Bussen stannar": "🚌🛑",
+  "Soppan kokar": "🍲♨️",
+  "Bebisen ler": "👶😊",
+  "Nyckeln glittrar": "🔑✨",
+};
+
+const countHintButton: Record<ContentLanguage, string> = {
   sv: "Visa ledtråd", en: "Show hint", fi: "Näytä vihje", nb: "Vis hint",
   da: "Vis ledetråd", es: "Mostrar pista", fr: "Afficher l’indice", de: "Hinweis anzeigen",
   sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
@@ -117,8 +141,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const audio = useRef<HTMLAudioElement | null>(null);
   const [taps, setTaps] = useState(0);
   const [wrongChecks, setWrongChecks] = useState(0);
-  const [wordCountHintOpen, setWordCountHintOpen] = useState(false);
-  const wordCountHintRef = useRef<HTMLParagraphElement>(null);
+  const [countHintOpen, setCountHintOpen] = useState(false);
+  const countHintRef = useRef<HTMLParagraphElement>(null);
   const [audioIssue, setAudioIssue] = useState("");
   const playbackGeneration = useRef(0);
   function stopPlayback() {
@@ -242,7 +266,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    setWordCountHintOpen(false);
+    setCountHintOpen(false);
     attemptedThisRound.current=false;
     blendProgress.current={...initialBlendProgress};
     setBlendLevel("easy");
@@ -293,7 +317,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     setSolved(false);
     setTaps(0);
     setWrongChecks(0);
-    setWordCountHintOpen(false);
+    setCountHintOpen(false);
     if (nextIndex === 0) {
       lastRoundBeforeShuffle.current = soundRoundIdentity(round);
       setCycle(n => n + 1);
@@ -320,15 +344,15 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const activity = round[3];
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
   const countsWords = activity?.unit === "ord" || activity?.unit === "words";
-  const canShowWordCountHint = countsWords && !solved && wrongChecks >= 2;
-  const showWordCountHint = canShowWordCountHint && wordCountHintOpen;
+  const canShowCountHint = Boolean(activity?.taps) && !solved && wrongChecks >= 2;
+  const showCountHint = canShowCountHint && countHintOpen;
   useEffect(() => {
-    if (showWordCountHint) wordCountHintRef.current?.focus();
-  }, [showWordCountHint]);
-  const revealedAnswer = activity?.taps && (solved || (!countsWords && wrongChecks >= 2))
-    ? soundTapReveal(round, language) : null;
-  const revealLabel = solved && countsWords ? correctLabel
-    : solved ? revealedAnswer?.correctLabel : revealedAnswer?.afterLabel;
+    if (showCountHint) countHintRef.current?.focus();
+  }, [showCountHint]);
+  const countDetails = solved || showCountHint ? soundTapReveal(round, language) : null;
+  const revealedAnswer = solved ? countDetails : null;
+  const hintPicture = countsWords && swedish && countDetails
+    ? sentenceHintPictures[countDetails.spokenText] : undefined;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
@@ -405,11 +429,15 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
             className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-[24px] border-[3px] border-white bg-purple-100 px-3 py-3 text-center text-purple-950 shadow-md sm:px-4 sm:py-4">
-            <span className="sr-only">{revealLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
+            <span className="sr-only">{correctLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
             <span aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
-              {revealLabel}
+              {correctLabel}
             </span>
-            <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl`}>
+            {!countsWords ? (
+              <p aria-hidden="true" className="rounded-xl border border-purple-200 bg-white/90 p-2 text-xl font-black text-black">
+                {revealedAnswer.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
+              </p>
+            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl`}>
               {revealedAnswer.parts.map((part,partIndex) => (
                 <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
                   {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
@@ -418,25 +446,29 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
                   </span>
                 </span>
               ))}
-            </div>
+            </div>}
             <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
           </div>
-        ) : showWordCountHint ? (
-          <p ref={wordCountHintRef} tabIndex={-1} className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-purple-950 shadow-md">
-            {helpForSoundRound(language, round, trainingMode)}
+        ) : showCountHint ? (
+          <p ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
+            className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-black shadow-md">
+            {hintPicture ? (
+              <span role="img" aria-label={countDetails?.spokenText} className="text-5xl">{hintPicture}</span>
+            ) : !countsWords && countDetails ? (
+              <span className="text-xl font-black">
+                {countDetails.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
+              </span>
+            ) : helpForSoundRound(language, round, trainingMode)}
           </p>
         ) : (
           <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
           </div>
         )}
-        {canShowWordCountHint && !wordCountHintOpen && (
-          <Button type="button" variant="outline"
-            className="col-start-3 row-start-1 h-auto min-h-11 min-w-0 justify-self-center whitespace-normal px-2 py-1 text-xs sm:text-sm"
-            onClick={() => setWordCountHintOpen(true)}>
-            {wordCountHintButton[language]}
-          </Button>
-        )}
+        <div className="col-start-3 row-start-1 min-w-0 justify-self-center">
+          <HintOffer show={canShowCountHint && !countHintOpen} type="revealLetter" language={language}
+            buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen(true)} />
+        </div>
       </div>
       <>
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
