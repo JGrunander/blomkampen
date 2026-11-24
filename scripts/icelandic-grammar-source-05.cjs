@@ -20,7 +20,21 @@ function compileGrammar(source,vocabulary,bank){
   else if(row.kind==='verb-past'){assert.equal(row.partOfSpeech,'verb');assert.deepEqual(row.target,{tense:'past',mood:'indicative',person:3,grammaticalNumber:'singular'});}
   else {assert(['adjective-neuter','adjective-feminine'].includes(row.kind));assert.equal(row.partOfSpeech,'adjective');assert.deepEqual(row.target,{adjectiveDegree:'positive',adjectiveInflection:'strong',grammaticalGender:row.kind==='adjective-neuter'?'neuter':'feminine',grammaticalCase:'nominative',grammaticalNumber:'singular'});}
   assert.deepEqual(Object.keys(row.pairs),source.clueLocales);
-  for(const pair of Object.values(row.pairs)){assert(pair.hint.trim()&&pair.vagueHint.trim()&&pair.hint!==pair.vagueHint);assert(pair.hint.includes(row.parentLemma));assert(pair.hint.includes(row.context)&&pair.vagueHint.includes(row.context));}
+  if (row.maskInvariantLemma) {
+   assert(row.kind === 'noun-plural' && row.parentLemma === row.displayWord, 'Masked lemma requires an invariant plural');
+  }
+  for (const pair of Object.values(row.pairs)) {
+   assert(pair.hint.trim() && pair.vagueHint.trim() && pair.hint !== pair.vagueHint);
+   if (row.maskInvariantLemma) {
+    for (const text of [pair.hint, pair.vagueHint]) {
+     const words = text.normalize('NFC').toLocaleUpperCase('is-IS').match(/[\p{L}\p{M}]+/gu) ?? [];
+     assert(!words.includes(row.displayWord), 'Masked lemma reveals the answer');
+    }
+   } else {
+    assert(pair.hint.includes(row.parentLemma));
+   }
+   assert(pair.hint.includes(row.context) && pair.vagueHint.includes(row.context));
+  }
   assert.deepEqual(Object.keys(row.reusedSemanticFragments),source.clueLocales);
   for(const locale of source.clueLocales){
    const fragment=locale==='is'?parent.vagueHint:parent.hintTranslations[locale].vagueHint;
