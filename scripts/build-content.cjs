@@ -150,6 +150,8 @@ require('./danish-168.cjs').apply(bank);
 require('./danish-170.cjs').apply(bank);
 require('./danish-171.cjs').apply(bank);
 require('./danish-172.cjs').apply(bank);assertValid(bank);
+const icelandicNatureDraft=require('./icelandic-source-01.cjs').validateIcelandicNatureDraft(bank);
+require('./icelandic-grammar-source-05.cjs').validateIcelandicNaturePluralDraft(icelandicNatureDraft,bank);
 // Keep Chinese input reachable as new reviewed vocabulary is published.
 // Use the entry's explicit per-character reading only when alignment is exact.
 const readingPath=path.join(root,'src/components/hanziReadings.json');
