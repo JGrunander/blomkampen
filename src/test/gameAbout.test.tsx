@@ -7,9 +7,9 @@ import { aboutGame } from '@/content/aboutGame';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
 afterEach(cleanup);
-function Example({language}: {language: ContentLanguage}) {
+function Example({language, soundPlay}: {language: ContentLanguage; soundPlay?: boolean}) {
  const [open, setOpen] = useState(false);
- return <GameAbout language={language} open={open} onOpenChange={setOpen} />;
+ return <GameAbout soundPlay={soundPlay} language={language} open={open} onOpenChange={setOpen} />;
 }
 describe('title information view', () => {
  for(const {code} of languageOptions) it(`opens and returns to its info button in ${code}`, () => {
@@ -25,6 +25,15 @@ describe('title information view', () => {
   expect(dialog.querySelectorAll('section')).toHaveLength(6);
   fireEvent.click(screen.getAllByRole('button', {name: aboutGame[code].back})[1]);
   expect(screen.queryByRole('dialog')).toBeNull();
+ });
+ it('opens Bornholmslek instructions from the icon in sound play', () => {
+  render(<Example language="sv" soundPlay />);
+  fireEvent.click(screen.getByRole('heading', {name: gameTitles.sv}));
+  expect(screen.queryByRole('dialog')).toBeNull();
+  fireEvent.click(screen.getByRole('button', {name: 'Om Bornholmslek'}));
+  expect(screen.getByRole('dialog', {name: 'Om Bornholmslek'})).toHaveAttribute('lang', 'sv');
+  expect(screen.getByRole('heading', {name: 'Blomkampen nybörjare'})).toBeVisible();
+  expect(screen.getAllByRole('button', {name: 'Tillbaka till Bornholmslek'})).toHaveLength(2);
  });
  it('can close with Escape', () => {
   render(<Example language="sv" />);
