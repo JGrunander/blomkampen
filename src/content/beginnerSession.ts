@@ -1,0 +1,99 @@
+/** One non-replacing shuffled bag per level. Switching level never resets the
+ * existing bag and never repeats the most recently displayed target.
+ */
+import type {BeginnerLevel,BeginnerRound} from "./beginnerThreeLevelPolicy";
+export type BeginnerBanks = Record<BeginnerLevel,readonly BeginnerRound[]>;
+export type BeginnerBag = Readonly<{order:readonly number[];next:number;deferred?:readonly number[]}>;
+export type BeginnerSession = Readonly<{
+ level:BeginnerLevel;
+ bags:Readonly<Record<BeginnerLevel,BeginnerBag>>;
+ current:number;
+ priorWord:string|null;
+ suppressedBoundaryCollisions:number;
+}>;
+const levels:readonly BeginnerLevel[]=["easy","medium","hard"];
+const norm=(word:string)=>word.normalize("NFC").toLocaleUpperCase();
+function shuffle(length:number,random:()=>number):number[] {
+ const indices=Array.from({length},(_,i)=>i);
+ for(let i=length-1;i>0;i--){
+  const value=Math.max(0,Math.min(.9999999999,random()));
+  const j=Math.floor(value*(i+1));
+  [indices[i],indices[j]]=[indices[j],indices[i]];
+ }
+ return indices;
+}
+function take(bag:BeginnerBag,bank:readonly BeginnerRound[],last:string|null,random:()=>number) {
+ let order=[...bag.order],next=bag.next,deferred=[...(bag.deferred??[])],postponed=0;
+ const clashes=(index:number)=>last!==null&&norm(bank[index].word)===norm(last);
+ for(let attempts=0;attempts<Math.max(4,bank.length+1);attempts++){
+  // Previously postponed words still belong to their original bag.
+  // Play one as soon as it no longer repeats the prior target.
+  const ready=deferred.findIndex(index=>!clashes(index));
+  if(ready>=0){
+   const [index]=deferred.splice(ready,1);
+   return {bag:{order,next,deferred} as BeginnerBag,index,skipped:postponed};
+  }
+  if(next===order.length){
+   order=shuffle(bank.length,random).filter(index=>!deferred.includes(index));
+   next=0;
+  }
+  if(!order.length)throw new Error("Cannot select a distinct beginner target");
+  if(clashes(order[next])){
+   const alternative=order.findIndex((index,pos)=>pos>next&&!clashes(index));
+   if(alternative>next)[order[next],order[alternative]]=[order[alternative],order[next]];
+   else{
+    // The last word of this bag is the previous level's displayed word.
+    // Defer it to the next safe turn. Never silently consume/drop it.
+    deferred.push(order[next]);
+    order=shuffle(bank.length,random).filter(index=>!deferred.includes(index));
+    next=0;
+    postponed++;
+    continue;
+   }
+  }
+  return {bag:{order,next:next+1,deferred} as BeginnerBag,index:order[next],skipped:postponed};
+ }
+ throw new Error("Insufficient distinct beginner targets to avoid immediate repetition");
+}
+export function newBeginnerSession(banks:BeginnerBanks,random:()=>number=Math.random):BeginnerSession {
+ for(const level of levels)if(banks[level].length!==50)throw new Error(level+" must have 50 exercises");
+ const bags:Record<BeginnerLevel,BeginnerBag>={
+  easy:{order:shuffle(banks.easy.length,random),next:0},
+  medium:{order:shuffle(banks.medium.length,random),next:0},
+  hard:{order:shuffle(banks.hard.length,random),next:0},
+ };
+ const first=take(bags.easy,banks.easy,null,random);
+ return {level:"easy",bags:{...bags,easy:first.bag},current:first.index,priorWord:null,suppressedBoundaryCollisions:0};
+}
+export function beginnerCurrent(session:BeginnerSession,banks:BeginnerBanks):BeginnerRound {
+ return banks[session.level][session.current];
+}
+export function beginnerAdvance(session:BeginnerSession,banks:BeginnerBanks,level:BeginnerLevel=session.level,random:()=>number=Math.random):BeginnerSession {
+ const previous=beginnerCurrent(session,banks).word;
+ const chosen=take(session.bags[level],banks[level],previous,random);
+ return {level,bags:{...session.bags,[level]:chosen.bag},current:chosen.index,priorWord:previous,suppressedBoundaryCollisions:session.suppressedBoundaryCollisions+chosen.skipped};
+}
+/** Reviewed Easy-only fallback must still use a non-replacing shuffled bag,
+ * even while Medium/Hard candidates are blocked from release.
+ * Store the whole deck in the existing New word / Undo snapshot.
+ */
+export type BeginnerEasyDeck = Readonly<{order:readonly number[];next:number}>;
+export function initialBeginnerEasyDeck(length:number,random:()=>number=Math.random):BeginnerEasyDeck {
+ return {order:shuffle(length,random),next:0};
+}
+export function advanceBeginnerEasyDeck(deck:BeginnerEasyDeck,random:()=>number=Math.random):BeginnerEasyDeck {
+ if(deck.order.length===0)return deck;
+ if(deck.next+1<deck.order.length)return {...deck,next:deck.next+1};
+ const prior=deck.order[deck.next];
+ const order=shuffle(deck.order.length,random);
+ // Every full cycle must contain every word exactly once; change only order,
+ // never remove or skip a candidate to avoid a boundary repetition.
+ if(order.length>1 && order[0]===prior)[order[0],order[1]]=[order[1],order[0]];
+ return {order,next:0};
+}
+
+/** Saved sessions can be restored by the existing two-second new-word undo. */
+export function beginnerPreFilled(session:BeginnerSession,banks:BeginnerBanks):ReadonlySet<string> {
+ const round=beginnerCurrent(session,banks);
+ return session.level==="easy"?new Set([Array.from(norm(round.word))[0]]):new Set();
+}

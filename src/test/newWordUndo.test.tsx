@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import HangmanGame from '@/components/HangmanGame';
 import BeginnerSoundPlay from '@/pages/BeginnerSoundPlay';
-import { beginnerChoices } from '@/content/beginnerWords';
+import { beginnerChoices, beginnerSwedishWords } from '@/content/beginnerWords';
 
 vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 vi.mock('@/content/runtime', () => ({ publishedCatalog: { categories: [], entries: [], languageVariants: { sv: { locale: 'sv-SE' }, en: { locale: 'en-GB' } } }, publishedWords: () => [{ word: 'SOL', hint: 'En stjärna.', category: 'Natur', difficulty: 'easy' }, { word: 'HUS', hint: 'Här bor man.', category: 'Natur', difficulty: 'easy' }] }));
@@ -43,15 +43,18 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
   it('starts immediately and restores the exact old word, guesses and mistakes within 2 seconds', () => {
     mount();
     const old = word();
-    press(old[0]);
-    // Use a genuinely visible beginner distractor; main accepts all alphabet keys.
-    press(mode === 'beginner' ? [...beginnerChoices(old, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'])].find(letter => !old.includes(letter))! : 'Z');
+    press(mode === 'beginner' ? old[1] : old[0]);
+    // The approved Easy bank uses the original keyboard's five visible
+    // letters. An unapproved source candidate must not determine this test.
+    const beginnerIncorrect = [...beginnerChoices(old, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ'], 0)]
+      .find(letter => !old.includes(letter))!;
+    press(mode === 'beginner' ? beginnerIncorrect : 'Z');
     const letters = screen.getByTestId('round').textContent;
     const errors = screen.getByTestId('errors').textContent;
     expect(errors).toBe('1');
     next();
     expect(word()).not.toBe(old);
-    expect(screen.getByTestId('round').textContent).toBe('');
+    expect(screen.getByTestId('round').textContent).toBe(mode==='beginner'?word()[0]:'');
     act(() => vi.advanceTimersByTime(1999));
     undo();
     expect(word()).toBe(old);
@@ -71,9 +74,9 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
   });
   it('can undo another accidental change after an undo without using an older snapshot', () => {
     mount(); const old = word(); next(); undo();
-    press(old[0]); next(); undo();
+    press(mode==='beginner'?old[1]:old[0]); next(); undo();
     expect(word()).toBe(old);
-    expect(screen.getByTestId('round')).toHaveTextContent(old[0]);
+    expect(screen.getByTestId('round')).toHaveTextContent(mode==='beginner'?old[1]:old[0]);
   });
 });
 
@@ -91,6 +94,6 @@ it('clears beginner undo on a language switch and cannot restore a Swedish round
   next(); rerender(<BeginnerSoundPlay language="en" />);
   expect(screen.queryByRole('button', { name: /^(↶ Ångra|Ångra nytt ord)$/ })).not.toBeInTheDocument();
   rerender(<BeginnerSoundPlay language="sv" />);
-  expect(word()).toBe('SOL');
-  expect(screen.getByTestId('round').textContent).toBe('');
+  expect(beginnerSwedishWords.some(row=>row.word===word())).toBe(true);
+  expect(screen.getByTestId('round').textContent).toBe(word()[0]);
 });
