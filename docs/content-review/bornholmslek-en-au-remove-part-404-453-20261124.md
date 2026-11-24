@@ -1,0 +1,5 @@
+# Bornholmslek :46 — en-AU removePart 404–453, 24 Nov 2026
+
+50 new distinct normalised compounds, 450/500 in compared source union, 50 left; 453 directed source questions in that union. 25 first/25 last removals; 48 distinct retained words, 150 existing picture references, no new media. Examples apple crumble → apple, dog lead → dog, car mirror → mirror. Eight prior PR heads/blobs checked plus #188 and 18 main rows; older local archives not fully compared. Sea lion, sea cucumber and tree kangaroo are spoken-unit tasks rather than definitions; child comprehension check needed. Australian dog lead and chips, shovel/spade, goose/swan, ferry/boat and teacher naming need native and picture checks. Missing apple key caught before saving; mapped to existing red apple asset.
+
+658 V8 source assertions passed; 9 negative mutations rejected. Node CLI script saved not executed. Actual TTS/native, image review, app/Vitest/TS/build, browser/iPad and production remain open. No runtime, history, main or deployment change; zero new playable. Base a9904eb2516c3faa32cf4e08387fc0f7a09588d2.
