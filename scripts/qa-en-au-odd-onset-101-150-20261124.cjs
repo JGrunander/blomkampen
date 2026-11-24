@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const root=path.join(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+const d=JSON.parse(read('src/content/soundPlay/en-au-odd-onset-101-150-20261124-draft.json'));
+const pics={...JSON.parse(read('src/content/englishSoundPlayPictures.json')),rain:'🌧️',clock:'🕰️',piano:'🎹',cup:'☕',pan:'🍳',snow:'❄️'};
+const fam=JSON.parse(read('src/content/englishPictureContrast.ts').match(/= (\\[[\\s\\S]*?\\]);/)[1]);
+const key=w=>{const i=fam.findIndex(a=>a.includes(w));return i>=0?'family:'+i:pics[w]?.replace(/\\uFE0F/g,'')};
+const norm=a=>[...a].sort().join('|');
+const phonemes={"bagel":"b","bison":"b","leaf":"l","beaver":"b","balloon":"b","fox":"f","bacon":"b","bicycle":"b","moon":"m","bone":"b","banjo":"b","seal":"s","butter":"b","badger":"b","train":"t","camel":"k","coin":"k","fish":"f","coat":"k","crayon":"k","lemon":"l","crown":"k","crab":"k","candy":"k","comet":"k","duck":"d","cactus":"k","clamp":"k","ring":"r","door":"d","dove":"d","pear":"p","dodo":"d","goat":"g","deer":"d","dolphin":"d","sock":"s","donkey":"d","fly":"f","feather":"f","boat":"b","factory":"f","flute":"f","cat":"k","fairy":"f","frog":"f","pen":"p","fountain":"f","foot":"f","fire":"f","goose":"g","guitar":"g","gorilla":"g","grapes":"g","girl":"g","garlic":"g","ghost":"g","gloves":"g","goggles":"g","hut":"h","harp":"h","hotel":"h","hammer":"h","house":"h","handbag":"h","hamster":"h","helicopter":"h","horse":"h","hedgehog":"h","lion":"l","lime":"l","laptop":"l","ladder":"l","leopard":"l","lizard":"l","lotus":"l","llama":"l","mouse":"m","magnet":"m","mango":"m","mammoth":"m","mirror":"m","mermaid":"m","melon":"m","monkey":"m","maracas":"m","pencil":"p","peach":"p","pig":"p","purse":"p","panda":"p","parrot":"p","pizza":"p","potato":"p","pineapple":"p","peacock":"p","rabbit":"r","radio":"r","razor":"r","robot":"r","ribbon":"r","rose":"r","rocket":"r","rainbow":"r","rat":"r"};
+const old=d.sourceComparison.priorNormalizedTriples;
+assert.equal(new Set(old).size,100);
+const main=JSON.parse(read('src/content/englishOralChallenges.ts').match(/const onsetRows = (\\[.*?\\]) as const/)[1]);
+for(const row of main)assert.ok(old.includes(norm(row.slice(0,3))),'main drift: re-inventory');
+assert.equal(d.entries.length,50);
+const seen=new Set(old),ids=new Set(),pos=[0,0,0];
+for(const e of d.entries){assert.ok(!ids.has(e.id));ids.add(e.id);assert.ok(!seen.has(norm(e.spokenOrder)));seen.add(norm(e.spokenOrder));assert.equal(new Set(e.spokenOrder).size,3);assert.equal(e.answer,e.spokenOrder[e.correctIndex]);assert.equal(new Set(e.spokenOrder.map(key)).size,3);assert.equal(e.pictureChoices.length,3);for(const [i,x] of e.pictureChoices.entries()){assert.equal(x.word,e.spokenOrder[i]);assert.ok(pics[x.word]);assert.equal(x.emoji,pics[x.word]);assert.equal(x.initialIPA,'/'+phonemes[x.word]+'/');assert.equal(x.pictureApproved,false)}const wrong=e.pictureChoices.filter(x=>x.word!==e.answer);assert.equal(wrong[0].initialIPA,wrong[1].initialIPA);assert.notEqual(e.pictureChoices[e.correctIndex].initialIPA,wrong[0].initialIPA);assert.equal(e.spokenPrompt,e.spokenOrder.join('. ')+'. '+e.visibleQuestion);assert.ok(e.sourceOnly&&!e.playable&&!e.nativeSpeechApproved&&!e.ttsVerified&&!e.actualAudioVerified&&!e.physicalDeviceVerified);pos[e.correctIndex]++}assert.deepEqual(pos,[17,17,16]);console.log('50 inactive en-AU oddOnset sources: structural PASS; not native/audio/app acceptance');
