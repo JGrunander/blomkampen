@@ -52,7 +52,7 @@ function checkRow(row, index) {
 function checkSource(candidate) {
   assert.equal(candidate.id, 'icelandic269');
   assert.equal(candidate.stage, 'ordinary-source-candidate-not-runtime');
-  assert.equal(candidate.baseMain, 'a8ae8a9c2eb72c5bfbe401efcc7f4b6db93982e6');
+  assert.equal(candidate.baseMain, '994c5dce7b6bf23a04d147ea08bae447ad8c975d');
   assert.equal(candidate.publishedEntries, 0);
   assert.equal(candidate.visibleInLanguageOptions, false);
   assert.deepEqual(candidate.clueLocales, locales);
