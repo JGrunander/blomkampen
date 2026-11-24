@@ -8,7 +8,7 @@ import {soundTapReveal} from "@/content/soundTapReveal";
 import {helpForSoundRound, questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
+import { ArrowLeft, Check, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import HintOffer from "@/components/HintOffer";
@@ -386,7 +386,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   function checkTaps() {
     if (!activity?.taps) return;
     // End the spoken task before checking so the gentle correct tone cannot
-    // overlap an unfinished sentence or syllable reading. Taps remain intact.
+    // overlap an unfinished sentence or syllable reading.
     stopPlayback();
     setAudioIssue("");
     const correct = taps === activity.taps;
@@ -395,8 +395,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     const reply = correct ? (danish ? `${correctLabel} ${activity.unit === "words" ? "Sætningen" : "Ordet"} har ${taps} ${unit}.` : norwegian ? `${correctLabel} ${activity.unit === "words" ? "Setningen" : "Ordet"} har ${taps} ${unit}.` : finnish ? `${correctLabel} ${activity.unit === "words" ? "Lauseessa" : "Sanassa"} ${round[0].replace(/\.$/, "")} on ${taps} ${unit}.` : spanish ? `${correctLabel} ${activity.unit === "words" ? "La frase" : "La palabra"} tiene ${taps} ${unit}.` : french ? `${correctLabel} ${activity.unit === "words" ? "La phrase" : "Le mot"} contient ${taps} ${unit}.` : german ? `${correctLabel} ${activity.unit === "words" ? "Der Satz" : "Das Wort"} hat ${taps} ${unit}.` : serbian ? `${correctLabel} ${activity.unit === "words" ? "Реченица" : "Реч"} има ${taps} ${unit}.` : chinese ? `${correctLabel} ${activity.unit === "words" ? "这句话" : "这个词"}有${taps}${unit}。` : korean ? `${correctLabel} 「${round[0]}」에는 ${taps}개의 ${unit}이 있어요.` : japanese ? `${correctLabel} 「${round[0]}」は${taps}${unit}です。` : `${correctLabel} ${round[0]} ${taps} ${unit}.`) : danish ? "Lyt, og prøv igen." : norwegian ? "Lytt og prøv igjen." : finnish ? "Kuuntele ja yritä uudelleen." : spanish ? "Escucha y vuelve a intentarlo." : french ? "Écoute et réessaie." : german ? "Hör noch einmal zu und versuche es erneut." : serbian ? "Слушај поново и покушај још једном." : chinese ? "再听一遍，然后重试。" : korean ? "다시 듣고 한 번 더 해 보세요." : japanese ? "もう一度聞いて、ためしてみよう。" : english ? "Listen and try again." : "Lyssna och försök igen.";
     setSolved(correct);
     setFeedback(reply);
-    if (!correct) setWrongChecks(n => n + 1);
-    // Keep the count after a wrong answer so the child can adjust it or reset manually.
+    if (!correct) { setWrongChecks(n => n + 1); setTaps(0); }
     // Answer feedback never starts speech; new-task cues are handled separately.
   }
   function choose(word: Word) {
@@ -526,7 +525,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </button>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
-          <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)_minmax(0,1fr)] sm:gap-3">
+          <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
           <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="sound-play-count-tap flex min-h-[74.8px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20.4px] border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-[10.2px] text-[0.85rem] font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-[81.6px] sm:text-[0.95625rem]">
             <span aria-hidden="true" className="text-[1.59375rem]">👏</span>
             <span>{tapControls?.action}</span>
@@ -538,10 +537,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <span>{tapControls?.progress}</span>
             <span className="text-[1.275rem] font-black tabular-nums sm:text-[1.59375rem]">{taps} {danish ? (taps === 1 ? "gang" : "gange") : norwegian ? (taps === 1 ? "gang" : "ganger") : finnish ? "kertaa" : english ? (taps === 1 ? "time" : "times") : spanish ? (taps === 1 ? "vez" : "veces") : french ? "fois" : german ? "Mal" : serbian ? "пута" : chinese ? "次" : korean ? "번" : japanese ? "回" : taps === 1 ? "gång" : "gånger"}</span>
           </output>
-          <Button type="button" variant="outline" disabled={solved || !taps} onClick={() => { setTaps(0); setFeedback(""); }} className="sound-play-count-reset col-span-3 flex min-h-[64.6px] min-w-0 items-center justify-center gap-2 rounded-[20.4px] border-2 border-purple-100 bg-white px-3 py-[10.2px] text-[0.85rem] font-extrabold text-purple-950 shadow-sm hover:border-purple-200 hover:bg-purple-50 sm:col-span-1 sm:min-h-[81.6px] sm:flex-col sm:text-[0.95625rem]">
-            <RotateCcw aria-hidden="true" className="h-[30.8px] w-[30.8px] scale-[1.2] text-blue-500" strokeWidth={2.3} />
-            <span>{danish ? "Start forfra" : norwegian ? "Start på nytt" : finnish ? "Aloita alusta" : english ? "Start over" : spanish ? "Empezar de nuevo" : french ? "Recommencer" : german ? "Zurücksetzen" : serbian ? "Почни испочетка" : chinese ? "重新开始" : korean ? "다시 시작" : japanese ? "はじめから" : "Börja om"}</span>
-          </Button>
           </div>
           <Button type="button" disabled={solved || !taps} onClick={checkTaps} className="sound-play-count-check w-full flex min-h-[76px] items-center justify-center gap-3 rounded-3xl border-2 border-white bg-gradient-to-b from-green-500 to-green-600 px-4 py-3 text-lg font-black text-white shadow-md hover:from-green-400 hover:to-green-600 sm:col-span-3 sm:min-h-20 sm:text-xl">
             <Check aria-hidden="true" className="h-7 w-7 stroke-[3]" />
