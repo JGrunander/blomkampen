@@ -5,7 +5,7 @@ import { beginnerWords } from "@/content/beginnerWords";
 import { soundChallengeVoiceCopy, soundChallengePictureLabel } from "@/content/soundChallengeVoiceCopy";
 import {tapControlsFor} from "@/content/soundTapControlCopy";
 import {soundTapReveal} from "@/content/soundTapReveal";
-import {questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
+import {helpForSoundRound, questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
@@ -309,10 +309,12 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }, [muted]);
   const activity = round[3];
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
-  // Both counting exercises reveal their source-authored answer on the
-  // first correct check or the second wrong check, regardless of stage metadata.
-  const revealedAnswer = activity?.taps && (solved || wrongChecks >= 2)
+  const countsWords = activity?.unit === "ord" || activity?.unit === "words";
+  const showWordCountHint = countsWords && !solved && wrongChecks >= 2;
+  const revealedAnswer = activity?.taps && (solved || (!countsWords && wrongChecks >= 2))
     ? soundTapReveal(round, language) : null;
+  const revealLabel = solved && countsWords ? correctLabel
+    : solved ? revealedAnswer?.correctLabel : revealedAnswer?.afterLabel;
   const environmental = activity?.stage === "listen";
   const challenge = activity?.stage === "oddOnset" || activity?.stage === "removePart";
   const concealAnswers=challenge||adaptiveBlend;
@@ -389,11 +391,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
             className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-[24px] border-[3px] border-white bg-purple-100 px-3 py-3 text-center text-purple-950 shadow-md sm:px-4 sm:py-4">
-            <span className="sr-only">{solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
+            <span className="sr-only">{revealLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
             <span aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
-              {solved ? revealedAnswer.correctLabel : revealedAnswer.afterLabel}
+              {revealLabel}
             </span>
-            <div aria-hidden="true" className="flex max-w-full flex-wrap items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl">
+            <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl`}>
               {revealedAnswer.parts.map((part,partIndex) => (
                 <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
                   {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
@@ -405,6 +407,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </div>
             <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
           </div>
+        ) : showWordCountHint ? (
+          <p role="status" className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-purple-950 shadow-md">
+            {helpForSoundRound(language, round, trainingMode)}
+          </p>
         ) : (
           <div className="sound-play-flower col-start-2 row-start-1 justify-self-center">
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
