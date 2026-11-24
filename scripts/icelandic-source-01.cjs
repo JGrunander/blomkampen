@@ -94,24 +94,43 @@ function candidateAnswerInstruction(candidate,entryId,locale){
  assert(['verb','adjective'].includes(entry.partOfSpeech),'No special answer-form instruction');
  const text=entry.answerFormInstructions?.[locale];assert(text?.trim(),'Missing localized answer instruction');return text;
 }
-// Validate the existing nature source during the build, outside the runtime bank.
-function validateIcelandicNatureDraft(bank) {
- const draft=compile(JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-246.json'),'utf8')),bank);
+// Check the saved sources during the build without adding a language or entries to the runtime bank.
+function validateIcelandicDraftCatalog(bank) {
+ const vocabularyBlocks=[246,248,249,250,252,253,255,257,259];
+ const grammarBlocks=[247,251,254,256,258,260];
+ const readSource=block=>JSON.parse(fs.readFileSync(path.join(root,`content/source/icelandic-${block}.json`),'utf8'));
+ const vocabulary=compileSources(vocabularyBlocks.map(readSource),bank);
+ const {compileGrammar}=require('./icelandic-grammar-source-05.cjs');
+ const grammar=grammarBlocks.flatMap(block=>compileGrammar(readSource(block),vocabulary,bank).entries);
+ const entries=[...vocabulary.entries,...grammar];
  const ids=new Set(bank.entries.map(e=>e.entryId));
- const nature=bank.categories.find(category=>category.id==='nature');
- assert(nature,'Missing catalog category nature');
- for(const entry of draft.entries)assert(!ids.has(entry.entryId),'Icelandic draft ID conflicts with the main catalog');
+ for(const entry of entries){
+  assert(!ids.has(entry.entryId),`Duplicate Icelandic draft ID: ${entry.entryId}`);
+  ids.add(entry.entryId);
+ }
+ const icelandicLabels={
+  nature:'Náttúra',
+  'legacy-53616b6572':'Hlutir',
+  'legacy-53706f7274':'Íþróttir',
+  'legacy-4b6cc3a4646572':'Fatnaður',
+ };
+ const categoryIds=new Set(entries.flatMap(entry=>entry.categoryIds));
+ const categories=[...categoryIds].map(id=>{
+  const category=bank.categories.find(candidate=>candidate.id===id);
+  assert(category&&icelandicLabels[id],`Missing Icelandic draft category or label: ${id}`);
+  return{...category,labels:{...category.labels,is:icelandicLabels[id]}};
+ });
  const packageData={
-  schemaVersion:1,packageId:'icelandic-nature-draft',status:'draft',
-  languageVariants:{...bank.languageVariants,is:{...draft.languageDefinition,script:'Latn'}},
-  categories:[{...nature,labels:{...nature.labels,is:'Náttúra'}}],
+  schemaVersion:1,packageId:'icelandic-ordinary-draft',status:'draft',
+  languageVariants:{...bank.languageVariants,is:{...vocabulary.languageDefinition,script:'Latn'}},
+  categories,
   // The catalog schema uses two hint difficulties. The three gameplay levels
   // stay in the compiled draft's level map.
-  entries:draft.entries.map(entry=>({...entry,difficulty:entry.difficulty==='easy'?'easy':'hard'})),
+  entries:entries.map(entry=>({...entry,difficulty:entry.difficulty==='easy'?'easy':'hard'})),
  };
  const result=validation.validatePackage(packageData,{allowIcelandicDraft:true});
  assert(result.valid,JSON.stringify(result.issues));
- return draft;
+ return{vocabulary,grammar};
 }
-module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,validateIcelandicNatureDraft};
+module.exports={compile,compileSources,candidatePair,candidateAnswerMatches,candidateAnswerInstruction,validateIcelandicDraftCatalog};
 if(require.main===module){const s=JSON.parse(fs.readFileSync(path.join(root,'content/source/icelandic-01.json'),'utf8'));const b=JSON.parse(fs.readFileSync(path.join(root,'src/content/published.json'),'utf8'));const c=compile(s,b);console.log(JSON.stringify({stagedEntries:c.entries.length,publishedEntries:0,sourcePairs:c.entries.length*c.clueLocales.length,visible:false,explicitLevelMappings:Object.keys(c.levels.is).length}));}

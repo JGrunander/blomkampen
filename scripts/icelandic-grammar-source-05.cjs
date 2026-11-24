@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict');
-const {loadTS,validation}=require('./content-tools.cjs');
+const {loadTS}=require('./content-tools.cjs');
 const {exerciseHint}=loadTS('src/content/exercises.ts');
 function compileGrammar(source,vocabulary,bank){
  assert.equal(source.stage,'ordinary-grammar-source-candidate-not-runtime');assert.equal(source.wordLanguage,'is');
@@ -46,19 +46,4 @@ function compileGrammar(source,vocabulary,bank){
  assert.equal(entries.length,source.stagedEntries);assert.equal(source.newNativePairs,entries.length);assert.equal(source.newSupportPairs,entries.length*(source.clueLocales.length-1));assert.equal(source.sourcePairs,entries.length*source.clueLocales.length);
  return{stage:source.stage,entries,levels:{is:levels},clueLocales:source.clueLocales,languageDefinition:vocabulary.languageDefinition,publishedEntries:0,visibleInLanguageOptions:false};
 }
-function validateIcelandicNaturePluralDraft(vocabulary,bank){
- const draft=compileGrammar(require('../content/source/icelandic-247.json'),vocabulary,bank);
- const existingIds=new Set(bank.entries.map(entry=>entry.entryId));
- for(const entry of draft.entries)assert(!existingIds.has(entry.entryId),'Icelandic draft ID conflicts with the main catalog');
- const nature=bank.categories.find(category=>category.id==='nature');
- assert(nature,'Missing catalog category nature');
- const result=validation.validatePackage({
-  schemaVersion:1,packageId:'icelandic-nature-plural-draft',status:'draft',
-  languageVariants:{...bank.languageVariants,is:{...draft.languageDefinition,script:'Latn'}},
-  categories:[{...nature,labels:{...nature.labels,is:'Náttúra'}}],
-  entries:draft.entries.map(entry=>({...entry,difficulty:entry.difficulty==='easy'?'easy':'hard'})),
- },{allowIcelandicDraft:true});
- assert(result.valid,JSON.stringify(result.issues));
- return draft;
-}
-module.exports={compileGrammar,validateIcelandicNaturePluralDraft};
+module.exports={compileGrammar};
