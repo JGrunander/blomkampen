@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { useState } from 'react';
 import { GameAbout } from '@/components/GameAbout';
+import { gameTitles } from '@/content/gameLocale';
 import { aboutGame } from '@/content/aboutGame';
 import { languageOptions } from '@/content/languages';
 import type { ContentLanguage } from '@/content/validation';
@@ -11,9 +12,11 @@ function Example({language}: {language: ContentLanguage}) {
  return <GameAbout language={language} open={open} onOpenChange={setOpen} />;
 }
 describe('title information view', () => {
- for(const {code} of languageOptions) it(`opens and returns to its title in ${code}`, () => {
+ for(const {code} of languageOptions) it(`opens and returns to its info button in ${code}`, () => {
   render(<Example language={code} />);
   const title = screen.getByRole('button', {name: aboutGame[code].title});
+  expect(screen.queryByRole('dialog')).toBeNull();
+  fireEvent.click(screen.getByRole('heading', {name: gameTitles[code]}));
   expect(screen.queryByRole('dialog')).toBeNull();
   fireEvent.click(title);
   const dialog = screen.getByRole('dialog', {name: aboutGame[code].title});
