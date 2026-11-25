@@ -452,16 +452,6 @@
       "rhyme": "ɑrɑ",
       "stressed": "па́ра"
     },
-    "вікно": {
-      "meaningSv": "fönster",
-      "rhyme": "o",
-      "stressed": "вікно́"
-    },
-    "зерно": {
-      "meaningSv": "sädeskorn",
-      "rhyme": "o",
-      "stressed": "зерно́"
-    },
     "штора": {
       "meaningSv": "gardin",
       "rhyme": "orɑ",
@@ -491,16 +481,6 @@
       "meaningSv": "väg",
       "rhyme": "oɦɑ",
       "stressed": "доро́га"
-    },
-    "сосна": {
-      "meaningSv": "tall",
-      "rhyme": "ɑ",
-      "stressed": "сосна́"
-    },
-    "весна": {
-      "meaningSv": "vår",
-      "rhyme": "ɑ",
-      "stressed": "весна́"
     },
     "ялинка": {
       "meaningSv": "liten gran",
@@ -571,6 +551,21 @@
       "meaningSv": "hopprep",
       "rhyme": "ɑlkɑ",
       "stressed": "скака́лка"
+    },
+    "крона": {
+      "meaningSv": "trädkrona",
+      "rhyme": "onɑ",
+      "stressed": "кро́на"
+    },
+    "лоток": {
+      "meaningSv": "bricka",
+      "rhyme": "ok",
+      "stressed": "лото́к"
+    },
+    "моток": {
+      "meaningSv": "garnhärva",
+      "rhyme": "ok",
+      "stressed": "мото́к"
     }
   },
   "rows": [
@@ -1070,14 +1065,14 @@
     },
     {
       "id": "uk-UA-rhyme-20261125-2246-189",
-      "cue": "вікно",
-      "answer": "зерно",
+      "cue": "крона",
+      "answer": "ворона",
       "options": [
         "дім",
         "піч",
-        "зерно"
+        "ворона"
       ],
-      "rhyme": "o",
+      "rhyme": "onɑ",
       "difficulty": "medium",
       "editorialNote": "Controlled spoken label; native stress, picture synonyms, TTS and runtime acceptance pending."
     },
@@ -1122,14 +1117,14 @@
     },
     {
       "id": "uk-UA-rhyme-20261125-2246-193",
-      "cue": "сосна",
-      "answer": "весна",
+      "cue": "лоток",
+      "answer": "моток",
       "options": [
-        "весна",
+        "моток",
         "мак",
         "сніг"
       ],
-      "rhyme": "ɑ",
+      "rhyme": "ok",
       "difficulty": "medium",
       "editorialNote": "Controlled spoken label; native stress, picture synonyms, TTS and runtime acceptance pending."
     },
@@ -1224,5 +1219,6 @@
       "difficulty": "medium",
       "editorialNote": "Controlled spoken label; native stress, picture synonyms, TTS and runtime acceptance pending."
     }
-  ]
+  ],
+  "editorialRevision": "Two stress-variable labels previously excluded in #249 (сосна, зерно) have been removed before handoff; replaced with крона–ворона and лоток–моток. Counts unchanged."
 }
