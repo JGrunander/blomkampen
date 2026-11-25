@@ -206,7 +206,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     void clip.play().catch(failed);
   }
 
-  function playRound(item: SoundPlayRound) {
+  function playRound(item: SoundPlayRound, replayOnly = false) {
     const oralChallenge = item[3]?.stage === "oddOnset" || item[3]?.stage === "removePart";
     stopPlayback();
     setAudioIssue("");
@@ -216,7 +216,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     }
     const activity = item[3];
     const categoryKey=[language,soundRoundStage(item),activity?.unit??"",adaptiveBlend?(activity?.spokenSegments?.length?"syllable-blend":"compound-blend"):""].join(":");
-    const firstInstruction=!introducedCategories.current.has(categoryKey);
+    // Reserve the introduction as soon as it is attempted. Waiting for onend
+    // lets a fast Next or replay reintroduce the same category repeatedly.
+    const firstInstruction=!replayOnly && !introducedCategories.current.has(categoryKey);
+    if (firstInstruction) introducedCategories.current.add(categoryKey);
     const question = oral ? questionForSoundRound(language, item, trainingMode) : item[0];
     if (activity?.clip) {
       const generation = playbackGeneration.current;
@@ -239,12 +242,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       void Promise.resolve(speakText(question, language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
         if (result === "cancelled") return;
-        if (result === "spoken") introducedCategories.current.add(categoryKey);
         if (result !== "spoken") setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       }).catch(() => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        introducedCategories.current.delete(categoryKey);
         setAudioIssue(danish ? "Instruktionen kunne ikke læses højt. Lyden kan stadig afspilles." : norwegian ? "Instruksjonen kunne ikke leses opp. Lyden kan spilles av." : finnish ? "Ohjetta ei voitu lukea. Ääni voidaan silti toistaa." : english ? "The instruction could not be spoken. The sound can still play." : spanish ? "No se pudo leer la instrucción en voz alta. La grabación todavía se puede reproducir." : french ? "La consigne n’a pas pu être lue. Le son peut quand même être joué." : german ? "Die Anweisung konnte nicht vorgelesen werden. Das Geräusch lässt sich trotzdem abspielen." : serbian ? "Упутство није прочитано. Снимак се ипак може пустити." : chinese ? "语音说明暂时无法朗读，但仍可以播放录音。" : korean ? "안내 음성은 사용할 수 없지만 녹음은 재생할 수 있어요." : japanese ? "説明の音声が使えませんが、録音は再生できます。" : "Instruktionen kunde inte läsas upp. Klippet kan spelas ändå.");
         startClip();
       });
@@ -267,7 +268,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const spoken = firstInstruction && question !== cue ? question + " … " + cue : cue;
       void Promise.resolve(speakText(spoken,language)).then(result => {
         if (generation !== playbackGeneration.current || muted || isAudioMuted()) return;
-        if (firstInstruction && result === "spoken") introducedCategories.current.add(categoryKey);
         if (result === "unavailable" || result === "error") setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Kontrollér dansk stemme, og afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Kontroller norsk stemme og spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Tarkista suomenkielinen ääni ja kuuntele uudelleen." : english ? "The question could not be spoken. Check the English voice and press Listen again." : spanish ? "No se pudo leer la pregunta. Comprueba la voz en español y pulsa Reproducir." : french ? "La question n’a pas pu être lue. Vérifie la voix française." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Prüfe die deutsche Stimme und höre noch einmal zu." : serbian ? "Питање није могло да се прочита наглас. Проверите српски глас и покушајте поново." : chinese ? "无法朗读问题。请检查普通话语音，然后重新按播放。" : korean ? "한국어 음성을 확인하고 다시 재생해 주세요." : japanese ? "日本語の音声を確認して、もう一度再生してください。" : "Frågan kunde inte läsas upp. Kontrollera rösten och tryck på Spela igen.");
       }).catch(() => {
         if (generation === playbackGeneration.current && !muted && !isAudioMuted()) setAudioIssue(oralChallenge ? challengeVoice.failed : danish ? "Spørgsmålet kunne ikke læses højt. Afspil igen." : norwegian ? "Spørsmålet kunne ikke leses opp. Spill av igjen." : finnish ? "Kysymystä ei voitu lukea. Kuuntele uudelleen." : english ? "The question could not be spoken. Press Listen again." : spanish ? "No se pudo leer la pregunta. Pulsa Reproducir otra vez." : french ? "La question n’a pas pu être lue. Réessaie." : language === "de" ? "Die Frage konnte nicht vorgelesen werden. Versuche es erneut." : serbian ? "Питање није могло да се прочита наглас. Покушајте поново." : chinese ? "无法朗读问题。请再按一次播放。" : korean ? "한국어 음성을 재생할 수 없어요. 다시 시도해 주세요." : japanese ? "音声を再生できませんでした。もう一度ためしてください。" : "Frågan kunde inte läsas upp. Tryck på Spela igen.");
@@ -277,7 +277,6 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   useEffect(() => {
     if (previousMode.current === sessionKey) return;
     previousMode.current = sessionKey;
-    introducedCategories.current.clear();
     lastRhymePosition.current = null;
     // Stop old clips and invalidate pending errors when a mode/locale changes.
     stopPlayback();
@@ -516,7 +515,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </header>
-        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
+        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round, true)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
           <span>{replayLabel}</span>
