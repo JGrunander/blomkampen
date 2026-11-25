@@ -450,16 +450,13 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
-            className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-[24px] border-[3px] border-white bg-purple-100 px-3 py-3 text-center text-purple-950 shadow-md sm:px-4 sm:py-4">
+            className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] px-3 py-2 text-center text-purple-950 sm:px-4">
             <span className="sr-only">{correctLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
-            <span aria-hidden="true" className="mb-2 inline-block rounded-full border border-purple-300 bg-yellow-100 px-3 py-1 text-sm font-extrabold sm:text-base">
-              {correctLabel}
-            </span>
             {!countsWords ? (
-              <p aria-hidden="true" className="rounded-xl border border-purple-200 bg-white/90 p-2 text-xl font-black text-black">
+              <p aria-hidden="true" className="p-2 text-xl font-black text-black">
                 {revealedAnswer.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </p>
-            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 rounded-xl border border-purple-200 bg-white/90 p-2 text-base font-black leading-snug sm:text-xl`}>
+            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-base font-black leading-snug sm:text-xl`}>
               {revealedAnswer.parts.map((part,partIndex) => (
                 <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
                   {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
@@ -469,11 +466,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
                 </span>
               ))}
             </div>}
-            <strong aria-hidden="true" className="mt-2 inline-block rounded-full bg-white px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
           <div ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
-            className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] rounded-3xl border-[3px] border-white bg-purple-100 p-4 font-semibold text-black shadow-md">
+            className="col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] p-4 font-semibold text-black">
             {hintPicture && countHintOpen === "picture" ? (
               <span role="img" aria-label={countDetails?.spokenText} className="text-5xl">{hintPicture}</span>
             ) : countsWords && countDetails ? (
