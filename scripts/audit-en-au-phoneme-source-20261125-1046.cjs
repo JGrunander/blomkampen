@@ -14,7 +14,7 @@ function audit(data,images,fams) {
  ok(t.id===`en-au-phoneme-source-${String(i+1).padStart(3,"0")}`&&!ids.has(t.id),"ID");ids.add(t.id);
  ok(!targets.has(t.target),"target unique");targets.add(t.target);
  const seq=t.phonemes.join(" ");ok(!seqs.has(seq),"phoneme sequence unique");seqs.add(seq);
- ok(t.phonemes.length>=1&&t.phonemes.length<=4&&t.phonemes.every(x=>valid.has(x)),"units");
+ ok(t.phonemes.length>=2&&t.phonemes.length<=4&&t.phonemes.every(x=>valid.has(x)),"units");
  ok(["easy","medium","hard"].includes(t.level)&&t.review.length>20,"editorial review");
  ok(t.choices.length===3&&new Set(t.choices.map(x=>x.word)).size===3,"three options");
  ok(t.correctIndex===i%3&&t.choices[t.correctIndex].word===t.target,"position");
