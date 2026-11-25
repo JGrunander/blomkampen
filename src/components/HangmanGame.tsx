@@ -364,15 +364,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
-  const [soundPlayLargeScreen, setSoundPlayLargeScreen] = useState(() =>
-    window.matchMedia('(min-width: 640px)').matches
-  );
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 640px)');
-    const update = () => setSoundPlayLargeScreen(media.matches);
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
   const portraitQuery = '(max-width: 767px) and (orientation: portrait)';
   const [phonePortrait, setPhonePortrait] = useState(() => window.matchMedia(portraitQuery).matches);
   useEffect(() => {
@@ -383,7 +374,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     return () => media.removeEventListener('change', update);
   }, [portraitQuery]);
   const panelBesideFlower = phonePortrait && !soundPlay;
-  const separateSoundScale = soundPlay && soundPlayLargeScreen;
+  const separateSoundScale = soundPlay;
   const manualViewScale = separateSoundScale ? soundPlayScale : viewScale;
   const autoView = separateSoundScale ? soundAuto : viewAuto;
   const activeScaleRef = useRef(manualViewScale);
@@ -405,7 +396,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const gameFrameRef = useRef<HTMLDivElement>(null);
   useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
   const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`, soundPlay ? "sound" : "word");
-  const activeViewScale = autoView && screenFit.large ? screenFit.autoScale : manualViewScale;
+  const activeViewScale = autoView ? screenFit.autoScale : manualViewScale;
   activeScaleRef.current = activeViewScale;
   const previousSoundPlay = useRef(soundPlay);
   useEffect(() => {

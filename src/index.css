@@ -1396,55 +1396,6 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 
-/* Short, wide screens need less vertical stacking. Keep clue + flower together
-   on the left and answer + keyboard together on the right. Reading/DOM order
-   stays title, clue, flower, answer, keyboard. No phone uses this profile. */
-@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-content.game-content {
-    display: grid;
-    grid-template-columns: minmax(0, .36fr) minmax(0, .64fr);
-    align-items: center;
-    column-gap: 18px;
-    row-gap: 14px;
-  }
-  .word-game-shell[data-screen-layout="large"] .title-menu-group { grid-column: 1 / -1; }
-  .word-game-shell[data-screen-layout="large"] .hint-flower-group {
-    grid-column: 1; align-self: center; min-width: 0;
-  }
-  .word-game-shell[data-screen-layout="large"] .word-game-play-area {
-    grid-column: 2; align-self: center; min-width: 0;
-  }
-  .word-game-shell[data-screen-layout="large"] .game-area.game-area { gap: 16px; }
-  .word-game-shell[data-screen-layout="large"] .hint-card-body p { font-size: 17px; }
-  .word-game-shell[data-screen-layout="large"] [data-game-keyboard][data-letter-size="1"] [data-testid="letter-row"] button {
-    height: 48px; min-height: 48px; font-size: 22px;
-  }
-  .word-game-shell[data-screen-layout="large"] .game-flower-scale .flower-side-art { width: 10rem; }
-}
-
-@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] {
-    display: grid;
-    grid-template-columns: minmax(0, .3fr) minmax(0, .7fr);
-    max-width: 62rem;
-    align-items: center;
-    column-gap: 20px;
-    row-gap: 12px;
-  }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > .sound-play-signs {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > div:first-child { grid-column: 1; grid-row: 2; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > button { grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > .sound-play-answer-area {
-    grid-column: 2;
-    grid-row: 2 / span 3;
-    min-width: 0;
-  }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > p { grid-column: 1 / -1; }
-}
-
 /* One stable, readable status slot for both retry and correct feedback. */
 .sound-play-signs.sound-play-signs .sound-play-feedback {
   display: flex;
@@ -1488,20 +1439,6 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 .word-game-shell[data-screen-layout="large"] [data-beginner-play] .beginner-flower > div {
   top: calc(-72px * var(--fit-flower-scale)); transform: scale(var(--fit-flower-scale));
 }
-@media (min-width: 1024px) and (max-height: 1000px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-beginner-play] {
-    display: grid; grid-template-columns: minmax(0,.36fr) minmax(0,.64fr); align-items: center; column-gap: 18px;
-  }
-  [data-beginner-play] > h2 { grid-column: 1 / -1; }
-  [data-beginner-play] > .beginner-hint { grid-column: 1; grid-row: 2; min-width: 0; }
-  [data-beginner-play] > .beginner-flower { grid-column: 1; grid-row: 3; justify-self: center; }
-  [data-beginner-play] > .beginner-answer { grid-column: 2; grid-row: 2; }
-  [data-beginner-play] > .beginner-keyboard { grid-column: 2; grid-row: 3; min-width: 0; }
-  [data-beginner-play] > .beginner-next { grid-column: 2; grid-row: 4; justify-self: center; }
-  [data-beginner-play] > p[role="status"] { grid-column: 1 / -1; }
-}
-
-
 /* Bornholmslek: give the question/flower more weight than the answer area.
    Every override is scoped to sound play; the ordinary game is unchanged. */
 .word-game-shell[data-game-mode="sound"] .title-size-trigger-right {
@@ -1834,3 +1771,20 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .game-audio-corner .desktop-audio-control.desktop-audio-muted > svg {
     color: #111111;
   }
+
+/* Vertical screen-fit review: preserve approved component order at every height. */
+.word-game-shell[data-screen-layout="large"] .game-content.game-content,
+.word-game-shell[data-screen-layout="large"] [data-sound-play],
+.word-game-shell[data-screen-layout="large"] [data-beginner-play] {
+  display: flex; flex-direction: column; align-items: center;
+}
+@media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
+  .word-game-shell[data-screen-layout="large"] [data-sound-play] { max-width: 58rem; }
+  .word-game-shell[data-screen-layout="large"] .sound-play-answer-area { width: 92%; }
+}
+@media (min-width: 768px) and (min-height: 500px) and (max-height: 850px) {
+  .word-game-shell[data-screen-layout="large"] { --fit-gap: clamp(4px, .8vh, 8px); }
+  .word-game-shell[data-screen-layout="large"] .game-content.game-content { padding-block: 8px; }
+  .word-game-shell[data-screen-layout="large"] [data-sound-play] { gap: var(--fit-gap); }
+  .word-game-shell[data-screen-layout="large"] .title-menu-group { row-gap: 4px; }
+}
