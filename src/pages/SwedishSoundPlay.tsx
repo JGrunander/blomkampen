@@ -454,20 +454,20 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] px-3 py-2 text-center text-purple-950 sm:px-4">
             <span className="sr-only">{correctLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
             {!countsWords ? (
-              <p aria-hidden="true" className="p-2 text-2xl font-black text-black sm:text-3xl">
+              <p aria-hidden="true" className="p-2 text-[1.875rem] font-black leading-snug text-black [overflow-wrap:anywhere] sm:text-[2.34375rem]">
                 {revealedAnswer.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </p>
-            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-2xl font-black leading-snug sm:text-3xl`}>
+            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-[1.875rem] font-black leading-snug sm:text-[2.34375rem]`}>
               {revealedAnswer.parts.map((part,partIndex) => (
                 <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
                   {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
-                  <span className={"min-w-0 max-w-full break-words rounded-lg border border-purple-300 px-2 py-1 font-black " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
+                  <span className={"min-w-0 max-w-full [overflow-wrap:anywhere] rounded-lg border border-purple-300 px-2 py-1 font-black " + ["bg-yellow-100 text-purple-950", "bg-sky-100 text-indigo-950", "bg-emerald-100 text-green-950", "bg-rose-100 text-fuchsia-950"][partIndex%4]}>
                     {part}
                   </span>
                 </span>
               ))}
             </div>}
-            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-xl font-black tabular-nums sm:text-2xl" style={{backgroundImage:"linear-gradient(90deg,#e53935 0%,#f57c00 18%,#d5a000 33%,#27983e 48%,#008fa8 64%,#385be0 80%,#a33bd0 100%)",backgroundClip:"text",WebkitBackgroundClip:"text",backgroundOrigin:"content-box",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
+            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-[1.5625rem] font-black leading-snug tabular-nums [-webkit-text-stroke:0.025em_#3b0764] sm:text-[1.875rem]" style={{backgroundImage:"linear-gradient(90deg,#e53935 0%,#f57c00 18%,#d5a000 33%,#27983e 48%,#008fa8 64%,#385be0 80%,#a33bd0 100%)",backgroundClip:"text",WebkitBackgroundClip:"text",backgroundOrigin:"content-box",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
           <div ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
