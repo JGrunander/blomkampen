@@ -594,17 +594,6 @@
       "meaningSv": "struts",
       "stressed": "стра́ус"
     },
-    "шинель": {
-      "phones": [
-        "ʃ",
-        "ɪ",
-        "n",
-        "ɛ",
-        "lʲ"
-      ],
-      "meaningSv": "militärrock",
-      "stressed": "шине́ль"
-    },
     "фото": {
       "phones": [
         "f",
@@ -613,7 +602,7 @@
         "ɔ"
       ],
       "meaningSv": "fotografi",
-      "stressed": "фото́"
+      "stressed": "фо́то"
     },
     "радіо": {
       "phones": [
@@ -626,16 +615,27 @@
       "meaningSv": "radio",
       "stressed": "ра́діо"
     },
-    "тапки": {
+    "плащ": {
       "phones": [
-        "t",
+        "p",
+        "l",
+        "ɑ",
+        "ʃ",
+        "tʃ"
+      ],
+      "meaningSv": "regnrock",
+      "stressed": "пла́щ"
+    },
+    "капці": {
+      "phones": [
+        "k",
         "ɑ",
         "p",
-        "k",
-        "ɪ"
+        "t͡sʲ",
+        "i"
       ],
       "meaningSv": "tofflor",
-      "stressed": "та́пки"
+      "stressed": "ка́пці"
     }
   },
   "rows": [
@@ -1407,17 +1407,17 @@
     },
     {
       "id": "uk-UA-phonemes-20261125-2246-197",
-      "answer": "шинель",
+      "answer": "плащ",
       "phones": [
+        "p",
+        "l",
+        "ɑ",
         "ʃ",
-        "ɪ",
-        "n",
-        "ɛ",
-        "lʲ"
+        "tʃ"
       ],
       "options": [
         "риба",
-        "шинель",
+        "плащ",
         "зуб"
       ],
       "difficulty": "medium"
@@ -1457,20 +1457,29 @@
     },
     {
       "id": "uk-UA-phonemes-20261125-2246-200",
-      "answer": "тапки",
+      "answer": "капці",
       "phones": [
-        "t",
+        "k",
         "ɑ",
         "p",
-        "k",
-        "ɪ"
+        "t͡sʲ",
+        "i"
       ],
       "options": [
         "зуб",
-        "тапки",
+        "капці",
         "кран"
       ],
       "difficulty": "medium"
     }
-  ]
+  ],
+  "editorialRevision": {
+    "note": "Replaced military coat and colloquial тапки with raincoat and neutral капці; corrected фото stress; verified павич stress. Other rows remain provisional.",
+    "references": [
+      "https://slovnyk.me/dict/orthoepy/плащ",
+      "https://wiki.kubg.edu.ua/Капці",
+      "https://slovnyk.me/dict/orthography/фото",
+      "https://goroh.pp.ua/Словозміна/павич"
+    ]
+  }
 }
