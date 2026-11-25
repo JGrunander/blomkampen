@@ -6,17 +6,16 @@ export interface GameFitMetrics {
   availableHeight: number;
   contentHeight: number;
   large: boolean;
-  profile?: "word" | "sound";
 }
 
-/** Keep native text/touch sizes on short screens; overflow remains reachable. */
+/** Fit the measured round and keep a readable minimum on very short screens. */
 export function gameFitScale(metrics: GameFitMetrics): number {
-  if (!metrics.large || metrics.contentHeight <= 0) return 100;
-  return Math.floor(Math.max(metrics.profile === "sound" ? .8 : 1, Math.min(
-    1.35,
-    metrics.width / Math.max(1, metrics.logicalWidth),
-    metrics.availableHeight / metrics.contentHeight,
-  )) * 100);
+  if (metrics.contentHeight <= 0) return 100;
+  const maximum = metrics.large ? 135 : 100;
+  const minimum = metrics.large ? 75 : 70;
+  const widthScale = 100 * metrics.width / Math.max(1, metrics.logicalWidth);
+  const heightScale = 100 * metrics.availableHeight / metrics.contentHeight;
+  return Math.min(maximum, Math.max(minimum, Math.floor(Math.min(widthScale, heightScale))));
 }
 
 /** Widen only the ordinary landscape canvas; phones and portrait retain their profile. */
@@ -67,9 +66,11 @@ export function useGameScreenFit(
       if (key !== viewportKey) { viewportKey = key; envelopeHeight = 0; }
       // Do not make controls grow/shrink with every short/long answer. Retain
       // the largest observed round until viewport or exercise profile changes.
-      envelopeHeight = Math.max(envelopeHeight, contentHeight);
-      const autoScale = gameFitScale({ width: Math.max(1, width - 24), logicalWidth,
-        availableHeight, contentHeight: envelopeHeight, large, profile });
+      if (!element.querySelector('.size-panel[data-visible="true"]')) {
+        envelopeHeight = Math.max(envelopeHeight, contentHeight);
+      }
+      const autoScale = gameFitScale({ width: large ? Math.max(1, width - 24) : width, logicalWidth,
+        availableHeight, contentHeight: envelopeHeight, large });
       const next = { availableWidth: width, logicalWidth, contentHeight, availableHeight, large, autoScale };
       setFit(previous => Object.keys(next).every(key =>
         previous[key as keyof ScreenFit] === next[key as keyof ScreenFit]) ? previous : next);

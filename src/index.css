@@ -1396,22 +1396,20 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 
-/* Short, wide screens need less vertical stacking. Keep clue + flower together
-   on the left and answer + keyboard together on the right. Reading/DOM order
-   stays title, clue, flower, answer, keyboard. No phone uses this profile. */
-@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-content.game-content {
+/* Keep the clue beside the keyboard on wide screens. */
+@media (min-width: 640px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="word"] .game-content.game-content {
     display: grid;
     grid-template-columns: minmax(0, .36fr) minmax(0, .64fr);
     align-items: center;
     column-gap: 18px;
     row-gap: 14px;
   }
-  .word-game-shell[data-screen-layout="large"] .title-menu-group { grid-column: 1 / -1; }
-  .word-game-shell[data-screen-layout="large"] .hint-flower-group {
+  .word-game-shell[data-game-mode="word"] .title-menu-group { grid-column: 1 / -1; }
+  .word-game-shell[data-game-mode="word"] .hint-flower-group {
     grid-column: 1; align-self: center; min-width: 0;
   }
-  .word-game-shell[data-screen-layout="large"] .word-game-play-area {
+  .word-game-shell[data-game-mode="word"] .word-game-play-area {
     grid-column: 2; align-self: center; min-width: 0;
   }
   .word-game-shell[data-screen-layout="large"] .game-area.game-area { gap: 16px; }
@@ -1422,27 +1420,29 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .word-game-shell[data-screen-layout="large"] .game-flower-scale .flower-side-art { width: 10rem; }
 }
 
-@media (min-width: 1024px) and (max-height: 860px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] {
+@media (min-width: 640px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] {
     display: grid;
-    grid-template-columns: minmax(0, .3fr) minmax(0, .7fr);
-    max-width: 62rem;
+    grid-template-columns: minmax(0, .34fr) minmax(0, .66fr);
+    max-width: 68rem;
     align-items: center;
     column-gap: 20px;
     row-gap: 12px;
   }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > .sound-play-signs {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > .sound-play-signs {
     grid-column: 1 / -1;
     grid-row: 1;
   }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > div:first-child { grid-column: 1; grid-row: 2; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > button { grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%; }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > .sound-play-answer-area {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > div:first-child { grid-column: 1; grid-row: 2; margin-top: 0; }
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > button { grid-column: 1; grid-row: 3; justify-self: center; max-width: 100%; }
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > .sound-play-answer-area {
     grid-column: 2;
-    grid-row: 2 / span 3;
+    grid-row: 2 / span 2;
     min-width: 0;
+    max-width: 100%;
+    justify-self: center;
   }
-  .word-game-shell[data-screen-layout="large"] [data-sound-play][data-answer-kind="count"] > p { grid-column: 1 / -1; }
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] > p { grid-column: 1 / -1; }
 }
 
 /* One stable, readable status slot for both retry and correct feedback. */
@@ -1488,8 +1488,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 .word-game-shell[data-screen-layout="large"] [data-beginner-play] .beginner-flower > div {
   top: calc(-72px * var(--fit-flower-scale)); transform: scale(var(--fit-flower-scale));
 }
-@media (min-width: 1024px) and (max-height: 1000px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"] [data-beginner-play] {
+@media (min-width: 640px) and (orientation: landscape) {
+  .word-game-shell[data-game-mode="sound"] [data-beginner-play] {
     display: grid; grid-template-columns: minmax(0,.36fr) minmax(0,.64fr); align-items: center; column-gap: 18px;
   }
   [data-beginner-play] > h2 { grid-column: 1 / -1; }
@@ -1580,16 +1580,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 
-/* Approved first step: wider landscape canvas, same vertical game order.
-   Phones (including short landscape viewports) and sound play keep their rules. */
+/* Keep landscape controls within their assigned column. */
 @media (min-width: 768px) and (min-height: 500px) and (orientation: landscape) {
-  .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .game-content.game-content {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    gap: var(--fit-gap);
-  }
   .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .hint-flower-group.hint-flower-group,
   .word-game-shell[data-screen-layout="large"][data-game-mode="word"] .word-game-play-area.word-game-play-area {
     width: 100%; max-width: 75rem; min-width: 0;
@@ -1787,6 +1779,17 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 @media (orientation: landscape) and (max-height: 500px) {
+  .word-game-shell[data-game-mode="sound"] [data-sound-play] {
+    column-gap: 10px;
+    row-gap: 6px;
+  }
+  .word-game-shell[data-game-mode="word"] .game-content.game-content {
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+  .word-game-shell .sound-play-signs {
+    --sound-play-action-height: 3.25rem;
+  }
   .sound-play-picture-option > .sound-play-picture-card {
     min-height: 0;
   }
@@ -1795,7 +1798,7 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 768px) and (orientation: portrait) {
   [data-sound-play][data-answer-kind="pictures"] {
     max-width: 36rem;
   }

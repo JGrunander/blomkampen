@@ -364,15 +364,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
-  const [soundPlayLargeScreen, setSoundPlayLargeScreen] = useState(() =>
-    window.matchMedia('(min-width: 640px)').matches
-  );
-  useEffect(() => {
-    const media = window.matchMedia('(min-width: 640px)');
-    const update = () => setSoundPlayLargeScreen(media.matches);
-    media.addEventListener('change', update);
-    return () => media.removeEventListener('change', update);
-  }, []);
   const portraitQuery = '(max-width: 767px) and (orientation: portrait)';
   const [phonePortrait, setPhonePortrait] = useState(() => window.matchMedia(portraitQuery).matches);
   useEffect(() => {
@@ -383,19 +374,18 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     return () => media.removeEventListener('change', update);
   }, [portraitQuery]);
   const panelBesideFlower = phonePortrait && !soundPlay;
-  const separateSoundScale = soundPlay && soundPlayLargeScreen;
-  const manualViewScale = separateSoundScale ? soundPlayScale : viewScale;
-  const autoView = separateSoundScale ? soundAuto : viewAuto;
+  const manualViewScale = soundPlay ? soundPlayScale : viewScale;
+  const autoView = soundPlay ? soundAuto : viewAuto;
   const activeScaleRef = useRef(manualViewScale);
   const setActiveViewScale = useCallback((value: number | ((previous: number) => number)) => {
     const next = typeof value === 'function' ? value(activeScaleRef.current) : value;
     activeScaleRef.current = next;
-    if (separateSoundScale) { setSoundAuto(false); setSoundPlayScale(next); }
+    if (soundPlay) { setSoundAuto(false); setSoundPlayScale(next); }
     else { setViewAuto(false); setViewScale(next); }
-  }, [separateSoundScale]);
+  }, [soundPlay]);
   const enableAutoView = () => {
     setZoomInput(null);
-    if (separateSoundScale) setSoundAuto(true);
+    if (soundPlay) setSoundAuto(true);
     else setViewAuto(true);
   };
 
@@ -405,7 +395,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const gameFrameRef = useRef<HTMLDivElement>(null);
   useClueTitleWidth(gameContentRef, `${language}:${soundPlay}:${hasCustomWords}`);
   const screenFit = useGameScreenFit(gameFrameRef, gameContentRef, `${soundPlay ? soundPlayMode : "word"}:${language}`, soundPlay ? "sound" : "word");
-  const activeViewScale = autoView && screenFit.large ? screenFit.autoScale : manualViewScale;
+  const activeViewScale = autoView ? screenFit.autoScale : manualViewScale;
   activeScaleRef.current = activeViewScale;
   const previousSoundPlay = useRef(soundPlay);
   useEffect(() => {
@@ -454,9 +444,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   useEffect(() => {
     const handleFullscreenChange = () => {
       setIsFullscreen(fullscreenActive());
-      // Refit Bornholmslek on entry AND exit, even after a manual zoom choice.
-      // Keep the ordinary game and stored manual scale untouched.
-      if (soundPlay && window.innerWidth >= 768 && window.innerHeight >= 500) setSoundAuto(true);
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -468,7 +455,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       document.removeEventListener('webkitfullscreenchange', handleFullscreenChange);
       document.removeEventListener('MSFullscreenChange', handleFullscreenChange);
     };
-  }, [soundPlay]);
+  }, []);
   
   // Temporary indicator state for size controls
   const [activeIndicator, setActiveIndicator] = useState<'page' | 'rows' | 'letters' | null>(null);

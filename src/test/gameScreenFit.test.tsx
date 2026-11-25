@@ -35,10 +35,12 @@ describe('screen-fit bounds', () => {
     expect(gameFitScale({ ...metrics, width: 3840, availableHeight: 2160 })).toBe(135);
   });
   it('allows overflow rather than shrinking readable controls', () => {
-    expect(gameFitScale({ ...metrics, availableHeight: 300 })).toBe(100);
+    expect(gameFitScale({ ...metrics, availableHeight: 300 })).toBe(75);
   });
-  it('does not replace the established phone scale', () => {
+  it('fits phones without enlargement or excessive shrinking', () => {
     expect(gameFitScale({ ...metrics, large: false })).toBe(100);
+    expect(gameFitScale({ ...metrics, large: false, availableHeight: 600 })).toBe(85);
+    expect(gameFitScale({ ...metrics, large: false, availableHeight: 350 })).toBe(70);
   });
   it('handles an unmeasured canvas', () => {
     expect(gameFitScale({ ...metrics, contentHeight: 0 })).toBe(100);
@@ -99,6 +101,21 @@ describe('live layout measurement', () => {
     expect(result.current.autoScale).toBe(scale);
     expect(result.current.contentHeight).toBe(500);
   });
+  it('does not reduce automatic zoom when the temporary size panel opens', () => {
+    const fixture = setup();
+    const { result } = renderHook(() => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'word:sv'));
+    const initialScale = result.current.autoScale;
+    const panel = document.createElement('div');
+    panel.className = 'size-panel';
+    panel.dataset.visible = 'true';
+    fixture.refs.content.current.append(panel);
+    act(() => { fixture.geometry.contentHeight = 1100; fixture.callbacks[0](); });
+    expect(result.current.contentHeight).toBe(1100);
+    expect(result.current.autoScale).toBe(initialScale);
+    panel.remove();
+    act(() => { fixture.geometry.contentHeight = 1000; fixture.callbacks[0](); });
+    expect(result.current.autoScale).toBeLessThan(initialScale);
+  });
   it('starts a fresh fit profile when the exercise mode changes', () => {
     const fixture = setup(1920, 1080, 950);
     const { result, rerender } = renderHook(({ mode }) => useGameScreenFit(fixture.refs.frame, fixture.refs.content, mode), { initialProps: { mode: 'word:sv' } });
@@ -135,14 +152,10 @@ describe('live layout measurement', () => {
 
 
 describe('Bornholmslek fit profile', () => {
-  it('fits a tall exercise by reducing scale while leaving the ordinary game unchanged', () => {
+  it('fits a tall exercise within the available height', () => {
     const tall = { ...metrics, availableHeight: 720, contentHeight: 850 };
-    expect(gameFitScale({ ...tall, profile: 'sound' })).toBe(84);
-    expect(gameFitScale({ ...tall, profile: 'word' })).toBe(100);
-    expect(850 * .84).toBeLessThanOrEqual(720);
-  });
-  it('keeps the sound profile within its readable lower bound', () => {
-    expect(gameFitScale({ ...metrics, availableHeight: 400, contentHeight: 900, profile: 'sound' })).toBe(80);
+    expect(gameFitScale(tall)).toBe(84);
+    expect(tall.contentHeight * gameFitScale(tall) / 100).toBeLessThanOrEqual(tall.availableHeight);
   });
   it('refits on fullscreen entry and exit without changing exercise state', () => {
     const fixture = setup(1366, 768, 850);
