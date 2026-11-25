@@ -3,7 +3,7 @@ import {isLegacyLanguage,localizeFields} from '@/content/gameLocale';
 import { motion } from "framer-motion";
 import { useState } from "react";
 import { Sparkles, Lightbulb, LightbulbOff, Brain, Zap, Baby, Lock, ChevronDown } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { Button } from "./ui/button";
 import { Slider } from "./ui/slider";
 import { Switch } from "./ui/switch";
@@ -21,6 +21,7 @@ interface DifficultySettingsProps {
   /** Read-only when pupils play a teacher-shared list. */
   locked?: boolean;
   hintsOnly?: boolean;
+  onPanelOpenChange?: (open: boolean) => void;
   wordLevelDisabled?: boolean;
   difficulty: WordLevelSelection;
   currentWordLevel?: (typeof WORD_LEVELS)[number];
@@ -62,6 +63,7 @@ const getLabel = (guesses: number, language: import('@/content/validation').Cont
 const DifficultySettings = ({
   locked = false,
   hintsOnly = false,
+  onPanelOpenChange,
   wordLevelDisabled = false,
   difficulty,
   currentWordLevel,
@@ -84,7 +86,8 @@ const DifficultySettings = ({
   toddlerInputMode,
   onToddlerInputModeChange,
 }: DifficultySettingsProps) => {
-  const [open, setOpen] = useState(false);
+  const [open, setPanelOpen] = useState(false);
+  const setOpen = (value: boolean) => { setPanelOpen(value); onPanelOpenChange?.(value); };
   const currentLabel = getLabel(maxWrongGuesses, language);
 
   const text = {
@@ -216,8 +219,8 @@ const DifficultySettings = ({
   }
 
   return (
-    <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>
         <Button 
           variant="outline" 
           size="sm" 
@@ -229,31 +232,19 @@ const DifficultySettings = ({
           <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
             {language === 'sv' ? 'Svårighet:' : t.title + ':'}
           </span>
-          <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">
-            {wordLevelDisabled || (toddlerMode && showToddlerAge) ? (
-              <span className="inline-flex min-h-7 items-center justify-center rounded-full bg-transparent px-2 text-xs sm:text-sm font-bold text-foreground">{selectedLevelLabel}</span>
-            ) : selected.length === 3 ? (
-              <span className="inline-flex min-h-7 items-center justify-center rounded-full px-2 text-xs sm:text-sm font-bold text-foreground">
-                {selectedLevelLabel}
-              </span>
-            ) : selected.map(level => (
-              <span key={level} className={`inline-flex min-h-7 min-w-[3.25rem] sm:min-w-[3.75rem] items-center justify-center rounded-full px-1.5 text-xs sm:text-sm font-bold leading-none ${levelBadgeClasses[level]}`}>
-                {levelLabels[level]}
-              </span>
-            ))}
-          </span>
+          <span className="min-w-0 text-xs sm:text-sm font-bold">{selectedLevelLabel}</span>
           <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Button>
-      </PopoverTrigger>
-      <PopoverContent className="w-[26rem] max-w-[calc(100vw-1rem)] p-3 rounded-2xl max-h-[85vh] overflow-y-auto" align="center">
+      </DialogTrigger>
+      <DialogContent aria-describedby={undefined} className="w-[calc(100vw-2rem)] max-w-sm max-h-[min(80dvh,36rem)] overflow-y-auto overscroll-contain rounded-2xl p-4">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-          <h3 className="font-bold text-base text-foreground flex items-center gap-1.5">
+          <DialogTitle className="pr-6 font-bold text-base text-foreground flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-foreground" />
             {t.title}
-          </h3>
+          </DialogTitle>
 
           {currentWordLevel && <p className="text-sm font-semibold text-muted-foreground" data-testid="current-word-level">
-            {levelLabels[currentWordLevel]}
+            {selectedLevelLabel}
           </p>}
 
           {/* Anpassa ordsvårighet - överst */}
@@ -326,8 +317,8 @@ const DifficultySettings = ({
             </div>
           </div>
         </motion.div>
-      </PopoverContent>
-    </Popover>
+      </DialogContent>
+    </Dialog>
   );
 };
 
