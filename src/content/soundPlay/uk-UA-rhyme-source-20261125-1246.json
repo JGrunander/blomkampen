@@ -538,12 +538,6 @@
       "rhyme": "ɔtʃkɑ",
       "finalPhone": "ɑ"
     },
-    "дочка": {
-      "stressed": "до́чка",
-      "meaningSv": "dotter",
-      "rhyme": "ɔtʃkɑ",
-      "finalPhone": "ɑ"
-    },
     "квітка": {
       "stressed": "кві́тка",
       "meaningSv": "blomma",
@@ -615,6 +609,13 @@
       "meaningSv": "måltavla",
       "rhyme": "ilʲ",
       "finalPhone": "lʲ"
+    },
+    "квочка": {
+      "stressed": "кво́чка",
+      "meaningSv": "ruvande höna",
+      "rhyme": "ɔtʃkɑ",
+      "finalPhone": "ɑ",
+      "imageReview": "Use hen on a nest or hen with chicks; verify label квочка, not only курка. Do not activate until actual picture wording is accepted."
     }
   },
   "rows": [
@@ -1137,10 +1138,10 @@
     {
       "id": "uk-UA-rhyme-20261125-1246-044",
       "cue": "бочка",
-      "answer": "дочка",
+      "answer": "квочка",
       "options": [
         "лапка",
-        "дочка",
+        "квочка",
         "сітка"
       ],
       "rhyme": "ɔtʃkɑ",
@@ -1217,6 +1218,18 @@
       ],
       "rhyme": "ilʲ",
       "difficulty": "hard"
+    }
+  ],
+  "editorialCorrections": [
+    {
+      "id": "uk-UA-rhyme-20261125-1246-044",
+      "removed": "дочка",
+      "replacement": "квочка",
+      "reason": "дочка́ has final-syllable stress, so it does not rhyme with бо́чка. The replacement кво́чка has the matching stressed sequence. The picture name remains unverified.",
+      "references": [
+        "https://slovnyk.me/dict/orthoepy/%D0%B4%D0%BE%D1%87%D0%BA%D0%B0",
+        "https://slovnyk.me/dict/orthoepy/%D0%BA%D0%B2%D0%BE%D1%87%D0%BA%D0%B0"
+      ]
     }
   ]
 }
