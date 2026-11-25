@@ -424,7 +424,7 @@ const Keyboard = ({ newWordControl, visibleLetters, extraScriptLetters, guessedL
         transition={{ duration: reduceMotion ? 0 : 0.4 }}>
 
         {/* Layout toggle + Sign toggle */}
-        <div className="flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2">
+        <div className={`${newWordControl ? "main-keyboard-controls " : ""}flex max-w-full items-center justify-center gap-1.5 mb-0.5 sm:mb-2`}>
           <motion.button
             type="button"
             onClick={toggleLayout}
