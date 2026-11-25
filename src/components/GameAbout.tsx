@@ -1,3 +1,4 @@
+import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { usePortraitTitleFit } from '@/hooks/usePortraitTitleFit';
 import * as Dialog from '@radix-ui/react-dialog';
 import { aboutBornholmslek, aboutGame, aboutSwedishWordGame } from '@/content/aboutGame';
@@ -12,8 +13,7 @@ export function GameAbout({ language, open, onOpenChange, soundPlay = false }: P
  const copy = soundPlay
   ? (aboutBornholmslek[soundInfoLanguage] ?? aboutBornholmslek.en)
   : language === 'sv' ? aboutSwedishWordGame : aboutGame[language] ?? aboutGame.en;
- const soundTitles: Record<string, string> = { sv: 'SPRÅKLEKAR', en: 'LANGUAGE PLAY', nb: 'SPRÅKLEK', da: 'SPROGLEG', fi: 'KIELILEIKKI', is: 'MÁLLEIKUR', de: 'SPRACHSPIEL', fr: 'JEUX DE SONS', es: 'JUEGOS SONOROS', it: 'GIOCASUONI', sr: 'ЈЕЗИЧКЕ ИГРЕ', uk: 'МОВНІ ІГРИ', 'zh-Hans': '语言游戏', ja: 'ことばあそび', ko: '언어 놀이' };
- const title = soundPlay ? (soundTitles[language] ?? soundTitles.en) : gameTitles[language];
+ const title = soundPlay ? soundPlayDisplayName(language).toLocaleUpperCase() : gameTitles[language];
  const titleRef = usePortraitTitleFit<HTMLButtonElement>(title);
  const letters = Array.from(title).map((ch, i) => <span key={i} aria-hidden="true">{ch}</span>);
  return <Dialog.Root open={open} onOpenChange={onOpenChange}>
