@@ -5,7 +5,7 @@ function verify(b,old){
  let assertions=0;const ok=(v,m)=>{assertions++;if(!v)throw Error(m)};
  const norm=x=>x.normalize('NFC').toLowerCase().replace(/[‐‑–—]/g,'-');
  ok(b.locale==='uk-UA'&&b.modes.join('|')==='blend|removePart','locale/modes');
- ok(b.rows.length===42,'count');ok(Object.values(b.acceptance).every(x=>x===false),'acceptance');
+ ok(b.rows.length===50,'count');ok(Object.values(b.acceptance).every(x=>x===false),'acceptance');
  const oldWords=new Set(old.rows.map(r=>norm(r.word))), oldIds=new Set(old.rows.flatMap(r=>[r.blend.id,r.removal.id])), words=new Set(),ids=new Set(),parts=new Set(),rem=new Set(),bp=[0,0,0],rp=[0,0,0];
  const all=new Set([...oldWords,...b.rows.map(r=>norm(r.word))]);
  for(const r of b.rows){
