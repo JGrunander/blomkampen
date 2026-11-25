@@ -1092,11 +1092,36 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .size-help-note { position: relative; right: auto; top: auto; width: min(300px, calc(100vw - 32px)); margin: 0 auto 8px; }
 }
 
-/* Compact matching side signs give the instruction the most space. */
+/* Match the round feedback and forward controls to the same reference size. */
+:root {
+  --round-action-width: 13rem;
+  --round-action-height: 6rem;
+}
+
+.game-result-next.game-result-next {
+  width: min(100%, var(--round-action-width));
+  height: auto;
+  min-height: var(--round-action-height);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) and (min-height: 500px) {
+  .game-result-next.game-result-next {
+    width: min(100%, calc(var(--round-action-width) / 1.2));
+    min-height: calc(var(--round-action-height) / 1.2);
+  }
+}
+
+/* Keep the side signs equal while reserving space for the instruction. */
 .sound-play-signs.sound-play-signs {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
   column-gap: clamp(6px, 1.5vw, 14px);
+  --sound-play-action-height: clamp(64px, 12.5vw, var(--round-action-height));
 }
+.sound-play-signs .sound-play-sign-slot {
+  width: min(100%, var(--round-action-width));
+}
+.sound-play-signs .sound-play-sign-slot:first-child { justify-self: end; }
 @media (min-width: 768px) {
   .sound-play-signs.sound-play-signs {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
@@ -1106,8 +1131,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 .sound-play-signs .sound-play-correct.sound-play-correct,
 .sound-play-signs .sound-play-forward.sound-play-forward {
-  min-height: 48px;
-  height: 100%;
+  min-height: var(--sound-play-action-height);
+  height: auto;
   padding: 7px 8px;
   gap: 5px;
   border-width: 2px;
@@ -1392,9 +1417,6 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 }
 
 /* One stable, readable status slot for both retry and correct feedback. */
-.sound-play-signs .sound-play-feedback-slot {
-  min-height: clamp(64px, 10vw, 80px);
-}
 .sound-play-signs.sound-play-signs .sound-play-feedback {
   display: flex;
   align-items: center;
@@ -1402,8 +1424,8 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   flex-wrap: wrap;
   gap: 4px;
   width: 100%;
-  height: 100%;
-  min-height: clamp(64px, 10vw, 80px);
+  height: auto;
+  min-height: var(--sound-play-action-height);
   margin: 0;
   padding: 7px 6px;
   border: 2px solid #68b876;

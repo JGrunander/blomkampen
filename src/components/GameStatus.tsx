@@ -176,7 +176,7 @@ const GameStatus = ({ gameWon, gameLost, word, onNewGame, language = "sv", speec
             <Button
               ref={nextActionRef}
               onClick={handleNewGame}
-              className={`${actionButtonClass} mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
+              className={`${actionButtonClass} game-result-next mt-3 border-amber-400 bg-amber-400 shadow-[0_4px_12px_rgba(251,191,36,0.25)] hover:bg-amber-300 focus-visible:ring-amber-500`}
             >
               <span className="min-w-0">{newWordLabels[language]}</span>
               <svg
