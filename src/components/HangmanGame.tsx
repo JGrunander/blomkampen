@@ -1324,14 +1324,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 handleLanguageChange(value);
                 setSoundPlayMode(value === "sv" || value === "en" || value === "fi" ? "course" : "all");
               }} />}
-              {<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
-              <div className={mobileGameSettingsOpen ? "contents" : "hidden"}>
-              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={mode => {
-                setMobileGameSettingsOpen(false);
-                setSoundPlayMode(mode);
-                setSoundPlaySelection(selection => selection + 1);
-              }} />}
-              <GameCategorySelector
+              <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
+<div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
+<GameCategorySelector
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
@@ -1341,29 +1336,13 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />
-              </div>
-            </>
-          )}
+{soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} onChange={mode => {
+                setMobileGameSettingsOpen(false);
+                setSoundPlayMode(mode);
+                setSoundPlaySelection(selection => selection + 1);
+              }} />}
 
-          {(hasCustomWords || isSharedCategory) && (
-            <Button asChild variant="outline" size="sm"
-              className="min-h-[4.5rem] w-[4.75rem] shrink-0 rounded-2xl border-2 bg-background/95 px-1 py-1 shadow-sm sm:min-h-12 sm:w-auto sm:max-w-48 sm:px-3"
-              title={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}>
-              <Link
-                to={`/?lang=${language}`}
-                reloadDocument={isSharedCategory}
-                className="flex flex-col items-center justify-center gap-0.5 text-center sm:flex-row sm:gap-1.5"
-                aria-label={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
-              >
-                <ArrowLeft className="h-5 w-5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
-                <span className="max-w-full whitespace-normal break-words text-[10px] font-semibold leading-tight sm:text-xs">
-                  {teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
-                </span>
-              </Link>
-            </Button>
-          )}
-          <div className={`flex max-w-full min-w-0 flex-nowrap items-center justify-center gap-1.5 sm:gap-2 ${hasCustomWords ? "flex-1" : ""}`}>
-          {!soundPlay && (hasCustomWords || mobileGameSettingsOpen) && <DifficultySettings
+          {!soundPlay && !hasCustomWords && <DifficultySettings
             locked={hasCustomWords}
             hintsOnly={isSharedCategory}
             wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
@@ -1388,7 +1367,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             toddlerInputMode={toddlerInputMode}
             onToddlerInputModeChange={setToddlerInputMode}
           />}
-            {!soundPlay && (hasCustomWords || mobileGameSettingsOpen) && (isSignCategory || canonicalCategory === "Babblarna") && (
+            {!soundPlay && !hasCustomWords && (isSignCategory || canonicalCategory === "Babblarna") && (
               <label
                 data-testid="mistake-mode-toggle"
                 className="flex min-h-11 max-w-[8rem] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-primary/30 bg-background/95 px-2 py-1 shadow-sm sm:min-h-12 sm:max-w-[12rem] sm:gap-2 sm:px-3"
@@ -1417,8 +1396,85 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 </span>
               </label>
             )}
-          </div>
-        </motion.div>
+          
+</div></div>
+</>
+)}
+{(hasCustomWords || isSharedCategory) && (
+            <Button asChild variant="outline" size="sm"
+              className="min-h-[4.5rem] w-[4.75rem] shrink-0 rounded-2xl border-2 bg-background/95 px-1 py-1 shadow-sm sm:min-h-12 sm:w-auto sm:max-w-48 sm:px-3"
+              title={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}>
+              <Link
+                to={`/?lang=${language}`}
+                reloadDocument={isSharedCategory}
+                className="flex flex-col items-center justify-center gap-0.5 text-center sm:flex-row sm:gap-1.5"
+                aria-label={teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
+              >
+                <ArrowLeft className="h-5 w-5 shrink-0" strokeWidth={2.75} aria-hidden="true" />
+                <span className="max-w-full whitespace-normal break-words text-[10px] font-semibold leading-tight sm:text-xs">
+                  {teacherBackLabel ?? gameText(language, "Tillbaka till huvudspelet", "Back to main game", "Назад на главну игру")}
+                </span>
+              </Link>
+            </Button>
+          )}
+          
+{hasCustomWords && <div className="flex max-w-full min-w-0 items-center justify-center gap-2">
+          {!soundPlay && hasCustomWords && <DifficultySettings
+            locked={hasCustomWords}
+            hintsOnly={isSharedCategory}
+            wordLevelDisabled={usesCategoryWordLevels(wordFilter)}
+            hasEasyWords={eligibleGameplayWords(publishedWords(language), "easy", language, wordFilter).length > 0}
+            hasMediumWords={eligibleGameplayWords(publishedWords(language), "medium", language, wordFilter).length > 0}
+            hasHardWords={eligibleGameplayWords(publishedWords(language), "hard", language, wordFilter).length > 0}
+            difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
+            currentWordLevel={currentWord.difficulty}
+            maxWrongGuesses={maxWrongGuesses} 
+            onDifficultyChange={value => { handleDifficultyChange(value); setMobileGameSettingsOpen(false); }} 
+            onMaxWrongGuessesChange={handleMaxWrongChange} 
+            onSuperHardToggle={handleSuperHardToggle} 
+            isSuperHard={isSuperHard} 
+            showHint={showHint} 
+            onShowHintChange={setShowHint} 
+            hintDifficulty={hintDifficulty} 
+            onHintDifficultyChange={level => { if (isSharedCategory) setShowHint(true); handleHintDifficultyChange(level); }}
+            language={language}
+            toddlerMode={toddlerMode}
+            showToddlerAge={canonicalCategory === "Babblarna"}
+            onToddlerModeChange={handleToddlerModeChange}
+            toddlerInputMode={toddlerInputMode}
+            onToddlerInputModeChange={setToddlerInputMode}
+          />}
+            {!soundPlay && hasCustomWords && (isSignCategory || canonicalCategory === "Babblarna") && (
+              <label
+                data-testid="mistake-mode-toggle"
+                className="flex min-h-11 max-w-[8rem] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border-2 border-primary/30 bg-background/95 px-2 py-1 shadow-sm sm:min-h-12 sm:max-w-[12rem] sm:gap-2 sm:px-3"
+                title={isSignCategory
+                  ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
+                  : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
+              >
+                <input
+                  type="checkbox"
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-primary"
+                  aria-label={isSignCategory
+                    ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
+                    : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
+                  checked={isSignCategory ? signWithoutFailure : babblarnaMistakes}
+                  onChange={event => {
+                    if (isSignCategory) setSignWithoutFailure(event.target.checked);
+                    else setBabblarnaMistakes(event.target.checked);
+                    setGuessedLetters(new Set());
+                    setWrongGuesses(0);
+                  }}
+                />
+                <span className="min-w-0 text-left text-[11px] font-semibold leading-tight sm:text-xs">
+                  {isSignCategory
+                    ? gameText(language, "Spela utan att kunna ha fel", "Play without mistakes", "Играј без грешака")
+                    : gameText(language, "Aktivera felläge", "Enable mistakes", "Укључи грешке")}
+                </span>
+              </label>
+            )}
+          </div>}
+</motion.div>
         </div>
 
         {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
