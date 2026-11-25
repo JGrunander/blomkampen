@@ -1,3 +1,4 @@
+import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useRef, useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { WordGameDemo, wordGameDemoLabel } from './WordGameDemo';
@@ -71,7 +72,7 @@ export default function GameStartChoice({ language, onChoose, onOpenChange }: {
             const suggested = age === (game === 'sound' ? 'young' : 'older');
             return <button key={game} type="button" data-start-game={game} data-recommended={suggested} onClick={() => choose(game)} className="flex min-h-40 flex-col items-center justify-center gap-2 rounded-3xl border-[3px] border-purple-100 bg-white p-5 shadow-sm hover:border-purple-400 data-[recommended=true]:border-emerald-600 data-[recommended=true]:bg-emerald-50">
               <span aria-hidden="true" className="text-4xl">{game === 'sound' ? '👂' : '🌸'}</span>
-              <strong className="text-xl">{game === 'sound' ? copy.sound : copy.word}</strong>
+              <strong className="text-xl">{game === 'sound' ? soundPlayDisplayName(language) : copy.word}</strong>
               <span>{game === 'sound' ? copy.soundHelp : copy.wordHelp}</span>
               {suggested && <span className="rounded-full bg-emerald-100 px-3 py-1 text-sm font-bold text-emerald-900">{copy.suggested}</span>}
             </button>;
