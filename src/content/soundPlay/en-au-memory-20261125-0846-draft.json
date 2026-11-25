@@ -1,0 +1,2487 @@
+{
+  "meta": {
+    "language": "en-AU",
+    "mode": "memory",
+    "schema": "bornholmslek-memory-source-v1",
+    "createdDate": "2026-11-25",
+    "baseCommit": "69dc794976f13933b5974ee61219091a09e2de1b",
+    "contentMilestone": 100,
+    "targetPerVariant": 500,
+    "baseTaskCount": 50,
+    "extraPermutations": 0,
+    "newImages": 0,
+    "newAudioSources": 0,
+    "newAudioClips": 0,
+    "importedIntoRuntime": false,
+    "playableTasksAdded": 0,
+    "acceptance": "Individually authored source candidates only. Actual en-AU voice, native pronunciation, rendered pictures and runtime/device acceptance pending.",
+    "oralIntegrationNote": "Two-word first/last requires explicit sequence-length support. No new game type activation. Do not infer playable count from source coverage.",
+    "priorSource": {
+      "pr": 207,
+      "commit": "90365d08ab9e6c5562d50fe6ef8acf1e042bc8c5",
+      "blob": "a2cb6d7646a4a2a3839a7af0509db0bcd3efc871",
+      "distinctSets": 50,
+      "normalizedSequenceAndChoiceKeys": [
+        "ant|bee|butterfly",
+        "avocado|shark|violin",
+        "balloon|carrot|mouse",
+        "balloon|mouse",
+        "banana|guitar|turtle",
+        "banana|mango|pear",
+        "basket|candle|kangaroo",
+        "bear|coin",
+        "bear|coin|kite",
+        "beaver|laptop|pineapple",
+        "bed|chair|mirror",
+        "bee|moon|sock",
+        "bell|pear|snake",
+        "bell|snake",
+        "bicycle|bus|train",
+        "bicycle|butterfly|teapot",
+        "book|crayon|pencil",
+        "book|crown|frog",
+        "book|frog",
+        "box|rose|whale",
+        "box|whale",
+        "bread|camera|octopus",
+        "bread|leaf|tiger",
+        "bread|tiger",
+        "bucket|parrot|snowman",
+        "bus|goat|shell",
+        "carrot|potato|tomato",
+        "carrot|spider|train",
+        "castle|peach|penguin",
+        "cat|kite",
+        "cat|kite|pear",
+        "chair|fish|pen",
+        "cloud|cow|pencil",
+        "coat|gloves|scarf",
+        "coconut|goose|rocket",
+        "cow|pencil",
+        "crab|peach|scarf",
+        "crab|scarf",
+        "crayon|eagle|melon",
+        "crown|onion|snail",
+        "cupcake|door|lion",
+        "cupcake|duck|ring",
+        "cupcake|lion",
+        "dog|drum",
+        "dog|drum|lemon",
+        "dolphin|grapes|hammer",
+        "dolphin|shark|whale",
+        "drum|flute|guitar",
+        "duck|ring",
+        "egg|koala|train",
+        "fish|pen",
+        "fox|school|watermelon",
+        "giraffe|tent|waffle",
+        "goat|horse|pig",
+        "goat|shell",
+        "horse|pizza",
+        "horse|pizza|watch",
+        "jar|rabbit",
+        "jar|rabbit|sock",
+        "key|pig|star",
+        "kite|seal|trophy",
+        "koala|train",
+        "ladder|monkey|tomato",
+        "mango|owl|soap",
+        "moon|sock",
+        "owl|soap",
+        "pancake|panda|window",
+        "pig|star",
+        "potato|robot|swan",
+        "trumpet|tulip|zebra"
+      ]
+    },
+    "baselineBlobs": {
+      "src/content/englishSoundPlayPictures.json": "658193b306c0b690234961d9b123e5994ac80183",
+      "src/content/englishPictureContrast.ts": "67775b665d704603aca490134ff0f5199c2e0f7d",
+      "src/content/englishSoundPlay.ts": "8152aca1bcae5dd5ea20abdc72858318594afe3d",
+      "src/content/playableSoundRounds.ts": "9e4a1f548a5025fa96f324fdfa292d821c54bd6e",
+      "src/content/englishMemoryPolicy.ts": "0584e40b58eb15d9886aca87479904a051fe8fcd"
+    }
+  },
+  "entries": [
+    {
+      "id": "en-au-memory-20261125-0846-001",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "elephant",
+        "bell"
+      ],
+      "correctAnswer": "elephant",
+      "correctPosition": 0,
+      "choices": [
+        "elephant",
+        "bell",
+        "banana"
+      ],
+      "pictureChoices": [
+        {
+          "word": "elephant",
+          "picture": "🐘"
+        },
+        {
+          "word": "bell",
+          "picture": "🔔"
+        },
+        {
+          "word": "banana",
+          "picture": "🍌"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bell",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "banana",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? elephant. bell."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-002",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "zebra",
+        "soap"
+      ],
+      "correctAnswer": "soap",
+      "correctPosition": 1,
+      "choices": [
+        "moon",
+        "soap",
+        "zebra"
+      ],
+      "pictureChoices": [
+        {
+          "word": "moon",
+          "picture": "🌙"
+        },
+        {
+          "word": "soap",
+          "picture": "🧼"
+        },
+        {
+          "word": "zebra",
+          "picture": "🦓"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "moon",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "zebra",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? zebra. soap."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-003",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "goose",
+        "pencil"
+      ],
+      "correctAnswer": "goose",
+      "correctPosition": 0,
+      "choices": [
+        "pencil",
+        "turtle",
+        "goose"
+      ],
+      "pictureChoices": [
+        {
+          "word": "pencil",
+          "picture": "✏"
+        },
+        {
+          "word": "turtle",
+          "picture": "🐢"
+        },
+        {
+          "word": "goose",
+          "picture": "🪿"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pencil",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "turtle",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? goose. pencil."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-004",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "fox",
+        "drum"
+      ],
+      "correctAnswer": "drum",
+      "correctPosition": 1,
+      "choices": [
+        "drum",
+        "pear",
+        "fox"
+      ],
+      "pictureChoices": [
+        {
+          "word": "drum",
+          "picture": "🥁"
+        },
+        {
+          "word": "pear",
+          "picture": "🍐"
+        },
+        {
+          "word": "fox",
+          "picture": "🦊"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pear",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "fox",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? fox. drum."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-005",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "panda",
+        "sock"
+      ],
+      "correctAnswer": "panda",
+      "correctPosition": 0,
+      "choices": [
+        "sock",
+        "panda",
+        "boat"
+      ],
+      "pictureChoices": [
+        {
+          "word": "sock",
+          "picture": "🧦"
+        },
+        {
+          "word": "panda",
+          "picture": "🐼"
+        },
+        {
+          "word": "boat",
+          "picture": "⛵"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "sock",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "boat",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? panda. sock."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-006",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "duck",
+        "book"
+      ],
+      "correctAnswer": "duck",
+      "correctPosition": 0,
+      "choices": [
+        "grapes",
+        "book",
+        "duck"
+      ],
+      "pictureChoices": [
+        {
+          "word": "grapes",
+          "picture": "🍇"
+        },
+        {
+          "word": "book",
+          "picture": "📕"
+        },
+        {
+          "word": "duck",
+          "picture": "🦆"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "grapes",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "book",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? duck. book."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-007",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "lion",
+        "kite"
+      ],
+      "correctAnswer": "kite",
+      "correctPosition": 1,
+      "choices": [
+        "kite",
+        "lion",
+        "egg"
+      ],
+      "pictureChoices": [
+        {
+          "word": "kite",
+          "picture": "🪁"
+        },
+        {
+          "word": "lion",
+          "picture": "🦁"
+        },
+        {
+          "word": "egg",
+          "picture": "🥚"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lion",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "egg",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? lion. kite."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-008",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "cow",
+        "ring"
+      ],
+      "correctAnswer": "cow",
+      "correctPosition": 0,
+      "choices": [
+        "carrot",
+        "cow",
+        "ring"
+      ],
+      "pictureChoices": [
+        {
+          "word": "carrot",
+          "picture": "🥕"
+        },
+        {
+          "word": "cow",
+          "picture": "🐄"
+        },
+        {
+          "word": "ring",
+          "picture": "💍"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "carrot",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "ring",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? cow. ring."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-009",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "tiger",
+        "jar"
+      ],
+      "correctAnswer": "jar",
+      "correctPosition": 1,
+      "choices": [
+        "tiger",
+        "cloud",
+        "jar"
+      ],
+      "pictureChoices": [
+        {
+          "word": "tiger",
+          "picture": "🐅"
+        },
+        {
+          "word": "cloud",
+          "picture": "☁"
+        },
+        {
+          "word": "jar",
+          "picture": "🫙"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "tiger",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "cloud",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? tiger. jar."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-010",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "koala",
+        "pen"
+      ],
+      "correctAnswer": "koala",
+      "correctPosition": 0,
+      "choices": [
+        "koala",
+        "rose",
+        "pen"
+      ],
+      "pictureChoices": [
+        {
+          "word": "koala",
+          "picture": "🐨"
+        },
+        {
+          "word": "rose",
+          "picture": "🌹"
+        },
+        {
+          "word": "pen",
+          "picture": "🖊"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "rose",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "pen",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? koala. pen."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-011",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "frog",
+        "coin"
+      ],
+      "correctAnswer": "coin",
+      "correctPosition": 1,
+      "choices": [
+        "frog",
+        "coin",
+        "train"
+      ],
+      "pictureChoices": [
+        {
+          "word": "frog",
+          "picture": "🐸"
+        },
+        {
+          "word": "coin",
+          "picture": "🪙"
+        },
+        {
+          "word": "train",
+          "picture": "🚆"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "frog",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "train",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? frog. coin."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-012",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "horse",
+        "shell"
+      ],
+      "correctAnswer": "horse",
+      "correctPosition": 0,
+      "choices": [
+        "lemon",
+        "shell",
+        "horse"
+      ],
+      "pictureChoices": [
+        {
+          "word": "lemon",
+          "picture": "🍋"
+        },
+        {
+          "word": "shell",
+          "picture": "🐚"
+        },
+        {
+          "word": "horse",
+          "picture": "🐎"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "lemon",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "shell",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? horse. shell."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-013",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "cat",
+        "bread"
+      ],
+      "correctAnswer": "bread",
+      "correctPosition": 1,
+      "choices": [
+        "bread",
+        "cat",
+        "star"
+      ],
+      "pictureChoices": [
+        {
+          "word": "bread",
+          "picture": "🍞"
+        },
+        {
+          "word": "cat",
+          "picture": "🐈"
+        },
+        {
+          "word": "star",
+          "picture": "⭐"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "cat",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "star",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? cat. bread."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-014",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "dog",
+        "box"
+      ],
+      "correctAnswer": "dog",
+      "correctPosition": 0,
+      "choices": [
+        "peach",
+        "dog",
+        "box"
+      ],
+      "pictureChoices": [
+        {
+          "word": "peach",
+          "picture": "🍑"
+        },
+        {
+          "word": "dog",
+          "picture": "🐕"
+        },
+        {
+          "word": "box",
+          "picture": "📦"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "peach",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "box",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? dog. box."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-015",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "owl",
+        "scarf"
+      ],
+      "correctAnswer": "scarf",
+      "correctPosition": 1,
+      "choices": [
+        "owl",
+        "bus",
+        "scarf"
+      ],
+      "pictureChoices": [
+        {
+          "word": "owl",
+          "picture": "🦉"
+        },
+        {
+          "word": "bus",
+          "picture": "🚌"
+        },
+        {
+          "word": "scarf",
+          "picture": "🧣"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "owl",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "bus",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? owl. scarf."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-016",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "whale",
+        "chair"
+      ],
+      "correctAnswer": "whale",
+      "correctPosition": 0,
+      "choices": [
+        "whale",
+        "mango",
+        "chair"
+      ],
+      "pictureChoices": [
+        {
+          "word": "whale",
+          "picture": "🐋"
+        },
+        {
+          "word": "mango",
+          "picture": "🥭"
+        },
+        {
+          "word": "chair",
+          "picture": "🪑"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mango",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "chair",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? whale. chair."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-017",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "crab",
+        "balloon"
+      ],
+      "correctAnswer": "balloon",
+      "correctPosition": 1,
+      "choices": [
+        "crab",
+        "balloon",
+        "leaf"
+      ],
+      "pictureChoices": [
+        {
+          "word": "crab",
+          "picture": "🦀"
+        },
+        {
+          "word": "balloon",
+          "picture": "🎈"
+        },
+        {
+          "word": "leaf",
+          "picture": "🍃"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "crab",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "leaf",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? crab. balloon."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-018",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "snake",
+        "cupcake"
+      ],
+      "correctAnswer": "snake",
+      "correctPosition": 0,
+      "choices": [
+        "mirror",
+        "cupcake",
+        "snake"
+      ],
+      "pictureChoices": [
+        {
+          "word": "mirror",
+          "picture": "🪞"
+        },
+        {
+          "word": "cupcake",
+          "picture": "🧁"
+        },
+        {
+          "word": "snake",
+          "picture": "🐍"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mirror",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "cupcake",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? snake. cupcake."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-019",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "mouse",
+        "crown"
+      ],
+      "correctAnswer": "crown",
+      "correctPosition": 1,
+      "choices": [
+        "crown",
+        "mouse",
+        "pizza"
+      ],
+      "pictureChoices": [
+        {
+          "word": "crown",
+          "picture": "👑"
+        },
+        {
+          "word": "mouse",
+          "picture": "🐁"
+        },
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "mouse",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "pizza",
+          "reason": "Not heard in the sequence."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? mouse. crown."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-020",
+      "theme": "mixed",
+      "difficulty": "easy",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "bear",
+        "tent"
+      ],
+      "correctAnswer": "bear",
+      "correctPosition": 0,
+      "choices": [
+        "onion",
+        "bear",
+        "tent"
+      ],
+      "pictureChoices": [
+        {
+          "word": "onion",
+          "picture": "🧅"
+        },
+        {
+          "word": "bear",
+          "picture": "🐻"
+        },
+        {
+          "word": "tent",
+          "picture": "⛺"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "onion",
+          "reason": "Not heard in the sequence."
+        },
+        {
+          "word": "tent",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? bear. tent."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-021",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "kangaroo",
+        "umbrella",
+        "lemon"
+      ],
+      "correctAnswer": "kangaroo",
+      "correctPosition": 0,
+      "choices": [
+        "umbrella",
+        "lemon",
+        "kangaroo"
+      ],
+      "pictureChoices": [
+        {
+          "word": "umbrella",
+          "picture": "☂"
+        },
+        {
+          "word": "lemon",
+          "picture": "🍋"
+        },
+        {
+          "word": "kangaroo",
+          "picture": "🦘"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "umbrella",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "lemon",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? kangaroo. umbrella. lemon."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-022",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "penguin",
+        "hammer",
+        "banana"
+      ],
+      "correctAnswer": "hammer",
+      "correctPosition": 1,
+      "choices": [
+        "hammer",
+        "banana",
+        "penguin"
+      ],
+      "pictureChoices": [
+        {
+          "word": "hammer",
+          "picture": "🔨"
+        },
+        {
+          "word": "banana",
+          "picture": "🍌"
+        },
+        {
+          "word": "penguin",
+          "picture": "🐧"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "banana",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "penguin",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? penguin. hammer. banana."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-023",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "giraffe",
+        "scarf",
+        "potato"
+      ],
+      "correctAnswer": "potato",
+      "correctPosition": 2,
+      "choices": [
+        "giraffe",
+        "potato",
+        "scarf"
+      ],
+      "pictureChoices": [
+        {
+          "word": "giraffe",
+          "picture": "🦒"
+        },
+        {
+          "word": "potato",
+          "picture": "🥔"
+        },
+        {
+          "word": "scarf",
+          "picture": "🧣"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "giraffe",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "scarf",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? giraffe. scarf. potato."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-024",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "crocodile",
+        "guitar",
+        "pear"
+      ],
+      "correctAnswer": "crocodile",
+      "correctPosition": 0,
+      "choices": [
+        "pear",
+        "guitar",
+        "crocodile"
+      ],
+      "pictureChoices": [
+        {
+          "word": "pear",
+          "picture": "🍐"
+        },
+        {
+          "word": "guitar",
+          "picture": "🎸"
+        },
+        {
+          "word": "crocodile",
+          "picture": "🐊"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pear",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "guitar",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? crocodile. guitar. pear."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-025",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "butterfly",
+        "ladder",
+        "pizza"
+      ],
+      "correctAnswer": "ladder",
+      "correctPosition": 1,
+      "choices": [
+        "ladder",
+        "butterfly",
+        "pizza"
+      ],
+      "pictureChoices": [
+        {
+          "word": "ladder",
+          "picture": "🪜"
+        },
+        {
+          "word": "butterfly",
+          "picture": "🦋"
+        },
+        {
+          "word": "pizza",
+          "picture": "🍕"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "butterfly",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "pizza",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? butterfly. ladder. pizza."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-026",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "octopus",
+        "pencil",
+        "mango"
+      ],
+      "correctAnswer": "mango",
+      "correctPosition": 2,
+      "choices": [
+        "pencil",
+        "mango",
+        "octopus"
+      ],
+      "pictureChoices": [
+        {
+          "word": "pencil",
+          "picture": "✏"
+        },
+        {
+          "word": "mango",
+          "picture": "🥭"
+        },
+        {
+          "word": "octopus",
+          "picture": "🐙"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "pencil",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "octopus",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? octopus. pencil. mango."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-027",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "turtle",
+        "trumpet",
+        "carrot"
+      ],
+      "correctAnswer": "turtle",
+      "correctPosition": 0,
+      "choices": [
+        "trumpet",
+        "carrot",
+        "turtle"
+      ],
+      "pictureChoices": [
+        {
+          "word": "trumpet",
+          "picture": "🎺"
+        },
+        {
+          "word": "carrot",
+          "picture": "🥕"
+        },
+        {
+          "word": "turtle",
+          "picture": "🐢"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "trumpet",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "carrot",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? turtle. trumpet. carrot."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-028",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "dolphin",
+        "basket",
+        "bread"
+      ],
+      "correctAnswer": "basket",
+      "correctPosition": 1,
+      "choices": [
+        "basket",
+        "bread",
+        "dolphin"
+      ],
+      "pictureChoices": [
+        {
+          "word": "basket",
+          "picture": "🧺"
+        },
+        {
+          "word": "bread",
+          "picture": "🍞"
+        },
+        {
+          "word": "dolphin",
+          "picture": "🐬"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "bread",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "dolphin",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? dolphin. basket. bread."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-029",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "elephant",
+        "candle",
+        "grapes"
+      ],
+      "correctAnswer": "grapes",
+      "correctPosition": 2,
+      "choices": [
+        "elephant",
+        "grapes",
+        "candle"
+      ],
+      "pictureChoices": [
+        {
+          "word": "elephant",
+          "picture": "🐘"
+        },
+        {
+          "word": "grapes",
+          "picture": "🍇"
+        },
+        {
+          "word": "candle",
+          "picture": "🕯"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "elephant",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "candle",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? elephant. candle. grapes."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-030",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "parrot",
+        "mirror",
+        "onion"
+      ],
+      "correctAnswer": "parrot",
+      "correctPosition": 0,
+      "choices": [
+        "onion",
+        "mirror",
+        "parrot"
+      ],
+      "pictureChoices": [
+        {
+          "word": "onion",
+          "picture": "🧅"
+        },
+        {
+          "word": "mirror",
+          "picture": "🪞"
+        },
+        {
+          "word": "parrot",
+          "picture": "🦜"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "onion",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "mirror",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? parrot. mirror. onion."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-031",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "zebra",
+        "bucket",
+        "watermelon"
+      ],
+      "correctAnswer": "bucket",
+      "correctPosition": 1,
+      "choices": [
+        "bucket",
+        "zebra",
+        "watermelon"
+      ],
+      "pictureChoices": [
+        {
+          "word": "bucket",
+          "picture": "🪣"
+        },
+        {
+          "word": "zebra",
+          "picture": "🦓"
+        },
+        {
+          "word": "watermelon",
+          "picture": "🍉"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "zebra",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "watermelon",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? zebra. bucket. watermelon."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-032",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "beaver",
+        "rocket",
+        "tomato"
+      ],
+      "correctAnswer": "tomato",
+      "correctPosition": 2,
+      "choices": [
+        "rocket",
+        "tomato",
+        "beaver"
+      ],
+      "pictureChoices": [
+        {
+          "word": "rocket",
+          "picture": "🚀"
+        },
+        {
+          "word": "tomato",
+          "picture": "🍅"
+        },
+        {
+          "word": "beaver",
+          "picture": "🦫"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "rocket",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "beaver",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? beaver. rocket. tomato."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-033",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "monkey",
+        "teapot",
+        "pineapple"
+      ],
+      "correctAnswer": "monkey",
+      "correctPosition": 0,
+      "choices": [
+        "teapot",
+        "pineapple",
+        "monkey"
+      ],
+      "pictureChoices": [
+        {
+          "word": "teapot",
+          "picture": "🫖"
+        },
+        {
+          "word": "pineapple",
+          "picture": "🍍"
+        },
+        {
+          "word": "monkey",
+          "picture": "🐒"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "teapot",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "pineapple",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? monkey. teapot. pineapple."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-034",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "owl",
+        "bicycle",
+        "cookie"
+      ],
+      "correctAnswer": "bicycle",
+      "correctPosition": 1,
+      "choices": [
+        "bicycle",
+        "cookie",
+        "owl"
+      ],
+      "pictureChoices": [
+        {
+          "word": "bicycle",
+          "picture": "🚲"
+        },
+        {
+          "word": "cookie",
+          "picture": "🍪"
+        },
+        {
+          "word": "owl",
+          "picture": "🦉"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "cookie",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "owl",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? owl. bicycle. cookie."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-035",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "snail",
+        "violin",
+        "coconut"
+      ],
+      "correctAnswer": "coconut",
+      "correctPosition": 2,
+      "choices": [
+        "snail",
+        "coconut",
+        "violin"
+      ],
+      "pictureChoices": [
+        {
+          "word": "snail",
+          "picture": "🐌"
+        },
+        {
+          "word": "coconut",
+          "picture": "🥥"
+        },
+        {
+          "word": "violin",
+          "picture": "🎻"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "snail",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "violin",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? snail. violin. coconut."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-036",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "fox",
+        "window",
+        "waffle"
+      ],
+      "correctAnswer": "fox",
+      "correctPosition": 0,
+      "choices": [
+        "waffle",
+        "window",
+        "fox"
+      ],
+      "pictureChoices": [
+        {
+          "word": "waffle",
+          "picture": "🧇"
+        },
+        {
+          "word": "window",
+          "picture": "🪟"
+        },
+        {
+          "word": "fox",
+          "picture": "🦊"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "waffle",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "window",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? fox. window. waffle."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-037",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "rabbit",
+        "robot",
+        "avocado"
+      ],
+      "correctAnswer": "robot",
+      "correctPosition": 1,
+      "choices": [
+        "robot",
+        "rabbit",
+        "avocado"
+      ],
+      "pictureChoices": [
+        {
+          "word": "robot",
+          "picture": "🤖"
+        },
+        {
+          "word": "rabbit",
+          "picture": "🐇"
+        },
+        {
+          "word": "avocado",
+          "picture": "🥑"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "rabbit",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "avocado",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? rabbit. robot. avocado."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-038",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "shark",
+        "laptop",
+        "pancake"
+      ],
+      "correctAnswer": "pancake",
+      "correctPosition": 2,
+      "choices": [
+        "laptop",
+        "pancake",
+        "shark"
+      ],
+      "pictureChoices": [
+        {
+          "word": "laptop",
+          "picture": "💻"
+        },
+        {
+          "word": "pancake",
+          "picture": "🥞"
+        },
+        {
+          "word": "shark",
+          "picture": "🦈"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "laptop",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "shark",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? shark. laptop. pancake."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-039",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "koala",
+        "crayon",
+        "peach"
+      ],
+      "correctAnswer": "koala",
+      "correctPosition": 0,
+      "choices": [
+        "crayon",
+        "peach",
+        "koala"
+      ],
+      "pictureChoices": [
+        {
+          "word": "crayon",
+          "picture": "🖍"
+        },
+        {
+          "word": "peach",
+          "picture": "🍑"
+        },
+        {
+          "word": "koala",
+          "picture": "🐨"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "crayon",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "peach",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? koala. crayon. peach."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-040",
+      "theme": "mixed",
+      "difficulty": "medium",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "swan",
+        "camera",
+        "broccoli"
+      ],
+      "correctAnswer": "camera",
+      "correctPosition": 1,
+      "choices": [
+        "camera",
+        "broccoli",
+        "swan"
+      ],
+      "pictureChoices": [
+        {
+          "word": "camera",
+          "picture": "📷"
+        },
+        {
+          "word": "broccoli",
+          "picture": "🥦"
+        },
+        {
+          "word": "swan",
+          "picture": "🦢"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "broccoli",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "swan",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? swan. camera. broccoli."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-041",
+      "theme": "fruit",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "pineapple",
+        "watermelon",
+        "grapes"
+      ],
+      "correctAnswer": "pineapple",
+      "correctPosition": 0,
+      "choices": [
+        "watermelon",
+        "pineapple",
+        "grapes"
+      ],
+      "pictureChoices": [
+        {
+          "word": "watermelon",
+          "picture": "🍉"
+        },
+        {
+          "word": "pineapple",
+          "picture": "🍍"
+        },
+        {
+          "word": "grapes",
+          "picture": "🍇"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "watermelon",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "grapes",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? pineapple. watermelon. grapes."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-042",
+      "theme": "farm",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "cow",
+        "duck",
+        "horse"
+      ],
+      "correctAnswer": "duck",
+      "correctPosition": 1,
+      "choices": [
+        "horse",
+        "cow",
+        "duck"
+      ],
+      "pictureChoices": [
+        {
+          "word": "horse",
+          "picture": "🐎"
+        },
+        {
+          "word": "cow",
+          "picture": "🐄"
+        },
+        {
+          "word": "duck",
+          "picture": "🦆"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "horse",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "cow",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? cow. duck. horse."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-043",
+      "theme": "music",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "violin",
+        "trumpet",
+        "harp"
+      ],
+      "correctAnswer": "harp",
+      "correctPosition": 2,
+      "choices": [
+        "harp",
+        "violin",
+        "trumpet"
+      ],
+      "pictureChoices": [
+        {
+          "word": "harp",
+          "picture": "🪉"
+        },
+        {
+          "word": "violin",
+          "picture": "🎻"
+        },
+        {
+          "word": "trumpet",
+          "picture": "🎺"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "violin",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "trumpet",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? violin. trumpet. harp."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-044",
+      "theme": "school",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "backpack",
+        "scissors",
+        "notebook"
+      ],
+      "correctAnswer": "backpack",
+      "correctPosition": 0,
+      "choices": [
+        "notebook",
+        "backpack",
+        "scissors"
+      ],
+      "pictureChoices": [
+        {
+          "word": "notebook",
+          "picture": "📓"
+        },
+        {
+          "word": "backpack",
+          "picture": "🎒"
+        },
+        {
+          "word": "scissors",
+          "picture": "✂"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "notebook",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "scissors",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? backpack. scissors. notebook."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-045",
+      "theme": "vegetables",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "broccoli",
+        "cucumber",
+        "eggplant"
+      ],
+      "correctAnswer": "cucumber",
+      "correctPosition": 1,
+      "choices": [
+        "broccoli",
+        "eggplant",
+        "cucumber"
+      ],
+      "pictureChoices": [
+        {
+          "word": "broccoli",
+          "picture": "🥦"
+        },
+        {
+          "word": "eggplant",
+          "picture": "🍆"
+        },
+        {
+          "word": "cucumber",
+          "picture": "🥒"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "broccoli",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "eggplant",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? broccoli. cucumber. eggplant."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-046",
+      "theme": "sea animals",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "octopus",
+        "crab",
+        "jellyfish"
+      ],
+      "correctAnswer": "jellyfish",
+      "correctPosition": 2,
+      "choices": [
+        "jellyfish",
+        "crab",
+        "octopus"
+      ],
+      "pictureChoices": [
+        {
+          "word": "jellyfish",
+          "picture": "🪼"
+        },
+        {
+          "word": "crab",
+          "picture": "🦀"
+        },
+        {
+          "word": "octopus",
+          "picture": "🐙"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "crab",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "octopus",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? octopus. crab. jellyfish."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-047",
+      "theme": "clothes",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "jeans",
+        "dress",
+        "shorts"
+      ],
+      "correctAnswer": "jeans",
+      "correctPosition": 0,
+      "choices": [
+        "dress",
+        "jeans",
+        "shorts"
+      ],
+      "pictureChoices": [
+        {
+          "word": "dress",
+          "picture": "👗"
+        },
+        {
+          "word": "jeans",
+          "picture": "👖"
+        },
+        {
+          "word": "shorts",
+          "picture": "🩳"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "dress",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "shorts",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? jeans. dress. shorts."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-048",
+      "theme": "insects",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear in the middle?",
+      "spokenSequence": [
+        "beetle",
+        "ant",
+        "butterfly"
+      ],
+      "correctAnswer": "ant",
+      "correctPosition": 1,
+      "choices": [
+        "butterfly",
+        "beetle",
+        "ant"
+      ],
+      "pictureChoices": [
+        {
+          "word": "butterfly",
+          "picture": "🦋"
+        },
+        {
+          "word": "beetle",
+          "picture": "🪲"
+        },
+        {
+          "word": "ant",
+          "picture": "🐜"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "butterfly",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "beetle",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear in the middle? beetle. ant. butterfly."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-049",
+      "theme": "tools",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear last?",
+      "spokenSequence": [
+        "hammer",
+        "shovel",
+        "wrench"
+      ],
+      "correctAnswer": "wrench",
+      "correctPosition": 2,
+      "choices": [
+        "wrench",
+        "hammer",
+        "shovel"
+      ],
+      "pictureChoices": [
+        {
+          "word": "wrench",
+          "picture": "🔧"
+        },
+        {
+          "word": "hammer",
+          "picture": "🔨"
+        },
+        {
+          "word": "shovel",
+          "picture": "🪏"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "hammer",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "shovel",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear last? hammer. shovel. wrench."
+    },
+    {
+      "id": "en-au-memory-20261125-0846-050",
+      "theme": "birds",
+      "difficulty": "hard",
+      "visibleQuestion": "Which word did you hear first?",
+      "spokenSequence": [
+        "eagle",
+        "parrot",
+        "penguin"
+      ],
+      "correctAnswer": "eagle",
+      "correctPosition": 0,
+      "choices": [
+        "penguin",
+        "eagle",
+        "parrot"
+      ],
+      "pictureChoices": [
+        {
+          "word": "penguin",
+          "picture": "🐧"
+        },
+        {
+          "word": "eagle",
+          "picture": "🦅"
+        },
+        {
+          "word": "parrot",
+          "picture": "🦜"
+        }
+      ],
+      "distractorReview": [
+        {
+          "word": "penguin",
+          "reason": "Heard at a different position from the requested one."
+        },
+        {
+          "word": "parrot",
+          "reason": "Heard at a different position from the requested one."
+        }
+      ],
+      "stage": "memory",
+      "clip": null,
+      "audiblePronunciationAccepted": false,
+      "childPictureAccepted": false,
+      "playable": false,
+      "spokenPrompt": "Which word did you hear first? eagle. parrot. penguin."
+    }
+  ]
+}
