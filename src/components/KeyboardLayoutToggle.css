@@ -128,10 +128,15 @@
   .keyboard-layout-switch { transition: none; }
 }
 
+.main-keyboard-controls {
+  margin-block: clamp(8px, 1.6dvh, 18px) clamp(16px, 3dvh, 32px);
+}
+.main-keyboard-controls .keyboard-layout-switch__word { white-space: nowrap; }
+
 @media (max-width: 639px), (max-height: 480px) and (pointer: coarse) {
   .main-keyboard-controls { gap: 5px; }
   .main-keyboard-controls .keyboard-layout-switch {
-    max-width: 9rem;
+    max-width: 100%;
     min-height: 34px;
     padding: 2px;
   }
