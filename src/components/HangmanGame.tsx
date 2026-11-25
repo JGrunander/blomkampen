@@ -123,9 +123,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   });
 
   const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(false);
+  const [difficultyPanelOpen, setDifficultyPanelOpen] = useState(false);
   const gameSettingsRowRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!mobileGameSettingsOpen) return;
+    if (!mobileGameSettingsOpen || difficultyPanelOpen) return;
     let timer: ReturnType<typeof setTimeout>;
     const resetTimer = () => {
       clearTimeout(timer);
@@ -155,7 +156,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       document.removeEventListener("input", onActivity, true);
       document.removeEventListener("wheel", onActivity, true);
     };
-  }, [mobileGameSettingsOpen]);
+  }, [mobileGameSettingsOpen, difficultyPanelOpen]);
 
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
@@ -1355,7 +1356,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
             currentWordLevel={currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
-            onDifficultyChange={value => { handleDifficultyChange(value); setMobileGameSettingsOpen(false); }} 
+            onPanelOpenChange={setDifficultyPanelOpen}
+            onDifficultyChange={handleDifficultyChange} 
             onMaxWrongGuessesChange={handleMaxWrongChange} 
             onSuperHardToggle={handleSuperHardToggle} 
             isSuperHard={isSuperHard} 
@@ -1432,7 +1434,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             difficulty={hasCustomWords ? currentWord.difficulty : difficulty}
             currentWordLevel={currentWord.difficulty}
             maxWrongGuesses={maxWrongGuesses} 
-            onDifficultyChange={value => { handleDifficultyChange(value); setMobileGameSettingsOpen(false); }} 
+            onPanelOpenChange={setDifficultyPanelOpen}
+            onDifficultyChange={handleDifficultyChange} 
             onMaxWrongGuessesChange={handleMaxWrongChange} 
             onSuperHardToggle={handleSuperHardToggle} 
             isSuperHard={isSuperHard} 
