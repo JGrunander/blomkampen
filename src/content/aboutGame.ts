@@ -125,25 +125,350 @@ export const aboutSwedishWordGame: AboutGameCopy = {
  }),
 };
 
-export const aboutBornholmslek: Record<'sv' | 'en', AboutGameCopy> = {
- sv: {
-  title: 'Om Bornholmslek',
-  back: 'Tillbaka till Bornholmslek',
-  intro: 'I Bornholmslek leker du med hur ord låter. Du kan till exempel hitta rim, räkna ord i en mening, klappa stavelser och lyssna efter första eller sista ljudet i ett ord.',
-  sections: [
-   ['Så leker du', 'Välj en lek i menyn. Tryck på ljudknappen och lyssna. I vissa lekar väljer du en bild. I andra räknar du ord eller stavelser. Tryck på ljudknappen igen om du vill höra en gång till. Tryck på Nästa när du vill gå vidare.'],
-   ['Blomkampen nybörjare', 'När nybörjarleken finns i menyn kan du lyssna på en enkel ledtråd och gissa ett ord med tre bokstäver. Välj bland bokstäverna på skärmen. Tryck på Hör om du vill höra ledtråden igen.'],
-   ['Lek tillsammans', 'En vuxen och ett barn kan turas om att svara, säga orden högt och klappa stavelserna tillsammans.'],
-  ],
- },
- en: {
-  title: 'About Bornholmslek',
-  back: 'Back to Bornholmslek',
-  intro: 'Bornholmslek is about playing with the sounds in words. You can find rhymes, count words in a sentence, clap syllables and listen for the first or last sound in a word.',
-  sections: [
-   ['How to play', 'Choose an activity from the menu. Press the audio button and listen. In some activities you choose a picture. In others you count words or syllables. Press the audio button to listen again. Press Next to move on.'],
-   ['Blomkampen beginner', 'If the beginner activity is available in the menu, listen to a simple clue and guess a three-letter word. Choose from the letters on the screen. Press the clue button to hear it again.'],
-   ['Play together', 'A grown-up and a child can take turns answering, saying the words aloud and clapping the syllables together.'],
-  ],
- },
+export const aboutBornholmslek: Record<string, AboutGameCopy> = {
+  "sv": {
+    "title": "Om Språklekar",
+    "back": "Tillbaka till Språklekar",
+    "intro": "Lek med rim, ord, stavelser och första eller sista ljudet i ord.",
+    "sections": [
+      [
+        "Så leker du",
+        "Öppna Spelinställningar och välj träning. Tryck på ljudknappen och lyssna. Välj en bild eller räkna ord och stavelser. Tryck på Nästa för att fortsätta."
+      ],
+      [
+        "Ledtråd och facit",
+        "Visa ledtråden om du behöver hjälp. När du svarat rätt visas facit direkt på bakgrunden. I räkneövningar visas också antalet."
+      ],
+      [
+        "Blomkampen nybörjare",
+        "Lyssna på en enkel ledtråd och gissa ett ord med tre bokstäver."
+      ],
+      [
+        "Lek tillsammans",
+        "Turas om att svara och klappa stavelser."
+      ]
+    ]
+  },
+  "en": {
+    "title": "About Language Play",
+    "back": "Back to Language Play",
+    "intro": "Explore rhymes, words, syllables and the first or last sounds in words.",
+    "sections": [
+      [
+        "How to play",
+        "Open Game settings and choose an activity. Press the audio button and listen. Choose a picture or count words and syllables. Press Next to continue."
+      ],
+      [
+        "Hints and answers",
+        "Show a hint if you need help. After a correct answer, the solution appears directly on the background. Counting activities also show the total."
+      ],
+      [
+        "Blomkampen beginner",
+        "Listen to a simple clue and guess a three-letter word."
+      ],
+      [
+        "Play together",
+        "Take turns answering and clapping syllables."
+      ]
+    ]
+  },
+  "nb": {
+    "title": "Om Språklek",
+    "back": "Tilbake til Språklek",
+    "intro": "Lek med rim, ord, stavelser og første eller siste lyd i ord.",
+    "sections": [
+      [
+        "Slik spiller du",
+        "Åpne spillinnstillingene og velg en øvelse. Trykk på lydknappen og lytt. Velg et bilde eller tell ord og stavelser. Trykk Neste."
+      ],
+      [
+        "Hint og fasit",
+        "Vis hint hvis du trenger hjelp. Etter riktig svar vises fasiten direkte på bakgrunnen. Telleoppgaver viser også antallet."
+      ],
+      [
+        "Nybegynner",
+        "Lytt til et enkelt hint og gjett et ord med tre bokstaver."
+      ],
+      [
+        "Lek sammen",
+        "Bytt på å svare og klappe stavelser."
+      ]
+    ]
+  },
+  "da": {
+    "title": "Om Sprogleg",
+    "back": "Tilbage til Sprogleg",
+    "intro": "Leg med rim, ord, stavelser og første eller sidste lyd i ord.",
+    "sections": [
+      [
+        "Sådan spiller du",
+        "Åbn spilindstillingerne og vælg en øvelse. Tryk på lydknappen og lyt. Vælg et billede eller tæl ord og stavelser. Tryk på Næste."
+      ],
+      [
+        "Ledetråd og facit",
+        "Vis en ledetråd, hvis du har brug for hjælp. Efter et rigtigt svar vises facit direkte på baggrunden. Tælleøvelser viser også antallet."
+      ],
+      [
+        "Begynder",
+        "Lyt til en enkel ledetråd og gæt et ord med tre bogstaver."
+      ],
+      [
+        "Leg sammen",
+        "Skiftes til at svare og klappe stavelser."
+      ]
+    ]
+  },
+  "fi": {
+    "title": "Tietoa Kielileikistä",
+    "back": "Takaisin Kielileikkiin",
+    "intro": "Leiki riimeillä, sanoilla, tavuilla sekä sanojen alku- ja loppuäänteillä.",
+    "sections": [
+      [
+        "Näin pelaat",
+        "Avaa peliasetukset ja valitse harjoitus. Paina äänipainiketta ja kuuntele. Valitse kuva tai laske sanoja ja tavuja. Jatka seuraavaan."
+      ],
+      [
+        "Vihje ja vastaus",
+        "Näytä vihje tarvittaessa. Oikean vastauksen jälkeen ratkaisu näkyy suoraan taustalla. Laskutehtävissä näkyy myös määrä."
+      ],
+      [
+        "Aloittelija",
+        "Kuuntele helppo vihje ja arvaa kolmen kirjaimen sana."
+      ],
+      [
+        "Leiki yhdessä",
+        "Vastatkaa vuorotellen ja taputtakaa tavuja."
+      ]
+    ]
+  },
+  "is": {
+    "title": "Um Málleik",
+    "back": "Aftur í Málleik",
+    "intro": "Leiktu með rím, orð, atkvæði og fyrsta eða síðasta hljóð orða.",
+    "sections": [
+      [
+        "Svona spilarðu",
+        "Opnaðu leikstillingar og veldu æfingu. Ýttu á hljóðhnappinn og hlustaðu. Veldu mynd eða teldu orð og atkvæði. Ýttu á Næsta."
+      ],
+      [
+        "Vísbending og svar",
+        "Sýndu vísbendingu ef þú þarft hjálp. Rétt svar birtist beint á bakgrunninum. Talningaræfingar sýna einnig fjöldann."
+      ],
+      [
+        "Byrjendur",
+        "Hlustaðu á einfalda vísbendingu og giskaðu á þriggja stafa orð."
+      ],
+      [
+        "Leikið saman",
+        "Skiptist á að svara og klappa atkvæði."
+      ]
+    ]
+  },
+  "de": {
+    "title": "Über Sprachspiel",
+    "back": "Zurück zum Sprachspiel",
+    "intro": "Spiele mit Reimen, Wörtern, Silben und An- oder Endlauten.",
+    "sections": [
+      [
+        "So spielst du",
+        "Öffne die Spieleinstellungen und wähle eine Übung. Drücke die Audiotaste und höre zu. Wähle ein Bild oder zähle Wörter und Silben. Drücke Weiter."
+      ],
+      [
+        "Hinweis und Lösung",
+        "Zeige bei Bedarf einen Hinweis an. Nach einer richtigen Antwort erscheint die Lösung direkt auf dem Hintergrund. Zählaufgaben zeigen auch die Anzahl."
+      ],
+      [
+        "Anfänger",
+        "Höre einen einfachen Hinweis und errate ein Wort mit drei Buchstaben."
+      ],
+      [
+        "Gemeinsam spielen",
+        "Antwortet abwechselnd und klatscht Silben."
+      ]
+    ]
+  },
+  "fr": {
+    "title": "À propos de Jeux de sons",
+    "back": "Retour à Jeux de sons",
+    "intro": "Joue avec les rimes, les mots, les syllabes et les sons du début ou de la fin des mots.",
+    "sections": [
+      [
+        "Comment jouer",
+        "Ouvre les paramètres et choisis une activité. Appuie sur le bouton audio et écoute. Choisis une image ou compte les mots et les syllabes. Appuie sur Suivant."
+      ],
+      [
+        "Indice et solution",
+        "Affiche un indice si nécessaire. Après une bonne réponse, la solution apparaît directement sur le fond. Les exercices de comptage affichent aussi le total."
+      ],
+      [
+        "Débutant",
+        "Écoute un indice simple et devine un mot de trois lettres."
+      ],
+      [
+        "Jouer ensemble",
+        "Répondez à tour de rôle et frappez les syllabes."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Acerca de Juegos sonoros",
+    "back": "Volver a Juegos sonoros",
+    "intro": "Juega con rimas, palabras, sílabas y los sonidos iniciales o finales de las palabras.",
+    "sections": [
+      [
+        "Cómo jugar",
+        "Abre los ajustes y elige una actividad. Pulsa el botón de audio y escucha. Elige una imagen o cuenta palabras y sílabas. Pulsa Siguiente."
+      ],
+      [
+        "Pista y solución",
+        "Muestra una pista si necesitas ayuda. Tras acertar, la solución aparece directamente sobre el fondo. Los ejercicios de conteo muestran también el total."
+      ],
+      [
+        "Principiante",
+        "Escucha una pista sencilla y adivina una palabra de tres letras."
+      ],
+      [
+        "Jugar juntos",
+        "Turnaos para responder y dar palmadas por cada sílaba."
+      ]
+    ]
+  },
+  "it": {
+    "title": "Informazioni su Giocasuoni",
+    "back": "Torna a Giocasuoni",
+    "intro": "Gioca con rime, parole, sillabe e suoni iniziali o finali.",
+    "sections": [
+      [
+        "Come giocare",
+        "Apri le impostazioni e scegli un esercizio. Premi il pulsante audio e ascolta. Scegli un'immagine o conta parole e sillabe. Premi Avanti."
+      ],
+      [
+        "Indizio e soluzione",
+        "Mostra un indizio se serve. Dopo una risposta corretta, la soluzione appare direttamente sullo sfondo. Gli esercizi di conteggio mostrano anche il totale."
+      ],
+      [
+        "Principiante",
+        "Ascolta un semplice indizio e indovina una parola di tre lettere."
+      ],
+      [
+        "Giocare insieme",
+        "Rispondete a turno e battete le mani per ogni sillaba."
+      ]
+    ]
+  },
+  "sr": {
+    "title": "О Језичким играма",
+    "back": "Назад на Језичке игре",
+    "intro": "Играј се римама, речима, слоговима и првим или последњим гласом речи.",
+    "sections": [
+      [
+        "Како се игра",
+        "Отвори подешавања и изабери вежбу. Притисни дугме за звук и слушај. Изабери слику или броји речи и слогове. Притисни Даље."
+      ],
+      [
+        "Помоћ и решење",
+        "Прикажи помоћ ако ти треба. После тачног одговора решење се приказује директно на позадини. Вежбе бројања приказују и укупан број."
+      ],
+      [
+        "Почетник",
+        "Послушај једноставан траг и погоди реч од три слова."
+      ],
+      [
+        "Играјте заједно",
+        "Наизменично одговарајте и пљескајте слогове."
+      ]
+    ]
+  },
+  "uk": {
+    "title": "Про Мовні ігри",
+    "back": "Назад до Мовних ігор",
+    "intro": "Грайся з римами, словами, складами та першими або останніми звуками слів.",
+    "sections": [
+      [
+        "Як грати",
+        "Відкрий налаштування та обери вправу. Натисни кнопку звуку й слухай. Обери малюнок або порахуй слова й склади. Натисни Далі."
+      ],
+      [
+        "Підказка й відповідь",
+        "Покажи підказку за потреби. Після правильної відповіді розв’язок з’явиться прямо на тлі. У вправах на лічбу також показано кількість."
+      ],
+      [
+        "Початківець",
+        "Послухай просту підказку й відгадай слово з трьох літер."
+      ],
+      [
+        "Грайте разом",
+        "Відповідайте по черзі й плескайте в долоні на кожен склад."
+      ]
+    ]
+  },
+  "zh-Hans": {
+    "title": "关于语言游戏",
+    "back": "返回语言游戏",
+    "intro": "练习押韵、词语、音节以及词语开头或结尾的声音。",
+    "sections": [
+      [
+        "怎么玩",
+        "打开游戏设置并选择练习。按声音按钮听一听。选择图片或数词语和音节。点击下一题继续。"
+      ],
+      [
+        "提示和答案",
+        "需要帮助时查看提示。答对后，答案直接显示在背景上。计数练习还会显示总数。"
+      ],
+      [
+        "初学者",
+        "如果菜单中有初学者练习，请听提示并猜词。"
+      ],
+      [
+        "一起玩",
+        "轮流回答，拍手数音节。"
+      ]
+    ]
+  },
+  "ja": {
+    "title": "ことばあそびについて",
+    "back": "ことばあそびに戻る",
+    "intro": "韻、ことば、音節、ことばの最初や最後の音で遊びます。",
+    "sections": [
+      [
+        "遊び方",
+        "ゲーム設定を開いて練習を選びます。音声ボタンを押して聞き、絵を選んだり、ことばや音節を数えたりします。次へ進みます。"
+      ],
+      [
+        "ヒントと答え",
+        "必要ならヒントを表示します。正解すると答えが背景に直接表示されます。数える練習では合計も表示されます。"
+      ],
+      [
+        "初心者",
+        "初心者向けの練習があれば、簡単なヒントを聞いてことばを当てます。"
+      ],
+      [
+        "一緒に遊ぼう",
+        "交代で答え、音節に合わせて手をたたきます。"
+      ]
+    ]
+  },
+  "ko": {
+    "title": "언어 놀이 소개",
+    "back": "언어 놀이로 돌아가기",
+    "intro": "운율, 단어, 음절과 단어의 첫소리 또는 끝소리를 연습해요.",
+    "sections": [
+      [
+        "놀이 방법",
+        "게임 설정을 열고 활동을 선택하세요. 소리 버튼을 눌러 듣고 그림을 고르거나 단어와 음절을 세세요. 다음을 누르세요."
+      ],
+      [
+        "힌트와 정답",
+        "도움이 필요하면 힌트를 보세요. 정답을 맞히면 답이 배경에 바로 표시돼요. 세기 활동에서는 개수도 보여 줘요."
+      ],
+      [
+        "초보자",
+        "초보자 활동이 있다면 쉬운 힌트를 듣고 단어를 맞혀 보세요."
+      ],
+      [
+        "함께 놀기",
+        "번갈아 답하고 음절에 맞춰 손뼉을 쳐요."
+      ]
+    ]
+  }
 };
