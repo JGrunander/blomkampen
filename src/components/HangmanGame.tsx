@@ -1172,6 +1172,17 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     </div>
   );
 
+  const newWordLabel = newWordUndo.canUndo
+    ? gameText(language, "Ångra", "Undo", "Поништи")
+    : gameText(language, "Nytt ord", "New word", "Нова реч");
+  const newWordControl = (
+    <button type="button" onClick={handleNewWord} aria-label={newWordLabel} title={newWordLabel}
+      className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
+      <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />
+      <span className={newWordUndo.canUndo ? "" : "sr-only sm:not-sr-only"}>{newWordLabel}</span>
+    </button>
+  );
+
   return (
     <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
@@ -1492,8 +1503,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                   availableHintLanguages={languageOptions.filter(l=>getHintInLanguage(currentWord,language,l.code).translationAvailable).map(l=>l.code)}
                   hintLanguage={hintLanguage}
                   onHintLanguageChange={setHintLanguage}
-                  onNewGame={handleNewWord}
-                  canUndoNewWord={newWordUndo.canUndo}
                   showHint={showHint}
                 />
               );
@@ -1682,6 +1691,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         <div className="word-game-play-area flex flex-col items-center gap-2 sm:gap-3 md:gap-4 w-full max-w-4xl">
           {/* Game Content */}
           <div className="game-area flex flex-col items-center justify-center gap-2 sm:gap-4 md:gap-6 w-full mt-8 sm:mt-10">
+            {((isGeographyQuestion && !isCityQuestion && geographyViewMode === null) || (dragEligible && toddlerInputMode !== "keyboard")) && newWordControl}
             {/* Country mode picker - shown when country category is selected but no mode chosen */}
             {isGeographyQuestion && !isCityQuestion && geographyViewMode === null ? (
               <div className="flex flex-col items-center gap-4 py-8">
@@ -1755,7 +1765,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               /* Special category keyboard mode with a back button. */
               <>
                 <WordDisplay language={inputLanguage} keepTogether={keepAnswerTogether} word={currentWord.word} guessedLetters={guessedLetters} gameOver={gameOver} />
-                <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
+                <Keyboard newWordControl={newWordControl} key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                   extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                   guessedLetters={guessedLetters} 
                   correctLetters={correctLetters} 
@@ -1882,7 +1892,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     />
                   </>
                 ) : (
-                  <Keyboard key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
+                  <Keyboard newWordControl={newWordControl} key={inputLanguage==='ko'||inputLanguage==='zh-Hans'?currentWord.entryId??currentWord.word:undefined}
                     extraScriptLetters={customWords?.flatMap(w=>Array.from(w.word))}
                     guessedLetters={guessedLetters} 
                     correctLetters={correctLetters} 
