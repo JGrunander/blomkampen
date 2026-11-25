@@ -493,7 +493,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <FlowerDisplay flowerType={flowerType} potType={potType} wrongGuesses={0} maxWrong={6} gameWon={solved} sad={!solved && Boolean(feedback)} scale={0.82} />
           </div>
         )}
-        <div className="col-start-3 row-start-1 min-w-0 justify-self-center">
+        <div className="sound-play-count-hint-offer col-start-3 row-start-1 ml-2 min-w-0 max-w-full justify-self-start sm:ml-3">
           <HintOffer show={canShowCountHint && !countHintOpen} type="revealLetter" language={language}
             buttonLabel={countHintButton[language]} onAccept={() => setCountHintOpen("picture")} />
         </div>
