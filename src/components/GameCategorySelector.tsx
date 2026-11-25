@@ -1,3 +1,4 @@
+import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { localSoundPlay } from "@/content/localSoundPlay";
 import CategoryLabel from './CategoryLabel';
 import ShareCategories from './ShareCategories';
@@ -20,7 +21,7 @@ const shuffleThemes = {type:'category',categoryKey:'shuffle-themes'} as const;
 function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,onWordFilterChange}:Props){
  const [open,setOpen]=useState(false);
  const local = localSoundPlay(language);
- const soundPlayName = local?.name ?? (language === 'en' ? 'Sound Games' : 'Bornholmslek');
+ const soundPlayName = soundPlayDisplayName(language);
  const soundIcon = local?.icon ?? (language === 'en' ? '🎧' : '');
  const [draftSoundPlay,setDraftSoundPlay]=useState(false);
  const [draft,setDraft]=useState<WordFilter>(wordFilter);
@@ -68,7 +69,7 @@ function CategoryPicker({soundPlay,onSoundPlay,language,hintLanguage,wordFilter,
    </div>
    <div className="category-picker-footer" style={{maxHeight:"45dvh",overflowY:"auto"}}>
     <div className="category-picker-selection" aria-live="polite"><span>{text.selected}:</span><div className="category-picker-chips">{draftSoundPlay&&<span className="category-picker-chip">{soundPlayName}</span>}{(draftSoundPlay?[]:custom&&draft.type==='all'?[]:draft.type==='multi'?draft.selections:[draft]).map(filter=><button type="button" key={label(filter)} className="category-picker-chip" onClick={()=>draft.type==='multi'?choose(filter):setDraft({type:'all'})} aria-label={text.remove+': '+label(filter)}><CategoryLabel label={label(filter)} categoryKey={filter.type==='category'?filter.categoryKey:undefined}/>{filter.type!=='all'&&<X size={15} aria-hidden="true"/>}</button>)}</div></div>
-    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?(local?.name ?? (language==='en'?'Play Sound Games':'Träna Bornholmslek')):custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
+    <button type="button" className="category-picker-apply" disabled={custom&&draft.type==='all'} style={{opacity:custom&&draft.type==='all'?.5:1}} onClick={()=>{if(draftSoundPlay){onSoundPlay?.();}else{onWordFilterChange(draft);}setOpen(false);}}>{draftSoundPlay?soundPlayName:custom&&draft.type==='all'?text.multiple:draft.type==='category'&&draft.categoryKey==='Babblarna'?text.start:draft.type==='multi'?text.apply:shuffle?text.themeMode:text.train+' '+label(draft)}<ArrowRight size={20} aria-hidden="true"/></button>
     {!draftSoundPlay&&<ShareCategories key={JSON.stringify(draft)} language={language} support={hintLanguage??language} ids={selectionIds(draft,options)} label={label(draft)} disabled={custom&&draft.type==='all'}/>}
    </div>
    </Dialog.Content>
