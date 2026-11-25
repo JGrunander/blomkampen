@@ -1308,7 +1308,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           {!panelBesideFlower && sizePanel}
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap justify-center" : "flex-wrap justify-start"} items-center gap-1.5 sm:gap-3`} initial={{
+        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`} initial={{
           opacity: 0
         }} animate={{
           opacity: 1
