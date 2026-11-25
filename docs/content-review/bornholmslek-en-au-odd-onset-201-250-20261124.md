@@ -1,0 +1,5 @@
+# Bornholmslek :46 – en-AU Vilket ord börjar annorlunda? 201–250
+
+Oaktiverat källutkast 24 november 2026. 50 nya trior och 50 tidigare oanvända gemensamma förstaljudspar, jämfört med 16 main + 34 #133 + 50 #138 + 50 #155 + 50 #159. Union 250 olika oordnade trior; 250 till 500. 103 olika bildord i nya blocket, 150 befintliga bildnyckelreferenser, 17/17/16 facitpositioner, 0 nya medier. Exempel banana/beaver/cat, kangaroo/koala/fish, moon/monkey/dog. Fonem, inte bokstav: /k/ i carrot/castle, /g/ i goat/garlic; kluster /kr/, /kl/, /fl/, /dr/, /gr/ jämförs från första fonemet. Regional affrikation i /dr/, alternativa namn (cookie/biscuit, purse/handbag, mouse), svårare motiv och röst kräver lokal acceptans. Inga visuellt godkända bilder. Kontrastbyten: [].
+
+Bas 680038a38095b8ec3ec9e719a72831d280d42e8d. 557 V8-källkontroller, åtta avvisade mutationer, Node-audit sparad men ej körd i Node CLI. Äldre lokala källor inte fullständigt jämförda. Ingen Vitest, typkontroll, bygge, verklig TTS, modersmålsgranskning, browser eller iPad. 0 nya i main, 0 verifierat spelbara, 0 publicerade. Ingen runtime-import. Refs #118.
