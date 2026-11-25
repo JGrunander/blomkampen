@@ -540,7 +540,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             <Check aria-hidden="true" className="h-7 w-7 stroke-[3]" />
             <span style={{fontSize:"115%"}}>{danish ? "Tjek svaret" : norwegian ? "Sjekk svaret" : finnish ? "Tarkista vastaus" : english ? "Check answer" : spanish ? "Comprobar respuesta" : french ? "Vérifier" : german ? "Antwort prüfen" : serbian ? "Провери одговор" : chinese ? "检查答案" : korean ? "정답 확인" : japanese ? "こたえあわせ" : "Kolla svaret"}</span>
           </Button>
-        </div> : <div className="sound-play-answer-area sound-play-picture-grid grid gap-2 sm:gap-3 w-full">{round[2].map(word =>
+        </div> : <div className="sound-play-answer-area sound-play-picture-grid grid gap-x-2 gap-y-1 sm:gap-x-3 sm:gap-y-1.5 w-full">{round[2].map(word =>
           <div key={word} className="sound-play-picture-option min-w-0">
           <button disabled={solved} onClick={() => choose(word)} className="sound-play-picture-card relative flex min-h-32 min-w-0 flex-1 flex-col items-center justify-center rounded-2xl border-2 border-teal-800 bg-white px-1 py-2 shadow-md transition-shadow hover:border-purple-300 hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-700 sm:min-h-40 sm:rounded-3xl"
             aria-label={concealAnswers && !solved ? soundChallengePictureLabel(language, round[2].indexOf(word), "picture") : solved && word === round[1] ? soundPlayText(word) + (local ? ", " + correctLabel : english ? ", correct answer" : ", rätt svar") : soundPlayText(word)}
