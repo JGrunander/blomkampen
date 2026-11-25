@@ -1,3 +1,4 @@
+import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import { useEffect, useState, type ReactElement } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import type { ContentLanguage } from '@/content/validation';
@@ -260,7 +261,7 @@ const soundDemoCopy: Record<string, string[]> = {
     "2개 단어"
   ]
 };
-const soundCopy = (language: ContentLanguage) => soundDemoCopy[language] ?? soundDemoCopy.en;
+const soundCopy = (language: ContentLanguage) => [soundPlayDisplayName(language), ...(soundDemoCopy[language] ?? soundDemoCopy.en).slice(1)];
 function LocalSoundDemo({language}: {language: ContentLanguage}) {
  const c = soundCopy(language);
  const [step, setStep] = useState(0);
