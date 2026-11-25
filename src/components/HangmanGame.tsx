@@ -123,6 +123,40 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   });
 
   const [mobileGameSettingsOpen, setMobileGameSettingsOpen] = useState(false);
+  const gameSettingsRowRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!mobileGameSettingsOpen) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const resetTimer = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setMobileGameSettingsOpen(false), 10000);
+    };
+    const isInside = (target: EventTarget | null) =>
+      target instanceof Element && (
+        !!gameSettingsRowRef.current?.contains(target) ||
+        !!target.closest('[data-radix-popper-content-wrapper], [role="menu"], [role="listbox"], [role="dialog"]')
+      );
+    const onPointerDown = (event: PointerEvent) => {
+      if (isInside(event.target)) resetTimer();
+      else setMobileGameSettingsOpen(false);
+    };
+    const onActivity = (event: Event) => {
+      if (isInside(event.target)) resetTimer();
+    };
+    resetTimer();
+    document.addEventListener("pointerdown", onPointerDown, true);
+    document.addEventListener("keydown", onActivity, true);
+    document.addEventListener("input", onActivity, true);
+    document.addEventListener("wheel", onActivity, true);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("pointerdown", onPointerDown, true);
+      document.removeEventListener("keydown", onActivity, true);
+      document.removeEventListener("input", onActivity, true);
+      document.removeEventListener("wheel", onActivity, true);
+    };
+  }, [mobileGameSettingsOpen]);
+
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
@@ -1274,7 +1308,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           {!panelBesideFlower && sizePanel}
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-1.5 sm:gap-3`} initial={{
+        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-1.5 sm:gap-3`} initial={{
           opacity: 0
         }} animate={{
           opacity: 1
