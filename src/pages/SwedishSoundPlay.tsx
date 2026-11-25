@@ -454,10 +454,10 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             className="sound-play-answer-reveal col-span-3 col-start-1 row-start-1 mx-auto w-full max-w-[22rem] px-3 py-2 text-center text-purple-950 sm:px-4">
             <span className="sr-only">{correctLabel}. {revealedAnswer.countLabel}. {revealedAnswer.exactBreaks ? revealedAnswer.parts.join(", ") : revealedAnswer.spokenText}.</span>
             {!countsWords ? (
-              <p aria-hidden="true" className="p-2 text-xl font-black text-black">
+              <p aria-hidden="true" className="p-2 text-2xl font-black text-black sm:text-3xl">
                 {revealedAnswer.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </p>
-            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-base font-black leading-snug sm:text-xl`}>
+            ) : <div aria-hidden="true" className={`flex max-w-full ${countsWords && revealedAnswer.parts.length === 2 ? "flex-nowrap" : "flex-wrap"} items-center justify-center gap-x-1.5 gap-y-2 p-2 text-lg font-black leading-snug sm:text-2xl`}>
               {revealedAnswer.parts.map((part,partIndex) => (
                 <span key={partIndex} className="inline-flex max-w-full min-w-0 items-center gap-1.5">
                   {partIndex>0 && <span className="shrink-0 font-black text-purple-950">|</span>}
@@ -467,7 +467,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
                 </span>
               ))}
             </div>}
-            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-xl font-black tabular-nums sm:text-2xl">{revealedAnswer.countLabel}</strong>
+            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-xl font-black tabular-nums sm:text-2xl" style={{backgroundImage:"linear-gradient(90deg,#b42335,#a65300,#42720d,#087c78,#2455b8,#8035a5)",backgroundClip:"text",WebkitBackgroundClip:"text",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
           <div ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
