@@ -20,23 +20,25 @@ export const swedishSjSoundEntryIds = new Set([
 ]);
 export const explicitWordClass=(part?:string):WordClass|undefined=>({pronoun:'pronoun',conjunction:'conjunction',subjunction:'subjunction',numeral:'numeral',adnominal:'adnominal','na-adjective':'adjektiv',adverb:'adverb',preposition:'preposition',interjection:'interjection',particle:'particle',determiner:'determiner',classifier:'classifier',noun:'substantiv','proper-noun':'substantiv',adjective:'adjektiv',verb:'verb',tense:'tempus',compound:'särskrivning'} as Record<string,WordClass>)[part??''];
 const isThemeWord = (word: WordData) => !!(word.geoEntityId || word.categoryIds?.some(id=>themeIds.has(id)) || isName(word));
+export function mainGameWordFilter(filter: WordFilter = { type: 'all' }): WordFilter {
+ return filter.type === 'all' ? { ...filter, excludeNursery: true } : filter;
+}
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
- const isNurseryLyric = word.exerciseType === 'nursery-lyric';
- const hasNurseryCategory = word.categoryIds?.includes(nurseryCategoryId) ?? false;
- const isThemeShuffle = filter.type === 'category' && filter.categoryKey === 'shuffle-themes';
- if (filter.type === 'all' || filter.type === 'wordclass' || isThemeShuffle) {
-  if (word.categoryIds?.some(id => explicitOnlyIds.has(id))) return false;
-  if (!isNurseryLyric && !matchesFilter(word.category, { type: 'all' })) return false;
+ if((filter.type==='all'||filter.type==='wordclass')&&(word.categoryIds?.some(id=>explicitOnlyIds.has(id)) || !matchesFilter(word.category,{type:'all'}) && word.exerciseType!=='nursery-lyric'))return false;
+ if(filter.type==='category'&&filter.categoryKey==='shuffle-themes'){
+  return wordMatchesFilter(word,{type:'all',includeThemes:true}) && isThemeWord(word);
  }
- if (isThemeShuffle) return isThemeWord(word) && (!hasNurseryCategory || isNurseryLyric);
- if (filter.type === 'all') {
-  return !isNurseryLyric && !hasNurseryCategory && (!!filter.includeThemes || !isThemeWord(word));
+ if(filter.type==='all'){
+  const hasNurseryCategory = word.categoryIds?.includes(nurseryCategoryId);
+  if (filter.excludeNursery && (hasNurseryCategory || word.exerciseType === 'nursery-lyric')) return false;
+  if (hasNurseryCategory) return word.exerciseType === 'nursery-lyric';
+  return !!filter.includeThemes || !(word.geoEntityId || word.categoryIds?.some(id=>themeIds.has(id)) || isName(word));
  }
  if(filter.type==='category'&&filter.categoryKey==='person-names')return isName(word);
- if (filter.type === 'category' && (filter.categoryKey === 'Barnvisor' || filter.categoryKey === `id:${nurseryCategoryId}`)) {
-  return isNurseryLyric && hasNurseryCategory;
- }
+ if(filter.type==='category'&&
+  (filter.categoryKey==='Barnvisor'||filter.categoryKey===`id:${nurseryCategoryId}`))
+   return word.exerciseType==='nursery-lyric'&&word.categoryIds?.includes(nurseryCategoryId)===true;
  if(filter.type==='category'&&filter.categoryKey==='swedish-sj-sound')return !!word.entryId&&swedishSjSoundEntryIds.has(word.entryId);
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
  if(filter.type==='wordclass'){

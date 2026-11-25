@@ -6,7 +6,7 @@ import {publishedWords,publishedCatalog} from '@/content/runtime';
 import {buildCategoryMenu} from '@/content/categoryMenu';
 import {scriptKeys} from '@/components/CharacterInput';
 import {alphabetFor} from '@/utils/gameLanguageRules';
-import {wordMatchesFilter} from '@/utils/wordSelection';
+import {mainGameWordFilter,wordMatchesFilter} from '@/utils/wordSelection';
 import source from '../../content/source/nursery-main-game-2026-10-31.json';
 import type {ContentEntry,ContentLanguage} from '@/content/validation';
 
@@ -23,13 +23,15 @@ describe('Barnvisor in the ordinary Blomkampen word game',()=>{
    expect(category).toHaveLength(1);
    const words=publishedWords(language);
    const selected=words.filter(w=>wordMatchesFilter(w,category[0].filter));
-   expect(selected,`Only lyric-gap rounds should be in ${language} Barnvisor`).toHaveLength(4);
+   const lyricRounds=words.filter(w=>w.exerciseType==='nursery-lyric'&&w.categoryIds?.includes(categoryId));
+   expect(lyricRounds.length).toBeGreaterThan(0);
+   expect(selected).toEqual(lyricRounds);
    for (const word of selected) {
     expect(word.exerciseType).toBe('nursery-lyric');
     expect(wordMatchesFilter(word,{type:'category',categoryKey:'shuffle-themes'})).toBe(true);
    }
    for (const includeThemes of [false, true]) {
-    const allWords=words.filter(w=>wordMatchesFilter(w,{type:'all',includeThemes}));
+    const allWords=words.filter(w=>wordMatchesFilter(w,mainGameWordFilter({type:'all',includeThemes})));
     expect(allWords.some(w=>w.exerciseType==='nursery-lyric'||w.categoryIds?.includes(categoryId))).toBe(false);
    }
    for(const songWord of entries.filter(e=>e.language===language)){
