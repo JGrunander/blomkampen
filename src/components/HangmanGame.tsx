@@ -1254,7 +1254,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         }}
       >
         {/* Header + menu grouped so global spacing never inflates this gap */}
-        <div className="title-menu-group flex flex-col items-center w-full">
+        <div className={`title-menu-group relative flex flex-col items-center w-full ${mobileGameSettingsOpen ? "z-[100]" : ""}`}>
         <style>{`
           .header-size-control { display: inline-flex; position: relative; align-items: center; flex-shrink: 0; gap: 8px; }
           @media (min-width: 768px) and (max-width: 1279px) {
@@ -1299,7 +1299,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           {!panelBesideFlower && sizePanel}
 
         {/* Action Buttons - smaller on mobile */}
-        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-50 pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`} initial={{
+        <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-[100] pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`} initial={{
           opacity: 0
         }} animate={{
           opacity: 1
