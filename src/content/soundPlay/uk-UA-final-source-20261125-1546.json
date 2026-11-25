@@ -292,10 +292,6 @@
       "meaningSv": "tak",
       "phone": "x"
     },
-    "порох": {
-      "meaningSv": "krut",
-      "phone": "x"
-    },
     "мох": {
       "meaningSv": "mossa",
       "phone": "x"
@@ -519,6 +515,10 @@
     "трамвай": {
       "meaningSv": "spårvagn",
       "phone": "j"
+    },
+    "запах": {
+      "meaningSv": "doft",
+      "phone": "x"
     }
   },
   "rows": [
@@ -641,10 +641,10 @@
     },
     {
       "id": "uk-UA-final-20261125-1546-060",
-      "cue": "порт",
-      "answer": "спорт",
+      "cue": "спорт",
+      "answer": "порт",
       "options": [
-        "спорт",
+        "порт",
         "сова",
         "ліс"
       ],
@@ -667,12 +667,12 @@
     },
     {
       "id": "uk-UA-final-20261125-1546-062",
-      "cue": "цвіт",
-      "answer": "світ",
+      "cue": "світ",
+      "answer": "цвіт",
       "options": [
         "морж",
         "павук",
-        "світ"
+        "цвіт"
       ],
       "phone": "t",
       "difficulty": "easy",
@@ -836,10 +836,10 @@
     },
     {
       "id": "uk-UA-final-20261125-1546-075",
-      "cue": "плід",
-      "answer": "схід",
+      "cue": "схід",
+      "answer": "плід",
       "options": [
-        "схід",
+        "плід",
         "літак",
         "сова"
       ],
@@ -888,11 +888,11 @@
     },
     {
       "id": "uk-UA-final-20261125-1546-079",
-      "cue": "квас",
-      "answer": "час",
+      "cue": "час",
+      "answer": "квас",
       "options": [
         "шишка",
-        "час",
+        "квас",
         "барабан"
       ],
       "phone": "s",
@@ -953,7 +953,7 @@
     },
     {
       "id": "uk-UA-final-20261125-1546-084",
-      "cue": "порох",
+      "cue": "запах",
       "answer": "мох",
       "options": [
         "мох",
@@ -966,11 +966,11 @@
     },
     {
       "id": "uk-UA-final-20261125-1546-085",
-      "cue": "обруч",
-      "answer": "плач",
+      "cue": "плач",
+      "answer": "обруч",
       "options": [
         "морж",
-        "плач",
+        "обруч",
         "торт"
       ],
       "phone": "tʃ",
@@ -1172,5 +1172,6 @@
       "difficulty": "hard",
       "editorialNote": "Controlled spoken label; image and alternate names must be verified before activation."
     }
-  ]
+  ],
+  "editorialRevision": "Prefer more readily depictable answers: reverse selected abstract-answer pairs; replace gunpowder cue with smell. Controlled labels such as kvass, harbour, blossom and dough still require actual picture and synonym checks. No new pair counts for revisions."
 }
