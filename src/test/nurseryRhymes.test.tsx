@@ -21,10 +21,17 @@ describe('Barnvisor in the ordinary Blomkampen word game',()=>{
   for(const language of languages){
    const category=buildCategoryMenu(language).music.filter(c=>c.id===categoryId);
    expect(category).toHaveLength(1);
-   const selected=publishedWords(language).filter(w=>wordMatchesFilter(w,category[0].filter));
-   expect(selected,`Only new lyric-gap rounds should be in ${language} Barnvisor`).toHaveLength(4);
-   expect(publishedWords(language).filter(w=>wordMatchesFilter(w,{type:'all'}))
-     .some(w=>w.exerciseType==='nursery-lyric')).toBe(true);
+   const words=publishedWords(language);
+   const selected=words.filter(w=>wordMatchesFilter(w,category[0].filter));
+   expect(selected,`Only lyric-gap rounds should be in ${language} Barnvisor`).toHaveLength(4);
+   for (const word of selected) {
+    expect(word.exerciseType).toBe('nursery-lyric');
+    expect(wordMatchesFilter(word,{type:'category',categoryKey:'shuffle-themes'})).toBe(true);
+   }
+   for (const includeThemes of [false, true]) {
+    const allWords=words.filter(w=>wordMatchesFilter(w,{type:'all',includeThemes}));
+    expect(allWords.some(w=>w.exerciseType==='nursery-lyric'||w.categoryIds?.includes(categoryId))).toBe(false);
+   }
    for(const songWord of entries.filter(e=>e.language===language)){
     expect(selected.some(w=>w.entryId===songWord.entryId)).toBe(true);
    }

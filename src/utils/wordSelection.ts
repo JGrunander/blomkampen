@@ -3,6 +3,7 @@ import type { ContentLanguage } from '@/content/validation';
 import {examCategories} from '@/content/examCategories';
 import categories from '@/content/category-index.json';
 const explicitOnlyIds = new Set(categories.filter(c => ['Babblarna','TemaSkola','PassarAlder1-3'].includes(c.filterKey) || c.filterKey.startsWith('Teckenspråk')).map(c => c.id));
+const nurseryCategoryId = 'legacy-4261726e7669736f72';
 const themeKeys = new Set(['pop-tv-series','pop-music','pop-tv-programs','pop-film','Skandinavien','Norden','Europa','Asien','Afrika','Nordamerika','Sydamerika','Oceanien','HarryPotter','Frost','DisneyLionKing','PixarToyStory','PawPatrol','Barnvisor','famous-buildings']);
 const themeIds = new Set(categories.filter(c => themeKeys.has(c.filterKey)).map(c => c.id));
 const isName = (word: WordData) => !word.geoEntityId && !word.categoryIds?.some(id => themeIds.has(id) || explicitOnlyIds.has(id)) && (word.partOfSpeech === 'proper-noun' || /^(namn|egennamn|names)$/i.test(word.category.trim()));
@@ -21,18 +22,21 @@ export const explicitWordClass=(part?:string):WordClass|undefined=>({pronoun:'pr
 const isThemeWord = (word: WordData) => !!(word.geoEntityId || word.categoryIds?.some(id=>themeIds.has(id)) || isName(word));
 export function wordMatchesFilter(word:WordData,filter:WordFilter):boolean {
  if(filter.type==='multi')return filter.selections.some(f=>wordMatchesFilter(word,f));
- if((filter.type==='all'||filter.type==='wordclass')&&(word.categoryIds?.some(id=>explicitOnlyIds.has(id)) || !matchesFilter(word.category,{type:'all'}) && word.exerciseType!=='nursery-lyric'))return false;
- if(filter.type==='category'&&filter.categoryKey==='shuffle-themes'){
-  return wordMatchesFilter(word,{type:'all',includeThemes:true}) && isThemeWord(word);
+ const isNurseryLyric = word.exerciseType === 'nursery-lyric';
+ const hasNurseryCategory = word.categoryIds?.includes(nurseryCategoryId) ?? false;
+ const isThemeShuffle = filter.type === 'category' && filter.categoryKey === 'shuffle-themes';
+ if (filter.type === 'all' || filter.type === 'wordclass' || isThemeShuffle) {
+  if (word.categoryIds?.some(id => explicitOnlyIds.has(id))) return false;
+  if (!isNurseryLyric && !matchesFilter(word.category, { type: 'all' })) return false;
  }
- if(filter.type==='all'){
-  if(word.categoryIds?.includes('legacy-4261726e7669736f72'))return word.exerciseType==='nursery-lyric';
-  return !!filter.includeThemes || !(word.geoEntityId || word.categoryIds?.some(id=>themeIds.has(id)) || isName(word));
+ if (isThemeShuffle) return isThemeWord(word) && (!hasNurseryCategory || isNurseryLyric);
+ if (filter.type === 'all') {
+  return !isNurseryLyric && !hasNurseryCategory && (!!filter.includeThemes || !isThemeWord(word));
  }
  if(filter.type==='category'&&filter.categoryKey==='person-names')return isName(word);
- if(filter.type==='category'&&
-  (filter.categoryKey==='Barnvisor'||filter.categoryKey==='id:legacy-4261726e7669736f72'))
-   return word.exerciseType==='nursery-lyric'&&word.categoryIds?.includes('legacy-4261726e7669736f72')===true;
+ if (filter.type === 'category' && (filter.categoryKey === 'Barnvisor' || filter.categoryKey === `id:${nurseryCategoryId}`)) {
+  return isNurseryLyric && hasNurseryCategory;
+ }
  if(filter.type==='category'&&filter.categoryKey==='swedish-sj-sound')return !!word.entryId&&swedishSjSoundEntryIds.has(word.entryId);
  if(filter.type==='category'&&filter.categoryKey.startsWith('id:'))return word.categoryIds?.includes(filter.categoryKey.slice(3))??false;
  if(filter.type==='wordclass'){
