@@ -1,0 +1,1541 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "uk-UA",
+  "mode": "phonemes",
+  "baseCommit": "e8771d9fabc615584ea8f6cefb6e5f211fd159f8",
+  "scope": "Unactivated source candidates only; explicit editorial broad phonemes, no actual sound or image acceptance.",
+  "oralRule": "Use actual isolated Ukrainian speech sounds without letter names or inserted vowels. Contextually semi-soft labials and velars before /i/ are not counted as separate phonemes. Preserve soft dental phonemes, voiced word-final stops and single affricates; actual speech and unstressed vowel realizations need native review.",
+  "sourceReference": "https://www.cambridge.org/core/journals/journal-of-the-international-phonetic-association/article/ukrainian/D20ECF62B57E4162670BD938A4B8EA33",
+  "priorSource": [
+    {
+      "path": "src/content/soundPlay/uk-UA-phonemes-source-20261125-1246.json",
+      "ref": "0c019c1c388e29fb7e8a2b230950a9983df0e1df",
+      "sha": "a23bdf4a292b09cdec5a2921300945efdf74817d"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-phonemes-source-20261125-1546.json",
+      "ref": "03c7d8e073794eb123326cf9ce59a49950027f0f",
+      "sha": "7f47e71beff4fac00b7a9e51ab78e13c007dc12a"
+    }
+  ],
+  "pictureReview": [
+    "замок: show a lock, not a castle; stress must match the lock sense",
+    "віз: may be called підвода; verify label",
+    "дід: select grandfather rather than an unrelated older man",
+    "гусак: may be called гуска; verify male goose",
+    "листок and місток: keep leaf and little bridge unambiguous",
+    "вінок: head wreath, not a bouquet",
+    "білка may be called білочка; use controlled speech label",
+    "All candidate images and spoken phonemes remain unverified."
+  ],
+  "acceptance": {
+    "playable": false,
+    "nativeSpeechApproved": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "picturesVerified": false,
+    "priorUk01Compared": false,
+    "adapterVerified": false
+  },
+  "words": {
+    "віз": {
+      "phones": [
+        "ʋ",
+        "i",
+        "z"
+      ],
+      "meaningSv": "hästvagn"
+    },
+    "мак": {
+      "meaningSv": "vallmo",
+      "phones": [
+        "m",
+        "ɑ",
+        "k"
+      ]
+    },
+    "торт": {
+      "meaningSv": "tårta",
+      "phones": [
+        "t",
+        "ɔ",
+        "r",
+        "t"
+      ]
+    },
+    "вуж": {
+      "phones": [
+        "ʋ",
+        "u",
+        "ʒ"
+      ],
+      "meaningSv": "snok"
+    },
+    "зуб": {
+      "meaningSv": "tand",
+      "phones": [
+        "z",
+        "u",
+        "b"
+      ]
+    },
+    "ніч": {
+      "meaningSv": "natt",
+      "phones": [
+        "nʲ",
+        "i",
+        "t͡ʃ"
+      ]
+    },
+    "дід": {
+      "phones": [
+        "dʲ",
+        "i",
+        "d"
+      ],
+      "meaningSv": "morfar eller farfar"
+    },
+    "суп": {
+      "meaningSv": "soppa",
+      "phones": [
+        "s",
+        "u",
+        "p"
+      ]
+    },
+    "кит": {
+      "meaningSv": "val",
+      "phones": [
+        "k",
+        "ɪ",
+        "t"
+      ]
+    },
+    "дно": {
+      "phones": [
+        "d",
+        "n",
+        "ɔ"
+      ],
+      "meaningSv": "botten på kärl"
+    },
+    "ліс": {
+      "meaningSv": "skog",
+      "phones": [
+        "lʲ",
+        "i",
+        "s"
+      ]
+    },
+    "шнур": {
+      "meaningSv": "snöre",
+      "phones": [
+        "ʃ",
+        "n",
+        "u",
+        "r"
+      ]
+    },
+    "луг": {
+      "phones": [
+        "l",
+        "u",
+        "ɦ"
+      ],
+      "meaningSv": "äng"
+    },
+    "слон": {
+      "meaningSv": "elefant",
+      "phones": [
+        "s",
+        "l",
+        "ɔ",
+        "n"
+      ]
+    },
+    "рот": {
+      "meaningSv": "mun",
+      "phones": [
+        "r",
+        "ɔ",
+        "t"
+      ]
+    },
+    "плуг": {
+      "phones": [
+        "p",
+        "l",
+        "u",
+        "ɦ"
+      ],
+      "meaningSv": "plog"
+    },
+    "жук": {
+      "meaningSv": "skalbagge",
+      "phones": [
+        "ʒ",
+        "u",
+        "k"
+      ]
+    },
+    "гусак": {
+      "phones": [
+        "ɦ",
+        "u",
+        "s",
+        "ɑ",
+        "k"
+      ],
+      "meaningSv": "gåskarl"
+    },
+    "мох": {
+      "meaningSv": "mossa",
+      "phones": [
+        "m",
+        "ɔ",
+        "x"
+      ]
+    },
+    "козак": {
+      "phones": [
+        "k",
+        "ɔ",
+        "z",
+        "ɑ",
+        "k"
+      ],
+      "meaningSv": "kosack"
+    },
+    "бант": {
+      "meaningSv": "rosett",
+      "phones": [
+        "b",
+        "ɑ",
+        "n",
+        "t"
+      ]
+    },
+    "кулак": {
+      "phones": [
+        "k",
+        "u",
+        "l",
+        "ɑ",
+        "k"
+      ],
+      "meaningSv": "knuten hand"
+    },
+    "ніс": {
+      "meaningSv": "näsa",
+      "phones": [
+        "nʲ",
+        "i",
+        "s"
+      ]
+    },
+    "маяк": {
+      "phones": [
+        "m",
+        "ɑ",
+        "j",
+        "ɑ",
+        "k"
+      ],
+      "meaningSv": "fyr"
+    },
+    "сир": {
+      "meaningSv": "ost",
+      "phones": [
+        "s",
+        "ɪ",
+        "r"
+      ]
+    },
+    "буряк": {
+      "phones": [
+        "b",
+        "u",
+        "rʲ",
+        "ɑ",
+        "k"
+      ],
+      "meaningSv": "rödbeta"
+    },
+    "дуб": {
+      "meaningSv": "ek",
+      "phones": [
+        "d",
+        "u",
+        "b"
+      ]
+    },
+    "павук": {
+      "phones": [
+        "p",
+        "ɑ",
+        "ʋ",
+        "u",
+        "k"
+      ],
+      "meaningSv": "spindel"
+    },
+    "пес": {
+      "meaningSv": "hund",
+      "phones": [
+        "p",
+        "ɛ",
+        "s"
+      ]
+    },
+    "їжак": {
+      "phones": [
+        "j",
+        "i",
+        "ʒ",
+        "ɑ",
+        "k"
+      ],
+      "meaningSv": "igelkott"
+    },
+    "пісок": {
+      "phones": [
+        "p",
+        "i",
+        "s",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "sand"
+    },
+    "дім": {
+      "meaningSv": "hem",
+      "phones": [
+        "dʲ",
+        "i",
+        "m"
+      ]
+    },
+    "бублик": {
+      "phones": [
+        "b",
+        "u",
+        "b",
+        "l",
+        "ɪ",
+        "k"
+      ],
+      "meaningSv": "ringformat bröd"
+    },
+    "замок": {
+      "phones": [
+        "z",
+        "ɑ",
+        "m",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "lås"
+    },
+    "мішок": {
+      "phones": [
+        "m",
+        "i",
+        "ʃ",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "säck"
+    },
+    "таз": {
+      "meaningSv": "tvättbalja",
+      "phones": [
+        "t",
+        "ɑ",
+        "z"
+      ]
+    },
+    "вінок": {
+      "phones": [
+        "ʋ",
+        "i",
+        "n",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "krans"
+    },
+    "гачок": {
+      "phones": [
+        "ɦ",
+        "ɑ",
+        "t͡ʃ",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "liten krok"
+    },
+    "місток": {
+      "phones": [
+        "m",
+        "i",
+        "s",
+        "t",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "liten bro"
+    },
+    "листок": {
+      "phones": [
+        "l",
+        "ɪ",
+        "s",
+        "t",
+        "ɔ",
+        "k"
+      ],
+      "meaningSv": "löv"
+    },
+    "лимон": {
+      "phones": [
+        "l",
+        "ɪ",
+        "m",
+        "ɔ",
+        "n"
+      ],
+      "meaningSv": "citron"
+    },
+    "батон": {
+      "phones": [
+        "b",
+        "ɑ",
+        "t",
+        "ɔ",
+        "n"
+      ],
+      "meaningSv": "avlång brödlimpa"
+    },
+    "банан": {
+      "phones": [
+        "b",
+        "ɑ",
+        "n",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "banan"
+    },
+    "кавун": {
+      "phones": [
+        "k",
+        "ɑ",
+        "ʋ",
+        "u",
+        "n"
+      ],
+      "meaningSv": "vattenmelon"
+    },
+    "кабан": {
+      "phones": [
+        "k",
+        "ɑ",
+        "b",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "vildsvin"
+    },
+    "баран": {
+      "phones": [
+        "b",
+        "ɑ",
+        "r",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "bagge"
+    },
+    "екран": {
+      "phones": [
+        "ɛ",
+        "k",
+        "r",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "skärm"
+    },
+    "диван": {
+      "phones": [
+        "d",
+        "ɪ",
+        "ʋ",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "soffa"
+    },
+    "фонтан": {
+      "phones": [
+        "f",
+        "ɔ",
+        "n",
+        "t",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "fontän"
+    },
+    "паркан": {
+      "phones": [
+        "p",
+        "ɑ",
+        "r",
+        "k",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "staket"
+    },
+    "тукан": {
+      "phones": [
+        "t",
+        "u",
+        "k",
+        "ɑ",
+        "n"
+      ],
+      "meaningSv": "tukan"
+    },
+    "зебра": {
+      "phones": [
+        "z",
+        "ɛ",
+        "b",
+        "r",
+        "ɑ"
+      ],
+      "meaningSv": "zebra"
+    },
+    "тигр": {
+      "phones": [
+        "t",
+        "ɪ",
+        "ɦ",
+        "r"
+      ],
+      "meaningSv": "tiger"
+    },
+    "комар": {
+      "phones": [
+        "k",
+        "ɔ",
+        "m",
+        "ɑ",
+        "r"
+      ],
+      "meaningSv": "mygga"
+    },
+    "бобер": {
+      "phones": [
+        "b",
+        "ɔ",
+        "b",
+        "ɛ",
+        "r"
+      ],
+      "meaningSv": "bäver"
+    },
+    "банка": {
+      "phones": [
+        "b",
+        "ɑ",
+        "n",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "glasburk"
+    },
+    "гілка": {
+      "phones": [
+        "ɦ",
+        "i",
+        "l",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "gren"
+    },
+    "білка": {
+      "phones": [
+        "b",
+        "i",
+        "l",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "ekorre"
+    },
+    "шапка": {
+      "phones": [
+        "ʃ",
+        "ɑ",
+        "p",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "mössa"
+    },
+    "миска": {
+      "phones": [
+        "m",
+        "ɪ",
+        "s",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "skål"
+    },
+    "маска": {
+      "phones": [
+        "m",
+        "ɑ",
+        "s",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "mask"
+    },
+    "чашка": {
+      "phones": [
+        "t͡ʃ",
+        "ɑ",
+        "ʃ",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "kopp"
+    },
+    "книжка": {
+      "phones": [
+        "k",
+        "n",
+        "ɪ",
+        "ʒ",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "bok"
+    },
+    "мишка": {
+      "phones": [
+        "m",
+        "ɪ",
+        "ʃ",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "mus"
+    },
+    "шишка": {
+      "phones": [
+        "ʃ",
+        "ɪ",
+        "ʃ",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "kotte"
+    },
+    "груша": {
+      "phones": [
+        "ɦ",
+        "r",
+        "u",
+        "ʃ",
+        "ɑ"
+      ],
+      "meaningSv": "päron"
+    },
+    "слива": {
+      "phones": [
+        "s",
+        "l",
+        "ɪ",
+        "ʋ",
+        "ɑ"
+      ],
+      "meaningSv": "plommon"
+    },
+    "човен": {
+      "phones": [
+        "t͡ʃ",
+        "ɔ",
+        "ʋ",
+        "ɛ",
+        "n"
+      ],
+      "meaningSv": "båt"
+    },
+    "квітка": {
+      "phones": [
+        "k",
+        "ʋ",
+        "i",
+        "t",
+        "k",
+        "ɑ"
+      ],
+      "meaningSv": "blomma"
+    }
+  },
+  "rows": [
+    {
+      "id": "uk-UA-phonemes-20261125-1946-101",
+      "answer": "віз",
+      "phones": [
+        "ʋ",
+        "i",
+        "z"
+      ],
+      "options": [
+        "віз",
+        "мак",
+        "торт"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-102",
+      "answer": "вуж",
+      "phones": [
+        "ʋ",
+        "u",
+        "ʒ"
+      ],
+      "options": [
+        "зуб",
+        "вуж",
+        "ніч"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-103",
+      "answer": "дід",
+      "phones": [
+        "dʲ",
+        "i",
+        "d"
+      ],
+      "options": [
+        "суп",
+        "кит",
+        "дід"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-104",
+      "answer": "дно",
+      "phones": [
+        "d",
+        "n",
+        "ɔ"
+      ],
+      "options": [
+        "дно",
+        "ліс",
+        "шнур"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-105",
+      "answer": "луг",
+      "phones": [
+        "l",
+        "u",
+        "ɦ"
+      ],
+      "options": [
+        "слон",
+        "луг",
+        "рот"
+      ],
+      "difficulty": "easy"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-106",
+      "answer": "плуг",
+      "phones": [
+        "p",
+        "l",
+        "u",
+        "ɦ"
+      ],
+      "options": [
+        "торт",
+        "жук",
+        "плуг"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-107",
+      "answer": "гусак",
+      "phones": [
+        "ɦ",
+        "u",
+        "s",
+        "ɑ",
+        "k"
+      ],
+      "options": [
+        "гусак",
+        "ніч",
+        "мох"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-108",
+      "answer": "козак",
+      "phones": [
+        "k",
+        "ɔ",
+        "z",
+        "ɑ",
+        "k"
+      ],
+      "options": [
+        "кит",
+        "козак",
+        "бант"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-109",
+      "answer": "кулак",
+      "phones": [
+        "k",
+        "u",
+        "l",
+        "ɑ",
+        "k"
+      ],
+      "options": [
+        "шнур",
+        "ніс",
+        "кулак"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-110",
+      "answer": "маяк",
+      "phones": [
+        "m",
+        "ɑ",
+        "j",
+        "ɑ",
+        "k"
+      ],
+      "options": [
+        "маяк",
+        "рот",
+        "сир"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-111",
+      "answer": "буряк",
+      "phones": [
+        "b",
+        "u",
+        "rʲ",
+        "ɑ",
+        "k"
+      ],
+      "options": [
+        "жук",
+        "буряк",
+        "дуб"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-112",
+      "answer": "павук",
+      "phones": [
+        "p",
+        "ɑ",
+        "ʋ",
+        "u",
+        "k"
+      ],
+      "options": [
+        "бант",
+        "пес",
+        "павук"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-113",
+      "answer": "їжак",
+      "phones": [
+        "j",
+        "i",
+        "ʒ",
+        "ɑ",
+        "k"
+      ],
+      "options": [
+        "їжак",
+        "бант",
+        "пес"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-114",
+      "answer": "пісок",
+      "phones": [
+        "p",
+        "i",
+        "s",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "ніс",
+        "пісок",
+        "дім"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-115",
+      "answer": "бублик",
+      "phones": [
+        "b",
+        "u",
+        "b",
+        "l",
+        "ɪ",
+        "k"
+      ],
+      "options": [
+        "сир",
+        "мак",
+        "бублик"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-116",
+      "answer": "замок",
+      "phones": [
+        "z",
+        "ɑ",
+        "m",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "замок",
+        "дуб",
+        "суп"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-117",
+      "answer": "мішок",
+      "phones": [
+        "m",
+        "i",
+        "ʃ",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "таз",
+        "мішок",
+        "суп"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-118",
+      "answer": "вінок",
+      "phones": [
+        "ʋ",
+        "i",
+        "n",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "пес",
+        "ліс",
+        "вінок"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-119",
+      "answer": "гачок",
+      "phones": [
+        "ɦ",
+        "ɑ",
+        "t͡ʃ",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "гачок",
+        "дім",
+        "слон"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-120",
+      "answer": "місток",
+      "phones": [
+        "m",
+        "i",
+        "s",
+        "t",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "мак",
+        "місток",
+        "торт"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-121",
+      "answer": "листок",
+      "phones": [
+        "l",
+        "ɪ",
+        "s",
+        "t",
+        "ɔ",
+        "k"
+      ],
+      "options": [
+        "зуб",
+        "ніч",
+        "листок"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-122",
+      "answer": "лимон",
+      "phones": [
+        "l",
+        "ɪ",
+        "m",
+        "ɔ",
+        "n"
+      ],
+      "options": [
+        "лимон",
+        "суп",
+        "кит"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-123",
+      "answer": "батон",
+      "phones": [
+        "b",
+        "ɑ",
+        "t",
+        "ɔ",
+        "n"
+      ],
+      "options": [
+        "ліс",
+        "батон",
+        "шнур"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-124",
+      "answer": "банан",
+      "phones": [
+        "b",
+        "ɑ",
+        "n",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "слон",
+        "рот",
+        "банан"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-125",
+      "answer": "кавун",
+      "phones": [
+        "k",
+        "ɑ",
+        "ʋ",
+        "u",
+        "n"
+      ],
+      "options": [
+        "кавун",
+        "торт",
+        "жук"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-126",
+      "answer": "кабан",
+      "phones": [
+        "k",
+        "ɑ",
+        "b",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "ніч",
+        "кабан",
+        "мох"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-127",
+      "answer": "баран",
+      "phones": [
+        "b",
+        "ɑ",
+        "r",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "шнур",
+        "ніс",
+        "баран"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-128",
+      "answer": "екран",
+      "phones": [
+        "ɛ",
+        "k",
+        "r",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "екран",
+        "шнур",
+        "ніс"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-129",
+      "answer": "диван",
+      "phones": [
+        "d",
+        "ɪ",
+        "ʋ",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "рот",
+        "диван",
+        "сир"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-130",
+      "answer": "фонтан",
+      "phones": [
+        "f",
+        "ɔ",
+        "n",
+        "t",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "жук",
+        "дуб",
+        "фонтан"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-131",
+      "answer": "паркан",
+      "phones": [
+        "p",
+        "ɑ",
+        "r",
+        "k",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "паркан",
+        "мох",
+        "таз"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-132",
+      "answer": "тукан",
+      "phones": [
+        "t",
+        "u",
+        "k",
+        "ɑ",
+        "n"
+      ],
+      "options": [
+        "сир",
+        "тукан",
+        "мак"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-133",
+      "answer": "зебра",
+      "phones": [
+        "z",
+        "ɛ",
+        "b",
+        "r",
+        "ɑ"
+      ],
+      "options": [
+        "ніс",
+        "дім",
+        "зебра"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-134",
+      "answer": "тигр",
+      "phones": [
+        "t",
+        "ɪ",
+        "ɦ",
+        "r"
+      ],
+      "options": [
+        "тигр",
+        "сир",
+        "мак"
+      ],
+      "difficulty": "medium"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-135",
+      "answer": "комар",
+      "phones": [
+        "k",
+        "ɔ",
+        "m",
+        "ɑ",
+        "r"
+      ],
+      "options": [
+        "дуб",
+        "комар",
+        "зуб"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-136",
+      "answer": "бобер",
+      "phones": [
+        "b",
+        "ɔ",
+        "b",
+        "ɛ",
+        "r"
+      ],
+      "options": [
+        "таз",
+        "суп",
+        "бобер"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-137",
+      "answer": "банка",
+      "phones": [
+        "b",
+        "ɑ",
+        "n",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "банка",
+        "пес",
+        "ліс"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-138",
+      "answer": "гілка",
+      "phones": [
+        "ɦ",
+        "i",
+        "l",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "дім",
+        "гілка",
+        "слон"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-139",
+      "answer": "білка",
+      "phones": [
+        "b",
+        "i",
+        "l",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "мак",
+        "торт",
+        "білка"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-140",
+      "answer": "шапка",
+      "phones": [
+        "ʃ",
+        "ɑ",
+        "p",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "шапка",
+        "зуб",
+        "ніч"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-141",
+      "answer": "миска",
+      "phones": [
+        "m",
+        "ɪ",
+        "s",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "суп",
+        "миска",
+        "кит"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-142",
+      "answer": "маска",
+      "phones": [
+        "m",
+        "ɑ",
+        "s",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "ліс",
+        "шнур",
+        "маска"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-143",
+      "answer": "чашка",
+      "phones": [
+        "t͡ʃ",
+        "ɑ",
+        "ʃ",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "чашка",
+        "слон",
+        "рот"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-144",
+      "answer": "книжка",
+      "phones": [
+        "k",
+        "n",
+        "ɪ",
+        "ʒ",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "торт",
+        "книжка",
+        "жук"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-145",
+      "answer": "мишка",
+      "phones": [
+        "m",
+        "ɪ",
+        "ʃ",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "ніч",
+        "мох",
+        "мишка"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-146",
+      "answer": "шишка",
+      "phones": [
+        "ʃ",
+        "ɪ",
+        "ʃ",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "шишка",
+        "кит",
+        "бант"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-147",
+      "answer": "груша",
+      "phones": [
+        "ɦ",
+        "r",
+        "u",
+        "ʃ",
+        "ɑ"
+      ],
+      "options": [
+        "шнур",
+        "груша",
+        "ніс"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-148",
+      "answer": "слива",
+      "phones": [
+        "s",
+        "l",
+        "ɪ",
+        "ʋ",
+        "ɑ"
+      ],
+      "options": [
+        "рот",
+        "сир",
+        "слива"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-149",
+      "answer": "човен",
+      "phones": [
+        "t͡ʃ",
+        "ɔ",
+        "ʋ",
+        "ɛ",
+        "n"
+      ],
+      "options": [
+        "човен",
+        "жук",
+        "дуб"
+      ],
+      "difficulty": "hard"
+    },
+    {
+      "id": "uk-UA-phonemes-20261125-1946-150",
+      "answer": "квітка",
+      "phones": [
+        "k",
+        "ʋ",
+        "i",
+        "t",
+        "k",
+        "ɑ"
+      ],
+      "options": [
+        "мох",
+        "квітка",
+        "таз"
+      ],
+      "difficulty": "hard"
+    }
+  ]
+}
