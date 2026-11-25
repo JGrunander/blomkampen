@@ -1094,6 +1094,13 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
   column-gap: clamp(6px, 1.5vw, 14px);
 }
+@media (min-width: 768px) {
+  .sound-play-signs.sound-play-signs {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+    column-gap: clamp(3px, .75vw, 7px);
+    padding-inline: 5%;
+  }
+}
 .sound-play-signs .sound-play-correct.sound-play-correct,
 .sound-play-signs .sound-play-forward.sound-play-forward {
   min-height: 48px;
