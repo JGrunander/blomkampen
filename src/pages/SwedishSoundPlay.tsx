@@ -467,7 +467,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
                 </span>
               ))}
             </div>}
-            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-[1.5625rem] font-black leading-snug tabular-nums [-webkit-text-stroke:0.025em_#3b0764] sm:text-[1.875rem]" style={{backgroundImage:"linear-gradient(90deg,#e53935 0%,#f57c00 18%,#d5a000 33%,#27983e 48%,#008fa8 64%,#385be0 80%,#a33bd0 100%)",backgroundClip:"text",WebkitBackgroundClip:"text",backgroundOrigin:"content-box",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
+            <strong aria-hidden="true" className="mt-2 inline-block px-4 py-1 text-[1.875rem] font-black leading-snug tabular-nums [-webkit-text-stroke:0.025em_#3b0764] sm:text-[2.25rem]" style={{backgroundImage:"linear-gradient(90deg,#e53935 0%,#f57c00 18%,#d5a000 33%,#27983e 48%,#008fa8 64%,#385be0 80%,#a33bd0 100%)",backgroundClip:"text",WebkitBackgroundClip:"text",backgroundOrigin:"content-box",color:"transparent"}}>{revealedAnswer.countLabel}</strong>
           </div>
         ) : showCountHint ? (
           <div ref={countHintRef} tabIndex={-1} data-testid="sound-play-count-hint"
