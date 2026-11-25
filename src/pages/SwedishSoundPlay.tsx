@@ -475,7 +475,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             {hintPicture && countHintOpen === "picture" ? (
               <span role="img" aria-label={countDetails?.spokenText} className="text-5xl">{hintPicture}</span>
             ) : countsWords && countDetails ? (
-              <span className="text-xl font-black">{countDetails.spokenText}</span>
+              <span className="block text-2xl sm:text-3xl font-black leading-snug tracking-wide text-black">{countDetails.spokenText}</span>
             ) : countDetails ? (
               <span className="text-xl font-black">
                 {countDetails.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
