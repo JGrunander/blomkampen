@@ -127,3 +127,26 @@
 @media (prefers-reduced-motion: reduce) {
   .keyboard-layout-switch { transition: none; }
 }
+
+@media (max-width: 639px), (max-height: 480px) and (pointer: coarse) {
+  .main-keyboard-controls { gap: 5px; }
+  .main-keyboard-controls .keyboard-layout-switch {
+    max-width: 9rem;
+    min-height: 34px;
+    padding: 2px;
+  }
+  .main-keyboard-controls .keyboard-layout-switch__inner { font-size: 13px; gap: 2px; }
+  .main-keyboard-controls .keyboard-layout-switch__abc,
+  .main-keyboard-controls .keyboard-layout-switch__keyboard { min-height: 26px; }
+  .main-keyboard-controls .keyboard-layout-switch__arrows { flex-basis: 14px; }
+  .main-keyboard-controls .keyboard-layout-switch__icon { width: 16px; flex-basis: 16px; }
+  .main-keyboard-controls .keyboard-layout-switch__separator { height: 17px; }
+  .main-keyboard-controls .keyboard-layout-switch + button {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 3px 6px;
+    gap: 3px;
+    font-size: 12px;
+  }
+  .main-keyboard-controls .keyboard-layout-switch + button svg { width: 20px; height: 20px; }
+}
