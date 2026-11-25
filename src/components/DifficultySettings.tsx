@@ -221,27 +221,40 @@ const DifficultySettings = ({
         <Button 
           variant="outline" 
           size="sm" 
-          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-11 sm:h-12 min-h-11 shrink-0 max-w-full py-0 px-2 sm:px-3 gap-1.5 sm:gap-2 whitespace-nowrap border-border hover:border-foreground/40 hover:bg-background`}
+          className={`difficulty-settings-trigger rounded-full border-2 btn-bounce h-11 sm:h-12 min-h-11 shrink-0 max-w-full py-0 px-2 sm:px-3 gap-1.5 sm:gap-2 whitespace-nowrap border-border hover:border-foreground/40 hover:bg-background ${language === "sv" ? "w-[268px]" : ""}`}
           title={t.changeDifficulty}
           aria-label={t.changeDifficulty + ' ' + selectedLevelLabel}
         >
           <Sparkles className="w-4 h-4 text-foreground shrink-0" aria-hidden="true" />
-          <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
-            {language === 'sv' ? 'Svårighet:' : t.title + ':'}
-          </span>
-          <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">
-            {wordLevelDisabled || (toddlerMode && showToddlerAge) ? (
-              <span className="inline-flex min-h-7 items-center justify-center rounded-full bg-transparent px-2 text-xs sm:text-sm font-bold text-foreground">{selectedLevelLabel}</span>
-            ) : selected.length === 3 ? (
-              <span className="inline-flex min-h-7 items-center justify-center rounded-full px-2 text-xs sm:text-sm font-bold text-foreground">
-                {selectedLevelLabel}
+          {language === "sv" ? (
+            <strong className="flex min-w-0 flex-1 items-center justify-between gap-1 text-left">
+              <span className="min-w-0 whitespace-normal text-xs leading-tight max-[600px]:text-[10px] sm:text-sm [overflow-wrap:anywhere]">
+                {t.title}
               </span>
-            ) : selected.map(level => (
-              <span key={level} className={`inline-flex min-h-7 min-w-[3.25rem] sm:min-w-[3.75rem] items-center justify-center rounded-full px-1.5 text-xs sm:text-sm font-bold leading-none ${levelBadgeClasses[level]}`}>
-                {levelLabels[level]}
+              <span className="max-w-[48%] rounded-full bg-[#4d2461] px-1.5 py-1 text-center text-xs font-bold leading-none whitespace-normal text-white max-[600px]:text-[10px] [overflow-wrap:anywhere]">
+                {selectedLevelLabel.replace(/ \+ /g, " · ")}
               </span>
-            ))}
-          </span>
+            </strong>
+          ) : (
+            <>
+              <span className="text-xs sm:text-sm font-semibold whitespace-nowrap">
+                {t.title + ":"}
+              </span>
+              <span className="flex min-w-0 items-center gap-1 whitespace-nowrap">
+                {wordLevelDisabled || (toddlerMode && showToddlerAge) ? (
+                  <span className="inline-flex min-h-7 items-center justify-center rounded-full bg-transparent px-2 text-xs sm:text-sm font-bold text-foreground">{selectedLevelLabel}</span>
+                ) : selected.length === 3 ? (
+                  <span className="inline-flex min-h-7 items-center justify-center rounded-full px-2 text-xs sm:text-sm font-bold text-foreground">
+                    {selectedLevelLabel}
+                  </span>
+                ) : selected.map(level => (
+                  <span key={level} className={`inline-flex min-h-7 min-w-[3.25rem] sm:min-w-[3.75rem] items-center justify-center rounded-full px-1.5 text-xs sm:text-sm font-bold leading-none ${levelBadgeClasses[level]}`}>
+                    {levelLabels[level]}
+                  </span>
+                ))}
+              </span>
+            </>
+          )}
           <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Button>
       </PopoverTrigger>
