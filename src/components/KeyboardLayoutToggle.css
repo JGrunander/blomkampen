@@ -146,13 +146,19 @@
   margin: 0;
   padding-block: clamp(12px, 2dvh, 20px);
 }
+.main-keyboard-controls { --control-height: 44px; }
+.main-keyboard-controls .keyboard-layout-switch,
+.main-keyboard-controls .keyboard-layout-switch + button {
+  box-sizing: border-box;
+  height: var(--control-height);
+  min-height: var(--control-height);
+}
 .main-keyboard-controls .keyboard-layout-switch__word { white-space: nowrap; }
 
 @media (max-width: 639px), (max-height: 480px) and (pointer: coarse) {
-  .main-keyboard-controls { gap: 5px; }
+  .main-keyboard-controls { --control-height: 32px; gap: 5px; }
   .main-keyboard-controls .keyboard-layout-switch {
     max-width: 100%;
-    min-height: 34px;
     padding: 2px;
   }
   .main-keyboard-controls .keyboard-layout-switch__inner { font-size: 13px; gap: 2px; }
@@ -163,7 +169,6 @@
   .main-keyboard-controls .keyboard-layout-switch__separator { height: 17px; }
   .main-keyboard-controls .keyboard-layout-switch + button {
     min-width: 34px;
-    min-height: 34px;
     padding: 3px 6px;
     gap: 3px;
     font-size: 12px;
