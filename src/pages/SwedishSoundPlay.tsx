@@ -1,3 +1,4 @@
+import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
 import { localSoundPlay } from "@/content/localSoundPlay";
@@ -446,7 +447,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   }
 
   const pictureFor = (word:string) => (spanish && challenge ? spanishChallengePictureOverrides[word] : french && challenge ? frenchChallengePictureOverrides[word] : german && challenge ? germanChallengePictureOverrides[word] : serbian && challenge ? serbianChallengePictureOverrides[word] : chinese && challenge ? chineseChallengePictureOverrides[word] : japanese && challenge ? japaneseChallengePictureOverrides[word] : korean && challenge ? koreanChallengePictureOverrides[word] : undefined) ?? local?.pictures[word] ?? englishPictures[word];
-  return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={local?.name ?? (english ? "Sound Games" : "Bornholmslek")} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
+  return <section data-sound-play="" data-answer-kind={activity?.taps ? "count" : "pictures"} lang={language} aria-label={soundPlayDisplayName(language)} className="mx-auto w-full max-w-md flex flex-col items-center gap-3 px-2 text-center">
       <div data-testid="sound-play-focus" className="grid w-full grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center sm:-mt-12">
         {revealedAnswer ? (
           <div data-testid="sound-play-revealed-answer" role="status" aria-live="polite" aria-atomic="true"
