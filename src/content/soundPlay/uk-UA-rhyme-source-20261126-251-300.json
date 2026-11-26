@@ -1,0 +1,1208 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "uk-UA",
+  "mode": "rhyme",
+  "baseCommit": "28a12173dd36f008418a721335ae92c4f98ded35",
+  "scope": "50 distinct cue words and unordered rhyme pairs, 251–300. Inactive source candidates, no runtime import.",
+  "priorSource": [
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1246.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "261735a3bb0e139600ce3bb6c7db7c5bd7988bf3"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1546.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "7a3fa00e6d2be2bd6ca81b58919e9ca849454249"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1946.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "2e359321efedb860d62d3057c3c76e605d4c98f4"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-2246.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "974ddfc86586428f424e5a371a0439fb4be67941"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-rhyme-source-20261126-0946.json",
+      "ref": "c5ce1169370a350a26f5016447d88b921fe48789",
+      "blob": "3a5d3c730445581be575bc9a7cc0b4fcee2e7981"
+    }
+  ],
+  "oralRule": "Match stressed vowel and following phonemes. Broad /o~ɔ/, /e~ɛ/ annotation normalization is for source comparison only. Independent native stress, actual TTS and image labels are required before activation.",
+  "editorialNotes": [
+    "All cues heard, never displayed; no new media. Exact picture labels require validation, especially olvon, plog, rädisa, brunn, festbröd, mal, pärla and punkt. Same final vowel alone is permitted only where stressed and word-final.",
+    "No reverse pairs from five preceding banks. Editorial annotations are not native acceptance."
+  ],
+  "acceptance": {
+    "playable": false,
+    "actualAudioVerified": false,
+    "picturesVerified": false,
+    "independentNativeAcceptance": false,
+    "runtimeVerified": false,
+    "physicalIPadVerified": false,
+    "olderUk01Compared": false
+  },
+  "words": {
+    "дуб": {
+      "stressed": "ду́б",
+      "meaningSv": "ek",
+      "rhyme": "ub"
+    },
+    "кіт": {
+      "stressed": "кі́т",
+      "meaningSv": "katt",
+      "rhyme": "it"
+    },
+    "мед": {
+      "stressed": "ме́д",
+      "meaningSv": "honung",
+      "rhyme": "ɛd"
+    },
+    "сіль": {
+      "stressed": "сі́ль",
+      "meaningSv": "salt",
+      "rhyme": "ilʲ"
+    },
+    "жук": {
+      "stressed": "жу́к",
+      "meaningSv": "skalbagge",
+      "rhyme": "uk"
+    },
+    "м'яч": {
+      "stressed": "м'я́ч",
+      "meaningSv": "boll",
+      "rhyme": "ɑtʃ"
+    },
+    "сніг": {
+      "stressed": "сні́г",
+      "meaningSv": "snö",
+      "rhyme": "iɦ"
+    },
+    "слон": {
+      "stressed": "сло́н",
+      "meaningSv": "elefant",
+      "rhyme": "on"
+    },
+    "мак": {
+      "stressed": "ма́к",
+      "meaningSv": "vallmo",
+      "rhyme": "ɑk"
+    },
+    "книга": {
+      "stressed": "кни́га",
+      "meaningSv": "bok",
+      "rhyme": "ɪɦɑ"
+    },
+    "риба": {
+      "stressed": "ри́ба",
+      "meaningSv": "fisk",
+      "rhyme": "ɪbɑ"
+    },
+    "поле": {
+      "stressed": "по́ле",
+      "meaningSv": "fält",
+      "rhyme": "olɛ"
+    },
+    "квас": {
+      "stressed": "ква́с",
+      "meaningSv": "kvass",
+      "rhyme": "ɑs"
+    },
+    "клас": {
+      "stressed": "кла́с",
+      "meaningSv": "klassrum",
+      "rhyme": "ɑs"
+    },
+    "ананас": {
+      "stressed": "анана́с",
+      "meaningSv": "ananas",
+      "rhyme": "ɑs"
+    },
+    "час": {
+      "stressed": "ча́с",
+      "meaningSv": "timme",
+      "rhyme": "ɑs"
+    },
+    "пік": {
+      "stressed": "пі́к",
+      "meaningSv": "bergstopp",
+      "rhyme": "ik"
+    },
+    "сік": {
+      "stressed": "сі́к",
+      "meaningSv": "juice",
+      "rhyme": "ik"
+    },
+    "хрущ": {
+      "stressed": "хру́щ",
+      "meaningSv": "ollonborre",
+      "rhyme": "uʃtʃ"
+    },
+    "кущ": {
+      "stressed": "ку́щ",
+      "meaningSv": "buske",
+      "rhyme": "uʃtʃ"
+    },
+    "дощ": {
+      "stressed": "до́щ",
+      "meaningSv": "regn",
+      "rhyme": "oʃtʃ"
+    },
+    "борщ": {
+      "stressed": "бо́рщ",
+      "meaningSv": "borsjtj",
+      "rhyme": "oʃtʃ"
+    },
+    "плюш": {
+      "stressed": "плю́ш",
+      "meaningSv": "plysch",
+      "rhyme": "uʃ"
+    },
+    "душ": {
+      "stressed": "ду́ш",
+      "meaningSv": "dusch",
+      "rhyme": "uʃ"
+    },
+    "бук": {
+      "stressed": "бу́к",
+      "meaningSv": "bokträd",
+      "rhyme": "uk"
+    },
+    "круг": {
+      "stressed": "кру́г",
+      "meaningSv": "cirkel",
+      "rhyme": "uɦ"
+    },
+    "плуг": {
+      "stressed": "плу́г",
+      "meaningSv": "plog",
+      "rhyme": "uɦ"
+    },
+    "батон": {
+      "stressed": "бато́н",
+      "meaningSv": "avlång limpa",
+      "rhyme": "on"
+    },
+    "папір": {
+      "stressed": "папі́р",
+      "meaningSv": "papper",
+      "rhyme": "ir"
+    },
+    "кефір": {
+      "stressed": "кефі́р",
+      "meaningSv": "kefir",
+      "rhyme": "ir"
+    },
+    "мундир": {
+      "stressed": "мунди́р",
+      "meaningSv": "uniformsjacka",
+      "rhyme": "ɪr"
+    },
+    "касир": {
+      "stressed": "каси́р",
+      "meaningSv": "kassör",
+      "rhyme": "ɪr"
+    },
+    "сувенір": {
+      "stressed": "сувені́р",
+      "meaningSv": "souvenir",
+      "rhyme": "ir"
+    },
+    "порт": {
+      "stressed": "по́рт",
+      "meaningSv": "hamn",
+      "rhyme": "ort"
+    },
+    "торт": {
+      "stressed": "то́рт",
+      "meaningSv": "tårta",
+      "rhyme": "ort"
+    },
+    "колиска": {
+      "stressed": "коли́ска",
+      "meaningSv": "vagga",
+      "rhyme": "ɪskɑ"
+    },
+    "редиска": {
+      "stressed": "реди́ска",
+      "meaningSv": "rädisa",
+      "rhyme": "ɪskɑ"
+    },
+    "долина": {
+      "stressed": "доли́на",
+      "meaningSv": "dal",
+      "rhyme": "ɪnɑ"
+    },
+    "калина": {
+      "stressed": "кали́на",
+      "meaningSv": "olvon",
+      "rhyme": "ɪnɑ"
+    },
+    "цеглина": {
+      "stressed": "цегли́на",
+      "meaningSv": "tegelsten",
+      "rhyme": "ɪnɑ"
+    },
+    "малина": {
+      "stressed": "мали́на",
+      "meaningSv": "hallon",
+      "rhyme": "ɪnɑ"
+    },
+    "ялина": {
+      "stressed": "яли́на",
+      "meaningSv": "gran",
+      "rhyme": "ɪnɑ"
+    },
+    "машина": {
+      "stressed": "маши́на",
+      "meaningSv": "bil",
+      "rhyme": "ɪnɑ"
+    },
+    "родина": {
+      "stressed": "роди́на",
+      "meaningSv": "familj",
+      "rhyme": "ɪnɑ"
+    },
+    "картина": {
+      "stressed": "карти́на",
+      "meaningSv": "tavla",
+      "rhyme": "ɪnɑ"
+    },
+    "дитина": {
+      "stressed": "дити́на",
+      "meaningSv": "barn",
+      "rhyme": "ɪnɑ"
+    },
+    "шина": {
+      "stressed": "ши́на",
+      "meaningSv": "däck",
+      "rhyme": "ɪnɑ"
+    },
+    "марка": {
+      "stressed": "ма́рка",
+      "meaningSv": "frimärke",
+      "rhyme": "ɑrkɑ"
+    },
+    "арка": {
+      "stressed": "а́рка",
+      "meaningSv": "valvbåge",
+      "rhyme": "ɑrkɑ"
+    },
+    "пачка": {
+      "stressed": "па́чка",
+      "meaningSv": "paket",
+      "rhyme": "ɑtʃkɑ"
+    },
+    "качка": {
+      "stressed": "ка́чка",
+      "meaningSv": "anka",
+      "rhyme": "ɑtʃkɑ"
+    },
+    "суниця": {
+      "stressed": "суни́ця",
+      "meaningSv": "smultron",
+      "rhyme": "ɪtsʲɑ"
+    },
+    "пшениця": {
+      "stressed": "пшени́ця",
+      "meaningSv": "vete",
+      "rhyme": "ɪtsʲɑ"
+    },
+    "криниця": {
+      "stressed": "крини́ця",
+      "meaningSv": "brunn",
+      "rhyme": "ɪtsʲɑ"
+    },
+    "паляниця": {
+      "stressed": "паляни́ця",
+      "meaningSv": "runt vetebröd",
+      "rhyme": "ɪtsʲɑ"
+    },
+    "лисиця": {
+      "stressed": "лиси́ця",
+      "meaningSv": "räv",
+      "rhyme": "ɪtsʲɑ"
+    },
+    "шишка": {
+      "stressed": "ши́шка",
+      "meaningSv": "kotte",
+      "rhyme": "ɪʃkɑ"
+    },
+    "кришка": {
+      "stressed": "кри́шка",
+      "meaningSv": "lock",
+      "rhyme": "ɪʃkɑ"
+    },
+    "точка": {
+      "stressed": "то́чка",
+      "meaningSv": "punkt",
+      "rhyme": "otʃkɑ"
+    },
+    "бочка": {
+      "stressed": "бо́чка",
+      "meaningSv": "tunna",
+      "rhyme": "otʃkɑ"
+    },
+    "сітка": {
+      "stressed": "сі́тка",
+      "meaningSv": "nät",
+      "rhyme": "itkɑ"
+    },
+    "клітка": {
+      "stressed": "клі́тка",
+      "meaningSv": "bur",
+      "rhyme": "itkɑ"
+    },
+    "крапка": {
+      "stressed": "кра́пка",
+      "meaningSv": "punkt",
+      "rhyme": "ɑpkɑ"
+    },
+    "шапка": {
+      "stressed": "ша́пка",
+      "meaningSv": "mössa",
+      "rhyme": "ɑpkɑ"
+    },
+    "комета": {
+      "stressed": "коме́та",
+      "meaningSv": "komet",
+      "rhyme": "ɛtɑ"
+    },
+    "монета": {
+      "stressed": "моне́та",
+      "meaningSv": "mynt",
+      "rhyme": "ɛtɑ"
+    },
+    "газета": {
+      "stressed": "газе́та",
+      "meaningSv": "tidning",
+      "rhyme": "ɛtɑ"
+    },
+    "ракета": {
+      "stressed": "раке́та",
+      "meaningSv": "raket",
+      "rhyme": "ɛtɑ"
+    },
+    "букет": {
+      "stressed": "буке́т",
+      "meaningSv": "bukett",
+      "rhyme": "ɛt"
+    },
+    "кларнет": {
+      "stressed": "кларне́т",
+      "meaningSv": "klarinett",
+      "rhyme": "ɛt"
+    },
+    "ціль": {
+      "stressed": "ці́ль",
+      "meaningSv": "mål",
+      "rhyme": "ilʲ"
+    },
+    "міль": {
+      "stressed": "мі́ль",
+      "meaningSv": "mal",
+      "rhyme": "ilʲ"
+    },
+    "трамвай": {
+      "stressed": "трамва́й",
+      "meaningSv": "spårvagn",
+      "rhyme": "ɑj"
+    },
+    "коровай": {
+      "stressed": "корова́й",
+      "meaningSv": "festbröd",
+      "rhyme": "ɑj"
+    },
+    "урожай": {
+      "stressed": "урожа́й",
+      "meaningSv": "skörd",
+      "rhyme": "ɑj"
+    },
+    "чай": {
+      "stressed": "ча́й",
+      "meaningSv": "te",
+      "rhyme": "ɑj"
+    },
+    "музей": {
+      "stressed": "музе́й",
+      "meaningSv": "museum",
+      "rhyme": "ɛj"
+    },
+    "трофей": {
+      "stressed": "трофе́й",
+      "meaningSv": "trofé",
+      "rhyme": "ɛj"
+    },
+    "тарілка": {
+      "stressed": "тарі́лка",
+      "meaningSv": "tallrik",
+      "rhyme": "ilkɑ"
+    },
+    "білка": {
+      "stressed": "бі́лка",
+      "meaningSv": "ekorre",
+      "rhyme": "ilkɑ"
+    },
+    "бджілка": {
+      "stressed": "бджі́лка",
+      "meaningSv": "litet bi",
+      "rhyme": "ilkɑ"
+    },
+    "гілка": {
+      "stressed": "гі́лка",
+      "meaningSv": "gren",
+      "rhyme": "ilkɑ"
+    },
+    "грушка": {
+      "stressed": "гру́шка",
+      "meaningSv": "päron",
+      "rhyme": "uʃkɑ"
+    },
+    "пампушка": {
+      "stressed": "пампу́шка",
+      "meaningSv": "bulle",
+      "rhyme": "uʃkɑ"
+    },
+    "хмаринка": {
+      "stressed": "хмари́нка",
+      "meaningSv": "litet moln",
+      "rhyme": "ɪnkɑ"
+    },
+    "сніжинка": {
+      "stressed": "сніжи́нка",
+      "meaningSv": "snöflinga",
+      "rhyme": "ɪnkɑ"
+    },
+    "пушинка": {
+      "stressed": "пуши́нка",
+      "meaningSv": "dunflinga",
+      "rhyme": "ɪnkɑ"
+    },
+    "сторінка": {
+      "stressed": "сторі́нка",
+      "meaningSv": "boksida",
+      "rhyme": "ɪnkɑ"
+    },
+    "зупинка": {
+      "stressed": "зупи́нка",
+      "meaningSv": "hållplats",
+      "rhyme": "ɪnkɑ"
+    },
+    "хустинка": {
+      "stressed": "хусти́нка",
+      "meaningSv": "liten sjal",
+      "rhyme": "ɪnkɑ"
+    },
+    "перлинка": {
+      "stressed": "перли́нка",
+      "meaningSv": "liten pärla",
+      "rhyme": "ɪnkɑ"
+    },
+    "ялинка": {
+      "stressed": "яли́нка",
+      "meaningSv": "liten gran",
+      "rhyme": "ɪnkɑ"
+    },
+    "долинка": {
+      "stressed": "доли́нка",
+      "meaningSv": "liten dal",
+      "rhyme": "ɪnkɑ"
+    },
+    "картинка": {
+      "stressed": "карти́нка",
+      "meaningSv": "bild",
+      "rhyme": "ɪnkɑ"
+    },
+    "піщинка": {
+      "stressed": "піщи́нка",
+      "meaningSv": "sandkorn",
+      "rhyme": "ɪnkɑ"
+    },
+    "кошеня": {
+      "stressed": "кошеня́",
+      "meaningSv": "kattunge",
+      "rhyme": "ɑ"
+    },
+    "гусеня": {
+      "stressed": "гусеня́",
+      "meaningSv": "gåsunge",
+      "rhyme": "ɑ"
+    },
+    "цуценя": {
+      "stressed": "цуценя́",
+      "meaningSv": "hundvalp",
+      "rhyme": "ɑ"
+    },
+    "каченя": {
+      "stressed": "каченя́",
+      "meaningSv": "ankunge",
+      "rhyme": "ɑ"
+    },
+    "теля": {
+      "stressed": "теля́",
+      "meaningSv": "kalv",
+      "rhyme": "ɑ"
+    },
+    "лоша": {
+      "stressed": "лоша́",
+      "meaningSv": "föl",
+      "rhyme": "ɑ"
+    }
+  },
+  "rows": [
+    {
+      "id": "uk-UA-rhyme-20261126-day-251",
+      "cue": "квас",
+      "answer": "клас",
+      "options": [
+        "клас",
+        "дуб",
+        "жук"
+      ],
+      "rhyme": "ɑs",
+      "difficulty": "medium",
+      "editorialNote": "kvass → klassrum. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-252",
+      "cue": "ананас",
+      "answer": "час",
+      "options": [
+        "сіль",
+        "час",
+        "слон"
+      ],
+      "rhyme": "ɑs",
+      "difficulty": "medium",
+      "editorialNote": "ananas → timme. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-253",
+      "cue": "пік",
+      "answer": "сік",
+      "options": [
+        "сніг",
+        "риба",
+        "сік"
+      ],
+      "rhyme": "ik",
+      "difficulty": "medium",
+      "editorialNote": "bergstopp → juice. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-254",
+      "cue": "хрущ",
+      "answer": "кущ",
+      "options": [
+        "кущ",
+        "книга",
+        "кіт"
+      ],
+      "rhyme": "uʃtʃ",
+      "difficulty": "medium",
+      "editorialNote": "ollonborre → buske. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-255",
+      "cue": "дощ",
+      "answer": "борщ",
+      "options": [
+        "дуб",
+        "борщ",
+        "жук"
+      ],
+      "rhyme": "oʃtʃ",
+      "difficulty": "medium",
+      "editorialNote": "regn → borsjtj. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-256",
+      "cue": "плюш",
+      "answer": "душ",
+      "options": [
+        "сіль",
+        "слон",
+        "душ"
+      ],
+      "rhyme": "uʃ",
+      "difficulty": "medium",
+      "editorialNote": "plysch → dusch. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-257",
+      "cue": "бук",
+      "answer": "жук",
+      "options": [
+        "жук",
+        "мак",
+        "дуб"
+      ],
+      "rhyme": "uk",
+      "difficulty": "medium",
+      "editorialNote": "bokträd → skalbagge. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-258",
+      "cue": "круг",
+      "answer": "плуг",
+      "options": [
+        "книга",
+        "плуг",
+        "кіт"
+      ],
+      "rhyme": "uɦ",
+      "difficulty": "medium",
+      "editorialNote": "cirkel → plog. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-259",
+      "cue": "батон",
+      "answer": "слон",
+      "options": [
+        "мед",
+        "сніг",
+        "слон"
+      ],
+      "rhyme": "on",
+      "difficulty": "medium",
+      "editorialNote": "avlång limpa → elefant. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-260",
+      "cue": "папір",
+      "answer": "кефір",
+      "options": [
+        "кефір",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ir",
+      "difficulty": "medium",
+      "editorialNote": "papper → kefir. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-261",
+      "cue": "мундир",
+      "answer": "касир",
+      "options": [
+        "сніг",
+        "касир",
+        "риба"
+      ],
+      "rhyme": "ɪr",
+      "difficulty": "medium",
+      "editorialNote": "uniformsjacka → kassör. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-262",
+      "cue": "сувенір",
+      "answer": "папір",
+      "options": [
+        "книга",
+        "кіт",
+        "папір"
+      ],
+      "rhyme": "ir",
+      "difficulty": "medium",
+      "editorialNote": "souvenir → papper. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-263",
+      "cue": "порт",
+      "answer": "торт",
+      "options": [
+        "торт",
+        "дуб",
+        "жук"
+      ],
+      "rhyme": "ort",
+      "difficulty": "medium",
+      "editorialNote": "hamn → tårta. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-264",
+      "cue": "колиска",
+      "answer": "редиска",
+      "options": [
+        "сіль",
+        "редиска",
+        "слон"
+      ],
+      "rhyme": "ɪskɑ",
+      "difficulty": "medium",
+      "editorialNote": "vagga → rädisa. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-265",
+      "cue": "долина",
+      "answer": "калина",
+      "options": [
+        "сніг",
+        "риба",
+        "калина"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "dal → olvon. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-266",
+      "cue": "цеглина",
+      "answer": "малина",
+      "options": [
+        "малина",
+        "книга",
+        "кіт"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "tegelsten → hallon. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-267",
+      "cue": "ялина",
+      "answer": "машина",
+      "options": [
+        "дуб",
+        "машина",
+        "жук"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "gran → bil. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-268",
+      "cue": "родина",
+      "answer": "картина",
+      "options": [
+        "сіль",
+        "слон",
+        "картина"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "familj → tavla. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-269",
+      "cue": "малина",
+      "answer": "машина",
+      "options": [
+        "машина",
+        "сніг",
+        "риба"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "hallon → bil. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-270",
+      "cue": "дитина",
+      "answer": "калина",
+      "options": [
+        "книга",
+        "калина",
+        "кіт"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "barn → olvon. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-271",
+      "cue": "шина",
+      "answer": "картина",
+      "options": [
+        "дуб",
+        "жук",
+        "картина"
+      ],
+      "rhyme": "ɪnɑ",
+      "difficulty": "medium",
+      "editorialNote": "däck → tavla. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-272",
+      "cue": "марка",
+      "answer": "арка",
+      "options": [
+        "арка",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ɑrkɑ",
+      "difficulty": "medium",
+      "editorialNote": "frimärke → valvbåge. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-273",
+      "cue": "пачка",
+      "answer": "качка",
+      "options": [
+        "сніг",
+        "качка",
+        "риба"
+      ],
+      "rhyme": "ɑtʃkɑ",
+      "difficulty": "medium",
+      "editorialNote": "paket → anka. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-274",
+      "cue": "суниця",
+      "answer": "пшениця",
+      "options": [
+        "книга",
+        "кіт",
+        "пшениця"
+      ],
+      "rhyme": "ɪtsʲɑ",
+      "difficulty": "medium",
+      "editorialNote": "smultron → vete. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-275",
+      "cue": "пшениця",
+      "answer": "криниця",
+      "options": [
+        "криниця",
+        "дуб",
+        "жук"
+      ],
+      "rhyme": "ɪtsʲɑ",
+      "difficulty": "medium",
+      "editorialNote": "vete → brunn. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-276",
+      "cue": "паляниця",
+      "answer": "лисиця",
+      "options": [
+        "сіль",
+        "лисиця",
+        "слон"
+      ],
+      "rhyme": "ɪtsʲɑ",
+      "difficulty": "medium",
+      "editorialNote": "runt vetebröd → räv. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-277",
+      "cue": "шишка",
+      "answer": "кришка",
+      "options": [
+        "сніг",
+        "риба",
+        "кришка"
+      ],
+      "rhyme": "ɪʃkɑ",
+      "difficulty": "medium",
+      "editorialNote": "kotte → lock. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-278",
+      "cue": "точка",
+      "answer": "бочка",
+      "options": [
+        "бочка",
+        "книга",
+        "кіт"
+      ],
+      "rhyme": "otʃkɑ",
+      "difficulty": "medium",
+      "editorialNote": "punkt → tunna. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-279",
+      "cue": "сітка",
+      "answer": "клітка",
+      "options": [
+        "дуб",
+        "клітка",
+        "жук"
+      ],
+      "rhyme": "itkɑ",
+      "difficulty": "medium",
+      "editorialNote": "nät → bur. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-280",
+      "cue": "крапка",
+      "answer": "шапка",
+      "options": [
+        "сіль",
+        "слон",
+        "шапка"
+      ],
+      "rhyme": "ɑpkɑ",
+      "difficulty": "medium",
+      "editorialNote": "punkt → mössa. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-281",
+      "cue": "комета",
+      "answer": "монета",
+      "options": [
+        "монета",
+        "сніг",
+        "риба"
+      ],
+      "rhyme": "ɛtɑ",
+      "difficulty": "medium",
+      "editorialNote": "komet → mynt. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-282",
+      "cue": "газета",
+      "answer": "ракета",
+      "options": [
+        "книга",
+        "ракета",
+        "кіт"
+      ],
+      "rhyme": "ɛtɑ",
+      "difficulty": "medium",
+      "editorialNote": "tidning → raket. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-283",
+      "cue": "букет",
+      "answer": "кларнет",
+      "options": [
+        "дуб",
+        "жук",
+        "кларнет"
+      ],
+      "rhyme": "ɛt",
+      "difficulty": "medium",
+      "editorialNote": "bukett → klarinett. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-284",
+      "cue": "ціль",
+      "answer": "міль",
+      "options": [
+        "міль",
+        "дуб",
+        "м'яч"
+      ],
+      "rhyme": "ilʲ",
+      "difficulty": "medium",
+      "editorialNote": "mål → mal. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-285",
+      "cue": "трамвай",
+      "answer": "коровай",
+      "options": [
+        "сніг",
+        "коровай",
+        "риба"
+      ],
+      "rhyme": "ɑj",
+      "difficulty": "medium",
+      "editorialNote": "spårvagn → festbröd. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-286",
+      "cue": "урожай",
+      "answer": "чай",
+      "options": [
+        "книга",
+        "кіт",
+        "чай"
+      ],
+      "rhyme": "ɑj",
+      "difficulty": "medium",
+      "editorialNote": "skörd → te. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-287",
+      "cue": "коровай",
+      "answer": "чай",
+      "options": [
+        "чай",
+        "дуб",
+        "жук"
+      ],
+      "rhyme": "ɑj",
+      "difficulty": "medium",
+      "editorialNote": "festbröd → te. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-288",
+      "cue": "музей",
+      "answer": "трофей",
+      "options": [
+        "сіль",
+        "трофей",
+        "слон"
+      ],
+      "rhyme": "ɛj",
+      "difficulty": "medium",
+      "editorialNote": "museum → trofé. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-289",
+      "cue": "тарілка",
+      "answer": "білка",
+      "options": [
+        "сніг",
+        "риба",
+        "білка"
+      ],
+      "rhyme": "ilkɑ",
+      "difficulty": "medium",
+      "editorialNote": "tallrik → ekorre. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-290",
+      "cue": "бджілка",
+      "answer": "гілка",
+      "options": [
+        "гілка",
+        "книга",
+        "кіт"
+      ],
+      "rhyme": "ilkɑ",
+      "difficulty": "medium",
+      "editorialNote": "litet bi → gren. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-291",
+      "cue": "грушка",
+      "answer": "пампушка",
+      "options": [
+        "дуб",
+        "пампушка",
+        "жук"
+      ],
+      "rhyme": "uʃkɑ",
+      "difficulty": "medium",
+      "editorialNote": "päron → bulle. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-292",
+      "cue": "хмаринка",
+      "answer": "сніжинка",
+      "options": [
+        "сіль",
+        "слон",
+        "сніжинка"
+      ],
+      "rhyme": "ɪnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "litet moln → snöflinga. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-293",
+      "cue": "пушинка",
+      "answer": "сторінка",
+      "options": [
+        "сторінка",
+        "сніг",
+        "риба"
+      ],
+      "rhyme": "ɪnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "dunflinga → boksida. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-294",
+      "cue": "зупинка",
+      "answer": "хустинка",
+      "options": [
+        "книга",
+        "хустинка",
+        "кіт"
+      ],
+      "rhyme": "ɪnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "hållplats → liten sjal. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-295",
+      "cue": "перлинка",
+      "answer": "ялинка",
+      "options": [
+        "дуб",
+        "жук",
+        "ялинка"
+      ],
+      "rhyme": "ɪnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "liten pärla → liten gran. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-296",
+      "cue": "долинка",
+      "answer": "картинка",
+      "options": [
+        "картинка",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ɪnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "liten dal → bild. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-297",
+      "cue": "піщинка",
+      "answer": "сніжинка",
+      "options": [
+        "сніг",
+        "сніжинка",
+        "риба"
+      ],
+      "rhyme": "ɪnkɑ",
+      "difficulty": "medium",
+      "editorialNote": "sandkorn → snöflinga. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-298",
+      "cue": "кошеня",
+      "answer": "гусеня",
+      "options": [
+        "книга",
+        "кіт",
+        "гусеня"
+      ],
+      "rhyme": "ɑ",
+      "difficulty": "medium",
+      "editorialNote": "kattunge → gåsunge. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-299",
+      "cue": "цуценя",
+      "answer": "каченя",
+      "options": [
+        "каченя",
+        "дуб",
+        "жук"
+      ],
+      "rhyme": "ɑ",
+      "difficulty": "medium",
+      "editorialNote": "hundvalp → ankunge. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-300",
+      "cue": "теля",
+      "answer": "лоша",
+      "options": [
+        "сіль",
+        "лоша",
+        "слон"
+      ],
+      "rhyme": "ɑ",
+      "difficulty": "medium",
+      "editorialNote": "kalv → föl. Kontrollera exakt ukrainsk benämning och betoning för bildsvaret före aktivering."
+    }
+  ]
+}
