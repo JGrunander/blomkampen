@@ -1,3 +1,5 @@
+import { useNewWordUndo } from "@/hooks/useNewWordUndo";
+import { gameText } from "@/content/gameLocale";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
@@ -126,7 +128,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const introducedCategories=useRef(new Set<string>());
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
+  const restoredDeck = useRef<{ session: string; cycle: number; rounds: SoundPlayRound[] } | null>(null);
   const rounds=useMemo(()=>{
+    if (restoredDeck.current?.session === sessionKey && restoredDeck.current.cycle === cycle) {
+      return restoredDeck.current.rounds;
+    }
     const bank=playableSoundRounds(language,trainingMode);
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
@@ -366,6 +372,33 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     }
   }, [muted]);
   const activity = round[3];
+  const captureRound = () => ({ rounds, index, cycle, feedback, solved, taps, wrongChecks,
+    countHintOpen, lastRound: lastRoundBeforeShuffle.current, rhymePosition: lastRhymePosition.current });
+  const nextUndo = useNewWordUndo<ReturnType<typeof captureRound>>(sessionKey);
+  function handleNext() {
+    const previous = nextUndo.take();
+    if (previous) {
+      stopPlayback();
+      setAudioIssue("");
+      restoredDeck.current = { session: sessionKey, cycle: previous.cycle, rounds: previous.rounds };
+      lastRoundBeforeShuffle.current = previous.lastRound;
+      lastRhymePosition.current = previous.rhymePosition;
+      setCycle(previous.cycle);
+      setIndex(previous.index);
+      setFeedback(previous.feedback);
+      setSolved(previous.solved);
+      setTaps(previous.taps);
+      setWrongChecks(previous.wrongChecks);
+      setCountHintOpen(previous.countHintOpen);
+      return;
+    }
+    const previousRound = activity?.taps ? captureRound() : null;
+    restoredDeck.current = null;
+    next();
+    if (previousRound) nextUndo.remember(previousRound);
+  }
+  const showCountActions = Boolean(activity?.taps) || nextUndo.canUndo;
+  const forwardLabel = nextUndo.canUndo ? gameText(language, "Ångra", "Undo", "Поништи") : nextLabel;
   const tapControls = activity?.taps ? tapControlsFor(language, activity.unit) : null;
   const countsWords = activity?.unit === "ord" || activity?.unit === "words";
   const canShowCountHint = Boolean(activity?.taps) && !solved && wrongChecks >= 2;
@@ -500,6 +533,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       </div>
       <>
       <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
+        {showCountActions ? <div aria-hidden="true" className="sound-play-sign-slot" style={{ minHeight: "var(--sound-play-action-height)" }} /> : (
         <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
           <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
             {feedback && <>
@@ -509,18 +543,45 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </>}
           </p>
         </div>
+        )}
         <h2 className="sound-play-task min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
+        {!showCountActions && (
         <div className="sound-play-sign-slot w-full">
-          <Button onClick={next} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={nextLabel}>
-            <span className="sound-play-next-label">{nextLabel}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
+          <Button onClick={handleNext} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={forwardLabel}>
+            <span className="sound-play-next-label">{forwardLabel}</span><span className="sound-play-next-hand" aria-hidden="true">{nextUndo.canUndo ? "↶" : "👉"}</span>
           </Button>
         </div>
+        )}
       </header>
+      {showCountActions ? (
+        <div className="sound-play-signs grid w-full items-stretch">
+        <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
+          <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
+            {feedback && <>
+              {solved && <Check size={28} strokeWidth={4} aria-hidden="true" />}
+              <span>{solved ? correctLabel : retryLabel}</span>
+              <span className="sr-only"> {solved ? feedback.slice(correctLabel.length).trim() : feedback}</span>
+            </>}
+          </p>
+        </div>
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
-          className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-          <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
+          className="min-w-0 justify-self-center flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-2 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <Volume2 aria-hidden="true" className="h-4 w-4 shrink-0 sm:h-6 sm:w-6" />
           <span>{replayLabel}</span>
         </button>
+        <div className="sound-play-sign-slot w-full">
+          <Button onClick={handleNext} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={forwardLabel}>
+            <span className="sound-play-next-label">{forwardLabel}</span><span className="sound-play-next-hand" aria-hidden="true">{nextUndo.canUndo ? "↶" : "👉"}</span>
+          </Button>
+        </div>
+        </div>
+      ) : (
+        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
+          className="min-w-0 justify-self-center flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-2 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <Volume2 aria-hidden="true" className="h-4 w-4 shrink-0 sm:h-6 sm:w-6" />
+          <span>{replayLabel}</span>
+        </button>
+      )}
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
           <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
