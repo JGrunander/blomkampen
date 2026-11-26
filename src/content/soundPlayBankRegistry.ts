@@ -1,3 +1,4 @@
+import { soundMemoryPosition } from "./soundMemoryPosition";
 import { englishPictures } from "./englishSoundPlay";
 import { localSoundPlay } from "./localSoundPlay";
 import { objectSound } from "./objectSoundPlay";
@@ -10,7 +11,7 @@ import type { PracticeMode } from "./swedishListeningPath";
 
 const standalone = ["memory", "first", "middle", "last"] as const;
 const memoryModes = new Set<string>(standalone);
-const positions: Record<string, number> = { first: 0, middle: 1, last: 2 };
+
 
 function normalizeSoundPlayText(value: string) {
   return value.normalize("NFC").trim().replace(/\s+/gu, " ").replace(/[.!?。！？]+$/u, "").trimEnd();
@@ -154,10 +155,11 @@ function toRound(
     metadata.clip = clip;
   }
   if (memoryModes.has(mode)) {
-    if (!texts(sequence) || sequence.length !== 3 || !uniqueTexts(sequence) ||
-        (position !== 0 && position !== 1 && position !== 2) || sequence[position] !== answer ||
+    if (!texts(sequence) || !uniqueTexts(sequence) ||
+        (position !== 0 && position !== 1 && position !== 2) ||
+        !soundMemoryPosition(sequence.length, position) || sequence[position] !== answer ||
         sequence.some(word => !options.includes(word)) ||
-        (mode !== "memory" && position !== positions[mode])) {
+        (mode !== "memory" && soundMemoryPosition(sequence.length, position) !== mode)) {
       throw fail(`Invalid memory sequence or position: ${id}`);
     }
     metadata.sequence = sequence;
@@ -199,7 +201,10 @@ export function soundPlayBankRounds(
     if (mode === "all" || mode === "course") return !memoryModes.has(entry.mode);
     if (mode === "memory") return memoryModes.has(entry.mode);
     if (mode === "compounds" || mode === "blend") return entry.mode === "compounds" || entry.mode === "blend";
-    if (entry.mode === "memory" && memoryModes.has(mode)) return entry.round[3]?.position === positions[mode];
+    if (entry.mode === "memory" && memoryModes.has(mode)) {
+      const activity = entry.round[3];
+      return soundMemoryPosition(activity?.sequence?.length ?? 0, activity?.position) === mode;
+    }
     return entry.mode === mode;
   }).map(entry => entry.round);
 }
