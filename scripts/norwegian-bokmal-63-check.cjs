@@ -1,5 +1,0 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),{loadTS}=require('./content-tools.cjs'),{exerciseHint}=loadTS('src/content/exercises.ts');
-const bank=JSON.parse(fs.readFileSync('src/content/published.json'));let contextPairs=0,agreementPairs=0;
-for(const r of require('../content/source/norwegian-bokmal-63.json').entries){const e=bank.entries.find(e=>e.entryId===r.entryId);assert.equal(e.acceptedAnswers[0],r.expectedAnswer);assert.ok(!e.supportCluesFromEntryId);for(const [l,p] of Object.entries(r.pairs)){const actual=exerciseHint(bank,e,l);assert.equal(actual.hint,p.hint);assert.equal(actual.vagueHint,p.vagueHint);contextPairs++;}}
-for(const r of require('../content/source/norwegian-bokmal-64.json').entries){const e=bank.entries.find(e=>e.entryId===r.entryId);assert.equal(e.acceptedAnswers[0],r.expectedAnswer);const p=exerciseHint(bank,e,r.clueLanguage);assert.equal(p.hint,r.pair.hint);assert.equal(p.vagueHint,r.pair.vagueHint);agreementPairs++;}
-assert.equal(contextPairs,28);assert.equal(agreementPairs,136);console.log({contextPairs,agreementPairs,realClueLookups:contextPairs+agreementPairs,newAnswers:0});

@@ -1,4 +1,0 @@
-const assert=require('node:assert/strict'),s=require('../content/source/danish-75.json');
-function applyDanishBeginnerReview75(bank){const patches=new Map(s.articleResolutions.map(p=>[p.entryId,p]));let n=0;const entries=bank.entries.map(e=>{const p=patches.get(e.entryId);if(!p)return e;assert.equal(e.language,'da');assert.equal(e.displayWord,p.word);assert.equal(e.partOfSpeech,'noun');assert.equal(Object.hasOwn(e,'grammaticalGender'),false);assert.equal(p.reviewedGender,'neuter');n++;return{...e,grammaticalGender:p.reviewedGender};});assert.equal(n,14);return{...bank,entries};}
-function removeDanishBeginnerReview75ForComparison(bank){for(const p of s.articleResolutions){const e=bank.entries.find(e=>e.entryId===p.entryId);assert.equal(e.grammaticalGender,p.reviewedGender);delete e.grammaticalGender;}return bank;}
-module.exports={applyDanishBeginnerReview75,removeDanishBeginnerReview75ForComparison};
