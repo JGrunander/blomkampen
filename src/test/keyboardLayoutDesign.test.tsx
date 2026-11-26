@@ -5,9 +5,9 @@ import {languageOptions} from '@/content/languages';
 
 afterEach(cleanup);
 
-describe('approved restrained keyboard layout selector',()=>{
+describe('compact keyboard layout selector',()=>{
   for(const locale of languageOptions){
-    it(`uses one simple keyboard pictogram and toggles without guessing in ${locale.code}`,()=>{
+    it(`selects either layout without guessing in ${locale.code}`,()=>{
       const guess=vi.fn();
       const {container}=render(
         <Keyboard language={locale.code} letterSize={1} rowCount={3}
@@ -15,30 +15,26 @@ describe('approved restrained keyboard layout selector',()=>{
           onGuess={guess} disabled={false} onRowCountChange={()=>{}}
           userSetRowCount/>
       );
-      const toggle=container.querySelector<HTMLButtonElement>('.keyboard-layout-switch')!;
-      expect(toggle).not.toBeNull();
-      expect(toggle).toHaveAttribute('data-keyboard-layout','alphabetical');
-      expect(toggle).toHaveAttribute('aria-pressed','false');
-      expect(toggle.querySelector('.keyboard-layout-switch__abc.is-selected')).not.toBeNull();
-      expect(toggle.querySelector('.keyboard-layout-switch__keyboard.is-selected')).toBeNull();
-      expect(toggle.querySelectorAll('[data-decorative-keycap]')).toHaveLength(0);
-      expect(toggle.querySelectorAll('.keyboard-layout-switch__icon')).toHaveLength(1);
-      expect(toggle.querySelectorAll('.keyboard-layout-switch__separator')).toHaveLength(1);
-      expect(toggle.querySelector('.keyboard-layout-switch__arrows svg')).not.toBeNull();
-      fireEvent.click(toggle);
-      expect(toggle).toHaveAttribute('data-keyboard-layout','qwerty');
-      expect(toggle).toHaveAttribute('aria-pressed','true');
-      expect(toggle.querySelector('.keyboard-layout-switch__keyboard.is-selected')).not.toBeNull();
+      const abc = container.querySelector<HTMLButtonElement>('.keyboard-layout-switch__abc')!;
+      const keyboard = container.querySelector<HTMLButtonElement>('.keyboard-layout-switch__keyboard')!;
+      expect(abc).toHaveAttribute('aria-pressed','true');
+      expect(keyboard).toHaveAttribute('aria-pressed','false');
+      fireEvent.click(keyboard);
+      expect(keyboard).toHaveAttribute('aria-pressed','true');
+      expect(abc).toHaveAttribute('aria-pressed','false');
+      fireEvent.click(keyboard);
+      expect(keyboard).toHaveAttribute('aria-pressed','true');
+      fireEvent.click(abc);
+      expect(abc).toHaveAttribute('aria-pressed','true');
       expect(guess).not.toHaveBeenCalled();
-      fireEvent.click(toggle);
-      expect(toggle).toHaveAttribute('data-keyboard-layout','alphabetical');
     });
   }
-  it('retains the accessible switch label',()=>{
+  it('retains both accessible labels',()=>{
     render(<Keyboard language="sv" letterSize={1} rowCount={3}
       guessedLetters={new Set()} correctLetters={new Set()}
       onGuess={()=>{}} disabled={false} onRowCountChange={()=>{}}
       userSetRowCount/>);
-    expect(screen.getByRole('button',{name:'ABCD ↔ Tangentbord'})).toBeVisible();
+    expect(screen.getByRole('button',{name:'ABCD'})).toBeVisible();
+    expect(screen.getByRole('button',{name:'Tangentbord'})).toBeVisible();
   });
 });
