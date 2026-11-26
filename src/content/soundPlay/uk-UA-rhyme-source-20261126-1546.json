@@ -4,7 +4,7 @@
   "locale": "uk-UA",
   "mode": "rhyme",
   "baseCommit": "1d1ae674aea715ed3274577e439725d6cd81d87f",
-  "scope": "23 distinct previously unused cues and unordered rhyme pairs; source only, not runtime.",
+  "scope": "50 distinct previously unused cues and unordered rhyme pairs; source only, not runtime.",
   "priorSource": [
     {
       "path": "src/content/soundPlay/uk-UA-rhyme-source-20261125-1246.json",
@@ -39,7 +39,8 @@
   ],
   "oralRule": "Match stressed vowel and following phonemes. Broad /o~ɔ/, /e~ɛ/ annotation normalization is for source comparison only. Independent native stress, actual TTS and image labels are required before activation.",
   "editorialNotes": [
-    "Pairs selected individually from existing lexical annotations. No new media. Exclude earlier unordered pairs even if direction differs. Native stress and image naming remain open."
+    "Pairs selected individually from existing lexical annotations. No new media. Exclude earlier unordered pairs even if direction differs. Native stress and image naming remain open.",
+    "Additional cue words with explicitly marked stress; new labels editorial, native and TTS verification open. No new media."
   ],
   "acceptance": {
     "playable": false,
@@ -329,6 +330,239 @@
       "meaningSv": "orm",
       "rhyme": "ɑ",
       "stressed": "змія́"
+    },
+    "співак": {
+      "stressed": "співа́к",
+      "meaningSv": "sångare",
+      "rhyme": "ɑk"
+    },
+    "їжак": {
+      "stressed": "їжа́к",
+      "meaningSv": "igelkott",
+      "rhyme": "ɑk",
+      "finalPhone": "k"
+    },
+    "дивак": {
+      "stressed": "дива́к",
+      "meaningSv": "lustig person",
+      "rhyme": "ɑk"
+    },
+    "верстак": {
+      "stressed": "верста́к",
+      "meaningSv": "arbetsbänk",
+      "rhyme": "ɑk"
+    },
+    "буряк": {
+      "stressed": "буря́к",
+      "meaningSv": "rödbeta",
+      "rhyme": "ɑk"
+    },
+    "маяк": {
+      "meaningSv": "fyr",
+      "rhyme": "ɑk",
+      "stressed": "мая́к"
+    },
+    "гусак": {
+      "stressed": "гуса́к",
+      "meaningSv": "gåskarl",
+      "rhyme": "ɑk"
+    },
+    "чаклун": {
+      "stressed": "чаклу́н",
+      "meaningSv": "trollkarl",
+      "rhyme": "un"
+    },
+    "кавун": {
+      "meaningSv": "vattenmelon",
+      "rhyme": "un",
+      "stressed": "каву́н"
+    },
+    "бігун": {
+      "stressed": "бігу́н",
+      "meaningSv": "löpare",
+      "rhyme": "un"
+    },
+    "табун": {
+      "meaningSv": "flock hästar",
+      "rhyme": "un",
+      "stressed": "табу́н"
+    },
+    "стрибун": {
+      "stressed": "стрибу́н",
+      "meaningSv": "hoppare",
+      "rhyme": "un"
+    },
+    "струмок": {
+      "stressed": "струмо́к",
+      "meaningSv": "bäck",
+      "rhyme": "ɔk"
+    },
+    "пісок": {
+      "stressed": "пісо́к",
+      "meaningSv": "sand",
+      "rhyme": "ɔk",
+      "finalPhone": "k"
+    },
+    "жучок": {
+      "stressed": "жучо́к",
+      "meaningSv": "liten skalbagge",
+      "rhyme": "ɔk"
+    },
+    "гачок": {
+      "meaningSv": "liten krok",
+      "rhyme": "ɔk",
+      "stressed": "гачо́к"
+    },
+    "пучок": {
+      "stressed": "пучо́к",
+      "meaningSv": "knippe",
+      "rhyme": "ɔk"
+    },
+    "молоток": {
+      "meaningSv": "hammare",
+      "rhyme": "ɔk",
+      "stressed": "молото́к"
+    },
+    "пиріжок": {
+      "stressed": "пиріжо́к",
+      "meaningSv": "liten pirog",
+      "rhyme": "ɔk"
+    },
+    "грибок": {
+      "meaningSv": "liten svamp",
+      "rhyme": "ɔk",
+      "stressed": "грибо́к"
+    },
+    "порошок": {
+      "stressed": "порошо́к",
+      "meaningSv": "pulver",
+      "rhyme": "ɔk"
+    },
+    "сніжок": {
+      "meaningSv": "snöboll",
+      "rhyme": "ɔk",
+      "stressed": "сніжо́к"
+    },
+    "пушок": {
+      "stressed": "пушо́к",
+      "meaningSv": "dun",
+      "rhyme": "ɔk"
+    },
+    "колосок": {
+      "stressed": "колосо́к",
+      "meaningSv": "ax på säd",
+      "rhyme": "ɔk",
+      "finalPhone": "k"
+    },
+    "поясок": {
+      "stressed": "поясо́к",
+      "meaningSv": "litet bälte",
+      "rhyme": "ɔk"
+    },
+    "місток": {
+      "meaningSv": "liten bro",
+      "rhyme": "ɔk",
+      "stressed": "місто́к"
+    },
+    "голосок": {
+      "stressed": "голосо́к",
+      "meaningSv": "liten röst",
+      "rhyme": "ɔk"
+    },
+    "дзвінок": {
+      "meaningSv": "klocka",
+      "rhyme": "ɔk",
+      "stressed": "дзвіно́к"
+    },
+    "поплавок": {
+      "stressed": "поплаво́к",
+      "meaningSv": "fiskeflöte",
+      "rhyme": "ɔk"
+    },
+    "садок": {
+      "meaningSv": "liten trädgård",
+      "rhyme": "ok",
+      "stressed": "садо́к"
+    },
+    "клубок": {
+      "stressed": "клубо́к",
+      "meaningSv": "garnnystan",
+      "rhyme": "ɔk"
+    },
+    "моток": {
+      "meaningSv": "garnhärva",
+      "rhyme": "ok",
+      "stressed": "мото́к"
+    },
+    "шнурок": {
+      "stressed": "шнуро́к",
+      "meaningSv": "skosnöre",
+      "rhyme": "ɔk"
+    },
+    "пеньок": {
+      "stressed": "пеньо́к",
+      "meaningSv": "liten stubbe",
+      "rhyme": "ɔk"
+    },
+    "квиток": {
+      "meaningSv": "biljett",
+      "rhyme": "ɔk",
+      "stressed": "квито́к"
+    },
+    "сучок": {
+      "stressed": "сучо́к",
+      "meaningSv": "liten kvist",
+      "rhyme": "ɔk"
+    },
+    "листок": {
+      "meaningSv": "litet blad",
+      "rhyme": "ok",
+      "stressed": "листо́к"
+    },
+    "жовток": {
+      "stressed": "жовто́к",
+      "meaningSv": "äggula",
+      "rhyme": "ɔk"
+    },
+    "вінок": {
+      "meaningSv": "krans",
+      "rhyme": "ɔk",
+      "stressed": "віно́к"
+    },
+    "горбок": {
+      "stressed": "горбо́к",
+      "meaningSv": "liten kulle",
+      "rhyme": "ɔk"
+    },
+    "дубок": {
+      "meaningSv": "liten ek",
+      "rhyme": "ok",
+      "stressed": "дубо́к"
+    },
+    "гудок": {
+      "stressed": "гудо́к",
+      "meaningSv": "signal",
+      "rhyme": "ɔk"
+    },
+    "мішок": {
+      "meaningSv": "säck",
+      "rhyme": "ɔk",
+      "stressed": "мішо́к"
+    },
+    "кидок": {
+      "stressed": "кидо́к",
+      "meaningSv": "kast",
+      "rhyme": "ɔk"
+    },
+    "ковток": {
+      "stressed": "ковто́к",
+      "meaningSv": "klunk",
+      "rhyme": "ɔk"
+    },
+    "стрибок": {
+      "stressed": "стрибо́к",
+      "meaningSv": "hopp",
+      "rhyme": "ɔk"
     }
   },
   "rows": [
@@ -630,6 +864,357 @@
       "rhyme": "ɑ",
       "difficulty": "medium",
       "editorialNote": "föl → orm; verify exact local image label and spoken stress before activation."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-324",
+      "cue": "співак",
+      "answer": "їжак",
+      "options": [
+        "піч",
+        "кіт",
+        "їжак"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "sångare → igelkott; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-325",
+      "cue": "дивак",
+      "answer": "рак",
+      "options": [
+        "рак",
+        "кіт",
+        "дуб"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "lustig person → kräfta; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-326",
+      "cue": "верстак",
+      "answer": "літак",
+      "options": [
+        "дуб",
+        "літак",
+        "жук"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "arbetsbänk → flygplan; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-327",
+      "cue": "буряк",
+      "answer": "маяк",
+      "options": [
+        "жук",
+        "сіль",
+        "маяк"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "rödbeta → fyr; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-328",
+      "cue": "гусак",
+      "answer": "мак",
+      "options": [
+        "мак",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ɑk",
+      "difficulty": "medium",
+      "editorialNote": "gåskarl → vallmo; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-329",
+      "cue": "чаклун",
+      "answer": "кавун",
+      "options": [
+        "дуб",
+        "кавун",
+        "жук"
+      ],
+      "rhyme": "un",
+      "difficulty": "medium",
+      "editorialNote": "trollkarl → vattenmelon; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-330",
+      "cue": "бігун",
+      "answer": "табун",
+      "options": [
+        "жук",
+        "сіль",
+        "табун"
+      ],
+      "rhyme": "un",
+      "difficulty": "medium",
+      "editorialNote": "löpare → flock hästar; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-331",
+      "cue": "стрибун",
+      "answer": "кавун",
+      "options": [
+        "кавун",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "un",
+      "difficulty": "medium",
+      "editorialNote": "hoppare → vattenmelon; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-332",
+      "cue": "струмок",
+      "answer": "пісок",
+      "options": [
+        "слон",
+        "пісок",
+        "мак"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "bäck → sand; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-333",
+      "cue": "жучок",
+      "answer": "гачок",
+      "options": [
+        "мак",
+        "мед",
+        "гачок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten skalbagge → liten krok; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-334",
+      "cue": "пучок",
+      "answer": "молоток",
+      "options": [
+        "молоток",
+        "мед",
+        "рука"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "knippe → hammare; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-335",
+      "cue": "пиріжок",
+      "answer": "грибок",
+      "options": [
+        "рука",
+        "грибок",
+        "піч"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten pirog → liten svamp; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-336",
+      "cue": "порошок",
+      "answer": "сніжок",
+      "options": [
+        "піч",
+        "кіт",
+        "сніжок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "pulver → snöboll; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-337",
+      "cue": "пушок",
+      "answer": "колосок",
+      "options": [
+        "колосок",
+        "кіт",
+        "дуб"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "dun → ax på säd; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-338",
+      "cue": "поясок",
+      "answer": "місток",
+      "options": [
+        "дуб",
+        "місток",
+        "жук"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "litet bälte → liten bro; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-339",
+      "cue": "голосок",
+      "answer": "дзвінок",
+      "options": [
+        "жук",
+        "сіль",
+        "дзвінок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten röst → klocka; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-340",
+      "cue": "поплавок",
+      "answer": "садок",
+      "options": [
+        "садок",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "fiskeflöte → liten trädgård; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-341",
+      "cue": "клубок",
+      "answer": "моток",
+      "options": [
+        "слон",
+        "моток",
+        "мак"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "garnnystan → garnhärva; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-342",
+      "cue": "шнурок",
+      "answer": "лоток",
+      "options": [
+        "мак",
+        "мед",
+        "лоток"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "skosnöre → bricka; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-343",
+      "cue": "пеньок",
+      "answer": "квиток",
+      "options": [
+        "квиток",
+        "мед",
+        "рука"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten stubbe → biljett; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-344",
+      "cue": "сучок",
+      "answer": "листок",
+      "options": [
+        "рука",
+        "листок",
+        "піч"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten kvist → litet blad; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-345",
+      "cue": "жовток",
+      "answer": "вінок",
+      "options": [
+        "піч",
+        "кіт",
+        "вінок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "äggula → krans; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-346",
+      "cue": "горбок",
+      "answer": "дубок",
+      "options": [
+        "дубок",
+        "кіт",
+        "дуб"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "liten kulle → liten ek; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-347",
+      "cue": "гудок",
+      "answer": "мішок",
+      "options": [
+        "дуб",
+        "мішок",
+        "жук"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "signal → säck; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-348",
+      "cue": "кидок",
+      "answer": "гачок",
+      "options": [
+        "жук",
+        "сіль",
+        "гачок"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "kast → liten krok; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-349",
+      "cue": "ковток",
+      "answer": "сніжок",
+      "options": [
+        "сніжок",
+        "сіль",
+        "слон"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "klunk → snöboll; verify exact stress and picture naming."
+    },
+    {
+      "id": "uk-UA-rhyme-20261126-day-350",
+      "cue": "стрибок",
+      "answer": "грибок",
+      "options": [
+        "слон",
+        "грибок",
+        "мак"
+      ],
+      "rhyme": "ɔk",
+      "difficulty": "medium",
+      "editorialNote": "hopp → liten svamp; verify exact stress and picture naming."
     }
   ]
 }
