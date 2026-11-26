@@ -521,7 +521,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </div>
-        {audioIssue && <p role="status" className="text-red-700 font-bold text-center">({audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue})</p>}
+        {audioIssue && <p role="status" className="text-red-700 font-bold text-center">({language === "sv" && audioIssue === objectSoundCopy.sv.error ? 'Ljudet kunde inte spelas – tryck på "Hör ljudet" igen' : (audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue)})</p>}
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
           <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
           <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="sound-play-count-tap flex min-h-[74.8px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20.4px] border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-[10.2px] text-[0.85rem] font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-[81.6px] sm:text-[0.95625rem]">
