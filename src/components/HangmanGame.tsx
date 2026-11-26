@@ -88,6 +88,41 @@ interface HangmanGameProps {
   teacherBackLabel?: string;
 }
 
+function MobilePageScale({ value, commit, label, onActivity }: {
+  value: number; commit: (value: number) => void; label: string; onActivity: () => void;
+}) {
+  const [preview, setPreview] = useState<number | null>(null);
+  const pointer = useRef<number | null>(null);
+  const shown = preview ?? value;
+  return <div className="flex items-center gap-1">
+    <input type="range" min={50} max={150} step={1} value={shown} aria-label={label}
+      aria-valuetext={shown + "%"} className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-blue-500"
+      onPointerDown={event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        pointer.current = event.pointerId;
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onChange={event => {
+        const next = event.currentTarget.valueAsNumber;
+        onActivity();
+        if (pointer.current === null) commit(next);
+        else setPreview(next);
+      }}
+      onPointerUp={event => {
+        if (pointer.current !== event.pointerId) return;
+        pointer.current = null;
+        commit(event.currentTarget.valueAsNumber);
+        setPreview(null);
+      }}
+      onLostPointerCapture={event => {
+        if (pointer.current !== event.pointerId) return;
+        pointer.current = null;
+        setPreview(null);
+      }} />
+    <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">{shown}%</span>
+  </div>;
+}
+
 const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficulty, forcedLanguage, forcedHintLanguage, teacherBackLabel }: HangmanGameProps = {}) => {
   const hasCustomWords = !!customWords && customWords.length > 0;
   const isSharedCategory = !hasCustomWords && new URLSearchParams(window.location.search).has("category");
@@ -1051,6 +1086,11 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     transition={{ duration: 0.15 }}
                     className="flex flex-col items-center gap-1"
                   >
+                    {smallScreen ? (
+                      <MobilePageScale value={activeViewScale} commit={setActiveViewScale}
+                        onActivity={resetSizeMenuTimeout}
+                        label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")} />
+                    ) : (
                     <div className="flex items-center gap-1">
                     <input
                       type="range"
@@ -1087,6 +1127,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                       {activeViewScale}%
                     </span>
                     </div>
+                    )}
                     <label className="flex items-center justify-center gap-1 text-xs font-bold text-blue-600">
                       <span>Zoom</span>
                       <input
