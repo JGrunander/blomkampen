@@ -499,28 +499,28 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </div>
       </div>
       <>
-      <header className="sound-play-signs grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] items-center">
-        <div className="sound-play-sign-slot sound-play-feedback-slot w-full">
-          <p role="status" aria-live="polite" aria-atomic="true" className={`sound-play-feedback ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
+        <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
+      <div className="grid w-full grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)_minmax(0,1fr)] items-center gap-1 sm:gap-2">
+        <div className="min-w-0 w-full flex justify-end">
+          <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-10 w-full items-center justify-center gap-1 rounded-xl px-1 py-1 text-xs sm:text-sm font-extrabold break-words ${feedback ? solved ? "sound-play-correct" : "sound-play-retry" : "invisible"}`}>
             {feedback && <>
-              {solved && <Check size={28} strokeWidth={4} aria-hidden="true" />}
+              {solved && <Check size={16} strokeWidth={4} aria-hidden="true" />}
               <span>{solved ? correctLabel : retryLabel}</span>
               <span className="sr-only"> {solved ? feedback.slice(correctLabel.length).trim() : feedback}</span>
             </>}
           </p>
         </div>
-        <h2 className="sound-play-task min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
-        <div className="sound-play-sign-slot w-full">
-          <Button onClick={next} className="sound-play-forward h-auto min-h-12 sm:min-h-14 max-w-full whitespace-normal" aria-label={nextLabel}>
+        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
+          className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-2 sm:px-3 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          <Volume2 aria-hidden="true" className="h-5 w-5 shrink-0" />
+          <span className="min-w-0 [overflow-wrap:anywhere]">{replayLabel}</span>
+        </button>
+        <div className="min-w-0 w-full flex justify-start">
+          <Button onClick={next} className="sound-play-forward h-auto min-h-10 w-full min-w-0 px-1 py-1 text-xs sm:text-sm whitespace-normal" aria-label={nextLabel}>
             <span className="sound-play-next-label">{nextLabel}</span><span className="sound-play-next-hand" aria-hidden="true">👉</span>
           </Button>
         </div>
-      </header>
-        <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
-          className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
-          <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span>{replayLabel}</span>
-        </button>
+      </div>
         {audioIssue && <p role="status">{audioIssue}</p>}
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
           <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
