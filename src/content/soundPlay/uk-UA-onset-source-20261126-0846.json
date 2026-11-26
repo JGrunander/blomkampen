@@ -7,23 +7,51 @@
   "scope": "201–250, 50 newly authored and distinct spoken prompts; inactive source only",
   "priorSources": [
     {
+      "kind": "onset",
       "path": "src/content/soundPlay/uk-UA-onset-source-20261125-1146.json",
       "sha": "7d099458906179bd233dbc5937bc2ade7847b81d",
       "rows": 50
     },
     {
+      "kind": "onset",
       "path": "src/content/soundPlay/uk-UA-onset-source-20261125-1446.json",
       "sha": "3a91947796be524acf8f9ea2e9d26d7cfbfa5f05",
       "rows": 50
     },
     {
+      "kind": "onset",
       "path": "src/content/soundPlay/uk-UA-onset-source-20261125-1746.json",
       "sha": "15edc51e5b54eef34256be3c5d201d8e8d7fdd7b",
       "rows": 50
     },
     {
+      "kind": "onset",
       "path": "src/content/soundPlay/uk-UA-onset-source-20261125-2146.json",
       "sha": "2ab783e91ba87a29522a012e6d2369bf6ca3a90f",
+      "rows": 50
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-1146.json",
+      "sha": "4017ee637ab259af4301792a94e5319eae884401",
+      "rows": 50
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-1446.json",
+      "sha": "f67019cf6960d8c5f8c5e23265a2d3093cf7c64d",
+      "rows": 50
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-1846.json",
+      "sha": "1701b7afa90585c0370e808bc1abfd6d7eb06878",
+      "rows": 50
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-2146.json",
+      "sha": "f509ad66d6edf6534f57e6f42927c52dd3f86117",
       "rows": 50
     }
   ],
@@ -435,15 +463,55 @@
     "ластівка": {
       "phone": "l",
       "meaningSv": "svala"
+    },
+    "морква": {
+      "phone": "m",
+      "meaningSv": "morot"
+    },
+    "букет": {
+      "phone": "b",
+      "meaningSv": "blombukett"
+    },
+    "пенал": {
+      "phone": "p",
+      "meaningSv": "pennfodral"
+    },
+    "тукан": {
+      "phone": "t",
+      "meaningSv": "tukan"
+    },
+    "слива": {
+      "phone": "s",
+      "meaningSv": "plommon"
+    },
+    "шахта": {
+      "phone": "ʃ",
+      "meaningSv": "gruva"
+    },
+    "шкарпетка": {
+      "phone": "ʃ",
+      "meaningSv": "strumpa"
+    },
+    "рогалик": {
+      "phone": "r",
+      "meaningSv": "hornformat bakverk"
+    },
+    "ланцюг": {
+      "phone": "l",
+      "meaningSv": "kedja"
+    },
+    "лава": {
+      "phone": "l",
+      "meaningSv": "bänk"
     }
   },
   "rows": [
     {
       "id": "uk-ua-onset-20261126a-201",
       "prompt": "мавпа",
-      "answer": "малина",
+      "answer": "морква",
       "options": [
-        "малина",
+        "морква",
         "банан",
         "дуб"
       ],
@@ -483,9 +551,9 @@
     {
       "id": "uk-ua-onset-20261126a-204",
       "prompt": "млин",
-      "answer": "мед",
+      "answer": "миша",
       "options": [
-        "мед",
+        "миша",
         "сова",
         "лампа"
       ],
@@ -553,11 +621,11 @@
     {
       "id": "uk-ua-onset-20261126a-209",
       "prompt": "бублик",
-      "answer": "будинок",
+      "answer": "букет",
       "options": [
         "мак",
         "шапка",
-        "будинок"
+        "букет"
       ],
       "initialPhone": "b",
       "difficulty": "easy",
@@ -595,11 +663,11 @@
     {
       "id": "uk-ua-onset-20261126a-212",
       "prompt": "пиріг",
-      "answer": "парасоля",
+      "answer": "пень",
       "options": [
         "малина",
         "дуб",
-        "парасоля"
+        "пень"
       ],
       "initialPhone": "p",
       "difficulty": "easy",
@@ -637,11 +705,11 @@
     {
       "id": "uk-ua-onset-20261126a-215",
       "prompt": "помідор",
-      "answer": "пилосос",
+      "answer": "пенал",
       "options": [
         "тарілка",
         "мак",
-        "пилосос"
+        "пенал"
       ],
       "initialPhone": "p",
       "difficulty": "easy",
@@ -721,11 +789,11 @@
     {
       "id": "uk-ua-onset-20261126a-221",
       "prompt": "дельфін",
-      "answer": "дуб",
+      "answer": "дудка",
       "options": [
         "банан",
         "лампа",
-        "дуб"
+        "дудка"
       ],
       "initialPhone": "d",
       "difficulty": "easy",
@@ -749,10 +817,10 @@
     {
       "id": "uk-ua-onset-20261126a-223",
       "prompt": "дорога",
-      "answer": "драбина",
+      "answer": "диня",
       "options": [
         "сова",
-        "драбина",
+        "диня",
         "малина"
       ],
       "initialPhone": "d",
@@ -791,10 +859,10 @@
     {
       "id": "uk-ua-onset-20261126a-226",
       "prompt": "тарілка",
-      "answer": "торт",
+      "answer": "тукан",
       "options": [
         "банан",
-        "торт",
+        "тукан",
         "дуб"
       ],
       "initialPhone": "t",
@@ -861,9 +929,9 @@
     {
       "id": "uk-ua-onset-20261126a-231",
       "prompt": "собака",
-      "answer": "сова",
+      "answer": "сокира",
       "options": [
-        "сова",
+        "сокира",
         "банан",
         "лампа"
       ],
@@ -889,11 +957,11 @@
     {
       "id": "uk-ua-onset-20261126a-233",
       "prompt": "сито",
-      "answer": "суп",
+      "answer": "слива",
       "options": [
         "ракета",
         "малина",
-        "суп"
+        "слива"
       ],
       "initialPhone": "s",
       "difficulty": "easy",
@@ -931,11 +999,11 @@
     {
       "id": "uk-ua-onset-20261126a-236",
       "prompt": "шуба",
-      "answer": "шапка",
+      "answer": "шахта",
       "options": [
         "банан",
         "дуб",
-        "шапка"
+        "шахта"
       ],
       "initialPhone": "ʃ",
       "difficulty": "easy",
@@ -945,9 +1013,9 @@
     {
       "id": "uk-ua-onset-20261126a-237",
       "prompt": "шнур",
-      "answer": "шишка",
+      "answer": "шкарпетка",
       "options": [
-        "шишка",
+        "шкарпетка",
         "сова",
         "лампа"
       ],
@@ -1001,10 +1069,10 @@
     {
       "id": "uk-ua-onset-20261126a-241",
       "prompt": "ракета",
-      "answer": "рак",
+      "answer": "рогалик",
       "options": [
         "банан",
-        "рак",
+        "рогалик",
         "лампа"
       ],
       "initialPhone": "r",
@@ -1099,11 +1167,11 @@
     {
       "id": "uk-ua-onset-20261126a-248",
       "prompt": "лимон",
-      "answer": "лис",
+      "answer": "ланцюг",
       "options": [
         "сова",
         "малина",
-        "лис"
+        "ланцюг"
       ],
       "initialPhone": "l",
       "difficulty": "easy",
@@ -1113,9 +1181,9 @@
     {
       "id": "uk-ua-onset-20261126a-249",
       "prompt": "лелека",
-      "answer": "лупа",
+      "answer": "лава",
       "options": [
-        "лупа",
+        "лава",
         "коза",
         "папуга"
       ],
@@ -1137,6 +1205,99 @@
       "difficulty": "easy",
       "playable": false,
       "nativeSpeechApproved": false
+    }
+  ],
+  "editorialRevision": "2026-11-26 09:46: replaced 15 correct choices, preserving prompts, IDs and option positions. 13 reverse-direction repeats of earlier onset pairs and 2 earlier odd-onset pairs removed. No net new rows.",
+  "correctedPairs": [
+    {
+      "id": "uk-ua-onset-20261126a-201",
+      "cue": "мавпа",
+      "oldAnswer": "малина",
+      "newAnswer": "морква"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-204",
+      "cue": "млин",
+      "oldAnswer": "мед",
+      "newAnswer": "миша"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-209",
+      "cue": "бублик",
+      "oldAnswer": "будинок",
+      "newAnswer": "букет"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-212",
+      "cue": "пиріг",
+      "oldAnswer": "парасоля",
+      "newAnswer": "пень"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-215",
+      "cue": "помідор",
+      "oldAnswer": "пилосос",
+      "newAnswer": "пенал"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-221",
+      "cue": "дельфін",
+      "oldAnswer": "дуб",
+      "newAnswer": "дудка"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-223",
+      "cue": "дорога",
+      "oldAnswer": "драбина",
+      "newAnswer": "диня"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-226",
+      "cue": "тарілка",
+      "oldAnswer": "торт",
+      "newAnswer": "тукан"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-231",
+      "cue": "собака",
+      "oldAnswer": "сова",
+      "newAnswer": "сокира"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-233",
+      "cue": "сито",
+      "oldAnswer": "суп",
+      "newAnswer": "слива"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-236",
+      "cue": "шуба",
+      "oldAnswer": "шапка",
+      "newAnswer": "шахта"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-237",
+      "cue": "шнур",
+      "oldAnswer": "шишка",
+      "newAnswer": "шкарпетка"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-241",
+      "cue": "ракета",
+      "oldAnswer": "рак",
+      "newAnswer": "рогалик"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-248",
+      "cue": "лимон",
+      "oldAnswer": "лис",
+      "newAnswer": "ланцюг"
+    },
+    {
+      "id": "uk-ua-onset-20261126a-249",
+      "cue": "лелека",
+      "oldAnswer": "лупа",
+      "newAnswer": "лава"
     }
   ]
 }
