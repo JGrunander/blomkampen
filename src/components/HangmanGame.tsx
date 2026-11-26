@@ -93,12 +93,33 @@ function PageScaleSlider({ value, commit, label, onActivity }: {
 }) {
   const [preview, setPreview] = useState<number | null>(null);
   const pointer = useRef<number | null>(null);
+  const dragGeometry = useRef<{ content: HTMLElement; panel: HTMLElement; x: number; y: number; base: number } | null>(null);
+  const frame = useRef<number | null>(null);
+  const clearPreview = useCallback(() => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
+    const drag = dragGeometry.current;
+    drag?.content.style.removeProperty("--page-preview-scale");
+    drag?.panel.style.removeProperty("--page-preview-panel");
+    dragGeometry.current = null;
+  }, []);
+  useEffect(() => clearPreview, [clearPreview]);
   const shown = preview ?? value;
   return <div className="flex items-center gap-1">
     <input type="range" min={50} max={150} step={1} value={shown} aria-label={label}
       aria-valuetext={shown + "%"} className="w-32 sm:w-40 h-11 cursor-pointer touch-pan-y accent-blue-500"
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
+        const panel = event.currentTarget.closest<HTMLElement>(".size-panel");
+        const content = panel?.closest<HTMLElement>(".game-content");
+        if (panel && content && panel.offsetWidth) {
+          const game = content.getBoundingClientRect();
+          const box = panel.getBoundingClientRect();
+          const localScale = box.width / panel.offsetWidth;
+          if (localScale > 0) dragGeometry.current = { content, panel, base: value,
+            x: (box.left - game.left - game.width / 2) / localScale,
+            y: (box.top - game.top) / localScale };
+        }
         pointer.current = event.pointerId;
         event.currentTarget.setPointerCapture(event.pointerId);
       }}
@@ -106,17 +127,32 @@ function PageScaleSlider({ value, commit, label, onActivity }: {
         const next = event.currentTarget.valueAsNumber;
         onActivity();
         if (pointer.current === null) commit(next);
-        else setPreview(next);
+        else {
+          setPreview(next);
+          const drag = dragGeometry.current;
+          if (!drag) return;
+          if (frame.current !== null) cancelAnimationFrame(frame.current);
+          frame.current = requestAnimationFrame(() => {
+            frame.current = null;
+            const inverse = drag.base / next;
+            // Counter the game transform at the panel's original top-left corner.
+            drag.panel.style.setProperty("--page-preview-panel",
+              `translate(${drag.x * (inverse - 1)}px, ${drag.y * (inverse - 1)}px) scale(${inverse})`);
+            drag.content.style.setProperty("--page-preview-scale", String(next / 100));
+          });
+        }
       }}
       onPointerUp={event => {
         if (pointer.current !== event.pointerId) return;
         pointer.current = null;
+        clearPreview();
         commit(event.currentTarget.valueAsNumber);
         setPreview(null);
       }}
       onLostPointerCapture={event => {
         if (pointer.current !== event.pointerId) return;
         pointer.current = null;
+        clearPreview();
         setPreview(null);
       }} />
     <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">{shown}%</span>
@@ -969,6 +1005,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
       onPointerDownCapture={resetSizeMenuTimeout}
       onKeyDownCapture={resetSizeMenuTimeout}
       onFocusCapture={resetSizeMenuTimeout}
+      style={{ transform: "var(--page-preview-panel, none)", transformOrigin: "top left" }}
       className="size-panel relative z-50 pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 max-w-full">
       <AnimatePresence>
         {sizeMenuOpen && (
@@ -1200,7 +1237,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           right: 0,
           marginInline: 'auto',
           top: 0,
-          transform: `scale(${activeViewScale / 100})`,
+          transform: `scale(var(--page-preview-scale, ${activeViewScale / 100}))`,
           transformOrigin: 'top center',
           // Frame and visual geometry update together during resizing/manual zoom.
           transition: 'none',
