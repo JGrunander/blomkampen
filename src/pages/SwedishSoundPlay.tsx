@@ -477,7 +477,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             ) : countsWords && countDetails ? (
               <span className="block text-2xl sm:text-3xl font-black leading-snug tracking-wide text-black">{countDetails.spokenText}</span>
             ) : countDetails ? (
-              <span className="text-xl font-black">
+              <span className="text-[1.5625rem] font-black">
                 {countDetails.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
               </span>
             ) : helpForSoundRound(language, round, trainingMode)}
