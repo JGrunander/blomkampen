@@ -59,7 +59,9 @@ describe("two-word positional memory (approval simulated only in tests)", () => 
     }
     const last = pending.tasks.find(t => t.position === 1)!;
     expect(() => read({...bank,mode:"middle",tasks:[last]})).toThrow();
-    expect(read({...bank,mode:"last",tasks:[last]})).toHaveLength(1);
+    // First/middle/last are internal positional filters, not standalone Swedish menu entries.
+    expect(() => read({...bank,mode:"last",tasks:[last]})).toThrow(/Mode is unavailable/);
+    expect(soundPlayBankRounds(read({...bank,tasks:[last]}), "sv", "last")).toHaveLength(1);
     const three = {id:"three-word-regression", answer:"ros",options:["katt","ros","bil"],sequence:["katt","ros","bil"],position:1};
     const [entry] = read({...bank,tasks:[three]});
     expect(questionForSoundRound("sv",entry.round,"memory")).toBe("Vilket ord hörde du i mitten?");
