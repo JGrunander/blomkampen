@@ -54,11 +54,6 @@ const HintCard = ({
   hideWordClass = false,
 }: HintCardProps) => {
   const reduceMotion = useSystemReducedMotion();
-  const [portraitLayout, setPortraitLayout] = useState(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia("(max-width: 767px) and (orientation: portrait)").matches
-      : false
-  );
   const [muted, setMuted] = useState(isAudioMuted);
   const geoKind = geoEntityId?.startsWith('country:') ? 'country' : geoEntityId?.startsWith('capital:') || geoEntityId?.startsWith('city:') ? 'city' : null;
   const geoLabels = {
@@ -67,15 +62,6 @@ const HintCard = ({
     'zh-Hans': ['国家', '城市'], ja: ['国', '都市'], ko: ['나라', '도시'],
   } as const;
   const classLabel = geoKind ? geoLabels[language][geoKind === 'country' ? 0 : 1] : partOfSpeech === 'proper-noun' && language === 'sv' ? 'Namn' : partOfSpeechLabel(partOfSpeech, language);
-
-  useEffect(() => {
-    if (typeof window.matchMedia !== 'function') return;
-    const portrait = window.matchMedia("(max-width: 767px) and (orientation: portrait)");
-    const update = () => setPortraitLayout(portrait.matches);
-    update();
-    portrait.addEventListener("change", update);
-    return () => portrait.removeEventListener("change", update);
-  }, []);
 
   useEffect(() => {
     const update = () => setMuted(isAudioMuted());
@@ -160,7 +146,7 @@ const HintCard = ({
       animate={{ opacity: 1, scale: 1 }}
       transition={reduceMotion ? { duration: 0 } : { delay: 0.3 }}
     >
-      {(onNewGame || (showHint && !hideWordClass && classLabel) || (!portraitLayout && showHint && hint)) && (
+      {(onNewGame || (showHint && !hideWordClass && classLabel)) && (
       <div className={geoKind ? "hint-card-header flex flex-wrap items-center justify-between mb-0.5 w-full gap-x-2 gap-y-1" : "hint-card-header grid grid-cols-[auto_1fr_auto] items-center mb-0.5 w-full gap-2"}>
         <div className="hint-card-meta contents">
         {/* Left: word class */}
@@ -198,13 +184,7 @@ const HintCard = ({
             </motion.div>
           )}
         </div>}
-        {!portraitLayout && showHint && hint && languageControl}
       </div>
-      )}
-      {portraitLayout && (
-        <div className="hint-portrait-toolbar">
-          {showHint && hint && languageControl}
-        </div>
       )}
       {lyricPrompt && (
         <section data-testid="nursery-lyric-context" lang={lyricLanguage??language}
@@ -221,14 +201,19 @@ const HintCard = ({
       )}
       {(category || (showHint && hint)) && (
         <div className="hint-card-body flex flex-wrap items-start sm:items-center justify-center gap-2 sm:gap-3 px-1 sm:px-2">
-          <p
-            className="text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
+          <div
+            className="hint-card-copy text-foreground font-medium text-base sm:text-lg leading-snug text-center text-balance whitespace-pre-line break-words hyphens-auto min-w-0"
             lang={hintLanguage || language}
           >
             {category && <span className="hint-category-prefix">{categoryControl}{showHint && hint ? " – " : ""}</span>}
             {showHint && hint && <span className="hint-clue-text" lang={hintLanguage || language}>{hint}</span>}
-            {audioControl && <> {audioControl}</>}
-          </p>
+            {showHint && hint && (audioControl || languageControl) && (
+              <>{" "}<div className="hint-clue-controls inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 align-middle">
+                {audioControl}
+                {languageControl}
+              </div></>
+            )}
+          </div>
         </div>
       )}
     </motion.div>
