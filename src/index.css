@@ -787,6 +787,10 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .game-audio-corner .audio-off-badge-desktop { display: flex; }
 }
 
+@media (max-width: 767px), (max-height: 599px) and (orientation: landscape) and (pointer: coarse) {
+  .game-fullscreen-corner > svg { scale: 0.75; }
+}
+
 /* Matching corner controls on tablets in either orientation and computers.
    Both dimensions grow 10% from the previous size in each orientation. */
 @media (min-width: 768px) and (min-height: 600px) {
