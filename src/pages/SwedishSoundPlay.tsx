@@ -123,6 +123,28 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
   const blendProgress=useRef({...initialBlendProgress});
   const attemptedThisRound=useRef(false);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  const nextTextRef = useRef<HTMLSpanElement>(null);
+  const [nextIconOnly, setNextIconOnly] = useState(false);
+  useEffect(() => {
+    const button = nextButtonRef.current;
+    const label = nextTextRef.current;
+    if (!button || !label) return;
+    const measure = () => {
+      const style = getComputedStyle(button);
+      const icon = label.nextElementSibling as HTMLElement;
+      const available = button.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
+        - icon.offsetWidth - (parseFloat(style.columnGap) || 0);
+      setNextIconOnly(!swedish && label.offsetWidth > available);
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(button);
+    observer.observe(label);
+    return () => observer.disconnect();
+  }, [nextLabel, swedish]);
+
   const introducedCategories=useRef(new Set<string>());
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
@@ -516,8 +538,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <span className="min-w-0 [overflow-wrap:anywhere]">{replayLabel}</span>
         </button>
         <div className="min-w-0 w-full flex justify-start">
-          <Button onClick={next} className="flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
-            <span className="sound-play-next-label">{nextLabel}</span><span className="shrink-0 text-base" aria-hidden="true">👉</span>
+          <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
+            <span ref={nextTextRef} aria-hidden="true" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span><span className="shrink-0 text-base" aria-hidden="true">👉</span>
           </Button>
         </div>
       </div>
