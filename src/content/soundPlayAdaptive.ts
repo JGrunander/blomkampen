@@ -129,6 +129,13 @@ export function shortSoundPrompt(round:SoundPlayRound,language:ContentLanguage):
   const parts=question.match(/^What word do you get when you put (.+) and (.+) together\?$/u);
   if(parts)return parts[1]+" … "+parts[2];
  }
+ if(language!=="sv" && language!=="en" && activity?.stage==="compounds"){
+  const [prefix,suffix]=localizedActivities[language].questions[2].split("%");
+  if(suffix!==undefined && question.startsWith(prefix) && question.endsWith(suffix)){
+   const parts=question.slice(prefix.length,question.length-suffix.length).trim();
+   if(parts)return parts.replace(/\s*\+\s*/gu," … ");
+  }
+ }
  const plus=question.match(/[?？]\s*(.+\s\+\s.+)$/u);
  if(plus)return plus[1].replace(/\s\+\s/gu," … ");
  return undefined;
