@@ -96,7 +96,7 @@ function PageScaleSlider({ value, commit, label, onActivity }: {
   const shown = preview ?? value;
   return <div className="flex items-center gap-1">
     <input type="range" min={50} max={150} step={1} value={shown} aria-label={label}
-      aria-valuetext={shown + "%"} className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-blue-500"
+      aria-valuetext={shown + "%"} className="w-32 sm:w-40 h-11 cursor-pointer touch-pan-y accent-blue-500"
       onPointerDown={event => {
         if (!event.isPrimary || event.button !== 0) return;
         pointer.current = event.pointerId;
@@ -962,65 +962,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     setUserSetRowCount(true);
   };
 
-  // Refs for current values to use in global wheel handler
-  const keyboardRowCountRef = useRef(keyboardRowCount);
-  const keyboardLetterSizeRef = useRef(keyboardLetterSize);
-  const lastStepTimeRef = useRef(0);
-  // Measure once so scaling the page cannot move the slider beneath the pointer.
-  const accumulatedDeltaRef = useRef(0);
-  const lastWheelEventRef = useRef(0);
-  keyboardRowCountRef.current = keyboardRowCount;
-  keyboardLetterSizeRef.current = keyboardLetterSize;
-
-  // Native range inputs handle mouse, touch, pen and keyboard dragging.
-  // Wheel changes stay inside the panel and use small, deliberately paced steps.
-  useEffect(() => {
-    if (!activeIndicator || !sizeMenuOpen) return;
-    const panel = sizePanelRef.current;
-    if (!panel) return;
-    accumulatedDeltaRef.current = 0;
-    lastStepTimeRef.current = 0;
-    lastWheelEventRef.current = 0;
-    const handleWheel = (e: WheelEvent) => {
-      if (aboutOpen || teacherInfoOpen || startDialogOpen || e.ctrlKey || !e.deltaY) return;
-      if (e.target instanceof HTMLInputElement && e.target.type === 'number') { e.preventDefault(); return; }
-      e.preventDefault();
-      const now = performance.now();
-      const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? panel.clientHeight : 1);
-      if (now - lastWheelEventRef.current > 250 ||
-          Math.sign(delta) !== Math.sign(accumulatedDeltaRef.current)) {
-        accumulatedDeltaRef.current = 0;
-      }
-      lastWheelEventRef.current = now;
-      accumulatedDeltaRef.current += delta;
-      if (activeIndicator === 'page') {
-        if (Math.abs(accumulatedDeltaRef.current) < 24) return;
-        const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
-        accumulatedDeltaRef.current = 0;
-        resetSizeMenuTimeout();
-        setActiveViewScale(prev => Math.min(150, Math.max(50, prev + direction)));
-        return;
-      }
-      const interval = 350;
-      if (Math.abs(accumulatedDeltaRef.current) < 100 || now - lastStepTimeRef.current < interval) return;
-      const direction = accumulatedDeltaRef.current > 0 ? -1 : 1;
-      accumulatedDeltaRef.current = 0;
-      lastStepTimeRef.current = now;
-      resetSizeMenuTimeout();
-      if (activeIndicator === 'rows') {
-        const next = Math.min(6, Math.max(3, keyboardRowCountRef.current + direction)) as 3 | 4 | 5 | 6;
-        keyboardRowCountRef.current = next;
-        handleKeyboardRowCountChange(next);
-      } else {
-        const next = Math.min(5, Math.max(1, keyboardLetterSizeRef.current + direction)) as 1 | 2 | 3 | 4 | 5;
-        keyboardLetterSizeRef.current = next;
-        handleKeyboardLetterSizeChange(next);
-      }
-    };
-    panel.addEventListener('wheel', handleWheel, { passive: false });
-    return () => panel.removeEventListener('wheel', handleWheel);
-  }, [activeIndicator, sizeMenuOpen, aboutOpen, teacherInfoOpen, startDialogOpen, setActiveViewScale]);
-
   if (invalidSharedSelection) return <main className="min-h-screen grid place-items-center p-6"><div className="max-w-lg space-y-4 text-center"><p role="alert">{language==='sv'?'Den delade kategorin finns inte längre. Välj kategorier i menyn för att börja spela.':'This shared category is unavailable. Choose categories in the menu to start playing.'}</p><Button asChild><Link to={`/?lang=${language}`} onClick={()=>window.location.assign(`/?lang=${language}`)}>{language==='sv'?'Tillbaka till ordspelet':'Back to the word game'}</Link></Button></div></main>;
 
   const sizePanel = (
@@ -1157,7 +1098,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                       onChange={(e) => { resetSizeMenuTimeout(); handleKeyboardLetterSizeChange(Number(e.target.value)); }}
                       aria-label={gameText(language, "Bokstavsstorlek", "Letter size", "Величина слова")}
                       aria-valuetext={`${keyboardLetterSize}x`}
-                      className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-orange-500"
+                      className="w-32 sm:w-40 h-11 cursor-pointer touch-pan-y accent-orange-500"
                     />
                     <span className="text-[7px] sm:text-[9px] font-bold text-orange-600 min-w-[22px] text-center">
                       {keyboardLetterSize}x
