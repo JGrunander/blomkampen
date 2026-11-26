@@ -1,8 +1,10 @@
 "use strict";
 const fs=require("node:fs"),crypto=require("node:crypto"),assert=require("node:assert/strict");
 const m=JSON.parse(fs.readFileSync("docs/content-review/sv-picture-registry-prep-20261126.json","utf8"));
-const paths=Object.keys(m.sourceBlobs);
-const input=Object.fromEntries(paths.map(p=>{const b=fs.readFileSync(p);assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),m.sourceBlobs[p],p);return [p,b.toString("utf8")]}));
+// Re-review on combined registry candidate: #375 adds round metadata to this exact blob; preserve historical manifest pins.
+const candidatePins={...m.sourceBlobs,"src/content/swedishSoundPlayWords.ts":"b31216361b01a14dbbacf4963c31972b38cca8d4"};
+const paths=Object.keys(candidatePins);
+const input=Object.fromEntries(paths.map(p=>{const b=fs.readFileSync(p);assert.equal(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex"),candidatePins[p],p);return [p,b.toString("utf8")]}));
 function prepare(input,paths){
  const src=paths.map(p=>input[p]);const docs=src.slice(0,5).map(JSON.parse);
  const jsonStrings=s=>[...s.matchAll(/"(?:[^"\\]|\\.)*"/g)].map(m=>JSON.parse(m[0]));

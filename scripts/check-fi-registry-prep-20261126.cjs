@@ -1,6 +1,8 @@
 const fs=require("node:fs"), crypto=require("node:crypto"), assert=require("node:assert/strict");
 const manifest=JSON.parse(fs.readFileSync("docs/content-review/fi-registry-prep-20261126.json","utf8"));
-const p=manifest.sourcePaths; const src=Object.fromEntries(p.map(path=>{const b=fs.readFileSync(path);const sha=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");assert.equal(sha,manifest.sourceBlobs[path],path+" changed; re-review against fresh base");return [path,b.toString("utf8")]}));
+// Combined #375 re-review: pin the registry-refactored routing file; historical manifest pins remain intact.
+const candidatePins={...manifest.sourceBlobs,"src/content/playableSoundRounds.ts":"2048701d3f28926c0870d5ecfae46e7ef8eef18d"};
+const p=manifest.sourcePaths; const src=Object.fromEntries(p.map(path=>{const b=fs.readFileSync(path);const sha=crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex");assert.equal(sha,candidatePins[path],path+" changed; re-review against fresh base");return [path,b.toString("utf8")]}));
 function prepare(p,src){
  let checks=0;const assert=(ok,msg)=>{checks++;if(!ok)throw Error(msg)};
  const norm=s=>s.normalize("NFC").trim().replace(/\s+/gu," ").replace(/[.!?]+$/u,"").toLowerCase();
@@ -17,10 +19,10 @@ function prepare(p,src){
  const arr=name=>JSON.parse(src[p[11]].match(new RegExp("const "+name+"=(\\[.*?\\]) as const"))[1]);
  for(const [a,b,c] of arr("onsetRows")){old.oddOnset.add(fingerprints("oddOnset",{options:[a,b,c]}));oldRows.oddOnset++}
  for(const [compoundWord,removedPart,answer] of arr("removalRows")){old.removePart.add(fingerprints("removePart",{compoundWord,removedPart,answer}));oldRows.removePart++}
- assert(src[p[15]].includes('if(mode === "syllables") return finnishTapRounds()'),"Finnish tap path");
- assert(src[p[15]].includes('if(mode === "sentence") return finnishSentenceRounds()'),"Finnish sentence path");
- assert(src[p[15]].includes('if (language === "fi" && mode === "oddOnset") return finnishOddOnsetRounds'),"Finnish odd path");
- assert(src[p[15]].includes('if (language === "fi" && mode === "removePart") return finnishRemovePartRounds'),"Finnish remove path");
+ assert(src[p[15]].includes("syllables: finnishTapRounds") && src[p[15]].includes('if (mode === "syllables") return localBank.syllables();'),"Finnish tap path");
+ assert(src[p[15]].includes("sentence: finnishSentenceRounds") && src[p[15]].includes('if (mode === "sentence" && localBank.sentence) return localBank.sentence();'),"Finnish sentence path");
+ assert(src[p[15]].includes("fi: { oddOnset: finnishOddOnsetRounds") && src[p[15]].includes('if (mode === "oddOnset") return localBank?.oddOnset'),"Finnish odd path");
+ assert(src[p[15]].includes("removePart: finnishRemovePartRounds") && src[p[15]].includes('if (mode === "removePart") return localBank?.removePart') && src[p[15]].includes('localRoundBanks[language]'),"Finnish remove path");
  const pictures={...j(14),...base.extraPictures,naula:"/sound-play/nail.svg",matto:"/sound-play/matto.svg",uuni:"/sound-play/uuni.svg"};
  const groups={sentence:[],syllables:[],oddOnset:[],removePart:[]}, skipped=[],ids=new Set();
  const seen=Object.fromEntries(Object.keys(groups).map(mode=>[mode,new Set()]));

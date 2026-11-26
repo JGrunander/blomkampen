@@ -1,3 +1,4 @@
+// Combined candidate re-review 2026-11-27: three runtime pins updated for #382 (original audit remains in #377); checks now require the actual length-aware contracts.
 // Run on a checkout combining #375 and this pending bank; no files are written.
 const fs=require("node:fs"),crypto=require("node:crypto");
 const deps={
@@ -9,9 +10,9 @@ const deps={
   "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
   "src/content/swedishSoundPlayWords.ts": "b31216361b01a14dbbacf4963c31972b38cca8d4",
   "src/content/playableSoundRounds.ts": "2048701d3f28926c0870d5ecfae46e7ef8eef18d",
-  "src/content/soundPlayAdaptive.ts": "4d43dd60a60ad37f88a7a5199703f6faee5307aa",
-  "src/content/soundPlayQuestionCopy.ts": "69fd0f9e1f0865df7a0e0d582a4468dd62b9bed5",
-  "src/content/soundPlayBankRegistry.ts": "270b3be3abf1d2eb80938c13798571a55fbe8a71"
+  "src/content/soundPlayAdaptive.ts": "d81a11fda61192a180ca97248cc2c0a9a3d4e3ed",
+  "src/content/soundPlayQuestionCopy.ts": "315daad439d681663ce51892815104dfdf0b6589",
+  "src/content/soundPlayBankRegistry.ts": "d8a855f6e59fddedd8252f63b05f9cd48bd78ae8"
 };
 const paths=Object.keys(deps);
 function audit(sources, paths) {
@@ -36,9 +37,9 @@ function audit(sources, paths) {
   const seen=new Set(),ids=new Set(),tasks=[],blocked=[];
   assert(existing.length===5309,"unexpected legacy round count");
   assert(rows.length===250,"unexpected source size");
-  assert(sources[paths[8]].includes("sequence.length!==3"),"short cue contract changed");
-  assert(sources[paths[9]].includes('if (position === 1) return "middle"'),"position copy contract changed");
-  assert(sources[paths[10]].includes("sequence.length !== 3"),"registry contract changed");
+  assert(sources[paths[8]].includes("soundMemoryPosition(sequence.length,activity.position)") && sources[paths[8]].includes("new Set(sequence).size!==sequence.length"),"short cue contract changed");
+  assert(sources[paths[9]].includes("soundMemoryPosition(round[3]?.sequence?.length ?? 0, position)"),"position copy contract changed");
+  assert(sources[paths[10]].includes("soundMemoryPosition(sequence.length, position)"),"registry contract changed");
   for(const r of rows){
     assert(typeof r.id==="string"&&!ids.has(r.id), "duplicate ID "+r.id);
     assert(r.spokenSequence.length===2||r.spokenSequence.length===3,"invalid sequence length "+r.id);
@@ -73,3 +74,5 @@ function negativeTests(audit, sources, paths) {
 }
 const sources={};for(const [p,expected] of Object.entries(deps)){const bytes=fs.readFileSync(p);const actual=crypto.createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex");if(actual!==expected)throw Error("Dependency changed: "+p+"; re-inventory");sources[p]=bytes.toString("utf8")}
 const a=audit(sources,paths);if(JSON.stringify(a.bank)!==JSON.stringify(JSON.parse(fs.readFileSync("docs/content-review/sound-play-pending/sv-memory-three-word-registry-prep-20261126.json","utf8"))))throw Error("pending bank differs");console.log(JSON.stringify({checks:a.checks,negative:negativeTests(audit,sources,paths),existing:a.existing,existingDistinctSets:a.existingDistinctSets,pending:a.bank.tasks.length,blocked:a.blocked},null,2));
+
+const two=JSON.parse(fs.readFileSync("docs/content-review/sound-play-pending/sv-memory-two-word-registry-prep-20261126.json","utf8")); const originalTwo=paths.slice(0,5).flatMap(p=>JSON.parse(sources[p]).entries).filter(t=>t.spokenSequence.length===2); const projected=originalTwo.map(t=>({id:t.id,spokenPrompt:t.spokenSequence.join(" … "),answer:t.correctAnswer,options:t.choices,sequence:t.spokenSequence,position:t.correctPosition})); if(two.status!=="pending-review"||two.language!=="sv"||two.mode!=="memory"||two.tasks.length!==100)throw Error("two word bank metadata"); const byId=new Map(two.tasks.map(t=>[t.id,t])); for(const t of projected){const actual=byId.get(t.id);if(!actual||actual.answer!==t.answer||JSON.stringify(actual.options)!==JSON.stringify(t.options)||JSON.stringify(actual.sequence)!==JSON.stringify(t.sequence)||actual.position!==t.position)throw Error("two-word source mismatch "+t.id)} if(byId.size!==100||two.tasks.some(t=>!a.blocked.includes(t.id)))throw Error("two-word coverage"); console.log(JSON.stringify({twoWordPending:100,first:two.tasks.filter(t=>t.position===0).length,last:two.tasks.filter(t=>t.position===1).length}));
