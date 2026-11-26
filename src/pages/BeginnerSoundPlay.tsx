@@ -12,7 +12,6 @@ import FlowerDisplay, { type FlowerType, type PotType } from "@/components/Flowe
 import GameStatus from "@/components/GameStatus";
 import WordDisplay from "@/components/WordDisplay";
 import Keyboard, { type RowCount } from "@/components/Keyboard";
-import { Button } from "@/components/ui/button";
 
 /**
  * The final exercise inside Bornholmslek is visually a standard Blomkampen
@@ -201,27 +200,7 @@ export default function BeginnerSoundPlay({
     <h2 className="text-xl sm:text-2xl font-black text-foreground">Blomkampen nybörjare</h2>
 
     <div className="beginner-hint hint-shell relative w-full max-w-xl rounded-3xl border-[3px] border-sky-200 bg-emerald-50/70 px-4 py-4 sm:px-6 shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-bold text-foreground">💡 Superlätt ledtråd</span>
-        <div className="flex flex-wrap items-center justify-center gap-2">
-              <Button
-                variant="ghost"
-                size="sm"
-                type="button"
-                onClick={handleNewWord}
-                aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
-                className="h-10 sm:h-11 px-3.5 rounded-full border border-teal-400/50 gap-1.5 transition-all duration-200"
-                style={{ background: 'linear-gradient(to right, #5BC0BE, #3A9E9B)' }}
-                onMouseEnter={e => e.currentTarget.style.background = 'linear-gradient(to right, #4aafad, #2f8d8a)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'linear-gradient(to right, #5BC0BE, #3A9E9B)'}
-              >
-                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0 shadow-sm">
-                  <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
-                </div>
-                <span className="font-extrabold text-white text-xs sm:text-sm">{newWordUndo.canUndo ? "↶ Ångra" : "Nytt ord"}</span>
-              </Button>
-        </div>
-      </div>
+      <div className="text-left font-bold text-foreground">💡 Superlätt ledtråd</div>
       <div className="mt-3 flex flex-wrap items-center justify-center gap-3">
         <p className="flex-1 text-lg sm:text-xl text-foreground">{current.clue}</p>
         <button type="button" aria-label="Hör ledtråden" onClick={hear}
@@ -259,7 +238,14 @@ export default function BeginnerSoundPlay({
     )}
 
     <div className="beginner-keyboard w-full">
-      <Keyboard language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
+      <Keyboard newWordControl={
+        <button type="button" onClick={handleNewWord}
+          aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
+          <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />
+          <span className="whitespace-nowrap">{newWordUndo.canUndo ? "Ångra" : "Nytt ord"}</span>
+        </button>
+      } language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />
     </div>
