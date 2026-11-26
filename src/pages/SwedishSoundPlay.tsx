@@ -1,3 +1,4 @@
+import { NEW_WORD_UNDO_MS, useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
 import {objectSound, objectSoundCopy} from "@/content/objectSoundPlay";
@@ -148,7 +149,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const introducedCategories=useRef(new Set<string>());
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
-  const rounds=useMemo(()=>{
+  const generatedRounds=useMemo(()=>{
     const bank=playableSoundRounds(language,trainingMode);
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
@@ -176,6 +177,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       return [round[0], round[1], choices, round[3]];
     });
   },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey]);
+  const deckKey = JSON.stringify([sessionKey, cycle, blendLevel]);
+  const [restoredDeck, setRestoredDeck] = useState<{key: string; rounds: SoundPlayRound[]} | null>(null);
+  const rounds = restoredDeck?.key === deckKey ? restoredDeck.rounds : generatedRounds;
   const previousMode = useRef<string | null>(null);
   const [index, setIndex] = useState(0);
   const [feedback, setFeedback] = useState("");
@@ -341,14 +345,52 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     });
   }
 
+  const captureRound = () => ({
+    index, cycle, blendLevel, deckKey, rounds, feedback, solved, taps, wrongChecks, countHintOpen,
+    progress: {...blendProgress.current}, attempted: attemptedThisRound.current,
+    lastRound: lastRoundBeforeShuffle.current, rhymePosition: lastRhymePosition.current,
+    introduced: new Set(introducedCategories.current),
+  });
+  const undo = useNewWordUndo<ReturnType<typeof captureRound>>(sessionKey);
+  const completionTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => {
+    if (completionTimer.current !== null) clearTimeout(completionTimer.current);
+    completionTimer.current = null;
+  }, [sessionKey]);
+  const undoLabels = { sv:"Ångra", en:"Undo", fi:"Kumoa", nb:"Angre", da:"Fortryd", de:"Rückgängig", es:"Deshacer", fr:"Annuler", sr:"Поништи", "zh-Hans":"撤销", ja:"元に戻す", ko:"되돌리기" };
+  const actionLabel = undo.canUndo ? undoLabels[language] : nextLabel;
   function next() {
+    const saved = undo.take();
+    if (saved) {
+      stopPlayback();
+      if (completionTimer.current !== null) clearTimeout(completionTimer.current);
+      completionTimer.current = null;
+      setRestoredDeck({key: saved.deckKey, rounds: saved.rounds});
+      setIndex(saved.index);
+      setCycle(saved.cycle);
+      setBlendLevel(saved.blendLevel);
+      blendProgress.current = saved.progress;
+      attemptedThisRound.current = saved.attempted;
+      lastRoundBeforeShuffle.current = saved.lastRound;
+      lastRhymePosition.current = saved.rhymePosition;
+      introducedCategories.current = saved.introduced;
+      setFeedback(saved.feedback);
+      setSolved(saved.solved);
+      setTaps(saved.taps);
+      setWrongChecks(saved.wrongChecks);
+      setCountHintOpen(saved.countHintOpen);
+      setAudioIssue("");
+      return;
+    }
+    if (completionTimer.current !== null) return;
+    undo.remember(captureRound());
     // Cancel the previous voice/clip synchronously before navigating.
     stopPlayback();
     setAudioIssue("");
     if(adaptiveBlend&&!attemptedThisRound.current)blendProgress.current=advanceBlendProgress(blendProgress.current,"skip");
     attemptedThisRound.current=false;
     if (trainingMode === "course" && onCourseComplete && beginnerWords[language]?.length === 50 && index === rounds.length - 1) {
-      onCourseComplete();
+      completionTimer.current = setTimeout(() => { completionTimer.current = null; onCourseComplete(); }, NEW_WORD_UNDO_MS);
       return;
     }
     const nextLevel=adaptiveBlend?blendProgress.current.level:blendLevel;
@@ -538,8 +580,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <span className="min-w-0 [overflow-wrap:anywhere]">{replayLabel}</span>
         </button>
         <div className="min-w-0 w-full flex justify-start">
-          <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
-            <span ref={nextTextRef} aria-hidden="true" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span><span className="shrink-0 text-base" aria-hidden="true">👉</span>
+          <Button ref={nextButtonRef} onClick={next} title={actionLabel} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
+            <span ref={nextTextRef} aria-hidden="true" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{actionLabel}</span><span className="shrink-0 text-base" aria-hidden="true">{undo.canUndo ? "↶" : "👉"}</span>
           </Button>
         </div>
       </div>
