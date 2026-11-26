@@ -1,0 +1,1284 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "uk-UA",
+  "mode": "oddOnset",
+  "baseCommit": "28a12173dd36f008418a721335ae92c4f98ded35",
+  "scope": "50 new unordered triples and common-initial pairs; source only; older Uk01 and global dedup pending.",
+  "oralRule": "Two spoken words share the same initial consonant and one differs. Match actual initial phonemes, never letter names. All lexical labels and native speech require independent review before activation.",
+  "priorSources": [
+    {
+      "kind": "onset",
+      "path": "src/content/soundPlay/uk-UA-onset-source-20261125-1146.json",
+      "sha": "7d099458906179bd233dbc5937bc2ade7847b81d",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "onset",
+      "path": "src/content/soundPlay/uk-UA-onset-source-20261125-1446.json",
+      "sha": "3a91947796be524acf8f9ea2e9d26d7cfbfa5f05",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "onset",
+      "path": "src/content/soundPlay/uk-UA-onset-source-20261125-1746.json",
+      "sha": "15edc51e5b54eef34256be3c5d201d8e8d7fdd7b",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "onset",
+      "path": "src/content/soundPlay/uk-UA-onset-source-20261125-2146.json",
+      "sha": "2ab783e91ba87a29522a012e6d2369bf6ca3a90f",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-1146.json",
+      "sha": "4017ee637ab259af4301792a94e5319eae884401",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-1446.json",
+      "sha": "f67019cf6960d8c5f8c5e23265a2d3093cf7c64d",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-1846.json",
+      "sha": "1701b7afa90585c0370e808bc1abfd6d7eb06878",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261125-2146.json",
+      "sha": "f509ad66d6edf6534f57e6f42927c52dd3f86117",
+      "rows": 50,
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35"
+    },
+    {
+      "kind": "onset",
+      "path": "src/content/soundPlay/uk-UA-onset-source-20261126-0846.json",
+      "sha": "f6ab0ef0ce6a635ef5b1f86029fba078b70e1de8",
+      "ref": "9173c68281489ccbb83d30bad1955672f586ba2b"
+    },
+    {
+      "kind": "odd-onset",
+      "path": "src/content/soundPlay/uk-UA-odd-onset-source-20261126-0946.json",
+      "sha": "5e74d8ead5a1112adfe53d423babc071e6fcaa45",
+      "ref": "bb2ba98f41794c76489cdb44bbe6dbb26b924aac"
+    },
+    {
+      "kind": "onset",
+      "path": "src/content/soundPlay/uk-UA-onset-source-20261126-1146.json",
+      "sha": "b22f7365f26dfb3af4f657a5805a2636f7f5e40d",
+      "ref": "6eb76ff548dac3648c6363413bcece8e49123d8f"
+    }
+  ],
+  "acceptance": {
+    "playable": false,
+    "nativeSpeechApproved": false,
+    "actualAudioVerified": false,
+    "physicalIPadVerified": false,
+    "priorUk01Compared": false,
+    "pictureAccepted": false,
+    "browserAccepted": false
+  },
+  "words": {
+    "дуб": {
+      "phone": "d",
+      "meaningSv": "ek"
+    },
+    "молоко": {
+      "phone": "m",
+      "meaningSv": "mjölk"
+    },
+    "мед": {
+      "phone": "m",
+      "meaningSv": "honung"
+    },
+    "мотоцикл": {
+      "phone": "m",
+      "meaningSv": "motorcykel"
+    },
+    "банан": {
+      "phone": "b",
+      "meaningSv": "banan"
+    },
+    "мотузка": {
+      "phone": "m",
+      "meaningSv": "rep"
+    },
+    "манго": {
+      "phone": "m",
+      "meaningSv": "mango"
+    },
+    "мандарин": {
+      "phone": "m",
+      "meaningSv": "mandarin"
+    },
+    "шапка": {
+      "phone": "ʃ",
+      "meaningSv": "mössa"
+    },
+    "риба": {
+      "phone": "r",
+      "meaningSv": "fisk"
+    },
+    "мозаїка": {
+      "phone": "m",
+      "meaningSv": "mosaik"
+    },
+    "маска": {
+      "phone": "m",
+      "meaningSv": "mask"
+    },
+    "медаль": {
+      "phone": "m",
+      "meaningSv": "medalj"
+    },
+    "коза": {
+      "phone": "k",
+      "meaningSv": "get"
+    },
+    "мапа": {
+      "phone": "m",
+      "meaningSv": "karta"
+    },
+    "бублик": {
+      "phone": "b",
+      "meaningSv": "ringbröd"
+    },
+    "лампа": {
+      "phone": "l",
+      "meaningSv": "lampa"
+    },
+    "папуга": {
+      "phone": "p",
+      "meaningSv": "papegoja"
+    },
+    "бочка": {
+      "phone": "b",
+      "meaningSv": "tunna"
+    },
+    "булка": {
+      "phone": "b",
+      "meaningSv": "brödbulle"
+    },
+    "бульбашка": {
+      "phone": "b",
+      "meaningSv": "såpbubbla"
+    },
+    "торт": {
+      "phone": "t",
+      "meaningSv": "tårta"
+    },
+    "бамбук": {
+      "phone": "b",
+      "meaningSv": "bambu"
+    },
+    "бульдозер": {
+      "phone": "b",
+      "meaningSv": "bulldozer"
+    },
+    "борсук": {
+      "phone": "b",
+      "meaningSv": "grävling"
+    },
+    "сова": {
+      "phone": "s",
+      "meaningSv": "uggla"
+    },
+    "борошно": {
+      "phone": "b",
+      "meaningSv": "mjöl"
+    },
+    "браслет": {
+      "phone": "b",
+      "meaningSv": "armband"
+    },
+    "диня": {
+      "phone": "d",
+      "meaningSv": "melon"
+    },
+    "пень": {
+      "phone": "p",
+      "meaningSv": "stubbe"
+    },
+    "потяг": {
+      "phone": "p",
+      "meaningSv": "tåg"
+    },
+    "пакет": {
+      "phone": "p",
+      "meaningSv": "påse"
+    },
+    "шолом": {
+      "phone": "ʃ",
+      "meaningSv": "hjälm"
+    },
+    "морква": {
+      "phone": "m",
+      "meaningSv": "morot"
+    },
+    "пилка": {
+      "phone": "p",
+      "meaningSv": "liten handsåg"
+    },
+    "пудинг": {
+      "phone": "p",
+      "meaningSv": "pudding"
+    },
+    "пуголовок": {
+      "phone": "p",
+      "meaningSv": "grodyngel"
+    },
+    "пальма": {
+      "phone": "p",
+      "meaningSv": "palm"
+    },
+    "птах": {
+      "phone": "p",
+      "meaningSv": "fågel"
+    },
+    "панама": {
+      "phone": "p",
+      "meaningSv": "solhatt"
+    },
+    "барабан": {
+      "phone": "b",
+      "meaningSv": "trumma"
+    },
+    "калина": {
+      "phone": "k",
+      "meaningSv": "olvon"
+    },
+    "каштан": {
+      "phone": "k",
+      "meaningSv": "kastanj"
+    },
+    "корона": {
+      "phone": "k",
+      "meaningSv": "krona"
+    },
+    "компас": {
+      "phone": "k",
+      "meaningSv": "kompass"
+    },
+    "ковдра": {
+      "phone": "k",
+      "meaningSv": "filt"
+    },
+    "курка": {
+      "phone": "k",
+      "meaningSv": "höna"
+    },
+    "кран": {
+      "phone": "k",
+      "meaningSv": "vattenkran"
+    },
+    "котик": {
+      "phone": "k",
+      "meaningSv": "liten katt"
+    },
+    "корабель": {
+      "phone": "k",
+      "meaningSv": "fartyg"
+    },
+    "дрова": {
+      "phone": "d",
+      "meaningSv": "ved"
+    },
+    "панда": {
+      "phone": "p",
+      "meaningSv": "panda"
+    },
+    "динозавр": {
+      "phone": "d",
+      "meaningSv": "dinosaurie"
+    },
+    "дах": {
+      "phone": "d",
+      "meaningSv": "tak"
+    },
+    "дупло": {
+      "phone": "d",
+      "meaningSv": "trädhåla"
+    },
+    "диск": {
+      "phone": "d",
+      "meaningSv": "skiva"
+    },
+    "долоня": {
+      "phone": "d",
+      "meaningSv": "handflata"
+    },
+    "драбина": {
+      "phone": "d",
+      "meaningSv": "stege"
+    },
+    "дельфін": {
+      "phone": "d",
+      "meaningSv": "delfin"
+    },
+    "диван": {
+      "phone": "d",
+      "meaningSv": "soffa"
+    },
+    "тукан": {
+      "phone": "t",
+      "meaningSv": "tukan"
+    },
+    "трамвай": {
+      "phone": "t",
+      "meaningSv": "spårvagn"
+    },
+    "тато": {
+      "phone": "t",
+      "meaningSv": "pappa"
+    },
+    "термос": {
+      "phone": "t",
+      "meaningSv": "termos"
+    },
+    "телевізор": {
+      "phone": "t",
+      "meaningSv": "tv"
+    },
+    "таця": {
+      "phone": "t",
+      "meaningSv": "bricka"
+    },
+    "тапочки": {
+      "phone": "t",
+      "meaningSv": "tofflor"
+    },
+    "тумба": {
+      "phone": "t",
+      "meaningSv": "litet skåp"
+    },
+    "тарган": {
+      "phone": "t",
+      "meaningSv": "kackerlacka"
+    },
+    "труба": {
+      "phone": "t",
+      "meaningSv": "rör"
+    },
+    "сани": {
+      "phone": "s",
+      "meaningSv": "släde"
+    },
+    "сосна": {
+      "phone": "s",
+      "meaningSv": "tall"
+    },
+    "сом": {
+      "phone": "s",
+      "meaningSv": "mal"
+    },
+    "сорока": {
+      "phone": "s",
+      "meaningSv": "skata"
+    },
+    "свисток": {
+      "phone": "s",
+      "meaningSv": "visselpipa"
+    },
+    "серветка": {
+      "phone": "s",
+      "meaningSv": "servett"
+    },
+    "сухар": {
+      "phone": "s",
+      "meaningSv": "skorpa"
+    },
+    "скакалка": {
+      "phone": "s",
+      "meaningSv": "hopprep"
+    },
+    "санчата": {
+      "phone": "s",
+      "meaningSv": "liten kälke"
+    },
+    "сонце": {
+      "phone": "s",
+      "meaningSv": "sol"
+    },
+    "шахта": {
+      "phone": "ʃ",
+      "meaningSv": "gruva"
+    },
+    "штора": {
+      "phone": "ʃ",
+      "meaningSv": "gardin"
+    },
+    "шарф": {
+      "phone": "ʃ",
+      "meaningSv": "halsduk"
+    },
+    "шкарпетка": {
+      "phone": "ʃ",
+      "meaningSv": "strumpa"
+    },
+    "штани": {
+      "phone": "ʃ",
+      "meaningSv": "byxor"
+    },
+    "шипшина": {
+      "phone": "ʃ",
+      "meaningSv": "nypon"
+    },
+    "шахи": {
+      "phone": "ʃ",
+      "meaningSv": "schack"
+    },
+    "шнур": {
+      "phone": "ʃ",
+      "meaningSv": "snöre"
+    },
+    "швабра": {
+      "phone": "ʃ",
+      "meaningSv": "golvmopp"
+    },
+    "радіо": {
+      "phone": "r",
+      "meaningSv": "radio"
+    },
+    "рогалик": {
+      "phone": "r",
+      "meaningSv": "hornformat bakverk"
+    },
+    "редиска": {
+      "phone": "r",
+      "meaningSv": "rädisa"
+    },
+    "ролики": {
+      "phone": "r",
+      "meaningSv": "rullskridskor"
+    },
+    "робот": {
+      "phone": "r",
+      "meaningSv": "robot"
+    },
+    "ромашка": {
+      "phone": "r",
+      "meaningSv": "prästkrage"
+    },
+    "роса": {
+      "phone": "r",
+      "meaningSv": "dagg"
+    },
+    "рукавиця": {
+      "phone": "r",
+      "meaningSv": "vante"
+    },
+    "ракета": {
+      "phone": "r",
+      "meaningSv": "raket"
+    },
+    "рот": {
+      "phone": "r",
+      "meaningSv": "mun"
+    },
+    "лаванда": {
+      "phone": "l",
+      "meaningSv": "lavendel"
+    },
+    "лупа": {
+      "phone": "l",
+      "meaningSv": "förstoringsglas"
+    },
+    "лоза": {
+      "phone": "l",
+      "meaningSv": "vinstock"
+    },
+    "лава": {
+      "phone": "l",
+      "meaningSv": "bänk"
+    },
+    "лимонад": {
+      "phone": "l",
+      "meaningSv": "lemonad"
+    },
+    "лось": {
+      "phone": "l",
+      "meaningSv": "älg"
+    },
+    "локомотив": {
+      "phone": "l",
+      "meaningSv": "lokomotiv"
+    },
+    "листок": {
+      "phone": "l",
+      "meaningSv": "blad från träd"
+    },
+    "лебідь": {
+      "phone": "l",
+      "meaningSv": "svan"
+    },
+    "ланцюг": {
+      "phone": "l",
+      "meaningSv": "kedja"
+    }
+  },
+  "rows": [
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-251",
+      "spokenWords": [
+        "дуб",
+        "молоко",
+        "мед"
+      ],
+      "answer": "дуб",
+      "sharedInitialPhone": "m",
+      "answerInitialPhone": "d",
+      "explanation": "молоко і мед починаються з однакового звука. дуб починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-252",
+      "spokenWords": [
+        "мотоцикл",
+        "банан",
+        "мотузка"
+      ],
+      "answer": "банан",
+      "sharedInitialPhone": "m",
+      "answerInitialPhone": "b",
+      "explanation": "мотоцикл і мотузка починаються з однакового звука. банан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-253",
+      "spokenWords": [
+        "манго",
+        "мандарин",
+        "шапка"
+      ],
+      "answer": "шапка",
+      "sharedInitialPhone": "m",
+      "answerInitialPhone": "ʃ",
+      "explanation": "манго і мандарин починаються з однакового звука. шапка починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-254",
+      "spokenWords": [
+        "риба",
+        "мозаїка",
+        "маска"
+      ],
+      "answer": "риба",
+      "sharedInitialPhone": "m",
+      "answerInitialPhone": "r",
+      "explanation": "мозаїка і маска починаються з однакового звука. риба починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-255",
+      "spokenWords": [
+        "медаль",
+        "коза",
+        "мапа"
+      ],
+      "answer": "коза",
+      "sharedInitialPhone": "m",
+      "answerInitialPhone": "k",
+      "explanation": "медаль і мапа починаються з однакового звука. коза починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-256",
+      "spokenWords": [
+        "банан",
+        "бублик",
+        "лампа"
+      ],
+      "answer": "лампа",
+      "sharedInitialPhone": "b",
+      "answerInitialPhone": "l",
+      "explanation": "банан і бублик починаються з однакового звука. лампа починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-257",
+      "spokenWords": [
+        "папуга",
+        "бочка",
+        "булка"
+      ],
+      "answer": "папуга",
+      "sharedInitialPhone": "b",
+      "answerInitialPhone": "p",
+      "explanation": "бочка і булка починаються з однакового звука. папуга починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-258",
+      "spokenWords": [
+        "бульбашка",
+        "торт",
+        "бамбук"
+      ],
+      "answer": "торт",
+      "sharedInitialPhone": "b",
+      "answerInitialPhone": "t",
+      "explanation": "бульбашка і бамбук починаються з однакового звука. торт починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-259",
+      "spokenWords": [
+        "бульдозер",
+        "борсук",
+        "мед"
+      ],
+      "answer": "мед",
+      "sharedInitialPhone": "b",
+      "answerInitialPhone": "m",
+      "explanation": "бульдозер і борсук починаються з однакового звука. мед починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-260",
+      "spokenWords": [
+        "сова",
+        "борошно",
+        "браслет"
+      ],
+      "answer": "сова",
+      "sharedInitialPhone": "b",
+      "answerInitialPhone": "s",
+      "explanation": "борошно і браслет починаються з однакового звука. сова починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-261",
+      "spokenWords": [
+        "папуга",
+        "диня",
+        "пень"
+      ],
+      "answer": "диня",
+      "sharedInitialPhone": "p",
+      "answerInitialPhone": "d",
+      "explanation": "папуга і пень починаються з однакового звука. диня починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-262",
+      "spokenWords": [
+        "потяг",
+        "пакет",
+        "шолом"
+      ],
+      "answer": "шолом",
+      "sharedInitialPhone": "p",
+      "answerInitialPhone": "ʃ",
+      "explanation": "потяг і пакет починаються з однакового звука. шолом починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-263",
+      "spokenWords": [
+        "морква",
+        "пилка",
+        "пудинг"
+      ],
+      "answer": "морква",
+      "sharedInitialPhone": "p",
+      "answerInitialPhone": "m",
+      "explanation": "пилка і пудинг починаються з однакового звука. морква починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-264",
+      "spokenWords": [
+        "пуголовок",
+        "лампа",
+        "пальма"
+      ],
+      "answer": "лампа",
+      "sharedInitialPhone": "p",
+      "answerInitialPhone": "l",
+      "explanation": "пуголовок і пальма починаються з однакового звука. лампа починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-265",
+      "spokenWords": [
+        "птах",
+        "панама",
+        "барабан"
+      ],
+      "answer": "барабан",
+      "sharedInitialPhone": "p",
+      "answerInitialPhone": "b",
+      "explanation": "птах і панама починаються з однакового звука. барабан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-266",
+      "spokenWords": [
+        "сова",
+        "коза",
+        "калина"
+      ],
+      "answer": "сова",
+      "sharedInitialPhone": "k",
+      "answerInitialPhone": "s",
+      "explanation": "коза і калина починаються з однакового звука. сова починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-267",
+      "spokenWords": [
+        "каштан",
+        "торт",
+        "корона"
+      ],
+      "answer": "торт",
+      "sharedInitialPhone": "k",
+      "answerInitialPhone": "t",
+      "explanation": "каштан і корона починаються з однакового звука. торт починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-268",
+      "spokenWords": [
+        "компас",
+        "ковдра",
+        "банан"
+      ],
+      "answer": "банан",
+      "sharedInitialPhone": "k",
+      "answerInitialPhone": "b",
+      "explanation": "компас і ковдра починаються з однакового звука. банан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-269",
+      "spokenWords": [
+        "мед",
+        "курка",
+        "кран"
+      ],
+      "answer": "мед",
+      "sharedInitialPhone": "k",
+      "answerInitialPhone": "m",
+      "explanation": "курка і кран починаються з однакового звука. мед починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-270",
+      "spokenWords": [
+        "котик",
+        "шапка",
+        "корабель"
+      ],
+      "answer": "шапка",
+      "sharedInitialPhone": "k",
+      "answerInitialPhone": "ʃ",
+      "explanation": "котик і корабель починаються з однакового звука. шапка починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-271",
+      "spokenWords": [
+        "дрова",
+        "дуб",
+        "панда"
+      ],
+      "answer": "панда",
+      "sharedInitialPhone": "d",
+      "answerInitialPhone": "p",
+      "explanation": "дрова і дуб починаються з однакового звука. панда починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-272",
+      "spokenWords": [
+        "лампа",
+        "динозавр",
+        "дах"
+      ],
+      "answer": "лампа",
+      "sharedInitialPhone": "d",
+      "answerInitialPhone": "l",
+      "explanation": "динозавр і дах починаються з однакового звука. лампа починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-273",
+      "spokenWords": [
+        "дупло",
+        "молоко",
+        "диск"
+      ],
+      "answer": "молоко",
+      "sharedInitialPhone": "d",
+      "answerInitialPhone": "m",
+      "explanation": "дупло і диск починаються з однакового звука. молоко починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-274",
+      "spokenWords": [
+        "долоня",
+        "драбина",
+        "сова"
+      ],
+      "answer": "сова",
+      "sharedInitialPhone": "d",
+      "answerInitialPhone": "s",
+      "explanation": "долоня і драбина починаються з однакового звука. сова починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-275",
+      "spokenWords": [
+        "банан",
+        "дельфін",
+        "диван"
+      ],
+      "answer": "банан",
+      "sharedInitialPhone": "d",
+      "answerInitialPhone": "b",
+      "explanation": "дельфін і диван починаються з однакового звука. банан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-276",
+      "spokenWords": [
+        "тукан",
+        "мед",
+        "трамвай"
+      ],
+      "answer": "мед",
+      "sharedInitialPhone": "t",
+      "answerInitialPhone": "m",
+      "explanation": "тукан і трамвай починаються з однакового звука. мед починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-277",
+      "spokenWords": [
+        "тато",
+        "термос",
+        "шапка"
+      ],
+      "answer": "шапка",
+      "sharedInitialPhone": "t",
+      "answerInitialPhone": "ʃ",
+      "explanation": "тато і термос починаються з однакового звука. шапка починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-278",
+      "spokenWords": [
+        "риба",
+        "телевізор",
+        "таця"
+      ],
+      "answer": "риба",
+      "sharedInitialPhone": "t",
+      "answerInitialPhone": "r",
+      "explanation": "телевізор і таця починаються з однакового звука. риба починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-279",
+      "spokenWords": [
+        "тапочки",
+        "банан",
+        "тумба"
+      ],
+      "answer": "банан",
+      "sharedInitialPhone": "t",
+      "answerInitialPhone": "b",
+      "explanation": "тапочки і тумба починаються з однакового звука. банан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-280",
+      "spokenWords": [
+        "тарган",
+        "труба",
+        "коза"
+      ],
+      "answer": "коза",
+      "sharedInitialPhone": "t",
+      "answerInitialPhone": "k",
+      "explanation": "тарган і труба починаються з однакового звука. коза починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-281",
+      "spokenWords": [
+        "папуга",
+        "сани",
+        "сосна"
+      ],
+      "answer": "папуга",
+      "sharedInitialPhone": "s",
+      "answerInitialPhone": "p",
+      "explanation": "сани і сосна починаються з однакового звука. папуга починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-282",
+      "spokenWords": [
+        "сом",
+        "лампа",
+        "сорока"
+      ],
+      "answer": "лампа",
+      "sharedInitialPhone": "s",
+      "answerInitialPhone": "l",
+      "explanation": "сом і сорока починаються з однакового звука. лампа починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-283",
+      "spokenWords": [
+        "свисток",
+        "серветка",
+        "диня"
+      ],
+      "answer": "диня",
+      "sharedInitialPhone": "s",
+      "answerInitialPhone": "d",
+      "explanation": "свисток і серветка починаються з однакового звука. диня починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-284",
+      "spokenWords": [
+        "барабан",
+        "сухар",
+        "скакалка"
+      ],
+      "answer": "барабан",
+      "sharedInitialPhone": "s",
+      "answerInitialPhone": "b",
+      "explanation": "сухар і скакалка починаються з однакового звука. барабан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-285",
+      "spokenWords": [
+        "санчата",
+        "шолом",
+        "сонце"
+      ],
+      "answer": "шолом",
+      "sharedInitialPhone": "s",
+      "answerInitialPhone": "ʃ",
+      "explanation": "санчата і сонце починаються з однакового звука. шолом починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-286",
+      "spokenWords": [
+        "шахта",
+        "штора",
+        "мед"
+      ],
+      "answer": "мед",
+      "sharedInitialPhone": "ʃ",
+      "answerInitialPhone": "m",
+      "explanation": "шахта і штора починаються з однакового звука. мед починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-287",
+      "spokenWords": [
+        "коза",
+        "шарф",
+        "шкарпетка"
+      ],
+      "answer": "коза",
+      "sharedInitialPhone": "ʃ",
+      "answerInitialPhone": "k",
+      "explanation": "шарф і шкарпетка починаються з однакового звука. коза починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-288",
+      "spokenWords": [
+        "штани",
+        "дуб",
+        "шипшина"
+      ],
+      "answer": "дуб",
+      "sharedInitialPhone": "ʃ",
+      "answerInitialPhone": "d",
+      "explanation": "штани і шипшина починаються з однакового звука. дуб починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-289",
+      "spokenWords": [
+        "шахи",
+        "шнур",
+        "папуга"
+      ],
+      "answer": "папуга",
+      "sharedInitialPhone": "ʃ",
+      "answerInitialPhone": "p",
+      "explanation": "шахи і шнур починаються з однакового звука. папуга починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-290",
+      "spokenWords": [
+        "торт",
+        "шолом",
+        "швабра"
+      ],
+      "answer": "торт",
+      "sharedInitialPhone": "ʃ",
+      "answerInitialPhone": "t",
+      "explanation": "шолом і швабра починаються з однакового звука. торт починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-291",
+      "spokenWords": [
+        "радіо",
+        "сова",
+        "рогалик"
+      ],
+      "answer": "сова",
+      "sharedInitialPhone": "r",
+      "answerInitialPhone": "s",
+      "explanation": "радіо і рогалик починаються з однакового звука. сова починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-292",
+      "spokenWords": [
+        "редиска",
+        "ролики",
+        "банан"
+      ],
+      "answer": "банан",
+      "sharedInitialPhone": "r",
+      "answerInitialPhone": "b",
+      "explanation": "редиска і ролики починаються з однакового звука. банан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-293",
+      "spokenWords": [
+        "лампа",
+        "робот",
+        "ромашка"
+      ],
+      "answer": "лампа",
+      "sharedInitialPhone": "r",
+      "answerInitialPhone": "l",
+      "explanation": "робот і ромашка починаються з однакового звука. лампа починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-294",
+      "spokenWords": [
+        "роса",
+        "панда",
+        "рукавиця"
+      ],
+      "answer": "панда",
+      "sharedInitialPhone": "r",
+      "answerInitialPhone": "p",
+      "explanation": "роса і рукавиця починаються з однакового звука. панда починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-295",
+      "spokenWords": [
+        "ракета",
+        "рот",
+        "шапка"
+      ],
+      "answer": "шапка",
+      "sharedInitialPhone": "r",
+      "answerInitialPhone": "ʃ",
+      "explanation": "ракета і рот починаються з однакового звука. шапка починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-296",
+      "spokenWords": [
+        "мед",
+        "лаванда",
+        "лупа"
+      ],
+      "answer": "мед",
+      "sharedInitialPhone": "l",
+      "answerInitialPhone": "m",
+      "explanation": "лаванда і лупа починаються з однакового звука. мед починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-297",
+      "spokenWords": [
+        "лоза",
+        "коза",
+        "лава"
+      ],
+      "answer": "коза",
+      "sharedInitialPhone": "l",
+      "answerInitialPhone": "k",
+      "explanation": "лоза і лава починаються з однакового звука. коза починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-298",
+      "spokenWords": [
+        "лимонад",
+        "лось",
+        "дуб"
+      ],
+      "answer": "дуб",
+      "sharedInitialPhone": "l",
+      "answerInitialPhone": "d",
+      "explanation": "лимонад і лось починаються з однакового звука. дуб починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-299",
+      "spokenWords": [
+        "торт",
+        "локомотив",
+        "листок"
+      ],
+      "answer": "торт",
+      "sharedInitialPhone": "l",
+      "answerInitialPhone": "t",
+      "explanation": "локомотив і листок починаються з однакового звука. торт починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    },
+    {
+      "id": "uk-ua-odd-onset-20261126-1146-300",
+      "spokenWords": [
+        "лебідь",
+        "банан",
+        "ланцюг"
+      ],
+      "answer": "банан",
+      "sharedInitialPhone": "l",
+      "answerInitialPhone": "b",
+      "explanation": "лебідь і ланцюг починаються з однакового звука. банан починається з іншого звука.",
+      "difficulty": "medium",
+      "playable": false,
+      "nativeSpeechApproved": false
+    }
+  ]
+}
