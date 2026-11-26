@@ -88,7 +88,7 @@ interface HangmanGameProps {
   teacherBackLabel?: string;
 }
 
-function MobilePageScale({ value, commit, label, onActivity }: {
+function PageScaleSlider({ value, commit, label, onActivity }: {
   value: number; commit: (value: number) => void; label: string; onActivity: () => void;
 }) {
   const [preview, setPreview] = useState<number | null>(null);
@@ -967,7 +967,6 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const keyboardLetterSizeRef = useRef(keyboardLetterSize);
   const lastStepTimeRef = useRef(0);
   // Measure once so scaling the page cannot move the slider beneath the pointer.
-  const pageDrag = useRef<{ id: number; x: number; width: number; value: number } | null>(null);
   const accumulatedDeltaRef = useRef(0);
   const lastWheelEventRef = useRef(0);
   keyboardRowCountRef.current = keyboardRowCount;
@@ -1086,48 +1085,9 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                     transition={{ duration: 0.15 }}
                     className="flex flex-col items-center gap-1"
                   >
-                    {smallScreen ? (
-                      <MobilePageScale value={activeViewScale} commit={setActiveViewScale}
+                    <PageScaleSlider value={activeViewScale} commit={setActiveViewScale}
                         onActivity={resetSizeMenuTimeout}
                         label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")} />
-                    ) : (
-                    <div className="flex items-center gap-1">
-                    <input
-                      type="range"
-                      min={50}
-                      max={150}
-                      step={1}
-                      value={activeViewScale}
-                      onPointerDown={(e) => {
-                        if (e.button !== 0 || !e.isPrimary) return;
-                        const input = e.currentTarget;
-                        const rect = input.getBoundingClientRect();
-                        if (!rect.width) return;
-                        e.preventDefault();
-                        input.focus();
-                        input.setPointerCapture(e.pointerId);
-                        const clicked = Math.round(50 + 100 * (e.clientX - rect.left) / rect.width);
-                        const value = Math.abs(clicked - activeViewScale) <= 4 ? activeViewScale : Math.min(150, Math.max(50, clicked));
-                        pageDrag.current = { id: e.pointerId, x: e.clientX, width: rect.width, value };
-                        setActiveViewScale(value);
-                      }}
-                      onPointerMove={(e) => {
-                        const drag = pageDrag.current;
-                        if (!drag || drag.id !== e.pointerId) return;
-                        resetSizeMenuTimeout();
-                        setActiveViewScale(Math.min(150, Math.max(50, Math.round(drag.value + 100 * (e.clientX - drag.x) / drag.width))));
-                      }}
-                      onLostPointerCapture={() => { pageDrag.current = null; }}
-                      onChange={(e) => { resetSizeMenuTimeout(); setActiveViewScale(Number(e.target.value)); }}
-                      aria-label={gameText(language, "Helsidans storlek", "Page size", "Величина странице")}
-                      aria-valuetext={`${activeViewScale}%`}
-                      className="w-32 sm:w-40 h-11 cursor-pointer touch-none accent-blue-500"
-                    />
-                    <span className="text-[7px] sm:text-[9px] font-bold text-blue-600 min-w-[22px] text-center">
-                      {activeViewScale}%
-                    </span>
-                    </div>
-                    )}
                     <label className="flex items-center justify-center gap-1 text-xs font-bold text-blue-600">
                       <span>Zoom</span>
                       <input
