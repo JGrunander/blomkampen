@@ -1,6 +1,7 @@
 import {swedishFinalSound} from "./swedishFinalSounds";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {additionalSwedishSentences, additionalSwedishSyllables} from "./swedishListeningExpansion20261112";
+import {swedishCountingExpansion} from "./swedishCountingExpansion";
 import { soundPlayPictures, type SoundPlayMode, type SoundPlayRound } from "./swedishSoundPlayWords";
 
 export const swedishPracticeModes = [
@@ -301,15 +302,35 @@ export const swedishSyllableCounts: readonly [string, number][] = [
 export function tapRounds(mode: "sentence" | "syllables"): SoundPlayRound[] {
   const existing = mode === "sentence" ? swedishSentenceCounts : swedishSyllableCounts;
   const expansion = mode === "sentence" ? additionalSwedishSentences : additionalSwedishSyllables;
+  const unit = mode === "sentence" ? "ord" : "stavelser";
+  const keyFor = (text: string) => text.normalize("NFC").trim().toLocaleLowerCase("sv");
   // Preserve all original rounds, then append genuinely new base questions only.
-  const seen = new Set(existing.map(([word]) => word.toLocaleLowerCase("sv")));
+  const seen = new Set(existing.map(([word]) => keyFor(word)));
   const extra = expansion.filter(([word]) => {
-    const key = word.toLocaleLowerCase("sv");
+    const key = keyFor(word);
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
-  return [...existing, ...extra].map(([text,count]) => [text + ".",String(count),[],{taps:count,unit:mode === "sentence" ? "ord" : "stavelser"}]);
+  const rounds: SoundPlayRound[] = [...existing, ...extra].map(([text, count]) => [
+    text + ".", String(count), [], { taps: count, unit },
+  ]);
+  const joiner = mode === "sentence" ? " " : "";
+  const accepted = new Set<string>();
+  for (const { id, spokenText, correctCount, spokenUnits } of swedishCountingExpansion[mode]) {
+    if (accepted.has(id) || seen.has(keyFor(spokenText))) continue;
+    if (!Number.isInteger(correctCount) || correctCount < 1 || spokenUnits.length !== correctCount ||
+        spokenUnits.some(part => !part.trim()) ||
+        spokenUnits.join(joiner).normalize("NFC") !== spokenText.normalize("NFC")) continue;
+    accepted.add(id);
+    seen.add(keyFor(spokenText));
+    rounds.push([spokenText + ".", String(correctCount), [], {
+      taps: correctCount,
+      unit,
+      oralTaskId: id,
+    }]);
+  }
+  return rounds;
 }
 
 export function guidedRounds(mode: GuidedMode): SoundPlayRound[] {

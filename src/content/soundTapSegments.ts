@@ -18,6 +18,7 @@ import { koreanEojeolSource } from "./koreanSentenceListening";
 import { koreanSyllableSource } from "./koreanListeningPath";
 import { swedishSentenceCounts, swedishSyllableCounts } from "./swedishListeningPath";
 import { additionalSwedishSentences, additionalSwedishSyllables } from "./swedishListeningExpansion20261112";
+import { swedishCountingExpansion } from "./swedishCountingExpansion";
 import finnishSource from "./finnishListeningPath.json";
 
 const normalized = (s: string) => s.normalize("NFC").trim().replace(/[.!?。！？]+\s*$/u, "").replace(/\s+/gu, " ");
@@ -119,6 +120,14 @@ const svWords = mapOf([...swedishSentenceCounts, ...additionalSwedishSentences].
   const parts = text.split(" ");
   return parts.length === count && parts.every(Boolean) ? [{ text, parts }] : [];
 }));
+// These authored boundaries are for the visual answer. The audio should
+// still read the original sentence or word without pauses between units.
+for (const [mode, bank] of [["sentence", svWords], ["syllables", svBeats]] as const) {
+  for (const { spokenText, spokenUnits } of swedishCountingExpansion[mode]) {
+    const key = normalized(spokenText);
+    if (!bank.has(key)) bank.set(key, spokenUnits);
+  }
+}
 banks.sv = { words: svWords, beats: svBeats };
 
 /** Only returns boundaries when the authored parts reproduce the actual
