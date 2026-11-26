@@ -1,0 +1,92 @@
+{
+  "schema": "sound-play-object-source-draft-v1",
+  "workstream": "sound-play",
+  "sourceBase": "7ba748f65e4f11c1c33bb0b4a1f6ab73bdd15bad",
+  "activation": false,
+  "existingExcluded": [
+    "rain",
+    "snowstorm",
+    "ticking",
+    "knock"
+  ],
+  "existingActive": [
+    "phone",
+    "piano",
+    "drum",
+    "clock",
+    "flute",
+    "siren",
+    "engine",
+    "guitar",
+    "dog"
+  ],
+  "replacement": {
+    "id": "cat",
+    "replaces": "knock",
+    "picture": "🐈",
+    "labels": {
+      "sv": "Katt",
+      "en": "Cat",
+      "fi": "Kissa",
+      "nb": "Katt",
+      "da": "Kat",
+      "de": "Katze",
+      "es": "Gato",
+      "fr": "Chat",
+      "sr": "Мачка",
+      "zh-Hans": "猫",
+      "ja": "猫",
+      "ko": "고양이"
+    },
+    "regionalLabels": {
+      "en-US": "Cat",
+      "en-CA": "Cat",
+      "en-AU": "Cat"
+    },
+    "distractors": [
+      "piano",
+      "drum"
+    ],
+    "semanticReview": "Cat meowing is the intended animal sound; piano and drum represent contrasting instruments. Keep dog out of this proposed first question. No competing cat-family picture. Actual audio and actual child-facing images must be checked.",
+    "source": {
+      "page": "https://commons.wikimedia.org/wiki/File:Felis_silvestris_catus_meows.ogg",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/53/Felis_silvestris_catus_meows.ogg",
+      "creator": "Tobias Puderer",
+      "recordedDate": "2012-08-11",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reportedSha1": "9ecb3bdf58373ad6459c71a1d54741e7b8f71ae5",
+      "reportedBytes": 212982,
+      "reportedDurationSeconds": 10.6347392290249,
+      "description": "Uploader describes five attention-seeking cat meows.",
+      "provenanceCheckedOn": "2026-11-25",
+      "downloaded": false,
+      "sha1Verified": false,
+      "actualAudioVerified": false,
+      "downloadFailure": "Direct local curl failed: Could not resolve host upload.wikimedia.org. Web original endpoint unsupported application/ogg."
+    },
+    "fallbackSource": {
+      "page": "https://commons.wikimedia.org/wiki/File:Meow.ogg",
+      "creator": "Dan Crosby (Dcrosby)",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "reportedDurationSeconds": 0.8,
+      "downloaded": false,
+      "actualAudioVerified": false
+    },
+    "acceptance": {
+      "clipBytesVerified": false,
+      "actualListening": false,
+      "childrenRecognition": false,
+      "imageVerified": false,
+      "localeLabelsNative": false,
+      "runtimeVerified": false,
+      "playable": false
+    }
+  },
+  "handoff": [
+    "Do not add a cat runtime entry, placeholder recording, or reuse door sound as cat until real audio has been obtained and listened to.",
+    "Verify original SHA1/bytes against reported Commons metadata, listen without the answer picture, select a clear short excerpt only if appropriate, retain attribution and CC BY-SA 3.0 and document changes; compare actual audio to distractors.",
+    "On later authorized integration, keep knock/rain/snowstorm/ticking excluded. Add only an approved distinct sound. Test all language labels, three image options, clip identity, real replay and all-mode selection. Treat 12 localized labels as one source, not twelve unique audio sources."
+  ]
+}
