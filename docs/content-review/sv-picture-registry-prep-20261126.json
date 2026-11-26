@@ -1,0 +1,115 @@
+{
+  "workstream": "sound-play",
+  "date": "2026-11-26",
+  "base": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+  "registry": "e302210ade6cc3b6efba863c0301e13b90780608",
+  "status": "pending-review",
+  "sourcePRs": [
+    144,
+    153,
+    117,
+    101,
+    102,
+    110,
+    114
+  ],
+  "sourceBlobs": {
+    "src/content/soundPlay/sv-rhyme-20261123-draft.json": "cac635eb2cce7f04c07d18a6cc0acfd9f8308ace",
+    "src/content/soundPlay/sv-ending-101-150-20261122-draft.json": "16b07510745298475f11518e3a8392f89bf5790c",
+    "src/content/soundPlay/sv-ending-151-200-20261122-draft.json": "3ecba9825d4b9cdf283083b5da46873ff6723ff4",
+    "src/content/soundPlay/sv-odd-onset-50-20261123-draft.json": "2708d44f7dad08728c6dc9c5f98b2af8759b954c",
+    "src/content/soundPlay/sv-odd-onset-third50-20261123-draft.json": "03589693be5aab3374ef04a6980885185f8eec55",
+    "src/content/swedishSoundPlayWords.ts": "015d126ed4cb04888f382e2377e314333d293ad5",
+    "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "src/content/swedishListeningPath.ts": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe",
+    "src/content/swedishOralChallenges.ts": "323434956f4e4ab1f104ad99b56f79daf7915276",
+    "src/content/swedishFinalSounds.ts": "6e5ffb6a72135ae7fa02539e0bff258060fa8dd5"
+  },
+  "registryBlobs": {
+    "src/content/soundPlayBankRegistry.ts": "270b3be3abf1d2eb80938c13798571a55fbe8a71",
+    "src/content/playableSoundRounds.ts": "2048701d3f28926c0870d5ecfae46e7ef8eef18d",
+    "src/pages/SwedishSoundPlay.tsx": "9b74e312bf3c72bbbe8aa251f7edc96b029b8d19",
+    "src/content/soundPlayQuestionCopy.ts": "69fd0f9e1f0865df7a0e0d582a4468dd62b9bed5",
+    "src/content/soundRoundQueue.ts": "33fd297e551bf7ba9549c168311287f38d3b6f2f",
+    "src/content/soundPlayAdaptive.ts": "4d43dd60a60ad37f88a7a5199703f6faee5307aa",
+    "src/content/soundPlay/approved-banks/README.md": "dddd09e6638816d8657b99bcc7fce273f1c1a9e6"
+  },
+  "banks": [
+    "src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json",
+    "src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json",
+    "src/content/soundPlay/pending-review/sv-oddOnset-registry-prep-20261126.json"
+  ],
+  "counts": {
+    "rhyme": 41,
+    "ending": 98,
+    "oddOnset": 97
+  },
+  "existingSourceCues": {
+    "rhyme": 38,
+    "ending": 24,
+    "oddOnset": 16
+  },
+  "excluded": [
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-011",
+      "reason": "compound stress: igelkott"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-017",
+      "reason": "compound stress: sköldpadda"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-022",
+      "reason": "secondary stress: papegoja"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-037",
+      "reason": "variable stress: ananas"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-039",
+      "reason": "compound stress: kokosnöt"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-041",
+      "reason": "compound stress: vitlök"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-043",
+      "reason": "possible silent final d in glad"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-046",
+      "reason": "compound stress: tekopp"
+    },
+    {
+      "mode": "rhyme",
+      "id": "sv-rhyme-20261123-048",
+      "reason": "compound stress: isbit"
+    },
+    {
+      "mode": "ending",
+      "id": "sv-ending-20261122-154",
+      "reason": "retroflex rn is not plain n"
+    },
+    {
+      "mode": "ending",
+      "id": "sv-ending-20261122-164",
+      "reason": "retroflex rn is not plain n"
+    }
+  ],
+  "newAuthored": 0,
+  "newPlayable": 0,
+  "extraVariants": 0,
+  "mediaAdded": 0,
+  "checks": 1276,
+  "limitations": "V8 source extraction and structural checks only; native Swedish speech, actual picture/child review, runtime Vitest, exact candidate build and production remain open. Do not promote held IDs. Source cue deduplication conservative; compare actual runtime before approval. No approved-banks files written."
+}
