@@ -1,0 +1,827 @@
+{
+  "locale": "uk-UA",
+  "modes": [
+    "blend",
+    "removePart"
+  ],
+  "scope": "Bornholmslek :46 source-only; transparent compound candidates, no runtime imports",
+  "date": "2026-11-26",
+  "base": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+  "dependencies": [
+    {
+      "pr": 240,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-1346.json",
+      "sha": "0f59b4e7b2fc1fc96629f228560f951bad75100e"
+    },
+    {
+      "pr": 255,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-1646.json",
+      "sha": "9f821f5c0a77505b7d744ca0cfaa6ade8569fc76"
+    },
+    {
+      "pr": 273,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-2046.json",
+      "sha": "d8f1006df5bcfb4b52f5e5cc9c3e4a61fc1f6f70"
+    },
+    {
+      "pr": 285,
+      "ref": "3c4ea71a4837f7161a57d86f723971c6106a13b2",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261125-2346.json",
+      "sha": "4f0cc4675dd5906505dbcbcf8c8a2acf456eabc8"
+    },
+    {
+      "pr": 345,
+      "ref": "658c3ad6affe97c2a938d2cb5d28ed4133e68778",
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261126-1046.json",
+      "sha": "fb6f957943bc953432c997ea5b3a514d4d154455"
+    },
+    {
+      "pr": 359,
+      "path": "src/content/soundPlay/uk-UA-compound-removal-source-20261126-1346.json",
+      "ref": "174c1c9f79da0f6440c3613a92886628bb4211bb",
+      "sha": "9de5f2acd9012cc29dafdf39d6eef96530b27fc7"
+    }
+  ],
+  "expectedRows": 21,
+  "acceptance": {
+    "playable": false,
+    "adapterVerified": false,
+    "actualAudioVerified": false,
+    "nativeReviewVerified": false,
+    "picturesVerified": false
+  },
+  "sources": [
+    "https://www.papirus.com.ua/ua/catalog/view/380530/",
+    "https://vivat.com.ua/product/knyzhka-ihrashka-dzhunhli/",
+    "https://prom.ua/ua/p3208564766-lampa-proektor-nochnik.html"
+  ],
+  "notes": [
+    "Usage attests three labels only, not general phonological or pedagogical acceptance. Other words model-reviewed; individual native lexical and picture review remains. No global Uk01 dedup. Avoid questionable compounds and ambiguous residuals instead of filling quota."
+  ],
+  "promptUk": {
+    "blend": "З'єднай частини слова. Що вийде?",
+    "removeFirst": "Забери першу частину слова. Що залишиться?",
+    "removeLast": "Забери останню частину слова. Що залишиться?"
+  },
+  "rows": [
+    {
+      "word": "папка-конверт",
+      "parts": [
+        "папка",
+        "конверт"
+      ],
+      "form": "hyphen",
+      "meaningSv": "plastmapp med kuvertflik och knapp",
+      "imageBrief": "plastmapp med kuvertflik och knapp",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-301",
+        "answer": "папка-конверт",
+        "options": [
+          "фотоальбом",
+          "електрогітара",
+          "папка-конверт"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "plastmapp med kuvertflik och knapp; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-301",
+        "removeIndex": 0,
+        "removed": "папка",
+        "answer": "конверт",
+        "options": [
+          "морква",
+          "конверт",
+          "книга"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "конверт: pappkuvert; книга och морква avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: plastmapp med kuvertflik och knapp. Restord: pappkuvert. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "книжка-іграшка",
+      "parts": [
+        "книжка",
+        "іграшка"
+      ],
+      "form": "hyphen",
+      "meaningSv": "tygbok med mjuka leksaksdelar",
+      "imageBrief": "tygbok med mjuka leksaksdelar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-302",
+        "answer": "книжка-іграшка",
+        "options": [
+          "електрогітара",
+          "книжка-іграшка",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "tygbok med mjuka leksaksdelar; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-302",
+        "removeIndex": 0,
+        "removed": "книжка",
+        "answer": "іграшка",
+        "options": [
+          "іграшка",
+          "чашка",
+          "кіт"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "іграшка: leksak; чашка och кіт avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: tygbok med mjuka leksaksdelar. Restord: leksak. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "лампа-проєктор",
+      "parts": [
+        "лампа",
+        "проєктор"
+      ],
+      "form": "hyphen",
+      "meaningSv": "bordslampa som projicerar stjärnor på väggen",
+      "imageBrief": "bordslampa som projicerar stjärnor på väggen",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-303",
+        "answer": "лампа-проєктор",
+        "options": [
+          "лампа-проєктор",
+          "фотоальбом",
+          "електрогітара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "bordslampa som projicerar stjärnor på väggen; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-303",
+        "removeIndex": 1,
+        "removed": "проєктор",
+        "answer": "лампа",
+        "options": [
+          "груша",
+          "м'яч",
+          "лампа"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "лампа: vanlig bordslampa; груша och м'яч avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: bordslampa som projicerar stjärnor på väggen. Restord: vanlig bordslampa. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "папка-реєстратор",
+      "parts": [
+        "папка",
+        "реєстратор"
+      ],
+      "form": "hyphen",
+      "meaningSv": "bred pärm med ringmekanism",
+      "imageBrief": "bred pärm med ringmekanism",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-304",
+        "answer": "папка-реєстратор",
+        "options": [
+          "фотоальбом",
+          "електрогітара",
+          "папка-реєстратор"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "bred pärm med ringmekanism; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-304",
+        "removeIndex": 1,
+        "removed": "реєстратор",
+        "answer": "папка",
+        "options": [
+          "банан",
+          "папка",
+          "ложка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "папка: mapp; ложка och банан avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: bred pärm med ringmekanism. Restord: mapp. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "папка-планшет",
+      "parts": [
+        "папка",
+        "планшет"
+      ],
+      "form": "hyphen",
+      "meaningSv": "skrivplatta med klämma och omslag",
+      "imageBrief": "skrivplatta med klämma och omslag",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-305",
+        "answer": "папка-планшет",
+        "options": [
+          "електрогітара",
+          "папка-планшет",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "skrivplatta med klämma och omslag; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-305",
+        "removeIndex": 1,
+        "removed": "планшет",
+        "answer": "папка",
+        "options": [
+          "папка",
+          "собака",
+          "яблуко"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "папка: mapp; собака och яблуко avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: skrivplatta med klämma och omslag. Restord: mapp. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "ручка-стилус",
+      "parts": [
+        "ручка",
+        "стилус"
+      ],
+      "form": "hyphen",
+      "meaningSv": "penna med pekskärmsspets",
+      "imageBrief": "penna med pekskärmsspets",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-306",
+        "answer": "ручка-стилус",
+        "options": [
+          "ручка-стилус",
+          "фотоальбом",
+          "електрогітара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "penna med pekskärmsspets; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-306",
+        "removeIndex": 0,
+        "removed": "ручка",
+        "answer": "стилус",
+        "options": [
+          "риба",
+          "стілець",
+          "стилус"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "стилус: pekpenna; риба och стілець avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: penna med pekskärmsspets. Restord: pekpenna. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "автомобіль-амфібія",
+      "parts": [
+        "автомобіль",
+        "амфібія"
+      ],
+      "form": "hyphen",
+      "meaningSv": "hjulfordon med båtform som flyter",
+      "imageBrief": "hjulfordon med båtform som flyter",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-307",
+        "answer": "автомобіль-амфібія",
+        "options": [
+          "фотоальбом",
+          "електрогітара",
+          "автомобіль-амфібія"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "hjulfordon med båtform som flyter; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-307",
+        "removeIndex": 1,
+        "removed": "амфібія",
+        "answer": "автомобіль",
+        "options": [
+          "книга",
+          "автомобіль",
+          "сова"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "автомобіль: vanlig bil; сова och книга avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: hjulfordon med båtform som flyter. Restord: vanlig bil. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "літак-заправник",
+      "parts": [
+        "літак",
+        "заправник"
+      ],
+      "form": "hyphen",
+      "meaningSv": "stort flygplan med synlig tankningsslang",
+      "imageBrief": "stort flygplan med synlig tankningsslang",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-308",
+        "answer": "літак-заправник",
+        "options": [
+          "електрогітара",
+          "літак-заправник",
+          "фотоальбом"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "stort flygplan med synlig tankningsslang; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-308",
+        "removeIndex": 1,
+        "removed": "заправник",
+        "answer": "літак",
+        "options": [
+          "літак",
+          "яблуко",
+          "чашка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "літак: vanligt flygplan; яблуко och чашка avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: stort flygplan med synlig tankningsslang. Restord: vanligt flygplan. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "автобус-кафе",
+      "parts": [
+        "автобус",
+        "кафе"
+      ],
+      "form": "hyphen",
+      "meaningSv": "buss med serveringslucka och bord",
+      "imageBrief": "buss med serveringslucka och bord",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-309",
+        "answer": "автобус-кафе",
+        "options": [
+          "автобус-кафе",
+          "фотоальбом",
+          "електрогітара"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "buss med serveringslucka och bord; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-309",
+        "removeIndex": 1,
+        "removed": "кафе",
+        "answer": "автобус",
+        "options": [
+          "морква",
+          "кіт",
+          "автобус"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "автобус: vanlig buss; морква och кіт avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: buss med serveringslucka och bord. Restord: vanlig buss. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "аудіодиск",
+      "parts": [
+        "аудіо",
+        "диск"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "ljudskiva med musiknot som symbol för ljud",
+      "imageBrief": "ljudskiva med musiknot som symbol för ljud",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-310",
+        "answer": "аудіодиск",
+        "options": [
+          "риба-меч",
+          "книжка-розмальовка",
+          "аудіодиск"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "ljudskiva med musiknot som symbol för ljud; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-310",
+        "removeIndex": 0,
+        "removed": "аудіо",
+        "answer": "диск",
+        "options": [
+          "ложка",
+          "диск",
+          "банан"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "диск: skiva; банан och ложка avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: ljudskiva med musiknot som symbol för ljud. Restord: skiva. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "кіноафіша",
+      "parts": [
+        "кіно",
+        "афіша"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "filmaffisch med filmdukssymbol",
+      "imageBrief": "filmaffisch med filmdukssymbol",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-311",
+        "answer": "кіноафіша",
+        "options": [
+          "книжка-розмальовка",
+          "кіноафіша",
+          "риба-меч"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "filmaffisch med filmdukssymbol; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-311",
+        "removeIndex": 0,
+        "removed": "кіно",
+        "answer": "афіша",
+        "options": [
+          "афіша",
+          "м'яч",
+          "риба"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "афіша: affisch; м'яч och риба avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: filmaffisch med filmdukssymbol. Restord: affisch. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "кіноплівка",
+      "parts": [
+        "кіно",
+        "плівка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "filmrulle med perforerade bildrutor",
+      "imageBrief": "filmrulle med perforerade bildrutor",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-312",
+        "answer": "кіноплівка",
+        "options": [
+          "кіноплівка",
+          "риба-меч",
+          "книжка-розмальовка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "filmrulle med perforerade bildrutor; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-312",
+        "removeIndex": 0,
+        "removed": "кіно",
+        "answer": "плівка",
+        "options": [
+          "книга",
+          "морква",
+          "плівка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "плівка: filmremsa; книга och морква avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: filmrulle med perforerade bildrutor. Restord: filmremsa. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "кіноекран",
+      "parts": [
+        "кіно",
+        "екран"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "stor vit bioduk med salongsstolar",
+      "imageBrief": "stor vit bioduk med salongsstolar",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-313",
+        "answer": "кіноекран",
+        "options": [
+          "риба-меч",
+          "книжка-розмальовка",
+          "кіноекран"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "stor vit bioduk med salongsstolar; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-313",
+        "removeIndex": 0,
+        "removed": "кіно",
+        "answer": "екран",
+        "options": [
+          "яблуко",
+          "екран",
+          "собака"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "екран: bildskärm; собака och яблуко avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: stor vit bioduk med salongsstolar. Restord: bildskärm. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "електроскейтборд",
+      "parts": [
+        "електро",
+        "скейтборд"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "skateboard med batteri och motor vid hjul",
+      "imageBrief": "skateboard med batteri och motor vid hjul",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-314",
+        "answer": "електроскейтборд",
+        "options": [
+          "книжка-розмальовка",
+          "електроскейтборд",
+          "риба-меч"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "skateboard med batteri och motor vid hjul; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-314",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "скейтборд",
+        "options": [
+          "скейтборд",
+          "чашка",
+          "груша"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "скейтборд: vanlig skateboard; чашка och груша avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: skateboard med batteri och motor vid hjul. Restord: vanlig skateboard. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "електродуховка",
+      "parts": [
+        "електро",
+        "духовка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "elektrisk ugn med värmeelement",
+      "imageBrief": "elektrisk ugn med värmeelement",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-315",
+        "answer": "електродуховка",
+        "options": [
+          "електродуховка",
+          "риба-меч",
+          "книжка-розмальовка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "elektrisk ugn med värmeelement; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-315",
+        "removeIndex": 0,
+        "removed": "електро",
+        "answer": "духовка",
+        "options": [
+          "ложка",
+          "сова",
+          "духовка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "духовка: ugn; ложка och сова avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: elektrisk ugn med värmeelement. Restord: ugn. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "термокуртка",
+      "parts": [
+        "термо",
+        "куртка"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "isolerad vinterjacka i genomskärning",
+      "imageBrief": "isolerad vinterjacka i genomskärning",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-316",
+        "answer": "термокуртка",
+        "options": [
+          "риба-меч",
+          "книжка-розмальовка",
+          "термокуртка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "isolerad vinterjacka i genomskärning; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-316",
+        "removeIndex": 0,
+        "removed": "термо",
+        "answer": "куртка",
+        "options": [
+          "м'яч",
+          "куртка",
+          "риба"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "куртка: jacka; риба och м'яч avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: isolerad vinterjacka i genomskärning. Restord: jacka. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "термопакет",
+      "parts": [
+        "термо",
+        "пакет"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "isolerad påse med foliefoder",
+      "imageBrief": "isolerad påse med foliefoder",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-317",
+        "answer": "термопакет",
+        "options": [
+          "книжка-розмальовка",
+          "термопакет",
+          "риба-меч"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "isolerad påse med foliefoder; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-317",
+        "removeIndex": 0,
+        "removed": "термо",
+        "answer": "пакет",
+        "options": [
+          "пакет",
+          "груша",
+          "стілець"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "пакет: påse; груша och стілець avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: isolerad påse med foliefoder. Restord: påse. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "термокилимок",
+      "parts": [
+        "термо",
+        "килимок"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "isolerande liggunderlag med skumskikt",
+      "imageBrief": "isolerande liggunderlag med skumskikt",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-318",
+        "answer": "термокилимок",
+        "options": [
+          "термокилимок",
+          "риба-меч",
+          "книжка-розмальовка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "isolerande liggunderlag med skumskikt; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-318",
+        "removeIndex": 0,
+        "removed": "термо",
+        "answer": "килимок",
+        "options": [
+          "морква",
+          "чашка",
+          "килимок"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "килимок: matta; морква och чашка avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: isolerande liggunderlag med skumskikt. Restord: matta. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "мінівентилятор",
+      "parts": [
+        "міні",
+        "вентилятор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "liten handhållen fläkt med propeller",
+      "imageBrief": "liten handhållen fläkt med propeller",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-319",
+        "answer": "мінівентилятор",
+        "options": [
+          "риба-меч",
+          "книжка-розмальовка",
+          "мінівентилятор"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "liten handhållen fläkt med propeller; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-319",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "вентилятор",
+        "options": [
+          "собака",
+          "вентилятор",
+          "яблуко"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "вентилятор: fläkt; яблуко och собака avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: liten handhållen fläkt med propeller. Restord: fläkt. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "мінісинтезатор",
+      "parts": [
+        "міні",
+        "синтезатор"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "litet elektroniskt klaviatur med tangenter",
+      "imageBrief": "litet elektroniskt klaviatur med tangenter",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-320",
+        "answer": "мінісинтезатор",
+        "options": [
+          "книжка-розмальовка",
+          "мінісинтезатор",
+          "риба-меч"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "litet elektroniskt klaviatur med tangenter; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-320",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "синтезатор",
+        "options": [
+          "синтезатор",
+          "ложка",
+          "банан"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "синтезатор: synthesizer; ложка och банан avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: litet elektroniskt klaviatur med tangenter. Restord: synthesizer. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    },
+    {
+      "word": "мінірюкзак",
+      "parts": [
+        "міні",
+        "рюкзак"
+      ],
+      "form": "firstCombiningElement",
+      "meaningSv": "mycket liten ryggsäck med storleksreferens",
+      "imageBrief": "mycket liten ryggsäck med storleksreferens",
+      "blend": {
+        "id": "uk-UA-compound-20261126-1646-321",
+        "answer": "мінірюкзак",
+        "options": [
+          "мінірюкзак",
+          "риба-меч",
+          "книжка-розмальовка"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "mycket liten ryggsäck med storleksreferens; övriga två helheter är semantiskt skilda."
+      },
+      "removal": {
+        "id": "uk-UA-removePart-20261126-1646-321",
+        "removeIndex": 0,
+        "removed": "міні",
+        "answer": "рюкзак",
+        "options": [
+          "кіт",
+          "морква",
+          "рюкзак"
+        ],
+        "difficulty": "hard",
+        "contrastReview": "рюкзак: ryggsäck; кіт och морква avser andra föremål/djur. Ingen bunden del blir facit."
+      },
+      "audioReview": "Ukrainsk röst, prosodi och morfemgräns ej avlyssnade. Kontrollera särskilt uttal vid bindestreck och bundna förled.",
+      "imageReview": "Endast motivbeskrivning, ingen bild levererad: mycket liten ryggsäck med storleksreferens. Restord: ryggsäck. Kontrollera att bilden inte kan benämnas med ett annat svar."
+    }
+  ]
+}
