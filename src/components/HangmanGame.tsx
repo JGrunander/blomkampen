@@ -365,16 +365,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   
   // Sound play keeps its own scale; ordinary word-game zoom is preserved.
   const [soundPlayScale, setSoundPlayScale] = useState(100);
-  const portraitQuery = '(max-width: 767px) and (orientation: portrait)';
-  const [phonePortrait, setPhonePortrait] = useState(() => window.matchMedia(portraitQuery).matches);
+  const smallScreenQuery = '(max-width: 767px)';
+  const [smallScreen, setSmallScreen] = useState(() => window.matchMedia(smallScreenQuery).matches);
   useEffect(() => {
-    const media = window.matchMedia(portraitQuery);
-    const update = () => setPhonePortrait(media.matches);
+    const media = window.matchMedia(smallScreenQuery);
+    const update = () => setSmallScreen(media.matches);
     update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
-  }, [portraitQuery]);
-  const panelBesideFlower = phonePortrait && !soundPlay;
+  }, [smallScreenQuery]);
   const separateSoundScale = soundPlay;
   const manualViewScale = separateSoundScale ? soundPlayScale : viewScale;
   const autoView = separateSoundScale ? soundAuto : viewAuto;
@@ -1275,6 +1274,25 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
           }
           @media (max-width: 767px) {
             .header-size-control { width: 100%; justify-content: center; }
+            .title-block:has(> .size-panel[data-visible="true"]) { position: relative; z-index: 110; }
+            .title-block > .size-panel {
+              position: absolute;
+              top: 100%;
+              left: 0;
+              width: max-content;
+              max-width: min(17rem, 90vw);
+              max-height: 60dvh;
+              overflow: auto;
+              border-radius: 1rem;
+              box-shadow: 0 3px 12px rgb(0 0 0 / 18%);
+            }
+            .title-block > .size-panel > div > div {
+              flex-flow: column nowrap;
+              align-items: stretch;
+              border-radius: 1rem;
+              background-color: hsl(var(--background));
+            }
+            .title-block > .size-panel:not(:has(input)) { max-width: 7rem; }
           }
         `}</style>
         {/* Header - compact on all screens */}
@@ -1307,9 +1325,10 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 
             {!hasCustomWords ? <TeacherModeEntry language={language} colors={getFlowerColors(flowerType, 6)} onInfoOpenChange={setTeacherInfoOpen} /> : <TitleFlower colors={getFlowerColors(flowerType, 6)} />}
           </div>
+          {smallScreen && sizePanel}
         </motion.div>
 
-          {!panelBesideFlower && sizePanel}
+          {!smallScreen && sizePanel}
 
         {/* Action Buttons - smaller on mobile */}
         <motion.div ref={gameSettingsRowRef} style={{ zoom: hasCustomWords ? 1 : 1.1 }} className={`menu-row relative z-[100] pointer-events-auto mb-1 sm:mb-2 flex w-full ${hasCustomWords ? "flex-nowrap" : "flex-wrap"} justify-center items-center gap-1.5 sm:gap-3`} initial={{
@@ -1512,8 +1531,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
             })()}
             
           </div>
-          <div className={panelBesideFlower && sizeMenuOpen ? "flower-panel-layout" : "contents"}>
-          {panelBesideFlower && sizePanel}
+          <div className="contents">
           {/* Flower Display - clickable to change flower type, moved down with mt-4 */}
           <div className={`flower-row ${isSignCategory ? "sign-flower-row" : ""} relative z-10 flex items-center justify-center gap-0 -my-20 sm:-my-16 md:-my-14 pointer-events-none`}>
             <BabblarnaCharacter word={currentWord.word} category={currentWord.category} visible={!gameOver && isCurrentWordSpecial} />
