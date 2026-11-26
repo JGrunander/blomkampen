@@ -1,0 +1,986 @@
+{
+  "schemaVersion": 1,
+  "workstream": "sound-play",
+  "locale": "uk-UA",
+  "mode": "final",
+  "baseCommit": "1d1ae674aea715ed3274577e439725d6cd81d87f",
+  "scope": "New distinct cues and unordered pairs, source only.",
+  "priorSource": [
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261125-1246.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "eb0dcd89a3042ecd7003e4ff8b2b179e028c4d78"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261125-1546.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "c059a8774f2b0a3289acceef76e0d51bd93322d1"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261125-1946.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "449db5048e2382f027f9ae49905d48aa93929f89"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261125-2246.json",
+      "ref": "28a12173dd36f008418a721335ae92c4f98ded35",
+      "blob": "7a121d37d25868ef15ab0c3c5caac04af0503b05"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261126-0946.json",
+      "ref": "8cf6523182681f5db4cb1489dd243ea48347db51",
+      "blob": "43e877e214a23874363ae01ab5501453a83164dd"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261126-251-300.json",
+      "ref": "0c24adf9c87c25017513c15c7a020df4b340354e",
+      "blob": "20e3c6b23878f25726cb0c38fe2e590d4cd0b590"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261126-1546.json",
+      "ref": "df085743473d6d83a6e828ed66cd4ec823f0a779",
+      "blob": "3c305bfebf0735ef78472ed5a5f5424d24423b53"
+    },
+    {
+      "path": "src/content/soundPlay/uk-UA-final-source-20261126-1746.json",
+      "ref": "9489b045d1c31bae877989cbb0dd49caf494a754",
+      "blob": "219ee2fe9b0c41f6c10dfd96020bb7e508112c27"
+    }
+  ],
+  "oralRule": "Match final phoneme, not spelling or rhyme. Distinguish hard and palatalised consonants; standard Ukrainian normally preserves final voicing. Broad labels a/ɑ, o/ɔ and ts/t͡s are equivalent annotation conventions here, not audio acceptance.",
+  "editorialNotes": [
+    "Explicit editorial phone classes; native, TTS and image acceptance pending."
+  ],
+  "acceptance": {
+    "playable": false,
+    "actualAudioVerified": false,
+    "picturesVerified": false,
+    "independentNativeAcceptance": false,
+    "runtimeVerified": false,
+    "physicalIPadVerified": false,
+    "olderUk01Compared": false
+  },
+  "words": {
+    "афіша": {
+      "meaningSv": "affisch",
+      "phone": "a"
+    },
+    "коза": {
+      "meaningSv": "get",
+      "phone": "ɑ"
+    },
+    "банан": {
+      "meaningSv": "banan",
+      "phone": "n",
+      "stressed": "бана́н"
+    },
+    "молоко": {
+      "meaningSv": "mjölk",
+      "phone": "o"
+    },
+    "аптека": {
+      "meaningSv": "apotek",
+      "phone": "a"
+    },
+    "риба": {
+      "meaningSv": "fisk",
+      "phone": "ɑ"
+    },
+    "дуб": {
+      "meaningSv": "ek",
+      "phone": "b"
+    },
+    "жук": {
+      "meaningSv": "skalbagge",
+      "phone": "k"
+    },
+    "абетка": {
+      "meaningSv": "alfabetbok",
+      "phone": "a"
+    },
+    "сова": {
+      "meaningSv": "uggla",
+      "phone": "ɑ"
+    },
+    "кіт": {
+      "meaningSv": "katt",
+      "phone": "t"
+    },
+    "сир": {
+      "meaningSv": "ost",
+      "phone": "r"
+    },
+    "акула": {
+      "meaningSv": "haj",
+      "phone": "a"
+    },
+    "лопата": {
+      "meaningSv": "spade",
+      "phone": "ɑ"
+    },
+    "мед": {
+      "meaningSv": "honung",
+      "phone": "d"
+    },
+    "балалайка": {
+      "meaningSv": "balalajka",
+      "phone": "a"
+    },
+    "груша": {
+      "meaningSv": "päron",
+      "phone": "ɑ"
+    },
+    "пес": {
+      "meaningSv": "hund",
+      "phone": "s"
+    },
+    "бандура": {
+      "meaningSv": "bandura",
+      "phone": "a"
+    },
+    "бджола": {
+      "meaningSv": "bi",
+      "phone": "ɑ"
+    },
+    "слон": {
+      "meaningSv": "elefant",
+      "phone": "n"
+    },
+    "балерина": {
+      "meaningSv": "ballerina",
+      "phone": "a"
+    },
+    "качка": {
+      "meaningSv": "anka",
+      "phone": "ɑ"
+    },
+    "бібліотека": {
+      "meaningSv": "bibliotek",
+      "phone": "a"
+    },
+    "жаба": {
+      "meaningSv": "groda",
+      "phone": "ɑ"
+    },
+    "бруківка": {
+      "meaningSv": "gatsten",
+      "phone": "a"
+    },
+    "буханка": {
+      "meaningSv": "limpa",
+      "phone": "a"
+    },
+    "ванна": {
+      "meaningSv": "badkar",
+      "phone": "a"
+    },
+    "верба": {
+      "meaningSv": "pilträd",
+      "phone": "a"
+    },
+    "вишиванка": {
+      "meaningSv": "broderad skjorta",
+      "phone": "a"
+    },
+    "вітрина": {
+      "meaningSv": "skyltfönster",
+      "phone": "a"
+    },
+    "вулиця": {
+      "meaningSv": "gata",
+      "phone": "a"
+    },
+    "гармошка": {
+      "meaningSv": "dragspel",
+      "phone": "a"
+    },
+    "гілляка": {
+      "meaningSv": "stor gren",
+      "phone": "a"
+    },
+    "гірка": {
+      "meaningSv": "rutschbana",
+      "phone": "a"
+    },
+    "глина": {
+      "meaningSv": "lera",
+      "phone": "a"
+    },
+    "годівниця": {
+      "meaningSv": "fågelmatare",
+      "phone": "a"
+    },
+    "гусениця": {
+      "meaningSv": "larv",
+      "phone": "a"
+    },
+    "долина": {
+      "meaningSv": "dal",
+      "phone": "a"
+    },
+    "дуга": {
+      "meaningSv": "båge",
+      "phone": "a"
+    },
+    "дудка": {
+      "meaningSv": "pipa",
+      "phone": "a"
+    },
+    "іскра": {
+      "meaningSv": "gnista",
+      "phone": "a"
+    },
+    "їдальня": {
+      "meaningSv": "matsal",
+      "phone": "a"
+    },
+    "калина": {
+      "meaningSv": "olvon",
+      "phone": "a"
+    },
+    "канапа": {
+      "meaningSv": "soffa",
+      "phone": "a"
+    },
+    "кишеня": {
+      "meaningSv": "ficka",
+      "phone": "a"
+    },
+    "клавіша": {
+      "meaningSv": "tangent",
+      "phone": "a"
+    },
+    "комета": {
+      "meaningSv": "komet",
+      "phone": "a"
+    },
+    "королева": {
+      "meaningSv": "drottning",
+      "phone": "a"
+    },
+    "ласта": {
+      "meaningSv": "simfena",
+      "phone": "a"
+    },
+    "лелека": {
+      "meaningSv": "stork",
+      "phone": "a"
+    },
+    "лілея": {
+      "meaningSv": "lilja",
+      "phone": "a"
+    },
+    "макітра": {
+      "meaningSv": "stor lerskål",
+      "phone": "a"
+    },
+    "мітла": {
+      "meaningSv": "kvast",
+      "phone": "a"
+    },
+    "мозаїка": {
+      "meaningSv": "mosaik",
+      "phone": "a"
+    },
+    "намистинка": {
+      "meaningSv": "pärla",
+      "phone": "a"
+    },
+    "паприка": {
+      "meaningSv": "paprika",
+      "phone": "a"
+    },
+    "підкова": {
+      "meaningSv": "hästsko",
+      "phone": "a"
+    },
+    "пір'їна": {
+      "meaningSv": "fjäder",
+      "phone": "a"
+    },
+    "поштівка": {
+      "meaningSv": "vykort",
+      "phone": "a"
+    },
+    "пральня": {
+      "meaningSv": "tvättstuga",
+      "phone": "a"
+    },
+    "пряжка": {
+      "meaningSv": "spänne",
+      "phone": "a"
+    },
+    "пташка": {
+      "meaningSv": "liten fågel",
+      "phone": "a"
+    },
+    "раковина": {
+      "meaningSv": "handfat",
+      "phone": "a"
+    },
+    "рослина": {
+      "meaningSv": "växt",
+      "phone": "a"
+    },
+    "рулетка": {
+      "meaningSv": "måttband",
+      "phone": "a"
+    },
+    "серветка": {
+      "meaningSv": "servett",
+      "phone": "a"
+    }
+  },
+  "rows": [
+    {
+      "id": "uk-UA-final-20261126-1946-401",
+      "cue": "афіша",
+      "answer": "коза",
+      "options": [
+        "коза",
+        "банан",
+        "молоко"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "affisch → get; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-402",
+      "cue": "аптека",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "дуб",
+        "жук"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "apotek → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-403",
+      "cue": "абетка",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "кіт",
+        "сир"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "alfabetbok → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-404",
+      "cue": "акула",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "молоко",
+        "мед"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "haj → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-405",
+      "cue": "балалайка",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "жук",
+        "пес"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "balalajka → päron; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-406",
+      "cue": "бандура",
+      "answer": "бджола",
+      "options": [
+        "бджола",
+        "сир",
+        "слон"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "bandura → bi; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-407",
+      "cue": "балерина",
+      "answer": "качка",
+      "options": [
+        "качка",
+        "мед",
+        "банан"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "ballerina → anka; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-408",
+      "cue": "бібліотека",
+      "answer": "жаба",
+      "options": [
+        "жаба",
+        "пес",
+        "дуб"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "bibliotek → groda; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-409",
+      "cue": "бруківка",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "слон",
+        "кіт"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "gatsten → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-410",
+      "cue": "буханка",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "банан",
+        "молоко"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "limpa → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-411",
+      "cue": "ванна",
+      "answer": "бджола",
+      "options": [
+        "бджола",
+        "дуб",
+        "жук"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "badkar → bi; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-412",
+      "cue": "верба",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "кіт",
+        "сир"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "pilträd → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-413",
+      "cue": "вишиванка",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "молоко",
+        "мед"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "broderad skjorta → päron; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-414",
+      "cue": "вітрина",
+      "answer": "жаба",
+      "options": [
+        "жаба",
+        "жук",
+        "пес"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "skyltfönster → groda; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-415",
+      "cue": "вулиця",
+      "answer": "качка",
+      "options": [
+        "качка",
+        "сир",
+        "слон"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "gata → anka; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-416",
+      "cue": "гармошка",
+      "answer": "коза",
+      "options": [
+        "коза",
+        "мед",
+        "банан"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "dragspel → get; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-417",
+      "cue": "гілляка",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "пес",
+        "дуб"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "stor gren → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-418",
+      "cue": "гірка",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "слон",
+        "кіт"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "rutschbana → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-419",
+      "cue": "глина",
+      "answer": "бджола",
+      "options": [
+        "бджола",
+        "банан",
+        "молоко"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "lera → bi; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-420",
+      "cue": "годівниця",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "дуб",
+        "жук"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "fågelmatare → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-421",
+      "cue": "гусениця",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "кіт",
+        "сир"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "larv → päron; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-422",
+      "cue": "долина",
+      "answer": "жаба",
+      "options": [
+        "жаба",
+        "молоко",
+        "мед"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "dal → groda; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-423",
+      "cue": "дуга",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "жук",
+        "пес"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "båge → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-424",
+      "cue": "дудка",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "сир",
+        "слон"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "pipa → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-425",
+      "cue": "іскра",
+      "answer": "бджола",
+      "options": [
+        "бджола",
+        "мед",
+        "банан"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "gnista → bi; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-426",
+      "cue": "їдальня",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "пес",
+        "дуб"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "matsal → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-427",
+      "cue": "калина",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "слон",
+        "кіт"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "olvon → päron; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-428",
+      "cue": "канапа",
+      "answer": "жаба",
+      "options": [
+        "жаба",
+        "банан",
+        "молоко"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "soffa → groda; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-429",
+      "cue": "кишеня",
+      "answer": "качка",
+      "options": [
+        "качка",
+        "дуб",
+        "жук"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "ficka → anka; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-430",
+      "cue": "клавіша",
+      "answer": "коза",
+      "options": [
+        "коза",
+        "кіт",
+        "сир"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "tangent → get; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-431",
+      "cue": "комета",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "молоко",
+        "мед"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "komet → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-432",
+      "cue": "королева",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "жук",
+        "пес"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "drottning → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-433",
+      "cue": "ласта",
+      "answer": "бджола",
+      "options": [
+        "бджола",
+        "сир",
+        "слон"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "simfena → bi; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-434",
+      "cue": "лелека",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "мед",
+        "банан"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "stork → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-435",
+      "cue": "лілея",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "пес",
+        "дуб"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "lilja → päron; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-436",
+      "cue": "макітра",
+      "answer": "жаба",
+      "options": [
+        "жаба",
+        "слон",
+        "кіт"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "stor lerskål → groda; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-437",
+      "cue": "мітла",
+      "answer": "качка",
+      "options": [
+        "качка",
+        "банан",
+        "молоко"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "kvast → anka; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-438",
+      "cue": "мозаїка",
+      "answer": "коза",
+      "options": [
+        "коза",
+        "дуб",
+        "жук"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "mosaik → get; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-439",
+      "cue": "намистинка",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "кіт",
+        "сир"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "pärla → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-440",
+      "cue": "паприка",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "молоко",
+        "мед"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "paprika → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-441",
+      "cue": "підкова",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "жук",
+        "пес"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "hästsko → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-442",
+      "cue": "пір'їна",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "сир",
+        "слон"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "fjäder → päron; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-443",
+      "cue": "поштівка",
+      "answer": "жаба",
+      "options": [
+        "жаба",
+        "мед",
+        "банан"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "vykort → groda; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-444",
+      "cue": "пральня",
+      "answer": "качка",
+      "options": [
+        "качка",
+        "пес",
+        "дуб"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "tvättstuga → anka; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-445",
+      "cue": "пряжка",
+      "answer": "коза",
+      "options": [
+        "коза",
+        "слон",
+        "кіт"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "spänne → get; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-446",
+      "cue": "пташка",
+      "answer": "сова",
+      "options": [
+        "сова",
+        "банан",
+        "молоко"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "liten fågel → uggla; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-447",
+      "cue": "раковина",
+      "answer": "риба",
+      "options": [
+        "риба",
+        "дуб",
+        "жук"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "handfat → fisk; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-448",
+      "cue": "рослина",
+      "answer": "бджола",
+      "options": [
+        "бджола",
+        "кіт",
+        "сир"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "växt → bi; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-449",
+      "cue": "рулетка",
+      "answer": "лопата",
+      "options": [
+        "лопата",
+        "молоко",
+        "мед"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "måttband → spade; native sound and picture naming pending."
+    },
+    {
+      "id": "uk-UA-final-20261126-1946-450",
+      "cue": "серветка",
+      "answer": "груша",
+      "options": [
+        "груша",
+        "жук",
+        "пес"
+      ],
+      "phone": "a",
+      "difficulty": "medium",
+      "editorialNote": "servett → päron; native sound and picture naming pending."
+    }
+  ]
+}
