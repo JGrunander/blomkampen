@@ -1,0 +1,2394 @@
+{
+  "schema": "sound-play-phoneme-source-draft-v1",
+  "locale": "en-AU",
+  "mode": "phonemes",
+  "stage": "source-only",
+  "activation": false,
+  "sourceBase": "c7a45745cfc3febf750af3bc38d702933853b0e2",
+  "phonologyReference": "https://www.mq.edu.au/faculty-of-medicine-health-and-human-sciences/departments-and-schools/department-of-linguistics/our-research/phonetics-and-phonology/speech/phonetics-and-phonology/transcription/phonemic-broad-transcription-of-australian-english",
+  "notation": "Harrington–Cox–Evans broad General Australian English; editorial IPA, not a recording or dictionary attestation of each word",
+  "instruction": "Which word do these sounds make?",
+  "notes": [
+    "Existing Swedish phoneme synthesis is the pedagogical reference. English phonemes mode is not currently enabled as a dedicated bank: playableSoundRounds falls back to all; this source does not change runtime.",
+    "Record native en-AU isolated phonemes without added schwa, in contextually compatible pronunciations; blend cues naturally. Never send IPA or letter names to ordinary TTS as a substitute. Verify actual sound, label, image and answer together before enabling.",
+    "Alternatives are individually authored; one exercise per unique target. Diphthongs and affricates are single phoneme units, x may represent two. All picture, native, audio and app acceptance remains false. Reconsider bug/caterpillar and other alternate labels during picture QA."
+  ],
+  "tasks": [
+    {
+      "id": "en-au-phoneme-source-001",
+      "target": "cat",
+      "phonemes": [
+        "k",
+        "æ",
+        "t"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "cat",
+          "picture": "🐈",
+          "phonemes": [
+            "k",
+            "æ",
+            "t"
+          ]
+        },
+        {
+          "word": "dog",
+          "picture": "🐕",
+          "phonemes": [
+            "d",
+            "ɔ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Cat is the intended animal; dog and moon have different vowels and consonants.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-002",
+      "target": "bat",
+      "phonemes": [
+        "b",
+        "æ",
+        "t"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "bat",
+          "picture": "🦇",
+          "phonemes": [
+            "b",
+            "æ",
+            "t"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Animal bat, not sports equipment; alternatives have different sound sequences.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-003",
+      "target": "rat",
+      "phonemes": [
+        "ɹ",
+        "æ",
+        "t"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "duck",
+          "picture": "🦆",
+          "phonemes": [
+            "d",
+            "ɐ",
+            "k"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        },
+        {
+          "word": "rat",
+          "picture": "🐀",
+          "phonemes": [
+            "ɹ",
+            "æ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Rat is the animal; do not offer mouse in the same round.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-004",
+      "target": "dog",
+      "phonemes": [
+        "d",
+        "ɔ",
+        "ɡ"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "dog",
+          "picture": "🐕",
+          "phonemes": [
+            "d",
+            "ɔ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "cat",
+          "picture": "🐈",
+          "phonemes": [
+            "k",
+            "æ",
+            "t"
+          ]
+        },
+        {
+          "word": "leaf",
+          "picture": "🍃",
+          "phonemes": [
+            "l",
+            "iː",
+            "f"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Familiar dog picture; /ɔ/ differs from the other vowels.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-005",
+      "target": "pig",
+      "phonemes": [
+        "p",
+        "ɪ",
+        "ɡ"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "sun",
+          "picture": "☀️",
+          "phonemes": [
+            "s",
+            "ɐ",
+            "n"
+          ]
+        },
+        {
+          "word": "pig",
+          "picture": "🐖",
+          "phonemes": [
+            "p",
+            "ɪ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Short KIT vowel, not the letter name I.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-006",
+      "target": "pen",
+      "phonemes": [
+        "p",
+        "e",
+        "n"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "dog",
+          "picture": "🐕",
+          "phonemes": [
+            "d",
+            "ɔ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "leaf",
+          "picture": "🍃",
+          "phonemes": [
+            "l",
+            "iː",
+            "f"
+          ]
+        },
+        {
+          "word": "pen",
+          "picture": "🖊",
+          "phonemes": [
+            "p",
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Writing pen, not pencil; no similar writing implement offered.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-007",
+      "target": "bed",
+      "phonemes": [
+        "b",
+        "e",
+        "d"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "bed",
+          "picture": "🛏",
+          "phonemes": [
+            "b",
+            "e",
+            "d"
+          ]
+        },
+        {
+          "word": "duck",
+          "picture": "🦆",
+          "phonemes": [
+            "d",
+            "ɐ",
+            "k"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Short DRESS vowel; alternatives contrast the whole word.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-008",
+      "target": "leg",
+      "phonemes": [
+        "l",
+        "e",
+        "ɡ"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "leg",
+          "picture": "🦵",
+          "phonemes": [
+            "l",
+            "e",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Single leg picture; no foot alternative.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-009",
+      "target": "egg",
+      "phonemes": [
+        "e",
+        "ɡ"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "sun",
+          "picture": "☀️",
+          "phonemes": [
+            "s",
+            "ɐ",
+            "n"
+          ]
+        },
+        {
+          "word": "key",
+          "picture": "🔑",
+          "phonemes": [
+            "k",
+            "iː"
+          ]
+        },
+        {
+          "word": "egg",
+          "picture": "🥚",
+          "phonemes": [
+            "e",
+            "ɡ"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Two phonemes; doubled written g is one consonant.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-010",
+      "target": "ship",
+      "phonemes": [
+        "ʃ",
+        "ɪ",
+        "p"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "ship",
+          "picture": "🚢",
+          "phonemes": [
+            "ʃ",
+            "ɪ",
+            "p"
+          ]
+        },
+        {
+          "word": "cat",
+          "picture": "🐈",
+          "phonemes": [
+            "k",
+            "æ",
+            "t"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Initial /ʃ/ is one sound; no boat-family alternative.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-011",
+      "target": "fish",
+      "phonemes": [
+        "f",
+        "ɪ",
+        "ʃ"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "dog",
+          "picture": "🐕",
+          "phonemes": [
+            "d",
+            "ɔ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Final /ʃ/ is one phoneme, not s plus h.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-012",
+      "target": "sock",
+      "phonemes": [
+        "s",
+        "ɔ",
+        "k"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        },
+        {
+          "word": "sock",
+          "picture": "🧦",
+          "phonemes": [
+            "s",
+            "ɔ",
+            "k"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Final ck represents one /k/.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-013",
+      "target": "rock",
+      "phonemes": [
+        "ɹ",
+        "ɔ",
+        "k"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "rock",
+          "picture": "🪨",
+          "phonemes": [
+            "ɹ",
+            "ɔ",
+            "k"
+          ]
+        },
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "key",
+          "picture": "🔑",
+          "phonemes": [
+            "k",
+            "iː"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Stone/rock meaning, no stone alternative.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-014",
+      "target": "duck",
+      "phonemes": [
+        "d",
+        "ɐ",
+        "k"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "pen",
+          "picture": "🖊",
+          "phonemes": [
+            "p",
+            "e",
+            "n"
+          ]
+        },
+        {
+          "word": "duck",
+          "picture": "🦆",
+          "phonemes": [
+            "d",
+            "ɐ",
+            "k"
+          ]
+        },
+        {
+          "word": "leaf",
+          "picture": "🍃",
+          "phonemes": [
+            "l",
+            "iː",
+            "f"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "STRUT vowel; final ck is one phoneme.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-015",
+      "target": "bus",
+      "phonemes": [
+        "b",
+        "ɐ",
+        "s"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        },
+        {
+          "word": "bus",
+          "picture": "🚌",
+          "phonemes": [
+            "b",
+            "ɐ",
+            "s"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Bus, not a car; clear whole-word contrast.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-016",
+      "target": "bug",
+      "phonemes": [
+        "b",
+        "ɐ",
+        "ɡ"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "bug",
+          "picture": "🐛",
+          "phonemes": [
+            "b",
+            "ɐ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Bug picture may be called caterpillar; verify label before use.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-017",
+      "target": "sun",
+      "phonemes": [
+        "s",
+        "ɐ",
+        "n"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "dog",
+          "picture": "🐕",
+          "phonemes": [
+            "d",
+            "ɔ",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "sun",
+          "picture": "☀️",
+          "phonemes": [
+            "s",
+            "ɐ",
+            "n"
+          ]
+        },
+        {
+          "word": "key",
+          "picture": "🔑",
+          "phonemes": [
+            "k",
+            "iː"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Sun, not son; only the astronomical picture is offered.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-018",
+      "target": "hut",
+      "phonemes": [
+        "h",
+        "ɐ",
+        "t"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        },
+        {
+          "word": "hut",
+          "picture": "🛖",
+          "phonemes": [
+            "h",
+            "ɐ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Hut picture, no house/cabin alternative.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-019",
+      "target": "man",
+      "phonemes": [
+        "m",
+        "æ",
+        "n"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "man",
+          "picture": "👨",
+          "phonemes": [
+            "m",
+            "æ",
+            "n"
+          ]
+        },
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Adult man, not boy; no person alternative.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-020",
+      "target": "ram",
+      "phonemes": [
+        "ɹ",
+        "æ",
+        "m"
+      ],
+      "level": "easy",
+      "choices": [
+        {
+          "word": "duck",
+          "picture": "🦆",
+          "phonemes": [
+            "d",
+            "ɐ",
+            "k"
+          ]
+        },
+        {
+          "word": "ram",
+          "picture": "🐏",
+          "phonemes": [
+            "ɹ",
+            "æ",
+            "m"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Male sheep; no ewe/sheep alternative.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-021",
+      "target": "bell",
+      "phonemes": [
+        "b",
+        "e",
+        "l"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "bed",
+          "picture": "🛏",
+          "phonemes": [
+            "b",
+            "e",
+            "d"
+          ]
+        },
+        {
+          "word": "shell",
+          "picture": "🐚",
+          "phonemes": [
+            "ʃ",
+            "e",
+            "l"
+          ]
+        },
+        {
+          "word": "bell",
+          "picture": "🔔",
+          "phonemes": [
+            "b",
+            "e",
+            "l"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Contrast final /l/ with /d/ and initial /b/ with /ʃ/.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-022",
+      "target": "shell",
+      "phonemes": [
+        "ʃ",
+        "e",
+        "l"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "shell",
+          "picture": "🐚",
+          "phonemes": [
+            "ʃ",
+            "e",
+            "l"
+          ]
+        },
+        {
+          "word": "bell",
+          "picture": "🔔",
+          "phonemes": [
+            "b",
+            "e",
+            "l"
+          ]
+        },
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Contrast initial /ʃ/ and remainder; shell is seashell, not a second bell.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-023",
+      "target": "moon",
+      "phonemes": [
+        "m",
+        "ʉː",
+        "n"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "sun",
+          "picture": "☀️",
+          "phonemes": [
+            "s",
+            "ɐ",
+            "n"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        },
+        {
+          "word": "bone",
+          "picture": "🦴",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Long GOOSE vowel as one phoneme; distinguish sun and bone.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-024",
+      "target": "bee",
+      "phonemes": [
+        "b",
+        "iː"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "key",
+          "picture": "🔑",
+          "phonemes": [
+            "k",
+            "iː"
+          ]
+        },
+        {
+          "word": "bed",
+          "picture": "🛏",
+          "phonemes": [
+            "b",
+            "e",
+            "d"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Long FLEECE vowel, two phonemes; not the letter B.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-025",
+      "target": "key",
+      "phonemes": [
+        "k",
+        "iː"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "key",
+          "picture": "🔑",
+          "phonemes": [
+            "k",
+            "iː"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Same vowel as bee, different onset.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-026",
+      "target": "leaf",
+      "phonemes": [
+        "l",
+        "iː",
+        "f"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "leg",
+          "picture": "🦵",
+          "phonemes": [
+            "l",
+            "e",
+            "ɡ"
+          ]
+        },
+        {
+          "word": "leaf",
+          "picture": "🍃",
+          "phonemes": [
+            "l",
+            "iː",
+            "f"
+          ]
+        },
+        {
+          "word": "seal",
+          "picture": "🦭",
+          "phonemes": [
+            "s",
+            "iː",
+            "l"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Final /f/ and long vowel; use single leaf picture.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-027",
+      "target": "wheel",
+      "phonemes": [
+        "w",
+        "iː",
+        "l"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "seal",
+          "picture": "🦭",
+          "phonemes": [
+            "s",
+            "iː",
+            "l"
+          ]
+        },
+        {
+          "word": "leaf",
+          "picture": "🍃",
+          "phonemes": [
+            "l",
+            "iː",
+            "f"
+          ]
+        },
+        {
+          "word": "wheel",
+          "picture": "🛞",
+          "phonemes": [
+            "w",
+            "iː",
+            "l"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Initial /w/ in general Australian English, not /hw/; separate objects.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-028",
+      "target": "seal",
+      "phonemes": [
+        "s",
+        "iː",
+        "l"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "seal",
+          "picture": "🦭",
+          "phonemes": [
+            "s",
+            "iː",
+            "l"
+          ]
+        },
+        {
+          "word": "wheel",
+          "picture": "🛞",
+          "phonemes": [
+            "w",
+            "iː",
+            "l"
+          ]
+        },
+        {
+          "word": "shell",
+          "picture": "🐚",
+          "phonemes": [
+            "ʃ",
+            "e",
+            "l"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Animal seal, no stamp alternative; compare vowel and onset.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-029",
+      "target": "coat",
+      "phonemes": [
+        "k",
+        "əʉ",
+        "t"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "goat",
+          "picture": "🐐",
+          "phonemes": [
+            "ɡ",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "soap",
+          "picture": "🧼",
+          "phonemes": [
+            "s",
+            "əʉ",
+            "p"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "GOAT diphthong is one phoneme; onset and coda contrasts.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-030",
+      "target": "goat",
+      "phonemes": [
+        "ɡ",
+        "əʉ",
+        "t"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "bone",
+          "picture": "🦴",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "n"
+          ]
+        },
+        {
+          "word": "goat",
+          "picture": "🐐",
+          "phonemes": [
+            "ɡ",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Voicing contrast /ɡ/ versus /k/; no other goat label.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-031",
+      "target": "boat",
+      "phonemes": [
+        "b",
+        "əʉ",
+        "t"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "bone",
+          "picture": "🦴",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Final /t/ versus /n/; no ship/canoe distractor.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-032",
+      "target": "soap",
+      "phonemes": [
+        "s",
+        "əʉ",
+        "p"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "sock",
+          "picture": "🧦",
+          "phonemes": [
+            "s",
+            "ɔ",
+            "k"
+          ]
+        },
+        {
+          "word": "soap",
+          "picture": "🧼",
+          "phonemes": [
+            "s",
+            "əʉ",
+            "p"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "GOAT diphthong versus LOT and coda contrast.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-033",
+      "target": "nose",
+      "phonemes": [
+        "n",
+        "əʉ",
+        "z"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "rose",
+          "picture": "🌹",
+          "phonemes": [
+            "ɹ",
+            "əʉ",
+            "z"
+          ]
+        },
+        {
+          "word": "bone",
+          "picture": "🦴",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "n"
+          ]
+        },
+        {
+          "word": "nose",
+          "picture": "👃",
+          "phonemes": [
+            "n",
+            "əʉ",
+            "z"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Final /z/, not /s/; onset contrast with rose.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-034",
+      "target": "rose",
+      "phonemes": [
+        "ɹ",
+        "əʉ",
+        "z"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "rose",
+          "picture": "🌹",
+          "phonemes": [
+            "ɹ",
+            "əʉ",
+            "z"
+          ]
+        },
+        {
+          "word": "nose",
+          "picture": "👃",
+          "phonemes": [
+            "n",
+            "əʉ",
+            "z"
+          ]
+        },
+        {
+          "word": "rock",
+          "picture": "🪨",
+          "phonemes": [
+            "ɹ",
+            "ɔ",
+            "k"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Final /z/; flowering rose, not a person's name.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-035",
+      "target": "bone",
+      "phonemes": [
+        "b",
+        "əʉ",
+        "n"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "bone",
+          "picture": "🦴",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "n"
+          ]
+        },
+        {
+          "word": "moon",
+          "picture": "🌙",
+          "phonemes": [
+            "m",
+            "ʉː",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Final /n/ versus /t/; vowel contrast with moon.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-036",
+      "target": "kite",
+      "phonemes": [
+        "k",
+        "ɑe",
+        "t"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "key",
+          "picture": "🔑",
+          "phonemes": [
+            "k",
+            "iː"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "kite",
+          "picture": "🪁",
+          "phonemes": [
+            "k",
+            "ɑe",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "PRICE diphthong one unit; kite not a bird in this picture.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-037",
+      "target": "ice",
+      "phonemes": [
+        "ɑe",
+        "s"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "ice",
+          "picture": "🧊",
+          "phonemes": [
+            "ɑe",
+            "s"
+          ]
+        },
+        {
+          "word": "pie",
+          "picture": "🥧",
+          "phonemes": [
+            "p",
+            "ɑe"
+          ]
+        },
+        {
+          "word": "axe",
+          "picture": "🪓",
+          "phonemes": [
+            "æ",
+            "k",
+            "s"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "No onset consonant; compare pie (different onset and no final consonant) and axe (different vowel and two final consonants).",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-038",
+      "target": "pie",
+      "phonemes": [
+        "p",
+        "ɑe"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "fly",
+          "picture": "🪰",
+          "phonemes": [
+            "f",
+            "l",
+            "ɑe"
+          ]
+        },
+        {
+          "word": "pie",
+          "picture": "🥧",
+          "phonemes": [
+            "p",
+            "ɑe"
+          ]
+        },
+        {
+          "word": "pen",
+          "picture": "🖊",
+          "phonemes": [
+            "p",
+            "e",
+            "n"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Two phonemes; contrast fly and pen. Baked pie, not the letter P.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-039",
+      "target": "fly",
+      "phonemes": [
+        "f",
+        "l",
+        "ɑe"
+      ],
+      "level": "hard",
+      "choices": [
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "pie",
+          "picture": "🥧",
+          "phonemes": [
+            "p",
+            "ɑe"
+          ]
+        },
+        {
+          "word": "fly",
+          "picture": "🪰",
+          "phonemes": [
+            "f",
+            "l",
+            "ɑe"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Two-consonant onset and one diphthong; fly is insect, not flying action.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-040",
+      "target": "whale",
+      "phonemes": [
+        "w",
+        "æɪ",
+        "l"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "whale",
+          "picture": "🐋",
+          "phonemes": [
+            "w",
+            "æɪ",
+            "l"
+          ]
+        },
+        {
+          "word": "wheel",
+          "picture": "🛞",
+          "phonemes": [
+            "w",
+            "iː",
+            "l"
+          ]
+        },
+        {
+          "word": "seal",
+          "picture": "🦭",
+          "phonemes": [
+            "s",
+            "iː",
+            "l"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Whale versus wheel contrasts the diphthong with FLEECE; seal differs in onset and vowel. Whale is a marine mammal, not a fish.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-041",
+      "target": "owl",
+      "phonemes": [
+        "æɔ",
+        "l"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "cow",
+          "picture": "🐄",
+          "phonemes": [
+            "k",
+            "æɔ"
+          ]
+        },
+        {
+          "word": "owl",
+          "picture": "🦉",
+          "phonemes": [
+            "æɔ",
+            "l"
+          ]
+        },
+        {
+          "word": "wheel",
+          "picture": "🛞",
+          "phonemes": [
+            "w",
+            "iː",
+            "l"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "MOUTH diphthong and final /l/; check local vowel/l realization.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-042",
+      "target": "cow",
+      "phonemes": [
+        "k",
+        "æɔ"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "owl",
+          "picture": "🦉",
+          "phonemes": [
+            "æɔ",
+            "l"
+          ]
+        },
+        {
+          "word": "coat",
+          "picture": "🧥",
+          "phonemes": [
+            "k",
+            "əʉ",
+            "t"
+          ]
+        },
+        {
+          "word": "cow",
+          "picture": "🐄",
+          "phonemes": [
+            "k",
+            "æɔ"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "MOUTH diphthong; do not use ox/cow face in the same round.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-043",
+      "target": "boy",
+      "phonemes": [
+        "b",
+        "oɪ"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "boy",
+          "picture": "👦",
+          "phonemes": [
+            "b",
+            "oɪ"
+          ]
+        },
+        {
+          "word": "bee",
+          "picture": "🐝",
+          "phonemes": [
+            "b",
+            "iː"
+          ]
+        },
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "CHOICE diphthong, two phonemes; boy is child.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-044",
+      "target": "book",
+      "phonemes": [
+        "b",
+        "ʊ",
+        "k"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "box",
+          "picture": "📦",
+          "phonemes": [
+            "b",
+            "ɔ",
+            "k",
+            "s"
+          ]
+        },
+        {
+          "word": "book",
+          "picture": "📕",
+          "phonemes": [
+            "b",
+            "ʊ",
+            "k"
+          ]
+        },
+        {
+          "word": "boat",
+          "picture": "⛵",
+          "phonemes": [
+            "b",
+            "əʉ",
+            "t"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "FOOT vowel, final /k/; no book-family alternatives.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-045",
+      "target": "ring",
+      "phonemes": [
+        "ɹ",
+        "ɪ",
+        "ŋ"
+      ],
+      "level": "medium",
+      "choices": [
+        {
+          "word": "rat",
+          "picture": "🐀",
+          "phonemes": [
+            "ɹ",
+            "æ",
+            "t"
+          ]
+        },
+        {
+          "word": "pen",
+          "picture": "🖊",
+          "phonemes": [
+            "p",
+            "e",
+            "n"
+          ]
+        },
+        {
+          "word": "ring",
+          "picture": "💍",
+          "phonemes": [
+            "ɹ",
+            "ɪ",
+            "ŋ"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Final /ŋ/ is one phoneme, not /n/ plus /ɡ/.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-046",
+      "target": "drum",
+      "phonemes": [
+        "d",
+        "ɹ",
+        "ɐ",
+        "m"
+      ],
+      "level": "hard",
+      "choices": [
+        {
+          "word": "drum",
+          "picture": "🥁",
+          "phonemes": [
+            "d",
+            "ɹ",
+            "ɐ",
+            "m"
+          ]
+        },
+        {
+          "word": "duck",
+          "picture": "🦆",
+          "phonemes": [
+            "d",
+            "ɐ",
+            "k"
+          ]
+        },
+        {
+          "word": "ram",
+          "picture": "🐏",
+          "phonemes": [
+            "ɹ",
+            "æ",
+            "m"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Four phonemes, with two separate onset consonants; check local affricated realization.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-047",
+      "target": "fox",
+      "phonemes": [
+        "f",
+        "ɔ",
+        "k",
+        "s"
+      ],
+      "level": "hard",
+      "choices": [
+        {
+          "word": "fish",
+          "picture": "🐟",
+          "phonemes": [
+            "f",
+            "ɪ",
+            "ʃ"
+          ]
+        },
+        {
+          "word": "fox",
+          "picture": "🦊",
+          "phonemes": [
+            "f",
+            "ɔ",
+            "k",
+            "s"
+          ]
+        },
+        {
+          "word": "box",
+          "picture": "📦",
+          "phonemes": [
+            "b",
+            "ɔ",
+            "k",
+            "s"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Written x is two phonemes /k/ and /s/.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-048",
+      "target": "box",
+      "phonemes": [
+        "b",
+        "ɔ",
+        "k",
+        "s"
+      ],
+      "level": "hard",
+      "choices": [
+        {
+          "word": "book",
+          "picture": "📕",
+          "phonemes": [
+            "b",
+            "ʊ",
+            "k"
+          ]
+        },
+        {
+          "word": "fox",
+          "picture": "🦊",
+          "phonemes": [
+            "f",
+            "ɔ",
+            "k",
+            "s"
+          ]
+        },
+        {
+          "word": "box",
+          "picture": "📦",
+          "phonemes": [
+            "b",
+            "ɔ",
+            "k",
+            "s"
+          ]
+        }
+      ],
+      "correctIndex": 2,
+      "review": "Four phonemes, x is /k s/; distinguish fox and book.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-049",
+      "target": "axe",
+      "phonemes": [
+        "æ",
+        "k",
+        "s"
+      ],
+      "level": "hard",
+      "choices": [
+        {
+          "word": "axe",
+          "picture": "🪓",
+          "phonemes": [
+            "æ",
+            "k",
+            "s"
+          ]
+        },
+        {
+          "word": "ice",
+          "picture": "🧊",
+          "phonemes": [
+            "ɑe",
+            "s"
+          ]
+        },
+        {
+          "word": "egg",
+          "picture": "🥚",
+          "phonemes": [
+            "e",
+            "ɡ"
+          ]
+        }
+      ],
+      "correctIndex": 0,
+      "review": "Three phonemes, no initial consonant; x is /k s/.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    },
+    {
+      "id": "en-au-phoneme-source-050",
+      "target": "ox",
+      "phonemes": [
+        "ɔ",
+        "k",
+        "s"
+      ],
+      "level": "hard",
+      "choices": [
+        {
+          "word": "axe",
+          "picture": "🪓",
+          "phonemes": [
+            "æ",
+            "k",
+            "s"
+          ]
+        },
+        {
+          "word": "ox",
+          "picture": "🐂",
+          "phonemes": [
+            "ɔ",
+            "k",
+            "s"
+          ]
+        },
+        {
+          "word": "box",
+          "picture": "📦",
+          "phonemes": [
+            "b",
+            "ɔ",
+            "k",
+            "s"
+          ]
+        }
+      ],
+      "correctIndex": 1,
+      "review": "Three phonemes with LOT vowel; do not offer cow-family alternatives.",
+      "acceptance": {
+        "nativeSpeaker": false,
+        "segmentAudio": false,
+        "picture": false,
+        "runtime": false,
+        "playable": false
+      }
+    }
+  ]
+}
