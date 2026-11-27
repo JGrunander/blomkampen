@@ -50,3 +50,23 @@ it("activates the menu and a playable deck independently for each language as it
     expect(playableSoundRounds(language, mode)).toContainEqual(deck[0]);
   }
 });
+
+it.each([
+  ["sv-rim-prov-20261127", "Rim – provspel", "rhyme", 41],
+  ["sv-sista-ljud-prov-20261127", "Sista ljudet – provspel", "ending", 98],
+  ["sv-forsta-ljud-prov-20261127", "Avvikande första ljud – provspel", "oddOnset", 97],
+] as const)("loads registered Swedish preview bank %s through the menu", (id, label, mode, count) => {
+  const choose = vi.fn();
+  render(<SoundPlayModePicker language="sv" value="all" open onChange={choose} />);
+  fireEvent.click(screen.getByRole("button", { name: label }));
+  expect(choose).toHaveBeenCalledWith(mode, id);
+
+  const deck = createSoundPlayDeck(playableSoundRounds("sv", mode, id), mode, () => 0.41);
+  expect(deck).toHaveLength(count);
+  expect(new Set(deck.map(round => round[3]?.oralTaskId)).size).toBe(count);
+  for (const round of deck) {
+    expect(round[3]?.oralTaskId).toBeTruthy();
+    expect(round[2]).toContain(round[1]);
+  }
+  expect(playableSoundRounds("fi", mode, id)).toEqual([]);
+});
