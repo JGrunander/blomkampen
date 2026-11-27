@@ -1,0 +1,38 @@
+name: Spraklekar memory isolated QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spraklekar-memory-probe-qa.yml'
+      - 'scripts/probe-sv-memory-real-loader-20261127.cjs'
+permissions:
+  contents: read
+jobs:
+  memory-real-loader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned candidate and unchanged pending bank blobs
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-memory-two-word-registry-prep-20261126.json)" = 75393fe2fbd4cc66474b070e0206709bc82cbc44
+          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-memory-three-word-registry-prep-20261126.json)" = c7949ddb7888d9403d2bce4c6fffd0878eb4e56b
+          node --check scripts/probe-sv-memory-real-loader-20261127.cjs
+      - name: Run existing real-loader and menu probe in disposable worktree
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/probe-sv-memory-real-loader-20261127.cjs "$CANDIDATE_SHA"
+      - name: Check that probe never changes tracked files
+        if: always()
+        run: git diff --exit-code HEAD
