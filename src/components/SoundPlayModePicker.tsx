@@ -5,8 +5,8 @@ import { Check, ChevronDown, X } from "lucide-react";
 import { localSoundPlay } from "@/content/localSoundPlay";
 import { beginnerWords } from "@/content/beginnerWords";
 import type { ContentLanguage } from "@/content/validation";
-import { swedishPracticeModes, type PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
-import { englishModes } from "@/content/englishSoundPlay";
+import type { PracticeMode as SoundPlayMode } from "@/content/swedishListeningPath";
+import { soundPlayModesFor } from "@/content/soundPlayModes";
 
 const details: Partial<Record<SoundPlayMode, [string, string, string, string]>> = {
   beginner: ["Blomkampen nybörjare", "Tre bokstäver, fem val. Den sista övningen.", "Blomkampen beginner", "Three letters and five choices."],
@@ -142,7 +142,7 @@ const finnishDescriptions: Partial<Record<SoundPlayMode, string>> = {
 };
 export function soundPracticeLabel(language: ContentLanguage, mode: string) {
   if (mode === "beginner") return "Blomkampen nybörjare";
-  const modes = localSoundPlay(language)?.modes ?? (language === "en" ? englishModes : swedishPracticeModes);
+  const modes = soundPlayModesFor(language);
   // Local compound tasks use the "compounds" stage, while their selector uses "blend".
   const pickerMode = language !== "sv" && language !== "en" && mode === "compounds" ? "blend" : mode;
   const fallback = modes.find(item => item.value === pickerMode)?.label ?? mode;
@@ -178,7 +178,7 @@ export default function SoundPlayModePicker({ language = "sv", value, onChange, 
   const chinese = language === "zh-Hans";
   const japanese = language === "ja";
   const korean = language === "ko";
-  const modes: readonly { value: SoundPlayMode; label: string }[] = local?.modes ?? (english ? englishModes : swedishPracticeModes);
+  const modes: readonly { value: SoundPlayMode; label: string }[] = soundPlayModesFor(language);
   // Keep related skills adjacent, with each activity in its own grid cell.
   const harderOnset = modes.find(mode => mode.value === "oddOnset");
   const title = korean ? "연습을 골라요" : japanese ? "れんしゅうをえらぶ" : chinese ? "选择练习" : serbian ? "Изабери вежбу" : german ? "Übung auswählen" : french ? "Choisir une activité" : spanish ? "Elige un ejercicio" : danish ? "Vælg øvelse" : norwegian ? "Velg øvelse" : finnish ? "Valitse harjoitus" : english ? "Choose your practice" : language === "sv" ? "Välj träning" : local?.name ?? "Välj träning";
