@@ -1,0 +1,175 @@
+{
+  "id": "icelandic-startbank-review-decisions-02-20261127",
+  "owner": ":16",
+  "stage": "editorial-field-decisions-and-applied-swedish-clue-repairs-not-native-or-runtime-acceptance",
+  "baseMainAtPassStart": "690aba3c41c47797f0c63ef193dcf11e7eb627be",
+  "dependsOn": {
+    "pullRequest": 388,
+    "headBeforeThisBlock": "d30f2a4ce87cd50c3bf24cab71c9118a430470ee",
+    "startBankCommit": "d5b58e50d81915261c68da6ac296bb202f59ccdd",
+    "startBankDigest": "efa59508aa45dc3a624c62ffd2f3c9ae4d6570200a85c3c3a5b0a468d8902f43",
+    "batch01DecisionBlob": "c773bae9d14b64e86d6e19152f62bdc6491eea81",
+    "sourceRepairPullRequest": 398,
+    "integrationCandidatePullRequest": 403,
+    "integrationCandidateTreeBeforeReviewFiles": "284a0c06517acced47f9e1638165ab85702b6299"
+  },
+  "baselineSourceBlobs": {
+    "content/source/icelandic-01.json": "fe4a3cdd795ba198e82c04cccb97d9677e59899b",
+    "content/source/icelandic-03.json": "5eec387c137f39d08660d546f6af75918fa412b5",
+    "content/source/icelandic-11.json": "e5b59cd5beee27abe8de4fa81901177a0d67541c",
+    "content/source/icelandic-19.json": "96f375253bceb44eff31e99f9636cebf628d306e"
+  },
+  "scope": {
+    "level": "easy",
+    "reviewedItems": 30,
+    "firstEntryId": "is.ordinary.11.22",
+    "lastEntryId": "is.ordinary.22.23",
+    "easyQueueEditoriallyScreenedAfterThisBlock": 80,
+    "easyQueueTotal": 80,
+    "nextEntryId": "is.ordinary.01.01",
+    "nextLevel": "medium"
+  },
+  "reviewedItemIds": [
+    "is.ordinary.11.22",
+    "is.ordinary.11.28",
+    "is.ordinary.14.01",
+    "is.ordinary.14.03",
+    "is.ordinary.14.04",
+    "is.ordinary.14.11",
+    "is.ordinary.14.29",
+    "is.ordinary.15.05",
+    "is.ordinary.15.10",
+    "is.ordinary.15.20",
+    "is.ordinary.15.21",
+    "is.ordinary.15.28",
+    "is.ordinary.18.02",
+    "is.ordinary.18.03",
+    "is.ordinary.18.04",
+    "is.ordinary.18.05",
+    "is.ordinary.18.09",
+    "is.ordinary.18.11",
+    "is.ordinary.18.19",
+    "is.ordinary.18.32",
+    "is.ordinary.19.01",
+    "is.ordinary.19.03",
+    "is.ordinary.19.04",
+    "is.ordinary.19.05",
+    "is.ordinary.19.12",
+    "is.ordinary.19.13",
+    "is.ordinary.19.14",
+    "is.ordinary.22.15",
+    "is.ordinary.22.17",
+    "is.ordinary.22.23"
+  ],
+  "fieldDecisions": {
+    "stableIdSourceRowAndLevelScreened": 30,
+    "wordMeaningEditoriallyScreened": 30,
+    "easyLevelEditoriallyAccepted": 30,
+    "acceptedAnswerNormalizationScreened": 30,
+    "directSwedishClueAcceptedAsSaved": 28,
+    "directSwedishClueRepairPrepared": 2,
+    "directSwedishClueRepairApplied": 2,
+    "directIcelandicClueEditoriallyScreened": 30,
+    "vagueSwedishClueAcceptedAsSaved": 30,
+    "vagueIcelandicClueEditoriallyScreened": 30,
+    "lemmaGenderNumberBackedByRecordedPrimaryEvidence": 6,
+    "lemmaGenderNumberStillNeedsIndependentEvidence": 24,
+    "nativeIcelandicAcceptance": 0,
+    "voiceAndPronunciationAcceptance": 0,
+    "finalPublicationAccepted": 0
+  },
+  "primaryEvidenceBackedIds": [
+    "is.ordinary.11.22",
+    "is.ordinary.14.01",
+    "is.ordinary.14.03",
+    "is.ordinary.15.05",
+    "is.ordinary.15.10",
+    "is.ordinary.15.21"
+  ],
+  "preparedSwedishClueRepairs": [
+    {
+      "entryId": "is.ordinary.01.07",
+      "field": "hintTranslations.sv.vagueHint",
+      "previous": "En varm tröja kan börja sin resa när djurets päls klipps.",
+      "current": "En varm tröja kan börja sin resa när ullen klipps på ängen.",
+      "reason": "Päls var för ospecifikt för den valda fårbetydelsen; ull är materialet som används i övriga ledtrådar.",
+      "originDecision": "batch-01",
+      "status": "applied-in-source-and-review-batch"
+    },
+    {
+      "entryId": "is.ordinary.03.27",
+      "field": "hintTranslations.sv.vagueHint",
+      "previous": "Ett samtal.",
+      "current": "Två vänner turas om att berätta om sin dag.",
+      "reason": "Substantivfrasen ledde inte tydligt till handlingen tala.",
+      "originDecision": "batch-01",
+      "status": "applied-in-source-and-review-batch"
+    },
+    {
+      "entryId": "is.ordinary.03.32",
+      "field": "hintTranslations.sv.vagueHint",
+      "previous": "En present.",
+      "current": "På födelsedagen räcker du över ett paket som någon annan får behålla.",
+      "reason": "Substantivfrasen kunde peka på föremålet i stället för handlingen ge.",
+      "originDecision": "batch-01",
+      "status": "applied-in-source-and-review-batch"
+    },
+    {
+      "entryId": "is.ordinary.11.28",
+      "field": "hintTranslations.sv.hint",
+      "previous": "Simmar i kallt vatten",
+      "current": "Ett havsdjur med simfötter som ofta vilar på klippor eller is.",
+      "reason": "Den sparade direkta ledtråden var inte särskiljande nog för säl.",
+      "originDecision": "batch-02",
+      "status": "applied-in-source"
+    },
+    {
+      "entryId": "is.ordinary.19.12",
+      "field": "hintTranslations.sv.hint",
+      "previous": "En finare halsprydnad av tyg, som en äldre typ av slips.",
+      "current": "En lång, smal tygremsa som knyts runt halsen över en skjorta.",
+      "reason": "Bindi betyder slips; formuleringen äldre typ var missvisande.",
+      "originDecision": "batch-02",
+      "status": "applied-in-source"
+    }
+  ],
+  "heldForIndependentSenseEvidence": [
+    {
+      "entryId": "is.ordinary.18.11",
+      "displayWord": "SALAT",
+      "recordedSense": "lettuce",
+      "reason": "Källraden saknar oberoende belägg för att singularformen och den valda bladgrönsakssensen motsvarar konceptet, skilt från färdig salladsrätt."
+    }
+  ],
+  "combinedEasyReviewStatus": {
+    "editoriallyScreened": 80,
+    "recordedPrimaryLemmaGenderNumberEvidence": 19,
+    "stillNeedsIndependentLemmaGenderNumberEvidence": 61,
+    "swedishDirectCluesEditoriallyResolved": 80,
+    "swedishVagueCluesEditoriallyResolved": 80,
+    "nativeIcelandicAcceptance": 0,
+    "voiceAndPronunciationAcceptance": 0,
+    "finalPublicationAccepted": 0
+  },
+  "counting": {
+    "reusedExistingVocabularyReviewedThisBlock": 30,
+    "reusedExistingVocabularyReviewedAcrossEasyQueue": 80,
+    "newlyAuthoredVocabulary": 0,
+    "preparedSwedishClueTextRepairs": 5,
+    "appliedSwedishClueTextRepairs": 5,
+    "independentlyAcceptedStartBankVocabulary": 0,
+    "newMainVocabulary": 0,
+    "newVerifiedPlayableProductionVocabulary": 0
+  },
+  "guardrails": {
+    "doesNotChangeEntryIds": true,
+    "doesNotChangeWords": true,
+    "doesNotChangeLevels": true,
+    "doesNotModifySourceBank": true,
+    "sourceBankRepairsAppliedByDependency": true,
+    "doesNotOpenActivationGate": true,
+    "doesNotClaimNativeAcceptance": true,
+    "doesNotClaimVoiceAcceptance": true,
+    "doesNotChangeBornholmslek": true
+  }
+}
