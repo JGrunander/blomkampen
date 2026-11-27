@@ -151,15 +151,10 @@
   margin: 0;
   --control-height: 44px;
   padding-block: clamp(12px, 2dvh, 20px);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .main-keyboard-controls .keyboard-layout-switch,
 .main-keyboard-controls .keyboard-layout-switch + button {
   box-sizing: border-box;
-  width: 100%;
   height: var(--control-height);
   min-height: var(--control-height);
 }
@@ -182,5 +177,6 @@
     gap: 3px;
     font-size: 12px;
   }
-  .main-keyboard-controls .keyboard-layout-switch + button svg { width: 20px; height: 20px; }
+  .main-keyboard-controls .new-word-icon { width: 20px; height: 20px; }
+  .main-keyboard-controls .new-word-icon svg { width: 13px; height: 13px; }
 }
