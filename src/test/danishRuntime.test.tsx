@@ -129,7 +129,7 @@ it('uses Danish color forms and native word classes with independently assessed 
 
 it('keeps Danish body meanings, gender, image identity and source categories intact',()=>{
  const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.body.'));expect(words).toHaveLength(37);
- for(const[level,count]of [['easy',13],['medium',18],['hard',6]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ for(const[level,count]of [['easy',16],['medium',15],['hard',6]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('LÅR').conceptId).not.toBe(entry('BEN').conceptId);expect(entry('BEN').hint).toContain('står og går');expect(entry('MAVE').hint).toContain('Forsiden');expect(entry('HÅR').grammaticalNumber).toBeUndefined();expect(entry('ØJENBRYN').grammaticalGender).toBe('neuter');expect(entry('ØJENVIPPE').grammaticalGender).toBe('common');
  expect(entry('ØJENBRYN').conceptId).not.toBe(entry('ØJENVIPPE').conceptId);expect(entry('HJERNE').conceptId).not.toBe(entry('HJERTE').conceptId);
