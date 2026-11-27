@@ -1160,13 +1160,15 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const newWordControl = (
     <button type="button" onClick={handleNewWord} aria-label={newWordLabel} title={newWordLabel}
       className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
-      <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />
+      <span aria-hidden="true" className="new-word-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-400 shadow-sm sm:h-8 sm:w-8">
+        <RotateCcw className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-white" strokeWidth={3} />
+      </span>
       <span className="whitespace-nowrap">{newWordLabel}</span>
     </button>
   );
 
   return (
-    <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
+    <div data-screen-layout={screenFit.large ? "large" : "mobile"} data-game-mode={soundPlay ? "sound" : "word"} data-size-mode={autoView ? "auto" : "manual"} data-fullscreen={isFullscreen || undefined} className="word-game-shell min-h-screen min-h-[100dvh] relative overflow-x-auto select-none" style={{ WebkitTapHighlightColor: 'transparent' }}>
       {!hasCustomWords && !isSharedCategory && !new URLSearchParams(window.location.search).has('entry') && !new URLSearchParams(window.location.search).has('preview') && <GameStartChoice
         language={language}
         onOpenChange={setStartDialogOpen}
@@ -1332,13 +1334,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               }} />}
               <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
-{soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
-                setSoundCategoryId(categoryId);
-                setMobileGameSettingsOpen(false);
-                setSoundPlayMode(mode);
-                setSoundPlaySelection(selection => selection + 1);
-              }} />}
-              <GameCategorySelector
+<GameCategorySelector
                 language={language}
                 hintLanguage={hintLanguage}
                 wordFilter={wordFilter}
@@ -1348,6 +1344,12 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
                 toddlerInputMode={toddlerInputMode}
                 onToddlerInputModeChange={value => { setToddlerInputMode(value); setMobileGameSettingsOpen(false); }}
               />
+              {soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
+                setSoundCategoryId(categoryId);
+                setMobileGameSettingsOpen(false);
+                setSoundPlayMode(mode);
+                setSoundPlaySelection(selection => selection + 1);
+              }} />}
 
 
           {!soundPlay && !hasCustomWords && <DifficultySettings
