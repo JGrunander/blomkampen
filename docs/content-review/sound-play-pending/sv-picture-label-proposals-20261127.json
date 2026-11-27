@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "status": "pending-review",
+  "workstream": "sound-play",
+  "language": "sv",
+  "parent": "ce0caba6a3bd0e36daa7273fa5495d74969af7eb",
+  "main": "173dce405abe1fb08af519b2f4a4b58e3e2ef608",
+  "sourceBlobs": {
+    "src/content/soundPlay/pending-review/sv-rhyme-registry-prep-20261126.json": "d564de968974e0e5798465e40fa10a6f7ba687c8",
+    "src/content/soundPlay/pending-review/sv-ending-registry-prep-20261126.json": "1b84394badeeb655239f713e703c8e97cc9b5064",
+    "src/content/soundPlay/pending-review/sv-oddOnset-registry-prep-20261126.json": "812f50efaf9fdf6d0c5c40191c36280242a7842b",
+    "src/content/swedishSoundPlayWords.ts": "b31216361b01a14dbbacf4963c31972b38cca8d4",
+    "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "src/content/swedishOralChallenges.ts": "323434956f4e4ab1f104ad99b56f79daf7915276",
+    "src/content/swedishListeningPath.ts": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe",
+    "src/content/swedishPictureOverrides.ts": "9ecd0a554ec33de84a43affef971b7ed09b767b9",
+    "src/content/soundPlayBankRegistry.ts": "f3e9b74442e6be16b53038a3432e271bb0268233"
+  },
+  "scope": "18 alternativa payloads för befintliga 236 ID; välj original ELLER förslag, aldrig båda. Inga ändrade källbanker eller provgodkännanden. Matcha mot äldre öppna utkast före användning. Ny #397-fixtureproveniens och full runtime/QA behövs vid ändring.",
+  "proposals": [
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-20261123-012",
+      "reason": "Fiol/violin ändrar första ljud /f/ till /v/. Fisk ersätter fiol i det matchande paret.",
+      "original": {
+        "id": "sv-odd-20261123-012",
+        "spokenPrompt": "penna … fiol … fluga",
+        "answer": "penna",
+        "options": [
+          "penna",
+          "fiol",
+          "fluga"
+        ],
+        "answerExplanation": "Fiol och fluga börjar med f-ljudet. Penna börjar med p-ljudet."
+      },
+      "replacement": {
+        "id": "sv-odd-20261123-012",
+        "spokenPrompt": "penna … fisk … fluga",
+        "answer": "penna",
+        "options": [
+          "penna",
+          "fisk",
+          "fluga"
+        ],
+        "answerExplanation": "Fisk och fluga börjar med f-ljudet. Penna börjar med p-ljudet."
+      },
+      "phonemes": {
+        "penna": "p",
+        "fisk": "f",
+        "fluga": "f"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-20261123-022",
+      "reason": "Lampans fallback är en glödlampa; /g/ kan bryta l-paret.",
+      "original": {
+        "id": "sv-odd-20261123-022",
+        "spokenPrompt": "lampa … tåg … lejon",
+        "answer": "tåg",
+        "options": [
+          "lampa",
+          "tåg",
+          "lejon"
+        ],
+        "answerExplanation": "Lampa och lejon börjar med l-ljudet. Tåg börjar med t-ljudet."
+      },
+      "replacement": {
+        "id": "sv-odd-20261123-022",
+        "spokenPrompt": "linjal … tåg … lejon",
+        "answer": "tåg",
+        "options": [
+          "linjal",
+          "tåg",
+          "lejon"
+        ],
+        "answerExplanation": "Linjal och lejon börjar med l-ljudet. Tåg börjar med t-ljudet."
+      },
+      "phonemes": {
+        "linjal": "l",
+        "tåg": "t",
+        "lejon": "l"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-20261123-024",
+      "reason": "Trots ensamt lammmotiv kan får vara en naturlig benämning (/f/).",
+      "original": {
+        "id": "sv-odd-20261123-024",
+        "spokenPrompt": "myra … lamm … lejon",
+        "answer": "myra",
+        "options": [
+          "myra",
+          "lamm",
+          "lejon"
+        ],
+        "answerExplanation": "Lamm och lejon börjar med l-ljudet. Myra börjar med m-ljudet."
+      },
+      "replacement": {
+        "id": "sv-odd-20261123-024",
+        "spokenPrompt": "myra … linjal … lejon",
+        "answer": "myra",
+        "options": [
+          "myra",
+          "linjal",
+          "lejon"
+        ],
+        "answerExplanation": "Linjal och lejon börjar med l-ljudet. Myra börjar med m-ljudet."
+      },
+      "phonemes": {
+        "myra": "m",
+        "linjal": "l",
+        "lejon": "l"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-20261123-030",
+      "reason": "Nalle kan kallas björn/teddybjörn.",
+      "original": {
+        "id": "sv-odd-20261123-030",
+        "spokenPrompt": "citron … nalle … nyckel",
+        "answer": "citron",
+        "options": [
+          "citron",
+          "nalle",
+          "nyckel"
+        ],
+        "answerExplanation": "Nalle och nyckel börjar med n-ljudet. Citron börjar med s-ljudet."
+      },
+      "replacement": {
+        "id": "sv-odd-20261123-030",
+        "spokenPrompt": "citron … noshörning … nyckel",
+        "answer": "citron",
+        "options": [
+          "citron",
+          "noshörning",
+          "nyckel"
+        ],
+        "answerExplanation": "Noshörning och nyckel börjar med n-ljudet. Citron börjar med s-ljudet."
+      },
+      "phonemes": {
+        "citron": "s",
+        "noshörning": "n",
+        "nyckel": "n"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-20261123-043",
+      "reason": "Skobilden visar sportsko/gymnastiksko. Sax minskar risken för j-ljud i s-paret.",
+      "original": {
+        "id": "sv-odd-20261123-043",
+        "spokenPrompt": "skola … hund … sko",
+        "answer": "hund",
+        "options": [
+          "skola",
+          "hund",
+          "sko"
+        ],
+        "answerExplanation": "Skola och sko börjar med s-ljudet. Hund börjar med h-ljudet."
+      },
+      "replacement": {
+        "id": "sv-odd-20261123-043",
+        "spokenPrompt": "skola … hund … sax",
+        "answer": "hund",
+        "options": [
+          "skola",
+          "hund",
+          "sax"
+        ],
+        "answerExplanation": "Skola och sax börjar med s-ljudet. Hund börjar med h-ljudet."
+      },
+      "phonemes": {
+        "skola": "s",
+        "hund": "h",
+        "sax": "s"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-104",
+      "reason": "Bläckfiskens bild kan benämnas åttaarmad bläckfisk.",
+      "original": {
+        "id": "sv-odd-onset-20261123-104",
+        "spokenPrompt": "ballong … räv … bläckfisk",
+        "answer": "räv",
+        "options": [
+          "ballong",
+          "räv",
+          "bläckfisk"
+        ],
+        "answerExplanation": "Bläckfisk och ballong börjar med /b/. Räv börjar med /r/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-104",
+        "spokenPrompt": "ballong … räv … bok",
+        "answer": "räv",
+        "options": [
+          "ballong",
+          "räv",
+          "bok"
+        ],
+        "answerExplanation": "Ballong och bok börjar med b-ljudet. Räv börjar med r-ljudet."
+      },
+      "phonemes": {
+        "ballong": "b",
+        "räv": "r",
+        "bok": "b"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-106",
+      "reason": "Klocka kan kallas ur.",
+      "original": {
+        "id": "sv-odd-onset-20261123-106",
+        "spokenPrompt": "mus … katt … klocka",
+        "answer": "mus",
+        "options": [
+          "mus",
+          "katt",
+          "klocka"
+        ],
+        "answerExplanation": "Katt och klocka börjar med /k/. Mus börjar med /m/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-106",
+        "spokenPrompt": "mus … katt … kanin",
+        "answer": "mus",
+        "options": [
+          "mus",
+          "katt",
+          "kanin"
+        ],
+        "answerExplanation": "Katt och kanin börjar med k-ljudet. Mus börjar med m-ljudet."
+      },
+      "phonemes": {
+        "mus": "m",
+        "katt": "k",
+        "kanin": "k"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-117",
+      "reason": "Flaska har nappflaskans fallback; n-ljud i stället för f.",
+      "original": {
+        "id": "sv-odd-onset-20261123-117",
+        "spokenPrompt": "fisk … flaska … ros",
+        "answer": "ros",
+        "options": [
+          "fisk",
+          "flaska",
+          "ros"
+        ],
+        "answerExplanation": "Fisk och flaska börjar med /f/. Ros börjar med /r/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-117",
+        "spokenPrompt": "fisk … fönster … ros",
+        "answer": "ros",
+        "options": [
+          "fisk",
+          "fönster",
+          "ros"
+        ],
+        "answerExplanation": "Fisk och fönster börjar med f-ljudet. Ros börjar med r-ljudet."
+      },
+      "phonemes": {
+        "fisk": "f",
+        "fönster": "f",
+        "ros": "r"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-122",
+      "reason": "Skobilden kan kallas gymnastiksko.",
+      "original": {
+        "id": "sv-odd-onset-20261123-122",
+        "spokenPrompt": "snigel … räka … sko",
+        "answer": "räka",
+        "options": [
+          "snigel",
+          "räka",
+          "sko"
+        ],
+        "answerExplanation": "Sko och snigel börjar med /s/. Räka börjar med /r/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-122",
+        "spokenPrompt": "snigel … räka … sol",
+        "answer": "räka",
+        "options": [
+          "snigel",
+          "räka",
+          "sol"
+        ],
+        "answerExplanation": "Snigel och sol börjar med s-ljudet. Räka börjar med r-ljudet."
+      },
+      "phonemes": {
+        "snigel": "s",
+        "räka": "r",
+        "sol": "s"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-127",
+      "reason": "Glödlampa och blad är möjliga benämningar av lampa/löv; båda kan förstöra l-paret.",
+      "original": {
+        "id": "sv-odd-onset-20261123-127",
+        "spokenPrompt": "fisk … lampa … löv",
+        "answer": "fisk",
+        "options": [
+          "fisk",
+          "lampa",
+          "löv"
+        ],
+        "answerExplanation": "Lampa och löv börjar med /l/. Fisk börjar med /f/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-127",
+        "spokenPrompt": "fisk … lejon … linjal",
+        "answer": "fisk",
+        "options": [
+          "fisk",
+          "lejon",
+          "linjal"
+        ],
+        "answerExplanation": "Lejon och linjal börjar med l-ljudet. Fisk börjar med f-ljudet."
+      },
+      "phonemes": {
+        "fisk": "f",
+        "lejon": "l",
+        "linjal": "l"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-128",
+      "reason": "Lama/alpacka är en känd bildrisk.",
+      "original": {
+        "id": "sv-odd-onset-20261123-128",
+        "spokenPrompt": "lama … tomat … lejon",
+        "answer": "tomat",
+        "options": [
+          "lama",
+          "tomat",
+          "lejon"
+        ],
+        "answerExplanation": "Lejon och lama börjar med /l/. Tomat börjar med /t/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-128",
+        "spokenPrompt": "linjal … tomat … lejon",
+        "answer": "tomat",
+        "options": [
+          "linjal",
+          "tomat",
+          "lejon"
+        ],
+        "answerExplanation": "Linjal och lejon börjar med l-ljudet. Tomat börjar med t-ljudet."
+      },
+      "phonemes": {
+        "linjal": "l",
+        "tomat": "t",
+        "lejon": "l"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-132",
+      "reason": "Hink kan regionalt heta spann.",
+      "original": {
+        "id": "sv-odd-onset-20261123-132",
+        "spokenPrompt": "hink … häst … mus",
+        "answer": "mus",
+        "options": [
+          "hink",
+          "häst",
+          "mus"
+        ],
+        "answerExplanation": "Hink och häst börjar med /h/. Mus börjar med /m/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-132",
+        "spokenPrompt": "hund … häst … mus",
+        "answer": "mus",
+        "options": [
+          "hund",
+          "häst",
+          "mus"
+        ],
+        "answerExplanation": "Hund och häst börjar med h-ljudet. Mus börjar med m-ljudet."
+      },
+      "phonemes": {
+        "hund": "h",
+        "häst": "h",
+        "mus": "m"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-148",
+      "reason": "Granbilden kan heta träd, och delar fallback med skog.",
+      "original": {
+        "id": "sv-odd-onset-20261123-148",
+        "spokenPrompt": "bil … gran … gurka",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "gran",
+          "gurka"
+        ],
+        "answerExplanation": "Gran och gurka börjar med /g/. Bil börjar med /b/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-148",
+        "spokenPrompt": "bil … groda … gurka",
+        "answer": "bil",
+        "options": [
+          "bil",
+          "groda",
+          "gurka"
+        ],
+        "answerExplanation": "Groda och gurka börjar med g-ljudet. Bil börjar med b-ljudet."
+      },
+      "phonemes": {
+        "bil": "b",
+        "groda": "g",
+        "gurka": "g"
+      }
+    },
+    {
+      "mode": "oddOnset",
+      "id": "sv-odd-onset-20261123-150",
+      "reason": "Nalle/björn kan bryta n-paret.",
+      "original": {
+        "id": "sv-odd-onset-20261123-150",
+        "spokenPrompt": "nalle … noshörning … sol",
+        "answer": "sol",
+        "options": [
+          "nalle",
+          "noshörning",
+          "sol"
+        ],
+        "answerExplanation": "Nalle och noshörning börjar med /n/. Sol börjar med /s/."
+      },
+      "replacement": {
+        "id": "sv-odd-onset-20261123-150",
+        "spokenPrompt": "nyckel … noshörning … sol",
+        "answer": "sol",
+        "options": [
+          "nyckel",
+          "noshörning",
+          "sol"
+        ],
+        "answerExplanation": "Nyckel och noshörning börjar med n-ljudet. Sol börjar med s-ljudet."
+      },
+      "phonemes": {
+        "nyckel": "n",
+        "noshörning": "n",
+        "sol": "s"
+      }
+    },
+    {
+      "mode": "ending",
+      "id": "sv-ending-20261122-111",
+      "reason": "Ris kan benämnas risgryn, n-ljud.",
+      "original": {
+        "id": "sv-ending-20261122-111",
+        "spokenPrompt": "ananas",
+        "answer": "ris",
+        "options": [
+          "cykel",
+          "ris",
+          "räv"
+        ],
+        "answerExplanation": "ananas och ris slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-111",
+        "spokenPrompt": "ananas",
+        "answer": "mus",
+        "options": [
+          "cykel",
+          "mus",
+          "räv"
+        ],
+        "answerExplanation": "Ananas och mus slutar med s-ljudet."
+      },
+      "phonemes": {
+        "ananas": "s",
+        "cykel": "l",
+        "mus": "s",
+        "räv": "v"
+      }
+    },
+    {
+      "mode": "ending",
+      "id": "sv-ending-20261122-147",
+      "reason": "Löv kan kallas blad, d-ljud. Kniv (även kökskniv) slutar på v.",
+      "original": {
+        "id": "sv-ending-20261122-147",
+        "spokenPrompt": "oliv",
+        "answer": "löv",
+        "options": [
+          "sol",
+          "löv",
+          "ren"
+        ],
+        "answerExplanation": "oliv och löv slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-147",
+        "spokenPrompt": "oliv",
+        "answer": "kniv",
+        "options": [
+          "sol",
+          "kniv",
+          "ren"
+        ],
+        "answerExplanation": "Oliv och kniv slutar med v-ljudet."
+      },
+      "phonemes": {
+        "oliv": "v",
+        "sol": "l",
+        "kniv": "v",
+        "ren": "n"
+      }
+    },
+    {
+      "mode": "ending",
+      "id": "sv-ending-20261122-178",
+      "reason": "Löv/blad ger v/d. Räv slutar på v och de andra s/m.",
+      "original": {
+        "id": "sv-ending-20261122-178",
+        "spokenPrompt": "lov",
+        "answer": "löv",
+        "options": [
+          "löv",
+          "hus",
+          "lamm"
+        ],
+        "answerExplanation": "lov och löv slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-178",
+        "spokenPrompt": "lov",
+        "answer": "räv",
+        "options": [
+          "räv",
+          "hus",
+          "lamm"
+        ],
+        "answerExplanation": "Lov och räv slutar med v-ljudet."
+      },
+      "phonemes": {
+        "lov": "v",
+        "räv": "v",
+        "hus": "s",
+        "lamm": "m"
+      }
+    },
+    {
+      "mode": "ending",
+      "id": "sv-ending-20261122-192",
+      "reason": "Ris/risgryn riskerar s/n.",
+      "original": {
+        "id": "sv-ending-20261122-192",
+        "spokenPrompt": "adress",
+        "answer": "ris",
+        "options": [
+          "lamm",
+          "tåg",
+          "ris"
+        ],
+        "answerExplanation": "adress och ris slutar med samma ljud."
+      },
+      "replacement": {
+        "id": "sv-ending-20261122-192",
+        "spokenPrompt": "adress",
+        "answer": "buss",
+        "options": [
+          "lamm",
+          "tåg",
+          "buss"
+        ],
+        "answerExplanation": "Adress och buss slutar med s-ljudet."
+      },
+      "phonemes": {
+        "adress": "s",
+        "lamm": "m",
+        "tåg": "g",
+        "buss": "s"
+      }
+    }
+  ],
+  "additionalHolds": [
+    {
+      "id": "sv-rhyme-20261123-034",
+      "note": "Ask/mask, maskens bild kan benämnas daggmask. Kontrollera faktiskt betonad rimdel i barnets ord och röst."
+    },
+    {
+      "id": "sv-rhyme-20261123-050",
+      "note": "Aska/flaska: nappflaska är naturlig alternativ benämning; kontrollera rimupplevelse eller byt bild."
+    },
+    {
+      "id": "sv-odd-20261123-031",
+      "note": "Lampa som udda svar: l/g är båda olika från n; inte samma facitrisk som lampa i matchande l-par. Behåll tills bildprov."
+    },
+    {
+      "id": "sv-odd-20261123-039",
+      "note": "Lampa/glödlampa som udda svar: l/g är båda olika från r. Behåll tills bildprov."
+    },
+    {
+      "id": "sv-odd-20261123-040",
+      "note": "Lampa/glödlampa som udda svar: l/g är båda olika från s. Behåll tills bildprov."
+    },
+    {
+      "id": "sv-odd-20261123-049",
+      "note": "Väska/handväska och vatten/droppar. V-paret kräver upplästa namn och begriplig bild, ingen automatisk ometikettering."
+    },
+    {
+      "id": "sv-odd-20261123-050",
+      "note": "Vindruva/druva kan bryta v-paret; nalle/björn förblir udda relativt v. Håll gruppen för bildprov."
+    },
+    {
+      "id": "sv-odd-onset-20261123-143",
+      "note": "Vattenmelon/melon i v-paret; varg/hund är också en bildrisk. Kontrollera uttalade ord, bild och alternativ."
+    },
+    {
+      "id": "sv-odd-onset-20261123-144",
+      "note": "Vindruva/druva och väska/handväska i v-paret. Håll för faktisk bild- och röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-133",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-134",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-135",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-136",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-137",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-138",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-157",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-167",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-177",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-187",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    },
+    {
+      "id": "sv-ending-20261122-197",
+      "note": "R-ljud i olika fonetiska positioner och regionala röster: behåll som separat faktisk sv-SE-röstkontroll."
+    }
+  ],
+  "acceptance": {
+    "editorialModelScreening": true,
+    "independentLanguage": false,
+    "actualVoice": false,
+    "actualRenderedImages": false,
+    "runtime": false,
+    "production": false
+  },
+  "mainPictureComparison": {
+    "blob": "015d126ed4cb04888f382e2377e314333d293ad5",
+    "words": 47,
+    "allSame": true
+  },
+  "verification": {
+    "checks": 1065,
+    "ids": 236,
+    "proposals": 18,
+    "odd": 14,
+    "ending": 4,
+    "hold": 20,
+    "baseOdd": 16,
+    "baseEnding": 24,
+    "scope": "V8 structural/proposal overlay check using exact source files, curated phoneme classes and current main's authored 16 oddOnset/24 ending base rows. Not Vitest, actual audio or full older-draft semantic dedup."
+  }
+}
