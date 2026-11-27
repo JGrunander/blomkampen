@@ -94,7 +94,7 @@ const countHintButton: Record<ContentLanguage, string> = {
   sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
 };
 
-export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; onCourseComplete?: () => void }) {
+export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", categoryId, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
   const finnish = language === "fi";
@@ -119,7 +119,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   // One short playback command per language, including the accessible button name.
   const challengeVoice = soundChallengeVoiceCopy[language];
   const [cycle,setCycle]=useState(0);
-  const sessionKey=language+":"+trainingMode;
+  const sessionKey=JSON.stringify([language, trainingMode, categoryId]);
   const adaptiveBlend=language==="sv"&&trainingMode==="compounds";
   const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
   const blendProgress=useRef({...initialBlendProgress});
@@ -150,14 +150,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
   const generatedRounds=useMemo(()=>{
-    const bank=playableSoundRounds(language,trainingMode);
+    const bank=playableSoundRounds(language,trainingMode,categoryId);
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
     // for the first *visible* question in the adaptive level.
     const eligible=adaptiveBlend
       ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
       :bank;
-    const deck = createSoundPlayDeck(eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
+    const deck = createSoundPlayDeck(categoryId && eligible.length === 0 ? bank : eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
     let previousPosition = lastRhymePosition.current?.session === sessionKey
       ? lastRhymePosition.current.position
       : -1;
@@ -176,7 +176,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       previousPosition = nextPosition;
       return [round[0], round[1], choices, round[3]];
     });
-  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey]);
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey,categoryId]);
   const deckKey = JSON.stringify([sessionKey, cycle, blendLevel]);
   const [restoredDeck, setRestoredDeck] = useState<{key: string; rounds: SoundPlayRound[]} | null>(null);
   const rounds = restoredDeck?.key === deckKey ? restoredDeck.rounds : generatedRounds;
@@ -581,7 +581,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
           className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span className="min-w-0 [overflow-wrap:anywhere]">{replayLabel}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
         <div className="min-w-0 w-full flex justify-start">
           <Button ref={nextButtonRef} onClick={next} title={actionLabel} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
@@ -589,7 +589,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </Button>
         </div>
       </div>
-        {audioIssue && <p role="status" className="text-red-700 font-bold text-center">({language === "sv" && audioIssue === objectSoundCopy.sv.error ? 'Ljudet kunde inte spelas – tryck på "Hör ljudet" igen' : (audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue)})</p>}
+        {audioIssue && <p role="status" className="text-red-700 font-bold text-center">({language === "sv" && audioIssue === objectSoundCopy.sv.error ? 'Ljudet kunde inte spelas – tryck på "Hör" igen' : (audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue)})</p>}
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
           <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
           <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="sound-play-count-tap flex min-h-[74.8px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20.4px] border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-[10.2px] text-[0.85rem] font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-[81.6px] sm:text-[0.95625rem]">

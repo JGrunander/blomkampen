@@ -11,3 +11,11 @@ export const approvedSoundPlayBankEntries = readApprovedSoundPlayBanks(banks, id
   `/src/assets/bornholmslek/ljud/${id}.mp3` in clips ||
   `/src/assets/bornholmslek/ljud/${id}.wav` in clips
 ));
+
+export function approvedCategoriesFor(language: import("./validation").ContentLanguage) {
+  const options = new Map<string, { id: string; label: string; mode: import("./swedishListeningPath").PracticeMode }>();
+  for (const { language: locale, category, mode } of approvedSoundPlayBankEntries) {
+    if (locale === language && category) options.set(category.id, { ...category, mode });
+  }
+  return [...options.values()];
+}

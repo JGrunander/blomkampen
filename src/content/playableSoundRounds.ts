@@ -237,7 +237,12 @@ function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode):
 
 
 
-export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
+export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode, categoryId?: string): SoundPlayRound[] {
+  if (categoryId !== undefined) {
+    return approvedSoundPlayBankEntries.filter(entry =>
+      entry.language === language && entry.mode === mode && entry.category?.id === categoryId
+    ).map(entry => entry.round);
+  }
   const existing = existingSoundPlayRounds(language, mode);
   const approved = soundPlayBankRounds(approvedSoundPlayBankEntries, language, mode);
   if (approved.length === 0) return existing;
