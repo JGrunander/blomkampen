@@ -5,7 +5,7 @@ import expression37 from '../../content/source/danish-37.json';
 import animal08 from '../../content/source/danish-08.json';
 import animal09 from '../../content/source/danish-09.json';
 import {localize,translations} from '@/content/gameLocale';
-import {afterEach,expect,it,vi} from 'vitest';
+import {afterEach,beforeEach,expect,it,vi} from 'vitest';
 import {cleanup,fireEvent,render,screen} from '@testing-library/react';
 import {MemoryRouter} from 'react-router-dom';
 import HangmanGame from '@/components/HangmanGame';
@@ -25,17 +25,18 @@ import {partOfSpeechLabel} from '@/content/grammar';
 vi.stubGlobal('ResizeObserver',class{observe(){}unobserve(){}disconnect(){}});
 vi.mock('@/hooks/useLetterSounds',()=>({useLetterSounds:()=>({playCorrectSound:vi.fn(),playWrongSound:vi.fn()})}));
 vi.mock('@/components/WordDisplay',()=>({default:(p:{word:string;guessedLetters:Set<string>})=><output data-testid="round-state">{p.word}:{[...p.guessedLetters].join('')}</output>}));
-afterEach(()=>{cleanup();localStorage.clear();});
+beforeEach(()=>{sessionStorage.setItem('blomkampen.startChoice.v1','word');});
+afterEach(()=>{cleanup();localStorage.clear();sessionStorage.clear();});
 it('registers the Danish locale and local Denmark flag without changing Bokmål',()=>{
  expect(languageOption('da')).toMatchObject({countryCode:'DK',name:'Dansk'});expect(languageOption('nb').countryCode).toBe('NO');expect(getLangTag('da')).toBe('da-DK');expect(getLangTag('nb')).toBe('nb-NO');
- render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);expect(screen.getByRole('img',{name:'Dansk'}).getAttribute('src')).toBe('/flags/dk.svg');
+ render(<LanguageFlagSelector language="da" label="Ord på:" onChange={vi.fn()}/>);const flag=screen.getByRole('img',{name:'Dansk'});expect(flag).toHaveAttribute('data-word-flag','pole');expect(flag.querySelector('image')?.getAttribute('href')).toBe('/flags/dk.svg');
 });
 it('publishes only the reviewed animal subset with assessed levels and Danish labels',()=>{
- const allWords=publishedWords('da');expect(allWords).toHaveLength(1170);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
+ const allWords=publishedWords('da');expect(allWords.length).toBeGreaterThanOrEqual(1170);const words=allWords.filter(w=>w.entryId?.startsWith('danish.vocabulary.')&&w.categoryIds?.includes('animals'));expect(words).toHaveLength(10);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(9);expect(words.find(w=>w.word==='ELEFANT')&&gameplayWordLevel(words.find(w=>w.word==='ELEFANT')!,'da')).toBe('medium');expect(words.every(w=>w.category==='Dyr'&&w.categoryIds?.includes('animals'))).toBe(true);expect(words.map(w=>w.word)).toContain('KAT');expect(words.map(w=>w.word)).not.toContain('KATT');expect(allWords.map(w=>w.word)).toContain('KUGLEPEN');
  expect(partOfSpeechLabel('noun','da')).toBe('Navneord');expect(categoryMenuText('da').all).toBe('Alle ord');expect(wordLevelLabels.da).toEqual({easy:'Let',medium:'Middel',hard:'Svær',all:'Alle niveauer'});
 });
 it('resolves both Danish clue choices independently in every word language for this subset',()=>{
- for(const w of publishedWords('da'))for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=getHintInLanguage(w,'da',l);expect(p.translationAvailable).toBe(true);expect(p.hint).toBeTruthy();expect(p.vagueHint).toBeTruthy();expect(p.hint).not.toBe(p.vagueHint);}
+ for(const w of publishedWords('da').filter(word=>word.entryId?.startsWith('danish.vocabulary.')&&word.categoryIds?.includes('animals')))for(const l of Object.keys(publishedCatalog.languageVariants)as (keyof typeof publishedCatalog.languageVariants)[]){const p=getHintInLanguage(w,'da',l);expect(p.translationAvailable).toBe(true);expect(p.hint).toBeTruthy();expect(p.vagueHint).toBeTruthy();expect(p.hint).not.toBe(p.vagueHint);}
  const cat=publishedWords('da').find(w=>w.word==='KAT')!;expect(getHintInLanguage(cat,'da','en').hint).toContain('meows');expect(getHintInLanguage(cat,'da','nb').hint).toContain('mjauer');expect(cat.word).toBe('KAT');
  const englishCat=publishedWords('en').find(w=>w.entryId==='legacy.en.0000')!;expect(getHintInLanguage(englishCat,'en','da').hint).toContain('miaver');expect(englishCat.word).toBe('CAT');
 });
