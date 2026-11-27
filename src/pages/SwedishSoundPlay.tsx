@@ -585,8 +585,8 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
         </button>
         <div className="min-w-0 w-full flex justify-start">
           <Button ref={nextButtonRef} onClick={next} title={actionLabel} data-undo-glow={undo.canUndo || undefined} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
-            <span ref={nextTextRef} aria-hidden="true" className="font-black" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{actionLabel}</span>
-            <span className="inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center text-[18px] leading-none" aria-hidden="true">
+            <span ref={nextTextRef} aria-hidden="true" className={undo.canUndo ? "font-black" : "text-sm font-black"} style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{actionLabel}</span>
+            <span className={`inline-flex shrink-0 items-center justify-center leading-none ${undo.canUndo ? "h-[18px] w-[18px]" : "h-5 w-5 text-xl"}`} aria-hidden="true">
               {undo.canUndo ? <RotateCcw className="h-full w-full" strokeWidth={2.75} /> : "👉"}
             </span>
           </Button>
