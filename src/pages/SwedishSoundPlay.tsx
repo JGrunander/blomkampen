@@ -1,3 +1,4 @@
+import RoundUndoButton from "@/components/RoundUndoButton";
 import { NEW_WORD_UNDO_MS, useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
@@ -10,7 +11,7 @@ import {soundTapReveal} from "@/content/soundTapReveal";
 import {helpForSoundRound, questionForSoundRound, replayLabelForSoundRound} from "@/content/soundPlayQuestionCopy";
 import type { ContentLanguage } from "@/content/validation";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, RotateCcw, Volume2 } from "lucide-react";
+import { ArrowLeft, Check, Volume2 } from "lucide-react";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 import FlowerDisplay, { type FlowerType, type PotType } from "@/components/FlowerDisplay";
 import HintOffer from "@/components/HintOffer";
@@ -358,8 +359,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     completionTimer.current = null;
   }, [sessionKey]);
   const undoLabels = { sv:"Ångra", en:"Undo", fi:"Kumoa", nb:"Angre", da:"Fortryd", de:"Rückgängig", es:"Deshacer", fr:"Annuler", sr:"Поништи", "zh-Hans":"撤销", ja:"元に戻す", ko:"되돌리기" };
-  const actionLabel = undo.canUndo ? undoLabels[language] : nextLabel;
-  function next() {
+  function undoNext() {
     const saved = undo.take();
     if (saved) {
       stopPlayback();
@@ -382,6 +382,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       setAudioIssue("");
       return;
     }
+  }
+
+  function next() {
     if (completionTimer.current !== null) return;
     undo.remember(captureRound());
     // Cancel the previous voice/clip synchronously before navigating.
@@ -568,7 +571,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       </div>
       <>
         <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
-      <div className="sound-play-compact-actions mx-auto grid w-fit max-w-full items-center gap-1 [--hear-height:3rem] sm:[--hear-height:3.5rem]" style={{gridTemplateColumns:"minmax(0, 108px) minmax(0, max-content) minmax(0, 108px)"}}>
+      <div className="sound-play-compact-actions mx-auto grid w-fit max-w-full items-center gap-1 [--hear-height:3rem] sm:[--hear-height:3.5rem]" style={{gridTemplateColumns:"minmax(0, 108px) minmax(0, max-content) minmax(0, 108px) minmax(0, 90px)"}}>
         <div className="min-w-0 w-full flex justify-end">
           <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-[calc(var(--hear-height)*0.9)] w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
             {feedback && <>
@@ -584,12 +587,15 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
         <div className="min-w-0 w-full flex justify-start">
-          <Button ref={nextButtonRef} onClick={next} title={actionLabel} data-undo-glow={undo.canUndo || undefined} className="relative mx-auto flex h-[calc(var(--hear-height)*0.9)] min-h-0 w-full data-[undo-glow=true]:w-[85%] min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
-            <span ref={nextTextRef} aria-hidden="true" className={undo.canUndo ? "font-black" : "text-sm font-black"} style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{actionLabel}</span>
-            <span className={`inline-flex shrink-0 items-center justify-center leading-none ${undo.canUndo ? "h-[18px] w-[18px]" : "h-5 w-5 text-xl"}`} aria-hidden="true">
-              {undo.canUndo ? <RotateCcw className="h-full w-full" strokeWidth={2.75} /> : "👉"}
+          <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-[calc(var(--hear-height)*0.9)] min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
+            <span ref={nextTextRef} aria-hidden="true" className="text-xs font-black sm:text-sm" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span>
+            <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-base leading-none sm:h-5 sm:w-5 sm:text-xl" aria-hidden="true">
+              👉
             </span>
           </Button>
+        </div>
+        <div className="min-w-0">
+          <RoundUndoButton available={undo.canUndo} label={undoLabels[language]} onClick={undoNext} />
         </div>
       </div>
         {audioIssue && (

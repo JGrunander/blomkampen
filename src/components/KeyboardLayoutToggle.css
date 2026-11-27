@@ -150,10 +150,11 @@
 .word-game-shell [data-game-keyboard] .main-keyboard-controls {
   margin: 0;
   --control-height: 44px;
+  flex-wrap: wrap;
   padding-block: clamp(12px, 2dvh, 20px);
 }
 .main-keyboard-controls .keyboard-layout-switch,
-.main-keyboard-controls .keyboard-layout-switch + button {
+.main-keyboard-controls .keyboard-layout-switch + .round-word-actions > button {
   box-sizing: border-box;
   height: var(--control-height);
   min-height: var(--control-height);
@@ -171,7 +172,7 @@
   .main-keyboard-controls .keyboard-layout-switch__arrows { flex-basis: 14px; }
   .main-keyboard-controls .keyboard-layout-switch__icon { width: 16px; flex-basis: 16px; }
   .main-keyboard-controls .keyboard-layout-switch__separator { height: 17px; }
-  .main-keyboard-controls .keyboard-layout-switch + button {
+  .main-keyboard-controls .keyboard-layout-switch + .round-word-actions > button {
     min-width: 34px;
     padding: 3px 6px;
     gap: 3px;

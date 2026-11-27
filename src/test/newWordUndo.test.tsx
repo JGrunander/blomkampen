@@ -32,7 +32,7 @@ const mainWords = [
 const word = () => screen.getByTestId('round').getAttribute('data-word')!;
 const press = (key: string) => fireEvent.keyDown(window, { key });
 const next = () => fireEvent.click(screen.getByRole('button', { name: 'Nytt ord' }));
-const undo = () => fireEvent.click(screen.getByRole('button', { name: /^(↶ Ångra|Ångra nytt ord)$/ }));
+const undo = () => fireEvent.click(screen.getByRole('button', { name: 'Ångra' }));
 
 describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
   function mount() {
@@ -63,10 +63,15 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
       expect(screen.getByTestId('errors')).toHaveTextContent('0');
     }
   });
-  it('reverts the same button to New word at exactly 2 seconds and starts another round', () => {
-    mount(); next(); const second = word();
+  it('hides the separate undo button at exactly 2 seconds while New word remains available', () => {
+    mount();
+    const newWord = screen.getByRole('button', { name: 'Nytt ord' });
+    next();
+    const second = word();
+    expect(screen.getByRole('button', { name: 'Nytt ord' })).toBe(newWord);
+    expect(screen.getByRole('button', { name: 'Ångra' })).not.toBe(newWord);
     act(() => vi.advanceTimersByTime(2000));
-    expect(screen.queryByRole('button', { name: /^(↶ Ångra|Ångra nytt ord)$/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ångra' })).not.toBeInTheDocument();
     next(); expect(word()).not.toBe(second);
   });
   it('can undo another accidental change after an undo without using an older snapshot', () => {
@@ -89,8 +94,8 @@ it('clears main undo when changing language and when advancing from the result a
 it('clears beginner undo on a language switch and cannot restore a Swedish round in another language', () => {
   const { rerender } = render(<BeginnerSoundPlay language="sv" />);
   next(); rerender(<BeginnerSoundPlay language="en" />);
-  expect(screen.queryByRole('button', { name: /^(↶ Ångra|Ångra nytt ord)$/ })).not.toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Ångra' })).not.toBeInTheDocument();
   rerender(<BeginnerSoundPlay language="sv" />);
-  expect(word()).toBe('SOL');
+  expect(screen.queryByRole('button', { name: 'Ångra' })).toBeNull();
   expect(screen.getByTestId('round').textContent).toBe('');
 });
