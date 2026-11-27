@@ -86,3 +86,32 @@ it('remembers an interrupted introduction when returning to that category',async
  view.rerender(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
  expect(vi.mocked(speakText).mock.calls.at(-1)?.[0]).toBe(shortSoundPrompt(playableSoundRounds('sv','rhyme')[0],'sv'));
 });
+
+it('keeps introductions separate for languages and reuses them after returning',async()=>{
+ const view=render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
+ const swedishFirst=vi.mocked(speakText).mock.calls.at(-1)?.[0];
+ view.rerender(<SwedishSoundPlay language="fi" trainingMode="rhyme"/>);await act(async()=>{});
+ const finnishFirst=vi.mocked(speakText).mock.calls.at(-1);
+ expect(finnishFirst?.[1]).toBe('fi');
+ expect(finnishFirst?.[0]).not.toBe(shortSoundPrompt(playableSoundRounds('fi','rhyme')[0],'fi'));
+ view.rerender(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
+ expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(playableSoundRounds('sv','rhyme')[0],'sv'),'sv']);
+ expect(vi.mocked(speakText).mock.calls.at(-1)?.[0]).not.toBe(swedishFirst);
+});
+it('does not consume an introduction cancelled by mute',async()=>{
+ vi.mocked(speakText).mockImplementationOnce(()=>new Promise(()=>{}));
+ const view=render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);
+ const first=vi.mocked(speakText).mock.calls[0];
+ view.rerender(<SwedishSoundPlay language="sv" trainingMode="rhyme" muted/>);await act(async()=>{});
+ view.rerender(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);await act(async()=>{});
+ expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual(first);
+});
+it('ignores a late failure of an introduction after the child has advanced',async()=>{
+ let finish:(result:'error')=>void=()=>{};
+ vi.mocked(speakText).mockImplementationOnce(()=>new Promise(resolve=>{finish=resolve;}));
+ const rounds=playableSoundRounds('sv','rhyme');
+ render(<SwedishSoundPlay language="sv" trainingMode="rhyme"/>);
+ next();await act(async()=>finish('error'));
+ expect(screen.queryByText(/Frågan kunde inte läsas upp/)).toBeNull();
+ expect(vi.mocked(speakText).mock.calls.at(-1)).toEqual([shortSoundPrompt(rounds[1],'sv'),'sv']);
+});
