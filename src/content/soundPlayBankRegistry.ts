@@ -55,6 +55,7 @@ function pictureKey(language: ContentLanguage, mode: string, word: string) {
 export interface RegisteredSoundPlayRound {
   language: ContentLanguage;
   mode: PracticeMode;
+  category?: { id: string; label: string };
   round: SoundPlayRound;
 }
 
@@ -64,6 +65,7 @@ export function readApprovedSoundPlayBanks(
   files: Record<string, unknown>, clipExists: ClipExists,
 ): RegisteredSoundPlayRound[] {
   const bankIds = new Set<string>();
+  const categories = new Map<string, { label: string; mode: string }>();
   const taskIds = new Set<string>();
   const taskKeys = new Set<string>();
   const result: RegisteredSoundPlayRound[] = [];
@@ -83,6 +85,16 @@ export function readApprovedSoundPlayBanks(
       throw fail("Mode is unavailable in this language's exercise menu");
     }
     if (!Array.isArray(tasks) || !tasks.length) throw fail("Bank has no tasks");
+    let category: RegisteredSoundPlayRound["category"];
+    if (bank.category !== undefined) {
+      const data = bank.category;
+      if (!object(data) || !nonempty(data.id) || !nonempty(data.label)) throw fail("Invalid category ID or label");
+      category = { id: data.id.trim(), label: data.label.trim() };
+      const categoryKey = JSON.stringify([language, category.id]);
+      const prior = categories.get(categoryKey);
+      if (prior && (prior.label !== category.label || prior.mode !== mode)) throw fail("Conflicting category label or exercise mode");
+      categories.set(categoryKey, { label: category.label, mode });
+    }
     bankIds.add(id);
     for (const task of tasks as unknown[]) {
       if (!object(task)) throw fail("Expected a task object");
@@ -93,7 +105,7 @@ export function readApprovedSoundPlayBanks(
       if (taskKeys.has(fingerprint)) throw fail(`Duplicate exercise: ${taskId}`);
       taskIds.add(taskId);
       taskKeys.add(fingerprint);
-      result.push({ language, mode: mode as PracticeMode, round });
+      result.push({ language, mode: mode as PracticeMode, category, round });
     }
   }
   return result;

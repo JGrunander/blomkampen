@@ -94,7 +94,7 @@ const countHintButton: Record<ContentLanguage, string> = {
   sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
 };
 
-export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; onCourseComplete?: () => void }) {
+export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", categoryId, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
   const finnish = language === "fi";
@@ -119,7 +119,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   // One short playback command per language, including the accessible button name.
   const challengeVoice = soundChallengeVoiceCopy[language];
   const [cycle,setCycle]=useState(0);
-  const sessionKey=language+":"+trainingMode;
+  const sessionKey=JSON.stringify([language, trainingMode, categoryId]);
   const adaptiveBlend=language==="sv"&&trainingMode==="compounds";
   const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
   const blendProgress=useRef({...initialBlendProgress});
@@ -150,14 +150,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
   const generatedRounds=useMemo(()=>{
-    const bank=playableSoundRounds(language,trainingMode);
+    const bank=playableSoundRounds(language,trainingMode,categoryId);
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
     // for the first *visible* question in the adaptive level.
     const eligible=adaptiveBlend
       ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
       :bank;
-    const deck = createSoundPlayDeck(eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
+    const deck = createSoundPlayDeck(categoryId && eligible.length === 0 ? bank : eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
     let previousPosition = lastRhymePosition.current?.session === sessionKey
       ? lastRhymePosition.current.position
       : -1;
@@ -176,7 +176,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       previousPosition = nextPosition;
       return [round[0], round[1], choices, round[3]];
     });
-  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey]);
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey,categoryId]);
   const deckKey = JSON.stringify([sessionKey, cycle, blendLevel]);
   const [restoredDeck, setRestoredDeck] = useState<{key: string; rounds: SoundPlayRound[]} | null>(null);
   const rounds = restoredDeck?.key === deckKey ? restoredDeck.rounds : generatedRounds;

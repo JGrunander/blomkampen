@@ -231,6 +231,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   }, [mobileGameSettingsOpen, difficultyPanelOpen, practicePickerOpen]);
 
   const [soundPlaySelected, setSoundPlaySelected] = useState(false);
+  const [soundCategoryId, setSoundCategoryId] = useState<string>();
   const [soundPlayMode, setSoundPlayMode] = useState<SoundPlayMode>("all");
   const [soundPlaySelection, setSoundPlaySelection] = useState(0);
 
@@ -878,6 +879,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
     manualLanguageChoice.current = true;
     setLanguage(newLanguage);
     // A language with no reviewed beginner bank must not inherit an unplayable mode.
+    setSoundCategoryId(undefined);
     setSoundPlayMode(mode => mode === "beginner" && beginnerWords[newLanguage]?.length !== 50 ? "all" : mode);
     // Hints follow the words language ("Ord på") by default
     setHintLanguage(newLanguage);
@@ -1171,6 +1173,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
         onChoose={game => {
           setSoundPlaySelected(game === 'sound');
           if (game === 'sound') {
+            setSoundCategoryId(undefined);
             setSoundPlayMode(language === 'sv' || language === 'en' || language === 'fi' ? 'course' : 'all');
           } else {
             setWordFilter(mainGameWordFilter());
@@ -1329,7 +1332,8 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
               }} />}
               <div className="relative min-w-0 max-w-full">{<button type="button" className="inline-flex items-center justify-center gap-2 my-1 rounded-full border-[3px] border-white bg-gradient-to-b from-[#873b94] to-[#3c0d60] px-5 py-2.5 text-base sm:px-8 sm:py-3 sm:text-lg font-extrabold text-white shadow-[0_4px_8px_#0003] max-w-full" aria-expanded={mobileGameSettingsOpen} onClick={() => setMobileGameSettingsOpen(v => !v)}><Settings aria-hidden="true" className="h-6 w-6 shrink-0 text-white sm:h-7 sm:w-7" strokeWidth={3} />{gameText(language, "Spelinställningar", "Game settings", "Подешавања игре")} <ChevronDown aria-hidden="true" className={`h-5 w-5 shrink-0 text-white transition-transform ${mobileGameSettingsOpen ? "rotate-180" : ""}`} strokeWidth={3} /></button>}
 <div data-game-settings-overlay className={mobileGameSettingsOpen ? "absolute left-1/2 top-full z-[80] mt-1 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 flex-col items-center gap-2 rounded-2xl border border-primary/20 bg-background p-3 shadow-xl" : "hidden"}>
-{soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={mode => {
+{soundPlay && <SoundPlayModePicker language={language} value={soundPlayMode} categoryId={soundCategoryId} open={practicePickerOpen} onOpenChange={setPracticePickerOpen} onChange={(mode, categoryId) => {
+                setSoundCategoryId(categoryId);
                 setMobileGameSettingsOpen(false);
                 setSoundPlayMode(mode);
                 setSoundPlaySelection(selection => selection + 1);
@@ -1483,7 +1487,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
 </motion.div>
         </div>
 
-        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
+        {soundPlay ? (soundPlayMode === "beginner" ? <BeginnerSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} /> : <SwedishSoundPlay key={`${language}:${soundPlaySelection}`} language={language} muted={muted || startDialogOpen} flowerType={flowerType} potType={potType} trainingMode={soundPlayMode} categoryId={soundCategoryId} onCourseComplete={() => setSoundPlayMode(beginnerCourseDestination(language))} />) : <>
         <div className={`hint-flower-group ${!isCurrentWordSpecial && !isCountryCategory(currentWord.category) ? "text-word-layout" : ""} mb-1 sm:mb-2 flex flex-col items-center gap-0 sm:gap-1 w-full max-w-4xl justify-center`}>
           {/* Shared hint card for word signs and the hand alphabet */}
           <div style={{ zoom: 1.1, maxWidth: "90.9%" }} className="hint-shell relative z-50 pointer-events-auto flex items-center gap-2 sm:gap-3 scale-95 sm:scale-105">
