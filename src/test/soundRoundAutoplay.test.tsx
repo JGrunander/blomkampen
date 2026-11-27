@@ -19,7 +19,7 @@ beforeEach(()=>{clips=[];vi.mocked(speakText).mockResolvedValue('spoken');vi.moc
 afterEach(()=>{cleanup();vi.clearAllMocks();vi.unstubAllGlobals();});
 function next(language:ContentLanguage='sv'){
  const label=language==='sv'?'Nästa':localSoundPlay(language)?.ui[3]??(language==='en'?'Next game':'Nästa');
- const button=screen.getByRole('button',{name:label,exact:true});
+ const button=screen.getByRole('button',{name:label});
  expect(button).toBeVisible();expect(button).toBeEnabled();fireEvent.click(button);
 }
 for(const language of languages)for(const mode of (['rhyme','sentence','syllables','onset','oddOnset','removePart','memory'] as PracticeMode[]).filter(mode=>!(language==='ja'&&mode==='sentence')))it(`${language}/${mode}: starts both rounds automatically, then uses the actual short cue`,async()=>{
