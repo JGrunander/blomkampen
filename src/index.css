@@ -787,17 +787,24 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .game-audio-corner .audio-off-badge-desktop { display: flex; }
 }
 
-/* Keep both corner buttons and their icons the same size in each viewport. */
-.word-game-shell[data-fullscreen="true"] {
-  --corner-control-size: 48px;
-  --corner-icon-size: 28px;
+/* Corner controls follow the viewport independently of the game scale. */
+.word-game-shell {
+  --corner-control-size: clamp(32px, 3.6vmin, 40px);
+  --corner-icon-size: clamp(16px, 1.8vmin, 20px);
+}
+
+@media (any-pointer: coarse) {
+  .word-game-shell {
+    --corner-control-size: 44px;
+    --corner-icon-size: 20px;
+  }
 }
 
 .game-audio-corner.game-audio-corner > button,
 .game-fullscreen-corner.game-fullscreen-corner {
   box-sizing: border-box;
-  width: var(--corner-control-size, 24px);
-  height: var(--corner-control-size, 24px);
+  width: var(--corner-control-size);
+  height: var(--corner-control-size);
   padding: 0;
   display: flex;
   align-items: center;
@@ -806,41 +813,15 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 
 .game-audio-corner.game-audio-corner > button > svg,
 .game-fullscreen-corner.game-fullscreen-corner > svg {
-  width: var(--corner-icon-size, 14px);
-  height: var(--corner-icon-size, 14px);
+  width: var(--corner-icon-size);
+  height: var(--corner-icon-size);
 }
 
-@media (min-width: 768px) and (min-height: 600px) {
-  .word-game-shell.word-game-shell {
-    --corner-control-size: 48px;
-    --corner-icon-size: 24px;
-  }
-
-  .game-audio-corner.game-audio-corner { scale: 1.1; transform-origin: top left; }
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.1; transform-origin: top right; }
-}
-
-@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
-  .game-audio-corner.game-audio-corner,
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
-}
-
-.word-game-shell[data-game-mode="sound"] .game-fullscreen-corner {
-  transform: scale(1.25);
-  transform-origin: top right;
-}
-
-/* Desktop adjustments to the title badge and corner control scale. */
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .word-game-shell[data-game-mode="word"] .game-info-badge {
     width: 18.954px;
     height: 18.954px;
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
-  }
-
-  .word-game-shell[data-game-mode="word"] .game-audio-corner,
-  .word-game-shell[data-game-mode="word"] .game-fullscreen-corner {
-    scale: 1.023;
   }
 }
 
