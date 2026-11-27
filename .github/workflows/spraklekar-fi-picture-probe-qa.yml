@@ -1,0 +1,38 @@
+name: Spraklekar Finnish picture isolated QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spraklekar-fi-picture-probe-qa.yml'
+      - 'scripts/probe-fi-picture-real-category-20261127.cjs'
+permissions:
+  contents: read
+jobs:
+  fi-picture-real-loader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned candidate and original pending blobs
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-oddOnset-registry-prep-20261126.json)" = 5aa2db564f24c37d69ac3f210f96e7a2a8c49887
+          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-removePart-registry-prep-20261126.json)" = 6d784d5e0c0bdc4a8b88c7dca6d17b0a9de2002a
+          node --check scripts/probe-fi-picture-real-category-20261127.cjs
+      - name: Run existing Finnish picture banks through actual loader and menu
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/probe-fi-picture-real-category-20261127.cjs "$CANDIDATE_SHA"
+      - name: Check that probe never changes tracked files
+        if: always()
+        run: git diff --exit-code HEAD
