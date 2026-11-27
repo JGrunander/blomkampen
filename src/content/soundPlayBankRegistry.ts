@@ -136,6 +136,12 @@ function toRound(
       new Set(contrastKeys).size !== options.length) {
     throw fail(`Missing or ambiguous option images: ${id}`);
   }
+  // Do not reintroduce acoustically confusable phone/alarm/siren alternatives.
+  if (mode === "listen" && options.filter(word =>
+    ["phone", "clock", "siren"].some(clipId => objectSound(language, word)?.clip === clipId),
+  ).length > 1) {
+    throw fail(`Confusable listening sounds: ${id}`);
+  }
   if (answerUnits !== undefined) throw fail(`Count boundaries in a picture task: ${id}`);
   if (mode === "oddOnset" || mode === "removePart" || answerExplanation !== undefined) {
     if (!nonempty(answerExplanation)) throw fail(`Missing answer explanation: ${id}`);

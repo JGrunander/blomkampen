@@ -5,6 +5,7 @@ import { readApprovedSoundPlayBanks } from "../content/soundPlayBankRegistry";
 import { playableSoundRounds } from "../content/playableSoundRounds";
 import { createSoundPlayDeck } from "../content/soundRoundQueue";
 import { soundTapReveal } from "../content/soundTapReveal";
+import { objectSound, objectSoundRounds } from "../content/objectSoundPlay";
 
 const fixtures = vi.hoisted(() => {
   const task = { id: "sv-registry-test-001", spokenPrompt: "Räven springer fort.",
@@ -75,6 +76,34 @@ describe("approved sound play banks", () => {
       options: [...words], answer: words[0], sequence: [words[0], words[2]], position: 0 }] };
     expect(read(bank)).toHaveLength(1);
   });
+
+  it.each(["sv", "en", "fi", "nb", "da", "de", "es", "fr", "sr", "zh-Hans", "ja", "ko"] as const)(
+    "preserves reviewed %s listening choices and rejects confusable sound combinations", language => {
+      const rounds = objectSoundRounds(language);
+      const active = rounds.map(round => round[1]);
+      const confusable = ["phone", "clock", "siren"].map(clip =>
+        active.find(word => objectSound(language, word)?.clip === clip)!);
+      const makeTask = (answer: string, options: string[], id: string) => ({
+        id, answer, options, clip: objectSound(language, answer)!.clip,
+      });
+      const readListening = (tasks: ReturnType<typeof makeTask>[]) => readApprovedSoundPlayBanks(
+        { "listen.json": { schemaVersion: 1, status: "approved", id: "listen-test", language, mode: "listen", tasks } },
+        () => true, // Isolated semantic guard; real asset existence is checked by the build plugin.
+      );
+      expect(readListening(rounds.map((round, i) => makeTask(round[1], round[2], `safe-${i}`)))).toHaveLength(rounds.length);
+      for (let i = 0; i < active.length; i++) {
+        for (let j = i + 1; j < active.length; j++) {
+          for (let k = j + 1; k < active.length; k++) {
+            const options = [active[i], active[j], active[k]];
+            if (options.filter(word => confusable.includes(word)).length < 2) continue;
+            for (const answer of options) {
+              expect(() => readListening([makeTask(answer, options, "confusable")])).toThrow(/Confusable listening sounds/);
+            }
+          }
+        }
+      }
+    },
+  );
 
   it.each([
     [{ ...fixtures.swedish, status: "draft" }, /approved status/],
