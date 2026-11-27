@@ -239,7 +239,7 @@ export default function BeginnerSoundPlay({
 
     <div className="beginner-keyboard w-full">
       <Keyboard newWordControl={
-        <button type="button" onClick={handleNewWord}
+        <button type="button" onClick={handleNewWord} data-undo-glow={newWordUndo.canUndo || undefined}
           aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
           className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
           <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />

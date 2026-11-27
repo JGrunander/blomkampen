@@ -584,7 +584,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
         <div className="min-w-0 w-full flex justify-start">
-          <Button ref={nextButtonRef} onClick={next} title={actionLabel} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
+          <Button ref={nextButtonRef} onClick={next} title={actionLabel} data-undo-glow={undo.canUndo || undefined} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
             <span ref={nextTextRef} aria-hidden="true" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{actionLabel}</span><span className="shrink-0 text-base" aria-hidden="true">{undo.canUndo ? "↶" : "👉"}</span>
           </Button>
         </div>
