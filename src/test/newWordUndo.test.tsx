@@ -70,7 +70,7 @@ describe.each(['main', 'beginner'] as const)('%s New word undo', mode => {
     const second = word();
     expect(screen.getByRole('button', { name: 'Nytt ord' })).toBe(newWord);
     expect(screen.getByRole('button', { name: 'Ångra' })).not.toBe(newWord);
-    act(() => vi.advanceTimersByTime(2000));
+    act(() => vi.advanceTimersByTime(3000));
     expect(screen.queryByRole('button', { name: 'Ångra' })).not.toBeInTheDocument();
     next(); expect(word()).not.toBe(second);
   });

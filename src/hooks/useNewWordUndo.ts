@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-export const NEW_WORD_UNDO_MS = 2000;
+export const NEW_WORD_UNDO_MS = 3000;
 
 /** One short-lived round snapshot, scoped to the current game settings. */
 export function useNewWordUndo<T>(context: string) {

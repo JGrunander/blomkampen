@@ -594,7 +594,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </span>
           </Button>
         </div>
-        <div className="min-w-0">
+        <div className="relative min-w-0 [inset-inline-start:calc(clamp(4px,1vw,10px)/-2)]">
           <RoundUndoButton available={undo.canUndo} label={undoLabels[language]} onClick={undoNext} />
         </div>
       </div>
