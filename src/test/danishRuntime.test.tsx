@@ -187,7 +187,7 @@ it('keeps cousin gender and both maternal great-grandfather branches explicit',(
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  const peer=(id:string)=>publishedCatalog.entries.find(e=>e.entryId===id)!;
  expect(entry('FÆTTER').conceptId).not.toBe(entry('KUSINE').conceptId);expect(entry('FÆTTER').hint).toContain('dreng');expect(entry('KUSINE').hint).toContain('pige');
- expect(getHintInLanguage(publishedWords('en').find(w=>w.entryId==='legacy.en.0306')!,'en','da').translationAvailable).toBe(true);expect(equivalentEntry(publishedCatalog,peer('legacy.en.0306'),'da')).toBeNull();
+ expect(getHintInLanguage(publishedWords('en').find(w=>w.entryId==='legacy.en.0306')!,'en','da').translationAvailable).toBe(true);expect(equivalentEntry(publishedCatalog,peer('legacy.en.0306'),'da')).toMatchObject({entryId:'danish.semantic.91.02',displayWord:'SØSKENDEBARN'});
  expect(equivalentEntry(publishedCatalog,peer('shared.next.0312.en'),'da')?.displayWord).toBe('MORFARS FAR');expect(equivalentEntry(publishedCatalog,peer('legacy.sv.0312.nb'),'da')?.displayWord).toBe('MORMORS FAR');expect(peer('legacy.sv.0312.nb').acceptedAnswers).toEqual(['MORS MORFAR']);
  for(const word of ['FÆTTER','KUSINE','MORFARS FAR','MORMORS FAR'])expect(isWordSolved(word,new Set(alphabetFor('da')))).toBe(true);
 });
