@@ -58,6 +58,25 @@ describe("approved sound play banks", () => {
   });
 
   it.each([
+    ["sv", ["hjort", "ren", "bil"]],
+    ["sv", ["korg", "svampkorg", "bil"]],
+    ["en", ["cat", "cat face", "star"]],
+  ] as const)("rejects overlapping %s picture families even when symbols differ", (language, words) => {
+    const bank = { ...fixtures.memory, language, tasks: [{ ...fixtures.memory.tasks[0],
+      options: [...words], answer: words[0], sequence: [words[0], words[2]], position: 0 }] };
+    expect(() => read(bank)).toThrow(/option images/);
+  });
+
+  it.each([
+    ["sv", ["hjort", "katt", "bil"]],
+    ["en", ["cat", "boat", "star"]],
+  ] as const)("retains distinct %s picture choices", (language, words) => {
+    const bank = { ...fixtures.memory, language, tasks: [{ ...fixtures.memory.tasks[0],
+      options: [...words], answer: words[0], sequence: [words[0], words[2]], position: 0 }] };
+    expect(read(bank)).toHaveLength(1);
+  });
+
+  it.each([
     [{ ...fixtures.swedish, status: "draft" }, /approved status/],
     [{ ...fixtures.swedish, language: "is" }, /no activated game profile/],
     [{ ...fixtures.swedish, language: "ja" }, /Mode is unavailable/],

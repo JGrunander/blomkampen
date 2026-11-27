@@ -1,10 +1,11 @@
 import { soundMemoryPosition } from "./soundMemoryPosition";
 import { englishPictures } from "./englishSoundPlay";
+import { englishPictureContrastKey } from "./englishPictureContrast";
 import { localSoundPlay } from "./localSoundPlay";
 import { objectSound } from "./objectSoundPlay";
 import { hasExactPartRemovalBoundary } from "./soundPartRemoval";
 import { soundPlayModesFor } from "./soundPlayModes";
-import { soundPlayPictures, type SoundPlayRound } from "./swedishSoundPlayWords";
+import { soundPictureContrastKey, soundPlayPictures, type SoundPlayRound } from "./swedishSoundPlayWords";
 import { isContentLanguage } from "./languages";
 import type { ContentLanguage } from "./validation";
 import type { PracticeMode } from "./swedishListeningPath";
@@ -127,7 +128,12 @@ function toRound(
     throw fail(`Expected three distinct choices and an exact answer: ${id}`);
   }
   const pictures = options.map(word => pictureKey(language, mode, word));
-  if (pictures.some(picture => !picture) || new Set(pictures).size !== options.length) {
+  // Preserve the existing Swedish and English semantic picture-family guards.
+  // Distinct rendered symbols alone do not guarantee unambiguous choices.
+  const contrastKeys = mode === "listen" ? pictures : language === "sv" ? options.map(soundPictureContrastKey) :
+    language === "en" ? options.map(englishPictureContrastKey) : pictures;
+  if (pictures.some(picture => !picture) || new Set(pictures).size !== options.length ||
+      new Set(contrastKeys).size !== options.length) {
     throw fail(`Missing or ambiguous option images: ${id}`);
   }
   if (answerUnits !== undefined) throw fail(`Count boundaries in a picture task: ${id}`);
