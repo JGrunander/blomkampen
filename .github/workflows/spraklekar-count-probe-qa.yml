@@ -1,0 +1,51 @@
+name: Spraklekar count isolated QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spraklekar-count-probe-qa.yml'
+permissions:
+  contents: read
+jobs:
+  count-real-loader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        locale: [sv, fi]
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify pinned candidate and pending bank blobs
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
+          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-sentence-registry-prep-20261126.json)" = 4f692a36ffe7e30106c4fc5f74a3f23d6377ef43
+          test "$(git rev-parse HEAD:docs/content-review/sound-play-pending/sv-syllables-registry-prep-20261126.json)" = be6b71dabcafd597a5a2308c70389c5ce662cad6
+          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-sentence-registry-prep-20261126.json)" = dbae8eb9963e0a840bbf4975db6d687927ea6bb7
+          test "$(git rev-parse HEAD:src/content/soundPlay/pending-review/fi-syllables-registry-prep-20261126.json)" = 2a8b903473e68979efb599c7e4e52d96caa1e185
+          node --check scripts/probe-sv-count-real-loader-20261127.cjs
+          node --check scripts/probe-fi-real-category-20261127.cjs
+      - name: Run existing real-loader probe in disposable worktree
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha }}
+          LOCALE: ${{ matrix.locale }}
+        run: |
+          set -eu
+          case "$LOCALE" in
+            sv) node scripts/probe-sv-count-real-loader-20261127.cjs "$CANDIDATE_SHA" ;;
+            fi) node scripts/probe-fi-real-category-20261127.cjs "$CANDIDATE_SHA" ;;
+            *) exit 1 ;;
+          esac
+      - name: Check that probe never changes tracked files
+        if: always()
+        run: git diff --exit-code HEAD
