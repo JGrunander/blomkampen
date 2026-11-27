@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {stripTypeScriptTypes} from 'node:module';
 import {createRequire} from 'node:module';
 import {validatePackage} from '../src/content/validation.ts';
 const require=createRequire(import.meta.url),root=new URL('../',import.meta.url);
@@ -40,23 +39,19 @@ for(const e of entries){
  assert.deepEqual(proof.pastExamYears,actualYears);
  assert.equal(proof.repeatedAcrossPastExamYears,actualYears.length>1);
 }
-function loadPure(file,deps,names){
- const code=stripTypeScriptTypes(read(file)).replace(/^import .*?;\s*$/gm,'').replace(/\bexport /g,'');
- return new Function(...Object.keys(deps),code+'\nreturn {'+names.join(',')+'};')(...Object.values(deps));
-}
-const exam=loadPure('src/content/examCategories.ts',{profiles},['examCategories','examCategory','examCategoryAllowed']);
-const helper=loadPure('src/utils/wordClassHelper.ts',{categoryIndex:bank.categories},['matchesFilter']);
-const selection=loadPure('src/utils/wordSelection.ts',{...exam,categories:bank.categories,matchesFilter:helper.matchesFilter},['wordMatchesFilter','eligibleWords']);
-const orthography=loadPure('src/content/hintOrthography.ts',{},['formatCatalogHints']);
-const runtime=loadPure('src/content/runtime.ts',{...exam,data:bank,geographyEntityForEntry:()=>undefined,...orthography},['publishedCatalog','publishedWords']);
-const menu=loadPure('src/content/categoryMenu.ts',{...exam,...runtime,...selection,isLegacyLanguage:l=>['sv','en','sr'].includes(l),grammarProfiles:Object.fromEntries(languages.map(l=>[l,{classes:[]}]))},['buildCategoryMenu','categoryGroup','categoryMenuText']);
-const {exerciseHint}=loadPure('src/content/exercises.ts',{},['exerciseHint']);
-const sharing=loadPure('src/utils/categorySharing.ts',{},['sharedSelection','selectionIds','categoryShareUrl']);
+const loadContentModule = require('./load-content-module.cjs');
+const selection = loadContentModule('src/utils/wordSelection.ts');
+const runtime = loadContentModule('src/content/runtime.ts');
+const menu = loadContentModule('src/content/categoryMenu.ts');
+const { exerciseHint } = loadContentModule('src/content/exercises.ts');
+const sharing = loadContentModule('src/utils/categorySharing.ts');
+const wordsByLanguage = new Map(languages.map(language => [language, runtime.publishedWords(language)]));
+const optionsByLanguage = new Map(languages.map(language => [language, Object.values(menu.buildCategoryMenu(language)).flat()]));
 let gates=0;
 for(const [id,profile] of Object.entries(profiles)){
  for(const language of languages){
-  const words=runtime.publishedWords(language);
-  const options=Object.values(menu.buildCategoryMenu(language)).flat();
+  const words=wordsByLanguage.get(language);
+  const options=optionsByLanguage.get(language);
   const option=options.find(o=>o.id===id);
   assert.equal(!!option,language===profile.language,'Menu isolation: '+id+' '+language);
   if(option){
@@ -73,7 +68,7 @@ for(const [id,profile] of Object.entries(profiles)){
  }
 }
 for(const e of entries){
- const w=runtime.publishedWords(e.language).find(w=>w.entryId===e.entryId);
+ const w=wordsByLanguage.get(e.language).find(w=>w.entryId===e.entryId);
  assert(w);assert.equal(w.category,profiles[e.categoryIds[0]].label);
  for(const filter of [{type:'all'},{type:'wordclass',wordClass:'substantiv'},{type:'multi',selections:[{type:'all'},{type:'wordclass',wordClass:'verb'}]}])assert.equal(selection.wordMatchesFilter(w,filter),false);
  assert.equal(selection.wordMatchesFilter(w,{type:'category',categoryKey:'id:'+e.categoryIds[0]}),true);
@@ -86,8 +81,9 @@ const audit=auditBank({...bank,entries});
 assert.equal(audit.summary.missingClueLookups,0);
 for(const flag of ['missing-direct-clue','missing-indirect-clue','identical-direct-indirect-clue','possible-answer-leak:hint','possible-answer-leak:vagueHint'])assert.equal(audit.summary.flags[flag]??0,0,flag);
 const ordinary={...entries[0],categoryIds:['animals'],exerciseKey:undefined};
-assert.equal(auditBank({...bank,entries:[ordinary]}).summary.missingClueLookups,8);
+assert.equal(auditBank({...bank,entries:[ordinary]}).summary.missingClueLookups,Object.keys(bank.languageVariants).length-1);
 const repeated=proofs.filter(p=>p.repeatedAcrossPastExamYears);
 console.log(JSON.stringify({entries:entries.length,clues:entries.length*2,languageGates:gates,provenanceRecords:proofs.length,repeatAcrossPastExamYears:repeated.length,counts:Object.fromEntries(languages.map(l=>[l,bank.entries.filter(e=>e.categoryIds.some(id=>profiles[id]?.language===l)).length])),checks:'schema, native input, source types, recurrence boundaries, runtime, actual menu, All words, broad multi-filters, native clue independence, ordinary translation requirements'},null,2));
+
 
 

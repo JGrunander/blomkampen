@@ -1,0 +1,52 @@
+name: Spraklekar 397 exact browser probe
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spraklekar-397-e2e-probe-qa.yml'
+      - 'e2e/soundBankPlaytest.spec.ts'
+      - 'e2e/helpers/soundMenu.ts'
+      - 'e2e/screenFit.spec.ts'
+permissions:
+  contents: read
+jobs:
+  sound-browser-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify exact candidate and unchanged probe bank blobs
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test "$(git hash-object src/content/soundPlay/approved-banks/sv-rhyme-private-playtest-20261127.json)" = d146fb17775467c8b5339e64cb2602a0bf956f07
+          test "$(git hash-object src/content/soundPlay/approved-banks/sv-ending-playtest-20261127.json)" = b17510afb0e89a6e588b452c68af26b53434e3bd
+          test "$(git hash-object src/content/soundPlay/approved-banks/sv-oddOnset-playtest-20261127.json)" = 3c76c7680627e2beb8d5249fa5598bec3d1184c7
+          git log -1 --format=%H
+      - run: npm ci
+      - run: npm run content:build
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Re-run #397 bank registration and responsive QA on exact head
+        run: npx vitest run src/test/gameScreenFit.test.tsx src/test/soundCategoryActivation.test.tsx
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Browser menu and bank gameplay
+        run: npx playwright test e2e/screenFit.spec.ts e2e/soundBankPlaytest.spec.ts --grep 'Bornholmslek has|registered probe bank'
+        env:
+          E2E_PRODUCTION: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sound-397-browser-results
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
