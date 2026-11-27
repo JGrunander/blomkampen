@@ -236,7 +236,7 @@ it('keeps Danish state adjectives, activity nouns and duplicate football meaning
 });
 
 it('keeps romantic grief apart from broader loss-of-love prompts',()=>{
- const grief=publishedCatalog.entries.find(e=>e.entryId==='danish.selected.romantic-grief')!,spanish=publishedCatalog.entries.find(e=>e.language==='es'&&e.conceptId==='shared.expression.heartbreak')!;
+ const grief=publishedCatalog.entries.find(e=>e.entryId==='danish.selected.romantic-grief')!,spanish=publishedCatalog.entries.find(e=>e.entryId==='shared.next.heartbreak.es')!;
  expect(grief.acceptedAnswers).toEqual(['KÆRESTESORGER']);expect(grief.grammaticalNumber).toBe('plural');expect(equivalentEntry(publishedCatalog,spanish,'da')).toBeNull();expect(exerciseHint(publishedCatalog,spanish,'da')?.hint).toContain('Fravær eller tab');expect(exerciseHint(publishedCatalog,grief,'es')?.hint).toContain('tristeza profunda');expect(isWordSolved(grief.displayWord,new Set(alphabetFor('da')))).toBe(true);
 });
 
