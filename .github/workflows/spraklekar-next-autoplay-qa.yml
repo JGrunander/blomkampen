@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'src/test/soundRoundAutoplay.test.tsx'
+      - 'src/pages/SwedishSoundPlay.tsx'
       - '.github/workflows/spraklekar-next-autoplay-qa.yml'
 permissions:
   contents: read
@@ -26,5 +27,6 @@ jobs:
         run: test "$(git rev-parse HEAD)" = "$CANDIDATE_SHA"
       - run: npm ci
       - run: npm run content:build
+      - run: npx tsc --noEmit -p tsconfig.app.json
       - name: Run existing autoplay and round transitions across 12 locales
         run: npx --no-install vitest run src/test/soundRoundAutoplay.test.tsx
