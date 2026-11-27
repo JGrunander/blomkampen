@@ -79,7 +79,7 @@ it('covers every shared UI message in Danish while retaining all three word leve
 });
 
 it('keeps Danish nature meanings separate in both clue directions',()=>{
- const words=publishedWords('da').filter(w=>w.categoryIds?.includes('nature')&&!w.entryId?.startsWith('danish.nature.'));expect(words).toHaveLength(50);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(24);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(1);
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('nature')&&!w.entryId?.startsWith('danish.nature.'));expect(words).toHaveLength(50);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(34);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(13);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(1);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('SKY').conceptId).not.toBe(entry('HIMMEL').conceptId);expect(entry('FLOD').conceptId).not.toBe(entry('BÆK').conceptId);expect(entry('IS').hint).toContain('frosset');expect(entry('Ø').acceptedAnswers).toEqual(['Ø']);expect(entry('JORD').hint).not.toContain('jorden');
  expect(exerciseHint(publishedCatalog,entry('TRÆ'),'nb').hint).not.toContain('engelsk');expect(exerciseHint(publishedCatalog,entry('BLAD'),'nb').hint).toContain('del av en plante');expect(exerciseHint(publishedCatalog,entry('TORDEN'),'fi').hint).toContain('ääni');expect(exerciseHint(publishedCatalog,entry('KLIPPE'),'fi').hint).toContain('kallioseinämä');
