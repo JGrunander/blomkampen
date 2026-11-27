@@ -95,7 +95,7 @@ const countHintButton: Record<ContentLanguage, string> = {
   sr: "Прикажи наговештај", "zh-Hans": "显示提示", ja: "ヒントを見る", ko: "힌트 보기",
 };
 
-export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; onCourseComplete?: () => void }) {
+export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, potType, trainingMode = "all", categoryId, onCourseComplete }: { language?: ContentLanguage; muted?: boolean; flowerType?: FlowerType; potType?: PotType; trainingMode?: SoundPlayMode; categoryId?: string; onCourseComplete?: () => void }) {
   const swedish = language === "sv";
   const english = language === "en";
   const finnish = language === "fi";
@@ -120,7 +120,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   // One short playback command per language, including the accessible button name.
   const challengeVoice = soundChallengeVoiceCopy[language];
   const [cycle,setCycle]=useState(0);
-  const sessionKey=language+":"+trainingMode;
+  const sessionKey=JSON.stringify([language, trainingMode, categoryId]);
   const adaptiveBlend=language==="sv"&&trainingMode==="compounds";
   const [blendLevel,setBlendLevel]=useState<BlendLevel>("easy");
   const blendProgress=useRef({...initialBlendProgress});
@@ -151,14 +151,14 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
   const lastRoundBeforeShuffle=useRef<string | null>(null);
   const lastRhymePosition = useRef<{ session: string; position: number } | null>(null);
   const generatedRounds=useMemo(()=>{
-    const bank=playableSoundRounds(language,trainingMode);
+    const bank=playableSoundRounds(language,trainingMode,categoryId);
     // Choose the child's actual level before shuffling, otherwise a different
     // level may occupy the full deck's first position and bypass repeat protection
     // for the first *visible* question in the adaptive level.
     const eligible=adaptiveBlend
       ?bank.filter(item=>blendLevelForRound(item)===blendLevel)
       :bank;
-    const deck = createSoundPlayDeck(eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
+    const deck = createSoundPlayDeck(categoryId && eligible.length === 0 ? bank : eligible, trainingMode, Math.random, lastRoundBeforeShuffle.current);
     let previousPosition = lastRhymePosition.current?.session === sessionKey
       ? lastRhymePosition.current.position
       : -1;
@@ -177,7 +177,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       previousPosition = nextPosition;
       return [round[0], round[1], choices, round[3]];
     });
-  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey]);
+  },[language,trainingMode,cycle,adaptiveBlend,blendLevel,sessionKey,categoryId]);
   const deckKey = JSON.stringify([sessionKey, cycle, blendLevel]);
   const [restoredDeck, setRestoredDeck] = useState<{key: string; rounds: SoundPlayRound[]} | null>(null);
   const rounds = restoredDeck?.key === deckKey ? restoredDeck.rounds : generatedRounds;
@@ -281,7 +281,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : danish ? danishChallengeSpokenPrompt(item) : spanish ? spanishChallengeSpokenPrompt(item) : french ? frenchChallengeSpokenPrompt(item) : german ? germanChallengeSpokenPrompt(item) : serbian ? serbianChallengeSpokenPrompt(item) : chinese ? chineseChallengeSpokenPrompt(item) : japanese ? japaneseChallengeSpokenPrompt(item) : korean ? koreanChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
-      const brief = shortSoundPrompt(item, language);
+      const brief = activity?.oralPrompt ?? shortSoundPrompt(item, language);
       // Never repeat a full rhyme instruction as a supposed word-only replay.
       // If the original spoken template cannot be recognized, keep the exercise
       // unanswered and report the audio issue instead of guessing the cue.

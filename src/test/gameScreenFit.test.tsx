@@ -8,7 +8,7 @@ const metrics = { width: 1500, logicalWidth: 1100, availableHeight: 900, content
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('landscape canvas width', () => {
-  it.each([[1024,768,1000],[1180,820,1156],[1366,768,1342],[1920,1080,1440],[2560,1440,1440]])('widens the ordinary landscape canvas at %s × %s', (width,height,expected) => {
+  it.each([[1024,768,1000],[1180,820,1156],[1366,768,1200],[1920,1080,1200],[2560,1440,1200]])('widens the ordinary landscape canvas at %s × %s', (width,height,expected) => {
     expect(gameCanvasWidth(width,height,'word')).toBe(expected);
     expect(expected).toBeLessThanOrEqual(width-24);
   });
@@ -16,8 +16,8 @@ describe('landscape canvas width', () => {
     expect(gameCanvasWidth(width,height,'word')).toBe(width);
   });
   it('retains portrait and Bornholmslek width limits', () => {
-    expect(gameCanvasWidth(1200,1600,'word')).toBe(1100);
-    expect(gameCanvasWidth(1920,1080,'sound')).toBe(1100);
+    expect(gameCanvasWidth(1200,1600,'word')).toBe(1000);
+    expect(gameCanvasWidth(1920,1080,'sound')).toBe(1000);
   });
 });
 
@@ -32,13 +32,14 @@ describe('screen-fit bounds', () => {
     expect(metrics.logicalWidth * scale / 100).toBeLessThanOrEqual(1150);
   });
   it('caps enlargement on very large monitors', () => {
-    expect(gameFitScale({ ...metrics, width: 3840, availableHeight: 2160 })).toBe(135);
+    expect(gameFitScale({ ...metrics, width: 3840, availableHeight: 2160 })).toBe(150);
   });
-  it('allows overflow rather than shrinking readable controls', () => {
-    expect(gameFitScale({ ...metrics, availableHeight: 300 })).toBe(100);
+  it('keeps the readability floor when the screen is too short', () => {
+    expect(gameFitScale({ ...metrics, availableHeight: 300 })).toBe(80);
   });
-  it('does not replace the established phone scale', () => {
+  it('caps phone scale and preserves its readability floor', () => {
     expect(gameFitScale({ ...metrics, large: false })).toBe(100);
+    expect(gameFitScale({ ...metrics, large: false, availableHeight: 300 })).toBe(85);
   });
   it('handles an unmeasured canvas', () => {
     expect(gameFitScale({ ...metrics, contentHeight: 0 })).toBe(100);
@@ -71,8 +72,8 @@ describe('live layout measurement', () => {
     const fixture = setup();
     const { result } = renderHook(() => useGameScreenFit(fixture.refs.frame, fixture.refs.content, 'word:sv'));
     expect(result.current.contentHeight).toBe(650);
-    expect(result.current.logicalWidth).toBe(1342);
-    expect(result.current.autoScale).toBe(100);
+    expect(result.current.logicalWidth).toBe(1200);
+    expect(result.current.autoScale).toBe(111);
   });
   it('recalculates on fullscreen changes and preserves game state', () => {
     const fixture = setup();
@@ -86,8 +87,8 @@ describe('live layout measurement', () => {
       fixture.geometry.width = 1920; fixture.geometry.height = 1080;
       document.dispatchEvent(new Event('fullscreenchange'));
     });
-    expect(result.current.fit.logicalWidth).toBe(1440);
-    expect(result.current.fit.autoScale).toBe(131);
+    expect(result.current.fit.logicalWidth).toBe(1200);
+    expect(result.current.fit.autoScale).toBe(150);
     expect(result.current.answer).toBe('AB');
   });
   it('does not grow controls again when the next clue is shorter', () => {
@@ -135,10 +136,10 @@ describe('live layout measurement', () => {
 
 
 describe('Bornholmslek fit profile', () => {
-  it('fits a tall exercise by reducing scale while leaving the ordinary game unchanged', () => {
+  it('fits tall exercises in both profiles', () => {
     const tall = { ...metrics, availableHeight: 720, contentHeight: 850 };
     expect(gameFitScale({ ...tall, profile: 'sound' })).toBe(84);
-    expect(gameFitScale({ ...tall, profile: 'word' })).toBe(100);
+    expect(gameFitScale({ ...tall, profile: 'word' })).toBe(84);
     expect(850 * .84).toBeLessThanOrEqual(720);
   });
   it('keeps the sound profile within its readable lower bound', () => {
