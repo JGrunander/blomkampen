@@ -280,7 +280,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       const spokenQuestion = (english ? englishChallengeSpokenPrompt(item) : swedish ? swedishChallengeSpokenPrompt(item) : finnish ? finnishChallengeSpokenPrompt(item) : norwegian ? norwegianChallengeSpokenPrompt(item) : danish ? danishChallengeSpokenPrompt(item) : spanish ? spanishChallengeSpokenPrompt(item) : french ? frenchChallengeSpokenPrompt(item) : german ? germanChallengeSpokenPrompt(item) : serbian ? serbianChallengeSpokenPrompt(item) : chinese ? chineseChallengeSpokenPrompt(item) : japanese ? japaneseChallengeSpokenPrompt(item) : korean ? koreanChallengeSpokenPrompt(item) : undefined) ?? (activity?.stage === "compounds"
         ? item[0].replace(/\s+\+\s+/gu, " … ")
         : item[0]);
-      const brief = shortSoundPrompt(item, language);
+      const brief = activity?.oralPrompt ?? shortSoundPrompt(item, language);
       // Never repeat a full rhyme instruction as a supposed word-only replay.
       // If the original spoken template cannot be recognized, keep the exercise
       // unanswered and report the audio issue instead of guessing the cue.
