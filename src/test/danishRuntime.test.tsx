@@ -65,7 +65,7 @@ it('does not promise Danish pronunciation when only a Norwegian voice is availab
 });
 
 it('keeps food meanings specific and preserves independent Danish answers',()=>{
- const words=publishedWords('da').filter(w=>w.categoryIds?.includes('food'));expect(words).toHaveLength(92);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(33);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(30);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(29);
+ const words=publishedWords('da').filter(w=>w.categoryIds?.includes('food'));expect(words).toHaveLength(92);expect(words.filter(w=>gameplayWordLevel(w,'da')==='easy')).toHaveLength(33);expect(words.filter(w=>gameplayWordLevel(w,'da')==='medium')).toHaveLength(45);expect(words.filter(w=>gameplayWordLevel(w,'da')==='hard')).toHaveLength(14);
  const entry=(answer:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===answer)!;
  expect(entry('RIS').grammaticalNumber).toBe('plural');expect(entry('BOLLE').hint).toContain('sødt');expect(entry('BLÅBÆR').hint).toContain('skovbær');expect(entry('KØDBOLLE').acceptedAnswers).not.toContain('FRIKADELLE');
  expect(exerciseHint(publishedCatalog,entry('SLIK'),'ja').hint).toContain('グミ');expect(exerciseHint(publishedCatalog,entry('SLIK'),'ko').hint).toContain('젤리');
