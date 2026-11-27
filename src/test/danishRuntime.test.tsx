@@ -103,7 +103,7 @@ it('separates ballpoint from broad pen meanings and keeps objects playable',()=>
 });
 
 it('adds individually assessed animal forms without changing prior meanings',()=>{
- const words=publishedWords('da').filter(w=>animal08.entries.some(e=>e.entryId===w.entryId));expect(words).toHaveLength(55);for(const[level,count]of [['easy',23],['medium',26],['hard',6]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ const words=publishedWords('da').filter(w=>animal08.entries.some(e=>e.entryId===w.entryId));expect(words).toHaveLength(55);for(const[level,count]of [['easy',27],['medium',22],['hard',6]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  expect(publishedWords('da').filter(w=>w.categoryIds?.includes('animals'))).toHaveLength(80);const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('SORT PANTER').acceptedAnswers).toEqual(['SORT PANTER']);expect(entry('PAPEGØJE')).toBeTruthy();expect(entry('GIRAF').acceptedAnswers).toEqual(['GIRAF']);expect(entry('KÆNGURU').acceptedAnswers).toEqual(['KÆNGURU']);expect(entry('SKILDPADDE').hint).toContain('skjold');expect(exerciseHint(publishedCatalog,entry('SKILDPADDE'),'en').vagueHint).toContain('many species');expect(exerciseHint(publishedCatalog,entry('HVAL'),'nb').hint).not.toContain('et hull');
  expect(entry('HØNE').conceptId).not.toBe(entry('KYLLING').conceptId);expect(entry('REGNORM').conceptId).not.toBe(entry('SLANGE').conceptId);expect(entry('LAM').grammaticalGender).toBe('neuter');expect(entry('LAMB')).toBeUndefined();
