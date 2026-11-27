@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "status": "pending-review",
+  "workstream": "sound-play",
+  "language": "sv",
+  "base": "5b9095978b5225d987ddaa0276b5d30ebd79db35",
+  "dependsOn": "642c432799459c6509c71110553faf2a5897e3e9",
+  "sourceBlobs": {
+    "src/content/swedishSoundPlayWords.ts": "b31216361b01a14dbbacf4963c31972b38cca8d4",
+    "src/content/swedishListeningPictures.json": "36c58dd516930873d8c4eb14421baa011ed57b80",
+    "src/content/swedishListeningPath.ts": "1133c9ab3f78d26c2ca15e8d7d7c29a603934cbe",
+    "src/content/swedishListeningExpansion20261112.ts": "e745db130d84b8896dd065c7cda7e129377913d8",
+    "src/content/swedishFinalSounds.ts": "6e5ffb6a72135ae7fa02539e0bff258060fa8dd5",
+    "src/content/soundPlay/sv-rhyme-20261123-draft.json": "cac635eb2cce7f04c07d18a6cc0acfd9f8308ace",
+    "src/content/soundPlay/sv-ending-101-150-20261122-draft.json": "16b07510745298475f11518e3a8392f89bf5790c",
+    "src/content/soundPlay/sv-ending-151-200-20261122-draft.json": "3ecba9825d4b9cdf283083b5da46873ff6723ff4",
+    "docs/content-review/sound-play-pending/sv-syllables-registry-prep-20261126.json": "be6b71dabcafd597a5a2308c70389c5ce662cad6"
+  },
+  "replacementPolicy": "Alternativ till hållna uppgifter, aldrig båda. Källor och tidigare gröna kandidat bevaras. 12 förslag, inget ökat netto mot målet förrän val och global deduplicering. Ingen produktionsacceptans.",
+  "banks": [
+    {
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "id": "sv-rhyme-held-alternatives-20261127",
+      "language": "sv",
+      "mode": "rhyme",
+      "tasks": [
+        {
+          "id": "sv-rhyme-20261127-replacement-011",
+          "spokenPrompt": "grått",
+          "answer": "slott",
+          "options": [
+            "slott",
+            "fisk",
+            "tåg"
+          ],
+          "answerExplanation": "Slott rimmar på grått."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-017",
+          "spokenPrompt": "natt",
+          "answer": "katt",
+          "options": [
+            "hus",
+            "katt",
+            "klänning"
+          ],
+          "answerExplanation": "Katt rimmar på natt."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-022",
+          "spokenPrompt": "smal",
+          "answer": "val",
+          "options": [
+            "stol",
+            "ko",
+            "val"
+          ],
+          "answerExplanation": "Val rimmar på smal."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-037",
+          "spokenPrompt": "hök",
+          "answer": "lök",
+          "options": [
+            "lök",
+            "bil",
+            "klocka"
+          ],
+          "answerExplanation": "Lök rimmar på hök."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-039",
+          "spokenPrompt": "brygga",
+          "answer": "mygga",
+          "options": [
+            "apa",
+            "mygga",
+            "sko"
+          ],
+          "answerExplanation": "Mygga rimmar på brygga."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-041",
+          "spokenPrompt": "smaka",
+          "answer": "kaka",
+          "options": [
+            "ko",
+            "banan",
+            "kaka"
+          ],
+          "answerExplanation": "Kaka rimmar på smaka."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-043",
+          "spokenPrompt": "doppa",
+          "answer": "soppa",
+          "options": [
+            "soppa",
+            "mus",
+            "sol"
+          ],
+          "answerExplanation": "Soppa rimmar på doppa."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-046",
+          "spokenPrompt": "sken",
+          "answer": "sten",
+          "options": [
+            "måne",
+            "sten",
+            "lamm"
+          ],
+          "answerExplanation": "Sten rimmar på sken."
+        },
+        {
+          "id": "sv-rhyme-20261127-replacement-048",
+          "spokenPrompt": "vrål",
+          "answer": "skål",
+          "options": [
+            "katt",
+            "hus",
+            "skål"
+          ],
+          "answerExplanation": "Skål rimmar på vrål."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "id": "sv-ending-held-alternatives-20261127",
+      "language": "sv",
+      "mode": "ending",
+      "tasks": [
+        {
+          "id": "sv-ending-20261127-replacement-154",
+          "spokenPrompt": "persikan",
+          "answer": "banan",
+          "options": [
+            "banan",
+            "tiger",
+            "katt"
+          ],
+          "answerExplanation": "Persikan och banan slutar med n-ljudet."
+        },
+        {
+          "id": "sv-ending-20261127-replacement-164",
+          "spokenPrompt": "nyckeln",
+          "answer": "svan",
+          "options": [
+            "kniv",
+            "svan",
+            "fluga"
+          ],
+          "answerExplanation": "Nyckeln och svan slutar med n-ljudet."
+        }
+      ]
+    },
+    {
+      "schemaVersion": 1,
+      "status": "pending-review",
+      "id": "sv-syllables-held-alternative-20261127",
+      "language": "sv",
+      "mode": "syllables",
+      "tasks": [
+        {
+          "id": "soundplay.sv.syllables.replacement.20261127.348",
+          "spokenPrompt": "glassbåt",
+          "answer": 2,
+          "answerUnits": [
+            "glass",
+            "båt"
+          ]
+        }
+      ]
+    }
+  ],
+  "replacements": [
+    {
+      "oldId": "sv-rhyme-20261123-011",
+      "newId": "sv-rhyme-20261127-replacement-011",
+      "phonology": "/ɔtː/",
+      "editorialNote": "Enstavigt rim; slott kan också benämnas borg."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-017",
+      "newId": "sv-rhyme-20261127-replacement-017",
+      "phonology": "/atː/",
+      "editorialNote": "Kort a och långt t."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-022",
+      "newId": "sv-rhyme-20261127-replacement-022",
+      "phonology": "/ɑːl/",
+      "editorialNote": "Långt a och l; kontrollera benämningen val."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-037",
+      "newId": "sv-rhyme-20261127-replacement-037",
+      "phonology": "/øːk/",
+      "editorialNote": "Långt ö och k."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-039",
+      "newId": "sv-rhyme-20261127-replacement-039",
+      "phonology": "/ʏɡːa/",
+      "editorialNote": "Kort y, långt g och obetonat a."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-041",
+      "newId": "sv-rhyme-20261127-replacement-041",
+      "phonology": "/ɑːka/",
+      "editorialNote": "Långt a, k och obetonat a."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-043",
+      "newId": "sv-rhyme-20261127-replacement-043",
+      "phonology": "/ɔpːa/",
+      "editorialNote": "Kort o, långt p och obetonat a; undviker stumt d."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-046",
+      "newId": "sv-rhyme-20261127-replacement-046",
+      "phonology": "/eːn/",
+      "editorialNote": "Långt e och n."
+    },
+    {
+      "oldId": "sv-rhyme-20261123-048",
+      "newId": "sv-rhyme-20261127-replacement-048",
+      "phonology": "/oːl/",
+      "editorialNote": "Långt å och l; kontrollera benämningen skål."
+    },
+    {
+      "oldId": "sv-ending-20261122-154",
+      "newId": "sv-ending-20261127-replacement-154",
+      "phonology": "/n/",
+      "editorialNote": "Persikan och banan slutar på n; tiger /r/ och katt /t/ kontrasterar."
+    },
+    {
+      "oldId": "sv-ending-20261122-164",
+      "newId": "sv-ending-20261127-replacement-164",
+      "phonology": "/n/",
+      "editorialNote": "Nyckeln och svan slutar på n; kniv /v/ och fluga /a/ kontrasterar."
+    },
+    {
+      "oldId": "soundplay.sv.syllables.candidate.348",
+      "newId": "soundplay.sv.syllables.replacement.20261127.348",
+      "phonology": "/ɡlˈasboːt/",
+      "editorialNote": "Glass|båt, två vokalkärnor i faktisk lokal eSpeak sv IPA. Glasskiosk gav /ɡlˈaskiːˌɔsk/. Inte provlyssnad produktionsröst. Välj högst en."
+    }
+  ],
+  "reviewNotes": [
+    "236 befintliga bildfrågor (41 rim, 98 slutljud, 97 oddOnset) översiktligt textgranskade, ingen ny acceptans.",
+    "Rim 034 mask/daggmask och 050 flaska/nappflaska: bildbenämning öppen.",
+    "Slutljud 111 ris/risgryn samt 133–138, 157, 167, 177, 187, 197 med regionalt r: faktisk röst öppen.",
+    "OddOnset 012 fiol/violin; 022,031,039,040,127 lampa/glödlampa; 104 bläckfisk/åttaarmad bläckfisk; 106 klocka/ur; 128 lama/alpacka; 132 hink/spann; 143 vattenmelon/melon; 144 vindruva/druva och väska/handväska; 148 gran/träd. Kontrollera bilder och upplästa benämningar i faktisk spelgång."
+  ],
+  "acceptance": {
+    "modelEditorial": true,
+    "nativeSpeech": false,
+    "childPictures": false,
+    "runtime": false,
+    "production": false
+  }
+}
