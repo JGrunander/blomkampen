@@ -142,7 +142,7 @@ it('keeps Danish body meanings, gender, image identity and source categories int
 
 it('uses native Danish clothing forms and preserves unresolved broad meanings honestly',()=>{
  const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.clothing.'));expect(words).toHaveLength(26);
- for(const[level,count]of [['easy',5],['medium',11],['hard',10]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ for(const[level,count]of [['easy',6],['medium',10],['hard',10]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('PYJAMAS').grammaticalNumber).toBe('singular');for(const word of ['BUKSER','SKO','STRØMPER','MANCHETTER'])expect(entry(word).grammaticalNumber).toBe('plural');expect(entry('BADETØJ').grammaticalNumber).toBeUndefined();
  expect(entry('HUE').conceptId).not.toBe(entry('HAT').conceptId);expect(entry('KASKET').conceptId).not.toBe(entry('HAT').conceptId);expect(entry('HELDRAGT').hint).toContain('ét stykke');
