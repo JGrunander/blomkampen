@@ -52,6 +52,18 @@ it("lets a child hear a whole sentence, count, retry and move to the next one", 
   expect(screen.getByText("0 gånger")).toBeTruthy();
 });
 
+it("keeps Next visible and restores the previous count through the separate undo button", () => {
+  render(<SwedishSoundPlay trainingMode="sentence" />);
+  fireEvent.click(screen.getByRole("button", { name: /Tryck här/ }));
+  const next = screen.getByRole("button", { name: "Nästa" });
+  fireEvent.click(next);
+  expect(screen.getByRole("button", { name: "Nästa" })).toBe(next);
+  expect(screen.getByText("0 gånger")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Ångra", exact: true }));
+  expect(screen.getByText("1 gång")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Ångra", exact: true })).toBeNull();
+});
+
 it("keeps a muted listening round silent and shows how to enable playback", () => {
   const audio = vi.fn();
   vi.stubGlobal("Audio", audio);

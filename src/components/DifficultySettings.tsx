@@ -236,34 +236,34 @@ const DifficultySettings = ({
           <ChevronDown className="h-4 w-4 shrink-0" aria-hidden="true" />
         </Button>
       </DialogTrigger>
-      <DialogContent aria-describedby={undefined} className="w-[calc(100vw-2rem)] max-w-sm max-h-[min(80dvh,36rem)] overflow-y-auto overscroll-contain rounded-2xl p-4">
+      <DialogContent aria-describedby={undefined} className="w-[calc(100vw-2rem)] max-w-sm max-h-[min(80dvh,36rem)] overflow-y-auto overscroll-contain rounded-2xl p-4 md:top-[50dvh] md:max-h-[calc(100dvh-48px)] md:max-w-[440px] md:p-5">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="space-y-3">
-          <DialogTitle className="pr-6 font-bold text-base text-foreground flex items-center gap-1.5">
+          <DialogTitle className="pr-6 font-bold text-base md:text-xl text-foreground flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-foreground" />
             {t.title}
           </DialogTitle>
 
-          {currentWordLevel && <p className="text-sm font-semibold text-muted-foreground" data-testid="current-word-level">
+          {currentWordLevel && <p className="text-sm md:text-base font-semibold text-muted-foreground" data-testid="current-word-level">
             {selectedLevelLabel}
           </p>}
 
           {/* Anpassa ordsvårighet - överst */}
           {(!isSuperHard || wordLevelDisabled) && <div className="space-y-2">
-              <p className="text-sm font-semibold text-foreground">{t.wordDifficulty}</p>
+              <p className="text-sm md:text-base font-semibold text-foreground">{t.wordDifficulty}</p>
               <div className="grid grid-cols-3 gap-2" role="group" aria-label={t.wordDifficulty}>
                 {WORD_LEVELS.map(level => <Button key={level} size="sm"
                   disabled={wordLevelDisabled || !available[level]}
                   aria-pressed={!wordLevelDisabled && selected.includes(level)}
                   variant="outline"
                   onClick={() => onDifficultyChange(toggleWordLevel(difficulty, level))}
-                  className={`rounded-xl disabled:opacity-40 ${!wordLevelDisabled && selected.includes(level) ? `${levelBadgeClasses[level]} border-foreground/60 ring-1 ring-foreground/30` : ""}`}>
+                  className={`rounded-xl md:min-h-10 md:text-[15px] disabled:opacity-40 ${!wordLevelDisabled && selected.includes(level) ? `${levelBadgeClasses[level]} border-foreground/60 ring-1 ring-foreground/30` : ""}`}>
                   {levelLabels[level]}
                 </Button>)}
               </div>
               <Button size="sm" disabled={wordLevelDisabled || !Object.values(available).some(Boolean)}
                 aria-pressed={!wordLevelDisabled && selected.length === 3}
                 variant="outline"
-                onClick={() => onDifficultyChange([...WORD_LEVELS])} className={`w-full rounded-xl bg-transparent ${!wordLevelDisabled && selected.length === 3 ? "border-foreground/60 ring-1 ring-foreground/30" : ""}`}>
+                onClick={() => onDifficultyChange([...WORD_LEVELS])} className={`w-full rounded-xl bg-transparent md:min-h-10 md:text-[15px] ${!wordLevelDisabled && selected.length === 3 ? "border-foreground/60 ring-1 ring-foreground/30" : ""}`}>
                 {levelLabels.all}
               </Button>
             </div>}
@@ -273,36 +273,36 @@ const DifficultySettings = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {showHint ? <Lightbulb className="w-4 h-4 text-emerald-500" /> : <LightbulbOff className="w-4 h-4 text-muted-foreground" />}
-                <span className="text-sm font-semibold text-foreground">{t.showHint}</span>
+                <span className="text-sm md:text-base font-semibold text-foreground">{t.showHint}</span>
               </div>
               <Switch checked={showHint} onCheckedChange={onShowHintChange} className="data-[state=checked]:bg-emerald-500" />
             </div>
             
             {showHint && <div className="space-y-2">
-                <p className="text-xs font-semibold text-muted-foreground">{t.hintDifficulty}</p>
+                <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">{t.hintDifficulty}</p>
                 <div className="flex gap-2">
-                  <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 ${hintDifficulty === "easy" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
+                  <Button size="sm" variant={hintDifficulty === "easy" ? "default" : "outline"} onClick={() => onHintDifficultyChange("easy")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${hintDifficulty === "easy" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
                     <Zap className="w-2.5 h-2.5 mr-1" />
                     {t.clear}
                   </Button>
-                  <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 ${hintDifficulty === "hard" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
+                  <Button size="sm" variant={hintDifficulty === "hard" ? "default" : "outline"} onClick={() => onHintDifficultyChange("hard")} className={`flex-1 rounded-xl text-xs h-8 md:h-10 md:text-[15px] ${hintDifficulty === "hard" ? "bg-emerald-500 hover:bg-emerald-600 text-white" : ""}`}>
                     <Brain className="w-2.5 h-2.5 mr-1" />
                     {t.vague}
                   </Button>
                 </div>
-                <p className="text-xs font-semibold text-muted-foreground">
+                <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">
                   {hintDifficulty === "easy" ? t.hintEasyDesc : t.hintHardDesc}
                 </p>
               </div>}
           </div>
 
           <div className="pt-3 border-t border-border space-y-2">
-            <p className="text-sm font-semibold text-muted-foreground">
+            <p className="text-sm md:text-base font-semibold text-muted-foreground">
               {t.chooseWrong}
             </p>
 
             <div className="space-y-4">
-              <div className="flex justify-between text-xs font-semibold text-muted-foreground px-1">
+              <div className="flex justify-between text-xs md:text-[15px] font-semibold text-muted-foreground px-1">
                 <span>💀 {t.superhard} (1)</span>
                 <span>✨ {t.easy} (12)</span>
               </div>
@@ -311,8 +311,8 @@ const DifficultySettings = ({
               
               <motion.div key={maxWrongGuesses} initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} className={`text-center p-2 rounded-xl ${maxWrongGuesses <= 2 ? "bg-destructive/10 border border-destructive/30" : "bg-accent/30 border border-accent/50"}`}>
                 <span className="text-xl">{currentLabel.emoji}</span>
-                <p className="font-bold text-sm text-foreground">{currentLabel.text}</p>
-                <p className="text-xs font-semibold text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
+                <p className="font-bold text-sm md:text-base text-foreground">{currentLabel.text}</p>
+                <p className="text-xs md:text-[15px] font-semibold text-muted-foreground">{maxWrongGuesses} {t.wrongAllowed}</p>
               </motion.div>
             </div>
           </div>

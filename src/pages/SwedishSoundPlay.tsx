@@ -1,3 +1,4 @@
+import RoundUndoButton from "@/components/RoundUndoButton";
 import { NEW_WORD_UNDO_MS, useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { soundPlayDisplayName } from '@/content/soundPlayDisplayName';
 import {finnishPictureOverrides} from "@/content/finnishListeningPath";
@@ -358,8 +359,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
     completionTimer.current = null;
   }, [sessionKey]);
   const undoLabels = { sv:"Ångra", en:"Undo", fi:"Kumoa", nb:"Angre", da:"Fortryd", de:"Rückgängig", es:"Deshacer", fr:"Annuler", sr:"Поништи", "zh-Hans":"撤销", ja:"元に戻す", ko:"되돌리기" };
-  const actionLabel = undo.canUndo ? undoLabels[language] : nextLabel;
-  function next() {
+  function undoNext() {
     const saved = undo.take();
     if (saved) {
       stopPlayback();
@@ -382,6 +382,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       setAudioIssue("");
       return;
     }
+  }
+
+  function next() {
     if (completionTimer.current !== null) return;
     undo.remember(captureRound());
     // Cancel the previous voice/clip synchronously before navigating.
@@ -539,7 +542,11 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             {hintPicture && countHintOpen === "picture" ? (
               <span role="img" aria-label={countDetails?.spokenText} className="text-5xl">{hintPicture}</span>
             ) : countsWords && countDetails ? (
-              <span className="block text-2xl sm:text-3xl font-black leading-snug tracking-wide text-black">{countDetails.spokenText}</span>
+              <span className="block text-2xl sm:text-3xl font-black leading-snug tracking-wide text-black">
+                {countDetails.spokenText.match(/\s+|\S+/gu)?.map((token, index) =>
+                  /^\s/u.test(token) ? token : <span key={index} className="even:text-[#087c4e]">{token}</span>
+                )}
+              </span>
             ) : countDetails ? (
               <span className="text-[1.5625rem] font-black">
                 {countDetails.parts.map((part, index) => <span key={index} className="sound-picture-syllable">{part}</span>)}
@@ -564,9 +571,9 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
       </div>
       <>
         <h2 className="sound-play-task w-full min-w-0 break-words text-2xl font-black">{oral ? taskLabel : round[0]}</h2>
-      <div className="sound-play-compact-actions mx-auto grid w-fit max-w-full items-center gap-1" style={{gridTemplateColumns:"minmax(0, 108px) minmax(0, max-content) minmax(0, 108px)"}}>
+      <div className="sound-play-compact-actions mx-auto grid w-fit max-w-full items-center gap-1 [--hear-height:3rem] sm:[--hear-height:3.5rem]" style={{gridTemplateColumns:"minmax(0, 108px) minmax(0, max-content) minmax(0, 108px) minmax(0, 90px)"}}>
         <div className="min-w-0 w-full flex justify-end">
-          <p role="status" aria-live="polite" aria-atomic="true" className={`flex h-10 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
+          <p role="status" aria-live="polite" aria-atomic="true" className={`flex min-h-[calc(var(--hear-height)*0.9)] w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 px-1 text-xs font-extrabold leading-tight [overflow-wrap:anywhere] ${feedback ? solved ? "border-[#68b876] bg-gradient-to-br from-[#ecfccb] to-[#bbf7d0] text-[#14532d]" : "border-[#f59e0b] bg-gradient-to-br from-[#fffbeb] to-[#fef3c7] text-[#92400e]" : "invisible"}`}>
             {feedback && <>
               {solved && <Check size={16} strokeWidth={4} aria-hidden="true" />}
               <span>{solved ? correctLabel : retryLabel}</span>
@@ -575,17 +582,36 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
           </p>
         </div>
         <button type="button" aria-label={replayLabel} title={replayLabel} onClick={() => playRound(round)}
-          className="flex min-h-12 sm:min-h-14 items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
+          className="flex min-h-[var(--hear-height)] items-center justify-center gap-2 rounded-full border-2 border-white bg-gradient-to-br from-sky-400 to-blue-500 min-w-0 px-5 sm:px-7 py-2.5 sm:py-3 text-white text-base sm:text-lg font-extrabold shadow-md transition-shadow hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700">
           <Volume2 aria-hidden="true" className="h-6 w-6 shrink-0" />
-          <span className="min-w-0 [overflow-wrap:anywhere]">{replayLabel}</span>
+          <span className="min-w-0 [overflow-wrap:anywhere]">{language === "sv" ? "Hör" : replayLabel}</span>
         </button>
         <div className="min-w-0 w-full flex justify-start">
-          <Button ref={nextButtonRef} onClick={next} title={actionLabel} className="relative flex h-10 min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-xl border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#86dcd6] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={actionLabel}>
-            <span ref={nextTextRef} aria-hidden="true" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{actionLabel}</span><span className="shrink-0 text-base" aria-hidden="true">{undo.canUndo ? "↶" : "👉"}</span>
+          <Button ref={nextButtonRef} onClick={next} title={nextLabel} className="relative mx-auto flex h-[calc(var(--hear-height)*0.9)] min-h-0 w-full min-w-0 items-center justify-center gap-1 rounded-full border-2 border-white bg-gradient-to-br from-[#c9f5ef] to-[#a4e7e0] px-1 py-1 text-xs font-extrabold leading-tight text-[#422454] shadow-sm whitespace-normal hover:from-[#defbf5] hover:to-[#a5eae5]" aria-label={nextLabel}>
+            <span ref={nextTextRef} aria-hidden="true" className="text-xs font-black sm:text-sm" style={{ whiteSpace: "nowrap", flexShrink: 0, ...(nextIconOnly ? { position: "absolute", visibility: "hidden" } as const : {}) }}>{nextLabel}</span>
+            <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center text-base leading-none sm:h-5 sm:w-5 sm:text-xl" aria-hidden="true">
+              👉
+            </span>
           </Button>
         </div>
+        <div className="min-w-0">
+          <RoundUndoButton available={undo.canUndo} label={undoLabels[language]} onClick={undoNext} />
+        </div>
       </div>
-        {audioIssue && <p role="status" className="text-red-700 font-bold text-center">({language === "sv" && audioIssue === objectSoundCopy.sv.error ? 'Ljudet kunde inte spelas – tryck på "Hör ljudet" igen' : (audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue)})</p>}
+        {audioIssue && (
+          <p role="status" className="text-red-700 font-bold text-center">
+            ({language === "sv" && audioIssue === objectSoundCopy.sv.error ? (
+              <>
+                Ljudet kunde inte spelas – tryck på{" "}
+                <span className="whitespace-nowrap">
+                  ”<Volume2 aria-hidden="true" className="inline-block h-[1em] w-[1em] align-[-0.125em]" />{" "}Hör”
+                </span>{" "}igen
+              </>
+            ) : (
+              audioIssue.includes(replayLabel) ? audioIssue.replace(replayLabel, label => `"${label}"`) : audioIssue
+            )})
+          </p>
+        )}
         {activity?.taps ? <div className="sound-play-answer-area w-full space-y-3">
           <div className="sound-play-count-row mx-auto grid w-[94%] grid-cols-[minmax(0,1fr)_minmax(0,0.25fr)_minmax(0,1fr)] gap-2 sm:gap-3">
           <Button type="button" disabled={solved} onClick={() => { setTaps(n => n + 1); setFeedback(""); }} className="sound-play-count-tap flex min-h-[74.8px] min-w-0 flex-col items-center justify-center gap-1 rounded-[20.4px] border-2 border-white bg-gradient-to-b from-yellow-200 to-amber-400 px-2 py-[10.2px] text-[0.85rem] font-black leading-tight text-purple-950 shadow-md hover:from-yellow-100 hover:to-amber-300 sm:min-h-[81.6px] sm:text-[0.95625rem]">

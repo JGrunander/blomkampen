@@ -150,16 +150,12 @@
 .word-game-shell [data-game-keyboard] .main-keyboard-controls {
   margin: 0;
   --control-height: 44px;
+  flex-wrap: wrap;
   padding-block: clamp(12px, 2dvh, 20px);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .main-keyboard-controls .keyboard-layout-switch,
-.main-keyboard-controls .keyboard-layout-switch + button {
+.main-keyboard-controls .keyboard-layout-switch + .round-word-actions > button {
   box-sizing: border-box;
-  width: 100%;
   height: var(--control-height);
   min-height: var(--control-height);
 }
@@ -176,11 +172,12 @@
   .main-keyboard-controls .keyboard-layout-switch__arrows { flex-basis: 14px; }
   .main-keyboard-controls .keyboard-layout-switch__icon { width: 16px; flex-basis: 16px; }
   .main-keyboard-controls .keyboard-layout-switch__separator { height: 17px; }
-  .main-keyboard-controls .keyboard-layout-switch + button {
+  .main-keyboard-controls .keyboard-layout-switch + .round-word-actions > button {
     min-width: 34px;
     padding: 3px 6px;
     gap: 3px;
     font-size: 12px;
   }
-  .main-keyboard-controls .keyboard-layout-switch + button svg { width: 20px; height: 20px; }
+  .main-keyboard-controls .new-word-icon { width: 20px; height: 20px; }
+  .main-keyboard-controls .new-word-icon svg { width: 13px; height: 13px; }
 }

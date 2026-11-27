@@ -1,3 +1,4 @@
+import RoundUndoButton from "@/components/RoundUndoButton";
 import { useNewWordUndo } from "@/hooks/useNewWordUndo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { RotateCcw, Volume2 } from "lucide-react";
@@ -76,7 +77,7 @@ export default function BeginnerSoundPlay({
     setGuessHistory([]);
   };
 
-  const handleNewWord = () => {
+  const handleUndoNewWord = () => {
     const previous = newWordUndo.take();
     if (previous) {
       playbackToken.current++;
@@ -89,6 +90,9 @@ export default function BeginnerSoundPlay({
       setAudioIssue(previous.audioIssue);
       return;
     }
+  };
+
+  const handleNewWord = () => {
     newWordUndo.remember({ roundIndex, guessedLetters: new Set(guessedLetters),
       wrongGuesses, guessHistory: [...guessHistory], audioIssue });
     next();
@@ -239,12 +243,14 @@ export default function BeginnerSoundPlay({
 
     <div className="beginner-keyboard w-full">
       <Keyboard newWordControl={
-        <button type="button" onClick={handleNewWord}
-          aria-label={newWordUndo.canUndo ? "Ångra nytt ord" : "Nytt ord"}
-          className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
-          <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />
-          <span className="whitespace-nowrap">{newWordUndo.canUndo ? "Ångra" : "Nytt ord"}</span>
-        </button>
+        <div className="round-word-actions inline-flex min-w-0 items-center gap-1">
+          <button type="button" onClick={handleNewWord}
+            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
+            <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />
+            <span className="whitespace-nowrap">Nytt ord</span>
+          </button>
+          <RoundUndoButton available={newWordUndo.canUndo} label="Ångra" onClick={handleUndoNewWord} />
+        </div>
       } language={language} guessedLetters={guessedLetters} correctLetters={correctLetters}
         onGuess={guess} disabled={won} letterSize={1} rowCount={rowCount} onRowCountChange={setRowCount}
         userSetRowCount={true} visibleLetters={choices} />

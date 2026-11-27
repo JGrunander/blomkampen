@@ -787,51 +787,41 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   .game-audio-corner .audio-off-badge-desktop { display: flex; }
 }
 
-@media (max-width: 767px), (max-height: 599px) and (orientation: landscape) and (pointer: coarse) {
-  .game-fullscreen-corner > svg { scale: 0.75; }
+/* Corner controls follow the viewport independently of the game scale. */
+.word-game-shell {
+  --corner-control-size: clamp(32px, 3.6vmin, 40px);
+  --corner-icon-size: clamp(16px, 1.8vmin, 20px);
 }
 
-/* Matching corner controls on tablets in either orientation and computers.
-   Both dimensions grow 10% from the previous size in each orientation. */
-@media (min-width: 768px) and (min-height: 600px) {
-  .game-audio-corner.game-audio-corner { scale: 1.1; transform-origin: top left; }
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.1; transform-origin: top right; }
-  .game-audio-corner.game-audio-corner > button,
-  .game-fullscreen-corner.game-fullscreen-corner {
-    box-sizing: border-box;
-    width: 24px;
-    height: 24px;
-    min-width: 24px;
-    min-height: 24px;
-    padding: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+@media (any-pointer: coarse) {
+  .word-game-shell {
+    --corner-control-size: 44px;
+    --corner-icon-size: 20px;
   }
-  .game-audio-corner.game-audio-corner > button > svg,
-  .game-fullscreen-corner.game-fullscreen-corner > svg { width: 12px; height: 12px; }
-}
-@media (min-width: 768px) and (min-height: 600px) and (orientation: landscape) {
-  .game-audio-corner.game-audio-corner,
-  .game-fullscreen-corner.game-fullscreen-corner { scale: 1.32; }
 }
 
-.word-game-shell[data-game-mode="sound"] .game-fullscreen-corner {
-  transform: scale(1.25);
-  transform-origin: top right;
+.game-audio-corner.game-audio-corner > button,
+.game-fullscreen-corner.game-fullscreen-corner {
+  box-sizing: border-box;
+  width: var(--corner-control-size);
+  height: var(--corner-control-size);
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Keep the title badge and corner controls compact on desktop. */
+.game-audio-corner.game-audio-corner > button > svg,
+.game-fullscreen-corner.game-fullscreen-corner > svg {
+  width: var(--corner-icon-size);
+  height: var(--corner-icon-size);
+}
+
 @media (min-width: 1024px) and (min-height: 600px) and (orientation: landscape) {
   .word-game-shell[data-game-mode="word"] .game-info-badge {
     width: 18.954px;
     height: 18.954px;
     box-shadow: 0 0 5px 1px rgb(35 158 255 / .45), 0 0 9px 2px rgb(35 158 255 / .2);
-  }
-
-  .word-game-shell[data-game-mode="word"] .game-audio-corner,
-  .word-game-shell[data-game-mode="word"] .game-fullscreen-corner {
-    scale: 1.023;
   }
 }
 
@@ -1795,9 +1785,9 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
 
 /* Compact shared listening controls: override the legacy full-size picture grid rules. */
 .game-content [data-sound-play] > .sound-play-compact-actions {
-  width: min(100%, 25rem);
+  width: min(100%, 29rem);
   margin-inline: auto;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr) !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, 1fr) minmax(0, 1fr) !important;
   gap: clamp(4px, 1vw, 10px);
   align-items: center;
 }
@@ -1813,4 +1803,43 @@ button.game-info-badge svg { display: block; width: 100%; height: 100%; }
   padding: 4px;
   font-size: .85rem;
   line-height: 1.15;
+}
+
+/* Undo lights the button face while the current round can be restored. */
+button[data-undo-glow="true"] {
+  position: relative;
+}
+
+button[data-undo-glow="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    linear-gradient(158deg, transparent 24%, rgb(165 255 247 / .22) 38%, transparent 60%),
+    linear-gradient(22deg, transparent 36%, rgb(203 255 251 / .26) 48%, transparent 67%),
+    radial-gradient(ellipse at 50% 100%, rgb(83 238 228 / .28), transparent 75%);
+  box-shadow: inset 0 0 0 2px rgb(221 255 252 / .94),
+    inset 0 0 9px 2px rgb(125 255 241 / .66),
+    0 0 12px 3px rgb(66 230 214 / .55);
+  animation: undo-glow-fade 2s ease-out both;
+}
+
+button[data-undo-glow="true"] > span,
+button[data-undo-glow="true"] > svg {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes undo-glow-fade {
+  from { opacity: 1; }
+  to { opacity: .12; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button[data-undo-glow="true"]::after {
+    animation: none;
+    opacity: .65;
+  }
 }
