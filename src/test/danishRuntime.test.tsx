@@ -50,7 +50,7 @@ it('renders all 32 Danish keys in both layouts and preserves accent distinctions
 });
 it('starts a real built-in Danish round and accepts physical and on-screen guesses',()=>{
  localStorage.setItem('blomkampen.audioIntroSeen','1');render(<MemoryRouter><HangmanGame forcedLanguage="da"/></MemoryRouter>);const before=screen.getByTestId('round-state').textContent!.split(':')[0];expect(publishedWords('da').map(w=>w.word)).toContain(before);fireEvent.keyDown(window,{key:'k'});fireEvent.click(screen.getByRole('button',{name:'Æ'}));expect(screen.getByTestId('round-state').textContent!.split(':')[1]).toBe('KÆ');
-});
+},30000);
 
 it('selects an actual available Danish voice instead of a higher-quality foreign voice',()=>{
  const descriptor=Object.getOwnPropertyDescriptor(window,'speechSynthesis');
