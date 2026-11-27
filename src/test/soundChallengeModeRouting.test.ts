@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { playableSoundRounds } from "../content/playableSoundRounds";
-import { objectSoundRounds } from "../content/objectSoundPlay";
+import { objectSound, objectSoundRounds } from "../content/objectSoundPlay";
 import { createSoundPlayDeck, soundRoundStage } from "../content/soundRoundQueue";
 import type { ContentLanguage } from "../content/validation";
 import type { SoundPlayRound } from "../content/swedishSoundPlayWords";
@@ -34,6 +34,9 @@ const integrated: ReadonlyArray<{ language: ContentLanguage; odd: SoundPlayRound
   { language: "ko", odd: koreanOddOnsetRounds, removal: koreanRemovePartRounds },
 ];
 
+const expectedListeningClips = ["clock", "dog", "drum", "engine", "flute", "guitar", "phone", "piano", "siren"];
+const excludedListeningClips = ["knock", "rain", "snowstorm", "ticking", "shutter"];
+
 describe("Bornholmslek challenge-mode routing and listening safety", () => {
   for (const { language, odd, removal } of integrated) {
     it(`${language} routes two distinct oral exercises without a fallback`, () => {
@@ -59,12 +62,18 @@ describe("Bornholmslek challenge-mode routing and listening safety", () => {
       expect(ordered.filter(row => soundRoundStage(row) === "removePart")).toHaveLength(removal.length);
       expect(soundRoundStage(ordered[0])).toBe("removePart");
     });
-    it(`${language} excludes natural weather and ticking sounds`, () => {
+    it(`${language} retains the nine reviewed clip identities and excludes removed sources`, () => {
       const soundRounds = objectSoundRounds(language);
-      expect(soundRounds).toHaveLength(10);
+      expect(soundRounds).toHaveLength(expectedListeningClips.length);
+      expect(soundRounds.map(round => round[3]?.clip).sort()).toEqual(expectedListeningClips);
       for (const round of soundRounds) {
         expect(round[3]?.clip).toBeTruthy();
-        expect(["rain", "snowstorm", "ticking"]).not.toContain(round[3]!.clip);
+        expect(excludedListeningClips).not.toContain(round[3]!.clip);
+        for (const choice of round[2]) {
+          const clip = objectSound(language, choice)?.clip;
+          expect(expectedListeningClips).toContain(clip);
+          expect(excludedListeningClips).not.toContain(clip);
+        }
         expect(round[2]).toHaveLength(3);
         expect(new Set(round[2]).size).toBe(3);
       }
