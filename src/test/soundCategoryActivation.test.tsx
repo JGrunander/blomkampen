@@ -69,4 +69,14 @@ it.each([
     expect(round[2]).toContain(round[1]);
   }
   expect(playableSoundRounds("fi", mode, id)).toEqual([]);
+  cleanup();
+  render(<SwedishSoundPlay language="sv" trainingMode={mode} categoryId={id} muted />);
+  const choices = Array.from(document.querySelectorAll<HTMLButtonElement>(".sound-play-picture-card"));
+  expect(choices).toHaveLength(3);
+  for (const choice of choices) {
+    fireEvent.click(choice);
+    if (screen.queryByText("Rätt!")) break;
+  }
+  expect(screen.getByText("Rätt!")).toBeVisible();
+  expect(choices.filter(choice => choice.getAttribute("aria-label")?.endsWith(", rätt svar"))).toHaveLength(1);
 });
