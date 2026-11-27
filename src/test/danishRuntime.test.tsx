@@ -119,7 +119,7 @@ it('keeps the remaining Bokmål-reference animal meanings distinct and playable 
 });
 
 it('uses Danish color forms and native word classes with independently assessed levels',()=>{
- const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.color.'));expect(words).toHaveLength(27);for(const[level,count]of [['easy',11],['medium',6],['hard',10]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.color.'));expect(words).toHaveLength(27);for(const[level,count]of [['easy',12],['medium',5],['hard',10]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  expect(words.every(w=>w.category==='Farver')).toBe(true);const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('GYLDEN').partOfSpeech).toBe('adjective');expect(entry('SØLVFARVET').partOfSpeech).toBe('adjective');expect(entry('OKKER')).toMatchObject({partOfSpeech:'noun',grammaticalGender:'common'});expect(entry('LYS').partOfSpeech).toBe('adjective');expect(entry('RUSTBRUN').partOfSpeech).toBe('adjective');
  expect(entry('LILLA').conceptId).not.toBe(entry('VIOLET').conceptId);expect(entry('LILLA').hint).toContain('farvefamilie');expect(entry('VIOLET').hint).toContain('blålilla');expect(exerciseHint(publishedCatalog,entry('VIOLET'),'en').hint).toContain('blue-leaning');expect(entry('BORDEAUX').categoryIds).toEqual(['legacy-46c3a472676572']);expect(entry('HIMMELBLÅ').acceptedAnswers).toEqual(['HIMMELBLÅ']);
