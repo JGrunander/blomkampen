@@ -118,7 +118,7 @@ function toRound(
       throw fail(`Unexpected choice, sequence or clip in count task: ${id}`);
     }
     return [normalizeSoundPlayText(spokenPrompt) + ".", String(answer), [], {
-      ...metadata, taps: answer, unit: mode === "sentence" ? "words" : language === "ja" ? "mora" : "syllables",
+      ...metadata, taps: answer, unit: language === "sv" ? (mode === "sentence" ? "ord" : "stavelser") : mode === "sentence" ? "words" : language === "ja" ? "mora" : "syllables",
       answerUnits, oralPrompt: spokenPrompt.trim(),
     }];
   }

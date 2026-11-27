@@ -12,7 +12,7 @@ const deps={
   "src/content/playableSoundRounds.ts": "2048701d3f28926c0870d5ecfae46e7ef8eef18d",
   "src/content/soundPlayAdaptive.ts": "d81a11fda61192a180ca97248cc2c0a9a3d4e3ed",
   "src/content/soundPlayQuestionCopy.ts": "315daad439d681663ce51892815104dfdf0b6589",
-  "src/content/soundPlayBankRegistry.ts": "d8a855f6e59fddedd8252f63b05f9cd48bd78ae8"
+  "src/content/soundPlayBankRegistry.ts": "73396a2189e76411777714d5d0c943146a1a8cc7"
 };
 const paths=Object.keys(deps);
 function audit(sources, paths) {
