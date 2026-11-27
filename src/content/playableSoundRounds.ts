@@ -20,10 +20,10 @@ import {koreanOddOnsetRounds,koreanRemovePartRounds} from "./koreanOralChallenge
 import {englishPictureContrastKey} from "./englishPictureContrast";
 import {objectSoundRounds} from "./objectSoundPlay";
 import {swedishOddOnsetRounds,swedishRemovePartRounds} from "./swedishOralChallenges";
+import { shortSoundPrompt, swedishProgressiveBlendRounds } from "./soundPlayAdaptive";
 import { approvedSoundPlayBankEntries } from "./approvedSoundPlayBanks";
 import { soundPlayBankKey, soundPlayBankRounds } from "./soundPlayBankRegistry";
 import { soundRoundStage } from "./soundRoundQueue";
-import { shortSoundPrompt, swedishProgressiveBlendRounds } from "./soundPlayAdaptive";
 import {englishOddOnsetRounds,englishRemovePartRounds} from "./englishOralChallenges";
 import {finnishOddOnsetRounds,finnishRemovePartRounds} from "./finnishOralChallenges";
 import {norwegianOddOnsetRounds,norwegianRemovePartRounds} from "./norwegianOralChallenges";
@@ -123,64 +123,152 @@ function buildMode(language: ContentLanguage, mode: Mode, pictures: Record<strin
     if (i < base.length) rounds.push(base[i]);
     if (i < added.length) rounds.push(added[i]);
   }
-  if (language !== "sv" && language !== "en") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
+  if(language === "fi" || language === "nb" || language === "da" || language === "es" || language === "fr" || language === "de" || language === "sr" || language === "zh-Hans" || language === "ja" || language === "ko") return rounds.map<SoundPlayRound>(round=>[round[0],round[1],round[2],{...round[3],stage:mode==="blend"?"compounds":["first","middle","last"].includes(mode)?"memory":mode}]);
   return rounds;
 }
 
-type LocalRoundBank = {
-  oddOnset: SoundPlayRound[];
-  removePart: SoundPlayRound[];
-  sentence?: () => SoundPlayRound[];
-  syllables: () => SoundPlayRound[];
-  quantity?: () => SoundPlayRound[];
-  ending?: () => SoundPlayRound[];
-  directCompounds?: boolean;
-};
-
-// Existing local banks retain their authored units (including Japanese mora)
-// and keep positional memory separate from mixed and step-by-step practice.
-const localRoundBanks: Record<Exclude<ContentLanguage, "sv" | "en">, LocalRoundBank> = {
-  fi: { oddOnset: finnishOddOnsetRounds, removePart: finnishRemovePartRounds,
-    sentence: finnishSentenceRounds, syllables: finnishTapRounds, quantity: finnishQuantityRounds, directCompounds: true },
-  nb: { oddOnset: norwegianOddOnsetRounds, removePart: norwegianRemovePartRounds,
-    sentence: norwegianSentenceRounds, syllables: norwegianSyllableRounds },
-  da: { oddOnset: danishOddOnsetRounds, removePart: danishRemovePartRounds,
-    sentence: danishSentenceRounds, syllables: danishSyllableRounds },
-  es: { oddOnset: spanishOddOnsetRounds, removePart: spanishRemovePartRounds,
-    sentence: spanishSentenceRounds, syllables: spanishSyllableRounds },
-  fr: { oddOnset: frenchOddOnsetRounds, removePart: frenchRemovePartRounds,
-    sentence: frenchSentenceRounds, syllables: frenchSyllableRounds },
-  de: { oddOnset: germanOddOnsetRounds, removePart: germanRemovePartRounds,
-    sentence: germanSentenceRounds, syllables: germanSyllableRounds },
-  sr: { oddOnset: serbianOddOnsetRounds, removePart: serbianRemovePartRounds,
-    sentence: serbianSentenceRounds, syllables: serbianSyllableRounds },
-  "zh-Hans": { oddOnset: chineseOddOnsetRounds, removePart: chineseRemovePartRounds,
-    sentence: chineseSentenceRounds, syllables: chineseSyllableRounds },
-  ja: { oddOnset: japaneseOddOnsetRounds, removePart: japaneseRemovePartRounds,
-    syllables: japaneseMoraRounds },
-  ko: { oddOnset: koreanOddOnsetRounds, removePart: koreanRemovePartRounds,
-    sentence: koreanSentenceRounds, syllables: koreanSyllableRounds, ending: koreanEndingRounds },
-};
-
 function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode): SoundPlayRound[] {
-  const localBank = language === "sv" || language === "en" ? undefined : localRoundBanks[language];
-  if (language === "sv" && mode === "compounds") return [...guidedRounds("compounds"), ...swedishProgressiveBlendRounds()];
-  if (mode === "oddOnset") return localBank?.oddOnset ?? (language === "sv" ? swedishOddOnsetRounds : englishOddOnsetRounds);
-  if (mode === "removePart") return localBank?.removePart ?? (language === "sv" ? swedishRemovePartRounds : englishRemovePartRounds);
+  if (language === "sv" && mode === "compounds") return [...guidedRounds("compounds"),...swedishProgressiveBlendRounds()];
+  if (language === "sv" && mode === "oddOnset") return swedishOddOnsetRounds;
+  if (language === "sv" && mode === "removePart") return swedishRemovePartRounds;
+  if (language === "en" && mode === "oddOnset") return englishOddOnsetRounds;
+  if (language === "en" && mode === "removePart") return englishRemovePartRounds;
+  if (language === "fi" && mode === "oddOnset") return finnishOddOnsetRounds;
+  if (language === "fi" && mode === "removePart") return finnishRemovePartRounds;
+  if (language === "nb" && mode === "oddOnset") return norwegianOddOnsetRounds;
+  if (language === "nb" && mode === "removePart") return norwegianRemovePartRounds;
+  if (language === "da" && mode === "oddOnset") return danishOddOnsetRounds;
+  if (language === "da" && mode === "removePart") return danishRemovePartRounds;
+  if (language === "es" && mode === "oddOnset") return spanishOddOnsetRounds;
+  if (language === "es" && mode === "removePart") return spanishRemovePartRounds;
+  if (language === "fr" && mode === "oddOnset") return frenchOddOnsetRounds;
+  if (language === "fr" && mode === "removePart") return frenchRemovePartRounds;
+  if (language === "de" && mode === "oddOnset") return germanOddOnsetRounds;
+  if (language === "de" && mode === "removePart") return germanRemovePartRounds;
+  if (language === "sr" && mode === "oddOnset") return serbianOddOnsetRounds;
+  if (language === "sr" && mode === "removePart") return serbianRemovePartRounds;
+  if (language === "zh-Hans" && mode === "oddOnset") return chineseOddOnsetRounds;
+  if (language === "zh-Hans" && mode === "removePart") return chineseRemovePartRounds;
+  if (language === "ja" && mode === "oddOnset") return japaneseOddOnsetRounds;
+  if (language === "ja" && mode === "removePart") return japaneseRemovePartRounds;
+  if (language === "ko" && mode === "oddOnset") return koreanOddOnsetRounds;
+  if (language === "ko" && mode === "removePart") return koreanRemovePartRounds;
   if (mode === "listen") return objectSoundRounds(language);
-  if (mode === "quantity") return localBank?.quantity?.() ?? existingSoundPlayRounds(language, "all");
+  if (mode === "quantity") return language === "fi" ? finnishQuantityRounds() : playableSoundRounds(language,"all");
   const pictures = language === "sv" ? soundPlayPictures : language === "en" ? englishPictures : localSoundPlay(language)!.pictures;
-  if (localBank) {
-    if (mode === "sentence" && localBank.sentence) return localBank.sentence();
-    if (mode === "syllables") return localBank.syllables();
-    if (mode === "ending" && localBank.ending) return localBank.ending();
-    if (mode === "compounds" && localBank.directCompounds) return buildMode(language, "blend", pictures);
-    if (mode === "memory") return (["first", "middle", "last"] as const).flatMap(kind => buildMode(language, kind, pictures));
+  if(language === "fi") {
+    if(mode === "syllables") return finnishTapRounds();
+    if(mode === "sentence") return finnishSentenceRounds();
+    if(mode === "compounds") return buildMode(language,"blend",pictures);
+    if(mode === "memory") return (["first","middle","last"]as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if(mode === "all" || mode === "course") return [objectSoundRounds(language),buildMode(language,"rhyme",pictures),finnishSentenceRounds(),finnishTapRounds(),finnishQuantityRounds(),buildMode(language,"blend",pictures),finnishRemovePartRounds,buildMode(language,"onset",pictures),finnishOddOnsetRounds].flat();
+  }
+  if (language === "nb") {
+    if (mode === "sentence") return norwegianSentenceRounds();
+    if (mode === "syllables") return norwegianSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
     if (mode === "all" || mode === "course") return [
-      objectSoundRounds(language), buildMode(language, "rhyme", pictures),
-      localBank.sentence?.() ?? [], localBank.syllables(), localBank.quantity?.() ?? [],
-      buildMode(language, "blend", pictures), localBank.removePart,
-      buildMode(language, "onset", pictures), localBank.oddOnset, localBank.ending?.() ?? [],
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      norwegianSentenceRounds(),norwegianSyllableRounds(),
+      buildMode(language,"blend",pictures),norwegianRemovePartRounds,buildMode(language,"onset",pictures),norwegianOddOnsetRounds,
+    ].flat();
+  }
+  if (language === "da") {
+    if (mode === "sentence") return danishSentenceRounds();
+    if (mode === "syllables") return danishSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      danishSentenceRounds(),danishSyllableRounds(),
+      buildMode(language,"blend",pictures),danishRemovePartRounds,
+       buildMode(language,"onset",pictures),danishOddOnsetRounds
+    ].flat();
+  }
+  if (language === "es") {
+    if (mode === "sentence") return spanishSentenceRounds();
+    if (mode === "syllables") return spanishSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      spanishSentenceRounds(),spanishSyllableRounds(),
+      buildMode(language,"blend",pictures),spanishRemovePartRounds,
+      buildMode(language,"onset",pictures),spanishOddOnsetRounds
+    ].flat();
+  }
+  if (language === "fr") {
+    if (mode === "sentence") return frenchSentenceRounds();
+    if (mode === "syllables") return frenchSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      frenchSentenceRounds(),frenchSyllableRounds(),
+      buildMode(language,"blend",pictures),frenchRemovePartRounds,
+      buildMode(language,"onset",pictures),frenchOddOnsetRounds
+    ].flat();
+  }
+  if (language === "de") {
+    if (mode === "sentence") return germanSentenceRounds();
+    if (mode === "syllables") return germanSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      germanSentenceRounds(),germanSyllableRounds(),
+      buildMode(language,"blend",pictures),germanRemovePartRounds,
+      buildMode(language,"onset",pictures),germanOddOnsetRounds
+    ].flat();
+  }
+  if (language === "sr") {
+    if (mode === "sentence") return serbianSentenceRounds();
+    if (mode === "syllables") return serbianSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const).flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      serbianSentenceRounds(),serbianSyllableRounds(),
+      buildMode(language,"blend",pictures),serbianRemovePartRounds,
+      buildMode(language,"onset",pictures),serbianOddOnsetRounds
+    ].flat();
+  }
+  // Mandarin keeps its positional listening memory separate from the
+  // everyday oral game; picture-option permutations are not new base tasks.
+  // Tone-sensitive rhyme/onset facit still require actual zh-CN TTS listening.
+  if (language === "zh-Hans") {
+    if (mode === "sentence") return chineseSentenceRounds();
+    if (mode === "syllables") return chineseSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const)
+      .flatMap(kind => buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language), buildMode(language,"rhyme",pictures),
+      chineseSentenceRounds(), chineseSyllableRounds(),
+      buildMode(language,"blend",pictures), chineseRemovePartRounds,
+      buildMode(language,"onset",pictures), chineseOddOnsetRounds,
+    ].flat();
+  }
+  // Japanese morae are not kanji, kana or syllable counts.
+  // Positional memory stays available only in its separate mode.
+  if (language === "ja") {
+    if (mode === "syllables") return japaneseMoraRounds();
+    if (mode === "memory") return (["first","middle","last"] as const)
+      .flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      japaneseMoraRounds(),buildMode(language,"blend",pictures),
+      japaneseRemovePartRounds,buildMode(language,"onset",pictures),
+      japaneseOddOnsetRounds,
+    ].flat();
+  }
+  // In Korean, count spoken Hangul syllables rather than Latin letters or
+  // word tokens. Assimilation/tensification requires real ko-KR listening QA.
+  // Positional listening memory belongs only to its separate training mode.
+  if (language === "ko") {
+    if (mode === "ending") return koreanEndingRounds();
+    if (mode === "sentence") return koreanSentenceRounds();
+    if (mode === "syllables") return koreanSyllableRounds();
+    if (mode === "memory") return (["first","middle","last"] as const)
+      .flatMap(kind=>buildMode(language,kind,pictures));
+    if (mode === "all" || mode === "course") return [
+      objectSoundRounds(language),buildMode(language,"rhyme",pictures),
+      koreanSentenceRounds(),koreanSyllableRounds(),buildMode(language,"blend",pictures),
+      koreanRemovePartRounds,buildMode(language,"onset",pictures),koreanOddOnsetRounds,koreanEndingRounds(),
     ].flat();
   }
   if (language === "en") {
@@ -234,8 +322,6 @@ function existingSoundPlayRounds(language: ContentLanguage, mode: PracticeMode):
   }
   return rounds;
 }
-
-
 
 export function playableSoundRounds(language: ContentLanguage, mode: PracticeMode, categoryId?: string): SoundPlayRound[] {
   if (categoryId !== undefined) {
