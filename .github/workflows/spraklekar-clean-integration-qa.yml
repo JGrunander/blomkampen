@@ -1,0 +1,52 @@
+name: Spraklekar clean integration and combined QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spraklekar-clean-integration-qa.yml'
+      - 'scripts/probe-clean-spraklekar-20261127.cjs'
+      - 'scripts/prepare-sound-397-test-fixtures.cjs'
+      - 'src/pages/SwedishSoundPlay.tsx'
+      - 'src/content/soundPlay/**'
+permissions:
+  contents: read
+jobs:
+  clean-and-disposable-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify clean exact SHA and no tracked test-approved banks
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*playtest*.json')"
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/qa-*.json')"
+          node --check scripts/prepare-sound-397-test-fixtures.cjs
+          node --check scripts/probe-clean-spraklekar-20261127.cjs
+      - run: npm ci
+      - run: npm run content:build
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - name: Six targeted bank files and combined clean runtime tests
+        run: |
+          npx vitest run src/test/approvedSoundPlayBanks.test.ts src/test/swedishTapCompleteCoverage.test.ts src/test/soundMemoryTwoWordRegistry.test.ts src/test/svPictureRegistryPrep20261126.test.ts src/test/fiRegistryPrep20261126.test.ts src/test/svCountRegistryPrep20261127.test.ts src/test/soundCategoryActivation.test.tsx src/test/soundRoundAutoplay.test.tsx src/test/gameScreenFit.test.tsx
+      - name: Build without any test-approved banks
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Combined real loader plus bank registration and browser gameplay in disposable worktree
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/probe-clean-spraklekar-20261127.cjs "$HEAD_SHA"
+      - name: Confirm no tracked files changed
+        if: always()
+        run: git diff --exit-code HEAD
