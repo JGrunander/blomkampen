@@ -29,5 +29,5 @@ jobs:
       - name: Build published content
         run: npm run content:build
 
-      - name: Run Danish runtime unit tests
-        run: npx vitest run src/test/danishRuntime.test.tsx --reporter=verbose
+      - name: Run Danish runtime unit tests to first failure
+        run: npx vitest run src/test/danishRuntime.test.tsx --reporter=verbose --bail=1
