@@ -243,7 +243,7 @@ export default function BeginnerSoundPlay({
 
     <div className="beginner-keyboard w-full">
       <Keyboard newWordControl={
-        <div className="round-word-actions inline-flex min-w-0 items-center gap-0.5">
+        <div className="round-word-actions inline-flex min-w-0 items-center">
           <button type="button" onClick={handleNewWord}
             className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
             <RotateCcw aria-hidden="true" className="h-6 w-6 rounded-full bg-amber-500 p-1" strokeWidth={3} />

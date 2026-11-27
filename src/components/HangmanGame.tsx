@@ -1159,7 +1159,7 @@ const HangmanGame = ({ customWords, initialMaxWrongGuesses, initialHintDifficult
   const newWordLabel = gameText(language, "Nytt ord", "New word", "Нова реч");
   const undoNewWordLabel = gameText(language, "Ångra", "Undo", "Поништи");
   const newWordControl = (
-    <div className="round-word-actions inline-flex min-w-0 items-center gap-0.5">
+    <div className="round-word-actions inline-flex min-w-0 items-center">
       <button type="button" onClick={handleNewWord} aria-label={newWordLabel} title={newWordLabel}
         className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-teal-700 px-2 text-sm font-bold text-white sm:px-3">
         <span aria-hidden="true" className="new-word-icon flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-400 shadow-sm sm:h-8 sm:w-8">
