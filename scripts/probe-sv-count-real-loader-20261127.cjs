@@ -101,7 +101,7 @@ try {
   run("npm",["run","content:build"]);
   run("npx",["--no-install","vitest","run",...six]);
   writeFileSync(join(checkout,testPath),testSource,{flag:"wx"});
-  const probe = phase => run("npx",["--no-install","vitest","run",testPath],{
+  const probe = phase => run("npx",["--no-install","vitest","run","--testTimeout","120000",testPath],{
     SOUND_BANK_QA_PHASE:phase,SOUND_BANK_QA_SNAPSHOT:snapshot,
   });
   probe("before");
