@@ -153,7 +153,7 @@ it('uses native Danish clothing forms and preserves unresolved broad meanings ho
 
 it('keeps home meanings and native genders independent from source language forms',()=>{
  const words=publishedWords('da').filter(w=>w.entryId?.startsWith('danish.home.'));expect(words).toHaveLength(39);
- for(const[level,count]of [['easy',11],['medium',16],['hard',12]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
+ for(const[level,count]of [['easy',12],['medium',15],['hard',12]]as const)expect(words.filter(w=>gameplayWordLevel(w,'da')===level)).toHaveLength(count);
  const entry=(word:string)=>publishedCatalog.entries.find(e=>e.language==='da'&&e.displayWord===word)!;
  expect(entry('SKÅL').grammaticalGender).toBe('common');expect(entry('LÅG').grammaticalGender).toBe('neuter');expect(entry('GANG').partOfSpeech).toBe('noun');expect(entry('LOFT').hint).toContain('Rummet øverst');
  expect(entry('STENTERRASSE').conceptId).not.toBe(entry('TRÆTERRASSE').conceptId);expect(entry('STENTERRASSE').hint).toContain('sten eller fliser');expect(entry('TRÆTERRASSE').hint).toContain('brædder');expect(entry('GULVTÆPPE').hint).toContain('indenfor');
