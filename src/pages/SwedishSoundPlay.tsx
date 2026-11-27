@@ -55,7 +55,7 @@ export function Picture({ word }: { word: string }) {
   const reviewed = swedishPictureOverrides[word];
   if (reviewed) return <img src={reviewed} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" />;
   const index = pictureIndices.get(word);
-  if (index === undefined) return <span aria-hidden="true" className="block text-4xl">{pictures[word]}</span>;
+  if (index === undefined) return <span aria-hidden="true" className="flex items-center justify-center text-4xl">{pictures[word]}</span>;
   const sheet = sheets[`/src/assets/bornholmslek/bilder-${Math.floor(index / 100)}.webp`];
   const tile = index % 100;
   return <span aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" style={{
@@ -594,7 +594,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             </span>
           </Button>
         </div>
-        <div className="min-w-0">
+        <div className="sound-play-round-undo min-w-0">
           <RoundUndoButton available={undo.canUndo} label={undoLabels[language]} onClick={undoNext} />
         </div>
       </div>
@@ -643,7 +643,7 @@ export default function SwedishSoundPlay({ language = 'sv', muted, flowerType, p
             } : undefined}>
             {solved && word === round[1] && <Check aria-hidden="true" className="absolute right-1 top-1 z-10 h-6 w-6 rounded-full bg-green-700 p-1 text-white" />}
             <span className="sound-play-picture-art grid aspect-square w-[85%] max-w-36 shrink-0 place-items-center [container-type:inline-size] [&>img]:h-full [&>img]:w-full [&>img]:object-contain [&>span]:h-full [&>span]:w-full [&>span]:text-[85cqw] [&>span]:leading-none">
-            {environmental ? <span aria-hidden="true" className="block text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="block text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
+            {environmental ? <span aria-hidden="true" className="flex items-center justify-center text-4xl">{objectSound(language, word)?.picture}</span> : finnish && finnishPictureOverrides[word] ? <img src={finnishPictureOverrides[word]} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16"/> : language !== "sv" ? (pictureFor(word)?.startsWith("/") ? <img src={pictureFor(word)} alt="" aria-hidden="true" className="mx-auto block h-12 w-12 sm:h-16 sm:w-16" /> : <span aria-hidden="true" className="flex items-center justify-center text-4xl">{pictureFor(word)}</span>) : <Picture word={word} />}
             </span>
             {(!concealAnswers || solved) && <SoundPictureLabel text={soundPlayText(word)} language={language} />}
           </button>

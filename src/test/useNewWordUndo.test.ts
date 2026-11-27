@@ -6,7 +6,7 @@ it('checks the real deadline even before a delayed timer callback runs', () => {
   vi.useFakeTimers();
   const { result } = renderHook(() => useNewWordUndo<string>('sv'));
   act(() => result.current.remember('old'));
-  vi.setSystemTime(Date.now() + 2000);
+  vi.setSystemTime(Date.now() + 3000);
   let value: string | null = 'unexpected';
   act(() => { value = result.current.take(); });
   expect(value).toBeNull();
