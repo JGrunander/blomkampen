@@ -1,0 +1,72 @@
+name: Spraklekar clean integration and combined QA
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/spraklekar-clean-integration-qa.yml'
+      - 'scripts/probe-clean-spraklekar-20261127.cjs'
+      - 'scripts/prepare-sound-397-test-fixtures.cjs'
+      - 'src/pages/SwedishSoundPlay.tsx'
+      - 'src/content/soundPlay/**'
+permissions:
+  contents: read
+jobs:
+  clean-and-disposable-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify clean exact SHA and no tracked test-approved banks
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -eu
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/*playtest*.json')"
+          test -z "$(git ls-files 'src/content/soundPlay/approved-banks/qa-*.json')"
+          node --check scripts/prepare-sound-397-test-fixtures.cjs
+          node --check scripts/probe-clean-spraklekar-20261127.cjs
+      - name: Create isolated build and test worktree
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          QA_CHECKOUT: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+        run: git worktree add --detach "$QA_CHECKOUT" "$HEAD_SHA"
+      - run: npm ci
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+      - run: npm run content:build
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+      - run: npx tsc --noEmit -p tsconfig.app.json
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+      - name: Six targeted bank files and combined clean runtime tests
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+        run: |
+          npx vitest run src/test/approvedSoundPlayBanks.test.ts src/test/swedishTapCompleteCoverage.test.ts src/test/soundMemoryTwoWordRegistry.test.ts src/test/svPictureRegistryPrep20261126.test.ts src/test/fiRegistryPrep20261126.test.ts src/test/svCountRegistryPrep20261127.test.ts src/test/soundCategoryActivation.test.tsx src/test/soundRoundAutoplay.test.tsx src/test/gameScreenFit.test.tsx
+      - name: Build without any test-approved banks
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+      - name: Combined real loader plus bank registration and browser gameplay in disposable worktree
+        working-directory: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/probe-clean-spraklekar-20261127.cjs "$HEAD_SHA" --reuse-clean-worktree
+      - name: Remove isolated build and test worktree
+        if: always()
+        env:
+          QA_CHECKOUT: ${{ runner.temp }}/spraklekar-clean-${{ github.run_id }}
+        run: |
+          if [ -d "$QA_CHECKOUT" ]; then git worktree remove --force "$QA_CHECKOUT"; fi
+      - name: Confirm no tracked files or test banks changed in original checkout
+        if: always()
+        run: |
+          git diff --exit-code HEAD
+          test -z "$(git status --porcelain --untracked-files=all -- src/content/soundPlay/approved-banks)"

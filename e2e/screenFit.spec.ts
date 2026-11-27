@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { readFileSync } from 'node:fs';
+import { openSoundPicker } from './helpers/soundMenu';
 
 const bank = JSON.parse(readFileSync('src/content/published.json', 'utf8'));
 function shortEntry(language: string): string {
@@ -54,9 +55,8 @@ for (const language of ['sv', 'en', 'fi', 'nb', 'da', 'es', 'fr', 'de', 'sr', 'z
   test(`Bornholmslek has the same structural layout marker in ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1180, height: 720 });
     await prepare(page, language);
-    await page.locator('.category-picker-trigger').click();
-    await page.locator('.category-picker-all [role="radio"]').nth(1).click();
-    await page.locator('.category-picker-apply').click();
+    await openSoundPicker(page, language);
+    await page.locator('[data-practice-mode="rhyme"]').click();
     await expect(page.locator('[data-sound-play]')).toBeVisible();
     await expect(page.locator('.word-game-shell')).toHaveAttribute('data-game-mode', 'sound');
     await expect(page.locator('.game-content')).toHaveCSS('min-height', '0px');
