@@ -210,8 +210,64 @@ export const beginnerSwedishWords: readonly BeginnerWord[] = [
 
 export const beginnerWords: Partial<Record<ContentLanguage,readonly BeginnerWord[]>> = {sv:beginnerSwedishWords};
 
-/** Three distinct answer letters plus two unrelated visible ABC keyboard letters. */
-export function beginnerChoices(word:string, alphabet:readonly string[], variant=0):ReadonlySet<string> {
+// Swedish Easy only: one individually selected, clearly contrasting pair per
+// target. Unlike the generic rotation this never introduces an arbitrary
+// sound-near distractor on a later pass. Native voice/device QA remains separate.
+export const beginnerSwedishEasyDistractors: Readonly<Record<string, readonly [string,string]>> = {
+  SOL: ["K", "Ä"],
+  BIL: ["K", "Å"],
+  HUS: ["M", "Ä"],
+  MAT: ["K", "Ö"],
+  BOK: ["T", "Ä"],
+  SKO: ["M", "Ä"],
+  MUS: ["K", "Ä"],
+  ROS: ["P", "Ä"],
+  RIS: ["M", "Å"],
+  PIL: ["S", "Å"],
+  TÅG: ["M", "I"],
+  BÅT: ["S", "I"],
+  BEN: ["K", "Å"],
+  FOT: ["K", "Ä"],
+  ARM: ["S", "I"],
+  MUN: ["K", "Ä"],
+  HÅR: ["K", "I"],
+  ÖGA: ["M", "I"],
+  ÖRA: ["P", "I"],
+  GET: ["M", "Å"],
+  REN: ["P", "Å"],
+  SÄL: ["P", "O"],
+  HAJ: ["M", "Ö"],
+  RÄV: ["K", "O"],
+  FÅR: ["K", "I"],
+  ORM: ["S", "Ä"],
+  VAL: ["K", "Ö"],
+  LUS: ["M", "Ä"],
+  LÖV: ["P", "I"],
+  SNÖ: ["K", "A"],
+  SJÖ: ["M", "A"],
+  HEM: ["K", "Å"],
+  RUM: ["K", "Ä"],
+  TAK: ["M", "Ö"],
+  VÄG: ["T", "O"],
+  DAG: ["M", "Ö"],
+  GUL: ["P", "Ä"],
+  BLÅ: ["K", "I"],
+  VIT: ["K", "Å"],
+  RÖD: ["P", "I"],
+  SUR: ["P", "Ä"],
+  HET: ["M", "Å"],
+  SÖT: ["M", "A"],
+  KUL: ["P", "Ä"],
+  BAD: ["S", "Ö"],
+  LEK: ["M", "Å"],
+  KEX: ["M", "Å"],
+  PAJ: ["K", "Ö"],
+  OST: ["M", "Ä"],
+  LÖK: ["M", "A"],
+};
+
+/** Three distinct answer letters plus two visible ABC keyboard distractors. */
+export function beginnerChoices(word:string, alphabet:readonly string[], variant=0, language?:ContentLanguage):ReadonlySet<string> {
  const correct=Array.from(word.normalize("NFC").toUpperCase());
  if(correct.length!==3 || new Set(correct).size!==3) throw new Error("Beginner answer requires three different letters");
  // Never offer an unsolvable round when a locale uses signs not present on
@@ -219,6 +275,16 @@ export function beginnerChoices(word:string, alphabet:readonly string[], variant
  // implementation before being enabled in the playable beginner registry.
  const normalizedAlphabet=Array.from(new Set(alphabet.map(c=>c.normalize("NFC").toUpperCase())));
  if(correct.some(c=>!normalizedAlphabet.includes(c)))throw new Error("Beginner answer has a character absent from the keyboard");
+ // Actual gameplay passes its locale explicitly. The legacy three-argument
+ // Swedish helper call remains compatible when given the complete Swedish ABC.
+ const swedish=language==="sv" || (language===undefined && normalizedAlphabet.length===29 && ["Å","Ä","Ö"].every(c=>normalizedAlphabet.includes(c)));
+ const target=correct.join("");
+ if(swedish && beginnerSwedishWords.some(row=>row.word===target)) {
+   const wrong=beginnerSwedishEasyDistractors[target];
+   if(!wrong || wrong.length!==2 || new Set(wrong).size!==2 || wrong.some(c=>!normalizedAlphabet.includes(c)||correct.includes(c)))
+     throw new Error("Swedish Easy target requires two valid editorial distractors");
+   return new Set([...correct,...wrong]);
+ }
  const available=normalizedAlphabet.filter(c=>!correct.includes(c));
  if(available.length<2)throw new Error("Two distinct distractors required");
  const offset=(Array.from(word).reduce((n,c)=>n+(c.codePointAt(0)??0),0)+variant*7)%available.length;

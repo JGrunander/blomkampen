@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import BeginnerSoundPlay from "@/pages/BeginnerSoundPlay";
-import { beginnerChoices, beginnerSwedishWords, initialBeginnerEasyDeck, advanceBeginnerEasyDeck } from "@/content/beginnerWords";
+import { beginnerChoices, beginnerSwedishWords, beginnerSwedishEasyDistractors, initialBeginnerEasyDeck, advanceBeginnerEasyDeck } from "@/content/beginnerWords";
 import { playBornholmslekSuccessTone } from "@/utils/bornholmslekSuccessTone";
 import { cancelSpeech, speakText } from "@/utils/speechHelper";
 
@@ -79,6 +79,25 @@ describe("Blomkampen nybörjare – actual beginner page keyboard routing", () =
     expect(screen.getByTestId("beginner-slots").textContent).toBe("S__");
     expect(screen.getByTestId("beginner-keys").textContent).toHaveLength(5);
     expect(screen.getByTestId("beginner-flower")).toBeTruthy();
+  });
+
+  it("keeps each Swedish Easy target's two curated distractors over every rotation", () => {
+    const abc = Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ");
+    expect(Object.keys(beginnerSwedishEasyDistractors)).toHaveLength(50);
+    for (const { word } of beginnerSwedishWords) {
+      const wrong = beginnerSwedishEasyDistractors[word];
+      expect(wrong).toHaveLength(2);
+      expect(new Set(wrong).size).toBe(2);
+      expect(wrong.every(key => !word.includes(key) && abc.includes(key))).toBe(true);
+      for (let variant = 0; variant < 26; variant++) {
+        const expected = new Set([...word, ...wrong]);
+        expect(beginnerChoices(word, abc, variant, "sv")).toEqual(expected);
+        expect(beginnerChoices(word, abc, variant)).toEqual(expected);
+      }
+      expect(() => beginnerChoices(word, abc.filter(key => key !== wrong[0]), 0, "sv")).toThrow(/editorial distractors/);
+    }
+    render(<BeginnerSoundPlay language="sv" />);
+    expect(screen.getByTestId("beginner-keys").textContent).toBe("KLOSÄ");
   });
 
   it("ignores invisible physical keys and modifiers, then reveals a correct letter and undoes", () => {
